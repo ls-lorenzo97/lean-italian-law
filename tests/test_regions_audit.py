@@ -388,3 +388,27 @@ def test_the_report_says_how_many_acts_come_with_text(monkeypatch):
     monkeypatch.setattr(REP.S, "load", lambda: ([], [], {"corpus:all": 10, "corpus:text": 7, "corpus:marche:all": 10}, {"categories": {}}, {}))
     monkeypatch.setattr(REP, "coverage_rows", lambda: [])
     assert "7 of the 10 acts indexed come with article text" in REP.block()
+
+
+def test_a_regional_comma_that_shares_its_ids_with_another_is_told_by_the_words_around_the_reference(monkeypatch):
+    """Some sources give two commi of an article the same id: the citing one holds the words the
+    finding quotes; where neither or both do, nothing is guessed. A comma alone under its ids is
+    read as it always was."""
+    spend = "È autorizzata, per l'anno 1987, la spesa di lire 200 milioni di cui alla legge regionale 5 marzo 1970, n. 5."
+    rule = "La Giunta riferisce ogni anno al Consiglio sull'attuazione della legge regionale 9 aprile 1980, n. 12."
+    rec = {"texts": [("art_1", "art-c1", spend), ("art_1", "art-c1", rule), ("art_2", "art-c1", rule)]}
+    monkeypatch.setattr(RF.F.refs, "act_record", lambda key: rec)
+    monkeypatch.setattr(RF, "_TEXTS", {})
+    f = dict(citing="legge.regionale.marche:1987-03-05;10", art_e="art_1", comma_e="art-c1",
+             context="la spesa di lire 200 milioni  di cui alla legge regionale 5 marzo 1970")
+    assert RF.comma_text(f) == spend
+    assert RF.comma_text(dict(f, context="riferisce ogni anno al Consiglio")) == rule
+    assert RF.comma_text(dict(f, context="legge regionale")) == ""  # in both
+    assert RF.comma_text(dict(f, art_e="art_2", context="parole di un altro comma")) == rule  # alone under its ids
+
+
+def test_the_regions_page_names_the_state_reading_beside_the_regional_one_for_a_repeal_in_doubt():
+    # a regional reference to a state provision follows the notes read for state law
+    import region_report as REP
+    label = dict(REP.APART)["repeal in doubt"]
+    assert "data/region-repeal-reviews.json" in label and "data/state-repeal-reviews.json" in label

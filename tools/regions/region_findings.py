@@ -51,6 +51,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "state"))
 import common  # noqa: E402
 import region_index  # noqa: E402
 import region_refs  # noqa: E402
+import apart  # noqa: E402  (tools/state/apart.py)
 import findings as F  # noqa: E402  (tools/state/findings.py)
 import spent  # noqa: E402
 from actref import _ACT, _from_match  # noqa: E402
@@ -537,12 +538,21 @@ _TEXTS = {}
 
 
 def comma_text(f: dict) -> str:
-    """The words of the citing comma."""
+    """The words of the citing comma. Where a source gives two commi of an article the same id, the
+    citing one is the one that holds the words the finding quotes around its reference, looked for
+    in the text as the reader cleaned it; where neither or both do, nothing is guessed."""
     if f["citing"] not in _TEXTS:
         rec = F.refs.act_record(f["citing"])
         _TEXTS.clear()  # the findings come one citing act after the other
-        _TEXTS[f["citing"]] = {(a, c): t for a, c, t in (rec or {}).get("texts", [])}
-    return _TEXTS[f["citing"]].get((f.get("art_e"), f.get("comma_e")), "")
+        texts = _TEXTS.setdefault(f["citing"], {})
+        for a, c, t in (rec or {}).get("texts", []):
+            if t not in texts.setdefault((a, c), []):
+                texts[(a, c)].append(t)
+    found = _TEXTS[f["citing"]].get((f.get("art_e"), f.get("comma_e")), [])
+    if len(found) > 1:
+        quoted = apart._squash(f.get("context"))
+        found = [t for t in found if quoted and quoted in apart._squash(F.refs.clean(t))]
+    return found[0] if len(found) == 1 else ""
 
 
 def load_repeals(path: str = REPEAL_REVIEWS) -> dict:
@@ -561,6 +571,8 @@ def repeal_in_doubt(f: dict) -> bool:
     event it does not date, or leaves part of the law standing: the part the reference names (an
     article the note lists, the law as a whole, or any article when the note names a Title and no
     articles). The same for an article the note says is repealed from an event it does not date."""
+    if apart.repeal_in_doubt(f):  # a state provision: the reading of Normattiva's notes (data/state-repeal-reviews.json)
+        return True
     if f["result"] in ("article-repealed", "comma-repealed"):
         return bool(f["d"]) and (f["target"], tuple(f["d"][:2])) in REPEALS.get("provisions", ())
     if f["result"] != "act-repealed":
@@ -621,6 +633,7 @@ def main() -> None:
     F.REPEALER_HOOK = repealer
     NOW = int(max(F.refs.IX["acts"][k].date for k in region_refs.REG["acts"])[:4])
     REPEALS.update(load_repeals())
+    apart.REPEALS = apart.load_repeals()
     NOTE_REGION.update(note_regions())
     dates = note_dates()
     for c in own_clauses():

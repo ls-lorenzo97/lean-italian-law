@@ -232,10 +232,16 @@ def test_every_published_missing_comma_follows_from_its_reading():
     reviews = F.load_reviews()
     with open(path, newline="") as f:
         rows = [r for r in csv.DictReader(f) if r["result"] == "comma-missing"]
-    wrong = [r["id"] for r in rows
-             if r["tier"] != F.tier_of("comma-missing", None, reviews.get(F.review_key(
-                 dict(r, d=json.loads(r["d"]), target_comma=json.loads(r["target_comma"]))), "not read"))]
+    wrong, apart = [], []
+    for r in rows:
+        want = F.tier_of("comma-missing", None, reviews.get(F.review_key(
+            dict(r, d=json.loads(r["d"]), target_comma=json.loads(r["target_comma"]))), "not read"))
+        if want == "fault" and r["tier"] == "spent":  # confirmed, but in a spent provision: reported apart
+            apart.append(r["id"])
+        elif r["tier"] != want:
+            wrong.append(r["id"])
     assert not wrong, f"{len(wrong)} missing commi whose tier is not their reading's, e.g. {wrong[:5]}"
+    assert len(apart) < len(rows) / 20, "spent is the exception among the confirmed missing commi"
 
 
 # --- a redirect clause cures only the references its words cover ---
@@ -747,6 +753,32 @@ def test_verdicts_reproduce_their_sample_and_arithmetic():
         assert abs(block["wilson95_lower"] - V.wilson_lower(k, len(keys))) < 1e-3
 
 
+def test_the_state_verdicts_say_what_confirmed_means_for_the_tiers_reported_apart():
+    assert "spent row is confirmed when" in V.METHOD and "repeal-in-doubt row is confirmed when" in V.METHOD
+    for cat in ("spent:act-repealed", "spent:article-repealed", "spent:comma-repealed", "repeal in doubt:act-repealed",
+                "repeal in doubt:article-repealed", "repeal in doubt:comma-repealed"):
+        assert cat in V.SIZES, cat
+    if os.path.exists(V.VERDICTS):
+        v = json.load(open(V.VERDICTS, encoding="utf-8"))
+        assert v["method"] == V.METHOD
+        assert {c for c in V.SIZES if not c.startswith("text:")} <= set(v["categories"])  # every tier sampled was read
+
+
+def test_recording_a_state_category_takes_the_verdicts_by_row_and_keeps_the_method(tmp_path, monkeypatch):
+    seen = {}
+    monkeypatch.setattr(V, "published", lambda: {"spent:comma-repealed": {"k1": {"id": "S1"}, "k2": {"id": "S2"}}})
+    monkeypatch.setattr(V, "sample", lambda cat, pub: ["k1", "k2"])
+    monkeypatch.setattr(V, "record", lambda cat, out, method="": seen.update(cat=cat, out=out, method=method))
+    p = tmp_path / "v.json"
+    p.write_text(json.dumps({"S1": ["confirmed", ""], "k2": ["uncertain", "part of it may still apply"]}))
+    V.record_file("spent:comma-repealed", str(p))
+    assert seen == {"cat": "spent:comma-repealed", "method": V.METHOD,
+                    "out": [("confirmed", ""), ("uncertain", "part of it may still apply")]}
+    p.write_text(json.dumps({"S1": ["confirmed", ""]}))
+    with pytest.raises(SystemExit):
+        V.record_file("spent:comma-repealed", str(p))  # a sampled row nobody read
+
+
 def test_a_result_read_in_full_is_reported_by_its_reading_not_by_a_sample():
     # the fault tier of these results holds only what a reading confirmed: a sample of it confirms itself
     import report
@@ -758,6 +790,34 @@ def test_a_result_read_in_full_is_reported_by_its_reading_not_by_a_sample():
     assert "| cites an article the act never had | 1 | 1 | 0 |" in lines
     assert not any("repealed" in line for line in lines)
     assert report.read_in_full([{"tier": "fault", "result": "act-repealed"}]) == []
+
+
+def test_a_confirmed_reading_stays_confirmed_when_its_provision_is_spent():
+    # the reading confirmed the article is not there; that the citing words are a budget entry of years gone by
+    # moves the reference out of the faults, not out of the confirmed readings
+    import report
+    rows = [{"tier": "fault", "result": "article-missing"}, {"tier": "spent", "result": "article-missing"},
+            {"tier": "spent", "result": "article-missing"}, {"tier": "unconfirmed", "result": "article-missing"}]
+    lines = report.read_in_full(rows)
+    assert lines[0] == "| Read in full | References read | Confirmed | Not confirmed |"
+    assert "| cites an article the act never had | 4 | 3 | 1 |" in lines
+    assert lines[-1] == "2 of the confirmed references sit in a spent provision and are reported apart, not as faults."
+    plain = report.read_in_full([{"tier": "fault", "result": "article-missing"}])
+    assert plain[-1] == "| cites an article the act never had | 1 | 1 | 0 |"  # no sentence when none is spent
+
+
+def test_the_page_lists_spent_provisions_and_doubtful_repeals_apart_from_the_faults():
+    import report
+    row = {"citing": "legge:1962-10-31;1503", "article": "Art. 5.", "comma": ""}
+    rows = [dict(row, tier="spent", result="act-repealed"), dict(row, tier="spent", result="act-repealed", comma="2."),
+            dict(row, tier="repeal in doubt", result="article-repealed"), dict(row, tier="fault", result="act-repealed"),
+            dict(row, tier="cured", result="act-repealed")]
+    lines = report.apart_table(rows)
+    assert lines[:2] == ["| Tier | Result | References | Citing provisions |", "|---|---|--:|--:|"]
+    tiers = [line.split("|")[1].split(":")[0].strip() for line in lines[2:]]
+    assert tiers == ["cured", "spent", "repeal in doubt"]  # the faults are not in this table
+    assert lines[3].endswith("| cites an act repealed in full | 2 | 2 |")
+    assert "data/state-repeal-reviews.json" in lines[4] and lines[4].endswith("| cites a repealed article | 1 | 1 |")
 
 
 def test_no_sample_stands_in_for_a_full_reading():

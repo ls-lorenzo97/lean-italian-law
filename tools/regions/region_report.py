@@ -49,7 +49,7 @@ APART = (("own repeal", "own repeal: the citing law itself repealed what it name
          ("spent", "spent: the citing provision is a figure of a budget law for a year gone by, or a spending rule for named "
                    "years gone by"),
          ("repeal in doubt", "repeal in doubt: the source's note shows the cited law repealed only in part, or on a condition "
-                             "(data/region-repeal-reviews.json)"),
+                             "(data/region-repeal-reviews.json; for a state provision, data/state-repeal-reviews.json)"),
          ("lapsed", "lapsed: a decree-law that lapsed unconverted"),
          ("probable", "probable: Normattiva lists the state act as repealed but serves it as in force"),
          ("unconfirmed", "unconfirmed: the article or comma is absent, but a reading did not confirm the reference is wrong "

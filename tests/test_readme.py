@@ -35,3 +35,17 @@ def test_local_links_resolve():
             if re.match(r"https?:", t):
                 continue
             assert os.path.exists(os.path.normpath(os.path.join(base, t))), f"{page}: {t}"
+
+
+def test_the_state_section_counts_what_it_leaves_out_as_spent_or_as_a_repeal_in_doubt():
+    """The state section says how many references are set apart as spent and as repeals in doubt,
+    beside the cured ones, in both languages: a reader of the headline sees what was taken out of it."""
+    D = readme.load()
+    X = readme.derived(D)
+    by = X["state_apart_by"]
+    assert by["spent"] and by["repeal in doubt"]
+    for lang, start, end in (("en", "## State law", "## Regional law"),
+                             ("it", "## Le leggi dello Stato", "## Le leggi regionali")):
+        section = readme.page(D, X, lang).split(start)[1].split(end)[0]
+        for tier in ("cured", "spent", "repeal in doubt"):
+            assert readme.n(by[tier], lang) in section, (lang, tier)

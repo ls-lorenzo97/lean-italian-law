@@ -411,19 +411,23 @@ def page(D, X, lang):
         L.append(f"| {K[kd]} | {N(v[0])} | {N(v[1])} | {N(v[2])} | {N(sum(v))} |")
     L.append(f"| **{'all' if E else 'totale'}** | **{N(tot[0])}** | **{N(tot[1])}** | **{N(tot[2])}** | "
              f"**{N(sum(tot))}** |\n")
-    tb = X["state_text_by"]
+    tb, ab = X["state_text_by"], X["state_apart_by"]
     if E:
         L.append(f"Also found: {N(tb['date'])} impossible dates (\"31 febbraio\"), {N(tb['deadline'])} deadlines "
                  f"already past on the day they were published, {N(tb['repeat'])} words written twice. Reported apart, "
                  f"not counted above: {N(X['state_cured'])} references whose dead text a redirect clause of the law "
-                 "points elsewhere, references to decree-laws that lapsed unconverted, and acts Normattiva lists as "
+                 f"points elsewhere, {N(ab['spent'])} that sit in a budget entry or a spending rule for years gone "
+                 f"by, {N(ab['repeal in doubt'])} to a provision whose repeal the source itself leaves open, "
+                 "references to decree-laws that lapsed unconverted, and acts Normattiva lists as "
                  "repealed but still serves as in force. Method, tiers, samples and timings: "
                  "[`docs/state.md`](docs/state.md).\n")
     else:
         L.append(f"Trovati anche: {N(tb['date'])} date impossibili (\"31 febbraio\"), {N(tb['deadline'])} termini già "
                  f"scaduti il giorno della pubblicazione, {N(tb['repeat'])} parole scritte due volte. Riportati a "
                  f"parte, non contati sopra: {N(X['state_cured'])} rinvii il cui testo morto è reindirizzato da una "
-                 "clausola di rinvio della legge, i rinvii a decreti-legge decaduti e gli atti che Normattiva indica "
+                 f"clausola di rinvio della legge, {N(ab['spent'])} che stanno in una voce di bilancio o in una norma "
+                 f"di spesa per anni ormai passati, {N(ab['repeal in doubt'])} a una disposizione la cui abrogazione "
+                 "la fonte stessa lascia aperta, i rinvii a decreti-legge decaduti e gli atti che Normattiva indica "
                  "come abrogati ma serve ancora come vigenti. Metodo, livelli, campioni e tempi: "
                  "[`docs/state.md`](docs/state.md) (in inglese).\n")
 

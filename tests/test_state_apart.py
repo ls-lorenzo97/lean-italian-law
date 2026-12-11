@@ -1,0 +1,308 @@
+"""State faults reported apart from the count (tools/state/apart.py): a reference to a provision whose
+repeal the source's own note leaves in doubt (data/state-repeal-reviews.json), and a reference inside
+an annual budget act or a spending comma of years gone by."""
+import csv
+import json
+import os
+import re
+import sys
+import types
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools", "regions"))
+sys.path.insert(0, os.path.join(ROOT, "tools", "state"))
+
+import apart as AP  # noqa: E402
+import region_findings as RF  # noqa: E402
+
+ACT = "decreto.legislativo:1992-01-27;88"
+
+
+def fault(**kw) -> dict:
+    f = {"citing": "legge:2001-03-07;62", "article": "Art. 4", "comma": "1.", "art_e": "art_4", "comma_e": "art_4__para_1",
+         "target": ACT, "d": None, "target_comma": None, "result": "act-repealed", "detail": ""}
+    f.update(kw)
+    return f
+
+
+def repeals(tmp_path, **doc) -> dict:
+    p = tmp_path / "repeals.json"
+    p.write_text(json.dumps(doc), encoding="utf-8")
+    return AP.load_repeals(str(p))
+
+
+# --- a repeal the source's note leaves in doubt ---
+
+def test_every_reference_to_an_act_repealed_from_an_undated_event_is_in_doubt(tmp_path):
+    r = repeals(tmp_path, conditional=[{"target": ACT, "why": "...", "note": "..."}])
+    assert AP.repeal_in_doubt(fault(), r)
+    assert AP.repeal_in_doubt(fault(d=[5, 0, 0, 0]), r)
+    assert not AP.repeal_in_doubt(fault(target="legge:1970-01-01;1"), r)
+    assert not AP.repeal_in_doubt(fault(result="article-missing"), r)  # only a repeal can be in doubt
+
+
+def test_a_partial_repeal_puts_in_doubt_the_articles_left_standing_and_the_act_as_a_whole(tmp_path):
+    r = repeals(tmp_path, partial=[{"target": ACT, "kept": [[8, 0], [3, 2]], "why": "...", "note": "..."}])
+    assert AP.repeal_in_doubt(fault(), r)
+    assert AP.repeal_in_doubt(fault(d=[8, 0, 0, 0]), r)
+    assert AP.repeal_in_doubt(fault(d=[3, 2, 0, 0]), r)
+    assert not AP.repeal_in_doubt(fault(d=[3, 0, 0, 0]), r)  # article 3, not 3-bis: the repeal did reach it
+
+
+def test_an_article_repealed_from_an_undated_event_is_in_doubt_and_its_neighbours_are_not(tmp_path):
+    r = repeals(tmp_path, provisions=[{"target": ACT, "article": [161, 0], "why": "...", "note": "..."}])
+    assert AP.repeal_in_doubt(fault(result="article-repealed", d=[161, 0, 0, 0]), r)
+    assert AP.repeal_in_doubt(fault(result="article-repealed", d=[161, 0, 0, 0], target_comma=[2, 1]), r)
+    assert not AP.repeal_in_doubt(fault(result="article-repealed", d=[162, 0, 0, 0]), r)
+    # the act as a whole was later repealed for good: the old doubt about one article no longer matters
+    assert not AP.repeal_in_doubt(fault(result="act-repealed", d=[161, 0, 0, 0]), r)
+
+
+def test_a_doubt_about_some_commi_reaches_those_commi_and_the_article_as_a_whole(tmp_path):
+    r = repeals(tmp_path, provisions=[{"target": ACT, "article": [31, 0], "commas": [[2, 1], [3, 1]], "why": "...", "note": "..."}])
+    assert AP.repeal_in_doubt(fault(result="comma-repealed", d=[31, 0, 0, 0], target_comma=[3, 1]), r)
+    assert AP.repeal_in_doubt(fault(result="article-repealed", d=[31, 0, 0, 0]), r)
+    assert not AP.repeal_in_doubt(fault(result="comma-repealed", d=[31, 0, 0, 0], target_comma=[4, 1]), r)
+    assert not AP.repeal_in_doubt(fault(result="comma-repealed", d=[31, 0, 0, 0], target_comma=[3, 2]), r)  # comma 3-bis
+
+
+def test_an_article_whose_repeal_the_constitutional_court_struck_down_is_in_doubt(tmp_path):
+    r = repeals(tmp_path, struck=[{"target": ACT, "article": [22, 0], "why": "...", "note": "..."}])
+    assert AP.repeal_in_doubt(fault(result="article-repealed", d=[22, 0, 0, 0]), r)
+    assert not AP.repeal_in_doubt(fault(result="article-repealed", d=[24, 0, 0, 0]), r)
+
+
+def test_the_state_repeal_reviews_are_well_formed():
+    doc = json.load(open(os.path.join(ROOT, "data", "state-repeal-reviews.json"), encoding="utf-8"))
+    assert doc["about"].strip() and "conditional" in doc and doc["partial"] and doc["provisions"] and doc["struck"]
+    for kind in ("conditional", "partial", "provisions", "struck"):
+        for r in doc[kind]:
+            assert ":" in r["target"] and r["why"].strip() and "ABROGA" in r["note"].upper(), r["target"]
+    assert all(r["kept"] and all(len(a) == 2 for a in r["kept"]) for r in doc["partial"])
+    for r in doc["provisions"] + doc["struck"]:
+        assert len(r["article"]) == 2 and all(len(c) == 2 for c in r.get("commas", []))
+    assert all("Corte Costituzionale" in r["note"] for r in doc["struck"])
+    seen = [(r["target"], tuple(r["article"])) for r in doc["provisions"] + doc["struck"]]
+    assert len(seen) == len(set(seen))
+    loaded = AP.load_repeals()
+    assert len(loaded["conditional"]) == len(doc["conditional"]) and len(loaded["partial"]) == len(doc["partial"])
+    assert len(loaded["provisions"]) == len(seen)
+
+
+def test_a_text_repealed_but_kept_applied_until_an_undated_measure_stays_a_fault_as_for_the_regions():
+    """Normattiva: "e' abrogato, ma continua ad essere applicato fino alla data di entrata in vigore dei
+    regolamenti". The repeal itself is sure, and a rule that keeps the old text applied for a while does
+    not put it in doubt: docs/regions.md says so of the regional "continuano ad applicarsi fino a"."""
+    r = AP.load_repeals()
+    assert not AP.repeal_in_doubt(fault(), r)  # the 1992 decree on auditors
+    assert not AP.repeal_in_doubt(fault(target="decreto.legislativo:1998-02-24;58", result="article-repealed",
+                                        d=[161, 0, 0, 0]), r)
+    # kept applied by a clause of the repealing act that the note does not report
+    assert not AP.repeal_in_doubt(fault(target="decreto.legislativo:2005-08-19;214"), r)
+    assert not AP.repeal_in_doubt(fault(target="decreto.legislativo:1998-03-31;112", result="article-repealed",
+                                        d=[108, 0, 0, 0]), r)
+    assert not AP.repeal_in_doubt(fault(target="legge:1991-03-28;112", d=[3, 0, 0, 0]), r)
+    # a repeal that starts from an event the note does not date is another matter
+    assert AP.repeal_in_doubt(fault(target="legge:1988-08-23;400", result="article-repealed", d=[37, 0, 0, 0]), r)
+    assert AP.repeal_in_doubt(fault(target="decreto.del.presidente.della.repubblica:1973-09-29;601",
+                                    result="article-repealed", d=[6, 0, 0, 0]), r)
+
+
+def test_the_texts_kept_applied_are_listed_with_their_words_and_put_nothing_in_doubt():
+    """What was read and left among the faults stays in the file, so the choice can be checked and counted."""
+    doc = json.load(open(os.path.join(ROOT, "data", "state-repeal-reviews.json"), encoding="utf-8"))
+    kept, used = doc["kept_applied"], AP.load_repeals()
+    assert len(kept) > 20
+    for e in kept:
+        assert ":" in e["target"] and e["why"].strip() and "ABROGA" in e["note"].upper(), e["target"]
+        words = e["note"] + " " + e.get("read", "")
+        assert re.search(r"continu|fatte\s+salve|trovano\s+applicazione", words, re.I), e["target"]
+        assert e["target"] not in used["conditional"] and e["target"] not in used["partial"], e["target"]
+        if "article" in e:
+            assert (e["target"], tuple(e["article"])) not in used["provisions"], e["target"]
+
+
+def test_a_doubt_the_note_does_not_spell_out_quotes_the_act_it_comes_from():
+    doc = json.load(open(os.path.join(ROOT, "data", "state-repeal-reviews.json"), encoding="utf-8"))
+    for kind in ("conditional", "partial", "provisions"):
+        for e in doc[kind]:
+            assert "AGGIORNAMENTO" in e["note"] or e.get("read", "").strip(), e["target"]  # a bare stub says nothing
+
+
+def test_the_published_state_table_follows_the_repeal_reviews():
+    """Every row published as "repeal in doubt" is one the reviews name, and no row left as a fault is."""
+    r = AP.load_repeals()
+    doubt = 0
+    with open(os.path.join(ROOT, "results", "state", "findings.csv"), encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            f = dict(row, d=json.loads(row["d"]) if row["d"] else None,
+                     target_comma=json.loads(row["target_comma"]) if row["target_comma"] else None)
+            if row["tier"] == "repeal in doubt":
+                doubt += 1
+                assert AP.repeal_in_doubt(f, r), row["id"]
+            elif row["tier"] in ("fault", "spent"):
+                assert not AP.repeal_in_doubt(f, r), row["id"]
+    assert doubt
+
+
+def test_a_regional_reference_to_a_state_provision_of_doubtful_repeal_is_in_doubt_too(monkeypatch, tmp_path):
+    monkeypatch.setattr(RF, "REPEALS", {"partial": {}, "conditional": {}, "provisions": set()})
+    monkeypatch.setattr(AP, "REPEALS", repeals(tmp_path, conditional=[{"target": ACT, "why": "...", "note": "..."}]))
+    f = fault(citing="legge.regionale.marche:2010-03-05;10")
+    assert RF.repeal_in_doubt(f)
+    assert not RF.repeal_in_doubt(dict(f, target="legge:1970-01-01;1"))
+
+
+# --- spent budget provisions ---
+
+@pytest.mark.parametrize("title, date, spent_", [
+    ("Bilancio di previsione dello Stato per l'anno finanziario 1978.", "1978-04-27", True),
+    ("Bilancio di previsione dello Stato per l'anno finanziario 2009 e bilancio pluriennale per il triennio 2009-2011.", "2008-12-22", True),
+    ("Bilancio di previsione dello Stato per il periodo 1 luglio 31 dicembre 1964.", "1964-06-28", True),
+    # before 1964 each ministry had its own budget law
+    ("Stato di previsione della spesa del Ministero dell'interno per l'esercizio finanziario dal 1 luglio 1963 al 30 giugno 1964.",
+     "1963-10-31", True),
+    ("Stato di previsione dell'entrata e stato di previsione della spesa del Ministero del tesoro per l'esercizio finanziario "
+     "dal 1° luglio 1961 al 30 giugno 1962.", "1961-06-27", True),
+    ("Stato di previsione dell'entrata e di quello della spesa del Ministero delle finanze per l'esercizio finanziario 1948-49.",
+     "1948-10-30", True),
+    # the State's adjustment law is called "Disposizioni per l'assestamento"
+    ("Disposizioni per l'assestamento del bilancio dello Stato e dei bilanci delle Aziende autonome per l'anno finanziario 1984.",
+     "1984-10-11", True),
+    ("Rendiconto generale dell'Amministrazione dello Stato per l'esercizio finanziario 1993.", "1994-09-23", True),
+    ("Variazioni al bilancio dello Stato ed a quelli delle aziende autonome per l'anno finanziario 1978 (terzo provvedimento).",
+     "1978-12-23", True),
+    # from the 2017 budget the budget law carries the old stability law in its first section: its commi are rules like any other
+    ("Bilancio di previsione dello Stato per l'anno finanziario 2017 e bilancio pluriennale per il triennio 2017-2019. (16G00242)",
+     "2016-12-11", False),
+    ("Bilancio di previsione dello Stato per l'anno finanziario 2018 e bilancio pluriennale per il triennio 2018-2020. (17G00222)",
+     "2017-12-27", False),
+    # a finance or stability law is not a budget act
+    ("Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 2001).", "2000-12-23", False),
+    ("Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge di stabilita' 2015). (14G00203)",
+     "2014-12-23", False),
+    ("Norme per l'attivita' gestionale e finanziaria degli enti locali per l'anno 1980.", "1980-05-07", False),
+    ("Disciplina della soppressione delle gestioni fuori bilancio nell'ambito delle Amministrazioni dello Stato.", "1993-12-23", False),
+    # a budget whose last year is not over
+    ("Bilancio di previsione dello Stato per l'anno finanziario 2016 e bilancio pluriennale per il triennio 2016-2026.", "2015-12-28", False),
+])
+def test_a_state_budget_act_of_years_gone_by(title, date, spent_):
+    assert AP.budget_act(title, date, now=2026) is spent_
+
+
+def test_spent_is_a_budget_comma_of_a_budget_act_or_a_spending_comma_anywhere():
+    budget = "Stato di previsione della spesa del Ministero dell'interno per l'esercizio finanziario dal 1 luglio 1963 al 30 giugno 1964."
+    chapter = "E' autorizzata l'iscrizione al capitolo n. 91 della somma di lire 600.000.000 per gli scopi di cui alla legge 1 marzo 1949, n. 55."
+    rule = "Il Ministro applica le disposizioni della legge 1 marzo 1949, n. 55."
+    assert AP.spent(budget, "1963-10-31", chapter, now=2026) == "budget law"
+    assert AP.spent(budget, "1963-10-31", rule, now=2026) is None
+    finance = "Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 2001)."
+    year = "Per l'anno 2001 e' autorizzata la spesa di lire 10 miliardi per le finalita' di cui alla legge 1 marzo 1949, n. 55."
+    assert AP.spent(finance, "2000-12-23", year, now=2026) == "spending comma"
+    assert AP.spent(finance, "2000-12-23", chapter, now=2026) is None  # no year named: in a finance law that is not enough
+    assert AP.spent(finance, "2000-12-23", rule, now=2026) is None
+
+
+# --- the tier ---
+
+@pytest.fixture
+def index(monkeypatch):
+    acts = {"legge:1963-10-31;1500": types.SimpleNamespace(
+                status="live", date="1963-10-31", parts=[1],
+                title="Stato di previsione della spesa del Ministero dell'interno per l'esercizio finanziario dal 1 luglio 1963 al 30 giugno 1964."),
+            "legge:2001-03-07;62": types.SimpleNamespace(status="live", date="2001-03-07", title="Nuove norme sull'editoria", parts=[1])}
+    monkeypatch.setattr(AP.refs, "IX", {"acts": acts}, raising=False)
+    monkeypatch.setattr(AP, "NOW", 2026)
+    monkeypatch.setattr(AP, "REPEALS", AP.load_repeals(os.devnull))
+    monkeypatch.setattr(AP, "comma_text", lambda f: "Lo stanziamento del capitolo 91, di cui alla legge 1 marzo 1949, n. 55, e' ridotto.")
+    return acts
+
+
+def test_a_fault_in_a_spent_state_budget_law_is_reported_apart(index, monkeypatch):
+    f = fault(citing="legge:1963-10-31;1500")
+    assert AP.status_tier(f, "fault") == "spent" and f["spent"] == "budget law"
+    other = fault()  # the same words in a law that is no budget
+    assert AP.status_tier(other, "fault") == "fault" and "spent" not in other
+    # only a fault moves: a cured or unconfirmed finding stays where it was
+    assert AP.status_tier(fault(citing="legge:1963-10-31;1500"), "cured") == "cured"
+    assert AP.status_tier(fault(citing="legge:1963-10-31;1500"), "unconfirmed") == "unconfirmed"
+
+
+def test_a_doubtful_repeal_comes_before_spent(index, monkeypatch, tmp_path):
+    monkeypatch.setattr(AP, "REPEALS", repeals(tmp_path, conditional=[{"target": ACT, "why": "...", "note": "..."}]))
+    f = fault(citing="legge:1963-10-31;1500")
+    assert AP.status_tier(f, "fault") == "repeal in doubt" and "spent" not in f
+    assert AP.status_tier(fault(), "fault") == "repeal in doubt"
+    assert AP.status_tier(fault(), "cured") == "cured"
+
+
+def test_the_state_classifier_gives_run_the_hook_the_year_and_the_reviews(monkeypatch):
+    import findings as F
+    seen = {}
+    monkeypatch.setattr(AP, "NOW", 0)
+    monkeypatch.setattr(AP, "REPEALS", AP.load_repeals(os.devnull))
+    monkeypatch.setattr(F.ixm, "load", lambda: {"acts": {"a": types.SimpleNamespace(date="2026-12-10"),
+                                                         "b": types.SimpleNamespace(date="1865-03-20")}})
+    monkeypatch.setattr(F, "run", lambda *a, **kw: seen.update(kw))
+    F.main()
+    assert seen["tier_hook"] == AP.status_tier and AP.NOW == 2026
+    assert ("legge:1988-08-23;400", (37, 0)) in AP.REPEALS["provisions"]
+
+
+def test_the_words_of_the_citing_comma_are_read_from_its_window_of_the_corpus(monkeypatch, tmp_path):
+    import gzip
+    os.makedirs(tmp_path / "V")
+    with gzip.open(tmp_path / "V" / "1963-01-01_1963-12-31.jsonl.gz", "wt", encoding="utf-8") as o:
+        o.write(json.dumps({"key": "legge:1963-01-05;3", "error": "no text"}) + "\n")  # an act the parser could not read
+        o.write(json.dumps({"key": "legge:1963-10-31;1500", "parts": [{"articles": [
+            {"e": "art_4", "c": [{"e": "art_4__para_1", "t": "Lo stanziamento del capitolo 91 e' ridotto."}]}]}]}) + "\n")
+    monkeypatch.setattr(AP.refs, "MODEL", str(tmp_path))
+    monkeypatch.setattr(AP.refs, "IX", {"src": {"legge:1963-10-31;1500": "1963-01-01_1963-12-31"}}, raising=False)
+    monkeypatch.setattr(AP, "_WINDOW", {"name": None, "texts": {}})
+    assert AP.comma_text(fault(citing="legge:1963-10-31;1500")) == "Lo stanziamento del capitolo 91 e' ridotto."
+    assert AP.comma_text(fault(citing="legge:1963-10-31;1500", comma_e="art_4__para_9")) == ""
+    assert AP.comma_text(fault(citing="legge:1970-01-01;1")) == ""  # an act of no window
+
+
+def test_a_comma_without_an_id_is_told_from_its_neighbours_by_the_words_around_the_reference(monkeypatch, tmp_path):
+    """Old acts have articles of several commi with no number: the citing comma is the one that holds
+    the words the finding quotes, and where none does nothing is guessed."""
+    import gzip
+    os.makedirs(tmp_path / "V")
+    first = "E' autorizzata la spesa di lire 10 milioni per l'anno 1948, a norma dell'art. 5 del decreto n. 305."
+    second = "Il Ministro riferisce ogni anno al Parlamento."
+    with gzip.open(tmp_path / "V" / "1948-01-01_1948-12-31.jsonl.gz", "wt", encoding="utf-8") as o:
+        o.write(json.dumps({"key": "legge:1948-03-25;185", "parts": [{"articles": [
+            {"e": "art_5", "c": [{"e": "", "t": first}, {"e": "", "t": second}]}]}]}) + "\n")
+    monkeypatch.setattr(AP.refs, "MODEL", str(tmp_path))
+    monkeypatch.setattr(AP.refs, "IX", {"src": {"legge:1948-03-25;185": "1948-01-01_1948-12-31"}}, raising=False)
+    monkeypatch.setattr(AP, "_WINDOW", {"name": None, "texts": {}})
+    f = fault(citing="legge:1948-03-25;185", art_e="art_5", comma_e="", context="a norma dell'art. 5  del decreto n. 305.")
+    assert AP.comma_text(f) == first
+    assert AP.comma_text(dict(f, context="riferisce ogni anno")) == second
+    assert AP.comma_text(dict(f, context="parole che nessun comma ha")) == ""
+
+
+def test_the_quoted_words_are_looked_for_in_the_text_as_the_reader_cleaned_it(monkeypatch, tmp_path):
+    """The reader blanks Normattiva's amendment brackets and joins "61- bis" before it cuts the words
+    around a reference (tools/state/refs.py clean), and it never reads a note: so does the lookup. The
+    part of the act the finding names is the only one searched."""
+    import gzip
+    os.makedirs(tmp_path / "V")
+    stored = "Per l'anno 1989 si applicano ((le disposizioni)) dell'articolo 61- bis del regio decreto n. 2440."
+    note = "AGGIORNAMENTO (3) La L. 20 marzo 1981, n. 78 ha disposto che la spesa del regio decreto n. 2440 e' aumentata."
+    with gzip.open(tmp_path / "V" / "1988-01-01_1988-12-31.jsonl.gz", "wt", encoding="utf-8") as o:
+        o.write(json.dumps({"key": "legge:1988-12-24;542", "parts": [
+            {"articles": [{"e": "art_13", "c": [{"e": "", "t": stored}, {"e": "", "t": note, "note": True}]}]},
+            {"articles": [{"e": "art_13", "c": [{"e": "", "t": "Un allegato che cita il regio decreto n. 2440."}]}]}]}) + "\n")
+    monkeypatch.setattr(AP.refs, "MODEL", str(tmp_path))
+    monkeypatch.setattr(AP.refs, "IX", {"src": {"legge:1988-12-24;542": "1988-01-01_1988-12-31"}}, raising=False)
+    monkeypatch.setattr(AP, "_WINDOW", {"name": None, "texts": {}})
+    f = fault(citing="legge:1988-12-24;542", art_e="art_13", comma_e="", part=0,
+              context=AP.refs.clean(stored)[20:])
+    assert "61-bis" in f["context"] and "((" not in f["context"]
+    assert AP.comma_text(f) == stored
+    assert AP.comma_text(dict(f, context="regio decreto n. 2440")) == stored  # not the note, not the annex
+    assert AP.comma_text(dict(f, part=1, context="regio decreto n. 2440")) == "Un allegato che cita il regio decreto n. 2440."

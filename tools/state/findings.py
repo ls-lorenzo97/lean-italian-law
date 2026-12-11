@@ -27,6 +27,16 @@ refs.py (not historical) gets:
                        does not have, not confirmed by a reading
                        (data/state-reviews.json): such a reference counts as a
                        fault only once it has been read and confirmed
+           "repeal in doubt" Normattiva's own note says the repeal of the
+                       provision named is not whole or not yet sure: it
+                       starts from an event the note does not date, part of
+                       the text stands, or the Constitutional Court struck
+                       down the repealing provision
+                       (data/state-repeal-reviews.json, tools/state/apart.py)
+           "spent"     the reference sits in an annual budget act of years
+                       gone by, or in a comma that authorises spending for
+                       named years gone by (tools/state/apart.py): nobody
+                       applies those words today
   timing   "born broken"   the target was no longer in force on the day the
                            citing act was made: the words were wrong from
                            the start. The repealing act must be older than
@@ -283,7 +293,12 @@ def add_days(date: str, n: int) -> str:
 
 
 def main() -> None:
-    run(ixm.load(), REFS, MODEL, load_reviews(), "S", readings=load_vigenza(), cure_readings=load_cures())
+    import apart  # what is reported apart from the faults; it reads the corpus through refs, like run()
+    ix = ixm.load()
+    apart.NOW = int(max(a.date for a in ix["acts"].values())[:4])
+    apart.REPEALS = apart.load_repeals()
+    run(ix, REFS, MODEL, load_reviews(), "S", tier_hook=apart.status_tier, readings=load_vigenza(),
+        cure_readings=load_cures())
 
 
 def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, words_date=None,

@@ -1,5 +1,5 @@
 {
- "about": "What each redirect clause covers, by a reading of its words (tools/state/findings.py, load_cures). clauses: a clause read for one target; 'covers' all, none or uncertain, for the references it names (articles as [number, rank of the Latin suffix], one comma, the citing acts, the citing act's date, the repealing act); 'added' marks a clause the extractor does not list for that target. general: a clause of a repealing act for 'the provisions this act repeals', whatever their act. rows: a reference read by itself. 'words' quotes the clause from Normattiva's text in force, read in December 2026.",
+ "about": "What each redirect clause covers, by a reading of its words (tools/state/findings.py, load_cures). clauses: a clause read for one target; 'covers' all, none or uncertain, for the references it names (articles as [number, rank of the Latin suffix], one comma, the citing acts, the citing act's date, the repealing act); 'added' marks a clause the extractor does not list for that target; 'why' (in older readings 'note') says why a clause covers nothing or is uncertain. general: a clause of a repealing act for 'the provisions this act repeals', whatever their act. rows: a reference read by itself. 'words' quotes the clause from Normattiva's text in force, read in December 2026. The clauses marked 'added' come from a search of the whole corpus for redirect wording that names a repealed act a fault points to; the regional classifier reads this file too, beside data/region-cures.json.",
  "clauses": [
   {
    "target": "decreto.legislativo:1993-02-03;29",
@@ -1399,6 +1399,404 @@
    "comma": 20,
    "clause_comma": "5",
    "words": "I riferimenti ai commi abrogati contenuti in norme vigenti si intendono effettuati agli atti indicati nell'articolo 38-bis, comma 1, lettere da a) a f), del decreto del Presidente della Repubblica n. 600 del 1973, introdotto dal comma 2, lettera b), del presente decreto."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1988-09-22;447",
+   "clause": [
+    "decreto.legge:1995-08-28;361",
+    "art_1"
+   ],
+   "covers": "none",
+   "clause_comma": "8",
+   "why": "the clause keeps the references of two acts on magistrates' discipline on the repealed code; it redirects nothing to the code of 1988",
+   "words": "Fino alla data di entrata in vigore della legge di riforma della procedura relativa alla responsabilita' disciplinare dei magistrati, continuano ad applicarsi il regio decreto legislativo 31 maggio 1946, n. 511, e il decreto del Presidente della Repubblica 16 settembre 1958, n. 916, con le successive modificazioni ed integrazioni, e i rinvii al codice di procedura penale si intendono riferiti al codice abrogato."
+  },
+  {
+   "target": "decreto.legislativo:2015-11-16;180",
+   "clause": [
+    "decreto.legislativo:1998-02-24;58",
+    "art_60-bis.4"
+   ],
+   "covers": "none",
+   "clause_comma": "2",
+   "why": "the act is named as the place of the references, not as what they point to",
+   "words": "Ai fini del comma 1, i riferimenti contenuti nel decreto legislativo 16 novembre 2015, n. 180 alla disciplina del Testo unico bancario in materia di amministrazione straordinaria, liquidazione coatta amministrativa e, salvo che per le Sim di classe 1, acquisto di partecipazioni qualificate si intendono effettuati alle corrispondenti disposizioni del presente decreto legislativo."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "clause": [
+    "legge:2000-11-21;342",
+    "art_34"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     49,
+     0
+    ]
+   ],
+   "comma": 2,
+   "citing_before": "2000-12-10",
+   "clause_comma": "3",
+   "words": "Tutti i riferimenti all'articolo 49, comma 2, lettera a), del testo unico delle imposte sui redditi, approvato con decreto del Presidente della Repubblica 22 dicembre 1986, n. 917, concernente redditi di lavoro autonomo, contenuti in disposizioni legislative emanate anteriormente alla data di entrata in vigore della presente legge devono intendersi come effettuati all'articolo 47, comma 1, lettera c-bis), del medesimo testo unico, concernente redditi assimilati a quelli di lavoro dipendente."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1973-12-29;1092",
+   "clause": [
+    "decreto.legge:2013-08-31;101",
+    "art_7"
+   ],
+   "covers": "none",
+   "clause_comma": "4",
+   "why": "the act is named as the place of the references to the medical boards, not as what they point to",
+   "words": "Ai fini dell'applicazione del presente articolo, i riferimenti alle commissioni mediche interforze e alle commissioni mediche contenute nei predetti decreti, nonche' nel decreto del Presidente della Repubblica 29 dicembre 1973, n. 1092, si intendono riferiti alle commissioni sanitarie di cui al comma 1 del presente articolo."
+  },
+  {
+   "target": "decreto.legislativo:2005-09-06;206",
+   "clause": [
+    "decreto.legislativo:2014-02-21;21",
+    "art_1"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     45,
+     0
+    ],
+    [
+     46,
+     0
+    ],
+    [
+     47,
+     0
+    ],
+    [
+     48,
+     0
+    ],
+    [
+     49,
+     0
+    ],
+    [
+     50,
+     0
+    ],
+    [
+     51,
+     0
+    ],
+    [
+     52,
+     0
+    ],
+    [
+     53,
+     0
+    ],
+    [
+     54,
+     0
+    ],
+    [
+     55,
+     0
+    ],
+    [
+     56,
+     0
+    ],
+    [
+     57,
+     0
+    ],
+    [
+     58,
+     0
+    ],
+    [
+     59,
+     0
+    ],
+    [
+     60,
+     0
+    ],
+    [
+     61,
+     0
+    ],
+    [
+     62,
+     0
+    ],
+    [
+     63,
+     0
+    ],
+    [
+     64,
+     0
+    ],
+    [
+     65,
+     0
+    ],
+    [
+     66,
+     0
+    ],
+    [
+     67,
+     0
+    ]
+   ],
+   "clause_comma": "2",
+   "words": "I riferimenti alle norme del decreto legislativo 6 settembre 2005, n. 206, sostituite da quelle di cui al comma 1 e contenuti in altre disposizioni normative, si intendono fatti alle corrispondenti norme sostitutive di cui al medesimo comma 1. [comma 1: Il Capo I del titolo III della parte III del decreto legislativo 6 settembre 2005, n. 206, recante Codice del consumo, limitatamente agli articoli da 45 a 67, e' sostituito dal seguente]"
+  },
+  {
+   "target": "decreto.legislativo:1995-03-17;230",
+   "clause": [
+    "decreto.legge:2022-03-01;17",
+    "art_40"
+   ],
+   "covers": "all",
+   "citing": [
+    "decreto.legislativo:2011-06-01;100"
+   ],
+   "clause_comma": "1",
+   "words": "[...] trova applicazione congiuntamente all'articolo 2 del decreto legislativo 1° giugno 2011, n. 100, i cui rinvii alle disposizioni del decreto legislativo 17 marzo 1995, n. 230, s'intendono riferiti alle corrispondenti disposizioni del presente decreto."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "clause": [
+    "decreto.legge:2021-05-25;73",
+    "art_47-bis"
+   ],
+   "covers": "none",
+   "clause_comma": "2",
+   "why": "the clause says how to read one reference, that of l. 449/1997, art. 59, c. 3, a), to article 17 of the tax code, which is in force; it redirects no reference to a repealed text",
+   "words": "Ai fini dell'applicazione delle disposizioni dell'articolo 59, comma 3, lettera a), della legge 27 dicembre 1997, n. 449, [...] il richiamo ivi contenuto all'articolo 17 del testo unico delle imposte sui redditi, di cui al decreto del Presidente della Repubblica 22 dicembre 1986, n. 917, deve intendersi riferito alla determinazione dell'aliquota da applicare, con esclusione della riliquidazione di tale imposta da parte degli uffici finanziari."
+  },
+  {
+   "target": "decreto.legislativo:2015-11-16;180",
+   "clause": [
+    "decreto.legislativo:2021-11-05;201",
+    "art_1"
+   ],
+   "covers": "none",
+   "clause_comma": "1",
+   "why": "the act is named as the place of the references to the requirements of regulation (EU) 575/2013, not as what they point to",
+   "words": "i riferimenti ai requisiti disciplinati dall'articolo 92, paragrafo 1, lettera c), del regolamento (UE) n. 575/2013, contenuti nel decreto legislativo 16 novembre 2015, n. 180, si intendono effettuati a quelli disciplinati dall'articolo 11, paragrafo 1, del regolamento (UE) 2019/2033"
+  },
+  {
+   "target": "decreto.legislativo:2003-12-29;387",
+   "clause": [
+    "decreto.legislativo:2024-11-25;190",
+    "art_15"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "1",
+   "articles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "repealed_by": "decreto.legislativo:2024-11-25;190",
+   "words": "Le disposizioni di cui all'allegato D, che costituisce parte integrante del presente decreto, sono abrogate, unitamente a ogni altra disposizione incompatibile. A decorrere dalla data di cui all'articolo 17, eventuali rinvii ad altre disposizioni concernenti la disciplina dei regimi amministrativi per la produzione di energia da fonti rinnovabili si intendono riferiti al presente decreto."
+  },
+  {
+   "target": "decreto.legislativo:2011-03-03;28",
+   "clause": [
+    "decreto.legislativo:2024-11-25;190",
+    "art_15"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "1",
+   "articles": [
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     2
+    ]
+   ],
+   "repealed_by": "decreto.legislativo:2024-11-25;190",
+   "words": "Le disposizioni di cui all'allegato D, che costituisce parte integrante del presente decreto, sono abrogate, unitamente a ogni altra disposizione incompatibile. A decorrere dalla data di cui all'articolo 17, eventuali rinvii ad altre disposizioni concernenti la disciplina dei regimi amministrativi per la produzione di energia da fonti rinnovabili si intendono riferiti al presente decreto."
+  },
+  {
+   "target": "decreto.legislativo:2021-11-08;199",
+   "clause": [
+    "decreto.legislativo:2024-11-25;190",
+    "art_15"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "1",
+   "articles": [
+    [
+     22,
+     0
+    ]
+   ],
+   "repealed_by": "decreto.legislativo:2024-11-25;190",
+   "words": "Le disposizioni di cui all'allegato D, che costituisce parte integrante del presente decreto, sono abrogate, unitamente a ogni altra disposizione incompatibile. A decorrere dalla data di cui all'articolo 17, eventuali rinvii ad altre disposizioni concernenti la disciplina dei regimi amministrativi per la produzione di energia da fonti rinnovabili si intendono riferiti al presente decreto."
+  },
+  {
+   "target": "decreto.legislativo:2021-11-08;199",
+   "clause": [
+    "decreto.legislativo:2024-11-25;190",
+    "art_15"
+   ],
+   "covers": "uncertain",
+   "added": true,
+   "clause_comma": "1",
+   "articles": [
+    [
+     20,
+     0
+    ],
+    [
+     21,
+     0
+    ]
+   ],
+   "repealed_by": "decreto.legislativo:2024-11-25;190",
+   "words": "Le disposizioni di cui all'allegato D, che costituisce parte integrante del presente decreto, sono abrogate, unitamente a ogni altra disposizione incompatibile. A decorrere dalla data di cui all'articolo 17, eventuali rinvii ad altre disposizioni concernenti la disciplina dei regimi amministrativi per la produzione di energia da fonti rinnovabili si intendono riferiti al presente decreto.",
+   "why": "Articles 20 and 21 choose the areas suitable for plants; the clause speaks of the administrative regimes for producing energy from renewable sources, and whether the choice of areas is one of them is a matter of reading."
+  },
+  {
+   "target": "decreto.legislativo:2010-02-11;22",
+   "clause": [
+    "decreto.legislativo:2024-11-25;190",
+    "art_15"
+   ],
+   "covers": "uncertain",
+   "added": true,
+   "clause_comma": "1",
+   "articles": [
+    [
+     10,
+     0
+    ]
+   ],
+   "repealed_by": "decreto.legislativo:2024-11-25;190",
+   "words": "Le disposizioni di cui all'allegato D, che costituisce parte integrante del presente decreto, sono abrogate, unitamente a ogni altra disposizione incompatibile. A decorrere dalla data di cui all'articolo 17, eventuali rinvii ad altre disposizioni concernenti la disciplina dei regimi amministrativi per la produzione di energia da fonti rinnovabili si intendono riferiti al presente decreto.",
+   "why": "Article 10 is on small local uses of geothermal heat; whether it is a rule on the administrative regimes for producing energy from renewable sources is a matter of reading."
+  },
+  {
+   "target": "decreto.legge:2010-07-08;105",
+   "clause": [
+    "decreto.legislativo:2024-11-25;190",
+    "art_15"
+   ],
+   "covers": "uncertain",
+   "added": true,
+   "clause_comma": "1",
+   "articles": [
+    [
+     1,
+     8
+    ]
+   ],
+   "repealed_by": "decreto.legislativo:2024-11-25;190",
+   "words": "Le disposizioni di cui all'allegato D, che costituisce parte integrante del presente decreto, sono abrogate, unitamente a ogni altra disposizione incompatibile. A decorrere dalla data di cui all'articolo 17, eventuali rinvii ad altre disposizioni concernenti la disciplina dei regimi amministrativi per la produzione di energia da fonti rinnovabili si intendono riferiti al presente decreto.",
+   "why": "Whether the article is a rule on the administrative regimes for producing energy from renewable sources is a matter of reading."
+  },
+  {
+   "target": "decreto.legislativo:2018-05-18;65",
+   "clause": [
+    "legge:2024-06-28;90",
+    "art_15-bis"
+   ],
+   "covers": "uncertain",
+   "added": true,
+   "clause_comma": "1",
+   "words": "Ogni riferimento al decreto legislativo 18 maggio 2018, n. 65, e' da intendersi alle corrispondenti disposizioni di cui al decreto legislativo 4 settembre 2024, n. 138, a decorrere dalla data in cui le stesse acquistano efficacia.",
+   "why": "The redirect runs from the day the corresponding provisions of the 2024 decree take effect, and that decree phases some of them in; whether each one has taken effect was not checked."
+  },
+  {
+   "target": "decreto.legge:2022-06-16;68",
+   "clause": [
+    "legge:2024-12-16;193",
+    "art_16"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     7,
+     2
+    ]
+   ],
+   "repealed_by": "legge:2024-12-16;193",
+   "clause_comma": "7",
+   "words": "I commi 1 e 2 dell'articolo 7-bis del decreto-legge 16 giugno 2022, n. 68, convertito, con modificazioni, dalla legge 5 agosto 2022, n. 108, sono abrogati. Ogni richiamo, contenuto in disposizioni legislative, regolamentari o amministrative vigenti, ai commi 1 e 2 dell'articolo 7-bis del decreto-legge n. 68 del 2022 si intende riferito all'articolo 11, commi 4 e 6, della presente legge."
+  },
+  {
+   "target": "legge:2017-10-06;158",
+   "clause": [
+    "legge:2022-05-17;61",
+    "art_8"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     11,
+     0
+    ]
+   ],
+   "comma": 2,
+   "clause_comma": "1",
+   "words": "Il comma 2 dell'articolo 11 della legge 6 ottobre 2017, n. 158, e' abrogato. Tutti i richiami ai prodotti di cui all'articolo 11, comma 2, della legge 6 ottobre 2017, n. 158, si intendono riferiti ai prodotti a chilometro zero o provenienti da filiera corta come definiti dall'articolo 2, comma 1, lettere a) e b), della presente legge."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:2004-09-16;303",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:2015-01-12;21",
+    "art_19"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "1",
+   "words": "I rinvii al decreto del Presidente della Repubblica 16 settembre 2004, n. 303, recante regolamento relativo alle procedure per il riconoscimento dello status di rifugiato contenuti in ogni altra disposizione normativa si intendono, per quanto di ragione, riferiti alle corrispondenti disposizioni del presente regolamento."
+  },
+  {
+   "target": "decreto.legislativo:2000-08-18;267",
+   "clause": [
+    "decreto.legge:2010-05-31;78",
+    "art_7"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     102,
+     0
+    ]
+   ],
+   "repealed_by": "decreto.legge:2010-05-31;78",
+   "clause_comma": "31-septies",
+   "words": "Al testo unico di cui al decreto legislativo 18 agosto 2000, n. 267, sono abrogati gli articoli 102 e 103. Tutti i richiami alla soppressa Agenzia di cui al citato articolo 102 sono da intendere riferiti al Ministero dell'interno."
   }
  ],
  "general": [
@@ -2114,6 +2512,28 @@
     "art_19"
    ],
    "verdict": "not covered"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2008-01-28;27",
+   "article": "Art. 8.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2000-08-18;267",
+   "d": [
+    102,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "clause": [
+    "decreto.legge:2010-05-31;78",
+    "art_7"
+   ],
+   "verdict": "not covered",
+   "why": "the reference is to the fund of article 102, commi 5 and 6, not to the suppressed Agency the clause speaks of"
   }
  ]
 }

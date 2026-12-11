@@ -35,34 +35,44 @@ Corpus: 204,770 acts (80,720 live, 121,616 repealed in full, 1,725 decree-laws l
 
 | Fault | Born broken | Broken later | Timing unknown | Total | Citing provisions | Dead provisions |
 |---|--:|--:|--:|--:|--:|--:|
-| cites an act repealed in full | 242 | 20,890 | 833 | 21,965 | 16,093 | 8,550 |
-| cites a repealed article | 181 | 5,530 | 518 | 6,229 | 5,190 | 2,803 |
-| cites an article the act never had | 0 | 0 | 27 | 27 | 26 | 24 |
-| cites a repealed comma | 39 | 911 | 32 | 982 | 933 | 511 |
-| cites a comma the article does not have | 0 | 0 | 173 | 173 | 166 | 123 |
-| **all faults** | **462** | **27,331** | **1,583** | **29,376** | **21,943** | **12,011** |
+| cites an act repealed in full | 225 | 18,332 | 782 | 19,339 | 14,518 | 8,202 |
+| cites a repealed article | 166 | 4,650 | 502 | 5,318 | 4,365 | 2,715 |
+| cites an article the act never had | 0 | 0 | 25 | 25 | 24 | 22 |
+| cites a repealed comma | 38 | 862 | 29 | 929 | 884 | 488 |
+| cites a comma the article does not have | 0 | 0 | 172 | 172 | 165 | 122 |
+| **all faults** | **429** | **23,844** | **1,510** | **25,783** | **19,539** | **11,549** |
 
-The faults sit in 9,956 live acts. Judged references: 548,018 (414,864 to an article that is there, and to its comma where the article's commi are numbered without doubt, 91,763 to a live act as a whole).
+The faults sit in 9,511 live acts. Judged references: 548,018 (414,864 to an article that is there, and to its comma where the article's commi are numbered without doubt, 91,763 to a live act as a whole).
 
-593 of the faults cite a text whose repeal was enacted before the citing act. Read in the text in force on the citing act's date (data/state-vigenza.json), 462 were already out of force (born broken), 124 were still in force (the repeal took effect later: broken later) and 7 are left without a timing.
+555 of the faults cite a text whose repeal was enacted before the citing act. Read in the text in force on the citing act's date (data/state-vigenza.json), 429 were already out of force (born broken), 119 were still in force (the repeal took effect later: broken later) and 7 are left without a timing.
 
 Reported apart, not in the headline:
 
 | Tier | Result | References | Citing provisions |
 |---|---|--:|--:|
-| cured: the dead text is cited, but a clause of the law redirects the reference | cites an act repealed in full | 6,791 | 4,705 |
-| cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed article | 1,164 | 935 |
-| cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed comma | 70 | 69 |
+| cured: the dead text is cited, but a clause of the law redirects the reference | cites an act repealed in full | 6,820 | 4,728 |
+| cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed article | 1,202 | 967 |
+| cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed comma | 74 | 73 |
+| spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites an act repealed in full | 2,592 | 1,548 |
+| spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites a repealed article | 844 | 768 |
+| spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites an article the act never had | 2 | 2 |
+| spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites a repealed comma | 39 | 37 |
+| spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites a comma the article does not have | 1 | 1 |
+| repeal in doubt: Normattiva marks the cited provision as repealed, but its own note leaves part of it in force, starts the repeal from an event it does not date, or says the repealing provision was struck down (data/state-repeal-reviews.json) | cites an act repealed in full | 5 | 5 |
+| repeal in doubt: Normattiva marks the cited provision as repealed, but its own note leaves part of it in force, starts the repeal from an event it does not date, or says the repealing provision was struck down (data/state-repeal-reviews.json) | cites a repealed article | 29 | 28 |
+| repeal in doubt: Normattiva marks the cited provision as repealed, but its own note leaves part of it in force, starts the repeal from an event it does not date, or says the repealing provision was struck down (data/state-repeal-reviews.json) | cites a repealed comma | 10 | 9 |
 | lapsed: mostly deliberate references within chains of reiterated decree-laws | cites a decree-law that lapsed unconverted | 161 | 133 |
 | probable: Normattiva's own data disagree with themselves | cites an act Normattiva lists as repealed but still serves as in force | 3,755 | 2,848 |
 | unconfirmed: the article or comma is absent from Normattiva's text, but a reading did not confirm the reference is wrong (data/state-reviews.json) | cites a comma the article does not have | 74 | 65 |
 
-Of the 8,025 cured references, 6,008 are covered by the plain words of their redirect clause; for 2,017 the clause sets a condition, or can be read more narrowly, and that was not checked reference by reference (data/state-cures.json).
+Of the 8,096 cured references, 6,044 are covered by the plain words of their redirect clause; for 2,052 the clause sets a condition, or can be read more narrowly, and that was not checked reference by reference (data/state-cures.json).
 
-| Read in full | References read | Confirmed (faults) | Not confirmed |
+| Read in full | References read | Confirmed | Not confirmed |
 |---|--:|--:|--:|
 | cites an article the act never had | 27 | 27 | 0 |
 | cites a comma the article does not have | 247 | 173 | 74 |
+
+3 of the confirmed references sit in a spent provision and are reported apart, not as faults.
 
 | Text fault | Occurrences | Acts |
 |---|--:|--:|
@@ -72,16 +82,22 @@ Of the 8,025 cured references, 6,008 are covered by the plain words of their red
 
 | Sample | Population (distinct references / groups) | Read | Confirmed | Wilson 95% lower bound |
 |---|--:|--:|--:|--:|
-| fault:act-repealed | 21,311 / 8,550 | 40 | 38 | 0.835 |
-| fault:article-repealed | 6,081 / 2,803 | 40 | 40 | 0.912 |
-| fault:comma-repealed | 964 / 511 | 40 | 40 | 0.912 |
+| fault:act-repealed | 18,759 / 8,202 | 40 | 38 | 0.835 |
+| fault:article-repealed | 5,174 / 2,715 | 40 | 40 | 0.912 |
+| fault:comma-repealed | 912 / 488 | 40 | 40 | 0.912 |
 | text:date | 61 / 61 | 60 | 60 | 0.940 |
 | text:deadline | 58 / 58 | 58 | 58 | 0.938 |
 | text:repeat | 385 / 378 | 60 | 60 | 0.940 |
-| cured:act-repealed | 6,595 / 1,707 | 20 | 15 | 0.531 |
-| cured:article-repealed | 1,145 / 512 | 20 | 15 | 0.531 |
+| cured:act-repealed | 6,623 / 1,716 | 20 | 15 | 0.531 |
+| cured:article-repealed | 1,182 / 526 | 20 | 15 | 0.531 |
 | lapsed:act-lapsed | 161 / 126 | 30 | 7 | 0.118 |
 | probable:act-repeal-listed | 3,667 / 1,111 | 20 | 20 | 0.839 |
+| repeal in doubt:act-repealed | 5 / 1 | 1 | 1 | 0.207 |
+| repeal in doubt:article-repealed | 29 / 16 | 16 | 16 | 0.806 |
+| repeal in doubt:comma-repealed | 9 / 5 | 5 | 5 | 0.566 |
+| spent:act-repealed | 2,519 / 619 | 40 | 36 | 0.769 |
+| spent:article-repealed | 841 / 132 | 40 | 35 | 0.739 |
+| spent:comma-repealed | 39 / 31 | 20 | 14 | 0.481 |
 
 | Stage | Wall time |
 |---|--:|
@@ -89,7 +105,7 @@ Of the 8,025 cured references, 6,008 are covered by the plain words of their red
 | index (tools/state/index.py) | 0 min 39 s |
 | references (tools/state/refs.py --jobs 4) | 2 min 11 s |
 | text checks (tools/state/texts.py) | 1 min 12 s |
-| findings (tools/state/findings.py) | 0 min 10 s |
+| findings (tools/state/findings.py) | 0 min 31 s |
 | Lean generation (tools/state/gen_lean.py) | 0 min 12 s |
 | kernel checks (lake build StateGen) | 21 min 16 s |
 | axiom audit (lake env lean AuditState.lean) | 0 min 19 s |
@@ -97,10 +113,13 @@ Of the 8,025 cured references, 6,008 are covered by the plain words of their red
 Measured on a cloud container with 4 vCPU and 15 GB of memory. The parse time is the last full run (3 jobs); two later fixes to the reader re-read only the acts they touch, in 17 s. Downloading the exports is not timed: it depends on the Normattiva API. The largest single Lean process in the kernel checks peaked at 3.4 GB; Lake runs up to 4 at a time here.
 <!-- /numbers -->
 
-**Reported apart** are four tiers that are not counted as faults. *Cured*: the cited text is dead,
+**Reported apart** are six tiers that are not counted as faults. *Cured*: the cited text is dead,
 but the words of a redirect clause cover the reference ("i riferimenti al decreto legislativo n. 50
 del 2016 si intendono riferiti alle corrispondenti disposizioni del codice"), so the law itself says
-how to read the old words (see "Redirect clauses"). *Lapsed*: the cited act is a decree-law that
+how to read the old words (see "Redirect clauses"). *Spent*: the reference sits in a provision that
+nobody applies today, whatever it cites (see "Spent provisions"). *Repeal in doubt*: Normattiva marks
+the cited provision as repealed, but the source itself leaves the repeal open (see "Repeals in
+doubt"). *Lapsed*: the cited act is a decree-law that
 lapsed unconverted; most such references are deliberate (a reiterated decree naming its predecessor,
 a law saving the effects of lapsed decrees), and the sample shows how many are not. *Probable*:
 Normattiva lists the cited act as repealed in full but still serves a text in force (a deferred
@@ -117,6 +136,54 @@ or a comma printed after a table or after a quoted amendment (article 46 of decr
 inserts, cited through the amending article; the place-holder commi of a *testo unico* published in
 three versions; a bare "comma 2" that belongs to another text named nearby; a numbered point "5)"
 cited as a comma.
+
+**Spent provisions.** A reference is *spent* in two cases. The first: it sits in an annual budget
+act whose years are over (a "Bilancio di previsione dello Stato", a ministry's "Stato di
+previsione", an "assestamento", a "rendiconto", a law of "variazioni al bilancio"), in a comma that
+speaks of that year's budget. The second: in any other act, it sits in a comma that authorises or
+covers spending for named financial years, all of them gone by, and sets nothing for the years to
+come ("e' autorizzata l'ulteriore spesa di lire 75 miliardi per l'anno 1988"). The dead text named
+there was applied, if ever, in a year that is closed: there is nothing left to fix. The rule for a
+comma is the one written for the Regions ([`tools/regions/spent.py`](../tools/regions/spent.py));
+[`tools/state/apart.py`](../tools/state/apart.py) adds what a state budget act is called. The budget
+laws from the one for 2017 on also carry the measures the old finance law carried, so they are read
+comma by comma like any other act. This is a rule on words, and the sample shows where it is weak:
+in a long comma of a finance law or a decree-law the money can be for one year while another
+sentence of the same comma, the one that holds the reference, sets a rule with no year. Those rows
+are marked uncertain in the verdicts.
+
+**Repeals in doubt.** Normattiva's stub says "abrogato", but its own update note says the repeal is
+not whole or not yet sure. The rule is the one used for the Regions ([regions.md](regions.md)), and
+three cases are recorded in [`data/state-repeal-reviews.json`](../data/state-repeal-reviews.json),
+each one read: a repeal that takes effect from an event the note does not date (the repeal "ha
+effetto dalla data di emanazione degli atti del Presidente che fissano i criteri e limiti", for the
+staff rules of the 1988 law on the Presidency of the Council; "Fino alla data di istituzione del
+Comitato di cui all'articolo 4 resta in vigore l'articolo 3-bis", for the 2006 decree on emission
+allowances); a repeal with an exception that has no end (the 2008 decree-law that exempted the
+first home from the municipal property tax: its comma 4 "continua ad applicarsi" for the
+municipalities of the special-statute Regions); a repeal ordered by a provision the Constitutional
+Court later struck down, as the note says (the articles of the local-government code on
+metropolitan cities, repealed by a decree-law of 2012: judgment 220/2013). The file has 18 such entries.
+They were found by reading the notes of every repealed provision a fault names: 258 groups of notes
+carry a word of exception or condition other than a calendar date; 121 tie the repeal to a condition
+or keep the text applied, and were read one by one. A regional reference to one of these provisions
+is reported the same way.
+
+Not in doubt, as for the Regions, is a text that is repealed for sure and only kept applied for a
+while: "e' abrogato, ma continua ad essere applicato fino alla data di entrata in vigore dei
+regolamenti" (the 1992 decree on auditors, repealed in 2010; the old banking rules, repealed in
+1993), or "Fino all'adozione dei provvedimenti attuativi previsti dal presente decreto, continuano a
+trovare applicazione le disposizioni previgenti" (the civil protection code of 2018). The repeal
+happened, so a reference to such a text points to repealed text and is a fault; most of the
+awaited measures came long ago. Where the measure has not come yet, the reference still works
+through the transitional rule (see Limits). The 24 texts of this kind that the reading met are
+listed in the same file under "kept_applied", which the classifier does not use: 167 faults cite
+them. Also not in doubt: a condition the note dates or reports as met, a saving for pending
+proceedings or a closed class of cases.
+
+Both tiers, and a wider search for redirect clauses, are the three checks first made on the regional
+laws, applied to state law in December 2026. Before them this page counted 29,376 faults; 3,478 of
+those are now spent, 44 are repeals in doubt and 71 are cured.
 
 **Citing provisions** counts distinct (act, article, comma) that hold a faulty reference; **dead
 provisions** counts distinct (act, article, comma) cited. The same sentence repeated in a series of
@@ -137,13 +204,24 @@ often redirects "il rinvio alle disposizioni abrogate" as a whole; such a clause
 references whose stub note names that act as the repealer. 26 are recorded: article 275 of the
 local-government code (1,664 references), article 304 of the workplace-safety decree, article 354 of
 the insurance code, article 214 of the TUF, article 46 of the 2015 decree on wage support, and
-others. Seven clauses set a condition, or can be read more narrowly, and that was not checked
+others. Nine clauses set a condition, or can be read more narrowly, and that was not checked
 reference by reference. By far the largest is article 2115 of the military code, which redirects
 only the references to provisions "riprodotti nel presente codice e nel regolamento" (1,832
 references). Their references stay cured and are counted apart in the sentence under the tiers
 table; in the samples they are read as uncertain, which counts as not confirmed. A clause that
 redirects to "the corresponding provisions" counts as covering a reference even where no provision
 corresponds.
+
+A third group are the clauses the extractor does not list for an act because their words are not
+the usual ones, or sit far from the act's name; the file marks them "added". In December 2026 they
+were looked for in the whole corpus: every sentence with redirect wording that names, by year and
+number, a repealed act a fault points to was listed and read. Six clauses came out of it that no
+one had read, among them: "Ogni riferimento al decreto legislativo 18
+maggio 2018, n. 65, e' da intendersi alle corrispondenti disposizioni di cui al decreto legislativo
+4 settembre 2024, n. 138" (the cybersecurity law of 2024, 28 references); article 15 of the 2024
+decree on permits for renewable energy, first read for the Regions (35 state references); "Tutti i
+richiami alla soppressa Agenzia di cui al citato articolo 102 sono da intendere riferiti al
+Ministero dell'interno" (the agency of the municipal secretaries, suppressed in 2010).
 
 **Timing.** A stub note names the act that repealed a provision, and that act's date is taken as
 the date of the repeal. When it is the same as or later than the citing act's date, the reference is
@@ -207,6 +285,13 @@ recounts them. The two results that are read in full (an absent article, an abse
 sample: their fault tier holds only what the reading confirmed, so a sample of it would confirm
 itself. The "Read in full" table above gives the outcome of the reading.
 
+The two tiers added in December 2026 have samples of their own. A spent row is confirmed when the
+citing provision is an entry of a budget act, or an authorisation or cover of spending, for years
+gone by and holds no rule that lasts; it is uncertain when part of the comma may still apply. A
+repeal-in-doubt row is confirmed when the note does leave open the repeal of the provision the
+reference names: the note is read rightly, which is not to say the provision is in force. That tier
+is small, and its sample is one row for each of the 22 provisions it names.
+
 The reading went in rounds. Most false positives found in a round became a rule of the extractor,
 the pipeline was run again, and the rows the new sample brought in were read; a row still in the
 final sample keeps the verdict it got when it was read. The false positives left in the final
@@ -255,6 +340,14 @@ codes.
 - A reference that was born broken is not always a slip. A law can name a repealed text on purpose
   without any of the clauses the extractor knows (a tax rule for past years, a pension computed
   under the old law). The fault says the words name dead text, not that the legislator erred.
+- The "spent" tier is a rule on words, checked by sample: a comma that pays for one year and also
+  sets a rule with no year can be in it (15 of the 100 rows read were not confirmed, 13 of them
+  uncertain and two wrong; see "Spent provisions"), so a few references that still matter are
+  reported apart and not as faults. The count of faults is a floor.
+- "Repealed" means Normattiva shows the provision as repealed. A reference may still work through a
+  transitional rule: 167 faults cite a text that is repealed but kept applied until a measure the
+  source does not date (see "Repeals in doubt"). Where that measure has not come, the reference is
+  not yet broken in practice.
 - A comma is judged missing or repealed only where the cited article's commi are numbered from 1
   and no number is used twice. Elsewhere a reference to a comma counts as fine once its article is
   there, so "judged fine" does not mean every cited comma was found.
@@ -262,13 +355,15 @@ codes.
   1. Where one of the two is repealed and the other is not, the pair is read as live (decreto-legge
   23 giugno 1995, n. 244: its article 1 is repealed, its article 01 is not).
 - What a redirect clause covers is a reading of its words, by Claude, not a ruling. The clauses that
-  name no act were searched in the repealing acts dated 1958 or later; 257 faults have an older
-  repealer that was not searched, and 89 have a stub note that names none. A clause in a third act,
+  name no act were searched in the repealing acts dated 1958 or later; 253 faults have an older
+  repealer that was not searched, and 85 have a stub note that names none. A clause in a third act,
   neither the repealer nor one that names the dead act, is not found. A clause that was itself
   repealed later is not applied (article 184 of the privacy code of 2003: 133 faults). Among the
-  clauses that name a dead act without the extractor listing them, only those for acts with eight
-  or more faulty references were read in full. On a new run, a clause the extractor lists and no
-  one has read keeps its references cured, and a test names it.
+  clauses that name a dead act without the extractor listing them, those for acts with eight or
+  more faulty references were read in full; for the other acts only the sentences found by their
+  wording were read (a word for the reference, then "si intendono" or the like, with the act's year
+  and number in between). On a new run, a clause the extractor lists and no one has read keeps its
+  references cured, and a test names it.
 - The corpus is what Normattiva's export delivers. A second download of the 166 yearly exports
   (10 December 2026) returned the same count for every year but 2026, which has one act more,
   published since; its folders and those of the collections name 204,773 identifiers, against the

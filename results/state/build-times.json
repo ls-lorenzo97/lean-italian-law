@@ -4,7 +4,7 @@
   "index (tools/state/index.py)": 38.8,
   "references (tools/state/refs.py --jobs 4)": 131.3,
   "text checks (tools/state/texts.py)": 71.8,
-  "findings (tools/state/findings.py)": 10.4,
+  "findings (tools/state/findings.py)": 31.3,
   "Lean generation (tools/state/gen_lean.py)": 11.6,
   "kernel checks (lake build StateGen)": 1276.2,
   "axiom audit (lake env lean AuditState.lean)": 18.9

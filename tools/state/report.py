@@ -44,15 +44,45 @@ def fmt(n: int) -> str:
 
 def read_in_full(rows: list) -> list:
     """The table of the results that are read one by one: how many the reading confirmed.
-    Their fault tier holds only confirmed references, so no sample is drawn from it."""
-    out = []
+    Their fault tier holds only confirmed references, so no sample is drawn from it. A confirmed
+    reference in a spent provision is reported apart (tools/state/apart.py): the sentence says how many."""
+    out, apart = [], 0
     for res in READ:
         rs = [r for r in rows if r["result"] == res]
         if rs:
-            ok = sum(1 for r in rs if r["tier"] == "fault")
+            ok = sum(1 for r in rs if r["tier"] != "unconfirmed")
+            apart += sum(1 for r in rs if r["tier"] not in ("fault", "unconfirmed"))
             out.append(f"| {RESULT_NAMES[res]} | {fmt(len(rs))} | {fmt(ok)} | {fmt(len(rs) - ok)} |")
     if out:
-        out = ["| Read in full | References read | Confirmed (faults) | Not confirmed |", "|---|--:|--:|--:|"] + out
+        out = ["| Read in full | References read | Confirmed | Not confirmed |", "|---|--:|--:|--:|"] + out
+    if apart:
+        out += ["", f"{fmt(apart)} of the confirmed references sit in a spent provision and are reported apart, not as "
+                    f"faults."]
+    return out
+
+
+# the tiers reported apart, in the order the table lists them
+APART = (("cured", "cured: the dead text is cited, but a clause of the law redirects the reference"),
+         ("spent", "spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for "
+                   "named years gone by"),
+         ("repeal in doubt", "repeal in doubt: Normattiva marks the cited provision as repealed, but its own note leaves part "
+                             "of it in force, starts the repeal from an event it does not date, or says the repealing "
+                             "provision was struck down (data/state-repeal-reviews.json)"),
+         ("lapsed", "lapsed: mostly deliberate references within chains of reiterated decree-laws"),
+         ("probable", "probable: Normattiva's own data disagree with themselves"),
+         ("unconfirmed", "unconfirmed: the article or comma is absent from Normattiva's text, but a reading did not "
+                         "confirm the reference is wrong (data/state-reviews.json)"))
+
+
+def apart_table(rows: list) -> list:
+    """The table of the references that are not counted as faults, by tier and result."""
+    out = ["| Tier | Result | References | Citing provisions |", "|---|---|--:|--:|"]
+    for tier, label in APART:
+        for res in ORDER + ["act-repeal-listed"]:
+            rs = [r for r in rows if r["tier"] == tier and r["result"] == res]
+            if rs:
+                out.append(f"| {label} | {RESULT_NAMES[res]} | {fmt(len(rs))} | "
+                           f"{fmt(len({(r['citing'], r['article'], r['comma']) for r in rs}))} |")
     return out
 
 
@@ -147,18 +177,7 @@ def block() -> str:
     out.append("")
     out.append("Reported apart, not in the headline:")
     out.append("")
-    out.append("| Tier | Result | References | Citing provisions |")
-    out.append("|---|---|--:|--:|")
-    for tier, label in (("cured", "cured: the dead text is cited, but a clause of the law redirects the reference"),
-                        ("lapsed", "lapsed: mostly deliberate references within chains of reiterated decree-laws"),
-                        ("probable", "probable: Normattiva's own data disagree with themselves"),
-                        ("unconfirmed", "unconfirmed: the article or comma is absent from Normattiva's text, but a "
-                                        "reading did not confirm the reference is wrong (data/state-reviews.json)")):
-        for res in ORDER + ["act-repeal-listed"]:
-            rs = [r for r in rows if r["tier"] == tier and r["result"] == res]
-            if rs:
-                out.append(f"| {label} | {RESULT_NAMES[res]} | {fmt(len(rs))} | "
-                           f"{fmt(len({(r['citing'], r['article'], r['comma']) for r in rs}))} |")
+    out.extend(apart_table(rows))
     conditional = cured_readings(rows, F.load_cures())
     if conditional:
         out.append("")

@@ -1,8 +1,9 @@
 """Seeded samples of the state findings, for reading, and the arithmetic of
 the verdicts file.
 
-  python3 -I tools/state/verdicts.py show <category>     print the sample to read
-  python3 -I tools/state/verdicts.py check               recount results/state/verdicts.json
+  python3 -I tools/state/verdicts.py show <category>          print the sample to read
+  python3 -I tools/state/verdicts.py record <category> FILE   FILE: {row key or id: [verdict, note]}
+  python3 -I tools/state/verdicts.py check                    recount results/state/verdicts.json
 
 A category is a tier and a result ("fault:act-repealed") or a text check
 ("text:repeat"). The sample is drawn from the published rows of that
@@ -41,8 +42,26 @@ SEED = 20261210
 SIZES = {"fault:act-repealed": 40, "fault:article-repealed": 40, "fault:comma-repealed": 40,
          "lapsed:act-lapsed": 30,
          "cured:act-repealed": 20, "cured:article-repealed": 20, "probable:act-repeal-listed": 20,
+         "spent:act-repealed": 40, "spent:article-repealed": 40, "spent:comma-repealed": 20,
+         "repeal in doubt:act-repealed": 20, "repeal in doubt:article-repealed": 20,
+         "repeal in doubt:comma-repealed": 20,
          "text:date": 60, "text:deadline": 80, "text:repeat": 60}
 SCOPE = ("1861-01-01", "2026-12-31")
+METHOD = (
+    "Group sample: the population of a category is split into groups (the dead provision cited: act, article, "
+    "comma; for text faults the act, kind and wording), the n groups with the smallest SHA-256 of seed, category "
+    "and group are drawn, and in each group the row with the smallest SHA-256 of seed, category and row. Each row "
+    "was read in full against the citing text and the cited act's article and comma table. A cured row is "
+    "confirmed when the words of its redirect clause cover the reference, and uncertain when they cover it only "
+    "on a condition not checked for that row. A spent row is confirmed when the citing provision is an entry of a "
+    "budget act, or an authorisation or cover of spending, for years gone by and holds no rule that lasts; "
+    "uncertain when part of it may still apply. A repeal-in-doubt row is confirmed when the source's note does "
+    "leave open the repeal of the provision cited (a part left in force that the reference names, a start tied to "
+    "an event the note does not date, or a repeal ordered by a provision the Constitutional Court struck down): "
+    "the note is read rightly, which is not to say the provision is in force. The results that count only once "
+    "read (a missing article, a missing comma) "
+    "have no sample: every such reference is in data/state-reviews.json with its reading. 'uncertain' counts as "
+    "not confirmed. wilson95_lower is the Wilson score lower bound (95%) of the confirmed share.")
 
 
 def act_date(key: str) -> str:
@@ -181,9 +200,25 @@ def record(cat: str, verdicts: list, method: str = "") -> None:
     os.replace(VERDICTS + ".tmp", VERDICTS)
 
 
+def record_file(cat: str, path: str) -> None:
+    """Record a category from a file of verdicts by row key or id: {key or id: [verdict, note]}."""
+    with open(path, encoding="utf-8") as f:
+        got = json.load(f)
+    pub = published()
+    out = []
+    for k in sample(cat, pub):
+        v = got.get(k) or got.get(pub[cat][k]["id"])
+        if v is None:
+            raise SystemExit(f"{cat}: no verdict for {pub[cat][k]['id']} {k}")
+        out.append(tuple(v))
+    record(cat, out, METHOD)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "show":
         show(sys.argv[2])
+    elif sys.argv[1] == "record":
+        record_file(sys.argv[2], sys.argv[3])
     else:
         for cat, (k, n, w) in check().items():
             print(f"  {cat:30s} {k:3d}/{n:<3d} wilson95 {w}")

@@ -1,0 +1,487 @@
+{
+ "about": "State provisions that Normattiva marks as repealed whose own note leaves the repeal itself in doubt. A reference to one of them is not counted as a fault: it is reported apart as \"repeal in doubt\" (tools/state/apart.py), and so is a regional reference to it. The rule is the one of the regional reviews (data/region-repeal-reviews.json). conditional: an act the note says is repealed from an event it does not date; none was found in state law, and the key is kept for the format the two files share. partial: an act whose repeal leaves some articles in force; kept lists them [number, suffix rank], and a reference is in doubt when it names one of them or the act as a whole. provisions: an article (and, with commas, only those commi [number, rank] of it, or the article as a whole) that the note says is repealed from an event it does not date, or repealed with an exception that has no end. struck: an article whose repeal was ordered by a provision the Constitutional Court later struck down, as the note says. note: the source's words (the stub and the update note it points to); read: words of the repealing act the note sends to. kept_applied: read, left among the faults, and not used by the classifier: provisions that are repealed for sure and that the note, or the repealing act, keeps applied for a while, until a measure it does not date (\"e' abrogato, ma continua ad essere applicato fino alla data di entrata in vigore dei regolamenti\"). The repeal happened, so a reference to them points to repealed text, as docs/regions.md says of the regional clauses of the same kind (\"continuano ad applicarsi fino a\"); a reference may still work through that transitional rule until the measure comes, and the list is kept so that these references can be counted and checked. Found by reading the notes of every repealed provision a fault names: 258 groups of notes carry a word of exception or condition other than a calendar date, 121 of them a sentence that ties the repeal to a condition or keeps the text applied, and those 121 were read one by one. Six entries of kept_applied come from a general clause of the repealing act and not from a note (d.lgs. 1/2018, art. 50, c. 1; d.lgs. 19/2021, art. 59, c. 1; d.lgs. 114/1998, art. 30, c. 2): read quotes the clause. Not here at all: the conditions the note dates or reports as met (\"il regolamento e' stato emanato con D.P.R. ...\"), savings for pending proceedings or a closed class of cases, an article that an earlier act had already repealed for good, and a saving whose text the source no longer gives.",
+ "conditional": [],
+ "partial": [
+  {
+   "target": "decreto.legislativo:2006-04-04;216",
+   "kept": [
+    [
+     3,
+     2
+    ]
+   ],
+   "why": "The repeal (d.lgs. 30/2013, arts 43 and 44) leaves article 3-bis in force until the Committee of its art. 4 is set up, which the note does not date.",
+   "note": "((PROVVEDIMENTO ABROGATO DAL D.LGS. 13 MARZO 2013, N. 30)) ((5)) AGGIORNAMENTO (5) Il D.Lgs. 13 marzo 2013, n. 30 ha disposto: - (con l'art. 43, comma 1) che \"A decorrere dalla data di entrata in vigore del presente decreto e' abrogato il decreto legislativo 4 aprile 2006, n. 216, e successive modificazioni, ad eccezione dell'allegato A che e' abrogato a partire dal 1° maggio 2013\". - (con l'art. 43, comma 2) che \"Sono fatte salve le deliberazioni emanate dal Comitato nazionale per la gestione della direttiva 2003/87/CE e per il supporto delle attivita' di progetto del Protocollo di Kyoto di cui all'articolo 3-bis del decreto legislativo 4 aprile 2006, n. 216, e successive modificazioni\". -(con l'art. 44, comma 1) che \"Fino alla data di istituzione del Comitato di cui all'articolo 4 resta in vigore l'articolo 3-bis del decreto legislativo 4 aprile 2006, n. 216. Fino a tale data il Comitato di cui all'articolo 3-bis del decreto legislativo n. 216 del 2006 svolge i compiti attribuiti dal presente decreto al Comitato di cui all'articolo 4, nonche' quelli di cui al decreto legislativo 14 settembre 2011, n. 162\". - (con l'art. 45, commi 2 e 3) che \"2. I riferimenti al Comitato nazionale per la gestione della direttiva 2003/87/CE e per il supporto delle attivita' di progetto del Protocollo di Kyoto, di cui all'articolo 3-bis del decreto legislativo 4 aprile 2006, n. 216, e successive modificazioni, contenuti nella normativa vigente devono intendersi riferiti al Comitato di cui all'articolo 4. 3. Sono fatti salvi gli effetti dei provvedimenti adottati dal Comitato nazionale per la gestione della direttiva 2003/87/CE e per il supporto delle attivita' di progetto del Protocollo di Kyoto di cui all'articolo 3-bis del decreto legislativo 4 aprile 2006, n. 216, e successive modificazioni\"."
+  }
+ ],
+ "provisions": [
+  {
+   "target": "legge:1988-08-23;400",
+   "article": [
+    31,
+    0
+   ],
+   "commas": [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "why": "The note says the repeal takes effect from an event it does not date: the acts of the President of the Council that set the criteria, the limits and the staff quota of d.lgs. 303/1999, art. 9.",
+   "note": "((COMMA ABROGATO DAL D.LGS. 30 LUGLIO 1999, N. 303)). ((5)) AGGIORNAMENTO (5) Il D.Lgs. 30 luglio 1999, n. 303 ha disposto (con l'art. 12, comma 5) che l'abrogazione del commi 1, 2, 3 e 5 del presente articolo \"ha effetto dalla data di emanazione degli atti del Presidente che fissano i criteri e limiti di cui all'articolo 9, comma 2, ed il contingente di cui al comma 5 del medesimo articolo 9\"."
+  },
+  {
+   "target": "legge:1988-08-23;400",
+   "article": [
+    37,
+    0
+   ],
+   "why": "The note says the repeal takes effect from an event it does not date: the acts of the President of the Council that set the criteria, the limits and the staff quota of d.lgs. 303/1999, art. 9.",
+   "note": "((ARTICOLO ABROGATO DAL D.LGS. 30 LUGLIO 1999, N. 303)) ((5)) AGGIORNAMENTO (5) Il D.Lgs. 30 luglio 1999, n. 303 ha disposto (con l'art. 12, comma 5) che l'abrogazione del comma 2 del presente articolo \"ha effetto dalla data di emanazione degli atti del Presidente che fissano i criteri e limiti di cui all'articolo 9, comma 2, ed il contingente di cui al comma 5 del medesimo articolo 9\"."
+  },
+  {
+   "target": "legge:1988-08-23;400",
+   "article": [
+    29,
+    0
+   ],
+   "commas": [
+    [
+     3,
+     1
+    ]
+   ],
+   "why": "The note says the repeal takes effect from an event it does not date: the acts of the President of the Council that set the criteria, the limits and the staff quota of d.lgs. 303/1999, art. 9.",
+   "note": "((COMMA ABROGATO DAL D.LGS. 30 LUGLIO 1999, N. 303)). ((5)) AGGIORNAMENTO (5) Il D.Lgs. 30 luglio 1999, n. 303 ha disposto (con l'art. 12, comma 5) che l'abrogazione del comma 3 del presente articolo \"ha effetto dalla data di emanazione degli atti del Presidente che fissano i criteri e limiti di cui all'articolo 9, comma 2, ed il contingente di cui al comma 5 del medesimo articolo 9\"."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1973-09-29;601",
+   "article": [
+    6,
+    0
+   ],
+   "why": "The repeal (l. 145/2018, art. 1, c. 52) applies from the first tax period of the relief scheme of comma 52-bis, which the note does not date.",
+   "note": "ARTICOLO ABROGATO DALLA L. 30 DICEMBRE 2018, N. 145 ((49)) AGGIORNAMENTO (49) La L. 30 dicembre 2018, n. 145, come modificata dal D.L. 14 dicembre 2018, n. 135, convertito con modificazioni dalla L. 11 febbraio 2019, n. 12, ha disposto (con l'art. 1, comma 52) che l'abrogazione di cui al presente articolo \"si applica a decorrere dal periodo d'imposta di prima applicazione del regime agevolativo di cui al comma 52-bis\"."
+  },
+  {
+   "target": "legge:1987-11-19;476",
+   "article": [
+    4,
+    0
+   ],
+   "commas": [
+    [
+     3,
+     1
+    ]
+   ],
+   "why": "The note says the repeal takes effect from an event it does not date: the entry into force of the regulation of l. 438/1998, art. 5, c. 2.",
+   "note": "(( COMMA ABROGATO DALLA LEGGE 15 DICEMBRE 1998, n.438 )). ((1)) AGGIORNAMENTO (1) La Legge 15 dicembre 1998, n.438 ha disposto (con l'art. 5 comma 3) che \"A decorrere dalla data di entrata in vigore del regolamento di cui al comma 2, gli articoli 2, 3, 4, 5 e 6 della legge 19 dicembre 1987, n. 476, sono abrogati.\""
+  },
+  {
+   "target": "decreto.legge:2008-05-27;93",
+   "article": [
+    1,
+    0
+   ],
+   "commas": [
+    [
+     4,
+     1
+    ]
+   ],
+   "why": "The repeal (d.l. 201/2011, art. 13, c. 14) leaves comma 4 applied to the municipalities of the special-statute Regions and of the autonomous Provinces: a reference to the article, or to that comma, names a part still applied.",
+   "note": "ARTICOLO ABROGATO DAL D.L. 6 DICEMBRE 2011, N. 201, CONVERTITO CON MODIFICAZIONI DALLA L. 22 DICEMBRE 2011, N. 214 (9) ((10)) AGGIORNAMENTO (10) Il D.L. 6 dicembre 2011, n. 201, convertito con modificazioni dalla L. 22 dicembre 2011, n. 214, come modificato dalla L. 27 dicembre 2017, n. 205, ha disposto (con l'art. 13, comma 14, lettera a)) che e' abrogato l'articolo 1 del presente decreto-legge, ad eccezione del comma 4 che continua ad applicarsi per i soli comuni ricadenti nei territori delle regioni a statuto speciale e delle province autonome di Trento e di Bolzano. A decorrere dall'anno 2018, la suddetta abrogazione opera anche nei confronti dei comuni compresi nel territorio della regione Friuli Venezia Giulia."
+  },
+  {
+   "target": "legge:2000-12-23;388",
+   "article": [
+    33,
+    0
+   ],
+   "commas": [
+    [
+     3,
+     1
+    ]
+   ],
+   "why": "The repeal (d.l. 223/2006, art. 36, c. 15) excepts the transfers of buildings inside detailed plans for subsidised housing: for those the comma still applies.",
+   "note": "((COMMA ABROGATO DAL D.L. 4 LUGLIO 2006, N. 223, CONVERTITO CON MODIFICAZIONI DALLA L. 4 AGOSTO 2006, N. 248)). ((48)) AGGIORNAMENTO (48) Il D.L. 4 luglio 2006, n. 223, convertito con modificazioni dalla L. 4 agosto 2006, n. 248, ha disposto (con l'art. 36, comma 15) l'abrogazione del comma 3 del presente articolo, \"ad eccezione che per i trasferimenti di immobili in piani urbanistici particolareggiati, diretti all'attuazione dei programmi prevalentemente di edilizia residenziale convenzionata pubblica, comunque denominati, realizzati in accordo con le amministrazioni comunali per la definizione dei prezzi di cessione e dei canoni di locazione. Il periodo precedente ha effetto per gli atti pubblici formati e le scritture private autenticate a decorrere dalla data di entrata in vigore del presente decreto\"."
+  }
+ ],
+ "struck": [
+  {
+   "target": "legge:1967-08-14;800",
+   "article": [
+    9,
+    0
+   ],
+   "why": "The Constitutional Court (judgment 503/2000) struck down d.lgs. 134/1998, the decree that repealed this article: the note itself says so.",
+   "note": "((ARTICOLO ABROGATO DAL D. LGS. 23 APRILE 1998, N. 134)) ((17)) AGGIORNAMENTO (17) Successivamente la Corte Costituzionale, con sentenza 13 - 18 novembre 2000 n. 503 (in G.U. 1a s.s. 22/11/2000 n. 48), ha dichiarato \"l'illegittimita' costituzionale del decreto legislativo 23 aprile 1998, n. 134\",che ha disposto, con l'art. 9, comma 1, lettera a), l'abrogazione del presente articolo."
+  },
+  {
+   "target": "legge:1967-08-14;800",
+   "article": [
+    17,
+    0
+   ],
+   "why": "The Constitutional Court (judgment 503/2000) struck down d.lgs. 134/1998, the decree that repealed this article: the note itself says so.",
+   "note": "((ARTICOLO ABROGATO DAL D. LGS. 23 APRILE 1998, N. 134)) ((17)) AGGIORNAMENTO (17) Successivamente la Corte Costituzionale, con sentenza 13 - 18 novembre 2000 n. 503 (in G.U. 1a s.s. 22/11/2000 n. 48), ha dichiarato \"l'illegittimita' costituzionale del decreto legislativo 23 aprile 1998, n. 134\",che ha disposto, con l'art. 9, comma 1, lettera a), l'abrogazione del presente articolo."
+  },
+  {
+   "target": "legge:1967-08-14;800",
+   "article": [
+    20,
+    0
+   ],
+   "why": "The Constitutional Court (judgment 503/2000) struck down d.lgs. 134/1998, the decree that repealed this article: the note itself says so.",
+   "note": "((ARTICOLO ABROGATO DAL D. LGS. 23 APRILE 1998, N. 134)) ((17)) AGGIORNAMENTO (17) Successivamente la Corte Costituzionale, con sentenza 13 - 18 novembre 2000 n. 503 (in G.U. 1a s.s. 22/11/2000 n. 48), ha dichiarato \"l'illegittimita' costituzionale del decreto legislativo 23 aprile 1998, n. 134\",che ha disposto, con l'art. 9, comma 1, lettera a), l'abrogazione del presente articolo."
+  },
+  {
+   "target": "legge:1967-08-14;800",
+   "article": [
+    24,
+    0
+   ],
+   "why": "The Constitutional Court (judgment 503/2000) struck down d.lgs. 134/1998, the decree that repealed this article: the note itself says so.",
+   "note": "((ARTICOLO ABROGATO DAL D. LGS. 23 APRILE 1998, N. 134)) ((17)) AGGIORNAMENTO (17) Successivamente la Corte Costituzionale, con sentenza 13 - 18 novembre 2000 n. 503 (in G.U. 1a s.s. 22/11/2000 n. 48), ha dichiarato \"l'illegittimita' costituzionale del decreto legislativo 23 aprile 1998, n. 134\",che ha disposto, con l'art. 9, comma 1, lettera a), l'abrogazione del presente articolo."
+  },
+  {
+   "target": "legge:1967-08-14;800",
+   "article": [
+    25,
+    0
+   ],
+   "why": "The Constitutional Court (judgment 503/2000) struck down d.lgs. 134/1998, the decree that repealed this article: the note itself says so.",
+   "note": "((ARTICOLO ABROGATO DAL D. LGS. 23 APRILE 1998, N. 134)) ((17)) AGGIORNAMENTO (17) Successivamente la Corte Costituzionale, con sentenza 13 - 18 novembre 2000 n. 503 (in G.U. 1a s.s. 22/11/2000 n. 48), ha dichiarato \"l'illegittimita' costituzionale del decreto legislativo 23 aprile 1998, n. 134\",che ha disposto, con l'art. 9, comma 1, lettera a), l'abrogazione del presente articolo."
+  },
+  {
+   "target": "legge:1984-07-13;312",
+   "article": [
+    3,
+    0
+   ],
+   "why": "The Constitutional Court (judgment 503/2000) struck down d.lgs. 134/1998, the decree that repealed this article: the note itself says so.",
+   "note": "((ARTICOLO ABROGATO DAL D. LGS. 23 APRILE 1998, N.134)) ((1)) AGGIORNAMENTO (1) Successivamente la Corte Costituzionale, con sentenza 13 - 18 novembre 2000 n. 503 (in G.U. 1a s.s. 22/11/2000 n. 48) ha dichiarato \"l'illegittimita' costituzionale del decreto legislativo 23 aprile 1998, n. 134\", che ha disposto, con l'art. 9, comma 1, lettera e), l'abrogazione del presente articolo."
+  },
+  {
+   "target": "decreto.legge:1987-09-11;374",
+   "article": [
+    2,
+    0
+   ],
+   "why": "The Constitutional Court (judgment 503/2000) struck down d.lgs. 134/1998, the decree that repealed this article: the note itself says so.",
+   "note": "((ARTICOLO ABROGATO DAL D.LGS. 23 APRILE 1998, N. 134)). ((3)) AGGIORNAMENTO (3) Successivamente la Corte Costituzionale, con sentenza 13 - 18 novembre 2000 n. 503 (in G.U. 1a s.s. 22/11/2000 n. 48) ha dichiarato \"l'illegittimita' costituzionale del decreto legislativo 23 aprile 1998, n. 134\" (che ha disposto, con l'art. 9, comma 1, lettera c), l'abrogazione del presente articolo)."
+  },
+  {
+   "target": "decreto.legislativo:2000-08-18;267",
+   "article": [
+    22,
+    0
+   ],
+   "why": "The Constitutional Court (judgment 220/2013) struck down art. 18 of d.l. 95/2012, the provision that repealed this article: the note itself says so.",
+   "note": "((ARTICOLO ABROGATO DAL D.L. 6 LUGLIO 2012, N. 95, CONVERTITO, CON MODIFICAZIONI, DALLA L. 7 AGOSTO 2012, N. 135)) ((69)) AGGIORNAMENTO (69) Successivamente la Corte Costituzionale, con sentenza 3 - 19 luglio 2013, n. 220 (in G.U. 1a s.s. 24/7/2013, n. 30), ha dichiarato l'illegittimita' costituzionale dell'art. 18 del D.L. 6 luglio 2012, n. 95, convertito con modificazioni dalla L. 7 agosto 2012, n. 135 (che ha disposto l'abrogazione del presente articolo)."
+  },
+  {
+   "target": "decreto.legislativo:2000-08-18;267",
+   "article": [
+    23,
+    0
+   ],
+   "why": "The Constitutional Court (judgment 220/2013) struck down art. 18 of d.l. 95/2012, the provision that repealed this article: the note itself says so.",
+   "note": "((ARTICOLO ABROGATO DAL D.L. 6 LUGLIO 2012, N. 95, CONVERTITO, CON MODIFICAZIONI, DALLA L. 7 AGOSTO 2012, N. 135)) ((69)) AGGIORNAMENTO (69) Successivamente la Corte Costituzionale, con sentenza 3 - 19 luglio 2013, n. 220 (in G.U. 1a s.s. 24/7/2013, n. 30), ha dichiarato l'illegittimita' costituzionale dell'art. 18 del D.L. 6 luglio 2012, n. 95, convertito con modificazioni dalla L. 7 agosto 2012, n. 135 (che ha disposto l'abrogazione del presente articolo)."
+  },
+  {
+   "target": "legge:2009-05-05;42",
+   "article": [
+    23,
+    0
+   ],
+   "why": "The Constitutional Court (judgment 220/2013) struck down art. 18 of d.l. 95/2012, the provision that repealed this article: the note itself says so.",
+   "note": "((ARTICOLO ABROGATO DAL D.L. 6 LUGLIO 2012, N. 95, CONVERTITO, CON MODIFICAZIONI, DALLA L. 7 AGOSTO 2012, N. 135)) ((7)) AGGIORNAMENTO (7) Successivamente la Corte Costituzionale, con sentenza 3 - 19 luglio 2013, n. 220 (in G.U. 1a s.s. 24/7/2013, n. 30), ha dichiarato l'illegittimita' costituzionale dell'art. 18 del D.L. 6 luglio 2012, n. 95, convertito con modificazioni dalla L. 7 agosto 2012, n. 135 (che ha disposto l'abrogazione del presente articolo)."
+  }
+ ],
+ "kept_applied": [
+  {
+   "target": "decreto.legislativo:1992-01-27;88",
+   "why": "Repealed by d.lgs. 39/2010, art. 43, but applied until the regulations of the Ministry of Economy made under that decree enter into force; the note does not date them.",
+   "note": "((PROVVEDIMENTO ABROGATO DAL D.LGS. 27 GENNAIO 2010, N. 39)) ((3)) AGGIORNAMENTO (3) Il D.Lgs. 27 gennaio 2010, n. 39 ha disposto (con l'art. 43, comma 1, lettera a)) che il decreto legislativo 27 gennaio 1992, n. 88 e' abrogato, ma continua ad essere applicato fino alla data di entrata in vigore dei regolamenti del Ministro dell'economia e delle finanze emanati ai sensi del suddetto decreto legislativo."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1998-03-06;99",
+   "why": "Repealed by d.lgs. 39/2010, art. 43, but applied until the regulations of the Ministry of Economy made under that decree enter into force; the note does not date them.",
+   "note": "((PROVVEDIMENTO ABROGATO DAL D.LGS. 27 GENNAIO 2010, N. 39)) ((2)) AGGIORNAMENTO (2) Il D.Lgs. 27 gennaio 2010, n. 39 ha disposto (con l'art. 43, comma 1) che il D.P.R. 6 marzo 1998, n. 99 e' abrogato, ma continua ad essere applicato fino alla data di entrata in vigore dei regolamenti del Ministro dell'economia e delle finanze emanati ai sensi del suddetto decreto legislativo."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1985-06-27;350",
+   "why": "Repealed by the banking code (d.lgs. 385/1993, art. 161, c. 2), but applied until the measures of the credit authorities made under the code enter into force; the note does not date them.",
+   "note": "((IL D.LGS. 1 SETTEMBRE 1993, N. 385 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE PROVVEDIMENTO)) ((2)) AGGIORNAMENTO (2) Il D.Lgs. 1 settembre 1993, n. 385, ha disposto (con l'art. 161, comma 2) che il presente decreto e' abrogato ma continua a essere applicato fino alla data di entrata in vigore dei provvedimenti emanati dalle autorita' creditizie ai sensi del medesimo decreto legislativo."
+  },
+  {
+   "target": "decreto.legislativo:2011-09-14;167",
+   "why": "Repealed by d.lgs. 81/2015, art. 55, except for what its art. 47, c. 5 provides: where the new rules on apprenticeship are not yet operative in a Region or a sector, the rules in force go on applying. The note gives no date.",
+   "note": "((PROVVEDIMENTO ABROGATO DAL D.LGS. 15 GIUGNO 2015, N. 81)) ((5)) AGGIORNAMENTO (5) Il D.Lgs. 15 giugno 2015, n. 81, ha disposto (con l'art. 55, comma 1, lettera g)) l'abrogazione del presente provvedimento eccetto quanto disposto dall'art. 47, comma 5: \"Per le regioni e le province autonome e i settori ove la disciplina di cui al presente capo non sia immediatamente operativa, trovano applicazione le regolazioni vigenti. In assenza della offerta formativa pubblica di cui all'articolo 44, comma 3, trovano immediata applicazione le regolazioni contrattuali vigenti\"."
+  },
+  {
+   "target": "decreto.legislativo:2005-08-19;214",
+   "why": "Repealed by d.lgs. 19/2021 on plant health, whose art. 59, c. 1 keeps the earlier provisions applied, where they do not conflict with the European rules in force, until the implementing measures of that decree are adopted; it does not date them.",
+   "note": "PROVVEDIMENTO ABROGATO DAL D.LGS. 2 FEBBRAIO 2021, N. 19",
+   "read": "Fino all'adozione dei provvedimenti attuativi previsti dal presente decreto, continuano a trovare applicazione le disposizioni previgenti se non in contrasto con la normativa europea in vigore."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:2001-02-08;194",
+   "why": "Repealed by the civil protection code (d.lgs. 1/2018, art. 48), whose art. 50, c. 1 keeps the earlier provisions applied until the implementing measures of the code are adopted; it does not date them.",
+   "note": "PROVVEDIMENTO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1",
+   "read": "Fino all'adozione dei provvedimenti attuativi previsti dal presente decreto, continuano a trovare applicazione le disposizioni previgenti."
+  },
+  {
+   "target": "legge:1991-03-28;112",
+   "why": "Repealed by d.lgs. 114/1998, art. 30, c. 6, whose c. 2 keeps the earlier rules on trade on public land applied until the regional rules of its art. 28 are issued. The Regions were given a year, but the source does not say when each one issued them.",
+   "note": "PROVVEDIMENTO ABROGATO DAL D.LGS. 31 MARZO 1998, N. 114",
+   "read": "Fino all'emanazione delle disposizioni attuative di cui all'articolo 28 continuano ad applicarsi le norme previgenti."
+  },
+  {
+   "target": "decreto.legislativo:1991-08-08;257",
+   "kept": [
+    [
+     8,
+     0
+    ]
+   ],
+   "why": "The repeal (d.lgs. 368/1999, art. 46) leaves article 8 applied until a measure enters into force, which the note does not date.",
+   "note": "((PROVVEDIMENTO ABROGATO DAL D.LGS. 17 AGOSTO 1999, N. 368)) ((1)) AGGIORNAMENTO (1) Il D.Lgs. 17 agosto 1999, n. 368 ha disposto (con l'art. 46, comma 2) che \"Le disposizioni di cui agli articoli 39 e 41 si applicano dall'entrata in vigore del provvedimento di cui al comma 1; fino all'entrata in vigore del predetto provvedimento continuano ad applicarsi le disposizioni di cui all'articolo 8 del decreto legislativo 8 agosto 1991, n. 257\"."
+  },
+  {
+   "target": "decreto.del.presidente.del.consiglio.dei.ministri:2019-12-02;169",
+   "kept": [
+    [
+     34,
+     0
+    ],
+    [
+     35,
+     0
+    ],
+    [
+     36,
+     0
+    ],
+    [
+     37,
+     0
+    ],
+    [
+     38,
+     0
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     41,
+     0
+    ],
+    [
+     42,
+     0
+    ],
+    [
+     43,
+     0
+    ],
+    [
+     44,
+     0
+    ],
+    [
+     45,
+     0
+    ],
+    [
+     46,
+     0
+    ]
+   ],
+   "why": "The repeal (d.P.C.M. 57/2024, art. 41) leaves twelve articles applied until the decrees of its art. 40, c. 2 are adopted, which the note does not date.",
+   "note": "((PROVVEDIMENTO ABROGATO DAL D.P.C.M. 15 MARZO 2024, N. 57)) ((5)) AGGIORNAMENTO (5) Il D.P.C.M. 15 marzo 2024, n. 57, ha disposto (con l'art. 41, comma 1) che \"Fino all'adozione dei corrispondenti decreti di cui all'articolo 40, comma 2, continuano ad applicarsi, in quanto compatibili, le disposizioni di cui agli articoli 34, 35, 36, 37, 38, 40, 41, 42, 43, 44, 45 e 46, del d. P.C.M. n. 169 del 2019\"."
+  },
+  {
+   "target": "decreto.del.presidente.del.consiglio.dei.ministri:2014-08-29;171",
+   "kept": [
+    [
+     32,
+     0
+    ],
+    [
+     34,
+     0
+    ]
+   ],
+   "why": "The repeal (d.P.C.M. 76/2019, art. 41) is subject to its commi 2 and 3; comma 2, read in the original text of that decree, keeps the structures of articles 32 and 34 and article 32, c. 4 until the appointment procedures end, which it does not date.",
+   "note": "((PROVVEDIMENTO ABROGATO DAL D.P.C.M. 19 GIUGNO 2019, N. 76)) ((4)) AGGIORNAMENTO (4) Il D.P.C.M. 19 giugno 2019, n. 76 ha disposto (con l'art. 41, comma 1) che \"Dalla data di entrata in vigore del presente decreto, il decreto del Presidente del Consiglio dei ministri 29 agosto 2014, n. 171 e' abrogato, fatto salvo quanto previsto dai commi 2 e 3\".",
+   "read": "Fino alla conclusione delle procedure di conferimento degli incarichi dirigenziali relativi agli uffici di cui agli articoli 31 e 34, sono fatte salve le strutture organizzative, rispettivamente, di cui agli articoli 32 e 34 del decreto del Presidente del Consiglio dei ministri 29 agosto 2014, n. 171, e continua ad applicarsi l'articolo 32, comma 4, del medesimo decreto."
+  },
+  {
+   "target": "decreto.legislativo:1998-02-24;58",
+   "article": [
+    161,
+    0
+   ],
+   "why": "Repealed by d.lgs. 39/2010, art. 43, but applied until the regulations of the Ministry of Economy made under that decree enter into force; the note does not date them.",
+   "note": "((ARTICOLO ABROGATO DAL D.LGS. 27 GENNAIO 2010, N. 39)) ((34)) AGGIORNAMENTO (34) Il D.Lgs. 27 gennaio 2010, n. 39 ha disposto (con l'art. 43, comma 1) che il presente articolo e' abrogato, ma continua ad essere applicato fino alla data di entrata in vigore dei regolamenti del Ministro dell'economia e delle finanze emanati ai sensi del suddetto decreto legislativo."
+  },
+  {
+   "target": "legge:1961-06-02;454",
+   "article": [
+    36,
+    0
+   ],
+   "why": "Repealed by the banking code (d.lgs. 385/1993, art. 161, c. 2), but applied until the measures of the credit authorities made under the code enter into force; the note does not date them.",
+   "note": "((ARTICOLO ABROGATO DAL D. LGS. 1 SETTEMBRE 1993, N. 385))((9)) AGGIORNAMENTO (9) Il D.Lgs. 1 settembre 1993, n. 385, ha disposto (con l'art. 161, comma 2) che il presente articolo e' abrogato ma continua a essere applicato fino alla data di entrata in vigore dei provvedimenti emanati dalle autorita' creditizie ai sensi del medesimo decreto legislativo."
+  },
+  {
+   "target": "legge:1975-05-09;153",
+   "article": [
+    21,
+    0
+   ],
+   "why": "Repealed by the banking code (d.lgs. 385/1993, art. 161, c. 2), but applied until the measures of the credit authorities made under the code enter into force; the note does not date them.",
+   "note": "((ARTICOLO ABROGATO DAL D.LGS. 1 SETTEMBRE 1993, N.385))((6)) AGGIORNAMENTO (6) Il D.Lgs. 1 settembre 1993, n. 385, ha disposto (con l'art. 161, comma 2) che il presente articolo e' abrogato ma continua a essere applicato fino alla data di entrata in vigore dei provvedimenti emanati dalle autorita' creditizie ai sensi del medesimo decreto legislativo."
+  },
+  {
+   "target": "legge:1989-08-28;302",
+   "article": [
+    13,
+    0
+   ],
+   "why": "Repealed by the banking code (d.lgs. 385/1993, art. 161, c. 2), but applied until the measures of the credit authorities made under the code enter into force; the note does not date them.",
+   "note": "(( ARTICOLO ABROGATO DAL D. LGS. 1 SETTEMBRE 1993, N. 385 )) ((1)) AGGIORNAMENTO (1) Il D.Lgs. 1 settembre 1993, n. 385 ha disposto (con l'art. 161, comma 2) che tale articolo continua ad essere applicato fino alla data di entrata in vigore dei provvedimenti emanati dalle autorita' creditizie ai sensi del D.Lgs. 1 settembre 1993, n. 385."
+  },
+  {
+   "target": "legge:1992-02-17;154",
+   "article": [
+    7,
+    0
+   ],
+   "why": "Repealed by the banking code (d.lgs. 385/1993, art. 161, c. 2), but applied until the measures of the credit authorities made under the code enter into force; the note does not date them.",
+   "note": "((ARTICOLO ABROGATO DAL D.LGS. 1 SETTEMBRE 1993, N. 385)) ((1)) AGGIORNAMENTO (1) Il D.Lgs. 1 settembre 1993, n. 385 ha disposto (con l'art. 161, comma 2) che e' abrogato il presente articolo, ma continua ad essere applicato fino alla data di entrata in vigore dei provvedimenti emanati dalle autorita' creditizie ai sensi del presente decreto legislativo."
+  },
+  {
+   "target": "decreto.legislativo:1998-03-31;143",
+   "article": [
+    6,
+    0
+   ],
+   "commas": [
+    [
+     2,
+     1
+    ]
+   ],
+   "why": "Repealed by d.l. 269/2003, art. 6, c. 24, but applied until the statute of SACE S.p.A. is approved; the note does not date it.",
+   "note": "((COMMA ABROGATO DAL D.L. 30 SETTEMBRE 2003, N. 269, CONVERTITO CON MODIFICAZIONI DALLA L. 24 NOVEMBRE 2003, N. 326 )). ((3)) AGGIORNAMENTO (3) Il D.L. 30 settembre 2003, n. 269, convertito con modificazioni dalla L. 24 novembre 2003, n. 326, ha disposto (con l'art. 6, comma 24) che i commi 1, 1-bis, 2 e 3 del presente articolo sono abrogati, ma continuano ad essere applicati sino alla data di approvazione dello statuto della SACE S.p.A."
+  },
+  {
+   "target": "decreto.legislativo:1998-03-31;143",
+   "article": [
+    7,
+    0
+   ],
+   "commas": [
+    [
+     3,
+     1
+    ]
+   ],
+   "why": "Repealed by d.l. 269/2003, art. 6, c. 24, but applied until the statute of SACE S.p.A. is approved; the note does not date it.",
+   "note": "((COMMA ABROGATO DAL D.L. 30 SETTEMBRE 2003, N. 269, CONVERTITO CON MODIFICAZIONI DALLA L. 24 NOVEMBRE 2003, N. 326 )). ((3)) AGGIORNAMENTO (3) Il D.L. 30 settembre 2003, n. 269, convertito con modificazioni dalla L. 24 novembre 2003, n. 326, ha disposto (con l'art. 6, comma 23) che la modifica al presente articolo decorre dal 1° gennaio 2004. Ha inoltre disposto (con l'art. 6, comma 24) che i commi 2, 3 e 4 del presente articolo sono abrogati, ma continuano ad essere applicati sino alla data di approvazione dello statuto della SACE S.p.A."
+  },
+  {
+   "target": "decreto.legislativo:1998-03-31;143",
+   "article": [
+    8,
+    0
+   ],
+   "commas": [
+    [
+     2,
+     1
+    ]
+   ],
+   "why": "Repealed by d.l. 269/2003, art. 6, c. 24, but applied until the statute of SACE S.p.A. is approved; the note does not date it.",
+   "note": "COMMA ABROGATO DAL D.L. 30 SETTEMBRE 2003, N. 269, CONVERTITO CON MODIFICAZIONI DALLA L. 24 NOVEMBRE 2003, N. 326. (3) AGGIORNAMENTO (3) Il D.L. 30 settembre 2003, n. 269, convertito con modificazioni dalla L. 24 novembre 2003, n. 326, ha disposto (con l'art. 6, comma 24) che i commi 2, 3 e 4 del presente articolo sono abrogati, ma continuano ad essere applicati sino alla data di approvazione dello statuto della SACE S.p.A."
+  },
+  {
+   "target": "decreto.legislativo:2013-03-13;30",
+   "article": [
+    4,
+    0
+   ],
+   "why": "The article is repealed, but d.lgs. 47/2020, art. 47, c. 3 keeps its Committee at work until the new Committee is set up, which the note does not date.",
+   "note": "((ARTICOLO ABROGATO DAL D.LGS. 9 GIUGNO 2020, N. 47)) ((8)) AGGIORNAMENTO (8) Il D.Lgs. 9 giugno 2020, n. 47 ha disposto (con l'art. 47, comma 3) che \"Il Comitato di cui all'articolo 4 del decreto legislativo 13 marzo 2013, n. 30, continua ad operare fino alla costituzione del Comitato di cui all'articolo 4, anche ai fini dell'applicazione del presente decreto\"."
+  },
+  {
+   "target": "decreto.legislativo:2007-07-31;137",
+   "article": [
+    1,
+    0
+   ],
+   "why": "D.lgs. 45/2018, art. 8, c. 2 keeps the decree applied, provisionally, to the payments after 31 December 2017 until a decree of the Ministry of Economy is adopted, which the note does not date.",
+   "note": "((ARTICOLO ABROGATO DAL D.LGS. 26 MARZO 2018, N. 45)) ((1)) AGGIORNAMENTO (1) Il D.Lgs. 26 marzo 2018, n. 45 ha disposto (con l'art. 8, comma 2) che \"Le disposizioni di cui al decreto legislativo n. 137 del 2007 continuano ad applicarsi alle ripartizioni dei versamenti d'imposta effettuati dai contribuenti fino al 31 dicembre 2017 e alla quantificazione dei conguagli delle spettanze dovute per le annualita' fino al 2017, nonche', in via provvisoria, ai versamenti successivi al 31 dicembre 2017, fino all'adozione del decreto del Ministero dell'economia e delle finanze di cui all'articolo 7\"."
+  },
+  {
+   "target": "decreto.legislativo:2008-11-20;188",
+   "article": [
+    27,
+    0
+   ],
+   "commas": [
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "why": "D.lgs. 29/2026, art. 37 keeps commi 4 and 5 applied until the Register of producers is fully in place, which the note does not date.",
+   "note": "((ARTICOLO ABROGATO DAL D.LGS. 10 FEBBRAIO 2026, N. 29)) ((7)) AGGIORNAMENTO (7) Il D.Lgs. 10 febbraio 2026, n. 29, ha disposto (con l'art. 37, comma 1) che \"A decorrere dalla data di entrata in vigore del presente decreto, il decreto legislativo 20 novembre 2008, n. 188, a eccezione dell'articolo 29, e' abrogato, salvo quanto stabilito all'articolo 35, commi 1, 2 e 3 e alle lettere seguenti: [...] [...] [...] d) gli articoli 14, 15, commi 2 e 3, 27, commi 4 e 5, e l'allegato III continuano ad applicarsi fino alla completa implementazione del Registro dei produttori di cui all'articolo 20 del presente decreto\"."
+  },
+  {
+   "target": "decreto.legge:2001-09-07;343",
+   "article": [
+    5,
+    0
+   ],
+   "why": "Repealed by the civil protection code (d.lgs. 1/2018, art. 48), whose art. 50, c. 1 keeps the earlier provisions applied until the implementing measures of the code are adopted; it does not date them.",
+   "note": "ARTICOLO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1.",
+   "read": "Fino all'adozione dei provvedimenti attuativi previsti dal presente decreto, continuano a trovare applicazione le disposizioni previgenti."
+  },
+  {
+   "target": "decreto.legislativo:1998-03-31;112",
+   "article": [
+    108,
+    0
+   ],
+   "why": "Repealed by the civil protection code (d.lgs. 1/2018, art. 48), whose art. 50, c. 1 keeps the earlier provisions applied until the implementing measures of the code are adopted; it does not date them.",
+   "note": "ARTICOLO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1",
+   "read": "Fino all'adozione dei provvedimenti attuativi previsti dal presente decreto, continuano a trovare applicazione le disposizioni previgenti."
+  },
+  {
+   "target": "legge:1996-01-05;25",
+   "article": [
+    3,
+    0
+   ],
+   "why": "Repealed by d.lgs. 114/1998, art. 30, c. 6, with the law on trade on public land it amended; c. 2 of that article keeps the earlier rules applied until the regional rules of its art. 28 are issued, which the source does not date.",
+   "note": "ARTICOLO ABROGATO DAL D.LGS. 31 MARZO 1998, N. 114.",
+   "read": "Fino all'emanazione delle disposizioni attuative di cui all'articolo 28 continuano ad applicarsi le norme previgenti."
+  }
+ ]
+}
