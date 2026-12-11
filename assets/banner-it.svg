@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Il diritto italiano in Lean, Italian law in Lean">
+<title>Il diritto italiano in Lean · Italian law in Lean</title>
+<rect width="1280" height="640" fill="#ffffff"/>
+<rect width="128" height="640" fill="#009246"/>
+<rect x="1152" width="128" height="640" fill="#ce2b37"/>
+<rect x="584.0" y="94" width="112" height="112" rx="22" fill="none" stroke="#1f2328" stroke-width="8"/>
+<rect x="614.0" y="118" width="10" height="64" rx="3" fill="#1f2328"/>
+<rect x="614.0" y="145" width="54" height="10" rx="3" fill="#1f2328"/>
+<text x="640.0" y="300.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#1f2328" text-anchor="middle">Il diritto italiano in Lean</text>
+<text x="640.0" y="352.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="500" fill="#00703c" text-anchor="middle">Italian law in Lean</text>
+<text x="640.0" y="400.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#59636e" text-anchor="middle">Ogni atto dello Stato e delle Regioni, controllato da un verificatore di dimostrazioni</text>
+<text x="310.0" y="500.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#1f2328" text-anchor="middle">256.926</text>
+<text x="310.0" y="534.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#59636e" text-anchor="middle">atti statali e regionali</text>
+<text x="640.0" y="500.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#1f2328" text-anchor="middle">46.358</text>
+<text x="640.0" y="534.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#59636e" text-anchor="middle">rinvii rotti</text>
+<text x="970.0" y="500.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#1f2328" text-anchor="middle">179.989</text>
+<text x="970.0" y="534.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#59636e" text-anchor="middle">teoremi in Lean</text>
+<line x1="475.0" x2="475.0" y1="462" y2="540" stroke="#d0d7de" stroke-width="2"/>
+<line x1="805.0" x2="805.0" y1="462" y2="540" stroke="#d0d7de" stroke-width="2"/>
+</svg>

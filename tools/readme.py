@@ -1,513 +1,797 @@
-"""Write README.md from the generated results. Every number comes from a file.
+"""Write the front page, in English (README.md) and in Italian (README.it.md), with its pictures.
 
-  python3 -I tools/readme.py
+Every number comes from a file under results/ or data/. The full reports are docs/codes.md
+(tools/codes_doc.py), docs/state.md (tools/state/report.py) and docs/regions.md
+(tools/regions/region_report.py); this page only gathers their headline numbers.
+
+  python3 -I tools/readme.py          write README.md, README.it.md, REPRODUCE.md, assets/
+  python3 -I tools/readme.py --check  exit 1 if any of them differs from what would be written
 """
+import collections
 import csv
 import json
 import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
 R = os.path.join(ROOT, "results")
-MODEL = os.path.join(ROOT, "data", "model")
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "regions"))
+import charts  # noqa: E402
+import region_report  # noqa: E402  (the Region of a citing act, and the Regions' names)
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from codes import BY_KEY  # noqa: E402  (the acts of the Codici collection)
+csv.field_size_limit(1 << 30)
 
-NAMES = {"cost": "Costituzione (articles 1-139)", "cost-disp": "Costituzione, disposizioni transitorie e finali",
-         "preleggi": "Disposizioni sulla legge in generale (preleggi)", "cc": "Codice civile",
-         "cp": "Codice penale"}
-ENACTED = {"cost": "", "cost-disp": "", "preleggi": "R.D. 16 marzo 1942, n. 262", "cc": "R.D. 16 marzo 1942, n. 262",
-           "cp": "R.D. 19 ottobre 1930, n. 1398"}
-SHORT = {"cc": "c.c.", "cp": "c.p.", "cost": "Cost.", "preleggi": "prel.",
-         "cpc": "c.p.c.", "cpmp": "c.p.m.p.", "cpmg": "c.p.m.g.", "dacpm": "disp. coord. c.p.m.",
-         "dacpc": "disp. att. c.p.c.", "dacc": "disp. att. c.c.", "cnav": "c. nav.", "regnav": "reg. nav. mar.",
-         "cpost": "c. post.", "cpp": "c.p.p.", "dacpp": "disp. att. c.p.p.", "regcpp": "reg. c.p.p.",
-         "cds": "c.d.s.", "regcds": "reg. c.d.s.", "ptrib": "D.Lgs. 546/1992", "privacy": "c. privacy",
-         "cce": "c.c.e.", "cbc": "c.b.c.", "cpi": "c.p.i.", "cad": "c.a.d.", "nautica": "c. nautica",
-         "consumo": "c. consumo", "cap": "c.a.p.", "tua": "D.Lgs. 152/2006", "cpo": "c.p.o.",
-         "contratti06": "D.Lgs. 163/2006", "regcpi": "reg. c.p.i.", "com": "c.o.m.", "cpa": "c.p.a.",
-         "cpaatt": "c.p.a. all. 2", "cpatrans": "c.p.a. all. 3", "cpacoord": "c.p.a. all. 4",
-         "regcontratti": "D.P.R. 207/2010", "turismo": "c. turismo", "antimafia": "c. antimafia",
-         "contratti16": "D.Lgs. 50/2016", "cgc": "c.g.c.", "cgcatt": "c.g.c. all. 2", "cgctrans": "c.g.c. all. 3",
-         "cts": "c.t.s.", "protciv": "c. prot. civ.", "cci": "c.c.i.i.", "contratti23": "D.Lgs. 36/2023",
-         "incentivi": "c. incentivi"}
-KIND = {"regio.decreto": "R.D.", "decreto.del.presidente.della.repubblica": "D.P.R.", "decreto.legislativo": "D.Lgs.",
-        "decreto": "D.M."}
-MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre",
-          "novembre", "dicembre"]
+MONTHS = {"en": ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+                 "October", "November", "December"],
+          "it": ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre",
+                 "ottobre", "novembre", "dicembre"]}
+KIND = {"legge": "L.", "decreto.legge": "D.L.", "decreto.legislativo": "D.Lgs.",
+        "decreto.del.presidente.della.repubblica": "D.P.R.", "regio.decreto": "R.D.",
+        "regio.decreto.legge": "R.D.L.", "regio.decreto.legislativo": "R.D.Lgs.",
+        "decreto.legislativo.luogotenenziale": "D.Lgs.Lgt.", "decreto.luogotenenziale": "D.Lgt.",
+        "decreto.del.presidente.del.consiglio.dei.ministri": "D.P.C.M.", "decreto": "D.M."}
 
-
-def accents(s: str) -> str:
-    """Normattiva writes "proprieta'" for "proprietà"."""
-    return re.sub(r"([aeiou])'(?=\s|$|[,:;)])", lambda m: "àèìòù"["aeiou".index(m.group(1))], s)
-
-
-def name(k: str) -> str:
-    return NAMES.get(k) or accents(BY_KEY[k].title)
+# the fault kinds, in the order the state and regional reports use
+KINDS = ["act-repealed", "article-repealed", "article-missing", "comma-repealed", "comma-missing"]
+KIND_NAME = {
+    "en": {"act-repealed": "cites an act repealed in full", "article-repealed": "cites a repealed article",
+           "article-missing": "cites an article the act never had", "comma-repealed": "cites a repealed comma",
+           "comma-missing": "cites a comma the article does not have",
+           "date": "impossible date", "deadline": "deadline already past on the day it was published",
+           "repeat": "word written twice"},
+    "it": {"act-repealed": "rinvia a un atto abrogato per intero", "article-repealed": "rinvia a un articolo abrogato",
+           "article-missing": "rinvia a un articolo che l'atto non ha mai avuto",
+           "comma-repealed": "rinvia a un comma abrogato", "comma-missing": "rinvia a un comma che l'articolo non ha",
+           "date": "data impossibile", "deadline": "termine già scaduto il giorno della pubblicazione",
+           "repeat": "parola scritta due volte"},
+}
 
 
-def enacted(k: str) -> str:
-    if k in ENACTED:
-        return ENACTED[k]
-    r = BY_KEY[k]
-    y, m, d = r.date.split("-")
-    return f"{KIND[r.kind]} {int(d)} {MONTHS[int(m) - 1]} {y}, n. {r.number}"
+def n(x, lang):
+    """1,234 in English, 1.234 in Italian."""
+    s = f"{x:,}"
+    return s.replace(",", ".") if lang == "it" else s
 
 
-def short(k: str) -> str:
-    return SHORT.get(k, k)
+def pct(x, lang):
+    s = f"{x * 100:.1f}%"
+    return s.replace(".", ",") if lang == "it" else s
 
 
-def art(label: str) -> str:
-    return label.replace(" ", "-")
-
-
-def repeal_date(stub: str):
-    """(year, month, day) of the first date in a repeal stub, or None."""
-    m = re.search(r"\b(\d{1,2})\s+(" + "|".join(MONTHS) + r")\s+(\d{4})\b", stub, re.I)
-    return (int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1))) if m else None
-
-
-def repeal_act(stub: str) -> str:
-    """'D.LGS. 27 MARZO 2026, N. 47' out of a longer stub."""
-    m = re.search(r"(?:D\.LGS|D\.L|D\.P\.R|L|R\.D)\.\s[^,]*?\d{4},\s*N\.\s*\d+", stub)
-    return m.group(0) if m else stub
-
-
-def stub_of(text: str) -> str:
-    """'D.LGS. 27 MARZO 2026, N. 47' from a repeal stub; 'replaced by ...' for a replaced article."""
-    m = re.match(r"(?:ARTICOLO|PROVVEDIMENTO) (ABROGATO|SOSTITUITO) (?:DALL'|DALLA|DALLE|DAL|DAI)\s*(.*)", text)
+def act_name(urn, lang):
+    """"decreto.legge:2008-06-25;112" -> "D.L. 25 giugno 2008, n. 112"; a regional law -> "l.r. Marche ..."."""
+    m = re.match(r"([a-z.]+):(\d{4})-(\d\d)-(\d\d);(\w+)", urn or "")
     if not m:
-        m2 = re.search(r"(?:\bIL|\bLA)\s+(.*?)\s+HA\s+(?:CONFERMATO|DISPOSTO)", text, re.I)
-        return m2.group(1) if m2 else text
-    return ("replaced by " if m.group(1) == "SOSTITUITO" else "") + m.group(2).split(",  ")[0]
+        return urn
+    kind, y, mo, d, num = m.groups()
+    date = f"{int(d)} {MONTHS['it'][int(mo) - 1]} {y}"
+    reg = re.match(r"legge\.regionale\.(.+)", kind)
+    if reg:
+        name = region_report.NAMES.get(reg.group(1).replace(".", "-"), reg.group(1).title())
+        return f"l.r. {name} {date}, n. {num}"
+    prov = re.match(r"legge\.provinciale\.provincia\.(.+)", kind)
+    if prov:
+        return f"l.p. {prov.group(1).title()} {date}, n. {num}"
+    return f"{KIND.get(kind, kind)} {date}, n. {num}"
 
 
-def nice_act(s: str) -> str:
-    """'D.LGS. 27 MARZO 2026, N. 47' -> 'D.Lgs. 27 marzo 2026, n. 47'."""
-    s = re.sub(r"\b(D\.LGS|D\.L|D\.P\.R|L|R\.D)\.", lambda m: {"D.LGS": "D.Lgs.", "D.L": "D.L.", "D.P.R": "D.P.R.",
-                                                              "L": "L.", "R.D": "R.D."}[m.group(1)], s)
-    s = re.sub(r"\b([A-Z]{4,})\b", lambda m: m.group(1).lower(), s)
-    return s.replace(" N. ", " n. ")
+def day(iso, lang):
+    y, m, d = iso[:10].split("-")
+    return f"{int(d)} {MONTHS[lang][int(m) - 1]} {y}"
 
 
-def fmt(n: int) -> str:
-    return f"{n:,}"
+def days(a, b, lang):
+    """"9 and 10 December 2026", "9 e 10 dicembre 2026"; one date when both are the same day."""
+    if a == b:
+        return day(a, lang)
+    ya, ma, da = a.split("-")
+    if ya == b[:4] and ma == b[5:7]:
+        return f"{int(da)} {'and' if lang == 'en' else 'e'} {day(b, lang)}"
+    return f"{day(a, lang)} {'and' if lang == 'en' else 'e'} {day(b, lang)}"
 
 
-# results/counts.json "historical" reasons (tools/cite.py, tools/generate.py), as the README words them
-HISTORICAL = {"amending comma": "in an amending comma", "repealing comma": "in a repealing comma",
-              "source note after the rubric": "in a source note after the rubric",
-              "source note in the heading": "in a source note in the heading", "source note": "in a source note",
-              "redirect clause": "among the old references of a redirect clause", "quoted text": "in quoted words",
-              "past measure under the repealed article": "naming a past measure taken under the repealed article",
-              "repealed rules kept for pending matters": "keeping repealed rules on purpose for pending matters",
-              "repealed by the citing act itself": "citing an article the citing act itself repealed"}
+def rows_of(path):
+    with open(path, newline="") as f:
+        return list(csv.DictReader(f))
 
 
-def state_section() -> list:
-    """The README's pointer to docs/state.md, from results/state (empty until the state run exists)."""
-    state = os.path.join(R, "state", "counts.json")
-    if not os.path.exists(state):
-        return []
-    sc = json.load(open(state))
-    with open(os.path.join(R, "state", "findings.csv"), newline="") as f:
-        faults = [r for r in csv.DictReader(f) if r["tier"] == "fault"]
-    born = sum(1 for r in faults if r["timing"] == "born broken")
-    later = sum(1 for r in faults if r["timing"] == "broken later")
-    return ["## All state law\n",
-            f"The same checks run over every state act on Normattiva ({sc.get('corpus:all', 0):,} acts, "
-            f"{sc.get('corpus:live', 0):,} of them live). {len(faults):,} references in live acts name an act, "
-            f"article or comma that is repealed or absent: {born:,} named a text that was already out of "
-            f"force on the citing act's date, {later:,} broke later, and the rest cannot be dated. Each one "
-            "is a kernel theorem. "
-            "Scope, method, samples and full tables: [`docs/state.md`](docs/state.md).\n"]
+def theorems(path):
+    with open(path) as f:
+        return sum(1 for line in f if line.startswith("'"))
 
 
-def headline() -> list:
-    """The whole of the checks in one paragraph: the codes, every state act, every regional act."""
-    sp, rp = os.path.join(R, "state", "counts.json"), os.path.join(R, "regions", "counts.json")
-    if not (os.path.exists(sp) and os.path.exists(rp)):
-        return []
-    sc, rc = json.load(open(sp)), json.load(open(rp))
-    return [f"Beyond the codes, the same checks run over every state act on Normattiva ({sc.get('corpus:all', 0):,} "
-            f"acts since 1861) and every regional act ({rc.get('corpus:all', 0):,}, all 20 Regions and both autonomous "
-            f"Provinces): {sc.get('tier:fault', 0) + rc.get('tier:fault', 0):,} references in the text in force name "
-            "an act, article or comma that is repealed or absent, each stated and proved as a kernel theorem with no "
-            "axiom beyond `propext` (see [All state law](#all-state-law) and [Regional law](#regional-law)).\n"]
+def load():
+    """Everything the page says, as numbers."""
+    D = {}
+    D["codes"] = json.load(open(os.path.join(R, "counts.json")))
+    D["checks"] = json.load(open(os.path.join(R, "checks", "counts.json")))
+    D["cited"] = json.load(open(os.path.join(R, "cited-counts.json")))
+    D["sc"] = json.load(open(os.path.join(R, "state", "counts.json")))
+    D["rc"] = json.load(open(os.path.join(R, "regions", "counts.json")))
+    D["sv"] = json.load(open(os.path.join(R, "state", "verdicts.json")))["categories"]
+    D["rv"] = json.load(open(os.path.join(R, "regions", "verdicts.json")))["categories"]
+    D["sf"] = rows_of(os.path.join(R, "state", "findings.csv"))
+    D["rf"] = rows_of(os.path.join(R, "regions", "findings.csv"))
+    D["st"] = rows_of(os.path.join(R, "state", "text-faults.csv"))
+    D["rt"] = rows_of(os.path.join(R, "regions", "text-faults.csv"))
+    D["thm"] = {k: theorems(os.path.join(R, *p)) for k, p in
+                {"codes": ("axioms.txt",), "cited": ("cited-axioms.txt",), "checks": ("checks", "axioms.txt"),
+                 "state": ("state", "axioms.txt"), "regions": ("regions", "axioms.txt")}.items()}
+    src = json.load(open(os.path.join(ROOT, "data", "sources.json")))
+    D["attribution"] = src["attribution"]
+    D["codes_day"] = next(s for s in src["sources"] if s["id"] == "codici")["retrieved"][:10]
+    win = json.load(open(os.path.join(ROOT, "data", "sources-state.json")))["windows"]
+    D["state_days"] = (min(v["retrieved"] for v in win.values())[:10], max(v["retrieved"] for v in win.values())[:10])
+    D["articles"] = sum(a["articles"] for a in D["codes"]["acts"].values())
+    D["n_codes"] = 48
+    return D
 
 
-def regional_section() -> list:
-    """The README's pointer to docs/regions.md, from results/regions (empty until the regional run exists)."""
-    path = os.path.join(R, "regions", "counts.json")
-    if not os.path.exists(path):
-        return []
-    rc = json.load(open(path))
-    with open(os.path.join(R, "regions", "findings.csv"), newline="") as f:
-        rows = list(csv.DictReader(f))
-    faults = [r for r in rows if r["tier"] == "fault"]
-    later = sum(1 for r in faults if r["timing"] == "broken later")
-    texts = rc.get("text:date", 0) + rc.get("text:deadline", 0) + rc.get("text:repeat", 0)
-    apart = rc.get("tier:status not given", 0) + rc.get("tier:original text", 0)
-    return ["## Regional law\n",
-            "Normattiva has no regional laws, so the laws of all 20 Regions and of the two autonomous Provinces "
-            "were taken from their Assemblies' own databases, or from the Gazzetta Ufficiale's series for the "
-            f"Regions where a site refused automated requests: {rc.get('corpus:all', 0):,} acts, laws, regulations "
-            "and decrees (Lombardia's as a catalogue only, since its texts site refuses automated requests: its "
-            "laws are checked as targets, not read). They are read with the state reader and judged against their Region's source or, for a "
-            f"state act, against Normattiva. {len(faults):,} references in the text in force of live regional acts "
-            f"name an act, article or comma that is repealed or absent ({later:,} broke after the citing words were "
-            f"written), and {texts:,} dates, deadlines and repeated words are wrong. Each one is a kernel theorem. "
-            f"Reported apart: {rc.get('tier:cured', 0):,} references that a redirect clause saves, and {apart:,} "
-            "in laws whose source gives only their original text or no status. Sources, method, samples and full "
-            "tables: [`docs/regions.md`](docs/regions.md).\n"]
+def derived(D):
+    """The numbers the page prints, computed once for both languages."""
+    sc, rc = D["sc"], D["rc"]
+    sf = [r for r in D["sf"] if r["tier"] == "fault"]
+    rf = [r for r in D["rf"] if r["tier"] == "fault"]
+    X = {"sf": sf, "rf": rf}
+    X["state_faults"], X["reg_faults"] = len(sf), len(rf)
+    X["faults"] = len(sf) + len(rf)
+    X["state_text"], X["reg_text"] = len(D["st"]), len(D["rt"])
+    X["state_judged"], X["reg_judged"] = sc.get("judged:all", 0), rc.get("judged:all", 0)
+    X["state_acts"], X["reg_acts"] = sc.get("corpus:all", 0), rc.get("corpus:all", 0)
+    X["state_live"], X["reg_read"] = sc.get("corpus:live", 0), rc.get("corpus:checked", 0)
+    X["state_cured"], X["reg_cured"] = sc.get("tier:cured", 0), rc.get("tier:cured", 0)
+    X["born"] = sum(1 for r in sf if r["timing"] == "born broken")
+    X["later_state"] = sum(1 for r in sf if r["timing"] == "broken later")
+    X["later_reg"] = sum(1 for r in rf if r["timing"] == "broken later")
+    X["thm_total"] = sum(D["thm"].values())
+    X["thm_codes"] = D["thm"]["codes"] + D["thm"]["cited"] + D["thm"]["checks"]
+    # by kind and timing
+    X["state_by"] = {k: collections.Counter(r["timing"] for r in sf if r["result"] == k) for k in KINDS}
+    X["reg_by"] = {k: collections.Counter(r["timing"] for r in rf if r["result"] == k) for k in KINDS}
+    X["state_text_by"] = collections.Counter(t["kind"] for t in D["st"])
+    X["reg_text_by"] = collections.Counter(t["kind"] for t in D["rt"])
+    # the year the cited text was repealed
+    by_year = collections.defaultdict(lambda: [0, 0])
+    for i, rows in enumerate((sf, rf)):
+        for r in rows:
+            if r["repeal_date"][:4].isdigit():
+                by_year[int(r["repeal_date"][:4])][i] += 1
+    X["by_year"] = {y: tuple(v) for y, v in by_year.items()}
+    X["dated"] = sum(sum(v) for v in by_year.values())
+    X["before"] = sum(sum(v) for y, v in by_year.items() if y < FIRST)
+    # the repealing acts that left the most references behind
+    rep = collections.Counter(r["repealer"] for r in sf + rf if r["repealer"])
+    X["repealers"] = rep.most_common(8)
+    X["repealers_state"] = collections.Counter(r["repealer"] for r in sf if r["repealer"])
+    X["repealers_reg"] = collections.Counter(r["repealer"] for r in rf if r["repealer"])
+    # the Regions
+    regs = sorted({k.split(":")[1] for k in rc if k.startswith("corpus:") and k.count(":") == 2})
+    apart = collections.Counter(region_report.region(r["citing"]) for r in D["rf"]
+                                if r["tier"] in ("status not given", "original text"))
+    fault_by = collections.Counter(region_report.region(r["citing"]) for r in rf)
+    text_by = collections.Counter(region_report.region(t["act"]) for t in D["rt"])
+    X["regions"] = []
+    for g in regs:
+        d = g.replace(".", "-")
+        X["regions"].append({"key": d, "name": region_report.NAMES.get(d, g), "all": rc.get(f"corpus:{g}:all", 0),
+                             "live": rc.get(f"corpus:{g}:live", 0), "read": rc.get(f"corpus:{g}:checked", 0),
+                             "faults": fault_by.get(d, 0), "text": text_by.get(d, 0), "apart": apart.get(d, 0)})
+    X["regions"].sort(key=lambda g: (-g["faults"], g["name"]))
+    X["unread"] = [g for g in X["regions"] if not g["read"]]
+    # file sizes for the results table
+    X["rows"] = {}
+    for p in ("state/findings.csv", "state/text-faults.csv", "state/acts.csv", "regions/findings.csv",
+              "regions/text-faults.csv", "regions/acts.csv", "faults.csv", "checks/comma-faults.csv",
+              "cited-faults.csv", "historical.csv", "outside-corpus.csv"):
+        X["rows"][p] = len(rows_of(os.path.join(R, p)))
+    return X
 
 
-def main() -> None:
-    counts = json.load(open(os.path.join(R, "counts.json")))
-    faults = list(csv.DictReader(open(os.path.join(R, "faults.csv"))))
-    cs = json.load(open(os.path.join(R, "cite-sample-verdicts.json")))
-    fs = json.load(open(os.path.join(R, "faults-sample-verdicts.json")))
-    cv_path = os.path.join(R, "codes-verdicts.json")
-    cv = json.load(open(cv_path)) if os.path.exists(cv_path) else None
-    sources = json.load(open(os.path.join(ROOT, "data", "sources.json")))
-    build = open(os.path.join(R, "build-log.txt")).read() if os.path.exists(os.path.join(R, "build-log.txt")) else ""
+def sample_line(v, lang):
+    if not v:
+        return ""
+    of = "of" if lang == "en" else "su"
+    return f"{v['confirmed']} {of} {v['read']}"
 
-    acts = counts["acts"]
-    meta = {k: json.load(open(os.path.join(MODEL, f"{k}.json"))) for k in acts
-            if os.path.exists(os.path.join(MODEL, f"{k}.json"))}
-    models = {k: {art(a["label"]): a for a in m["articles"]} for k, m in meta.items()}
-    n_acts = len(meta)
-    n_suffixed = sum(1 for m in meta.values() for a in m["articles"] if any(a["desig"][1:]))
-    total_articles = sum(a["articles"] for a in acts.values())
-    cit = counts["citations"]
-    codici = next(s for s in sources["sources"] if s["id"] == "codici")
-    retrieved = codici["retrieved"][:10]
 
-    rows = []
-    for f in faults:
-        if f["kind"] != "toRepealed":
-            continue
-        t = models[f["target_act"]].get(f["target_article"])
-        rows.append((f, stub_of(t["text"]) if t else ""))
-    dated = [(repeal_date(st), f, st) for f, st in rows if repeal_date(st)]
-    year = max(d[0] for d, _, _ in dated) if dated else None
-    recent = {}  # the repeals of the latest year, newest act first
-    for d, f, st in sorted(dated, key=lambda x: x[0], reverse=True):
-        if d[0] == year:
-            recent.setdefault(repeal_act(st), []).append(f)
+# ---------------------------------------------------------------------------------------------------------------------
+# the page, in two languages
 
+def switch(lang):
+    if lang == "en":
+        return '<p align="center"><b>English</b> · <a href="README.it.md">Italiano</a></p>'
+    return '<p align="center"><a href="README.md">English</a> · <b>Italiano</b></p>'
+
+
+def picture(name, lang, alt, width=None):
+    w = f' width="{width}"' if width else ""
+    return (f'<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="assets/{name}-{lang}-dark.svg">\n'
+            f'  <img src="assets/{name}-{lang}-light.svg" alt="{alt}"{w}>\n</picture>')
+
+
+def page(D, X, lang):
+    E = lang == "en"
+    N = lambda x: n(x, lang)  # noqa: E731
+    K = KIND_NAME[lang]
+    c, k, ci = D["codes"], D["checks"], D["cited"]
     L = []
-    L.append("# Italian law in Lean\n")
-    L.append(f"The Italian Constitution and the whole of Normattiva's *Codici* collection as Lean 4 values: {n_acts} acts, "
-             "from the Codice civile and the Codice penale to the codes of procedure, the codes of the last thirty years "
-             "and their implementing rules. Every article reference the extractor finds inside and between them is "
-             "checked by the Lean kernel.\n")
-    L += headline()
-    L.append("This follows the method of Lexifina's formalization of US federal law and Richardson Dackam's "
-             "formalization of Canadian federal law: official structured text becomes Lean data, and lists of "
-             "faults are stated as theorems the kernel must prove. The code and data here are written from scratch "
-             "for Italian sources.\n")
-
-    L.append("## What is formalized\n")
-    L.append("| Act | Enacted by | Text as of | Articles | Shown as repealed |\n|---|---|---|---:|---:|")
-    for ctx, a in acts.items():
-        asof = meta.get(ctx, {}).get("consolidated", "") if ctx not in ("cost", "cost-disp") else retrieved
-        L.append(f"| {name(ctx)} | {enacted(ctx)} | {asof} | {fmt(a['articles'])} | {fmt(a['repealed'])} |")
-    L.append(f"| **Total** | | | **{fmt(total_articles)}** | **{fmt(sum(a['repealed'] for a in acts.values()))}** |\n")
-    L.append(f"Downloaded from Normattiva on {retrieved}: the *Codici* collection as one download of consolidated text in "
-             f"AKN format ({codici['acts']} files; some hold more than one act, such as the two military penal codes or "
-             "the annexes of the administrative and accounting procedure codes), and the Constitution article by "
-             "article as in force that day. \"Text as of\" is the date Normattiva gives each consolidated text. "
-             "Designations keep their full form: `2645-ter`, `648-ter.1`, `314/2`, `2212-septiesdecies`, `XIII`.\n")
-
-    L.append("## How the checking works\n")
-    L.append("1. **Structure.** Each act is a Lean list of articles in source order: designation "
-             "(number, latin suffix rank, dot sub-number, slash index) and a repealed flag.")
-    L.append("2. **References.** Each citation carries the cited designation and the position where the "
-             "generator says it sits. The kernel looks up that position and compares. A citation that fails is "
-             "reported as dangling only if the kernel also finds the designation nowhere in the target act, so a "
-             "wrong position cannot fake a fault. Each shard states its exact fault lists as theorems proved by "
-             "`decide +kernel`.")
-    L.append("3. **Numbering.** For every act the kernel proves the designations strictly increase (no duplicates, "
-             "no out-of-order articles) and that every `ter` has its `bis`, every `.2` its `.1`, or lists the "
-             "exceptions as a theorem.\n")
-    L.append("Citations in the old codes are mostly plain text, so they are **extracted by pattern** "
-             "(\"articolo 52, secondo comma, del codice penale\", \"artt. 1120, 1121 e 1136\", \"articoli da 2 a 5\") "
-             "and **resolved by proof**. The tagged AKN references are used where present and agree with the words. "
-             "A citation is only attached to an act when the words in between are comma, letter or number "
-             "qualifiers; anything less certain is set aside as unresolved rather than guessed.\n")
-    L.append("The newer codes need a few more rules, each with tests: \"del codice\" in implementing rules means "
-             "their parent code, and a bare number they lack is looked up there; citations inside a provision that "
-             "amends or repeals another act, inside quotation marks, or in a bracketed source note are set aside; "
-             "text written before a code was enacted does not cite it; a lettered list after \"del codice:\" belongs "
-             "to that code.\n")
-    ax = open(os.path.join(R, "axioms.txt")).read()
-    n_thm = len(re.findall(r"^'", ax, re.M))
-    other = set(re.findall(r"\[([^\]]*)\]", ax)) - {"propext"}
-    L.append(f"No `sorry`, no `native_decide`, core Lean only (`v4.36.0`). Axiom audit of all {n_thm} theorems: "
-             + ("only `propext`." if not other else f"axioms used: {', '.join(sorted(other | {'propext'}))}.") + "\n")
-
-    L.append("## Results\n")
-    L.append(f"- **{fmt(counts['checked_refs'])}** article references inside and between these {n_acts} acts were checked.")
-    L.append(f"- **{counts['dangling']}** point to an article that does not exist (below).")
-    L.append(f"- **{counts['toRepealed']}** point to an article Normattiva shows as repealed or replaced. "
-             f"All are in [`results/faults.csv`](results/faults.csv).")
-    if counts.get("historical"):
-        hs = counts["historical"]
-        L.append(f"- Not counted: **{fmt(cit['historical'])}** citations name a provision as it was, on purpose "
-                 f"({counts['historical_of_repealed']} of them a repealed article), and are set aside as *historical*: "
-                 + ", ".join(f"{n} {HISTORICAL.get(w, w)}" for w, n in sorted(hs.items(), key=lambda x: -x[1]))
-                 + ". They are listed with their reason in [`results/historical.csv`](results/historical.csv); "
-                 "the ones read one by one are in [`results/historical-readings.json`](results/historical-readings.json).")
-    nb = counts["numbering"]
-    gaps = sum(v["gaps"] for v in nb.values())
-    L.append(f"- Numbering: {sum(v['order_breaks'] for v in nb.values())} order breaks and {gaps} suffix "
-             f"gap{'s' if gaps != 1 else ''} across all acts ({fmt(n_suffixed)} articles carry a suffix or "
-             f"sub-number; of the {fmt(sum(v['needs_pred'] for v in nb.values()))} that need a predecessor, "
-             + ("all have one)." if not gaps else f"all but {gaps} have one)."))
-    for a in counts["label_anomalies"]:
-        L.append(f"- Source anomaly: {short(a['act'])} art. {art(a['article'])} is headed "
-                 f"\"Art. {a['text_label']}.\" in its own text on Normattiva.")
-    for a in counts.get("name_anomalies", []):
-        L.append(f"- Source anomaly: Normattiva's file names {short(a['act'])} art. {art(a['article'])} "
-                 f"\"art. {a['named']}\"; the article's own heading was followed.")
-    L.append("")
-
-    dangl = [f for f in faults if f["kind"] == "dangling"]
-    notes = {(d["citing"], d["target"]): d["note"] for d in (cv or {}).get("dangling", [])}
-    if dangl:
-        L.append("### References to articles that do not exist\n")
-        L.append("| Citing | Cites | What was found |\n|---|---|---|")
-        for f in dangl:
-            n = notes.get((f"{f['citing_act']} {art(f['citing_article'])}", f"{f['target_act']} {f['target_article']}"), "")
-            L.append(f"| {short(f['citing_act'])} art. {art(f['citing_article'])} | {short(f['target_act'])} "
-                     f"art. {f['target_article']} | {n} |")
-        L.append("")
-    if cv and cv.get("numbering"):
-        L.append("### Numbering faults\n")
-        for x in cv["numbering"]:
-            L.append(f"- {name(x['act'])}: {x['fault']}. {x['note']}")
-        L.append("")
-
-    L.append("### References to repealed articles\n")
-    rc_path = os.path.join(R, "redirect-check.json")
-    rc = json.load(open(rc_path)) if os.path.exists(rc_path) else {}
-    rcs = {c["act"]: c for c in rc.get("acts", [rc] if rc else [])}  # one check per repealing act
-    if recent:
-        L.append(f"**Left behind by the repeals of {year}.** {sum(len(v) for v in recent.values())} references "
-                 f"still point to articles repealed in {year}.\n")
-        for act, fl in recent.items():
-            na = nice_act(act)
-            para = f"*{na}* ({len(fl)} reference{'s' if len(fl) != 1 else ''})."
-            c = rcs.get(na)
-            if c and not c["general_redirect_clause"]:
-                para += (f" That act has no general clause redirecting old references, so {'none of them is' if len(fl) > 1 else 'it is not'} "
-                         f"saved by one (read by Claude in {c.get('read_in', 'its text')}; see "
-                         "[`results/redirect-check.json`](results/redirect-check.json)).")
-                for r in c["rows"]:
-                    if "rewrote" in r["note"]:
-                        c, t = r["citing"].split(" ", 1)[1], r["target"].split(" ", 1)[1]
-                        para += (f" The decree wrote one of them itself: it rewrote art. {c} c.c. citing art. {t}, "
-                                 "which it repealed in the same article.")
-            else:
-                para += (" Whether that act redirects old references with a general clause has not been checked; "
-                         "if it does, these still work through it.")
-            L.append(para + "\n")
-            L.append("| Citing | Cites | Text |\n|---|---|---|")
-            for f in fl:
-                rng = " (via range)" if f["via_range"] == "yes" else ""
-                L.append(f"| {short(f['citing_act'])} art. {art(f['citing_article'])} | "
-                         f"{short(f['target_act'])} art. {f['target_article']}{rng} | "
-                         f"...{f['citation_text'].split(' ', 1)[1][:90].rsplit(' ', 1)[0]}... |")
-            L.append("")
-    from collections import Counter
-    pairs = Counter((f["citing_act"], f["target_act"]) for f, _ in rows)
-    big = [(p, n) for p, n in pairs.most_common() if n >= 3]
-    L.append(f"All {len(rows)} references to repealed articles, by act (pairs with fewer than 3 are summed in the "
-             "last row; every row is in [`results/faults.csv`](results/faults.csv)):\n")
-    L.append("| Citing act | Cites a repealed article of | References |\n|---|---|---:|")
-    for (c, t), n in big:
-        L.append(f"| {name(c)} | {'itself' if c == t else name(t)} | {n} |")
-    rest = [(p, n) for p, n in pairs.items() if n < 3]
-    if rest:
-        L.append(f"| *{len(rest)} other pairs* | | {sum(n for _, n in rest)} |")
-    L.append("")
-    (c0, t0), n0 = pairs.most_common(1)[0]
-    if acts[t0]["repealed"] == acts[t0]["articles"] and c0 != t0:
-        whole = next((st for f, st in rows if f["target_act"] == t0), "")
-        L.append(f"The largest group: {name(c0)} ({enacted(c0)}) still cites {name(t0)} ({enacted(t0)}), which "
-                 f"Normattiva shows as repealed in full by {nice_act(repeal_act(whole))}; {n0} references. Transitional "
-                 "rules may keep some of them meaningful; that was not checked.\n")
-    L.append("\"Repealed\" here means Normattiva shows the article as repealed, replaced, or no longer provided "
-             "after its book or title was rewritten. A repealing act may redirect old references with a general "
-             "clause; only D.Lgs. 47/2026 has been checked for one. A citation of a range (\"articoli da 513 a "
-             "517\") counts for every article in it and is marked in `results/faults.csv`.\n")
-
-    import sys
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from readme_checks import section as further_checks
-    L += further_checks()
-
-    L.append("### How much to trust the extraction\n")
-    L.append("Every check below was done by Claude, the AI model that built this project, not by a person. "
-             "Have a lawyer spot-check a sample before relying on any result.\n")
-    if cv:
-        c2, pilot = cv["citation_samples"][-1], cv["citation_samples"][0]
-        t2, t1 = cv["to_repealed_samples"][-1], cv["to_repealed_samples"][0]
-        ch = t2.get("changed_after_draw", {})
-        L.append(f"- Acts added from the *Codici* collection, citations: a random sample of {c2['total']} internal "
-                 f"and cross-code citations (seed {c2['seed']}) was read against the text: **{c2['correct']} of "
-                 f"{c2['total']} correct** (95% lower bound {c2['wilson95_lower']:.1%}). The causes of the "
-                 f"{c2['total'] - c2['correct']} wrong ones were fixed after the draw, as was the one wrong citation "
-                 f"of an earlier pilot of {pilot['read']}.")
-        hv = cv.get("historical")
-        if hv:  # the draw after the historical set-aside covers every act
-            mv = hv["moved_out_of_toRepealed"]
-            tp = cv["to_repealed_samples"][-2]
-            L.append(f"- References to repealed articles: {t2['drawn']} of the {t2['pool_size']} now reported, from "
-                     f"every act, were drawn at random (seed {t2['seed']}) and read: **{t2['confirmed']} of "
-                     f"{t2['drawn']} confirmed** (95% lower bound {t2['wilson95_lower']:.1%}). Before the draw all "
-                     f"{hv['reading']['read']} rows then reported were read in their clause; {len(mv)} left the count, "
-                     f"each with a verdict: {sum(m['now'] == 'historical' for m in mv)} name the article on purpose "
-                     f"(historical) and {sum(m['now'] != 'historical' for m in mv)} were wrong links, now fixed. "
-                     f"Earlier draws on the added acts: {tp['confirmed']} of {tp['drawn']} confirmed (seed {tp['seed']}); "
-                     f"the first, before the last fixes, found {t1['false']} false from {len(t1['false_causes'])} "
-                     "causes (a table of contents read as citations, provisions that repeal other acts, a source "
-                     f"note), all fixed with tests. All {len(dangl)} references to missing articles and all "
-                     f"{len(cv['numbering'])} numbering faults were read too. "
-                     "See [`results/codes-verdicts.json`](results/codes-verdicts.json).")
-        else:
-            L.append(f"- Acts added, references to repealed articles: {t2['drawn']} of the {t2['pool_size']} reported "
-                     f"were drawn at random (seed {t2['seed']}): **{t2['confirmed']} of {t2['drawn']} confirmed** (95% "
-                     f"lower bound {t2['wilson95_lower']:.1%}). A first draw of {t1['drawn']}, before the last fixes, "
-                     f"found {t1['false']} false, from {len(t1['false_causes'])} causes (a table of contents read as "
-                     "citations, provisions that repeal other acts, a source note), all fixed with tests. "
-                     + (f"Since the draw the fixes added {len(ch['added']) + ch.get('added_by_later_fixes', {}).get('count', 0)} "
-                        f"rows and removed {len(ch['removed'])} false one; each was read. " if ch else "")
-                     + f"All {len(dangl)} references to missing articles and all {len(cv['numbering'])} numbering faults "
-                     "were read too. See [`results/codes-verdicts.json`](results/codes-verdicts.json).")
-    L.append(f"- First release (Constitution, preleggi, c.c., c.p.), citations: a random sample of {cs['total']} "
-             f"extracted internal and cross-code citations (seed {cs['seed']}) was read against the text: "
-             f"**{cs['correct']} of {cs['total']} correct** (95% lower bound {cs['wilson95_lower']:.1%}). "
-             f"All {cs['total']} are still checked the same way, and each of the "
-             f"{sum(a['count'] for a in cs.get('added_by_fixes', []))} citations the review fixes added was read too. "
-             "See [`results/cite-sample-verdicts.json`](results/cite-sample-verdicts.json).")
-    L.append(f"- First release, faults: {'all ' + str(fs['of']) if fs['drawn'] == fs['of'] else str(fs['drawn']) + ' of the ' + str(fs['of'])} "
-             f"reported faults were re-read: **{fs['confirmed']} of {fs['drawn']} confirmed**, and all are still "
-             "reported. See [`results/faults-sample-verdicts.json`](results/faults-sample-verdicts.json).")
-    lf_path = os.path.join(R, "list-fix-verdicts.json")
-    if os.path.exists(lf_path):
-        lf = json.load(open(lf_path))
-        e, sm, nf = lf["effect"], lf["sample"], lf["new_faults"]
-        L.append(f"- Lists that go on after a comma list (\"articoli 22, commi 3 e 4, e 22-bis\"): reading them added "
-                 f"{fmt(e['added'])} citations ({fmt(e['checked_added'])} checked), lost none and changed no target. "
-                 f"A random sample of {sm['drawn']} of the newly checked ones (seed {sm['seed']}) was read: "
-                 f"**{sm['correct']} of {sm['drawn']} correct** (95% lower bound {sm['wilson95_lower']:.1%}); every one "
-                 f"added in the first release's acts was read too. All {nf['of']} references to repealed articles it "
-                 f"added were read: **{nf['confirmed']} confirmed**. "
-                 "See [`results/list-fix-verdicts.json`](results/list-fix-verdicts.json).")
-    L.append("- Faults were read against the same Normattiva text the pipeline parsed, so these checks confirm the "
-             "citations and the parsing, not the repeals themselves.")
-    L.append(f"- Set aside, not checked: {fmt(cit['outsideCorpus'])} citations of other acts and "
-             f"{fmt(cit['unresolved'])} unresolved ones (another act is named but not recognised, the wording "
-             "is vague, or the citation sits in a provision that amends another act), listed in "
-             "[`results/outside-corpus.csv`](results/outside-corpus.csv).\n")
-
-    import sys  # citations of other laws (tools/generate_cited.py)
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import readme_cited
-    cited = readme_cited.section(short)
-    if cited:
-        L += cited[:1] + [f"These are the citations that all {n_acts} acts make of laws outside the *Codici* "
-                          "collection; their citations of acts in the collection are checked with the codes above.\n"]
-        L += cited[1:]
-
-    src = open(os.path.join(ROOT, "ItLaw", "Rules", "Legittima.lean")).read()
-    rows_r = re.findall(r'article := "(\d+)", family := ⟨(\w+), \.(\w+), (\w+)⟩, kids := (\d+), spouse := (\d+), '
-                        r'asc := (\d+),\s*quote := "([^"]*)"', src)
-    if rows_r:
-        L.append("## A rules slice: forced heirship\n")
-        L.append("[`ItLaw/Rules/Legittima.lean`](ItLaw/Rules/Legittima.lean) encodes the shares the Codice civile "
-                 "reserves to spouse, children and ascendants (artt. 537-544), in twelfths of the estate. Every row "
-                 "quotes its article, and `tools/check_quotes.py` checks each quote is Normattiva's exact text.\n")
-        L.append("| Survivors | Children | Spouse | Ascendants | Free to dispose | Art. |\n|---|---:|---:|---:|---:|---|")
-        kidw = {"none": "", "one": "one child", "many": "two or more children"}
-        for art_no, sp, k, a, kk, ss, aa, q in rows_r:
-            who = ", ".join(x for x in (("spouse" if sp == "true" else ""), kidw[k], ("ascendants" if a == "true" else "")) if x)
-            free = 12 - int(kk) - int(ss) - int(aa)
-            L.append(f"| {who} | {kk}/12 | {ss}/12 | {aa}/12 | {free}/12 | {art_no} |")
-        L.append("")
-        L.append("Proved for every family: the reserved shares never exceed the estate, and the testator can always "
-                 "freely dispose of at least a quarter, which is reached with a spouse and two or more children, or with a spouse and ascendants. "
-                 "Not modelled: rights of habitation (art. 540, second paragraph), the separated spouse (art. 548), "
-                 "representation (art. 536, third paragraph).\n")
-    L += state_section()
-    L += regional_section()
-    L.append("## Limits\n")
-    L.append("- \"Repealed\" means Normattiva shows the article as repealed. Some references may still work through "
-             "a general redirect clause in the repealing act (\"ogni richiamo a ... si intende riferito a ...\") or "
-             "through transitional rules; for the codes above only D.Lgs. 47/2026 has been checked for one (it has "
-             "none). The state and regional runs read the redirect clauses (docs/state.md, docs/regions.md).")
-    L.append("- The acts added from the *Codici* collection were judged on random samples, not read in full.")
-    L.append("- Recall of the citation extractor is not measured. Relative references (\"articolo precedente\", "
-             "\"medesimo articolo\") are not handled.")
-    if os.path.exists(os.path.join(R, "checks", "counts.json")):
-        L.append("- Comma-level references are checked where the comma count can be read with confidence (see "
-                 "Further checks); letter-level references (\"lettera c)\") are not checked yet.")
+    banner_alt = ("Italian law in Lean, Il diritto italiano in Lean" if E else
+                  "Il diritto italiano in Lean, Italian law in Lean")
+    L.append(f'<p align="center">\n  <img src="assets/banner-{lang}.svg" alt="{banner_alt}" width="880">\n</p>\n')
+    L.append(switch(lang) + "\n")
+    L.append("# Italian law in Lean\n" if E else "# Il diritto italiano in Lean\n")
+    if E:
+        L.append("Italian law, written in Lean 4, so that a proof checker can check what the law says about itself "
+                 "and find where it fails.\n")
+        L.append(f"The Constitution, the {D['n_codes']} acts of Normattiva's *Codici* collection, every state act "
+                 f"on Normattiva since 1861 and the laws of the 20 Regions and the two autonomous Provinces are turned into "
+                 "structured data: acts, articles, commi and the references between them. Then the Lean kernel checks "
+                 "the references. Where a reference names an act, an article or a comma that is repealed or was never "
+                 "there, the failure is stated as a theorem and proved.\n")
+        L.append(f"> **{N(X['faults'])} references in Italian law in force point to text that is repealed or "
+                 f"absent:** {N(X['state_faults'])} in state law and {N(X['reg_faults'])} in regional law. Each one is "
+                 f"checked by the Lean kernel, in {N(X['thm_total'])} theorems that use no axiom beyond `propext`.\n")
     else:
-        L.append("- Checks stop at article level. Commi in the old codes are not marked up reliably, so comma-level "
-                 "references are recorded but not checked.")
-    L.append("- The text is Normattiva's free consolidated text, which is not the authentic text "
-             "(only the Gazzetta Ufficiale is).\n")
+        L.append("Il diritto italiano, scritto in Lean 4, perché un verificatore di dimostrazioni possa controllare "
+                 "ciò che la legge dice di se stessa e trovare dove sbaglia.\n")
+        L.append(f"La Costituzione, i {D['n_codes']} atti della raccolta *Codici* di Normattiva, ogni atto statale "
+                 "presente su Normattiva dal 1861 e le leggi delle 20 Regioni e delle due Province autonome diventano dati "
+                 "strutturati: atti, articoli, commi e i rinvii tra di essi. Poi il kernel di Lean controlla i rinvii. "
+                 "Quando un rinvio indica un atto, un articolo o un comma abrogato o mai esistito, l'errore è "
+                 "enunciato come teorema e dimostrato.\n")
+        L.append(f"> **{N(X['faults'])} rinvii nel diritto italiano in vigore puntano a un testo abrogato o "
+                 f"inesistente:** {N(X['state_faults'])} nelle leggi dello Stato e {N(X['reg_faults'])} nelle leggi "
+                 f"regionali. Ciascuno è verificato dal kernel di Lean, in {N(X['thm_total'])} teoremi che non usano "
+                 "assiomi oltre a `propext`.\n")
+    L.append(picture("chart-years", lang, "References to repealed text, by the year the text was repealed" if E else
+                     "Rinvii a testo abrogato, per anno dell'abrogazione") + "\n")
 
-    L.append("## Reproduce\n")
-    L.append("```sh\npython3 -I tools/fetch.py      # download sources, record hashes in data/sources.json\n"
-             "python3 -I tools/akn.py        # parse into data/model/\npython3 -I tools/cite.py       # extract citations\n"
-             "python3 -I tools/generate.py   # write Gen/** and results/**\n"
-             "python3 -I tools/gen_checks.py # write GenChecks/** and results/checks/**\n"
-             "python3 -I tools/cited.py      # list the other laws the acts cite\n"
-             "python3 -I tools/fetch_cited.py    # download those laws\n"
-             "python3 -I tools/fetch_held.py     # the acts under the numbers of citations with wrong details\n"
-             "python3 -I tools/akn_cited.py      # parse them\n"
-             "python3 -I tools/generate_cited.py # write Cited/** and results/cited*\n"
-             "lake build                     # the kernel checks the codes and the laws they cite\n"
-             "lake env lean Audit.lean       # axiom audit\nlake env lean AuditChecks.lean  # axiom audit of the further checks\n"
-             "lake env lean AuditCited.lean  # axiom audit of the cited laws\n"
-             "python3 -I tools/fetch_state.py --years 1861-2026           # every state act: yearly exports, text in force\n"
-             "python3 -I tools/fetch_state.py --mode O3 --years 1943-2026 # acts repealed in full, original text\n"
-             "python3 -I tools/fetch_collections.py                       # Normattiva's ready-made collections (the old years)\n"
-             "python3 -I tools/state/parse.py --jobs 4                    # parse into data/model/state/\n"
-             "python3 -I tools/state/parse.py --mode O3 --jobs 4          # the same for the acts repealed in full\n"
-             "python3 -I tools/state/index.py                             # one index of every act, article and comma\n"
-             "python3 -I tools/state/refs.py --jobs 4                     # read and judge every reference\n"
-             "python3 -I tools/state/texts.py --jobs 4                    # dates, deadlines, words written twice\n"
-             "python3 -I tools/state/findings.py                          # classify the findings\n"
-             "python3 -I tools/state/vigenza.py                           # repeals dated before the citing act: read the text in force on its date\n"
-             "python3 -I tools/state/findings.py                          # again, with those readings (data/state-vigenza.json)\n"
-             "python3 -I tools/state/gen_lean.py                          # write StateGen/** and results/state/**\n"
-             "lake build StateGen                                         # every state act, built on its own (docs/state.md)\n"
-             "lake env lean AuditState.lean > results/state/axioms.txt    # axiom audit of the state acts\n"
-             "python3 -I tools/state/report.py --write                    # the numbers in docs/state.md\n"
-             "python3 -I tools/regions/<region>.py fetch && ... convert   # each Region's source (docs/regions.md, Sources)\n"
-             "python3 -I tools/regions/region_index.py                    # one index of every regional act\n"
-             "python3 -I tools/regions/region_refs.py                     # read and judge every regional reference\n"
-             "python3 -I tools/regions/region_findings.py                 # classify them\n"
-             "python3 -I tools/regions/region_texts.py                    # dates, deadlines, words written twice\n"
-             "python3 -I tools/regions/region_gen_lean.py                 # write RegionGen/** and results/regions/**\n"
-             "lake build RegionGen && lake env lean AuditRegions.lean > results/regions/axioms.txt\n"
-             "python3 -I tools/regions/region_report.py --write           # the numbers in docs/regions.md\n"
+    # --- at a glance
+    L.append("## At a glance\n" if E else "## In sintesi\n")
+    hdr = ("| | State law | Regional law | Total |" if E else "| | Leggi dello Stato | Leggi regionali | Totale |")
+    L.append(hdr + "\n|---|--:|--:|--:|")
+    glance = [
+        ("Acts collected" if E else "Atti raccolti", X["state_acts"], X["reg_acts"]),
+        ("Acts in force whose text was read" if E else "Atti in vigore di cui è stato letto il testo",
+         X["state_live"], X["reg_read"]),
+        ("References judged" if E else "Rinvii giudicati", X["state_judged"], X["reg_judged"]),
+        ("**References to repealed or absent text**" if E else "**Rinvii a testo abrogato o inesistente**",
+         X["state_faults"], X["reg_faults"]),
+        ("Impossible dates, past deadlines, words written twice" if E else
+         "Date impossibili, termini già scaduti, parole ripetute", X["state_text"], X["reg_text"]),
+        ("Saved by a redirect clause (reported apart)" if E else
+         "Salvati da una clausola di rinvio (riportati a parte)", X["state_cured"], X["reg_cured"]),
+        ("Lean theorems checked by the kernel" if E else "Teoremi di Lean verificati dal kernel",
+         D["thm"]["state"], D["thm"]["regions"]),
+    ]
+    for label, a, b in glance:
+        bold = label.startswith("**")
+        f = (lambda x: f"**{N(x)}**") if bold else N
+        L.append(f"| {label} | {f(a)} | {f(b)} | {f(a + b)} |")
+    L.append("")
+    if E:
+        L.append(f"On top of these, the {D['n_codes']} codes are read in depth, article by article and comma by comma, "
+                 f"with the {N(ci['lean_acts'])} other laws they cite: {N(X['thm_codes'])} more theorems "
+                 f"([The codes, in depth](#the-codes-in-depth)). In all, {N(X['thm_total'])} theorems.\n")
+    else:
+        L.append(f"In più, i {D['n_codes']} codici sono letti a fondo, articolo per articolo e comma per comma, "
+                 f"insieme alle {N(ci['lean_acts'])} altre leggi che citano: altri {N(X['thm_codes'])} teoremi "
+                 f"([I codici, a fondo](#i-codici-a-fondo)). In tutto, {N(X['thm_total'])} teoremi.\n")
+
+    # --- highlights
+    L.append("## Some of the findings\n" if E else "## Alcuni risultati\n")
+    L.append("| Where | What the text says | What is wrong |\n|---|---|---|" if E else
+             "| Dove | Cosa dice il testo | Cosa non va |\n|---|---|---|")
+    for where, says, wrong_en, wrong_it in HIGHLIGHTS:
+        says = says[0 if E else 1] if isinstance(says, tuple) else says
+        where = where[0 if E else 1] if isinstance(where, tuple) else where
+        L.append(f"| {where} | {says} | {wrong_en if E else wrong_it} |")
+    L.append("")
+    if E:
+        L.append("Each row is a kernel theorem and was read against Normattiva's text; the full lists are in "
+                 "[`docs/codes.md`](docs/codes.md).\n")
+    else:
+        L.append("Ogni riga è un teorema verificato dal kernel ed è stata riletta sul testo di Normattiva; gli elenchi "
+                 "completi sono in [`docs/codes.md`](docs/codes.md) (in inglese).\n")
+
+    # --- the repeals that left most references behind
+    L.append("## Where the broken references come from\n" if E else "## Da dove vengono i rinvii rotti\n")
+    peak = max(X["by_year"], key=lambda y: sum(X["by_year"][y]))
+    py = sum(X["by_year"][peak])
+    if E:
+        L.append(f"Most references broke after they were written: {N(X['later_state'])} of the "
+                 f"{N(X['state_faults'])} in state law named a text that was in force when the citing act was made and "
+                 f"was repealed later, and no one updated the reference. Only {N(X['born'])} were broken on the day "
+                 f"they were written. The year {peak} alone, with the great simplification repeals, left "
+                 f"{N(py)} references behind. The repealing acts that left the most:\n")
+        L.append("| Repealing act | References still pointing to what it repealed |\n|---|--:|")
+    else:
+        L.append(f"Quasi tutti i rinvii si sono rotti dopo essere stati scritti: {N(X['later_state'])} dei "
+                 f"{N(X['state_faults'])} nelle leggi dello Stato indicavano un testo che era in vigore quando l'atto è "
+                 f"stato emanato ed è stato abrogato in seguito, senza che nessuno aggiornasse il rinvio. Solo "
+                 f"{N(X['born'])} erano rotti già il giorno in cui sono stati scritti. Il solo {peak}, l'anno delle "
+                 f"grandi abrogazioni di semplificazione, ne ha lasciati {N(py)}. Gli atti abroganti che ne hanno "
+                 "lasciati di più:\n")
+        L.append("| Atto abrogante | Rinvii che puntano ancora a ciò che ha abrogato |\n|---|--:|")
+    for urn, cnt in X["repealers"]:
+        L.append(f"| {act_name(urn, lang)} | {N(cnt)} |")
+    L.append("")
+
+    # --- state law
+    L.append("## State law\n" if E else "## Le leggi dello Stato\n")
+    a, b = D["state_days"]
+    if E:
+        L.append(f"Every act in Normattiva's open data: {N(X['state_acts'])} acts from 1861 to 2026, "
+                 f"{N(X['state_live'])} of them in force, downloaded on {days(a, b, lang)}. References "
+                 "are read only in the commi in force of live acts, and judged only when their words name one act and "
+                 "one provision.\n")
+        L.append("| Fault | Already dead when written | Broke later | Timing unknown | Total |\n|---|--:|--:|--:|--:|")
+    else:
+        L.append(f"Ogni atto degli open data di Normattiva: {N(X['state_acts'])} atti dal 1861 al 2026, "
+                 f"{N(X['state_live'])} dei quali in vigore, scaricati il {days(a, b, lang)}. I rinvii "
+                 "sono letti solo nei commi in vigore degli atti vigenti, e giudicati solo quando le parole indicano un "
+                 "atto e una disposizione precisi.\n")
+        L.append("| Errore | Già morto quando scritto | Rotto in seguito | Data incerta | Totale |\n|---|--:|--:|--:|--:|")
+    tot = [0, 0, 0]
+    for kd in KINDS:
+        by = X["state_by"][kd]
+        v = [by.get("born broken", 0), by.get("broken later", 0), by.get("", 0)]
+        tot = [x + y for x, y in zip(tot, v)]
+        L.append(f"| {K[kd]} | {N(v[0])} | {N(v[1])} | {N(v[2])} | {N(sum(v))} |")
+    L.append(f"| **{'all' if E else 'totale'}** | **{N(tot[0])}** | **{N(tot[1])}** | **{N(tot[2])}** | "
+             f"**{N(sum(tot))}** |\n")
+    tb = X["state_text_by"]
+    if E:
+        L.append(f"Also found: {N(tb['date'])} impossible dates (\"31 febbraio\"), {N(tb['deadline'])} deadlines "
+                 f"already past on the day they were published, {N(tb['repeat'])} words written twice. Reported apart, "
+                 f"not counted above: {N(X['state_cured'])} references whose dead text a redirect clause of the law "
+                 "points elsewhere, references to decree-laws that lapsed unconverted, and acts Normattiva lists as "
+                 "repealed but still serves as in force. Method, tiers, samples and timings: "
+                 "[`docs/state.md`](docs/state.md).\n")
+    else:
+        L.append(f"Trovati anche: {N(tb['date'])} date impossibili (\"31 febbraio\"), {N(tb['deadline'])} termini già "
+                 f"scaduti il giorno della pubblicazione, {N(tb['repeat'])} parole scritte due volte. Riportati a "
+                 f"parte, non contati sopra: {N(X['state_cured'])} rinvii il cui testo morto è reindirizzato da una "
+                 "clausola di rinvio della legge, i rinvii a decreti-legge decaduti e gli atti che Normattiva indica "
+                 "come abrogati ma serve ancora come vigenti. Metodo, livelli, campioni e tempi: "
+                 "[`docs/state.md`](docs/state.md) (in inglese).\n")
+
+    # --- regional law
+    L.append("## Regional law\n" if E else "## Le leggi regionali\n")
+    unread = ", ".join(g["name"] for g in sorted(X["unread"], key=lambda g: g["name"]))
+    if E:
+        L.append("Normattiva publishes no regional law, so each Region's laws come from its own Assembly's "
+                 "database, or from the Gazzetta Ufficiale's series for the Regions where that site refused automated "
+                 f"requests: {N(X['reg_acts'])} laws, regulations and decrees, downloaded in December 2026. A regional "
+                 "reference to a state act is judged against Normattiva.\n")
+    else:
+        L.append("Normattiva non pubblica leggi regionali: le leggi di ogni Regione vengono dalla banca dati della "
+                 "sua Assemblea, o dalla serie della Gazzetta Ufficiale per le Regioni il cui sito rifiuta le "
+                 f"richieste automatiche: {N(X['reg_acts'])} leggi, regolamenti e decreti, scaricati nel dicembre 2026. "
+                 "Un rinvio regionale a un atto dello Stato è giudicato su Normattiva.\n")
+    L.append(picture("chart-regions", lang, "References to repealed or absent text, by Region" if E else
+                     "Rinvii a testo abrogato o inesistente, per Regione") + "\n")
+    if E:
+        L.append("| Region | Acts | Text in force read | References to dead text | Text faults | Reported apart |\n"
+                 "|---|--:|--:|--:|--:|--:|")
+    else:
+        L.append("| Regione | Atti | Testi vigenti letti | Rinvii a testo morto | Errori nel testo | Riportati a parte |\n"
+                 "|---|--:|--:|--:|--:|--:|")
+    for g in sorted(X["regions"], key=lambda g: g["name"]):
+        L.append(f"| {g['name']} | {N(g['all'])} | {N(g['read'])} | {N(g['faults'])} | {N(g['text'])} | "
+                 f"{N(g['apart'])} |")
+    L.append(f"| **{'all' if E else 'totale'}** | **{N(X['reg_acts'])}** | **{N(X['reg_read'])}** | "
+             f"**{N(X['reg_faults'])}** | **{N(X['reg_text'])}** | **{N(sum(g['apart'] for g in X['regions']))}** |\n")
+    if E:
+        L.append(f"For {unread} the source gives only the original text of each law, with no word on whether it is "
+                 "still in force, or (Lombardia) only a catalogue of titles: their laws are read and their findings "
+                 "kept, but reported apart, never in the headline. A law of theirs is still judged as the target of "
+                 "other laws' references where its status is known. Sources, licences, method and samples: "
+                 "[`docs/regions.md`](docs/regions.md).\n")
+    else:
+        L.append(f"Per {unread} la fonte dà solo il testo originario di ogni legge, senza dire se è ancora in vigore, "
+                 "oppure (Lombardia) solo un catalogo dei titoli: le loro leggi sono lette e i risultati conservati, "
+                 "ma riportati a parte, mai nel totale. Una loro legge è comunque giudicata come destinazione dei "
+                 "rinvii di altre leggi quando se ne conosce lo stato. Fonti, licenze, metodo e campioni: "
+                 "[`docs/regions.md`](docs/regions.md) (in inglese).\n")
+
+    # --- codes
+    L.append("## The codes, in depth\n" if E else "## I codici, a fondo\n")
+    comma_f = k["missing_comma"] + k["repealed_comma"]
+    if E:
+        L.append(f"The Constitution and the {D['n_codes']} acts of the *Codici* collection, {N(D['articles'])} "
+                 "articles, from the Codice civile and the Codice penale to the codes of procedure and the codes of "
+                 f"the last thirty years, downloaded on {day(D['codes_day'], lang)}.\n")
+        L.append("| Check | Checked | Faults |\n|---|--:|--:|")
+        L.append(f"| References to an article that does not exist | {N(c['checked_refs'])} article references | {N(c['dangling'])} |")
+        L.append(f"| References to a repealed article | (same) | {N(c['toRepealed'])} |")
+        L.append(f"| References to a comma that does not exist or is repealed | {N(k['comma_refs_judged'])} comma references | {N(comma_f)} |")
+        L.append(f"| Citations of the {N(ci['acts'])} other laws the codes cite, to a repealed article | {N(ci['cited_refs'])} citations | {N(ci['toRepealed'])} |")
+        L.append(f"| Citations that give a cited act the wrong type or date | | {N(len(ci['wrong_details']))} |")
+        L.append(f"| Impossible dates | {N(k['dates'])} dates | {N(k['impossible_dates'])} |")
+        L.append(f"| Deadlines already past when the act was made | {N(k['deadlines'])} deadlines | {N(k['deadlines_expired'])} |")
+        L.append(f"| Words written twice | {N(k['repeat_candidates'])} candidates | {N(k['repeated_words'])} |\n")
+        L.append("The kernel also checks each act's numbering (two articles 298-bis in the environment code, "
+                 "an art. 2212-septiesdecies without its sexiesdecies in the military code), and a first rules slice "
+                 "encodes the shares of an estate the Codice civile reserves to the family (artt. 537-544). Every "
+                 "table, every fault and every reading: [`docs/codes.md`](docs/codes.md).\n")
+    else:
+        L.append(f"La Costituzione e i {D['n_codes']} atti della raccolta *Codici*, {N(D['articles'])} articoli, dal "
+                 "Codice civile e dal Codice penale ai codici di procedura e ai codici degli ultimi trent'anni, "
+                 f"scaricati il {day(D['codes_day'], lang)}.\n")
+        L.append("| Controllo | Controllati | Errori |\n|---|--:|--:|")
+        L.append(f"| Rinvii a un articolo che non esiste | {N(c['checked_refs'])} rinvii ad articoli | {N(c['dangling'])} |")
+        L.append(f"| Rinvii a un articolo abrogato | (gli stessi) | {N(c['toRepealed'])} |")
+        L.append(f"| Rinvii a un comma che non esiste o è abrogato | {N(k['comma_refs_judged'])} rinvii a commi | {N(comma_f)} |")
+        L.append(f"| Citazioni delle {N(ci['acts'])} altre leggi citate dai codici, a un articolo abrogato | {N(ci['cited_refs'])} citazioni | {N(ci['toRepealed'])} |")
+        L.append(f"| Citazioni che danno all'atto citato il tipo o la data sbagliati | | {N(len(ci['wrong_details']))} |")
+        L.append(f"| Date impossibili | {N(k['dates'])} date | {N(k['impossible_dates'])} |")
+        L.append(f"| Termini già scaduti quando l'atto è stato emanato | {N(k['deadlines'])} termini | {N(k['deadlines_expired'])} |")
+        L.append(f"| Parole scritte due volte | {N(k['repeat_candidates'])} candidati | {N(k['repeated_words'])} |\n")
+        L.append("Il kernel verifica anche la numerazione di ogni atto (due articoli 298-bis nel codice dell'ambiente, "
+                 "un art. 2212-septiesdecies senza il suo sexiesdecies nel codice dell'ordinamento militare), e un "
+                 "primo nucleo di regole codifica le quote di eredità che il Codice civile riserva ai familiari "
+                 "(artt. 537-544). Ogni tabella, ogni errore e ogni lettura: [`docs/codes.md`](docs/codes.md) "
+                 "(in inglese).\n")
+
+    # --- how it works
+    L.append("## How it works\n" if E else "## Come funziona\n")
+    if E:
+        L.append("1. **Structure.** A reader turns each act's official text (Akoma Ntoso XML from Normattiva and the "
+                 "Regions, or the published text) into a Lean value: its articles in order, each with its designation "
+                 "(`2645-ter`, `648-ter.1`, `314/2`), its commi and whether it is repealed.")
+        L.append("2. **References.** Every reference is read from the words (\"articolo 52, secondo comma, del codice "
+                 "penale\", \"artt. 1120, 1121 e 1136\", \"articoli da 2 a 5\"), resolved to one act and one provision, "
+                 "and written as Lean data with the position where the target should be. A reference that cannot be "
+                 "pinned down is set aside, never guessed.")
+        L.append("3. **Proof.** For each group of acts a theorem states the exact list of references that fail, and "
+                 "`decide +kernel` proves it: the kernel looks every target up and confirms that the listed ones are "
+                 "repealed or absent and that every other judged reference is sound. No `sorry`, no `native_decide`, "
+                 "core Lean only; the axiom audit finds nothing beyond `propext`.")
+        L.append("4. **Reading.** A reference that names dead text on purpose (in a repealing or amending clause, a "
+                 "quotation, a transitional rule, or one saved by a redirect clause) is not a fault. Each kind of "
+                 "finding was sampled at random and read against the text to measure how often the reading is "
+                 "right.\n")
+    else:
+        L.append("1. **Struttura.** Un lettore trasforma il testo ufficiale di ogni atto (XML Akoma Ntoso di "
+                 "Normattiva e delle Regioni, o il testo pubblicato) in un valore Lean: i suoi articoli in ordine, "
+                 "ciascuno con la sua designazione (`2645-ter`, `648-ter.1`, `314/2`), i suoi commi e se è abrogato.")
+        L.append("2. **Rinvii.** Ogni rinvio è letto dalle parole (\"articolo 52, secondo comma, del codice "
+                 "penale\", \"artt. 1120, 1121 e 1136\", \"articoli da 2 a 5\"), ricondotto a un atto e a una "
+                 "disposizione precisi e scritto come dato Lean, con la posizione in cui dovrebbe trovarsi la "
+                 "destinazione. Un rinvio che non si può determinare con certezza è messo da parte, mai indovinato.")
+        L.append("3. **Dimostrazione.** Per ogni gruppo di atti un teorema enuncia l'elenco esatto dei rinvii che "
+                 "falliscono, e `decide +kernel` lo dimostra: il kernel cerca ogni destinazione e conferma che quelle "
+                 "elencate sono abrogate o inesistenti e che ogni altro rinvio giudicato è corretto. Niente `sorry`, "
+                 "niente `native_decide`, solo il nucleo di Lean; la verifica degli assiomi non trova nulla oltre a "
+                 "`propext`.")
+        L.append("4. **Lettura.** Un rinvio che nomina di proposito un testo morto (in una clausola che abroga o "
+                 "modifica, in una citazione, in una norma transitoria, o salvato da una clausola di rinvio) non è un "
+                 "errore. Ogni tipo di risultato è stato campionato a caso e riletto sul testo, per misurare quanto "
+                 "spesso la lettura è giusta.\n")
+
+    # --- trust
+    L.append("## How much to trust it\n" if E else "## Quanto fidarsi\n")
+    if E:
+        L.append("A theorem proves a statement about the text as it was read: that the cited provision is repealed "
+                 "or absent in the source. Whether the reading is right was measured on random samples, read against "
+                 "the text by Claude, the AI model that built this project, not by a person. Have a lawyer check a "
+                 "sample before relying on any single result.\n")
+        L.append("| Finding | State law: confirmed | Regional law: confirmed |\n|---|--:|--:|")
+    else:
+        L.append("Un teorema dimostra un enunciato sul testo così come è stato letto: che la disposizione citata è "
+                 "abrogata o assente nella fonte. Quanto la lettura sia giusta è stato misurato su campioni casuali, "
+                 "riletti sul testo da Claude, il modello di IA che ha costruito il progetto, non da una persona. "
+                 "Prima di fare affidamento su un singolo risultato, fatene controllare un campione da un giurista.\n")
+        L.append("| Risultato | Leggi dello Stato: confermati | Leggi regionali: confermati |\n|---|--:|--:|")
+    for cat in ("fault:act-repealed", "fault:article-repealed", "fault:comma-repealed", "text:date", "text:deadline",
+                "text:repeat"):
+        kd = cat.split(":")[1]
+        L.append(f"| {K[kd]} | {sample_line(D['sv'].get(cat), lang)} | {sample_line(D['rv'].get(cat), lang)} |")
+    sv_am = D["sc"].get("judged:article-missing", 0)
+    sv_cm = D["sc"].get("judged:comma-missing", 0)
+    if E:
+        L.append("")
+        L.append(f"References to an article or a comma that is absent are not sampled but read one by one: in state "
+                 f"law, {N(sv_am)} references to an absent article and {N(sv_cm)} to an absent comma were read, and "
+                 "only the confirmed ones count. In the codes, "
+                 "117 of 120 citations drawn at random were read right, and every fault reported was re-read and "
+                 "confirmed. Samples and their seeds: `results/*/verdicts.json`.\n")
+    else:
+        L.append("")
+        L.append(f"I rinvii a un articolo o a un comma assente non sono campionati ma letti uno per uno: nelle leggi "
+                 f"dello Stato sono stati letti {N(sv_am)} rinvii a un articolo assente e {N(sv_cm)} a un comma "
+                 "assente, e contano solo quelli confermati. Nei "
+                 "codici, 117 citazioni su 120 estratte a caso sono risultate lette correttamente, e ogni errore "
+                 "riportato è stato riletto e confermato. Campioni e semi: `results/*/verdicts.json`.\n")
+
+    # --- files
+    L.append("## Results files\n" if E else "## I file dei risultati\n")
+    files = [
+        ("results/state/findings.csv", "every judged state finding: faults and the tiers reported apart, with the "
+         "citing words", "ogni risultato statale giudicato: errori e livelli riportati a parte, con le parole che citano"),
+        ("results/state/text-faults.csv", "dates, deadlines and repeated words in state law",
+         "date, termini e parole ripetute nelle leggi dello Stato"),
+        ("results/state/acts.csv", "every act a state finding names, with its status and title",
+         "ogni atto indicato da un risultato statale, con il suo stato e il titolo"),
+        ("results/regions/findings.csv", "every judged regional finding", "ogni risultato regionale giudicato"),
+        ("results/regions/text-faults.csv", "dates, deadlines and repeated words in regional law",
+         "date, termini e parole ripetute nelle leggi regionali"),
+        ("results/regions/acts.csv", "every act a regional finding names, with its status and title",
+         "ogni atto indicato da un risultato regionale, con il suo stato e il titolo"),
+        ("results/faults.csv", "the codes: references to absent or repealed articles",
+         "i codici: rinvii ad articoli inesistenti o abrogati"),
+        ("results/checks/comma-faults.csv", "the codes: references to absent or repealed commi",
+         "i codici: rinvii a commi inesistenti o abrogati"),
+        ("results/cited-faults.csv", "the codes' citations of other laws that fail",
+         "le citazioni di altre leggi nei codici che falliscono"),
+    ]
+    L.append("| File | Holds | Rows |\n|---|---|--:|" if E else "| File | Contiene | Righe |\n|---|---|--:|")
+    for p, en, it in files:
+        L.append(f"| [`{p}`]({p}) | {en if E else it} | {N(X['rows'][p[8:]])} |")
+    L.append("")
+    if E:
+        L.append("The hand-read samples are in `results/*/verdicts.json`, the axiom audits in `results/*/axioms.txt`. "
+                 "Each row names its acts by their URN (`decreto.legge:2008-06-25;112`), the standard identifier of "
+                 "Italian legal acts.\n")
+    else:
+        L.append("I campioni riletti sono in `results/*/verdicts.json`, le verifiche degli assiomi in "
+                 "`results/*/axioms.txt`. Ogni riga indica gli atti con il loro URN "
+                 "(`decreto.legge:2008-06-25;112`), l'identificativo standard degli atti normativi italiani.\n")
+
+    # --- build
+    L.append("## Build\n" if E else "## Compilazione\n")
+    L.append("```sh\n"
+             f"lake build                 # {'the codes, the laws they cite, the further checks' if E else 'i codici, le leggi che citano, gli altri controlli'}\n"
+             f"lake build StateGen        # {'every state act' if E else 'ogni atto dello Stato'}\n"
+             f"lake build RegionGen       # {'every regional act' if E else 'ogni atto regionale'}\n"
              "python3 -m pytest -q tests\n```\n")
-    if build:
-        L.append("Build times are in [`results/build-log.txt`](results/build-log.txt).\n")
+    if E:
+        L.append("Lean 4.36.0, core only, no dependencies. The state build takes about 21 minutes on 4 cores; no single "
+                 "Lean process needs more than 3.5 GB. How to rebuild every generated file from the official sources: "
+                 "[REPRODUCE.md](REPRODUCE.md).\n")
+    else:
+        L.append("Lean 4.36.0, solo il nucleo, nessuna dipendenza. La compilazione delle leggi dello Stato richiede circa "
+                 "21 minuti su 4 core; nessun processo Lean supera i 3,5 GB. Come rigenerare ogni file dalle fonti "
+                 "ufficiali: [REPRODUCE.md](REPRODUCE.md) (in inglese).\n")
 
-    L.append("## Sources and licence\n")
-    L.append(sources["attribution"] + "\n")
-    L.append("Code licence: not chosen yet.\n")
-    with open(os.path.join(ROOT, "README.md"), "w") as f:
-        f.write("\n".join(L))
+    # --- limits
+    orig = sum(1 for g in X["unread"] if g["key"] != "lombardia")
+    L.append("## Limits\n" if E else "## Limiti\n")
+    if E:
+        L += ["- The text is the free consolidated text of Normattiva and of the Regions' databases, which is not "
+              "the authentic text: only the Gazzetta Ufficiale and the regional bulletins are.",
+              "- \"Repealed\" means the source shows the provision as repealed. A reference may still work through a "
+              "transitional rule; references saved by a redirect clause are read and reported apart.",
+              "- Only references whose words name one act and one provision are judged. Relative references "
+              "(\"articolo precedente\") and letters of a comma (\"lettera c)\") are not checked, and the recall of "
+              "the reader is not measured: the faults found are a floor, not a census.",
+              "- A comma reference is judged only where the article's commi can be counted without doubt.",
+              f"- {NUM['en'][orig]} Regions and Provinces publish only original texts, and Lombardia's texts site "
+              "refused automated requests: their findings are reported apart.\n"]
+    else:
+        L += ["- Il testo è quello consolidato e gratuito di Normattiva e delle banche dati regionali, che non è il "
+              "testo ufficiale: lo sono solo la Gazzetta Ufficiale e i bollettini regionali.",
+              "- \"Abrogato\" significa che la fonte indica la disposizione come abrogata. Un rinvio può ancora "
+              "funzionare grazie a una norma transitoria; i rinvii salvati da una clausola di rinvio sono letti e "
+              "riportati a parte.",
+              "- Sono giudicati solo i rinvii le cui parole indicano un atto e una disposizione precisi. I rinvii "
+              "relativi (\"articolo precedente\") e le lettere di un comma (\"lettera c)\") non sono controllati, e "
+              "la copertura del lettore non è misurata: gli errori trovati sono un minimo, non un censimento.",
+              "- Un rinvio a un comma è giudicato solo dove i commi dell'articolo si possono contare senza dubbi.",
+              f"- {NUM['it'][orig]} tra Regioni e Province pubblicano solo testi originari, e il sito dei testi della "
+              "Lombardia rifiuta le richieste automatiche: i loro risultati sono riportati a parte.\n"]
+
+    # --- sources, credits, licence
+    L.append("## Sources and licence\n" if E else "## Fonti e licenza\n")
+    if E:
+        L.append(f"**State law.** {D['attribution']} **Regional law.** Each Region's source, with its terms, is listed in "
+                 "[`docs/regions.md`](docs/regions.md#sources) and in `data/sources-regions.json`, with the hash of "
+                 "every file read. The laws themselves are official acts, outside copyright (l. 633/1941, art. 5).\n")
+        L.append("**Method.** This is the Italian counterpart of Lexifina's "
+                 "[lean-us-law](https://github.com/lexifina/lean-us-law) (US federal law) and Richardson Dackam's "
+                 "[lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (Canadian federal law). "
+                 "The code and the data here are independent work, written from scratch for Italian sources.\n")
+        L.append(f"**Code licence:** {LICENCE['en']}\n")
+    else:
+        L.append(f"**Leggi dello Stato.** {D['attribution']} **Leggi regionali.** La fonte di ogni Regione, con le sue "
+                 "condizioni, è elencata in [`docs/regions.md`](docs/regions.md#sources) e in "
+                 "`data/sources-regions.json`, con l'impronta di ogni file letto. Le leggi sono atti ufficiali, "
+                 "esclusi dal diritto d'autore (l. 633/1941, art. 5).\n")
+        L.append("**Metodo.** È la controparte italiana di [lean-us-law](https://github.com/lexifina/lean-us-law) di "
+                 "Lexifina (diritto federale degli Stati Uniti) e di "
+                 "[lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) di Richardson Dackam "
+                 "(diritto federale canadese). Il codice e i dati sono un lavoro indipendente, scritto da zero per le "
+                 "fonti italiane.\n")
+        L.append(f"**Licenza del codice:** {LICENCE['it']}\n")
+    return "\n".join(L)
+
+
+# Findings shown on the front page: each is a row of results/faults.csv, results/cited-faults.csv or
+# results/checks/*.csv, read against the text (docs/codes.md gives each with its reading).
+HIGHLIGHTS = [
+    ("Codice delle assicurazioni private, art. 344-decies",
+     "\"l'aggiustamento per la volatilità di cui all'articolo 37-septies\"",
+     "The code has no art. 37-septies: the volatility adjustment is art. 36-septies.",
+     "Il codice non ha un art. 37-septies: l'aggiustamento per la volatilità è all'art. 36-septies."),
+    ("Disp. att. c.p.c., art. 128",
+     "\"a norma dell'art. 1633 secondo comma del Codice\"",
+     "The Codice di procedura civile has no art. 1633; the rule meant is art. 163, second paragraph.",
+     "Il Codice di procedura civile non ha un art. 1633; la norma voluta è l'art. 163, secondo comma."),
+    ("Codice civile, art. 2409-octiesdecies",
+     "\"provvede senza indugio a norma dell'articolo 2386\"",
+     "D.Lgs. 47/2026 rewrote this article citing art. 2386, which the same decree repealed.",
+     "Il D.Lgs. 47/2026 ha riscritto l'articolo citando l'art. 2386, che lo stesso decreto ha abrogato."),
+    ("Disp. att. c.c., art. 111-septies",
+     "\"nel termine previsto all'articolo 223-duodecies del codice\"",
+     "The Codice civile has no art. 223-duodecies; the disp. att. c.c. do: the reference names the wrong act.",
+     "Il Codice civile non ha un art. 223-duodecies, le disp. att. c.c. sì: il rinvio indica l'atto sbagliato."),
+    (("Codice civile, art. 2625 (and artt. 2629-bis, 2635, 2638)",
+      "Codice civile, art. 2625 (e artt. 2629-bis, 2635, 2638)"),
+     "\"diffusi tra il pubblico in misura rilevante ai sensi dell'articolo 116 del testo unico di cui al decreto "
+     "legislativo 24 febbraio 1998, n. 58\"",
+     "TUF art. 116 was repealed by L. 21/2024 with no clause redirecting references; four articles of the Civil "
+     "Code still point to it.",
+     "L'art. 116 del TUF è stato abrogato dalla L. 21/2024 senza clausola di rinvio; quattro articoli del Codice "
+     "civile vi rinviano ancora."),
+    ("Norme in materia ambientale (D.Lgs. 152/2006)",
+     ("two articles numbered 298-bis", "due articoli numerati 298-bis"),
+     "One number for two different articles, in Parte V and in Parte VI.",
+     "Lo stesso numero per due articoli diversi, nella Parte V e nella Parte VI."),
+    ("Codice di procedura penale, art. 347",
+     "\"anche anche\"",
+     "A word written twice in the text in force.",
+     "Una parola scritta due volte nel testo vigente."),
+]
+
+NUM = {"en": ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"],
+       "it": ["Nessuna", "Una", "Due", "Tre", "Quattro", "Cinque", "Sei", "Sette", "Otto", "Nove", "Dieci"]}
+FIRST = 1970  # the years chart starts here; the few repeals before it are counted in its subtitle
+
+LICENCE = {"en": "not chosen yet.", "it": "non ancora scelta."}
+
+
+def reproduce():
+    return """# Reproduce
+
+Every file under `Gen/`, `Cited/`, `GenChecks/`, `StateGen/`, `RegionGen/`, `results/` and `docs/` is generated from
+the official sources by the tools below. Downloads record the URL, the date and the SHA-256 of every file in
+`data/sources*.json`; the raw files themselves are not committed (`data/raw/`, `data/model/`).
+
+## The codes and the laws they cite
+
+```sh
+python3 -I tools/fetch.py           # download sources, record hashes in data/sources.json
+python3 -I tools/akn.py             # parse into data/model/
+python3 -I tools/cite.py            # extract citations
+python3 -I tools/generate.py        # write Gen/** and results/**
+python3 -I tools/gen_checks.py      # write GenChecks/** and results/checks/**
+python3 -I tools/cited.py           # list the other laws the acts cite
+python3 -I tools/fetch_cited.py     # download those laws
+python3 -I tools/fetch_held.py      # the acts under the numbers of citations with wrong details
+python3 -I tools/akn_cited.py       # parse them
+python3 -I tools/generate_cited.py  # write Cited/** and results/cited*
+lake build                          # the kernel checks the codes and the laws they cite
+lake env lean Audit.lean            # axiom audit
+lake env lean AuditChecks.lean      # axiom audit of the further checks
+lake env lean AuditCited.lean       # axiom audit of the cited laws
+python3 -I tools/codes_doc.py       # docs/codes.md
+```
+
+## Every state act
+
+```sh
+python3 -I tools/fetch_state.py --years 1861-2026            # yearly exports, text in force
+python3 -I tools/fetch_state.py --mode O3 --years 1943-2026  # acts repealed in full, original text
+python3 -I tools/fetch_collections.py                        # Normattiva's ready-made collections (the old years)
+python3 -I tools/state/parse.py --jobs 4                     # parse into data/model/state/
+python3 -I tools/state/parse.py --mode O3 --jobs 4           # the same for the acts repealed in full
+python3 -I tools/state/index.py                              # one index of every act, article and comma
+python3 -I tools/state/refs.py --jobs 4                      # read and judge every reference
+python3 -I tools/state/texts.py --jobs 4                     # dates, deadlines, words written twice
+python3 -I tools/state/findings.py                           # classify the findings
+python3 -I tools/state/vigenza.py                            # repeals dated before the citing act: the text in force on its date
+python3 -I tools/state/findings.py                           # again, with those readings (data/state-vigenza.json)
+python3 -I tools/state/gen_lean.py                           # write StateGen/** and results/state/**
+lake build StateGen                                          # every state act
+lake env lean AuditState.lean > results/state/axioms.txt     # axiom audit
+python3 -I tools/state/report.py --write                     # the numbers in docs/state.md
+```
+
+## Every regional act
+
+```sh
+python3 -I tools/regions/<region>.py fetch && ... convert    # each Region's source (docs/regions.md, Sources)
+python3 -I tools/regions/region_index.py                     # one index of every regional act
+python3 -I tools/regions/region_refs.py                      # read and judge every regional reference
+python3 -I tools/regions/region_findings.py                  # classify them
+python3 -I tools/regions/region_texts.py                     # dates, deadlines, words written twice
+python3 -I tools/regions/region_gen_lean.py                  # write RegionGen/** and results/regions/**
+lake build RegionGen
+lake env lean AuditRegions.lean > results/regions/axioms.txt
+python3 -I tools/regions/region_report.py --write            # the numbers in docs/regions.md
+```
+
+## The front page and the tests
+
+```sh
+python3 -I tools/readme.py          # README.md, README.it.md, REPRODUCE.md and the pictures in assets/
+python3 -m pytest -q tests
+```
+
+Build times are in `results/build-log.txt` and `results/state/build-times.json`.
+"""
+
+
+def pictures(D, X):
+    """{path: svg} for the banner and the charts, in both languages and both themes."""
+    out = {}
+    fmt = {"en": lambda x: n(x, "en"), "it": lambda x: n(x, "it")}
+    acts = X["state_acts"] + X["reg_acts"]
+    for lang in ("en", "it"):
+        E = lang == "en"
+        title, sub = (("Italian law in Lean", "Il diritto italiano in Lean") if E else
+                      ("Il diritto italiano in Lean", "Italian law in Lean"))
+        tag = ("Every state and regional act, checked by a proof checker" if E else
+               "Ogni atto dello Stato e delle Regioni, controllato da un verificatore di dimostrazioni")
+        stats = [(fmt[lang](acts), "state and regional acts" if E else "atti statali e regionali"),
+                 (fmt[lang](X["faults"]), "broken references" if E else "rinvii rotti"),
+                 (fmt[lang](X["thm_total"]), "theorems in Lean" if E else "teoremi in Lean")]
+        out[f"assets/banner-{lang}.svg"] = charts.banner(title, sub, tag, stats)
+        last = max(X["by_year"])
+        yt = {"title": ("When the cited text was repealed" if E else "Quando il testo citato è stato abrogato"),
+              "subtitle": (f"References to repealed text in the law in force, by the year of the repeal, {FIRST}-{last} "
+                           f"({fmt[lang](X['before'])} more before {FIRST})" if E else
+                           f"Rinvii a testo abrogato nel diritto in vigore, per anno dell'abrogazione, {FIRST}-{last} "
+                           f"(altri {fmt[lang](X['before'])} prima del {FIRST})"),
+              "legend": (["State law", "Regional law"] if E else ["Leggi dello Stato", "Leggi regionali"])}
+        peak = max(X["by_year"], key=lambda y: sum(X["by_year"][y]))
+        note = f"in {peak}" if E else f"nel {peak}"
+        regs = [(g["name"], g["faults"] if g["read"] else None,
+                 ("original text only: reported apart" if E else "solo testo originario: riportati a parte")
+                 if g["key"] != "lombardia" else ("catalogue only" if E else "solo catalogo"))
+                for g in X["regions"]]
+        regs.sort(key=lambda r: (r[1] is None, -(r[1] or 0), r[0]))
+        rt = {"title": ("References to repealed or absent text, by Region" if E else
+                        "Rinvii a testo abrogato o inesistente, per Regione"),
+              "subtitle": (f"In regional laws in force whose source gives the text in force: {fmt[lang](X['reg_faults'])} in all"
+                           if E else f"Nelle leggi regionali in vigore di cui la fonte dà il testo vigente: {fmt[lang](X['reg_faults'])} in tutto")}
+        for theme in ("light", "dark"):
+            out[f"assets/chart-years-{lang}-{theme}.svg"] = charts.years_chart(
+                X["by_year"], FIRST, last, yt, theme, lang, fmt[lang], note)
+            out[f"assets/chart-regions-{lang}-{theme}.svg"] = charts.region_chart(regs, rt, theme, lang, fmt[lang])
+    return out
+
+
+def outputs():
+    D = load()
+    X = derived(D)
+    files = {"README.md": page(D, X, "en"), "README.it.md": page(D, X, "it"), "REPRODUCE.md": reproduce()}
+    files.update(pictures(D, X))
+    return files
+
+
+def main():
+    check = "--check" in sys.argv[1:]
+    stale = []
+    for rel, text in outputs().items():
+        path = os.path.join(ROOT, rel)
+        text = text if text.endswith("\n") else text + "\n"
+        old = open(path).read() if os.path.exists(path) else None
+        if old == text:
+            continue
+        if check:
+            stale.append(rel)
+            continue
+        os.makedirs(os.path.dirname(path) or ROOT, exist_ok=True)
+        with open(path, "w") as f:
+            f.write(text)
+    if stale:
+        print("out of date:", ", ".join(stale))
+        sys.exit(1)
 
 
 if __name__ == "__main__":

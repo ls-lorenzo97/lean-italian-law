@@ -1,7 +1,7 @@
 # All state law: references to dead text
 
-This page covers every state act on Normattiva, not only the codes. The method is the one the README
-describes for the codes, run over the whole collection.
+This page covers every state act on Normattiva, not only the codes. The method is the one
+[codes.md](codes.md) describes for the codes, run over the whole collection.
 
 **A fault, in one line:** a reference in the text in force of a live state act whose words name an
 act, article or comma that Normattiva's consolidated text shows as repealed or absent, and
