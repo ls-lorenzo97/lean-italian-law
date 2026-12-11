@@ -1,0 +1,1003 @@
+{
+ "judged_by": "Claude (the AI model that built this project), not a person",
+ "fix": "tools/cite.py reads an article number that follows a closed comma, letter or number list as a further article of the same citation ('articoli 22, commi 3 e 4, e 22-bis, comma 1, della legge ...'; '958, secondo comma, 961, ..., 971 e 973'). Guards, each with a test: the number must be above the article before it (otherwise it is a comma: '29-sexies, comma 9-bis, 9-bis.1'), and when the clause goes on in prose that names an act, no further article is taken.",
+ "effect": {
+  "base": "first-release 271f781",
+  "added": 965,
+  "by_class": {
+   "internal": 518,
+   "corpus": 233,
+   "outsideCorpus": 104,
+   "unresolved": 78,
+   "historical": 32
+  },
+  "lost": 0,
+  "target_changed": 0,
+  "checked_added": 751
+ },
+ "first_release": {
+  "checked_added": 149,
+  "read": 149,
+  "correct": 149,
+  "note": "every added citation of the Constitution, preleggi, c.c. and c.p. was read in its text"
+ },
+ "sample": {
+  "seed": 20261209,
+  "drawn": 100,
+  "correct": 100,
+  "wilson95_lower": 0.963,
+  "pool": "the 756 newly checked citations of all 48 acts on first-release e2b9537 with the fix; all 100 are still extracted with the same target on 9a2023a, and the 19 citations that 9a2023a added to the pool (17 of contratti23 art. 225, cnav 348 -> 347, cap 155 -> cds 226) were all read and are correct",
+  "rows": [
+   {
+    "citing": "consumo 140-octies",
+    "target": "cpc 669-13-0-0",
+    "item": [
+     999,
+     1012
+    ]
+   },
+   {
+    "citing": "regcpi 49",
+    "target": "cpi 181-0-0-0",
+    "item": [
+     1228,
+     1231
+    ]
+   },
+   {
+    "citing": "cp 32 quater",
+    "target": "cp 437-0-0-0",
+    "item": [
+     195,
+     198
+    ]
+   },
+   {
+    "citing": "cpa 62",
+    "target": "cpa 15-0-0-0",
+    "item": [
+     691,
+     693
+    ]
+   },
+   {
+    "citing": "cpp 54-ter",
+    "target": "cpp 371-2-0-0",
+    "item": [
+     139,
+     146
+    ]
+   },
+   {
+    "citing": "consumo 127-quater",
+    "target": "consumo 49-0-0-0",
+    "item": [
+     4254,
+     4256
+    ]
+   },
+   {
+    "citing": "privacy 166",
+    "target": "privacy 116-0-0-0",
+    "item": [
+     939,
+     942
+    ]
+   },
+   {
+    "citing": "privacy 166",
+    "target": "privacy 101-0-0-0",
+    "item": [
+     878,
+     881
+    ]
+   },
+   {
+    "citing": "privacy 166",
+    "target": "privacy 93-0-0-0",
+    "item": [
+     192,
+     194
+    ]
+   },
+   {
+    "citing": "cp 131 bis",
+    "target": "cp 609-11-0-0",
+    "item": [
+     1943,
+     1955
+    ]
+   },
+   {
+    "citing": "regcontratti 216",
+    "target": "contratti06 112-0-0-0",
+    "item": [
+     3010,
+     3013
+    ]
+   },
+   {
+    "citing": "antimafia 71",
+    "target": "cp 628-0-0-0",
+    "item": [
+     341,
+     344
+    ]
+   },
+   {
+    "citing": "com 2060",
+    "target": "com 2050-0-0-0",
+    "item": [
+     259,
+     263
+    ]
+   },
+   {
+    "citing": "cci 44",
+    "target": "cc 2482-2-0-0",
+    "item": [
+     2484,
+     2492
+    ]
+   },
+   {
+    "citing": "cci 44",
+    "target": "cc 2447-0-0-0",
+    "item": [
+     2478,
+     2482
+    ]
+   },
+   {
+    "citing": "cnav 669",
+    "target": "cpc 622-0-0-0",
+    "item": [
+     269,
+     272
+    ]
+   },
+   {
+    "citing": "com 2198-bis",
+    "target": "com 1503-0-0-0",
+    "item": [
+     2560,
+     2564
+    ]
+   },
+   {
+    "citing": "cci 20",
+    "target": "cc 2545-12-0-0",
+    "item": [
+     582,
+     596
+    ]
+   },
+   {
+    "citing": "com 2257",
+    "target": "com 546-0-0-0",
+    "item": [
+     858,
+     861
+    ]
+   },
+   {
+    "citing": "cci 270",
+    "target": "antimafia 35-0-2-0",
+    "item": [
+     1863,
+     1867
+    ]
+   },
+   {
+    "citing": "cpc 447 bis",
+    "target": "cpc 422-0-0-0",
+    "item": [
+     190,
+     193
+    ]
+   },
+   {
+    "citing": "tua 179",
+    "target": "tua 178-0-0-0",
+    "item": [
+     521,
+     524
+    ]
+   },
+   {
+    "citing": "privacy 166",
+    "target": "privacy 92-0-0-0",
+    "item": [
+     819,
+     821
+    ]
+   },
+   {
+    "citing": "cad 18-bis",
+    "target": "cad 50-0-0-0",
+    "item": [
+     2706,
+     2708
+    ]
+   },
+   {
+    "citing": "consumo 127-quater",
+    "target": "consumo 49-0-0-0",
+    "item": [
+     3690,
+     3692
+    ]
+   },
+   {
+    "citing": "protciv 33",
+    "target": "cts 53-0-0-0",
+    "item": [
+     364,
+     366
+    ]
+   },
+   {
+    "citing": "dacc 255",
+    "target": "cc 2659-0-0-0",
+    "item": [
+     207,
+     211
+    ]
+   },
+   {
+    "citing": "cp 577",
+    "target": "cp 89-0-0-0",
+    "item": [
+     1090,
+     1092
+    ]
+   },
+   {
+    "citing": "cpc 447 bis",
+    "target": "cpc 430-0-0-0",
+    "item": [
+     274,
+     277
+    ]
+   },
+   {
+    "citing": "com 2198-ter",
+    "target": "com 1502-0-0-0",
+    "item": [
+     7224,
+     7228
+    ]
+   },
+   {
+    "citing": "cp 640 quater",
+    "target": "cp 640-3-0-0",
+    "item": [
+     80,
+     87
+    ]
+   },
+   {
+    "citing": "com 622",
+    "target": "com 923-0-0-0",
+    "item": [
+     526,
+     529
+    ]
+   },
+   {
+    "citing": "com 1911",
+    "target": "com 1077-0-0-0",
+    "item": [
+     489,
+     493
+    ]
+   },
+   {
+    "citing": "cpc 186 bis",
+    "target": "cpc 178-0-0-0",
+    "item": [
+     535,
+     538
+    ]
+   },
+   {
+    "citing": "privacy 166",
+    "target": "privacy 79-0-0-0",
+    "item": [
+     807,
+     809
+    ]
+   },
+   {
+    "citing": "cce 98-undevicies",
+    "target": "cce 98-18-0-0",
+    "item": [
+     364,
+     380
+    ]
+   },
+   {
+    "citing": "cpc 447 bis",
+    "target": "cpc 440-0-0-0",
+    "item": [
+     323,
+     326
+    ]
+   },
+   {
+    "citing": "dacc 38",
+    "target": "cc 268-0-0-0",
+    "item": [
+     613,
+     616
+    ]
+   },
+   {
+    "citing": "tua 190",
+    "target": "tua 233-0-0-0",
+    "item": [
+     2328,
+     2331
+    ]
+   },
+   {
+    "citing": "dacc 75",
+    "target": "cc 1216-0-0-0",
+    "item": [
+     77,
+     81
+    ]
+   },
+   {
+    "citing": "cc 1138",
+    "target": "cc 1131-0-0-0",
+    "item": [
+     985,
+     989
+    ]
+   },
+   {
+    "citing": "cbc 146",
+    "target": "cbc 141-2-0-0",
+    "item": [
+     4030,
+     4037
+    ]
+   },
+   {
+    "citing": "cds 202",
+    "target": "cds 148-0-0-0",
+    "item": [
+     1965,
+     1968
+    ]
+   },
+   {
+    "citing": "cp 32 quater",
+    "target": "cp 452-4-0-0",
+    "item": [
+     220,
+     230
+    ]
+   },
+   {
+    "citing": "cp 131 bis",
+    "target": "cp 317-0-0-0",
+    "item": [
+     1587,
+     1590
+    ]
+   },
+   {
+    "citing": "antimafia 71",
+    "target": "cp 648-3-0-0",
+    "item": [
+     409,
+     416
+    ]
+   },
+   {
+    "citing": "cap 126",
+    "target": "cap 146-0-0-0",
+    "item": [
+     1397,
+     1400
+    ]
+   },
+   {
+    "citing": "dacc 38",
+    "target": "cc 277-0-0-0",
+    "item": [
+     618,
+     621
+    ]
+   },
+   {
+    "citing": "cci 25-quater",
+    "target": "cci 25-0-0-0",
+    "item": [
+     2577,
+     2579
+    ]
+   },
+   {
+    "citing": "antimafia 71",
+    "target": "cp 379-0-0-0",
+    "item": [
+     244,
+     247
+    ]
+   },
+   {
+    "citing": "cpp 441-bis",
+    "target": "cpp 441-0-0-0",
+    "item": [
+     60,
+     63
+    ]
+   },
+   {
+    "citing": "cbc 56",
+    "target": "cbc 55-0-0-0",
+    "item": [
+     245,
+     247
+    ]
+   },
+   {
+    "citing": "dacc 73",
+    "target": "cc 1214-0-0-0",
+    "item": [
+     97,
+     101
+    ]
+   },
+   {
+    "citing": "cci 342",
+    "target": "cci 90-0-0-0",
+    "item": [
+     173,
+     175
+    ]
+   },
+   {
+    "citing": "cpp 521-bis",
+    "target": "cpp 517-0-0-0",
+    "item": [
+     126,
+     129
+    ]
+   },
+   {
+    "citing": "cp 166",
+    "target": "cp 317-0-0-0",
+    "item": [
+     159,
+     162
+    ]
+   },
+   {
+    "citing": "cpp 444",
+    "target": "cp 319-4-0-0",
+    "item": [
+     3896,
+     3906
+    ]
+   },
+   {
+    "citing": "cci 342",
+    "target": "cci 100-0-0-0",
+    "item": [
+     186,
+     189
+    ]
+   },
+   {
+    "citing": "cp 32 quater",
+    "target": "cp 353-0-0-0",
+    "item": [
+     166,
+     169
+    ]
+   },
+   {
+    "citing": "dacc 51 bis",
+    "target": "cc 528-0-0-0",
+    "item": [
+     114,
+     117
+    ]
+   },
+   {
+    "citing": "cap 56",
+    "target": "cc 2349-0-0-0",
+    "item": [
+     804,
+     808
+    ]
+   },
+   {
+    "citing": "consumo 140-octies",
+    "target": "cpc 669-12-0-0",
+    "item": [
+     983,
+     996
+    ]
+   },
+   {
+    "citing": "regcontratti 237",
+    "target": "regcontratti 234-0-0-0",
+    "item": [
+     609,
+     612
+    ]
+   },
+   {
+    "citing": "cp 322 bis",
+    "target": "cp 321-0-0-0",
+    "item": [
+     2105,
+     2108
+    ]
+   },
+   {
+    "citing": "cc 2479 ter",
+    "target": "cc 2434-2-0-0",
+    "item": [
+     1312,
+     1320
+    ]
+   },
+   {
+    "citing": "cci 25-quater",
+    "target": "cci 19-0-0-0",
+    "item": [
+     2527,
+     2529
+    ]
+   },
+   {
+    "citing": "dacc 90",
+    "target": "dacc 87-0-0-0",
+    "item": [
+     316,
+     318
+    ]
+   },
+   {
+    "citing": "cpp 384-bis",
+    "target": "cp 612-2-0-0",
+    "item": [
+     1723,
+     1730
+    ]
+   },
+   {
+    "citing": "consumo 135-quaterdecies",
+    "target": "consumo 135-12-0-0",
+    "item": [
+     396,
+     409
+    ]
+   },
+   {
+    "citing": "privacy 166",
+    "target": "privacy 99-0-0-0",
+    "item": [
+     853,
+     855
+    ]
+   },
+   {
+    "citing": "cc 1138",
+    "target": "cc 1119-0-0-0",
+    "item": [
+     967,
+     971
+    ]
+   },
+   {
+    "citing": "cci 44",
+    "target": "cc 2482-3-0-0",
+    "item": [
+     2526,
+     2534
+    ]
+   },
+   {
+    "citing": "com 2257",
+    "target": "com 2188-5-0-0",
+    "item": [
+     877,
+     891
+    ]
+   },
+   {
+    "citing": "cp 32 quater",
+    "target": "cp 644-0-0-0",
+    "item": [
+     329,
+     332
+    ]
+   },
+   {
+    "citing": "cci 25-quater",
+    "target": "cci 14-0-0-0",
+    "item": [
+     2472,
+     2474
+    ]
+   },
+   {
+    "citing": "turismo 51 septies",
+    "target": "turismo 38-0-0-0",
+    "item": [
+     417,
+     419
+    ]
+   },
+   {
+    "citing": "antimafia 71",
+    "target": "cp 698-0-0-0",
+    "item": [
+     753,
+     756
+    ]
+   },
+   {
+    "citing": "cc 957",
+    "target": "cc 961-0-0-0",
+    "item": [
+     207,
+     210
+    ]
+   },
+   {
+    "citing": "cp 32 quater",
+    "target": "cp 316-3-0-0",
+    "item": [
+     79,
+     86
+    ]
+   },
+   {
+    "citing": "dacc 255",
+    "target": "cc 2664-0-0-0",
+    "item": [
+     213,
+     217
+    ]
+   },
+   {
+    "citing": "cp 166",
+    "target": "cp 322-0-0-0",
+    "item": [
+     227,
+     230
+    ]
+   },
+   {
+    "citing": "cpp 444",
+    "target": "cp 319-3-0-0",
+    "item": [
+     3887,
+     3894
+    ]
+   },
+   {
+    "citing": "cpp 154",
+    "target": "cpp 601-0-0-0",
+    "item": [
+     1721,
+     1724
+    ]
+   },
+   {
+    "citing": "cc 2479 ter",
+    "target": "cc 2378-0-0-0",
+    "item": [
+     1285,
+     1289
+    ]
+   },
+   {
+    "citing": "consumo 59-bis",
+    "target": "consumo 67-0-0-0",
+    "item": [
+     291,
+     293
+    ]
+   },
+   {
+    "citing": "privacy 166",
+    "target": "privacy 128-0-0-0",
+    "item": [
+     219,
+     222
+    ]
+   },
+   {
+    "citing": "dacc 177",
+    "target": "cc 1550-0-0-0",
+    "item": [
+     53,
+     57
+    ]
+   },
+   {
+    "citing": "dacc 38",
+    "target": "cc 316-0-0-0",
+    "item": [
+     640,
+     643
+    ]
+   },
+   {
+    "citing": "cci 64-bis",
+    "target": "cci 110-0-0-0",
+    "item": [
+     3781,
+     3784
+    ]
+   },
+   {
+    "citing": "protciv 40",
+    "target": "cts 5-0-0-0",
+    "item": [
+     370,
+     371
+    ]
+   },
+   {
+    "citing": "cpp 452",
+    "target": "cpp 441-2-0-0",
+    "item": [
+     450,
+     457
+    ]
+   },
+   {
+    "citing": "privacy 166",
+    "target": "privacy 105-0-0-0",
+    "item": [
+     883,
+     886
+    ]
+   },
+   {
+    "citing": "cpmg 299",
+    "target": "cpmg 265-0-0-0",
+    "item": [
+     186,
+     189
+    ]
+   },
+   {
+    "citing": "cpp 746-ter",
+    "target": "cpp 304-0-0-0",
+    "item": [
+     1188,
+     1191
+    ]
+   },
+   {
+    "citing": "cp 131 bis",
+    "target": "cp 391-2-0-0",
+    "item": [
+     1669,
+     1676
+    ]
+   },
+   {
+    "citing": "cp 131 bis",
+    "target": "cp 609-4-0-0",
+    "item": [
+     1916,
+     1926
+    ]
+   },
+   {
+    "citing": "cap 113",
+    "target": "cap 111-0-0-0",
+    "item": [
+     415,
+     418
+    ]
+   },
+   {
+    "citing": "com 2262-bis",
+    "target": "com 1811-2-0-0",
+    "item": [
+     3945,
+     3953
+    ]
+   },
+   {
+    "citing": "cap 30-ter",
+    "target": "cap 216-7-0-0",
+    "item": [
+     2926,
+     2937
+    ]
+   },
+   {
+    "citing": "com 2198-ter",
+    "target": "com 1501-0-0-0",
+    "item": [
+     7438,
+     7442
+    ]
+   }
+  ],
+  "note_271f781": "On first-release 271f781, 98 of the 100 are still checked additions with the same target; 2 (protciv 33 -> cts 53, protciv 40 -> cts 5) sit in source notes after the rubric and are now set aside as historical."
+ },
+ "false_findings_before_the_guards": "A first run gave 8 references to missing articles and 2 to repealed ones that were wrong: commi after a nested qualifier ('commi 2, lettera c), 2-bis e 7'; 'commi 2, ultimo periodo, 3, 4'), a list of commi after a singular 'comma' ('comma 9-bis, 9-bis.1, 9-ter'), and a list in cpp 33-bis whose act ('del codice penale') comes after a range. The guards removed all of them.",
+ "new_faults": {
+  "of": 11,
+  "confirmed": 11,
+  "rows": [
+   {
+    "id": 337,
+    "kind": "toRepealed",
+    "citing": "cc 957",
+    "target": "cc 962",
+    "verdict": "confirmed",
+    "note": "'articoli 958, secondo comma, 961, secondo comma, 962, 965, 968, 971 e 973': art. 962 was repealed by L. 22 luglio 1966, n. 607, art. 18, comma 2; that law has no redirect clause (results/redirect-check.json)."
+   },
+   {
+    "id": 2085,
+    "kind": "toRepealed",
+    "citing": "cp 517 ter",
+    "target": "cp 517-bis",
+    "verdict": "confirmed",
+    "note": "'articoli 474-bis, 474-ter, secondo comma, e 517-bis, secondo comma': art. 517-bis was repealed by L. 21 aprile 2026, n. 75, art. 1, which moved the closure rule to new art. 517-octies, updated other references but not this one, and has no redirect clause (results/redirect-check.json)."
+   },
+   {
+    "id": 9930,
+    "kind": "toRepealed",
+    "citing": "privacy 186",
+    "target": "privacy 150",
+    "verdict": "confirmed",
+    "note": "'articoli 149, comma 8, e 150, comma 2': entry-into-force provision of the original code; art. 150 was repealed by D.Lgs. 10 agosto 2018, n. 101."
+   },
+   {
+    "id": 15892,
+    "kind": "toRepealed",
+    "citing": "com 655",
+    "target": "com 1100",
+    "verdict": "confirmed",
+    "note": "'articoli 726, 728, 729, 732, 833, comma 1-ter, 1100 e 1137-bis': art. 1100 was repealed by D.Lgs. 23 novembre 2023, n. 185."
+   },
+   {
+    "id": 16664,
+    "kind": "toRepealed",
+    "citing": "com 1911",
+    "target": "com 1077",
+    "verdict": "confirmed",
+    "note": "'articoli 1076, comma 1, e 1077': art. 1077 was repealed by L. 23 dicembre 2014, n. 190."
+   },
+   {
+    "id": 17417,
+    "kind": "toRepealed",
+    "citing": "com 2257",
+    "target": "com 980",
+    "verdict": "confirmed",
+    "note": "'articoli 286, comma 3-bis, ..., 546, comma 5, 980, 2188-quinquies, comma 5, ... del decreto legislativo n. 66 del 2010': art. 980 was repealed by D.Lgs. 24 novembre 2023, n. 192."
+   },
+   {
+    "id": 17742,
+    "kind": "toRepealed",
+    "citing": "regcontratti 16",
+    "target": "contratti06 92",
+    "verdict": "confirmed",
+    "note": "The regulation (D.P.R. 207/2010) cites 'il codice', D.Lgs. 163/2006, which D.Lgs. 18 aprile 2016, n. 50 repealed as a whole; the article named after the comma qualifier is read correctly."
+   },
+   {
+    "id": 17863,
+    "kind": "toRepealed",
+    "citing": "regcontratti 74",
+    "target": "contratti06 40",
+    "verdict": "confirmed",
+    "note": "The regulation (D.P.R. 207/2010) cites 'il codice', D.Lgs. 163/2006, which D.Lgs. 18 aprile 2016, n. 50 repealed as a whole; the article named after the comma qualifier is read correctly."
+   },
+   {
+    "id": 17881,
+    "kind": "toRepealed",
+    "citing": "regcontratti 78",
+    "target": "contratti06 39",
+    "verdict": "confirmed",
+    "note": "The regulation (D.P.R. 207/2010) cites 'il codice', D.Lgs. 163/2006, which D.Lgs. 18 aprile 2016, n. 50 repealed as a whole; the article named after the comma qualifier is read correctly."
+   },
+   {
+    "id": 17968,
+    "kind": "toRepealed",
+    "citing": "regcontratti 94",
+    "target": "contratti06 36",
+    "verdict": "confirmed",
+    "note": "The regulation (D.P.R. 207/2010) cites 'il codice', D.Lgs. 163/2006, which D.Lgs. 18 aprile 2016, n. 50 repealed as a whole; the article named after the comma qualifier is read correctly."
+   },
+   {
+    "id": 17987,
+    "kind": "toRepealed",
+    "citing": "regcontratti 216",
+    "target": "contratti06 112",
+    "verdict": "confirmed",
+    "note": "The regulation (D.P.R. 207/2010) cites 'il codice', D.Lgs. 163/2006, which D.Lgs. 18 aprile 2016, n. 50 repealed as a whole; the article named after the comma qualifier is read correctly."
+   }
+  ],
+  "now_historical": {
+   "count": 17,
+   "note": "Read and confirmed on 9a2023a: contratti23 art. 225 keeps provisions of the 2016 code in force for a transition. On 271f781 they are set aside as historical, reason 'repealed by the citing act itself' (results/historical.csv), so they are no longer reported as faults.",
+   "rows": [
+    {
+     "citing": "contratti23 225",
+     "target": "contratti16 129"
+    },
+    {
+     "citing": "contratti23 225",
+     "target": "contratti16 29"
+    },
+    {
+     "citing": "contratti23 225",
+     "target": "contratti16 40"
+    },
+    {
+     "citing": "contratti23 225",
+     "target": "contratti16 41"
+    },
+    {
+     "citing": "contratti23 225",
+     "target": "contratti16 44"
+    },
+    {
+     "citing": "contratti23 225",
+     "target": "contratti16 52"
+    },
+    {
+     "citing": "contratti23 225",
+     "target": "contratti16 53"
+    },
+    {
+     "citing": "contratti23 225",
+     "target": "contratti16 58"
+    },
+    {
+     "citing": "contratti23 225",
+     "target": "contratti16 74"
+    },
+    {
+     "citing": "contratti23 225",
+     "target": "contratti16 81"
+    },
+    {
+     "citing": "contratti23 225",
+     "target": "contratti16 85"
+    },
+    {
+     "citing": "contratti23 225",
+     "target": "contratti16 105"
+    },
+    {
+     "citing": "contratti23 225",
+     "target": "contratti16 111"
+    },
+    {
+     "citing": "contratti23 225",
+     "target": "contratti16 213"
+    },
+    {
+     "citing": "contratti23 225",
+     "target": "contratti16 214"
+    },
+    {
+     "citing": "contratti23 225",
+     "target": "contratti16 83"
+    },
+    {
+     "citing": "contratti23 225",
+     "target": "contratti16 216"
+    }
+   ]
+  }
+ }
+}

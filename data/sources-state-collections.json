@@ -1,0 +1,95 @@
+{
+ "attribution": "Fonte: Normattiva (https://www.normattiva.it), Istituto Poligrafico e Zecca dello Stato, licenza CC BY 4.0",
+ "collections": {
+  "Regi decreti": {
+   "collection": "Regi decreti",
+   "request": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-preconfezionata?nome=Regi+decreti&formato=AKN&formatoRichiesta=V",
+   "file": "data/raw/state/V/zz-regi-decreti.zip",
+   "xml_files": 90983,
+   "bytes": 354954944,
+   "sha256": "cdac46abeccfeb2919dd64adc8321dcfbb2a9122ce0aa5030d89eebfe388820b",
+   "retrieved": "2026-12-10T02:59:21+00:00"
+  },
+  "Regi decreti legislativi": {
+   "collection": "Regi decreti legislativi",
+   "request": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-preconfezionata?nome=Regi+decreti+legislativi&formato=AKN&formatoRichiesta=V",
+   "file": "data/raw/state/V/zz-regi-decreti-legislativi.zip",
+   "xml_files": 120,
+   "bytes": 492939,
+   "sha256": "1cd1f3dc7fef9f6524419890f96795cbb07b56eaf1cb07451e7e7df8bb097a31",
+   "retrieved": "2026-12-10T02:59:26+00:00"
+  },
+  "Decreti legislativi luogotenenziali": {
+   "collection": "Decreti legislativi luogotenenziali",
+   "request": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-preconfezionata?nome=Decreti+legislativi+luogotenenziali&formato=AKN&formatoRichiesta=V",
+   "file": "data/raw/state/V/zz-decreti-legislativi-luogotenenziali.zip",
+   "xml_files": 1216,
+   "bytes": 3608774,
+   "sha256": "881fbe7e9e738d47f38756d6bdc13b9a2bfaf36b7c0feb186781d674a332009f",
+   "retrieved": "2026-12-10T02:59:31+00:00"
+  },
+  "DPR": {
+   "collection": "DPR",
+   "request": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-preconfezionata?nome=DPR&formato=AKN&formatoRichiesta=V",
+   "file": "data/raw/state/V/zz-dpr.zip",
+   "xml_files": 47764,
+   "bytes": 183809060,
+   "sha256": "2e25aa322dd306aed0a7c63e534947d4914c13c965850aa5ab34c640cc18de6b",
+   "retrieved": "2026-12-10T03:02:25+00:00"
+  },
+  "DL e leggi di conversione": {
+   "collection": "DL e leggi di conversione",
+   "request": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-preconfezionata?nome=DL+e+leggi+di+conversione&formato=AKN&formatoRichiesta=V",
+   "file": "data/raw/state/V/zz-dl-e-leggi-di-conversione.zip",
+   "xml_files": 9760,
+   "bytes": 59784347,
+   "sha256": "f13699b0835456903ecbd5e3708ef0632017e5f9fd882c5729e54ba711ecdad3",
+   "retrieved": "2026-12-10T03:03:36+00:00"
+  },
+  "Leggi costituzionali": {
+   "collection": "Leggi costituzionali",
+   "request": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-preconfezionata?nome=Leggi+costituzionali&formato=AKN&formatoRichiesta=V",
+   "file": "data/raw/state/V/zz-leggi-costituzionali.zip",
+   "xml_files": 50,
+   "bytes": 313481,
+   "sha256": "1aa0ae2281c878a1075968f7518d6756e27dd1f5f5dfa73c021423df35f8dbd1",
+   "retrieved": "2026-12-10T03:03:38+00:00"
+  },
+  "Testi Unici": {
+   "collection": "Testi Unici",
+   "request": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-preconfezionata?nome=Testi+Unici&formato=AKN&formatoRichiesta=V",
+   "file": "data/raw/state/V/zz-testi-unici.zip",
+   "xml_files": 257,
+   "bytes": 10075098,
+   "sha256": "487b2595759cd21792105301ddb5f78ae737b25b4a75e2e29aaba89106c9e76e",
+   "retrieved": "2026-12-10T03:03:50+00:00"
+  },
+  "Codici": {
+   "collection": "Codici",
+   "request": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-preconfezionata?nome=Codici&formato=AKN&formatoRichiesta=V",
+   "file": "data/raw/state/V/zz-codici.zip",
+   "xml_files": 40,
+   "bytes": 10624503,
+   "sha256": "42b067217076b1c46868cae2308daa92daaf5ee6e86bbe0403dcd5e817e243e7",
+   "retrieved": "2026-12-10T03:04:01+00:00"
+  },
+  "Leggi di ratifica": {
+   "collection": "Leggi di ratifica",
+   "request": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-preconfezionata?nome=Leggi+di+ratifica&formato=AKN&formatoRichiesta=V",
+   "file": "data/raw/state/V/zz-leggi-di-ratifica.zip",
+   "xml_files": 2337,
+   "bytes": 31269603,
+   "sha256": "a217c83d383bcc71c453db1571671594cc27fb2d7a3994867c3aab7107bf7dfb",
+   "retrieved": "2026-12-10T03:04:56+00:00"
+  },
+  "Atti normativi abrogati (in originale)": {
+   "collection": "Atti normativi abrogati (in originale)",
+   "request": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-preconfezionata?nome=Atti+normativi+abrogati+%28in+originale%29&formato=AKN&formatoRichiesta=O",
+   "file": "data/raw/state/O3/zz-atti-normativi-abrogati-in-originale.zip",
+   "xml_files": 123869,
+   "bytes": 476605854,
+   "sha256": "c232f01118a26594385f6f31ba8abf289826ced9c325cb4d1d2672a90bfdfe8f",
+   "retrieved": "2026-12-10T03:12:49+00:00"
+  }
+ }
+}

@@ -1,0 +1,418 @@
+'Gen.Acts.Antimafia.wf' does not depend on any axioms
+'Gen.Acts.Cad.wf' does not depend on any axioms
+'Gen.Acts.Cap.wf' does not depend on any axioms
+'Gen.Acts.Cbc.wf' does not depend on any axioms
+'Gen.Acts.Cc.wf' does not depend on any axioms
+'Gen.Acts.Cce.wf' does not depend on any axioms
+'Gen.Acts.Cci.wf' does not depend on any axioms
+'Gen.Acts.Cds.wf' does not depend on any axioms
+'Gen.Acts.Cgc.wf' does not depend on any axioms
+'Gen.Acts.Cgcatt.wf' does not depend on any axioms
+'Gen.Acts.Cgctrans.wf' does not depend on any axioms
+'Gen.Acts.Cnav.wf' does not depend on any axioms
+'Gen.Acts.Com.wf' does not depend on any axioms
+'Gen.Acts.Consumo.wf' does not depend on any axioms
+'Gen.Acts.Contratti06.wf' does not depend on any axioms
+'Gen.Acts.Contratti16.wf' does not depend on any axioms
+'Gen.Acts.Contratti23.wf' does not depend on any axioms
+'Gen.Acts.Cost.wf' does not depend on any axioms
+'Gen.Acts.CostDisp.wf' does not depend on any axioms
+'Gen.Acts.Cp.wf' does not depend on any axioms
+'Gen.Acts.Cpa.wf' does not depend on any axioms
+'Gen.Acts.Cpaatt.wf' does not depend on any axioms
+'Gen.Acts.Cpacoord.wf' does not depend on any axioms
+'Gen.Acts.Cpatrans.wf' does not depend on any axioms
+'Gen.Acts.Cpc.wf' does not depend on any axioms
+'Gen.Acts.Cpi.wf' does not depend on any axioms
+'Gen.Acts.Cpmg.wf' does not depend on any axioms
+'Gen.Acts.Cpmp.wf' does not depend on any axioms
+'Gen.Acts.Cpo.wf' does not depend on any axioms
+'Gen.Acts.Cpost.wf' does not depend on any axioms
+'Gen.Acts.Cpp.wf' does not depend on any axioms
+'Gen.Acts.Cts.wf' does not depend on any axioms
+'Gen.Acts.Dacc.wf' does not depend on any axioms
+'Gen.Acts.Dacpc.wf' does not depend on any axioms
+'Gen.Acts.Dacpm.wf' does not depend on any axioms
+'Gen.Acts.Dacpp.wf' does not depend on any axioms
+'Gen.Acts.Incentivi.wf' does not depend on any axioms
+'Gen.Acts.Nautica.wf' does not depend on any axioms
+'Gen.Acts.Preleggi.wf' does not depend on any axioms
+'Gen.Acts.Privacy.wf' does not depend on any axioms
+'Gen.Acts.Protciv.wf' does not depend on any axioms
+'Gen.Acts.Ptrib.wf' does not depend on any axioms
+'Gen.Acts.Regcds.wf' does not depend on any axioms
+'Gen.Acts.Regcontratti.wf' does not depend on any axioms
+'Gen.Acts.Regcpi.wf' does not depend on any axioms
+'Gen.Acts.Regcpp.wf' does not depend on any axioms
+'Gen.Acts.Regnav.wf' does not depend on any axioms
+'Gen.Acts.Tua.wf' does not depend on any axioms
+'Gen.Acts.Turismo.wf' does not depend on any axioms
+'Gen.Numbering.antimafia_gaps' depends on axioms: [propext]
+'Gen.Numbering.antimafia_needs' does not depend on any axioms
+'Gen.Numbering.antimafia_order' does not depend on any axioms
+'Gen.Numbering.cad_gaps' depends on axioms: [propext]
+'Gen.Numbering.cad_needs' does not depend on any axioms
+'Gen.Numbering.cad_order' does not depend on any axioms
+'Gen.Numbering.cap_gaps' depends on axioms: [propext]
+'Gen.Numbering.cap_needs' does not depend on any axioms
+'Gen.Numbering.cap_order' does not depend on any axioms
+'Gen.Numbering.cbc_gaps' depends on axioms: [propext]
+'Gen.Numbering.cbc_needs' does not depend on any axioms
+'Gen.Numbering.cbc_order' does not depend on any axioms
+'Gen.Numbering.cc_gaps' depends on axioms: [propext]
+'Gen.Numbering.cc_needs' does not depend on any axioms
+'Gen.Numbering.cc_order' does not depend on any axioms
+'Gen.Numbering.cce_gaps' depends on axioms: [propext]
+'Gen.Numbering.cce_needs' does not depend on any axioms
+'Gen.Numbering.cce_order' does not depend on any axioms
+'Gen.Numbering.cci_gaps' depends on axioms: [propext]
+'Gen.Numbering.cci_needs' does not depend on any axioms
+'Gen.Numbering.cci_order' does not depend on any axioms
+'Gen.Numbering.cds_gaps' depends on axioms: [propext]
+'Gen.Numbering.cds_needs' does not depend on any axioms
+'Gen.Numbering.cds_order' does not depend on any axioms
+'Gen.Numbering.cgc_gaps' depends on axioms: [propext]
+'Gen.Numbering.cgc_needs' does not depend on any axioms
+'Gen.Numbering.cgc_order' does not depend on any axioms
+'Gen.Numbering.cgcatt_gaps' depends on axioms: [propext]
+'Gen.Numbering.cgcatt_needs' does not depend on any axioms
+'Gen.Numbering.cgcatt_order' does not depend on any axioms
+'Gen.Numbering.cgctrans_gaps' depends on axioms: [propext]
+'Gen.Numbering.cgctrans_needs' does not depend on any axioms
+'Gen.Numbering.cgctrans_order' does not depend on any axioms
+'Gen.Numbering.cnav_gaps' depends on axioms: [propext]
+'Gen.Numbering.cnav_needs' does not depend on any axioms
+'Gen.Numbering.cnav_order' does not depend on any axioms
+'Gen.Numbering.com_gaps' depends on axioms: [propext]
+'Gen.Numbering.com_needs' does not depend on any axioms
+'Gen.Numbering.com_order' does not depend on any axioms
+'Gen.Numbering.consumo_gaps' depends on axioms: [propext]
+'Gen.Numbering.consumo_needs' does not depend on any axioms
+'Gen.Numbering.consumo_order' does not depend on any axioms
+'Gen.Numbering.contratti06_gaps' depends on axioms: [propext]
+'Gen.Numbering.contratti06_needs' does not depend on any axioms
+'Gen.Numbering.contratti06_order' does not depend on any axioms
+'Gen.Numbering.contratti16_gaps' depends on axioms: [propext]
+'Gen.Numbering.contratti16_needs' does not depend on any axioms
+'Gen.Numbering.contratti16_order' does not depend on any axioms
+'Gen.Numbering.contratti23_gaps' depends on axioms: [propext]
+'Gen.Numbering.contratti23_needs' does not depend on any axioms
+'Gen.Numbering.contratti23_order' does not depend on any axioms
+'Gen.Numbering.cost_gaps' depends on axioms: [propext]
+'Gen.Numbering.cost_needs' does not depend on any axioms
+'Gen.Numbering.cost_order' does not depend on any axioms
+'Gen.Numbering.costdisp_gaps' depends on axioms: [propext]
+'Gen.Numbering.costdisp_needs' does not depend on any axioms
+'Gen.Numbering.costdisp_order' does not depend on any axioms
+'Gen.Numbering.cp_gaps' depends on axioms: [propext]
+'Gen.Numbering.cp_needs' does not depend on any axioms
+'Gen.Numbering.cp_order' does not depend on any axioms
+'Gen.Numbering.cpa_gaps' depends on axioms: [propext]
+'Gen.Numbering.cpa_needs' does not depend on any axioms
+'Gen.Numbering.cpa_order' does not depend on any axioms
+'Gen.Numbering.cpaatt_gaps' depends on axioms: [propext]
+'Gen.Numbering.cpaatt_needs' does not depend on any axioms
+'Gen.Numbering.cpaatt_order' does not depend on any axioms
+'Gen.Numbering.cpacoord_gaps' depends on axioms: [propext]
+'Gen.Numbering.cpacoord_needs' does not depend on any axioms
+'Gen.Numbering.cpacoord_order' does not depend on any axioms
+'Gen.Numbering.cpatrans_gaps' depends on axioms: [propext]
+'Gen.Numbering.cpatrans_needs' does not depend on any axioms
+'Gen.Numbering.cpatrans_order' does not depend on any axioms
+'Gen.Numbering.cpc_gaps' depends on axioms: [propext]
+'Gen.Numbering.cpc_needs' does not depend on any axioms
+'Gen.Numbering.cpc_order' does not depend on any axioms
+'Gen.Numbering.cpi_gaps' depends on axioms: [propext]
+'Gen.Numbering.cpi_needs' does not depend on any axioms
+'Gen.Numbering.cpi_order' does not depend on any axioms
+'Gen.Numbering.cpmg_gaps' depends on axioms: [propext]
+'Gen.Numbering.cpmg_needs' does not depend on any axioms
+'Gen.Numbering.cpmg_order' does not depend on any axioms
+'Gen.Numbering.cpmp_gaps' depends on axioms: [propext]
+'Gen.Numbering.cpmp_needs' does not depend on any axioms
+'Gen.Numbering.cpmp_order' does not depend on any axioms
+'Gen.Numbering.cpo_gaps' depends on axioms: [propext]
+'Gen.Numbering.cpo_needs' does not depend on any axioms
+'Gen.Numbering.cpo_order' does not depend on any axioms
+'Gen.Numbering.cpost_gaps' depends on axioms: [propext]
+'Gen.Numbering.cpost_needs' does not depend on any axioms
+'Gen.Numbering.cpost_order' does not depend on any axioms
+'Gen.Numbering.cpp_gaps' depends on axioms: [propext]
+'Gen.Numbering.cpp_needs' does not depend on any axioms
+'Gen.Numbering.cpp_order' does not depend on any axioms
+'Gen.Numbering.cts_gaps' depends on axioms: [propext]
+'Gen.Numbering.cts_needs' does not depend on any axioms
+'Gen.Numbering.cts_order' does not depend on any axioms
+'Gen.Numbering.dacc_gaps' depends on axioms: [propext]
+'Gen.Numbering.dacc_needs' does not depend on any axioms
+'Gen.Numbering.dacc_order' does not depend on any axioms
+'Gen.Numbering.dacpc_gaps' depends on axioms: [propext]
+'Gen.Numbering.dacpc_needs' does not depend on any axioms
+'Gen.Numbering.dacpc_order' does not depend on any axioms
+'Gen.Numbering.dacpm_gaps' depends on axioms: [propext]
+'Gen.Numbering.dacpm_needs' does not depend on any axioms
+'Gen.Numbering.dacpm_order' does not depend on any axioms
+'Gen.Numbering.dacpp_gaps' depends on axioms: [propext]
+'Gen.Numbering.dacpp_needs' does not depend on any axioms
+'Gen.Numbering.dacpp_order' does not depend on any axioms
+'Gen.Numbering.incentivi_gaps' depends on axioms: [propext]
+'Gen.Numbering.incentivi_needs' does not depend on any axioms
+'Gen.Numbering.incentivi_order' does not depend on any axioms
+'Gen.Numbering.nautica_gaps' depends on axioms: [propext]
+'Gen.Numbering.nautica_needs' does not depend on any axioms
+'Gen.Numbering.nautica_order' does not depend on any axioms
+'Gen.Numbering.preleggi_gaps' depends on axioms: [propext]
+'Gen.Numbering.preleggi_needs' does not depend on any axioms
+'Gen.Numbering.preleggi_order' does not depend on any axioms
+'Gen.Numbering.privacy_gaps' depends on axioms: [propext]
+'Gen.Numbering.privacy_needs' does not depend on any axioms
+'Gen.Numbering.privacy_order' does not depend on any axioms
+'Gen.Numbering.protciv_gaps' depends on axioms: [propext]
+'Gen.Numbering.protciv_needs' does not depend on any axioms
+'Gen.Numbering.protciv_order' does not depend on any axioms
+'Gen.Numbering.ptrib_gaps' depends on axioms: [propext]
+'Gen.Numbering.ptrib_needs' does not depend on any axioms
+'Gen.Numbering.ptrib_order' does not depend on any axioms
+'Gen.Numbering.regcds_gaps' depends on axioms: [propext]
+'Gen.Numbering.regcds_needs' does not depend on any axioms
+'Gen.Numbering.regcds_order' does not depend on any axioms
+'Gen.Numbering.regcontratti_gaps' depends on axioms: [propext]
+'Gen.Numbering.regcontratti_needs' does not depend on any axioms
+'Gen.Numbering.regcontratti_order' does not depend on any axioms
+'Gen.Numbering.regcpi_gaps' depends on axioms: [propext]
+'Gen.Numbering.regcpi_needs' does not depend on any axioms
+'Gen.Numbering.regcpi_order' does not depend on any axioms
+'Gen.Numbering.regcpp_gaps' depends on axioms: [propext]
+'Gen.Numbering.regcpp_needs' does not depend on any axioms
+'Gen.Numbering.regcpp_order' does not depend on any axioms
+'Gen.Numbering.regnav_gaps' depends on axioms: [propext]
+'Gen.Numbering.regnav_needs' does not depend on any axioms
+'Gen.Numbering.regnav_order' does not depend on any axioms
+'Gen.Numbering.tua_gaps' depends on axioms: [propext]
+'Gen.Numbering.tua_needs' does not depend on any axioms
+'Gen.Numbering.tua_order' does not depend on any axioms
+'Gen.Numbering.turismo_gaps' depends on axioms: [propext]
+'Gen.Numbering.turismo_needs' does not depend on any axioms
+'Gen.Numbering.turismo_order' does not depend on any axioms
+'Gen.Refs.Antimafia.dangling0' does not depend on any axioms
+'Gen.Refs.Antimafia.dangling1' does not depend on any axioms
+'Gen.Refs.Antimafia.toRepealed0' does not depend on any axioms
+'Gen.Refs.Antimafia.toRepealed1' does not depend on any axioms
+'Gen.Refs.Antimafia.unresolved0' does not depend on any axioms
+'Gen.Refs.Antimafia.unresolved1' does not depend on any axioms
+'Gen.Refs.Cad.dangling0' does not depend on any axioms
+'Gen.Refs.Cad.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cad.unresolved0' does not depend on any axioms
+'Gen.Refs.Cap.dangling0' does not depend on any axioms
+'Gen.Refs.Cap.dangling1' does not depend on any axioms
+'Gen.Refs.Cap.dangling2' does not depend on any axioms
+'Gen.Refs.Cap.dangling3' does not depend on any axioms
+'Gen.Refs.Cap.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cap.toRepealed1' does not depend on any axioms
+'Gen.Refs.Cap.toRepealed2' does not depend on any axioms
+'Gen.Refs.Cap.toRepealed3' does not depend on any axioms
+'Gen.Refs.Cap.unresolved0' does not depend on any axioms
+'Gen.Refs.Cap.unresolved1' does not depend on any axioms
+'Gen.Refs.Cap.unresolved2' does not depend on any axioms
+'Gen.Refs.Cap.unresolved3' does not depend on any axioms
+'Gen.Refs.Cbc.dangling0' does not depend on any axioms
+'Gen.Refs.Cbc.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cbc.unresolved0' does not depend on any axioms
+'Gen.Refs.Cc.dangling0' does not depend on any axioms
+'Gen.Refs.Cc.dangling1' does not depend on any axioms
+'Gen.Refs.Cc.dangling2' does not depend on any axioms
+'Gen.Refs.Cc.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cc.toRepealed1' does not depend on any axioms
+'Gen.Refs.Cc.toRepealed2' does not depend on any axioms
+'Gen.Refs.Cc.unresolved0' does not depend on any axioms
+'Gen.Refs.Cc.unresolved1' does not depend on any axioms
+'Gen.Refs.Cc.unresolved2' does not depend on any axioms
+'Gen.Refs.Cce.dangling0' does not depend on any axioms
+'Gen.Refs.Cce.dangling1' does not depend on any axioms
+'Gen.Refs.Cce.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cce.toRepealed1' does not depend on any axioms
+'Gen.Refs.Cce.unresolved0' does not depend on any axioms
+'Gen.Refs.Cce.unresolved1' does not depend on any axioms
+'Gen.Refs.Cci.dangling0' does not depend on any axioms
+'Gen.Refs.Cci.dangling1' does not depend on any axioms
+'Gen.Refs.Cci.dangling2' does not depend on any axioms
+'Gen.Refs.Cci.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cci.toRepealed1' does not depend on any axioms
+'Gen.Refs.Cci.toRepealed2' does not depend on any axioms
+'Gen.Refs.Cci.unresolved0' does not depend on any axioms
+'Gen.Refs.Cci.unresolved1' does not depend on any axioms
+'Gen.Refs.Cci.unresolved2' does not depend on any axioms
+'Gen.Refs.Cds.dangling0' does not depend on any axioms
+'Gen.Refs.Cds.dangling1' does not depend on any axioms
+'Gen.Refs.Cds.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cds.toRepealed1' does not depend on any axioms
+'Gen.Refs.Cds.unresolved0' does not depend on any axioms
+'Gen.Refs.Cds.unresolved1' does not depend on any axioms
+'Gen.Refs.Cgc.dangling0' does not depend on any axioms
+'Gen.Refs.Cgc.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cgc.unresolved0' does not depend on any axioms
+'Gen.Refs.Cgcatt.dangling0' does not depend on any axioms
+'Gen.Refs.Cgcatt.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cgcatt.unresolved0' does not depend on any axioms
+'Gen.Refs.Cgctrans.dangling0' does not depend on any axioms
+'Gen.Refs.Cgctrans.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cgctrans.unresolved0' does not depend on any axioms
+'Gen.Refs.Cnav.dangling0' does not depend on any axioms
+'Gen.Refs.Cnav.dangling1' does not depend on any axioms
+'Gen.Refs.Cnav.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cnav.toRepealed1' does not depend on any axioms
+'Gen.Refs.Cnav.unresolved0' does not depend on any axioms
+'Gen.Refs.Cnav.unresolved1' does not depend on any axioms
+'Gen.Refs.Com.dangling0' does not depend on any axioms
+'Gen.Refs.Com.dangling1' does not depend on any axioms
+'Gen.Refs.Com.dangling2' does not depend on any axioms
+'Gen.Refs.Com.dangling3' does not depend on any axioms
+'Gen.Refs.Com.toRepealed0' does not depend on any axioms
+'Gen.Refs.Com.toRepealed1' does not depend on any axioms
+'Gen.Refs.Com.toRepealed2' does not depend on any axioms
+'Gen.Refs.Com.toRepealed3' does not depend on any axioms
+'Gen.Refs.Com.unresolved0' does not depend on any axioms
+'Gen.Refs.Com.unresolved1' does not depend on any axioms
+'Gen.Refs.Com.unresolved2' does not depend on any axioms
+'Gen.Refs.Com.unresolved3' does not depend on any axioms
+'Gen.Refs.Consumo.dangling0' does not depend on any axioms
+'Gen.Refs.Consumo.toRepealed0' does not depend on any axioms
+'Gen.Refs.Consumo.unresolved0' does not depend on any axioms
+'Gen.Refs.Contratti23.dangling0' does not depend on any axioms
+'Gen.Refs.Contratti23.dangling1' does not depend on any axioms
+'Gen.Refs.Contratti23.toRepealed0' does not depend on any axioms
+'Gen.Refs.Contratti23.toRepealed1' does not depend on any axioms
+'Gen.Refs.Contratti23.unresolved0' does not depend on any axioms
+'Gen.Refs.Contratti23.unresolved1' does not depend on any axioms
+'Gen.Refs.Cost.dangling0' does not depend on any axioms
+'Gen.Refs.Cost.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cost.unresolved0' does not depend on any axioms
+'Gen.Refs.Cp.dangling0' does not depend on any axioms
+'Gen.Refs.Cp.dangling1' does not depend on any axioms
+'Gen.Refs.Cp.dangling2' does not depend on any axioms
+'Gen.Refs.Cp.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cp.toRepealed1' does not depend on any axioms
+'Gen.Refs.Cp.toRepealed2' does not depend on any axioms
+'Gen.Refs.Cp.unresolved0' does not depend on any axioms
+'Gen.Refs.Cp.unresolved1' does not depend on any axioms
+'Gen.Refs.Cp.unresolved2' does not depend on any axioms
+'Gen.Refs.Cpa.dangling0' does not depend on any axioms
+'Gen.Refs.Cpa.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cpa.unresolved0' does not depend on any axioms
+'Gen.Refs.Cpaatt.dangling0' does not depend on any axioms
+'Gen.Refs.Cpaatt.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cpaatt.unresolved0' does not depend on any axioms
+'Gen.Refs.Cpatrans.dangling0' does not depend on any axioms
+'Gen.Refs.Cpatrans.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cpatrans.unresolved0' does not depend on any axioms
+'Gen.Refs.Cpc.dangling0' does not depend on any axioms
+'Gen.Refs.Cpc.dangling1' does not depend on any axioms
+'Gen.Refs.Cpc.dangling2' does not depend on any axioms
+'Gen.Refs.Cpc.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cpc.toRepealed1' does not depend on any axioms
+'Gen.Refs.Cpc.toRepealed2' does not depend on any axioms
+'Gen.Refs.Cpc.unresolved0' does not depend on any axioms
+'Gen.Refs.Cpc.unresolved1' does not depend on any axioms
+'Gen.Refs.Cpc.unresolved2' does not depend on any axioms
+'Gen.Refs.Cpi.dangling0' does not depend on any axioms
+'Gen.Refs.Cpi.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cpi.unresolved0' does not depend on any axioms
+'Gen.Refs.Cpmg.dangling0' does not depend on any axioms
+'Gen.Refs.Cpmg.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cpmg.unresolved0' does not depend on any axioms
+'Gen.Refs.Cpmp.dangling0' does not depend on any axioms
+'Gen.Refs.Cpmp.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cpmp.unresolved0' does not depend on any axioms
+'Gen.Refs.Cpo.dangling0' does not depend on any axioms
+'Gen.Refs.Cpo.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cpo.unresolved0' does not depend on any axioms
+'Gen.Refs.Cpost.dangling0' does not depend on any axioms
+'Gen.Refs.Cpost.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cpost.unresolved0' does not depend on any axioms
+'Gen.Refs.Cpp.dangling0' does not depend on any axioms
+'Gen.Refs.Cpp.dangling1' does not depend on any axioms
+'Gen.Refs.Cpp.dangling2' does not depend on any axioms
+'Gen.Refs.Cpp.dangling3' does not depend on any axioms
+'Gen.Refs.Cpp.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cpp.toRepealed1' does not depend on any axioms
+'Gen.Refs.Cpp.toRepealed2' does not depend on any axioms
+'Gen.Refs.Cpp.toRepealed3' does not depend on any axioms
+'Gen.Refs.Cpp.unresolved0' does not depend on any axioms
+'Gen.Refs.Cpp.unresolved1' does not depend on any axioms
+'Gen.Refs.Cpp.unresolved2' does not depend on any axioms
+'Gen.Refs.Cpp.unresolved3' does not depend on any axioms
+'Gen.Refs.Cts.dangling0' does not depend on any axioms
+'Gen.Refs.Cts.toRepealed0' does not depend on any axioms
+'Gen.Refs.Cts.unresolved0' does not depend on any axioms
+'Gen.Refs.Dacc.dangling0' does not depend on any axioms
+'Gen.Refs.Dacc.toRepealed0' does not depend on any axioms
+'Gen.Refs.Dacc.unresolved0' does not depend on any axioms
+'Gen.Refs.Dacpc.dangling0' does not depend on any axioms
+'Gen.Refs.Dacpc.toRepealed0' does not depend on any axioms
+'Gen.Refs.Dacpc.unresolved0' does not depend on any axioms
+'Gen.Refs.Dacpm.dangling0' does not depend on any axioms
+'Gen.Refs.Dacpm.toRepealed0' does not depend on any axioms
+'Gen.Refs.Dacpm.unresolved0' does not depend on any axioms
+'Gen.Refs.Dacpp.dangling0' does not depend on any axioms
+'Gen.Refs.Dacpp.toRepealed0' does not depend on any axioms
+'Gen.Refs.Dacpp.unresolved0' does not depend on any axioms
+'Gen.Refs.Incentivi.dangling0' does not depend on any axioms
+'Gen.Refs.Incentivi.toRepealed0' does not depend on any axioms
+'Gen.Refs.Incentivi.unresolved0' does not depend on any axioms
+'Gen.Refs.Nautica.dangling0' does not depend on any axioms
+'Gen.Refs.Nautica.toRepealed0' does not depend on any axioms
+'Gen.Refs.Nautica.unresolved0' does not depend on any axioms
+'Gen.Refs.Privacy.dangling0' does not depend on any axioms
+'Gen.Refs.Privacy.toRepealed0' does not depend on any axioms
+'Gen.Refs.Privacy.unresolved0' does not depend on any axioms
+'Gen.Refs.Protciv.dangling0' does not depend on any axioms
+'Gen.Refs.Protciv.toRepealed0' does not depend on any axioms
+'Gen.Refs.Protciv.unresolved0' does not depend on any axioms
+'Gen.Refs.Ptrib.dangling0' does not depend on any axioms
+'Gen.Refs.Ptrib.toRepealed0' does not depend on any axioms
+'Gen.Refs.Ptrib.unresolved0' does not depend on any axioms
+'Gen.Refs.Regcds.dangling0' does not depend on any axioms
+'Gen.Refs.Regcds.dangling1' does not depend on any axioms
+'Gen.Refs.Regcds.toRepealed0' does not depend on any axioms
+'Gen.Refs.Regcds.toRepealed1' does not depend on any axioms
+'Gen.Refs.Regcds.unresolved0' does not depend on any axioms
+'Gen.Refs.Regcds.unresolved1' does not depend on any axioms
+'Gen.Refs.Regcontratti.dangling0' does not depend on any axioms
+'Gen.Refs.Regcontratti.toRepealed0' does not depend on any axioms
+'Gen.Refs.Regcontratti.unresolved0' does not depend on any axioms
+'Gen.Refs.Regcpi.dangling0' does not depend on any axioms
+'Gen.Refs.Regcpi.toRepealed0' does not depend on any axioms
+'Gen.Refs.Regcpi.unresolved0' does not depend on any axioms
+'Gen.Refs.Regcpp.dangling0' does not depend on any axioms
+'Gen.Refs.Regcpp.toRepealed0' does not depend on any axioms
+'Gen.Refs.Regcpp.unresolved0' does not depend on any axioms
+'Gen.Refs.Regnav.dangling0' does not depend on any axioms
+'Gen.Refs.Regnav.toRepealed0' does not depend on any axioms
+'Gen.Refs.Regnav.unresolved0' does not depend on any axioms
+'Gen.Refs.Tua.dangling0' does not depend on any axioms
+'Gen.Refs.Tua.dangling1' does not depend on any axioms
+'Gen.Refs.Tua.dangling2' does not depend on any axioms
+'Gen.Refs.Tua.dangling3' does not depend on any axioms
+'Gen.Refs.Tua.toRepealed0' does not depend on any axioms
+'Gen.Refs.Tua.toRepealed1' does not depend on any axioms
+'Gen.Refs.Tua.toRepealed2' does not depend on any axioms
+'Gen.Refs.Tua.toRepealed3' does not depend on any axioms
+'Gen.Refs.Tua.unresolved0' does not depend on any axioms
+'Gen.Refs.Tua.unresolved1' does not depend on any axioms
+'Gen.Refs.Tua.unresolved2' does not depend on any axioms
+'Gen.Refs.Tua.unresolved3' does not depend on any axioms
+'Gen.Refs.Turismo.dangling0' does not depend on any axioms
+'Gen.Refs.Turismo.toRepealed0' does not depend on any axioms
+'Gen.Refs.Turismo.unresolved0' does not depend on any axioms
+'ItLaw.Checks.adjectiveVerbs_spell' does not depend on any axioms
+'ItLaw.Checks.fractions_spell' does not depend on any axioms
+'ItLaw.Checks.monthNames_spell' does not depend on any axioms
+'ItLaw.Checks.reduplications_spell' does not depend on any axioms
+'ItLaw.Legittima.disponibile_ge_quarter' does not depend on any axioms
+'ItLaw.Legittima.kids_exclude_ascendants' depends on axioms: [propext]
+'ItLaw.Legittima.nobody_all_free' does not depend on any axioms
+'ItLaw.Legittima.quarter_attained' does not depend on any axioms
+'ItLaw.Legittima.quarter_attained_asc' does not depend on any axioms
+'ItLaw.Legittima.rules_agree' does not depend on any axioms
+'ItLaw.Legittima.total_le_whole' does not depend on any axioms
+'ItLaw.Tree.get_eq' depends on axioms: [propext]

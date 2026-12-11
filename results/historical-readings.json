@@ -1,0 +1,128 @@
+[
+ {
+  "citing_act": "com",
+  "citing_article": "2212-undecies",
+  "target_act": "com",
+  "target_article": "859",
+  "reason": "past measure under the repealed article",
+  "note": "\"le detrazioni di anzianita' precedentemente adottate ai sensi degli articoli 858 e 859\": seniority deductions already made under art. 859 (repealed by D.Lgs. 173/2019) count in the redetermination.",
+  "read_by": "Claude (Opus 5.5), Normattiva text as of the download"
+ },
+ {
+  "citing_act": "com",
+  "citing_article": "2212-duodecies",
+  "target_act": "com",
+  "target_article": "859",
+  "reason": "past measure under the repealed article",
+  "note": "Same words as art. 2212-undecies: deductions \"precedentemente adottate\" under art. 859.",
+  "read_by": "Claude (Opus 5.5), Normattiva text as of the download"
+ },
+ {
+  "citing_act": "com",
+  "citing_article": "2214-decies",
+  "target_act": "com",
+  "target_article": "859",
+  "reason": "past measure under the repealed article",
+  "note": "\"si computano: 1) le detrazioni di anzianita' adottate ai sensi degli articoli 858 e 859; 2) i giudizi ... espressi in precedenti valutazioni\": past deductions. The article takes effect on 1 January 2027 (results/checks/not-yet-in-force.csv).",
+  "read_by": "Claude (Opus 5.5), Normattiva text as of the download"
+ },
+ {
+  "citing_act": "com",
+  "citing_article": "2199-bis",
+  "target_act": "com",
+  "target_article": "2199",
+  "reason": "past measure under the repealed article",
+  "note": "\"volontari delle Forze armate reclutati ai sensi degli articoli 703 e 2199 e in servizio alla data del 31 dicembre 2020\": people recruited under art. 2199 before its repeal (L. 119/2022).",
+  "read_by": "Claude (Opus 5.5), Normattiva text as of the download"
+ },
+ {
+  "citing_act": "com",
+  "citing_article": "1911",
+  "target_act": "com",
+  "target_article": "1076",
+  "reason": "past measure under the repealed article",
+  "note": "\"si applica anche al personale militare che ha conseguito la promozione ai sensi degli articoli 1076, comma 1, e 1077\": promotions already conferred under art. 1076 (repealed by L. 190/2014).",
+  "read_by": "Claude (Opus 5.5), Normattiva text as of the download"
+ },
+ {
+  "citing_act": "dacc",
+  "citing_article": "223 novies",
+  "target_act": "cc",
+  "target_article": "2409",
+  "reason": "past measure under the repealed article",
+  "note": "\"I procedimenti previsti dall'articolo 2409 del codice, pendenti alla data del 1 gennaio 2004, proseguono secondo le norme anteriormente vigenti\": proceedings pending in 2004; c.c. 2409 repealed by D.Lgs. 47/2026.",
+  "read_by": "Claude (Opus 5.5), Normattiva text as of the download"
+ },
+ {
+  "citing_act": "dacc",
+  "citing_article": "223 vicies",
+  "target_act": "cc",
+  "target_article": "2409",
+  "reason": "past measure under the repealed article",
+  "note": "Same rule for cooperatives: proceedings under c.c. 2409 \"pendenti al 1 gennaio 2004\".",
+  "read_by": "Claude (Opus 5.5), Normattiva text as of the download"
+ },
+ {
+  "citing_act": "tua",
+  "citing_article": "147",
+  "target_act": "tua",
+  "target_article": "148",
+  "reason": "past measure under the repealed article",
+  "note": "\"Sono fatte salve: a) le gestioni del servizio idrico in forma autonoma ... gia' istituite ai sensi del comma 5 dell'articolo 148\": arrangements already set up under art. 148 (repealed by L. 191/2009).",
+  "read_by": "Claude (Opus 5.5), Normattiva text as of the download"
+ },
+ {
+  "citing_act": "contratti23",
+  "citing_article": "225",
+  "target_act": "contratti06",
+  "target_article": "182",
+  "reason": "past measure under the repealed article",
+  "note": "Comma 11: VIA procedures for major works \"avviate alla data di entrata in vigore del codice ... di cui al decreto legislativo n. 50 del 2016, secondo la disciplina gia' prevista dagli articoli 182, 183, 184 e 185\" of D.Lgs. 163/2006 \"sono concluse in conformita' alle disposizioni ... vigenti all'epoca\".",
+  "read_by": "Claude (Opus 5.5), Normattiva text as of the download"
+ },
+ {
+  "citing_act": "contratti23",
+  "citing_article": "225",
+  "target_act": "contratti06",
+  "target_article": "183",
+  "reason": "past measure under the repealed article",
+  "note": "As for art. 182 (comma 11).",
+  "read_by": "Claude (Opus 5.5), Normattiva text as of the download"
+ },
+ {
+  "citing_act": "contratti23",
+  "citing_article": "225",
+  "target_act": "contratti06",
+  "target_article": "184",
+  "reason": "past measure under the repealed article",
+  "note": "As for art. 182 (comma 11).",
+  "read_by": "Claude (Opus 5.5), Normattiva text as of the download"
+ },
+ {
+  "citing_act": "contratti23",
+  "citing_article": "225",
+  "target_act": "contratti06",
+  "target_article": "185",
+  "reason": "past measure under the repealed article",
+  "note": "As for art. 182 (comma 11).",
+  "read_by": "Claude (Opus 5.5), Normattiva text as of the download"
+ },
+ {
+  "citing_act": "contratti23",
+  "citing_article": "225",
+  "target_act": "contratti06",
+  "target_article": "163",
+  "reason": "repealed rules kept for pending matters",
+  "note": "Comma 10: for strategic infrastructure already programmed and whose VIA had started in 2016, \"i relativi progetti sono approvati secondo la disciplina prevista dall'articolo 163 e seguenti\" of D.Lgs. 163/2006: the 2023 code keeps the repealed rules on purpose.",
+  "read_by": "Claude (Opus 5.5), Normattiva text as of the download"
+ },
+ {
+  "citing_act": "contratti23",
+  "citing_article": "225",
+  "target_act": "contratti06",
+  "target_article": "36",
+  "reason": "repealed rules kept for pending matters",
+  "note": "Comma 13: \"in via transitoria ... si applica il regime di qualificazione previsto dall'articolo 36, comma 7, del codice ... di cui al decreto legislativo n. 163 del 2006\": the repealed regime applied on purpose.",
+  "read_by": "Claude (Opus 5.5), Normattiva text as of the download"
+ }
+]

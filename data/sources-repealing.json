@@ -1,0 +1,215 @@
+{
+ "attribution": "Fonte: Normattiva (https://www.normattiva.it), Istituto Poligrafico e Zecca dello Stato, licenza CC BY 4.0. Testo non autentico e gratuito.",
+ "acts": [
+  {
+   "requested": "decreto.legislativo:2010-03-04;28",
+   "key": "decreto.legislativo:2010-03-04;28",
+   "urn": "urn:nir:stato:decreto.legislativo:2010-03-04;28",
+   "file": "data/raw/repealing/decreto.legislativo_2010-03-04_28/DECRETO LEGISLATIVO_20100304_28/2010-03-05_010G0050_VIGENZA_2026-12-09_V0.xml",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/2cc590c0-34c8-4987-938b-6a14fe26a76f",
+   "token": "2cc590c0-34c8-4987-938b-6a14fe26a76f",
+   "request": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+    "body": {
+     "formato": "AKN",
+     "tipoRicerca": "A",
+     "modalita": "C",
+     "richiestaExport": "V",
+     "parametriRicerca": {
+      "numeroProvvedimento": 28,
+      "annoProvvedimento": 2010,
+      "titoloContainsType": "ALL_WORDS",
+      "testoContainsType": "ALL_WORDS",
+      "limitaAnniVigenza": false,
+      "filtriMap": {
+       "codice_tipo_provvedimento": "PLL"
+      },
+      "denominazioneAtto": "DECRETO LEGISLATIVO",
+      "meseProvvedimento": 3,
+      "giornoProvvedimento": 4
+     }
+    }
+   },
+   "retrieved": "2026-12-09T17:55:45+00:00",
+   "sha256": "97e8a3e521a4a1a4fd85cdeb81fe4e39a201344bdbabdade7c7b15a6c44f03b0",
+   "bytes": 33453,
+   "xml_sha256": "ca02b99fc66e83a9b7b1d749b5dc7670bef422026ef63e840a09b50ceb2439f2",
+   "status": {
+    "stato": 3,
+    "descrizioneStato": "Ricerca elaborata con successo",
+    "descrizioneErrore": null,
+    "totAtti": 1,
+    "attiElaborati": 1,
+    "percentuale": 100.0
+   }
+  },
+  {
+   "requested": "decreto.legislativo:2018-03-01;21",
+   "key": "decreto.legislativo:2018-03-01;21",
+   "urn": "urn:nir:stato:decreto.legislativo:2018-03-01;21",
+   "file": "data/raw/repealing/decreto.legislativo_2018-03-01_21/DECRETO LEGISLATIVO_20180301_21/2018-03-22_18G00046_VIGENZA_2026-12-09_V0.xml",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/585518d4-b7be-428f-a8b7-46e6c4f7b2ed",
+   "token": "585518d4-b7be-428f-a8b7-46e6c4f7b2ed",
+   "request": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+    "body": {
+     "formato": "AKN",
+     "tipoRicerca": "A",
+     "modalita": "C",
+     "richiestaExport": "V",
+     "parametriRicerca": {
+      "numeroProvvedimento": 21,
+      "annoProvvedimento": 2018,
+      "titoloContainsType": "ALL_WORDS",
+      "testoContainsType": "ALL_WORDS",
+      "limitaAnniVigenza": false,
+      "filtriMap": {
+       "codice_tipo_provvedimento": "PLL"
+      },
+      "denominazioneAtto": "DECRETO LEGISLATIVO",
+      "meseProvvedimento": 3,
+      "giornoProvvedimento": 1
+     }
+    }
+   },
+   "retrieved": "2026-12-09T18:09:35+00:00",
+   "sha256": "ea506d4f2c45e88e9b0a668e89076b70e185bd36c5d9cf85a3a62e0f704e91fd",
+   "bytes": 28453,
+   "xml_sha256": "1c47589a1e2e97c2fd27f1ffa77101cda9ed0ed4a277c7aa5f450031bb067740",
+   "status": {
+    "stato": 3,
+    "descrizioneStato": "Ricerca elaborata con successo",
+    "descrizioneErrore": null,
+    "totAtti": 1,
+    "attiElaborati": 1,
+    "percentuale": 100.0
+   }
+  },
+  {
+   "requested": "legge:1966-07-22;607",
+   "key": "legge:1966-07-22;607",
+   "urn": "urn:nir:stato:legge:1966-07-22;607",
+   "file": "data/raw/repealing/legge_1966-07-22_607/LEGGE_19660722_607/1966-08-06_066U0607_VIGENZA_2026-12-09_V0.xml",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/07cd5c9d-6950-4d27-999b-227acc3b1dcb",
+   "token": "07cd5c9d-6950-4d27-999b-227acc3b1dcb",
+   "request": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+    "body": {
+     "formato": "AKN",
+     "tipoRicerca": "A",
+     "modalita": "C",
+     "richiestaExport": "V",
+     "parametriRicerca": {
+      "numeroProvvedimento": 607,
+      "annoProvvedimento": 1966,
+      "titoloContainsType": "ALL_WORDS",
+      "testoContainsType": "ALL_WORDS",
+      "limitaAnniVigenza": false,
+      "filtriMap": {
+       "codice_tipo_provvedimento": "PLE"
+      },
+      "denominazioneAtto": "LEGGE",
+      "meseProvvedimento": 7,
+      "giornoProvvedimento": 22
+     }
+    }
+   },
+   "retrieved": "2026-12-09T18:08:04+00:00",
+   "sha256": "b39f5ad668e3d8d3272ffe40bf1620307fe1c094dcade4d48a7b2d17e9749af9",
+   "bytes": 7933,
+   "xml_sha256": "4cff0a201f1205cb7fa62690914fd5f99c60f94579f813a38909d30a5054ce6d",
+   "status": {
+    "stato": 3,
+    "descrizioneStato": "Ricerca elaborata con successo",
+    "descrizioneErrore": null,
+    "totAtti": 1,
+    "attiElaborati": 1,
+    "percentuale": 100.0
+   }
+  },
+  {
+   "requested": "legge:2024-03-05;21",
+   "key": "legge:2024-03-05;21",
+   "urn": "urn:nir:stato:legge:2024-03-05;21",
+   "file": "data/raw/repealing/legge_2024-03-05_21/LEGGE_20240305_21/2024-03-12_24G00041_VIGENZA_2026-12-09_V0.xml",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/75f23123-2b73-4ae2-a2c7-8e57225f1e27",
+   "token": "75f23123-2b73-4ae2-a2c7-8e57225f1e27",
+   "request": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+    "body": {
+     "formato": "AKN",
+     "tipoRicerca": "A",
+     "modalita": "C",
+     "richiestaExport": "V",
+     "parametriRicerca": {
+      "numeroProvvedimento": 21,
+      "annoProvvedimento": 2024,
+      "titoloContainsType": "ALL_WORDS",
+      "testoContainsType": "ALL_WORDS",
+      "limitaAnniVigenza": false,
+      "filtriMap": {
+       "codice_tipo_provvedimento": "PLE"
+      },
+      "denominazioneAtto": "LEGGE",
+      "meseProvvedimento": 3,
+      "giornoProvvedimento": 5
+     }
+    }
+   },
+   "retrieved": "2026-12-09T17:55:59+00:00",
+   "sha256": "d3f71e50c0f9064a2ffd40dd399ab609feb6908d9513e1b2b3e518a3f1adb552",
+   "bytes": 84302,
+   "xml_sha256": "73b5780271829386eb078e531bb10d520e934df3d20efd71871091d65932070e",
+   "status": {
+    "stato": 3,
+    "descrizioneStato": "Ricerca elaborata con successo",
+    "descrizioneErrore": null,
+    "totAtti": 1,
+    "attiElaborati": 1,
+    "percentuale": 100.0
+   }
+  },
+  {
+   "requested": "legge:2026-04-21;75",
+   "key": "legge:2026-04-21;75",
+   "urn": "urn:nir:stato:legge:2026-04-21;75",
+   "file": "data/raw/repealing/legge_2026-04-21_75/LEGGE_20260421_75/2026-05-14_26G00089_VIGENZA_2026-12-09_V0.xml",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/af9df5e3-06e8-4ad0-8a52-813109171a5b",
+   "token": "af9df5e3-06e8-4ad0-8a52-813109171a5b",
+   "request": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+    "body": {
+     "formato": "AKN",
+     "tipoRicerca": "A",
+     "modalita": "C",
+     "richiestaExport": "V",
+     "parametriRicerca": {
+      "numeroProvvedimento": 75,
+      "annoProvvedimento": 2026,
+      "titoloContainsType": "ALL_WORDS",
+      "testoContainsType": "ALL_WORDS",
+      "limitaAnniVigenza": false,
+      "filtriMap": {
+       "codice_tipo_provvedimento": "PLE"
+      },
+      "denominazioneAtto": "LEGGE",
+      "meseProvvedimento": 4,
+      "giornoProvvedimento": 21
+     }
+    }
+   },
+   "retrieved": "2026-12-09T18:07:36+00:00",
+   "sha256": "3db1e0e2cd88732e4d24abd10fd1cec777e7df6547122c0ff0f3dc25950bc58b",
+   "bytes": 46481,
+   "xml_sha256": "c28de2174119a6dfc9d065f0a6d8edde13d1b8753b664c3b142a4a0052a669f4",
+   "status": {
+    "stato": 3,
+    "descrizioneStato": "Ricerca elaborata con successo",
+    "descrizioneErrore": null,
+    "totAtti": 1,
+    "attiElaborati": 1,
+    "percentuale": 100.0
+   }
+  }
+ ]
+}

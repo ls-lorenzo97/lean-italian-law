@@ -1,0 +1,1098 @@
+{
+ "attribution": "Fonte: Normattiva (https://www.normattiva.it), Istituto Poligrafico e Zecca dello Stato, licenza CC BY 4.0. Testo non autentico e gratuito.",
+ "collections": {},
+ "windows": {
+  "1943-01-01_1943-12-31": {
+   "acts": 630,
+   "bytes": 2138417,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1943-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1943-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-10T00:01:10+00:00",
+   "sha256": "748de3de3056e35d8a4c654dbb84f51fef191bb619dec49425f6479be7682f80",
+   "token": "37f5c1ec-e319-48b1-bf63-774c51fd2b6e"
+  },
+  "1944-01-01_1944-12-31": {
+   "acts": 421,
+   "bytes": 1491850,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1944-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1944-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:59:57+00:00",
+   "sha256": "acce87244a7a31be617e18a76b05ba8f6adb0a85ae7764cd6a34ba0790532bf5",
+   "token": "3a003307-be33-47b4-9eed-5a6547d3a8ee"
+  },
+  "1945-01-01_1945-12-31": {
+   "acts": 709,
+   "bytes": 2680664,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1945-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1945-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:58:42+00:00",
+   "sha256": "9d84d94e5ecfd1e3304638c4cd0f489444182fc3af7ab245aa912486e8d92770",
+   "token": "4c5283d5-fb10-4a0d-9bc1-3c5b771d5575"
+  },
+  "1946-01-01_1946-12-31": {
+   "acts": 881,
+   "bytes": 3165830,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1946-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1946-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:57:16+00:00",
+   "sha256": "af382afe0d70aaebebca4a961984b05596ccdb6c188e82dbd3c06a4bc3ac3eb8",
+   "token": "c294e49f-f4c1-4e12-965a-3dd435fc0438"
+  },
+  "1947-01-01_1947-12-31": {
+   "acts": 1258,
+   "bytes": 4164801,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1947-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1947-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:55:18+00:00",
+   "sha256": "342ab2881dc90878716de3ebd02268befe52886d129b79c1d664e2367b9f04a2",
+   "token": "3051bed1-f6bc-4617-9351-7c406f494f20"
+  },
+  "1948-01-01_1948-12-31": {
+   "acts": 216,
+   "bytes": 938101,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1948-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1948-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:52:48+00:00",
+   "sha256": "c37760a75764558a9c22cd4c06b30cd186248862e152881f39d82d0fd436836a",
+   "token": "8b585d98-4c2e-4986-815c-4bf4b1e9fa23"
+  },
+  "1949-01-01_1949-12-31": {
+   "acts": 104,
+   "bytes": 403618,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1949-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1949-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:51:39+00:00",
+   "sha256": "70f74047ee69ad9058169d7764d04f8ba80fcd5e11cdd02d8dd2b11b198c3fa0",
+   "token": "33729978-2044-4b0f-9373-e355edd2ecfd"
+  },
+  "1950-01-01_1950-12-31": {
+   "acts": 136,
+   "bytes": 484366,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1950-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1950-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:51:01+00:00",
+   "sha256": "d54bf2c77a862dcdf6aa297ce39e4f09e5128b251bebbcd58497a541909f8284",
+   "token": "d8850205-85a4-4b5f-97b7-494c3696142e"
+  },
+  "1951-01-01_1951-12-31": {
+   "acts": 128,
+   "bytes": 526748,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1951-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1951-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:50:23+00:00",
+   "sha256": "ae753608b943644eedae3fe45773a41a5860830c1a62da4ed5a56dca2fc60812",
+   "token": "929eb462-d2db-4fde-b2f9-3031f7531d4d"
+  },
+  "1952-01-01_1952-12-31": {
+   "acts": 180,
+   "bytes": 718762,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1952-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1952-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:49:44+00:00",
+   "sha256": "d6d66cfeee3ca6596bea08addc3335a47d17de17f28851ca8ae1d3f510ea40d6",
+   "token": "59d1d2ee-9c4e-4118-874a-0d071ca4489f"
+  },
+  "1953-01-01_1953-12-31": {
+   "acts": 109,
+   "bytes": 563300,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1953-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1953-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:48:22+00:00",
+   "sha256": "629a53beb0f4639ac3830539e9ddabeb253505fe7539ff3057e0b000637d66c0",
+   "token": "6f31a12b-847c-43cb-8717-3908baba8692"
+  },
+  "1954-01-01_1954-12-31": {
+   "acts": 140,
+   "bytes": 654848,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1954-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1954-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:47:45+00:00",
+   "sha256": "f8065f0d8c076a83cca09d60be896c42a9e7ceaec10bfa52f9007aa9fb922d49",
+   "token": "bc16ab4b-f7fc-483c-b371-aac0e3253851"
+  },
+  "1955-01-01_1955-12-31": {
+   "acts": 126,
+   "bytes": 675274,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1955-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1955-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:47:06+00:00",
+   "sha256": "0b1129b7d08b52bab8133e22398137ba5ff04d1915f2d8b782c9ed84c3f37455",
+   "token": "b5cb0762-1353-416f-9fe8-5d2be90ce72d"
+  },
+  "1956-01-01_1956-12-31": {
+   "acts": 145,
+   "bytes": 693957,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1956-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1956-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:45:48+00:00",
+   "sha256": "e3109fca1d5bef9d799060c9b078025531656adce87585065c5770facfc5c125",
+   "token": "1581cfe6-330e-4b99-aaad-3f398aed8199"
+  },
+  "1957-01-01_1957-12-31": {
+   "acts": 125,
+   "bytes": 676010,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1957-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1957-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:44:55+00:00",
+   "sha256": "fd3de33c2671e95e243e8b69f25df0e3cb620fa094c478aa5f3a56a9ac560a67",
+   "token": "d5ba99cb-2550-4864-ae64-ee55bcf92013"
+  },
+  "1958-01-01_1958-12-31": {
+   "acts": 130,
+   "bytes": 684133,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1958-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1958-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:44:16+00:00",
+   "sha256": "9867cff94b2aff655e87eac79fe5f142605091256b188adb51db1c7f72cfbd5b",
+   "token": "ef9cfd5f-719d-49d6-8326-70f27aa87aa3"
+  },
+  "1959-01-01_1959-12-31": {
+   "acts": 116,
+   "bytes": 777554,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1959-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1959-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:43:39+00:00",
+   "sha256": "ce5335d7ab47386dad8ed80e586378b2b7f4e02a12011d431bc119d51687f87f",
+   "token": "48c2637c-aa3a-4450-9931-2b3933c5210e"
+  },
+  "1960-01-01_1960-12-31": {
+   "acts": 137,
+   "bytes": 512171,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1960-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1960-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:43:00+00:00",
+   "sha256": "1fd77e7026324744ffb21a6d8c9410170489afc8371ae66dc9c2025679775f89",
+   "token": "e8a0ec17-0290-41e7-b7ba-62acfdedf178"
+  },
+  "1961-01-01_1961-12-31": {
+   "acts": 146,
+   "bytes": 674287,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1961-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1961-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:42:23+00:00",
+   "sha256": "4dec6212d0b9dade9f9b6dcbb759e5a76560869d604f6ed380f730ef85b7436c",
+   "token": "dfe4758f-4069-4cdf-85ac-5345e0adf50f"
+  },
+  "1962-01-01_1962-12-31": {
+   "acts": 151,
+   "bytes": 614384,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1962-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1962-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:41:45+00:00",
+   "sha256": "45bb54ec0dd870eac6aaf57a8564c8b803967d0284018aa9f71e2864a800bbca",
+   "token": "6662763f-f892-4d60-bb19-02acf23f5076"
+  },
+  "1963-01-01_1963-12-31": {
+   "acts": 164,
+   "bytes": 672047,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1963-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1963-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:41:06+00:00",
+   "sha256": "4dda22a73f1d9080925603d903f40dd24316a70b4dd9f865107d3e1b84b2b92b",
+   "token": "e2be312a-f018-4546-aef8-dd193b40d0e8"
+  },
+  "1964-01-01_1964-12-31": {
+   "acts": 140,
+   "bytes": 618240,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1964-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1964-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:40:29+00:00",
+   "sha256": "4b534bb15be95febb7675c9475d57e14954a3e7fb35dc350664f34c4c4800106",
+   "token": "1ab5b352-6cf5-4742-a11e-ad8b64380d75"
+  },
+  "1965-01-01_1965-12-31": {
+   "acts": 166,
+   "bytes": 740664,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1965-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1965-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:39:37+00:00",
+   "sha256": "b97408fa0fdfa513c1de0cf62e073499ab2c52ed59eb08f563e22a6f3c5bdf36",
+   "token": "52092883-1493-40a4-a032-9874743df279"
+  },
+  "1966-01-01_1966-12-31": {
+   "acts": 131,
+   "bytes": 515848,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1966-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1966-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:38:59+00:00",
+   "sha256": "892769242cf1048f6dfb78582223870f26ca41dc8bcc5828e13b89272d959fa9",
+   "token": "ddda3d6a-8660-4f0c-b602-058d1bb2d93b"
+  },
+  "1967-01-01_1967-12-31": {
+   "acts": 205,
+   "bytes": 956899,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1967-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1967-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:38:22+00:00",
+   "sha256": "c1054a06993e5a55763502937110a18888fca6876386fe2e38b5198175893cd7",
+   "token": "9c0ce33c-79ea-471a-a88f-653287f37352"
+  },
+  "1968-01-01_1968-12-31": {
+   "acts": 209,
+   "bytes": 879622,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1968-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1968-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:37:45+00:00",
+   "sha256": "8d18d7fceb1560f6762e0549b3b89253ae00f6ebdfb5f6555940dba047dff0bc",
+   "token": "a314d125-38bb-4631-a827-3f180d04c0a1"
+  },
+  "1969-01-01_1969-12-31": {
+   "acts": 173,
+   "bytes": 661779,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1969-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1969-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:36:53+00:00",
+   "sha256": "12213ed0a51da49fc96b52816032f094d1a847af2d5be395ded35671176ef290",
+   "token": "dee8a31c-fadd-46f2-91e2-ea2c5a49a3c5"
+  },
+  "1970-01-01_1970-12-31": {
+   "acts": 103,
+   "bytes": 507238,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1970-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1970-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:36:16+00:00",
+   "sha256": "7d2a07ade860f06596cdd30d6377a7c3ba939d1707ffd5cb8fe1f1369f674514",
+   "token": "61334877-d5bd-41da-af50-1ee32f16082c"
+  },
+  "1971-01-01_1971-12-31": {
+   "acts": 151,
+   "bytes": 717705,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1971-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1971-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:35:17+00:00",
+   "sha256": "9d933988142be50ec5ec711a72ff1f92dcf3192220a18a3e37b33c5f20d35f32",
+   "token": "a0949142-0430-491d-91f2-f23ab69a2fee"
+  },
+  "1972-01-01_1972-12-31": {
+   "acts": 71,
+   "bytes": 432149,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1972-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1972-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:33:45+00:00",
+   "sha256": "d89f1c200af6d9844664ab7f88e7dd936a8b5665128f64136f3c5139c2a4de45",
+   "token": "bb4bbefa-26c8-427c-a7ee-fd4a54a6c508"
+  },
+  "1973-01-01_1973-12-31": {
+   "acts": 142,
+   "bytes": 765227,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1973-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1973-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:33:07+00:00",
+   "sha256": "563e2b2605e851d2cd68fd3efe20f25c20071358393809dfba36b8358ff6531f",
+   "token": "24b957d8-9035-4f2b-ad47-f64d43b2eb40"
+  },
+  "1974-01-01_1974-12-31": {
+   "acts": 93,
+   "bytes": 390209,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1974-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1974-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:32:28+00:00",
+   "sha256": "ba034a159e97f9dfb3f6b25fc8a22510e26287a1e20e8d219f20bfb3a60924d3",
+   "token": "74d5d5f7-befd-42a1-b902-ad9d02fd9812"
+  },
+  "1975-01-01_1975-12-31": {
+   "acts": 117,
+   "bytes": 533919,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1975-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1975-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:31:52+00:00",
+   "sha256": "771bb3506df3ef41e0db5132628564dcec45ce7665f20dbb150b048f78460947",
+   "token": "eda679b0-9d87-4a81-89e8-2583e04e0295"
+  },
+  "1976-01-01_1976-12-31": {
+   "acts": 110,
+   "bytes": 747477,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1976-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1976-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:31:16+00:00",
+   "sha256": "fbd4b120d0a57c4d034c15c59f2a33648c98e1cebadec9f902eb097454599024",
+   "token": "f94d2d79-26f9-4e1f-83c6-f8f9361e6a50"
+  },
+  "1977-01-01_1977-12-31": {
+   "acts": 104,
+   "bytes": 423099,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1977-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1977-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:30:39+00:00",
+   "sha256": "4218bc78816027d9d6c220eb0e7211279ccbfcd3fdc944a02780723f8381d21d",
+   "token": "bcc3d84a-58c9-45fd-a827-83bc5bafbdb6"
+  },
+  "1978-01-01_1978-12-31": {
+   "acts": 109,
+   "bytes": 564846,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1978-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1978-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:30:03+00:00",
+   "sha256": "a0049af98d3388c822a12128795cdc24779ee7f6192a6f9b337f9e639e83d0ea",
+   "token": "eff80f48-aaf5-47ff-986a-e75bdb5eae87"
+  },
+  "1979-01-01_1979-12-31": {
+   "acts": 99,
+   "bytes": 618969,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1979-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1979-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:29:25+00:00",
+   "sha256": "712bc4f80c83c2e50a346a8231dd180127eeb8c9c871049fb6c02c47aa5c5ae1",
+   "token": "a169fe70-9f93-4be3-ac3a-b3c5ff7a2782"
+  },
+  "1980-01-01_1980-12-31": {
+   "acts": 101,
+   "bytes": 582600,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1980-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1980-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:28:49+00:00",
+   "sha256": "8d3eb382ac79827b74f67bbd6922b4dbd755e517ddbe7bbf4ec857c9f4811f38",
+   "token": "0d26fb3d-92a7-464a-91dc-eef046b3d865"
+  },
+  "1981-01-01_1981-12-31": {
+   "acts": 120,
+   "bytes": 558660,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1981-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1981-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:28:12+00:00",
+   "sha256": "722b3a53816f846f4b67c7f1c13d38184d8c30331f027985be2fd3ac68998bcb",
+   "token": "8e395a0c-c41b-4ace-a349-701efa29139d"
+  },
+  "1982-01-01_1982-12-31": {
+   "acts": 131,
+   "bytes": 764138,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1982-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1982-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:27:36+00:00",
+   "sha256": "e7eea3aa5d88ab2199e781435eeba5212e3bf1db3a302ed5ff5e158a47ffc63d",
+   "token": "047d72e3-586c-48c7-b1a0-90bf2ea9080c"
+  },
+  "1983-01-01_1983-12-31": {
+   "acts": 66,
+   "bytes": 573642,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1983-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1983-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:27:00+00:00",
+   "sha256": "8225573acf8b13710bc70bef39329cc5f98214bf7235f54a5300c7781f71f370",
+   "token": "d0451f78-6f1c-4ca4-9f77-f083d8606fed"
+  },
+  "1984-01-01_1984-12-31": {
+   "acts": 110,
+   "bytes": 539764,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1984-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1984-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:26:01+00:00",
+   "sha256": "cf07fb0069ad36de46e8ff2504882595162c107d4f8cfae69ce1783e0c99dca6",
+   "token": "11121b87-3110-401c-9720-a21e0089281c"
+  },
+  "1985-01-01_1985-12-31": {
+   "acts": 79,
+   "bytes": 451841,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1985-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1985-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:25:24+00:00",
+   "sha256": "5b0f2d89a6a0a8905b5b95511c55cc7959451a88e07c11bd4fdd6e75f5b2a011",
+   "token": "3b82a855-58f5-4953-b068-fc51ec70e799"
+  },
+  "1986-01-01_1986-12-31": {
+   "acts": 134,
+   "bytes": 1084754,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1986-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1986-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:24:30+00:00",
+   "sha256": "78ab1fd9241c7fa9fabc44bde2e18c31aa54bdf181b71a361c1f126a5b2e961f",
+   "token": "5769d11c-4103-4e83-8dd8-0cdbee4f10c5"
+  },
+  "1987-01-01_1987-12-31": {
+   "acts": 170,
+   "bytes": 1251110,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1987-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1987-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:23:27+00:00",
+   "sha256": "849efe34a405db56fd6f49f22110223e5a312f403aa1b99efc2a32c3d74ec4d7",
+   "token": "097dfda5-c498-40cd-90c0-eeb0d0cc8ca3"
+  },
+  "1988-01-01_1988-12-31": {
+   "acts": 110,
+   "bytes": 890197,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1988-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1988-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:22:50+00:00",
+   "sha256": "235dee636683e0953e36f67aa2914ec2ae9024c62a0bcb37bc546308f907dc14",
+   "token": "679bb2ea-fe06-499a-baf3-f4e3d5bcb6cc"
+  },
+  "1989-01-01_1989-12-31": {
+   "acts": 105,
+   "bytes": 878566,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1989-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1989-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:22:11+00:00",
+   "sha256": "7c4fe326c5912962293f3f4cf48652ebdc1ea78078cca0f8ffb4113bf4ca2462",
+   "token": "dd737d8b-2757-4cd3-be2a-b571fac80164"
+  },
+  "1990-01-01_1990-12-31": {
+   "acts": 115,
+   "bytes": 1098809,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1990-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1990-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:21:34+00:00",
+   "sha256": "b36f054576cfdb4a17700536b25f1e8168a2b794e3b7f3034edcae8144958fba",
+   "token": "1c65afbd-d161-4bc4-bff6-87c6ae19207f"
+  },
+  "1991-01-01_1991-12-31": {
+   "acts": 117,
+   "bytes": 1079279,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1991-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1991-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:20:54+00:00",
+   "sha256": "87441788f03944b79ec7e216bd16cacec222cfd7758f6560391ff5e818ce0aa2",
+   "token": "97f2ccde-227d-4055-8521-268e39c3e173"
+  },
+  "1992-01-01_1992-12-31": {
+   "acts": 208,
+   "bytes": 2020938,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1992-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1992-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:20:01+00:00",
+   "sha256": "50a744790fd79f5c15b7819acb2b59ca3db704ef0dc90582e0de90fa448137da",
+   "token": "f4da9142-3db5-4e47-ae9f-9357c2e22dcd"
+  },
+  "1993-01-01_1993-12-31": {
+   "acts": 242,
+   "bytes": 2304887,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1993-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1993-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:19:19+00:00",
+   "sha256": "532d2f978e970c175d1ac076fcd7391e78577d523b74e74b0f33a0ce7edcd5d0",
+   "token": "c81a5409-10d7-446a-bb87-4a39f1a651c8"
+  },
+  "1994-01-01_1994-12-31": {
+   "acts": 353,
+   "bytes": 3602828,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1994-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1994-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:18:26+00:00",
+   "sha256": "bc75481535d3e467a3d26e5c0ed311772d99d1cc8e4422277fd691a8f0a42948",
+   "token": "aefa20b2-db03-40f3-bf93-c9c1bddfd8ae"
+  },
+  "1995-01-01_1995-12-31": {
+   "acts": 301,
+   "bytes": 3219108,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1995-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1995-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:17:30+00:00",
+   "sha256": "cb6483bc40ed00239cdd0a6567a208a6d1a4cfe099039e2208399b2ff1795701",
+   "token": "c2783e87-d2d0-454d-b6f0-d098b8544f5c"
+  },
+  "1996-01-01_1996-12-31": {
+   "acts": 359,
+   "bytes": 3201331,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1996-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1996-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:16:36+00:00",
+   "sha256": "c8b26b5d8cf4673bf2d5a3dcfb2bd40c955773d0c7056ae420c093bed55fbeef",
+   "token": "0a0ab74a-0748-48f5-8b6d-c4a2acc71658"
+  },
+  "1997-01-01_1997-12-31": {
+   "acts": 114,
+   "bytes": 1629514,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1997-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1997-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:15:36+00:00",
+   "sha256": "7b97d008d3e44636759f09fc59ef1bb03b4a98deaeb00ebe61be96f83f53d65b",
+   "token": "f96beb57-3dcf-435f-a9c6-803b4f8ae513"
+  },
+  "1998-01-01_1998-12-31": {
+   "acts": 76,
+   "bytes": 939746,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1998-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1998-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:14:39+00:00",
+   "sha256": "bb755d58355727f9e9a7693e1b10a00d9cd708a62d9727f7293a313244604288",
+   "token": "d573feb7-b382-4be7-9d37-8c8f70ca5ed5"
+  },
+  "1999-01-01_1999-12-31": {
+   "acts": 90,
+   "bytes": 1491843,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "1999-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "1999-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:14:00+00:00",
+   "sha256": "5edda511f224718bf3b4edc48898c9efbe71f38960e999b009f9145886b0a4a5",
+   "token": "3cbb5c2d-e12d-44c6-9f57-6760972a34fc"
+  },
+  "2000-01-01_2000-12-31": {
+   "acts": 77,
+   "bytes": 1198205,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2000-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2000-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:13:23+00:00",
+   "sha256": "c892ffe87235e268ceef797f1019cd3020e2ef360f40a3971f950178e5bc376c",
+   "token": "95d041bc-9eb2-445c-ac52-5ce384a3611b"
+  },
+  "2001-01-01_2001-12-31": {
+   "acts": 80,
+   "bytes": 1251462,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2001-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2001-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:12:46+00:00",
+   "sha256": "09033bdc90fe288cf3d0ae4a93d12df238c6bf3aecf01630b5c5eb57294644a7",
+   "token": "d610dc9a-d9a3-42a4-9ba0-3f8bdcff4249"
+  },
+  "2002-01-01_2002-12-31": {
+   "acts": 38,
+   "bytes": 519983,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2002-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2002-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:11:48+00:00",
+   "sha256": "d5fbd54511ef1f7b34078ffc6ce2c001c78c0cb7ce8e424cb01759465b74095b",
+   "token": "af04b2ef-d6b6-4f5e-aac9-02cc84db2e48"
+  },
+  "2003-01-01_2003-12-31": {
+   "acts": 33,
+   "bytes": 504531,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2003-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2003-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:11:11+00:00",
+   "sha256": "547ac4bd1cc8fa9bca54534b5ace78e1145d0da7cb2671e1bce13832a5edac41",
+   "token": "c2f8e65f-31c9-44a6-b461-87d4bb269479"
+  },
+  "2004-01-01_2004-12-31": {
+   "acts": 42,
+   "bytes": 693071,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2004-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2004-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:10:50+00:00",
+   "sha256": "9be4d00905b2246fb3df7fb8091ac94846ab8158b558ffbdbadd70a74a71690c",
+   "token": "1e3a0c50-8338-4b3b-ae14-00e72e9b3870"
+  },
+  "2005-01-01_2005-12-31": {
+   "acts": 52,
+   "bytes": 1149651,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2005-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2005-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:09:52+00:00",
+   "sha256": "2cfc985deed690c1482c25a8425bab7789fce8f1a8cd80218fac10338fd4074a",
+   "token": "372d52a9-98e8-42aa-8c5b-a9b1d8392785"
+  },
+  "2006-01-01_2006-12-31": {
+   "acts": 38,
+   "bytes": 1025060,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2006-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2006-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:09:15+00:00",
+   "sha256": "9177cc654e66e2cc04f15716bc4c11e6657df2c3ae6bcb806d5b6e4c63e93cbe",
+   "token": "d389ca0f-3f9f-4134-8e42-9e592982e6ba"
+  },
+  "2007-01-01_2007-12-31": {
+   "acts": 41,
+   "bytes": 890837,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2007-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2007-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:08:51+00:00",
+   "sha256": "9e1a28fde03864b25cee9c30994d0b2364e1210a25adea7dabd13833527b7054",
+   "token": "c15954ba-3db1-41e5-a1eb-2c4e6bc93b4b"
+  },
+  "2008-01-01_2008-12-31": {
+   "acts": 24,
+   "bytes": 568064,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2008-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2008-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:08:14+00:00",
+   "sha256": "9d3aeac9fdc1f40dc3f4c515b708a19ad5e262f4080dd04b7ff00e3149021dc1",
+   "token": "71aaa7d5-21dc-486c-973f-6bee81672478"
+  },
+  "2009-01-01_2009-12-31": {
+   "acts": 25,
+   "bytes": 444048,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2009-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2009-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:07:36+00:00",
+   "sha256": "d6d9296aabc8a70b688f98d07e8fc052738787f10ead1681f631befa8e52e3d7",
+   "token": "c597720d-4920-47e8-a6df-c610627d5cfe"
+  },
+  "2010-01-01_2010-12-31": {
+   "acts": 24,
+   "bytes": 615992,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2010-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2010-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:06:59+00:00",
+   "sha256": "c7865d8f31b5c294579fb9ce9fbc9271a1e9bff44f12e45cd49d3fda4f17b07c",
+   "token": "a14867c8-c019-40e4-b5c3-d325e39fdc3f"
+  },
+  "2011-01-01_2011-12-31": {
+   "acts": 17,
+   "bytes": 460393,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2011-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2011-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:06:17+00:00",
+   "sha256": "3087f3e4a5da89ced3972a8cab25fbda487fbfa60a4f10e50559de10cb840f65",
+   "token": "0d26fca5-7f72-44f0-b8c1-d836dba3b670"
+  },
+  "2012-01-01_2012-12-31": {
+   "acts": 22,
+   "bytes": 403494,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2012-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2012-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:05:23+00:00",
+   "sha256": "3f1d9e1c465991e970bb83822924204731b3c66e2cc51ffc2cf686b587451f27",
+   "token": "300f17ae-58e6-4c26-a700-f85e11b2d534"
+  },
+  "2013-01-01_2013-12-31": {
+   "acts": 15,
+   "bytes": 345669,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2013-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2013-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:04:47+00:00",
+   "sha256": "bee4f818ca786767995299d1185c917b0d27ebedef84729080880f62b510cec2",
+   "token": "0e04e663-c11c-4dce-9989-368ddc486b04"
+  },
+  "2014-01-01_2014-12-31": {
+   "acts": 22,
+   "bytes": 533997,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2014-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2014-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:04:11+00:00",
+   "sha256": "8adc82d4f7bc3ef358bb070df6ccd120882a0b2b42ef2a80401a2d165780aa4a",
+   "token": "a54b2241-270e-4473-b918-8e452f8f6020"
+  },
+  "2015-01-01_2015-12-31": {
+   "acts": 14,
+   "bytes": 187673,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2015-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2015-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:03:35+00:00",
+   "sha256": "e24cacfbf398f68a59b841794c97020b85cd805a75373298deeee889bb4ed0f2",
+   "token": "2c34bf4d-0af9-4dd0-a2d9-9a206575fb3b"
+  },
+  "2016-01-01_2016-12-31": {
+   "acts": 8,
+   "bytes": 656434,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2016-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2016-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:02:59+00:00",
+   "sha256": "dba7614ad1d1a743b6a5eba186588577d4323693500f45730019cf4688209b7a",
+   "token": "cc72845b-1fd4-497d-8998-932df1523cc8"
+  },
+  "2017-01-01_2017-12-31": {
+   "acts": 9,
+   "bytes": 166761,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2017-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2017-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:02:15+00:00",
+   "sha256": "7c7c7b9ab033bd0a4fd03abb4cc83a406a160d9cda7122bebfe1c10555daf0de",
+   "token": "54e17e93-3c9e-4f45-8293-2ecdeede7bac"
+  },
+  "2018-01-01_2018-12-31": {
+   "acts": 9,
+   "bytes": 188423,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2018-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2018-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:01:54+00:00",
+   "sha256": "d59a0204b7ba0153bd30be7ba273cf723f44696faa7847a7e789f079a88b7181",
+   "token": "f1fc3489-4da3-4a3c-8ddb-bd6d7751744e"
+  },
+  "2019-01-01_2019-12-31": {
+   "acts": 16,
+   "bytes": 646498,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2019-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2019-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:01:13+00:00",
+   "sha256": "00ce44d7cfa843ab4d5dad05ea78214ba6afb3ea122297d9cc9e69888773f55a",
+   "token": "00b59e35-168a-43da-b6e1-482b80869e32"
+  },
+  "2020-01-01_2020-12-31": {
+   "acts": 20,
+   "bytes": 381362,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2020-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2020-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:00:36+00:00",
+   "sha256": "a262257fbd9245ce32af08f662e75d978089d8589fafda57fe03a6342217842b",
+   "token": "1a933c3a-92f3-422b-a3b5-72021cad6eb5"
+  },
+  "2021-01-01_2021-12-31": {
+   "acts": 22,
+   "bytes": 394983,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2021-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2021-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T23:00:00+00:00",
+   "sha256": "3804f94bc9c3e92ed37fa887a7f7a9bb1d26213ecabf638b5c1ae7af9358aabb",
+   "token": "1f6c3dba-dd4e-46ca-a3a5-95da013cfa49"
+  },
+  "2022-01-01_2022-12-31": {
+   "acts": 11,
+   "bytes": 118103,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2022-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2022-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T22:59:24+00:00",
+   "sha256": "cf79a597df14888d97fc1b08b55f4eeb5c20f68e29414e0512403c72c396ab8a",
+   "token": "352af98f-ce31-4a09-8dc3-420f4aa6c818"
+  },
+  "2023-01-01_2023-12-31": {
+   "acts": 6,
+   "bytes": 70098,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2023-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2023-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T22:58:48+00:00",
+   "sha256": "906bf10f5da91c1f6ce8218eb891490477ed2e628b611f02b8f7f35a4f156ad5",
+   "token": "b11fb6cb-1ff9-45b0-ab94-b194170e577c"
+  },
+  "2024-01-01_2024-12-31": {
+   "acts": 5,
+   "bytes": 136678,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2024-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2024-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T22:58:12+00:00",
+   "sha256": "e617081cbb54131098890984ee54d0c4412a040b27bc5a9075c705b637a80f48",
+   "token": "710c3845-0be1-44ff-84bf-758dbedfc2c4"
+  },
+  "2025-01-01_2025-12-31": {
+   "acts": 4,
+   "bytes": 122920,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2025-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2025-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T22:57:52+00:00",
+   "sha256": "5b3e3d6d6d82d0c8aeb6835c1a5d739752d544e1deb4c16230dc1e6ba6da8600",
+   "token": "072ae6bb-8db6-47d8-a12d-31d9d08a6af7"
+  },
+  "2026-01-01_2026-12-31": {
+   "acts": 4,
+   "bytes": 28136,
+   "format": "O",
+   "request": {
+    "classeProvvedimento": "3",
+    "dataFineEmanazione": "2026-12-31T23:59:59.000Z",
+    "dataInizioEmanazione": "2026-01-01T00:00:00.000Z"
+   },
+   "retrieved": "2026-12-09T22:57:32+00:00",
+   "sha256": "bfc183fb573a4895d4dc3533b90b73a11bc1ca819fb3fdb3d41321dd852800c1",
+   "token": "632df970-bc4b-45be-ba44-d0eb97506513"
+  }
+ }
+}

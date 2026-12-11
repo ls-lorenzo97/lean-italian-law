@@ -1,0 +1,2119 @@
+{
+ "about": "What each redirect clause covers, by a reading of its words (tools/state/findings.py, load_cures). clauses: a clause read for one target; 'covers' all, none or uncertain, for the references it names (articles as [number, rank of the Latin suffix], one comma, the citing acts, the citing act's date, the repealing act); 'added' marks a clause the extractor does not list for that target. general: a clause of a repealing act for 'the provisions this act repeals', whatever their act. rows: a reference read by itself. 'words' quotes the clause from Normattiva's text in force, read in December 2026.",
+ "clauses": [
+  {
+   "target": "decreto.legislativo:1993-02-03;29",
+   "clause": [
+    "decreto.legislativo:2001-03-30;165",
+    "art_73"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "words": "Quando leggi, regolamenti, decreti, contratti collettivi od altre norme o provvedimenti, fanno riferimento a norme del d.lgs n.29 del 1993 ovvero del d.lgs n.396 del 1997, del d.lgs n.80 del 1998 e 387 del 1998, e fuori dai casi di abrogazione per incompatibilita', il riferimento si intende effettuato alle corrispondenti disposizioni del presente decreto, come riportate da ciascun articolo."
+  },
+  {
+   "target": "decreto.legislativo:2016-04-18;50",
+   "clause": [
+    "decreto.legislativo:2023-03-31;36",
+    "art_226"
+   ],
+   "covers": "all",
+   "clause_comma": "5",
+   "words": "Ogni richiamo in disposizioni legislative, regolamentari o amministrative vigenti al decreto legislativo 18 aprile 2016, n. 50, o al codice dei contratti pubblici vigente alla data di entrata in vigore del codice, si intende riferito alle corrispondenti disposizioni del codice o, in mancanza, ai principi desumibili dal codice stesso.",
+   "added": true
+  },
+  {
+   "target": "regio.decreto:1930-10-19;1399",
+   "clause": [
+    "decreto.legislativo:1989-07-28;273",
+    ""
+   ],
+   "covers": "none",
+   "note": "the clause keeps the references of two acts on magistrates' discipline on the repealed code; it redirects nothing to the new one",
+   "clause_comma": "1",
+   "words": "Art. 17: Fino alla data di entrata in vigore della legge di riforma della procedura relativa alla responsabilita' disciplinare dei magistrati [...], continuano ad applicarsi il regio decreto 31 maggio 1946 n. 511 e il decreto del Presidente della Repubblica 16 settembre 1958 n. 916 [...] e i rinvii al codice di procedura penale si intendono riferiti al codice abrogato."
+  },
+  {
+   "target": "legge:1992-02-24;225",
+   "clause": [
+    "decreto.legislativo:2018-01-02;1",
+    "art_47"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "words": "Tutti i riferimenti alla legge 24 febbraio 1992, n. 225 e ai relativi articoli, contenuti in altre disposizioni, si intendono riferiti al presente decreto e ai corrispondenti articoli"
+  },
+  {
+   "target": "legge:1978-08-05;468",
+   "clause": [
+    "legge:2009-12-31;196",
+    "art_52"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     3,
+     0
+    ],
+    [
+     11,
+     0
+    ]
+   ],
+   "clause_comma": "2",
+   "words": "Ogni richiamo al Documento di programmazione economico-finanziaria, di cui all'articolo 3 della legge 5 agosto 1978, n. 468, e successive modificazioni, e alla legge finanziaria, di cui all'articolo 11 della legge n. 468 del 1978, e successive modificazioni, contenuto in disposizioni di legge o di atti aventi forza di legge vigenti, deve intendersi riferito, rispettivamente, al Documento di economia e finanza, di cui all'articolo 10 della presente legge, e ..."
+  },
+  {
+   "target": "decreto.legislativo:2003-06-30;196",
+   "clause": [
+    "decreto.legislativo:2018-08-10;101",
+    "art_22"
+   ],
+   "covers": "all",
+   "clause_comma": "6",
+   "words": "Dalla data di entrata in vigore del presente decreto, i rinvii alle disposizioni del codice in materia di protezione dei dati personali, di cui al decreto legislativo n. 196 del 2003, abrogate dal presente decreto, contenuti in norme di legge e di regolamento, si intendono riferiti alle corrispondenti disposizioni del Regolamento (UE) 2016/679 e a quelle introdotte o modificate dal presente decreto, in quanto compatibili."
+  },
+  {
+   "target": "legge:1990-06-08;142",
+   "clause": [
+    "decreto.legislativo:2022-12-23;201",
+    "art_34"
+   ],
+   "covers": "all",
+   "citing": [
+    "legge:1968-04-02;475"
+   ],
+   "clause_comma": "1",
+   "words": "Il rinvio operato dal primo comma, secondo periodo, dell'articolo 9 della legge 2 aprile 1968, n. 475, alle modalita' di gestione di cui alla legge 8 giugno 1990, n. 142, e' da intendersi riferito alle corrispondenti norme del Capo II del Titolo III del presente decreto."
+  },
+  {
+   "target": "legge:1965-05-31;575",
+   "clause": [
+    "decreto.legislativo:2011-09-06;159",
+    "art_116"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "Dalla data di cui al comma 1, i richiami alle disposizioni contenute nella legge 31 maggio 1965, n. 575, ovunque presenti, si intendono riferiti alle corrispondenti disposizioni contenute nel presente decreto."
+  },
+  {
+   "target": "legge:1989-05-18;183",
+   "clause": [
+    "decreto.legislativo:2006-04-03;152",
+    "art_170"
+   ],
+   "covers": "uncertain",
+   "note": "the sentence opens 'Ai fini dell'applicazione dell'articolo 1 del decreto-legge n. 279 del 2000': it can be read as limited to that decree's references",
+   "clause_comma": "2",
+   "words": "... tobre 2000, n. 279, convertito, con modificazioni, dalla legge 11 dicembre 2000, n. 365, i riferimenti in esso contenuti all'articolo 1 del decreto-legge 11 giugno 1998, n. 180, convertito, con modificazioni, dalla legge 3 agosto 1998, n. 267, devono intendersi riferiti all'articolo 66 del presente decreto; i riferimenti alla legge 18 maggio 1989, n. 183, devono intendersi riferiti alla sezione prima della parte terza del presente decreto, ove compatibili."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1959-06-15;393",
+   "clause": [
+    "decreto.legge:1987-02-06;16",
+    "art_11"
+   ],
+   "covers": "none",
+   "note": "the act is named as the place of the references, not as what they point to",
+   "clause_comma": "3",
+   "words": "I riferimenti al regolamento CEE n. 543/69 contenuti negli articoli 124 e 127 del testo unico delle norme sulla disciplina della circolazione stradale, approvato con decreto del Presidente della Repubblica 15 giugno 1959, n. 393, e successive modificazioni, devono intendersi come riferimenti fatti al regolamento CEE n. 3820/85."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1988-01-28;43",
+   "clause": [
+    "decreto.legislativo:1999-04-13;112",
+    "art_69"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "words": "I rinvii contenuti in norme vigenti alle disposizioni del decreto del Presidente della Repubblica 28 gennaio 1988, n. 43, si intendono riferiti alle corrispondenti disposizioni del presente decreto."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1973-09-29;600",
+   "clause": [
+    "legge:1975-12-02;576",
+    "art_27"
+   ],
+   "covers": "none",
+   "note": "the act is named as the place of the references, not as what they point to",
+   "words": "I rinvii all'articolo 4 del decreto del Presidente della Repubblica 29 settembre 1973, n. 597, ed i riferimenti contenuti nello stesso decreto e nei decreti del Presidente della Repubblica 29 settembre 1973, numeri 600 e 602, a disposizioni concernenti redditi cumulati con quelli di altri soggetti o assoggettati ad imposta commisurata separatamente, devono intendersi fatti rispettivamente agli articoli 1 e 4 e all'articolo 2 della presente legge"
+  },
+  {
+   "target": "decreto.legislativo:1995-03-17;230",
+   "clause": [
+    "decreto.legislativo:2020-07-31;101",
+    "art_72"
+   ],
+   "covers": "all",
+   "citing": [
+    "decreto.legislativo:2011-06-01;100"
+   ],
+   "clause_comma": "3-bis",
+   "words": "[...] trova applicazione congiuntamente all'articolo 2 del decreto legislativo 1° giugno 2011, n. 100, i cui rinvii alle disposizioni del decreto legislativo 17 marzo 1995, n. 230, s'intendono riferiti alle corrispondenti disposizioni del presente decreto."
+  },
+  {
+   "target": "legge:1956-12-27;1423",
+   "clause": [
+    "decreto.legislativo:2011-09-06;159",
+    "art_116"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "words": "Dalla data di entrata in vigore del presente decreto, i richiami alle disposizioni contenute nella legge 27 dicembre 1956, n. 1423, ovunque presenti, si intendono riferiti alle corrispondenti disposizioni contenute nel presente decreto."
+  },
+  {
+   "target": "legge:2009-12-31;196",
+   "clause": [
+    "legge:2009-12-31;196",
+    "art_52"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     11,
+     0
+    ]
+   ],
+   "clause_comma": "WHOLE",
+   "words": "Ogni richiamo al Documento di programmazione economico-finanziaria, di cui all'articolo 3 della legge 5 agosto 1978, n. 468, e successive modificazioni, e alla legge finanziaria, di cui all'articolo 11 della legge n. 468 del 1978, e successive modificazioni, contenuto in disposizioni di legge o di atti aventi forza di legge vigenti, deve intendersi riferito, rispettivamente, al Documento di economia e finanza, di cui all'articolo 10 della presente legge, e ..."
+  },
+  {
+   "target": "decreto.legislativo:1998-03-31;123",
+   "clause": [
+    "decreto.legislativo:2025-11-27;184",
+    "art_25"
+   ],
+   "covers": "all",
+   "clause_comma": "3",
+   "words": "A decorrere dalla data di entrata in vigore del presente codice, fatto salvo quanto previsto dal comma 1, ogni richiamo al decreto legislativo 31 marzo 1998, n. 123, contenuto in disposizioni legislative, regolamentari o amministrative vigenti, si intende riferito alle corrispondenti disposizioni del presente codice."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1958-01-29;645",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:1973-09-29;603",
+    "art_35"
+   ],
+   "covers": "all",
+   "citing": [
+    "decreto.del.presidente.della.repubblica:1963-05-15;858"
+   ],
+   "words": "... decreto del Presidente della Repubblica 15 maggio 1963, n. 858, alle norme dello stesso testo unico abrogate dall'art. 36 ed alle disposizioni del testo unico delle leggi sulle imposte dirette approvato con decreto del Presidente della Repubblica 29 gennaio 1958, n. 645, e successive modificazioni, si intendono riferiti alle disposizioni di corrispondente contenuto del presente decreto e del decreto del Presidente della Repubblica 29 settembre 1973, n. 602"
+  },
+  {
+   "target": "decreto.legislativo:1998-02-24;58",
+   "clause": [
+    "decreto.legislativo:2017-08-03;129",
+    "art_9"
+   ],
+   "covers": "all",
+   "citing": [
+    "decreto.del.presidente.della.repubblica:2003-12-30;398",
+    "decreto.del.presidente.della.repubblica:2001-03-14;144"
+   ],
+   "clause_comma": "3",
+   "words": "... ll'articolo 24 del decreto del Presidente della Repubblica 30 dicembre 2003, n. 398, i rinvii agli articoli del decreto legislativo 24 febbraio 1998, n. 58, devono intendersi riferiti come segue: a) al comma 1, a vece di 80, comma 9, leggasi 82, e a vece di 82, leggasi parte III, titolo II-bis, capo II; b) al comma 2, a vece di «dall'articolo 80, commi 4 e 6, del decreto legislativo n. 58/1998», leggasi «dagli articoli 9 e 13 del regolamento delegato (UE)  ..."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "clause": [
+    "decreto.legge:1994-05-31;330",
+    "art_3"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     10,
+     0
+    ]
+   ],
+   "clause_comma": "5",
+   "words": "I riferimenti a disposizioni dell'articolo 10 del testo unico delle imposte sui redditi, approvato con decreto del Presidente della Repubblica 22 dicembre 1986, n. 917, riguardanti oneri per i quali e' riconosciuta la detrazione di imposta, contenuti in disposizioni legislative emanate anteriormente alla data di entrata in vigore del presente decreto, si intendono come fatti alle corrispondenti disposizioni dell'articolo 13-bis dello stesso testo unico."
+  },
+  {
+   "target": "legge:1971-12-30;1204",
+   "clause": [
+    "decreto.legislativo:2001-03-26;151",
+    "art_87"
+   ],
+   "covers": "all",
+   "citing": [
+    "decreto.del.presidente.della.repubblica:1976-11-25;1026"
+   ],
+   "clause_comma": "2",
+   "words": "Le disposizioni del citato decreto del Presidente della Repubblica 25 novembre 1976, n. 1026, che fanno riferimento alla disciplina della legge 30 dicembre 1971, n. 1204, sono da intendersi riferite alle corrispondenti disposizioni del presente testo unico."
+  },
+  {
+   "target": "decreto.legislativo:2010-03-15;66",
+   "clause": [
+    "decreto.legge:2010-07-06;102",
+    "art_9"
+   ],
+   "covers": "none",
+   "note": "the act is named as the place of the references, not as what they point to",
+   "clause_comma": "1",
+   "words": "... i contenuti nel presente decreto a disposizioni originariamente previste da fonti diverse e attualmente riprodotte nel ((codice dell'ordinamento militare, di cui al)) decreto legislativo 15 marzo 2010, n. 66, e nel ((testo unico di cui al)) decreto del Presidente della Repubblica 15 marzo 2010, n. 90, si intendono effettuati alle corrispondenti disposizioni del decreto legislativo n. 66 del 2010 e del decreto del Presidente della Repubblica n. 90 del 2010."
+  },
+  {
+   "target": "legge:1997-06-24;196",
+   "clause": [
+    "decreto.legislativo:2003-09-10;276",
+    "art_86"
+   ],
+   "covers": "all",
+   "citing": [
+    "legge:1994-01-28;84"
+   ],
+   "clause_comma": "5",
+   "words": "Ferma restando la disciplina di cui all'articolo 17, comma 1, della legge 28 gennaio 1994, n. 84, come sostituito dall'articolo 3 della legge 30 giugno 2000, n. 186, i riferimenti che lo stesso articolo 17 fa alla legge 24 giugno 1997, n. 196, si intendono riferiti alla disciplina della somministrazione di cui alla normativa vigente."
+  },
+  {
+   "target": "regio.decreto:1941-01-30;12",
+   "clause": [
+    "legge:2007-07-30;111",
+    "art_1"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     124,
+     0
+    ]
+   ],
+   "clause_comma": "10",
+   "words": "I rinvii all'articolo 124 dell'ordinamento giudiziario, di cui al regio decreto 30 gennaio 1941, n. 12, e successive modificazioni, contenuti nelle disposizioni legislative vigenti, si intendono operati all'articolo 2, comma 2, lettera b-bis), del citato decreto legislativo n. 160 del 2006."
+  },
+  {
+   "target": "decreto.legislativo:2005-09-06;206",
+   "clause": [
+    "decreto.legislativo:2007-10-23;221",
+    "art_20"
+   ],
+   "covers": "none",
+   "note": "the act is named as the place of the references, not as what they point to",
+   "clause_comma": "WHOLE",
+   "words": "Ai sensi dell'articolo 1, comma 2, del decreto-legge 18 maggio 2006, n. 181, convertito, con modificazioni, dalla legge 17 luglio 2006, n. 233, ogni riferimento nel Codice del consumo al Ministero o Ministro delle attivita' produttive deve intendersi riferito al Ministero o al Ministro dello sviluppo economico."
+  },
+  {
+   "target": "legge:1971-10-22;865",
+   "clause": [
+    "legge:2021-12-30;234",
+    "art_1"
+   ],
+   "covers": "none",
+   "note": "the clause redirects references to a body, a term or a tax, not to this act's provisions",
+   "clause_comma": "730",
+   "words": "... tembre 1973, n. 601, si interpretano nel senso che il richiamo agli atti di trasferimento della proprieta' immobiliare delle aree destinate all'edilizia economica popolare di cui al titolo III della legge 22 ottobre 1971, n. 865, si intende riferito, nell'ambito della provincia autonoma di Bolzano, agli atti di trasferimento della proprieta' delle aree destinate alla costruzione di alloggi di edilizia agevolata, previste nelle rispettive leggi provinciali."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1973-12-29;1092",
+   "clause": [
+    "decreto.legge:2005-03-31;45",
+    "art_1-ter"
+   ],
+   "covers": "none",
+   "note": "the act is named as the place of the references, not as what they point to",
+   "clause_comma": "2",
+   "words": "Ai fini dell'applicazione del presente articolo, i riferimenti alle commissioni mediche interforze e alle commissioni mediche contenute nei predetti decreti, nonche' nel decreto del Presidente della Repubblica 29 dicembre 1973, n. 1092, si intendono riferiti alle commissioni sanitarie di cui al comma 1 del presente articolo"
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1952-02-15;328",
+   "clause": [
+    "legge:2026-05-07;70",
+    "art_22"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     224,
+     0
+    ],
+    [
+     315,
+     0
+    ],
+    [
+     363,
+     0
+    ],
+    [
+     365,
+     0
+    ]
+   ],
+   "clause_comma": "2",
+   "words": "I riferimenti agli articoli 224, 315, 363 e 365 del regolamento di cui al decreto del Presidente della Repubblica 15 febbraio 1952, n. 328, contenuti in altre disposizioni, si intendono operati ai seguenti articoli del codice della navigazione: a) l'articolo 224 del regolamento deve intendersi riferito all'articolo 122-bis del codice della navigazione, introdotto dall'articolo 21, comma 1, lettera c), della presente legge; b) l'articolo 315 del regolamento ..."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1963-05-15;858",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:1973-09-29;603",
+    "art_35"
+   ],
+   "covers": "all",
+   "citing": [
+    "decreto.del.presidente.della.repubblica:1963-05-15;858"
+   ],
+   "words": "I rinvii contenuti nel testo unico sui servizi della riscossione approvato con decreto del Presidente della Repubblica 15 maggio 1963, n. 858, alle norme dello stesso testo unico abrogate dall'art. 36 ed alle disposizioni del testo unico delle leggi sulle imposte dirette approvato con decreto del Presidente della Repubblica 29 gennaio 1958, n. 645, e successive modificazioni, si intendono riferiti alle disposizioni di corrispondente contenuto del presente  ..."
+  },
+  {
+   "target": "decreto.legislativo:1993-09-01;385",
+   "clause": [
+    "decreto.legislativo:2021-11-08;182",
+    "art_3"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     59,
+     0
+    ],
+    [
+     60,
+     0
+    ],
+    [
+     61,
+     0
+    ],
+    [
+     62,
+     0
+    ],
+    [
+     63,
+     0
+    ],
+    [
+     64,
+     0
+    ],
+    [
+     65,
+     0
+    ],
+    [
+     66,
+     0
+    ],
+    [
+     67,
+     0
+    ],
+    [
+     68,
+     0
+    ],
+    [
+     69,
+     0
+    ]
+   ],
+   "clause_comma": "7",
+   "words": "Dalla data di entrata in vigore delle disposizioni di attuazione previste al comma 6 ogni riferimento agli articoli 62 e 63 del decreto legislativo 1° settembre 1993, n. 385, nella versione precedente alle modifiche apportate dal presente decreto, si intende effettuato all'articolo 61 del decreto legislativo 1° settembre 1993, n. 385, come modificato dal presente decreto."
+  },
+  {
+   "target": "decreto.legislativo:1992-01-27;115",
+   "clause": [
+    "decreto.legislativo:2007-11-09;206",
+    "art_60"
+   ],
+   "covers": "all",
+   "clause_comma": "3",
+   "words": "Il riferimento ai decreti legislativi 27 gennaio 1992, n. 115, e 2 maggio 1994, n. 319, contenuto nell'articolo 49, comma 2, del decreto del Presidente della Repubblica 31 agosto 1999, n. 394, si intende fatto al titolo III del presente decreto; tuttavia resta attribuito all'autorita' competente di cui all'articolo 5 la scelta della eventuale misura compensativa da applicare al richiedente."
+  },
+  {
+   "target": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-12-14;1577",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:2007-05-14;78",
+    "art_4"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     18,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     20,
+     0
+    ]
+   ],
+   "clause_comma": "8",
+   "words": "I riferimenti contenuti in atti normativi ed amministrativi alla Commissione Centrale per le Cooperative ed al Comitato Centrale per le Cooperative, di cui al decreto legislativo del Capo provvisorio dello Stato del 14 dicembre 1947, n. 1577, devono intendersi riferiti alla Commissione Centrale per le Cooperative di cui al presente decreto."
+  },
+  {
+   "target": "decreto.legislativo:1999-05-27;165",
+   "clause": [
+    "decreto.legislativo:2000-06-15;188",
+    "art_1"
+   ],
+   "covers": "none",
+   "note": "the act is named as the place of the references, not as what they point to",
+   "clause_comma": "2",
+   "words": "I riferimenti al Ministro per le politiche agricole ed al Ministero per le politiche agricole, contenuti nel decreto legislativo n. 165 del 1999, devono intendersi riferiti rispettivamente al Ministro delle politiche agricole e forestali ed al Ministero delle politiche agricole e forestali."
+  },
+  {
+   "target": "regio.decreto:1942-03-16;267",
+   "clause": [
+    "decreto.legislativo:2019-01-12;14",
+    "art_294"
+   ],
+   "covers": "uncertain",
+   "note": "only the references 'contenuti in leggi speciali in materia di liquidazione coatta amministrativa': read row by row",
+   "clause_comma": "2",
+   "words": "I rinvii al regio decreto 16 marzo 1942, n. 267 contenuti in leggi speciali in materia di liquidazione coatta amministrativa si intendono fatti alle disposizioni del presente codice della crisi e dell'insolvenza e secondo le norme di coordinamento."
+  },
+  {
+   "target": "legge:1999-04-30;130",
+   "clause": [
+    "decreto.legislativo:2021-11-05;190",
+    "art_3"
+   ],
+   "covers": "all",
+   "clause_comma": "6",
+   "words": "Dalla data di entrata in vigore delle disposizioni di attuazione previste al comma 2, le disposizioni normative che rinviano o comunque fanno riferimento a norme modificate o sostituite della legge 30 aprile 1999, n. 130, si intendono riferite alle disposizioni del Titolo I-bis della legge 30 aprile 1999, n. 130, come introdotto dal presente decreto, in quanto compatibili."
+  },
+  {
+   "target": "decreto.legislativo:2000-08-18;267",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:2010-09-07;168",
+    "art_12"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     113,
+     0
+    ]
+   ],
+   "comma": 7,
+   "clause_comma": "2",
+   "words": "Le leggi, i regolamenti, i decreti, o altri provvedimenti, che fanno riferimento al comma 7 dell'articolo 113 del decreto legislativo 18 agosto 2000, n. 267, e successive modificazioni, abrogato dal comma 1, lettera a), si intendono riferiti al comma 1 dell'articolo 3 del presente regolamento."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1972-10-26;640",
+   "clause": [
+    "decreto.legislativo:1999-02-26;60",
+    "art_22"
+   ],
+   "covers": "none",
+   "note": "the clause redirects references to a body, a term or a tax, not to this act's provisions",
+   "clause_comma": "3",
+   "words": "I richiami all'imposta sugli spettacoli, di cui al decreto del Presidente della Repubblica 26 ottobre 1972, n. 640, contenuti in altre norme debbono intendersi riferiti all'imposta sugli intrattenimenti disciplinata dal presente decreto legislativo."
+  },
+  {
+   "target": "decreto.legislativo:1997-01-02;7",
+   "clause": [
+    "decreto.legislativo:2016-05-19;81",
+    "art_38"
+   ],
+   "covers": "all",
+   "clause_comma": "6",
+   "words": "I richiami al decreto legislativo 2 gennaio 1997, n. 7, ove contenuti in altre disposizioni di legge, si intendono riferiti al presente decreto."
+  },
+  {
+   "target": "decreto.legislativo:2000-08-18;267",
+   "clause": [
+    "decreto.legislativo:2012-12-31;235",
+    "art_17"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     58,
+     0
+    ],
+    [
+     59,
+     0
+    ]
+   ],
+   "clause_comma": "2",
+   "words": "Dalla data di cui al comma 1, i richiami agli articoli 58 e 59 del decreto legislativo 18 agosto 2000, n. 267, ovunque presenti, si intendono riferiti, rispettivamente, agli articoli 10 e 11 del presente testo unico."
+  },
+  {
+   "target": "decreto.legislativo:1998-03-31;80",
+   "clause": [
+    "decreto.legislativo:2001-03-30;165",
+    "art_73"
+   ],
+   "covers": "all",
+   "clause_comma": "WHOLE",
+   "words": "Quando leggi, regolamenti, decreti, contratti collettivi od altre norme o provvedimenti, fanno riferimento a norme del d.lgs n.29 del 1993 ovvero del d.lgs n.396 del 1997, del d.lgs n.80 del 1998 e 387 del 1998, e fuori dai casi di abrogazione per incompatibilita', il riferimento si intende effettuato alle corrispondenti disposizioni del presente decreto, come riportate da ciascun articolo."
+  },
+  {
+   "target": "decreto.legislativo:2000-04-21;181",
+   "clause": [
+    "decreto.legislativo:2015-09-14;150",
+    "art_19"
+   ],
+   "covers": "uncertain",
+   "note": "only the references to the 'stato di disoccupazione' of lettera c): read row by row",
+   "clause_comma": "2",
+   "words": "I riferimenti normativi allo stato di disoccupazione ai sensi dell'articolo 1, comma 2, lettera c), del decreto legislativo n. 181 del 2000, si intendono riferiti alla definizione di cui al presente articolo."
+  },
+  {
+   "target": "decreto.legge:2011-12-06;201",
+   "clause": [
+    "legge:2019-12-27;160",
+    "art_1"
+   ],
+   "covers": "all",
+   "citing": [
+    "decreto.legge:2019-10-26;124"
+   ],
+   "clause_comma": "782",
+   "words": "Restano ferme le disposizioni recate dall'articolo 1, comma 728, della legge 27 dicembre 2017, n. 205, nonche' dall'articolo 38 del decreto-legge 26 ottobre 2019, n. 124, in ordine al quale il rinvio al citato articolo 13 del decreto-legge n. 201 del 2011 deve intendersi riferito alle disposizioni della presente legge sulla riforma dell'IMU."
+  },
+  {
+   "target": "decreto.legislativo:2001-05-18;227",
+   "clause": [
+    "decreto.legislativo:2018-04-03;34",
+    "art_16"
+   ],
+   "covers": "all",
+   "clause_comma": "3",
+   "words": "I richiami agli articoli del decreto legislativo 18 maggio 2001, n. 227, contenuti in altri testi normativi, sono da intendersi riferiti ai corrispondenti articoli del presente decreto."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:2010-09-07;178",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:2022-01-27;26",
+    "art_14"
+   ],
+   "covers": "all",
+   "clause_comma": "3",
+   "words": "A decorrere dalla data di entrata in vigore del presente regolamento ogni richiamo al decreto del Presidente della Repubblica 7 settembre 2010, n. 178, si intende riferito alle corrispondenti disposizioni del presente regolamento in quanto compatibili."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1988-09-22;447",
+   "clause": [
+    "decreto.legislativo:1989-07-28;273",
+    ""
+   ],
+   "covers": "none",
+   "note": "the clause sends the references of two acts on magistrates' discipline back to the repealed code",
+   "clause_comma": "1",
+   "words": "Art. 17: Fino alla data di entrata in vigore della legge di riforma della procedura relativa alla responsabilita' disciplinare dei magistrati [...], continuano ad applicarsi il regio decreto 31 maggio 1946 n. 511 e il decreto del Presidente della Repubblica 16 settembre 1958 n. 916 [...] e i rinvii al codice di procedura penale si intendono riferiti al codice abrogato."
+  },
+  {
+   "target": "decreto.legge:1998-06-11;180",
+   "clause": [
+    "decreto.legislativo:2006-04-03;152",
+    "art_170"
+   ],
+   "covers": "all",
+   "citing": [
+    "decreto.legge:2000-10-12;279"
+   ],
+   "clause_comma": "2",
+   "words": "... tobre 2000, n. 279, convertito, con modificazioni, dalla legge 11 dicembre 2000, n. 365, i riferimenti in esso contenuti all'articolo 1 del decreto-legge 11 giugno 1998, n. 180, convertito, con modificazioni, dalla legge 3 agosto 1998, n. 267, devono intendersi riferiti all'articolo 66 del presente decreto; i riferimenti alla legge 18 maggio 1989, n. 183, devono intendersi riferiti alla sezione prima della parte terza del presente decreto, ove compatibili."
+  },
+  {
+   "target": "legge:2005-12-23;266",
+   "clause": [
+    "legge:2009-12-23;191",
+    "art_2"
+   ],
+   "covers": "none",
+   "note": "the clause redirects references to a body, a term or a tax, not to this act's provisions",
+   "clause_comma": "61",
+   "words": "L'articolo 20, comma 3-ter, del decreto-legge 4 luglio 2006, n. 223, convertito, con modificazioni, dalla legge 4 agosto 2006, n. 248, e il comma 460 dell'articolo 1 della legge 23 dicembre 2005, n. 266, si intendono riferiti alle imprese e testate ivi indicate in possesso dei requisiti richiesti anche se abbiano mutato forma giuridica o vengano editate da altre societa' comunque costituite."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1993-04-21;246",
+   "clause": [
+    "decreto.legislativo:2017-06-16;106",
+    "art_24"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "I riferimenti al decreto del Presidente della Repubblica 21 aprile 1993, n. 246, contenuti in leggi, decreti, circolari o provvedimenti amministrativi si intendono effettuati al regolamento (UE) n. 305/2011 e al presente decreto."
+  },
+  {
+   "target": "decreto.legislativo:1994-05-02;319",
+   "clause": [
+    "decreto.legislativo:2007-11-09;206",
+    "art_60"
+   ],
+   "covers": "all",
+   "clause_comma": "3",
+   "words": "Il riferimento ai decreti legislativi 27 gennaio 1992, n. 115, e 2 maggio 1994, n. 319, contenuto nell'articolo 49, comma 2, del decreto del Presidente della Repubblica 31 agosto 1999, n. 394, si intende fatto al titolo III del presente decreto; tuttavia resta attribuito all'autorita' competente di cui all'articolo 5 la scelta della eventuale misura compensativa da applicare al richiedente."
+  },
+  {
+   "target": "decreto.legislativo:2005-03-07;82",
+   "clause": [
+    "decreto.legislativo:2017-12-13;217",
+    "art_66"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     68,
+     0
+    ]
+   ],
+   "comma": 3,
+   "clause_comma": "3",
+   "words": "Il rinvio all'articolo 68 comma 3, lettere a) e b), del decreto legislativo n. 82 del 2005, si intende riferito all'articolo 1, comma 1, rispettivamente alle lettere l-bis) e m-bis)."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:2019-08-07;143",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:2024-04-24;83",
+    "art_17"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "words": "I richiami contenuti nelle disposizioni di legge al regolamento di cui al decreto del Presidente della Repubblica 7 agosto 2019, n. 143, si intendono riferiti al presente regolamento."
+  },
+  {
+   "target": "legge:1980-07-11;312",
+   "clause": [
+    "legge:1990-08-07;232",
+    "art_23"
+   ],
+   "covers": "none",
+   "note": "the clause redirects references to a body, a term or a tax, not to this act's provisions",
+   "clause_comma": "3",
+   "words": "L'articolo 138 della legge 11 luglio 1980, n. 312, modificato dall'articolo 18 del decreto-legge 6 giugno 1981, n. 283, convertito, con modificazioni, della legge 6 agosto 1981, n. 432 come integrato dall'articolo 44 della legge 10 ottobre 1986, n. 668 si intende riferito anche ai casi di inquadramento che comportino passaggio a livello retributivo superiore."
+  },
+  {
+   "target": "decreto.legislativo:1997-12-23;469",
+   "clause": [
+    "decreto.legislativo:2015-09-14;151",
+    "art_7"
+   ],
+   "covers": "all",
+   "citing": [
+    "legge:1999-03-12;68"
+   ],
+   "clause_comma": "2",
+   "words": "Ogni riferimento all'organismo di cui all'articolo 6, comma 3, del decreto legislativo 23 dicembre 1997, n. 469, contenuto nella legge n. 68 del 1999 si intende effettuato al comitato tecnico di cui all'articolo 8, comma 1-bis, della legge n. 68 del 1999."
+  },
+  {
+   "target": "decreto.legislativo:2009-10-27;150",
+   "clause": [
+    "decreto.legislativo:2013-03-14;33",
+    "art_52"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     11,
+     0
+    ]
+   ],
+   "clause_comma": "5",
+   "words": "Dalla data di entrata in vigore del presente decreto, qualsiasi rinvio al Programma triennale per la trasparenza e l'integrita' di cui all'articolo 11 del decreto legislativo 27 ottobre 2009, n. 150, si intende riferito all'articolo 10."
+  },
+  {
+   "target": "legge:1978-11-13;727",
+   "clause": [
+    "decreto.legge:1987-02-06;16",
+    "art_11"
+   ],
+   "covers": "none",
+   "note": "the act is named as the place of the references, not as what they point to",
+   "clause_comma": "3",
+   "words": "I riferimenti al regolamento CEE n. 1463/70 contenuti nella legge 13 novembre 1978, n. 727, devono intendersi come riferimenti fatti al regolamento CEE n. 3821/85"
+  },
+  {
+   "target": "legge:1992-02-05;122",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:1999-12-14;558",
+    "art_10"
+   ],
+   "covers": "none",
+   "note": "the act is named as the place of the references, not as what they point to",
+   "clause_comma": "6",
+   "words": "I richiami alle \"sezioni\", al \"registro delle imprese esercenti attivita' di autoriparazione\" nonche' al \"registro di cui all'articolo 2\", contenuti nella legge 5 febbraio 1992, n. 122, nel decreto legislativo 30 aprile 1992, n. 285, e nelle norme attuative delle predette leggi, devono intendersi riferiti, per le attivita' di autoriparazione, al \"registro delle imprese\" e nel caso di impresa artigiana, all'\"albo delle imprese artigiane\"."
+  },
+  {
+   "target": "decreto.legge:1991-10-29;345",
+   "clause": [
+    "decreto.legislativo:2011-09-06;159",
+    "art_116"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "clause_comma": "3",
+   "words": "Dalla data di cui al comma 1, i richiami alle disposizioni contenute negli articoli 1, 3 e 5 del decreto-legge 29 ottobre 1991, n. 345, convertito, con modificazioni, dalla legge 30 dicembre 1991, n. 410, ovunque presenti, si intendono riferiti alle corrispondenti disposizioni contenute nel presente decreto."
+  },
+  {
+   "target": "decreto.legislativo:1992-04-30;285",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:1999-12-14;558",
+    "art_10"
+   ],
+   "covers": "none",
+   "note": "the act is named as the place of the references, not as what they point to",
+   "clause_comma": "6",
+   "words": "I richiami alle \"sezioni\", al \"registro delle imprese esercenti attivita' di autoriparazione\" nonche' al \"registro di cui all'articolo 2\", contenuti nella legge 5 febbraio 1992, n. 122, nel decreto legislativo 30 aprile 1992, n. 285, e nelle norme attuative delle predette leggi, devono intendersi riferiti, per le attivita' di autoriparazione, al \"registro delle imprese\" e nel caso di impresa artigiana, all'\"albo delle imprese artigiane\"."
+  },
+  {
+   "target": "legge:1993-12-29;580",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:1999-12-14;558",
+    "art_2"
+   ],
+   "covers": "none",
+   "note": "the act is named as the place of the references, not as what they point to",
+   "clause_comma": "2",
+   "words": "Dalla data di entrata in vigore del presente regolamento, ogni riferimento alle sezioni speciali contenuto nella legge 29 dicembre 1993, n. 580, ed in ogni altra disposizione si intende operato con riferimento alla sezione speciale di cui al comma 1."
+  },
+  {
+   "target": "decreto.legislativo:2015-11-16;180",
+   "clause": [
+    "decreto.legislativo:1998-02-24;58",
+    "art_60-bis.3"
+   ],
+   "covers": "none",
+   "note": "the act is named as the place of the references, not as what they point to",
+   "clause_comma": "3-ter",
+   "words": "... quisiti disciplinati dall'articolo 92, paragrafo 1, lettera c), del regolamento (UE) n. 575/2013, contenuti nel decreto legislativo 16 novembre 2015, n. 180, si intendono effettuati a quelli disciplinati dall'articolo 11, paragrafo 1, del regolamento (UE) 2019/2033; b) i riferimenti all'esposizione al rischio calcolata ai sensi dell'articolo 92, paragrafo 3, del regolamento (UE) n. 575/2013, contenuti nel decreto legislativo 16 novembre 2015, n. 180, si in ..."
+  },
+  {
+   "target": "decreto.legislativo:2016-04-18;50",
+   "clause": [
+    "decreto.legislativo:2018-01-02;1",
+    "art_47"
+   ],
+   "covers": "none",
+   "note": "the act is named as the place of the references, not as what they point to",
+   "clause_comma": "1",
+   "words": "... reto legislativo; b) gli articoli 2 e 5 della legge n. 225 del 1992, citati nei commi 6 e 8 dell'articolo 163 del decreto legislativo 18 aprile 2016, n. 50, devono intendersi rispettivamente riferiti agli articoli 7 e 24 del presente decreto; c) l'articolo 3-bis della legge n. 225 del 1992, citato nell'articolo 39, comma 1, del decreto-legge 17 ottobre 2016, n. 189, convertito, con modificazioni, dalla legge 15 dicembre 2016, n. 229, deve intendersi riferi ..."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1973-09-29;602",
+   "clause": [
+    "legge:1975-12-02;576",
+    "art_27"
+   ],
+   "covers": "none",
+   "note": "the act is named as the place of the references, not as what they point to",
+   "words": "I rinvii all'articolo 4 del decreto del Presidente della Repubblica 29 settembre 1973, n. 597, ed i riferimenti contenuti nello stesso decreto e nei decreti del Presidente della Repubblica 29 settembre 1973, numeri 600 e 602, a disposizioni concernenti redditi cumulati con quelli di altri soggetti o assoggettati ad imposta commisurata separatamente, devono intendersi fatti rispettivamente agli articoli 1 e 4 e all'articolo 2 della presente legge"
+  },
+  {
+   "target": "decreto.legge:1992-06-08;306",
+   "clause": [
+    "decreto.legislativo:2018-03-01;21",
+    "art_8"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "I richiami all'articolo 12-sexies del decreto-legge 8 giugno 1992, n. 306, convertito, con modificazioni, dalla legge 7 agosto 1992, n. 356, ove specificamente riguardanti l'articolo 73 del decreto del Presidente della Repubblica 9 ottobre 1990, n. 309, si intendono riferiti all'articolo 85-bis del medesimo decreto e ove specificamente riguardanti l'articolo 295 del decreto del Presidente della Repubblica 23 gennaio 1973, n. 43, si intendono riferiti all'a ..."
+  },
+  {
+   "target": "legge:1997-07-31;249",
+   "clause": [
+    "decreto.legislativo:2018-01-02;1",
+    "art_47"
+   ],
+   "covers": "none",
+   "note": "the act is named as the place of the references, not as what they point to",
+   "clause_comma": "1",
+   "words": "Tutti i riferimenti alla legge 24 febbraio 1992, n. 225 e ai relativi articoli, contenuti in altre disposizioni, si intendono riferiti al presente decreto e ai corrispondenti articoli"
+  },
+  {
+   "target": "decreto.legislativo:1993-09-01;385",
+   "clause": [
+    "decreto.legislativo:2015-05-12;72",
+    "art_2"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     53,
+     0
+    ],
+    [
+     67,
+     0
+    ],
+    [
+     144,
+     0
+    ]
+   ],
+   "clause_comma": "6",
+   "words": "... omma 3, dalla data di entrata in vigore del presente decreto legislativo ogni riferimento all'articolo 144 del decreto legislativo 1° settembre 1993, n. 385, in vigore a tale data si intende effettuato agli articoli 144 e 144-ter del decreto legislativo 1° settembre 1993, n. 385, come modificato dal presente decreto legislativo, ad eccezione dei riferimenti contenuti in disposizioni relative alle materie disciplinate dal titolo VI del medesimo decreto legi ..."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:2010-03-15;90",
+   "clause": [
+    "decreto.legge:2010-07-06;102",
+    "art_9"
+   ],
+   "covers": "none",
+   "note": "the act is named as the place of the references, not as what they point to",
+   "clause_comma": "1",
+   "words": "... i contenuti nel presente decreto a disposizioni originariamente previste da fonti diverse e attualmente riprodotte nel ((codice dell'ordinamento militare, di cui al)) decreto legislativo 15 marzo 2010, n. 66, e nel ((testo unico di cui al)) decreto del Presidente della Repubblica 15 marzo 2010, n. 90, si intendono effettuati alle corrispondenti disposizioni del decreto legislativo n. 66 del 2010 e del decreto del Presidente della Repubblica n. 90 del 2010."
+  },
+  {
+   "target": "regio.decreto:1927-01-16;126",
+   "clause": [
+    "decreto.legislativo:2010-03-26;59",
+    "art_80-quinquies"
+   ],
+   "covers": "none",
+   "note": "the clause redirects references to a body, a term or a tax, not to this act's provisions",
+   "clause_comma": "7",
+   "words": "Ogni riferimento ad autorizzazione previsto dagli articoli 6 e 19 del regio decreto legislativo 1° luglio 1926, n. 2290, e dagli articoli 5 e 8 del regolamento di cui al regio decreto 16 gennaio 1927, n. 126, deve intendersi riferito alla segnalazione certificata di inizio di attivita'"
+  },
+  {
+   "target": "decreto.legge:1981-06-06;283",
+   "clause": [
+    "legge:1990-08-07;232",
+    "art_23"
+   ],
+   "covers": "none",
+   "note": "the clause redirects references to a body, a term or a tax, not to this act's provisions",
+   "clause_comma": "3",
+   "words": "L'articolo 138 della legge 11 luglio 1980, n. 312, modificato dall'articolo 18 del decreto-legge 6 giugno 1981, n. 283, convertito, con modificazioni, della legge 6 agosto 1981, n. 432 come integrato dall'articolo 44 della legge 10 ottobre 1986, n. 668 si intende riferito anche ai casi di inquadramento che comportino passaggio a livello retributivo superiore."
+  },
+  {
+   "target": "legge:1987-02-26;49",
+   "clause": [
+    "legge:2014-08-11;125",
+    "art_17"
+   ],
+   "covers": "all",
+   "citing": [
+    "decreto.legislativo:2006-04-12;163",
+    "decreto.del.presidente.della.repubblica:2010-10-05;207"
+   ],
+   "clause_comma": "6",
+   "words": "Nel codice di cui al decreto legislativo 12 aprile 2006, n. 163, e nel relativo regolamento di esecuzione di cui al decreto del Presidente della Repubblica 5 ottobre 2010, n. 207, i riferimenti alla legge 26 febbraio 1987, n. 49, si intendono fatti alla presente legge."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1990-10-09;309",
+   "clause": [
+    "decreto.legge:1991-05-13;152",
+    "art_4"
+   ],
+   "covers": "none",
+   "note": "the clause redirects references to a body, a term or a tax, not to this act's provisions",
+   "clause_comma": "3",
+   "words": "... ticoli 73, 74 e 80 del testo unico delle leggi in materia di disciplina degli stupefacenti e sostanze psicotrope, prevenzione, cura e riabilitazione dei relativi stati di tossicodipendenza, approvato con decreto del Presidente della Repubblica 9 ottobre 1990, n. 309, si intendono effettuati alle corrispondenti fattispecie della legge 22 dicembre 1975, n. 685, nel testo vigente anteriormente alla data di entrata in vigore della legge 26 giugno 1990, n. 162."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1976-07-26;752",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:1982-04-29;327",
+    "art_16"
+   ],
+   "covers": "none",
+   "note": "the act is named as the place of the references, not as what they point to",
+   "words": "Il riferimento alle carriere dell'amministrazione dello Stato e degli enti pubblici, recato dalle disposizioni del decreto del Presidente della Repubblica 26 luglio 1976, n. 752, si intende fatto ai gruppi di qualifiche funzionali o di categorie, secondo il titolo di studio prescritto per accedervi, ai sensi delle leggi 11 luglio 1980, n. 312, 6 febbraio 1979, n. 42, e 3 aprile 1979, n. 101."
+  },
+  {
+   "target": "decreto.legislativo:1997-11-04;396",
+   "clause": [
+    "decreto.legislativo:2001-03-30;165",
+    "art_73"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "words": "Quando leggi, regolamenti, decreti, contratti collettivi od altre norme o provvedimenti, fanno riferimento a norme del d.lgs n.29 del 1993 ovvero del d.lgs n.396 del 1997, del d.lgs n.80 del 1998 e 387 del 1998, e fuori dai casi di abrogazione per incompatibilita', il riferimento si intende effettuato alle corrispondenti disposizioni del presente decreto, come riportate da ciascun articolo."
+  },
+  {
+   "target": "legge:1986-03-25;80",
+   "clause": [
+    "decreto:1999-11-26;473",
+    "art_2"
+   ],
+   "covers": "all",
+   "clause_comma": "5",
+   "words": "I riferimenti alla predetta legge n. 80 del 1986 contenuti nell'articolo 81, comma 1, lettera m), del testo unico delle imposte sui redditi e nelle altre disposizioni di carattere fiscale, devono intendersi operati all'articolo 25, comma 4, della legge 13 maggio 1999, n. 133, e alle norme di attuazione recate dal presente decreto."
+  },
+  {
+   "target": "legge:1999-03-12;68",
+   "clause": [
+    "decreto.legislativo:2015-09-14;151",
+    "art_7"
+   ],
+   "covers": "none",
+   "note": "the act is named as the place of the references, not as what they point to",
+   "clause_comma": "2",
+   "words": "Ogni riferimento all'organismo di cui all'articolo 6, comma 3, del decreto legislativo 23 dicembre 1997, n. 469, contenuto nella legge n. 68 del 1999 si intende effettuato al comitato tecnico di cui all'articolo 8, comma 1-bis, della legge n. 68 del 1999."
+  },
+  {
+   "target": "decreto.legislativo:2006-04-03;152",
+   "clause": [
+    "legge:2015-12-28;221",
+    "art_29"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     207,
+     0
+    ]
+   ],
+   "clause_comma": "2",
+   "words": "Tutti i richiami all'Osservatorio nazionale sui rifiuti e all'Autorita' di cui all'articolo 207 del decreto legislativo 3 aprile 2006, n. 152, effettuati dall'articolo 221, commi 5, 7, 8 e 9, dall'articolo 222, comma 2, dall'articolo 223, commi 4, 5 e 6, dall' [...] l'articolo 234, comma 7, del medesimo decreto legislativo n. 152 del 2006 o da altre disposizioni di legge si intendono riferiti al Ministero dell'ambiente e della tutela del territorio e del mare."
+  },
+  {
+   "target": "decreto.del.presidente.del.consiglio.dei.ministri:1999-12-09;535",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:2023-12-27;231",
+    "art_17"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "Il riferimento al decreto del Presidente del Consiglio dei ministri 9 dicembre 1999, n. 535, ovunque ricorra, si intende effettuato al presente regolamento."
+  },
+  {
+   "target": "regio.decreto:1930-10-19;1399",
+   "clause": [
+    "decreto.legislativo:1989-07-28;271",
+    "art_208"
+   ],
+   "covers": "all",
+   "added": true,
+   "words": "Quando nelle leggi o nei decreti sono richiamati istituti o disposizioni del codice abrogato, il richiamo si intende riferito agli istituti o alle disposizioni del codice che disciplinano la corrispondente materia."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1973-09-29;600",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:2001-12-07;435",
+    "art_19"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     11,
+     0
+    ]
+   ],
+   "clause_comma": "3",
+   "words": "I riferimenti alle disposizioni indicate nell'articolo 11 del decreto del Presidente della Repubblica n. 600 del 1973 contenuti in ogni altro atto normativo si intendono fatti alle disposizioni dell'articolo 5-bis del decreto del Presidente della Repubblica 22 luglio 1998, n. 322, come introdotto dal presente regolamento."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1973-09-29;600",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:2003-04-16;126",
+    "art_6"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     7,
+     2
+    ]
+   ],
+   "clause_comma": "3",
+   "words": "I riferimenti alle disposizioni indicate nell'articolo 7-bis del decreto del Presidente della Repubblica 29 settembre 1973, n. 600, contenuti in ogni altro atto normativo si intendono fatti alle disposizioni dei commi 6-ter e 6-quater dell'articolo 4 del regolamento di cui al decreto del Presidente della Repubblica 22 luglio 1998, n. 322, come modificato dall'articolo 5 del presente regolamento."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1973-09-29;600",
+   "clause": [
+    "decreto.legislativo:2015-08-05;128",
+    "art_1"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     37,
+     2
+    ]
+   ],
+   "clause_comma": "2",
+   "words": "Le disposizioni che richiamano tale articolo si intendono riferite all'articolo 10-bis della legge 27 luglio 2000, n. 212, in quanto compatibili."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "clause": [
+    "decreto.legislativo:2015-09-14;147",
+    "art_10"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     168,
+     2
+    ]
+   ],
+   "clause_comma": "3",
+   "words": "Quando leggi, regolamenti, decreti o altre norme o provvedimenti fanno riferimento alla lista di Stati e territori che consentono un adeguato scambio di informazioni di cui al comma 1 dell'articolo 168-bis del testo unico delle imposte sui redditi approvato con decreto del Presidente della Repubblica 22 dicembre 1986, n. 917, vigente anteriormente alla data di entrata in vigore del presente decreto, il riferimento si intende ai decreti emanati in attuazione dell'articolo 11, comma 4, lettera c), del decreto legislativo 1° aprile 1996, n. 239."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "clause": [
+    "decreto.legislativo:2003-12-12;344",
+    "art_2"
+   ],
+   "covers": "uncertain",
+   "added": true,
+   "citing_before": "2004-01-01",
+   "note": "the 2004 renumbering redirects references to the old article numbers, unless the provision was repealed by the same decree; whether an old number still has a counterpart was not checked",
+   "clause_comma": "4",
+   "words": "Quando leggi, regolamenti, decreti, od altre norme o provvedimenti, fanno riferimento a disposizioni contenute in articoli del testo unico delle imposte sui redditi, di cui al decreto del Presidente della Repubblica 22 dicembre 1986, n. 917, vigenti alla data di entrata in vigore del presente decreto, il riferimento, salvo che tali disposizioni non risultino abrogate per effetto della entrata in vigore del medesimo decreto, si intende alle corrispondenti disposizioni contenute negli articoli che recano la numerazione disposta con il presente decreto."
+  },
+  {
+   "target": "decreto.legislativo:1995-03-17;230",
+   "clause": [
+    "decreto.legislativo:2020-07-31;101",
+    "art_242"
+   ],
+   "covers": "all",
+   "added": true,
+   "citing": [
+    "decreto.del.presidente.della.repubblica:2010-03-15;90",
+    "decreto.legislativo:2010-03-15;66"
+   ],
+   "clause_comma": "1",
+   "words": "I rinvii alle disposizioni del decreto legislativo 17 marzo 1995, n. 230 contenuti nelle disposizioni di cui al precedente periodo s'intendono riferiti alle corrispondenti disposizioni del presente decreto."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1973-09-29;602",
+   "clause": [
+    "decreto.legislativo:1999-02-26;46",
+    "art_38"
+   ],
+   "covers": "all",
+   "added": true,
+   "repealed_by": "decreto.legislativo:1999-02-26;46",
+   "clause_comma": "1",
+   "words": "Dalla data di entrata in vigore del presente decreto: a) i rinvii contenuti in norme vigenti alle disposizioni del decreto Presidente della Repubblica 29 settembre 1973, n. 602, abrogate dal presente decreto, si intendono riferiti alle corrispondenti disposizioni del presente decreto; b) i riferimenti contenuti nelle norme ai ruoli principali, suppletivi e speciali, gia' disciplinati dal decreto del Presidente della Repubblica 29 settembre 1973, n. 602, si intendono effettuati ai ruoli ordinari di cui all'articolo 11 del medesimo decreto n. 602 del 1973, ..."
+  },
+  {
+   "target": "decreto.legislativo:1993-09-01;385",
+   "clause": [
+    "decreto.legislativo:2010-08-13;141",
+    "art_10"
+   ],
+   "covers": "uncertain",
+   "added": true,
+   "articles": [
+    [
+     155,
+     0
+    ]
+   ],
+   "comma": 4,
+   "note": "the clause redirects 'le disposizioni legislative che fanno riferimento ai confidi iscritti nella sezione separata', the confidi of article 155, comma 4; it does not name the article, and some citing acts are regulations",
+   "clause_comma": "9",
+   "words": "Le disposizioni legislative che fanno riferimento ai confidi iscritti nella sezione separata dell'elenco di cui all'articolo 106 del decreto legislativo 1° settembre 1993, n. 385, vigente alla data del 4 settembre 2010, si intendono riferite ai confidi iscritti nell'elenco previsto dall'articolo 112, comma 1 del decreto legislativo 1° settembre 1993, n. 385, come modificato dal presente decreto; quelle che fanno riferimento ai confidi iscritti nell'elenco previsto dall'articolo 107 del decreto legislativo 1° settembre 1993, n. 385, vigente alla data del  ..."
+  },
+  {
+   "target": "decreto.legislativo:1992-01-27;109",
+   "clause": [
+    "decreto.legislativo:2017-12-15;231",
+    "art_30"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     18,
+     0
+    ]
+   ],
+   "clause_comma": "1",
+   "words": "I richiami all'articolo 18 del decreto legislativo 27 gennaio 1992, n. 109, contenuti nelle vigenti disposizioni, si intendono effettuati ai corrispondenti articoli del presente decreto."
+  },
+  {
+   "target": "regio.decreto:1939-07-09;1238",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:2000-11-03;396",
+    "art_110"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "2",
+   "words": "Quando in leggi, regolamenti o altri atti normativi sono richiamate disposizioni dell'ordinamento dello stato civile di cui al regio decreto 9 luglio 1939, n. 1238, il richiamo si intende effettuato alle corrispondenti norme del presente regolamento."
+  },
+  {
+   "target": "decreto.legislativo:2001-02-02;31",
+   "clause": [
+    "decreto.legislativo:2023-02-23;18",
+    "art_25"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "1",
+   "words": "Alla data di entrata in vigore del presente decreto, il decreto legislativo 2 febbraio 2001, n. 31, e' abrogato e i rinvii operati dalla normativa vigente a tale decreto legislativo si intendono riferiti alle corrispondenti disposizioni del presente decreto."
+  },
+  {
+   "target": "legge:1975-12-22;685",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:1990-10-09;309",
+    "art_74"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     75,
+     0
+    ]
+   ],
+   "clause_comma": "8",
+   "words": "Quando in leggi e decreti e' richiamato il reato previsto dall'articolo 75 della legge 22 dicembre 1975, n. 685, abrogato dall'articolo 38, comma 1, della legge 26 giugno 1990, n. 162, il richiamo si intende riferito al presente articolo."
+  },
+  {
+   "target": "decreto.legislativo:2006-03-24;155",
+   "clause": [
+    "decreto.legislativo:2017-07-03;112",
+    "art_19"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "1",
+   "words": "Il decreto legislativo 24 marzo 2006, n. 155, e' abrogato e tutti i riferimenti a quest'ultimo decreto si intendono riferiti al presente decreto legislativo."
+  },
+  {
+   "target": "decreto.legislativo:2003-01-17;5",
+   "clause": [
+    "decreto.legislativo:2010-03-04;28",
+    "art_23"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     38,
+     0
+    ],
+    [
+     39,
+     0
+    ],
+    [
+     40,
+     0
+    ]
+   ],
+   "clause_comma": "1",
+   "words": "Sono abrogati gli articoli da 38 a 40 del decreto legislativo 17 gennaio 2003, n. 5, e i rinvii operati dalla legge a tali articoli si intendono riferiti alle corrispondenti disposizioni del presente decreto."
+  },
+  {
+   "target": "decreto.legge:1979-01-30;26",
+   "clause": [
+    "decreto.legislativo:1999-07-08;270",
+    "art_110"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "1",
+   "words": "I riferimenti contenuti in norme vigenti, non abrogate esplicitamente o implicitamente dal presente decreto, alle disposizioni del decreto-legge 30 giugno 1979, n. 26, convertito, con modificazioni, dalla legge 3 aprile 1979, n. 95, si intendono effettuati alle corrispondenti disposizioni del presente decreto."
+  },
+  {
+   "target": "decreto.legislativo:2007-10-08;179",
+   "clause": [
+    "decreto.legislativo:2017-08-03;129",
+    "art_10"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     8,
+     0
+    ]
+   ],
+   "clause_comma": "12",
+   "words": "A partire da tale data i riferimenti ai commi 5-bis e 5-ter dell'articolo 2, e al comma 2 dell'articolo 9, del decreto legislativo 8 ottobre 2007, n. 179, si intendono effettuati, rispettivamente, ai commi 1, 2 e 3 dell'articolo 32-ter del decreto legislativo 24 febbraio 1998, n. 58; i riferimenti all'articolo 8 del decreto legislativo 8 ottobre 2007, n. 179, si intendono effettuati all'articolo 32-ter.1 del decreto legislativo 24 febbraio 1998, n. 58."
+  },
+  {
+   "target": "decreto.legislativo:2007-10-08;179",
+   "clause": [
+    "decreto.legislativo:2017-08-03;129",
+    "art_10"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     2,
+     0
+    ]
+   ],
+   "comma": 5,
+   "clause_comma": "12",
+   "words": "A partire da tale data i riferimenti ai commi 5-bis e 5-ter dell'articolo 2, e al comma 2 dell'articolo 9, del decreto legislativo 8 ottobre 2007, n. 179, si intendono effettuati, rispettivamente, ai commi 1, 2 e 3 dell'articolo 32-ter del decreto legislativo 24 febbraio 1998, n. 58; i riferimenti all'articolo 8 del decreto legislativo 8 ottobre 2007, n. 179, si intendono effettuati all'articolo 32-ter.1 del decreto legislativo 24 febbraio 1998, n. 58."
+  },
+  {
+   "target": "decreto.legislativo:2007-10-08;179",
+   "clause": [
+    "decreto.legislativo:2017-08-03;129",
+    "art_10"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     9,
+     0
+    ]
+   ],
+   "comma": 2,
+   "clause_comma": "12",
+   "words": "A partire da tale data i riferimenti ai commi 5-bis e 5-ter dell'articolo 2, e al comma 2 dell'articolo 9, del decreto legislativo 8 ottobre 2007, n. 179, si intendono effettuati, rispettivamente, ai commi 1, 2 e 3 dell'articolo 32-ter del decreto legislativo 24 febbraio 1998, n. 58; i riferimenti all'articolo 8 del decreto legislativo 8 ottobre 2007, n. 179, si intendono effettuati all'articolo 32-ter.1 del decreto legislativo 24 febbraio 1998, n. 58."
+  },
+  {
+   "target": "legge:2004-12-30;311",
+   "clause": [
+    "decreto.legislativo:2024-02-12;13",
+    "art_1"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     1,
+     0
+    ]
+   ],
+   "comma": 421,
+   "clause_comma": "5",
+   "words": "I riferimenti ai commi abrogati contenuti in norme vigenti si intendono effettuati agli atti indicati nell'articolo 38-bis, comma 1, lettere da a) a f), del decreto del Presidente della Repubblica n. 600 del 1973, introdotto dal comma 2, lettera b), del presente decreto."
+  },
+  {
+   "target": "legge:2004-12-30;311",
+   "clause": [
+    "decreto.legislativo:2024-02-12;13",
+    "art_1"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     1,
+     0
+    ]
+   ],
+   "comma": 422,
+   "clause_comma": "5",
+   "words": "I riferimenti ai commi abrogati contenuti in norme vigenti si intendono effettuati agli atti indicati nell'articolo 38-bis, comma 1, lettere da a) a f), del decreto del Presidente della Repubblica n. 600 del 1973, introdotto dal comma 2, lettera b), del presente decreto."
+  },
+  {
+   "target": "legge:2004-12-30;311",
+   "clause": [
+    "decreto.legislativo:2024-02-12;13",
+    "art_1"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     1,
+     0
+    ]
+   ],
+   "comma": 423,
+   "clause_comma": "5",
+   "words": "I riferimenti ai commi abrogati contenuti in norme vigenti si intendono effettuati agli atti indicati nell'articolo 38-bis, comma 1, lettere da a) a f), del decreto del Presidente della Repubblica n. 600 del 1973, introdotto dal comma 2, lettera b), del presente decreto."
+  },
+  {
+   "target": "decreto.legge:2008-11-29;185",
+   "clause": [
+    "decreto.legislativo:2024-02-12;13",
+    "art_1"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     27,
+     0
+    ]
+   ],
+   "comma": 16,
+   "clause_comma": "5",
+   "words": "I riferimenti ai commi abrogati contenuti in norme vigenti si intendono effettuati agli atti indicati nell'articolo 38-bis, comma 1, lettere da a) a f), del decreto del Presidente della Repubblica n. 600 del 1973, introdotto dal comma 2, lettera b), del presente decreto."
+  },
+  {
+   "target": "decreto.legge:2008-11-29;185",
+   "clause": [
+    "decreto.legislativo:2024-02-12;13",
+    "art_1"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     27,
+     0
+    ]
+   ],
+   "comma": 17,
+   "clause_comma": "5",
+   "words": "I riferimenti ai commi abrogati contenuti in norme vigenti si intendono effettuati agli atti indicati nell'articolo 38-bis, comma 1, lettere da a) a f), del decreto del Presidente della Repubblica n. 600 del 1973, introdotto dal comma 2, lettera b), del presente decreto."
+  },
+  {
+   "target": "decreto.legge:2008-11-29;185",
+   "clause": [
+    "decreto.legislativo:2024-02-12;13",
+    "art_1"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     27,
+     0
+    ]
+   ],
+   "comma": 19,
+   "clause_comma": "5",
+   "words": "I riferimenti ai commi abrogati contenuti in norme vigenti si intendono effettuati agli atti indicati nell'articolo 38-bis, comma 1, lettere da a) a f), del decreto del Presidente della Repubblica n. 600 del 1973, introdotto dal comma 2, lettera b), del presente decreto."
+  },
+  {
+   "target": "decreto.legge:2008-11-29;185",
+   "clause": [
+    "decreto.legislativo:2024-02-12;13",
+    "art_1"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     27,
+     0
+    ]
+   ],
+   "comma": 20,
+   "clause_comma": "5",
+   "words": "I riferimenti ai commi abrogati contenuti in norme vigenti si intendono effettuati agli atti indicati nell'articolo 38-bis, comma 1, lettere da a) a f), del decreto del Presidente della Repubblica n. 600 del 1973, introdotto dal comma 2, lettera b), del presente decreto."
+  }
+ ],
+ "general": [
+  {
+   "repealed_by": "decreto.legislativo:2000-08-18;267",
+   "clause": [
+    "decreto.legislativo:2000-08-18;267",
+    "art_275"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "words": "Salvo che sia diversamente previsto dal presente decreto e fuori dei casi di abrogazione per incompatibilita', quando leggi, regolamenti, decreti, od altre norme o provvedimenti, fanno riferimento a disposizioni espressamente abrogate dagli articoli contenuti nel presente capo, il riferimento si intende alle corrispondenti disposizioni del presente testo unico, come riportate da ciascun articolo."
+  },
+  {
+   "repealed_by": "decreto.legislativo:2005-09-07;209",
+   "clause": [
+    "decreto.legislativo:2005-09-07;209",
+    "art_354"
+   ],
+   "covers": "all",
+   "clause_comma": "3",
+   "words": "Il rinvio alle disposizioni abrogate fatto da leggi, da regolamenti o da altre norme si intende riferito alle corrispondenti disposizioni del presente codice e dei provvedimenti ivi previsti."
+  },
+  {
+   "repealed_by": "decreto.legislativo:2008-04-09;81",
+   "clause": [
+    "decreto.legislativo:2008-04-09;81",
+    "art_304"
+   ],
+   "covers": "all",
+   "clause_comma": "3",
+   "words": "Fino all'emanazione dei decreti legislativi di cui al comma 2, laddove disposizioni di legge o regolamentari dispongano un rinvio a norme del decreto legislativo 19 settembre 1994, n. 626, e successive modificazioni, ovvero ad altre disposizioni abrogate dal comma 1, tali rinvii si intendono riferiti alle corrispondenti norme del presente decreto legislativo."
+  },
+  {
+   "repealed_by": "decreto.legislativo:2015-09-14;148",
+   "clause": [
+    "decreto.legislativo:2015-09-14;148",
+    "art_46"
+   ],
+   "covers": "all",
+   "clause_comma": "5",
+   "words": "Laddove disposizioni di legge o regolamentari dispongano un rinvio all'articolo unico, secondo comma, della legge n. 427 del 1980, oppure all'articolo 3, commi da 4 a 45, della legge n. 92 del 2012, ovvero ad altre disposizioni abrogate dal presente articolo, tali rinvii si intendono riferiti alle corrispondenti norme del presente decreto."
+  },
+  {
+   "repealed_by": "decreto.legislativo:1998-02-24;58",
+   "clause": [
+    "decreto.legislativo:1998-02-24;58",
+    "art_214"
+   ],
+   "covers": "all",
+   "clause_comma": "4",
+   "words": "Il rinvio alle disposizioni abrogate fatto da leggi, da regolamenti o da altre norme si intende riferito alle corrispondenti disposizioni del presente decreto e dei provvedimenti ivi previsti."
+  },
+  {
+   "repealed_by": "decreto.del.presidente.della.repubblica:1973-12-29;1092",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:1973-12-29;1092",
+    "art_254"
+   ],
+   "covers": "all",
+   "words": "Qualora nelle leggi o nei regolamenti sia fatto richiamo alle norme abrogate ai sensi del comma precedente, si intendono richiamate le corrispondenti norme del presente testo unico"
+  },
+  {
+   "repealed_by": "decreto.legislativo:2006-03-08;139",
+   "clause": [
+    "decreto.legislativo:2006-03-08;139",
+    "art_36"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "words": "Eccetto i casi di abrogazione per incompatibilita', il riferimento, contenuto in leggi, regolamenti, decreti, o altre norme o provvedimenti, a disposizioni espressamente abrogate dall'articolo 35, si intende effettuato alle corrispondenti disposizioni del presente decreto, come riportato nella rubrica di ciascun articolo."
+  },
+  {
+   "repealed_by": "decreto.legislativo:2006-04-24;219",
+   "clause": [
+    "decreto.legislativo:2006-04-24;219",
+    "art_158"
+   ],
+   "covers": "all",
+   "clause_comma": "3",
+   "words": "Quando nella normativa vigente sono richiamate disposizioni contenute nei decreti legislativi abrogati, tali richiami si intendono riferiti alle corrispondenti disposizioni contenute nel presente decreto."
+  },
+  {
+   "repealed_by": "decreto.legislativo:2018-03-01;21",
+   "clause": [
+    "decreto.legislativo:2018-03-01;21",
+    "art_8"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "words": "Dalla data di entrata in vigore del presente decreto, i richiami alle disposizioni abrogate dall'articolo 7, ovunque presenti, si intendono riferiti alle corrispondenti disposizioni del codice penale come indicato dalla tabella A allegata al presente decreto."
+  },
+  {
+   "repealed_by": "decreto.del.presidente.della.repubblica:2000-02-10;361",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:2000-02-10;361",
+    "art_8"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "words": "I richiami a norme abrogate dal presente regolamento contenuti nel codice civile e nelle leggi speciali s'intendono riferiti alle corrispondenti disposizioni del regolamento medesimo"
+  },
+  {
+   "repealed_by": "decreto.del.presidente.della.repubblica:1988-03-31;148",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:1988-03-31;148",
+    "art_42"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "Il rinvio alle disposizioni abrogate fatto da altre leggi, da regolamenti e da altre norme amministrative si intende riferito alle corrispondenti disposizioni del presente testo unico."
+  },
+  {
+   "repealed_by": "decreto.legislativo:2016-08-26;174",
+   "clause": [
+    "decreto.legislativo:2016-08-26;174",
+    "all_3_art_4"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "Quando disposizioni vigenti richiamano disposizioni abrogate dal comma 1, il riferimento agli istituti previsti da queste ultime si intende operato ai corrispondenti istituti disciplinati nel presente codice."
+  },
+  {
+   "repealed_by": "decreto.legislativo:2022-08-05;134",
+   "clause": [
+    "decreto.legislativo:2022-08-05;134",
+    "art_22"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "Dalla data di entrata in vigore del presente decreto, i rinvii alle disposizioni abrogate dal comma 1 e contenuti in norme di legge, si intendono riferiti alle corrispondenti disposizioni del regolamento e a quelle introdotte dal presente decreto."
+  },
+  {
+   "repealed_by": "decreto.legislativo:2018-05-11;52",
+   "clause": [
+    "decreto.legislativo:2018-05-11;52",
+    "art_15"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "Il rinvio alle norme abrogate, di cui al comma 1, fatto da leggi, da regolamenti o da altre norme si intende riferito alle corrispondenti disposizioni del presente decreto."
+  },
+  {
+   "repealed_by": "decreto.legislativo:2023-10-06;148",
+   "clause": [
+    "decreto.legislativo:2023-10-06;148",
+    "art_31"
+   ],
+   "covers": "all",
+   "clause_comma": "3",
+   "words": "Il rinvio alle norme abrogate di cui al comma 1, fatto da leggi, da regolamenti e da altre norme si intende riferito alle corrispondenti disposizioni del presente decreto."
+  },
+  {
+   "repealed_by": "decreto.legislativo:2025-03-24;33",
+   "clause": [
+    "decreto.legislativo:2025-03-24;33",
+    "art_241"
+   ],
+   "covers": "all",
+   "words": "Salvo che sia diversamente previsto dal presente testo unico e fuori dei casi di abrogazione per incompatibilita', quando leggi, regolamenti, decreti, o altre norme o provvedimenti, fanno riferimento a disposizioni espressamente abrogate dal comma 1, il riferimento si intende alle corrispondenti disposizioni del presente testo unico, come riportate da ciascun articolo."
+  },
+  {
+   "repealed_by": "decreto.del.presidente.della.repubblica:1998-07-13;367",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:1998-07-13;367",
+    "art_9"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "Ogni riferimento alle norme abrogate dal comma 1 deve intendersi operato alle disposizioni del presente regolamento."
+  },
+  {
+   "repealed_by": "decreto.legislativo:2018-05-21;74",
+   "clause": [
+    "decreto.legislativo:2018-05-21;74",
+    "art_20"
+   ],
+   "covers": "all",
+   "clause_comma": "5",
+   "words": "Qualora la normativa vigente faccia riferimento a disposizioni abrogate dall'articolo 21, e fuori dai casi di abrogazione per incompatibilita', il riferimento si intende effettuato alle corrispondenti disposizioni del presente decreto."
+  },
+  {
+   "repealed_by": "decreto.del.presidente.della.repubblica:1998-07-22;322",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:1998-07-22;322",
+    "art_9"
+   ],
+   "covers": "all",
+   "clause_comma": "10",
+   "words": "I riferimenti alle disposizioni indicate nei commi precedenti, contenuti in ogni atto normativo, si intendono fatti alle disposizioni del presente regolamento."
+  },
+  {
+   "repealed_by": "decreto.del.presidente.della.repubblica:1999-10-14;542",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:1999-10-14;542",
+    "art_10"
+   ],
+   "covers": "all",
+   "clause_comma": "8",
+   "words": "I riferimenti alle disposizioni indicate nei commi precedenti contenuti in ogni atto normativo si intendono fatti alle disposizioni del presente regolamento."
+  },
+  {
+   "repealed_by": "decreto.del.presidente.della.repubblica:2001-10-26;430",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:2001-10-26;430",
+    "art_16"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "I riferimenti alle disposizioni indicate nel comma 1, contenuti in ogni altro atto normativo, si intendono fatti agli articoli da 1 a 14 del presente regolamento."
+  },
+  {
+   "repealed_by": "decreto.legislativo:2007-11-06;193",
+   "clause": [
+    "decreto.legislativo:2007-11-06;193",
+    "art_5"
+   ],
+   "covers": "all",
+   "clause_comma": "4",
+   "words": "I riferimenti ai provvedimenti abrogati all'articolo 3 contenuti nella normativa in vigore devono intendersi riferiti a quelli corrispondenti di cui ai regolamenti (CE) n. 852/2004, 853/2004, 854/2004 e 882/2004."
+  },
+  {
+   "repealed_by": "decreto.del.presidente.della.repubblica:2002-11-14;313",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:2002-11-14;313",
+    "art_51"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "words": "Ogni richiamo delle norme relative al casellario giudiziale, all'anagrafe delle sanzioni amministrative dipendenti da reato e ai relativi carichi pendenti, presente in norme di legge o di regolamento, si intende riferito alle corrispondenti norme del presente testo unico."
+  },
+  {
+   "repealed_by": "decreto.del.presidente.della.repubblica:2001-10-29;461",
+   "clause": [
+    "decreto.del.presidente.della.repubblica:2001-10-29;461",
+    "art_19"
+   ],
+   "covers": "uncertain",
+   "clause_comma": "1",
+   "words": "I richiami contenuti in disposizioni normative ai procedimenti disciplinati dalle norme abrogate a seguito dell'entrata in vigore del presente regolamento si intendono riferiti al procedimento come disciplinato dal presente regolamento.",
+   "note": "the clause redirects references 'ai procedimenti disciplinati dalle norme abrogate': whether a reference is to a procedure was not checked row by row"
+  },
+  {
+   "repealed_by": "decreto.legislativo:2010-03-15;66",
+   "clause": [
+    "decreto.legislativo:2010-03-15;66",
+    "art_2115"
+   ],
+   "covers": "uncertain",
+   "clause_comma": "1",
+   "words": "I rinvii contenuti nelle fonti normative vigenti a disposizioni o istituti riprodotti nel presente codice e nel regolamento, si intendono effettuati alle corrispondenti disposizioni e istituti dei citati codice e regolamento.",
+   "note": "the clause redirects references to provisions 'riprodotti nel presente codice e nel regolamento': whether the code reproduces each repealed provision was not checked"
+  },
+  {
+   "repealed_by": "decreto.legislativo:1997-12-18;472",
+   "clause": [
+    "decreto.legislativo:1997-12-18;472",
+    "art_26"
+   ],
+   "covers": "uncertain",
+   "clause_comma": "2",
+   "words": "I riferimenti contenuti nelle singole leggi di imposta a disposizioni abrogate si intendono effettuati agli istituti e alle previsioni corrispondenti risultanti dal presente decreto.",
+   "note": "only the references 'contenuti nelle singole leggi di imposta': whether the citing act is one was not checked"
+  }
+ ],
+ "rows": [
+  {
+   "citing": "regio.decreto:1942-03-16;267",
+   "article": "Art. 235",
+   "comma": "",
+   "target": "regio.decreto:1942-03-16;267",
+   "d": [
+    13,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "clause": [
+    "decreto.legislativo:2019-01-12;14",
+    "art_294"
+   ],
+   "verdict": "not covered"
+  },
+  {
+   "citing": "legge:1950-10-17;840",
+   "article": "Art. 5.",
+   "comma": "",
+   "target": "regio.decreto:1942-03-16;267",
+   "d": [
+    187,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "decreto.legislativo:2019-01-12;14",
+    "art_294"
+   ],
+   "verdict": "not covered"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1972-10-26;634",
+   "article": "Art. 57.",
+   "comma": "",
+   "target": "regio.decreto:1942-03-16;267",
+   "d": [
+    91,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "decreto.legislativo:2019-01-12;14",
+    "art_294"
+   ],
+   "verdict": "not covered"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1972-10-26;634",
+   "article": "Art. 57.",
+   "comma": "",
+   "target": "regio.decreto:1942-03-16;267",
+   "d": [
+    133,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "decreto.legislativo:2019-01-12;14",
+    "art_294"
+   ],
+   "verdict": "not covered"
+  },
+  {
+   "citing": "legge:1975-07-29;426",
+   "article": "Art. 15.",
+   "comma": "",
+   "target": "regio.decreto:1942-03-16;267",
+   "d": [
+    100,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "decreto.legislativo:2019-01-12;14",
+    "art_294"
+   ],
+   "verdict": "not covered"
+  },
+  {
+   "citing": "decreto.legge:1997-09-29;328",
+   "article": "Art. 6-bis.",
+   "comma": "1.",
+   "target": "regio.decreto:1942-03-16;267",
+   "d": [
+    193,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "decreto.legislativo:2019-01-12;14",
+    "art_294"
+   ],
+   "verdict": "not covered"
+  },
+  {
+   "citing": "decreto.legge:2003-12-23;347",
+   "article": "Art. 4-bis.",
+   "comma": "6.",
+   "target": "regio.decreto:1942-03-16;267",
+   "d": [
+    100,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "decreto.legislativo:2019-01-12;14",
+    "art_294"
+   ],
+   "verdict": "not covered"
+  },
+  {
+   "citing": "decreto.legge:2003-12-23;347",
+   "article": "Art. 4-bis.",
+   "comma": "6.",
+   "target": "regio.decreto:1942-03-16;267",
+   "d": [
+    100,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "clause": [
+    "decreto.legislativo:2019-01-12;14",
+    "art_294"
+   ],
+   "verdict": "not covered"
+  },
+  {
+   "citing": "decreto:2012-01-25;30",
+   "article": "Art. 7.",
+   "comma": "1.",
+   "target": "regio.decreto:1942-03-16;267",
+   "d": [
+    188,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "decreto.legislativo:2019-01-12;14",
+    "art_294"
+   ],
+   "verdict": "not covered"
+  },
+  {
+   "citing": "decreto:2012-01-25;30",
+   "article": "Art. 7.",
+   "comma": "2.",
+   "target": "regio.decreto:1942-03-16;267",
+   "d": [
+    191,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "decreto.legislativo:2019-01-12;14",
+    "art_294"
+   ],
+   "verdict": "not covered"
+  },
+  {
+   "citing": "decreto:2013-04-10;60",
+   "article": "Art. 2.",
+   "comma": "2.",
+   "target": "regio.decreto:1942-03-16;267",
+   "d": [
+    191,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "decreto.legislativo:2019-01-12;14",
+    "art_294"
+   ],
+   "verdict": "not covered"
+  },
+  {
+   "citing": "legge:2013-12-27;147",
+   "article": "Art. 1.",
+   "comma": "410.",
+   "target": "regio.decreto:1942-03-16;267",
+   "d": [
+    21,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "decreto.legislativo:2019-01-12;14",
+    "art_294"
+   ],
+   "verdict": "not covered"
+  },
+  {
+   "citing": "legge:2012-06-28;92",
+   "article": "Art. 2.",
+   "comma": "14.",
+   "target": "decreto.legislativo:2000-04-21;181",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "clause": [
+    "decreto.legislativo:2015-09-14;150",
+    "art_19"
+   ],
+   "verdict": "covered"
+  },
+  {
+   "citing": "legge:2012-06-28;92",
+   "article": "Art. 2.",
+   "comma": "4.",
+   "target": "decreto.legislativo:2000-04-21;181",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "clause": [
+    "decreto.legislativo:2015-09-14;150",
+    "art_19"
+   ],
+   "verdict": "covered"
+  },
+  {
+   "citing": "legge:2013-12-27;147",
+   "article": "Art. 1.",
+   "comma": "215.",
+   "target": "decreto.legislativo:2000-04-21;181",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "clause": [
+    "decreto.legislativo:2015-09-14;150",
+    "art_19"
+   ],
+   "verdict": "covered"
+  },
+  {
+   "citing": "decreto.legislativo:2015-03-04;22",
+   "article": "Art. 15.",
+   "comma": "10.",
+   "target": "decreto.legislativo:2000-04-21;181",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "clause": [
+    "decreto.legislativo:2015-09-14;150",
+    "art_19"
+   ],
+   "verdict": "covered"
+  },
+  {
+   "citing": "decreto.legislativo:2015-03-04;22",
+   "article": "Art. 15.",
+   "comma": "2.",
+   "target": "decreto.legislativo:2000-04-21;181",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "clause": [
+    "decreto.legislativo:2015-09-14;150",
+    "art_19"
+   ],
+   "verdict": "covered"
+  },
+  {
+   "citing": "decreto.legislativo:2015-03-04;22",
+   "article": "Art. 3.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2000-04-21;181",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "clause": [
+    "decreto.legislativo:2015-09-14;150",
+    "art_19"
+   ],
+   "verdict": "covered"
+  },
+  {
+   "citing": "decreto.legge:2006-01-10;2",
+   "article": "Art. 01.",
+   "comma": "9.",
+   "target": "decreto.legislativo:2000-04-21;181",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "clause": [
+    "decreto.legislativo:2015-09-14;150",
+    "art_19"
+   ],
+   "verdict": "not covered"
+  },
+  {
+   "citing": "decreto.legge:2008-11-29;185",
+   "article": "Art. 19.",
+   "comma": "4.",
+   "target": "decreto.legislativo:2000-04-21;181",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "clause": [
+    "decreto.legislativo:2015-09-14;150",
+    "art_19"
+   ],
+   "verdict": "not covered"
+  },
+  {
+   "citing": "decreto.legge:2009-02-10;5",
+   "article": "Art. 7-ter.",
+   "comma": "11.",
+   "target": "decreto.legislativo:2000-04-21;181",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "clause": [
+    "decreto.legislativo:2015-09-14;150",
+    "art_19"
+   ],
+   "verdict": "not covered"
+  },
+  {
+   "citing": "decreto.legislativo:2015-03-04;22",
+   "article": "Art. 15.",
+   "comma": "10.",
+   "target": "decreto.legislativo:2000-04-21;181",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "decreto.legislativo:2015-09-14;150",
+    "art_19"
+   ],
+   "verdict": "not covered"
+  },
+  {
+   "citing": "decreto.legislativo:2015-03-04;22",
+   "article": "Art. 7.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2000-04-21;181",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "clause": [
+    "decreto.legislativo:2015-09-14;150",
+    "art_19"
+   ],
+   "verdict": "not covered"
+  }
+ ]
+}

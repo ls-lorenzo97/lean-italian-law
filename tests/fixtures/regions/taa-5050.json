@@ -1,0 +1,23 @@
+{
+ "metadata": {
+  "id": 5050,
+  "name": {
+   "ger-DE": "Regionalgesetz vom 8.11.1950, Nr. 18",
+   "ita-IT": "Legge regionale 8/11/1950, n. 18"
+  }
+ },
+ "data": {
+  "ita-IT": {
+   "name": "Legge regionale 8/11/1950, n. 18",
+   "has_code": "LR_1950_18",
+   "description": "Norme transitorie sull'organico, sull'assunzione e sul trattamento del personale degli uffici del Libro Fondiario (B.U. 29 dicembre 1950, n. 54)",
+   "file": {
+    "filename": "LR 1950 18 it",
+    "url": "http://www.regione.taa.it/content/download/5050/191126/14/LR_1950_18_it.pdf"
+   },
+   "data_di_firma": "1950-11-08T01:00:00+01:00",
+   "protocollo": "18",
+   "bu": "B.U. 29 dicembre 1950, n. 54"
+  }
+ }
+}

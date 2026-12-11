@@ -1,0 +1,493 @@
+{
+ "acts": {
+  "cost": {
+   "articles": 139,
+   "repealed": 5
+  },
+  "cost-disp": {
+   "articles": 18,
+   "repealed": 0
+  },
+  "preleggi": {
+   "articles": 31,
+   "repealed": 15
+  },
+  "cc": {
+   "articles": 3250,
+   "repealed": 206
+  },
+  "cp": {
+   "articles": 1001,
+   "repealed": 104
+  },
+  "cpc": {
+   "articles": 1056,
+   "repealed": 128
+  },
+  "cpmp": {
+   "articles": 438,
+   "repealed": 20
+  },
+  "cpmg": {
+   "articles": 302,
+   "repealed": 12
+  },
+  "dacpm": {
+   "articles": 58,
+   "repealed": 1
+  },
+  "dacpc": {
+   "articles": 307,
+   "repealed": 34
+  },
+  "dacc": {
+   "articles": 314,
+   "repealed": 34
+  },
+  "cnav": {
+   "articles": 1356,
+   "repealed": 93
+  },
+  "regnav": {
+   "articles": 557,
+   "repealed": 96
+  },
+  "cpost": {
+   "articles": 414,
+   "repealed": 260
+  },
+  "cpp": {
+   "articles": 907,
+   "repealed": 37
+  },
+  "dacpp": {
+   "articles": 324,
+   "repealed": 29
+  },
+  "regcpp": {
+   "articles": 36,
+   "repealed": 3
+  },
+  "cds": {
+   "articles": 266,
+   "repealed": 3
+  },
+  "regcds": {
+   "articles": 409,
+   "repealed": 4
+  },
+  "ptrib": {
+   "articles": 94,
+   "repealed": 4
+  },
+  "privacy": {
+   "articles": 222,
+   "repealed": 115
+  },
+  "cce": {
+   "articles": 267,
+   "repealed": 17
+  },
+  "cbc": {
+   "articles": 194,
+   "repealed": 7
+  },
+  "cpi": {
+   "articles": 291,
+   "repealed": 2
+  },
+  "cad": {
+   "articles": 123,
+   "repealed": 33
+  },
+  "nautica": {
+   "articles": 97,
+   "repealed": 14
+  },
+  "consumo": {
+   "articles": 254,
+   "repealed": 49
+  },
+  "cap": {
+   "articles": 613,
+   "repealed": 52
+  },
+  "tua": {
+   "articles": 454,
+   "repealed": 32
+  },
+  "cpo": {
+   "articles": 74,
+   "repealed": 18
+  },
+  "contratti06": {
+   "articles": 274,
+   "repealed": 274
+  },
+  "regcpi": {
+   "articles": 83,
+   "repealed": 0
+  },
+  "com": {
+   "articles": 2543,
+   "repealed": 208
+  },
+  "cpa": {
+   "articles": 139,
+   "repealed": 0
+  },
+  "cpaatt": {
+   "articles": 19,
+   "repealed": 0
+  },
+  "cpatrans": {
+   "articles": 3,
+   "repealed": 0
+  },
+  "cpacoord": {
+   "articles": 4,
+   "repealed": 0
+  },
+  "regcontratti": {
+   "articles": 359,
+   "repealed": 255
+  },
+  "turismo": {
+   "articles": 77,
+   "repealed": 0
+  },
+  "antimafia": {
+   "articles": 141,
+   "repealed": 0
+  },
+  "contratti16": {
+   "articles": 222,
+   "repealed": 222
+  },
+  "cgc": {
+   "articles": 221,
+   "repealed": 0
+  },
+  "cgcatt": {
+   "articles": 26,
+   "repealed": 0
+  },
+  "cgctrans": {
+   "articles": 4,
+   "repealed": 0
+  },
+  "cts": {
+   "articles": 106,
+   "repealed": 0
+  },
+  "protciv": {
+   "articles": 53,
+   "repealed": 0
+  },
+  "cci": {
+   "articles": 415,
+   "repealed": 7
+  },
+  "contratti23": {
+   "articles": 233,
+   "repealed": 1
+  },
+  "incentivi": {
+   "articles": 28,
+   "repealed": 0
+  }
+ },
+ "citations": {
+  "internal": 17371,
+  "corpus": 4098,
+  "outsideCorpus": 4522,
+  "unresolved": 3309,
+  "historical": 235
+ },
+ "historical": {
+  "amending comma": 101,
+  "past measure under the repealed article": 12,
+  "quoted text": 1,
+  "redirect clause": 6,
+  "repealed by the citing act itself": 17,
+  "repealed rules kept for pending matters": 3,
+  "repealing comma": 42,
+  "source note after the rubric": 45,
+  "source note in the heading": 8
+ },
+ "historical_of_repealed": 69,
+ "checked_refs": 21469,
+ "dangling": 3,
+ "toRepealed": 441,
+ "numbering": {
+  "cost": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "cost-disp": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "preleggi": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "cc": {
+   "order_breaks": 0,
+   "needs_pred": 178,
+   "gaps": 0
+  },
+  "cp": {
+   "order_breaks": 0,
+   "needs_pred": 144,
+   "gaps": 0
+  },
+  "cpc": {
+   "order_breaks": 0,
+   "needs_pred": 145,
+   "gaps": 0
+  },
+  "cpmp": {
+   "order_breaks": 0,
+   "needs_pred": 3,
+   "gaps": 0
+  },
+  "cpmg": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "dacpm": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "dacpc": {
+   "order_breaks": 0,
+   "needs_pred": 44,
+   "gaps": 0
+  },
+  "dacc": {
+   "order_breaks": 0,
+   "needs_pred": 40,
+   "gaps": 0
+  },
+  "cnav": {
+   "order_breaks": 0,
+   "needs_pred": 8,
+   "gaps": 0
+  },
+  "regnav": {
+   "order_breaks": 0,
+   "needs_pred": 2,
+   "gaps": 0
+  },
+  "cpost": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "cpp": {
+   "order_breaks": 0,
+   "needs_pred": 68,
+   "gaps": 0
+  },
+  "dacpp": {
+   "order_breaks": 0,
+   "needs_pred": 23,
+   "gaps": 0
+  },
+  "regcpp": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "cds": {
+   "order_breaks": 0,
+   "needs_pred": 5,
+   "gaps": 0
+  },
+  "regcds": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "ptrib": {
+   "order_breaks": 0,
+   "needs_pred": 3,
+   "gaps": 0
+  },
+  "privacy": {
+   "order_breaks": 0,
+   "needs_pred": 21,
+   "gaps": 0
+  },
+  "cce": {
+   "order_breaks": 0,
+   "needs_pred": 34,
+   "gaps": 0
+  },
+  "cbc": {
+   "order_breaks": 0,
+   "needs_pred": 1,
+   "gaps": 0
+  },
+  "cpi": {
+   "order_breaks": 0,
+   "needs_pred": 29,
+   "gaps": 0
+  },
+  "cad": {
+   "order_breaks": 0,
+   "needs_pred": 15,
+   "gaps": 0
+  },
+  "nautica": {
+   "order_breaks": 1,
+   "needs_pred": 17,
+   "gaps": 0
+  },
+  "consumo": {
+   "order_breaks": 0,
+   "needs_pred": 88,
+   "gaps": 0
+  },
+  "cap": {
+   "order_breaks": 0,
+   "needs_pred": 183,
+   "gaps": 0
+  },
+  "tua": {
+   "order_breaks": 1,
+   "needs_pred": 84,
+   "gaps": 0
+  },
+  "cpo": {
+   "order_breaks": 0,
+   "needs_pred": 8,
+   "gaps": 0
+  },
+  "contratti06": {
+   "order_breaks": 0,
+   "needs_pred": 4,
+   "gaps": 0
+  },
+  "regcpi": {
+   "order_breaks": 0,
+   "needs_pred": 11,
+   "gaps": 0
+  },
+  "com": {
+   "order_breaks": 0,
+   "needs_pred": 139,
+   "gaps": 1
+  },
+  "cpa": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "cpaatt": {
+   "order_breaks": 0,
+   "needs_pred": 2,
+   "gaps": 0
+  },
+  "cpatrans": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "cpacoord": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "regcontratti": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "turismo": {
+   "order_breaks": 0,
+   "needs_pred": 7,
+   "gaps": 0
+  },
+  "antimafia": {
+   "order_breaks": 0,
+   "needs_pred": 5,
+   "gaps": 0
+  },
+  "contratti16": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "cgc": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "cgcatt": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "cgctrans": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "cts": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "protciv": {
+   "order_breaks": 0,
+   "needs_pred": 1,
+   "gaps": 0
+  },
+  "cci": {
+   "order_breaks": 0,
+   "needs_pred": 14,
+   "gaps": 0
+  },
+  "contratti23": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  },
+  "incentivi": {
+   "order_breaks": 0,
+   "needs_pred": 0,
+   "gaps": 0
+  }
+ },
+ "label_anomalies": [
+  {
+   "act": "cc",
+   "article": "1159 bis",
+   "text_label": "1159"
+  },
+  {
+   "act": "cnav",
+   "article": "116 bis",
+   "text_label": "116"
+  }
+ ],
+ "name_anomalies": [
+  {
+   "act": "cpmg",
+   "article": "22",
+   "named": "33"
+  },
+  {
+   "act": "cpmg",
+   "article": "232",
+   "named": "231"
+  }
+ ]
+}

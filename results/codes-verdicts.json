@@ -1,0 +1,1847 @@
+{
+ "judged_by": "Claude (the AI model that built this project), not a person",
+ "scope": "the 44 acts added from Normattiva's Codici collection (the first release's acts are covered by cite-sample-verdicts.json and faults-sample-verdicts.json)",
+ "source": "the same Normattiva Codici collection text the pipeline parsed (AKN, vigente; hashes in data/sources.json)",
+ "dangling": [
+  {
+   "citing": "dacpc 128",
+   "target": "cpc 1633",
+   "verdict": "confirmed in the published text",
+   "note": "Disp. att. c.p.c. art. 128, first paragraph: 'a norma dell'art. 1633 secondo comma del Codice'. The c.p.c. has no art. 1633. The decree it describes (days and hours of first-appearance hearings) is the one of c.p.c. art. 163, second paragraph, so this reads as a transcription error for '163'. The paragraph also looks superseded by the next one, which Normattiva prints after it."
+  },
+  {
+   "citing": "dacc 111-septies",
+   "target": "cc 223-duodecies",
+   "verdict": "confirmed",
+   "note": "Disp. att. c.c. art. 111-septies (inserted by D.Lgs. 6/2003): 'nel termine previsto all'articolo 223-duodecies del codice'. In the same article 'del codice' means the Codice civile (artt. 2513, 2135, 2522). The Codice civile has no art. 223-duodecies; the disp. att. c.c. do (art. 223-duodecies). The reference names the wrong act."
+  },
+  {
+   "citing": "cap 344-decies",
+   "target": "cap 37-septies",
+   "verdict": "confirmed",
+   "note": "Codice delle assicurazioni private art. 344-decies, comma 5: 'l'aggiustamento per la volatilita' di cui all'articolo 37-septies'. The code has no art. 37-septies; the volatility adjustment is art. 36-septies ('Aggiustamento per la volatilita' della pertinente struttura per scadenza dei tassi di interesse privi di rischio')."
+  }
+ ],
+ "numbering": [
+  {
+   "act": "nautica",
+   "fault": "order break: art. 39-bis stands before art. 1",
+   "verdict": "confirmed in the source file",
+   "note": "Normattiva's AKN file places art. 39-bis (Anagrafe nazionale delle patenti nautiche) first in the body. A placement error of the file, not of the law."
+  },
+  {
+   "act": "tua",
+   "fault": "order break: two articles numbered 298-bis",
+   "verdict": "confirmed",
+   "note": "D.Lgs. 152/2006 has two articles 298-bis: 'Disposizioni particolari per installazioni e stabilimenti che producono biossido di titanio' (Parte V) and 'Principi generali' (Parte VI). A real duplicate number in the law."
+  },
+  {
+   "act": "com",
+   "fault": "gap: art. 2212-septiesdecies without art. 2212-sexiesdecies",
+   "verdict": "confirmed in the source file",
+   "note": "The Codice dell'ordinamento militare goes from 2212-quindecies to 2212-septiesdecies in Normattiva's file, and the word 'sexiesdecies' appears nowhere in it as an article. Whether the official text has an art. 2212-sexiesdecies was not checked."
+  }
+ ],
+ "to_repealed_samples": [
+  {
+   "seed": 20261209,
+   "drawn": 40,
+   "pool": "toRepealed rows cited from the added acts, before the last fixes (709 rows)",
+   "pool_size": 709,
+   "confirmed": 19,
+   "false": 21,
+   "false_causes": {
+    "regcontratti art. 1 holds the regulation's table of contents before 'Art. 1': 18 index entries ('Articolo 2 - Disposizioni ...') read as citations": 18,
+    "a repealing provision names what it repeals (tua 36 'Gli articoli da 4 a 52 del decreto legislativo ... n. 152, sono abrogati'; nautica 66 'sono abrogate le seguenti disposizioni: a) gli articoli ... 1291 del codice della navigazione')": 2,
+    "a source note in brackets naming another law first ('(legge 9 dicembre 1977, n. 903, articoli 4, 9, 10, 11 e 12)', cpo 30)": 1
+   },
+   "fixed": "all three causes, with tests; none of the 21 rows is reported any more"
+  },
+  {
+   "seed": 20261210,
+   "drawn": 40,
+   "pool": "toRepealed rows cited from the added acts after the fixes (402 rows)",
+   "pool_size": 402,
+   "confirmed": 40,
+   "wilson95_lower": 0.912,
+   "method": "each row read in the citing article's text: the words cite that article of that act, and Normattiva shows the target as repealed, replaced or no longer provided. This confirms the citation and the parsing, not the repeal itself, and no repealing act was checked for a general redirect clause.",
+   "rows": [
+    {
+     "citing": "cpmp 45",
+     "target": "cpmp 40",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "dacpc 218",
+     "target": "cpc 450",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "dacc 5",
+     "target": "cc 17",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "cnav 1284",
+     "target": "cnav 144",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regnav 206",
+     "target": "regnav 155",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regnav 342",
+     "target": "cnav 144",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regnav 432",
+     "target": "regnav 251",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "cpost 249",
+     "target": "cpost 6",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "cap 354",
+     "target": "cap 326",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "tua 142",
+     "target": "tua 148",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "tua 256",
+     "target": "tua 210",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "com 297",
+     "target": "contratti06 153",
+     "extraction": "tagged",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "com 576",
+     "target": "com 1095",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "com 1090",
+     "target": "com 907",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "com 2199-bis",
+     "target": "com 2199",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "cpa 133",
+     "target": "contratti06 115",
+     "extraction": "tagged",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 10",
+     "target": "contratti06 90",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 10",
+     "target": "contratti06 91",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 10",
+     "target": "contratti06 90",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 15",
+     "target": "contratti06 68",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 19",
+     "target": "contratti06 96",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 24",
+     "target": "contratti06 112",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 40",
+     "target": "regcontratti 171",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 40",
+     "target": "contratti06 53",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 43",
+     "target": "regcontratti 3",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 62",
+     "target": "contratti06 47",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 73",
+     "target": "contratti06 40",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 79",
+     "target": "regcontratti 3",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 80",
+     "target": "regcontratti 59",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 83",
+     "target": "regcontratti 8",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 83",
+     "target": "contratti06 40",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 85",
+     "target": "regcontratti 3",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 86",
+     "target": "regcontratti 3",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 95",
+     "target": "contratti06 153",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 215",
+     "target": "contratti06 53",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 217",
+     "target": "contratti06 239",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 237",
+     "target": "contratti06 141",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 241",
+     "target": "contratti06 84",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 245",
+     "target": "contratti06 96",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "contratti23 98",
+     "target": "cp 516",
+     "extraction": "pattern",
+     "via_range": true,
+     "verdict": "confirmed"
+    }
+   ],
+   "changed_after_draw": {
+    "added": [
+     {
+      "citing": "dacpp 233",
+      "target": "cpp 566",
+      "verdict": "confirmed",
+      "note": "'fuori dei casi previsti dagli articoli 449 e 566 del codice'. Normattiva shows c.p.p. art. 566 as gone: L. 479/1999 replaced Book VIII, whose articles are now 549-559. Reported once the 'HA DISPOSTO LA SOSTITUZIONE DEL LIBRO' stub wording was recognised."
+     },
+     {
+      "citing": "dacpp 245",
+      "target": "cpp 564",
+      "verdict": "confirmed",
+      "note": "'le seguenti disposizioni del codice: ... m) articolo 564'. Same Book VIII replacement."
+     }
+    ],
+    "removed": [
+     {
+      "citing": "dacpp 245",
+      "target": "dacpp 200",
+      "verdict": "false",
+      "note": "found while reading the two added rows: 'le seguenti disposizioni del codice: a) articolo 104; b) articolo 192; c) articolo 200; d) articolo 207' lists articles of the c.p.p., but the items that the implementing rules also have were read as their own. Fixed with a test (a lettered list belongs to the act named before its colon); the four items now resolve to the c.p.p. and the row is gone."
+     }
+    ],
+    "added_by_later_fixes": {
+     "count": 11,
+     "why": "fixes after reports from the further-checks work: 'articoli N e seguenti del codice' now reaches its act, the full name 'codice dei contratti pubblici relativi a lavori, servizi e forniture' and 'codice dei contratti pubblici, di cui al decreto ...' name one code each, and 'codice abrogato' is not the parent code",
+     "rows": [
+      {
+       "citing": "com 300",
+       "target": "contratti06 26",
+       "verdict": "confirmed",
+       "note": "'ai sensi dell'articolo 26 del codice dei contratti pubblici relativi a lavori, servizi e forniture, di cui al decreto legislativo 12 aprile 2006, n. 163'; the 2006 code is repealed in full"
+      },
+      {
+       "citing": "com 2130",
+       "target": "contratti06 26",
+       "verdict": "confirmed",
+       "note": "same wording as com 300"
+      },
+      {
+       "citing": "com 535",
+       "target": "contratti06 33",
+       "verdict": "confirmed",
+       "note": "'centrale di committenza ai sensi dell'articolo 33 del codice dei contratti pubblici relativi a lavori, servizi e forniture, di cui al decreto legislativo 12 aprile 2006, n. 163'"
+      },
+      {
+       "citing": "contratti23 225",
+       "target": "contratti06 182, 183, 184, 185",
+       "verdict": "confirmed",
+       "note": "transitional rule: 'secondo la disciplina gia' prevista dagli articoli 182, 183, 184 e 185 del codice dei contratti pubblici relativi a lavori, servizi e forniture, di cui al decreto legislativo n. 163 del 2006' (4 rows)"
+      },
+      {
+       "citing": "contratti23 225",
+       "target": "contratti06 36",
+       "verdict": "confirmed",
+       "note": "'il regime di qualificazione previsto dall'articolo 36, comma 7, del codice dei contratti pubblici relativi a lavori, servizi e forniture di cui al decreto legislativo n. 163 del 2006'"
+      },
+      {
+       "citing": "privacy 52",
+       "target": "contratti16 209",
+       "verdict": "confirmed",
+       "note": "'ai sensi dell'articolo 209 del Codice dei contratti pubblici di cui al decreto legislativo 18 aprile 2016, n. 50'; the 2016 code is repealed in full"
+      },
+      {
+       "citing": "dacpc 213",
+       "target": "cpc 353",
+       "verdict": "confirmed",
+       "note": "'decide secondo gli articoli 353 e seguenti del codice'; c.p.c. 353 repealed by D.Lgs. 149/2022"
+      },
+      {
+       "citing": "dacpc 27",
+       "target": "cpc 467",
+       "verdict": "confirmed",
+       "note": "'Per le controversie indicate negli articoli 467 e seguenti del codice'; c.p.c. 467 no longer provided since L. 533/1973 replaced Title IV of Book II"
+      }
+     ]
+    },
+    "pool_now": 414
+   }
+  },
+  {
+   "seed": 20261211,
+   "drawn": 40,
+   "pool": "all toRepealed rows, every act, after the historical set-aside (430 rows)",
+   "pool_size": 430,
+   "confirmed": 40,
+   "wilson95_lower": 0.912,
+   "method": "each row read in the citing article's text: the words cite that article of that act, the article is not named only as a past measure or in a set-aside comma, and Normattiva shows the target as repealed, replaced or no longer provided. This confirms the citation and the parsing, not the repeal itself.",
+   "rows": [
+    {
+     "citing": "cp 301",
+     "target": "cp 298",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "cp 573",
+     "target": "cp 525",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "cpmp 384",
+     "target": "cpmp 347",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "dacpc 190",
+     "target": "cpc 726",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "dacpc 216",
+     "target": "dacpc 38",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "dacpc 216",
+     "target": "dacpc 38",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "dacpc 218",
+     "target": "cpc 451",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regnav 311",
+     "target": "cnav 144",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regnav 322",
+     "target": "cnav 148",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regnav 419",
+     "target": "cnav 144",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "dacpp 86 bis",
+     "target": "cp 615-quinquies",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "dacpp 110",
+     "target": "cpp 688",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "cad 37",
+     "target": "cad 33",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "cad 44",
+     "target": "privacy 29",
+     "extraction": "tagged",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "consumo 66",
+     "target": "consumo 140-bis",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "tua 151",
+     "target": "contratti06 158",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "tua 206-sexies",
+     "target": "contratti06 83",
+     "extraction": "tagged",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "tua 224",
+     "target": "privacy 53",
+     "extraction": "tagged",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "tua 224",
+     "target": "tua 207",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "com 1016",
+     "target": "regnav 253",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "com 2085",
+     "target": "cp 323",
+     "extraction": "tagged",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "cpa 125",
+     "target": "contratti06 140",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 15",
+     "target": "contratti06 68",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 19",
+     "target": "contratti06 96",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 79",
+     "target": "contratti06 40",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 83",
+     "target": "contratti06 40",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 86",
+     "target": "regcontratti 3",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 91",
+     "target": "contratti06 40",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 92",
+     "target": "contratti06 34",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 215",
+     "target": "contratti06 141",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 217",
+     "target": "regcontratti 137",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 217",
+     "target": "contratti06 239",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 217",
+     "target": "contratti06 240",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 224",
+     "target": "contratti06 125",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 237",
+     "target": "contratti06 141",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 238",
+     "target": "contratti06 138",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "regcontratti 247",
+     "target": "contratti06 202",
+     "extraction": "pattern",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "antimafia 84",
+     "target": "contratti06 38",
+     "extraction": "tagged",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "antimafia 88",
+     "target": "contratti06 79",
+     "extraction": "tagged",
+     "via_range": false,
+     "verdict": "confirmed"
+    },
+    {
+     "citing": "cts 29",
+     "target": "cc 2408",
+     "extraction": "tagged",
+     "via_range": false,
+     "verdict": "confirmed"
+    }
+   ]
+  }
+ ],
+ "citation_samples": [
+  {
+   "seed": 20261209,
+   "read": 60,
+   "correct": 59,
+   "pool": "internal + cross-code citations from the added acts, before the last fixes",
+   "wrong": "cce 98-vicies-bis: the article's own 'Art. 98-vicies bis' line, repeated in its text, read as a citation (fixed: a repeated label line and a rubric written in the text are lifted out of the body)"
+  },
+  {
+   "seed": 20261210,
+   "total": 120,
+   "correct": 117,
+   "wilson95_lower": 0.929,
+   "pool": "internal + cross-code citations from the added acts (18,595 then)",
+   "note": "both causes of the three wrong rows were fixed after the draw; the rows were re-checked and now resolve correctly or are gone",
+   "rows": [
+    {
+     "n": 1,
+     "citing": "contratti23 128",
+     "target": "contratti23 80",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 2,
+     "citing": "cap 64-bis",
+     "target": "cap 37-ter",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 3,
+     "citing": "cgc 48",
+     "target": "cgc 44",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 4,
+     "citing": "antimafia 33",
+     "target": "antimafia 6",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 5,
+     "citing": "cbc 115",
+     "target": "cbc 112",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 6,
+     "citing": "cpp 615",
+     "target": "cpp 622",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 7,
+     "citing": "com 1498",
+     "target": "com 203",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 8,
+     "citing": "cap 128",
+     "target": "cds 47",
+     "extraction": "tagged",
+     "verdict": "correct"
+    },
+    {
+     "n": 9,
+     "citing": "consumo 127-undecies",
+     "target": "consumo 127-quater",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 10,
+     "citing": "cpp 273",
+     "target": "cpp 192",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 11,
+     "citing": "tua 216-ter",
+     "target": "tua 182-ter",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 12,
+     "citing": "contratti23 53",
+     "target": "contratti23 50",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 13,
+     "citing": "cpp 421",
+     "target": "cpp 499",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 14,
+     "citing": "dacpp 205 ter",
+     "target": "cpp 133-ter",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 15,
+     "citing": "cpa 14",
+     "target": "cpa 119",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 16,
+     "citing": "contratti23 89",
+     "target": "contratti23 88",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 17,
+     "citing": "dacc 210",
+     "target": "cc 2415",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 18,
+     "citing": "cci 2",
+     "target": "cci 348",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 19,
+     "citing": "contratti23 141",
+     "target": "contratti23 148",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 20,
+     "citing": "cnav 254",
+     "target": "cc 2661",
+     "extraction": "tagged",
+     "verdict": "correct"
+    },
+    {
+     "n": 21,
+     "citing": "cbc 55",
+     "target": "cbc 21",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 22,
+     "citing": "turismo 52",
+     "target": "cc 1786",
+     "extraction": "tagged",
+     "verdict": "correct"
+    },
+    {
+     "n": 23,
+     "citing": "cpp 210",
+     "target": "cpp 497",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 24,
+     "citing": "tua 11",
+     "target": "tua 13",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 25,
+     "citing": "regcpi 40",
+     "target": "cpi 138",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 26,
+     "citing": "antimafia 68",
+     "target": "antimafia 19",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 27,
+     "citing": "cpc 275",
+     "target": "cpc 189",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 28,
+     "citing": "regcpi 56",
+     "target": "cpi 178",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 29,
+     "citing": "regcpi 46",
+     "target": "regcpi 44",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 30,
+     "citing": "cap 274-sexies",
+     "target": "cap 257",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 31,
+     "citing": "com 2136",
+     "target": "com 931",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 32,
+     "citing": "consumo 20",
+     "target": "consumo 25",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 33,
+     "citing": "com 1362",
+     "target": "com 1358",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 34,
+     "citing": "cap 278",
+     "target": "cap 276",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 35,
+     "citing": "com 696-bis",
+     "target": "com 704",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 36,
+     "citing": "cpmp 161",
+     "target": "cpmp 158",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 37,
+     "citing": "tua 110",
+     "target": "tua 124",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 38,
+     "citing": "tua 279",
+     "target": "tua 29",
+     "extraction": "pattern",
+     "verdict": "wrong",
+     "why": "the citation is art. 29-quattuordecies; the spelling 'quattuordecies' was not a known suffix, so it was read as art. 29 (fixed: Latin spelling variants added to tools/desig.py)"
+    },
+    {
+     "n": 39,
+     "citing": "cce 21",
+     "target": "cce 13",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 40,
+     "citing": "regcds 16",
+     "target": "cds 12",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 41,
+     "citing": "cpp 343",
+     "target": "cpp 344",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 42,
+     "citing": "antimafia 34",
+     "target": "tua 256",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 43,
+     "citing": "cad 18-bis",
+     "target": "cad 50-ter",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 44,
+     "citing": "tua 35",
+     "target": "tua 29-quater",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 45,
+     "citing": "cpp 153",
+     "target": "cpp 148",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 46,
+     "citing": "cad 3-ter",
+     "target": "cad 50-ter",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 47,
+     "citing": "cpp 599",
+     "target": "cpp 442",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 48,
+     "citing": "com 2221-ter",
+     "target": "com 797",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 49,
+     "citing": "cpc 487",
+     "target": "cpc 176",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 50,
+     "citing": "com 287",
+     "target": "com 1478",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 51,
+     "citing": "antimafia 40",
+     "target": "antimafia 36",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 52,
+     "citing": "com 2197-ter.1",
+     "target": "com 212",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 53,
+     "citing": "com 1273",
+     "target": "com 1051",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 54,
+     "citing": "regcontratti 91",
+     "target": "contratti06 118",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 55,
+     "citing": "regcds 3",
+     "target": "regcds 2",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 56,
+     "citing": "cds 114",
+     "target": "cds 108",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 57,
+     "citing": "cpc 540 bis",
+     "target": "cpc 541",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 58,
+     "citing": "cpp 415-ter",
+     "target": "cpp 407-bis",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 59,
+     "citing": "cpp 567",
+     "target": "cpp 556",
+     "extraction": "pattern",
+     "verdict": "wrong",
+     "why": "not a citation: an editorial stub ('LA L. 16 DICEMBRE 1999, N. 479 HA DISPOSTO LA SOSTITUZIONE DEL LIBRO VIII ...') not recognised as a repeal stub (fixed: c.p.p. 560-567 are now repealed and cite nothing)"
+    },
+    {
+     "n": 60,
+     "citing": "cts 79",
+     "target": "cts 5",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 61,
+     "citing": "cad 6-bis",
+     "target": "cad 2",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 62,
+     "citing": "cpp 90-ter",
+     "target": "cp 582",
+     "extraction": "tagged",
+     "verdict": "correct"
+    },
+    {
+     "n": 63,
+     "citing": "protciv 12",
+     "target": "protciv 7",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 64,
+     "citing": "cpp 309",
+     "target": "cpp 582",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 65,
+     "citing": "cap 310",
+     "target": "cap 36-septies",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 66,
+     "citing": "dacc 38",
+     "target": "cc 334",
+     "extraction": "tagged",
+     "verdict": "correct"
+    },
+    {
+     "n": 67,
+     "citing": "antimafia 34",
+     "target": "cp 452-quater",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 68,
+     "citing": "dacc 130",
+     "target": "cc 428",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 69,
+     "citing": "cci 19",
+     "target": "cci 18",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 70,
+     "citing": "regnav 449",
+     "target": "cnav 501",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 71,
+     "citing": "regcds 256",
+     "target": "cds 100",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 72,
+     "citing": "tua 29-bis",
+     "target": "tua 29-septies",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 73,
+     "citing": "contratti23 141",
+     "target": "contratti23 152",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 74,
+     "citing": "cpp 484",
+     "target": "cpp 97",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 75,
+     "citing": "com 2259-quater",
+     "target": "com 758",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 76,
+     "citing": "cpc 521 bis",
+     "target": "cpc 492",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 77,
+     "citing": "cbc 28",
+     "target": "cbc 12",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 78,
+     "citing": "cpp 623",
+     "target": "cpp 604",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 79,
+     "citing": "cce 84",
+     "target": "cce 72",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 80,
+     "citing": "cpp 521",
+     "target": "cpp 518",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 81,
+     "citing": "protciv 2",
+     "target": "protciv 18",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 82,
+     "citing": "cpp 310",
+     "target": "cpp 127",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 83,
+     "citing": "cpp 563",
+     "target": "cpp 553",
+     "extraction": "pattern",
+     "verdict": "wrong",
+     "why": "same cause as row 59"
+    },
+    {
+     "n": 84,
+     "citing": "cci 114-bis",
+     "target": "cc 2929",
+     "extraction": "tagged",
+     "verdict": "correct"
+    },
+    {
+     "n": 85,
+     "citing": "regcontratti 60",
+     "target": "regcontratti 61",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 86,
+     "citing": "regcds 9",
+     "target": "cds 61",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 87,
+     "citing": "cpc 186 ter",
+     "target": "cpc 642",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 88,
+     "citing": "cce 72",
+     "target": "cce 23",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 89,
+     "citing": "cap 59",
+     "target": "cap 30-quinquies",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 90,
+     "citing": "cts 79",
+     "target": "cts 5",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 91,
+     "citing": "ptrib 34",
+     "target": "ptrib 31",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 92,
+     "citing": "tua 256",
+     "target": "cpp 444",
+     "extraction": "tagged",
+     "verdict": "correct"
+    },
+    {
+     "n": 93,
+     "citing": "cpc 540 bis",
+     "target": "cpc 542",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 94,
+     "citing": "com 359",
+     "target": "tua 184",
+     "extraction": "tagged",
+     "verdict": "correct"
+    },
+    {
+     "n": 95,
+     "citing": "consumo 141",
+     "target": "consumo 45",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 96,
+     "citing": "com 683",
+     "target": "com 679",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 97,
+     "citing": "contratti23 107",
+     "target": "contratti23 110",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 98,
+     "citing": "cap 276",
+     "target": "cap 275",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 99,
+     "citing": "cap 109-bis",
+     "target": "cap 109",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 100,
+     "citing": "cpc 766",
+     "target": "cpc 772",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 101,
+     "citing": "tua 137",
+     "target": "tua 87",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 102,
+     "citing": "contratti23 39",
+     "target": "contratti23 38",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 103,
+     "citing": "cap 41",
+     "target": "cap 38",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 104,
+     "citing": "cds 10",
+     "target": "cds 61",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 105,
+     "citing": "cpp 24-bis",
+     "target": "cpp 491",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 106,
+     "citing": "dacpp 138",
+     "target": "cpp 431",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 107,
+     "citing": "cgc 111",
+     "target": "cgc 95",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 108,
+     "citing": "dacc 11",
+     "target": "cc 21",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 109,
+     "citing": "cpp 260-bis",
+     "target": "cp 544-quater",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 110,
+     "citing": "dacpc 133",
+     "target": "dacpc 129",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 111,
+     "citing": "com 193",
+     "target": "com 1895",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 112,
+     "citing": "regcpi 45",
+     "target": "cpi 198",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 113,
+     "citing": "cnav 1073",
+     "target": "cnav 680",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 114,
+     "citing": "tua 161",
+     "target": "tua 141",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 115,
+     "citing": "cts 103",
+     "target": "cts 80",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 116,
+     "citing": "cci 25-ter",
+     "target": "cci 17",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 117,
+     "citing": "consumo 59-septies",
+     "target": "consumo 59-quater",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 118,
+     "citing": "tua 316",
+     "target": "tua 313",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 119,
+     "citing": "cap 185",
+     "target": "cap 185-bis",
+     "extraction": "pattern",
+     "verdict": "correct"
+    },
+    {
+     "n": 120,
+     "citing": "tua 3-sexies",
+     "target": "tua 6",
+     "extraction": "pattern",
+     "verdict": "correct"
+    }
+   ]
+  }
+ ],
+ "historical": {
+  "what": "Citations that name a provision as it was, on purpose, are set aside as status \"historical\" (the name and rules of the cited-laws list), kept in results/historical.csv with their reason and the state of the cited article, and not counted as faults.",
+  "rules": [
+   "repealing comma",
+   "redirect clause (only the old references, from the subject 'i riferimenti a ...' or 'l'articolo N della legge ...' to 'si intendono riferiti'; the new provision stays checked)",
+   "amending comma",
+   "quoted text",
+   "source note (a bracket that starts with the article or the act; a rubric printed in brackets is not a note), in the heading, after the rubric or on its own line",
+   "repealed by the citing act itself (the cited article's stub names the citing act)",
+   "read one by one: results/historical-readings.json"
+  ],
+  "reading": {
+   "pool": 457,
+   "read": 457,
+   "how": "every toRepealed row was read in its clause, grouped by citing article, before the new draw",
+   "criterion": "set aside only when the words name the article to identify something already done or acquired under it, and the text itself places it in the past (\"precedentemente adottate\", \"gia' istituite\", \"ha conseguito la promozione\", \"pendenti alla data del 1 gennaio 2004\", \"in servizio alla data del 31 dicembre 2020\"), or when the act that replaced the regime keeps the repealed rules on purpose for pending matters. A rule that still applies, requires or describes the repealed article stays counted, even in a spent transitional provision.",
+   "set_aside_by_reading": 14,
+   "kept_after_reading": [
+    {
+     "rows": "com 2253 -> com 1324 (5)",
+     "why": "transitional rule for 2001-2008 that uses the requirements of art. 1324: applies its content"
+    },
+    {
+     "rows": "regnav 311, 342, 419 -> cnav 144",
+     "why": "'societa' equiparate a norma dell'articolo 144': describes the 1997-repealed regime as live, no mark of the past"
+    },
+    {
+     "rows": "regcontratti 69, 91 -> contratti06 40, 50",
+     "why": "'attestazione ... rilasciata ai sensi dell'articolo 40 del codice': the regulation's live qualification rules"
+    },
+    {
+     "rows": "com 2145 -> com 1076; com 1911 -> com 1082",
+     "why": "grant the benefits of, or an alternative to, the repealed article"
+    },
+    {
+     "rows": "dacc 128 -> cc 342; dacc 205, 91 -> dacc 100; dacpp 206 -> dacpp 199; cnav 1284 -> cnav 144",
+     "why": "spent transitional rules that apply the repealed article's content or deadline"
+    },
+    {
+     "rows": "com 576, 578, 589",
+     "why": "cost-cover clauses for the repealed articles"
+    }
+   ]
+  },
+  "moved_out_of_toRepealed": [
+   {
+    "citing": "cap 351",
+    "target": "cap 36",
+    "now": "historical",
+    "reason": "amending comma",
+    "verdict": "not a fault",
+    "note": "Comma 10 replaces words of art. 31 of D.Lgs. 173/1997 with \"all'articolo 36 del codice delle assicurazioni private\": the citation is in the words put into another act, not a rule of the code."
+   },
+   {
+    "citing": "cap 351",
+    "target": "cap 37",
+    "now": "historical",
+    "reason": "amending comma",
+    "verdict": "not a fault",
+    "note": "Comma 11, same form: \"all'articolo 37 del codice delle assicurazioni private\" is the replacement text for D.Lgs. 173/1997."
+   },
+   {
+    "citing": "com 1911",
+    "target": "com 1076",
+    "now": "historical",
+    "reason": "past measure under the repealed article",
+    "verdict": "not a fault",
+    "note": "\"si applica anche al personale militare che ha conseguito la promozione ai sensi degli articoli 1076, comma 1, e 1077\": promotions already conferred under art. 1076 (repealed by L. 190/2014)."
+   },
+   {
+    "citing": "com 2130",
+    "target": "com 314",
+    "now": "historical",
+    "reason": "amending comma",
+    "verdict": "not a fault",
+    "note": "Amends L. 191/2009, art. 2, commi 195-196: \"le parole 'comma 190' sono sostituite dalle parole: 'comma 2 dell'articolo 314 del codice dell'ordinamento militare'\". Words put into another act."
+   },
+   {
+    "citing": "com 2130",
+    "target": "com 314",
+    "now": "historical",
+    "reason": "amending comma",
+    "verdict": "not a fault",
+    "note": "Amends L. 191/2009, art. 2, commi 195-196: \"le parole 'comma 190' sono sostituite dalle parole: 'comma 2 dell'articolo 314 del codice dell'ordinamento militare'\". Words put into another act."
+   },
+   {
+    "citing": "com 2130",
+    "target": "com 314",
+    "now": "historical",
+    "reason": "amending comma",
+    "verdict": "not a fault",
+    "note": "Amends L. 191/2009, art. 2, commi 195-196: \"le parole 'comma 190' sono sostituite dalle parole: 'comma 2 dell'articolo 314 del codice dell'ordinamento militare'\". Words put into another act."
+   },
+   {
+    "citing": "com 2130",
+    "target": "contratti06 26",
+    "now": "historical",
+    "reason": "amending comma",
+    "verdict": "not a fault",
+    "note": "Replaces L. 191/2009, art. 2, comma 28 with a text that cites art. 26 of D.Lgs. 163/2006: the replacement belongs to L. 191/2009. The same words in the code's own art. 300 stay counted."
+   },
+   {
+    "citing": "com 2199-bis",
+    "target": "com 2199",
+    "now": "historical",
+    "reason": "past measure under the repealed article",
+    "verdict": "not a fault",
+    "note": "\"volontari delle Forze armate reclutati ai sensi degli articoli 703 e 2199 e in servizio alla data del 31 dicembre 2020\": people recruited under art. 2199 before its repeal (L. 119/2022)."
+   },
+   {
+    "citing": "com 2212-duodecies",
+    "target": "com 859",
+    "now": "historical",
+    "reason": "past measure under the repealed article",
+    "verdict": "not a fault",
+    "note": "Same words as art. 2212-undecies: deductions \"precedentemente adottate\" under art. 859."
+   },
+   {
+    "citing": "com 2212-undecies",
+    "target": "com 859",
+    "now": "historical",
+    "reason": "past measure under the repealed article",
+    "verdict": "not a fault",
+    "note": "\"le detrazioni di anzianita' precedentemente adottate ai sensi degli articoli 858 e 859\": seniority deductions already made under art. 859 (repealed by D.Lgs. 173/2019) count in the redetermination."
+   },
+   {
+    "citing": "com 2214-decies",
+    "target": "com 859",
+    "now": "historical",
+    "reason": "past measure under the repealed article",
+    "verdict": "not a fault",
+    "note": "\"si computano: 1) le detrazioni di anzianita' adottate ai sensi degli articoli 858 e 859; 2) i giudizi ... espressi in precedenti valutazioni\": past deductions. The article takes effect on 1 January 2027 (results/checks/not-yet-in-force.csv)."
+   },
+   {
+    "citing": "contratti23 224",
+    "target": "contratti16 21",
+    "now": "historical",
+    "reason": "amending comma",
+    "verdict": "not a fault",
+    "note": "Comma 5 replaces in D.Lgs. 33/2013, art. 38, the words \"all'articolo 21 del decreto legislativo 18 aprile 2016, n. 50\": it names the old words to remove them."
+   },
+   {
+    "citing": "contratti23 225",
+    "target": "contratti06 163",
+    "now": "historical",
+    "reason": "repealed rules kept for pending matters",
+    "verdict": "not a fault",
+    "note": "Comma 10: for strategic infrastructure already programmed and whose VIA had started in 2016, \"i relativi progetti sono approvati secondo la disciplina prevista dall'articolo 163 e seguenti\" of D.Lgs. 163/2006: the 2023 code keeps the repealed rules on purpose."
+   },
+   {
+    "citing": "contratti23 225",
+    "target": "contratti06 163",
+    "now": "historical",
+    "reason": "repealed rules kept for pending matters",
+    "verdict": "not a fault",
+    "note": "Comma 10: for strategic infrastructure already programmed and whose VIA had started in 2016, \"i relativi progetti sono approvati secondo la disciplina prevista dall'articolo 163 e seguenti\" of D.Lgs. 163/2006: the 2023 code keeps the repealed rules on purpose."
+   },
+   {
+    "citing": "contratti23 225",
+    "target": "contratti06 182",
+    "now": "historical",
+    "reason": "past measure under the repealed article",
+    "verdict": "not a fault",
+    "note": "Comma 11: VIA procedures for major works \"avviate alla data di entrata in vigore del codice ... di cui al decreto legislativo n. 50 del 2016, secondo la disciplina gia' prevista dagli articoli 182, 183, 184 e 185\" of D.Lgs. 163/2006 \"sono concluse in conformita' alle disposizioni ... vigenti all'epoca\"."
+   },
+   {
+    "citing": "contratti23 225",
+    "target": "contratti06 183",
+    "now": "historical",
+    "reason": "past measure under the repealed article",
+    "verdict": "not a fault",
+    "note": "As for art. 182 (comma 11)."
+   },
+   {
+    "citing": "contratti23 225",
+    "target": "contratti06 184",
+    "now": "historical",
+    "reason": "past measure under the repealed article",
+    "verdict": "not a fault",
+    "note": "As for art. 182 (comma 11)."
+   },
+   {
+    "citing": "contratti23 225",
+    "target": "contratti06 185",
+    "now": "historical",
+    "reason": "past measure under the repealed article",
+    "verdict": "not a fault",
+    "note": "As for art. 182 (comma 11)."
+   },
+   {
+    "citing": "contratti23 225",
+    "target": "contratti06 214",
+    "now": "unresolved",
+    "reason": "wrong link",
+    "verdict": "false (wrong act)",
+    "note": "Normattiva links \"214, comma 6\" to D.Lgs. 163/2006, but the words go on \"del codice dei contratti pubblici, di cui al decreto legislativo 18 aprile 2016, n. 50\". The link was wrong. Fixed with a test: a link whose following words name another act is not used, so the citation is now unresolved (the act it names, D.Lgs. 50/2016, was repealed by this very code)."
+   },
+   {
+    "citing": "contratti23 225",
+    "target": "contratti06 216",
+    "now": "unresolved",
+    "reason": "wrong link",
+    "verdict": "false (wrong act)",
+    "note": "Same wrong link: \"216, comma 14, del codice dei contratti pubblici, di cui al decreto legislativo n. 50 del 2016\"."
+   },
+   {
+    "citing": "contratti23 225",
+    "target": "contratti06 36",
+    "now": "historical",
+    "reason": "repealed rules kept for pending matters",
+    "verdict": "not a fault",
+    "note": "Comma 13: \"in via transitoria ... si applica il regime di qualificazione previsto dall'articolo 36, comma 7, del codice ... di cui al decreto legislativo n. 163 del 2006\": the repealed regime applied on purpose."
+   },
+   {
+    "citing": "cpacoord 3",
+    "target": "cap 326",
+    "now": "historical",
+    "reason": "amending comma",
+    "verdict": "not a fault",
+    "note": "Comma 18 replaces art. 326, comma 7, of the Codice delle assicurazioni private: it names the provision it amended, repealed later by D.Lgs. 68/2018."
+   },
+   {
+    "citing": "cpacoord 3",
+    "target": "consumo 140",
+    "now": "historical",
+    "reason": "amending comma",
+    "verdict": "not a fault",
+    "note": "Comma 17-bis replaces art. 140, comma 11, of the Codice del consumo: it names the provision it amended, repealed later by L. 31/2019."
+   },
+   {
+    "citing": "dacc 223 novies",
+    "target": "cc 2409",
+    "now": "historical",
+    "reason": "past measure under the repealed article",
+    "verdict": "not a fault",
+    "note": "\"I procedimenti previsti dall'articolo 2409 del codice, pendenti alla data del 1 gennaio 2004, proseguono secondo le norme anteriormente vigenti\": proceedings pending in 2004; c.c. 2409 repealed by D.Lgs. 47/2026."
+   },
+   {
+    "citing": "dacc 223 vicies",
+    "target": "cc 2409",
+    "now": "historical",
+    "reason": "past measure under the repealed article",
+    "verdict": "not a fault",
+    "note": "Same rule for cooperatives: proceedings under c.c. 2409 \"pendenti al 1 gennaio 2004\"."
+   },
+   {
+    "citing": "protciv 47",
+    "target": "contratti16 163",
+    "now": "historical",
+    "reason": "redirect clause",
+    "verdict": "not a fault",
+    "note": "Redirect clause: \"gli articoli 2 e 5 della legge n. 225 del 1992, citati nei commi 6 e 8 dell'articolo 163 del decreto legislativo 18 aprile 2016, n. 50, devono intendersi ... riferiti agli articoli 7 e 24 del presente decreto\". It names where the old law was cited in 2018; D.Lgs. 50/2016 was repealed in 2023 and the redirect is spent."
+   },
+   {
+    "citing": "tua 147",
+    "target": "tua 148",
+    "now": "historical",
+    "reason": "past measure under the repealed article",
+    "verdict": "not a fault",
+    "note": "\"Sono fatte salve: a) le gestioni del servizio idrico in forma autonoma ... gia' istituite ai sensi del comma 5 dell'articolo 148\": arrangements already set up under art. 148 (repealed by L. 191/2009)."
+   }
+  ]
+ }
+}

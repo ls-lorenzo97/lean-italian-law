@@ -1,0 +1,89 @@
+{
+ "acts": [
+  {
+   "act": "L. 21 aprile 2026, n. 75",
+   "checked_by": "Claude (the AI model that built this project), not a person",
+   "source": "Normattiva's open-data AKN export of the act (urn:nir:stato:legge:2026-04-21;75; data/sources-repealing.json): art. 1 read in full, the whole act searched for redirect wording.",
+   "read_in": "Normattiva's text",
+   "general_redirect_clause": false,
+   "finding": "Art. 1, comma 1, lett. b) repeals c.p. artt. 516 and 517-bis. The act moves the closure of the establishment for food frauds to new art. 517-octies and updates the references in c.p. artt. 517-quinquies and 518 and in D.Lgs. 231/2001 art. 25-bis.1, but not the one in art. 517-ter. No clause redirects references to the repealed articles.",
+   "rows": [
+    {
+     "citing": "cp 517-ter",
+     "target": "cp 517-bis",
+     "covered": false,
+     "note": "Art. 517-ter is not touched by the act."
+    }
+   ],
+   "not_checked": [
+    "errata corrige or corrective acts",
+    "how courts read references to repealed articles"
+   ]
+  },
+  {
+   "act": "D.Lgs. 27 marzo 2026, n. 47",
+   "checked_by": "Claude (the AI model that built this project), not a person",
+   "source": "A copy of the Gazzetta Ufficiale text (code 26G00064) with its official notes, read through a 102-page PDF published by dirittobancario.it: artt. 9-17 read in full, artt. 1-8 searched for redirect wording.",
+   "general_redirect_clause": false,
+   "finding": "No clause redirects references to the Codice civile articles the decree repealed (artt. 2386, 2408, 2409, 2409-octies, 2409-undecies, 2409-sexiesdecies).",
+   "rows": [
+    {
+     "citing": "cc 2409-octiesdecies",
+     "target": "cc 2386",
+     "covered": false,
+     "note": "The decree rewrote art. 2409-octiesdecies (art. 9, co. 1, lett. ccc) with a reference to art. 2386, which the same art. 9 repeals at lett. h)."
+    },
+    {
+     "citing": "cc 2477",
+     "target": "cc 2409",
+     "covered": false,
+     "note": "Art. 2477 is not touched by the decree."
+    },
+    {
+     "citing": "cc 2544",
+     "target": "cc 2409-octies",
+     "covered": false,
+     "note": "Art. 2544 is not touched by the decree."
+    },
+    {
+     "citing": "cc 2544",
+     "target": "cc 2409-sexiesdecies",
+     "covered": false,
+     "note": "Art. 2544 is not touched by the decree."
+    },
+    {
+     "citing": "cc 2545-quindecies",
+     "target": "cc 2409",
+     "covered": false,
+     "note": "Art. 2545-quindecies is not touched by the decree."
+    }
+   ],
+   "not_checked": [
+    "a second copy of the decree (the official sites refused automated downloads)",
+    "errata corrige or corrective acts published after 14 April 2026",
+    "artt. 1-8 line by line (searched only)",
+    "how courts read references to repealed articles"
+   ],
+   "read_in": "a copy of the Gazzetta Ufficiale text"
+  },
+  {
+   "act": "L. 22 luglio 1966, n. 607",
+   "checked_by": "Claude (the AI model that built this project), not a person",
+   "source": "Normattiva's open-data AKN export of the act (urn:nir:stato:legge:1966-07-22;607; data/sources-repealing.json), read in full.",
+   "read_in": "Normattiva's text",
+   "general_redirect_clause": false,
+   "finding": "Art. 18, comma 2, repeals c.c. art. 962. The act amends c.c. artt. 972 and 973 (artt. 8-9) but not art. 957, and no clause redirects references to art. 962.",
+   "rows": [
+    {
+     "citing": "cc 957",
+     "target": "cc 962",
+     "covered": false,
+     "note": "Art. 957 is not touched by the act."
+    }
+   ],
+   "not_checked": [
+    "how courts read references to repealed articles"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,564 @@
+"""Gather the findings of the regional laws into one list and classify each one.
+
+  python3 -I tools/regions/region_findings.py
+
+The classification of tools/state/findings.py (tiers fault, cured, probable, lapsed, unconfirmed;
+timing born broken, broken later, unknown), with what the regional sources add:
+
+  tier      also "own repeal": the citing law itself repealed the act or article it names
+            (a law that replaces another and keeps it alive for a while: "fino all'entrata in
+            vigore del regolamento ... continua ad applicarsi la l.r. 52/2012"); the reference is
+            deliberate, so it is reported apart, not as a fault; also "status not given": a
+            fault in a law whose source does not say whether it is still in force (a bulletin's
+            original text: Veneto, Abruzzo, Molise), and "original text": a fault in a law in force
+            that the source gives only in its original text (Basilicata's "Testo = Originale",
+            which includes laws amended since), both reported apart
+  repealer  read from the source's note: "[Abrogata con l.r. 2 aprile 2002, n. 11, art. 1]",
+            "Articolo ... ed ora abrogato con l.r. 6 dicembre 2017, n. 68, art. 12.", "(Legge
+            abrogata da art. 24 L.R. 12 maggio 1994 n. 19)"; a state repealer as the state notes
+            name it
+  timing    "broken later" only if the repeal is later than every act that wrote the citing
+            words: the citing law, and each act a note on the comma or its article names
+            ("Comma sostituito con l.r. 1 dicembre 1998, n. 88"); "born broken" if the citing law
+            itself is later than the repeal
+
+Needs data/model/regions/refs/*.findings.jsonl.gz (tools/regions/region_refs.py). Reads
+data/region-reviews.json: a missing article or comma is a fault only once a reading confirmed
+it (tier "unconfirmed" until then), since a regional source may drop a repealed provision
+instead of keeping a stub. Writes
+data/model/regions/findings.jsonl.gz (ids R000001, ...) and findings-summary.json.
+"""
+import glob
+import gzip
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "state"))
+import common  # noqa: E402
+import region_index  # noqa: E402
+import region_refs  # noqa: E402
+import findings as F  # noqa: E402  (tools/state/findings.py)
+from actref import _ACT, _from_match  # noqa: E402
+
+REVIEWS = os.path.join(common.ROOT, "data", "region-reviews.json")
+# A missing article or comma counts as a fault only once read and confirmed: a regional source may
+# drop a repealed provision instead of keeping a stub, and the reading tells the two apart.
+GATED = ("article-missing", "comma-missing")
+_MONTHS = "|".join(common.MONTHS)
+_DATE = re.compile(rf"(\d{{1,2}})[°º]?\s+({_MONTHS})\s+(\d{{4}})", re.I)
+_REG_LAW = re.compile(rf"(?:(?:l\.\s?)?r\.|legge\s+regionale|legge\s+(?:della\s+)?regione\s+[^\d,;]{{2,30}}?|l\.\s?p\.|legge\s+provinciale)\s*(\d{{1,2}})[°º]?\s+({_MONTHS})\s+(\d{{4}})\s*,?\s*n\.?\s*(\d+)", re.I)
+_REG_SHORT = re.compile(r"\bl\.\s?r\.\s*(?:n\.\s*)?(\d+)\s*/\s*(\d{4}|\d{2})\b", re.I)
+# "abrogata dal comma 1 dell'articolo 2 della legge regionale 13 del 2005" (Piemonte), "del regolamento
+# regionale 2 del 2001"
+_REG_NUM_DEL = re.compile(r"\b(legge|regolamento)\s+regionale\s+(?:n\.\s*)?(\d+)\s+del\s+(\d{4})\b", re.I)
+_REPEAL = re.compile(r"abroga[tz]\w*\s*(?:,\s*)?(?:(?:l['’]\s*)?articolo\s+|(?:il\s+)?comma\s+)?"
+                     r"(?:(?:dall|ai\s+sensi\s+dell|per\s+effetto\s+dell)['’]|(?:con|da|dal|dalla|dai|dagli|ai\s+sensi\s+d\w*)(?=\W|l\.))"
+                     # Trento's slip: "Articolo abrogato dell'art. 119 e allegato A, lettera j) della l.p. 7 agosto 2006, n. 5"
+                     r"|\babrogat[oaie]\s+dell['’]\s*art", re.I)
+# Trento's decrees of the President: "abrogati dall'art. 39 del d.p.p. 1 ottobre 2008, n. 42-149/Leg",
+# "dal d.p.g.p. 26 gennaio 1987, n. 1-41/Legisl."
+_TN_DECREE = re.compile(rf"\bd\.\s?p\.\s?(?:g\.\s?)?p\.\s*(\d{{1,2}})[°º]?\s+({"|".join(common.MONTHS)})\s+(\d{{4}})\s*,?\s*n\.\s*(\d+)\s*-\s*(\d+)", re.I)
+# and its laws by their names: "dall'art. 36 della legge provinciale sull'energia", "dall'art. 124 della legge
+# provinciale per il governo del territorio 2015"
+_TN_NAMED = re.compile(r"\blegge\s+provinciale\s+(?=[a-z'’])", re.I)
+_TN_DECREES = {}
+_TN_TITLES = []
+
+
+def trento_decree(x) -> str:
+    if not _TN_DECREES:
+        for k in region_refs.REG["acts"]:
+            m = re.match(r"decreto\.presidente\.(?:giunta\.provinciale|provincia)\.provincia\.trento:([\d-]+);(\d+)-(\d+)/", k)
+            if m:
+                _TN_DECREES.setdefault(m.groups(), []).append(k)
+    ks = _TN_DECREES.get((common.date_it(x.group(1), x.group(2), x.group(3)), x.group(4), x.group(5)), [])
+    return ks[0] if len(ks) == 1 else None
+
+
+def trento_named(note: str, at: int):
+    if not _TN_TITLES:
+        for k in region_refs.REG["acts"]:
+            a = F.refs.IX["acts"].get(k)
+            if a is not None and k.startswith("legge.provinciale.provincia.trento:"):
+                t = re.sub(r"\s+", " ", a.title or "").strip().lower().replace("’", "'")
+                if t.startswith("legge provinciale ") and not re.match(r"legge provinciale \d", t):
+                    _TN_TITLES.append((t, k))
+        _TN_TITLES.sort(key=lambda x: -len(x[0]))
+    rest = re.sub(r"\s+", " ", note[at:at + 200]).lower().replace("’", "'")
+    name = re.split(r"\s*[;,.:()]|\s+(?:ai\s+sensi|come|nonch[eé]|secondo|per\s+una|a\s+decorrere)\b", rest)[0].strip()
+    name = re.sub(r"\s+(?:19|20)\d\d$", "", name)  # "... per il governo del territorio 2015": the title has no year
+    if len(name) < len("legge provinciale ") + 5:
+        return None
+    hits = [k for t, k in _TN_TITLES if t.startswith(name) and not re.match(r"[\w']", t[len(name):len(name) + 1])]
+    return hits[0] if len(hits) == 1 else None
+
+
+def repealer(note: str):
+    """The act that repealed, from a regional note; None to let the state reading try."""
+    reps = list(_REPEAL.finditer(note or ""))
+    if not reps:
+        return None
+    start = reps[-1].end()  # "prima inserito con ...; ed ora abrogato con ...": the last repeal
+    m = _REG_LAW.search(note, start)
+    y = _REG_SHORT.search(note, start)
+    z = _REG_NUM_DEL.search(note, start)
+    a = _ACT.search(note, start)
+    # the act named nearest after the repeal ("abrogate dalla medesima l.r. 19/2023. Ai sensi del
+    # comma 3 dell'art. 1, l.r. 23 novembre 2011, n. 22, ...": l.r. 19/2023)
+    tn = _TN_DECREE.search(note, start)
+    tl = _TN_NAMED.search(note, start)
+    found = sorted((x.start(), i, x) for i, x, room in ((0, m, 60), (1, y, 60), (2, z, 110), (3, a, 60), (4, tn, 60), (5, tl, 60))
+                   if x and x.start() - start < room)
+    for _, i, x in found:
+        if i == 0:
+            date = common.date_it(x.group(1), x.group(2), x.group(3))
+            ks = [k for (r, d, n), k in region_refs.REG["dn"].items() if d == date and n == x.group(4)]
+            if len(ks) > 1 and note in NOTE_REGION:  # two Regions' laws of one day and number: the note's own Region
+                ks = [k for k in ks if region_index.region_of(k) == NOTE_REGION[note]]
+            return (ks[0] if len(ks) == 1 else None), date, False
+        if i == 1 and note in NOTE_REGION:
+            # "Legge abrogata dalla l.r. 28/98, allegato B" (Puglia): the year and number, in the note's own Region
+            year = x.group(2) if len(x.group(2)) == 4 else ("19" if int(x.group(2)) > 30 else "20") + x.group(2)
+            k = region_refs.regional_key(NOTE_REGION[note], None, year, x.group(1))
+            if k:
+                return k, F.refs.IX["acts"][k].date, False
+        if i == 2 and note in NOTE_REGION:
+            region = NOTE_REGION[note]
+            if x.group(1).lower() == "legge":
+                k = region_refs.regional_key(region, None, x.group(3), x.group(2))
+            else:
+                k = regulation_key(region, x.group(3), x.group(2))
+            if k:
+                return k, F.refs.IX["acts"][k].date, False
+        if i == 4:
+            k = trento_decree(x)
+            if k:
+                return k, F.refs.IX["acts"][k].date, False
+            return None, common.date_it(x.group(1), x.group(2), x.group(3)), False
+        if i == 5:
+            k = trento_named(note, x.start())
+            if k:
+                return k, F.refs.IX["acts"][k].date, False
+            continue
+        if i == 3:
+            aid = _from_match(x)
+            k = F.refs.resolve_key(aid.kind, aid.date, aid.year, aid.number)
+            if k:
+                return k, F.refs.IX["acts"][k].date, False
+            return None, aid.date, False
+    return None
+
+
+NOTE_REGION = {}  # a note -> the Region of the acts that carry it, when only one Region's do
+_REGULATIONS = {}
+
+
+def regulation_key(region: str, year: str, number: str):
+    """A regional regulation by its year and number, when one has them."""
+    if not _REGULATIONS:
+        for k in region_refs.REG["acts"]:
+            m = re.match(r"regolamento\.regionale\.([^:]+):(\d{4})[^;]*;(\d+)$", k)
+            if m:
+                _REGULATIONS.setdefault(m.groups(), []).append(k)
+    ks = _REGULATIONS.get((region, year, str(number)), [])
+    return ks[0] if len(ks) == 1 else None
+
+
+def note_regions() -> dict:
+    seen = {}
+    for key, a in region_refs.REG["acts"].items():
+        r = region_index.region_of(key)
+        notes = [a.note] + [n for p in a.parts for v in p[1].values() for n in [v[2], *v[3].values()]]
+        for note in notes:
+            if note:
+                seen.setdefault(note, set()).add(r)
+    return {note: rs.pop() for note, rs in seen.items() if len(rs) == 1}
+
+
+def note_dates() -> dict:
+    """(citing, article eId, comma eId) -> the latest date named in the notes on the comma and
+    its article: the day a later act may have written the words."""
+    out = {}
+    for path in common.models():
+        for line in gzip.open(path, "rt", encoding="utf-8"):
+            a = json.loads(line)
+            if str(a.get("text") or "").startswith(("original", "originale")):
+                ORIGINAL.add(a["key"])
+            for p in a["parts"]:
+                for art in p["articles"]:
+                    an = " ".join(art.get("notes") or [])
+                    for c in art["c"]:
+                        ds = [common.date_it(*m.groups()) for m in _DATE.finditer(an + " " + " ".join(c.get("notes") or []))]
+                        ds = [d for d in ds if d]
+                        if ds:
+                            out[(a["key"], art.get("e"), c.get("e"))] = max(ds)
+    return out
+
+
+ORIGINAL = set()  # the laws the source gives in their original text only (filled by note_dates)
+OWN_CLAUSES = set()  # (citing, target, d, art_e, comma_e): a reference inside a repealing comma of the citing law
+_ABROG = re.compile(r"\babrogat", re.I)
+
+
+def own_clauses() -> set:
+    """The references that sit in a comma of the citing law that repeals ("Sono abrogati: ... e) il
+    comma 4 dell'articolo 1 della legge regionale n. 20 del 2013"), from the references file."""
+    out = set()
+    texts = {}
+    for path in sorted(glob.glob(os.path.join(region_refs.OUT, "*.jsonl.gz"))):
+        if path.endswith((".findings.jsonl.gz", ".redirects.jsonl.gz")):
+            continue
+        for line in gzip.open(path, "rt", encoding="utf-8"):
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            citing, art_e, comma_e, target, d = r[0], r[2], r[3], r[4], r[6]
+            if not target or target.startswith("@") or target == citing:
+                # a law does not repeal its own articles: a reference to itself in its repealing comma is
+                # a misreading ("sono abrogati gli art. 3, 5 ... contenuti negli art. 1, 4, 7 ... della L.R. 15/1984")
+                continue
+            if citing not in texts:
+                rec = F.refs.act_record(citing)
+                texts = {citing: {(a, c): t for a, c, t in (rec or {}).get("texts", [])}}
+            if _ABROG.search(texts[citing].get((art_e, comma_e), "")):
+                out.add((citing, target, tuple(d) if d else None, art_e, comma_e))
+    return out
+
+
+def own_clause(f: dict) -> bool:
+    """A repeal whose note names no act, while another comma of the citing law repeals the same
+    provision: the citing law did the repealing (E-R 2016/15, art. 14, and its transitional art. 13)."""
+    if F.repealer(f["detail"])[0] is not None:
+        return False
+    d = tuple(f["d"]) if f["d"] else None
+    return any(c == f["citing"] and t == f["target"] and dd == d and (a, cm) != (f.get("art_e"), f.get("comma_e"))
+               for c, t, dd, a, cm in OWN_BY_CITING.get(f["citing"], ()))
+
+
+OWN_BY_CITING = {}
+# a redirect clause that covers the references of one act only: "I riferimenti contenuti nella l.r.
+# 13/2007 relativi all'Agenzia ... sono da intendersi riferiti ...", "Nella legge regionale n. 14 del
+# 1999, tutti i riferimenti alla legge regionale n. 41 del 1997 sono da intendersi riferiti ..."
+_SCOPE = re.compile(r"\b(?:contenut[oaie]|operat[oaie]|presenti)\s+(?:nelle\s+disposizioni\s+)?(?:della|del|nella|nel)\s+"
+                    r"(?=l\.\s?r\.|legge\s+regionale|presente\s+legge)", re.I)
+_SCOPE_IN = re.compile(r"(?:^|[.;:]\s+)Nella\s+(?=legge\s+regionale|l\.\s?r\.)")
+
+
+# the references of a state act: "I rinvii effettuati dal d.p.r. 235/2001 alle disposizioni della legge
+# 25 agosto 1991 n. 287 devono intendersi riferiti ..." (Piemonte 2006/38): no regional law's
+_OTHER_SCOPE = re.compile(r"\b(?:rinvi[oi]|riferiment[oi])\s+(?:effettuat|contenut|operat|disposti|fatt)[oaie]*\s+"
+                          r"(?:dal|dall['\u2019]|dalla|dai|dagli|nel|nell['\u2019]|nella|nei|negli)\s*"
+                          r"(?:d\.\s?p\.\s?r|d\.\s?lgs|d\.\s?l\.|decreto|codice|legge\s+\d|l\.\s?\d)", re.I)
+
+
+# A state redirect clause covers a regional law's references when its words cover the laws in
+# general ("Ogni richiamo in disposizioni legislative, regolamentari o amministrative vigenti al
+# decreto legislativo 18 aprile 2016, n. 50 ... si intende riferito alle corrispondenti disposizioni
+# del codice", d.lgs. 36/2023, art. 226; "Quando leggi, regolamenti, decreti ... fanno riferimento a
+# norme del d.lgs n.29 del 1993"), or name no place at all ("i riferimenti alla legge 18 maggio 1989,
+# n. 183, devono intendersi riferiti ..."); not when they name the act whose references they redirect
+# ("Il rinvio operato dal primo comma ... dell'articolo 9 della legge 2 aprile 1968, n. 475, alle
+# modalita' di gestione di cui alla legge 8 giugno 1990, n. 142, e' da intendersi riferito ...",
+# d.lgs. 201/2022, art. 34) or one Province ("nell'ambito della provincia autonoma di Bolzano")
+_STATE_GENERAL = re.compile(r"\b(?:disposizioni|norme|atti)\s+(?:legislative|regolamentari|normative|di\s+legge|aventi\s+forza\s+di\s+legge|vigenti)\b"
+                            r"|\b(?:norme|disposizioni)\s+di\s+legge\b|\bnorme\s+vigenti\b|\bovunque\b|\bin\s+ogni\s+(?:altr[oa]\s+)?(?:atto|disposizione|norma)\b"
+                            r"|\btutt[ie]\s+(?:le\s+)?(?:disposizioni|norme|leggi)\b"
+                            r"|\bin\s+altr[ei]\s+(?:disposizioni|norme|leggi)\b|\baltri\s+testi\s+normativi\b|\batti\s+normativi\b"
+                            r"|\bleggi\s*(?:,|e|o)\s*(?:i\s+)?regolamenti\b", re.I)
+_STATE_LOCAL = re.compile(r"\b(?:contenut|presenti|operat|effettuat|citat|richiamat|fatt|disposti)[oaie]?\s+"
+                          r"(?:da|dal|dalla|dall['\u2019]|dai|dagli|nel|nella|nello|nell['\u2019]|nei|negli)\b[^;:]{0,90}?"
+                          r"\b(?:presente\s+(?:decreto|legge|codice|testo|regolamento)|medesim|stess|decreto|legge|codice|regolamento|"
+                          r"testo\s+unico|articol|d\.\s?lgs|d\.\s?l\.|d\.\s?p\.\s?r|r\.\s?d\.)"
+                          # "le disposizioni del citato decreto ... che fanno riferimento", "i riferimenti che lo stesso articolo 17
+                          # fa", "i cui rinvii", "in esso contenuti", "il rinvio al citato articolo 13"
+                          r"|\bdisposizioni\s+del(?:la|lo)?\s+(?:citat[oa]\s+)?(?:decreto|legge|codice|regolamento|d\.)[^;:]{0,120}?\bche\s+fanno\s+riferimento"
+                          r"|\b(?:riferimenti|rinvii|richiami)\s+che\s+(?:l[oa]\s+)?(?:stess[oa]\s+|medesim[oa]\s+|citat[oa]\s+)?(?:articolo|decreto|legge|codice)"
+                          r"|\bi\s+cui\s+(?:rinvii|riferimenti|richiami)\b|\bin\s+ess[oa]\s+contenut|\bcontenut[oaie]\s+nelle\s+disposizioni\s+di\s+cui"
+                          r"|\b(?:il|tale|detto)\s+(?:rinvio|riferimento|richiamo)\s+(?:al|alla|all['\u2019]|ai|agli)\s+citat"
+                          r"|\b(?:ogni|qualsiasi|i|gli|il)\s+(?:riferiment|rinvi|richiam)[oi]\s+(?:nel|nella|nello|nell['\u2019]|nei|negli)\s"
+                          # "All'articolo 5 del decreto ..., i richiami agli articoli 9 e 10 del decreto legislativo ..."
+                          r"|(?:^|[.;:]\s+)(?:All['\u2019]\s*articolo|Al\s+comma|Nell['\u2019]\s*articolo|Nel(?:la)?\s+(?:decreto|codice|testo|legge))\b"
+                          r"[^;:]{0,200}?,?\s*(?:i|gli|il|ogni|qualsiasi)\s+(?:rinvi|richiam|riferiment)"
+                          # "continuano ad applicarsi il regio decreto ... n. 511 ..., e i rinvii al codice di procedura penale ..."
+                          r"|\bcontinuano\s+ad\s+applicarsi\b[^;]{0,250}?\be\s+i\s+(?:rinvii|riferimenti|richiami)\b", re.I)
+_STATE_PLACE = re.compile(r"nell['\u2019]\s*ambito\s+della\s+provincia\s+autonoma\s+di\s+(trento|bolzano)", re.I)
+_REFERENCES = re.compile(r"\b(?:riferiment|rinvi|richiam)[oi]\b|\bfa(?:nno)?\s+riferimento\b|\brinvian[oa]\b", re.I)
+_CLAUSES = re.compile(r";\s+|\.\s+(?=[A-Z\u00ab\u201c\"(])|\n\s*(?:[a-z]{1,2}|\d{1,2})\)\s+")
+
+
+def clause_of(t: str, target: str) -> str:
+    """The clause of a redirect record's window that names the target (its number and year), the
+    one nearest the reference (200 characters in): the window runs into the clauses around it."""
+    m = re.match(r"[^:]+:(\d{4})[^;]*;([\w-]+)", target or "")
+    if not m:
+        return t
+    year, num = m.groups()
+    cuts = [0] + [x.end() for x in _CLAUSES.finditer(t)] + [len(t) + 1]
+    found = [(a, b) for a, b in zip(cuts, cuts[1:])
+             if re.search(r"(?<![\w.])" + re.escape(num) + r"(?!\w)", t[a:b]) and year in t[a:b]]
+    if not found:
+        return t
+    # the window starts 200 characters before the reference, or at the comma's start when the
+    # reference is nearer: the clause across 200, else the last one before it, else the first after
+    at = [ab for ab in found if ab[0] <= 200 < ab[1]] or [ab for ab in found if ab[1] <= 200][-1:] or found[:1]
+    a, b = at[0]
+    return t[a:b]
+
+
+def state_scope(t: str):
+    """The citing acts a state redirect clause covers, from its words: None for every act."""
+    m = _STATE_PLACE.search(t)
+    if m:
+        return InRegion("provincia." + m.group(1).lower())
+    if not _REFERENCES.search(t):
+        return {"@not a redirect of references"}  # "L'articolo 4 del decreto-legge ... si intende riferito anche ai beni ..."
+    if _STATE_GENERAL.search(t):
+        return None
+    if _STATE_LOCAL.search(t):
+        return {"@a state act's references"}
+    return None
+
+
+# A state clause covers less than its whole act when its words say so: references to one body or
+# thing that the act set up ("I riferimenti contenuti in atti normativi ed amministrativi alla
+# Commissione Centrale per le Cooperative ..., di cui al decreto legislativo del Capo provvisorio
+# dello Stato ... n. 1577", d.P.R. 78/2007, art. 4), to the provisions an amendment replaced ("le
+# disposizioni normative che rinviano o comunque fanno riferimento a norme modificate o sostituite
+# del Titolo III ...", d.lgs. 182/2021, art. 3: a repealed provision was not replaced), to the
+# articles it lists ("i richiami agli articoli ((...)) 4 e 5-bis del decreto legislativo 8 agosto
+# 1994, n. 490", d.lgs. 159/2011, art. 116) or to one comma ("Le leggi, i regolamenti ... che fanno
+# riferimento al comma 7 dell'articolo 113 del decreto legislativo 18 agosto 2000, n. 267", d.P.R.
+# 168/2010, art. 12)
+_LAT = "|".join(sorted(F.refs.LATIN, key=len, reverse=True))
+_REF_TAIL = re.compile(r"(?:\s+(?:contenut|operat|effettuat|fatt|presenti)\w*\s+(?:in|nel\w*|negli|nei|dal\w*|dagli|dai|da)\b[^,;]{0,80}?)?"
+                       r"\s+(?:(?:alla|alle|allo|agli|ai|al|a)\b\s*|all['’]\s*)([^\W\d_]+)(\s+(?:[IVX]+|\d+)\b)?", re.I)
+_PROVISION_WORD = re.compile(r"(?:legg[ei]|l|decret[oi]|d|r|dpr|dlgs|articol[oi]|art|artt|comm[ai]|disposizion[ei]|norm[ae]|normativa|"
+                             r"test[oi]|codic[ei]|regolament[oi]|present[ei]|medesim[oaie]|stess[oaie]|citat[oaie]|predett[oaie]|"
+                             r"suddett[oaie]|allegat[oi]|capo|titolo|sezione|parte|libro|tabell[ae]|provvediment[oi]|att[oi]|"
+                             r"ordinamento|disciplina|regio|n|numer[oi]|letter[ae]|paragraf[oi]|punt[oi]|previgente|corrispondent[ei]|"
+                             r"abrogat[oaie]|ex|quell[oaie]|cui|predett[oaie]|richiamat[oaie]|precedent[ei]|vigent[ei])", re.I)
+_REPLACED_ONLY = re.compile(r"\b(?:norme|disposizioni|articoli)\b[^;]{0,120}?\b(?:modificat|sostituit)[eio]\b"
+                            r"(?:\s+(?:o|e|ovvero)\s+(?:modificat|sostituit|integrat)[eio])?\s+(?:da|dal|dalla|dall['’]|dagli|dai|del|dei|delle)\b", re.I)
+_ART_NUM = r"\d+(?:\s*[-‐]?\s*(?:" + _LAT + r")\b)?"
+_ART_LIST = re.compile(r"\barticoli\s+((?:\(\(\.\.\.\)\)|\.\.\.|" + _ART_NUM + r")(?:\s*(?:,|\be\b|\.\.\.|\(\(\.\.\.\)\))?\s*(?:" + _ART_NUM
+                       + r"|\.\.\.|\(\(\.\.\.\)\)))*)\s*,?\s+del(?:la|lo|l['’])?\s", re.I)
+_ONE_COMMA = re.compile(r"\bcomma\s+(\d+)(?:\s*[-‐]?\s*(" + _LAT + r")\b)?\s*,?\s*(?:lettera\s+\w+\)\s*,?\s*)?(?:dell['’]\s*|del\s+)articolo\s+(\d+)"
+                        r"|\barticolo\s+(\d+)(?:\s*[-‐]?\s*(?:" + _LAT + r")\b)?\s*,?\s*comma\s+(\d+)(?:\s*[-‐]?\s*(" + _LAT + r")\b)?", re.I)
+_CITES = {}
+
+
+def _num_at(t: str, target: str):
+    """Where the clause names the target's number (beside its year), or None."""
+    m = re.match(r"[^:]+:(\d{4})[^;]*;([\w-]+)", target or "")
+    if not m:
+        return None
+    for x in re.finditer(r"(?<![\w.])" + re.escape(m.group(2)) + r"(?!\w)", t):
+        if m.group(1) in t[max(0, x.start() - 60):x.end() + 60]:
+            return x.start()
+    return None
+
+
+def state_narrow(t: str, target: str, d, comma):
+    """What part of the target a state clause covers, when its words cover less than all of it:
+    "@..." for nothing a repeal finding names, or a test of a finding's (d, target comma)."""
+    at = _num_at(t, target)
+    refs = [m for m in _REFERENCES.finditer(t) if at is None or m.start() < at]
+    if not refs:
+        return None
+    tail = _REF_TAIL.match(t, refs[-1].end())
+    if d is None and tail and not _PROVISION_WORD.fullmatch(tail.group(1)) and not (
+            tail.group(2) and re.fullmatch(r"sezion[ei]", tail.group(1), re.I)):
+        return "@a redirect of references to one body or thing"
+    if _REPLACED_ONLY.search(t) and not re.search(r"\babrogat", t, re.I):
+        return "@a redirect of replaced provisions only"
+    if d is None and at is not None:
+        lists = [m for m in _ART_LIST.finditer(t) if 0 <= at - m.end() <= 80]
+        if lists:
+            arts = {(int(n), F.refs.latin_rank(s)) for n, s in
+                    re.findall(r"(\d+)(?:\s*[-‐]?\s*(" + _LAT + r")\b)?", lists[-1].group(1), re.I)}
+            return lambda fd, fc: bool(fd) and (fd[0], fd[1]) in arts
+    if d is not None:
+        if comma:
+            one = (comma[0], comma[1])
+        else:
+            one = None
+            for m in _ONE_COMMA.finditer(t):
+                if m.group(1) and int(m.group(3)) == d[0]:
+                    one = (int(m.group(1)), F.refs.comma_rank(m.group(2)))
+                elif m.group(4) and int(m.group(4)) == d[0]:
+                    one = (int(m.group(5)), F.refs.comma_rank(m.group(6)))
+                if one:
+                    break
+        if one:
+            return lambda fd, fc: bool(fc) and (fc[0], fc[1]) == one
+    return None
+
+
+def cites(target: str) -> list:
+    """The regional references to one target: [(citing act, d, target comma)]."""
+    if not _CITES:
+        _CITES[None] = []
+        for p in sorted(glob.glob(os.path.join(region_refs.OUT, "*.findings.jsonl.gz"))):
+            for line in gzip.open(p, "rt", encoding="utf-8"):
+                f = json.loads(line)
+                _CITES.setdefault(f["target"], []).append((f["citing"], f.get("d"), f.get("target_comma")))
+    return _CITES.get(target, [])
+
+
+def state_cure_scope(rec: list):
+    """The citing acts a state redirect clause covers: its place and its words (state_scope), then
+    the part of the act it names (state_narrow): the regional acts that cite that part. An act that
+    cites the part and also another part of the same article is cured for both (the scope is a set
+    of acts)."""
+    target, d, comma, t = rec[3], rec[4], rec[5], rec[6] or ""
+    cl = clause_of(t, target)
+    s = state_scope(cl)
+    if isinstance(s, set):
+        return s
+    narrow = state_narrow(cl, target, d, comma)
+    if narrow is None:
+        return s
+    if isinstance(narrow, str):
+        return {narrow}
+    acts = {c for c, fd, fc in cites(target) if narrow(fd, fc) and (s is None or c in s)}
+    return acts or {"@no regional reference to the part it names"}
+
+
+def state_redirects(out_dir: str) -> int:
+    """The state redirect clauses (tools/state/refs.py), put beside the regional ones as one file,
+    so that a regional reference is cured by a state clause whose words cover it."""
+    n = 0
+    path = os.path.join(out_dir, "state.redirects.jsonl.gz")
+    with gzip.open(path + ".tmp", "wt", encoding="utf-8") as o:
+        for p in sorted(glob.glob(os.path.join(F.REFS, "*.redirects.jsonl.gz"))):
+            for line in gzip.open(p, "rt", encoding="utf-8"):
+                if line.strip():
+                    o.write(line if line.endswith("\n") else line + "\n")
+                    n += 1
+    os.replace(path + ".tmp", path)
+    return n
+
+
+class InRegion:
+    """The acts of one Region: a regional redirect clause covers its own Region's laws only."""
+
+    def __init__(self, region: str):
+        self.region = region
+
+    def __contains__(self, key) -> bool:
+        return region_of_key(key) == self.region
+
+    def __eq__(self, other) -> bool:
+        return isinstance(other, InRegion) and other.region == self.region
+
+
+def region_of_key(key: str):
+    m = (re.match(r"[a-z.]*?\.regionale\.([^:]+):", key or "") or re.match(r"legge\.statutaria\.([^:]+):", key or "")
+         or re.search(r"\.(provincia\.[a-z]+):", key or "") or re.match(r"[a-z.]*?\.regione\.([^:]+):", key or ""))
+    return m.group(1) if m else None
+
+
+def cure_scope(rec: list):
+    """The acts whose references a redirect clause covers: one act when the clause says so, the
+    acts of its own Region when a regional clause does not (a state clause: None, every act); none
+    when the one act it names is the scope ("ogni riferimento al catasto delle cave contenuto nella
+    l.r. 71/1997": the redirect is to something else than an act) or a state act's references."""
+    key, target, t = rec[0], rec[3], rec[6] or ""
+    region = region_of_key(key)
+    if region is None:
+        return state_cure_scope(rec)  # a state clause (state_redirects)
+    if _OTHER_SCOPE.search(t):
+        return {"@a state act's references"}
+    if repealer_named(t, target, region):
+        return {"@the repealer, not the act redirected"}
+    m = _SCOPE.search(t) or _SCOPE_IN.search(t)
+    if not m:
+        return InRegion(region)
+    if re.match(r"presente\s+legge", t[m.end():], re.I):
+        return {key}
+    a = region_refs._REG_ACT.match(t, m.end())
+    if not a:
+        return {"@unread scope"}
+    k = _named_key(a, region)
+    if k is not None and k == target:
+        return {"@no act redirected"}
+    return {k or "@unread scope"}
+
+
+def _named_key(a, region: str):
+    """The regional law a region_refs._REG_ACT match names, in the given Region."""
+    if a.group("n"):
+        date, year, n = common.date_it(a.group("d"), a.group("m"), a.group("y")), a.group("y"), a.group("n")
+    elif a.group("n4"):
+        date, year, n = common.date_it(a.group("d4"), a.group("m4"), a.group("y4")), a.group("y4"), a.group("n4")
+    elif a.group("n2"):
+        date, year, n = None, a.group("y2"), a.group("n2")
+    else:
+        date, year, n = None, region_refs.year4(a.group("y3")), a.group("n3")
+    return region_refs.regional_key(region, date, year, n)
+
+
+_REPEALED_BY = re.compile(r"\babrogat[aoie]\s+(?:dall['\u2019]\s*(?:art\.|articolo)\s*\d+\s*(?:,\s*)?(?:della|del)?\s*|dall[ao]\s+|dal\s+|da\s+|con\s+(?:la\s+)?)", re.I)
+
+
+def repealer_named(t: str, target: str, region) -> bool:
+    """The clause names the target only as the repealer of what it redirects: "i riferimenti ... alla
+    legge regionale 26 aprile 1990, n. 30, abrogata dalla l.r. 20/2001, contenuti nelle disposizioni della
+    l.r. 6/1999 ... si intendono fatti alla struttura ... ai sensi della l.r. 20/2001 suddetta"."""
+    if not region:
+        return False
+    for m in _REPEALED_BY.finditer(t):
+        a = region_refs._REG_ACT.match(t, m.end())
+        if a and _named_key(a, region) == target:
+            return True
+    return False
+
+
+def status_tier(f: dict, tier: str) -> str:
+    """A fault in a law whose source does not say whether it is still in force, or gives only its
+    original text (a later law may have changed the citing words): reported apart. A fault whose
+    provision the citing law itself repealed in another comma: own repeal."""
+    if tier != "fault":
+        return tier
+    if f["result"] in ("act-repealed", "article-repealed", "comma-repealed") and own_clause(f):
+        return "own repeal"
+    a = F.refs.IX["acts"].get(f["citing"])
+    if a is not None and a.status not in ("live", "repeal-listed"):
+        return "status not given"
+    if f["citing"] in ORIGINAL:
+        return "original text"
+    return tier
+
+
+def load_reviews() -> dict:
+    if not os.path.exists(REVIEWS):
+        return {}
+    doc = json.load(open(REVIEWS, encoding="utf-8"))
+    return {F.review_key(dict(r, result=res)): r["verdict"] for res in GATED for r in doc.get(res, [])}
+
+
+def main() -> None:
+    region_refs.setup()
+    F.REPEALER_HOOK = repealer
+    NOTE_REGION.update(note_regions())
+    dates = note_dates()
+    for c in own_clauses():
+        OWN_BY_CITING.setdefault(c[0], []).append(c)
+    print(state_redirects(region_refs.OUT), "state redirect clauses read beside the regional ones")
+
+    def words_date(f):
+        return max(F.refs.IX["acts"][f["citing"]].date, dates.get((f["citing"], f.get("art_e"), f.get("comma_e")), ""))
+
+    # the readings of the state redirect clauses (data/state-cures.json) hold for regional references too:
+    # a clause read as covering the laws in general covers a regional law's reference, one read as
+    # covering some state acts' references does not; a clause nobody read keeps its scope (cure_scope)
+    F.run(F.refs.IX, region_refs.OUT, common.MODEL, load_reviews(), "R", words_date, GATED, "own repeal", status_tier,
+          cure_scope, readings=F.load_vigenza(), cure_readings=F.load_cures())
+
+
+if __name__ == "__main__":
+    main()

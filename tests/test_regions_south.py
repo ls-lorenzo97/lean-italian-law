@@ -1,0 +1,311 @@
+"""Offline tests for the regional converters of Basilicata, Calabria, Sicilia, Sardegna.
+
+Each test feeds a small piece shaped like the real source (taken from pages
+fetched on 10/12/2026) to the parser; no network.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "regions"))
+
+import southcommon as sc  # noqa: E402
+
+
+def test_desig_of_article_labels():
+    assert sc.desig_of("Art. 16 bis") == [16, 2, 0, 0]
+    assert sc.desig_of("Articolo 3-ter") == [3, 3, 0, 0]
+    assert sc.desig_of("ARTICOLO 12") == [12, 0, 0, 0]
+    assert sc.desig_of("Articolo unico") == [1, 0, 0, 0]
+
+
+def test_numbered_commi_with_points_and_repeal():
+    paras = ["1. La Regione promuove:", "a) la tutela;", "b) lo sviluppo.", "2. (abrogato)", "2 bis. Testo nuovo."]
+    c = sc.split_commi(paras, "art_1")
+    assert [x["n"] for x in c] == ["1.", "2.", "2 bis."]
+    assert c[0]["t"] == "La Regione promuove:\na) la tutela;\nb) lo sviluppo."
+    assert c[1].get("x") is True and not c[2].get("x")
+
+
+def test_quoted_comma_stays_in_the_amending_comma():
+    paras = ["1. Dopo il comma 3 sono inseriti i seguenti:", "“3-bis. Primo.", "3-ter. Secondo.”.", "2. Altro."]
+    c = sc.split_commi(paras, "art_1")
+    assert [x["n"] for x in c] == ["1.", "2."]
+    assert "3-ter. Secondo." in c[0]["t"]
+
+
+def test_unnumbered_paragraphs_are_commi():
+    paras = ["Primo comma senza numero.", "Secondo comma:", "a) lettera;", "Terzo."]
+    c = sc.split_commi(paras, "art_2")
+    assert len(c) == 3 and all(x["n"] == "" for x in c)
+    assert c[1]["t"] == "Secondo comma:\na) lettera;"
+
+
+def test_it_date():
+    assert sc.it_date("Legge regionale 1° aprile 2026, n. 11") == "2026-04-01"
+    assert sc.it_date("BURC n. 7 del 16 aprile 2002") == "2002-04-16"
+
+
+SARDEGNA = """<?xml version="1.0" encoding="UTF-8"?><html><head><style>x{}</style></head><body>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:leos="urn:eu:europa:ec:leos" id="x">
+<bill name="DEC"><preface id="p"><longTitle id="lt"><aknP id="ltp"><docDate date="1989-12-22" id="d">22 dicembre 1989</docDate>
+<docNumber id="n">45</docNumber><docPurpose id="t">Norme per l'uso e la tutela del territorio regionale</docPurpose></aknP></longTitle></preface>
+<preamble id="pr"><citations id="cs"><citation id="c1"><aknP id="c1p">Pubblicata nel Bollettino Ufficiale della Regione autonoma della Sardegna (BURAS) 22 dicembre 1989, n. 48</aknP></citation></citations></preamble>
+<aknBody id="b"><article id="a1"><num id="a1n" leos:editable="false">Art. 2</num><heading id="a1h">Soggetti</heading>
+<paragraph id="p1"><content id="p1c"><aknP id="p1a">1. I soggetti sono:</aknP></content></paragraph>
+<paragraph id="p2"><content id="p2c"><aknP id="p2a">a) la Regione;</aknP></content></paragraph>
+<paragraph class="lr-abrogato" id="p3"><content id="p3c"><aknP id="p3a">[b) le Province;] <a href="#endNote_x" class="lr-notelink"><authorialNote id="n1" marker="1"><aknP id="n1p">Lettera abrogata dall'art. 75, legge regionale 4 febbraio 2016, n. 2.</aknP></authorialNote></a></aknP></content></paragraph>
+<paragraph id="p4"><content id="p4c"><aknP id="p4a">2. Vedi l'<a href="https://leggiregionali.regione.sardegna.it/legge/23/1985">legge regionale 11 ottobre 1985, n. 23</a>.</aknP></content></paragraph>
+<span id="t" class="leos-authnote-table leos-authnote-table-article"><hr size="2"/><span class="leos-authnote">1 Lettera abrogata</span></span>
+</article>
+<article class="portrait lr-abrogato" id="a2"><num id="a2n">Art. 3</num><paragraph id="q1"><content id="q1c"><aknP id="q1a">[1. Testo abrogato.] <a href="#e" class="lr-notelink"><authorialNote id="n2" marker="2"><aknP id="n2p">Articolo abrogato dall'art. 1, legge regionale 1 gennaio 2000, n. 1.</aknP></authorialNote></a></aknP></content></paragraph></article>
+</aknBody></bill></akomaNtoso></body></html>"""
+
+
+def test_sardegna_rendering(tmp_path):
+    import sardegna
+    p = tmp_path / "r.html"
+    p.write_text(SARDEGNA, encoding="utf-8")
+    meta, parts = sardegna.parse_rendering(str(p))
+    assert meta["date"] == "1989-12-22" and meta["number"] == "45" and meta["pub"] == "1989-12-22"
+    a, b = parts[0]["articles"]
+    assert a["n"] == "Art. 2" and a["h"] == "Soggetti" and not a.get("x")
+    assert [c["n"] for c in a["c"]] == ["1.", "2."]
+    assert a["c"][0]["t"] == "I soggetti sono:\na) la Regione;\n[b) le Province;]"
+    assert "Lettera abrogata" not in a["c"][0]["t"]
+    t = a["c"][1]["t"]
+    (s, e, href), = a["c"][1]["r"]
+    assert t[s:e] == "legge regionale 11 ottobre 1985, n. 23" and href.endswith("/legge/23/1985")
+    assert b["x"] and b["notes"][0].startswith("Articolo abrogato") and b["c"][0]["x"]
+    assert b["c"][0]["notes"] == b["notes"]
+    assert any(n.startswith("Lettera abrogata") for n in a["c"][0]["notes"])
+    assert "notes" not in a
+
+
+BASILICATA = """<span id="MainContent_LblLegge"><div><p class=MsoNormal>Legge Regionale 16 luglio 1994, n. 30</p>
+<p class=MsoNormal>DISCIPLINA DELLE MOSTRE</p><p>Bollettino Ufficiale n. 34 del 21 luglio 1994</p>
+<p class=MsoNormal>Art. 1<a style='mso-footnote-id:ftn1' href="#_ftn1" name="_ftnref1"><sup>[1]</sup></a></p>
+<p>Finalità</p>
+<p>1. La Regione
+disciplina le mostre.</p>
+<p><![if !supportLists]><span style='mso-list:Ignore'>a)</span><![endif]> le fiere;</p>
+<p>2. Abrogato.</p>
+<p>Art. 2</p><p>Abrogato.</p>
+<div style='mso-element:footnote-list'><div style='mso-element:footnote' id=ftn1>
+<p><a href="#_ftnref1" name="_ftn1">[1]</a> Articolo sostituito dall'art. 1 della L.R. 3 marzo 2000, n. 10.</p></div></div>
+</div></span>"""
+
+
+def test_basilicata_word_page(tmp_path):
+    import basilicata
+    p = tmp_path / "b.html"
+    p.write_text(BASILICATA, encoding="utf-8")
+    head, arts, notes, gone, law_notes = basilicata.parse_page(str(p))
+    assert "Legge Regionale 16 luglio 1994, n. 30" in head
+    assert notes == {"1": "Articolo sostituito dall'art. 1 della L.R. 3 marzo 2000, n. 10."}
+    a1, a2 = arts
+    assert a1["h"] == "Finalità" and a1["notes"] == [notes["1"]]
+    assert a1["c"][0]["t"] == "La Regione disciplina le mostre.\na) le fiere;"
+    assert a1["c"][1].get("x") and not a1.get("x")
+    assert a2["x"]
+
+
+BASILICATA_NOTES = """<span id="MainContent_LblLegge"><h2>Legge Regionale 2 settembre 1991, n. 16 </h2>
+<h3>DETERMINAZIONE ADDIZIONALE (1)</h3><p>Bollettino Ufficiale n. 35 del 6 settembre 1991 </p>
+<h4>Art. 1 (2)</h4><p>1. In attuazione del D.Lgs. 2 febbraio 2007, n. 26, la misura (3) delle aliquote.</p>
+<p>[2. Comma abrogato.]</p>
+<h4>_______________</h4><h4>NOTE</h4>
+<p>(1) Le disposizioni della presente legge sono state sostituite.<br><br>(2) Articolo così sostituito
+dall'art. 2, L.R. 21 dicembre 2012, n. 35.<br><br>(3) Parole aggiunte dall'art. 1, L.R. 1/2013.</p>
+Elenco Allegati <table><tr><td>208 66 3 ALLEGATO</td></tr></table><div"""
+
+
+def test_basilicata_plain_notes(tmp_path):
+    import basilicata
+    p = tmp_path / "b2.html"
+    p.write_text(BASILICATA_NOTES, encoding="utf-8")
+    head, arts, notes, gone, law_notes = basilicata.parse_page(str(p))
+    assert law_notes == ["Le disposizioni della presente legge sono state sostituite."]
+    a1, = arts
+    assert a1["n"] == "Art. 1" and a1["notes"] == ["Articolo così sostituito dall'art. 2, L.R. 21 dicembre 2012, n. 35."]
+    assert a1["c"][0]["t"] == "In attuazione del D.Lgs. 2 febbraio 2007, n. 26, la misura delle aliquote."
+    assert a1["c"][0]["notes"] == ["Parole aggiunte dall'art. 1, L.R. 1/2013."]
+    assert a1["c"][1]["x"] and "ALLEGATO" not in a1["c"][-1]["t"]
+
+
+def test_calabria_body_and_footnotes():
+    import calabria
+    M = calabria.MARK
+    text = "\n".join([
+        "Legge regionale 16 aprile 2002, n. 19",
+        "(Testo coordinato con le modifiche di cui alle seguenti leggi regionali: 22 maggio 2002, n. 23)",
+        "Art. 1",
+        "(Oggetto della legge)",
+        f"1. La presente legge disciplina la pianificazione{M}2 del",
+        "territorio.",
+        "2",
+        "2 bis. (abrogato)",
+        "Art. 2",
+        "(abrogato)",
+        f"CAPO II (abrogato){M}3",
+        "TITOLO III",
+        "Disposizioni finali",
+        "Art. 9",
+        "1. Entrata in vigore.",
+    ])
+    notes = {"2": "Comma così modificato dall'art. 1, l.r. 14/2006.",
+             "3": "Capo abrogato dall'art. 4, l.r. 1 marzo 2010, n. 8."}
+    head, arts, gone = calabria.parse_body(text, notes)
+    a1, a2, a9 = arts
+    assert a1["h"] == "Oggetto della legge"
+    assert a1["c"][0]["t"] == "La presente legge disciplina la pianificazione del territorio."
+    assert a1["c"][0]["notes"] == [notes["2"]] and "notes" not in a1
+    assert a1["c"][1]["n"] == "2 bis." and a1["c"][1]["x"]
+    assert a2["x"] and not a2["c"]
+    assert a9["c"][0]["t"] == "Entrata in vigore."
+    assert gone == [["Art. 2", "Art. 9", notes["3"]]]
+
+
+def test_repealed_division_with_articles():
+    arts = [sc.article("a1", "Art. 1", "", []), sc.article("a2", "Art. 2", "", []), sc.article("a3", "Art. 3", "", [])]
+    blocks = [{"after": 0, "lines": ["TITOLO II \ue0001\ue001", "Norme varie"]},
+              {"after": 1, "lines": ["TITOLO III", "Norme finali"]}]
+    gone = sc.gone_entries(blocks, arts, {"1": "Il titolo II è stato abrogato dall'art. 9, L.R. 27/1996."})
+    assert gone == [] and arts[1]["x"] and not arts[0].get("x") and not arts[2].get("x")
+    assert arts[1]["notes"] == ["Il titolo II è stato abrogato dall'art. 9, L.R. 27/1996."]
+
+
+def test_unique_comma_ids():
+    a = sc.article("art_1", "Art. 1", "", [sc.comma("1.", "x", "a"), sc.comma("2.", "x", "b"), sc.comma("3.", "", "c")])
+    assert [c["e"] for c in a["c"]] == ["x", "x_2", "art_1__com_3"]
+
+
+SICILIA = """<html><body>
+<p><font>(X Legislatura)</font></p><p><center><b>Legge Regionale n. 10 del 30 04 1991</b></center></p><p>-°-</p>
+<p>Disposizioni per i procedimenti amministrativi.</p>
+<p><center>(Gazzetta Ufficiale Regione Siciliana 04 05 1991 n. 22)</center></p>
+<p>Titolo I.</p><p>ARTICOLO 1</p><p>1. L'attivit&agrave; amministrativa persegue i fini</p>
+<p>determinati dalla legge.</p><p>2. La pubblica amministrazione non pu&ograve; aggravare il procedimento.</p>
+<p>TITOLO II</p><p>Disposizioni finali</p>
+<p>ARTICOLO 2</p><p>Primo comma.</p><p>Secondo comma.</p>
+</body></html>"""
+
+
+def test_sicilia_whole_act(tmp_path):
+    import sicilia
+    p = tmp_path / "L_1991_010.htm"
+    p.write_bytes(SICILIA.encode("cp1252"))
+    head, arts, gone = sicilia.parse_file(str(p))
+    assert any("Legge Regionale n. 10 del 30 04 1991" in h for h in head)
+    a1, a2 = arts
+    assert [c["n"] for c in a1["c"]] == ["1.", "2."]
+    assert a1["c"][0]["t"] == "L'attività amministrativa persegue i fini determinati dalla legge."
+    assert [c["t"] for c in a2["c"]] == ["Primo comma.", "Secondo comma."]
+    assert gone == []
+
+
+GU_ACT = """<html><body><pre>
+  Regolamento  di esecuzione della legge regionale 28 luglio 1990, n.
+12, concernente lo stemma.
+</pre><pre>
+  (Pubblicato nella Gazzetta ufficiale della regione Sicilia n. 31
+                         del 15 giugno 1991)
+
+                     IL PRESIDENTE DELLA REGIONE
+
+   Visto lo Statuto della Regione;
+
+                              Decreta:
+                           Articolo unico
+
+   E' approvato, nel testo allegato, il regolamento  per  l'esecuzione
+della legge regionale 28 luglio 1990, n. 12.
+    Palermo, 26 marzo 1991
+
+                              NICOLOSI
+                               _______
+                                                             ALLEGATO
+REGOLAMENTO DI ESECUZIONE DELLA LEGGE REGIONALE 28 LUGLIO 1990, N.
+   12.
+
+                               Capo I
+                        Stemma della Regione
+                               Art. 1.
+
+   1. Lo stemma della regione  sara'
+riprodotto:
+    sugli atti ufficiali;
+   2. I sigilli sono assegnati.
+
+                               Art. 2.
+                              Sigilli
+
+   1. Il gonfalone e' custodito nella sede.
+</pre></body></html>"""
+
+
+def test_gu_regulation_decree_and_annex():
+    import gu_regolamenti as G
+    a = G.parse_act(GU_ACT.encode())
+    assert a["pub"] == "1991-06-15"
+    assert a["title"].startswith("Regolamento di esecuzione")
+    dec, ann = a["parts"]
+    assert dec["name"] == "" and [x["n"] for x in dec["articles"]] == ["Articolo unico"]
+    assert "Palermo" not in dec["articles"][0]["c"][-1]["t"]
+    assert ann["name"] == "ALLEGATO"
+    assert [x["n"] for x in ann["articles"]] == ["Art. 1", "Art. 2"]
+    assert ann["articles"][0]["e"].startswith("allegato__art_1")
+    assert ann["articles"][0]["c"][0]["t"] == "Lo stemma della regione sara' riprodotto:\nsugli atti ufficiali;"
+    assert ann["articles"][1]["h"] == "Sigilli"
+
+
+def test_calabria_act_in_one_block():
+    import calabria
+    text = ("REGOLAMENTO REGIONALE 23 marzo 2010, n. 3\nTitolo\nLA GIUNTA REGIONALE\nHA APPROVATO\n"
+            "IL PRESIDENTE DELLA GIUNTA REGIONALE\nEMANA\nil seguente regolamento:\n"
+            "31-3-2010 - Supplemento straordinario n. 10 al B. U. della Regione Calabria\n"
+            "L'art. 8 del Regolamento n. 14 del 23/9/2009 è abrogato ed è sostituito dal presente articolo 8 bis.\n"
+            "La gestione del capitolo 2233114 è effettuata mediante budget, secondo le norme vigenti.\n"
+            "Catanzaro, 23 marzo 2010\n")
+    head, arts, gone = calabria.parse_body(text, {}, dotted=True, whole=True)
+    assert len(arts) == 1 and arts[0]["n"] == "" and arts[0]["d"] is None and arts[0]["e"] == "art"
+    body = "\n".join(c["t"] for c in arts[0]["c"])
+    assert "Supplemento" not in body and "Catanzaro" not in body and body.startswith("L'art. 8")
+    assert calabria.parse_body(text, {}, dotted=True)[1] == []
+
+
+def test_sicilia_bare_angle_quotes(tmp_path):
+    import sicilia
+    page = ('<html><body><p><center><b>ARTICOLO 1</b></center></p>'
+            '<p>All\' articolo 1 della legge regionale 14 dicembre 1953, n. 65, e\' aggiunto il seguente numero:</p>'
+            '<p><font size="2"><< 10) sussidi a Enti di assistenza con meno di < 5 soci >>.</font></p>'
+            '<p><center><b>ARTICOLO 2</b></center></p><p>La presente legge entra in vigore.</p></body></html>')
+    p = tmp_path / "L_1957_044.htm"
+    p.write_bytes(page.encode("cp1252"))
+    _, arts, _ = sicilia.parse_file(str(p))
+    c = arts[0]["c"]
+    assert len(c) == 1
+    assert c[0]["t"].endswith(":\n« 10) sussidi a Enti di assistenza con meno di < 5 soci ».")
+
+
+ARS_DOC = """<div class="blocchi_info"><div class="title"><h3>Titolo</h3></div>
+<div class="testo_gestionale">Disposizioni in materia di nomine.</div></div>
+<div class="testo_gestionale"><div class="overflow"><pre>     ARTICOLO    1
+     Modifica di norme  in  materia  di  nomine
+       1.  Dopo l'articolo 3 della legge regionale 28  marzo
+     1995,  n.  22, sono inseriti i seguenti:
+       a)   Art.  3  bis. Norme.
+       2.  Restano  ferme  le  disposizioni.
+</pre></div></div>
+<h3>Riferimenti</h3><p>XV Legislatura<br/>Legge Regionale n. 43 del 02 08 2012<br/>(Art. 1)</p>
+<h3>G.U.R.S.</h3><p>N. <a href="http://www.gurs.regione.sicilia.it/Gazzette/g12-32/g12-32.pdf" target="_blank">  32</a>
+del <a href="http://www.gurs.regione.sicilia.it/Gazzette/g12-32/g12-32.pdf" target="_blank">04.08.2012</a></p>"""
+
+
+def test_sicilia_database_article():
+    import sicilia
+    label, h, paras, meta = sicilia.db_article(ARS_DOC)
+    assert label == "ARTICOLO 1" and h == "Modifica di norme in materia di nomine"
+    assert meta["date"] == "2012-08-02" and meta["pub"] == "2012-08-04" and meta["number"] == "43"
+    assert meta["title"] == "Disposizioni in materia di nomine."
+    assert paras == ["1. Dopo l'articolo 3 della legge regionale 28 marzo 1995, n. 22, sono inseriti i seguenti:",
+                     "a) Art. 3 bis. Norme.", "2. Restano ferme le disposizioni."]

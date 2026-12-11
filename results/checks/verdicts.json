@@ -1,0 +1,464 @@
+{
+ "judged_by": "Claude (AI), not a person, against the Normattiva text the pipeline parsed (no second source was reachable)",
+ "date": "2026-12-09",
+ "rule": "a fault is confirmed when the citation is read correctly (act, article, comma) and the cited comma is absent from, or a repeal stub in, the Normattiva text of the cited article; a repeated word when the two words are a typing slip; an expired deadline when the clause sets a term for doing something (not a date that qualifies what it follows) and the term is before the act's own date",
+ "residual_risk": "Normattiva's layout is the only source for the comma count; where it misnumbers or joins commi the count can be wrong",
+ "comma": [
+  {
+   "key": "cc|92|article|cc|90|4|missingComma",
+   "verdict": "confirmed",
+   "note": "Art. 90 now has one comma (curatore speciale); the fourth comma cited for the King no longer exists."
+  },
+  {
+   "key": "cc|317 bis|article|cc|336|2|repealedComma",
+   "verdict": "confirmed",
+   "note": "Art. 336 commi 2 and 3 are stubs: repealed by D.Lgs. 149/2022."
+  },
+  {
+   "key": "cc|2477|self|cc|2477|2|repealedComma",
+   "verdict": "confirmed",
+   "note": "Art. 2477 c.2 repealed by D.L. 91/2014; commi 4 and 6 still cite it (letter c) and the limits are now in c.3)."
+  },
+  {
+   "key": "cc|2501 sexies|article|cc|2409-bis|1|repealedComma",
+   "verdict": "confirmed",
+   "note": "Art. 2409-bis c.1 is a stub: repealed by D.Lgs. 47/2026."
+  },
+  {
+   "key": "cc|2543|article|cc|2477|2|repealedComma",
+   "verdict": "confirmed",
+   "note": "Cites the second and third comma of art. 2477; the second is repealed (D.L. 91/2014)."
+  },
+  {
+   "key": "cpc|524|article|cpc|525|1|repealedComma",
+   "verdict": "confirmed",
+   "note": "'udienza prevista nell'articolo 525, primo comma': art. 525 c.1 repealed by D.L. 35/2005."
+  },
+  {
+   "key": "cpc|645|article|cpc|163-bis|2|repealedComma",
+   "verdict": "confirmed",
+   "note": "'anticipazione di cui all'articolo 163-bis, secondo comma': repealed by D.Lgs. 149/2022."
+  },
+  {
+   "key": "cpc|814|article|cpc|825|4|missingComma",
+   "verdict": "confirmed",
+   "note": "'reclamo a norma dell'articolo 825, quarto comma': art. 825 has three commi since the 2006 reform; the reclamo is the third."
+  },
+  {
+   "key": "dacpc|15|article|dacpc|13|3|repealedComma",
+   "verdict": "confirmed",
+   "note": "'categoria di cui all'articolo 13, terzo comma, numero 7)': art. 13 c.3 repealed by D.Lgs. 164/2024."
+  },
+  {
+   "key": "dacc|126|article|cc|293|2|repealedComma",
+   "verdict": "confirmed",
+   "note": "Transitional rule citing c.c. art. 293, second comma: repealed by L. 184/1983."
+  },
+  {
+   "key": "cnav|1017|article|cnav|1012|2|repealedComma",
+   "verdict": "confirmed",
+   "note": "'cause previste nel secondo comma dell'articolo 1012': repealed by D.Lgs. 151/2006."
+  },
+  {
+   "key": "regnav|310|article|cnav|143|2|missingComma",
+   "verdict": "confirmed",
+   "note": "Regulation of 1952 citing cod. nav. art. 143, second comma; art. 143 was rewritten as a single comma."
+  },
+  {
+   "key": "cpp|157-ter|article|cpp|581|1-ter|repealedComma",
+   "verdict": "confirmed",
+   "note": "'articolo 581, commi 1-ter e 1-quater': c.1-ter repealed by L. 114/2024."
+  },
+  {
+   "key": "cpp|381|article|cp|319|4|missingComma",
+   "verdict": "confirmed",
+   "note": "'articoli 319 comma 4 e 321 del codice penale': c.p. art. 319 has one comma since L. 86/1990."
+  },
+  {
+   "key": "cpp|465|article|cpp|429|4|repealedComma",
+   "verdict": "confirmed",
+   "note": "'articolo 429 commi 3 e 4': c.4 repealed by D.Lgs. 150/2022."
+  },
+  {
+   "key": "cds|9|self|cds|9|8-bis|repealedComma",
+   "verdict": "confirmed",
+   "note": "Comma 8 'Fuori dei casi previsti dal comma 8-bis': c.8-bis repealed by D.L. 151/2003."
+  },
+  {
+   "key": "cds|110|article|cds|95|4|repealedComma",
+   "verdict": "confirmed",
+   "note": "'modalita' indicate nell'art. 95, comma 4': repealed by D.P.R. 105/2000."
+  },
+  {
+   "key": "regcds|5|article|cds|37|3|repealedComma",
+   "verdict": "confirmed",
+   "note": "'ricorso ai sensi dell'articolo 37, comma 3, del codice': repealed by D.L. 76/2020."
+  },
+  {
+   "key": "regcds|76|article|cds|38|11|repealedComma",
+   "verdict": "confirmed",
+   "note": "'segnali di cui all'articolo 38, comma 11, del codice': repealed by D.Lgs. 66/2010."
+  },
+  {
+   "key": "privacy|2-octies|self|privacy|2-octies|2|repealedComma",
+   "verdict": "confirmed",
+   "note": "Comma 3 'Fermo quanto previsto dai commi 1 e 2': c.2 repealed by L. 182/2025."
+  },
+  {
+   "key": "cpi|197|self|cpi|197|1|repealedComma",
+   "verdict": "confirmed",
+   "note": "Comma 5 'disposizioni di cui ai commi 1, 2 e 3': c.1 repealed by D.Lgs. 131/2010."
+  },
+  {
+   "key": "cap|244|article|cap|242|7|missingComma",
+   "verdict": "confirmed",
+   "note": "'articolo 242, commi 3, 4, 5, 6 e 7': art. 242 has commi 1 to 6 and 6-bis, no seventh."
+  },
+  {
+   "key": "tua|7|self|tua|7|4|repealedComma",
+   "verdict": "confirmed",
+   "note": "Comma 9 'competenza ... dai commi 2, 4 e 7': c.4 repealed by D.Lgs. 104/2017."
+  },
+  {
+   "key": "tua|29-quater|self|tua|29-quater|7|repealedComma",
+   "verdict": "confirmed",
+   "note": "'ai sensi del comma 7, del presente articolo': c.7 repealed by D.Lgs. 197/2026."
+  },
+  {
+   "key": "tua|29-quater|article|tua|29-sexies|13|missingComma",
+   "verdict": "confirmed",
+   "note": "'in applicazione dell'articolo 29-sexies, comma 13': art. 29-sexies stops at 9-duodecies."
+  },
+  {
+   "key": "tua|112|article|tua|137|15|missingComma",
+   "verdict": "confirmed",
+   "note": "'fermo restando quanto disposto dall'articolo 137, comma 15': art. 137 has 14 commi (the agronomic-use offence is c.14)."
+  },
+  {
+   "key": "tua|231|self|tua|231|8|repealedComma",
+   "verdict": "confirmed",
+   "note": "Comma 9 'obblighi di cui ai commi 7 e 8': c.8 repealed by L. 79/2022."
+  },
+  {
+   "key": "tua|234|self|tua|234|2|repealedComma",
+   "verdict": "confirmed",
+   "note": "'Statuto tipo ai sensi del comma 2': c.2 repealed by D.L. 133/2014."
+  },
+  {
+   "key": "tua|256|article|tua|231|8|repealedComma",
+   "verdict": "confirmed",
+   "note": "'articoli 231, commi 7, 8 e 9': art. 231 c.8 repealed by L. 79/2022."
+  },
+  {
+   "key": "tua|261-bis|article|tua|237-undecies|6|missingComma",
+   "verdict": "confirmed",
+   "note": "'deroghe di cui all'articolo 237-undecies, comma 6': art. 237-undecies has three commi."
+  },
+  {
+   "key": "tua|269|article|tua|281|1|repealedComma",
+   "verdict": "confirmed",
+   "note": "'termini previsti dall'articolo 281, comma 1': repealed by D.Lgs. 183/2017."
+  },
+  {
+   "key": "tua|279|article|tua|281|1|repealedComma",
+   "verdict": "confirmed",
+   "note": "'nei casi previsti dall'articolo 281, comma 1': repealed by D.Lgs. 183/2017."
+  },
+  {
+   "key": "tua|298|article|tua|290|3|repealedComma",
+   "verdict": "confirmed",
+   "note": "'impianti termici civili di cui all'articolo 290, comma 3': repealed by D.Lgs. 183/2017."
+  },
+  {
+   "key": "regcpi|16|article|cpi|197|1|repealedComma",
+   "verdict": "confirmed",
+   "note": "'domicilio ai sensi dell'articolo 197, comma 1 del Codice': repealed by D.Lgs. 131/2010."
+  },
+  {
+   "key": "com|210|article|com|181|3|missingComma",
+   "verdict": "confirmed",
+   "note": "'attivita' di cui all'articolo 181, comma 3': art. 181 has two commi."
+  },
+  {
+   "key": "com|973|article|com|683|4-bis|missingComma",
+   "verdict": "confirmed",
+   "note": "'arruolato ai sensi degli articoli 683, comma 4-bis': art. 683 has 3-bis and 9-bis to 9-quater, no 4-bis."
+  },
+  {
+   "key": "protciv|32|article|cost|2|2|missingComma",
+   "verdict": "confirmed",
+   "note": "'doveri inderogabili di solidarieta' di cui all'articolo 2, secondo comma, della Costituzione': art. 2 Cost. is a single comma."
+  },
+  {
+   "key": "cci|217|self|cci|217|5|missingComma",
+   "verdict": "confirmed",
+   "note": "'avviso di cui al comma 5' with no article: art. 217 has two commi (the notice is probably art. 216, c.5)."
+  },
+  {
+   "key": "contratti23|67|self|contratti23|67|2|repealedComma",
+   "verdict": "confirmed",
+   "note": "'regolamento di cui al comma 2': c.2 repealed by D.Lgs. 209/2024."
+  },
+  {
+   "key": "contratti23|140|self|contratti23|140|6|repealedComma",
+   "verdict": "confirmed",
+   "note": "Comma 9 'forniture e servizi di cui ai commi 3 e 6': c.6 repealed by D.L. 73/2025."
+  },
+  {
+   "key": "cnav|604|article|cpc|430|2|missingComma",
+   "verdict": "confirmed",
+   "note": "'Si applicano gli articoli 430, secondo comma; 431 a 433; 438 del codice di procedura civile': c.p.c. art. 430 (Deposito della sentenza) now has one comma. Published once cite.py read the semicolon list through to its act (before, the reference was set aside)."
+  }
+ ],
+ "repeated_words": [
+  {
+   "key": "dacpc|18|text|anni anni",
+   "verdict": "confirmed",
+   "note": "'Ogni due anni anni il comitato'"
+  },
+  {
+   "key": "regnav|328|text|di di",
+   "verdict": "confirmed",
+   "note": "'allegando nel caso di di perdita'"
+  },
+  {
+   "key": "cpp|347|text|anche anche",
+   "verdict": "confirmed",
+   "note": "'e' data immediatamente anche anche in forma orale'"
+  },
+  {
+   "key": "cds|107|text|del del",
+   "verdict": "confirmed",
+   "note": "'e del del lavoro e delle politiche sociali'"
+  },
+  {
+   "key": "cds|237|text|le le",
+   "verdict": "confirmed",
+   "note": "'continuano ad applicarsi le le sanzioni'"
+  },
+  {
+   "key": "privacy|104|text|per per",
+   "verdict": "confirmed",
+   "note": "'in quanto compatibili, per per fini di ricerca scientifica'"
+  },
+  {
+   "key": "consumo|135-octies|text|di di",
+   "verdict": "confirmed",
+   "note": "'funge esclusivamente da vettore di di contenuto digitale'"
+  },
+  {
+   "key": "com|812|text|genio genio",
+   "verdict": "confirmed",
+   "note": "'ruolo speciale del Corpo del genio genio della Marina'"
+  },
+  {
+   "key": "D.Lgs. 58/1998|190-bis|text|di di",
+   "verdict": "confirmed",
+   "note": "TUF art. 190-bis, rubric printed in the text: 'dei servizi di di APA e di ARM'."
+  },
+  {
+   "key": "L. 104/1992|41|text|Il Il",
+   "verdict": "confirmed",
+   "note": "'Il Il Presidente del Consiglio dei ministri': in Normattiva's consolidated text the old 'Il' was left before the inserted passage ((Il Presidente ...))."
+  },
+  {
+   "key": "R.D. 773/1931|181|text|fatto fatto",
+   "verdict": "confirmed",
+   "note": "TULPS art. 181: 'per lo stesso fatto fatto, sia stato iniziato procedimento penale'."
+  },
+  {
+   "key": "R.D. 267/1942|125|text|del del",
+   "verdict": "confirmed",
+   "note": "Legge fallimentare art. 125: 'il quale chiede il parere del del curatore'."
+  },
+  {
+   "key": "D.P.R. 1409/1963|53|text|la la",
+   "verdict": "confirmed",
+   "note": "D.P.R. 1409/1963 art. 53: 'del Consiglio superiore degli archivi, che la la presiede'."
+  },
+  {
+   "key": "D.P.R. 382/1980|53|text|entro entro",
+   "verdict": "confirmed",
+   "note": "D.P.R. 382/1980 art. 53: 'possono essere chiamati da altre facolta', entro entro due anni'."
+  },
+  {
+   "key": "D.P.R. 412/1993|5|text|gli gli",
+   "verdict": "confirmed",
+   "note": "D.P.R. 412/1993 art. 5: 'per gli gli impianti termici di nuova installazione'."
+  },
+  {
+   "key": "D.L. 159/2007|8|text|da da",
+   "verdict": "confirmed",
+   "note": "D.L. 159/2007 art. 8: 'di cui ai commi da da 1 a 4'."
+  },
+  {
+   "key": "D.L. 112/2008|70|text|del del",
+   "verdict": "confirmed",
+   "note": "D.L. 112/2008 art. 70: 'gli articoli 43 e 44 del del testo unico'."
+  },
+  {
+   "key": "D.L. 185/2008|4|text|risorse risorse",
+   "verdict": "confirmed",
+   "note": "D.L. 185/2008 art. 4: 'a valere sulle risorse risorse del Fondo per le politiche della famiglia'."
+  },
+  {
+   "key": "D.L. 13/2023|15|text|individua individua",
+   "verdict": "confirmed",
+   "note": "D.L. 13/2023 art. 15: 'il Ministero della difesa individua individua beni del demanio militare'."
+  },
+  {
+   "key": "D.Lgs. 507/1993|72|text|entro entro",
+   "verdict": "confirmed",
+   "note": "D.Lgs. 507/1993 art. 72: 'a pena di decadenza, entro entro l'anno successivo'."
+  },
+  {
+   "key": "D.Lgs. 446/1997|5-bis|text|con con",
+   "verdict": "confirmed",
+   "note": "D.Lgs. 446/1997 art. 5-bis, comma 3: 'deve essere comunicata con con la dichiarazione IRAP'.",
+   "in_force": "In force: the repeated words are in comma 3, unchanged by any pending amendment. The article's note 83 (D.Lgs. 117/2026, art. 375 and 377) makes an interpretation of the article apply from 1 January 2027; it does not touch this sentence."
+  },
+  {
+   "key": "D.Lgs. 267/2000|204|text|dal dal",
+   "verdict": "confirmed",
+   "note": "TUEL art. 204: 'determinato periodicamente dal dal Ministro dell'economia e delle finanze'."
+  },
+  {
+   "key": "D.Lgs. 160/2006|19|text|per per",
+   "verdict": "confirmed",
+   "note": "D.Lgs. 160/2006 art. 19: 'nell'ambito delle stesse funzioni, per per un periodo stabilito'."
+  },
+  {
+   "key": "D.Lgs. 118/2011|14|text|per per",
+   "verdict": "confirmed",
+   "note": "D.Lgs. 118/2011 art. 14: 'dei costi sostenuti per per le missioni di cui agli articoli 12 e 13'."
+  },
+  {
+   "key": "D.Lgs. 36/2021|22|text|come come",
+   "verdict": "confirmed",
+   "note": "D.Lgs. 36/2021 art. 22: 'non destinato alla produzione alimentare, come come risulta dal Documento di identificazione'."
+  },
+  {
+   "key": "D.Lgs. 36/2021|29|text|di di",
+   "verdict": "confirmed",
+   "note": "D.Lgs. 36/2021 art. 29: 'delle proprie attivita' istituzionali di di volontari'."
+  },
+  {
+   "key": "D.Lgs. 208/2021|31|text|persone persone",
+   "verdict": "confirmed",
+   "note": "D.Lgs. 208/2021 (TUSMA) art. 31: 'accessibile anche per le persone persone con disabilita''."
+  },
+  {
+   "key": "D.Lgs. 208/2021|45|text|di di",
+   "verdict": "confirmed",
+   "note": "D.Lgs. 208/2021 (TUSMA) art. 45: 'da parte di di fornitori di servizi di media radiofonici'."
+  },
+  {
+   "key": "D.Lgs. 208/2021|45|text|per per",
+   "verdict": "confirmed",
+   "note": "D.Lgs. 208/2021 (TUSMA) art. 45: 'per i fornitori di servizi di media radiofonici e per per le emittenti radiofoniche'."
+  },
+  {
+   "key": "L. 436/1961, Trattato|6|text|ai ai",
+   "verdict": "confirmed",
+   "note": "L. 436/1961, treaty, art. 6 par. 5: 'le questioni disciplinate ai ai paragrafi 2 e 4'."
+  },
+  {
+   "key": "L. 1860/1962|31|text|da da",
+   "verdict": "confirmed",
+   "note": "L. 1860/1962 art. 31: 'e' punito con la ammenda da da lire 500.000 a lire 2.000.000'."
+  },
+  {
+   "key": "L. 153/1969|29|text|data data",
+   "verdict": "confirmed",
+   "note": "L. 153/1969 art. 29: 'entro un anno data data di entrata in vigore della presente legge' (one 'data' too many; 'dalla data' was meant)."
+  },
+  {
+   "key": "L. 185/1990|9|text|di di",
+   "verdict": "confirmed",
+   "note": "L. 185/1990 art. 9: 'ai fini delle operazioni di di cui al comma 1'."
+  },
+  {
+   "key": "L. 223/1990|33|text|nazionale nazionale",
+   "verdict": "confirmed",
+   "note": "L. 223/1990 art. 33: 'rispettivamente in ambito nazionale nazionale e locale'."
+  },
+  {
+   "key": "L. 496/1995, Convenzione|VIII|text|con con",
+   "verdict": "confirmed",
+   "note": "L. 496/1995, Chemical Weapons Convention, art. VIII: 'in conformita' con con la presente Convenzione'."
+  },
+  {
+   "key": "L. 144/1999|55|text|il il",
+   "verdict": "confirmed",
+   "note": "L. 144/1999 art. 55: 'in via sperimentale, per il il triennio 1999-2001'."
+  },
+  {
+   "key": "L. 296/2006|1|text|il il",
+   "verdict": "confirmed",
+   "note": "L. 296/2006 art. 1: 'ed almeno il il 25 per cento delle azioni'."
+  },
+  {
+   "key": "L. 191/2009|2|text|ai ai",
+   "verdict": "confirmed",
+   "note": "L. 191/2009 art. 2: 'e' assegnato ai ai comuni appartenenti alle comunita' montane'."
+  },
+  {
+   "key": "D.P.R. 115/2002|302|table|del del",
+   "verdict": "confirmed",
+   "note": "D.P.R. 115/2002 (testo unico spese di giustizia) art. 302, correspondence table, a cell reads: 'articolo 181, commi 1, 2, 3, 4 disposizioni di attuazione del del codice di procedura penale'."
+  }
+ ],
+ "impossible_dates": [],
+ "expired_deadlines": [
+  {
+   "key": "D.Lgs. 162/2011|32|30 giugno 2011",
+   "verdict": "confirmed",
+   "note": "D.Lgs. 162/2011 (14 September 2011, carbon storage) art. 32: 'La prima relazione e' trasmessa alla Commissione europea entro il 30 giugno 2011': the first report was due two and a half months before the decree was made."
+  },
+  {
+   "key": "D.Lgs. 101/2020|105|22 luglio 2020",
+   "verdict": "confirmed",
+   "note": "D.Lgs. 101/2020 (31 July 2020, radiation protection) art. 105: 'Entro il 22 luglio 2020 ..., ... il Ministero dello sviluppo economico e il Ministero dell'ambiente ... presentano una relazione alla Commissione': due nine days before the decree was made."
+  },
+  {
+   "key": "L. 266/1999|19|30 aprile 1999",
+   "verdict": "confirmed",
+   "note": "L. 266/1999 (28 July 1999) art. 19: 'Entro il 30 aprile 1999 il Ministero del tesoro ... definisce ... il quadro delle esigenze ai fini della perequazione dei trattamenti': due three months before the law was made."
+  },
+  {
+   "key": "D.Lgs. 517/1993|13|30 agosto 1993",
+   "verdict": "confirmed",
+   "note": "D.Lgs. 517/1993 (7 December 1993) art. 13 rewrites art. 11, comma 4, of D.Lgs. 502/1992: 'l'I.N.P.S. provvede, entro il 30 agosto 1993, alla ripartizione fra le regioni dei contributi riscossi nei primi cinque mesi del 1993': due more than three months before the decree was made."
+  },
+  {
+   "key": "L. 662/1996|2|31 luglio 1996",
+   "verdict": "confirmed",
+   "note": "L. 662/1996 (23 December 1996) art. 2, comma 138: 'Il contribuente che intende avvalersi della definizione presenta ... entro il 31 luglio 1996, ovvero entro il 5 settembre 1996 ...': both terms were past when the law was made. The application form it cites was approved by decree of 16 May 1996: the law repeats a term set earlier in 1996."
+  },
+  {
+   "key": "L. 662/1996|2|5 settembre 1996",
+   "verdict": "confirmed",
+   "note": "L. 662/1996 (23 December 1996) art. 2, comma 138: the alternative term 'entro il 5 settembre 1996' for an application on magnetic media; past when the law was made. The application form it cites was approved by decree of 16 May 1996: the law repeats a term set earlier in 1996."
+  },
+  {
+   "key": "L. 662/1996|2|20 dicembre 1996",
+   "verdict": "confirmed",
+   "note": "L. 662/1996 (23 December 1996) art. 2, comma 141: the regularisation form is 'da presentare entro il 20 dicembre 1996': three days before the law was made. The form it cites was approved by decree of 28 June 1996: the law repeats a term set earlier in 1996."
+  },
+  {
+   "key": "L. 662/1996|2|15 gennaio 1996",
+   "verdict": "confirmed",
+   "note": "L. 662/1996 (23 December 1996) art. 2, comma 153: 'Entro il 15 gennaio 1996 sono emanate le disposizioni concernenti le variazioni delle tariffe dei prezzi di vendita al pubblico dei generi soggetti a monopolio fiscale': almost a year before the law was made."
+  },
+  {
+   "key": "L. 144/1999|39|28 febbraio 1999",
+   "verdict": "confirmed",
+   "note": "L. 144/1999 (17 May 1999) art. 39 replaces the last sentence of art. 31, comma 29, of L. 448/1998 with: 'Per l'anno 1999 detta deliberazione e' adottata entro il 28 febbraio 1999': past when the new text was enacted."
+  },
+  {
+   "key": "L. 166/2002|13|31 dicembre 2001",
+   "verdict": "confirmed",
+   "note": "L. 166/2002 (1 August 2002) art. 13 rewrites art. 1, comma 1, of L. 443/2001; the new text says 'In sede di prima applicazione della presente legge il programma e' approvato dal CIPE entro il 31 dicembre 2001': the rewritten comma keeps a term seven months past when it was enacted."
+  }
+ ]
+}

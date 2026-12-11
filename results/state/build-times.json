@@ -1,0 +1,17 @@
+{
+ "stages": {
+  "parse (tools/state/parse.py --jobs 3, both modes)": 1204.0,
+  "index (tools/state/index.py)": 38.8,
+  "references (tools/state/refs.py --jobs 4)": 131.3,
+  "text checks (tools/state/texts.py)": 71.8,
+  "findings (tools/state/findings.py)": 10.4,
+  "Lean generation (tools/state/gen_lean.py)": 11.6,
+  "kernel checks (lake build StateGen)": 1276.2,
+  "axiom audit (lake env lean AuditState.lean)": 18.9
+ },
+ "machine": "a cloud container with 4 vCPU and 15 GB of memory",
+ "notes": [
+  "The parse time is the last full run (3 jobs); two later fixes to the reader re-read only the acts they touch, in 17 s. Downloading the exports is not timed: it depends on the Normattiva API.",
+  "The largest single Lean process in the kernel checks peaked at 3.4 GB; Lake runs up to 4 at a time here."
+ ]
+}

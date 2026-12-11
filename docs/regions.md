@@ -1,0 +1,391 @@
+# Regional law: references to dead text
+
+Normattiva publishes state law only: its open data have no regional laws. This page covers the
+laws of the Regions, taken from the databases of their own Legislative Assemblies, and checked
+the way docs/state.md checks state law.
+
+**A fault, in one line:** a reference in the text in force of a live regional law whose words name
+a regional law, a state act, an article or a comma that the source shows as repealed, and that no
+clause around it makes deliberate (a repeal, an amendment, a saving clause, a quotation, a
+transitional rule of the law that did the repealing).
+
+**Born broken** means the cited text was already gone on the day the citing law was made, as
+docs/state.md reads it: the repealing act is older than the citing law and the text in force on
+that day shows the cited text gone (data/state-vigenza.json). A repeal often takes effect later than
+the act that orders it, and that text has been read for state citing acts only, so a regional
+reference to a text repealed before the citing law is reported as timing unknown. **Broken later**
+means the cited text died after every act that wrote the citing words: the citing law, and each
+later law that a note on the comma or its article names ("Comma sostituito con l.r. 1 dicembre
+1998, n. 88"). Anything else is reported as timing unknown.
+
+## Sources
+
+| Region | Source | What it holds | Licence |
+|---|---|---|---|
+| Toscana | Raccolta Normativa of the Regional Council: "Scarica i dati", one zip of Akoma Ntoso files per legislature, I to X (1970-2020), and the act pages (`articolo?urndoc=urn:nir:regione.toscana:legge:2021-01-12;3`) | the text in force of every law, a law repealed in full kept as its heading and the note "[Abrogata con ...]" | CC BY 3.0 |
+| Emilia-Romagna | Demetra, the Legislative Assembly's database: one page per law (`articolo?urn=er:assemblealegislativa:legge:1980;1`) | the coordinated text in force, with the Assembly's notes; a law repealed in full kept as its heading and "(Legge abrogata da ...)" | the site reserves its rights; the laws are official acts, outside copyright (l. 633/1941, art. 5), and only references, short contexts and repeal notes are published here |
+| Piemonte | Arianna, the Regional Council's database: the chronological index and each act's page at today's date | the text in force, laws and regulations; a repealed act has no text, only the note of its repeal | CC BY-NC-SA 3.0 IT, as the site declares |
+| Lombardia | the catalogue "CRL - Leggi Regionali della Lombardia" on dati.lombardia.it (the texts site refuses automated requests) | number, date, title and status of each law: a target only | CC0 1.0 |
+| Veneto | the Regional Bulletin (BUR), search by year and type, one page per act (the Council's site answers 403) | the text as published, no status | the BUR's terms of use |
+| Trentino-Alto Adige | the Region's open data API and the coordinated texts (PDF, Word export) | the text in force, laws | none stated |
+| Marche | the Regional Council's database, archive of the texts in force, one page per act | the text in force, laws, regulations, statutory laws | none stated |
+| Umbria | the Legislative Assembly's database, one NIR 2.2 file per act, with every version | the text in force, laws and regulations | none stated |
+| Lazio | the Regional Council's database, one page per law (two for a long one) | the coordinated text, laws only | none stated for the texts |
+| Abruzzo | the Gazzetta Ufficiale, 3rd special series (Regions), from 1988 (the Council's site closes the connection) | the original text, no status | official publication |
+| Campania | the Region's database of laws and regulations | the text in force, laws and regulations; a repealed law has its title and the PDF of its old text only | none stated |
+| Puglia | the Regional Council's Bussola Normativa | the text in force, laws and regulations | none stated |
+| Basilicata | the Regional Council's database of regional laws | the coordinated text in force, or the original text, or the repealed text | none stated |
+| Calabria | the Regional Council's open data catalogue and each law's coordinated text (PDF) | the coordinated text, laws; regulations from the Gazzetta Ufficiale | CC BY 4.0 |
+| Liguria | the Legislative Assembly's Raccolta Normativa, one Akoma Ntoso 2.0 file per act | the text in force, laws, regulations, statutory laws; annexes in PDF only | free use citing the source, as the site states |
+| Molise | the Gazzetta Ufficiale, 3rd special series (Regions), 1988 to February 2014 (the Council's site blocks every request) | the original text, no status | official publication |
+| Sicilia | the Regional Assembly's folder of laws as published in the GURS, its database for 33 more; regulations from the Gazzetta Ufficiale (the coordinated database needs a login, the Region's sites close the connection) | the original text, no status | none stated |
+| Sardegna | the Region's database of regional laws (JSON API, Akoma Ntoso); regulations from the Gazzetta Ufficiale | the text in force; "live" means only that the source does not show the law repealed | none stated (open data by d.lgs. 82/2005, art. 52) |
+| Provincia di Trento | the Provincial Council's Codice provinciale, each act's last text (Word export) and its card | the text in force, laws and the decrees of the President; a repealed act keeps only its note | none stated |
+| Valle d'Aosta | the Gazzetta Ufficiale, 3rd special series (Regions), from 1988, with a few older laws it reprinted (the Council's site closes the connection, the Bulletin is PDF only) | the original text, no status, laws, regulations and decrees of the President | official publication |
+| Friuli Venezia Giulia | the Gazzetta Ufficiale, 3rd special series (Regions), from October 1987 (the Region's database closes the connection) | the original text, no status, laws, the statutory law, regulations and decrees of the President (61 decrees printed without their regulation) | official publication |
+| Provincia di Bolzano | the Gazzetta Ufficiale, 3rd special series (Regions), from 1988 (LexBrowser answers HTTP 500) | the original text, no status, laws, regulations and decrees of the President | official publication |
+
+The Tuscan zips were last rebuilt at the end of 2021: their newest note is dated 2021-12-28, while
+the act pages carry notes to 2026. So every law the zips hold in force is read again from its act
+page, and so is every law from 2021 on (found through the links of the other texts, then one day
+at a time between its neighbours, since a page needs the exact date). The zips lack a few numbers
+before 2020, mostly budget laws, for which the site has no page either.
+
+The Tuscan files leave out the spaces around a link ("alla<ref>legge</ref>sono"), put back on
+reading. In many laws since 2016 an amendment keeps only its links and its quoted words, without
+the words around them or the quotation marks ("comma 1 dell'articolo 5 della l.r. 60/1999" then
+"all'articolo 3 bis del decreto legislativo n. 165 del 1999" then "all'articolo 6 del d. lgs.
+74/2018"): such a paragraph gets its quotation marks back, so that the old and the new words are
+read as quoted, as in any other amendment.
+
+Demetra marks a comma or an article inserted later ("1 bis", "Art. 10 ter") by its printed number
+only, without the anchor the others carry: each such number starts a comma or an article of its
+own, instead of running into the one before it.
+
+Lazio gives two long laws over two pages each ("(artt. 1-90)" and "(artt. 91-209)"): the two pages
+are one law, with the articles of both. When two pages share a key but differ in status or title,
+the repealed one is kept (Lazio 1982/60: the same law, one page with the note of its repeal).
+
+Sardegna's database shows repealed text in square brackets, with the editors' note on an article
+or a comma ("Legge abrogata dall'art. 4, comma 4, legge regionale 20 ottobre 2016, n. 24 ..."),
+and gives nearly every law as in force with an "approximated" validity. The index step
+(tools/regions/region_index.py) reads it again: a law with a note "Legge abrogata" is repealed (437
+laws, most of them repealed by the simplification law 24/2016), and the commi between "[" and "]"
+within an article are repealed text.
+
+The Emilia-Romagna zips ("Scarica i dati") hold 357 laws in Akoma Ntoso out of about 2,800, so the
+pages are the source. `data/sources-regions.json` lists, for each Region, the site, its terms, every
+bulk file with its size and SHA-256, and for the pages their number, bytes and one SHA-256 over
+their sorted hashes (the raw pages are not committed).
+
+Each Region's source is converted to data/model/regions/<region>.jsonl.gz (the format below). A
+Region whose site holds only a catalogue (Lombardia: its texts site refuses automated requests) is
+in the index as a target: a reference to one of its laws repealed in full is checked, its own texts
+are not. A Region known only from a bulletin (Veneto from its own, Abruzzo, Molise and the Lazio
+regulations from the Gazzetta Ufficiale's series for the Regions, which starts in 1988; Valle
+d'Aosta, Friuli Venezia Giulia and the Provincia di Bolzano, whose own sites closed the connection
+or failed, from the same series) is read in its original text, with no status: see the tiers
+below. Molise's acts in that series stop in February 2014. The series prints budget laws as
+"(Omissis)": such a law has no text to check (Valle d'Aosta 127, Friuli Venezia Giulia 121,
+Bolzano 64). The series files 92 acts of Trentino-Alto Adige under Bolzano: they are left to the
+Region's own source.
+
+Sicily received a number of state laws by laws of its own (public works: l. 109/1994, then d.lgs.
+163/2006): a Sicilian reference to such a state act is to the text as received, which may outlive
+its state repeal for a while. The checks read the state act as Normattiva gives it.
+
+### What is not checked
+
+- A law the source holds without article text (an old law kept as a scanned annex, a budget law
+  kept as a PDF): a reference to one of its articles is "unknown", not a fault.
+- A law known only in its original text (a bulletin's, a Tuscan page that gives the "Testo
+  Originale" only, Basilicata's "Testo = Originale"), or whose status the source does not give: a
+  reference to one of its articles is "unknown" (articles added since are not in it, repealed ones
+  not marked); a reference to the law as a whole is read, and to a law whose status is not given
+  it is "unknown" too. Its own words are read as citing text, but a fault in them is reported
+  apart, as "status not given" or "original text": the law may be repealed, or a later law may
+  have changed the citing words. (Calabria's "come pubblicato (nessuna modifica indicata)", a law
+  the source says was never amended, is read as the text in force.)
+- A law whose source runs the next article into a comma (an "Art. 12" heading inside the text
+  of article 11, outside quotation marks): its articles are not all there, so a reference to an
+  article it lacks is "unknown". An article the source gives as "(Omissis)" has no known commi.
+- A law whose source leaves out articles below its last one (Toscana drops the chapters a later
+  law repealed, "Legge parzialmente abrogata con ..."): a reference to an article it lacks is
+  "unknown", not "article missing".
+
+## Format
+
+One law per line, the state format (tools/state/parse.py) plus what the regional sources say:
+`key` "legge.regionale.<region>:<date>;<number>", `status` "live" or "repealed" (in full, as the
+source says), `status_note` (the source's words), and for each article and comma the source's
+editorial `notes`. A title or chapter that the source shows only as a heading with "Titolo abrogato
+con ..." is kept as `gone`: the article numbers between the article before it and the article after
+it are marked repealed with that note (tools/regions/region_index.py).
+
+## How a reference is read
+
+The reading is the state one (tools/state/refs.py: the same historical, elliptical and quotation
+rules), with these additions for regional texts (tools/regions/region_refs.py):
+
+- the sources' own links: Tuscan `/it/legge/regione.toscana/2015-01-07/1/main#art7-com6` and
+  `/it/decreto.legislativo/stato/...`, Demetra `articolo?urn=urn:nir:regione.emilia.romagna:legge:...&anc=art24`
+  and Normattiva `N2Ls?urn:nir:stato:legge:...`;
+- regional laws named in the words: "legge regionale 12 maggio 1994, n. 19", "l.r. n. 19 del 1994",
+  "L.R. 19/1994", "medesima legge regionale"; a law of another Region when the words name it;
+  a regional regulation is outside the corpus;
+- lists numbered "1)", "2)" under a lead-in ("le seguenti disposizioni della l.r. 51/2014: 1)
+  articolo 8, comma 8;"), and a bare article number that the article's other acts have, in force
+  or not, is set aside as elliptical;
+- an act named inside the bracketed title of another act ("l.r. 3 maggio 2007, n. 27 (Misure di
+  razionalizzazione ... Modifiche alla legge regionale 5 agosto 2003, n. 44)") is the title's, not
+  a reference; so is the act that amended ("come modificata da ultimo dalla legge regionale 2
+  aprile 2002, n. 13"), and each item of a list whose lead-in says the items are gone ("le funzioni
+  dei seguenti organi già soppressi: ... c) la commissione di cui all'art. 8 della l. 475/1968");
+- the links of the other regional sites: Arianna (Piemonte) and Liguria by URN, Lazio and Campania
+  by the site's own id (each law's source carries it), Puglia by year and number
+  (`azione.asp?K=1998LV28#art5`), and the URN forms Demetra writes for state acts
+  (`urn:nir:legge:stato;1977-12-27;984`, `urn:nir:presidente.repubblica:decreto:...`).
+- the links of Marche (`trova.php?info=legge:1995-02-20;15&art=3-com2`) and Umbria's links to an
+  article of the act itself (`#art29-com2`); a link whose date is a day off (`urn:nir:stato:legge:1970-05-21;281`
+  for the law of 16 May) falls back on the year and number when one act has them;
+- Puglia's links to a law, a statutory law or a regulation (`azione.asp?K=1998LV28`, `...LS...`,
+  `...RV...`), Sardegna's (`leggiregionali.regione.sardegna.it/legge/12/2010/articolo/25%20bis`),
+  and a regional regulation or statute linked by URN, which is outside the corpus;
+- the amending formulas of regional drafters, besides the state ones: "viene sostituito", "e'
+  integrato con l'aggiunta", "sono eliminate le parole", "e' cosi' sostituito", "é inserito" (the
+  accent the wrong way round), the imperative of the old drafting manuals ("sopprimere le parole",
+  "aggiungere il seguente"): the words they act on are the amended act's, and so are the
+  references in them. So are those of a comma that ends another's effect ("cessa di avere
+  effetto", "cessano di applicarsi") and of an authentic interpretation ("si interpreta nel
+  senso"), which speaks of the law as it stood;
+- a title in lower case in brackets after an act's number ("d.m. 4 agosto 1988 n. 375 (norme di
+  esecuzione della legge 11 giugno 1971 n. 426 ...)"), as a capitalised one;
+- a correspondence table that a source runs into the last comma of a law (tens of thousands of
+  characters, mostly article numbers): it is not read;
+- a repeal note that names its repealer by number and year ("abrogata dal comma 1 dell'articolo 2
+  della legge regionale 13 del 2005", Piemonte), in the note's own Region;
+- the Provincia autonoma di Trento: "legge provinciale 3 novembre 2009, n. 13" and "l.p." in the
+  words, the Council's links (by the act's id, or to an archive page named by its date and number),
+  and repeal notes that name a decree of the President ("dall'art. 39 del d.p.p. 1 ottobre 2008, n.
+  42-149/Leg"), a law by its name ("dall'art. 36 della legge provinciale sull'energia") or carry the
+  slip "abrogato dell'art." for "dall'art."; a "legge regionale" that a Province's act names is a
+  law of the Region Trentino-Alto Adige, not one of the Province's own; and a comma numbered after
+  "4 bis" as "4 bis 1" is not comma 4 bis (its comma is left unread, the article is checked);
+- an annex that the act's articles say it repeals ("Sono o restano abrogate le disposizioni
+  provinciali indicate nell'allegato A della presente legge", "... incluse nell'allegato A", "non trovano più applicazione ... le
+  leggi regionali indicate nell'allegato B"): the laws of simplification list, row by row, what
+  they repeal, often acts already gone, with each act's title; the rows are the list, not citing
+  text;
+- a link's comma gives way to the words: when the linked words, or the few just before them, name
+  commas and none is the link's, only the article is checked ("Alla lettera c bis) del comma 2
+  dell'articolo 21 octies", linked to comma 2 bis). Words that name no comma leave the link's
+  comma standing.
+
+A state act cited by a regional law is judged against Normattiva (docs/state.md), a regional law
+against its Region's source.
+
+## Tiers
+
+- **fault**: as above.
+- **own repeal**: the citing law itself repealed what it names. A law that replaces another often
+  keeps it alive for a while ("fino all'entrata in vigore del regolamento ... continua ad
+  applicarsi la l.r. 52/2012"); the reference is deliberate. When the source's note does not name
+  the repealer, a repeal clause of the citing law ("e' abrogata la l.r. 3/1999", in another comma)
+  that names the same act counts as its own repeal too (a reference to the citing law itself in
+  such a comma does not: a law does not repeal its own articles).
+- **unconfirmed**: an article or comma the source does not have. A regional source may drop a
+  repealed provision instead of keeping a stub, so such a reference counts as a fault only once it
+  has been read against the source and confirmed (data/region-reviews.json: each one, with the
+  reason; a rejected one stays unconfirmed).
+- **status not given** and **original text**: a fault in a law whose source does not say whether
+  it is in force, or gives only its original text (see "What is not checked").
+- **probable**, **lapsed**, **cured**: as for state law. A redirect clause ("i rinvii alla l.r.
+  20/2001 contenuti nella presente legge si intendono riferiti ...", "Nella legge regionale 5/2009
+  ogni riferimento ...") cures only the references of the laws it names: the law itself, or the
+  law named after "contenuti nella", "presenti nella", "nella legge regionale". A regional clause
+  that names no scope covers the laws of its own Region; one that covers a state act's references
+  ("i rinvii effettuati dal d.p.r. 235/2001 alla legge 287/1991") or whose only act named is its
+  scope ("ogni riferimento al catasto delle cave contenuto nella l.r. 71/1997") cures no regional
+  reference, and neither does one whose scope names a law not in the index.
+  A state clause (the redirects tools/state/refs.py found) cures a regional reference when its
+  words cover the laws in general: "Ogni richiamo in disposizioni legislative, regolamentari o
+  amministrative vigenti al decreto legislativo 18 aprile 2016, n. 50 ... si intende riferito alle
+  corrispondenti disposizioni del codice" (d.lgs. 36/2023, art. 226), "Quando leggi, regolamenti
+  ... fanno riferimento a norme del d.lgs n.29 del 1993", "ovunque presenti", or a clause that
+  names no place ("i riferimenti alla legge 18 maggio 1989, n. 183, devono intendersi riferiti
+  ..."). It cures none when it names the act whose references it redirects ("Il rinvio operato
+  dal primo comma ... dell'articolo 9 della legge 2 aprile 1968, n. 475, alle modalita' di gestione
+  di cui alla legge 8 giugno 1990, n. 142", d.lgs. 201/2022, art. 34; "All'articolo 5 del decreto
+  ..., i richiami agli articoli 9 e 10 del decreto legislativo ..."), when it covers one Province
+  only ("nell'ambito della provincia autonoma di Bolzano"), or when it redirects no reference
+  ("L'articolo 4 del decreto-legge ... si intende riferito anche ai beni immobili ..."). The clause
+  read is the one of the record's window that names the act. A clause that covers less than the
+  whole act cures only the references to that part: to one body or thing the act set up ("I
+  riferimenti ... alla Commissione Centrale per le Cooperative ..., di cui al decreto legislativo
+  del Capo provvisorio dello Stato ... n. 1577", d.P.R. 78/2007, art. 4: none of its articles),
+  to the provisions an amendment replaced ("norme modificate o sostituite del Titolo III, Capo II
+  ...", d.lgs. 182/2021, art. 3: not a repealed one), to the articles it lists ("i richiami agli
+  articoli ((...)) 4 e 5-bis del decreto legislativo 8 agosto 1994, n. 490", d.lgs. 159/2011,
+  art. 116) or to one comma ("al comma 7 dell'articolo 113 del decreto legislativo 18 agosto
+  2000, n. 267", d.P.R. 168/2010, art. 12). The scope is a set of citing laws, so a law that
+  cites that comma and another of the same article has both cured.
+  These rules hold for a state clause nobody has read. A state clause that has been read
+  (data/state-cures.json, docs/state.md) is judged by its reading, for regional references as for
+  state ones: a reading that covers the laws in general covers a regional law, one that names the
+  citing acts or the articles it covers holds only for those. The clauses of a repealing act for
+  "the provisions this act repeals", which name no act, hold for every reference to a text that
+  act repealed: "quando leggi, regolamenti, decreti, od altre norme o provvedimenti, fanno
+  riferimento a disposizioni espressamente abrogate dal presente decreto, il riferimento si
+  intende effettuato alle corrispondenti disposizioni" (d.lgs. 267/2000, art. 275) cures a regional
+  law's reference to the l. 142/1990 that the testo unico repealed.
+
+## Text checks
+
+The text checks of docs/state.md (impossible dates, deadlines already passed when the law was
+made, repeated words), on the text in force of every live regional law
+(tools/regions/region_texts.py), with these additions found in reading the samples:
+
+- a date that says when something was done is not a deadline: "debiti sorti entro il", "mutui
+  contratti entro il", "spese che devono essere state effettuate entro il", and a window, "opere
+  realizzate dopo il 1 settembre 1967 ed entro il 29 gennaio 1977";
+- a repeated word is not a slip in a subspecies or species name ("Tarentola mauritanica
+  mauritanica", "della specie coturnix coturnix"), in a
+  table the source ran into one line with single spaces (another repeated pair nearby, a cell on
+  its own, a heading among amounts or among many numbers), in a scanned table read with errors
+  (capitals inside words, stray signs, letters alone), or in "mano mano che";
+- nor in a table that the source sets out row by row, its cells run together: a word (not a
+  function word) repeated within 40 characters of a row's start or 15 of its end, in a text of
+  nine lines or more ("SERVIZI IGIENICI / rivestimento rivestimento del pavimento ...",
+  "appuntato forestale forestale Millerighe");
+- a soft hyphen that a source left inside a word ("persone fisi-che che i dati") is taken out
+  before the words are read.
+
+A law whose status the source does not give (Veneto and Abruzzo, known from their bulletins) is
+not checked for these: it may have been repealed. A live law known only in its original text is.
+
+## Results
+
+<!-- numbers -->
+| Region | Laws | In force | Repealed in full | Status not given | Texts checked | Faults | Citing provisions | Text faults |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| Abruzzo | 2,205 | 0 | 0 | 2,205 | 0 | 0 | 0 | 0 |
+| Basilicata | 2,360 | 1,917 | 443 | 0 | 351 | 313 | 248 | 3 |
+| Calabria | 2,248 | 1,283 | 663 | 302 | 1,279 | 499 | 403 | 6 |
+| Campania | 2,026 | 1,220 | 806 | 0 | 1,195 | 552 | 424 | 14 |
+| Emilia-Romagna | 1,969 | 886 | 1,083 | 0 | 696 | 1,058 | 928 | 3 |
+| Friuli-Venezia Giulia | 3,916 | 0 | 0 | 3,916 | 0 | 0 | 0 | 0 |
+| Lazio | 2,841 | 1,578 | 954 | 309 | 1,570 | 1,784 | 1,461 | 15 |
+| Liguria | 2,211 | 1,336 | 859 | 16 | 1,257 | 1,382 | 1,139 | 3 |
+| Lombardia | 2,772 | 2,451 | 237 | 84 | 0 | 0 | 0 | 0 |
+| Marche | 2,326 | 1,327 | 999 | 0 | 1,327 | 2,764 | 2,074 | 9 |
+| Molise | 853 | 0 | 0 | 853 | 0 | 0 | 0 | 0 |
+| Piemonte | 2,982 | 1,283 | 1,698 | 1 | 1,282 | 1,075 | 902 | 8 |
+| Provincia di Bolzano | 1,519 | 0 | 0 | 1,519 | 0 | 0 | 0 | 0 |
+| Provincia di Trento | 2,731 | 1,432 | 1,299 | 0 | 752 | 504 | 366 | 7 |
+| Puglia | 2,729 | 2,039 | 690 | 0 | 2,023 | 1,403 | 1,055 | 29 |
+| Sardegna | 2,629 | 2,048 | 559 | 22 | 2,011 | 2,335 | 1,960 | 9 |
+| Sicilia | 3,141 | 0 | 0 | 3,141 | 0 | 0 | 0 | 0 |
+| Toscana | 3,838 | 1,553 | 2,278 | 7 | 1,318 | 715 | 621 | 15 |
+| Trentino-Alto Adige | 1,231 | 797 | 66 | 368 | 769 | 384 | 335 | 3 |
+| Umbria | 2,289 | 1,401 | 888 | 0 | 1,401 | 2,214 | 1,624 | 15 |
+| Valle d'Aosta | 1,664 | 0 | 0 | 1,664 | 0 | 0 | 0 | 0 |
+| Veneto | 1,676 | 0 | 0 | 1,676 | 0 | 0 | 0 | 0 |
+| **all** | **52,156** | **22,551** | **13,522** | **16,083** | **17,231** | **16,982** | **13,540** | **139** |
+
+Texts checked: laws in force whose source gives their article text. A law whose status the source does not give (an original text from a bulletin) is checked too, but its faults are reported apart ("status not given"), and a reference to one of its articles is not judged.
+
+| Fault | Target | Born broken | Broken later | Timing unknown | Total | Dead provisions |
+|---|---|--:|--:|--:|--:|--:|
+| cites an act repealed in full | regional law | 0 | 8,401 | 1,415 | 9,816 | 4,171 |
+| cites an act repealed in full | state act | 0 | 1,981 | 394 | 2,375 | 1,007 |
+| cites a repealed article | regional law | 0 | 2,292 | 430 | 2,722 | 1,003 |
+| cites a repealed article | state act | 0 | 1,391 | 251 | 1,642 | 536 |
+| cites an article the act never had | regional law | 0 | 0 | 2 | 2 | 2 |
+| cites an article the act never had | state act | 0 | 0 | 2 | 2 | 2 |
+| cites a repealed comma | regional law | 0 | 114 | 73 | 187 | 128 |
+| cites a repealed comma | state act | 0 | 168 | 48 | 216 | 122 |
+| cites a comma the article does not have | regional law | 0 | 0 | 9 | 9 | 9 |
+| cites a comma the article does not have | state act | 0 | 0 | 11 | 11 | 9 |
+
+Judged references: 345,676 (282,607 to an article or comma that is there, 37,132 to a live act as a whole).
+
+Reported apart, not in the headline:
+
+| Tier | Result | References | Citing provisions |
+|---|---|--:|--:|
+| own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites an act repealed in full | 945 | 722 |
+| own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites a repealed article | 95 | 82 |
+| own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites a repealed comma | 14 | 7 |
+| status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites an act repealed in full | 1,817 | 1,433 |
+| status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites a repealed article | 1,274 | 1,059 |
+| status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites a repealed comma | 168 | 164 |
+| original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites an act repealed in full | 211 | 174 |
+| original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites a repealed article | 46 | 42 |
+| original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites an article the act never had | 1 | 1 |
+| original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites a repealed comma | 8 | 8 |
+| cured: a clause of the law redirects the reference | cites an act repealed in full | 2,270 | 1,879 |
+| cured: a clause of the law redirects the reference | cites a repealed article | 312 | 274 |
+| cured: a clause of the law redirects the reference | cites a repealed comma | 29 | 28 |
+| lapsed: a decree-law that lapsed unconverted | cites a decree-law that lapsed unconverted | 43 | 40 |
+| probable: Normattiva lists the state act as repealed but serves it as in force | cites an act Normattiva lists as repealed but still serves as in force | 1,148 | 939 |
+| unconfirmed: the article or comma is absent, but a reading did not confirm the reference is wrong (data/region-reviews.json) | cites an article the act never had | 109 | 93 |
+| unconfirmed: the article or comma is absent, but a reading did not confirm the reference is wrong (data/region-reviews.json) | cites a comma the article does not have | 465 | 426 |
+
+| Text fault | Occurrences | Laws |
+|---|--:|--:|
+| impossible date | 20 | 19 |
+| deadline already passed on the day the words were published | 23 | 20 |
+| word written twice | 96 | 87 |
+
+| Sample | Population (distinct references / groups) | Read | Confirmed | Wilson 95% lower bound |
+|---|--:|--:|--:|--:|
+| cured:act-repealed | 2,222 / 724 | 20 | 20 | 0.839 |
+| cured:article-repealed | 308 / 129 | 20 | 20 | 0.839 |
+| fault:act-repealed | 11,692 / 5,178 | 40 | 40 | 0.912 |
+| fault:article-repealed | 4,285 / 1,539 | 40 | 40 | 0.912 |
+| fault:comma-repealed | 384 / 250 | 40 | 40 | 0.912 |
+| lapsed:act-lapsed | 42 / 31 | 30 | 27 | 0.744 |
+| own repeal:act-repealed | 893 / 707 | 20 | 20 | 0.839 |
+| own repeal:article-repealed | 94 / 77 | 20 | 20 | 0.839 |
+| probable:act-repeal-listed | 1,113 / 432 | 20 | 19 | 0.764 |
+| text:date | 20 / 19 | 19 | 17 | 0.686 |
+| text:deadline | 23 / 22 | 22 | 19 | 0.667 |
+| text:repeat | 95 / 92 | 60 | 58 | 0.886 |
+<!-- /numbers -->
+
+## Samples
+
+The faults of each category were sampled and read in full, as for state law: groups by the dead
+provision cited, the seeded SHA-256 ranks of tools/state/verdicts.py, one row per group
+(tools/regions/region_verdicts.py; results/regions/verdicts.json, with the Wilson 95% lower bound
+of the confirmed share). A false positive found in reading was fixed in the reading rules above
+before the counts were taken, and the sample drawn again. A missing article or comma has no sample:
+it counts as a fault only once it has been read and confirmed (data/region-reviews.json), so a
+sample of that tier would confirm itself.
+
+## Proofs
+
+Every finding has a kernel proof in the RegionGen library, generated by
+tools/regions/region_gen_lean.py with the state generator (the same Lean checks: `dangling`,
+`toRepealed`, `missingComma`, `toRepealedComma`, `toRepealedAct`, and the text checks). Every
+judged reference is in the proofs, the fine ones with id 0, so each theorem also proves that no
+other judged reference fails. `lake build RegionGen`, then `lake env lean AuditRegions.lean`:
+every theorem depends on no axiom or on `propext` only (results/regions/axioms.txt).
+
+## Reproduce
+
+```
+python3 -I tools/regions/toscana.py fetch && python3 -I tools/regions/toscana.py parse
+python3 -I tools/regions/emilia_romagna.py fetch && python3 -I tools/regions/emilia_romagna.py parse
+python3 -I tools/regions/region_index.py
+python3 -I tools/regions/region_refs.py
+python3 -I tools/regions/region_findings.py
+python3 -I tools/regions/region_texts.py
+python3 -I tools/regions/region_gen_lean.py
+python3 -I tools/regions/sources.py
+lake build RegionGen && lake env lean AuditRegions.lean > results/regions/axioms.txt
+python3 -I tools/regions/region_report.py --write
+```
+
+The state pipeline must have run first (data/model/state/index.pkl): a regional law cites state
+acts.

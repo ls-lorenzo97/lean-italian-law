@@ -1,0 +1,966 @@
+{
+ "judged_by": "Claude (the AI model that built this project), not a person: each context read against the extracted target",
+ "seed": 20261209,
+ "pool": "internal + corpus citations",
+ "correct": 120,
+ "total": 120,
+ "wilson95_lower": 0.969,
+ "rows": [
+  {
+   "n": 1,
+   "citing": "cc 2882",
+   "target": "cc 2837-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 2,
+   "citing": "cp 308",
+   "target": "cp 307-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 3,
+   "citing": "cp 384 bis",
+   "target": "cp 367-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 4,
+   "citing": "cp 648",
+   "target": "cp 629-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 5,
+   "citing": "cc 2778",
+   "target": "cc 2759-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 6,
+   "citing": "cp 168 bis",
+   "target": "cp 108-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 7,
+   "citing": "cc 162",
+   "target": "cc 194-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 8,
+   "citing": "cc 2542",
+   "target": "cc 2519-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 9,
+   "citing": "cc 2463",
+   "target": "cc 2329-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 10,
+   "citing": "cc 2449",
+   "target": "cc 2346-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 11,
+   "citing": "cc 2506 ter",
+   "target": "cc 2503-2-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 12,
+   "citing": "cc 2569",
+   "target": "cc 2571-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 13,
+   "citing": "cc 2409 decies",
+   "target": "cc 2394-2-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 14,
+   "citing": "cc 2689",
+   "target": "cc 2684-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 15,
+   "citing": "cc 2440",
+   "target": "cc 2342-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 16,
+   "citing": "cp 416 ter",
+   "target": "cp 416-2-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 17,
+   "citing": "cc 411",
+   "target": "cc 352-0-0-0",
+   "verdict": "correct",
+   "note": "range 'da 349 a 353' expanded"
+  },
+  {
+   "n": 18,
+   "citing": "cc 2778",
+   "target": "cc 2758-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 19,
+   "citing": "cp 323 bis",
+   "target": "cp 318-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 20,
+   "citing": "cp 452",
+   "target": "cp 438-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 21,
+   "citing": "cc 2629 bis",
+   "target": "cc 2391-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 22,
+   "citing": "cp 383",
+   "target": "cp 380-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 23,
+   "citing": "cc 2762",
+   "target": "cc 1524-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 24,
+   "citing": "cc 2533",
+   "target": "cc 2288-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 25,
+   "citing": "cp 391",
+   "target": "cp 387-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 26,
+   "citing": "cc 2392",
+   "target": "cc 2381-3-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 27,
+   "citing": "cp 464",
+   "target": "cp 457-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 28,
+   "citing": "cc 2040",
+   "target": "cc 1150-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 29,
+   "citing": "cc 1741",
+   "target": "cc 1696-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 30,
+   "citing": "cc 2497 quater",
+   "target": "cc 2497-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 31,
+   "citing": "cp 313",
+   "target": "cp 278-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 32,
+   "citing": "cp 108",
+   "target": "cp 89-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 33,
+   "citing": "cc 279",
+   "target": "cc 251-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 34,
+   "citing": "cc 561",
+   "target": "cc 2652-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 35,
+   "citing": "cc 2427",
+   "target": "cc 2447-10-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 36,
+   "citing": "cc 64",
+   "target": "cc 58-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 37,
+   "citing": "cp 602 ter",
+   "target": "cp 600-4-1-0",
+   "verdict": "correct",
+   "note": "source writes '600-quater.1.' with a trailing dot"
+  },
+  {
+   "n": 38,
+   "citing": "cc 1922",
+   "target": "cc 800-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 39,
+   "citing": "cc 2447 quater",
+   "target": "cc 2436-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 40,
+   "citing": "cp 640 quater",
+   "target": "cp 640-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 41,
+   "citing": "cp 240",
+   "target": "cp 617-4-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 42,
+   "citing": "cp 609 quater",
+   "target": "cp 609-3-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 43,
+   "citing": "cc 2447 septies",
+   "target": "cc 2447-2-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 44,
+   "citing": "cp 280 ter",
+   "target": "cp 270-6-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 45,
+   "citing": "cc 1117 quater",
+   "target": "cc 1136-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 46,
+   "citing": "cc 2879",
+   "target": "cc 2843-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 47,
+   "citing": "cp 322 quater",
+   "target": "cp 318-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 48,
+   "citing": "cc 2341 ter",
+   "target": "cc 2377-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 49,
+   "citing": "cc 2422",
+   "target": "cc 2421-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 50,
+   "citing": "cp 601.1",
+   "target": "cp 601-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 51,
+   "citing": "cc 2780",
+   "target": "cc 2771-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 52,
+   "citing": "cc 1964",
+   "target": "cc 1448-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 53,
+   "citing": "cc 2463",
+   "target": "cc 2430-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 54,
+   "citing": "cc 2691",
+   "target": "cc 2653-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 55,
+   "citing": "cp 320",
+   "target": "cp 318-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 56,
+   "citing": "cc 2409 octiesdecies",
+   "target": "cc 2396-4-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 57,
+   "citing": "cc 356",
+   "target": "cc 375-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 58,
+   "citing": "cc 2359 quater",
+   "target": "cc 2359-2-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 59,
+   "citing": "cp 240 quater",
+   "target": "cp 289-2-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 60,
+   "citing": "cp 240 bis",
+   "target": "cp 518-4-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 61,
+   "citing": "cp 609 ter",
+   "target": "cp 609-2-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 62,
+   "citing": "cp 518 quater",
+   "target": "cp 629-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 63,
+   "citing": "cc 2330",
+   "target": "cc 2329-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 64,
+   "citing": "cp 32 quater",
+   "target": "cp 314-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 65,
+   "citing": "cc 2477",
+   "target": "cc 2409-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 66,
+   "citing": "cc 2778",
+   "target": "cc 2752-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 67,
+   "citing": "cp 612",
+   "target": "cp 339-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 68,
+   "citing": "cp 517 quinquies",
+   "target": "cp 517-3-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 69,
+   "citing": "cp 161",
+   "target": "cp 99-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 70,
+   "citing": "cp 168",
+   "target": "cp 164-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 71,
+   "citing": "cc 508",
+   "target": "cc 498-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 72,
+   "citing": "cc 2693",
+   "target": "cc 2916-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 73,
+   "citing": "cc 667",
+   "target": "cc 686-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 74,
+   "citing": "cc 2645 bis",
+   "target": "cc 2643-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 75,
+   "citing": "cc 2226",
+   "target": "cc 1668-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 76,
+   "citing": "cc 2409 octiesdecies",
+   "target": "cc 2409-17-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 77,
+   "citing": "cc 2535",
+   "target": "cc 2545-6-0-0",
+   "verdict": "correct",
+   "note": "source typo 'degli articoli dell'articolo'"
+  },
+  {
+   "n": 78,
+   "citing": "cc 2504 bis",
+   "target": "cc 2501-6-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 79,
+   "citing": "cc 2482 ter",
+   "target": "cc 2463-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 80,
+   "citing": "cc 1869",
+   "target": "cc 1866-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 81,
+   "citing": "cc 2479",
+   "target": "cc 2479-2-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 82,
+   "citing": "cp 393 bis",
+   "target": "cp 339-0-0-0",
+   "verdict": "correct",
+   "note": "source writes '339,339-bis' without a space"
+  },
+  {
+   "n": 83,
+   "citing": "cc 768 quater",
+   "target": "cc 536-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 84,
+   "citing": "cp 317 bis",
+   "target": "cp 323-2-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 85,
+   "citing": "cp 322 ter",
+   "target": "cp 322-2-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 86,
+   "citing": "cc 2490",
+   "target": "cc 2423-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 87,
+   "citing": "cc 1046",
+   "target": "cc 1036-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 88,
+   "citing": "cc 2775 bis",
+   "target": "cc 2645-2-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 89,
+   "citing": "cc 2503",
+   "target": "cc 2445-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 90,
+   "citing": "cp 236",
+   "target": "cp 200-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 91,
+   "citing": "cp 313",
+   "target": "cp 290-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 92,
+   "citing": "cc 246",
+   "target": "cc 244-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 93,
+   "citing": "cp 609 novies",
+   "target": "cp 609-2-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 94,
+   "citing": "cp 305",
+   "target": "cp 302-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 95,
+   "citing": "cc 2674",
+   "target": "cc 2660-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 96,
+   "citing": "cp 376",
+   "target": "cp 371-3-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 97,
+   "citing": "cp 517 ter",
+   "target": "cp 474-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 98,
+   "citing": "cp 583 ter",
+   "target": "cp 583-2-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 99,
+   "citing": "cp 623 quater",
+   "target": "cp 617-6-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 100,
+   "citing": "cc 2531",
+   "target": "cc 2533-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 101,
+   "citing": "cc 430",
+   "target": "cc 423-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 102,
+   "citing": "cp 384",
+   "target": "cp 373-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 103,
+   "citing": "cc 2151",
+   "target": "cc 2147-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 104,
+   "citing": "cp 184",
+   "target": "cp 72-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 105,
+   "citing": "cc 1850",
+   "target": "cc 2797-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 106,
+   "citing": "cp 466 bis",
+   "target": "cp 461-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 107,
+   "citing": "cp 313",
+   "target": "cp 274-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 108,
+   "citing": "cp 629",
+   "target": "cp 628-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 109,
+   "citing": "cp 623 quater",
+   "target": "cp 615-3-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 110,
+   "citing": "cp 609 decies",
+   "target": "cp 600-3-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 111,
+   "citing": "cp 339",
+   "target": "cp 337-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 112,
+   "citing": "cc 2776",
+   "target": "cc 2751-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 113,
+   "citing": "cc 594",
+   "target": "cc 580-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 114,
+   "citing": "cc 2019",
+   "target": "cc 2016-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 115,
+   "citing": "cc 2505 ter",
+   "target": "cc 2502-2-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 116,
+   "citing": "cc 1978",
+   "target": "cc 1264-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 117,
+   "citing": "cc 1932",
+   "target": "cc 1892-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 118,
+   "citing": "cc 2331",
+   "target": "cc 2333-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 119,
+   "citing": "cc 2416",
+   "target": "cc 2377-0-0-0",
+   "verdict": "correct"
+  },
+  {
+   "n": 120,
+   "citing": "cp 734 bis",
+   "target": "cp 600-5-0-0",
+   "verdict": "correct"
+  }
+ ],
+ "drawn_from": "the 2,258 checked citations before the review fixes (commit 3c85666), seed 20261209",
+ "after_fixes": "All 120 sampled citations are still checked, with the same target. The fixes added 36 checked citations and removed 2; every added one was read and is correct, and both removed ones name another law (now unresolved).",
+ "added_by_fixes": [
+  {
+   "citing": "cc 1131",
+   "target": "cc 1130-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 149",
+   "target": "cc 82-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 149",
+   "target": "cc 83-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 1596",
+   "target": "cc 1574-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 2110",
+   "target": "cc 2118-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 2194",
+   "target": "cc 2626-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 2194",
+   "target": "cc 2634-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 2308",
+   "target": "cc 2272-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 2615 ter",
+   "target": "cc 2602-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 2645",
+   "target": "cc 2643-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 2777",
+   "target": "cc 2755-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 2777",
+   "target": "cc 2770-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 2778",
+   "target": "cc 2768-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 540",
+   "target": "cc 542-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 62",
+   "target": "cc 60-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 934",
+   "target": "cc 935-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 934",
+   "target": "cc 936-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 934",
+   "target": "cc 937-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cc 934",
+   "target": "cc 938-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cp 201",
+   "target": "cp 12-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cp 301",
+   "target": "cp 276-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cp 301",
+   "target": "cp 277-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cp 301",
+   "target": "cp 278-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cp 301",
+   "target": "cp 280-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cp 301",
+   "target": "cp 281-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cp 301",
+   "target": "cp 282-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cp 301",
+   "target": "cp 295-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cp 301",
+   "target": "cp 296-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cp 301",
+   "target": "cp 297-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cp 301",
+   "target": "cp 298-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cp 518 bis",
+   "target": "cp 625-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cp 55",
+   "target": "cp 51-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cp 55",
+   "target": "cp 52-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cp 55",
+   "target": "cp 53-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cp 55",
+   "target": "cp 54-0-0-0",
+   "count": 1,
+   "verdict": "correct"
+  },
+  {
+   "citing": "cp 640 quater",
+   "target": "cp 322-3-0-0",
+   "count": 1,
+   "verdict": "correct"
+  }
+ ],
+ "removed_by_fixes": [
+  {
+   "citing": "cc 2825 bis",
+   "target": "cc 39-0-0-0",
+   "why": "cites another law"
+  },
+  {
+   "citing": "cp 131 bis",
+   "target": "cp 171-0-0-0",
+   "why": "cites another law"
+  }
+ ]
+}

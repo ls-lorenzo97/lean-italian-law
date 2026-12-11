@@ -1,0 +1,855 @@
+{
+ "attribution": "Fonte: Normattiva (https://www.normattiva.it), Istituto Poligrafico e Zecca dello Stato, licenza CC BY 4.0. Testo non autentico e gratuito.",
+ "acts": [
+  {
+   "cited": "decreto.del.presidente.della.repubblica:1992-12-31;545",
+   "search": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca/avanzata",
+    "body": {
+     "numeroProvvedimento": 545,
+     "annoProvvedimento": 1992,
+     "titoloContainsType": "ALL_WORDS",
+     "testoContainsType": "ALL_WORDS",
+     "limitaAnniVigenza": false,
+     "paginazione": {
+      "paginaCorrente": 1,
+      "numeroElementiPerPagina": 10
+     }
+    },
+    "retrieved": "2026-12-09T22:16:26+00:00",
+    "file": "data/raw/held/decreto.del.presidente.della.repubblica_1992-12-31_545/search.json",
+    "sha256": "f3f6176923ae7950948304dbbe09388500f527288a7568e3c233d32badd08b95",
+    "hits": 1,
+    "found": [
+     "DECRETO LEGISLATIVO 31 dicembre 1992, n. 545"
+    ]
+   },
+   "held": {
+    "key": "decreto.legislativo:1992-12-31;545",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-12-31;545",
+    "file": "data/raw/cited/decreto.del.presidente.della.repubblica_1992-12-31_545/DECRETO LEGISLATIVO_19921231_545/1993-01-13_093G0006_VIGENZA_2026-12-09_V0.xml",
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/bb975b39-c89e-4d01-bdf1-9433dcba1385",
+    "token": "bb975b39-c89e-4d01-bdf1-9433dcba1385",
+    "request": {
+     "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+     "body": {
+      "formato": "AKN",
+      "tipoRicerca": "A",
+      "modalita": "C",
+      "richiestaExport": "V",
+      "parametriRicerca": {
+       "numeroProvvedimento": 545,
+       "annoProvvedimento": 1992,
+       "titoloContainsType": "ALL_WORDS",
+       "testoContainsType": "ALL_WORDS",
+       "limitaAnniVigenza": false,
+       "meseProvvedimento": 12,
+       "giornoProvvedimento": 31
+      }
+     }
+    },
+    "retrieved": "2026-12-09T20:49:19+00:00",
+    "sha256": "b65f0be9fbac8df493d14e3686d18f502e2464f922765169974ca81782ad1a9f",
+    "bytes": 61837,
+    "xml_sha256": "04fc969c74f28306606aa4a51f47990e8af60c5a2a7ff3dc4d4c1b4cb9eacc8d"
+   }
+  },
+  {
+   "cited": "decreto.del.presidente.della.repubblica:1998-05-10;360",
+   "search": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca/avanzata",
+    "body": {
+     "numeroProvvedimento": 360,
+     "annoProvvedimento": 1998,
+     "titoloContainsType": "ALL_WORDS",
+     "testoContainsType": "ALL_WORDS",
+     "limitaAnniVigenza": false,
+     "paginazione": {
+      "paginaCorrente": 1,
+      "numeroElementiPerPagina": 10
+     }
+    },
+    "retrieved": "2026-12-09T22:16:26+00:00",
+    "file": "data/raw/held/decreto.del.presidente.della.repubblica_1998-05-10_360/search.json",
+    "sha256": "9e0c59112c8868788060fb3be8473e0be9210b59ad0f44cb172d7739dcd7f236",
+    "hits": 1,
+    "found": [
+     "DECRETO LEGISLATIVO 28 settembre 1998, n. 360"
+    ]
+   },
+   "held": {
+    "key": "decreto.legislativo:1998-09-28;360",
+    "urn": "urn:nir:stato:decreto.legislativo:1998-09-28;360",
+    "file": "data/raw/held/decreto.legislativo_1998-09-28_360/DECRETO LEGISLATIVO_19980928_360/1998-10-16_098G0412_VIGENZA_2026-12-09_V0.xml",
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/b0ef1c1a-bc55-4cfa-bbe2-a82562bad088",
+    "token": "b0ef1c1a-bc55-4cfa-bbe2-a82562bad088",
+    "request": {
+     "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+     "body": {
+      "formato": "AKN",
+      "tipoRicerca": "A",
+      "modalita": "C",
+      "richiestaExport": "V",
+      "parametriRicerca": {
+       "numeroProvvedimento": 360,
+       "annoProvvedimento": 1998,
+       "titoloContainsType": "ALL_WORDS",
+       "testoContainsType": "ALL_WORDS",
+       "limitaAnniVigenza": false,
+       "filtriMap": {
+        "codice_tipo_provvedimento": "PLL"
+       },
+       "denominazioneAtto": "DECRETO LEGISLATIVO",
+       "meseProvvedimento": 9,
+       "giornoProvvedimento": 28
+      }
+     }
+    },
+    "retrieved": "2026-12-09T22:16:48+00:00",
+    "sha256": "ed211b8db9b8287ab20332c2742473da825b6f6f601d4316fea48ace5dd719dd",
+    "bytes": 8206,
+    "xml_sha256": "519e944383f61f94395e7a7549950e9997f8273579d58d2e64989eac7229525a",
+    "status": {
+     "stato": 3,
+     "descrizioneStato": "Ricerca elaborata con successo",
+     "descrizioneErrore": null,
+     "totAtti": 1,
+     "attiElaborati": 1,
+     "percentuale": 100.0
+    }
+   }
+  },
+  {
+   "cited": "decreto.del.presidente.della.repubblica:2007-09-13;171",
+   "search": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca/avanzata",
+    "body": {
+     "numeroProvvedimento": 171,
+     "annoProvvedimento": 2007,
+     "titoloContainsType": "ALL_WORDS",
+     "testoContainsType": "ALL_WORDS",
+     "limitaAnniVigenza": false,
+     "paginazione": {
+      "paginaCorrente": 1,
+      "numeroElementiPerPagina": 10
+     }
+    },
+    "retrieved": "2026-12-09T22:16:49+00:00",
+    "file": "data/raw/held/decreto.del.presidente.della.repubblica_2007-09-13_171/search.json",
+    "sha256": "65723b09690658e8096576b52db51923bae23d78457d8bcb8e186ba77534c272",
+    "hits": 1,
+    "found": [
+     "DECRETO DEL PRESIDENTE DELLA REPUBBLICA 11 settembre 2007, n. 171"
+    ]
+   },
+   "held": {
+    "key": "decreto.del.presidente.della.repubblica:2007-09-11;171",
+    "urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:2007-09-11;171",
+    "file": "data/raw/held/decreto.del.presidente.della.repubblica_2007-09-11_171/DECRETO DEL PRESIDENTE DELLA REPUBBLICA_20070911_171/2007-10-18_007G0187_VIGENZA_2026-12-09_V0.xml",
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/878202a4-5151-453b-8a59-772d9b5402c3",
+    "token": "878202a4-5151-453b-8a59-772d9b5402c3",
+    "request": {
+     "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+     "body": {
+      "formato": "AKN",
+      "tipoRicerca": "A",
+      "modalita": "C",
+      "richiestaExport": "V",
+      "parametriRicerca": {
+       "numeroProvvedimento": 171,
+       "annoProvvedimento": 2007,
+       "titoloContainsType": "ALL_WORDS",
+       "testoContainsType": "ALL_WORDS",
+       "limitaAnniVigenza": false,
+       "filtriMap": {
+        "codice_tipo_provvedimento": "PPR"
+       },
+       "denominazioneAtto": "DECRETO DEL PRESIDENTE DELLA REPUBBLICA",
+       "meseProvvedimento": 9,
+       "giornoProvvedimento": 11
+      }
+     }
+    },
+    "retrieved": "2026-12-09T22:17:07+00:00",
+    "sha256": "99cdd51e72a99588eeaf843b6b3b3e96f4d5e6562f32820544ece39a745cd09b",
+    "bytes": 36846,
+    "xml_sha256": "ea420ab7ed6e53b5991e32785645b0fc0296b855293d3bfdca48ed36e3fd0794",
+    "status": {
+     "stato": 3,
+     "descrizioneStato": "Ricerca elaborata con successo",
+     "descrizioneErrore": null,
+     "totAtti": 1,
+     "attiElaborati": 1,
+     "percentuale": 100.0
+    }
+   }
+  },
+  {
+   "cited": "decreto.del.presidente.della.repubblica:2020-05-30;115",
+   "search": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca/avanzata",
+    "body": {
+     "numeroProvvedimento": 115,
+     "annoProvvedimento": 2020,
+     "titoloContainsType": "ALL_WORDS",
+     "testoContainsType": "ALL_WORDS",
+     "limitaAnniVigenza": false,
+     "paginazione": {
+      "paginaCorrente": 1,
+      "numeroElementiPerPagina": 10
+     }
+    },
+    "retrieved": "2026-12-09T22:17:08+00:00",
+    "file": "data/raw/held/decreto.del.presidente.della.repubblica_2020-05-30_115/search.json",
+    "sha256": "4db0834198cfb1b0b3fc06eb72481363bb497cb4ed9232bb0483cfa3f14e5ae3",
+    "hits": 1,
+    "found": [
+     "LEGGE 14 agosto 2020, n. 115"
+    ]
+   },
+   "held": {
+    "key": "legge:2020-08-14;115",
+    "urn": "urn:nir:stato:legge:2020-08-14;115",
+    "file": "data/raw/held/legge_2020-08-14_115/LEGGE_20200814_115/2020-09-11_20G00133_VIGENZA_2026-12-09_V0.xml",
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/ff76902a-0e7c-41ad-8660-151f02125349",
+    "token": "ff76902a-0e7c-41ad-8660-151f02125349",
+    "request": {
+     "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+     "body": {
+      "formato": "AKN",
+      "tipoRicerca": "A",
+      "modalita": "C",
+      "richiestaExport": "V",
+      "parametriRicerca": {
+       "numeroProvvedimento": 115,
+       "annoProvvedimento": 2020,
+       "titoloContainsType": "ALL_WORDS",
+       "testoContainsType": "ALL_WORDS",
+       "limitaAnniVigenza": false,
+       "filtriMap": {
+        "codice_tipo_provvedimento": "PLE"
+       },
+       "denominazioneAtto": "LEGGE",
+       "meseProvvedimento": 8,
+       "giornoProvvedimento": 14
+      }
+     }
+    },
+    "retrieved": "2026-12-09T22:17:21+00:00",
+    "sha256": "9afb0afc170e5ce8671fdb26ad4b97ffc22e55f82f81cf8c4e226dbae5a41c23",
+    "bytes": 18447,
+    "xml_sha256": "05380da059547eb876331dc93c602bff01dbd4a826c8b6753f3d356b87fb6f8d",
+    "status": {
+     "stato": 3,
+     "descrizioneStato": "Ricerca elaborata con successo",
+     "descrizioneErrore": null,
+     "totAtti": 1,
+     "attiElaborati": 1,
+     "percentuale": 100.0
+    }
+   }
+  },
+  {
+   "cited": "decreto.legislativo:1971;1199",
+   "search": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca/avanzata",
+    "body": {
+     "numeroProvvedimento": 1199,
+     "annoProvvedimento": 1971,
+     "titoloContainsType": "ALL_WORDS",
+     "testoContainsType": "ALL_WORDS",
+     "limitaAnniVigenza": false,
+     "paginazione": {
+      "paginaCorrente": 1,
+      "numeroElementiPerPagina": 10
+     }
+    },
+    "retrieved": "2026-12-09T22:17:21+00:00",
+    "file": "data/raw/held/decreto.legislativo_1971_1199/search.json",
+    "sha256": "76085fa521d387add2cd8dc36f2b88c0960184cdf2a1d3b0cb3fab9dd78379ff",
+    "hits": 1,
+    "found": [
+     "DECRETO DEL PRESIDENTE DELLA REPUBBLICA 24 novembre 1971, n. 1199"
+    ]
+   },
+   "held": {
+    "key": "decreto.del.presidente.della.repubblica:1971-11-24;1199",
+    "urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1971-11-24;1199",
+    "file": "data/raw/cited/decreto.del.presidente.della.repubblica_1971-11-24_1199/DECRETO DEL PRESIDENTE DELLA REPUBBLICA_19711124_1199/1972-01-17_071U1199_VIGENZA_2026-12-09_V0.xml",
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/9706981b-ab79-4e5d-b3fc-14ab03b52c5f",
+    "token": "9706981b-ab79-4e5d-b3fc-14ab03b52c5f",
+    "request": {
+     "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+     "body": {
+      "formato": "AKN",
+      "tipoRicerca": "A",
+      "modalita": "C",
+      "richiestaExport": "V",
+      "parametriRicerca": {
+       "numeroProvvedimento": 1199,
+       "annoProvvedimento": 1971,
+       "titoloContainsType": "ALL_WORDS",
+       "testoContainsType": "ALL_WORDS",
+       "limitaAnniVigenza": false,
+       "filtriMap": {
+        "codice_tipo_provvedimento": "PPR"
+       },
+       "denominazioneAtto": "DECRETO DEL PRESIDENTE DELLA REPUBBLICA",
+       "meseProvvedimento": 11,
+       "giornoProvvedimento": 24
+      }
+     }
+    },
+    "retrieved": "2026-12-09T20:04:22+00:00",
+    "sha256": "a382f564cf4db1b71ffaf0d626d58d775dee70bcd7ce19d74e72910f859fa452",
+    "bytes": 7885,
+    "xml_sha256": "0d0ae48591343456c824353ed51cd21ab4aac40adfa23d32fc9d09642438df35"
+   }
+  },
+  {
+   "cited": "decreto.legislativo:2001-03-09;68",
+   "search": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca/avanzata",
+    "body": {
+     "numeroProvvedimento": 68,
+     "annoProvvedimento": 2001,
+     "titoloContainsType": "ALL_WORDS",
+     "testoContainsType": "ALL_WORDS",
+     "limitaAnniVigenza": false,
+     "paginazione": {
+      "paginaCorrente": 1,
+      "numeroElementiPerPagina": 10
+     }
+    },
+    "retrieved": "2026-12-09T22:17:22+00:00",
+    "file": "data/raw/held/decreto.legislativo_2001-03-09_68/search.json",
+    "sha256": "d941c20d9dfab6d4c4ccaa0bd7c6673885695e0c590284de5b1e75c6308a09fc",
+    "hits": 1,
+    "found": [
+     "DECRETO LEGISLATIVO 19 marzo 2001, n. 68"
+    ]
+   },
+   "held": {
+    "key": "decreto.legislativo:2001-03-19;68",
+    "urn": "urn:nir:stato:decreto.legislativo:2001-03-19;68",
+    "file": "data/raw/cited/decreto.legislativo_2001-03-19_68/DECRETO LEGISLATIVO_20010319_68/2001-03-26_001G0124_VIGENZA_2026-12-09_V0.xml",
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/81fa05d5-4a0f-4676-a887-0552d92f74cb",
+    "token": "81fa05d5-4a0f-4676-a887-0552d92f74cb",
+    "request": {
+     "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+     "body": {
+      "formato": "AKN",
+      "tipoRicerca": "A",
+      "modalita": "C",
+      "richiestaExport": "V",
+      "parametriRicerca": {
+       "numeroProvvedimento": 68,
+       "annoProvvedimento": 2001,
+       "titoloContainsType": "ALL_WORDS",
+       "testoContainsType": "ALL_WORDS",
+       "limitaAnniVigenza": false,
+       "filtriMap": {
+        "codice_tipo_provvedimento": "PLL"
+       },
+       "denominazioneAtto": "DECRETO LEGISLATIVO",
+       "meseProvvedimento": 3,
+       "giornoProvvedimento": 19
+      }
+     }
+    },
+    "retrieved": "2026-12-09T20:59:32+00:00",
+    "sha256": "d83b8072c45f22568b0bd44c3706a252c63d4ccdb1e8b8a9c8f0b1b7ad923317",
+    "bytes": 35519,
+    "xml_sha256": "3197675defd1ad7ff5f26935653f64ebac41f202e46c41fc9eca35a784381c29"
+   }
+  },
+  {
+   "cited": "decreto.legislativo:2006-07-25;198",
+   "search": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca/avanzata",
+    "body": {
+     "numeroProvvedimento": 198,
+     "annoProvvedimento": 2006,
+     "titoloContainsType": "ALL_WORDS",
+     "testoContainsType": "ALL_WORDS",
+     "limitaAnniVigenza": false,
+     "paginazione": {
+      "paginaCorrente": 1,
+      "numeroElementiPerPagina": 10
+     }
+    },
+    "retrieved": "2026-12-09T22:17:22+00:00",
+    "file": "data/raw/held/decreto.legislativo_2006-07-25_198/search.json",
+    "sha256": "eeaf4f4af1cb5f91241284904ca941421e4f54caf02be78f51923a98836d0349",
+    "hits": 1,
+    "found": [
+     "DECRETO LEGISLATIVO 11 aprile 2006, n. 198"
+    ]
+   },
+   "held": {
+    "key": "decreto.legislativo:2006-04-11;198",
+    "urn": "urn:nir:stato:decreto.legislativo:2006-04-11;198",
+    "file": "data/raw/held/decreto.legislativo_2006-04-11_198/DECRETO LEGISLATIVO_20060411_198/2006-05-31_006G0216_VIGENZA_2026-12-09_V0.xml",
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/b5e1f94c-adf2-46ec-a674-8d5b522909bc",
+    "token": "b5e1f94c-adf2-46ec-a674-8d5b522909bc",
+    "request": {
+     "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+     "body": {
+      "formato": "AKN",
+      "tipoRicerca": "A",
+      "modalita": "C",
+      "richiestaExport": "V",
+      "parametriRicerca": {
+       "numeroProvvedimento": 198,
+       "annoProvvedimento": 2006,
+       "titoloContainsType": "ALL_WORDS",
+       "testoContainsType": "ALL_WORDS",
+       "limitaAnniVigenza": false,
+       "filtriMap": {
+        "codice_tipo_provvedimento": "PLL"
+       },
+       "denominazioneAtto": "DECRETO LEGISLATIVO",
+       "meseProvvedimento": 4,
+       "giornoProvvedimento": 11
+      }
+     }
+    },
+    "retrieved": "2026-12-09T22:17:45+00:00",
+    "sha256": "565f1e58439ff015b7d4b2c509f438ff41798691d4bbeb6cc85edb513f6b77dd",
+    "bytes": 50231,
+    "xml_sha256": "234022728938e05f33c677ccb28bd9287671dfa724d725a9604c78516cdbea2b",
+    "status": {
+     "stato": 3,
+     "descrizioneStato": "Ricerca elaborata con successo",
+     "descrizioneErrore": null,
+     "totAtti": 1,
+     "attiElaborati": 1,
+     "percentuale": 100.0
+    }
+   }
+  },
+  {
+   "cited": "legge:1962-11-21;161",
+   "search": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca/avanzata",
+    "body": {
+     "numeroProvvedimento": 161,
+     "annoProvvedimento": 1962,
+     "titoloContainsType": "ALL_WORDS",
+     "testoContainsType": "ALL_WORDS",
+     "limitaAnniVigenza": false,
+     "paginazione": {
+      "paginaCorrente": 1,
+      "numeroElementiPerPagina": 10
+     }
+    },
+    "retrieved": "2026-12-09T22:17:46+00:00",
+    "file": "data/raw/held/legge_1962-11-21_161/search.json",
+    "sha256": "58d259ce81dd9b1c71e71c55b042a335fd4c80528c84ac79b4bc3b08d3bb84b5",
+    "hits": 1,
+    "found": [
+     "LEGGE 21 aprile 1962, n. 161"
+    ]
+   },
+   "held": {
+    "key": "legge:1962-04-21;161",
+    "urn": "urn:nir:stato:legge:1962-04-21;161",
+    "file": "data/raw/held/legge_1962-04-21_161/LEGGE_19620421_161/1962-04-28_062U0161_VIGENZA_2026-12-09_V0.xml",
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/2be882d9-5f22-4e9c-9bd5-55fcacfb60df",
+    "token": "2be882d9-5f22-4e9c-9bd5-55fcacfb60df",
+    "request": {
+     "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+     "body": {
+      "formato": "AKN",
+      "tipoRicerca": "A",
+      "modalita": "C",
+      "richiestaExport": "V",
+      "parametriRicerca": {
+       "numeroProvvedimento": 161,
+       "annoProvvedimento": 1962,
+       "titoloContainsType": "ALL_WORDS",
+       "testoContainsType": "ALL_WORDS",
+       "limitaAnniVigenza": false,
+       "filtriMap": {
+        "codice_tipo_provvedimento": "PLE"
+       },
+       "denominazioneAtto": "LEGGE",
+       "meseProvvedimento": 4,
+       "giornoProvvedimento": 21
+      }
+     }
+    },
+    "retrieved": "2026-12-09T22:17:59+00:00",
+    "sha256": "e5d447ff3c526a5a88d1fdedb536cf0d8f231b5dbc77db8c58c414ad542da755",
+    "bytes": 7700,
+    "xml_sha256": "3359d5d9f4aaad26934dfac2d356a90548982a9a1b088ff76eaa991098e0912f",
+    "status": {
+     "stato": 3,
+     "descrizioneStato": "Ricerca elaborata con successo",
+     "descrizioneErrore": null,
+     "totAtti": 1,
+     "attiElaborati": 1,
+     "percentuale": 100.0
+    }
+   }
+  },
+  {
+   "cited": "legge:1983-03-28;78",
+   "search": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca/avanzata",
+    "body": {
+     "numeroProvvedimento": 78,
+     "annoProvvedimento": 1983,
+     "titoloContainsType": "ALL_WORDS",
+     "testoContainsType": "ALL_WORDS",
+     "limitaAnniVigenza": false,
+     "paginazione": {
+      "paginaCorrente": 1,
+      "numeroElementiPerPagina": 10
+     }
+    },
+    "retrieved": "2026-12-09T22:18:00+00:00",
+    "file": "data/raw/held/legge_1983-03-28_78/search.json",
+    "sha256": "f4dc23ce97c9f2223e99c7d3b3a7b975e9d21d7d3ce5d94a18a94194875f526f",
+    "hits": 1,
+    "found": [
+     "LEGGE 23 marzo 1983, n. 78"
+    ]
+   },
+   "held": {
+    "key": "legge:1983-03-23;78",
+    "urn": "urn:nir:stato:legge:1983-03-23;78",
+    "file": "data/raw/cited/legge_1983-03-23_78/LEGGE_19830323_78/1983-03-28_083U0078_VIGENZA_2026-12-09_V0.xml",
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/ed08fe28-d6ae-412f-8290-36eb435f5b85",
+    "token": "ed08fe28-d6ae-412f-8290-36eb435f5b85",
+    "request": {
+     "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+     "body": {
+      "formato": "AKN",
+      "tipoRicerca": "A",
+      "modalita": "C",
+      "richiestaExport": "V",
+      "parametriRicerca": {
+       "numeroProvvedimento": 78,
+       "annoProvvedimento": 1983,
+       "titoloContainsType": "ALL_WORDS",
+       "testoContainsType": "ALL_WORDS",
+       "limitaAnniVigenza": false,
+       "filtriMap": {
+        "codice_tipo_provvedimento": "PLE"
+       },
+       "denominazioneAtto": "LEGGE",
+       "meseProvvedimento": 3,
+       "giornoProvvedimento": 23
+      }
+     }
+    },
+    "retrieved": "2026-12-09T18:56:16+00:00",
+    "sha256": "dd03810b926f576723792db3441b2575e4f003f4807e9e036fc8f510e10664e5",
+    "bytes": 17962,
+    "xml_sha256": "8a90b1cf2b9c5ff341ebe1f65371208a90ba6bd2660045055c7c311859459f26"
+   }
+  },
+  {
+   "cited": "legge:1990-08-09;241",
+   "search": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca/avanzata",
+    "body": {
+     "numeroProvvedimento": 241,
+     "annoProvvedimento": 1990,
+     "titoloContainsType": "ALL_WORDS",
+     "testoContainsType": "ALL_WORDS",
+     "limitaAnniVigenza": false,
+     "paginazione": {
+      "paginaCorrente": 1,
+      "numeroElementiPerPagina": 10
+     }
+    },
+    "retrieved": "2026-12-09T22:18:00+00:00",
+    "file": "data/raw/held/legge_1990-08-09_241/search.json",
+    "sha256": "34dc4fd1ff25005a0425c3ea4c1e52b4af3fad6281066e0403394108955772e2",
+    "hits": 1,
+    "found": [
+     "LEGGE 7 agosto 1990, n. 241"
+    ]
+   },
+   "held": {
+    "key": "legge:1990-08-07;241",
+    "urn": "urn:nir:stato:legge:1990-08-07;241",
+    "file": "data/raw/cited/legge_1990-08-07_241/LEGGE_19900807_241/1990-08-18_090G0294_VIGENZA_2026-12-09_V0.xml",
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/9e20c2fd-270e-4fff-a63f-8c87f76638f4",
+    "token": "9e20c2fd-270e-4fff-a63f-8c87f76638f4",
+    "request": {
+     "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+     "body": {
+      "formato": "AKN",
+      "tipoRicerca": "A",
+      "modalita": "C",
+      "richiestaExport": "V",
+      "parametriRicerca": {
+       "numeroProvvedimento": 241,
+       "annoProvvedimento": 1990,
+       "titoloContainsType": "ALL_WORDS",
+       "testoContainsType": "ALL_WORDS",
+       "limitaAnniVigenza": false,
+       "filtriMap": {
+        "codice_tipo_provvedimento": "PLE"
+       },
+       "denominazioneAtto": "LEGGE",
+       "meseProvvedimento": 8,
+       "giornoProvvedimento": 7
+      }
+     }
+    },
+    "retrieved": "2026-12-09T18:56:03+00:00",
+    "sha256": "b28e31fef0d8eafe13b88789635f3d8f7f8ea71f12c99ff74d8fa91f0bc9fff4",
+    "bytes": 46192,
+    "xml_sha256": "1c4692163f814f1374e9dcc38aaf98b935b402806a5b82babf5f69ef07bc0a6a"
+   }
+  },
+  {
+   "cited": "legge:2012-12-24;244",
+   "search": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca/avanzata",
+    "body": {
+     "numeroProvvedimento": 244,
+     "annoProvvedimento": 2012,
+     "titoloContainsType": "ALL_WORDS",
+     "testoContainsType": "ALL_WORDS",
+     "limitaAnniVigenza": false,
+     "paginazione": {
+      "paginaCorrente": 1,
+      "numeroElementiPerPagina": 10
+     }
+    },
+    "retrieved": "2026-12-09T22:18:01+00:00",
+    "file": "data/raw/held/legge_2012-12-24_244/search.json",
+    "sha256": "f5bca15e1ba9e9591b3587572c81e3a57d06a15634f000cc8ea173c694e981af",
+    "hits": 1,
+    "found": [
+     "LEGGE 31 dicembre 2012, n. 244"
+    ]
+   },
+   "held": {
+    "key": "legge:2012-12-31;244",
+    "urn": "urn:nir:stato:legge:2012-12-31;244",
+    "file": "data/raw/cited/legge_2012-12-31_244/LEGGE_20121231_244/2013-01-16_13G00013_VIGENZA_2026-12-09_V0.xml",
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/f56f01fa-861d-47e2-9fa3-ab96bf49ecbc",
+    "token": "f56f01fa-861d-47e2-9fa3-ab96bf49ecbc",
+    "request": {
+     "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+     "body": {
+      "formato": "AKN",
+      "tipoRicerca": "A",
+      "modalita": "C",
+      "richiestaExport": "V",
+      "parametriRicerca": {
+       "numeroProvvedimento": 244,
+       "annoProvvedimento": 2012,
+       "titoloContainsType": "ALL_WORDS",
+       "testoContainsType": "ALL_WORDS",
+       "limitaAnniVigenza": false,
+       "filtriMap": {
+        "codice_tipo_provvedimento": "PLE"
+       },
+       "denominazioneAtto": "LEGGE",
+       "meseProvvedimento": 12,
+       "giornoProvvedimento": 31
+      }
+     }
+    },
+    "retrieved": "2026-12-09T18:57:02+00:00",
+    "sha256": "5b7d84a7ad8df21bfb2f03bf7cb0213f248fb7799eebfffb697954fe796f3f9f",
+    "bytes": 24360,
+    "xml_sha256": "3ffc3ea2f31a8d4482a1fa95f113c701f59e11d1552b7641c5f81b7d8c47fe40"
+   }
+  },
+  {
+   "cited": "legge:2015-08-18;142",
+   "search": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca/avanzata",
+    "body": {
+     "numeroProvvedimento": 142,
+     "annoProvvedimento": 2015,
+     "titoloContainsType": "ALL_WORDS",
+     "testoContainsType": "ALL_WORDS",
+     "limitaAnniVigenza": false,
+     "paginazione": {
+      "paginaCorrente": 1,
+      "numeroElementiPerPagina": 10
+     }
+    },
+    "retrieved": "2026-12-09T22:18:01+00:00",
+    "file": "data/raw/held/legge_2015-08-18_142/search.json",
+    "sha256": "6872fa4251a01ae5649fd6fd2ed3013124e1f8acd8cc09795851680399fd4c1f",
+    "hits": 1,
+    "found": [
+     "DECRETO LEGISLATIVO 18 agosto 2015, n. 142"
+    ]
+   },
+   "held": {
+    "key": "decreto.legislativo:2015-08-18;142",
+    "urn": "urn:nir:stato:decreto.legislativo:2015-08-18;142",
+    "file": "data/raw/cited/decreto.legislativo_2015-08-18_142/DECRETO LEGISLATIVO_20150818_142/2015-09-15_15G00158_VIGENZA_2026-12-09_V0.xml",
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/1c49b2b6-18d8-4a73-827c-23d9a83f6d03",
+    "token": "1c49b2b6-18d8-4a73-827c-23d9a83f6d03",
+    "request": {
+     "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+     "body": {
+      "formato": "AKN",
+      "tipoRicerca": "A",
+      "modalita": "C",
+      "richiestaExport": "V",
+      "parametriRicerca": {
+       "numeroProvvedimento": 142,
+       "annoProvvedimento": 2015,
+       "titoloContainsType": "ALL_WORDS",
+       "testoContainsType": "ALL_WORDS",
+       "limitaAnniVigenza": false,
+       "filtriMap": {
+        "codice_tipo_provvedimento": "PLL"
+       },
+       "denominazioneAtto": "DECRETO LEGISLATIVO",
+       "meseProvvedimento": 8,
+       "giornoProvvedimento": 18
+      }
+     }
+    },
+    "retrieved": "2026-12-09T20:42:14+00:00",
+    "sha256": "9d53f6f685f7a25231267d8729ddc1f4aa421721ea02134a3ad6b5a5df142216",
+    "bytes": 65118,
+    "xml_sha256": "a381bfc6499f7bd3e3b0b409879951a0931e37616ce7b0830549638052a4d834"
+   }
+  },
+  {
+   "cited": "legge:2023-12-31;214",
+   "search": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca/avanzata",
+    "body": {
+     "numeroProvvedimento": 214,
+     "annoProvvedimento": 2023,
+     "titoloContainsType": "ALL_WORDS",
+     "testoContainsType": "ALL_WORDS",
+     "limitaAnniVigenza": false,
+     "paginazione": {
+      "paginaCorrente": 1,
+      "numeroElementiPerPagina": 10
+     }
+    },
+    "retrieved": "2026-12-09T22:18:02+00:00",
+    "file": "data/raw/held/legge_2023-12-31_214/search.json",
+    "sha256": "187e975a7062182930848b326e871052391e9401c795a846ba1597dd542fc97c",
+    "hits": 1,
+    "found": [
+     "LEGGE 30 dicembre 2023, n. 214"
+    ]
+   },
+   "held": {
+    "key": "legge:2023-12-30;214",
+    "urn": "urn:nir:stato:legge:2023-12-30;214",
+    "file": "data/raw/held/legge_2023-12-30_214/LEGGE_20231230_214/2023-12-30_23G00220_VIGENZA_2026-12-09_V0.xml",
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/c7c0e32e-ba64-4043-ae63-871a1ffb0d33",
+    "token": "c7c0e32e-ba64-4043-ae63-871a1ffb0d33",
+    "request": {
+     "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+     "body": {
+      "formato": "AKN",
+      "tipoRicerca": "A",
+      "modalita": "C",
+      "richiestaExport": "V",
+      "parametriRicerca": {
+       "numeroProvvedimento": 214,
+       "annoProvvedimento": 2023,
+       "titoloContainsType": "ALL_WORDS",
+       "testoContainsType": "ALL_WORDS",
+       "limitaAnniVigenza": false,
+       "filtriMap": {
+        "codice_tipo_provvedimento": "PLE"
+       },
+       "denominazioneAtto": "LEGGE",
+       "meseProvvedimento": 12,
+       "giornoProvvedimento": 30
+      }
+     }
+    },
+    "retrieved": "2026-12-09T22:18:20+00:00",
+    "sha256": "3df8378be0d1683174dd0957260d3d84519a451afe256df82d3ea5a3f185d365",
+    "bytes": 59463,
+    "xml_sha256": "63647e31ddb9d3a3b03b5d9a712ae67ef7dc1d4bacec9189bdf7a044cbef5566",
+    "status": {
+     "stato": 3,
+     "descrizioneStato": "Ricerca elaborata con successo",
+     "descrizioneErrore": null,
+     "totAtti": 1,
+     "attiElaborati": 1,
+     "percentuale": 100.0
+    }
+   }
+  },
+  {
+   "cited": "regio.decreto:1942-06-29;929",
+   "search": {
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca/avanzata",
+    "body": {
+     "numeroProvvedimento": 929,
+     "annoProvvedimento": 1942,
+     "titoloContainsType": "ALL_WORDS",
+     "testoContainsType": "ALL_WORDS",
+     "limitaAnniVigenza": false,
+     "paginazione": {
+      "paginaCorrente": 1,
+      "numeroElementiPerPagina": 10
+     }
+    },
+    "retrieved": "2026-12-09T22:18:20+00:00",
+    "file": "data/raw/held/regio.decreto_1942-06-29_929/search.json",
+    "sha256": "657e01e4294296e879b8f31af7876af9f320af10f8cebb859ce5758925c6dd70",
+    "hits": 1,
+    "found": [
+     "REGIO DECRETO 21 giugno 1942, n. 929"
+    ]
+   },
+   "held": {
+    "key": "regio.decreto:1942-06-21;929",
+    "urn": "urn:nir:stato:regio.decreto:1942-06-21;929",
+    "file": "data/raw/held/regio.decreto_1942-06-21_929/REGIO DECRETO_19420621_929/1942-08-29_042U0929_VIGENZA_2026-12-09_V0.xml",
+    "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-asincrona/da6dc0dd-b566-4081-b175-e996fa93efae",
+    "token": "da6dc0dd-b566-4081-b175-e996fa93efae",
+    "request": {
+     "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca-asincrona/nuova-ricerca",
+     "body": {
+      "formato": "AKN",
+      "tipoRicerca": "A",
+      "modalita": "C",
+      "richiestaExport": "V",
+      "parametriRicerca": {
+       "numeroProvvedimento": 929,
+       "annoProvvedimento": 1942,
+       "titoloContainsType": "ALL_WORDS",
+       "testoContainsType": "ALL_WORDS",
+       "limitaAnniVigenza": false,
+       "filtriMap": {
+        "codice_tipo_provvedimento": "PRD"
+       },
+       "denominazioneAtto": "REGIO DECRETO",
+       "meseProvvedimento": 6,
+       "giornoProvvedimento": 21
+      }
+     }
+    },
+    "retrieved": "2026-12-09T22:18:38+00:00",
+    "sha256": "3cdc99126ebebfb562c1621a32ddd7cf8f7850f42d85c305c8b769629fc82af9",
+    "bytes": 6334,
+    "xml_sha256": "f7d1c728903b908a2f47dc5204ed11a9be5e4e45e91537f088e1db3ee243e52b",
+    "status": {
+     "stato": 3,
+     "descrizioneStato": "Ricerca elaborata con successo",
+     "descrizioneErrore": null,
+     "totAtti": 1,
+     "attiElaborati": 1,
+     "percentuale": 100.0
+    }
+   }
+  }
+ ]
+}

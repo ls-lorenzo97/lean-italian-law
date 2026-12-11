@@ -1,0 +1,18 @@
+{
+ "acts": 49,
+ "cited_acts": 713,
+ "comma_refs": 16465,
+ "comma_refs_judged": 12776,
+ "comma_refs_not_judged": 3689,
+ "missing_comma": 13,
+ "repealed_comma": 29,
+ "articles_comma_count_uncertain": 1618,
+ "dates": 120862,
+ "impossible_dates": 0,
+ "deadlines": 1184,
+ "deadlines_expired": 10,
+ "repeat_candidates": 957,
+ "repeated_words": 39,
+ "theorems": 2683,
+ "articles_not_yet_in_force": 221
+}

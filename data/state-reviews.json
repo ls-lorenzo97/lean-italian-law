@@ -1,0 +1,4903 @@
+{
+ "about": "Every reference to an article the cited act never had, and every reference to a comma the cited article does not have, read one by one. tools/state/findings.py counts such a reference as a fault only when it is here as confirmed; any other, read or not, is reported apart as unconfirmed. article-missing: read against Normattiva's text in force and, where in doubt, its original text (format O). comma-missing: read against the article as Normattiva serves it in force on the day of the reading, both its page and its Akoma Ntoso export, and against the citing words. A missing comma is confirmed when neither rendering of the article has it and the words name that article of that act; it is a false positive when the comma is in the text (the source runs commi together, prints them after a table or a quoted amendment, or the article is an amendment whose inserted text carries the comma) or when the number belongs to another text; uncertain when the source does not let it be settled.",
+ "judged_by": "Claude (AI), not a person",
+ "read_on": "2026-12-10",
+ "article-missing": [
+  {
+   "citing": "regio.decreto:1909-01-31;242",
+   "part": 2,
+   "article": "Art. 46",
+   "comma": "",
+   "target": "regio.decreto:1909-01-31;242",
+   "d": [
+    165,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "the regulation ends at article 164 in its original text too (Normattiva's format O); no article 165 sets the indemnities",
+   "context": "golare collocamento con le norme dell'articolo precedente. Per questa verificazione non viene pagato alcun diritto, ma sono dovute le indennita' stabilite dall'"
+  },
+  {
+   "citing": "regio.decreto:1936-02-27;645",
+   "part": 1,
+   "article": "Art. 14",
+   "comma": "",
+   "target": "regio.decreto:1930-10-19;1398",
+   "d": [
+    858,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "the penal code has 734 articles; the article on public servants is 358",
+   "context": "ti in concessione, sono considerate, pubblici ufficiali o incaricati di pubblico servizio, secondo la natura delle funzioni loro affidate, in conformita' degli "
+  },
+  {
+   "citing": "legge:1950-04-05;174",
+   "part": 0,
+   "article": "Art. 4.",
+   "comma": "",
+   "target": "regio.decreto:1934-07-27;1265",
+   "d": [
+    3659,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "the testo unico has 394 articles: \"3659\" is a slip",
+   "context": "o almeno iscritto all'ultimo anno di scuola media di 2° grado, si sarebbe trovato nelle condizioni di usufruire delle disposizioni di cui al secondo comma dell'"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1954-09-29;1559",
+   "part": 0,
+   "article": "Art. 21.",
+   "comma": "",
+   "target": "legge:1931-06-15;889",
+   "d": [
+    419,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "the law has 76 articles in its original text too (Normattiva's format O), ending with the enacting formula and tables A to F: the decree names an article the law never had",
+   "context": "er il personale di ruolo, agli effetti della pensione.\nLa concessione di tali assegni e' subordinata all'esistenza di una o piu' delle condizioni previste dall'"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1956-05-22;1691",
+   "part": 0,
+   "article": "Art. 17.",
+   "comma": "",
+   "target": "legge:1931-06-15;889",
+   "d": [
+    86,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "the law has 76 articles in its original text too (Normattiva's format O), ending with the enacting formula and tables A to F: the decree names an article the law never had",
+   "context": "le insegnante e tecnico-pratico sono conferiti mediante pubblico concorso per titoli e per esami e, qualora se ne ravvisi l'opportunita', secondo le norme dell'"
+  },
+  {
+   "citing": "legge:1958-04-03;460",
+   "part": 0,
+   "article": "Art. 101.",
+   "comma": "",
+   "target": "legge:1958-04-03;460",
+   "d": [
+    109,
+    2,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "no act gave the law an article 109-bis: its original text has 124 articles, and law 845/1965, which wrote this sentence, added 94-bis and 100-bis; '109 bis' (and '100°') look like slips for 100-bis",
+   "context": "torie di merito di cui agli articoli 98 e 100° e l'elenco degli idonei, secondo l'ordine di ruolo, alla promozione ed anzianita' congiunta al merito di cui all'"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1960-06-22;2013",
+   "part": 0,
+   "article": "Art. 18.",
+   "comma": "",
+   "target": "legge:1931-06-15;889",
+   "d": [
+    336,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "the law has 76 articles in its original text too (Normattiva's format O), ending with the enacting formula and tables A to F: the decree names an article the law never had",
+   "context": "e, insegnante e tecnico pratico sono conferiti mediante pubblico concorso per titoli e per esami e, qualora se ne ravvisi l'opportunita', secondo le norme dell'"
+  },
+  {
+   "citing": "legge:1962-10-31;1503",
+   "part": 0,
+   "article": "Art. 8.",
+   "comma": "",
+   "target": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-11-13;1256",
+   "d": [
+    21,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "D.Lgs.C.P.S. 1256/1947 has five articles; the Red Cross service cited is in article 2, letter a)",
+   "context": "Per l'esercizio finanziario 1962-63, l'assegnazione a favore della, Croce Rossa italiana per l'espletamento dei servizi di cui all'articolo 21, lettera a), del "
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1962-12-26;2050",
+   "part": 2,
+   "article": "Art. 8",
+   "comma": "",
+   "target": "legge:1962-07-24;1071",
+   "d": [
+    45,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "law 1071/1962 has 7 articles",
+   "context": "Il presente atto, stipulato nell'interesse della universita' degli studi di Torino, sara' registrato in esenzione di tassa di registro e bollo, ai sensi dell'ar"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1963-10-07;1628",
+   "part": 0,
+   "article": "Art. 1.",
+   "comma": "",
+   "target": "decreto.del.presidente.della.repubblica:1963-02-04;36",
+   "d": [
+    21,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "decree 36/1963 has 14 articles in its original text too (Normattiva's format O)",
+   "context": "L'impresa \"Giuseppe Marotta\", con sede in Laurino (Salerno), e' trasferita all'Ente Nazionale per l'Energia Elettrica con gli effetti previsti dall'art. 21 del "
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1963-10-20;1713",
+   "part": 0,
+   "article": "Art. 3.",
+   "comma": "",
+   "target": "legge:1962-12-06;1643",
+   "d": [
+    41,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "law 1643/1962 has 15 articles",
+   "context": "ocieta' a responsabilita' limitata, con sede in Quiliano (Savona), in liquidazione, dei beni eventualmente non ritenuti, secondo le disposizioni contenute nell'"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1963-10-31;1918",
+   "part": 0,
+   "article": "Art. 3.",
+   "comma": "",
+   "target": "decreto.del.presidente.della.repubblica:1963-02-04;36",
+   "d": [
+    32,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "decree 36/1963 has 14 articles in its original text too (Normattiva's format O)",
+   "context": "tiva, con sede in Hone (Aosta), dei beni eventualmente non ritenuti, secondo le disposizioni contenute nell'art. 4 della legge 6 dicembre 1962, n. 1643, e nell'"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1963-10-31;1934",
+   "part": 0,
+   "article": "Art. 1.",
+   "comma": "",
+   "target": "decreto.del.presidente.della.repubblica:1963-02-04;36",
+   "d": [
+    21,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "decree 36/1963 has 14 articles in its original text too (Normattiva's format O)",
+   "context": " utenti luce elettrica\", con sede in Pralungo, borgata Valle (Vercelli), e' trasferita all'Ente Nazionale per l'Energia Elettrica con gli effetti previsti dall'"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1963-11-14;1978",
+   "part": 0,
+   "article": "Art. 1.",
+   "comma": "",
+   "target": "decreto.del.presidente.della.repubblica:1963-02-04;36",
+   "d": [
+    21,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "decree 36/1963 has 14 articles in its original text too (Normattiva's format O)",
+   "context": "erita - Peveragno\", con sede in Peveragno - fraz. S. Margherita (Cuneo), e' trasferita all'Ente Nazionale per l'Energia Elettrica con gli effetti previsti dall'"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1963-12-12;2304",
+   "part": 0,
+   "article": "Art. 1.",
+   "comma": "",
+   "target": "decreto.del.presidente.della.repubblica:1963-02-04;36",
+   "d": [
+    21,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "decree 36/1963 has 14 articles in its original text too (Normattiva's format O)",
+   "context": "Carnevali e Luglio\", con sede in Gonzaga (Mantova), via Ferrante n. 39, e' trasferita all'Ente Nazionale per l'Energia Elettrica, con gli effetti previsti dall'"
+  },
+  {
+   "citing": "legge:1966-07-22;614",
+   "part": 0,
+   "article": "Art. 7.",
+   "comma": "",
+   "target": "regio.decreto:1942-03-16;262",
+   "d": [
+    4410,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "the civil code has 2,969 articles",
+   "context": "a puo' essere autorizzata dal Comitato interministeriale per il credito e il risparmio ad emettere prestiti obbligazionari anche in deroga al limite di cui all'"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1968-10-31;1490",
+   "part": 2,
+   "article": "Art. 23",
+   "comma": "",
+   "target": "legge:1990-12-29;431",
+   "d": [
+    11,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "law 431/1990 has 6 articles; the university rules are probably article 11 of law 341/1990 (digits swapped)",
+   "context": " All'atto della predisposizione del manifesto annuale degli studi, la facolta' determina, con apposita delibera, quanto espressamente previsto dal comma 2 dell'"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1979-12-20;761",
+   "part": 0,
+   "article": "Art. 69.",
+   "comma": "",
+   "target": "legge:1978-12-23;833",
+   "d": [
+    115,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "law 833/1978 has 83 articles",
+   "context": " apicale previsti per la direzione dei servizi di assistenza sanitaria di base nelle piante organiche delle unita' sanitarie locali, determinate ai sensi dello "
+  },
+  {
+   "citing": "legge:1981-04-23;164",
+   "part": 0,
+   "article": "Art. 17.",
+   "comma": "",
+   "target": "legge:1977-05-24;227",
+   "d": [
+    117,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "law 227/1977 has 38 articles",
+   "context": "Ai sensi dell'articolo 117, lettera b), della legge 24 maggio 1977, n. 227, modificata dalla legge 9 febbraio 1979, n. 38, concernente disposizioni sull'assicur"
+  },
+  {
+   "citing": "legge:1984-07-26;413",
+   "part": 0,
+   "article": "Art. 50.",
+   "comma": "3.",
+   "target": "legge:1977-04-04;135",
+   "d": [
+    44,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "law 135/1977 has 24 articles",
+   "context": "Analogamente a quanto disposto dal terzo comma dell'articolo 44 della legge 4 aprile 1977, n. 135, deve essere costituita apposita-idonea garanzia bancaria a tu"
+  },
+  {
+   "citing": "decreto:1992-12-30;576",
+   "part": 0,
+   "article": "Art. 5.",
+   "comma": "1.",
+   "target": "decreto:1992-12-30;576",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "the regulation has 6 articles",
+   "context": "Gli allegati elencati nell'art. 7 del presente regolamento, sostituiscono gli allegati al decreto ministeriale 21 luglio 1989, recante norme relative alla omolo"
+  },
+  {
+   "citing": "decreto.legislativo:1993-04-03;96",
+   "part": 0,
+   "article": "Art. 2.",
+   "comma": "1.",
+   "target": "decreto.legge:1992-10-22;415",
+   "d": [
+    1,
+    2,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "the conversion law (law 488/1992) added a comma 1-bis to article 1, not an article 1-bis",
+   "context": "Le risorse finanziarie derivanti dall'art. 1 della legge 1 marzo 1986, n. 64, e dagli articoli 1 e 1-bis del decreto-legge 22 ottobre 1992, n. 415, convertito, "
+  },
+  {
+   "citing": "decreto.legislativo:2001-06-08;231",
+   "part": 0,
+   "article": "Art. 25-decies.",
+   "comma": "",
+   "target": "regio.decreto:1942-03-16;262",
+   "d": [
+    377,
+    2,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "article 377-bis is in the penal code, not the civil code",
+   "context": "  (Induzione a non rendere dichiarazioni o a rendere dichiarazioni mendaci all'autorita' giudiziaria).\n\n!. In relazione alla commissione del delitto di cui all'"
+  },
+  {
+   "citing": "decreto:2004-12-13;339",
+   "part": 0,
+   "article": "Art. 4.",
+   "comma": "3.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    1996,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "the TUIR has no article 1996",
+   "context": "e' ai fini dell'Imposta sul reddito delle societa', ne' ai fini dell'Imposta regionale sulle attivita' produttive, e non rileva ai fini del rapporto di cui all'"
+  },
+  {
+   "citing": "decreto.legislativo:2005-09-07;209",
+   "part": 0,
+   "article": "Art. 344-decies.",
+   "comma": "5.",
+   "target": "decreto.legislativo:2005-09-07;209",
+   "d": [
+    37,
+    7,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "the volatility adjustment is article 36-septies of the code",
+   "context": "Se l'impresa, al 1° gennaio 2016, applica l'aggiustamento per la volatilita' di cui all'articolo 37-septies, l'importo di cui al comma 3, lettera a), e' calcola"
+  },
+  {
+   "citing": "decreto.legislativo:2007-11-09;206",
+   "part": 0,
+   "article": "Art. 8-bis.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2007-11-09;206",
+   "d": [
+    33,
+    2,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "the decree never had articles 33-bis and 43-bis: d.lgs. 15/2016, which wrote this list, added neither (the directive's articles are 33a and 43a)",
+   "context": "itoli di cui all'allegato V, punti 5.1.3, 5.1.4, 5.2.2, 5.3.2, 5.3.3, 5.4.2, 5.5.2 e 5.6.2;\n\n\n\n\n\n\nl)   possessori di attestati di diritti acquisiti di cui agli "
+  },
+  {
+   "citing": "decreto.legislativo:2007-11-09;206",
+   "part": 0,
+   "article": "Art. 8-bis.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2007-11-09;206",
+   "d": [
+    43,
+    2,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "as S036944",
+   "context": "itoli di cui all'allegato V, punti 5.1.3, 5.1.4, 5.2.2, 5.3.2, 5.3.3, 5.4.2, 5.5.2 e 5.6.2;\n\n\n\n\n\n\nl)   possessori di attestati di diritti acquisiti di cui agli "
+  },
+  {
+   "citing": "decreto.legislativo:2007-11-21;231",
+   "part": 0,
+   "article": "Art. 3.",
+   "comma": "3.",
+   "target": "legge:1939-11-23;1966",
+   "d": [
+    106,
+    0,
+    0,
+    0
+   ],
+   "verdict": "false positive",
+   "note": "article 106 of the TUB; the 1939 law is named for the trust companies (the reader now gives an acronym its own act)",
+   "context": "Rientrano nella categoria di altri operatori finanziari:\n\n\n\n\n\na)   le societa' fiduciarie, diverse da quelle iscritte nell'albo previsto ai sensi dell'articolo "
+  }
+ ],
+ "comma-missing": [
+  {
+   "citing": "legge:1949-04-29;221",
+   "article": "Art. 10.",
+   "comma": "",
+   "target": "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-12-12;585",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the words are 'art. 7, paragrafo primo, comma quarto': a sub-paragraph of the numbered paragraph 1, not a comma 4",
+   "context": "conda, di cui alla tabella 1, allegato III, del decreto legislativo 5 agosto 1947, n. 778, qualora gli interessati si siano trovati nelle condizioni di cui all'art. 7, paragrafo primo, comma quarto, d"
+  },
+  {
+   "citing": "legge:1962-10-31;1503",
+   "article": "Art. 5.",
+   "comma": "",
+   "target": "regio.decreto:1923-11-18;2440",
+   "d": [
+    44,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 44 was replaced in 2022 and has one comma",
+   "context": "li della parte passiva del bilancio dei Patrimoni riuniti ex economati a favore dei quali e' data facolta' di iscrivere somme in applicazione del disposto dell'art. 44, secondo comma, del regio decret"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1973-09-29;602",
+   "article": "Art. 100-quinquies.",
+   "comma": "",
+   "target": "decreto.del.presidente.della.repubblica:1973-09-29;602",
+   "d": [
+    11,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "o in unica soluzione a questa ultima scadenza. La formazione dei ruoli straordinari non e' soggetta all'autorizzazione dell'intendente di finanza prevista dall'art. 11, sesto comma, del decreto del Pr"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1973-09-29;602",
+   "article": "Art. 25.",
+   "comma": "1-bis.",
+   "target": "regio.decreto:1942-03-16;267",
+   "d": [
+    182,
+    3,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "er, sesto comma, del regio decreto 16 marzo 1942, n. 267, entro il 31 dicembre del terzo anno successivo alla scadenza del termine di cui al settimo comma dell'articolo 182-ter del regio decreto 16 ma"
+  },
+  {
+   "citing": "legge:1975-12-22;685",
+   "article": "Art. 84-octies.",
+   "comma": "1.",
+   "target": "legge:1989-10-10;349",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 2 is one comma with letters a) to o); the words say 'comma 2, lettera o)'; the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "sposizioni legislative in materia doganale, approvato con decreto del Presidente della Repubblica 23 gennaio 1973, n. 43, fermo restando il disposto di cui all'articolo 2, comma 2, lettera o), della l"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1981-07-27;489",
+   "article": "Art. 10",
+   "comma": "",
+   "target": "regio.decreto:1923-11-18;2440",
+   "d": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "lavori, delle provviste e dei servizi non potranno essere pagate se non sono corredate dell'autorizzazione di spesa - salvo il caso di cui al quarto comma dell'art. 50 del regio decreto 18 novembre 19"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1982-05-03;378",
+   "article": "Art. 21",
+   "comma": "",
+   "target": "legge:1981-04-01;121",
+   "d": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "L'audizione dell'Amministrazione della pubblica sicurezza nel procedimento previsto dall'art. 10, sesto comma, della legge 1 aprile 1981, n. 121, avviene per il tramite di funzionari dell'ufficio per "
+  },
+  {
+   "citing": "legge:1985-02-06;15",
+   "article": "Art. 9.",
+   "comma": "",
+   "target": "decreto.del.presidente.della.repubblica:1967-01-05;18",
+   "d": [
+    114,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": " decreto del Presidente della Repubblica 5 gennaio 1967, n. 18, spettante ai dirigenti amministrativi in servizio all'estero, salvi i casi di applicazione dell'articolo 114, terzo comma, dello stesso "
+  },
+  {
+   "citing": "legge:1988-08-23;400",
+   "article": "Art. 26.",
+   "comma": "3-ter.",
+   "target": "legge:1941-04-22;633",
+   "d": [
+    174,
+    2,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Per le finalita' di cui al comma 3-bis sono utilizzate le somme affluite nel capitolo di cui all'articolo 174-bis, comma 2, lettera b), della legge 22 aprile 1941, n. 633, e successive modificazioni "
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1988-11-18;566",
+   "article": "Art. 2",
+   "comma": "3.",
+   "target": "decreto.del.presidente.della.repubblica:1988-11-18;566",
+   "d": [
+    4,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "article 4 has commi 1 to 9; comma 2 lists the category ratings the words name",
+   "context": "licenze o una sola licenza. Nella singola licenza sono indicate le abilitazioni conseguite per le varie categorie di aeromobili, quali risultano dal successivo articolo 4, comma 2."
+  },
+  {
+   "citing": "decreto.legge:1989-03-02;69",
+   "article": "Art. 10-bis.",
+   "comma": "2.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    77,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "L'imprenditore individuale che, alla data del 31 dicembre 1988, utilizzi i beni di cui all'articolo 77, comma 3-bis, del testo unico delle imposte sui redditi, approvato con decreto del Presidente del"
+  },
+  {
+   "citing": "decreto:1989-06-07;258",
+   "article": "Art. 10.",
+   "comma": "1.",
+   "target": "decreto:1989-06-07;258",
+   "d": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the words are 'art. 3, par. 1, quinto comma': a paragraph and sub-paragraph in the style of the EEC regulation the decree applies, not comma 5 of the decree's article 3",
+   "context": "essive disposizioni saranno fissate: le modalita' di controllo e gli organi incaricati di effettuarli; le modalita' per la tenuta della contabilita' di cui all'art. 3, par. 1, quinto comma, e per la t"
+  },
+  {
+   "citing": "decreto:1989-09-27;352",
+   "article": "Art. 3.",
+   "comma": "3.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    67,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Il fondo di ammortamento anticipato di cui all'art. 67, comma 3, del testo unico delle imposte sui redditi concorre a formare il reddito del periodo d'imposta in cui e' avvenuto il passaggio al regime"
+  },
+  {
+   "citing": "decreto:1989-09-27;352",
+   "article": "Art. 6.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "del regime forfetario di cui alle disposizioni dell'art. 2, comma 10, del decreto-legge n. 853 del 1984, ai quali non e' applicabile la disposizione di cui all'art. 50, comma 7, del testo unico delle "
+  },
+  {
+   "citing": "legge:1989-12-13;401",
+   "article": "Art. 6.",
+   "comma": "7.",
+   "target": "decreto.legge:1993-04-26;122",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "false positive",
+   "note": "comma 1-bis is there, inserted by the conversion law",
+   "context": "zia durante lo svolgimento di manifestazioni sportive specificamente indicate per un periodo da due a dieci anni, e puo' disporre la pena accessoria di cui all'articolo 1, comma 1-bis, lettera a), del"
+  },
+  {
+   "citing": "decreto.legge:1990-06-28;167",
+   "article": "Art. 7.",
+   "comma": "1-ter.",
+   "target": "decreto.del.presidente.della.repubblica:1973-09-29;605",
+   "d": [
+    13,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    8,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Per l'inosservanza degli obblighi stabiliti dai decreti emanati ai sensi del comma 1, del presente articolo, si applicano le sanzioni di cui all'articolo 13, comma 8, del decreto del Presidente della "
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1990-10-09;309",
+   "article": "Art. 122-bis.",
+   "comma": "",
+   "target": "decreto.del.presidente.della.repubblica:1990-10-09;309",
+   "d": [
+    117,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 117 was replaced in 2006 and has two commi",
+   "context": "ente del Consiglio dei Ministri o il Ministro da lui delegato in materia di politiche antidroga anche sulla base dei dati trasmessi dalle regioni ai sensi dell'articolo 117, comma 4, presenta annualme"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1990-11-28;384",
+   "article": "Art. 50.",
+   "comma": "8.",
+   "target": "decreto.del.presidente.della.repubblica:1990-11-28;384",
+   "d": [
+    68,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the comma is in Normattiva's text of the article: the source runs the commi together (comma 6: 'Agli operatori professionali dirigenti ...')",
+   "context": "Ai collaboratori coordinatori del ruolo amministrativo, nonche' agli operatori professionali dirigenti non ricompresi nell'articolo 68, comma 6, compete un'indennita' lorda, mensile, fissa e ricorrent"
+  },
+  {
+   "citing": "decreto.legislativo:1990-12-21;398",
+   "article": "Art. 10.",
+   "comma": "3.",
+   "target": "decreto.legislativo:1995-10-26;504",
+   "d": [
+    26,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    13,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "La dichiarazione di cui all'articolo 26, comma 13, del decreto legislativo n. 504 del 1995, e' presentata, in copia, anche alla regione competente per territorio, nel termine previsto dal medesimo com"
+  },
+  {
+   "citing": "decreto.legge:1991-01-12;6",
+   "article": "Art. 6-ter.",
+   "comma": "1.",
+   "target": "decreto.legge:1990-10-31;310",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "comma 4 was suppressed by the conversion law",
+   "context": "mine per l'approvazione del bilancio 1991 al 28 febbraio 1991, e' consentita, nelle more dell'approvazione del bilancio, la gestione con le facolta' di cui all'articolo 1, comma 4, del decreto-legge 3"
+  },
+  {
+   "citing": "decreto:1991-02-19;63",
+   "article": "Art. 4.",
+   "comma": "2.",
+   "target": "decreto:1991-02-19;63",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "uncertain",
+   "note": "article 5 of the decree has one comma; the bare 'art. 5, comma 3' may be the EEC regulation's",
+   "context": " ritirati dalla produzione a pascolo permanente estensivo puo' essere decisa anche da aziende non zootecniche che, pertanto, hanno diritto al premio di cui all'art. 5, comma 3. Sono esclusi dalla dest"
+  },
+  {
+   "citing": "legge:1991-12-30;413",
+   "article": "Art. 25.",
+   "comma": "7.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    67,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": " e' stata eseguita, le quote di ammortamento dei beni indicati nel comma 1 e le spese di manutenzione, riparazione, ammodernamento e trasformazione, di cui all'articolo 67, comma 7, del testo unico de"
+  },
+  {
+   "citing": "legge:1991-12-31;433",
+   "article": "Art. 1.",
+   "comma": "",
+   "target": "legge:1991-12-31;433",
+   "d": [
+    8,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 2 is there, printed '2 .'",
+   "context": "del consiglio dei ministri 15 gennaio 1991, pubblicato nella gazzetta ufficiale n. 17 del 21 gennaio 1991, nonche' per l'esecuzione degli interventi di cui all'articolo 8, comma 2, della presente legg"
+  },
+  {
+   "citing": "legge:1991-12-31;433",
+   "article": "Art. 5.",
+   "comma": "1.",
+   "target": "legge:1991-12-31;433",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 2 is there, printed '2 .'",
+   "context": " eventuale ricostruzione nel rispetto della normativa sismica, degli edifici di rilevanza strategica per la protezione civile e di tutti gli edifici di cui all'articolo 1, comma 2, lettera a), apparte"
+  },
+  {
+   "citing": "decreto.legislativo:1992-01-27;99",
+   "article": "Art. 14.",
+   "comma": "2.",
+   "target": "decreto.legislativo:1992-01-27;99",
+   "d": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "article 6 is one comma that lists the regions' tasks as points 1) to 6); the words name point 5), the yearly report",
+   "context": "I registri sono a disposizione delle autorita' competenti e deve esserne trasmessa annualmente copia alla Regione ai fini della relazione di cui all'art. 6, comma 5."
+  },
+  {
+   "citing": "decreto.legge:1992-09-19;384",
+   "article": "Art. 6.",
+   "comma": "10.",
+   "target": "decreto.del.presidente.della.repubblica:1973-09-29;600",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": " dell'applicazione del presente articolo, qualora i redditi risultassero, anche per effetto dell'applicazione degli indici di capacita' contributiva di cui all'articolo 2, secondo comma, del decreto d"
+  },
+  {
+   "citing": "decreto.legislativo:1992-12-29;517",
+   "article": "Art. 3-quinquies.",
+   "comma": "2.",
+   "target": "decreto.legislativo:1992-12-29;517",
+   "d": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 6 has four commi; 'articolo 6, commi 5 e 6' is the numbering of the directive the decree transposes; the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "e applicazioni di cui all'articolo 1, comma 2, lettere da a) ad f), gli importatori garantiscono che il fabbricante abbia rispettato le prescrizioni di cui all'articolo 6, commi 5 e 6."
+  },
+  {
+   "citing": "decreto.legge:1993-05-14;140",
+   "article": "Art. 1-bis.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1973-09-29;605",
+   "d": [
+    13,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Le pene pecuniarie indicate nell'articolo 48 del decreto del Presidente della Repubblica 29 settembre 1973, n. 600, e nell'articolo 13, comma terzo, del decreto del Presidente della Repubblica 29 sett"
+  },
+  {
+   "citing": "decreto.legge:1993-08-30;331",
+   "article": "Art. 62.",
+   "comma": "22.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    48,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Al fine di dare pratica attuazione al disposto di cui all'articolo 48, comma 6, del testo unico delle imposte sui redditi approvato con decreto del Presidente della Repubblica 22 dicembre 1986, n. 917"
+  },
+  {
+   "citing": "decreto.legge:1993-08-30;331",
+   "article": "Art. 66.",
+   "comma": "20.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    67,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "gge n. 58 del 1992; per i predetti beni trasferiti, relativamente al periodo di imposta 1993, non si tiene conto della riduzione dei coefficienti prevista dall'articolo 67, comma 2, del testo unico de"
+  },
+  {
+   "citing": "decreto.legislativo:1993-11-15;507",
+   "article": "Art. 61.",
+   "comma": "2.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    67,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "i consorzi per lo smaltimento dei rifiuti. Per le quote di ammortamento degli impianti e delle attrezzature si applicano i coefficienti stabiliti ai sensi dell'art. 67, comma 2, del testo unico delle "
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1994-04-18;382",
+   "article": "Art. 12.",
+   "comma": "3.",
+   "target": "legge:1990-08-07;241",
+   "d": [
+    14,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "o determinazioni concordate, e sia previsto l'accordo o l'atto di assenso comunque denominato delle pubbliche amministrazioni intervenute, si procede secondo l'art. 14, comma 2-bis, della legge 7 agos"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1994-04-18;382",
+   "article": "Art. 5.",
+   "comma": "3.",
+   "target": "legge:1990-08-07;241",
+   "d": [
+    14,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "o determinazioni concordate, e sia previsto l'accordo o l'atto di assenso comunque denominato delle pubbliche amministrazioni intervenute, si procede secondo l'art. 14, comma 2-bis, della legge 7 agos"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1994-04-20;367",
+   "article": "Art. 5.",
+   "comma": "2.",
+   "target": "regio.decreto:1923-11-18;2440",
+   "d": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "L'ordine di pagare, nei casi previsti dall'articolo 50, comma 4, del regio decreto 18 novembre 1923, n. 2440, puo' essere contestuale all'impegno. Nei casi in cui il pagamento non avvenga in unica sol"
+  },
+  {
+   "citing": "decreto.legislativo:1995-05-12;200",
+   "article": "Art. 8.",
+   "comma": "2.",
+   "target": "decreto.legislativo:1992-10-30;443",
+   "d": [
+    29,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "o, conservando l'anzianita' maturata nel ruolo degli ispettori prima della data di entrata in vigore del presente decreto, computa secondo quanto previsto dall'art. 29, comma 2, del decreto legislativ"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1995-07-31;395",
+   "article": "Art. 18.",
+   "comma": "3.",
+   "target": "decreto.legislativo:1995-05-12;195",
+   "d": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "embre 1994, n. 626, il tempo di lavoro retribuito e gli strumenti per l'espletamento delle funzioni, sono stabiliti nell'accordo nazionale quadro previsto dall'art. 3, settimo comma, del decreto legis"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1995-07-31;395",
+   "article": "Art. 25.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1995-05-12;195",
+   "d": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "o ogni sede centrale di ciascuna Amministrazione senza oneri finanziari aggiuntivi rispetto a quanto previsto dal presente decreto, con le procedure di cui all'art. 3, comma 7, del decreto legislativo"
+  },
+  {
+   "citing": "decreto:1995-10-20;527",
+   "article": "Art. 7.",
+   "comma": "1.",
+   "target": "decreto:1995-10-20;527",
+   "d": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "uncertain",
+   "note": "Normattiva's text of article 6 stops at comma 4 and keeps only loose inserted fragments of the later commi",
+   "context": "rogramma preveda l'ultimazione entro i ventiquattro mesi successivi alla prevista data del decreto di concessione provvisoria delle agevolazioni di cui all'articolo 6, comma 7 . Sono escluse da tale u"
+  },
+  {
+   "citing": "decreto:1995-10-20;527",
+   "article": "Art. 9.",
+   "comma": "1.",
+   "target": "decreto:1995-10-20;527",
+   "d": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    10,
+    1
+   ],
+   "verdict": "uncertain",
+   "note": "Normattiva's text of article 6 stops at comma 4 and keeps only loose inserted fragments of the later commi",
+   "context": "Entro sei mesi dalla data di ultimazione del programma di investimenti risultante dalla dichiarazione di cui all'art. 6, comma 10, l'impresa o la societa' di leasing trasmette alla banca concessionari"
+  },
+  {
+   "citing": "decreto.legislativo:1995-10-26;504",
+   "article": "Art. 22-bis.",
+   "comma": "5-quater.",
+   "target": "decreto.legislativo:1995-10-26;504",
+   "d": [
+    21,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    3
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "al primo periodo del comma 5-bis trovano applicazione, in quanto compatibili, le disposizioni del decreto del Ministro dell'economia e delle finanze di cui all'articolo 21, comma 6-ter, del presente t"
+  },
+  {
+   "citing": "decreto.legislativo:1995-10-26;504",
+   "article": "Art. 59.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1995-10-26;504",
+   "d": [
+    53,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    8,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "gelli applicati da detto ufficio, salvi i casi di assoluta necessita; c) omettono o redigono in modo incompleto o inesatto le dichiarazioni di cui agli articoli 53, comma 8, e 55, comma 2, non tengono"
+  },
+  {
+   "citing": "decreto:1995-11-24;517",
+   "article": "Art. 7.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    67,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "in corso alla data del 24 febbraio 1995. A decorrere dal medesimo esercizio, le spese di manutenzione, riparazione, ammodernamento e trasformazione, di cui all'art. 67, comma 7, del testo unico delle "
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1996-05-10;360",
+   "article": "Art. 3.",
+   "comma": "4.",
+   "target": "decreto.del.presidente.della.repubblica:1996-05-10;360",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 1 has three commi",
+   "context": "e del compenso per lavoro straordinario, a decorrere dal 1 luglio 1997 in corrispondenza all'attribuzione del nuovo trattamento stipendiale a regime di cui all'art. 1, comma 6."
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1996-12-21;696",
+   "article": "Art. 2.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1999-07-22;261",
+   "d": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "lora realizzino un volume di affari annuo superiore a cinquanta milioni di lire . tt-bis) le prestazioni di servizi effettuate dalle imprese di cui all'articolo 23, comma 2, del decreto legislativo 22"
+  },
+  {
+   "citing": "legge:1996-12-23;662",
+   "article": "Art. 3.",
+   "comma": "40.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    44,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Ai fini dell'applicazione dell'articolo 44, comma 3, del testo unico delle imposte sui redditi, approvato con decreto del Presidente della Repubblica 22 dicembre 1986, n. 917, riguardante la qualifica"
+  },
+  {
+   "citing": "decreto.legislativo:1997-05-26;173",
+   "article": "Art. 16.",
+   "comma": "9.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    71,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "ota integrativa. Alle svalutazioni dei crediti nei confronti di assicurati determinate in conformita' al presente comma si applicano le disposizioni di cui all'articolo 71, commi 3 e 5, del decreto de"
+  },
+  {
+   "citing": "decreto:1997-07-07;274",
+   "article": "Art. 6.",
+   "comma": "1.",
+   "target": "legge:1994-01-25;82",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "otivato della giunta della camera di commercio o della commissione provinciale per l'artigianato, previo esperimento delle procedure di cui ai commi 4 e 5 dell'articolo 5 della legge 25 gennaio 1994, "
+  },
+  {
+   "citing": "decreto.del.presidente.del.consiglio.dei.ministri:1997-07-30;365",
+   "article": "Art. 1.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1993-12-07;517",
+   "d": [
+    9,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    8,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "article 9 amends article 8 of D.Lgs. 502/1992 and adds its comma 8; the words name that comma through the amending article",
+   "context": "A far data dalla pubblicazione del presente regolamento ed entro sessanta giorni dalla pubblicazione dei provvedimenti regionali che, ai sensi dell'articolo 9, comma 8, del decreto legislativo 7 dicem"
+  },
+  {
+   "citing": "legge:1997-08-07;266",
+   "article": "Art. 8.",
+   "comma": "3.",
+   "target": "decreto.legge:1995-06-23;244",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the whole article 1 is repealed (note of 2012); the act's 'Art. 01' shares its number in the model, so the reference is reported as a missing comma",
+   "context": "ttuare. Il decreto, inoltre, stabilisce le condizioni per l'accesso automatico alla agevolazioni da parte dei beneficiari sulla base delle procedure di cui all'articolo 1, comma 2, decreto legge 23 gi"
+  },
+  {
+   "citing": "decreto.legislativo:1997-12-15;446",
+   "article": "Art. 11.",
+   "comma": "1-bis.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    48,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "sono ammesse in deduzione le indennita' di trasferta previste contrattualmente, per la parte che non concorre a formare il reddito del dipendente ai sensi dell'articolo 48, comma 5, del testo unico de"
+  },
+  {
+   "citing": "decreto.legislativo:1997-12-18;471",
+   "article": "Art. 8.",
+   "comma": "3-quater.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    167,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    8,
+    4
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Quando l'omissione o incompletezza riguarda la segnalazione prevista dall'articolo 167, comma 8-quater, terzo periodo, del testo unico sulle imposte sui redditi, approvato con decreto del Presidente d"
+  },
+  {
+   "citing": "legge:1997-12-27;449",
+   "article": "Art. 29.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "bilita' limitata, per azioni e in accomandita per azioni che, entro il 1 settembre 1998, assegnano ai soci beni immobili, diversi da quelli indicati nell'articolo 40, comma 2, primo periodo, del testo"
+  },
+  {
+   "citing": "legge:1997-12-27;449",
+   "article": "Art. 30.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "L'imprenditore individuale che alla data del 30 settembre 1997 utilizza beni immobili strumentali di cui all'articolo 40, comma 2, primo periodo, del testo unico delle imposte sui redditi, approvato c"
+  },
+  {
+   "citing": "legge:1997-12-27;449",
+   "article": "Art. 32.",
+   "comma": "13.",
+   "target": "legge:1997-05-15;127",
+   "d": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    17,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the comma is in Normattiva's text of the article: the source runs the commi together",
+   "context": "La previsione di cui al comma 17 dell'articolo 6 della legge 15 maggio 1997, n. 127, si applica altresi' al personale non sanitario delle aziende unita' sanitarie locali, inquadrato in maniera difform"
+  },
+  {
+   "citing": "legge:1997-12-27;449",
+   "article": "Art. 59.",
+   "comma": "3.",
+   "target": "decreto.legislativo:1997-09-02;314",
+   "d": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the comma is in the text this article inserts into another act; the words name it through the amending article",
+   "context": ", come modificato dall'articolo 5 del decreto legislativo 2 settembre 1997, n. 314, nel rispetto dei requisiti di eta' ivi previsti, nonche' in conformita' all'articolo 6, comma 4, lettera b), del cit"
+  },
+  {
+   "citing": "decreto.legge:1998-01-30;6",
+   "article": "Art. 14.",
+   "comma": "14-bis.",
+   "target": "legge:1997-05-15;127",
+   "d": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    21,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the comma is in Normattiva's text of the article: the source runs the commi together",
+   "context": "In deroga a quanto disposto dall'articolo 6, comma 21, della legge 15 maggio 1997, n. 127, gli enti locali di cui al comma 1 dell'articolo 12 possono utilizzare le graduatorie concorsuali ancora effic"
+  },
+  {
+   "citing": "legge:1998-05-04;133",
+   "article": "Art. 8.",
+   "comma": "1.",
+   "target": "legge:1998-05-04;133",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "L'indennita' corrisposta ai sensi dell'articolo 2, comma 4, e' attribuita, per il periodo successivo alla data di entrata in vigore della presente legge, anche agli uditori giudiziari destinati, a dec"
+  },
+  {
+   "citing": "decreto.ministeriale:1998-05-29;226",
+   "article": "Art. 1.",
+   "comma": "",
+   "target": "decreto.legislativo:1993-12-07;517",
+   "d": [
+    18,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "itto ai sensi dell'articolo 6 del decreto del Presidente della Repubblica 31 luglio 1980, n. 620, dell'articolo 48 della legge 23 dicembre 1978, n. 833, e dell'articolo 18, comma 7, del decreto legisl"
+  },
+  {
+   "citing": "legge:1998-07-30;301",
+   "article": "Art. 3.",
+   "comma": "6.",
+   "target": "decreto.del.presidente.della.repubblica:1972-10-26;633",
+   "d": [
+    72,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Qualora le istituzioni della OSCE acquistino o usufruiscano in Italia di beni o servizi di valore superiore al limite stabilito ai sensi del quarto comma dell'articolo 72 del decreto del Presidente de"
+  },
+  {
+   "citing": "decreto:1998-10-28;446",
+   "article": "Art. 1.",
+   "comma": "1.",
+   "target": "decreto.legge:1995-06-23;244",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the whole article 1 is repealed (note of 2012); the act's 'Art. 01' shares its number in the model, so the reference is reported as a missing comma",
+   "context": "1997, n. 266, le piccole e medie imprese operanti nei settori delle attivita' estrattive, manifatturiere e dei servizi destinatarie degli interventi di cui all'articolo 1, comma 2, del decreto-legge 2"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1999-03-16;254",
+   "article": "Art. 23.",
+   "comma": "6.",
+   "target": "decreto.legislativo:1995-05-12;195",
+   "d": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "lo e individuati da ciascuna Amministrazione, senza oneri finanziari aggiuntivi rispetto a quanto previsto dal presente decreto, con le procedure previste dall'articolo 3, comma 7, del decreto legisla"
+  },
+  {
+   "citing": "decreto.legislativo:1999-04-13;112",
+   "article": "Art. 22.",
+   "comma": "1-ter.",
+   "target": "decreto.legislativo:1999-04-13;112",
+   "d": [
+    17,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    3
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": " La restituzione ovvero il riversamento sono effettuati al netto dell'importo delle spese di notificazione, determinate ai sensi dell'articolo 17, comma 7-ter, trattenute dall'agente della riscossione"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1999-08-31;394",
+   "article": "Art. 40.",
+   "comma": "18.",
+   "target": "decreto.legislativo:1999-08-04;345",
+   "d": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the comma is in the text this article inserts into another act; the words name it through the amending article",
+   "context": " la richiesta della predetta dichiarazione deve essere corredata dall'autorizzazione rilasciata dalla Direzione provinciale del lavoro competente ai sensi dell'articolo 6, comma 2, del decreto legisla"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1999-12-14;558",
+   "article": "Art. 5.",
+   "comma": "1.",
+   "target": "legge:1993-12-29;580",
+   "d": [
+    8,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    13,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Fermo restando quanto previsto dall'articolo 8, comma 13, della legge 29 dicembre 1993, n. 580, e dalla legge 27 febbraio 1978, n. 49 nonche' dall'articolo 15 del decreto legislativo 30 aprile 1998, n"
+  },
+  {
+   "citing": "decreto:2000-08-09;316",
+   "article": "Art. 8.",
+   "comma": "1.",
+   "target": "legge:1955-02-12;77",
+   "d": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "stro informatico in conformita' dei decreti di cancellazione e di sospensione della pubblicazione dei protesti emessi dal presidente del tribunale a norma dell'articolo 3, quinto comma, della legge n."
+  },
+  {
+   "citing": "decreto.legislativo:2000-10-05;334",
+   "article": "Art. 22-bis.",
+   "comma": "5.",
+   "target": "decreto.legislativo:2000-10-05;334",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "In relazione alle eventuali posizioni soprannumerarie sulla dotazione organica del ruolo dei commissari, di cui all'articolo 1, comma 3, e alla tabella 1, e' reso indisponibile un eguale numero di pos"
+  },
+  {
+   "citing": "legge:2000-11-21;342",
+   "article": "Art. 22.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    71,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "finanziari di cui al decreto legislativo 27 gennaio 1992, n. 87, e successive modificazioni, l'ammontare del fondo di copertura di rischi su crediti di cui all'articolo 71, comma 3, del testo unico de"
+  },
+  {
+   "citing": "legge:2000-11-21;342",
+   "article": "Art. 22.",
+   "comma": "2.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    71,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "e trasferito non va computato ai fini della determinazione del 5 per cento del valore dei crediti risultanti in bilancio alla fine di ogni esercizio di cui all'articolo 71, comma 3, quinto periodo, de"
+  },
+  {
+   "citing": "decreto.legge:2000-11-24;341",
+   "article": "Art. 23.",
+   "comma": "2.",
+   "target": "legge:1998-05-04;133",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "trati applicati in altro distretto, ai sensi dell'articolo 110, comma 3, del regio decreto 30 gennaio 1941, n. 12, si applicano i benefici giuridici di cui all'articolo 5, comma 4, della legge 4 maggi"
+  },
+  {
+   "citing": "legge:2000-11-24;340",
+   "article": "Art. 35.",
+   "comma": "2.",
+   "target": "decreto.legislativo:2010-03-04;28",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "gricoltura della provincia autonoma di Bolzano si intende sostituita all'ispettorato provinciale dell'agricoltura. Alla proposizione della domanda si applica l'articolo 5, comma 1-bis, del decreto leg"
+  },
+  {
+   "citing": "decreto:2000-12-21;452",
+   "article": "Art. 17.",
+   "comma": "2.",
+   "target": "decreto.legislativo:2000-05-03;130",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the comma is in the text this article inserts into another act; the words name it through the amending article",
+   "context": "slativo n. 130 del 2000, e dei relativi decreti attuativi; del nucleo fanno altresi' parte i coniugi non legalmente separati e gli altri soggetti previsti dall'articolo 2, comma 3, del medesimo decret"
+  },
+  {
+   "citing": "decreto.legislativo:2000-12-22;395",
+   "article": "Art. 12.",
+   "comma": "3.",
+   "target": "decreto.legislativo:2000-12-22;395",
+   "d": [
+    4,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    10,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "equisito di cui all'articolo 6 non e' stato reintegrato, l'autorita' competente di cui all'articolo 3, comma 1, procede alla cancellazione dall'albo di cui all'articolo 4, comma 10 alla revoca della l"
+  },
+  {
+   "citing": "decreto.legislativo:2000-12-28;443",
+   "article": "Articolo 76",
+   "comma": "3.",
+   "target": "decreto.legislativo:2000-12-28;443",
+   "d": [
+    4,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the decree is the legislative half of the consolidated text on administrative documents: article 4 shows commi 1 and 2 as empty place-holders, their text being in D.P.R. 445/2000",
+   "context": "Le dichiarazioni sostitutive rese ai sensi degli articoli 46 e 47 e le dichiarazioni rese per conto delle persone indicate nell'articolo 4, comma 2, sono considerate come fatte a pubblico ufficiale."
+  },
+  {
+   "citing": "decreto:2001-02-06;110",
+   "article": "Art. 2.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1996-03-19;242",
+   "d": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the comma is in the text this article inserts into another act; the words name it through the amending article",
+   "context": "Ai fini dell'applicazione dell'articolo 10, comma 4, del decreto legislativo 19 marzo 1996, n. 242, per l'Amministrazione forestale si considerano aree operative, riservate e con esigenze analoghe: a)"
+  },
+  {
+   "citing": "decreto.legislativo:2001-02-28;87",
+   "article": "Art. 11.",
+   "comma": "6.",
+   "target": "decreto.legislativo:2001-02-28;87",
+   "d": [
+    14,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the words sit in an article that article 11 inserts into another decree; the article 14 they name is that decree's",
+   "context": "Agli ispettori superiori \"scelti\" possono essere affidate, nell'ambito delle funzioni di cui all'articolo 14, comma 2, funzioni vicarie del responsabile di unita' organiche operative in cui, oltre al "
+  },
+  {
+   "citing": "legge:2001-03-29;86",
+   "article": "Art. 1.",
+   "comma": "3.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    48,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "o privato fino ad un importo massimo di lire 1.000.000 mensili per un periodo non superiore a trentasei mesi. Al rimborso di cui al presente comma si applica l'articolo 48, comma 5, del testo unico de"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2001-04-04;235",
+   "article": "Art. 2.",
+   "comma": "5.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    111,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    5
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Se il circolo o l'associazione non si conforma alle clausole previste dall'articolo 111, comma 4-quinquies, del testo unico delle imposte sui redditi, l'esercizio dell'attivita' di somministrazione di"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2001-04-04;235",
+   "article": "Art. 2.",
+   "comma": "6.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    111,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    5
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "erito alla sussistenza dell'adesione agli enti di cui all'articolo 3, comma 6, lettera e), della legge, nonche' alla sussistenza delle condizioni previste dall'articolo 111, comma 4-quinquies, del tes"
+  },
+  {
+   "citing": "decreto:2001-04-13;162",
+   "article": "Art. 4.",
+   "comma": "5.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "in aree fabbricabili aventi la stessa destinazione urbanistica, aree non fabbricabili, fabbricati non strumentali, nonche' fabbricati strumentali ai sensi dell'articolo 40, comma 2, primo periodo del "
+  },
+  {
+   "citing": "decreto:2001-04-13;162",
+   "article": "Art. 4.",
+   "comma": "7.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    67,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    10,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "I beni a deducibilita' limitata di cui agli articoli 67, comma 10-bis e 121-bis del testo unico delle imposte sui redditi approvato con decreto del Presidente della Repubblica 22 dicembre 1986, n. 917"
+  },
+  {
+   "citing": "decreto.legislativo:2001-05-04;207",
+   "article": "Art. 19.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2001-05-04;207",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the comma is in Normattiva's text of the article: the source runs the commi together",
+   "context": " alla persona di cui al presente decreto, stabiliscono, nell'ambito di livelli territoriali ottimali previamente individuati nelle sedi concertative di cui all'articolo 2, comma 3, i criteri per la co"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2001-05-23;316",
+   "article": "Art. 22.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:2001-05-23;316",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "article 1 has a comma 2, and the 'articolo 1, comma 2, lettera a)' of this list is another text's: the positions of the ministerial decree named just before",
+   "context": "no 17 marzo 2001 e, per l'anno 2003, nell'articolo 3 del decreto del Ministro dell'interno 14 maggio 2003: anno 2002: a) posizione funzionale di cui all'articolo 1, comma 2, lettera a): 100; b) posizi"
+  },
+  {
+   "citing": "decreto:2001-05-23;278",
+   "article": "Art. 4.",
+   "comma": "1.",
+   "target": "legge:1993-12-29;580",
+   "d": [
+    8,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    8,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Fermo restando quanto disposto dagli articoli 2 e 4 della legge 4 gennaio 1968, n. 15, le certificazioni e le attestazioni rilasciate ai sensi dell'articolo 8, comma 8, lettera b), della legge 29 dice"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2001-06-06;380",
+   "article": "Art. 13.",
+   "comma": "2.",
+   "target": "decreto.del.presidente.della.repubblica:2001-06-06;380",
+   "d": [
+    21,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 21 was replaced in 2011 and has one comma",
+   "context": "La regione disciplina l'esercizio dei poteri sostitutivi di cui all'articolo 21, comma 2, per il caso di mancato rilascio del permesso di costruire entro i termini stabiliti."
+  },
+  {
+   "citing": "decreto.legislativo:2001-06-08;325",
+   "article": "Art. 54.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2001-06-08;325",
+   "d": [
+    27,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the decree is the legislative half of the consolidated text on expropriation: article 27 shows commi 1 to 3 as empty place-holders, their text being in D.P.R. 327/2001",
+   "context": "Decorsi trenta giorni dalla comunicazione prevista dall'articolo 27, comma 2, il proprietario espropriato, il promotore dell'espropriazione o il terzo che ne abbia interesse puo' impugnare innanzi all"
+  },
+  {
+   "citing": "decreto:2001-06-08;282",
+   "article": "Art. 1.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    71,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": " cui al decreto legislativo 27 gennaio 1992, n. 87, possono trasferire, in tutto o in parte, l'ammontare del fondo di copertura di rischi su crediti di cui all'articolo 71, comma 3, del testo unico de"
+  },
+  {
+   "citing": "decreto:2001-06-08;282",
+   "article": "Art. 2.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    71,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "iva ai sensi dell'articolo 1 non deve essere computato nel limite del 5 per cento dei crediti risultanti in bilancio alla fine di ogni esercizio, ai sensi dell'articolo 71, comma 3, quinto periodo, de"
+  },
+  {
+   "citing": "decreto.legge:2001-09-18;347",
+   "article": "Art. 9.",
+   "comma": "4.",
+   "target": "decreto.del.presidente.della.repubblica:1990-10-09;309",
+   "d": [
+    43,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Per i farmaci analgesici oppiacei, utilizzati nella terapia del dolore di cui all'articolo 43, comma 3-bis, del testo unico delle leggi in materia di disciplina degli stupefacenti e sostanze psicotrop"
+  },
+  {
+   "citing": "decreto.legge:2001-09-25;350",
+   "article": "Art. 13.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    76,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "lle entrate, da pubblicare nella Gazzetta Ufficiale della Repubblica italiana entro il 31 ottobre 2001, sulla base della media dei cambi fissati, ai sensi dell'articolo 76, comma 7, del testo unico de"
+  },
+  {
+   "citing": "decreto.legge:2001-09-25;350",
+   "article": "Art. 14.",
+   "comma": "2.",
+   "target": "decreto.legge:1990-06-28;167",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "icoli 1, commi 1 e 2, e 3-ter del decreto-legge n. 167 del 1990, gli intermediari non effettuano le comunicazioni all'amministrazione finanziaria previste dall'articolo 1, comma 3, del decreto-legge n"
+  },
+  {
+   "citing": "decreto:2001-10-22;408",
+   "article": "Art. 6.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    67,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "in corso alla data del 10 dicembre 2000. A decorrere dal medesimo esercizio, le spese di manutenzione, riparazione, ammodernamento e trasformazione, di cui all'articolo 67, comma 7, del testo unico de"
+  },
+  {
+   "citing": "legge:2001-12-28;448",
+   "article": "Art. 20.",
+   "comma": "3.",
+   "target": "legge:1991-12-31;433",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 2 is there, printed '2 .'",
+   "context": "Il personale tecnico di cui al comma 1, conseguiti gli obiettivi di cui alle lettere b), e) e i-bis) del comma 2 dell'articolo 1 della legge 31 dicembre 1991, n. 433, e successive modificazioni, puo' "
+  },
+  {
+   "citing": "legge:2001-12-28;448",
+   "article": "Art. 22.",
+   "comma": "11.",
+   "target": "decreto.legislativo:2001-03-30;165",
+   "d": [
+    29,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "erimento di incarichi di presidenza. A tale fine il 50 per cento dei posti disponibili e' riservato a coloro che beneficiano della riserva dei posti di cui all'articolo 29, comma 3, del citato decreto"
+  },
+  {
+   "citing": "legge:2001-12-28;448",
+   "article": "Art. 22.",
+   "comma": "8.",
+   "target": "decreto.legislativo:2001-03-30;165",
+   "d": [
+    29,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Nel primo corso concorso per il reclutamento dei dirigenti scolastici, di cui all'articolo 29, comma 3, del decreto legislativo 30 marzo 2001, n. 165, il periodo di formazione ha una durata di nove me"
+  },
+  {
+   "citing": "legge:2001-12-28;448",
+   "article": "Art. 22.",
+   "comma": "9.",
+   "target": "decreto.legislativo:2001-03-30;165",
+   "d": [
+    29,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Il reclutamento dei presidi incaricati nel primo corso concorso, di cui all'articolo 29, comma 3, del citato decreto legislativo n. 165 del 2001, attraverso l'esame di ammissione loro riservato nonche"
+  },
+  {
+   "citing": "decreto:2002-04-19;86",
+   "article": "Art. 3.",
+   "comma": "2.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    67,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": " comma 1, le quote di ammortamento, anche finanziario, dei beni rivalutati e le spese di manutenzione, riparazione, ammodernamento e trasformazione, di cui all'articolo 67, comma 7, del testo unico de"
+  },
+  {
+   "citing": "decreto.legge:2002-09-24;209",
+   "article": "Art. 1.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "inazione del valore minimo delle partecipazioni, che costituiscono immobilizzazioni finanziarie, in societa' non negoziate in mercati regolamentati di cui agli articoli 61, comma 3, e 66, comma 1-bis,"
+  },
+  {
+   "citing": "decreto.legislativo:2002-12-19;297",
+   "article": "Art. 3.",
+   "comma": "2.",
+   "target": "decreto.legislativo:2002-12-19;297",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "article 1 replaces article 1 of D.Lgs. 181/2000; comma 2, letter c), is in the text it inserts, and the words name it",
+   "context": "Gli interessati all'accertamento della condizione di cui all'articolo 1, comma 2, lettera c), sono tenuti a presentarsi presso il servizio competente per territorio entro centottanta giorni dalla data"
+  },
+  {
+   "citing": "decreto.legislativo:2003-03-14;65",
+   "article": "Art. 19.",
+   "comma": "3.",
+   "target": "decreto.legislativo:1997-02-03;52",
+   "d": [
+    37,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": " disposizioni di cui al comma 2 si applicano anche per lo smaltimento dei preparati pericolosi prodotti o immessi sul mercato contenenti le sostanze di cui all'articolo 37, comma 3, del decreto legisl"
+  },
+  {
+   "citing": "legge:2003-04-07;80",
+   "article": "Art. 4.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    76,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": " in modo forfetario secondo i criteri predetti, e le altre imprese si applica, ricorrendone le altre condizioni, la disciplina del valore normale prevista dall'articolo 76, comma 5, del testo unico de"
+  },
+  {
+   "citing": "decreto.legislativo:2003-06-23;195",
+   "article": "Art. 3.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2003-06-23;195",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "'articolo 2, primo capoverso, comma 2' is comma 2 of the article 8-bis that article 2 inserts",
+   "context": "i mesi dalla data di entrata in vigore del presente decreto. Tali soggetti sono tenuti a conseguire un attestato di frequenza al corsi di formazione di cui all'articolo 2, primo capoverso, comma 2, en"
+  },
+  {
+   "citing": "decreto.legislativo:2003-06-23;195",
+   "article": "Art. 3.",
+   "comma": "2.",
+   "target": "decreto.legislativo:2003-06-23;195",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "'articolo 2, primo capoverso, comma 2' is comma 2 of the article 8-bis that article 2 inserts",
+   "context": "Fino all'istituzione dei corsi di formazione di cui all'articolo 2, primo capoverso, comma 2, possono svolgere l'attivita' di addetto o di responsabile del servizio di prevenzione e protezione coloro "
+  },
+  {
+   "citing": "decreto.legislativo:2003-08-01;259",
+   "article": "Art. 76.",
+   "comma": "",
+   "target": "decreto.legislativo:2003-08-01;259",
+   "d": [
+    19,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "a heading of the 2021 rewrite that records where the rule stood before ('ex ... art. 19, comma 7 cod 2003'): a deliberate pointer to the old text",
+   "context": " (ex art. 65 eecc, art. 19, comma 7 cod 2003) (Procedura per l'individuazione dei mercati transnazionali) "
+  },
+  {
+   "citing": "decreto.legge:2003-09-30;269",
+   "article": "Art. 13.",
+   "comma": "49.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    64,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "ale sociale dei confidi, comunque costituiti, e i contributi a questi versati costituiscono per le imprese consorziate o socie oneri contributivi ai sensi dell'articolo 64, comma 4, del testo unico de"
+  },
+  {
+   "citing": "decreto.legislativo:2003-10-16;288",
+   "article": "Art. 11.",
+   "comma": "3.",
+   "target": "decreto.legislativo:2022-12-23;200",
+   "d": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    3
+   ],
+   "verdict": "false positive",
+   "note": "comma 1-ter is in the article's text",
+   "context": "riennale IRCCS approvata dal Ministero della salute, previo parere del Comitato tecnico sanitario - Sezione per la ricerca sanitaria. Gli obiettivi, di cui all'articolo 3, comma 1-ter del decreto legi"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2003-11-19;348",
+   "article": "Art. 2.",
+   "comma": "2.",
+   "target": "decreto.del.presidente.della.repubblica:2001-05-24;254",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the words say 'n. 254 del 2001', the regulation on university foundations, whose article 5 has one comma; the police pay decree they mean is another; the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "egno funzionale pensionabile di cui all'articolo 5, comma 2, del decreto del Presidente della Repubblica n. 140 del 2001, fermi restando i requisiti di cui all'articolo 5, comma 3, del decreto del Pre"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2003-12-30;397",
+   "article": "Art. 31.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    10,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "ssi, nonche' i criteri per la determinazione dei quantitativi minimi negoziabili, che non potranno essere comunque inferiori a quelli determinati ai sensi dell'articolo 61, comma 10, del decreto legis"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2003-12-30;397",
+   "article": "Art. 32.",
+   "comma": "3.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Il difetto dei requisiti di onorabilita' e professionalita' dei soggetti che svolgono funzioni di amministrazione, direzione e controllo di cui all'articolo 61, comma 3, del decreto legislativo n. 58/"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2003-12-30;397",
+   "article": "Art. 32.",
+   "comma": "4.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Le comunicazioni di cui all'articolo 61, comma 6, del decreto legislativo n. 58/1998 sono effettuate anche al Tesoro e alla Banca d'Italia. Si applica l'articolo 61, comma 7, del decreto legislativo n"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2003-12-30;397",
+   "article": "Art. 32.",
+   "comma": "4.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Le comunicazioni di cui all'articolo 61, comma 6, del decreto legislativo n. 58/1998 sono effettuate anche al Tesoro e alla Banca d'Italia. Si applica l'articolo 61, comma 7, del decreto legislativo n"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2003-12-30;397",
+   "article": "Art. 37.",
+   "comma": "3.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "tivo conseguimento delle finalita' indicate nell'articolo 35, comma 1, e che sia conforme a quanto stabilito dal regolamento emanato dalla CONSOB ai sensi dell'articolo 61, comma 2, del decreto legisl"
+  },
+  {
+   "citing": "decreto.legislativo:2004-01-08;3",
+   "article": "Art. 6.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1999-07-30;300",
+   "d": [
+    54,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Fino alla data di entrata in vigore delle norme regolamentari di cui all'articolo 54, comma 4, del decreto legislativo 30 luglio 1999, n. 300, come modificato dall'articolo 1 del presente decreto, con"
+  },
+  {
+   "citing": "decreto.legislativo:2004-01-22;33",
+   "article": "Art. 11.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2004-01-22;33",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 4 is in the article's text ('Il consiglio di amministrazione opera con la nomina della maggioranza dei suoi componenti')",
+   "context": "i amministrazione nella composizione vigente alla medesima data. Qualora alla predetta scadenza il consiglio di amministrazione non sia operativo ai sensi dell'articolo 5, comma 4, il Ministro per i b"
+  },
+  {
+   "citing": "decreto.legge:2004-08-03;220",
+   "article": "Art. 3-quinquies.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2000-10-05;334",
+   "d": [
+    57,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Il termine di cui all'articolo 57, comma 5, del decreto legislativo 5 ottobre 2000, n. 334, e' prorogato al 31 dicembre 2007."
+  },
+  {
+   "citing": "decreto:2004-09-01;264",
+   "article": "Art. 1.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2001-05-18;275",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the comma is in the text this article inserts into another act; the words name it through the amending article",
+   "context": "e II, e' cosi' integrata, relativamente al procedimento amministrativo di competenza del Servizio C.I.T.E.S. del Corpo forestale dello Stato che, ai sensi dell'articolo 2, comma 5, del decreto legisla"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2004-12-22;340",
+   "article": "Art. 11.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:2004-12-22;340",
+   "d": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 10 has three commi, in its original text too",
+   "context": "one contenente un riepilogo di tutti i treni effettuati, le lettere di vettura comprovanti i treni effettuati, nonche' l'eventuale documentazione ai sensi dell'articolo 10, comma 4, con modalita' che "
+  },
+  {
+   "citing": "decreto:2005-07-01;178",
+   "article": "Art. 9.",
+   "comma": "8.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    17,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "a' contributiva mancante per il diritto alla pensione di anzianita'; 2) l'importo delle ritenute di legge sull'assegno straordinario, cosi' come stabilito dall'articolo 17, comma 4-bis, del decreto de"
+  },
+  {
+   "citing": "decreto.legislativo:2005-10-13;217",
+   "article": "Art. 105.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2005-10-13;217",
+   "d": [
+    104,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "zione e del tirocinio; c) dichiarino di rinunciare al corso e al tirocinio; d) non superino il periodo di tirocinio, salvo quanto previsto dall'articolo 104, comma 4; e) siano stati per qualsiasi moti"
+  },
+  {
+   "citing": "legge:2005-12-23;266",
+   "article": "Art. 1.",
+   "comma": "422.",
+   "target": "decreto.legislativo:1995-10-26;504",
+   "d": [
+    21,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    3
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "L'importo previsto dall'articolo 21, comma 6-ter, del testo unico di cui al decreto legislativo 26 ottobre 1995, n. 504, come modificato dal comma 520 dell'articolo 1 della legge 30 dicembre 2004, n. "
+  },
+  {
+   "citing": "legge:2005-12-23;266",
+   "article": "Art. 1.",
+   "comma": "451.",
+   "target": "decreto.legge:2002-09-24;209",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    3
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Le risorse finanziarie previste dall'articolo 2, comma 3-ter, del decreto-legge 24 settembre 2002, n. 209, convertito, con modificazioni, dalla legge 22 novembre 2002, n. 265, come rimodulate dall'art"
+  },
+  {
+   "citing": "legge:2005-12-28;262",
+   "article": "Art. 26.",
+   "comma": "3.",
+   "target": "legge:1982-08-12;576",
+   "d": [
+    4,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Sono trasferite all'ISVAP le funzioni del Ministro delle attivita' produttive previste dagli articoli 4, sesto comma, e 6, quarto comma, della legge 12 agosto 1982, n. 576, e successive modificazioni,"
+  },
+  {
+   "citing": "decreto.legge:2005-12-30;273",
+   "article": "Art. 19-bis.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2005-09-06;206",
+   "d": [
+    58,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "L'art. 58, comma 2, del codice del consumo di cui al decreto legislativo 6 settembre 2005, n. 206, si applica anche in deroga alle norme di cui al decreto legislativo 30 giugno 2003, n. 196."
+  },
+  {
+   "citing": "decreto.legislativo:2006-04-03;152",
+   "article": "Art. 221.",
+   "comma": "4.",
+   "target": "decreto.legislativo:2006-04-03;152",
+   "d": [
+    198,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "false positive",
+   "note": "comma 2-bis is there, printed '2-bis)'",
+   "context": "cordato. Gli utilizzatori possono tuttavia conferire al servizio pubblico i suddetti imballaggi e rifiuti di imballaggio ovvero secondo le modalita' di cui all'articolo 198, comma 2-bis. PERIODO SOPPR"
+  },
+  {
+   "citing": "decreto.legislativo:2006-04-03;152",
+   "article": "Art. 261-bis.",
+   "comma": "13.",
+   "target": "decreto.legislativo:2006-04-03;152",
+   "d": [
+    237,
+    11,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 237-undecies has three commi",
+   "context": "eato, chiunque, nell'esercizio di un impianto autorizzato di incenerimento o coincenerimento, avendo conseguito in sede di autorizzazione le deroghe di cui all'articolo 237-undecies, comma 6, non risp"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2007-05-14;89",
+   "article": "Art. 6.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2004-01-22;42",
+   "d": [
+    132,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "erra mondiale previsto all'articolo 4, comma 2, della legge 7 marzo 2001, n. 78; e) l'Osservatorio nazionale per la qualita' del paesaggio previsto all'articolo 132, comma 4, del decreto legislativo 2"
+  },
+  {
+   "citing": "decreto.legge:2007-10-01;159",
+   "article": "Art. 46.",
+   "comma": "1.",
+   "target": "legge:1990-08-07;241",
+   "d": [
+    14,
+    3,
+    0,
+    0
+   ],
+   "target_comma": [
+    9,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "imento di autorizzazione si conclude nel termine massimo di duecento giorni dalla data di presentazione della relativa istanza. L'autorizzazione, ai sensi dell'articolo 14-ter, comma 9, della legge 7 "
+  },
+  {
+   "citing": "decreto:2007-10-12;237",
+   "article": "Art. 6.",
+   "comma": "4.",
+   "target": "decreto.legislativo:2005-10-13;217",
+   "d": [
+    16,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "nibili. I posti rimasti comunque scoperti sono devoluti, fino alla data d'inizio dei rispettivi corsi di formazione professionale, secondo quanto previsto dall'articolo 16, comma 5, del decreto legisl"
+  },
+  {
+   "citing": "decreto.legislativo:2007-11-09;206",
+   "article": "Art. 55.",
+   "comma": "2-quater.",
+   "target": "decreto.legislativo:2007-11-09;206",
+   "d": [
+    52,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "non oltre il 17 gennaio 2014, impartita da «Fachhochschulen» nella Repubblica federale di Germania per un periodo di tre anni, conforme ai requisiti di cui all'articolo 52, comma 2, e idonea all'acces"
+  },
+  {
+   "citing": "legge:2007-12-24;244",
+   "article": "Art. 1.",
+   "comma": "304.",
+   "target": "legge:1992-02-26;211",
+   "d": [
+    9,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    306,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "'come modificato dal comma 306' is comma 306 of the citing article; article 9 of the 1992 law is named whole",
+   "context": "se del Fondo sono destinate alle finalita' di cui all'articolo 1, comma 1031, della legge 27 dicembre 2006, n. 296, come modificato dal comma 306, e di cui all'articolo 9 della legge 26 febbraio 1992,"
+  },
+  {
+   "citing": "decreto.legge:2007-12-31;248",
+   "article": "Art. 9.",
+   "comma": "2-bis.",
+   "target": "decreto.legislativo:2005-02-10;30",
+   "d": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "ente decreto e pubblica la relativa lista. Ai fini della riduzione della protezione complementare, nella misura di sei mesi per ogni anno solare, ai sensi dell'articolo 61, comma 4, del codice della p"
+  },
+  {
+   "citing": "decreto.legge:2008-01-31;8",
+   "article": "Art. 2.",
+   "comma": "11.",
+   "target": "decreto.legge:2007-01-31;4",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    14,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "istrati e funzionari iracheni, a cura del Ministero della giustizia, nell'ambito della missione integrata dell'Unione europea denominata EUJUST LEX, di cui all'articolo 1, comma 14, del decreto-legge "
+  },
+  {
+   "citing": "decreto:2008-06-23;128",
+   "article": "Art. 4.",
+   "comma": "1.",
+   "target": "decreto:2008-06-23;128",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 2 is in the article's text",
+   "context": "navigazione e della tecnica ed armamento. Esso svolge le funzioni amministrative connesse al rilascio di autorizzazioni, concessioni e provvedimenti di cui all'articolo 2, comma 2, e verifica l'osserv"
+  },
+  {
+   "citing": "decreto.legge:2008-06-25;112",
+   "article": "Art. 69.",
+   "comma": "4.",
+   "target": "decreto.legislativo:2006-04-05;160",
+   "d": [
+    11,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    10,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Resta ferma la disciplina di cui all'articolo 11, commi 10 e 12, del decreto legislativo 5 aprile 2006, n. 160, come sostituito dall'articolo 2, comma 2, della legge 30 luglio 2007, n. 111."
+  },
+  {
+   "citing": "decreto:2008-09-18;163",
+   "article": "Art. 2.",
+   "comma": "3.",
+   "target": "decreto.del.presidente.della.repubblica:1994-05-09;487",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Per la formulazione dei quesiti e l'organizzazione della preselezione si applicano le disposizioni di cui all'articolo 7, comma 2-bis del decreto del Presidente della Repubblica 9 maggio 1994, n. 487."
+  },
+  {
+   "citing": "decreto:2008-12-24;206",
+   "article": "Art. 2.",
+   "comma": "5.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    18,
+    2,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "enuti all'aggiornamento professionale nelle materie di cui al comma 2, nella misura e secondo le modalita' stabilite dalla Consob con regolamento ai sensi dell'articolo 18-bis, comma 5, lettera g), de"
+  },
+  {
+   "citing": "decreto:2009-12-22;216",
+   "article": "Art. 12.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    62,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    3
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "ti all'ingrosso di titoli di Stato: a) si applicano, in quanto compatibili, le disposizioni contenute nel regolamento emanato dalla Consob ai sensi dell'articolo 62, comma 1-ter, lettera a) del TUF; b"
+  },
+  {
+   "citing": "decreto:2009-12-22;216",
+   "article": "Art. 12.",
+   "comma": "4.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    64,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    4
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "o di un operatore dalle negoziazioni. Le decisioni di sospensione o di esclusione di un titolo sono comunicate alla Consob ai fini degli adempimenti di cui all'articolo 64, comma 1-quater, lettera b),"
+  },
+  {
+   "citing": "decreto:2009-12-22;216",
+   "article": "Art. 13.",
+   "comma": "2.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    25,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "olo 1, comma 5, lettera a) possono accedere ai mercati regolamentati, tenuto conto delle regole adottate dalle societa' di gestione, alle condizioni di cui all'articolo 25, comma 2, del TUF."
+  },
+  {
+   "citing": "decreto:2009-12-22;216",
+   "article": "Art. 18.",
+   "comma": "2.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    76,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    4
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Si applica l'articolo 76, comma 2-quater, del TUF."
+  },
+  {
+   "citing": "decreto:2009-12-22;216",
+   "article": "Art. 4.",
+   "comma": "3.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Ai mercati all'ingrosso di titoli di Stato si applicano le disposizioni della Commissione nazionale per le societa' e la borsa (Consob) emanate ai sensi dell'articolo 61, comma 2, lettera b), del TUF."
+  },
+  {
+   "citing": "decreto:2009-12-22;216",
+   "article": "Art. 5.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "I soggetti acquirenti e venditori comunicano entro ventiquattro ore alla societa' di gestione gli acquisti e le cessioni di partecipazioni, di cui all'articolo 61, comma 6, del TUF, che determinano il"
+  },
+  {
+   "citing": "decreto:2009-12-22;216",
+   "article": "Art. 5.",
+   "comma": "2.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "di voto, unitamente alla documentazione attestante il possesso da parte degli acquirenti dei requisiti di onorabilita', in conformita' con quanto previsto dall'articolo 61, comma 5, del TUF e dalle re"
+  },
+  {
+   "citing": "decreto:2009-12-22;216",
+   "article": "Art. 5.",
+   "comma": "2.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": " dei requisiti di onorabilita', in conformita' con quanto previsto dall'articolo 61, comma 5, del TUF e dalle relative disposizioni di attuazione. Si applica l'articolo 61, comma 7, del TUF; in caso d"
+  },
+  {
+   "citing": "decreto:2009-12-22;216",
+   "article": "Art. 5.",
+   "comma": "5.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    8,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Si applica l'articolo 61, comma 8-bis, del TUF."
+  },
+  {
+   "citing": "decreto:2009-12-22;216",
+   "article": "Art. 6.",
+   "comma": "2.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "ggetti che svolgono funzioni di amministrazione, direzione e controllo devono possedere i requisiti di onorabilita', professionalita' e indipendenza di cui all'articolo 61, comma 3, del TUF; il difett"
+  },
+  {
+   "citing": "decreto:2009-12-22;216",
+   "article": "Art. 9.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "ntro trenta giorni dalla richiesta, autorizza l'esercizio dei mercati quando: a) la societa' di gestione dimostra di possedere i requisiti previsti dall'articolo 61, commi 2, 3, 4 e 5 del TUF e dalle "
+  },
+  {
+   "citing": "decreto.legislativo:2010-03-15;66",
+   "article": "Art. 2204-bis.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2010-03-15;66",
+   "d": [
+    704,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "ri che il fatto non sussiste o che l'imputato non lo ha commesso o che il fatto non costituisce reato, possono presentare la domanda di riammissione di cui all'articolo 704, comma 1-bis, entro centott"
+  },
+  {
+   "citing": "decreto.legislativo:2010-03-15;66",
+   "article": "Art. 825.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1999-07-30;303",
+   "d": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    11,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "ntingente del personale appartenente all'Arma dei carabinieri assegnato alla Presidenza del Consiglio dei Ministri per l'assolvimento dei compiti previsti dall'articolo 10, comma 11-bis, del decreto l"
+  },
+  {
+   "citing": "decreto.legislativo:2010-03-15;66",
+   "article": "Art. 973.",
+   "comma": "2-bis.",
+   "target": "decreto.legislativo:2010-03-15;66",
+   "d": [
+    683,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Il personale arruolato ai sensi degli articoli 683, comma 4-bis, 692, comma 4-bis, e 708, comma 1-bis, e' impiegato nella relativa specializzazione, salvo che non richieda di essere trasferito ad altr"
+  },
+  {
+   "citing": "decreto.legge:2010-05-31;78",
+   "article": "Art. 29.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1997-06-19;218",
+   "d": [
+    8,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "i dell'imposta regionale sulle attivita' produttive e dell'imposta sul valore aggiunto ed ai connessi provvedimenti di irrogazione delle sanzioni ai sensi dell'articolo 8, comma 3-bis del decreto legi"
+  },
+  {
+   "citing": "decreto.legislativo:2010-08-13;141",
+   "article": "Art. 1.",
+   "comma": "9.",
+   "target": "decreto.legislativo:2005-09-06;206",
+   "d": [
+    64,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "ore inviandogli, prima della scadenza del termine previsto dal comma 1, una comunicazione secondo le modalita' prescelte nel contratto tra quelle previste dall'articolo 64, comma 2, del Codice del con"
+  },
+  {
+   "citing": "decreto.legge:2010-12-29;225",
+   "article": "Art. 2.",
+   "comma": "1-quater.",
+   "target": "decreto.legislativo:1992-04-30;285",
+   "d": [
+    116,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    13,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "ducente che si esercita alla guida di un ciclomotore senza aver ottenuto la prescritta autorizzazione ovvero con autorizzazione scaduta e' punito ai sensi dell'articolo 116, comma 13-bis, del decreto "
+  },
+  {
+   "citing": "decreto.legislativo:2011-02-03;71",
+   "article": "Art. 52.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1992-04-30;285",
+   "d": [
+    126,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "rtificato o documento previsto dalle leggi italiane o dalle convenzioni internazionali; c) conferma le patenti di guida ai sensi e per gli effetti dell'articolo 126, comma 5-bis, del decreto legislati"
+  },
+  {
+   "citing": "decreto.legislativo:2011-06-23;118",
+   "article": "Art. 20.",
+   "comma": "2-ter.",
+   "target": "legge:2009-12-23;191",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    80,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 1 of law 191/2009 has four commi; the comma 80 the words mean is in article 2; the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "te Dipartimento delle finanze del Ministero dell'economia e delle finanze, ovvero per il minore importo destinato al Servizio sanitario regionale ai sensi dell'art. 1, comma 80, della legge 23 dicembr"
+  },
+  {
+   "citing": "decreto.legislativo:2011-09-06;159",
+   "article": "Art. 57.",
+   "comma": "3.",
+   "target": "decreto.legislativo:2011-09-06;159",
+   "d": [
+    58,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Il giudice delegato fissa per l'esame delle domande tardive di cui all'articolo 58, comma 6, un'udienza ogni sei mesi, salvo che sussistano motivi d'urgenza."
+  },
+  {
+   "citing": "legge:2011-12-15;217",
+   "article": "Art. 6.",
+   "comma": "2.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    187,
+    7,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "normativa dell'Unione europea; 5) una nuova disciplina relativa alla pubblicita' dei procedimenti conclusi con l'oblazione, fermo restando quanto previsto dall'articolo 187-septies, comma 3, ultimo pe"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2012-02-28;64",
+   "article": "Art. 54.",
+   "comma": "4.",
+   "target": "decreto.legislativo:2005-10-13;217",
+   "d": [
+    85,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Sulla base di quanto disposto dall'articolo 85, comma 2, del decreto legislativo 13 ottobre 2005, n. 217, durante le attivita' di soccorso in supporto alle strutture operative partecipano, in relazion"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2012-02-28;64",
+   "article": "Art. 58.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2005-10-13;217",
+   "d": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "uanto stabilito dall'articolo 24 della legge 27 dicembre 1941, n. 1570, e dall'articolo 12 della legge 13 maggio 1961, n. 469, come richiamati dal comma 3 dell'articolo 40 del decreto legislativo 13 o"
+  },
+  {
+   "citing": "decreto:2012-04-16;80",
+   "article": "Art. 1.",
+   "comma": "3.",
+   "target": "decreto.legislativo:2005-10-13;217",
+   "d": [
+    41,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Nel bando di concorso e' altresi' indicata la percentuale dei posti riservati, ai sensi dell'articolo 41, comma 4, del decreto legislativo 13 ottobre 2005, n. 217. La riserva di posti di cui all'artic"
+  },
+  {
+   "citing": "decreto:2012-04-16;80",
+   "article": "Art. 3.",
+   "comma": "3.",
+   "target": "decreto.del.presidente.della.repubblica:1994-05-09;487",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Per la formulazione dei quesiti e l'organizzazione della preselezione si applica la disposizione dell'articolo 7, comma 2-bis, del decreto del Presidente della Repubblica 9 maggio 1994, n. 487, introd"
+  },
+  {
+   "citing": "decreto.legge:2012-10-18;179",
+   "article": "Art. 16.",
+   "comma": "10.",
+   "target": "decreto.del.presidente.della.repubblica:1988-09-22;447",
+   "d": [
+    148,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "el presente articolo; b) gli uffici giudiziari in cui le stesse disposizioni operano per le notificazioni a persona diversa dall'imputato a norma degli articoli 148, comma 2-bis, 149, 150 e 151, comma"
+  },
+  {
+   "citing": "decreto.legge:2012-10-18;179",
+   "article": "Art. 16.",
+   "comma": "9.",
+   "target": "decreto.del.presidente.della.repubblica:1988-09-22;447",
+   "d": [
+    148,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "nanzi ai tribunali ed alle corti di appello; c-bis) a decorrere dal 15 dicembre 2014 per le notificazioni a persona diversa dall'imputato a norma degli articoli 148, comma 2-bis, 149, 150 e 151, comma"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2013-03-13;59",
+   "article": "Art. 1.",
+   "comma": "2.",
+   "target": "decreto.legislativo:2006-04-03;152",
+   "d": [
+    26,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": " disponga che il provvedimento finale di VIA comprende e sostituisce tutti gli altri atti di assenso, comunque denominati, in materia ambientale, ai sensi dell'articolo 26, comma 4, del decreto legisl"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2013-03-13;59",
+   "article": "Art. 2.",
+   "comma": "1.",
+   "target": "legge:1990-08-07;241",
+   "d": [
+    14,
+    3,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "ita' produttive, ai sensi dell'articolo 7 del decreto del Presidente della Repubblica 7 settembre 2010, n. 160, ovvero nella determinazione motivata di cui all'articolo 14-ter, comma 6-bis, della legg"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2013-03-13;59",
+   "article": "Art. 4.",
+   "comma": "5.",
+   "target": "legge:1990-08-07;241",
+   "d": [
+    14,
+    3,
+    0,
+    0
+   ],
+   "target_comma": [
+    8,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "torizzazione unica ambientale entro centoventi giorni dal ricevimento della domanda o, in caso di richiesta di integrazione della documentazione, ai sensi dell'articolo 14-ter, comma 8, della legge 7 "
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2013-03-13;59",
+   "article": "Art. 4.",
+   "comma": "5.",
+   "target": "legge:1990-08-07;241",
+   "d": [
+    14,
+    3,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "o 1990, n. 241, entro il termine di centocinquanta giorni dal ricevimento della domanda medesima. Tale atto confluisce nella determinazione motivata di cui all'articolo 14-ter, comma 6-bis della legge"
+  },
+  {
+   "citing": "decreto.legge:2013-06-21;69",
+   "article": "Art. 62.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1989-07-28;271",
+   "d": [
+    132,
+    2,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 2 follows an update marker on the same line as comma 1",
+   "context": "imenti penali e civili, compresi quelli in materia di lavoro e previdenza, secondo le priorita' individuate dai presidenti delle Corti di appello ai sensi dell'articolo 132-bis, comma 2, delle norme d"
+  },
+  {
+   "citing": "decreto:2013-10-09;130",
+   "article": "Art. 7.",
+   "comma": "2.",
+   "target": "decreto.del.presidente.della.repubblica:1994-05-09;487",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "lle altre disposizioni di leggi speciali vigenti in materia. A parita' di merito e di titoli, la preferenza e' determinata in base al disposto del comma 5 dell'articolo 5 del decreto del Presidente de"
+  },
+  {
+   "citing": "decreto.legislativo:2014-03-04;26",
+   "article": "Art. 40.",
+   "comma": "2.",
+   "target": "decreto.legislativo:2014-03-04;26",
+   "d": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 10 has five commi, in its original text too",
+   "context": "sa ai sensi dell'articolo 31 o dell'articolo 33. Alla stessa sanzione soggiace l'allevatore, il fornitore o l'utilizzatore che viola la disposizione di cui all'articolo 10, comma 6."
+  },
+  {
+   "citing": "decreto.legislativo:2014-03-14;49",
+   "article": "Art. 5.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2006-04-03;152",
+   "d": [
+    180,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "In coerenza con le misure previste dal Programma nazionale di prevenzione dei rifiuti di cui all'articolo 180, comma 1-bis, del decreto legislativo 3 aprile 2006, n. 152, e successive modificazioni, i"
+  },
+  {
+   "citing": "decreto.legge:2014-09-12;132",
+   "article": "Art. 3.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2010-03-04;28",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "are l'altra parte a stipulare una convenzione di negoziazione assistita. Allo stesso modo deve procedere, fuori dei casi previsti dal periodo precedente e dall'articolo 5, comma 1-bis, del decreto leg"
+  },
+  {
+   "citing": "legge:2014-12-23;190",
+   "article": "Art. 1.",
+   "comma": "488-bis.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "context": "015, le risorse di cui al comma 484 sono utilizzate, limitatamente alla quota attribuibile alle regioni a statuto ordinario, ai fini delle riduzioni di cui all'articolo 46, comma 6, del decreto-legge "
+  },
+  {
+   "citing": "legge:2014-12-23;190",
+   "article": "Art. 1.",
+   "comma": "556.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "context": "re lo Stato e' stabilito in 112.062.000.000 euro per l'anno 2015 e in 115.444.000.000 euro per l'anno 2016, salve eventuali rideterminazioni in attuazione dell'articolo 46, comma 6, del decreto-legge "
+  },
+  {
+   "citing": "legge:2014-12-23;191",
+   "article": "Art. 17.",
+   "comma": "25.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "context": " interessati e il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
+  },
+  {
+   "citing": "legge:2015-05-06;52",
+   "article": "Art. 4.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1957-03-30;361",
+   "d": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 3 was rewritten in 2026 and has two commi",
+   "context": " lettera, deve tenere conto dell'esigenza di agevolare la loro inclusione nel minor numero possibile di collegi; d) sulla base di quanto stabilito dall'articolo 3, comma 3, del decreto del Presidente "
+  },
+  {
+   "citing": "decreto.legge:2015-06-19;78",
+   "article": "Art. 9-septies.",
+   "comma": "4.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "context": "Al fine di tener conto degli effetti prodotti dall'applicazione dell'articolo 46, comma 6, del decreto-legge 24 aprile 2014, n. 66, convertito, con modificazioni, dalla legge 23 giugno 2014, n. 89, e "
+  },
+  {
+   "citing": "decreto.legge:2015-06-19;78",
+   "article": "Art. 9-septies.",
+   "comma": "1.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "context": "Ai fini del conseguimento degli obiettivi di finanza pubblica di cui all'articolo 46, comma 6, del decreto-legge 24 aprile 2014, n. 66, convertito, con modificazioni, dalla legge 23 giugno 2014, n. 89"
+  },
+  {
+   "citing": "legge:2015-12-28;208",
+   "article": "Art. 1.",
+   "comma": "682.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "context": "Il concorso agli obiettivi di finanza pubblica delle regioni a statuto ordinario di cui all'articolo 46, comma 6, del decreto-legge 24 aprile 2014, n. 66, convertito, con modificazioni, dalla legge 23"
+  },
+  {
+   "citing": "legge:2015-12-28;209",
+   "article": "Art. 17.",
+   "comma": "25.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "context": " interessati e il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
+  },
+  {
+   "citing": "legge:2015-12-28;221",
+   "article": "Art. 45.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2006-04-03;152",
+   "d": [
+    180,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "ne della produzione dei rifiuti in applicazione dei principi e delle misure previsti dal programma nazionale di prevenzione dei rifiuti, adottato ai sensi dell'articolo 180, comma 1-bis, del decreto l"
+  },
+  {
+   "citing": "decreto:2016-06-10;140",
+   "article": "Art. 1.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2006-04-03;152",
+   "d": [
+    180,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Il presente regolamento, in coerenza con le misure previste dal Programma nazionale di prevenzione dei rifiuti di cui all'articolo 180, comma 1-bis, del decreto legislativo 3 aprile 2006, n. 152, disc"
+  },
+  {
+   "citing": "decreto:2016-06-10;140",
+   "article": "Art. 5.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2006-04-03;152",
+   "d": [
+    180,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "I produttori di AEE coerentemente con le misure previste dal Programma nazionale di prevenzione dei rifiuti di cui all'articolo 180, comma 1-bis, del decreto legislativo 3 aprile 2006, n. 152, favoris"
+  },
+  {
+   "citing": "legge:2016-07-07;122",
+   "article": "Art. 36.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2003-06-30;196",
+   "d": [
+    156,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    10,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "er la protezione dei dati personali e il regolare svolgimento dei poteri di controllo ad esso affidati dalla normativa dell'Unione europea, il fondo di cui all'articolo 156, comma 10, del codice di cu"
+  },
+  {
+   "citing": "legge:2016-08-19;166",
+   "article": "Art. 1.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2006-04-03;152",
+   "d": [
+    180,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "rodotti; d) contribuire al raggiungimento degli obiettivi generali stabiliti dal Programma nazionale di prevenzione dei rifiuti, adottato ai sensi dell'articolo 180, comma 1-bis, del decreto legislati"
+  },
+  {
+   "citing": "legge:2016-12-11;232",
+   "article": "Art. 1.",
+   "comma": "171.",
+   "target": "decreto.legislativo:2007-11-21;231",
+   "d": [
+    30,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    8,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "l'eventuale comunicazione di reiezione dello stesso. L'identificazione del soggetto richiedente e' effettuata dall'INPS con il sistema SPID anche ai sensi dell'articolo 30, comma 8, del decreto legisl"
+  },
+  {
+   "citing": "legge:2016-12-11;232",
+   "article": "Art. 1.",
+   "comma": "340.",
+   "target": "decreto.legge:2014-06-24;90",
+   "d": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "false positive",
+   "note": "the comma is there: the source prints commi 1-bis to 1-quinquies after the text that comma 1 inserts into another law",
+   "context": "Al fine di consentire la definizione dei progetti avviati nell'ambito dell'ufficio per il processo con la partecipazione dei soggetti di cui all'articolo 50, comma 1-bis, del decreto-legge 24 giugno 2"
+  },
+  {
+   "citing": "legge:2016-12-11;232",
+   "article": "Art. 1.",
+   "comma": "341.",
+   "target": "decreto.legge:2014-06-24;90",
+   "d": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "false positive",
+   "note": "the comma is there: the source prints commi 1-bis to 1-quinquies after the text that comma 1 inserts into another law",
+   "context": "gore della presente legge, corredata di un'attestazione del capo dell'ufficio giudiziario presso il quale si e' svolto il periodo di perfezionamento di cui all'articolo 50, comma 1-bis, del decreto-le"
+  },
+  {
+   "citing": "legge:2016-12-11;232",
+   "article": "Art. 1.",
+   "comma": "342.",
+   "target": "decreto.legge:2014-06-24;90",
+   "d": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    4
+   ],
+   "verdict": "false positive",
+   "note": "the comma is there: the source prints commi 1-bis to 1-quinquies after the text that comma 1 inserts into another law",
+   "context": "r i soggetti di cui al comma 340 del presente articolo resta fermo il riconoscimento dei titoli di preferenza e di merito in conformita' a quanto previsto dall'articolo 50, comma 1-quater, del decreto"
+  },
+  {
+   "citing": "legge:2016-12-11;232",
+   "article": "Art. 1.",
+   "comma": "534-ter.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "context": "A decorrere dall'anno 2018, il concorso alla finanza pubblica di cui all'articolo 46, comma 6, del decreto-legge 24 aprile 2014, n. 66, convertito, con modificazioni, dalla legge 23 giugno 2014, n. 89"
+  },
+  {
+   "citing": "legge:2016-12-11;232",
+   "article": "Art. 18.",
+   "comma": "19.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "context": " interessati e il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
+  },
+  {
+   "citing": "decreto:2016-12-29;266",
+   "article": "Art. 8.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2006-04-03;152",
+   "d": [
+    180,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    7
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Ai fini della riduzione della tassa rifiuti di cui all'articolo 180, comma 1-septies, del decreto legislativo 3 aprile 2006, n. 152, e dell'eventuale computo del compostaggio di comunita' nella percen"
+  },
+  {
+   "citing": "decreto:2017-03-06;58",
+   "article": "Art. 2.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2006-04-03;152",
+   "d": [
+    29,
+    4,
+    0,
+    0
+   ],
+   "target_comma": [
+    9,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": " del decreto legislativo 3 aprile 2006, n. 152; n) se nell'istanza e' richiesta l'applicazione di deroghe al rispetto dei BAT-AEL, in applicazione dell'articolo 29-quater, comma 9-bis, del decreto leg"
+  },
+  {
+   "citing": "decreto.legislativo:2017-04-13;66",
+   "article": "Art. 6.",
+   "comma": "1.",
+   "target": "legge:2000-11-08;328",
+   "d": [
+    14,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Il Progetto individuale di cui all'articolo 14, comma 2, della legge 8 novembre 2000, n. 328, e' redatto dal competente Ente locale d'intesa con la competente Azienda sanitaria locale sulla base del P"
+  },
+  {
+   "citing": "legge:2017-12-27;205",
+   "article": "Art. 1.",
+   "comma": "1158.",
+   "target": "decreto.legge:1992-12-19;487",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "false positive",
+   "note": "comma 2-bis is there, inserted by the conversion law; the source prints it after comma 3",
+   "context": "La societa' Armamenti e Aerospazio S.p.A. in liquidazione, tenuto conto della garanzia dello Stato di cui all'articolo 5, comma 2-bis, del decreto-legge 19 dicembre 1992, n. 487, convertito, con modif"
+  },
+  {
+   "citing": "legge:2017-12-27;205",
+   "article": "Art. 1.",
+   "comma": "1162.",
+   "target": "decreto.legislativo:2003-06-30;196",
+   "d": [
+    156,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    10,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "a decisione quadro 2008/977/GAI del Consiglio, e per far fronte agli oneri determinati dall'applicazione della legge 29 maggio 2017, n. 71, il fondo di cui all'articolo 156, comma 10, del codice di cu"
+  },
+  {
+   "citing": "legge:2017-12-27;205",
+   "article": "Art. 1.",
+   "comma": "776.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "context": "Il concorso alla finanza pubblica delle regioni a statuto ordinario, per il settore non sanitario, di cui all'articolo 46, comma 6, del decreto-legge 24 aprile 2014, n. 66, convertito, con modificazio"
+  },
+  {
+   "citing": "legge:2017-12-27;205",
+   "article": "Art. 18.",
+   "comma": "21.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "context": "interessati ed il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
+  },
+  {
+   "citing": "decreto.legislativo:2018-05-21;68",
+   "article": "Art. 4.",
+   "comma": "5.",
+   "target": "decreto.legislativo:2018-05-21;68",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    34,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "article 1 has a comma 34 ('Dopo l'articolo 187-bis ... e' inserito il seguente capo'): the model lost the later commi of a very long article",
+   "context": "In ragione delle nuove competenze attribuite all'IVASS ai sensi dell'art. 1 comma 34, del presente decreto, la pianta organica dell'IVASS e' incrementata in misura di 45 unita' di ruolo, in deroga all"
+  },
+  {
+   "citing": "legge:2018-12-30;145",
+   "article": "Art. 1.",
+   "comma": "307.",
+   "target": "decreto.legge:2014-06-24;90",
+   "d": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    4
+   ],
+   "verdict": "false positive",
+   "note": "the comma is there: the source prints commi 1-bis to 1-quinquies after the text that comma 1 inserts into another law",
+   "context": "l'amministrazione e a valere sulle graduatorie delle predette liste di collocamento in favore dei soggetti che hanno maturato i titoli di preferenza di cui all'articolo 50, commi 1-quater e 1-quinquie"
+  },
+  {
+   "citing": "legge:2018-12-30;145",
+   "article": "Art. 18.",
+   "comma": "19.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "context": "interessati ed il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
+  },
+  {
+   "citing": "decreto.del.presidente.del.consiglio.dei.ministri:2019-06-26;103",
+   "article": "Art. 12.",
+   "comma": "3.",
+   "target": "legge:2000-07-27;212",
+   "d": [
+    13,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    13,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "lle agenzie fiscali e sull'Agenzia delle entrate-riscossione; l) predispone la relazione annuale sull'attivita' del Garante del contribuente di cui all'articolo 13, comma 13, della legge 27 luglio 200"
+  },
+  {
+   "citing": "legge:2019-12-27;160",
+   "article": "Art. 18.",
+   "comma": "17.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "context": "interessati ed il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
+  },
+  {
+   "citing": "decreto.legge:2020-02-23;6",
+   "article": "Art. 3.",
+   "comma": "6-ter.",
+   "target": "decreto.legislativo:2010-03-04;28",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": " disposizioni successive, puo' essere valutato ai sensi del comma 6-bis, il preventivo esperimento del procedimento di mediazione ai sensi del comma 1-bis dell'articolo 5 del decreto legislativo 4 mar"
+  },
+  {
+   "citing": "decreto:2020-04-22;55",
+   "article": "Art. 2.",
+   "comma": "3.",
+   "target": "decreto.del.presidente.della.repubblica:1994-05-09;487",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Per la formulazione dei quesiti e l'organizzazione della preselezione si applica la disposizione dell'articolo 7, comma 2-bis, del decreto del Presidente della Repubblica 9 maggio 1994, n. 487."
+  },
+  {
+   "citing": "decreto:2020-04-30;56",
+   "article": "Art. 2.",
+   "comma": "3.",
+   "target": "decreto.del.presidente.della.repubblica:1994-05-09;487",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Per la formulazione dei quesiti e l'organizzazione della preselezione si applica la disposizione dell'articolo 7, comma 2-bis, del decreto del Presidente della Repubblica 9 maggio 1994, n. 487."
+  },
+  {
+   "citing": "decreto:2020-04-30;57",
+   "article": "Art. 2.",
+   "comma": "3.",
+   "target": "decreto.del.presidente.della.repubblica:1994-05-09;487",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Per la formulazione dei quesiti e l'organizzazione della preselezione si applica la disposizione dell'articolo 7, comma 2-bis, del decreto del Presidente della Repubblica 9 maggio 1994, n. 487."
+  },
+  {
+   "citing": "decreto:2020-04-30;58",
+   "article": "Art. 2.",
+   "comma": "3.",
+   "target": "decreto.del.presidente.della.repubblica:1994-05-09;487",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Per la formulazione dei quesiti e l'organizzazione della preselezione si applica la disposizione dell'articolo 7, comma 2-bis, del decreto del Presidente della Repubblica 9 maggio 1994, n. 487."
+  },
+  {
+   "citing": "decreto.legge:2020-05-19;34",
+   "article": "Art. 252.",
+   "comma": "9.",
+   "target": "decreto.legge:2014-06-24;90",
+   "d": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    4
+   ],
+   "verdict": "false positive",
+   "note": "the comma is there: the source prints commi 1-bis to 1-quinquies after the text that comma 1 inserts into another law",
+   "context": "del decreto-legge 21 giugno 2013, n. 69, convertito, con modificazioni, dalla legge 9 agosto 2013, n. 98 o che hanno maturato i titoli di preferenza di cui all'articolo 50, commi 1-quater e 1-quinquie"
+  },
+  {
+   "citing": "decreto.legge:2020-05-19;34",
+   "article": "Art. 255.",
+   "comma": "2.",
+   "target": "decreto.legge:2014-06-24;90",
+   "d": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    4
+   ],
+   "verdict": "false positive",
+   "note": "the comma is there: the source prints commi 1-bis to 1-quinquies after the text that comma 1 inserts into another law",
+   "context": "zione dei titoli, nel rispetto dei principi di imparzialita' e trasparenza. Tra i titoli valutabili ai sensi del presente comma sono compresi quelli di cui all'articolo 50, commi 1-quater e 1-quinquie"
+  },
+  {
+   "citing": "legge:2020-12-30;178",
+   "article": "Art. 1.",
+   "comma": "858.",
+   "target": "decreto.legge:2014-06-24;90",
+   "d": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    4
+   ],
+   "verdict": "false positive",
+   "note": "the comma is there: the source prints commi 1-bis to 1-quinquies after the text that comma 1 inserts into another law",
+   "context": "teggio aggiuntivo, nell'ambito delle procedure concorsuali di cui al primo periodo, in favore dei soggetti che hanno maturato i titoli di preferenza di cui all'articolo 50, commi 1-quater e 1-quinquie"
+  },
+  {
+   "citing": "legge:2020-12-30;178",
+   "article": "Art. 19.",
+   "comma": "17.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "context": "interessati ed il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
+  },
+  {
+   "citing": "decreto.del.presidente.del.consiglio.dei.ministri:2021-02-04;34",
+   "article": "Art. 13.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.del.consiglio.dei.ministri:2021-02-04;34",
+   "d": [
+    4,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 4 has four commi, in its original text too",
+   "context": "Rientrano nella disponibilita' del Fondo: a) gli importi di cui all'articolo 4, comma 6; b) gli importi erogati ai sensi dell'articolo 8, comma 1, lettera a), e comma 2, lettera a), nel caso in cui la"
+  },
+  {
+   "citing": "decreto:2021-05-14;97",
+   "article": "Art. 2.",
+   "comma": "3.",
+   "target": "decreto.del.presidente.della.repubblica:1994-05-09;487",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Per la formulazione dei quesiti e l'organizzazione della preselezione si applica la disposizione dell'articolo 7, comma 2-bis, del decreto del Presidente della Repubblica 9 maggio 1994, n. 487."
+  },
+  {
+   "citing": "decreto:2021-05-14;98",
+   "article": "Art. 2.",
+   "comma": "3.",
+   "target": "decreto.del.presidente.della.repubblica:1994-05-09;487",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "Per la formulazione dei quesiti e l'organizzazione della preselezione si applica la disposizione dell'articolo 7, comma 2-bis, del decreto del Presidente della Repubblica 9 maggio 1994, n. 487."
+  },
+  {
+   "citing": "decreto.legge:2021-06-09;80",
+   "article": "Art. 14.",
+   "comma": "9.",
+   "target": "decreto.legge:2014-06-24;90",
+   "d": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "false positive",
+   "note": "the comma is there: the source prints commi 1-bis to 1-quinquies after the text that comma 1 inserts into another law",
+   "context": "a legge 9 agosto 2013, n. 98; b) l'avere svolto, con esito positivo, l'ulteriore periodo di perfezionamento nell'ufficio per il processo, ai sensi dell'articolo 50, commi 1-bis e 1-quater, del decreto"
+  },
+  {
+   "citing": "decreto.legge:2021-06-14;82",
+   "article": "Art. 7.",
+   "comma": "1.",
+   "target": "decreto.legge:2012-10-18;179",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "false positive",
+   "note": "'decreto-legge perimetro' is D.L. 105/2019 by the citing act's own definition, not D.L. 179/2012; its article 1 has a comma 2-bis",
+   "context": "mo periodo e' valutata ai fini dell'applicazione delle sanzioni previste dall'articolo 1, commi 10 e 14, del decreto-legge perimetro, per i soggetti di cui all'articolo 1, comma 2-bis, del medesimo de"
+  },
+  {
+   "citing": "decreto.legge:2021-11-06;152",
+   "article": "Art. 35.",
+   "comma": "3.",
+   "target": "decreto.del.presidente.del.consiglio.dei.ministri:2015-06-15;84",
+   "d": [
+    16,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    12,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "er l'Ufficio del Capo dipartimento ed e' resa stabile la struttura dirigenziale di livello generale per il coordinamento delle politiche di coesione di cui all'articolo 16, comma 12, del decreto del P"
+  },
+  {
+   "citing": "decreto.legislativo:2021-11-08;208",
+   "article": "Art. 44.",
+   "comma": "10.",
+   "target": "decreto.legislativo:2021-11-08;208",
+   "d": [
+    27,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "La trasmissione di dati e di informazioni all'utenza di cui all'articolo 27, comma 3, puo' comprendere anche la diffusione di inserzioni pubblicitarie."
+  },
+  {
+   "citing": "decreto.legislativo:2021-11-08;210",
+   "article": "Art. 25.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2011-06-01;93",
+   "d": [
+    35,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    9,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "spezioni, anche senza preavviso, presso i loro locali; d) articoli 3, comma 2, e 9, comma 1, del decreto legislativo 16 marzo 1999, n. 79; e) articolo 35, comma 9, del decreto legislativo 1° giugno 20"
+  },
+  {
+   "citing": "legge:2021-11-26;206",
+   "article": "Art. 1.",
+   "comma": "4.",
+   "target": "decreto.legislativo:2010-03-04;28",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "vvedimenti urgenti e cautelari, ne' la trascrizione della domanda giudiziale. In conseguenza di questa estensione rivedere la formulazione del comma 1-bis dell'articolo 5 del decreto legislativo 4 mar"
+  },
+  {
+   "citing": "legge:2021-12-30;234",
+   "article": "Art. 20.",
+   "comma": "16.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "context": "interessati ed il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
+  },
+  {
+   "citing": "decreto:2022-03-22;47",
+   "article": "Art. 2.",
+   "comma": "3.",
+   "target": "decreto.del.presidente.della.repubblica:1994-05-09;487",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "ormulazione dei quesiti e l'organizzazione della preselezione, il Dipartimento puo' avvalersi di aziende specializzate in selezione di personale, ai sensi dell'articolo 7, comma 2-bis, del decreto del"
+  },
+  {
+   "citing": "decreto:2022-03-22;48",
+   "article": "Art. 2.",
+   "comma": "3.",
+   "target": "decreto.del.presidente.della.repubblica:1994-05-09;487",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "ormulazione dei quesiti e l'organizzazione della preselezione, il Dipartimento puo' avvalersi di aziende specializzate in selezione di personale, ai sensi dell'articolo 7, comma 2-bis, del decreto del"
+  },
+  {
+   "citing": "decreto:2022-03-29;49",
+   "article": "Art. 2.",
+   "comma": "3.",
+   "target": "decreto.del.presidente.della.repubblica:1994-05-09;487",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "ormulazione dei quesiti e l'organizzazione della preselezione, il Dipartimento puo' avvalersi di aziende specializzate in selezione di personale, ai sensi dell'articolo 7, comma 2-bis, del decreto del"
+  },
+  {
+   "citing": "decreto.legge:2022-04-30;36",
+   "article": "Art. 17-ter.",
+   "comma": "1.",
+   "target": "decreto.legge:2014-06-24;90",
+   "d": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "false positive",
+   "note": "the comma is there: the source prints commi 1-bis to 1-quinquies after the text that comma 1 inserts into another law",
+   "context": " n. 98, convertito, con modificazioni, dalla legge 15 luglio 2011, n. 111; 2) di perfezionamento presso l'ufficio per il processo ai sensi del comma 1-bis dell'articolo 50 del decreto-legge 24 giugno "
+  },
+  {
+   "citing": "decreto.legge:2022-05-17;50",
+   "article": "Art. 38.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1999-07-22;261",
+   "d": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "egge 31 gennaio 2005, n. 7, convertito, con modificazioni, dalla legge 31 marzo 2005, n. 43, l'erogazione dei suddetti servizi al soggetto attuatore di cui all'articolo 23, comma 2, del decreto legisl"
+  },
+  {
+   "citing": "legge:2022-06-17;71",
+   "article": "Art. 3.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2006-04-05;160",
+   "d": [
+    11,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    15,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "aneamente prodotti dall'interessato, ritenga di recepire il parere del consiglio giudiziario contenente la valutazione positiva, esprima il giudizio di cui all'articolo 11, comma 15, del decreto legis"
+  },
+  {
+   "citing": "decreto.legge:2022-08-09;115",
+   "article": "Art. 33.",
+   "comma": "13.",
+   "target": "decreto.legge:2022-08-09;115",
+   "d": [
+    27,
+    2,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    2
+   ],
+   "verdict": "false positive",
+   "note": "the words sit in an article this decree inserts into the environmental code (D.Lgs. 152/2006), whose article 27-bis has commi 7-bis and 9",
+   "context": "Si applicano, in quanto compatibili e senza aggravi ai fini del celere rilascio del provvedimento, le disposizioni di cui all'articolo 27-bis, commi 7-bis e 9."
+  },
+  {
+   "citing": "legge:2022-12-29;197",
+   "article": "Art. 1.",
+   "comma": "109.",
+   "target": "decreto.legge:2002-12-24;282",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "i all'articolo 5, commi 1-bis e 2, della legge 28 dicembre 2001, n. 448, come da ultimo modificato dal comma 107 del presente articolo, e l'aliquota di cui all'articolo 7, comma 2, del medesimo decret"
+  },
+  {
+   "citing": "legge:2022-12-29;197",
+   "article": "Art. 20.",
+   "comma": "16.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "context": " interessati e il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
+  },
+  {
+   "citing": "decreto:2024-04-02;72",
+   "article": "Art. 20.",
+   "comma": "1.",
+   "target": "decreto:2024-04-02;72",
+   "d": [
+    17,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 17 has two commi, in its original text too",
+   "context": "di cui all'articolo 19 il personale che: a) dichiara di rinunciare al corso; b) non e' riconosciuto idoneo al servizio di istituto ai sensi dell'articolo 17, commi 4 e 9; c) non supera l'esame teorico"
+  },
+  {
+   "citing": "decreto:2024-06-28;127",
+   "article": "Art. 8.",
+   "comma": "2.",
+   "target": "decreto.legislativo:2006-04-03;152",
+   "d": [
+    29,
+    8,
+    0,
+    0
+   ],
+   "target_comma": [
+    12,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "oli posseduti prima dell'aggiornamento. Nel caso in cui, all'entrata in vigore del presente regolamento, l'autorizzazione sia in fase di rinnovo ai sensi degli articoli 29-octies, o 208, comma 12, del"
+  },
+  {
+   "citing": "decreto:2024-11-06;215",
+   "article": "Art. 14.",
+   "comma": "4.",
+   "target": "decreto:2024-11-06;215",
+   "d": [
+    13,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 13 has two commi, in its original text too",
+   "context": "isce dall'IVASS gli elementi utili alla redazione della verifica dell'impatto della regolamentazione, da effettuarsi decorso un triennio dal termine di cui all'articolo 13, comma 3, con particolare ri"
+  },
+  {
+   "citing": "decreto.legge:2026-02-24;23",
+   "article": "Art. 10.",
+   "comma": "2.",
+   "target": "decreto.legge:1993-04-26;122",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "false positive",
+   "note": "comma 1-bis is there, inserted by the conversion law",
+   "context": "Con la medesima sentenza di condanna di cui al comma 1 il giudice puo' disporre, altresi', la pena accessoria di cui all'articolo 1, comma 1-bis, lettera a), del decreto-legge 26 aprile 1993, n. 122, "
+  }
+ ]
+}

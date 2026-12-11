@@ -1,0 +1,2073 @@
+{
+ "attribution": "Fonte: Normattiva (https://www.normattiva.it), Istituto Poligrafico e Zecca dello Stato, licenza CC BY 4.0. Testo non autentico e gratuito.",
+ "sources": [
+  {
+   "id": "codici",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/download/collection-preconfezionata?nome=Codici&formato=AKN&formatoRichiesta=V",
+   "retrieved": "2026-12-09T16:12:21+00:00",
+   "sha256": "42b067217076b1c46868cae2308daa92daaf5ee6e86bbe0403dcd5e817e243e7",
+   "bytes": 10624503,
+   "files": 40,
+   "acts": 40
+  },
+  {
+   "id": "cost/art_1.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 1,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:23+00:00",
+   "sha256": "c27d51b09c52c5972e072efa147858dbacf91b8b941250c6c8a6e373f5a46224",
+   "bytes": 1185
+  },
+  {
+   "id": "cost/art_2.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 2,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:24+00:00",
+   "sha256": "24c52ef7f62f0192e5c966de41eed537a0d2fbe12c1baa4b62ba05bbf3af22a3",
+   "bytes": 1243
+  },
+  {
+   "id": "cost/art_3.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 3,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:25+00:00",
+   "sha256": "92802f7dc57a31e7cf851188ac3fad8e1feda12568b7fb1de2611ce8e7e9ad04",
+   "bytes": 1545
+  },
+  {
+   "id": "cost/art_4.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 4,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:26+00:00",
+   "sha256": "f4a5144b07102ada93393c4f9757fa7fb59a602164837233978b05a878cd84e7",
+   "bytes": 1349
+  },
+  {
+   "id": "cost/art_5.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 5,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:27+00:00",
+   "sha256": "1338534219aedaeb03602e472edcb96be92fb2d63811760076212bf510a19192",
+   "bytes": 1258
+  },
+  {
+   "id": "cost/art_6.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 6,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:28+00:00",
+   "sha256": "7ed66abafbd397d5eaa92f1fb204086ab7e6cf0e3e7099baead4eb18cc1ce392",
+   "bytes": 1051
+  },
+  {
+   "id": "cost/art_7.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 7,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:29+00:00",
+   "sha256": "c8f4e6346c25885c941c60d03b0a6b28c6b380bc4ec440a25fbabb97dce22399",
+   "bytes": 1271
+  },
+  {
+   "id": "cost/art_8.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 8,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:30+00:00",
+   "sha256": "67672acd0c0c2a16d5897007617974510a0a3b9d34bc39f3fb16079d95142b0a",
+   "bytes": 1397
+  },
+  {
+   "id": "cost/art_9.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 9,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:31+00:00",
+   "sha256": "7a0bc0463b2220dcbd06dfc1748947c8cfee6a9c1fd95fc29918029688be6c8f",
+   "bytes": 1432
+  },
+  {
+   "id": "cost/art_10.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 10,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:32+00:00",
+   "sha256": "92bcf18242547d1f88c5369bad0abe4f6cff987dce383669e523bfc796846f2f",
+   "bytes": 2283
+  },
+  {
+   "id": "cost/art_11.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 11,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:33+00:00",
+   "sha256": "c489751c085578143a674eb18e15d3dd48454251d2629157aafe83c36ba6f54a",
+   "bytes": 1396
+  },
+  {
+   "id": "cost/art_12.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 12,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:35+00:00",
+   "sha256": "cb63244dd50791828632aaeebe781ee4e1c087c2b26cbecbb8a3944775293036",
+   "bytes": 1114
+  },
+  {
+   "id": "cost/art_13.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 13,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:36+00:00",
+   "sha256": "1a1cafae2d5f1c1e279a183d49c4fa69d127a206436917bdab71874513d8325a",
+   "bytes": 1953
+  },
+  {
+   "id": "cost/art_14.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 14,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:37+00:00",
+   "sha256": "49d59a1e2d79e330b8c420a487ff09435a0cdceba0703e18ce2fd39af9f092e5",
+   "bytes": 1427
+  },
+  {
+   "id": "cost/art_15.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 15,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:38+00:00",
+   "sha256": "5e67a9ab9b6fddfd4fc67674a951183acc5d174c7ace51cbf09928241a6849cf",
+   "bytes": 1269
+  },
+  {
+   "id": "cost/art_16.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 16,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:39+00:00",
+   "sha256": "e75ac9c5e67530106c49fad2ad6acb40419c849a5e1bda02c8c89fd7d710049a",
+   "bytes": 1421
+  },
+  {
+   "id": "cost/art_17.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 17,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:40+00:00",
+   "sha256": "ddf70f2b185792a56cd295c3f8c4342b4d1705ba87b65e20efbcebaedd4c210b",
+   "bytes": 1381
+  },
+  {
+   "id": "cost/art_18.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 18,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:41+00:00",
+   "sha256": "3870eeec4072bd76cfaa9cd98bac191ddbbd69a2de4b1a728620d902c66525d5",
+   "bytes": 1301
+  },
+  {
+   "id": "cost/art_19.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 19,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:42+00:00",
+   "sha256": "b6328897ac828a4d0cf34df979fcd8687b6e5c1ab338e1da045ed861d1b6f532",
+   "bytes": 1237
+  },
+  {
+   "id": "cost/art_20.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 20,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:43+00:00",
+   "sha256": "081feb862db696869af5131abe70fb757f68e45afbd6801c7587f72ce13b8b8c",
+   "bytes": 1265
+  },
+  {
+   "id": "cost/art_21.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 21,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:44+00:00",
+   "sha256": "14ebcb70ff5fdcb7b61878fabfec765de4b24d6601c82d30ecc80d3d7e8dad16",
+   "bytes": 2406
+  },
+  {
+   "id": "cost/art_22.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 22,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:45+00:00",
+   "sha256": "38c154a09c104b103e271457d4a4d1822f2db227fd933435ab71cada6b936e0f",
+   "bytes": 1105
+  },
+  {
+   "id": "cost/art_23.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 23,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:46+00:00",
+   "sha256": "f842a833d981480c07b72e4d396fa255fae63baebda7b279397d46bc69b954d8",
+   "bytes": 1084
+  },
+  {
+   "id": "cost/art_24.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 24,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:47+00:00",
+   "sha256": "032f717a90541a09387630791dfa58ad045cb522e27aa5644bdf285b376b52c8",
+   "bytes": 1453
+  },
+  {
+   "id": "cost/art_25.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 25,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:48+00:00",
+   "sha256": "32e68e8bf76e057036f00c7218c925cf277cab7e5b910dc04d14289f28c7bc6e",
+   "bytes": 1342
+  },
+  {
+   "id": "cost/art_26.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 26,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:49+00:00",
+   "sha256": "bcc6eea3f50c3236871d942c03f8b0520e9fe6eee643530ff6b13d9e64e7397f",
+   "bytes": 1857
+  },
+  {
+   "id": "cost/art_27.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 27,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:50+00:00",
+   "sha256": "77ee740e5f2d61b76d0b0e7e43cfb97fe2964d775c4efd7bc147d67de0523cac",
+   "bytes": 1466
+  },
+  {
+   "id": "cost/art_28.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 28,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:51+00:00",
+   "sha256": "e50ccc0fae92a906d17e854598d54afe40b96525edf74de23999ece87d36d546",
+   "bytes": 1265
+  },
+  {
+   "id": "cost/art_29.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 29,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:52+00:00",
+   "sha256": "30cacb6560bf1edfc0dec7bf0695a0ae29c696fae7cc1762f5a905df8360670f",
+   "bytes": 1308
+  },
+  {
+   "id": "cost/art_30.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 30,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:53+00:00",
+   "sha256": "6a52fb83161214d98e61c16da6596666e06308fead0ef75694f7ed2737a19fd2",
+   "bytes": 1487
+  },
+  {
+   "id": "cost/art_31.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 31,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:54+00:00",
+   "sha256": "aa6e21db0881bbc3194d7a1efcd7ae3c3758c8822f87d245d055352af0f278a0",
+   "bytes": 1340
+  },
+  {
+   "id": "cost/art_32.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 32,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:56+00:00",
+   "sha256": "3d68d326546b70466e425b4ce2ecec084cd6793018c368261fd539001c96d258",
+   "bytes": 1411
+  },
+  {
+   "id": "cost/art_33.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 33,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:57+00:00",
+   "sha256": "bd7e6b4fbf58817ce1ccbc91c25c2234aafecb8536c32ec75881c67a96815624",
+   "bytes": 2232
+  },
+  {
+   "id": "cost/art_34.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 34,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:58+00:00",
+   "sha256": "e90084e4e4fd602dc3896f6b2b0dbbea9dd43733ae7bf31b9623b51ddb33f732",
+   "bytes": 1506
+  },
+  {
+   "id": "cost/art_35.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 35,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:12:59+00:00",
+   "sha256": "d04b4fc39e0c6ff7f3a40b710aa7decfe7bd80b8e84e5b4878457190864c4f4d",
+   "bytes": 1519
+  },
+  {
+   "id": "cost/art_36.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 36,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:00+00:00",
+   "sha256": "d5b04a1a07ce886cdfc47fb767d8379a43781eb94d8d1fd54664e8de0fa42c7d",
+   "bytes": 1479
+  },
+  {
+   "id": "cost/art_37.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 37,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:01+00:00",
+   "sha256": "38d4189266742ad16d863a40e489b0490d0b03c3bbaaa8f608642dced44745fe",
+   "bytes": 1606
+  },
+  {
+   "id": "cost/art_38.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 38,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:02+00:00",
+   "sha256": "538e22f18ab68202d914dfddc1aa9d555911a724a851d7da9a4e574d3b25f053",
+   "bytes": 1703
+  },
+  {
+   "id": "cost/art_39.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 39,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:03+00:00",
+   "sha256": "fb09cdc3ba3a730a01c09a1d9dc47c6636592e485f37f277a3e6cbc33b716287",
+   "bytes": 1706
+  },
+  {
+   "id": "cost/art_40.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 40,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:04+00:00",
+   "sha256": "06663c9a35b266fedf9e61fec7c94d851920eeed87a1804843243ea568e35a72",
+   "bytes": 1094
+  },
+  {
+   "id": "cost/art_41.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 41,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:05+00:00",
+   "sha256": "0b5e31904a314c570f58c425d6b4ce427a49acaf243e787e2b61ae40a1e4997e",
+   "bytes": 1586
+  },
+  {
+   "id": "cost/art_42.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 42,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:06+00:00",
+   "sha256": "8b8d0bc04e573efbd3cfc5f9b2505e9da3a5387280eca442a7b8435e32129393",
+   "bytes": 1718
+  },
+  {
+   "id": "cost/art_43.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 43,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:07+00:00",
+   "sha256": "a9eb8699e0a252cfc613cf4a52ca9f9b99666d66f454c9152384134f3c8c12ef",
+   "bytes": 1428
+  },
+  {
+   "id": "cost/art_44.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 44,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:08+00:00",
+   "sha256": "28aaa70269875ed569e9d102d8c96ab7d756867c51e966a7492753e1069d9210",
+   "bytes": 1525
+  },
+  {
+   "id": "cost/art_45.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 45,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:09+00:00",
+   "sha256": "774f370d3da0c0b19811b32b132d2c6bb91b45a95fb12daa0515bae6c84f7fa2",
+   "bytes": 1402
+  },
+  {
+   "id": "cost/art_46.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 46,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:10+00:00",
+   "sha256": "b59797a34c213316af8d3199996fe10315b75b1067f517fb8a608b868d903081",
+   "bytes": 1260
+  },
+  {
+   "id": "cost/art_47.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 47,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:11+00:00",
+   "sha256": "3bac2f455483a69c48b93af0b4b3ca38e8640746efd649a969636de459a9d3e9",
+   "bytes": 1394
+  },
+  {
+   "id": "cost/art_48.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 48,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:12+00:00",
+   "sha256": "2df9935b970034ef6e95bbad94e4446d9355b570ef955647ea248faf3bbde989",
+   "bytes": 1931
+  },
+  {
+   "id": "cost/art_49.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 49,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:13+00:00",
+   "sha256": "543c5c8a9d1fa5fbdc87794338336baa8f35d39732e7499588fe535cadc02c5a",
+   "bytes": 1162
+  },
+  {
+   "id": "cost/art_50.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 50,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:14+00:00",
+   "sha256": "5cae8309d0ef1e9baaa6a68fa670e39e756db2a7e84c3ad6d6058dd9f11e0667",
+   "bytes": 1150
+  },
+  {
+   "id": "cost/art_51.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 51,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:15+00:00",
+   "sha256": "f3b5213956e5d66a8a2d224dfef5f774499753d6293e0ad70d80fe975dc336d1",
+   "bytes": 1756
+  },
+  {
+   "id": "cost/art_52.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 52,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:16+00:00",
+   "sha256": "d3c352a6b553229832c74d96763b8d49a2a24df202985e76e9d777d4c7ab22db",
+   "bytes": 1429
+  },
+  {
+   "id": "cost/art_53.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 53,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:17+00:00",
+   "sha256": "09b2dbc46e2eb8dd7420174f382c66849dd517bbd487e4d8a689039388ecd538",
+   "bytes": 1230
+  },
+  {
+   "id": "cost/art_54.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 54,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:18+00:00",
+   "sha256": "7ab15daaf0310328d4b08708b17984040800dd2415decf5a1d7f90f6d5ed01d3",
+   "bytes": 1318
+  },
+  {
+   "id": "cost/art_55.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 55,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:19+00:00",
+   "sha256": "e852747e94c402cb6b3b6c063c781d3b90ccc96158cc185ac7019ec16305566e",
+   "bytes": 1247
+  },
+  {
+   "id": "cost/art_56.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 56,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:20+00:00",
+   "sha256": "56bc4d7d140b2c448d55d95492ed4a5cac79d7df302ef18d622a1b47993ff890",
+   "bytes": 3677
+  },
+  {
+   "id": "cost/art_57.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 57,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:21+00:00",
+   "sha256": "9a475e7c4f00eeb36a39f5a1d63a288f66b9a9d64e96dc8476525b607dd762c9",
+   "bytes": 3834
+  },
+  {
+   "id": "cost/art_58.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 58,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:22+00:00",
+   "sha256": "0657283443975f4d2d2958ff9e87a8b857a4d1dbb526bc2391175889ddc4459b",
+   "bytes": 1205
+  },
+  {
+   "id": "cost/art_59.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 59,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:23+00:00",
+   "sha256": "d7611a0e05517b020d5235d2fe84aaffc0a3b3e6087a68ad5d711fc7b387e03a",
+   "bytes": 1493
+  },
+  {
+   "id": "cost/art_60.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 60,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:24+00:00",
+   "sha256": "e475e36000456bec4c58fd25a36c602caa36e534c7ed28b60adc0dc3dbd3688a",
+   "bytes": 2090
+  },
+  {
+   "id": "cost/art_61.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 61,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:25+00:00",
+   "sha256": "2d030417c3b64157f94746340473209f0792050ddd5b033fe39ad4a3c8ae6862",
+   "bytes": 1307
+  },
+  {
+   "id": "cost/art_62.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 62,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:26+00:00",
+   "sha256": "8d185c23eba67703991b22a36aae7364e68d083f8467e0eeb869dda4728d71cb",
+   "bytes": 1436
+  },
+  {
+   "id": "cost/art_63.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 63,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:27+00:00",
+   "sha256": "dd3b013ed7c02e5b517eedd8a29b7b3aec543e61d9a356e9ed55e004b03c9095",
+   "bytes": 1234
+  },
+  {
+   "id": "cost/art_64.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 64,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:28+00:00",
+   "sha256": "df8a8a216a2fb69b7244c7e0f3025923ccb313f96a2dd363a5222a0c43aad130",
+   "bytes": 1769
+  },
+  {
+   "id": "cost/art_65.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 65,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:29+00:00",
+   "sha256": "0ed852281f105e96b6dfa56a4e0cec8ef057b0b6be22025f7d489b30f6d6ece6",
+   "bytes": 1237
+  },
+  {
+   "id": "cost/art_66.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 66,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:30+00:00",
+   "sha256": "6b26d64aac5203e96eb7b00d7bcbd22258dc573ef412e95922d12ef12a78914a",
+   "bytes": 1168
+  },
+  {
+   "id": "cost/art_67.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 67,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:31+00:00",
+   "sha256": "4c4f759c687053a4604c31069ff85e25c83cc9c4d89187fca58f0ce632513e5f",
+   "bytes": 1122
+  },
+  {
+   "id": "cost/art_68.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 68,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:32+00:00",
+   "sha256": "04526b7ccb9092d0649cfdc8c956313db6a12308ed32574c26a2f5650e34042c",
+   "bytes": 1963
+  },
+  {
+   "id": "cost/art_69.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 69,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:34+00:00",
+   "sha256": "3a6ef75e485e57a61a8b514c0686d389af3052964dafb36d4ca09fa9c080424e",
+   "bytes": 1095
+  },
+  {
+   "id": "cost/art_70.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 70,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:35+00:00",
+   "sha256": "159c2ce0c3ee5acf5da98051b3e11e4f82677f958f004157646679aae968a0bb",
+   "bytes": 1096
+  },
+  {
+   "id": "cost/art_71.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 71,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:36+00:00",
+   "sha256": "c36a585536d5418d2e5bd8b060dea9c09e94463bfa85cd0da1590782d987a684",
+   "bytes": 1345
+  },
+  {
+   "id": "cost/art_72.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 72,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:37+00:00",
+   "sha256": "cf685c24f1d34fc4f69d35782191247c7452871251c70be34100dd756eddaff9",
+   "bytes": 2402
+  },
+  {
+   "id": "cost/art_73.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 73,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:38+00:00",
+   "sha256": "e391aecdb1d5afdf85a92c3a205f1bbd1839bca036d9048390fb06b838b2adfa",
+   "bytes": 1519
+  },
+  {
+   "id": "cost/art_74.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 74,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:39+00:00",
+   "sha256": "5b2918f7163efd21e3721856e24a64925e84c94a3b97405247c70add4bc2530b",
+   "bytes": 1267
+  },
+  {
+   "id": "cost/art_75.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 75,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:40+00:00",
+   "sha256": "36a534628bb816930afabb36dcc9b0a48d101e780ba5e647f3ac91c464ff2d07",
+   "bytes": 1881
+  },
+  {
+   "id": "cost/art_76.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 76,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:41+00:00",
+   "sha256": "96aa8dd8d763a412835af563c9fa6a555ef3ff9d7c272ba3c5019fd0b4dbae65",
+   "bytes": 1204
+  },
+  {
+   "id": "cost/art_77.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 77,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:42+00:00",
+   "sha256": "294e20bc3f0e7fe57044e30b0139ff9e8b2c0abe6769fdab25b8beee2fc4002f",
+   "bytes": 1749
+  },
+  {
+   "id": "cost/art_78.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 78,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:43+00:00",
+   "sha256": "d4ce809182d924eb605fa17a856d22ec07608e40a7bbefa454682f6ca026cbcc",
+   "bytes": 1104
+  },
+  {
+   "id": "cost/art_79.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 79,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:44+00:00",
+   "sha256": "33c8ec8e60a0e2850e40bfc25811a59144b53d771fd1807b9369b4bc384a82db",
+   "bytes": 1566
+  },
+  {
+   "id": "cost/art_80.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 80,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:45+00:00",
+   "sha256": "cf936ad4e5a9bbc49e8db2462333463fc74146c7bfa71a51111dc2e46ac699e5",
+   "bytes": 1253
+  },
+  {
+   "id": "cost/art_81.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 81,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:46+00:00",
+   "sha256": "9b470dbadba628b307fc3d401ac9e62ebbb5e72fa1fd1349d38862cd9eede55c",
+   "bytes": 2986
+  },
+  {
+   "id": "cost/art_82.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 82,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:47+00:00",
+   "sha256": "588b91dd8fba74ebb43d069b011c977075ef5c81e188fa66bc3217ab3edfde50",
+   "bytes": 1396
+  },
+  {
+   "id": "cost/art_83.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 83,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:48+00:00",
+   "sha256": "191ddf925295069941badac88bcb78fe2447061abc52f6f937c25b4b401d38d2",
+   "bytes": 1552
+  },
+  {
+   "id": "cost/art_84.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 84,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:49+00:00",
+   "sha256": "fa4893bde5d5e21db10f6ab509793c952685f58907c2b4e4727d78df6e73fba8",
+   "bytes": 1364
+  },
+  {
+   "id": "cost/art_85.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 85,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:50+00:00",
+   "sha256": "8ddf50303de08aa387c42f6f2e7d7518c6180b37699c6add99a61589099ad256",
+   "bytes": 1557
+  },
+  {
+   "id": "cost/art_86.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 86,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:51+00:00",
+   "sha256": "58557a38f95975798d0b862945d8cbe54abe57e976d33dbe4c8dad081e56295c",
+   "bytes": 1503
+  },
+  {
+   "id": "cost/art_87.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 87,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:52+00:00",
+   "sha256": "def69982f8a599ee829eb72744a7acad33c3b4cfec62405745bdebc9bc28e003",
+   "bytes": 2349
+  },
+  {
+   "id": "cost/art_88.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 88,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:53+00:00",
+   "sha256": "112cbda39c029c22e08e015ab9e7755e2944274d1c28fffc318516a6f599e5f7",
+   "bytes": 1415
+  },
+  {
+   "id": "cost/art_89.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 89,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:54+00:00",
+   "sha256": "1c08d5327101a6025fc024e4284b9f4c258777850cc9766a3bf12e9d9cc4b2d5",
+   "bytes": 1346
+  },
+  {
+   "id": "cost/art_90.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 90,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:55+00:00",
+   "sha256": "28cdd56ec1a14394b8c181387ea975401e35e8683887c7b9a30ad21830e9a86c",
+   "bytes": 1348
+  },
+  {
+   "id": "cost/art_91.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 91,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:56+00:00",
+   "sha256": "1968ab351d7f09bf3d794c3d77a0d293f6ead6d686025b107b65c00f0fc9cb92",
+   "bytes": 1212
+  },
+  {
+   "id": "cost/art_92.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 92,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:57+00:00",
+   "sha256": "fbfa3db769b554d2425fcbdccf9b56c30ec9b58329f39869edc2b2680a6b5b27",
+   "bytes": 1311
+  },
+  {
+   "id": "cost/art_93.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 93,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:13:59+00:00",
+   "sha256": "4d2bf7c944c7de35164a9e4e4dc314c57c72d5d848fa86ad5dd338e954d5f1d2",
+   "bytes": 1168
+  },
+  {
+   "id": "cost/art_94.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 94,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:00+00:00",
+   "sha256": "d4023870997882e62b10fed8fd65ea2c42f5f70dc9648e20c92adef77956a77a",
+   "bytes": 1691
+  },
+  {
+   "id": "cost/art_95.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 95,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:01+00:00",
+   "sha256": "07afbe997f872156e0ed1d427c847494db3b480e842cd4206e96e4b9873b8c05",
+   "bytes": 1584
+  },
+  {
+   "id": "cost/art_96.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 96,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:02+00:00",
+   "sha256": "ce7894f2e81100cb0858bdaa04a27702b63a5af54fc8cd456d79a41e5b893b9b",
+   "bytes": 1383
+  },
+  {
+   "id": "cost/art_97.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 97,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:03+00:00",
+   "sha256": "385a428a1f55912e85fa09c0625064bc36cfca2e7fd0f8f36750bdbdf706c9a3",
+   "bytes": 2385
+  },
+  {
+   "id": "cost/art_98.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 98,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:04+00:00",
+   "sha256": "f76e821221d2670b09e5426f050a36d34194cce45b839ff8368066c86a24d1ea",
+   "bytes": 1475
+  },
+  {
+   "id": "cost/art_99.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 99,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:05+00:00",
+   "sha256": "f096c359e96a782406e9ea3cf9d7e979ec3e39199ea0daa9264871c1130b10e4",
+   "bytes": 1615
+  },
+  {
+   "id": "cost/art_100.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 100,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:06+00:00",
+   "sha256": "56bd981fd44384ee0c63616a4e17d17c32dedf449a95d2de08066f905ab0429e",
+   "bytes": 1697
+  },
+  {
+   "id": "cost/art_101.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 101,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:07+00:00",
+   "sha256": "f04241170f37c46646060ee98a501b1092e814253b65318aaa033fa2a025fa0e",
+   "bytes": 1152
+  },
+  {
+   "id": "cost/art_102.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 102,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:08+00:00",
+   "sha256": "c223d00faa5efbdc488ed7bb712a979a60cb5fb374f0aca878b0f1238ce6521b",
+   "bytes": 1588
+  },
+  {
+   "id": "cost/art_103.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 103,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:09+00:00",
+   "sha256": "8ad802aba98ccf80a435146a5474ae14e8bedfd765dcf9511f578f77abe8a1bd",
+   "bytes": 1653
+  },
+  {
+   "id": "cost/art_104.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 104,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:10+00:00",
+   "sha256": "fcf1a5b2a2985d660f41b515dcc89819d41559342bfe1bf7b5032b017d5dcbdb",
+   "bytes": 2102
+  },
+  {
+   "id": "cost/art_105.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 105,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:11+00:00",
+   "sha256": "d5b44df0b0ceb454606c6a214611d7b5b91ed0bb6457c170a2a5850772dbf902",
+   "bytes": 1244
+  },
+  {
+   "id": "cost/art_106.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 106,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:12+00:00",
+   "sha256": "6d9bcb8f8275e02a62343f4dfbb591cdd9aceb13c6e3bf0aa77d0bcac98882ea",
+   "bytes": 1621
+  },
+  {
+   "id": "cost/art_107.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 107,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:13+00:00",
+   "sha256": "4890de6f2c70d5adfdc5dc531d89bf5de056dc1b2fd12366ef582a4f7dd7f455",
+   "bytes": 1784
+  },
+  {
+   "id": "cost/art_108.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 108,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:14+00:00",
+   "sha256": "0ae0825dac8a201c931896903f923928228e7a6b4e32af44c2635b29bd056dc3",
+   "bytes": 1323
+  },
+  {
+   "id": "cost/art_109.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 109,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:15+00:00",
+   "sha256": "47697303f6473d1e204fdda304e8df22f4143ddf6a5d85c694dd58f7ae679b6d",
+   "bytes": 1098
+  },
+  {
+   "id": "cost/art_110.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 110,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:16+00:00",
+   "sha256": "86507d39b269a0b9f3ce3dd4c5830750735a3afa6fd6d699ea928fde560fd6c6",
+   "bytes": 1194
+  },
+  {
+   "id": "cost/art_111.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 111,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:17+00:00",
+   "sha256": "03feebf9163449c20025f801ff0d0b1c03942d1e7e27becb802795996f556068",
+   "bytes": 3347
+  },
+  {
+   "id": "cost/art_112.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 112,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:18+00:00",
+   "sha256": "b8d8eacee49dce4c0014e6174882d5e80c81248a7e7c234b420b06916b43fa24",
+   "bytes": 1086
+  },
+  {
+   "id": "cost/art_113.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 113,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:19+00:00",
+   "sha256": "9e9b740f95b2392622c448fcb349da0239b360b51482204c3cbf66c87c319704",
+   "bytes": 1591
+  },
+  {
+   "id": "cost/art_114.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 114,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:20+00:00",
+   "sha256": "66a397fd2e107b2792db228a32099cda1edd703bbcc8c7d939b7e71ad38863cf",
+   "bytes": 1565
+  },
+  {
+   "id": "cost/art_115.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 115,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:21+00:00",
+   "sha256": "068141f691b4a1bb7ca53c0a3035cf756f2c4cad8e91e8fa7dfa1a194a71c420",
+   "bytes": 1000
+  },
+  {
+   "id": "cost/art_116.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 116,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:22+00:00",
+   "sha256": "b98bd50951568025eebb333955ff27d162b59c64d4171c33d461c7b450edd65c",
+   "bytes": 2129
+  },
+  {
+   "id": "cost/art_117.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 117,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:23+00:00",
+   "sha256": "5ed55b5d4ab33d1f8e4a6a6bc1fc8a1d1a49d41f83f2b4f77f5739e9226f6c1d",
+   "bytes": 7443
+  },
+  {
+   "id": "cost/art_118.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 118,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:24+00:00",
+   "sha256": "91110794fa6cf68172bda1a86ff03a610d6227f75b94385555c740576cb3084b",
+   "bytes": 2154
+  },
+  {
+   "id": "cost/art_119.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 119,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:25+00:00",
+   "sha256": "61d02110e2e26f0b5f968c93b823c69a3f3fbb74412eab79be337c104fd766dc",
+   "bytes": 3984
+  },
+  {
+   "id": "cost/art_120.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 120,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:26+00:00",
+   "sha256": "5c63d1634f0f0d3fbf1e8ae4eff8944432954dd9c88ccf53aea14e39f67b3553",
+   "bytes": 2196
+  },
+  {
+   "id": "cost/art_121.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 121,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:27+00:00",
+   "sha256": "71e6a4afd66374b4bf58c1682808e160a3e13a9151be6909ed970e8d96d8db6f",
+   "bytes": 1910
+  },
+  {
+   "id": "cost/art_122.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 122,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:28+00:00",
+   "sha256": "d6f9fab8e2855f2badba80c53bbee716db6a67da8f1b919e076623bffd4f3249",
+   "bytes": 2253
+  },
+  {
+   "id": "cost/art_123.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 123,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:29+00:00",
+   "sha256": "8d1e4d8c9ac1fcbba13ec51191d8554fa9583389440b98b46a5961123f0d594b",
+   "bytes": 2532
+  },
+  {
+   "id": "cost/art_124.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 124,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:30+00:00",
+   "sha256": "bef0c7bc7970e0d68560516a180cb484aad48446312fe1e032db03d4f463a886",
+   "bytes": 1000
+  },
+  {
+   "id": "cost/art_125.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 125,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:31+00:00",
+   "sha256": "a6bf672e9152c580c0b6c7cffc8ac8ae4507c56982254cf201ee6e34d378f3e2",
+   "bytes": 1368
+  },
+  {
+   "id": "cost/art_126.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 126,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:32+00:00",
+   "sha256": "03c09b61ed0ee7615802724d1d3c871b6defd8bdb7e2bf9d531d21f41414076a",
+   "bytes": 2436
+  },
+  {
+   "id": "cost/art_127.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 127,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:33+00:00",
+   "sha256": "5d3b18be273d2ce6c72f1bb024767a961ef3e7ddd05f41abe0828bed63e18619",
+   "bytes": 1711
+  },
+  {
+   "id": "cost/art_128.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 128,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:34+00:00",
+   "sha256": "100f401fe28e6451ddd5a4a7adeecbf2c68f89b8b9f817f8f7183d35475aca3a",
+   "bytes": 1000
+  },
+  {
+   "id": "cost/art_129.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 129,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:35+00:00",
+   "sha256": "8e7ccf1dbe51a860dfcc35585324ea2f5f1afa8423b0ecbd4c2f4f1d5d03970f",
+   "bytes": 1000
+  },
+  {
+   "id": "cost/art_130.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 130,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:36+00:00",
+   "sha256": "6c0933e8dd41c9e518191e8470813b3fab3ab35a387d79b207960e85f29abef5",
+   "bytes": 1000
+  },
+  {
+   "id": "cost/art_131.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 131,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:37+00:00",
+   "sha256": "e15e8cbba1a62c6c4c79a60ebcecbcdd41af4a3c6e9d8649e9e4c920963468e2",
+   "bytes": 1782
+  },
+  {
+   "id": "cost/art_132.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 132,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:38+00:00",
+   "sha256": "4aeff4c7ebe54493fb9210ce0f101d8d8906f9fabdb25f225ac0ced6ffb78f29",
+   "bytes": 1875
+  },
+  {
+   "id": "cost/art_133.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 133,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:39+00:00",
+   "sha256": "4934e68a34bf817c163b52f349518585df58c4352d82235cfb0d5a1834b43df1",
+   "bytes": 1428
+  },
+  {
+   "id": "cost/art_134.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 134,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:40+00:00",
+   "sha256": "39d44bb648a310f2e92a72bf9235dabd1923753eb2262be7cf2335415580dbac",
+   "bytes": 1578
+  },
+  {
+   "id": "cost/art_135.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 135,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:41+00:00",
+   "sha256": "f6cb6dedfa38091456fbfcb9db8c873993b70b475d25d9c364a17ba3c650a3ce",
+   "bytes": 2912
+  },
+  {
+   "id": "cost/art_136.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 136,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:42+00:00",
+   "sha256": "4db4b442d2b3b6ede2c2422049dc965dbbd2e32550aacfe1ef49327134fd588b",
+   "bytes": 1455
+  },
+  {
+   "id": "cost/art_137.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 137,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:43+00:00",
+   "sha256": "453b31307a3c1a72978048efd7c429032c0cf7eb33d994ae366f064b376f5488",
+   "bytes": 1453
+  },
+  {
+   "id": "cost/art_138.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 138,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:45+00:00",
+   "sha256": "e3b67264336bf281c097528140456de846e7b518455c01986c41d7189dbbfc21",
+   "bytes": 1856
+  },
+  {
+   "id": "cost/art_139.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 139,
+    "versione": 0
+   },
+   "retrieved": "2026-12-09T16:14:46+00:00",
+   "sha256": "cdc92258c30d53a52ceabca79221a90e5778085ff9dd38aa80144760574d487c",
+   "bytes": 1101
+  },
+  {
+   "id": "cost/disp_1.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 1,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:14:47+00:00",
+   "sha256": "c6eef7153d51acc20d23b0991d191893f2ee2487df9fa60a2d7644fb3216047e",
+   "bytes": 1182
+  },
+  {
+   "id": "cost/disp_2.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 2,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:14:48+00:00",
+   "sha256": "78cc972517d3bd0d8784af98281e8675241dfcf644dcf83e2fb502de6f001185",
+   "bytes": 1103
+  },
+  {
+   "id": "cost/disp_3.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 3,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:14:49+00:00",
+   "sha256": "b79cb8e381cbcb824c285f35572141ead3d38730650f5e5957ebf348a6ae1545",
+   "bytes": 2192
+  },
+  {
+   "id": "cost/disp_4.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 4,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:14:50+00:00",
+   "sha256": "8d4050d844c27706175a576e996dbff3e42a07980e2662a1e9ae3f0d3e00ade6",
+   "bytes": 1099
+  },
+  {
+   "id": "cost/disp_5.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 5,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:14:51+00:00",
+   "sha256": "62a24c701a9c6501b9542e0ba0fcbd97ca3d5db22cdbac8c93783c24b41551d0",
+   "bytes": 1254
+  },
+  {
+   "id": "cost/disp_6.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 6,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:14:52+00:00",
+   "sha256": "69bc3b83035752a2b0ebc1e706d06bf87ed275a3cb8b98a741508f708c0f8b45",
+   "bytes": 1338
+  },
+  {
+   "id": "cost/disp_7.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 7,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:14:53+00:00",
+   "sha256": "fec6d8f59956184ee8ac5a94294f8be4b2b69acfc8afb98d29609f2044025a15",
+   "bytes": 1499
+  },
+  {
+   "id": "cost/disp_8.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 8,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:14:54+00:00",
+   "sha256": "6fbf78bdbc8c30deac37533b1fa2ac9776ea02d226a4d690a51995ebca967d08",
+   "bytes": 1898
+  },
+  {
+   "id": "cost/disp_9.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 9,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:14:55+00:00",
+   "sha256": "025561fba44c0421a4c42d2f2d2e237feaf5e88c41a050022ccf3daa883ccc0c",
+   "bytes": 1114
+  },
+  {
+   "id": "cost/disp_10.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 10,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:14:56+00:00",
+   "sha256": "38816dac24ad44fe31be34f1ed1a32922f6489e3efb5733fca84483f86dc5914",
+   "bytes": 1168
+  },
+  {
+   "id": "cost/disp_11.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 11,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:14:57+00:00",
+   "sha256": "24c23581abdab33fab9d1421631d02ec82095a26c2083573bb0c70a92e0d1325",
+   "bytes": 1966
+  },
+  {
+   "id": "cost/disp_12.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 12,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:14:58+00:00",
+   "sha256": "3f3e15b5f9a51ebcbd2f97dc18a0e5454bb9ae28c7d225b4c4835b94624e5460",
+   "bytes": 1296
+  },
+  {
+   "id": "cost/disp_13.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 13,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:14:59+00:00",
+   "sha256": "3f3eb346cd4cce514996534a005e903b4f77bf04cf7e8e05972df32e60852ceb",
+   "bytes": 2437
+  },
+  {
+   "id": "cost/disp_14.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 14,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:15:00+00:00",
+   "sha256": "c87c66105a4b8f7acbf7cd2e348e6c03745aa982b42a0f5e0065ba2e6dff9fa9",
+   "bytes": 1320
+  },
+  {
+   "id": "cost/disp_15.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 15,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:15:01+00:00",
+   "sha256": "b0927663dd3ef26065564554cd60d9119528396eb054c8c6b4757e6bfac087ea",
+   "bytes": 1244
+  },
+  {
+   "id": "cost/disp_16.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 16,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:15:02+00:00",
+   "sha256": "822d0609e38ad9070d739e55a840b12d1e054aa5412421b2dce090a017ab5763",
+   "bytes": 1147
+  },
+  {
+   "id": "cost/disp_17.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 17,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:15:03+00:00",
+   "sha256": "2ed31305ebef30a7237b5deb579915685e2d8ebf71992ed6c4fdf209425c3c3b",
+   "bytes": 2590
+  },
+  {
+   "id": "cost/disp_18.json",
+   "url": "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto",
+   "request": {
+    "dataGU": "1947-12-27",
+    "codiceRedazionale": "047U0001",
+    "idArticolo": 18,
+    "versione": 0,
+    "flagTipoArticolo": "1"
+   },
+   "retrieved": "2026-12-09T16:15:04+00:00",
+   "sha256": "35825fa3f5baf236cb545b1d1c9eda377c5bf5fa9f315f43e40fcd08b8f64ba8",
+   "bytes": 2465
+  }
+ ]
+}

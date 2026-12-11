@@ -1,0 +1,851 @@
+{
+ "about": "Every reference to an article or a comma that the cited act does not have, read one by one against the text the source gives (the Region's own text in force, Normattiva's for a state act) and the notes on it. tools/regions/region_findings.py counts such a reference as a fault only when it is here as confirmed; any other, read or not, is reported apart as unconfirmed.",
+ "judged_by": "Claude (AI), not a person",
+ "read_on": "2026-12-10",
+ "article-missing": [
+  {
+   "citing": "legge.regionale.basilicata:1977-02-08;10",
+   "part": 0,
+   "article": "Art. 1",
+   "comma": "1.",
+   "target": "legge:1970-05-16;281",
+   "d": [
+    71,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "verdict": "confirmed",
+   "note": "l. 281/1970 has 21 articles; there is no art. 71 (the delegation for the decrees transferring functions to the Regions is art. 17).",
+   "context": "Le funzioni amministrative trasferite o delegate alla Regione, con i decreti delegati emanati in virtù dell'art. 71 della legge 16 maggio 1970, n. 281 e riguard"
+  },
+  {
+   "citing": "legge.regionale.basilicata:1999-03-01;5",
+   "part": 0,
+   "article": "Art. 12",
+   "comma": "2.",
+   "target": "legge:1998-06-18;194",
+   "d": [
+    21,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "l. 194/1998 (Interventi nel settore dei trasporti) has 4 articles; there is no art. 21.",
+   "context": "vestimenti nel Settore Sanitario ai sensi dell'art. 20 della legge 11.3.1988, n. 67;\n3) Per L. 50.000.000.000 per onere a carico dello Stato in attuazione dell'"
+  },
+  {
+   "citing": "legge.regionale.lazio:1977-09-12;35",
+   "part": 0,
+   "article": "Art. 21.",
+   "comma": "",
+   "target": "legge:1977-01-28;10",
+   "d": [
+    85,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "verdict": "confirmed",
+   "note": "l. 10/1977 has 22 articles; there is no art. 85. The reference is wrong as written (art. 5 was meant).",
+   "context": "zazione non può essere determinato in misura non superiore all'85% del corrispondente contributo per opere di urbanizzazione stabilito dal comune ai sensi dell'"
+  },
+  {
+   "citing": "legge.regionale.lazio:1979-06-11;47",
+   "part": 0,
+   "article": "Art. 3",
+   "comma": "",
+   "target": "legge.regionale.lazio:1979-06-11;47",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "The comma ends at 'della', naming another act; the reference is not to the citing law.",
+   "context": "prevista dall' art. 5, secondo comma, della"
+  },
+  {
+   "citing": "legge.regionale.lazio:1996-10-31;45",
+   "part": 0,
+   "article": "Art. 27",
+   "comma": "3.",
+   "target": "legge.regionale.lazio:1993-09-20;53",
+   "d": [
+    18,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "verdict": "confirmed",
+   "note": "l.r. Lazio 53/1993 has no art. 18; the Region's own site flags the number with an editorial note.",
+   "context": "L'Assessorato alla salvaguardia e cura della salute mediante l'Osservatorio regionale dei prezzi dei beni e servizi e delle tecnologie, di cui all'articolo 18 d"
+  },
+  {
+   "citing": "legge.regionale.marche:1977-01-20;4",
+   "part": 0,
+   "article": "Art. 2",
+   "comma": "",
+   "target": "legge.regionale.marche:1977-01-20;4",
+   "d": [
+    13,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "verdict": "rejected",
+   "note": "Art. 13 belongs to L.R. 33/1974, which the sentence names right after the article; not a reference to the citing act.",
+   "context": "trasferta e rimborso spese di viaggio ai membri del comitato regionale di controllo sugli enti locali e delle relative sezioni speciali (L.R. 13-4-1973, n. 7 e "
+  },
+  {
+   "citing": "legge.regionale.marche:1997-06-30;40",
+   "part": 0,
+   "article": "Art. 4",
+   "comma": "2.",
+   "target": "legge.regionale.marche:1980-04-30;25",
+   "d": [
+    1010,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "verdict": "confirmed",
+   "note": "l.r. Marche 25/1980 has 143 articles; 'articolo 1010' is a misprint left in the text.",
+   "context": "Le somme impegnate, relative ai programmi comunitari, sono conservate, in deroga all'articolo 1010 della l.r. 25/1980, nel conto dei residui passivi fino alla s"
+  },
+  {
+   "citing": "legge.regionale.toscana:2015-03-19;30",
+   "part": 0,
+   "article": "Art. 108",
+   "comma": "3.",
+   "target": "legge.regionale.toscana:2001-10-31;53",
+   "d": [
+    43,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "article 43, comma 4 is of the citing law itself (l.r. 30/2015); l.r. 53/2001 is named apart, after 'e della'",
+   "context": "i termini di cui al comma 1, lettere a), b), c), il Presidente della Giunta regionale, previa diffida, procede alla nomina di commissari ad acta, ai sensi dell’"
+  },
+  {
+   "citing": "legge.regionale.umbria:1995-04-03;21",
+   "part": 0,
+   "article": "ARTICOLO 12",
+   "comma": "7.",
+   "target": "legge:1970-05-16;281",
+   "d": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "'art. 0' is a garbled number in the source text, not a reference that can be checked.",
+   "context": "Per gli effetti di cui all'art. 0, primo comma, della legge 16 maggio 1970, n. 281 , il mutuo suddetto è diretto al finanziamento delle spese indicate nella Tab"
+  },
+  {
+   "citing": "regolamento.regionale.umbria:1984-02-29;5",
+   "part": 0,
+   "article": "Articolo unico",
+   "comma": "1.",
+   "target": "regolamento.regionale.umbria:1984-02-29;5",
+   "d": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "verdict": "rejected",
+   "note": "Reg. Umbria 5/1984 amends Reg. 1/1984; art. 3 is of the amended regulation, not of the single-article citing act.",
+   "context": "- all'art. 3, 6° comma, dopo le parole \" (riferite ad una superficie non superiore a 750 mq.) \", va inserita la seguente frase: \" (Qualora trattasi di piscine i"
+  }
+ ],
+ "comma-missing": [
+  {
+   "citing": "legge.regionale.emilia.romagna:1999-07-05;14",
+   "part": 0,
+   "article": "Art. 7",
+   "comma": "4.",
+   "target": "legge:1990-08-07;241",
+   "d": [
+    4,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "Law 241/1990 art. 4 has only commi 1 and 2, and no comma 2 bis was ever added to it. The words are about setting the end date of a Conferenza dei servizi, which is art. 14 comma 2 bis (added by l. 127/1997). The Region's own text and its link both say art. 4.",
+   "context": "ovazione dei criteri regionali di cui all'art. 4. Nel definire il termine di conclusione dei lavori della Conferenza dei servizi, ai sensi del comma 2 bis dell'"
+  },
+  {
+   "citing": "legge.regionale.lazio:1979-09-06;69",
+   "part": 0,
+   "article": "Art.6",
+   "comma": "1.",
+   "target": "decreto.legislativo:1999-10-29;443",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "d.lgs. 443/1999 has 19 articles and its art. 7 has a single comma (it adds commi to art. 47 of d.lgs. 112/1998); commi 5 and 7 of art. 7 do not exist.",
+   "context": "io, onde consentire la massima diffusione delle attività di selezione e miglioramento del patrimonio zootecnico regionale e tenuto conto di quanto disposto all'"
+  },
+  {
+   "citing": "legge.regionale.marche:1995-01-02;2",
+   "part": 0,
+   "article": "Art. 19",
+   "comma": "4.",
+   "target": "legge.regionale.marche:1994-03-14;8",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "Art. 1 of l.r. Marche 8/1994 has a second, unnumbered comma; the source just does not number it.",
+   "context": "L'autorizzazione legislativa recata dall'articolo 1, comma 2 della L.R. 14 marzo 1994, n. 8 è incrementata di lire 340 milioni."
+  },
+  {
+   "citing": "legge.regionale.toscana:1993-08-11;54",
+   "part": 0,
+   "article": "Art. 19",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1990-10-09;309",
+   "d": [
+    117,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 117 of d.P.R. 309/1990 was rewritten (accreditamento e accordi contrattuali); the text in force has two commi",
+   "context": "Sanitarie Locali - sulla base dello schema tipo di convenzione approvato con decreto del Ministero della Sanità in data 19 febbraio 1993, emanato ai sensi dell’"
+  },
+  {
+   "citing": "legge.regionale.toscana:1993-12-13;93",
+   "part": 0,
+   "article": "Art. 17",
+   "comma": "3.",
+   "target": "legge.regionale.toscana:1993-12-13;93",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    10,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 5 of this law has commi 1, 2 and 2 bis; the approval procedure is in article 15, which the same comma cites for its seventh comma",
+   "context": "Per l’approvazione del progetto e l’inizio dei lavori si applicano le disposizioni contenute nell’ art. 5 , terzo, ottavo, nono e decimo comma. Con il provvedim"
+  },
+  {
+   "citing": "legge.regionale.toscana:1998-05-18;25",
+   "part": 0,
+   "article": "Art. 20 decies",
+   "comma": "1.",
+   "target": "decreto.legislativo:2006-04-03;152",
+   "d": [
+    238,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    10,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 238 of d.lgs. 152/2006 was rewritten; the text in force has one comma",
+   "context": "d.lgs. 152/2006, le utenze non domestiche che intendono conferire i propri rifiuti urbani avviandoli a recupero al di fuori del servizio pubblico ai sensi dell’"
+  },
+  {
+   "citing": "legge.regionale.toscana:1998-05-18;25",
+   "part": 0,
+   "article": "Art. 20 decies",
+   "comma": "3.",
+   "target": "decreto.legislativo:2006-04-03;152",
+   "d": [
+    198,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "article 198 of d.lgs. 152/2006 in force has commi 1 to 4; no comma 2 bis",
+   "context": " non domestiche che intendono riprendere ad usufruire del servizio pubblico prima della scadenza del periodo di esercizio dell'opzione effettuata ai sensi dell'"
+  },
+  {
+   "citing": "legge.regionale.toscana:1998-05-18;25",
+   "part": 0,
+   "article": "Art. 20 decies",
+   "comma": "4.",
+   "target": "decreto.legislativo:2006-04-03;152",
+   "d": [
+    238,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    10,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 238 of d.lgs. 152/2006 was rewritten; the text in force has one comma",
+   "context": "percentuale della raccolta differenziata ai sensi dell'articolo 198, comma 2 bis, e l'esclusione dalla corresponsione della componente tariffaria ai sensi dell'"
+  },
+  {
+   "citing": "legge.regionale.toscana:1998-12-10;87",
+   "part": 0,
+   "article": "Art. 13",
+   "comma": "5.",
+   "target": "legge.regionale.toscana:1998-12-10;87",
+   "d": [
+    4,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 4 was replaced by l.r. 1/2001, art. 15; the new text has five commi",
+   "context": "Le funzioni conferite alla Regione dall’art. 14 del D.Lgs. n. 112/1998 sono attribuite alle Province, fermo restando quanto disposto dall’art. 4, comma 6 della "
+  },
+  {
+   "citing": "legge.regionale.toscana:2005-02-24;40",
+   "part": 0,
+   "article": "Art. 71 novies",
+   "comma": "5.",
+   "target": "legge.regionale.toscana:2005-02-24;40",
+   "d": [
+    64,
+    0,
+    2,
+    0
+   ],
+   "target_comma": [
+    8,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 64.2 (inserted by l.r. 84/2015) has six commi",
+   "context": " salute;\ng) dirige le strutture individuate dall’atto di cui all’articolo 71 quindecies, comma 1;\nh) esercita le funzioni di responsabile di zona ai sensi dell’"
+  },
+  {
+   "citing": "legge.regionale.toscana:2007-12-21;67",
+   "part": 0,
+   "article": "Art. 17 bis",
+   "comma": "1.",
+   "target": "decreto.legislativo:2001-03-30;165",
+   "d": [
+    36,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    11,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 36 of d.lgs. 165/2001 in force has commi 1 to 5 quinquies; no comma 11",
+   "context": "La disposizione di cui all’articolo 36, comma 11, secondo periodo, del decreto legislativo 30 marzo 2001, n. 165 (Norme generali sull’ordinamento del lavoro all"
+  },
+  {
+   "citing": "legge.regionale.toscana:2009-06-09;29",
+   "part": 0,
+   "article": "Art. 6",
+   "comma": "55.",
+   "target": "decreto.legislativo:2007-01-08;5",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "comma 6 is in the article 29 of d.lgs. 286/1998 that article 2 rewrites: the provision exists in article 2's quoted text, cited loosely",
+   "context": "e) garantisce l’iscrizione al servizio sanitario regionale al cittadino straniero in possesso del permesso di soggiorno per assistenza di minore, previsto dall’"
+  },
+  {
+   "citing": "legge.regionale.toscana:2009-07-17;39",
+   "part": 0,
+   "article": "Art. 19",
+   "comma": "1 ter.",
+   "target": "legge.regionale.toscana:2009-07-17;39",
+   "d": [
+    15,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 15 has commi 1, 2, 2 bis and 2 ter (the last two inserted by l.r. 87/2016); the dotazione organica is in comma 2 ter",
+   "context": "Il consorzio provvede alla copertura degli oneri derivanti dall’incremento della dotazione organica di cui all’articolo 15, comma 3, con il contributo di cui al"
+  },
+  {
+   "citing": "legge.regionale.toscana:2009-07-23;40",
+   "part": 0,
+   "article": "Art. 41",
+   "comma": "1.",
+   "target": "decreto.legislativo:2005-03-07;82",
+   "d": [
+    54,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 54 of d.lgs. 82/2005 was rewritten (d.lgs. 179/2016); the text in force has one comma",
+   "context": "Il sito istituzionale regionale per le imprese, nel rispetto di quanto disposto dall’articolo 54, comma 4, del d.lgs. 82/2005, contiene:"
+  },
+  {
+   "citing": "legge.regionale.toscana:2009-07-23;40",
+   "part": 0,
+   "article": "Art. 43",
+   "comma": "1.",
+   "target": "decreto.legislativo:2005-03-07;82",
+   "d": [
+    54,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 54 of d.lgs. 82/2005 was rewritten (d.lgs. 179/2016); the text in force has one comma",
+   "context": "Alla banca dati regionale di cui all’articolo 42 e alla banca dati del SUAP del comune competente si accede, nel rispetto di quanto disposto dall’articolo 54, c"
+  },
+  {
+   "citing": "legge.regionale.toscana:2009-10-30;61",
+   "part": 0,
+   "article": "Art. 3",
+   "comma": "1.",
+   "target": "legge.regionale.toscana:2008-06-04;34",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    3
+   ],
+   "verdict": "confirmed",
+   "note": "article 2 of l.r. 34/2008 was replaced by l.r. 34/2015, art. 1; the new text has five commi and no comma 5 ter",
+   "context": "In prima applicazione, il termine di cui al comma 5 ter dell’articolo 2 della l.r. 34/2008, aggiunto dall’articolo 1, comma 3, della presente legge, è ridotto a"
+  },
+  {
+   "citing": "legge.regionale.toscana:2009-11-05;64",
+   "part": 0,
+   "article": "Art. 14",
+   "comma": "3.",
+   "target": "legge.regionale.toscana:1998-12-10;88",
+   "d": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    6
+   ],
+   "verdict": "confirmed",
+   "note": "article 20 of l.r. 88/1998 was replaced by l.r. 18/2016, art. 2; the new text has three commi",
+   "context": " essenziali del piano di gestione dell’invaso ai sensi dell’articolo 114 del d.lgs. 152/2006, nelle more dell’emanazione delle disposizioni tecniche di cui all’"
+  },
+  {
+   "citing": "legge.regionale.toscana:2011-10-06;49",
+   "part": 0,
+   "article": "Art. 11",
+   "comma": "4.",
+   "target": "decreto.legislativo:2003-08-01;259",
+   "d": [
+    87,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    9,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "d.lgs. 259/2003 was rewritten by d.lgs. 207/2021; article 87 in force (coinvestment) has six commi",
+   "context": "Il comune può disporre la diminuzione dei termini di cui all’articolo 87, comma 9, del d.lgs. 259/2003 e ulteriori forme di semplificazione amministrativa, nel "
+  },
+  {
+   "citing": "legge.regionale.toscana:2012-10-17;57",
+   "part": 0,
+   "article": "Art. 12",
+   "comma": "1.",
+   "target": "legge.regionale.toscana:2009-08-05;51",
+   "d": [
+    48,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "article 48 of l.r. 51/2009 was replaced by l.r. 50/2016, art. 27; the new text has one comma",
+   "context": "La Giunta regionale, in attuazione dell’articolo 48, comma 1 bis, della legge regionale 5 agosto 2009, n. 51 (Norme in materia di qualità e sicurezza delle stru"
+  },
+  {
+   "citing": "legge.regionale.toscana:2014-12-30;88",
+   "part": 0,
+   "article": "Art. 14",
+   "comma": "5.",
+   "target": "legge.regionale.toscana:1994-01-12;3",
+   "d": [
+    11,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    8,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 11 of l.r. 3/1994 was replaced again by l.r. 84/2016, art. 1; the new text has three commi",
+   "context": "2015, con deliberazione della Giunta regionale, sono approvate le direttive per la prima elezione dell’assemblea dei delegati e lo schema di statuto di cui all’"
+  },
+  {
+   "citing": "legge.regionale.toscana:2015-03-19;30",
+   "part": 0,
+   "article": "Art. 67",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1997-09-08;357",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 2 of d.P.R. 357/1997 (definitions) has one comma; the management plans are in article 4, comma 2",
+   "context": "ribuzione degli habitat e delle specie presenti sui medesimi siti;\n2) procede alla redazione e all’approvazione, se necessari, dei piani di gestione di cui all’"
+  },
+  {
+   "citing": "legge.regionale.toscana:2015-03-19;30",
+   "part": 0,
+   "article": "Art. 69",
+   "comma": "3.",
+   "target": "legge.regionale.toscana:2015-03-19;30",
+   "d": [
+    68,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 68 was replaced by l.r. 48/2016, art. 40; the new text has three commi",
+   "context": "Gli enti parco regionali svolgono altresì le funzioni in materia di geodiversità di cui all'articolo 68, comma 4."
+  },
+  {
+   "citing": "legge.regionale.toscana:2017-10-13;57",
+   "part": 0,
+   "article": "Art. 11",
+   "comma": "4.",
+   "target": "legge.regionale.toscana:2017-10-13;57",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 7 has four commi; the deliberation on refunds is in comma 4",
+   "context": "Il rimborso di cui al comma 3 è effettuato a seguito di istanza presentata da parte del concessionario con le modalità definite nella deliberazione di cui all'a"
+  },
+  {
+   "citing": "legge.regionale.toscana:2017-10-18;60",
+   "part": 0,
+   "article": "Art. 6",
+   "comma": "10.",
+   "target": "legge:1992-02-05;104",
+   "d": [
+    4,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "article 4 of l. 104/1992 was rewritten (d.lgs. 62/2024); the text in force has commi 1 to 7 and no comma 1 bis",
+   "context": "Se l’accertamento riguarda persone in età evolutiva, a decorrere dal 1° gennaio 2019, la commissione è composta secondo quanto previsto dall’articolo 4, comma 1"
+  },
+  {
+   "citing": "legge.regionale.toscana:2018-10-31;58",
+   "part": 0,
+   "article": "Art. 13",
+   "comma": "1.",
+   "target": "legge:2016-06-06;106",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 2 of l. 106/2016 has one comma; the delegation is article 1, comma 2, letter c), as the decree's own title now reads after its correction",
+   "context": "comma 1, lettere a), b), c), d), l) e p), del decreto legislativo 3 luglio 2017, n. 112 (Revisione della disciplina in materia di impresa sociale, a norma dell'"
+  },
+  {
+   "citing": "legge.regionale.toscana:2018-10-31;58",
+   "part": 0,
+   "article": "Art. 3",
+   "comma": "4.",
+   "target": "legge:2016-06-06;106",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 2 of l. 106/2016 has one comma; the delegation is article 1, comma 2, letter c), as the decree's own title now reads after its correction",
+   "context": "comma 1, lettere a), b), c), d), l) e p), del decreto legislativo 3 luglio 2017, n. 112 (Revisione della disciplina in materia di impresa sociale, a norma dell'"
+  },
+  {
+   "citing": "legge.regionale.toscana:2024-07-03;25",
+   "part": 0,
+   "article": "Art. 23",
+   "comma": "1.",
+   "target": "legge.regionale.toscana:2002-07-26;32",
+   "d": [
+    21,
+    8,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "rejected",
+   "note": "The words say comma 2, and art. 21 octies comma 2 of l.r. 32/2002 has the letter c bis with the words being replaced. Only the site's link points to comma 2 bis, by mistake.",
+   "context": "Alla lettera c bis) del comma 2 dell’articolo 21 octies della l.r. 32/2002, le parole: “piano della qualità ” sono sostitute dalla seguente: “programmazione ”."
+  },
+  {
+   "citing": "legge.regionale.umbria:1981-08-12;49",
+   "part": 0,
+   "article": "ARTICOLO 1",
+   "comma": "1.",
+   "target": "legge.regionale.umbria:1981-08-12;49",
+   "d": [
+    26,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "Art. 26 is of the regional accounting law (l.r. 23/1978), not of the citing act.",
+   "context": "ziaria di spese derivanti da provvedimenti legislativi non approvati entro il termine dell' esercizio 1980 (tabella n. 5), in relazione al disposto di cui all' "
+  },
+  {
+   "citing": "legge.regionale.umbria:1983-06-13;19",
+   "part": 0,
+   "article": "ARTICOLO 2",
+   "comma": "1.",
+   "target": "legge.regionale.umbria:1981-07-01;34",
+   "d": [
+    8,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "The Umbrian source shows l.r. 34/1981 in its original text, without the commi added by l.r. 26/1982; the comma exists.",
+   "context": "Al quinto comma dell'art. 8 della legge regionale 1 luglio 1981, n. 34 , così come integrato dall'art. 2 della legge regionale 31 maggio 1982, n. 26 , dopo le p"
+  },
+  {
+   "citing": "legge.regionale.umbria:1986-06-23;25",
+   "part": 0,
+   "article": "ARTICOLO UNICO",
+   "comma": "1.",
+   "target": "legge.regionale.umbria:1983-12-16;46",
+   "d": [
+    13,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "An amender mention ('come modificato dal sesto comma dell'art. 13'), not a reference to a comma of the cited law.",
+   "context": "Ai fini del conferimento dei posti disponibili ai sensi dell'art. 12 della legge regionale 15 giugno 1979, n. 26 , come modificato dal sesto comma dell'art. 13 "
+  },
+  {
+   "citing": "legge.regionale.umbria:1991-04-17;5",
+   "part": 0,
+   "article": "ARTICOLO 3",
+   "comma": "1.",
+   "target": "legge.regionale.umbria:1981-07-01;34",
+   "d": [
+    27,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "The Umbrian source shows l.r. 34/1981 in its original text, without the commi added by l.r. 26/1982; the comma exists.",
+   "context": "Il quarto comma dell'articolo 27 della legge regionale 1 luglio 1981, n. 34 , come integrato dall'articolo 8 della legge regionale 31 maggio 1982, n. 26 e modif"
+  },
+  {
+   "citing": "legge.regionale.umbria:1993-07-26;7",
+   "part": 0,
+   "article": "Art. 4",
+   "comma": "1.",
+   "target": "legge.regionale.umbria:1981-07-01;34",
+   "d": [
+    27,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "The Umbrian source shows l.r. 34/1981 in its original text, without the commi added by l.r. 26/1982; the comma exists.",
+   "context": "Il quarto comma dell'articolo 27 della legge regionale 1 luglio 1981, n. 34, già modificato dall'articolo 8 della legge regionale 31 maggio 1982, n. 26 e modifi"
+  },
+  {
+   "citing": "legge.regionale.umbria:1995-03-23;13",
+   "part": 0,
+   "article": "ARTICOLO 3",
+   "comma": "1.",
+   "target": "legge.regionale.umbria:1981-07-01;34",
+   "d": [
+    27,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "The Umbrian source shows l.r. 34/1981 in its original text, without the commi added by l.r. 26/1982; the comma exists.",
+   "context": "Il quarto comma dell'articolo 27 della legge regionale 1 luglio 1981, n. 34, già modificato dall'articolo 8 della legge regionale 31 maggio 1982, n. 26, dal com"
+  }
+ ]
+}

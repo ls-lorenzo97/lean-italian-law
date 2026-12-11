@@ -1,0 +1,22 @@
+name = "lean-italian-law"
+# StateGen (every state act, about 100,000 kernel checks) is built on its own: lake build StateGen
+# RegionGen (regional laws) likewise: lake build RegionGen
+defaultTargets = ["ItLaw", "Gen", "Cited", "GenChecks"]
+
+[[lean_lib]]
+name = "ItLaw"
+
+[[lean_lib]]
+name = "Gen"
+
+[[lean_lib]]
+name = "Cited"
+
+[[lean_lib]]
+name = "GenChecks"
+
+[[lean_lib]]
+name = "StateGen"
+
+[[lean_lib]]
+name = "RegionGen"

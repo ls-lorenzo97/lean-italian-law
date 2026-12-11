@@ -1,0 +1,189 @@
+"""Seeded samples of the state findings, for reading, and the arithmetic of
+the verdicts file.
+
+  python3 -I tools/state/verdicts.py show <category>     print the sample to read
+  python3 -I tools/state/verdicts.py check               recount results/state/verdicts.json
+
+A category is a tier and a result ("fault:act-repealed") or a text check
+("text:repeat"). The sample is drawn from the published rows of that
+category (results/state/findings.csv, text-faults.csv) whose citing act is
+dated in the scope the verdicts file names.
+
+Rows are grouped first: a group is one dead provision (the cited act,
+article and comma) for references, one act and wording for text faults. The
+same sentence repeated in a series of decrees (the 1963-65 ENEL transfer
+decrees all cite the same article) is one group, so it is read once and
+weighs once. The sample is the n groups with the smallest SHA-256 of seed,
+category and group key, and in each group the row with the smallest SHA-256
+of seed, category and row key. Small categories are read in full. Keys do
+not depend on the running ids, so a verdict stays attached to its citation
+when the corpus grows.
+
+A missing article and a missing comma have no sample here: they count as
+faults only once read and confirmed (data/state-reviews.json), so a sample
+of that tier would confirm itself. "show" still prints them, with the cited
+article's table, for whoever reads the next ones.
+"""
+import csv
+import gzip
+import hashlib
+import json
+import math
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+RESULTS = os.path.join(ROOT, "results", "state")
+VERDICTS = os.path.join(RESULTS, "verdicts.json")
+SEED = 20261210
+SIZES = {"fault:act-repealed": 40, "fault:article-repealed": 40, "fault:comma-repealed": 40,
+         "lapsed:act-lapsed": 30,
+         "cured:act-repealed": 20, "cured:article-repealed": 20, "probable:act-repeal-listed": 20,
+         "text:date": 60, "text:deadline": 80, "text:repeat": 60}
+SCOPE = ("1861-01-01", "2026-12-31")
+
+
+def act_date(key: str) -> str:
+    m = re.search(r":(\d{4}-\d{2}-\d{2});", key)
+    return m.group(1) if m else ""
+
+
+def key_of(r: dict) -> str:
+    if "kind" in r:
+        return "|".join([r["act"], r["part"], r["article"] or "", r["comma"] or "", r["kind"],
+                         r["surface"] or (r["w1"] + r["sep"] + r["w2"])])
+    return "|".join([r["citing"], r["article"] or "", r["comma"] or "", r["target"], r["d"], r["target_comma"] or "",
+                     r["result"]])
+
+
+def published() -> dict:
+    """category -> {key: row}, within the scope."""
+    out = {}
+    with open(os.path.join(RESULTS, "findings.csv"), newline="") as f:
+        for r in csv.DictReader(f):
+            if SCOPE[0] <= act_date(r["citing"]) <= SCOPE[1]:
+                out.setdefault(f"{r['tier']}:{r['result']}", {}).setdefault(key_of(r), r)
+    with open(os.path.join(RESULTS, "text-faults.csv"), newline="") as f:
+        for r in csv.DictReader(f):
+            if SCOPE[0] <= act_date(r["act"]) <= SCOPE[1]:
+                out.setdefault(f"text:{r['kind']}", {}).setdefault(key_of(r), r)
+    return out
+
+
+def rank(cat: str, key: str) -> str:
+    return hashlib.sha256(f"{SEED}:{cat}:{key}".encode()).hexdigest()
+
+
+def group_of(r: dict) -> str:
+    """The dead provision a reference names (act, article, comma), or an act and wording."""
+    if "kind" in r:
+        return "|".join([r["act"], r["kind"], r["surface"] or (r["w1"] + r["sep"] + r["w2"])])
+    return "|".join([r["target"], r["d"] or "", r["target_comma"] or ""])
+
+
+def groups(cat: str, pub: dict) -> dict:
+    out = {}
+    for k, r in pub.get(cat, {}).items():
+        out.setdefault(group_of(r), []).append(k)
+    return out
+
+
+def sample(cat: str, pub: dict) -> list:
+    """One row key from each of the n groups with the smallest seeded hashes: a uniform
+    random sample of groups that stays put when other rows come or go (a fix that
+    removes a false positive replaces only that group in the sample)."""
+    gs = groups(cat, pub)
+    order = sorted(gs, key=lambda g: rank(cat, g))[:SIZES.get(cat, 40)]
+    return [min(gs[g], key=lambda k: rank(cat, k)) for g in order]
+
+
+def wilson_lower(k: int, n: int, z: float = 1.959963984540054) -> float:
+    if n == 0:
+        return 0.0
+    p = k / n
+    d = 1 + z * z / n
+    c = p + z * z / (2 * n)
+    a = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return (c - a) / d
+
+
+def _index():
+    sys.path.insert(0, HERE)
+    sys.path.insert(0, os.path.dirname(HERE))
+    import index as ixm
+    return ixm.load()
+
+
+def show(cat: str) -> None:
+    pub = published()
+    keys = sample(cat, pub)
+    ix = _index() if cat.endswith(("comma-missing", "article-missing")) else None
+    print(f"{cat}: {len(keys)} groups of {len(groups(cat, pub))} ({len(pub.get(cat, {}))} rows)")
+    for i, k in enumerate(keys, 1):
+        r = pub[cat][k]
+        if cat.startswith("text:"):
+            ctx = (r.get("context") or r.get("clause") or "").replace("\n", " / ")
+            print(f"\n#{i} {r['id']} {r['act']} {r['article']} c.{r['comma']} part {r['part']} [{r['surface'] or r['w1'] + r['sep'] + r['w2']}]"
+                  f" act date {r['act_date']}\n   {ctx[:420]}")
+            continue
+        print(f"\n#{i} {r['id']} {r['citing']} {r['article']} c.{r['comma']} -> {r['target']} art {r['d']} c {r['target_comma']}"
+              f" | {r['timing']} | {r['how']}\n   ctx: {r['context']}\n   note: {r['detail'][:200]}"
+              + (f"\n   cured by: {r['cured_by']}" if r.get("cured_by") else ""))
+        if ix is not None:
+            a = ix["acts"].get(r["target"])
+            d = tuple(json.loads(r["d"]))
+            if a:
+                for pi, p in enumerate(a.parts):
+                    if cat.endswith("comma-missing") and d in p[1]:
+                        cm = sorted(p[1][d][1])
+                        print(f"   target part {pi} art {d[:2]} commi: {[c if c[1] > 1 else c[0] for c in cm]}")
+                    if cat.endswith("article-missing"):
+                        near = sorted(x for x in p[1] if abs(x[0] - d[0]) <= 2)
+                        nums = [x[0] for x in p[1]]
+                        print(f"   target part {pi} '{p[0][:30]}': {len(p[1])} arts, {min(nums) if nums else '-'}..{max(nums) if nums else '-'}"
+                              f", near: {[x[:2] for x in near][:12]}, unreadable {p[3]}")
+
+
+def check() -> dict:
+    """Recount the verdicts file: per category, confirmed / read and the Wilson bound."""
+    v = json.load(open(VERDICTS))
+    out = {}
+    for cat, block in v["categories"].items():
+        rows = block["rows"]
+        k = sum(1 for r in rows if r["verdict"] == "confirmed")
+        out[cat] = (k, len(rows), round(wilson_lower(k, len(rows)), 3))
+    return out
+
+
+def record(cat: str, verdicts: list, method: str = "") -> None:
+    """Write the verdicts of one category, in sample order: [(verdict, note), ...] with
+    verdict "confirmed", "false positive" or "uncertain" (counted as not confirmed)."""
+    pub = published()
+    keys = sample(cat, pub)
+    if len(verdicts) != len(keys):
+        raise SystemExit(f"{cat}: {len(verdicts)} verdicts for a sample of {len(keys)}")
+    v = json.load(open(VERDICTS)) if os.path.exists(VERDICTS) else {
+        "judged_by": "Claude (AI), not a person", "seed": SEED, "scope": list(SCOPE), "categories": {}}
+    rows = []
+    for k, (verdict, note) in zip(keys, verdicts):
+        assert verdict in ("confirmed", "false positive", "uncertain"), verdict
+        rows.append({"key": k, "group": group_of(pub[cat][k]), "id": pub[cat][k]["id"], "verdict": verdict, "note": note})
+    n_ok = sum(1 for r in rows if r["verdict"] == "confirmed")
+    v["categories"][cat] = {"population_rows": len(pub.get(cat, {})), "population_groups": len(groups(cat, pub)),
+                            "read": len(rows), "confirmed": n_ok,
+                            "wilson95_lower": round(wilson_lower(n_ok, len(rows)), 3), "rows": rows}
+    if method:
+        v["method"] = method
+    with open(VERDICTS + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(v, f, ensure_ascii=False, indent=1)
+    os.replace(VERDICTS + ".tmp", VERDICTS)
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "show":
+        show(sys.argv[2])
+    else:
+        for cat, (k, n, w) in check().items():
+            print(f"  {cat:30s} {k:3d}/{n:<3d} wilson95 {w}")

@@ -1,0 +1,363 @@
+{
+ "judged_by": "Claude (the AI model that built this project), not a person",
+ "drawn": 44,
+ "of": 44,
+ "confirmed": 44,
+ "method": "Every row re-read against the Normattiva Codici collection (AKN, vigente) retrieved on the date in data/sources.json: the citation is in the in-force text of the citing article, and Normattiva shows the target as repealed or replaced. This is the same text the pipeline parsed, so it confirms the parsing and the citation, not the repeal itself. Whether a repealing act redirects old references with a general clause was not checked. The five D.Lgs. 27 marzo 2026, n. 47 repeals also match public reporting of that decree.",
+ "rows": [
+  {
+   "id": 9,
+   "citing": "cc 19",
+   "target": "cc 33",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 79,
+   "citing": "cc 122",
+   "target": "cc 233",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 84,
+   "citing": "cc 135",
+   "target": "cc 97",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 86,
+   "citing": "cc 138",
+   "target": "cc 95",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 170,
+   "citing": "cc 356",
+   "target": "cc 375",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 266,
+   "citing": "cc 599",
+   "target": "cc 593",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 267,
+   "citing": "cc 599",
+   "target": "cc 595",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 305,
+   "citing": "cc 801",
+   "target": "cc 435",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 337,
+   "citing": "cc 957",
+   "target": "cc 962",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva",
+   "note": "Found by the list fix. Art. 957 lists art. 962 among the rules the title cannot derogate from; art. 962 was repealed by L. 22 luglio 1966, n. 607, art. 18, comma 2, which has no redirect clause."
+  },
+  {
+   "id": 688,
+   "citing": "cc 2400",
+   "target": "cc 2450",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 723,
+   "citing": "cc 2409 octiesdecies",
+   "target": "cc 2386",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 881,
+   "citing": "cc 2477",
+   "target": "cc 2409",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1060,
+   "citing": "cc 2544",
+   "target": "cc 2409-octies",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1061,
+   "citing": "cc 2544",
+   "target": "cc 2409-sexiesdecies",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1075,
+   "citing": "cc 2545 quindecies",
+   "target": "cc 2409",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1205,
+   "citing": "cc 2778",
+   "target": "cc 2771",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1225,
+   "citing": "cc 2780",
+   "target": "cc 2771",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1558,
+   "citing": "cp 236",
+   "target": "cp 204",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1561,
+   "citing": "cp 240",
+   "target": "cp 615-quinquies",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1703,
+   "citing": "cp 290 bis",
+   "target": "cp 279",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1707,
+   "citing": "cp 300",
+   "target": "cp 297",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1709,
+   "citing": "cp 300",
+   "target": "cp 298",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1714,
+   "citing": "cp 301",
+   "target": "cp 281",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1715,
+   "citing": "cp 301",
+   "target": "cp 282",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1718,
+   "citing": "cp 301",
+   "target": "cp 297",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1719,
+   "citing": "cp 301",
+   "target": "cp 298",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1732,
+   "citing": "cp 313",
+   "target": "cp 269",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1737,
+   "citing": "cp 313",
+   "target": "cp 279",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1748,
+   "citing": "cp 313",
+   "target": "cp 297",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1749,
+   "citing": "cp 313",
+   "target": "cp 298",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1751,
+   "citing": "cp 313",
+   "target": "cp 297",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 1791,
+   "citing": "cp 322 ter",
+   "target": "cp 315",
+   "via_range": true,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 2085,
+   "citing": "cp 517 ter",
+   "target": "cp 517-bis",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva",
+   "note": "Found by the list fix. Art. 517-ter applies art. 517-bis, secondo comma; art. 517-bis was repealed by L. 21 aprile 2026, n. 75, which moved the closure rule to new art. 517-octies, updated other references but not this one, and has no redirect clause."
+  },
+  {
+   "id": 2136,
+   "citing": "cp 538",
+   "target": "cp 531",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 2137,
+   "citing": "cp 538",
+   "target": "cp 532",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 2138,
+   "citing": "cp 538",
+   "target": "cp 533",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 2139,
+   "citing": "cp 538",
+   "target": "cp 534",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 2140,
+   "citing": "cp 538",
+   "target": "cp 535",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 2141,
+   "citing": "cp 538",
+   "target": "cp 536",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 2166,
+   "citing": "cp 573",
+   "target": "cp 525",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 2167,
+   "citing": "cp 573",
+   "target": "cp 544",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 2168,
+   "citing": "cp 574",
+   "target": "cp 525",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 2169,
+   "citing": "cp 574",
+   "target": "cp 544",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  },
+  {
+   "id": 2478,
+   "citing": "cp 683",
+   "target": "cp 662",
+   "via_range": false,
+   "verdict": "confirmed",
+   "checked": "citation read in the in-force text of the citing article; target shown as repealed or replaced by Normattiva"
+  }
+ ]
+}

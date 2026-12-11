@@ -1,0 +1,670 @@
+"""The regional pipeline (tools/regions): the converters on small made-up files in each source's
+layout, the readings the regional run adds to tools/state/refs.py, the repealing notes, the
+reviews, and the published results against the generated Lean files and docs/regions.md.
+
+None of these tests changes the state modules: the regional run sets its hooks only in
+region_refs.setup(), which the tests do not call, and it sets the names and paths of the Lean
+generator and of the verdicts on copies of those modules (tools/regions/common.private)."""
+import csv
+import glob
+import json
+import os
+import re
+import sys
+import types
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools", "regions"))
+sys.path.insert(0, os.path.join(ROOT, "tools", "state"))
+
+import common  # noqa: E402
+import emilia_romagna as ER  # noqa: E402
+import region_findings as RF  # noqa: E402
+import region_index as RI  # noqa: E402
+import region_refs as RR  # noqa: E402
+import region_texts as RT  # noqa: E402
+import toscana as TO  # noqa: E402
+
+RESULTS = os.path.join(ROOT, "results", "regions")
+
+
+# --- the converters ---
+
+AKN = """<?xml version="1.0" encoding="UTF-8"?>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0/CSD13">
+<meta xmlns=""><notes>
+<note id="not1" class="NOTA_NDR"><p>Comma abrogato con <ref href="/it/legge/regione.toscana/2010-01-05/2/main">l.r. 5 gennaio 2010, n. 2</ref>, art. 3.</p></note>
+<note id="not2" class="NOTA_NDR"><p>Capo abrogato con l.r. 5 gennaio 2010, n. 2, art. 4.</p></note>
+<note id="not3" class="NOTA_NDR"><p>Articolo abrogato con l.r. 5 gennaio 2010, n. 2, art. 5.</p></note>
+</notes></meta>
+<preface xmlns=""><docDate date="2001-03-02">2 marzo 2001</docDate><docNumber>7</docNumber>
+<docTitle>Norme di prova.</docTitle></preface>
+<body xmlns="">
+<article id="art1"><num>Art. 1</num><heading>- Oggetto</heading>
+<clause id="cla"><num>1. </num><content><p>La Regione applica la <ref href="/it/legge/regione.toscana/1999-01-01/3/main#art2-com1">l.r. 3/1999</ref>:</p></content></clause>
+<clause id="cla"><content><p>a) una lettera della<ref href="/it/legge/regione.toscana/1999-01-01/3/main">l.r. 3/1999</ref>sono abrogate;</p></content></clause>
+<clause id="cla"><num>2. </num><content><p>Abrogato.<noteRef href="not1"/></p></content></clause>
+<clause id="cla"><num>5 ter) </num><content><p>Un comma.</p></content></clause>
+</article>
+<chapter id="chp2"><num>CAPO II<noteRef href="not2"/></num><heading>- Altro</heading></chapter>
+<article id="art4"><num>Art. 4</num><heading>- Abrogato<noteRef href="not3"/></heading>
+<clause id="cla"><num>1. </num><content><p>Abrogato.</p></content></clause>
+</article>
+</body></akomaNtoso>"""
+
+
+def test_toscana_akoma_ntoso():
+    a = TO.parse_xml(AKN.encode(), "made-up")
+    assert a["key"] == "legge.regionale.toscana:2001-03-02;7" and a["status"] == "live"
+    art1, art4 = a["parts"][0]["articles"]
+    # a clause without a number continues the comma before it, on a new line, its links shifted
+    assert [c["n"] for c in art1["c"]] == ["1.", "2.", "5 ter)"]
+    c1 = art1["c"][0]
+    assert c1["t"].endswith(":\na) una lettera della l.r. 3/1999 sono abrogate;")  # the spaces the files leave out
+    s, e, href = c1["r"][0]
+    assert c1["t"][s:e] == "l.r. 3/1999" and href.endswith("#art2-com1")
+    s, e, href = c1["r"][1]
+    assert c1["t"][s:e] == "l.r. 3/1999" and not href.endswith("#art2-com1")
+    # every comma gets its own id ("cla" repeats), a repealed one is marked with its note
+    assert len({c["e"] for c in art1["c"]}) == 3
+    assert art1["c"][1].get("x") and "Comma abrogato" in art1["c"][1]["notes"][0]
+    # an article repealed in full, and the chapter between articles 1 and 4 that lost its articles
+    assert art4.get("x") and art4["note"].startswith("Articolo abrogato")
+    assert a["parts"][0]["gone"] == [[1, 4, "Capo abrogato con l.r. 5 gennaio 2010, n. 2, art. 4."]]
+
+
+def test_toscana_a_law_repealed_in_full():
+    x = AKN.replace('<body xmlns="">', '<body xmlns="" status="removed">').replace(
+        "<docTitle>Norme di prova.</docTitle>",
+        '<docTitle>Norme di prova.<noteRef href="not9"/></docTitle>').replace(
+        "</notes>", '<note id="not9"><p>[Abrogata con l.r. 5 gennaio 2010, n. 2, art. 9]</p></note></notes>')
+    a = TO.parse_xml(x.encode(), "made-up")
+    assert a["status"] == "repealed" and "Abrogata con" in a["status_note"]
+
+
+def test_toscana_amendment_without_its_words_gets_its_quotation_marks_back():
+    # the files of recent laws keep only the links and the quoted words of an amendment
+    x = AKN.replace("<p>Un comma.</p>", '<p><ref href="/it/legge/regione.toscana/1999/60/main#art5-com1">comma 1 '
+                    "dell’articolo 5 della l.r. 60/1999</ref><quotedText>all’</quotedText><ref "
+                    'href="/it/decreto.legislativo/stato/1999/165/main#art3bis"><quotedText>articolo 3 bis del decreto '
+                    "legislativo n. 165 del 1999</quotedText></ref><quotedText>all’</quotedText>"
+                    "<quotedText>articolo 6 del d. lgs. 74/2018</quotedText></p>")
+    t = TO.parse_xml(x.encode(), "made-up")["parts"][0]["articles"][0]["c"][-1]["t"]
+    assert t == ("comma 1 dell’articolo 5 della l.r. 60/1999 “all’” “articolo 3 bis del decreto "
+                 "legislativo n. 165 del 1999” “all’” “articolo 6 del d. lgs. 74/2018”")
+    # a paragraph with its own words, or its own marks, is left as it is
+    a = TO.parse_xml(AKN.encode(), "made-up")
+    assert "“" not in a["parts"][0]["articles"][0]["c"][0]["t"]
+
+
+def test_toscana_links_from_2021_on():
+    t = ('<ref href="/it/legge/regione.toscana/2023-03-16/12/main">x</ref>'
+         '<ref href="/it/legge/regione.toscana/2019-01-02/1/main#art3">y</ref>'
+         '<ref href="/it/legge/regione.toscana/2021-16-04/5/main">a slip</ref>')
+    assert TO.links(t) == {(2023, 12): "2023-03-16"}
+
+
+PAGE = """<html><body><div id="doc_tes_intestazione"><div class="NIR_Vigente">
+<h4 class="intestazione">LEGGE REGIONALE  12 maggio 1994, n. 19</h4><div class="titoloDoc">NORME DI PROVA</div></div></div>
+<div id="doc_tes_contenuto">
+<a name="art1" class="scroll_position"></a><div class="articolo">Art. 1</div><div class="articolo_rubrica">Oggetto</div>
+<a name="art1-com1"></a> <div class="lex_p_corpo_alinea corpo"><span class="Comma">1.</span> La Regione applica l'<a href="articolo?urn=urn:nir:regione.emilia.romagna:legge:1980-01-03;1&amp;urn_tl=dl&amp;anc=art47">art. 47 della legge regionale 3 gennaio 1980, n. 1</a>. </div>
+<a name="art1-com2"></a> <div class="lex_p_corpo_alinea corpo"><span class="Comma">2.</span> abrogato. </div>
+<a name="art2" class="scroll_position"></a><div class="articolo">Art. 2 <div class="ndr"><p class="ndr_mod">(abrogato da art. 21 L.R. 9 marzo 1990 n. 15)</p></div></div>
+<a name="art2-com1"></a> <div class="lex_p_corpo_alinea corpo"><span class="Comma">1.</span> abrogato. </div>
+</div><div id="doc_piede"></div></body></html>"""
+
+
+def test_emilia_romagna_page(reg):
+    a = ER.parse_page(PAGE, 1994, 19)
+    assert a["key"] == "legge.regionale.emilia.romagna:1994-05-12;19" and a["status"] == "live"
+    art1, art2 = a["parts"][0]["articles"]
+    assert art1["h"] == "Oggetto" and [c["e"] for c in art1["c"]] == ["art1-com1", "art1-com2"]
+    c1 = art1["c"][0]
+    s, e, href = c1["r"][0]
+    assert c1["t"][s:e] == "art. 47 della legge regionale 3 gennaio 1980, n. 1" and "anc=art47" in href
+    assert art1["c"][1].get("x") and not art1.get("x")
+    assert art2.get("x") and "L.R. 9 marzo 1990 n. 15" in art2["note"]
+    # "Legge abrogata da:" with the repealer in the next note
+    gone = PAGE.replace('<div class="titoloDoc">NORME DI PROVA</div>',
+                        '<div class="titoloDoc">NORME DI PROVA<div class="ndr"><p class="ndr_mod">Legge abrogata da:</p>'
+                        '<p class="ndr_mod"><a href="x">art. 79 L.R. 21 dicembre 2017, n. 24</a></p></div></div>')
+    g = ER.parse_page(gone, 1994, 19)
+    assert g["status"] == "repealed" and g["status_note"] == "Legge abrogata da: art. 79 L.R. 21 dicembre 2017, n. 24"
+    assert g["amended_by"] == [] and RF.repealer(g["status_note"])[1] == "2017-12-21"
+    # a comma a later law inserted, without an anchor of its own
+    x = PAGE.replace('<span class="Comma">2.</span> abrogato. </div>',
+                     '<span class="Comma">2.</span> abrogato. </div> <div class="lex_p_corpo_alinea corpo">'
+                     '<span class="Comma">2 bis.</span> Un comma inserito. </div>')
+    art1 = ER.parse_page(x, 1994, 19)["parts"][0]["articles"][0]
+    assert [(c["n"], c["e"]) for c in art1["c"]][1:] == [("2.", "art1-com2"), ("2 bis.", "art1-com2bis")]
+    # an article a later law inserted, without an anchor of its own either
+    x = x.replace('<a name="art2" class="scroll_position">',
+                  '<div class="articolo"><span class="inlinea">Art. 1 bis</span><div class="ndr"><p class="ndr_mod">'
+                  '(inserito da art. 2 L.R. 17 luglio 2014 n. 13)</p></div></div><div class="lex_p_corpo_alinea corpo">'
+                  '<span class="Comma">1.</span> Inserito. </div><a name="art2" class="scroll_position">')
+    arts = ER.parse_page(x, 1994, 19)["parts"][0]["articles"]
+    assert [(a["e"], a["n"]) for a in arts] == [("art1", "Art. 1"), ("art1bis", "Art. 1 bis"), ("art2", "Art. 2")]
+    assert [(c["n"], c["e"]) for c in arts[1]["c"]] == [("1.", "art1bis-com1")] and "inserito" in arts[1]["notes"][0]
+
+
+def test_designations():
+    assert common.desig("Art. 16 bis") == [16, 2, 0, 0]
+    assert common.desig("Articolo unico") == [1, 0, 0, 0]
+    assert common.desig("Allegato A") is None
+
+
+# --- the index ---
+
+def _act(articles, status="live", key="legge.regionale.toscana:2001-03-02;7", gone=None):
+    p = {"name": "", "articles": articles}
+    if gone:
+        p["gone"] = gone
+    return {"key": key, "date": "2001-03-02", "number": "7", "title": "", "status": status, "status_note": "",
+            "parts": [p]}
+
+
+def _art(n, commi, **kw):
+    return {"e": f"art{n}", "n": f"Art. {n}", "d": common.desig(f"Art. {n}"), "h": "",
+            "c": [{"n": c, "e": f"art{n}-c{i}", "t": "testo", "r": []} for i, c in enumerate(commi)], **kw}
+
+
+def test_index_reads_bracketed_comma_numbers_and_gone_chapters():
+    a = RI.act_of(_act([_art(1, ["1.", "5 ter)"]), _art(4, ["1."])], gone=[[1, 4, "Capo abrogato con l.r. 2/2010"]]))
+    am = a.parts[0][1]
+    assert (5, 3) in am[(1, 0, 0, 0)][1]  # "5 ter)" is comma 5 ter
+    assert am[(2, 0, 0, 0)][0] and am[(3, 0, 0, 0)][0]  # in the repealed chapter: repealed
+    assert a.parts[0][3] == 0
+
+
+def test_index_does_not_call_missing_what_the_source_left_out():
+    # no article text at all (a law kept as a scanned annex): no article map
+    assert RI.act_of(_act([])).parts == []
+    # articles 1 to 13 dropped by the source ("Legge parzialmente abrogata"): unknown, not missing
+    a = RI.act_of(_act([_art(14, ["1."]), _art(15, ["1."])]))
+    assert a.parts[0][3] > 0
+    # an original text (a bulletin's), or a law whose status the source does not give: the law as a whole only
+    assert RI.act_of({**_act([_art(1, ["1."])], status=""), "text": "original"}).parts == []
+    assert RI.act_of({**_act([_art(1, ["1."])]), "text": "originale (elenco: Testo = Originale)"}).parts == []  # Basilicata
+
+
+# --- the reading of references ---
+
+@pytest.fixture
+def reg(monkeypatch):
+    acts = {"legge.regionale.toscana:1999-01-01;3": None, "legge.regionale.puglia:1998-04-02;28": None,
+            "legge.provinciale.provincia.trento:1988-08-29;28": None}
+    monkeypatch.setattr(RR, "REG", {"acts": acts, "dn": {("toscana", "1999-01-01", "3"): "legge.regionale.toscana:1999-01-01;3",
+                                                         ("provincia.trento", "1988-08-29", "28"): "legge.provinciale.provincia.trento:1988-08-29;28"},
+                                    "yn": {("puglia", "1998", "28"): ["legge.regionale.puglia:1998-04-02;28"],
+                                           ("toscana", "1999", "3"): ["legge.regionale.toscana:1999-01-01;3"],
+                                           ("provincia.trento", "1988", "28"): ["legge.provinciale.provincia.trento:1988-08-29;28"]}})
+    monkeypatch.setattr(RR, "SITE_IDS", {("lazio", "123"): "legge.regionale.lazio:2000-01-01;5",
+                                         ("provincia.trento", "760"): "legge.provinciale.provincia.trento:1988-08-29;28"})
+
+
+def test_regional_links(reg):
+    k = "legge.regionale.toscana:1999-01-01;3"
+    assert RR.href_hook("/it/legge/regione.toscana/1999-01-01/3/main#art2-com1")[:2] == (k, "art_2-com1")
+    assert RR.href_hook("/it/legge/regione.toscana/1999/3/main")[:2] == (k, "")
+    assert RR.href_hook("articolo?urn=urn:nir:regione.toscana:legge:1999-01-01;3&dl_t=text/xml&anc=art7")[:2] == (k, "art_7")
+    assert RR.href_hook("https://arianna.cr.piemonte.it/x?urnLegge=urn:nir:regione.toscana:legge:1999-01-01;3@2026-12-10#art1-com1")[:2] == (k, "art_1-com1")
+    assert RR.href_hook("//bussolanormativa.consiglio.puglia.it/public/leges/azione.asp?K=1998LV28#art5")[:2] == (
+        "legge.regionale.puglia:1998-04-02;28", "art_5")
+    assert RR.href_hook("https://www.consiglio.regione.lazio.it/consiglio-regionale/?vw=leggiregionalidettaglio&id=123&sv=vigente#art5bis")[:2] == (
+        "legge.regionale.lazio:2000-01-01;5", "art_5bis")
+    assert RR.href_hook("https://www.consiglio.regione.lazio.it/?vw=leggiregionalidettaglio&id=9&sv=storico")[0] == "@outside"
+    assert RR.href_hook("/akn/it/act/legge/stato/1990-08-07/241/!main") is None  # Normattiva's form: the state reading
+    # Puglia's "S" (the text as first published) is the same law
+    assert RR.href_hook("//bussolanormativa.consiglio.puglia.it/public/leges/azione.asp?K=1998LS28")[0] == "legge.regionale.puglia:1998-04-02;28"
+    # Sardegna by number and year; an article with its latin suffix
+    assert RR.href_hook("https://leggiregionali.regione.sardegna.it/legge/12/2007/articolo/25%20bis") == (
+        "@outside", "art_25bis", "legge.regionale.sardegna:2007;12")
+    assert RR.href_hook("https://leggiregionali.regione.sardegna.it/statuto/3/1948/articolo/4")[0] == "@outside"
+    # Trento: the archive page named by the act, the dispatcher by the law's id, a decree of the President
+    k = "legge.provinciale.provincia.trento:1988-08-29;28"
+    assert RR.href_hook("/leggi-e-archivi/codice-provinciale/archivio/Pages/Legge provinciale 29 agosto 1988, n. 28_760.aspx")[0] == k
+    assert RR.href_hook("/_layouts/15/dispatcher/doc_dispatcher.aspx?app=clex&at_id=760")[0] == k
+    assert RR.href_hook("/leggi-e-archivi/codice-provinciale/archivio/Pages/Decreto del Presidente della Provincia "
+                        "14 giugno 2001, n. 21-72_1234.aspx")[0] == "@outside"
+
+
+def test_the_keys_of_the_province_of_trento(reg):
+    assert RI.region_of("legge.provinciale.provincia.trento:1993-08-12;20") == "provincia.trento"
+    assert RI.region_of("decreto.presidente.provincia.provincia.trento:2001-06-14;21-72/Leg") == "provincia.trento"
+    assert RI.kind_of("legge.provinciale.provincia.trento:1993-08-12;20") == "legge.provinciale"
+    assert RI.kind_of("legge.statutaria.marche:2005-01-08;1") == "legge.statutaria"
+    assert RF.region_of_key("decreto.presidente.giunta.provinciale.provincia.trento:1952-03-08;2") == "provincia.trento"
+    assert RF.repealer("Legge abrogata dall'art. 18 e allegato A, n. 12 della l.p. 3 novembre 2009, n. 13.")[1] == "2009-11-03"
+
+
+def test_a_mention_inside_another_acts_title_is_the_titles():
+    t = ("ai sensi della legge regionale 3 maggio 2007, n. 27 (Misure di razionalizzazione delle spese. "
+         "Modifiche alla legge regionale 5 agosto 2003, n. 44), e dell'articolo 7 della l.r. 25/1998 (Norme)")
+    assert RR.in_title(t, t.index("5 agosto"))
+    assert not RR.in_title(t, t.index("articolo 7"))
+    t = "della l.r. 65/2014 (articolo 4), si applica"  # a bracket that names an article is a reference
+    assert not RR.in_title(t, t.index("articolo 4"))
+    t = ("all'allegato 5 al decreto ministeriale 4 agosto 1988 n. 375 (norme di esecuzione della legge 11 giugno 1971 "
+         "n. 426 , sulla disciplina del commercio)")  # a title in lower case (Liguria)
+    assert RR.in_title(t, t.index("legge 11 giugno"))
+    t = "della l.r. 65/2014 (e successive modificazioni), si applica la legge 10/1977"
+    assert not RR.in_title(t, t.index("legge 10/1977"))
+
+
+def test_who_amended_and_lists_of_what_is_gone_are_not_rules():
+    t = "continuano ad applicarsi le disposizioni della l.r. 52/1999, come modificata da ultimo dalla legge regionale 2 aprile 2002, n. 13"
+    assert RR._AMENDER_LAST.search(t, 0, t.index("legge regionale 2 aprile"))
+    t = "svolgono le funzioni dei seguenti organi già soppressi:\na) la commissione di cui all'art. 8 della l. 475/1968."
+    colon = t.rfind(":", 0, t.index("art. 8"))
+    assert RR._GONE_LEAD.search(t, 0, colon)
+
+
+@pytest.mark.parametrize("words, link, kept", [
+    ("Alla lettera c bis) del comma 2 dell’articolo 21 octies della l.r. 32/2002", (2, 2), None),  # the link says 2 bis
+    ("del comma 2 bis dell'art. 4 della legge n. 241 del 1990", (2, 2), (2, 2)),
+    ("ai sensi del secondo comma dell'art.35 della legge regionale", (2, 1), (2, 1)),
+    ("dall'art. 11, I comma, della Legge regionale", (1, 1), (1, 1)),
+    ("dal 4º comma dell’ art. 1 della legge", (4, 1), (4, 1)),
+    ("dell'art. 11 comma primo della L.R. 6 luglio 1977 n. 31", (1, 1), (1, 1)),
+    ("l’articolo 82 della legge regionale 18 giugno 2012, n. 29", (50, 1), (50, 1)),  # no comma in the words
+])
+def test_a_links_comma_gives_way_to_the_words(words, link, kept):
+    assert RR.tag_comma(words, 0, len(words), link) == kept
+
+
+def test_a_link_to_an_article_of_the_act_itself():
+    assert RR.href_hook("#art29-com2") == (RR.R.SELF, RR.frag_of("art29-com2"), "own article")
+
+
+@pytest.mark.parametrize("t, amending", [
+    ("La tabella A/ 1 allegata alla legge regionale 17 maggio 1980, n. 45, viene sostituita dalla seguente:", True),
+    ("Con la presente legge, l'art. 2 della legge regionale n. 42 del 12 dicembre 1979 è integrato con l'aggiunta del seguente comma:", True),
+    ("Al comma 4, articolo 2 della legge regionale 27 agosto 2002, n. 17, sono eliminate le parole da \"legge\" fino a \"sanitaria\"", True),
+    ("L art. 36 della legge regionale 22 maggio 1985, n. 37 e così sostituito:", True),
+    ("Al secondo rigo del comma 2 dell'art. 9 della L.R. n. 41 del 1997 eliminare le parole \" comprese \" e sostituirle con \" beneficiarie \".", True),
+    ("Dopo l' articolo 34 della l.r. 9/2004 , \u00e9 inserito il seguente: \" Art. 34 quinquies.", True),
+    ("Dalla data di entrata in vigore della presente legge, il comma 5 dell\u2019articolo 28 bis della l.r. 33/2013 cessa di avere effetto", True),
+    ("L'articolo 3 della l.r. 2/2010 si interpreta nel senso di applicazione dell'articolo 125 del d.lgs. 163/2006", True),
+    ("La Giunta può sostituire il commissario di cui all'articolo 3 della legge regionale n. 5 del 1990.", False),
+    ("La commissione di cui all'articolo 5 della legge regionale n. 3 del 1990 è integrata da due esperti.", False),
+    ("Gli interventi previsti dalla legge regionale n. 20 del 1979 vengono finanziati con lire 860.000.000.", False),
+])
+def test_regional_amending_formulas(t, amending):
+    assert bool(RR._REG_NOVELLA.search(t)) == amending
+
+
+def test_a_redirect_clause_that_covers_one_act_only(reg):
+    rec = ["legge.regionale.puglia:2010-01-01;1", "art8", "art8-com7", None, None, None,
+           "I riferimenti al servizio di cui alla legge regionale 26 aprile 1990, n. 30, contenuti nelle disposizioni "
+           "della l.r. 28/1998 non espressamente modificate si intendono fatti alla struttura competente."]
+    assert RF.cure_scope(rec) == {"legge.regionale.puglia:1998-04-02;28"}
+    rec[6] = "Nella legge regionale n. 28 del 1998, tutti i riferimenti alla legge regionale n. 41 del 1997 sono da intendersi riferiti alla presente legge."
+    assert RF.cure_scope(rec) == {"legge.regionale.puglia:1998-04-02;28"}
+    rec[6] = "I rinvii contenuti nelle leggi e negli atti della Regione alla legge regionale n. 12 del 2005 si intendono riferiti alla presente legge."
+    assert RF.cure_scope(rec) == RF.InRegion("puglia")
+    assert "legge.regionale.puglia:1998-04-02;28" in RF.cure_scope(rec)
+    assert "legge.regionale.veneto:2007-09-21;29" not in RF.cure_scope(rec)
+    assert RF.cure_scope(["legge:2016-04-18;50"] + rec[1:]) is None  # a state clause: every act
+    rec[6] = ("I rinvii effettuati dal d.p.r. 235/2001 alle disposizioni della legge 25 agosto 1991 n. 287 devono "
+              "intendersi riferiti alle corrispondenti disposizioni della presente legge.")
+    assert "legge.regionale.puglia:1998-04-02;28" not in RF.cure_scope(rec)
+    rec[3], rec[6] = "legge.regionale.puglia:1998-04-02;28", "ogni riferimento al catasto delle cave contenuto nella l.r. 28/1998 \u00e8 da intendersi riferito al SIRMAE"
+    assert "legge.regionale.puglia:1998-04-02;28" not in RF.cure_scope(rec)
+    rec[6] = ("I riferimenti al servizio di cui alla legge regionale 26 aprile 1990, n. 30, abrogata dalla l.r. 28/1998, "
+              "si intendono fatti alla struttura competente ai sensi della l.r. 28/1998 suddetta.")
+    assert "legge.regionale.puglia:2010-01-01;1" not in RF.cure_scope(rec)  # 28/1998 is the repealer only
+
+
+@pytest.mark.parametrize("t, target, scope", [
+    ("Ogni richiamo in disposizioni legislative, regolamentari o amministrative vigenti al decreto legislativo 18 aprile 2016, "
+     "n. 50, o al codice dei contratti pubblici vigente alla data di entrata in vigore del codice, si intende riferito alle "
+     "corrispondenti disposizioni del codice", "decreto.legislativo:2016-04-18;50", None),
+    ("Quando leggi, regolamenti, decreti, contratti collettivi od altre norme o provvedimenti, fanno riferimento a norme del d.lgs "
+     "n.29 del 1993, il riferimento si intende effettuato alle corrispondenti disposizioni del presente decreto.",
+     "decreto.legislativo:1993-02-03;29", None),
+    ("i riferimenti alla legge 18 maggio 1989, n. 183, devono intendersi riferiti alla sezione prima della parte terza del "
+     "presente decreto, ove compatibili.", "legge:1989-05-18;183", None),
+    # the references of one act
+    ("Il rinvio operato dal primo comma, secondo periodo, dell'articolo 9 della legge 2 aprile 1968, n. 475, alle modalita' di "
+     "gestione di cui alla legge 8 giugno 1990, n. 142, e' da intendersi riferito alle corrispondenti norme del presente decreto.",
+     "legge:1990-06-08;142", {"@a state act's references"}),
+    ("All'articolo 5 del decreto del Ministero 29 luglio 2008, n. 146, i richiami agli articoli 9 e 10 del decreto legislativo "
+     "18 luglio 2005, n. 171, si intendono riferiti agli articoli 18 e 28 del presente decreto.",
+     "decreto.legislativo:2005-07-18;171", {"@a state act's references"}),
+    ("Tutti i richiami all'Osservatorio di cui all'articolo 207 del decreto legislativo 3 aprile 2006, n. 152, effettuati "
+     "dall'articolo 221, commi 5, 7, 8 e 9, si intendono riferiti al Ministero.", "decreto.legislativo:2006-04-03;152",
+     {"@a state act's references"}),
+    # not a redirect of references at all
+    ("L'articolo 4 del decreto-legge 25 settembre 2001, n. 351, si intende riferito anche ai beni immobili degli enti "
+     "previdenziali pubblici.", "decreto.legge:2001-09-25;351", {"@not a redirect of references"}),
+])
+def test_a_state_redirect_clause_covers_regional_laws_only_when_its_words_do(t, target, scope):
+    rec = ["decreto.legislativo:2023-03-31;36", "art_226", "", target, None, None, t]
+    assert RF.cure_scope(rec) == scope
+
+
+def test_the_clause_of_a_redirect_window_that_names_the_act():
+    # d.lgs. 1/2018, art. 47, as Normattiva sets it out
+    t = ("Tutti i riferimenti alla legge 24 febbraio 1992, n. 225 e ai relativi articoli, contenuti in altre disposizioni, "
+         "si intendono riferiti al presente decreto e ai corrispondenti articoli. In particolare:\n\n\n\n\n\na)   l'articolo 11 "
+         "della legge n. 225 del 1992, citato nell'articolo 4, comma 2, del decreto legislativo 29 maggio 2017, n. 97, deve "
+         "intendersi riferito all'articolo 13 del presente decreto legislativo;\n\n\n\n\n\nb)   gli articoli 2 e 5 della legge "
+         "n. 225 del 1992, citati nei commi 6 e 8 dell'articolo 163 del decreto legislativo 18 aprile 2016, n. 50, devono "
+         "intendersi rispettivamente riferiti agli articoli 7 e 24 del presente decreto;")
+    assert RF.clause_of(t, "legge:1992-02-24;225").startswith("Tutti i riferimenti")  # the window starts at the comma
+    assert RF.clause_of(t, "decreto.legislativo:2016-04-18;50").startswith("b)   gli articoli 2 e 5")
+    assert RF.cure_scope(["decreto.legislativo:2018-01-02;1", "art_47", "", "decreto.legislativo:2016-04-18;50", [163, 0, 0, 0],
+                          None, t]) == {"@not a redirect of references"}  # 163 is where the old references stand
+
+
+@pytest.mark.parametrize("t, target, d, comma, covered, not_covered", [
+    # references to a body the act set up, not to its provisions (d.P.R. 78/2007, art. 4)
+    ("I riferimenti contenuti in atti normativi ed amministrativi alla Commissione Centrale per le Cooperative ed al "
+     "Comitato Centrale per le Cooperative, di cui al decreto legislativo del Capo provvisorio dello Stato del 14 dicembre "
+     "1947, n. 1577, devono intendersi riferiti alla Commissione Centrale per le Cooperative di cui al presente decreto.",
+     "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-12-14;1577", None, None, [], [([13, 0, 0, 0], None)]),
+    # the provisions an amendment replaced (d.lgs. 182/2021, art. 3): a repealed one was not
+    ("Fino alla data di entrata in vigore delle disposizioni di attuazione previste al comma 6, le disposizioni normative che "
+     "rinviano o comunque fanno riferimento a norme modificate o sostituite del Titolo III, Capo II, Sezioni I e II, del "
+     "decreto legislativo 1° settembre 1993, n. 385, si intendono riferite al Titolo III, Capo II, Sezioni I e II, del "
+     "decreto legislativo 1° settembre 1993, n. 385, come modificato dal presente decreto, in quanto compatibili.",
+     "decreto.legislativo:1993-09-01;385", None, None, [], [([155, 0, 0, 0], [4, 1])]),
+    # the articles it lists, one of them struck out (d.lgs. 159/2011, art. 116)
+    ("Dalla data di entrata in vigore delle disposizioni del libro II, capi I, II, III e IV, i richiami agli articoli ((...)) "
+     "4 e 5-bis del decreto legislativo 8 agosto 1994, n. 490 nonche' quelli alle disposizioni contenute nel decreto del "
+     "Presidente della Repubblica 3 giugno 1998, n. 252, ovunque presenti, si intendono riferiti alle corrispondenti "
+     "disposizioni contenute nel presente decreto.",
+     "decreto.legislativo:1994-08-08;490", None, None, [([4, 0, 0, 0], None), ([5, 2, 0, 0], [1, 1])], [([3, 0, 0, 0], [1, 1])]),
+    # one comma (d.P.R. 168/2010, art. 12)
+    ("Le leggi, i regolamenti, i decreti, o altri provvedimenti, che fanno riferimento al comma 7 dell'articolo 113 del "
+     "decreto legislativo 18 agosto 2000, n. 267, e successive modificazioni, abrogato dal comma 1, lettera a), si intendono "
+     "riferiti al comma 1 dell'articolo 3 del presente regolamento.",
+     "decreto.legislativo:2000-08-18;267", [113, 0, 0, 0], None, [([113, 0, 0, 0], [7, 1])],
+     [([113, 0, 0, 0], None), ([113, 0, 0, 0], [15, 2])]),
+    ("Il rinvio all'articolo 68 comma 3, lettere a) e b), del decreto legislativo n. 82 del 2005, si intende riferito "
+     "all'articolo 1, comma 1, rispettivamente alle lettere l-bis) e m-bis).",
+     "decreto.legislativo:2005-03-07;82", [68, 0, 0, 0], None, [([68, 0, 0, 0], [3, 1])], [([68, 0, 0, 0], [1, 1])]),
+])
+def test_a_state_clause_on_one_part_of_an_act_cures_references_to_that_part_only(t, target, d, comma, covered, not_covered):
+    n = RF.state_narrow(t, target, d, comma)
+    assert n is not None
+    for fd, fc in covered:
+        assert n(fd, fc)
+    for fd, fc in not_covered:
+        assert isinstance(n, str) or not n(fd, fc)
+
+
+@pytest.mark.parametrize("t, target, d", [
+    ("A decorrere dalla data di entrata in vigore del presente codice, ogni richiamo al decreto legislativo 31 marzo 1998, "
+     "n. 123, contenuto in disposizioni legislative, regolamentari o amministrative vigenti, si intende riferito alle "
+     "corrispondenti disposizioni del presente codice.", "decreto.legislativo:1998-03-31;123", None),
+    ("I richiami agli articoli del decreto legislativo 18 maggio 2001, n. 227, contenuti in altri testi normativi, sono da "
+     "intendersi riferiti ai corrispondenti articoli del presente decreto.", "decreto.legislativo:2001-05-18;227", None),
+    ("Dalla data di entrata in vigore del presente decreto, i richiami alle disposizioni contenute nella legge 27 dicembre "
+     "1956, n. 1423, ovunque presenti, si intendono riferiti alle corrispondenti disposizioni contenute nel presente decreto.",
+     "legge:1956-12-27;1423", None),
+    ("A decorrere dal 25 maggio 2018, i rinvii alle disposizioni del codice in materia di protezione dei dati personali, di "
+     "cui al decreto legislativo n. 196 del 2003, abrogate dal presente decreto, contenuti in norme di legge e di "
+     "regolamento, si intendono riferiti alle corrispondenti disposizioni del Regolamento (UE) 2016/679 e a quelle "
+     "introdotte o modificate dal presente decreto, in quanto compatibili.", "decreto.legislativo:2003-06-30;196", None),
+    ("Ogni richiamo al Documento di programmazione economico-finanziaria, di cui all'articolo 3 della legge 5 agosto 1978, "
+     "n. 468, contenuto in disposizioni di legge, deve intendersi riferito al Documento di economia e finanza.",
+     "legge:1978-08-05;468", [3, 0, 0, 0]),
+])
+def test_a_state_clause_on_a_whole_act_is_not_narrowed(t, target, d):
+    assert RF.state_narrow(t, target, d, None) is None
+
+
+def test_a_table_of_correspondence_run_into_a_comma_is_not_read():
+    row = "art. 40, comma 2 art. 14 LR n. 10/1998 e s.m. "
+    assert RR.table(row * 600) and RR.clean(row * 600) == " " * len(row * 600)
+    prose = "Al comma 1 dell'articolo 4 della l.r. 24/1998 le parole da omissis a omissis sono sostituite. " * 300
+    assert not RR.table(prose) and RR.clean(prose) == RR.STATE_CLEAN(prose)
+
+
+@pytest.mark.parametrize("t, done", [
+    ("La Ragioneria provvede ad attivare, per il pagamento dei debiti di bilancio sorti entro la data del 31 dicembre 1992, un capitolo", True),
+    ("sono stanziate risorse per provvedere al pagamento dei contributi sui mutui contratti entro il 31 dicembre 2010 da Enti locali", True),
+    ("delle spese sostenute, che devono essere state effettuate entro e non oltre il 31 dicembre 2015, nel", True),
+    ("relativo alle opere abusive realizzate dopo il 1\u00ba settembre 1967 ed entro il 29 gennaio 1977, \u00e8 determinato", True),
+    ("Le domande devono essere presentate entro il 31 marzo 1999", False),
+    ("Gli enti devono stipulare i contratti entro il 31 dicembre 1999", False),
+    ("Le aziende sono costituite entro e non oltre il 30 aprile 1994", False),
+])
+def test_a_date_that_says_when_something_was_done_is_not_a_deadline(t, done):
+    import textchecks
+    (d,) = textchecks.find_deadlines(t)
+    assert RT.done_by(t, d["span"][0]) == done
+
+
+@pytest.mark.parametrize("t, slip", [
+    ("Tarantola mauritanica (Tarentola mauritanica mauritanica);", False),
+    ("granchi di acqua dolce (Potamon fluviatile fluviatile) non provenienti da allevamento.", False),
+    ("Podarcis sicula sicula, Podarcis sicula latastei, Podarcis sicula pasquinii", False),
+    ("lepre, germano reale, quaglia (preferibilmente della specie coturnix coturnix). La Regione", False),
+    ("cos\u00ec risultanti: Somme Somme Somme Totale versate rimaste rimaste da versare da riscuotere Lire Lire Lire Lire", False),
+    ("cassa cassa - L. 1.500", False),
+    ("contributi FESR per opere di loro esclusiva competenza competenza 518.200.000 cassa 518.200.000 - Cap. 7230", False),
+    ("aUre ac\u00e8essori di plt!\u00ectislone della spesa del del Lavoro, n. legge. bila(lciCl~\u00b7, I '342/15", False),
+    ("emessi al funzionario tecnico predetto, mano mano che detti certificati gli vengano inoltrati.", False),
+    ("Gli oneri relativi relativi al personale di cui al comma 2 fanno carico al bilancio.", True),
+    ("come dal consuntivo di bilancio in in L. 18.226.821.400 delle quali furono riscosse L. 3.709.337.000", True),
+    ("con uno stanziamento pari a euro euro 20.000.000,00, a decorrere dall'anno 2026", True),
+    # a table set out row by row (Trento): a row's head and its cell, a cell and the next
+    ("TIPO\n" * 8 + "SERVIZI IGIENICI\nrivestimento rivestimento del pavimento e delle pareti con materiale lavabile", False),
+    ("grado\n" * 8 + "brigadiere forestale capo brigadiere forestale appuntato forestale forestale Millerighe", False),
+    # prose in a text of many lines is still read
+    ("Il testo prosegue.\n" * 8 + "La Giunta regionale anche in rapporto al programma promozionale promozionale predisposto dal Ministero", True),
+])
+def test_a_repeated_word_in_a_name_or_a_table_is_not_a_slip(t, slip):
+    import texts
+    import textchecks
+    (r,) = [r for r in textchecks.find_repeats(t) if textchecks.repeat_is_fault(r["w1"], r["sep"], r["w2"])][:1]
+    found = not (texts.tabular(t, *r["span"]) or RT.listed(t, r) or RT.species(t, r))
+    assert found == slip
+
+
+def test_a_soft_hyphen_inside_a_word_is_not_a_break():
+    import textchecks
+    t = RT.strip_brackets("dare informazione alle medesime persone fisi\u00adche che i dati di cui sopra sono pubblicati")
+    assert not [r for r in textchecks.find_repeats(t) if textchecks.repeat_is_fault(r["w1"], r["sep"], r["w2"])]
+
+
+def test_a_law_whose_source_ran_an_article_into_a_comma_is_not_complete():
+    arts = [{"n": "Art. 28", "c": [{"n": "", "t": "Le schede ...\nArt. 29\n1. Entro 40 giorni ..."}]}]
+    assert RI.merged_heading(arts, {28})
+    quoted = [{"n": "Art. 2", "c": [{"n": "1.", "t": "\u00e8 inserito il seguente: \u201c\nArt. 5\n1. Testo.\u201d"}]}]
+    assert not RI.merged_heading(quoted, {2})
+
+
+def test_the_part_of_a_long_note_that_names_the_repealer():
+    note = ("Avvertenze: la presente legge, pubblicata nel Bollettino Ufficiale della Regione n. 65 del 19 novembre 1973, "
+            "è stata abrogata dall'articolo 3 della legge regionale 5 dicembre 2005, n. 21: \"Riordino normativo ed "
+            "abrogazione espressa di leggi tacitamente abrogate o prive di efficacia\" vedi l'allegato")
+    assert "legge regionale 5 dicembre 2005, n. 21" in RI.repeal_part(note)
+
+
+# --- the repealing notes ---
+
+@pytest.mark.parametrize("note, date", [
+    ("(Legge abrogata da art. 21 L.R. 9 marzo 1990 n. 15)", "1990-03-09"),
+    ("Articolo prima sostituito con .l.r. 3 febbraio 2010, n. 2, art. 8, ed ora abrogato con l.r. 1 marzo 2016, n. 20, art. 10.", "2016-03-01"),
+    (". 1 agosto 2002 n. 18; infine abrogato articolo da art. 15 L.R. 28 dicembre 2023, n. 20)", "2023-12-28"),
+    ("[Abrogata con l.r. 24 febbraio 2005, n. 41, art. 65]", "2005-02-24"),
+    # Campania: a law's own title after the repealer may say "abrogate" again
+    ("Avvertenze: la presente legge è stata abrogata dall'articolo 3 della legge regionale 5 dicembre 2005, n. 21: "
+     "\"Riordino normativo ed abrogazione espressa di leggi tacitamente abrogate\"", "2005-12-05"),
+    ("Abrogazione da: Articolo 3 Lettera a legge Regione Umbria 15 novembre 1999, n. 30", "1999-11-15"),
+    ("(2) Legge abrogata dal numero 6) dell'allegato L alla legge regionale 20 giugno 2017, n. 6", "2017-06-20"),
+    # Basilicata
+    ("legge totalmente abrogata per effetto dell’art. 39, L.R. 17 febbraio 1998, n. 12", "1998-02-17"),
+])
+def test_the_repealing_act_and_its_date(reg, note, date):
+    assert RF.repealer(note)[1] == date
+
+
+
+def test_the_repealer_by_number_and_year_and_the_nearest_named(reg, monkeypatch):
+    import types
+    k = "legge.regionale.puglia:1998-04-02;28"
+    monkeypatch.setattr(RF.F.refs, "IX", {"acts": {k: types.SimpleNamespace(date="1998-04-02")}}, raising=False)
+    piemonte = "La legge \u00e8 stata abrogata dal comma 1 dell'articolo 2 della legge regionale 28 del 1998."
+    nearest = ("disposizioni pur se abrogate dalla medesima l.r. 28/1998. Ai sensi del comma 3 dell'art. 1, "
+               "l.r. 23 novembre 2011, n. 22, le disposizioni")
+    monkeypatch.setattr(RF, "NOTE_REGION", {piemonte: "puglia", nearest: "puglia"})
+    assert RF.repealer(piemonte)[0] == k and RF.repealer(nearest)[0] == k
+
+def test_trento_repealers_by_decree_by_name_and_with_the_slip(reg, monkeypatch):
+    import types
+    dpp = "decreto.presidente.provincia.provincia.trento:2008-10-01;42-149/Leg"
+    energy = "legge.provinciale.provincia.trento:2012-10-04;20"
+    acts = {dpp: types.SimpleNamespace(date="2008-10-01", title="Regolamento"),
+            energy: types.SimpleNamespace(date="2012-10-04", title="Legge provinciale sull'energia e attuazione dell'articolo 13")}
+    monkeypatch.setattr(RF.F.refs, "IX", {"acts": acts}, raising=False)
+    monkeypatch.setattr(RR, "REG", dict(RR.REG, acts={**RR.REG["acts"], **dict.fromkeys(acts)}))
+    monkeypatch.setattr(RF, "_TN_DECREES", {})
+    monkeypatch.setattr(RF, "_TN_TITLES", [])
+    assert RF.repealer("Articoli abrogati dall'art. 39 del d.p.p. 1 ottobre 2008, n. 42-149/Leg, ai sensi dell'art. 119 "
+                       "della legge provinciale sulla scuola")[0] == dpp
+    assert RF.repealer("Legge abrogata dall'art. 36 della legge provinciale sull'energia; per una disposizione transitoria")[0] == energy
+    assert RF.repealer("Articolo abrogato dell'art. 119 e allegato A, lettera j) della l.p. 29 agosto 1988, n. 28.")[0] == (
+        "legge.provinciale.provincia.trento:1988-08-29;28")
+    # "abrogativi dell'art. 52": the articles that repealed, not a repeal of them
+    assert RF.repealer("gli articoli 18 bis e 54 bis, abrogativi dell'art. 52 della l.p. 29 agosto 1988, n. 28.") is None
+
+
+def test_an_annex_the_act_repeals_is_a_list_not_citing_text():
+    def act(sentence, *annexes):
+        return {"key": sentence, "parts": [{"name": "", "articles": [{"c": [{"t": sentence}]}]}]
+                + [{"name": n, "articles": [{"c": [{"t": "1 legge provinciale 4 gennaio 1954, n. 1"}]}]} for n in annexes]}
+    a = act("Sono abrogate o restano abrogate le disposizioni regionali indicate negli allegati A, B, C e D della presente legge.",
+            "Allegato A", "Allegato E")
+    assert RR.listed_annexes(a) == {"allegato a", "allegato b", "allegato c", "allegato d"}
+    ctx = types.SimpleNamespace(act=a, art=a["parts"][1]["articles"][0])
+    assert RR.in_listed_annex(ctx)
+    ctx.art = a["parts"][2]["articles"][0]
+    assert not RR.in_listed_annex(ctx)  # an annex the articles do not repeal
+    a = act("Nell'ordinamento della Provincia non trovano più applicazione le leggi regionali indicate nell'allegato B della presente legge.", "Allegato B")
+    assert RR.listed_annexes(a) == {"allegato b"}
+    assert RR.listed_annexes(act("Sono o restano abrogate le disposizioni provinciali incluse nell'allegato A.")) == {"allegato a"}
+    # another act's annex, or an annex named without a repeal, is not the act's list
+    assert not RR.listed_annexes(act("Sono abrogati i commi indicati nell'allegato B della legge regionale 5/2000."))
+    assert not RR.listed_annexes(act("I contributi sono concessi ai soggetti indicati nell'allegato A della presente legge."))
+
+
+def test_sardegna_brackets_and_notes_say_what_is_repealed():
+    note = "Legge abrogata dall\u2019art. 4, comma 4, legge regionale 20 ottobre 2016, n. 24."
+    art = {"n": "Art. 1", "c": [{"n": "", "t": "[Le anticipazioni sono concesse"}, {"n": "", "t": "entro il limite.]", "notes": [note]},
+                                {"n": "", "t": "La presente legge sar\u00e0 pubblicata nel Bollettino Ufficiale della Regione."}]}
+    assert RI.bracketed(art) == [True, True, False]
+    a = RI.sardegna_repeals({"key": "k", "status": "live", "parts": [{"name": "", "articles": [art]}]})
+    assert a["status"] == "repealed" and a["status_note"] == note
+    assert [bool(c.get("x")) for c in a["parts"][0]["articles"][0]["c"]] == [True, True, False]
+    # an open bracket never closed in the article is left as it is; a live law stays live without the note
+    art = {"n": "Art. 2", "c": [{"n": "1.", "t": "[Il contributo e' concesso"}, {"n": "2.", "t": "Il comma si applica."}]}
+    a = RI.sardegna_repeals({"key": "k", "status": "live", "parts": [{"name": "", "articles": [art]}]})
+    assert a["status"] == "live" and not any(c.get("x") for c in a["parts"][0]["articles"][0]["c"])
+    art = {"n": "Art. 3", "c": [{"n": "1.", "t": "[Il contributo e' concesso.]"}]}
+    a = RI.sardegna_repeals({"key": "k", "status": "live", "parts": [{"name": "", "articles": [art]}]})
+    assert a["parts"][0]["articles"][0].get("x")  # every comma in brackets: the article is gone
+
+
+# --- reviews, verdicts and published results ---
+
+def test_reviews_are_complete_and_gate_the_faults():
+    path = os.path.join(ROOT, "data", "region-reviews.json")
+    if not os.path.exists(path):
+        pytest.skip("no reviews yet")
+    doc = json.load(open(path, encoding="utf-8"))
+    assert doc["judged_by"] == "Claude (AI), not a person"
+    confirmed = set()
+    for res in RF.GATED:
+        for r in doc[res]:
+            assert r["verdict"] in ("confirmed", "rejected") and r["note"] and r["context"]
+            if r["verdict"] == "confirmed":
+                confirmed.add((r["citing"], r["article"], r["comma"] or "", r["target"], json.dumps(r["d"])))
+    fpath = os.path.join(RESULTS, "findings.csv")
+    if not os.path.exists(fpath):
+        return
+    with open(fpath, newline="") as f:
+        for r in csv.DictReader(f):
+            if r["result"] in RF.GATED and r["tier"] == "fault":
+                assert (r["citing"], r["article"], r["comma"], r["target"], json.dumps(json.loads(r["d"]))) in confirmed, r["id"]
+
+
+def _theorem_ids() -> set:
+    """Every finding id listed on the right of a RegionGen theorem (as tests/test_state.py reads StateGen)."""
+    out = set()
+    for p in glob.glob(os.path.join(ROOT, "RegionGen", "**", "*.lean"), recursive=True):
+        if os.sep + "Text" + os.sep in p:
+            continue  # text faults are numbered apart
+        text = open(p, encoding="utf-8").read()
+        lists = {m.group(1): m.group(2) for m in re.finditer(r"^def (\w+) : List Nat := (\[[^\]]*\])", text, re.M | re.S)}
+        for m in re.finditer(r"^def (\w+) : List Nat := (\w+(?: \+\+ \w+)*)$", text, re.M):
+            lists[m.group(1)] = " ".join(lists[x] for x in m.group(2).split(" ++ "))
+        for m in re.finditer(r"^theorem (\S+) : \w+ [^=\[\]]*? = (\[[^\]]*\]|\w+) := by", text, re.M):
+            out |= {int(i) for i in re.findall(r"\d+", lists.get(m.group(2), m.group(2)))}
+    return out
+
+
+def test_every_regional_finding_has_a_kernel_theorem():
+    path = os.path.join(RESULTS, "findings.csv")
+    if not os.path.exists(path) or not os.path.isdir(os.path.join(ROOT, "RegionGen")):
+        pytest.skip("regional results not generated")
+    with open(path, newline="") as f:
+        ids = {int(r["id"][1:]) for r in csv.DictReader(f)}
+    theorems = _theorem_ids()
+    assert not ids - theorems, f"{len(ids - theorems)} findings without a theorem"
+    assert 0 not in theorems  # a reference the pipeline judged fine never fails in the kernel
+
+
+def test_regional_verdicts_reproduce_their_sample_and_arithmetic():
+    import region_verdicts as RV
+    V = RV.V
+    if not os.path.exists(V.VERDICTS):
+        pytest.skip("no regional verdicts yet")
+    v = json.load(open(V.VERDICTS, encoding="utf-8"))
+    pub = V.published()
+    for cat, block in v["categories"].items():
+        keys = V.sample(cat, pub)
+        assert [r["key"] for r in block["rows"]] == keys, cat
+        k = sum(r["verdict"] == "confirmed" for r in block["rows"])
+        assert (block["confirmed"], block["read"]) == (k, len(keys))
+        assert abs(block["wilson95_lower"] - V.wilson_lower(k, len(keys))) < 1e-3
+
+
+def test_the_regions_page_reports_the_result_files():
+    import region_report as REP
+    if not os.path.exists(os.path.join(RESULTS, "findings.csv")):
+        pytest.skip("no regional results yet")
+    doc = open(REP.DOC, encoding="utf-8").read()
+    a, b = doc.index(REP.START) + len(REP.START), doc.index(REP.END)
+    assert doc[a:b].strip() == REP.block().strip()
+
+
+def test_the_state_modules_are_untouched_by_the_regional_imports():
+    import gen_lean
+    import refs
+    import verdicts
+    assert gen_lean.LIB == "StateGen" and verdicts.RESULTS.endswith(os.path.join("results", "state"))
+    assert refs.HREF_HOOK is None and refs.ACT_HOOK is None and refs.TAG_COMMA_HOOK is None
+    assert refs.CITING == ("live", "repeal-listed")
+
+
+def test_a_provinces_legge_regionale_is_a_law_of_trentino_alto_adige(monkeypatch):
+    taa, own = "legge.regionale.trentino.alto.adige:1972-04-26;10", "legge.provinciale.provincia.trento:1972-08-12;10"
+    monkeypatch.setattr(RR, "REG", {"acts": {taa: None, own: None},
+                                    "dn": {("trentino.alto.adige", "1972-04-26", "10"): taa, ("provincia.trento", "1972-08-12", "10"): own},
+                                    "yn": {("trentino.alto.adige", "1972", "10"): [taa], ("provincia.trento", "1972", "10"): [own]}})
+    ctx = types.SimpleNamespace(key="legge.provinciale.provincia.trento:1983-04-29;12")
+    assert RR.act_hook("legge regionale 26 aprile 1972, n. 10, con esclusione", 0, ctx, 0)[0] == taa
+    assert RR.act_hook("legge provinciale 12 agosto 1972, n. 10, con esclusione", 0, ctx, 0)[0] == own
+
+
+def test_a_trento_comma_4_bis_1_is_not_comma_4_bis():
+    assert RR.comma_of(", comma 4 bis 1.") is None
+    assert RR.comma_of(", comma 4 bis, della legge") == (4, 2)
+    assert RR.comma_of(", comma 14 e 15") == (14, 1)

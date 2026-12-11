@@ -1,0 +1,117 @@
+{
+ "judge": "Claude (AI), not a person; read in the consolidated AKN text from Normattiva's open-data API (data/sources-repealing.json, data/sources-cited.json, and the codes in data/sources.json)",
+ "acts": [
+  {
+   "act": "D.Lgs. 4 marzo 2010, n. 28",
+   "urn": "urn:nir:stato:decreto.legislativo:2010-03-04;28",
+   "general_redirect_clause": true,
+   "quote": "Sono abrogati gli articoli da 38 a 40 del decreto legislativo 17 gennaio 2003, n. 5, e i rinvii operati dalla legge a tali articoli si intendono riferiti alle corrispondenti disposizioni del presente decreto.",
+   "where": "art. 23, comma 1",
+   "rows": [
+    "c.c. 768-octies -> D.Lgs. 5/2003 art. 38: the reference works through the clause"
+   ]
+  },
+  {
+   "act": "L. 5 marzo 2024, n. 21",
+   "urn": "urn:nir:stato:legge:2024-03-05;21",
+   "general_redirect_clause": false,
+   "quote": "l'articolo 116 e' abrogato; ... Al codice civile sono apportate le seguenti modificazioni: dopo l'articolo 2325-bis e' inserito il seguente: «Art. 2325-ter (Societa' emittenti strumenti finanziari diffusi). ...",
+   "where": "art. 4",
+   "searched_for": [
+    "si intend* riferit*",
+    "rinvi*",
+    "richiam*",
+    "2625",
+    "2629",
+    "2635",
+    "2638"
+   ],
+   "rows": [
+    "c.c. 2625, 2629-bis, 2635, 2638 -> TUF art. 116: repealed with no redirect; the definition moved to c.c. art. 2325-ter, these four articles were not updated"
+   ]
+  },
+  {
+   "act": "D.Lgs. 2 gennaio 2018, n. 1",
+   "urn": "urn:nir:stato:decreto.legislativo:2018-01-02;1",
+   "general_redirect_clause": true,
+   "quote": "Tutti i riferimenti alla legge 24 febbraio 1992, n. 225 e ai relativi articoli, contenuti in altre disposizioni, si intendono riferiti al presente decreto e ai corrispondenti articoli.",
+   "where": "art. 47, comma 1",
+   "rows": [
+    "tua 67 -> L. 225/1992 art. 5",
+    "tua 67 -> L. 225/1992 art. 5",
+    "tua 67 -> L. 225/1992 art. 5",
+    "tua 158-bis -> L. 225/1992 art. 3",
+    "tua 191 -> L. 225/1992 art. 5",
+    "com 92 -> L. 225/1992 art. 11",
+    "com 137 -> L. 225/1992 art. 11",
+    "cpa 119 -> L. 225/1992 art. 5",
+    "cpa 133 -> L. 225/1992 art. 5",
+    "cpa 133 -> L. 225/1992 art. 5",
+    "cpa 135 -> L. 225/1992 art. 5",
+    "cpa 135 -> L. 225/1992 art. 5"
+   ]
+  },
+  {
+   "act": "D.Lgs. 26 settembre 2024, n. 141",
+   "urn": "urn:nir:stato:decreto.legislativo:2024-09-26;141",
+   "general_redirect_clause": true,
+   "quote": "Quando leggi, regolamenti, decreti o altre norme o provvedimenti, fanno riferimento a disposizioni contenute in articoli del testo unico delle disposizioni legislative in materia doganale, di cui al decreto del Presidente della Repubblica 23 gennaio 1973, n. 43, ... il riferimento si intende alle corrispondenti disposizioni nazionali complementari al codice doganale dell'Unione di cui all'allegato 1 al presente decreto.",
+   "where": "art. 7",
+   "rows": [
+    "cpost 93 -> D.P.R. 43/1973 art. 345",
+    "cpp 33-bis -> D.P.R. 43/1973 art. 291-quater",
+    "cpp 550 -> D.P.R. 43/1973 art. 291-bis",
+    "cds 214-ter -> D.P.R. 43/1973 art. 301-bis",
+    "contratti23 94 -> D.P.R. 43/1973 art. 291-quater"
+   ]
+  },
+  {
+   "act": "D.Lgs. 6 settembre 2011, n. 159",
+   "urn": "urn:nir:stato:decreto.legislativo:2011-09-06;159",
+   "general_redirect_clause": true,
+   "quote": "i richiami alle disposizioni contenute nella legge 27 dicembre 1956, n. 1423 [comma 2: nella legge 31 maggio 1965, n. 575; comma 3: negli articoli 1, 3 e 5 del decreto-legge 29 ottobre 1991, n. 345], ovunque presenti, si intendono riferiti alle corrispondenti disposizioni contenute nel presente decreto.",
+   "where": "art. 116, commi 1 to 3",
+   "rows": [
+    "cds 214-ter -> L. 575/1965 art. 2-undecies",
+    "cap 110 -> L. 575/1965 art. 10",
+    "cap 112 -> L. 575/1965 art. 10",
+    "cap 158 -> L. 575/1965 art. 10",
+    "com 163 -> D.L. 345/1991 art. 1",
+    "com 981 -> D.L. 345/1991 art. 3",
+    "regcontratti 64 -> L. 1423/1956 art. 3",
+    "regcontratti 64 -> L. 575/1965 art. 10"
+   ]
+  },
+  {
+   "act": "D.Lgs. 9 novembre 2007, n. 206",
+   "urn": "urn:nir:stato:decreto.legislativo:2007-11-09;206",
+   "general_redirect_clause": true,
+   "quote": "Ogni riferimento contenuto in vigenti disposizioni di legge ai decreti legislativi 27 gennaio 1992, n. 115, ... si intende fatto alle corrispondenti disposizioni del presente decreto.",
+   "where": "art. 60",
+   "rows": [
+    "cpi 203 -> D.Lgs. 115/1992 art. 6"
+   ]
+  },
+  {
+   "act": "D.Lgs. 23 febbraio 2023, n. 18",
+   "urn": "urn:nir:stato:decreto.legislativo:2023-02-23;18",
+   "general_redirect_clause": true,
+   "quote": "il decreto legislativo 2 febbraio 2001, n. 31, e' abrogato e i rinvii operati dalla normativa vigente a tale decreto legislativo si intendono riferiti alle corrispondenti disposizioni del presente decreto.",
+   "where": "art. 25",
+   "rows": [
+    "tua 165 -> D.Lgs. 31/2001 art. 19"
+   ]
+  },
+  {
+   "act": "L. 31 dicembre 2009, n. 196",
+   "urn": "urn:nir:stato:legge:2009-12-31;196",
+   "general_redirect_clause": true,
+   "quote": "Ogni richiamo ... alla legge finanziaria, di cui all'articolo 11 della legge n. 468 del 1978, ... deve intendersi riferito ...",
+   "where": "art. 52, for references to the legge finanziaria only",
+   "rows": [
+    "tua 72 -> L. 468/1978 art. 11",
+    "tua 195 -> L. 468/1978 art. 11"
+   ]
+  }
+ ]
+}

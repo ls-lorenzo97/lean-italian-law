@@ -1,0 +1,92 @@
+{
+ "12734": {
+  "anno": "2005",
+  "burp": "https://burp.regione.puglia.it/documents/20135/199197/REGOLAMENTO+REGIONALE+18+marzo+2005%2C+n.+13+%28id+5271435%29.pdf/a5de3204-9734-a038-0207-5e9293be1398?version=1.0&t=1622220071743",
+  "data": "13/01/1930",
+  "date": "2005-03-18",
+  "head": "REGOLAMENTO REGIONALE 18 marzo 2005, n. 13",
+  "number": "13",
+  "sha256": "1c95f3679c9c4b35c031652e5bab974f49fae603277fb1fd6422b1bb3836569b"
+ },
+ "13019": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1116410/LR60.pdf/a3640be8-3501-008e-929f-6b0667c984ae?version=1.0&t=1622812701011",
+  "data": "04/01/2018",
+  "date": "2017-12-20",
+  "head": "LEGGE REGIONALE 20 dicembre 2017, n. 60",
+  "number": "60",
+  "sha256": "02b977ba8c7539bed989a9417c266e27746d51898b586288d36b849b9d0e70aa"
+ },
+ "13020": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1117213/LR_61_2017.pdf/191cfabb-e9cf-515f-c61e-b60c2f13b44a?version=1.0&t=1622812766180",
+  "data": "04/01/2018",
+  "date": "2017-12-22",
+  "head": "LEGGE REGIONALE 22 dicembre 2017, n. 61",
+  "number": "61",
+  "sha256": "5f6db55c70263f01979bc2c7f5ba0277fbf250d72ab2c0853041f416c89c7476"
+ },
+ "13021": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1117213/LR_62_2017.pdf/ab2df8e8-5b55-3118-394c-ea74dfae019f?version=1.0&t=1622812764984",
+  "data": "06/01/2018",
+  "date": "2017-12-22",
+  "head": "LEGGE REGIONALE 22 dicembre 2017, n. 62",
+  "number": "62",
+  "sha256": "1b7c4dd8ef68990906ab5bbc858e5b7187c63aaadc5008b6397a0dc4697f3983"
+ },
+ "13023": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1117213/LR_64_2017.pdf/14b3094c-f004-3044-550d-28f947382f4c?version=1.0&t=1622812762517",
+  "data": "06/01/2018",
+  "date": "2017-12-22",
+  "head": "LEGGE REGIONALE 22 dicembre 2017, n. 64",
+  "number": "64",
+  "sha256": "84a467bb2e161e0cc388c129819db13437ade879834ed87d4818f123fb29ad83"
+ },
+ "13560": {
+  "anno": "2020",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1451186/LR_36_2020.pdf/d6b5c9c1-1276-e2cd-a1dd-cc625d9d60a4?version=1.0&t=1623068483342",
+  "data": "01/01/2021",
+  "date": "2020-12-30",
+  "head": "LEGGE REGIONALE 30 dicembre 2020, n. 36",
+  "number": "36",
+  "sha256": "93ead2659eb4ce750c253833bfe674abdbe058f0de3880eba9e889891f9d6a7f"
+ },
+ "13589": {
+  "anno": "2020",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1449726/LR_33_2020.pdf/6955c479-9b35-caf8-e128-03ec999b3592?version=1.0&t=1623068304173",
+  "data": "24/02/2021",
+  "date": "2020-12-22",
+  "head": "LEGGE REGIONALE 22 dicembre 2020, n. 33",
+  "number": "33",
+  "sha256": "1dc6690f337405f42a46bb21d9391c833f499ac899dd2b9a4698fee4a0671ce4"
+ },
+ "13822": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2002111/LR_33_2022.pdf/8acf1f0f-8c95-5c32-28c8-08bdfc8c1ff7?version=1.0&t=1672417604348",
+  "data": "01/01/2023",
+  "date": "2022-12-29",
+  "head": "LEGGE REGIONALE 29 dicembre 2022, n. 33",
+  "number": "33",
+  "sha256": "986645744c7ebf9cb781868c7b85e8b1cee50f8633551693940f7c747d271b60"
+ },
+ "13993": {
+  "anno": "2020",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1451186/LR_35_2020.pdf/60f9db39-1048-1324-8a32-23b22f922de3?version=1.0&t=1623068485086",
+  "data": "01/01/2021",
+  "date": "2020-12-30",
+  "head": "LEGGE REGIONALE 30 dicembre 2020, n. 35",
+  "number": "35",
+  "sha256": "92093e8cf6d35ae01455d05e9fad2b922c742391e675a8d50214bca2b5921dcd"
+ },
+ "14342": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2002111/LR_32_2022.pdf/a1983ab0-eba5-2873-20dc-a1965b7de6ef?version=1.0&t=1672417604056",
+  "data": "01/01/2023",
+  "date": "2022-12-29",
+  "head": "LEGGE REGIONALE 29 dicembre 2022, n. 32",
+  "number": "32",
+  "sha256": "0cd25b90e21351ed2a7b396ea10461086b68080dbde888ff7e1c9ac45ea95582"
+ }
+}

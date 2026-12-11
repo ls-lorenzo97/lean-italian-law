@@ -1,0 +1,7 @@
+.superpowers/
+.lake/
+data/raw/
+data/model/
+__pycache__/
+*.pyc
+.pytest_cache/

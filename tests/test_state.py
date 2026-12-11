@@ -1,0 +1,819 @@
+"""The state corpus pipeline (tools/state): text-check filters, the Lean
+generator's encodings, and the published results against the generated
+Lean files."""
+import csv
+import glob
+import json
+import os
+import re
+import sys
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools", "state"))
+
+import findings as F  # noqa: E402
+import gen_lean as G  # noqa: E402
+import parse as P  # noqa: E402
+import refs as R  # noqa: E402
+import texts as T  # noqa: E402
+import verdicts as V  # noqa: E402
+import vigenza as VG  # noqa: E402
+
+RESULTS = os.path.join(ROOT, "results", "state")
+
+
+# --- the corpus: every member of an export is read ---
+
+_AKN_ACT = (
+    '<?xml version="1.0" encoding="UTF-8"?>'
+    '<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0"><act><meta><identification source="">'
+    '<FRBRWork><FRBRalias name="urn:nir" value="urn:nir:stato:legge:{date};{n}"/></FRBRWork>'
+    '</identification></meta><body><article eId="art_1"><num>Art. 1.</num>'
+    '<paragraph><num>1.</num><content><p>Testo.</p></content></paragraph></article></body></act></akomaNtoso>')
+
+
+def _parse_members(tmp_path, members):
+    import gzip
+    import zipfile
+    z, out = tmp_path / "w.zip", tmp_path / "w.jsonl.gz"
+    with zipfile.ZipFile(z, "w") as f:
+        for name, data in members:
+            f.writestr(name, data)
+    _, n, errs = P.parse_zip((str(z), str(out)))
+    with gzip.open(out, "rt", encoding="utf-8") as f:
+        return n, errs, [json.loads(line) for line in f]
+
+
+def test_a_base64_member_is_read_like_any_other(tmp_path):
+    # Normattiva's exports hold some acts (the TUF, the TUB, two acts of autumn 2026) as the base64
+    # text of the same Akoma Ntoso file: it is an act of the corpus, not an unreadable file
+    import base64
+    n, errs, acts = _parse_members(tmp_path, [
+        ("LEGGE_20260101_1/a.xml", _AKN_ACT.format(date="2026-01-01", n=1)),
+        ("LEGGE_20260102_2/b.xml", base64.b64encode(_AKN_ACT.format(date="2026-01-02", n=2).encode())),
+        ("LEGGE_20260103_3/c.xml", base64.encodebytes(_AKN_ACT.format(date="2026-01-03", n=3).encode()))])
+    assert (n, errs) == (3, 0)
+    assert [a["key"] for a in acts] == ["legge:2026-01-01;1", "legge:2026-01-02;2", "legge:2026-01-03;3"]
+    assert all(a["parts"][0]["articles"][0]["d"] == [1, 0, 0, 0] for a in acts)
+
+
+def test_a_member_that_is_neither_xml_nor_base64_is_reported_unreadable(tmp_path):
+    n, errs, acts = _parse_members(tmp_path, [("LEGGE_20260101_1/a.xml", "not a document at all <"),
+                                              ("LEGGE_20260102_2/b.xml", "<akomaNtoso><act>")])
+    assert (n, errs) == (2, 2)
+    assert [a["key"] for a in acts] == [None, None] and all(a["error"] for a in acts)
+
+
+# --- timing: "born broken" is read from the text in force on the citing act's date ---
+
+_AKN_DATED = (
+    '<?xml version="1.0" encoding="UTF-8"?>'
+    '<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0"><act><meta><identification source="">'
+    '<FRBRWork><FRBRalias name="urn:nir" value="urn:nir:stato:decreto.legislativo:1990-11-20;356"/></FRBRWork>'
+    '</identification></meta><body>'
+    '<article eId="art_1"><num>Art. 1.</num>'
+    '<paragraph><num>1.</num><content><p>Testo in vigore.</p></content></paragraph>'
+    '<paragraph><num>2.</num><content><p>((COMMA ABROGATO DAL D.LGS. 1 SETTEMBRE 1993, N. 385))</p></content>'
+    '</paragraph></article>'
+    '<article eId="art_2"><num>Art. 2.</num><paragraph><content>'
+    '<p>((ARTICOLO ABROGATO DAL D.LGS. 1 SETTEMBRE 1993, N. 385))</p></content></paragraph></article>'
+    '{more}</body></act></akomaNtoso>')
+_AKN_GONE = _AKN_DATED.split("<body>")[0] + (
+    '<body><article eId="art_1"><num>Art. 1.</num><paragraph><content>'
+    '<p>((PROVVEDIMENTO ABROGATO DAL D.L. 22 DICEMBRE 2008, N. 200))</p></content></paragraph></article>'
+    '</body></act></akomaNtoso>')
+
+
+def test_a_repeal_enacted_before_the_citing_act_may_take_effect_after_it():
+    # L. 26 novembre 1993, n. 489 cites article 24 of D.Lgs. 356/1990. The banking code of 1 September
+    # 1993 repealed it, but from 1 January 1994: on the day the law was made the article was in force.
+    # The date of the repealing act alone would call the reference born broken.
+    late = dict(res="article-repealed", citing_date="1993-11-26", rdate="1993-09-01", confirmed=False,
+                inserted=False)
+    assert F.timing_of(in_force=True, **late) == "broken later"
+    assert F.timing_of(in_force=False, **late) == "born broken"
+    assert F.timing_of(in_force=None, **late) == ""  # not read: unknown, never assumed
+
+
+def test_timing_needs_no_reading_where_the_dates_decide():
+    # a repeal enacted after the citing act cannot have been in effect before it
+    assert F.timing_of("act-repealed", "1990-01-01", "2000-01-01", False, False, None) == "broken later"
+    assert F.timing_of("act-repealed", "1990-01-01", "2000-01-01", True, False, None) == ""  # repeal only confirmed
+    assert F.timing_of("act-repealed", "1990-01-01", "2000-01-01", False, True, None) == ""  # words inserted later
+    assert F.timing_of("act-repealed", "", "2000-01-01", False, False, None) == ""
+    assert F.timing_of("act-repealed", "1990-01-01", None, False, False, None) == ""
+    # a decree-law lapses by itself sixty days after its date: there is no later text to read
+    assert F.timing_of("act-lapsed", "1995-06-01", "1995-03-01", False, False, None) == "born broken"
+
+
+def test_readings_are_keyed_by_provision_and_date(tmp_path):
+    p = tmp_path / "v.json"
+    p.write_text(json.dumps({"readings": [
+        {"target": "decreto.legislativo:1990-11-20;356", "d": [24, 0, 0, 0], "comma": [2, 1], "date": "1993-11-26",
+         "in_force": True},
+        {"target": "legge:1939-06-29;1054", "d": None, "comma": None, "date": "1944-07-20", "in_force": False}]}))
+    v = F.load_vigenza(str(p))
+    assert v[F.vigenza_key("decreto.legislativo:1990-11-20;356", [24, 0, 0, 0], [2, 1], "1993-11-26")] is True
+    assert v[F.vigenza_key("legge:1939-06-29;1054", None, None, "1944-07-20")] is False
+    assert F.load_vigenza(str(tmp_path / "absent.json")) == {}
+
+
+def test_the_text_of_a_past_date_is_judged_like_todays():
+    act = P.parse_xml(_AKN_DATED.format(more="").encode(), "x")
+    assert VG.in_force(act, None, None) is True
+    assert VG.in_force(act, (1, 0, 0, 0), None) is True
+    assert VG.in_force(act, (1, 0, 0, 0), (1, 1)) is True
+    assert VG.in_force(act, (1, 0, 0, 0), (2, 1)) is False  # COMMA ABROGATO
+    assert VG.in_force(act, (2, 0, 0, 0), None) is False  # ARTICOLO ABROGATO
+    assert VG.in_force(act, (2, 0, 0, 0), (1, 1)) is False  # no comma of a repealed article is in force
+    # what the text of that date does not show is not a reading
+    assert VG.in_force(act, (9, 0, 0, 0), None) is None
+    assert VG.in_force(act, (1, 0, 0, 0), (7, 1)) is None
+    gone = P.parse_xml(_AKN_GONE.encode(), "x")
+    assert VG.in_force(gone, None, None) is False
+    assert VG.in_force(gone, (1, 0, 0, 0), None) is False
+    assert VG.in_force(gone, (5, 0, 0, 0), (1, 1)) is False  # the whole act was repealed by then
+
+
+def test_a_number_two_articles_share_is_not_read():
+    # "Art. 01" and "Art. 1" share a designation (D.L. 244/1995): which one a reference names is not known
+    twice = ('<article eId="art_01"><num>Art. 01.</num><paragraph><num>1.</num><content><p>Altro testo.</p>'
+             '</content></paragraph></article>'
+             '<article eId="art_1bis"><num>Art. 2.</num><paragraph><num>1.</num><content><p>Altro.</p>'
+             '</content></paragraph></article>')
+    act = P.parse_xml(_AKN_DATED.format(more=twice).encode(), "x")
+    assert VG.in_force(act, (1, 0, 0, 0), None) is True  # both live
+    assert VG.in_force(act, (2, 0, 0, 0), None) is None  # one repealed, one live
+
+
+def test_the_candidates_are_the_repeals_dated_before_the_citing_act():
+    rows = [
+        {"result": "article-repealed", "citing": "legge:1993-11-26;489", "repeal_date": "1993-09-01",
+         "target": "decreto.legislativo:1990-11-20;356", "d": "[24, 0, 0, 0]", "target_comma": ""},
+        {"result": "act-repealed", "citing": "legge:1990-01-01;1", "repeal_date": "2000-01-01",
+         "target": "legge:1980-01-01;1", "d": "", "target_comma": ""},
+        {"result": "act-lapsed", "citing": "legge:1995-06-01;1", "repeal_date": "1995-03-01",
+         "target": "decreto.legge:1995-01-01;1", "d": "", "target_comma": ""},
+        {"result": "comma-repealed", "citing": "legge:2001-01-01;1", "repeal_date": "2000-01-01",
+         "target": "legge:1980-01-01;1", "d": "[3, 0, 0, 0]", "target_comma": "[2, 1]"}]
+    assert VG.candidates(rows) == [
+        ("decreto.legislativo:1990-11-20;356", (24, 0, 0, 0), None, "1993-11-26"),
+        ("legge:1980-01-01;1", (3, 0, 0, 0), (2, 1), "2001-01-01")]
+
+
+def test_every_published_timing_follows_from_the_readings():
+    # the published file does not say whether the citing words were inserted by a later act, so a target
+    # read in force may be "broken later" or, for inserted words, unknown; nothing else is left open
+    path = os.path.join(RESULTS, "findings.csv")
+    if not os.path.exists(path):
+        pytest.skip("no published findings")
+    readings = F.load_vigenza()
+    with open(path, newline="") as f:
+        rows = list(csv.DictReader(f))
+    wrong = []
+    for key, r in zip(VG.keys_of(rows), rows):
+        if key is None:
+            allowed = {"born broken", "broken later", ""} if r["result"] == "act-lapsed" else {"broken later", ""}
+        else:
+            allowed = {F.timing_of(r["result"], key[3], r["repeal_date"], False, ins, readings.get(key))
+                       for ins in (False, True)}
+        if r["timing"] not in allowed:
+            wrong.append(r["id"])
+    assert not wrong, f"{len(wrong)} published timings do not follow from data/state-vigenza.json, e.g. {wrong[:5]}"
+
+
+# --- a missing article or comma counts once it has been read ---
+
+def test_a_missing_comma_counts_once_read_and_confirmed():
+    # a comma the model lacks is often a comma the source merged into its neighbour or a bare number
+    # that belongs to another text: like a missing article, it is a fault only after a reading
+    assert F.tier_of("comma-missing", None, "confirmed") == "fault"
+    assert F.tier_of("comma-missing", None, "false positive") == "unconfirmed"
+    assert F.tier_of("comma-missing", None, "uncertain") == "unconfirmed"
+    assert F.tier_of("comma-missing", None, "not read") == "unconfirmed"
+    assert F.tier_of("article-missing", None, "confirmed") == "fault"
+    assert F.tier_of("article-missing", None, "not read") == "unconfirmed"
+
+
+def test_other_tiers_need_no_reading():
+    assert F.tier_of("act-repealed", None, None) == "fault"
+    assert F.tier_of("comma-repealed", None, None) == "fault"
+    assert F.tier_of("article-repealed", ["decreto.legislativo:2023-03-31;36", "Art. 226."], None) == "cured"
+    assert F.tier_of("act-lapsed", None, None) == "lapsed"
+    assert F.tier_of("act-repeal-listed", ["legge:2000-01-01;1", "Art. 1."], None) == "probable"
+
+
+def test_a_reading_is_attached_to_the_comma_it_read(tmp_path):
+    base = {"citing": "decreto.legge:2014-06-24;90", "article": "Art. 37.", "comma": "5.",
+            "target": "decreto.legge:2014-06-24;90", "d": [50, 0, 0, 0]}
+    p = tmp_path / "r.json"
+    p.write_text(json.dumps({
+        "article-missing": [{"citing": "regio.decreto:1909-01-31;242", "part": 2, "article": "Art. 46", "comma": "",
+                             "target": "regio.decreto:1909-01-31;242", "d": [165, 0, 0, 0], "verdict": "confirmed"}],
+        "comma-missing": [dict(base, target_comma=[1, 2], verdict="false positive"),
+                          dict(base, target_comma=[9, 1], verdict="confirmed")]}))
+    reviews = F.load_reviews(str(p))
+    f = dict(base, part=0, result="comma-missing")
+    assert reviews[F.review_key(dict(f, target_comma=[1, 2]))] == "false positive"
+    assert reviews[F.review_key(dict(f, target_comma=[9, 1]))] == "confirmed"
+    assert F.review_key(dict(f, target_comma=[1, 4])) not in reviews
+    assert reviews[F.review_key({"result": "article-missing", "citing": "regio.decreto:1909-01-31;242", "part": 2,
+                                 "article": "Art. 46", "comma": "", "target": "regio.decreto:1909-01-31;242",
+                                 "d": [165, 0, 0, 0]})] == "confirmed"
+    assert F.load_reviews(str(tmp_path / "absent.json")) == {}
+
+
+def test_every_published_missing_comma_follows_from_its_reading():
+    path = os.path.join(RESULTS, "findings.csv")
+    if not os.path.exists(path):
+        pytest.skip("no published findings")
+    reviews = F.load_reviews()
+    with open(path, newline="") as f:
+        rows = [r for r in csv.DictReader(f) if r["result"] == "comma-missing"]
+    wrong = [r["id"] for r in rows
+             if r["tier"] != F.tier_of("comma-missing", None, reviews.get(F.review_key(
+                 dict(r, d=json.loads(r["d"]), target_comma=json.loads(r["target_comma"]))), "not read"))]
+    assert not wrong, f"{len(wrong)} missing commi whose tier is not their reading's, e.g. {wrong[:5]}"
+
+
+# --- a redirect clause cures only the references its words cover ---
+
+_CPP = "regio.decreto:1930-10-19;1399"
+_REF = {"citing": "legge:1975-07-26;354", "article": "Art. 4.", "comma": "", "target": _CPP, "d": None,
+        "target_comma": None, "detail": "PROVVEDIMENTO ABROGATO DAL D.LGS. 13 DICEMBRE 2010, N. 212"}
+
+
+def _cures(tmp_path, clauses, rows=(), general=()):
+    p = tmp_path / "c.json"
+    p.write_text(json.dumps({"clauses": clauses, "general": list(general), "rows": list(rows)}))
+    return F.load_cures(str(p))
+
+
+def test_a_clause_read_as_general_cures_every_reference_to_its_target(tmp_path):
+    c = _cures(tmp_path, [{"target": _CPP, "clause": ["decreto.legislativo:1989-07-28;271", "art_208"], "covers": "all"}])
+    assert F.clause_reading(c, _REF, ["decreto.legislativo:1989-07-28;271", "art_208"]) == "covered"
+
+
+def test_a_clause_that_names_the_act_only_as_the_place_of_other_references_cures_nothing(tmp_path):
+    # "I riferimenti al regolamento CEE n. 543/69 contenuti negli articoli 124 e 127 del testo unico ...
+    # n. 393": the decree is where the references are, not what they point to
+    old_code = "decreto.del.presidente.della.repubblica:1959-06-15;393"
+    c = _cures(tmp_path, [{"target": old_code, "clause": ["decreto.legge:1987-02-06;16", "art_11"], "covers": "none"}])
+    assert F.clause_reading(c, dict(_REF, target=old_code), ["decreto.legge:1987-02-06;16", "art_11"]) == "not covered"
+
+
+def test_a_clause_for_one_acts_references_cures_only_that_act(tmp_path):
+    # "Ogni riferimento all'organismo di cui all'articolo 6 ... contenuto nella legge n. 68 del 1999"
+    t, cl = "decreto.legislativo:1997-12-23;469", ["decreto.legislativo:2015-09-14;151", "art_7"]
+    c = _cures(tmp_path, [{"target": t, "clause": cl, "covers": "all", "citing": ["legge:1999-03-12;68"]}])
+    assert F.clause_reading(c, dict(_REF, target=t, citing="legge:1999-03-12;68"), cl) == "covered"
+    assert F.clause_reading(c, dict(_REF, target=t, citing="legge:2000-01-01;1"), cl) == "not covered"
+
+
+def test_a_clause_for_some_articles_or_one_comma_cures_only_those(tmp_path):
+    t, cl = "regio.decreto:1941-01-30;12", ["legge:2007-07-30;111", "art_1"]
+    c = _cures(tmp_path, [{"target": t, "clause": cl, "covers": "all", "articles": [[124, 0]]},
+                          {"target": "decreto.legislativo:2000-08-18;267", "clause": ["x:2010-01-01;1", "art_12"],
+                           "covers": "all", "articles": [[113, 0]], "comma": 7}])
+    assert F.clause_reading(c, dict(_REF, target=t, d=[124, 0, 0, 0]), cl) == "covered"
+    assert F.clause_reading(c, dict(_REF, target=t, d=[124, 2, 0, 0]), cl) == "not covered"
+    assert F.clause_reading(c, dict(_REF, target=t, d=None), cl) == "not covered"
+    tuel = dict(_REF, target="decreto.legislativo:2000-08-18;267", d=[113, 0, 0, 0])
+    assert F.clause_reading(c, dict(tuel, target_comma=[7, 1]), ["x:2010-01-01;1", "art_12"]) == "covered"
+    assert F.clause_reading(c, dict(tuel, target_comma=[5, 1]), ["x:2010-01-01;1", "art_12"]) == "not covered"
+    assert F.clause_reading(c, tuel, ["x:2010-01-01;1", "art_12"]) == "not covered"
+
+
+def test_a_clause_can_be_limited_by_the_repealing_act_or_the_citing_acts_date(tmp_path):
+    t = "decreto.del.presidente.della.repubblica:1973-09-29;602"
+    c = _cures(tmp_path, [{"target": t, "clause": ["decreto.legislativo:1999-02-26;46", "art_38"], "covers": "all",
+                           "repealed_by": "decreto.legislativo:1999-02-26;46"},
+                          {"target": t, "clause": ["decreto.legislativo:2003-12-12;344", "art_2"], "covers": "uncertain",
+                           "citing_before": "2004-01-01"}])
+    # "i rinvii ... alle disposizioni del decreto n. 602, abrogate dal presente decreto": the act that repealed
+    # the provision is the one Normattiva's note names, whatever the spelling of the note
+    by46 = dict(_REF, target=t, repealer="decreto.legislativo:1999-02-26;46", detail="ARTICOLO ABROGATO DAL D. LGS. 26 FEBBRAIO 1999 N.46")
+    assert F.clause_reading(c, by46, ["decreto.legislativo:1999-02-26;46", "art_38"]) == "covered"
+    assert F.clause_reading(c, dict(by46, repealer="decreto.legislativo:1997-12-18;471"),
+                            ["decreto.legislativo:1999-02-26;46", "art_38"]) == "not covered"
+    assert F.clause_reading(c, dict(by46, repealer=None), ["decreto.legislativo:1999-02-26;46", "art_38"]) == "not covered"
+    assert F.clause_reading(c, dict(by46, citing="legge:1991-12-30;413"), ["decreto.legislativo:2003-12-12;344", "art_2"]) == "uncertain"
+    assert F.clause_reading(c, dict(by46, citing="legge:2014-12-23;190"), ["decreto.legislativo:2003-12-12;344", "art_2"]) == "not covered"
+
+
+def test_a_row_read_by_itself_overrides_the_clause_and_an_unread_clause_says_so(tmp_path):
+    # "I rinvii al regio decreto n. 267 del 1942 contenuti in leggi speciali in materia di liquidazione
+    # coatta amministrativa": which law is one is read row by row
+    t, cl = "regio.decreto:1942-03-16;267", ["decreto.legislativo:2019-01-12;14", "art_294"]
+    row = dict(_REF, target=t, citing="legge:1950-10-17;840", article="Art. 5.", d=[187, 0, 0, 0])
+    c = _cures(tmp_path, [{"target": t, "clause": cl, "covers": "uncertain"}],
+               [{k: row[k] for k in ("citing", "article", "comma", "target", "d", "target_comma")} | {"clause": cl, "verdict": "not covered"}])
+    assert F.clause_reading(c, row, cl) == "not covered"
+    assert F.clause_reading(c, dict(row, article="Art. 6."), cl) == "uncertain"
+    assert F.clause_reading(c, row, ["legge:2020-01-01;1", "art_1"]) == "not read"
+    assert F.clause_reading(F.load_cures(str(tmp_path / "absent.json")), row, cl) == "not read"
+
+
+def test_the_cure_is_the_first_clause_whose_words_cover_the_reference(tmp_path):
+    named, general = ["decreto.legislativo:1989-07-28;273", ""], ["decreto.legislativo:1989-07-28;271", "art_208"]
+    c = _cures(tmp_path, [{"target": _CPP, "clause": named, "covers": "none"},
+                          {"target": _CPP, "clause": general, "covers": "all", "added": True}])
+    # the clause the extractor names does not cover it; one the reading added does
+    assert F.cure_of(_REF, [named], c) == (general, "covered")
+    assert F.cure_of(_REF, [], c) == (general, "covered")
+    # every clause read, none covers: no cure, the reference is a fault
+    only = _cures(tmp_path, [{"target": _CPP, "clause": named, "covers": "none"}])
+    assert F.cure_of(_REF, [named], only) == (None, "not covered")
+    assert F.tier_of("act-repealed", F.cure_of(_REF, [named], only)[0], None) == "fault"
+    # a covering clause wins over an earlier uncertain one; an uncertain or unread clause still cures
+    unsure = _cures(tmp_path, [{"target": _CPP, "clause": named, "covers": "uncertain"},
+                               {"target": _CPP, "clause": general, "covers": "all"}])
+    assert F.cure_of(_REF, [named, general], unsure) == (general, "covered")
+    assert F.cure_of(_REF, [named], unsure) == (named, "uncertain")
+    assert F.cure_of(_REF, [["legge:2020-01-01;1", "art_1"]], only) == (["legge:2020-01-01;1", "art_1"], "not read")
+    assert F.cure_of(_REF, [], only) == (None, None)
+
+
+def test_a_clause_for_whatever_its_act_repealed_cures_without_naming_the_target(tmp_path):
+    # "quando leggi, regolamenti, decreti ... fanno riferimento a disposizioni espressamente abrogate dagli
+    # articoli contenuti nel presente capo, il riferimento si intende alle corrispondenti disposizioni del
+    # presente testo unico": no act is named, so the extractor lists no clause; the act that repealed the
+    # target tells which references the clause means
+    tuel = "decreto.legislativo:2000-08-18;267"
+    c = _cures(tmp_path, [], general=[{"repealed_by": tuel, "clause": [tuel, "art_275"], "covers": "all"}])
+    old = dict(_REF, target="regio.decreto:1934-03-03;383", repealer=tuel)
+    assert F.cure_of(old, [], c) == ([tuel, "art_275"], "covered")
+    assert F.clause_reading(c, old, [tuel, "art_275"]) == "covered"
+    assert F.cure_of(dict(old, repealer="decreto.legge:2008-06-25;112"), [], c) == (None, None)
+    assert F.cure_of(dict(old, repealer=None), [], c) == (None, None)
+    assert F.cure_of(_REF, [], c) == (None, None)
+    # "disposizioni o istituti riprodotti nel presente codice": covered only if the code reproduces the provision
+    code = "decreto.legislativo:2010-03-15;66"
+    c = _cures(tmp_path, [], general=[{"repealed_by": code, "clause": [code, "art_2115"], "covers": "uncertain"}])
+    assert F.cure_of(dict(old, repealer=code), [], c) == ([code, "art_2115"], "uncertain")
+    assert F.tier_of("act-repealed", F.cure_of(dict(old, repealer=code), [], c)[0], None) == "cured"
+
+
+def _published(result_filter=None):
+    path = os.path.join(RESULTS, "findings.csv")
+    if not os.path.exists(path):
+        pytest.skip("no published findings")
+    with open(path, newline="") as f:
+        return [dict(r, d=json.loads(r["d"]) if r["d"] else None,
+                     target_comma=json.loads(r["target_comma"]) if r["target_comma"] else None)
+                for r in csv.DictReader(f) if result_filter is None or r["result"] in result_filter]
+
+
+def test_every_published_cure_follows_from_the_reading_of_its_clause():
+    cures = F.load_cures()
+    wrong, unread = [], []
+    for r in _published(("act-repealed", "article-repealed", "comma-repealed")):
+        if r["tier"] == "cured":
+            clause = json.loads(r["cured_by"])
+            reading = F.clause_reading(cures, r, clause)
+            if reading == "not read":
+                unread.append(r["id"])
+            elif reading == "not covered" or F.cure_of(r, [clause], cures)[0] != clause:
+                wrong.append(r["id"])
+        elif r["tier"] == "fault" and (r["cured_by"] or F.cure_of(r, [], cures)[0]):
+            wrong.append(r["id"])  # a fault names no clause, and no clause the reading added covers it
+    assert not unread, f"{len(unread)} published cures rest on a clause nobody read, e.g. {unread[:5]}"
+    assert not wrong, f"{len(wrong)} published tiers do not follow from data/state-cures.json, e.g. {wrong[:5]}"
+
+
+# --- text checks: what is layout, a list, or old words, not the drafter's slip ---
+
+def _rep(t, w):
+    i = t.index(w + " " + w)
+    return {"w1": w, "w2": w, "sep": " ", "span": [i, i + 2 * len(w) + 1]}
+
+
+def test_a_repeated_column_heading_is_a_table():
+    t = "come risulta dal dettaglio che segue:\nConto Conto Conto\ndella competenza dei residui della cassa\n(in lire)"
+    r = _rep(t, "Conto")
+    assert T.tabular(t, *r["span"]) or T.listed(t, r)
+
+
+def test_a_slip_in_a_sentence_is_kept():
+    t = "il Ministero della difesa individua individua beni del demanio militare o a qualunque titolo in uso"
+    r = _rep(t, "individua")
+    assert not T.tabular(t, *r["span"]) and not T.listed(t, r)
+
+
+def test_lists_and_acronyms_are_not_slips():
+    t = "gli altri invertebrati invertebrati acquatici acquatici utilizzati devono essere"
+    assert T.listed(t, _rep(t, "invertebrati"))
+    t = "Lagopus lagopus lagopus, scoticus et hibernicus"
+    i = t.index("lagopus lagopus")
+    assert T.listed(t, {"w1": "lagopus", "w2": "lagopus", "sep": " ", "span": [i, i + 15]})
+    t = "in seguito all'iscrizione della SE se: il numero"
+    i = t.index("SE se")
+    assert T.listed(t, {"w1": "SE", "w2": "se", "sep": " ", "span": [i, i + 5]})
+
+
+def test_a_date_across_cells_or_split_digits_is_layout():
+    t = "0\n\n\naprile 45 0 5"
+    assert T.tabular(t, 0, t.index("aprile") + 6)
+    t = "una riga di testo lungo abbastanza per non sembrare una cella: 31 aprile 1990, n. 5."
+    s = t.index("31")
+    assert not T.tabular(t, s, s + 15)
+
+
+def test_a_date_that_says_when_something_was_done_is_not_a_deadline():
+    for t in ["L'estinzione e' effettuata sulla base delle richieste presentate entro il 20 settembre 1993 agli uffici.",
+              "Per i mutui concessi entro il 31 dicembre 1977, il termine e' prorogato.",
+              "in deroga gia' concessa dalla regione, entro il 30 settembre 1988, secondo le norme",
+              "e' concessa alle imprese che si sono costituite entro il 10 giugno 1988.",
+              "purche' entro il 5 settembre 1926 siansi iscritti alla Cassa di previdenza",
+              "ai soggetti che entro il 31 dicembre 1999 abbiano presentato la domanda"]:
+        m = re.search(r"\d+ (?:settembre|dicembre|giugno)", t)
+        assert T.done_by(t, m.start()), t
+    for t in ["Il consiglio dell'ente delibera, entro il 30 settembre 1987, per",
+              "Gli atti sono trasmessi dalle regioni interessate entro il 31 dicembre 1999.",
+              "Le domande devono essere presentate entro il 31 dicembre 1999.",
+              "in modo che entro il 30 settembre 2001 sia emanato il decreto",
+              "entro il 31 dicembre 2001 ha luogo la verifica"]:
+        m = re.search(r"\d+ (?:settembre|dicembre)", t)
+        assert not T.done_by(t, m.start()), t
+
+
+def test_old_words_an_amendment_removes_are_not_its_text():
+    t = 'all\'articolo 2, le parole: "Tali dati sono comunicati entro il 31 dicembre 2007." sono soppresse.'
+    e = t.index("2007") + 4
+    assert T._OLD_END.match(t, e)
+
+
+def test_an_annexed_treaty_keeps_its_own_dates():
+    act = {"title": "Ratifica ed esecuzione dell'Accordo tra l'Italia e la Francia", "parts": [{"name": ""}, {"name": "Allegato"}]}
+    assert T.foreign(act, 1) and not T.foreign(act, 0)
+    act = {"title": "Statizzazione di istituti musicali pareggiati.", "parts": [{"name": ""}, {"name": "Convenzione Liceo musicale"}]}
+    assert T.foreign(act, 1)
+    act = {"title": "Testo unico in materia di versamenti e di riscossione.", "parts": [{"name": ""}, {"name": "Allegato"}]}
+    assert not T.foreign(act, 1)
+
+
+# --- references: what a missing article is not ---
+
+def _after(t, word):
+    return t.index(word) + len(word)
+
+
+def test_an_article_belongs_to_an_act_after_it_only_through_of():
+    t = "dell'art. 30, comma 2, nonche' alla legge 7 agosto 1990, n. 253"
+    assert R._NOT_OF.match(t, t.index(" alla legge"))
+    t = "dall'articolo 193-bis e dal decreto legislativo 8 novembre 2021, n. 197"
+    assert R._NOT_OF.match(t, t.index(" dal decreto"))
+    t = "dell'articolo 5 del decreto legislativo 8 novembre 2021, n. 197"
+    assert not R._NOT_OF.match(t, t.index(" del decreto"))
+    t = "dell'articolo 5 dell'allegato"
+    assert not R._NOT_OF.match(t, t.index(" dell'allegato"))
+
+
+def test_a_bare_number_followed_by_another_text_is_that_texts():
+    for t, w, other in [("a norma dell'art. 49 delle vigenti istruzioni di contabilita'", "art. 49", True),
+                        ("ai sensi degli articoli 9; 11; 13; comma 1, lettera b); 16, del decreto, sono", "articoli 9", True),
+                        ("al capitolo 121 ed art. 13 dell'esercizio 1956-57", "art. 13", True),
+                        ("di cui all'articolo 5, comma 2, del presente decreto", "articolo 5", False),
+                        ("di cui all'articolo 5, comma 2, dello stesso decreto", "articolo 5", False)]:
+        g = R._GEN_AFTER.match(t, _after(t, w))
+        assert bool(g and not R._OWN.match(g.group(1))) == other, t
+
+
+def test_quoted_and_inserted_articles_are_not_citations():
+    t = "Dopo l'art. 12 del decreto ministeriale n. 339, e' introdotto il seguente art. 12-bis: "
+    assert R._NEW_ART.search(t, 0, t.index("art. 12-bis"))
+    t = "Il testo dell'art. 72 e' il seguente: \"Affidamento"
+    assert R._SHOWN.match(t, _after(t, "art. 72"))
+    t = "nell'ultimo comma dello stesso articolo 15 e della legge 31 dicembre 1962, n. 1845"
+    assert R._SAME_ART.search(t, 0, t.index("articolo 15"))
+    t = "c) l'articolo 30, come sostituito dall'articolo 1, comma 3, lettera i)"
+    assert R._AMENDED.match(t, _after(t, "articolo 30"))
+    t = "l'articolo 146-bis del codice della navigazione, introdotto dall'articolo 21 della presente legge"
+    assert R._INTRODUCED.match(t, _after(t, "articolo 146-bis"))
+    t = "l'articolo 146 del codice della navigazione e' abrogato"
+    assert not R._INTRODUCED.match(t, _after(t, "articolo 146"))
+
+
+def test_merged_commi_split_outside_replacement_text():
+    import parse as P
+    split = lambda n, t: [c["n"] for c in P.split_merged([{"n": n, "e": "x", "t": t, "r": []}])]
+    # the replacement text keeps its own numbers, the next comma of the amending act is split off
+    assert split("3-bis.", "e' sostituito dal seguente: \"Art. 4. - 1. Uno.\n2. Due.\n3. Tre.\".\n3-ter. Altro.") == ["3-bis.", "3-ter."]
+    assert split("1.", "L'articolo 2 e' sostituito dal seguente: \"Art. 2. - 1. Uno.\n2. Due.\n3. Tre.") == ["1."]
+    # Normattiva dropped the closing quote (D.L. 262/2006, art. 2, comma 89): "90." is not the replacement's
+    assert split("89.", "a) il comma 5 e' sostituito dal seguente:\n\"5. Il concessionario comunica.\n"
+                        "b) i commi 1 e 6 sono abrogati.\n90. Dall'attuazione non derivano oneri.") == ["89.", "90."]
+    # the next comma after an update marker, on the same line (disp. att. c.p.p., art. 132-bis)
+    assert split("1.", "f-bis) ai delitti del codice penale. (77) 2. I dirigenti adottano i provvedimenti.") == ["1.", "2."]
+
+
+def test_the_gazettes_notes_are_not_text():
+    import parse as P
+    out = P.split_notes([{"n": "3.", "e": "", "t": "Il decreto entra in vigore.\nAVVERTENZA:\nIl testo delle note "
+                                                    "qui pubblicato e' stato redatto ai sensi dell'art. 10 ...", "r": []},
+                         {"n": "", "e": "", "t": "Note all'art. 1: legge 5 agosto 1978, n. 468.", "r": []}])
+    assert [(c["t"][:12], bool(c.get("note"))) for c in out] == [
+        ("Il decreto e", False), ("AVVERTENZA:\n", True), ("Note all'art", True)]
+
+
+def test_items_under_a_lead_in_and_quoted_replacements_are_not_rules():
+    commi = [{"n": "1."}, {"n": ""}, {"n": ""}, {"n": "2."}]
+    texts = ["Sono abrogati:", "a) l'articolo 5 della legge 3 marzo 1980, n. 50;",
+             "b) la legge 7 aprile 1981, n. 60.", "Le spese sono a carico dello Stato."]
+    assert R.list_leads(commi, texts) == [None, "list under a repealing lead-in", "list under a repealing lead-in", None]
+    texts[0] = "All'articolo 3 della legge n. 50 sono apportate le seguenti modificazioni:"
+    assert R.list_leads(commi, texts)[1] == "list under an amending lead-in"
+    texts = ["L'articolo 9 e' sostituito dal seguente: \"Art. 9. - 1. Il fondo e' ripartito.",
+             "2. Si applica l'articolo 3, comma 7.", "3. Il decreto e' adottato entro sei mesi.\".",
+             "Le spese sono a carico dello Stato."]
+    assert R.replaced_block(texts) == {1, 2}
+    assert R.replaced_block(["L'articolo 9 e' sostituito dal seguente: \"Art. 9. - 1. Il fondo.\".", "2. Altro."]) == set()
+    t = "le parole \"((articolo 21))\" sono sostituite"
+    assert R.inserted("al comma 1 ((dopo l'articolo 4 della legge n. 50", 20) and not R.inserted(t, 3)
+
+
+def test_saving_clauses_around_a_lapsed_decree_are_deliberate():
+    ctx = R.Ctx({"key": "legge:1985-03-14;101"}, 0, {}, set())
+
+    def why(t, w, tail):
+        at, e = t.index(w), t.index(tail)
+        return R.historical({"item": (at, e), "span": (at, e), "d": None, "_res": "act-lapsed"}, t, {}, ctx)
+    t = ("Gli atti e i provvedimenti adottati in applicazione delle disposizioni recate dal decreto-legge 22 dicembre "
+         "1984, n. 902, restano validi.")
+    assert why(t, "decreto-legge", ", restano") == "saving clause"
+    t = "la dotazione stabilita dal decreto-legge 23 ottobre 1996, n. 540, i cui effetti sono stati fatti salvi dalla legge"
+    assert why(t, "decreto-legge", ", i cui") == "saving clause"
+    t = "e' a carico, fermi gli effetti gia' verificatisi in applicazione del decreto-legge 9 luglio 1980, n. 301, e"
+    assert why(t, "decreto-legge", ", e") == "saving clause"
+    t = "La spesa e' coperta con le entrate del decreto-legge 30 luglio 1988, n. 303. Gli effetti restano validi."
+    assert why(t, "decreto-legge", ". Gli") is None
+
+
+def test_recitals_inside_an_old_article_are_not_rules():
+    t = "Veduto il regio decreto 1 marzo 1883, n. 868; Veduto l'altro regio decreto 17 maggio 1883, n. 1341, che rese"
+    at = t.index("regio decreto 17")
+    assert R._RECITAL.match(t, max(t.rfind("\n", 0, at), t.rfind(";", 0, at)) + 1)
+
+
+def test_old_formulas_and_amendment_histories_are_not_rules():
+    assert R.repeals("Con l'entrata in vigore della presente legge rimangono abrogati:")
+    assert not R.repeals("Le disposizioni rimangono in vigore fino al 31 dicembre.")
+    t = ("lo statuto, approvato con il regio decreto 14 ottobre 1926, n. 2319, e modificato con i regi decreti "
+         "13 ottobre 1927, n. 2819; 20 settembre 1928, n. 3018; 31 ottobre 1929, n. 2483")
+    for w in ("13 ottobre 1927", "31 ottobre 1929"):
+        assert R._AMENDER_LIST.search(t, 0, t.index(w)), w
+    assert not R._AMENDER_LIST.search(t, 0, t.index("14 ottobre 1926"))
+
+
+def test_a_code_named_before_it_existed_is_the_earlier_code():
+    ctx = R.Ctx({"key": "regio.decreto:1914-09-10;1326", "date": "1914-09-10"}, 0, {}, set())
+    t = "a norma degli articoli 914 e seguenti del Codice di procedura civile."
+    key, how, _ = R.act_at(t, t.index("del Codice"), [], ctx, 0)
+    assert key == R.UNRES and how[0] == "earlier code"
+    t = "dagli articoli 174 e 174-bis del Codice penale per l'esercito e 196 del Codice penale militare marittimo"
+    assert R.act_at(t, t.index("del Codice"), [], ctx, 0)[0] == R.OUTSIDE  # the military codes of 1869
+    on = lambda day: R.Ctx({"key": "x", "date": day}, 0, {}, set())
+    assert R.dated_code(R.CPC, on("1950-04-05")) == R.CPC
+    assert R.dated_code(R.CPP, on("1975-05-22")) == R.OLD_CPP  # the 1930 code until 24 October 1989
+    assert R.dated_code(R.CPP, on("1920-01-01")) == R.UNRES
+    assert R.dated_code(R.CP, on("1936-02-27")) == R.CP
+
+
+def test_an_acronym_names_its_own_act():
+    old = R.IX
+    R.IX = {"acts": {"decreto.legislativo:1993-09-01;385": None, "legge:1939-11-23;1966": None}, "by_dn": {}, "by_kyn": {}}
+    try:
+        ctx = R.Ctx({"key": "decreto.legislativo:2007-11-21;231", "date": "2007-11-21"}, 0, {}, set())
+        t = "nell'albo previsto ai sensi dell'articolo 106 TUB, di cui alla legge 23 novembre 1939, n. 1966; b) i mediatori"
+        assert R.act_at(t, t.index("TUB"), [], ctx, 0)[0] == "decreto.legislativo:1993-09-01;385"
+    finally:
+        R.IX = old
+
+
+def test_a_codes_article_labelled_without_art_is_read():
+    import parse as P
+    t = " 149-bis. \n(Notificazione a mezzo posta elettronica certificata). \n \n L'ufficiale giudiziario esegue la notificazione."
+    prefix, art = P.doc_article("CODICE DI PROCEDURA CIVILE-art. 149 bis", t, [])
+    assert (prefix, art["n"]) == ("CODICE DI PROCEDURA CIVILE", "Art. 149-bis")
+    assert P.doc_article("CODICE DI PROCEDURA CIVILE-art. 149 bis", " 150. \nAltro.", []) is None
+
+
+def test_compiled_texts_and_reduplications_are_not_text_faults():
+    assert T.compiled({"title": "Approvazione del testo unico delle disposizioni riguardanti le imposte straordinarie"})
+    assert not T.compiled({"title": "Disposizioni urgenti in materia fiscale"})
+    assert "tratto" in T._OLD_REDUPLICATIONS  # "visita tratto tratto i poderi": from time to time
+
+
+def test_the_comma_of_a_listed_article_and_a_contract_period():
+    assert R.comma_of(", 4, comma 2") == (2, 1)
+    assert R.comma_of("; 210; 211, comma 2") is None  # "articolo 247; 210; 211, comma 2": the comma is 211's
+    t = "ai sensi dell'articolo 6, comma 3, del secondo quadriennio normativo"
+    e0 = t.index("articolo 6") + len("articolo 6")
+    assert R.bare_elsewhere(t, t.index("articolo 6"), e0, (6, 0, 0, 0)) == "another text"
+
+
+def test_species_names_forms_and_done_by_an_agent_are_not_faults():
+    def rep(t, w):
+        s = t.index(w + " " + w.lower()) if w[0].isupper() else t.index(w + " " + w)
+        w2s = s + len(w) + 1
+        return {"w1": w, "w2": t[w2s:w2s + len(w)], "sep": " ", "span": (s, w2s + len(w))}
+    t = "la starna (perdix perdix) e la lepre"
+    assert T.species(t, rep(t, "perdix"))
+    t = "l'anguilla (Anguilla anguilla) nelle acque"
+    assert T.species(t, rep(t, "Anguilla"))
+    t = "il funzionario incaricato e' tenuto a farlo"
+    assert not T.species(t, {"w1": "Questo", "w2": "questo", "sep": " ", "span": (0, 13)})
+    t = "Il/la sottoscritto/a nato/a il a cittadino/a residente in in possesso"
+    assert T.blank_form(t, {"span": (t.index("in in"), t.index("in in") + 5)})
+    t = "secondo le direttive approvate dal comitato di cui all'articolo 3 della legge n. 41 entro il 30 giugno 2001"
+    assert T.done_by(t, t.index("30 giugno"))
+    t = "il programma e' approvato dal CIPE entro il 30 giugno 2001"
+    assert not T.done_by(t, t.index("30 giugno"))
+
+
+def test_an_article_named_in_the_cited_act_is_matched_exactly():
+    rx = R.desig_rx((3, 2, 0, 0))  # 3-bis
+    assert rx.search("dopo l'articolo 3 e' inserito il seguente: \"Art. 3-bis. - 1.")
+    assert not rx.search("l'articolo 13-bis") and not rx.search("articolo 3-ter")
+    rx = R.desig_rx((131, 0, 0, 0))
+    assert rx.search("ai sensi dell'art. 131 del testo unico")
+    assert not rx.search("art. 131-bis") and not rx.search("articolo 1310")
+
+
+# --- the generator's encodings ---
+
+def test_identifiers_are_unique_per_act():
+    assert G.ident("decreto.legislativo:1998-02-24;58") == "DLgs58_1998_02_24"
+    assert G.ident("decreto.del.presidente.della.repubblica:1973-09-29;600") == "DPR600_1973_09_29"
+    assert G.ident("regio.decreto:1942-03-16;267") == "RD267_1942_03_16"
+
+
+def test_comma_designations_map_to_the_kernel_encoding():
+    assert G.comma_d((2, 1)) == "⟨2, 0⟩"   # plain comma 2
+    assert G.comma_d((2, 2)) == "⟨2, 2⟩"   # 2-bis
+
+
+def _of_list(xs):
+    """Python mirror of ItLaw.Tree.ofList, as a literal in lean_tree's syntax."""
+    def go(f, xs):
+        if f == 0 or not xs:
+            return ".nil"
+        if len(xs) == 1:
+            return f"(.leaf {xs[0]})"
+        h = len(xs) // 2
+        return f"(.node {h} {go(f - 1, xs[:h])} {go(f - 1, xs[h:])})"
+    return go(len(xs), xs)
+
+
+def test_tree_literals_have_the_shape_of_tree_of_list():
+    for n in range(0, 40):
+        xs = [str(i) for i in range(n)]
+        assert G.lean_tree(xs) == _of_list(xs)
+
+
+# --- the published results and the Lean files that prove them ---
+
+def _theorem_ids():
+    """Every finding id listed on the right of a StateGen theorem, with multiplicity."""
+    out = {}
+    for p in glob.glob(os.path.join(ROOT, "StateGen", "**", "*.lean"), recursive=True):
+        if os.sep + "Text" + os.sep in p:
+            continue  # text faults are numbered apart (T...)
+        text = open(p, encoding="utf-8").read()
+        # a long right side is a name: chunks "def x_0 : List Nat := [...]" joined by "def x : List Nat := x_0 ++ x_1"
+        lists = {m.group(1): m.group(2) for m in re.finditer(r"^def (\w+) : List Nat := (\[[^\]]*\])", text, re.M | re.S)}
+        for m in re.finditer(r"^def (\w+) : List Nat := (\w+(?: \+\+ \w+)*)$", text, re.M):
+            lists[m.group(1)] = " ".join(lists[x] for x in m.group(2).split(" ++ "))
+        # a theorem checked in pieces ends ":= by\n  rw [...]": its pieces list the same ids again
+        for m in re.finditer(r"^theorem (\S+) : \w+ [^=\[\]]*? = (\[[^\]]*\]|\w+) := by", text, re.M):
+            for i in re.findall(r"\d+", lists.get(m.group(2), m.group(2))):
+                out[int(i)] = out.get(int(i), 0) + 1
+    return out
+
+
+def test_every_published_finding_has_a_kernel_theorem():
+    path = os.path.join(RESULTS, "findings.csv")
+    if not os.path.exists(path) or not os.path.isdir(os.path.join(ROOT, "StateGen")):
+        pytest.skip("state results not generated")
+    ids = _theorem_ids()
+    with open(path, newline="") as f:
+        rows = list(csv.DictReader(f))
+    with open(os.path.join(RESULTS, "text-faults.csv"), newline="") as f:
+        trows = list(csv.DictReader(f))
+    missing = [r["id"] for r in rows if int(r["id"][1:]) not in ids]
+    assert not missing, f"{len(missing)} findings without a theorem, e.g. {missing[:5]}"
+    # finding ids (S...) and text-fault ids (T...) are numbered apart; both start at 1, so check
+    # the text faults by their own shard files
+    tids = set()
+    for p in glob.glob(os.path.join(ROOT, "StateGen", "Text", "*.lean")):
+        m = re.search(r"_faults : \w+ \w+ = (\[[^\]]*\])", open(p, encoding="utf-8").read(), re.S)
+        tids |= {int(i) for i in re.findall(r"\d+", m.group(1))}
+    assert {int(r["id"][1:]) for r in trows} == tids
+
+
+def test_no_reference_judged_fine_fails_in_the_kernel():
+    # judged references that are not findings carry id 0; a theorem's right side lists only
+    # finding ids, so a 0 there would mean the kernel failed a reference the pipeline passed
+    if not os.path.isdir(os.path.join(ROOT, "StateGen")):
+        pytest.skip("state results not generated")
+    assert 0 not in _theorem_ids()
+
+
+def test_the_comma_table_trusts_what_refs_trusts():
+    assert G.certain({(1, 1): False, (2, 1): False, (2, 2): True})
+    assert not G.certain({})
+    assert not G.certain({(0, 1): False})
+    for commi in ({(1, 1): False, (2, 1): False, (2, 2): True}, {}, {(0, 1): False}, {(0, 0): False, (1, 1): False, (3, 2): True}):
+        assert R.trusted(commi) == G.certain(commi)  # a repealed comma is judged only where the kernel's row is certain
+
+
+def test_verdicts_reproduce_their_sample_and_arithmetic():
+    if not os.path.exists(V.VERDICTS):
+        pytest.skip("no verdicts yet")
+    v = json.load(open(V.VERDICTS, encoding="utf-8"))
+    assert v["judged_by"] == "Claude (AI), not a person" and v["seed"] == V.SEED
+    pub = V.published()
+    for cat, block in v["categories"].items():
+        keys = V.sample(cat, pub)
+        assert [r["key"] for r in block["rows"]] == keys, cat
+        assert all(pub[cat][k]["id"] == r["id"] for k, r in zip(keys, block["rows"])), cat
+        assert len({r["group"] for r in block["rows"]}) == len(keys), cat  # one row per group
+        assert block["population_rows"] == len(pub.get(cat, {}))
+        assert block["population_groups"] == len(V.groups(cat, pub))
+        k = sum(r["verdict"] == "confirmed" for r in block["rows"])
+        assert (block["confirmed"], block["read"]) == (k, len(keys))
+        assert abs(block["wilson95_lower"] - V.wilson_lower(k, len(keys))) < 1e-3
+
+
+def test_a_result_read_in_full_is_reported_by_its_reading_not_by_a_sample():
+    # the fault tier of these results holds only what a reading confirmed: a sample of it confirms itself
+    import report
+    rows = [{"tier": "fault", "result": "comma-missing"}, {"tier": "fault", "result": "comma-missing"},
+            {"tier": "unconfirmed", "result": "comma-missing"}, {"tier": "fault", "result": "article-missing"},
+            {"tier": "fault", "result": "act-repealed"}]
+    lines = report.read_in_full(rows)
+    assert "| cites a comma the article does not have | 3 | 2 | 1 |" in lines
+    assert "| cites an article the act never had | 1 | 1 | 0 |" in lines
+    assert not any("repealed" in line for line in lines)
+    assert report.read_in_full([{"tier": "fault", "result": "act-repealed"}]) == []
+
+
+def test_no_sample_stands_in_for_a_full_reading():
+    if not os.path.exists(V.VERDICTS):
+        pytest.skip("no verdicts yet")
+    v = json.load(open(V.VERDICTS, encoding="utf-8"))
+    assert not [c for c in v["categories"] if c.split(":")[1] in F.READ]
+
+
+def test_the_page_says_how_the_repeals_dated_before_the_citing_act_were_read():
+    import report
+    row = {"tier": "fault", "result": "article-repealed", "citing": "legge:1993-12-04;489", "repeal_date": "1993-09-01"}
+    rows = [dict(row, timing="born broken"), dict(row, timing="broken later"), dict(row, timing="broken later"),
+            dict(row, timing=""), dict(row, timing="broken later", repeal_date="1999-01-01"),
+            dict(row, timing="born broken", tier="cured")]
+    assert report.deferred(rows) == (
+        "4 of the faults cite a text whose repeal was enacted before the citing act. Read in the text in force on "
+        "the citing act's date (data/state-vigenza.json), 1 was already out of force (born broken), 2 were still in "
+        "force (the repeal took effect later: broken later) and 1 is left without a timing.")
+    assert report.deferred([dict(row, repeal_date="1999-01-01", timing="broken later")]) == ""
+
+
+def test_the_page_says_how_many_cures_rest_on_a_condition_not_checked(tmp_path):
+    import report
+    code, cpp88 = "decreto.legislativo:2010-03-15;66", ["decreto.legislativo:1989-07-28;271", "art_208"]
+    cures = _cures(tmp_path, [{"target": _CPP, "clause": cpp88, "covers": "all"}],
+                   general=[{"repealed_by": code, "clause": [code, "art_2115"], "covers": "uncertain"}])
+    row = {"tier": "cured", "result": "act-repealed", "citing": "legge:1975-07-26;354", "article": "Art. 4.", "comma": "",
+           "target": _CPP, "d": "[5, 0, 0, 0]", "target_comma": "", "repealer": "", "cured_by": json.dumps(cpp88)}
+    army = dict(row, target="legge:1958-02-27;295", d="", repealer=code, cured_by=json.dumps([code, "art_2115"]))
+    fault = dict(row, tier="fault", cured_by="")
+    assert report.cured_readings([row, row, army, fault], cures) == (
+        "Of the 3 cured references, 2 are covered by the plain words of their redirect clause; for 1 the clause sets "
+        "a condition, or can be read more narrowly, and that was not checked reference by reference "
+        "(data/state-cures.json).")
+    assert report.cured_readings([fault], cures) == ""
+
+
+def test_the_state_page_reports_the_result_files():
+    import report
+    if not os.path.exists(report.DOC) or not os.path.exists(os.path.join(RESULTS, "findings.csv")):
+        pytest.skip("no state results yet")
+    doc = open(report.DOC, encoding="utf-8").read()
+    a, b = doc.index(report.START) + len(report.START), doc.index(report.END)
+    assert doc[a:b].strip() == report.block().strip()
+
+
+def test_wilson_bound():
+    assert V.wilson_lower(0, 0) == 0.0
+    assert abs(V.wilson_lower(40, 40) - 0.9124) < 1e-3
+    assert abs(V.wilson_lower(36, 40) - 0.7699) < 1e-3
+
+
+def test_axioms_are_propext_at_most():
+    path = os.path.join(RESULTS, "axioms.txt")
+    if not os.path.exists(path):
+        pytest.skip("audit not run")
+    for line in open(path, encoding="utf-8"):
+        assert line.rstrip().endswith("does not depend on any axioms") or line.rstrip().endswith("[propext]"), line

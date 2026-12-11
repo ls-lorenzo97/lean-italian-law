@@ -1,0 +1,4115 @@
+{
+ "acts": 676,
+ "lean_acts": 713,
+ "articles": 33172,
+ "checked_refs": 2563,
+ "approval_decrees": [
+  {
+   "act": "D.P.R. 180/1950",
+   "annex": "Testo Unico"
+  },
+  {
+   "act": "D.P.R. 361/1957",
+   "annex": "Testo Unico delle leggi recanti norme per la elezione della Camera dei deputati"
+  },
+  {
+   "act": "D.P.R. 1363/1959",
+   "annex": "Regolamento progettazione costruzione ed esercizio degli sbarramenti di ritenuta"
+  },
+  {
+   "act": "D.P.R. 1229/1959",
+   "annex": "Allegato"
+  },
+  {
+   "act": "D.P.R. 670/1972",
+   "annex": "Testo unificato delle leggi sullo statuto speciale per il Trentino Alto Adige"
+  },
+  {
+   "act": "D.P.R. 1032/1973",
+   "annex": "Testo unico"
+  },
+  {
+   "act": "D.P.R. 218/1978",
+   "annex": "Testo Unico sugli interventi nel Mezzogiorno"
+  },
+  {
+   "act": "D.P.R. 448/1988",
+   "annex": "Disposizioni sul processo penale a carico di imputati minorenni"
+  },
+  {
+   "act": "D.P.R. 566/1988",
+   "annex": "Regolamento in materia di licenze, attestati e abilitazioni aeronautiche"
+  },
+  {
+   "act": "D.P.R. 285/1990",
+   "annex": "Regolamento di polizia mortuaria"
+  },
+  {
+   "act": "D.Lgs. 346/1990",
+   "annex": "Testo Unico delle disposizioni concernenti l'imposta sulle successioni e donazioni"
+  },
+  {
+   "act": "D.Lgs. 347/1990",
+   "annex": "Testo Unico delle disposizioni concernenti le imposte ipotecaria e catastale"
+  },
+  {
+   "act": "D.Lgs. 490/1999",
+   "annex": "Testo Unico delle disposizioni legislative in materia di beni culturali e ambientali"
+  },
+  {
+   "act": "R.D. 827/1924",
+   "annex": "Regolamento"
+  },
+  {
+   "act": "R.D. 773/1931",
+   "annex": "Testo unico delle leggi di pubblica sicurezza"
+  },
+  {
+   "act": "R.D. 1265/1934",
+   "annex": "Testo unico delle leggi sanitarie"
+  },
+  {
+   "act": "R.D. 12/1941",
+   "annex": "Ordinamento giudiziario"
+  },
+  {
+   "act": "R.D. 267/1942",
+   "annex": "Disciplina del fallimento e delle procedure concorsuali"
+  }
+ ],
+ "dangling": 0,
+ "annexOnly": 27,
+ "toRepealed": 141,
+ "cited_refs": 2536,
+ "set_aside": {
+  "code": 745,
+  "set_aside": 846,
+  "unresolved": 2671,
+  "historical": 989,
+  "not_found": 16
+ },
+ "not_fetched": [
+  "D.Lgs. 1199/1971",
+  "D.Lgs. 198/2006",
+  "D.Lgs. 68/2001",
+  "D.P.R. 115/2020",
+  "D.P.R. 171/2007",
+  "D.P.R. 360/1998",
+  "L. 161/1962",
+  "L. 214/2023",
+  "L. 241/1990",
+  "L. 244/2012",
+  "L. 78/1983",
+  "R.D. 929/1942"
+ ],
+ "wrong_details": [
+  {
+   "cited": "D.P.R. 545/1992",
+   "cited_date": "1992-12-31",
+   "citing": [
+    "ptrib 1"
+   ],
+   "normattiva": "DECRETO LEGISLATIVO 31 dicembre 1992, n. 545",
+   "hits": 1,
+   "id": 0,
+   "held": "D.Lgs. 545/1992",
+   "held_date": "1992-12-31",
+   "mismatch": [
+    "type"
+   ],
+   "proved": true
+  },
+  {
+   "cited": "D.P.R. 360/1998",
+   "cited_date": "1998-05-10",
+   "citing": [
+    "com 2262-bis"
+   ],
+   "normattiva": "DECRETO LEGISLATIVO 28 settembre 1998, n. 360",
+   "hits": 1,
+   "id": 1,
+   "held": "D.Lgs. 360/1998",
+   "held_date": "1998-09-28",
+   "mismatch": [
+    "type",
+    "date"
+   ],
+   "proved": true
+  },
+  {
+   "cited": "D.P.R. 171/2007",
+   "cited_date": "2007-09-13",
+   "citing": [
+    "com 1506"
+   ],
+   "normattiva": "DECRETO DEL PRESIDENTE DELLA REPUBBLICA 11 settembre 2007, n. 171",
+   "hits": 1,
+   "id": 2,
+   "held": "D.P.R. 171/2007",
+   "held_date": "2007-09-11",
+   "mismatch": [
+    "date"
+   ],
+   "proved": true
+  },
+  {
+   "cited": "D.P.R. 115/2020",
+   "cited_date": "2020-05-30",
+   "citing": [
+    "com 1481"
+   ],
+   "normattiva": "LEGGE 14 agosto 2020, n. 115",
+   "hits": 1,
+   "id": 3,
+   "held": "L. 115/2020",
+   "held_date": "2020-08-14",
+   "mismatch": [
+    "type",
+    "date"
+   ],
+   "proved": true
+  },
+  {
+   "cited": "D.Lgs. 1199/1971",
+   "cited_date": null,
+   "citing": [
+    "com 324"
+   ],
+   "normattiva": "DECRETO DEL PRESIDENTE DELLA REPUBBLICA 24 novembre 1971, n. 1199",
+   "hits": 1,
+   "id": 4,
+   "held": "D.P.R. 1199/1971",
+   "held_date": "1971-11-24",
+   "mismatch": [
+    "type"
+   ],
+   "proved": true
+  },
+  {
+   "cited": "D.Lgs. 68/2001",
+   "cited_date": "2001-03-09",
+   "citing": [
+    "com 2257"
+   ],
+   "normattiva": "DECRETO LEGISLATIVO 19 marzo 2001, n. 68",
+   "hits": 1,
+   "id": 5,
+   "held": "D.Lgs. 68/2001",
+   "held_date": "2001-03-19",
+   "mismatch": [
+    "date"
+   ],
+   "proved": true
+  },
+  {
+   "cited": "D.Lgs. 198/2006",
+   "cited_date": "2006-07-25",
+   "citing": [
+    "cpa 119"
+   ],
+   "normattiva": "DECRETO LEGISLATIVO 11 aprile 2006, n. 198",
+   "hits": 1,
+   "id": 6,
+   "held": "D.Lgs. 198/2006",
+   "held_date": "2006-04-11",
+   "mismatch": [
+    "date"
+   ],
+   "proved": true
+  },
+  {
+   "cited": "L. 161/1962",
+   "cited_date": "1962-11-21",
+   "citing": [
+    "cpa 134"
+   ],
+   "normattiva": "LEGGE 21 aprile 1962, n. 161",
+   "hits": 1,
+   "id": 7,
+   "held": "L. 161/1962",
+   "held_date": "1962-04-21",
+   "mismatch": [
+    "date"
+   ],
+   "proved": true
+  },
+  {
+   "cited": "L. 78/1983",
+   "cited_date": "1983-03-28",
+   "citing": [
+    "com 2262-bis"
+   ],
+   "normattiva": "LEGGE 23 marzo 1983, n. 78",
+   "hits": 1,
+   "id": 8,
+   "held": "L. 78/1983",
+   "held_date": "1983-03-23",
+   "mismatch": [
+    "date"
+   ],
+   "proved": true
+  },
+  {
+   "cited": "L. 241/1990",
+   "cited_date": "1990-08-09",
+   "citing": [
+    "cts 53"
+   ],
+   "normattiva": "LEGGE 7 agosto 1990, n. 241",
+   "hits": 1,
+   "id": 9,
+   "held": "L. 241/1990",
+   "held_date": "1990-08-07",
+   "mismatch": [
+    "date"
+   ],
+   "proved": true
+  },
+  {
+   "cited": "L. 244/2012",
+   "cited_date": "2012-12-24",
+   "citing": [
+    "com 2195-ter"
+   ],
+   "normattiva": "LEGGE 31 dicembre 2012, n. 244",
+   "hits": 1,
+   "id": 10,
+   "held": "L. 244/2012",
+   "held_date": "2012-12-31",
+   "mismatch": [
+    "date"
+   ],
+   "proved": true
+  },
+  {
+   "cited": "L. 142/2015",
+   "cited_date": "2015-08-18",
+   "citing": [
+    "cpc 473 ter"
+   ],
+   "normattiva": "DECRETO LEGISLATIVO 18 agosto 2015, n. 142",
+   "hits": 1,
+   "id": 11,
+   "held": "D.Lgs. 142/2015",
+   "held_date": "2015-08-18",
+   "mismatch": [
+    "type"
+   ],
+   "proved": true
+  },
+  {
+   "cited": "L. 214/2023",
+   "cited_date": "2023-12-31",
+   "citing": [
+    "cce 44"
+   ],
+   "normattiva": "LEGGE 30 dicembre 2023, n. 214",
+   "hits": 1,
+   "id": 12,
+   "held": "L. 214/2023",
+   "held_date": "2023-12-30",
+   "mismatch": [
+    "date"
+   ],
+   "proved": true
+  },
+  {
+   "cited": "R.D. 929/1942",
+   "cited_date": "1942-06-29",
+   "citing": [
+    "cpi 233"
+   ],
+   "normattiva": "REGIO DECRETO 21 giugno 1942, n. 929",
+   "hits": 1,
+   "id": 13,
+   "held": "R.D. 929/1942",
+   "held_date": "1942-06-21",
+   "mismatch": [
+    "date"
+   ],
+   "proved": true
+  }
+ ],
+ "wrong_details_noted": [],
+ "tag_conflicts": [
+  {
+   "citing": "cp 416",
+   "article": "22",
+   "text_act": "L. 91/1999",
+   "tag_act": "decreto.legislativo:1998-07-25;286"
+  },
+  {
+   "citing": "cpc 473 ter",
+   "article": "31",
+   "text_act": "D.Lgs. 286/1998",
+   "tag_act": "legge:1935-05-27;835"
+  },
+  {
+   "citing": "cpc 473 ter",
+   "article": "33",
+   "text_act": "D.Lgs. 286/1998",
+   "tag_act": "legge:1935-05-27;835"
+  },
+  {
+   "citing": "cpc 473 ter",
+   "article": "18",
+   "text_act": "D.Lgs. 142/2015",
+   "tag_act": "decreto.legislativo:1998-07-25;286"
+  },
+  {
+   "citing": "cpc 473 ter",
+   "article": "19",
+   "text_act": "D.Lgs. 142/2015",
+   "tag_act": "decreto.legislativo:1998-07-25;286"
+  },
+  {
+   "citing": "cpc 473 ter",
+   "article": "19-bis",
+   "text_act": "D.Lgs. 142/2015",
+   "tag_act": "decreto.legislativo:1998-07-25;286"
+  },
+  {
+   "citing": "dacc 38",
+   "article": "9",
+   "text_act": "L. 898/1970",
+   "tag_act": "codice.procedura.civile:1940-10-28;1443"
+  },
+  {
+   "citing": "cpp 51",
+   "article": "12",
+   "text_act": "D.Lgs. 286/1998",
+   "tag_act": "legge:2019-11-18;133"
+  },
+  {
+   "citing": "cpp 275",
+   "article": "4-bis",
+   "text_act": "L. 354/1975",
+   "tag_act": "regio.decreto:1930-10-19;1398"
+  },
+  {
+   "citing": "dacpp 133",
+   "article": "3",
+   "text_act": "L. 1383/1941",
+   "tag_act": "regio.decreto:1930-10-19;1398"
+  },
+  {
+   "citing": "cds 110",
+   "article": "6-bis",
+   "text_act": "D.L. 91/2014",
+   "tag_act": "legge:2009-04-09;33"
+  },
+  {
+   "citing": "cad 64-quater",
+   "article": "11",
+   "text_act": "D.L. 78/2010",
+   "tag_act": "legge:2003-11-24;326"
+  },
+  {
+   "citing": "tua 6",
+   "article": "4",
+   "text_act": "D.P.R. 236/2012",
+   "tag_act": "decreto.legislativo:2010-03-15;66"
+  },
+  {
+   "citing": "tua 151",
+   "article": "21",
+   "text_act": "D.L. 201/2011",
+   "tag_act": "legge:2011-07-12;106"
+  },
+  {
+   "citing": "tua 216",
+   "article": "9-bis",
+   "text_act": "D.L. 172/2008",
+   "tag_act": "decreto:2005-11-17;269"
+  },
+  {
+   "citing": "com 307",
+   "article": "34",
+   "text_act": "D.Lgs. 267/2000",
+   "tag_act": "legge:2010-03-26;42"
+  },
+  {
+   "citing": "com 1896",
+   "article": "6",
+   "text_act": "L. 466/1980",
+   "tag_act": "legge:1980-08-13;4"
+  },
+  {
+   "citing": "regcontratti 10",
+   "article": "2",
+   "text_act": "L. 20/1994",
+   "tag_act": "regio.decreto:1933-08-13;1038"
+  },
+  {
+   "citing": "antimafia 4",
+   "article": "8",
+   "text_act": "L. 497/1974",
+   "tag_act": "legge:1967-10-02;895"
+  },
+  {
+   "citing": "antimafia 113-bis",
+   "article": "1",
+   "text_act": "L. 228/2012",
+   "tag_act": "decreto.del.presidente.della.repubblica:2011-12-15;235"
+  },
+  {
+   "citing": "antimafia 118",
+   "article": "5",
+   "text_act": "D.L. 95/2012",
+   "tag_act": "legge:2010-07-30;122"
+  },
+  {
+   "citing": "antimafia 118",
+   "article": "2",
+   "text_act": "L. 244/2007",
+   "tag_act": "legge:2012-08-07;135"
+  },
+  {
+   "citing": "cts 82",
+   "article": "91-bis",
+   "text_act": "D.L. 1/2012",
+   "tag_act": "decreto.legislativo:2011-03-14;23"
+  },
+  {
+   "citing": "cts 82",
+   "article": "1",
+   "text_act": "D.L. 16/2014",
+   "tag_act": "legge:2012-03-24;27"
+  },
+  {
+   "citing": "contratti23 13",
+   "article": "28",
+   "text_act": "L. 1150/1942",
+   "tag_act": "decreto.del.presidente.della.repubblica:2001-06-06;380"
+  },
+  {
+   "citing": "contratti23 94",
+   "article": "291-quater",
+   "text_act": "D.P.R. 43/1973",
+   "tag_act": "decreto.del.presidente.della.repubblica:1990-10-09;309"
+  },
+  {
+   "citing": "contratti23 94",
+   "article": "186-bis",
+   "text_act": "R.D. 267/1942",
+   "tag_act": "decreto.legislativo:2019-01-12;14"
+  }
+ ],
+ "numbering": {
+  "D.P.R. 180/1950": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 320/1954": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 320/1954, Regolamento di polizia veterinaria": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 520/1955": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 3/1957": {
+   "order_breaks": [
+    "1"
+   ],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 361/1957": {
+   "order_breaks": [],
+   "needs_pred": 6,
+   "gaps": []
+  },
+  "D.P.R. 393/1959": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 393/1959, Testo Unico circolazione stradale": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "D.P.R. 1363/1959": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 1229/1959": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 1409/1963": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 1704/1965": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 18/1967": {
+   "order_breaks": [],
+   "needs_pred": 6,
+   "gaps": []
+  },
+  "D.P.R. 200/1967": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 1199/1971": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 748/1972": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 670/1972": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.P.R. 633/1972": {
+   "order_breaks": [],
+   "needs_pred": 50,
+   "gaps": []
+  },
+  "D.P.R. 636/1972": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 640/1972": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "D.P.R. 43/1973": {
+   "order_breaks": [],
+   "needs_pred": 6,
+   "gaps": []
+  },
+  "D.P.R. 600/1973": {
+   "order_breaks": [],
+   "needs_pred": 15,
+   "gaps": []
+  },
+  "D.P.R. 601/1973": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 602/1973": {
+   "order_breaks": [],
+   "needs_pred": 12,
+   "gaps": []
+  },
+  "D.P.R. 605/1973": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 1032/1973": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 1092/1973": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 381/1974": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 431/1976": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 431/1976, Regolamento di esecuzione della L. 26 luglio 1975, n. 354": {
+   "order_breaks": [],
+   "needs_pred": 6,
+   "gaps": []
+  },
+  "D.P.R. 616/1977": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 218/1978": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 382/1980": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 787/1980": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 335/1982": {
+   "order_breaks": [],
+   "needs_pred": 15,
+   "gaps": []
+  },
+  "D.P.R. 571/1982": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 915/1982": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 917/1986": {
+   "order_breaks": [],
+   "needs_pred": 12,
+   "gaps": []
+  },
+  "D.P.R. 43/1988": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 203/1988": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 574/1988": {
+   "order_breaks": [],
+   "needs_pred": 4,
+   "gaps": []
+  },
+  "D.P.R. 448/1988": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.P.R. 566/1988": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 223/1989": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 223/1989, Regolamento": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 223/1989, Regolamento Anagrafico della popolazione residente": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 285/1990": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 309/1990": {
+   "order_breaks": [],
+   "needs_pred": 2,
+   "gaps": []
+  },
+  "D.P.R. 412/1993": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 367/1994": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 634/1994": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 662/1994": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 581/1995": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 503/1996": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 696/1996": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 357/1997": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 509/1997": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 249/1998": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 394/1999": {
+   "order_breaks": [],
+   "needs_pred": 4,
+   "gaps": []
+  },
+  "D.P.R. 503/1999": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 558/1999": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 117/2000": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 358/2000": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 396/2000": {
+   "order_breaks": [],
+   "needs_pred": 13,
+   "gaps": []
+  },
+  "D.P.R. 445/2000": {
+   "order_breaks": [],
+   "needs_pred": 6,
+   "gaps": []
+  },
+  "D.P.R. 194/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 144/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 324/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 380/2001": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "D.P.R. 327/2001": {
+   "order_breaks": [],
+   "needs_pred": 7,
+   "gaps": []
+  },
+  "D.P.R. 461/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 474/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 481/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 115/2002": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "D.P.R. 313/2002": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "D.P.R. 261/2003": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 242/2004": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 90/2007": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 170/2007": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 52/2009": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 90/2010": {
+   "order_breaks": [],
+   "needs_pred": 18,
+   "gaps": []
+  },
+  "D.P.R. 160/2010": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 160/2010, Modalità telematiche di comunicazione e trasferimento dati": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 178/2010": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 233/2011": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 235/2011": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 236/2012": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 49/2013": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 44/2013": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 62/2013": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.P.R. 70/2013": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 31/2017": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 120/2017": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.P.R. 152/2018": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 857/1976": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.L. 59/1978": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.L. 663/1979": {
+   "order_breaks": [],
+   "needs_pred": 19,
+   "gaps": []
+  },
+  "D.L. 402/1981": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 681/1982": {
+   "order_breaks": [],
+   "needs_pred": 2,
+   "gaps": []
+  },
+  "D.L. 463/1983": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 312/1985": {
+   "order_breaks": [],
+   "needs_pred": 4,
+   "gaps": []
+  },
+  "D.L. 379/1987": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 387/1987": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "D.L. 397/1988": {
+   "order_breaks": [],
+   "needs_pred": 11,
+   "gaps": []
+  },
+  "D.L. 90/1990": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 8/1991": {
+   "order_breaks": [],
+   "needs_pred": 9,
+   "gaps": []
+  },
+  "D.L. 152/1991": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 345/1991": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 306/1992": {
+   "order_breaks": [],
+   "needs_pred": 19,
+   "gaps": []
+  },
+  "D.L. 82/1993": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 122/1993": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 331/1993": {
+   "order_breaks": [],
+   "needs_pred": 6,
+   "gaps": []
+  },
+  "D.L. 496/1993": {
+   "order_breaks": [],
+   "needs_pred": 4,
+   "gaps": []
+  },
+  "D.L. 313/1994": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 507/1994": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 321/1996": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 669/1996": {
+   "order_breaks": [],
+   "needs_pred": 5,
+   "gaps": []
+  },
+  "D.L. 67/1997": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.L. 457/1997": {
+   "order_breaks": [],
+   "needs_pred": 8,
+   "gaps": []
+  },
+  "D.L. 70/2000": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 279/2000": {
+   "order_breaks": [],
+   "needs_pred": 6,
+   "gaps": []
+  },
+  "D.L. 343/2001": {
+   "order_breaks": [],
+   "needs_pred": 2,
+   "gaps": []
+  },
+  "D.L. 351/2001": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.L. 12/2002": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.L. 83/2002": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 121/2002": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 200/2002": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 105/2003": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 151/2003": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "D.L. 269/2003": {
+   "order_breaks": [],
+   "needs_pred": 5,
+   "gaps": []
+  },
+  "D.L. 347/2003": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.L. 66/2004": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 81/2004": {
+   "order_breaks": [],
+   "needs_pred": 7,
+   "gaps": []
+  },
+  "D.L. 237/2004": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.L. 282/2004": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 7/2005": {
+   "order_breaks": [],
+   "needs_pred": 38,
+   "gaps": []
+  },
+  "D.L. 144/2005": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.L. 203/2005": {
+   "order_breaks": [],
+   "needs_pred": 26,
+   "gaps": []
+  },
+  "D.L. 202/2005": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 3/2006": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 223/2006": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "D.L. 7/2007": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 117/2007": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.L. 159/2007": {
+   "order_breaks": [],
+   "needs_pred": 8,
+   "gaps": []
+  },
+  "D.L. 92/2008": {
+   "order_breaks": [],
+   "needs_pred": 4,
+   "gaps": []
+  },
+  "D.L. 112/2008": {
+   "order_breaks": [],
+   "needs_pred": 6,
+   "gaps": []
+  },
+  "D.L. 143/2008": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.L. 172/2008": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "D.L. 185/2008": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "D.L. 207/2008": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.L. 208/2008": {
+   "order_breaks": [],
+   "needs_pred": 10,
+   "gaps": []
+  },
+  "D.L. 5/2009": {
+   "order_breaks": [],
+   "needs_pred": 13,
+   "gaps": []
+  },
+  "D.L. 11/2009": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.L. 78/2009": {
+   "order_breaks": [],
+   "needs_pred": 10,
+   "gaps": []
+  },
+  "D.L. 152/2009": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 2/2010": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 78/2010": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "D.L. 102/2010": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 225/2010": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 34/2011": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 70/2011": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 98/2011": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.L. 138/2011": {
+   "order_breaks": [],
+   "needs_pred": 2,
+   "gaps": []
+  },
+  "D.L. 201/2011": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.L. 1/2012": {
+   "order_breaks": [],
+   "needs_pred": 8,
+   "gaps": []
+  },
+  "D.L. 5/2012": {
+   "order_breaks": [],
+   "needs_pred": 5,
+   "gaps": []
+  },
+  "D.L. 83/2012": {
+   "order_breaks": [],
+   "needs_pred": 21,
+   "gaps": []
+  },
+  "D.L. 95/2012": {
+   "order_breaks": [],
+   "needs_pred": 10,
+   "gaps": []
+  },
+  "D.L. 179/2012": {
+   "order_breaks": [],
+   "needs_pred": 30,
+   "gaps": []
+  },
+  "D.L. 207/2012": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 69/2013": {
+   "order_breaks": [],
+   "needs_pred": 16,
+   "gaps": []
+  },
+  "D.L. 104/2013": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.L. 145/2013": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.L. 16/2014": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 66/2014": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 90/2014": {
+   "order_breaks": [],
+   "needs_pred": 6,
+   "gaps": []
+  },
+  "D.L. 91/2014": {
+   "order_breaks": [],
+   "needs_pred": 9,
+   "gaps": []
+  },
+  "D.L. 132/2014": {
+   "order_breaks": [],
+   "needs_pred": 11,
+   "gaps": []
+  },
+  "D.L. 133/2014": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "D.L. 189/2016": {
+   "order_breaks": [],
+   "needs_pred": 5,
+   "gaps": []
+  },
+  "D.L. 193/2016": {
+   "order_breaks": [],
+   "needs_pred": 7,
+   "gaps": []
+  },
+  "D.L. 243/2016": {
+   "order_breaks": [],
+   "needs_pred": 11,
+   "gaps": []
+  },
+  "D.L. 8/2017": {
+   "order_breaks": [],
+   "needs_pred": 13,
+   "gaps": []
+  },
+  "D.L. 14/2017": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 50/2017": {
+   "order_breaks": [],
+   "needs_pred": 33,
+   "gaps": []
+  },
+  "D.L. 109/2018": {
+   "order_breaks": [],
+   "needs_pred": 5,
+   "gaps": []
+  },
+  "D.L. 135/2018": {
+   "order_breaks": [],
+   "needs_pred": 9,
+   "gaps": []
+  },
+  "D.L. 32/2019": {
+   "order_breaks": [],
+   "needs_pred": 10,
+   "gaps": []
+  },
+  "D.L. 34/2019": {
+   "order_breaks": [],
+   "needs_pred": 41,
+   "gaps": []
+  },
+  "D.L. 105/2019": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 124/2019": {
+   "order_breaks": [],
+   "needs_pred": 17,
+   "gaps": []
+  },
+  "D.L. 18/2020": {
+   "order_breaks": [],
+   "needs_pred": 22,
+   "gaps": []
+  },
+  "D.L. 34/2020": {
+   "order_breaks": [],
+   "needs_pred": 15,
+   "gaps": []
+  },
+  "D.L. 76/2020": {
+   "order_breaks": [],
+   "needs_pred": 15,
+   "gaps": []
+  },
+  "D.L. 104/2020": {
+   "order_breaks": [],
+   "needs_pred": 18,
+   "gaps": []
+  },
+  "D.L. 22/2021": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 59/2021": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 77/2021": {
+   "order_breaks": [],
+   "needs_pred": 29,
+   "gaps": []
+  },
+  "D.L. 80/2021": {
+   "order_breaks": [],
+   "needs_pred": 13,
+   "gaps": []
+  },
+  "D.L. 82/2021": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 50/2022": {
+   "order_breaks": [],
+   "needs_pred": 7,
+   "gaps": []
+  },
+  "D.L. 68/2022": {
+   "order_breaks": [],
+   "needs_pred": 7,
+   "gaps": []
+  },
+  "D.L. 187/2022": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 13/2023": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "D.L. 25/2023": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.L. 104/2023": {
+   "order_breaks": [],
+   "needs_pred": 4,
+   "gaps": []
+  },
+  "D.L. 123/2023": {
+   "order_breaks": [],
+   "needs_pred": 4,
+   "gaps": []
+  },
+  "D.L. 25/2025": {
+   "order_breaks": [],
+   "needs_pred": 15,
+   "gaps": []
+  },
+  "D.Lgs.Lgt. 98/1946": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 43/1948": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 322/1989": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 346/1990": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 347/1990": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 79/1991": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 127/1991": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 109/1992": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 115/1992": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 95/1992": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 99/1992": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 443/1992": {
+   "order_breaks": [],
+   "needs_pred": 4,
+   "gaps": []
+  },
+  "D.Lgs. 502/1992": {
+   "order_breaks": [],
+   "needs_pred": 39,
+   "gaps": []
+  },
+  "D.Lgs. 503/1992": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 504/1992": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 545/1992": {
+   "order_breaks": [],
+   "needs_pred": 11,
+   "gaps": []
+  },
+  "D.Lgs. 39/1993": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 119/1993": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 275/1993": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 385/1993": {
+   "order_breaks": [],
+   "needs_pred": 163,
+   "gaps": []
+  },
+  "D.Lgs. 507/1993": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.Lgs. 517/1993": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 297/1994": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.Lgs. 174/1995": {
+   "order_breaks": [],
+   "needs_pred": 10,
+   "gaps": []
+  },
+  "D.Lgs. 175/1995": {
+   "order_breaks": [],
+   "needs_pred": 10,
+   "gaps": []
+  },
+  "D.Lgs. 194/1995": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 195/1995": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 196/1995": {
+   "order_breaks": [],
+   "needs_pred": 9,
+   "gaps": []
+  },
+  "D.Lgs. 199/1995": {
+   "order_breaks": [],
+   "needs_pred": 22,
+   "gaps": []
+  },
+  "D.Lgs. 201/1995": {
+   "order_breaks": [],
+   "needs_pred": 4,
+   "gaps": []
+  },
+  "D.Lgs. 367/1996": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 22/1997": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 165/1997": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 218/1997": {
+   "order_breaks": [],
+   "needs_pred": 2,
+   "gaps": []
+  },
+  "D.Lgs. 241/1997": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 281/1997": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 460/1997": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 446/1997": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 471/1997": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 58/1998": {
+   "order_breaks": [],
+   "needs_pred": 241,
+   "gaps": []
+  },
+  "D.Lgs. 112/1998": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 114/1998": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 204/1998": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 213/1998": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "D.Lgs. 286/1998": {
+   "order_breaks": [],
+   "needs_pred": 11,
+   "gaps": []
+  },
+  "D.Lgs. 368/1998": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 455/1998": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 495/1998": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 79/1999": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 112/1999": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 116/1999": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 152/1999": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 153/1999": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 270/1999": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 286/1999": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 300/1999": {
+   "order_breaks": [],
+   "needs_pred": 9,
+   "gaps": []
+  },
+  "D.Lgs. 303/1999": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.Lgs. 334/1999": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 368/1999": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 490/1999": {
+   "order_breaks": [
+    "93"
+   ],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 74/2000": {
+   "order_breaks": [],
+   "needs_pred": 4,
+   "gaps": []
+  },
+  "D.Lgs. 164/2000": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 267/2000": {
+   "order_breaks": [
+    "1"
+   ],
+   "needs_pred": 8,
+   "gaps": []
+  },
+  "D.Lgs. 274/2000": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.Lgs. 334/2000": {
+   "order_breaks": [],
+   "needs_pred": 8,
+   "gaps": []
+  },
+  "D.Lgs. 395/2000": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 31/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 68/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 69/2001": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.Lgs. 151/2001": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.Lgs. 165/2001": {
+   "order_breaks": [],
+   "needs_pred": 16,
+   "gaps": []
+  },
+  "D.Lgs. 227/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 228/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 231/2001": {
+   "order_breaks": [],
+   "needs_pred": 20,
+   "gaps": []
+  },
+  "D.Lgs. 231/2002": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.Lgs. 36/2003": {
+   "order_breaks": [],
+   "needs_pred": 7,
+   "gaps": []
+  },
+  "D.Lgs. 5/2003": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 66/2003": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 70/2003": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 193/2003": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 182/2003": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 168/2003": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 188/2003": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 276/2003": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 387/2003": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 170/2004": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 153/2004": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 13/2005": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 142/2005": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 122/2005": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 151/2005": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 192/2005": {
+   "order_breaks": [],
+   "needs_pred": 2,
+   "gaps": []
+  },
+  "D.Lgs. 195/2005": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 214/2005": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 286/2005": {
+   "order_breaks": [],
+   "needs_pred": 2,
+   "gaps": []
+  },
+  "D.Lgs. 252/2005": {
+   "order_breaks": [],
+   "needs_pred": 22,
+   "gaps": []
+  },
+  "D.Lgs. 36/2006": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 160/2006": {
+   "order_breaks": [],
+   "needs_pred": 12,
+   "gaps": []
+  },
+  "D.Lgs. 25/2007": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 30/2007": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.Lgs. 109/2007": {
+   "order_breaks": [],
+   "needs_pred": 7,
+   "gaps": []
+  },
+  "D.Lgs. 179/2007": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 193/2007": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 202/2007": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 206/2007": {
+   "order_breaks": [],
+   "needs_pred": 7,
+   "gaps": []
+  },
+  "D.Lgs. 231/2007": {
+   "order_breaks": [],
+   "needs_pred": 7,
+   "gaps": []
+  },
+  "D.Lgs. 231/2007, Allegato Tecnico": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 81/2008": {
+   "order_breaks": [],
+   "needs_pred": 5,
+   "gaps": []
+  },
+  "D.Lgs. 109/2008": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 115/2008": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 150/2009": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 177/2009": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 11/2010": {
+   "order_breaks": [],
+   "needs_pred": 14,
+   "gaps": []
+  },
+  "D.Lgs. 39/2010": {
+   "order_breaks": [],
+   "needs_pred": 9,
+   "gaps": []
+  },
+  "D.Lgs. 14/2010": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 49/2010": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 28/2010": {
+   "order_breaks": [],
+   "needs_pred": 14,
+   "gaps": []
+  },
+  "D.Lgs. 59/2010": {
+   "order_breaks": [],
+   "needs_pred": 5,
+   "gaps": []
+  },
+  "D.Lgs. 85/2010": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 141/2010": {
+   "order_breaks": [],
+   "needs_pred": 6,
+   "gaps": []
+  },
+  "D.Lgs. 155/2010": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 156/2010": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 190/2010": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 23/2011": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 88/2011": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 104/2011": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 118/2011": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "D.Lgs. 123/2011": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.Lgs. 122/2011": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 150/2011": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.Lgs. 149/2011": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 162/2011": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.Lgs. 208/2011": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 228/2011": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 68/2012": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 235/2012": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 249/2012": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 13/2013": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 33/2013": {
+   "order_breaks": [],
+   "needs_pred": 2,
+   "gaps": []
+  },
+  "D.Lgs. 49/2014": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 102/2014": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 22/2015": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 81/2015": {
+   "order_breaks": [],
+   "needs_pred": 6,
+   "gaps": []
+  },
+  "D.Lgs. 105/2015": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 123/2015": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 127/2015": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 142/2015": {
+   "order_breaks": [],
+   "needs_pred": 6,
+   "gaps": []
+  },
+  "D.Lgs. 180/2015": {
+   "order_breaks": [],
+   "needs_pred": 13,
+   "gaps": []
+  },
+  "D.Lgs. 5/2016": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 33/2016": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 90/2016": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.Lgs. 175/2016": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 257/2016": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 94/2017": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 95/2017": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 217/2017": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 51/2018": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 65/2018": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 101/2018": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 101/2020": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 36/2021": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 39/2021": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 196/2021": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 198/2021": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 207/2021": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 207/2021, Allegato 12": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 207/2021, Allegato 7": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 208/2021": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 150/2022": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "D.Lgs. 157/2022": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 201/2022": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 18/2023": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 141/2024": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 141/2024, Allegato 1": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "D.Lgs. 190/2024": {
+   "order_breaks": [],
+   "needs_pred": 4,
+   "gaps": []
+  },
+  "L. cost. 1/1989": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 3818/1886": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 89/1913": {
+   "order_breaks": [],
+   "needs_pred": 21,
+   "gaps": []
+  },
+  "L. 89/1913, Tariffa": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 563/1926": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 1766/1927": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 3119/1928": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 4/1929": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 847/1929": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 460/1930": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 1089/1939": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 1966/1939": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 2006/1939": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 633/1941": {
+   "order_breaks": [],
+   "needs_pred": 70,
+   "gaps": []
+  },
+  "L. 1383/1941": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 128/1942": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 1150/1942": {
+   "order_breaks": [],
+   "needs_pred": 6,
+   "gaps": []
+  },
+  "L. 717/1949": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 645/1952": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 87/1953": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 1228/1954": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 561/1956": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 1423/1956": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "L. 195/1958": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "L. 324/1959": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 436/1961": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 436/1961, Trattato": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 616/1962": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 1602/1962": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 1860/1962": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 69/1963": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 847/1964": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 575/1965": {
+   "order_breaks": [],
+   "needs_pred": 17,
+   "gaps": []
+  },
+  "L. 963/1965": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 559/1966": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 876/1966": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 14/1967": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 378/1967": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 584/1967": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 15/1968": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 153/1969": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 742/1969": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 990/1969": {
+   "order_breaks": [],
+   "needs_pred": 2,
+   "gaps": []
+  },
+  "L. 300/1970": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 336/1970": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 579/1970": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 898/1970": {
+   "order_breaks": [],
+   "needs_pred": 4,
+   "gaps": []
+  },
+  "L. 865/1971": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 1041/1971": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 1034/1971": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 836/1973": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 195/1974": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 298/1974": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "L. 216/1974": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 497/1974": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 110/1975": {
+   "order_breaks": [],
+   "needs_pred": 2,
+   "gaps": []
+  },
+  "L. 130/1975": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 354/1975": {
+   "order_breaks": [],
+   "needs_pred": 24,
+   "gaps": []
+  },
+  "L. 192/1976": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 187/1976": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 135/1977": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 284/1977": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 533/1977": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 937/1977": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 27/1978": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 194/1978": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 392/1978": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 468/1978": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "L. 845/1978": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 861/1978": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 833/1978": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 18/1979": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 29/1979": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 97/1979": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 9/1980": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 312/1980": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 466/1980": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 121/1981": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "L. 154/1981": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 155/1981": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 689/1981": {
+   "order_breaks": [],
+   "needs_pred": 4,
+   "gaps": []
+  },
+  "L. 763/1981": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 17/1982": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 31/1982": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 488/1982": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 488/1982, Accordo": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 526/1982": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 646/1982": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 979/1982": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 78/1983": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 184/1983": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "L. 111/1984": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 413/1984": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 449/1984": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 449/1984, Allegato Intesa tra il governo della Repubblica e la Tavola Valdese": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 476/1984": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 792/1984": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 47/1985": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 121/1985": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 121/1985, Accordo": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 222/1985": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 808/1985": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 349/1986": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 831/1986": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 870/1986": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 49/1987": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 59/1987": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 476/1987": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 117/1988": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 327/1988": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 400/1988": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 470/1988": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 486/1988": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 516/1988": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 516/1988, Allegato Intesa fra Repubblica italiana e Unione italiana delle Chiese avventiste del 7° giorno": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 517/1988": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 517/1988, Allegato Intesa tra il governo della Repubblica italiana e le Assemble di Dio in Italia": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 101/1989": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 101/1989, Allegato Intesa tra la Repubblica Italiana e Unione Comunita' Israelitiche Italiane": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 101/1989, Intesa": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 86/1989": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 234/1989": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 398/1989": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 401/1989": {
+   "order_breaks": [],
+   "needs_pred": 5,
+   "gaps": []
+  },
+  "L. 55/1990": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 135/1990": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 142/1990": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 185/1990": {
+   "order_breaks": [],
+   "needs_pred": 8,
+   "gaps": []
+  },
+  "L. 223/1990": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 241/1990": {
+   "order_breaks": [],
+   "needs_pred": 11,
+   "gaps": []
+  },
+  "L. 287/1990": {
+   "order_breaks": [],
+   "needs_pred": 14,
+   "gaps": []
+  },
+  "L. 341/1990": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 395/1990": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 428/1990": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 20/1991": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 13/1991": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 190/1991": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 223/1991": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 264/1991": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 274/1991": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 266/1991": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 284/1991": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 287/1991": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 381/1991": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 394/1991": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 410/1991": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 21/1992": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 59/1992": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 104/1992": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "L. 122/1992": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 166/1992": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 162/1992": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 225/1992": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "L. 215/1992": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 498/1992": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 559/1993": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 580/1993": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 36/1994": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 20/1994": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 70/1994": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 84/1994": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "L. 109/1994": {
+   "order_breaks": [],
+   "needs_pred": 7,
+   "gaps": []
+  },
+  "L. 724/1994": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 130/1995": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 335/1995": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 447/1995": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 481/1995": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 496/1995": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 496/1995, Convenzione": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 520/1995": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 520/1995, Allegato Intesa in attuazione dell'articolo 8 della Costituzione": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 549/1995": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 52/1996": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 574/1996": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 662/1996": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 59/1997": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "L. 127/1997": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 249/1997": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 266/1997": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 334/1997": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 374/1997": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 449/1997": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 22/1998": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 93/1998": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 93/1998, Convenzione": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 93/1998, Protocollo": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 128/1998": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 122/1998": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 230/1998": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 239/1998": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 407/1998": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 413/1998": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 438/1998": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 448/1998": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 68/1999": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 91/1999": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 136/1999": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 144/1999": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 266/1999": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 488/1999": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 42/2000": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 53/2000": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 78/2000": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 150/2000": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 323/2000": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 328/2000": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 342/2000": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 353/2000": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 383/2000": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 420/2000": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 388/2000": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 36/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 57/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 52/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 89/2001": {
+   "order_breaks": [],
+   "needs_pred": 5,
+   "gaps": []
+  },
+  "L. 128/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 97/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 86/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 152/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 448/2001": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 189/2002": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 166/2002": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 273/2002": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 289/2002": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 3/2003": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 131/2003": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 172/2003": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 229/2003": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 350/2003": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 4/2004": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "L. 308/2004": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 311/2004": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 11/2005": {
+   "order_breaks": [],
+   "needs_pred": 3,
+   "gaps": []
+  },
+  "L. 246/2005": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 266/2005": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 43/2006": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 146/2006": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 146/2006, Convenzione": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 146/2006, Protocollo 1": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 146/2006, Protocollo 2": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 146/2006, Protocollo 3": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 296/2006": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 124/2007": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 244/2007": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 42/2009": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 88/2009": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 94/2009": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 99/2009": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 191/2009": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 196/2009": {
+   "order_breaks": [],
+   "needs_pred": 10,
+   "gaps": []
+  },
+  "L. 84/2010": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 84/2010, Trattato": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 96/2010": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 136/2010": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 183/2010": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 201/2010": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 220/2010": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 183/2011": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 3/2012": {
+   "order_breaks": [],
+   "needs_pred": 13,
+   "gaps": []
+  },
+  "L. 92/2012": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 177/2012": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 190/2012": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 228/2012": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 234/2012": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 243/2012": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 244/2012": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 247/2012": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 4/2013": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 147/2013": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 56/2014": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 125/2014": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 162/2014": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 190/2014": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 115/2015": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 141/2015": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 208/2015": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 221/2015": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 106/2016": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 132/2016": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 145/2016": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 232/2016": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 24/2017": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 30/2017": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 81/2017": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 96/2017": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 124/2017": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 163/2017": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 167/2017": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 219/2017": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 205/2017": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 5/2018": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 160/2019": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 162/2021": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 234/2021": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 46/2022": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 118/2022": {
+   "order_breaks": [],
+   "needs_pred": 2,
+   "gaps": []
+  },
+  "L. 119/2022": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 111/2023": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 160/2023": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 213/2023": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 15/2024": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "L. 207/2024": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D.L. 1773/1933": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D.L. 1773/1933, Elenco delle infermita' ed imperfezioni fisiche che sono causa di inidoneita'": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D.L. 1773/1933, Elenco infermita' considerate causa di temporanea o permanente inabilita'": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D.L. 1290/1934": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D.L. 1404/1934": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D.L. 1853/1936": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D.L. 1853/1936, Norme relative alla polizia della laguna di Venezia": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D.L. 1542/1937": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D. 639/1910": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D. 639/1910, Testo unico": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D. 470/1921": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D. 2440/1923": {
+   "order_breaks": [],
+   "needs_pred": 1,
+   "gaps": []
+  },
+  "R.D. 827/1924": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D. 824/1927": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D. 824/1927, Regolamento": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D. 2325/1928": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D. 773/1931": {
+   "order_breaks": [],
+   "needs_pred": 4,
+   "gaps": []
+  },
+  "R.D. 1611/1933": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D. 1611/1933, Testo unico sull'ordinamento dell'Avvocatura dello Stato": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D. 1775/1933": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D. 1775/1933, Testo unico di leggi sulle acque e sugli impianti elettrici": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D. 1265/1934": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D. 329/1938": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D. 329/1938, TESTO UNICO": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D. 329/1938, Testo unico": {
+   "order_breaks": [],
+   "needs_pred": 0,
+   "gaps": []
+  },
+  "R.D. 1127/1939": {
+   "order_breaks": [],
+   "needs_pred": 7,
+   "gaps": []
+  },
+  "R.D. 12/1941": {
+   "order_breaks": [],
+   "needs_pred": 28,
+   "gaps": []
+  },
+  "R.D. 267/1942": {
+   "order_breaks": [],
+   "needs_pred": 15,
+   "gaps": []
+  }
+ },
+ "label_anomalies": [
+  {
+   "eId": "art_70-unvicies",
+   "num": "Art. 70-unvicies.",
+   "problem": "designation the four-part model cannot hold; left out",
+   "act": "D.P.R. 633/1972"
+  },
+  {
+   "eId": "art_70-duovicies",
+   "num": "Art. 70-duovicies.",
+   "problem": "designation the four-part model cannot hold; left out",
+   "act": "D.P.R. 633/1972"
+  },
+  {
+   "eId": "art_8-quiqnuies.1",
+   "num": "Art. 8-quiqnuies.1.",
+   "problem": "designation the four-part model cannot hold; left out",
+   "act": "D.L. 5/2009"
+  },
+  {
+   "eId": "art_60-bis.4-bis",
+   "num": "Art. 60-bis.4-bis.",
+   "problem": "designation the four-part model cannot hold; left out",
+   "act": "D.Lgs. 58/1998"
+  },
+  {
+   "eId": "art_79-bis-decies",
+   "num": "Art. 79-bis-decies.",
+   "problem": "designation the four-part model cannot hold; left out",
+   "act": "D.Lgs. 58/1998"
+  },
+  {
+   "eId": "art_190.1-bis",
+   "num": "Art. 190.1-bis.",
+   "problem": "designation the four-part model cannot hold; left out",
+   "act": "D.Lgs. 58/1998"
+  },
+  {
+   "eId": "art_171-octies-1",
+   "num": "Art. 171-octies-1.",
+   "problem": "designation the four-part model cannot hold; left out",
+   "act": "L. 633/1941"
+  }
+ ]
+}

@@ -1,0 +1,2800 @@
+{
+ "judge": "Claude (AI), not a person",
+ "method": "Every finding was read in the citing article's Normattiva text and in the cited act's downloaded AKN text: right act, right article, and the cited article really is a repeal stub (toRepealed) or absent from the decree and present in its annex (annexOnly). A seeded random sample of the checked citations was read the same way. The citations whose act is not on Normattiva under the given type and date were checked with Normattiva's search on number and year.",
+ "history": {
+  "partial_run": {
+   "findings": 75,
+   "read": 75,
+   "note": "the run over the 184 acts downloaded before Normattiva's export API failed"
+  },
+  "full_run_first": {
+   "findings": 176,
+   "read": 176,
+   "false_positives": 9,
+   "false_positive_causes": [
+    "D.L. 496/1993 'articolo 03': an article inserted before art. 1, read as art. 3",
+    "c.a. (TUA) art. 265: a decree named as coordinated with the article was taken as the cited act",
+    "nautica art. 39-ter: a ministerial decree named in the title, taken as the cited law",
+    "L. 1766/1927 art. 12: a comma that repeals, missed",
+    "L. 14/1967 art. 6: a comma that repeals, missed",
+    "L. 876/1966 artt. 5 and 6: a comma that repeals, missed",
+    "c.c.i.i. art. 13 'dall'abrogazione': the citation names the repeal of the article",
+    "privacy art. 183 comma 3: 'sono o restano, altresi', abrogati', missed"
+   ],
+   "note": "each false positive was fixed in the code with a test, not by hand"
+  },
+  "sample_first_draw": {
+   "drawn": 100,
+   "read": 100,
+   "correct": 100,
+   "note": "drawn with the same seed before the recall fix, which added one row to the population and so changed the draw; the final draw below was read in full"
+  },
+  "recall_fix": {
+   "added": 1,
+   "note": "annexed articles whose text repeats the annex's name instead of a label (D.P.R. 320/1954, R.D. 1214/1934) are now recognised as repeal stubs"
+  }
+ },
+ "faults": {
+  "of": 168,
+  "read": 168,
+  "confirmed": 168,
+  "rows": [
+   {
+    "id": 3,
+    "kind": "toRepealed",
+    "citing": "cc 768 octies",
+    "cites": "D.Lgs. 5/2003 art. 38",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2003-01-17;5",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 4 MARZO 2010, N. 28\".",
+    "note": "Repealed by D.Lgs. 28/2010, whose art. 23 says references to articles 38 to 40 mean the new decree: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 12,
+    "kind": "toRepealed",
+    "citing": "cc 2625",
+    "cites": "D.Lgs. 58/1998 art. 116",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:1998-02-24;58",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DALLA L. 5 MARZO 2024, N. 21\".",
+    "note": "TUF art. 116 was repealed by L. 21/2024 with no clause redirecting references; the notion it defined moved to c.c. art. 2325-ter, and this article of the Civil Code still points to the repealed one."
+   },
+   {
+    "id": 13,
+    "kind": "toRepealed",
+    "citing": "cc 2629 bis",
+    "cites": "D.Lgs. 58/1998 art. 116",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:1998-02-24;58",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DALLA L. 5 MARZO 2024, N. 21\".",
+    "note": "TUF art. 116 was repealed by L. 21/2024 with no clause redirecting references; the notion it defined moved to c.c. art. 2325-ter, and this article of the Civil Code still points to the repealed one."
+   },
+   {
+    "id": 14,
+    "kind": "toRepealed",
+    "citing": "cc 2635",
+    "cites": "D.Lgs. 58/1998 art. 116",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:1998-02-24;58",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DALLA L. 5 MARZO 2024, N. 21\".",
+    "note": "TUF art. 116 was repealed by L. 21/2024 with no clause redirecting references; the notion it defined moved to c.c. art. 2325-ter, and this article of the Civil Code still points to the repealed one."
+   },
+   {
+    "id": 15,
+    "kind": "toRepealed",
+    "citing": "cc 2638",
+    "cites": "D.Lgs. 58/1998 art. 116",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:1998-02-24;58",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DALLA L. 5 MARZO 2024, N. 21\".",
+    "note": "TUF art. 116 was repealed by L. 21/2024 with no clause redirecting references; the notion it defined moved to c.c. art. 2325-ter, and this article of the Civil Code still points to the repealed one."
+   },
+   {
+    "id": 28,
+    "kind": "annexOnly",
+    "citing": "cp 240 ter",
+    "cites": "D.Lgs. 141/2024 art. 84",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2024-09-26;141",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in D.Lgs. 141/2024, Allegato 1: 1. Chiunque introduce, vende, fa circolare, acquista o detiene a qualunque titolo nel territorio dello Stato un quantitativ).",
+    "note": "Articles 84 and 86 are in Allegato 1 (national provisions complementing the Union Customs Code), not among the decree's own articles: imprecise wording in a 2024 amendment."
+   },
+   {
+    "id": 30,
+    "kind": "annexOnly",
+    "citing": "cp 240 ter",
+    "cites": "D.Lgs. 141/2024 art. 86",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2024-09-26;141",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in D.Lgs. 141/2024, Allegato 1: al contrabbando di tabacchi lavorati 1. Quando tre o piu' persone si associano allo scopo di commettere piu' delitti tra qu).",
+    "note": "Articles 84 and 86 are in Allegato 1 (national provisions complementing the Union Customs Code), not among the decree's own articles: imprecise wording in a 2024 amendment."
+   },
+   {
+    "id": 34,
+    "kind": "annexOnly",
+    "citing": "cp 240 quater",
+    "cites": "D.Lgs. 141/2024 art. 84",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2024-09-26;141",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in D.Lgs. 141/2024, Allegato 1: 1. Chiunque introduce, vende, fa circolare, acquista o detiene a qualunque titolo nel territorio dello Stato un quantitativ).",
+    "note": "Articles 84 and 86 are in Allegato 1 (national provisions complementing the Union Customs Code), not among the decree's own articles: imprecise wording in a 2024 amendment."
+   },
+   {
+    "id": 36,
+    "kind": "annexOnly",
+    "citing": "cp 240 quater",
+    "cites": "D.Lgs. 141/2024 art. 86",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2024-09-26;141",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in D.Lgs. 141/2024, Allegato 1: al contrabbando di tabacchi lavorati 1. Quando tre o piu' persone si associano allo scopo di commettere piu' delitti tra qu).",
+    "note": "Articles 84 and 86 are in Allegato 1 (national provisions complementing the Union Customs Code), not among the decree's own articles: imprecise wording in a 2024 amendment."
+   },
+   {
+    "id": 65,
+    "kind": "toRepealed",
+    "citing": "cpc 142",
+    "cites": "D.P.R. 200/1967 art. 30",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1967-01-05;200",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 3 FEBBRAIO 2011, N. 71\".",
+    "note": ""
+   },
+   {
+    "id": 66,
+    "kind": "toRepealed",
+    "citing": "cpc 142",
+    "cites": "D.P.R. 200/1967 art. 75",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1967-01-05;200",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 3 FEBBRAIO 2011, N. 71\".",
+    "note": ""
+   },
+   {
+    "id": 67,
+    "kind": "annexOnly",
+    "citing": "cpc 413",
+    "cites": "R.D. 1611/1933 art. 6",
+    "cited_urn": "urn:nir:stato:regio.decreto:1933-10-30;1611",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in R.D. 1611/1933, Testo unico sull'ordinamento dell'Avvocatura dello Stato: Salva la disposizione dell'articolo seguente, la competenza per le cause nelle).",
+    "note": ""
+   },
+   {
+    "id": 82,
+    "kind": "toRepealed",
+    "citing": "cpmp 7",
+    "cites": "L. 460/1930 art. 4",
+    "cited_urn": "urn:nir:stato:legge:1930-03-27;460",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 15 MARZO 2010, N. 66\".",
+    "note": ""
+   },
+   {
+    "id": 83,
+    "kind": "toRepealed",
+    "citing": "cpmp 7",
+    "cites": "L. 460/1930 art. 7",
+    "cited_urn": "urn:nir:stato:legge:1930-03-27;460",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 15 MARZO 2010, N. 66\".",
+    "note": ""
+   },
+   {
+    "id": 84,
+    "kind": "annexOnly",
+    "citing": "cpmp 7",
+    "cites": "R.D. 329/1938 art. 205",
+    "cited_urn": "urn:nir:stato:regio.decreto:1938-02-24;329",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in R.D. 329/1938, TESTO UNICO: PROVVEDIMENTO ABROGATO DAL D.LGS. 15 MARZO 2010, N. 66).",
+    "note": ""
+   },
+   {
+    "id": 85,
+    "kind": "toRepealed",
+    "citing": "cpmp 7",
+    "cites": "R.D. 329/1938, TESTO UNICO art. 205",
+    "cited_urn": "urn:nir:stato:regio.decreto:1938-02-24;329",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 15 MARZO 2010, N. 66\".",
+    "note": ""
+   },
+   {
+    "id": 86,
+    "kind": "annexOnly",
+    "citing": "cpmp 7",
+    "cites": "R.D. 329/1938 art. 207",
+    "cited_urn": "urn:nir:stato:regio.decreto:1938-02-24;329",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in R.D. 329/1938, TESTO UNICO: PROVVEDIMENTO ABROGATO DAL D.LGS. 15 MARZO 2010, N. 66).",
+    "note": ""
+   },
+   {
+    "id": 87,
+    "kind": "toRepealed",
+    "citing": "cpmp 7",
+    "cites": "R.D. 329/1938, TESTO UNICO art. 207",
+    "cited_urn": "urn:nir:stato:regio.decreto:1938-02-24;329",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 15 MARZO 2010, N. 66\".",
+    "note": ""
+   },
+   {
+    "id": 97,
+    "kind": "toRepealed",
+    "citing": "dacpc 159 ter",
+    "cites": "D.L. 179/2012 art. 16-bis",
+    "cited_urn": "urn:nir:stato:decreto.legge:2012-10-18;179",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 10 OTTOBRE 2022, N. 149, COME MODIFICATO DALLA L. 29 DICEMBRE 2022, N. 197\".",
+    "note": ""
+   },
+   {
+    "id": 114,
+    "kind": "toRepealed",
+    "citing": "dacc 87",
+    "cites": "L. 563/1926 art. 14",
+    "cited_urn": "urn:nir:stato:legge:1926-04-03;563",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.L. 25 GIUGNO 2008, N. 112, CONVERTITO CON MODIFICAZIONI DALLA L. 6 AGOSTO 2008, N. 133\".",
+    "note": "An obsolete corporative institution: the article still refers to the 1926 law on collective labour relations."
+   },
+   {
+    "id": 118,
+    "kind": "toRepealed",
+    "citing": "dacc 217",
+    "cites": "R.D. 2325/1928 art. 41",
+    "cited_urn": "urn:nir:stato:regio.decreto:1928-11-04;2325",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 13 DICEMBRE 2010, N. 212\".",
+    "note": ""
+   },
+   {
+    "id": 127,
+    "kind": "toRepealed",
+    "citing": "cnav 318",
+    "cites": "D.P.R. 324/2001 art. 3",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:2001-05-09;324",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 7 LUGLIO 2011, N. 136\".",
+    "note": ""
+   },
+   {
+    "id": 136,
+    "kind": "toRepealed",
+    "citing": "cnav 1316",
+    "cites": "L. 3119/1928 art. 5",
+    "cited_urn": "urn:nir:stato:legge:1928-12-31;3119",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.L. 22 DICEMBRE 2008, N. 200, CONVERTITO CON MODIFICAZIONI DALLA L. 18 FEBBRAIO 2009, N. 9\".",
+    "note": "Transitional: the article governs cases pending when the Navigation Code came into force (1942)."
+   },
+   {
+    "id": 137,
+    "kind": "toRepealed",
+    "citing": "cnav 1316",
+    "cites": "L. 3119/1928 art. 6",
+    "cited_urn": "urn:nir:stato:legge:1928-12-31;3119",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.L. 22 DICEMBRE 2008, N. 200, CONVERTITO CON MODIFICAZIONI DALLA L. 18 FEBBRAIO 2009, N. 9\".",
+    "note": "Transitional: the article governs cases pending when the Navigation Code came into force (1942)."
+   },
+   {
+    "id": 147,
+    "kind": "toRepealed",
+    "citing": "cpost 93",
+    "cites": "D.P.R. 43/1973 art. 345",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1973-01-23;43",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 26 SETTEMBRE 2024, N. 141\".",
+    "note": "The customs consolidated text was repealed by D.Lgs. 141/2024, whose art. 7 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 156,
+    "kind": "toRepealed",
+    "citing": "cpp 33-bis",
+    "cites": "D.P.R. 43/1973 art. 291-quater",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1973-01-23;43",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"Art. 291 quater PROVVEDIMENTO ABROGATO DAL D.LGS. 26 SETTEMBRE 2024, N. 141\".",
+    "note": "The customs consolidated text was repealed by D.Lgs. 141/2024, whose art. 7 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 208,
+    "kind": "toRepealed",
+    "citing": "cpp 550",
+    "cites": "D.P.R. 43/1973 art. 291-bis",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1973-01-23;43",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"Art. 291 bis PROVVEDIMENTO ABROGATO DAL D.LGS. 26 SETTEMBRE 2024, N. 141\".",
+    "note": "The customs consolidated text was repealed by D.Lgs. 141/2024, whose art. 7 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 258,
+    "kind": "annexOnly",
+    "citing": "dacpp 35",
+    "cites": "D.P.R. 431/1976 art. 20",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1976-04-29;431",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in D.P.R. 431/1976, Regolamento di esecuzione della L. 26 luglio 1975, n. 354: PROVVEDIMENTO ABROGATO DAL D.P.R. 30 GIUGNO 2000, N. 230).",
+    "note": ""
+   },
+   {
+    "id": 259,
+    "kind": "toRepealed",
+    "citing": "dacpp 35",
+    "cites": "D.P.R. 431/1976, Regolamento di esecuzione della L. 26 luglio 1975, n. 354 art. 20",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1976-04-29;431",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.P.R. 30 GIUGNO 2000, N. 230\".",
+    "note": ""
+   },
+   {
+    "id": 260,
+    "kind": "annexOnly",
+    "citing": "dacpp 35",
+    "cites": "D.P.R. 431/1976 art. 37",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1976-04-29;431",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in D.P.R. 431/1976, Regolamento di esecuzione della L. 26 luglio 1975, n. 354: PROVVEDIMENTO ABROGATO DAL D.P.R. 30 GIUGNO 2000, N. 230).",
+    "note": ""
+   },
+   {
+    "id": 261,
+    "kind": "toRepealed",
+    "citing": "dacpp 35",
+    "cites": "D.P.R. 431/1976, Regolamento di esecuzione della L. 26 luglio 1975, n. 354 art. 37",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1976-04-29;431",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.P.R. 30 GIUGNO 2000, N. 230\".",
+    "note": ""
+   },
+   {
+    "id": 262,
+    "kind": "annexOnly",
+    "citing": "dacpp 94",
+    "cites": "D.P.R. 431/1976 art. 23",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1976-04-29;431",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in D.P.R. 431/1976, Regolamento di esecuzione della L. 26 luglio 1975, n. 354: PROVVEDIMENTO ABROGATO DAL D.P.R. 30 GIUGNO 2000, N. 230).",
+    "note": ""
+   },
+   {
+    "id": 263,
+    "kind": "toRepealed",
+    "citing": "dacpp 94",
+    "cites": "D.P.R. 431/1976, Regolamento di esecuzione della L. 26 luglio 1975, n. 354 art. 23",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1976-04-29;431",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.P.R. 30 GIUGNO 2000, N. 230\".",
+    "note": ""
+   },
+   {
+    "id": 264,
+    "kind": "toRepealed",
+    "citing": "dacpp 104",
+    "cites": "D.Lgs. 213/1998 art. 34",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:1998-06-24;213",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 27 GENNAIO 2010, N. 27\".",
+    "note": ""
+   },
+   {
+    "id": 291,
+    "kind": "toRepealed",
+    "citing": "dacpp 162",
+    "cites": "R.D. 12/1941 art. 72",
+    "cited_urn": "urn:nir:stato:regio.decreto:1941-01-30;12",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 13 LUGLIO 2017, N. 116\".",
+    "note": ""
+   },
+   {
+    "id": 297,
+    "kind": "toRepealed",
+    "citing": "dacpp 213",
+    "cites": "D.L. 857/1976 art. 5-bis",
+    "cited_urn": "urn:nir:stato:decreto.legge:1976-12-23;857",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D. LGS. 7 SETTEMBRE 2005, N. 209\".",
+    "note": ""
+   },
+   {
+    "id": 300,
+    "kind": "toRepealed",
+    "citing": "dacpp 224",
+    "cites": "R.D. 773/1931 art. 152",
+    "cited_urn": "urn:nir:stato:regio.decreto:1931-06-18;773",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.L. 30 DICEMBRE 1989, N. 416, CONVERTITO, CON MODIFICAZIONI DALLA L. 28 FEBBRAIO 1990, N. 39\".",
+    "note": ""
+   },
+   {
+    "id": 304,
+    "kind": "annexOnly",
+    "citing": "dacpp 230",
+    "cites": "D.P.R. 393/1959 art. 133",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1959-06-15;393",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in D.P.R. 393/1959, Testo Unico circolazione stradale: PROVVEDIMENTO ABROGATO DAL D.LGS. 30 APRILE 1992, N. 285).",
+    "note": ""
+   },
+   {
+    "id": 305,
+    "kind": "toRepealed",
+    "citing": "dacpp 230",
+    "cites": "D.P.R. 393/1959, Testo Unico circolazione stradale art. 133",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1959-06-15;393",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 30 APRILE 1992, N. 285\".",
+    "note": ""
+   },
+   {
+    "id": 307,
+    "kind": "annexOnly",
+    "citing": "regcpp 8",
+    "cites": "D.P.R. 431/1976 art. 24",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1976-04-29;431",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in D.P.R. 431/1976, Regolamento di esecuzione della L. 26 luglio 1975, n. 354: PROVVEDIMENTO ABROGATO DAL D.P.R. 30 GIUGNO 2000, N. 230).",
+    "note": ""
+   },
+   {
+    "id": 308,
+    "kind": "toRepealed",
+    "citing": "regcpp 8",
+    "cites": "D.P.R. 431/1976, Regolamento di esecuzione della L. 26 luglio 1975, n. 354 art. 24",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1976-04-29;431",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.P.R. 30 GIUGNO 2000, N. 230\".",
+    "note": ""
+   },
+   {
+    "id": 320,
+    "kind": "toRepealed",
+    "citing": "cds 36",
+    "cites": "L. 142/1990 art. 19",
+    "cited_urn": "urn:nir:stato:legge:1990-06-08;142",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D. LGS. 18 AGOSTO 2000, N. 267\".",
+    "note": ""
+   },
+   {
+    "id": 321,
+    "kind": "toRepealed",
+    "citing": "cds 36",
+    "cites": "L. 142/1990 art. 3",
+    "cited_urn": "urn:nir:stato:legge:1990-06-08;142",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D. LGS. 18 AGOSTO 2000, N. 267\".",
+    "note": ""
+   },
+   {
+    "id": 322,
+    "kind": "toRepealed",
+    "citing": "cds 36",
+    "cites": "L. 142/1990 art. 27",
+    "cited_urn": "urn:nir:stato:legge:1990-06-08;142",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D. LGS. 18 AGOSTO 2000, N. 267\".",
+    "note": ""
+   },
+   {
+    "id": 358,
+    "kind": "toRepealed",
+    "citing": "cds 159",
+    "cites": "D.P.R. 915/1982 art. 15",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1982-09-10;915",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"IL D.LGS. 3 APRILE 2006, N. 152 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE PROVVEDIMENTO\".",
+    "note": ""
+   },
+   {
+    "id": 359,
+    "kind": "toRepealed",
+    "citing": "cds 168",
+    "cites": "L. 1860/1962 art. 5",
+    "cited_urn": "urn:nir:stato:legge:1962-12-31;1860",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 31 LUGLIO 2020, N. 101\".",
+    "note": ""
+   },
+   {
+    "id": 361,
+    "kind": "annexOnly",
+    "citing": "cds 169",
+    "cites": "D.P.R. 320/1954 art. 38",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1954-02-08;320",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in D.P.R. 320/1954, Regolamento di polizia veterinaria: PROVVEDIMENTO ABROGATO DAL D.LGS. 5 AGOSTO 2022, N. 136).",
+    "note": "The Regolamento di polizia veterinaria was repealed by D.Lgs. 136/2022. Normattiva's file names each annexed article instead of numbering it, which hid these repeal stubs until the parser was fixed."
+   },
+   {
+    "id": 362,
+    "kind": "toRepealed",
+    "citing": "cds 169",
+    "cites": "D.P.R. 320/1954, Regolamento di polizia veterinaria art. 38",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1954-02-08;320",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 5 AGOSTO 2022, N. 136\".",
+    "note": "The Regolamento di polizia veterinaria was repealed by D.Lgs. 136/2022. Normattiva's file names each annexed article instead of numbering it, which hid these repeal stubs until the parser was fixed."
+   },
+   {
+    "id": 364,
+    "kind": "toRepealed",
+    "citing": "cds 175",
+    "cites": "D.P.R. 915/1982 art. 15",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1982-09-10;915",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"IL D.LGS. 3 APRILE 2006, N. 152 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE PROVVEDIMENTO\".",
+    "note": ""
+   },
+   {
+    "id": 392,
+    "kind": "toRepealed",
+    "citing": "cds 214-ter",
+    "cites": "L. 575/1965 art. 2-undecies",
+    "cited_urn": "urn:nir:stato:legge:1965-05-31;575",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 6 SETTEMBRE 2011, N. 159\".",
+    "note": "Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 393,
+    "kind": "toRepealed",
+    "citing": "cds 214-ter",
+    "cites": "D.P.R. 43/1973 art. 301-bis",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1973-01-23;43",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"Art. 301 bis PROVVEDIMENTO ABROGATO DAL D.LGS. 26 SETTEMBRE 2024, N. 141\".",
+    "note": "The customs consolidated text was repealed by D.Lgs. 141/2024, whose art. 7 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 401,
+    "kind": "toRepealed",
+    "citing": "cds 229",
+    "cites": "L. 86/1989 art. 4",
+    "cited_urn": "urn:nir:stato:legge:1989-03-09;86",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"IL D.L. 25 GIUGNO 2008, N.112, CONVERTITO, CON MODIFICAZIONI, DALLA L. 6 AGOSTO 2008, N. 133 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE PROVVEDIMENTO\".",
+    "note": ""
+   },
+   {
+    "id": 406,
+    "kind": "toRepealed",
+    "citing": "regcds 46",
+    "cites": "D.Lgs. 507/1993 art. 44",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:1993-11-15;507",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DALLA L. 27 DICEMBRE 2019, N. 160\".",
+    "note": ""
+   },
+   {
+    "id": 407,
+    "kind": "toRepealed",
+    "citing": "regcds 46",
+    "cites": "D.Lgs. 507/1993 art. 44",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:1993-11-15;507",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DALLA L. 27 DICEMBRE 2019, N. 160\".",
+    "note": ""
+   },
+   {
+    "id": 422,
+    "kind": "toRepealed",
+    "citing": "regcds 294",
+    "cites": "L. 15/1968 art. 4",
+    "cited_urn": "urn:nir:stato:legge:1968-01-04;15",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.P.R. 28 DICEMBRE 2000, N. 445\".",
+    "note": ""
+   },
+   {
+    "id": 426,
+    "kind": "toRepealed",
+    "citing": "regcds 364",
+    "cites": "L. 579/1970 art. 2",
+    "cited_urn": "urn:nir:stato:legge:1970-07-10;579",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 30 APRILE 1992, N.285\".",
+    "note": "Transitional: the article keeps in force the ministerial decrees adopted under the repealed law."
+   },
+   {
+    "id": 427,
+    "kind": "toRepealed",
+    "citing": "regcds 364",
+    "cites": "L. 579/1970 art. 4",
+    "cited_urn": "urn:nir:stato:legge:1970-07-10;579",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 30 APRILE 1992, N.285\".",
+    "note": "Transitional: the article keeps in force the ministerial decrees adopted under the repealed law."
+   },
+   {
+    "id": 428,
+    "kind": "toRepealed",
+    "citing": "regcds 378",
+    "cites": "L. 284/1991 art. 1",
+    "cited_urn": "urn:nir:stato:legge:1991-08-25;284",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 23 MAGGIO 2011, N. 79\".",
+    "note": ""
+   },
+   {
+    "id": 638,
+    "kind": "toRepealed",
+    "citing": "cbc 22",
+    "cites": "L. 1034/1971 art. 21-bis",
+    "cited_urn": "urn:nir:stato:legge:1971-12-06;1034",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D. LGS. 2 LUGLIO 2010, N. 104\".",
+    "note": ""
+   },
+   {
+    "id": 648,
+    "kind": "toRepealed",
+    "citing": "cbc 52",
+    "cites": "D.Lgs. 59/2010 art. 70",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2010-03-26;59",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DALLA L. 30 DICEMBRE 2018, N. 145\".",
+    "note": ""
+   },
+   {
+    "id": 654,
+    "kind": "toRepealed",
+    "citing": "cbc 128",
+    "cites": "L. 2006/1939 art. 22",
+    "cited_urn": "urn:nir:stato:legge:1939-12-22;2006",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.L. 22 DICEMBRE 2008, N. 200, CONVERTITO CON MODIFICAZIONI DALLA L. 18 FEBBRAIO 2009, N. 9\".",
+    "note": "On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them."
+   },
+   {
+    "id": 655,
+    "kind": "toRepealed",
+    "citing": "cbc 128",
+    "cites": "L. 1089/1939 art. 2",
+    "cited_urn": "urn:nir:stato:legge:1939-06-01;1089",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.L. 22 DICEMBRE 2008, N. 200, CONVERTITO CON MODIFICAZIONI DALLA L. 18 FEBBRAIO 2009, N. 9\".",
+    "note": "On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them."
+   },
+   {
+    "id": 656,
+    "kind": "toRepealed",
+    "citing": "cbc 128",
+    "cites": "L. 1089/1939 art. 3",
+    "cited_urn": "urn:nir:stato:legge:1939-06-01;1089",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.L. 22 DICEMBRE 2008, N. 200, CONVERTITO CON MODIFICAZIONI DALLA L. 18 FEBBRAIO 2009, N. 9\".",
+    "note": "On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them."
+   },
+   {
+    "id": 657,
+    "kind": "toRepealed",
+    "citing": "cbc 128",
+    "cites": "L. 1089/1939 art. 5",
+    "cited_urn": "urn:nir:stato:legge:1939-06-01;1089",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.L. 22 DICEMBRE 2008, N. 200, CONVERTITO CON MODIFICAZIONI DALLA L. 18 FEBBRAIO 2009, N. 9\".",
+    "note": "On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them."
+   },
+   {
+    "id": 658,
+    "kind": "toRepealed",
+    "citing": "cbc 128",
+    "cites": "L. 1089/1939 art. 21",
+    "cited_urn": "urn:nir:stato:legge:1939-06-01;1089",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.L. 22 DICEMBRE 2008, N. 200, CONVERTITO CON MODIFICAZIONI DALLA L. 18 FEBBRAIO 2009, N. 9\".",
+    "note": "On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them."
+   },
+   {
+    "id": 659,
+    "kind": "toRepealed",
+    "citing": "cbc 128",
+    "cites": "D.P.R. 1409/1963 art. 36",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1963-09-30;1409",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 29 OTTOBRE 1999, N. 490\".",
+    "note": "On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them."
+   },
+   {
+    "id": 660,
+    "kind": "toRepealed",
+    "citing": "cbc 142",
+    "cites": "D.Lgs. 227/2001 art. 2",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2001-05-18;227",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 3 APRILE 2018, N. 34\".",
+    "note": ""
+   },
+   {
+    "id": 661,
+    "kind": "toRepealed",
+    "citing": "cbc 142",
+    "cites": "L. 865/1971 art. 18",
+    "cited_urn": "urn:nir:stato:legge:1971-10-22;865",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.P.R. 8 GIUGNO 2001, N.327\".",
+    "note": ""
+   },
+   {
+    "id": 670,
+    "kind": "toRepealed",
+    "citing": "cbc 157",
+    "cites": "D.L. 312/1985 art. 1",
+    "cited_urn": "urn:nir:stato:decreto.legge:1985-06-27;312",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 29 OTTOBRE 1999, N. 490\".",
+    "note": ""
+   },
+   {
+    "id": 685,
+    "kind": "toRepealed",
+    "citing": "cbc 183",
+    "cites": "L. 468/1978 art. 13",
+    "cited_urn": "urn:nir:stato:legge:1978-08-05;468",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DALLA L. 31 DICEMBRE 2009 N.196\".",
+    "note": ""
+   },
+   {
+    "id": 691,
+    "kind": "toRepealed",
+    "citing": "cpi 146",
+    "cites": "L. 689/1981 art. 23",
+    "cited_urn": "urn:nir:stato:legge:1981-11-24;689",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 1 SETTEMBRE 2011, N. 150\".",
+    "note": ""
+   },
+   {
+    "id": 695,
+    "kind": "toRepealed",
+    "citing": "cpi 203",
+    "cites": "D.Lgs. 115/1992 art. 6",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:1992-01-27;115",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 9 NOVEMBRE 2007, N. 206\".",
+    "note": "Repealed by D.Lgs. 206/2007, whose art. 60 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 711,
+    "kind": "annexOnly",
+    "citing": "cad 6",
+    "cites": "R.D. 639/1910 art. 2",
+    "cited_urn": "urn:nir:stato:regio.decreto:1910-04-14;639",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in R.D. 639/1910, Testo unico: Il procedimento di coazione comincia con la ingiunzione, la quale consiste nell'ordine, emesso dal competente ufficio dell'e).",
+    "note": ""
+   },
+   {
+    "id": 722,
+    "kind": "toRepealed",
+    "citing": "cad 13-bis",
+    "cites": "D.Lgs. 65/2018 art. 12",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2018-05-18;65",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 4 SETTEMBRE 2024, N. 138\".",
+    "note": ""
+   },
+   {
+    "id": 768,
+    "kind": "annexOnly",
+    "citing": "cad 62",
+    "cites": "D.P.R. 223/1989 art. 33",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1989-05-30;223",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in D.P.R. 223/1989, Regolamento: 1. Fatti salvi i divieti di comunicazione di dati, stabiliti da speciali disposizioni di legge, e quanto previsto dall'art).",
+    "note": ""
+   },
+   {
+    "id": 788,
+    "kind": "toRepealed",
+    "citing": "cad 64",
+    "cites": "D.Lgs. 70/2003 art. 17",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2003-04-09;70",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 25 MARZO 2024, N. 50.\".",
+    "note": ""
+   },
+   {
+    "id": 844,
+    "kind": "toRepealed",
+    "citing": "nautica 49-bis",
+    "cites": "D.Lgs. 276/2003 art. 70",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2003-09-10;276",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 15 GIUGNO 2015, N. 81\".",
+    "note": ""
+   },
+   {
+    "id": 845,
+    "kind": "toRepealed",
+    "citing": "nautica 49-bis",
+    "cites": "D.Lgs. 276/2003 art. 72",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2003-09-10;276",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 15 GIUGNO 2015, N. 81\".",
+    "note": ""
+   },
+   {
+    "id": 883,
+    "kind": "toRepealed",
+    "citing": "consumo 16",
+    "cites": "D.Lgs. 109/1992 art. 9",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:1992-01-27;109",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 15 DICEMBRE 2017, N. 231\".",
+    "note": ""
+   },
+   {
+    "id": 904,
+    "kind": "toRepealed",
+    "citing": "consumo 51",
+    "cites": "D.P.R. 178/2010 art. 10",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:2010-09-07;178",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.P.R. 27 GENNAIO 2022, N. 26\".",
+    "note": ""
+   },
+   {
+    "id": 941,
+    "kind": "toRepealed",
+    "citing": "consumo 141-octies",
+    "cites": "D.Lgs. 179/2007 art. 2",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2007-10-08;179",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 3 AGOSTO 2017, N. 129\".",
+    "note": ""
+   },
+   {
+    "id": 964,
+    "kind": "toRepealed",
+    "citing": "cap 110",
+    "cites": "L. 575/1965 art. 10",
+    "cited_urn": "urn:nir:stato:legge:1965-05-31;575",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 6 SETTEMBRE 2011, N. 159\".",
+    "note": "Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 965,
+    "kind": "toRepealed",
+    "citing": "cap 112",
+    "cites": "L. 575/1965 art. 10",
+    "cited_urn": "urn:nir:stato:legge:1965-05-31;575",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 6 SETTEMBRE 2011, N. 159\".",
+    "note": "Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 974,
+    "kind": "toRepealed",
+    "citing": "cap 158",
+    "cites": "L. 575/1965 art. 10",
+    "cited_urn": "urn:nir:stato:legge:1965-05-31;575",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 6 SETTEMBRE 2011, N. 159\".",
+    "note": "Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 992,
+    "kind": "toRepealed",
+    "citing": "cap 335",
+    "cites": "D.P.R. 43/1988 art. 67",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1988-01-28;43",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"IL D.LGS. 24 MARZO 2025, N. 33 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE PROVVEDIMENTO\".",
+    "note": ""
+   },
+   {
+    "id": 994,
+    "kind": "toRepealed",
+    "citing": "cap 343",
+    "cites": "L. 792/1984 art. 4",
+    "cited_urn": "urn:nir:stato:legge:1984-11-28;792",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 7 SETTEMBRE 2005, n.209\".",
+    "note": ""
+   },
+   {
+    "id": 997,
+    "kind": "toRepealed",
+    "citing": "cap 345",
+    "cites": "D.L. 200/2002 art. 4",
+    "cited_urn": "urn:nir:stato:decreto.legge:2002-09-13;200",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 29 MARZO 2004, N. 102\".",
+    "note": ""
+   },
+   {
+    "id": 1025,
+    "kind": "toRepealed",
+    "citing": "tua 8-bis",
+    "cites": "D.P.R. 90/2007 art. 10",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:2007-05-14;90",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 28 SETTEMBRE 2026, N. 197\".",
+    "note": "Repealed by D.Lgs. 28 settembre 2026, n. 197: a repeal of September 2026 that the code has not caught up with."
+   },
+   {
+    "id": 1095,
+    "kind": "toRepealed",
+    "citing": "tua 67",
+    "cites": "L. 225/1992 art. 5",
+    "cited_urn": "urn:nir:stato:legge:1992-02-24;225",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1\".",
+    "note": "Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 1096,
+    "kind": "toRepealed",
+    "citing": "tua 67",
+    "cites": "L. 225/1992 art. 5",
+    "cited_urn": "urn:nir:stato:legge:1992-02-24;225",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1\".",
+    "note": "Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 1097,
+    "kind": "toRepealed",
+    "citing": "tua 67",
+    "cites": "L. 225/1992 art. 5",
+    "cited_urn": "urn:nir:stato:legge:1992-02-24;225",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1\".",
+    "note": "Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 1100,
+    "kind": "toRepealed",
+    "citing": "tua 72",
+    "cites": "L. 468/1978 art. 11",
+    "cited_urn": "urn:nir:stato:legge:1978-08-05;468",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DALLA L. 31 DICEMBRE 2009 N.196\".",
+    "note": "Art. 11 of L. 468/1978 governed the legge finanziaria; L. 196/2009 art. 52 redirects references to the legge finanziaria, so the reference works only in part."
+   },
+   {
+    "id": 1110,
+    "kind": "toRepealed",
+    "citing": "tua 75",
+    "cites": "L. 11/2005 art. 13",
+    "cited_urn": "urn:nir:stato:legge:2005-02-04;11",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DALLA L. 24 DICEMBRE 2012, N. 234\".",
+    "note": ""
+   },
+   {
+    "id": 1114,
+    "kind": "annexOnly",
+    "citing": "tua 95",
+    "cites": "R.D. 1775/1933 art. 4",
+    "cited_urn": "urn:nir:stato:regio.decreto:1933-12-11;1775",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in R.D. 1775/1933, Testo unico di leggi sulle acque e sugli impianti elettrici: Per le acque pubbliche le quali, non comprese in precedenti elenchi, siano ).",
+    "note": ""
+   },
+   {
+    "id": 1116,
+    "kind": "annexOnly",
+    "citing": "tua 96",
+    "cites": "R.D. 1775/1933 art. 54",
+    "cited_urn": "urn:nir:stato:regio.decreto:1933-12-11;1775",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in R.D. 1775/1933, Testo unico di leggi sulle acque e sugli impianti elettrici: Nelle grandi derivazioni che riguardino rilevanti interessi pubblici, qualo).",
+    "note": ""
+   },
+   {
+    "id": 1118,
+    "kind": "annexOnly",
+    "citing": "tua 96",
+    "cites": "R.D. 1775/1933 art. 17",
+    "cited_urn": "urn:nir:stato:regio.decreto:1933-12-11;1775",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in R.D. 1775/1933, Testo unico di leggi sulle acque e sugli impianti elettrici: 2. La raccolta di acque piovane in invasi e cisterne al servizio di fondi a).",
+    "note": ""
+   },
+   {
+    "id": 1120,
+    "kind": "annexOnly",
+    "citing": "tua 96",
+    "cites": "R.D. 1775/1933 art. 17",
+    "cited_urn": "urn:nir:stato:regio.decreto:1933-12-11;1775",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in R.D. 1775/1933, Testo unico di leggi sulle acque e sugli impianti elettrici: 2. La raccolta di acque piovane in invasi e cisterne al servizio di fondi a).",
+    "note": ""
+   },
+   {
+    "id": 1122,
+    "kind": "annexOnly",
+    "citing": "tua 96",
+    "cites": "R.D. 1775/1933 art. 3",
+    "cited_urn": "urn:nir:stato:regio.decreto:1933-12-11;1775",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in R.D. 1775/1933, Testo unico di leggi sulle acque e sugli impianti elettrici: Gli utenti di acqua pubblica menzionati alle lettere a) e b) e nell'ultimo ).",
+    "note": ""
+   },
+   {
+    "id": 1124,
+    "kind": "annexOnly",
+    "citing": "tua 96",
+    "cites": "R.D. 1775/1933 art. 4",
+    "cited_urn": "urn:nir:stato:regio.decreto:1933-12-11;1775",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in R.D. 1775/1933, Testo unico di leggi sulle acque e sugli impianti elettrici: Per le acque pubbliche le quali, non comprese in precedenti elenchi, siano ).",
+    "note": ""
+   },
+   {
+    "id": 1127,
+    "kind": "annexOnly",
+    "citing": "tua 96",
+    "cites": "R.D. 1775/1933 art. 94",
+    "cited_urn": "urn:nir:stato:regio.decreto:1933-12-11;1775",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in R.D. 1775/1933, Testo unico di leggi sulle acque e sugli impianti elettrici: Il Governo del Re e' autorizzato a stabilire con successivi decreti, da ema).",
+    "note": ""
+   },
+   {
+    "id": 1129,
+    "kind": "annexOnly",
+    "citing": "tua 96",
+    "cites": "R.D. 1775/1933 art. 93",
+    "cited_urn": "urn:nir:stato:regio.decreto:1933-12-11;1775",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in R.D. 1775/1933, Testo unico di leggi sulle acque e sugli impianti elettrici: Il proprietario di un fondo, anche nelle zone soggette a tutela della pubbl).",
+    "note": ""
+   },
+   {
+    "id": 1158,
+    "kind": "toRepealed",
+    "citing": "tua 158-bis",
+    "cites": "L. 225/1992 art. 3",
+    "cited_urn": "urn:nir:stato:legge:1992-02-24;225",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1\".",
+    "note": "Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 1160,
+    "kind": "toRepealed",
+    "citing": "tua 161",
+    "cites": "D.P.R. 261/2003 art. 3",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:2003-06-17;261",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.P.R. 3 AGOSTO 2009, N. 140\".",
+    "note": ""
+   },
+   {
+    "id": 1162,
+    "kind": "toRepealed",
+    "citing": "tua 165",
+    "cites": "D.Lgs. 31/2001 art. 19",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2001-02-02;31",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 23 FEBBRAIO 2023, N. 18\".",
+    "note": "Repealed by D.Lgs. 18/2023, whose art. 25 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 1183,
+    "kind": "toRepealed",
+    "citing": "tua 184-quater",
+    "cites": "D.Lgs. 286/2005 art. 7-bis",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2005-11-21;286",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DALLA L. 23 DICEMBRE 2014, N. 190\".",
+    "note": ""
+   },
+   {
+    "id": 1188,
+    "kind": "toRepealed",
+    "citing": "tua 189",
+    "cites": "D.L. 397/1988 art. 3",
+    "cited_urn": "urn:nir:stato:decreto.legge:1988-09-09;397",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"IL D.LGS. 3 APRILE 2006, N. 152 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE ARTICOLO\".",
+    "note": ""
+   },
+   {
+    "id": 1192,
+    "kind": "toRepealed",
+    "citing": "tua 191",
+    "cites": "L. 225/1992 art. 5",
+    "cited_urn": "urn:nir:stato:legge:1992-02-24;225",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1\".",
+    "note": "Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 1199,
+    "kind": "toRepealed",
+    "citing": "tua 195",
+    "cites": "L. 468/1978 art. 11",
+    "cited_urn": "urn:nir:stato:legge:1978-08-05;468",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DALLA L. 31 DICEMBRE 2009 N.196\".",
+    "note": "Art. 11 of L. 468/1978 governed the legge finanziaria; L. 196/2009 art. 52 redirects references to the legge finanziaria, so the reference works only in part."
+   },
+   {
+    "id": 1211,
+    "kind": "toRepealed",
+    "citing": "tua 198",
+    "cites": "D.Lgs. 267/2000 art. 113",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2000-08-18;267",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 23 DICEMBRE 2022, N. 201\".",
+    "note": ""
+   },
+   {
+    "id": 1214,
+    "kind": "toRepealed",
+    "citing": "tua 202",
+    "cites": "D.Lgs. 267/2000 art. 113",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2000-08-18;267",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 23 DICEMBRE 2022, N. 201\".",
+    "note": ""
+   },
+   {
+    "id": 1215,
+    "kind": "toRepealed",
+    "citing": "tua 202",
+    "cites": "D.Lgs. 267/2000 art. 113",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2000-08-18;267",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 23 DICEMBRE 2022, N. 201\".",
+    "note": ""
+   },
+   {
+    "id": 1216,
+    "kind": "toRepealed",
+    "citing": "tua 202",
+    "cites": "L. 109/1994 art. 37-bis",
+    "cited_urn": "urn:nir:stato:legge:1994-02-11;109",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 12 APRILE 2006, N. 163\".",
+    "note": ""
+   },
+   {
+    "id": 1218,
+    "kind": "toRepealed",
+    "citing": "tua 204",
+    "cites": "D.Lgs. 267/2000 art. 113",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2000-08-18;267",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 23 DICEMBRE 2022, N. 201\".",
+    "note": ""
+   },
+   {
+    "id": 1253,
+    "kind": "toRepealed",
+    "citing": "tua 237-quinquies",
+    "cites": "D.Lgs. 387/2003 art. 12",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2003-12-29;387",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 25 NOVEMBRE 2024, N. 190\".",
+    "note": ""
+   },
+   {
+    "id": 1290,
+    "kind": "annexOnly",
+    "citing": "tua 287",
+    "cites": "R.D. 824/1927 art. 31",
+    "cited_urn": "urn:nir:stato:regio.decreto:1927-05-12;824",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in R.D. 824/1927, Regolamento: Anche gli ispettori del lavoro hanno facolta' di procedere agli accertamenti di cui al precedente comma. Qualora il condutto).",
+    "note": ""
+   },
+   {
+    "id": 1292,
+    "kind": "annexOnly",
+    "citing": "tua 287",
+    "cites": "R.D. 824/1927 art. 32",
+    "cited_urn": "urn:nir:stato:regio.decreto:1927-05-12;824",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in R.D. 824/1927, Regolamento: In caso di contravvenzione da parte del conduttore all'obbligo suddetto, il capo circolo dell'Ispettorato del lavoro puo', c).",
+    "note": ""
+   },
+   {
+    "id": 1311,
+    "kind": "toRepealed",
+    "citing": "cpo 36",
+    "cites": "D.Lgs. 165/2001 art. 66",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2001-03-30;165",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DALLA L. 4 NOVEMBRE 2010, N. 183\".",
+    "note": ""
+   },
+   {
+    "id": 1329,
+    "kind": "toRepealed",
+    "citing": "regcpi 22",
+    "cites": "D.L. 3/2006 art. 5",
+    "cited_urn": "urn:nir:stato:decreto.legge:2006-01-10;3",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D. LGS. 13 AGOSTO 2010, N. 131\".",
+    "note": ""
+   },
+   {
+    "id": 1330,
+    "kind": "toRepealed",
+    "citing": "regcpi 22",
+    "cites": "D.L. 3/2006 art. 5",
+    "cited_urn": "urn:nir:stato:decreto.legge:2006-01-10;3",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D. LGS. 13 AGOSTO 2010, N. 131\".",
+    "note": ""
+   },
+   {
+    "id": 1333,
+    "kind": "toRepealed",
+    "citing": "com 1",
+    "cites": "L. 59/1997 art. 20",
+    "cited_urn": "urn:nir:stato:legge:1997-03-15;59",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DALLA L. 10 NOVEMBRE 2025, N. 167\".",
+    "note": "Repealed by L. 10 novembre 2025, n. 167: the code's first article has not caught up with it."
+   },
+   {
+    "id": 1380,
+    "kind": "toRepealed",
+    "citing": "com 92",
+    "cites": "L. 225/1992 art. 11",
+    "cited_urn": "urn:nir:stato:legge:1992-02-24;225",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1\".",
+    "note": "Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 1404,
+    "kind": "toRepealed",
+    "citing": "com 136",
+    "cites": "L. 963/1965 art. 21",
+    "cited_urn": "urn:nir:stato:legge:1965-07-14;963",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 9 GENNAIO 2012, N. 4\".",
+    "note": ""
+   },
+   {
+    "id": 1405,
+    "kind": "toRepealed",
+    "citing": "com 136",
+    "cites": "D.Lgs. 153/2004 art. 7",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2004-05-26;153",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 9 GENNAIO 2012, N. 4\".",
+    "note": ""
+   },
+   {
+    "id": 1406,
+    "kind": "toRepealed",
+    "citing": "com 136",
+    "cites": "D.Lgs. 153/2004 art. 7",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2004-05-26;153",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 9 GENNAIO 2012, N. 4\".",
+    "note": ""
+   },
+   {
+    "id": 1407,
+    "kind": "toRepealed",
+    "citing": "com 137",
+    "cites": "L. 225/1992 art. 11",
+    "cited_urn": "urn:nir:stato:legge:1992-02-24;225",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1\".",
+    "note": "Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 1415,
+    "kind": "toRepealed",
+    "citing": "com 163",
+    "cites": "D.L. 345/1991 art. 1",
+    "cited_urn": "urn:nir:stato:decreto.legge:1991-10-29;345",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 6 SETTEMBRE 2011, N. 159\".",
+    "note": "Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 1452,
+    "kind": "toRepealed",
+    "citing": "com 249",
+    "cites": "R.D. 470/1921 art. 1",
+    "cited_urn": "urn:nir:stato:regio.decreto:1921-04-10;470",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 13 DICEMBRE 2010, N. 212\".",
+    "note": ""
+   },
+   {
+    "id": 1473,
+    "kind": "toRepealed",
+    "citing": "com 323",
+    "cites": "D.P.R. 367/1994 art. 11",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1994-04-20;367",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 30 GIUGNO 2011, N. 123\".",
+    "note": ""
+   },
+   {
+    "id": 1475,
+    "kind": "toRepealed",
+    "citing": "com 331",
+    "cites": "D.P.R. 367/1994 art. 11",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1994-04-20;367",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 30 GIUGNO 2011, N. 123\".",
+    "note": ""
+   },
+   {
+    "id": 1487,
+    "kind": "toRepealed",
+    "citing": "com 360",
+    "cites": "D.Lgs. 151/2005 art. 2",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2005-07-25;151",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 14 MARZO 2014, N. 49\".",
+    "note": ""
+   },
+   {
+    "id": 1488,
+    "kind": "toRepealed",
+    "citing": "com 362",
+    "cites": "D.Lgs. 334/1999 art. 4",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:1999-08-17;334",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 26 GIUGNO 2015, N. 105\".",
+    "note": ""
+   },
+   {
+    "id": 1489,
+    "kind": "toRepealed",
+    "citing": "com 362",
+    "cites": "D.Lgs. 334/1999 art. 22",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:1999-08-17;334",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 26 GIUGNO 2015, N. 105\".",
+    "note": ""
+   },
+   {
+    "id": 1490,
+    "kind": "toRepealed",
+    "citing": "com 362",
+    "cites": "D.Lgs. 334/1999 art. 3",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:1999-08-17;334",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 26 GIUGNO 2015, N. 105\".",
+    "note": ""
+   },
+   {
+    "id": 1491,
+    "kind": "toRepealed",
+    "citing": "com 362",
+    "cites": "D.Lgs. 334/1999 art. 8",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:1999-08-17;334",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 26 GIUGNO 2015, N. 105\".",
+    "note": ""
+   },
+   {
+    "id": 1492,
+    "kind": "toRepealed",
+    "citing": "com 363",
+    "cites": "D.Lgs. 182/2003 art. 3",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2003-06-24;182",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 8 NOVEMBRE 2021, N. 197\".",
+    "note": ""
+   },
+   {
+    "id": 1494,
+    "kind": "toRepealed",
+    "citing": "com 363",
+    "cites": "D.Lgs. 182/2003 art. 3",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2003-06-24;182",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 8 NOVEMBRE 2021, N. 197\".",
+    "note": ""
+   },
+   {
+    "id": 1515,
+    "kind": "toRepealed",
+    "citing": "com 528",
+    "cites": "D.Lgs. 39/1993 art. 16",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:1993-02-12;39",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 26 AGOSTO 2016, N. 179\".",
+    "note": ""
+   },
+   {
+    "id": 1547,
+    "kind": "toRepealed",
+    "citing": "com 559",
+    "cites": "L. 196/2009 art. 11",
+    "cited_urn": "urn:nir:stato:legge:2009-12-31;196",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DALLA L. 4 AGOSTO 2016, N. 163\".",
+    "note": ""
+   },
+   {
+    "id": 1548,
+    "kind": "toRepealed",
+    "citing": "com 565",
+    "cites": "L. 196/2009 art. 11",
+    "cited_urn": "urn:nir:stato:legge:2009-12-31;196",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DALLA L. 4 AGOSTO 2016, N. 163\".",
+    "note": ""
+   },
+   {
+    "id": 1553,
+    "kind": "toRepealed",
+    "citing": "com 582",
+    "cites": "L. 196/2009 art. 11",
+    "cited_urn": "urn:nir:stato:legge:2009-12-31;196",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DALLA L. 4 AGOSTO 2016, N. 163\".",
+    "note": ""
+   },
+   {
+    "id": 1558,
+    "kind": "toRepealed",
+    "citing": "com 596",
+    "cites": "L. 196/2009 art. 11",
+    "cited_urn": "urn:nir:stato:legge:2009-12-31;196",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DALLA L. 4 AGOSTO 2016, N. 163\".",
+    "note": ""
+   },
+   {
+    "id": 1588,
+    "kind": "toRepealed",
+    "citing": "com 873",
+    "cites": "L. 327/1988 art. 15",
+    "cited_urn": "urn:nir:stato:legge:1988-08-03;327",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 6 SETTEMBRE 2011, N. 159\".",
+    "note": ""
+   },
+   {
+    "id": 1614,
+    "kind": "toRepealed",
+    "citing": "com 981",
+    "cites": "D.L. 345/1991 art. 3",
+    "cited_urn": "urn:nir:stato:decreto.legge:1991-10-29;345",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 6 SETTEMBRE 2011, N. 159\".",
+    "note": "Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 1635,
+    "kind": "toRepealed",
+    "citing": "com 1450",
+    "cites": "D.Lgs. 267/2000 art. 58",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2000-08-18;267",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DALLA L. 31 DICEMBRE 2012, N. 235\".",
+    "note": ""
+   },
+   {
+    "id": 1646,
+    "kind": "toRepealed",
+    "citing": "com 1486",
+    "cites": "L. 154/1981 art. 2",
+    "cited_urn": "urn:nir:stato:legge:1981-04-23;154",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D. LGS. 18 AGOSTO 2000 N. 267. (5)\".",
+    "note": ""
+   },
+   {
+    "id": 1670,
+    "kind": "toRepealed",
+    "citing": "com 1506",
+    "cites": "D.P.R. 194/2001 art. 9",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:2001-02-08;194",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1\".",
+    "note": ""
+   },
+   {
+    "id": 1759,
+    "kind": "toRepealed",
+    "citing": "com 1861",
+    "cites": "D.P.R. 1092/1973 art. 124",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1973-12-29;1092",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.L. 31 MAGGIO 2010, N. 78, CONVERTITO, CON MODIFICAZIONI, DALLA L. 30 LUGLIO 2010, N. 122\".",
+    "note": ""
+   },
+   {
+    "id": 1815,
+    "kind": "annexOnly",
+    "citing": "com 2003",
+    "cites": "L. 121/1985 art. 4",
+    "cited_urn": "urn:nir:stato:legge:1985-03-25;121",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in L. 121/1985, Accordo: 2. In caso di mobilitazione generale gli ecclesiastici non assegnati alla cura d'anime sono chiamati ad esercitare il ministero re).",
+    "note": "The article is in the treaty that the law ratifies and annexes, not in the law."
+   },
+   {
+    "id": 1825,
+    "kind": "annexOnly",
+    "citing": "com 2003",
+    "cites": "L. 436/1961 art. 5",
+    "cited_urn": "urn:nir:stato:legge:1961-03-09;436",
+    "verdict": "confirmed",
+    "reading": "Not among the decree's own articles; the annexed text holds it (only in L. 436/1961, Trattato: 2. I cittadini di ciascuna Parte contraente sono esenti, nel territorio dell'altra Parte, da qualsiasi obbligo relativo a prestaz).",
+    "note": "The article is in the treaty that the law ratifies and annexes, not in the law."
+   },
+   {
+    "id": 1869,
+    "kind": "toRepealed",
+    "citing": "com 2160",
+    "cites": "L. 121/1981 art. 43-ter",
+    "cited_urn": "urn:nir:stato:legge:1981-04-01;121",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 29 MAGGIO 2017, N. 95\".",
+    "note": ""
+   },
+   {
+    "id": 1912,
+    "kind": "toRepealed",
+    "citing": "com 2212-quinquies",
+    "cites": "D.Lgs. 214/2005 art. 34",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2005-08-19;214",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 2 FEBBRAIO 2021, N. 19\".",
+    "note": ""
+   },
+   {
+    "id": 1913,
+    "kind": "toRepealed",
+    "citing": "com 2212-sexies",
+    "cites": "D.Lgs. 214/2005 art. 34-bis",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2005-08-19;214",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 2 FEBBRAIO 2021, N. 19\".",
+    "note": ""
+   },
+   {
+    "id": 1915,
+    "kind": "toRepealed",
+    "citing": "com 2214",
+    "cites": "L. 121/1981 art. 43-ter",
+    "cited_urn": "urn:nir:stato:legge:1981-04-01;121",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 29 MAGGIO 2017, N. 95\".",
+    "note": ""
+   },
+   {
+    "id": 1917,
+    "kind": "toRepealed",
+    "citing": "com 2226",
+    "cites": "L. 192/1976 art. 1",
+    "cited_urn": "urn:nir:stato:legge:1976-04-28;192",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 5 OTTOBRE 2000, N. 297\".",
+    "note": ""
+   },
+   {
+    "id": 1961,
+    "kind": "toRepealed",
+    "citing": "cpa 119",
+    "cites": "L. 225/1992 art. 5",
+    "cited_urn": "urn:nir:stato:legge:1992-02-24;225",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1\".",
+    "note": "Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 1978,
+    "kind": "toRepealed",
+    "citing": "cpa 133",
+    "cites": "D.Lgs. 188/2003 art. 37",
+    "cited_urn": "urn:nir:stato:decreto.legislativo:2003-07-08;188",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 15 LUGLIO 2015, N. 112\".",
+    "note": ""
+   },
+   {
+    "id": 1979,
+    "kind": "toRepealed",
+    "citing": "cpa 133",
+    "cites": "L. 225/1992 art. 5",
+    "cited_urn": "urn:nir:stato:legge:1992-02-24;225",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1\".",
+    "note": "Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 1980,
+    "kind": "toRepealed",
+    "citing": "cpa 133",
+    "cites": "L. 225/1992 art. 5",
+    "cited_urn": "urn:nir:stato:legge:1992-02-24;225",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1\".",
+    "note": "Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 1988,
+    "kind": "toRepealed",
+    "citing": "cpa 135",
+    "cites": "L. 225/1992 art. 5",
+    "cited_urn": "urn:nir:stato:legge:1992-02-24;225",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1\".",
+    "note": "Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 1989,
+    "kind": "toRepealed",
+    "citing": "cpa 135",
+    "cites": "L. 225/1992 art. 5",
+    "cited_urn": "urn:nir:stato:legge:1992-02-24;225",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1\".",
+    "note": "Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 2002,
+    "kind": "toRepealed",
+    "citing": "regcontratti 10",
+    "cites": "L. 20/1994 art. 2",
+    "cited_urn": "urn:nir:stato:legge:1994-01-14;20",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 26 AGOSTO 2016, N. 174\".",
+    "note": ""
+   },
+   {
+    "id": 2008,
+    "kind": "toRepealed",
+    "citing": "regcontratti 64",
+    "cites": "L. 1423/1956 art. 3",
+    "cited_urn": "urn:nir:stato:legge:1956-12-27;1423",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 6 SETTEMBRE 2011, N. 159\".",
+    "note": "Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 2009,
+    "kind": "toRepealed",
+    "citing": "regcontratti 64",
+    "cites": "L. 575/1965 art. 10",
+    "cited_urn": "urn:nir:stato:legge:1965-05-31;575",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 6 SETTEMBRE 2011, N. 159\".",
+    "note": "Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 2108,
+    "kind": "toRepealed",
+    "citing": "antimafia 84",
+    "cites": "D.L. 152/1991 art. 7",
+    "cited_urn": "urn:nir:stato:decreto.legge:1991-05-13;152",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"ARTICOLO ABROGATO DAL D.LGS. 1 MARZO 2018, N. 21\".",
+    "note": ""
+   },
+   {
+    "id": 2143,
+    "kind": "toRepealed",
+    "citing": "antimafia 113-bis",
+    "cites": "D.P.R. 235/2011 art. 13",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:2011-12-15;235",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.P.R. 9 AGOSTO 2018, N. 118\".",
+    "note": ""
+   },
+   {
+    "id": 2227,
+    "kind": "toRepealed",
+    "citing": "cts 77",
+    "cites": "D.L. 201/2011 art. 1",
+    "cited_urn": "urn:nir:stato:decreto.legge:2011-12-06;201",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"Il D.LGS. 30 DICEMBRE 2023, N. 216 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE ARTICOLO (55) (60)\".",
+    "note": ""
+   },
+   {
+    "id": 2459,
+    "kind": "toRepealed",
+    "citing": "contratti23 94",
+    "cites": "D.P.R. 43/1973 art. 291-quater",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1973-01-23;43",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"Art. 291 quater PROVVEDIMENTO ABROGATO DAL D.LGS. 26 SETTEMBRE 2024, N. 141\".",
+    "note": "The customs consolidated text was repealed by D.Lgs. 141/2024, whose art. 7 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 2548,
+    "kind": "toRepealed",
+    "citing": "incentivi 17",
+    "cites": "D.P.R. 43/1988 art. 67",
+    "cited_urn": "urn:nir:stato:decreto.del.presidente.della.repubblica:1988-01-28;43",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"IL D.LGS. 24 MARZO 2025, N. 33 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE PROVVEDIMENTO\".",
+    "note": ""
+   }
+  ]
+ },
+ "sample": {
+  "seed": 20261209,
+  "drawn": 100,
+  "correct": 100,
+  "wilson95_lower": 0.963,
+  "population": "results/cited-refs.csv, without the 'ok (annex twin)' rows",
+  "rows": [
+   {
+    "id": 34,
+    "citing": "cp 240 quater",
+    "cites": "D.Lgs. 141/2024 art. 84",
+    "result": "annexOnly",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 105,
+    "citing": "dacpc 173 quater",
+    "cites": "L. 47/1985 art. 40",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 154,
+    "citing": "cpp 33-bis",
+    "cites": "R.D. 267/1942 [Disciplina del fallimento e delle procedure concorsuali] art. 234",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 166,
+    "citing": "cpp 51",
+    "cites": "D.Lgs. 286/1998 art. 12",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 185,
+    "citing": "cpp 304",
+    "cites": "L. 689/1981 art. 53",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 225,
+    "citing": "cpp 656",
+    "cites": "L. 354/1975 art. 4-bis",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 243,
+    "citing": "cpp 660",
+    "cites": "L. 689/1981 art. 71",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 276,
+    "citing": "dacpp 104 bis",
+    "cites": "D.Lgs. 270/1999 art. 62",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 285,
+    "citing": "dacpp 147 bis",
+    "cites": "D.L. 8/1991 art. 13",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 340,
+    "citing": "cds 94",
+    "cites": "D.L. 124/2019 art. 51",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 417,
+    "citing": "regcds 239",
+    "cites": "L. 122/1992 art. 1",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 434,
+    "citing": "ptrib 1",
+    "cites": "D.Lgs. 545/1992 art. 1",
+    "result": "ok",
+    "verdict": "correct",
+    "note": "The text says 'decreto del Presidente della Repubblica 31 dicembre 1992, n. 545'; the act of that date and number is D.Lgs. 545/1992 on the tax courts, the right act. The type is wrong, and the citation is listed with the wrong details."
+   },
+   {
+    "id": 440,
+    "citing": "ptrib 12",
+    "cites": "D.Lgs. 446/1997 art. 53",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 451,
+    "citing": "ptrib 25-bis",
+    "cites": "D.Lgs. 446/1997 art. 53",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 462,
+    "citing": "privacy 2-ter",
+    "cites": "L. 196/2009 art. 1",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 497,
+    "citing": "privacy 113",
+    "cites": "D.Lgs. 276/2003 art. 10",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 527,
+    "citing": "privacy 166",
+    "cites": "L. 689/1981 art. 18",
+    "result": "ok",
+    "verdict": "correct",
+    "note": "A range: 'da 18 a 22 ... della legge 24 novembre 1981, n. 689'; 18 is its lower end."
+   },
+   {
+    "id": 537,
+    "citing": "cce 7",
+    "cites": "L. 249/1997 art. 1",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 584,
+    "citing": "cce 49",
+    "cites": "L. 241/1990 art. 14",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 622,
+    "citing": "cce 98-quaterdecies",
+    "cites": "L. 249/1997 art. 1",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 652,
+    "citing": "cbc 121-bis",
+    "cites": "D.Lgs. 281/1997 art. 8",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 668,
+    "citing": "cbc 156",
+    "cites": "L. 241/1990 art. 15",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 671,
+    "citing": "cbc 157",
+    "cites": "D.L. 312/1985 art. 1-ter",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 691,
+    "citing": "cpi 146",
+    "cites": "L. 689/1981 art. 23",
+    "result": "toRepealed",
+    "verdict": "correct",
+    "note": "One of the findings: art. 23 was repealed by D.Lgs. 150/2011."
+   },
+   {
+    "id": 714,
+    "citing": "cad 6-ter",
+    "cites": "L. 244/2007 art. 1",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 751,
+    "citing": "cad 50",
+    "cites": "D.P.R. 445/2000 art. 71",
+    "result": "ok",
+    "verdict": "correct",
+    "note": "'del medesimo decreto' refers back to D.P.R. 445/2000, named just before."
+   },
+   {
+    "id": 779,
+    "citing": "cad 62-ter",
+    "cites": "D.L. 95/2012 art. 15",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 783,
+    "citing": "cad 62-quater",
+    "cites": "D.Lgs. 281/1997 art. 8",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 792,
+    "citing": "cad 64-quater",
+    "cites": "D.L. 135/2018 art. 8",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 796,
+    "citing": "cad 64-quater",
+    "cites": "D.Lgs. 116/1999 art. 1",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 801,
+    "citing": "cad 66",
+    "cites": "L. 400/1988 art. 17",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 826,
+    "citing": "nautica 21",
+    "cites": "L. 413/1984 art. 15",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 834,
+    "citing": "nautica 26-bis",
+    "cites": "D.L. 92/2008 art. 8-bis",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 849,
+    "citing": "nautica 49-quater",
+    "cites": "L. 241/1990 art. 19",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 864,
+    "citing": "nautica 49-octies",
+    "cites": "L. 400/1988 art. 17",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 871,
+    "citing": "nautica 57",
+    "cites": "L. 689/1981 art. 17",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 912,
+    "citing": "consumo 67",
+    "cites": "L. 59/1997 art. 4",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 949,
+    "citing": "consumo 144-bis",
+    "cites": "D.Lgs. 59/2010 art. 30",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 984,
+    "citing": "cap 310-ter",
+    "cites": "D.L. 1/2012 art. 32",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 987,
+    "citing": "cap 324",
+    "cites": "L. 15/2024 art. 16",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 991,
+    "citing": "cap 328",
+    "cites": "L. 689/1981 art. 14",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1021,
+    "citing": "tua 8",
+    "cites": "D.L. 68/2022 art. 12",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1034,
+    "citing": "tua 19",
+    "cites": "L. 241/1990 art. 2",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1042,
+    "citing": "tua 25",
+    "cites": "L. 400/1988 art. 5",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1085,
+    "citing": "tua 55",
+    "cites": "D.Lgs. 195/2005 art. 9",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1092,
+    "citing": "tua 58",
+    "cites": "L. 349/1986 art. 1",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1100,
+    "citing": "tua 72",
+    "cites": "L. 468/1978 art. 11",
+    "result": "toRepealed",
+    "verdict": "correct",
+    "note": "One of the findings: L. 468/1978 was repealed by L. 196/2009."
+   },
+   {
+    "id": 1113,
+    "citing": "tua 93",
+    "cites": "D.Lgs. 194/1995 art. 5",
+    "result": "ok",
+    "verdict": "correct",
+    "note": "Most commas of art. 5 are repealed, one is in force: the article stands."
+   },
+   {
+    "id": 1142,
+    "citing": "tua 114",
+    "cites": "D.P.R. 1363/1959 [Regolamento progettazione costruzione ed esercizio degli sbarramenti di ritenuta] art. 6",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1143,
+    "citing": "tua 114",
+    "cites": "D.P.R. 1363/1959 [Regolamento progettazione costruzione ed esercizio degli sbarramenti di ritenuta] art. 17",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1155,
+    "citing": "tua 158",
+    "cites": "D.Lgs. 267/2000 art. 34",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1158,
+    "citing": "tua 158-bis",
+    "cites": "L. 225/1992 art. 3",
+    "result": "toRepealed",
+    "verdict": "correct",
+    "note": "One of the findings: L. 225/1992 was repealed by D.Lgs. 1/2018."
+   },
+   {
+    "id": 1190,
+    "citing": "tua 189",
+    "cites": "L. 132/2016 art. 4",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1193,
+    "citing": "tua 193",
+    "cites": "D.Lgs. 99/1992 art. 13",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1233,
+    "citing": "tua 212",
+    "cites": "L. 689/1981 art. 8-bis",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1275,
+    "citing": "tua 272-bis",
+    "cites": "D.Lgs. 155/2010 art. 20",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1318,
+    "citing": "cpo 45",
+    "cites": "L. 845/1978 art. 25",
+    "result": "ok",
+    "verdict": "correct",
+    "note": "'della stessa legge' refers back to L. 845/1978, named just before."
+   },
+   {
+    "id": 1365,
+    "citing": "com 44-bis",
+    "cites": "D.Lgs. 165/2001 art. 19",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1373,
+    "citing": "com 51",
+    "cites": "L. 127/1997 art. 7",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1412,
+    "citing": "com 155",
+    "cites": "L. 84/2010 art. 3",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1442,
+    "citing": "com 210",
+    "cites": "D.Lgs. 502/1992 art. 8-sexies",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1483,
+    "citing": "com 355",
+    "cites": "D.L. 269/2003 art. 27",
+    "result": "ok",
+    "verdict": "correct",
+    "note": "Every comma of art. 27 is repealed in Normattiva's text, but the article is not a single repeal stub, so the check counts it as in force. Right act and article; c.o.m. art. 355 names properties identified under comma 13-ter in the past. See recall_misses_seen."
+   },
+   {
+    "id": 1531,
+    "citing": "com 541",
+    "cites": "D.Lgs. 208/2011 art. 10",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1551,
+    "citing": "com 580",
+    "cites": "L. 449/1997 art. 39",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1562,
+    "citing": "com 604",
+    "cites": "L. 413/1998 art. 8",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1588,
+    "citing": "com 873",
+    "cites": "L. 327/1988 art. 15",
+    "result": "toRepealed",
+    "verdict": "correct",
+    "note": "One of the findings: art. 15 was repealed by D.Lgs. 159/2011."
+   },
+   {
+    "id": 1593,
+    "citing": "com 896",
+    "cites": "D.Lgs. 165/2001 art. 53",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1616,
+    "citing": "com 984-bis",
+    "cites": "L. 97/1979 art. 9",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1623,
+    "citing": "com 1014",
+    "cites": "D.P.R. 3/1957 art. 5",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1636,
+    "citing": "com 1476-ter",
+    "cites": "D.Lgs. 195/1995 art. 4",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1704,
+    "citing": "com 1805",
+    "cites": "L. 78/1983 art. 2",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1730,
+    "citing": "com 1830",
+    "cites": "D.P.R. 616/1977 art. 24",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1745,
+    "citing": "com 1850",
+    "cites": "L. 78/1983 art. 3",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1750,
+    "citing": "com 1853",
+    "cites": "L. 78/1983 art. 6",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1775,
+    "citing": "com 1869",
+    "cites": "L. 78/1983 art. 6",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1806,
+    "citing": "com 1954",
+    "cites": "D.P.R. 313/2002 art. 21",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1843,
+    "citing": "com 2123",
+    "cites": "D.P.R. 90/2010 art. 228",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1902,
+    "citing": "com 2209-quater",
+    "cites": "L. 121/1981 art. 16",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 1936,
+    "citing": "com 2259-ter",
+    "cites": "D.Lgs. 165/2001 art. 1",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2051,
+    "citing": "antimafia 40",
+    "cites": "R.D. 267/1942 [Disciplina del fallimento e delle procedure concorsuali] art. 47",
+    "result": "ok",
+    "verdict": "correct",
+    "note": "R.D. 267/1942 approves the annexed legge fallimentare; the citation means the annexed text."
+   },
+   {
+    "id": 2076,
+    "citing": "antimafia 51-bis",
+    "cites": "L. 580/1993 art. 8",
+    "result": "ok",
+    "verdict": "correct",
+    "note": "'della citata legge n. 580 del 1993'."
+   },
+   {
+    "id": 2091,
+    "citing": "antimafia 72",
+    "cites": "L. 110/1975 art. 1",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2097,
+    "citing": "antimafia 79",
+    "cites": "D.P.R. 600/1973 art. 32",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2163,
+    "citing": "cgc 6",
+    "cites": "D.L. 179/2012 art. 20-bis",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2237,
+    "citing": "cts 80",
+    "cites": "D.P.R. 917/1986 art. 88",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2241,
+    "citing": "cts 80",
+    "cites": "D.L. 331/1993 art. 62-bis",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2277,
+    "citing": "cts 86",
+    "cites": "L. 549/1995 art. 3",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2300,
+    "citing": "cts 89",
+    "cites": "D.P.R. 917/1986 art. 100",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2332,
+    "citing": "protciv 22",
+    "cites": "D.L. 8/2017 art. 18-bis",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2333,
+    "citing": "protciv 24",
+    "cites": "L. 20/1994 art. 3",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2335,
+    "citing": "protciv 24",
+    "cites": "L. 979/1982 art. 11",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2379,
+    "citing": "cci 53",
+    "cites": "D.P.R. 115/2002 art. 147",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2383,
+    "citing": "cci 65",
+    "cites": "D.Lgs. 141/2010 art. 30-ter",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2388,
+    "citing": "cci 97",
+    "cites": "L. 124/2017 art. 1",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2403,
+    "citing": "cci 191",
+    "cites": "D.L. 145/2013 art. 11",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2424,
+    "citing": "contratti23 13",
+    "cites": "L. 1150/1942 art. 28",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2434,
+    "citing": "contratti23 38",
+    "cites": "L. 241/1990 art. 14",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2450,
+    "citing": "contratti23 62",
+    "cites": "D.Lgs. 267/2000 art. 30",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2531,
+    "citing": "incentivi 4",
+    "cites": "D.L. 243/2016 art. 7-bis",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "id": 2542,
+    "citing": "incentivi 11",
+    "cites": "D.L. 13/2023 art. 5",
+    "result": "ok",
+    "verdict": "correct",
+    "note": ""
+   }
+  ]
+ },
+ "wrong_details": {
+  "of": 14,
+  "confirmed": 14,
+  "proved_by_kernel": true,
+  "theorem": "Cited.Details.wrong",
+  "rows": [
+   {
+    "cited": "D.P.R. 545/1992",
+    "cited_date": "1992-12-31",
+    "citing": [
+     "ptrib 1"
+    ],
+    "normattiva": "DECRETO LEGISLATIVO 31 dicembre 1992, n. 545",
+    "hits": 1,
+    "id": 0,
+    "held": "D.Lgs. 545/1992",
+    "held_date": "1992-12-31",
+    "mismatch": [
+     "type"
+    ],
+    "proved": true,
+    "verdict": "confirmed",
+    "reading": "The act of 31 December 1992, n. 545 is a legislative decree (the tax courts), not a decree of the President of the Republic."
+   },
+   {
+    "cited": "D.P.R. 360/1998",
+    "cited_date": "1998-05-10",
+    "citing": [
+     "com 2262-bis"
+    ],
+    "normattiva": "DECRETO LEGISLATIVO 28 settembre 1998, n. 360",
+    "hits": 1,
+    "id": 1,
+    "held": "D.Lgs. 360/1998",
+    "held_date": "1998-09-28",
+    "mismatch": [
+     "type",
+     "date"
+    ],
+    "proved": true,
+    "verdict": "confirmed",
+    "reading": "Two wrong citations: L. 23 marzo 1983, n. 78 (28 March is the Gazzetta date); and n. 360 of 1998 is a legislative decree, while the text meant D.P.R. 10 maggio 1996, n. 360 (checked with Normattiva's search).",
+    "meant": "D.P.R. 10 maggio 1996, n. 360, which adopts a pay agreement for the years 1996-1997: a wrong year"
+   },
+   {
+    "cited": "D.P.R. 171/2007",
+    "cited_date": "2007-09-13",
+    "citing": [
+     "com 1506"
+    ],
+    "normattiva": "DECRETO DEL PRESIDENTE DELLA REPUBBLICA 11 settembre 2007, n. 171",
+    "hits": 1,
+    "id": 2,
+    "held": "D.P.R. 171/2007",
+    "held_date": "2007-09-11",
+    "mismatch": [
+     "date"
+    ],
+    "proved": true,
+    "verdict": "confirmed",
+    "reading": "D.P.R. 11 settembre 2007, n. 171; the code says 13 September."
+   },
+   {
+    "cited": "D.P.R. 115/2020",
+    "cited_date": "2020-05-30",
+    "citing": [
+     "com 1481"
+    ],
+    "normattiva": "LEGGE 14 agosto 2020, n. 115",
+    "hits": 1,
+    "id": 3,
+    "held": "L. 115/2020",
+    "held_date": "2020-08-14",
+    "mismatch": [
+     "type",
+     "date"
+    ],
+    "proved": true,
+    "verdict": "confirmed",
+    "reading": "Normattiva's n. 115 of 2020 is a law; the text meant is D.P.R. 30 maggio 2002, n. 115 (court costs): a wrong year.",
+    "meant": "D.P.R. 30 maggio 2002, n. 115, the testo unico on court costs that the article names in words: a wrong year"
+   },
+   {
+    "cited": "D.Lgs. 1199/1971",
+    "cited_date": null,
+    "citing": [
+     "com 324"
+    ],
+    "normattiva": "DECRETO DEL PRESIDENTE DELLA REPUBBLICA 24 novembre 1971, n. 1199",
+    "hits": 1,
+    "id": 4,
+    "held": "D.P.R. 1199/1971",
+    "held_date": "1971-11-24",
+    "mismatch": [
+     "type"
+    ],
+    "proved": true,
+    "verdict": "confirmed",
+    "reading": "The act numbered 1199 of 1971 is a D.P.R. (administrative appeals), not a legislative decree."
+   },
+   {
+    "cited": "D.Lgs. 68/2001",
+    "cited_date": "2001-03-09",
+    "citing": [
+     "com 2257"
+    ],
+    "normattiva": "DECRETO LEGISLATIVO 19 marzo 2001, n. 68",
+    "hits": 1,
+    "id": 5,
+    "held": "D.Lgs. 68/2001",
+    "held_date": "2001-03-19",
+    "mismatch": [
+     "date"
+    ],
+    "proved": true,
+    "verdict": "confirmed",
+    "reading": "D.Lgs. 19 marzo 2001, n. 68; the code says 9 March."
+   },
+   {
+    "cited": "D.Lgs. 198/2006",
+    "cited_date": "2006-07-25",
+    "citing": [
+     "cpa 119"
+    ],
+    "normattiva": "DECRETO LEGISLATIVO 11 aprile 2006, n. 198",
+    "hits": 1,
+    "id": 6,
+    "held": "D.Lgs. 198/2006",
+    "held_date": "2006-04-11",
+    "mismatch": [
+     "date"
+    ],
+    "proved": true,
+    "verdict": "confirmed",
+    "reading": "D.Lgs. 11 aprile 2006, n. 198 (equal opportunities code); the code says 25 July."
+   },
+   {
+    "cited": "L. 161/1962",
+    "cited_date": "1962-11-21",
+    "citing": [
+     "cpa 134"
+    ],
+    "normattiva": "LEGGE 21 aprile 1962, n. 161",
+    "hits": 1,
+    "id": 7,
+    "held": "L. 161/1962",
+    "held_date": "1962-04-21",
+    "mismatch": [
+     "date"
+    ],
+    "proved": true,
+    "verdict": "confirmed",
+    "reading": "L. 21 aprile 1962, n. 161; the code says 21 November."
+   },
+   {
+    "cited": "L. 78/1983",
+    "cited_date": "1983-03-28",
+    "citing": [
+     "com 2262-bis"
+    ],
+    "normattiva": "LEGGE 23 marzo 1983, n. 78",
+    "hits": 1,
+    "id": 8,
+    "held": "L. 78/1983",
+    "held_date": "1983-03-23",
+    "mismatch": [
+     "date"
+    ],
+    "proved": true,
+    "verdict": "confirmed",
+    "reading": "Two wrong citations: L. 23 marzo 1983, n. 78 (28 March is the Gazzetta date); and n. 360 of 1998 is a legislative decree, while the text meant D.P.R. 10 maggio 1996, n. 360 (checked with Normattiva's search)."
+   },
+   {
+    "cited": "L. 241/1990",
+    "cited_date": "1990-08-09",
+    "citing": [
+     "cts 53"
+    ],
+    "normattiva": "LEGGE 7 agosto 1990, n. 241",
+    "hits": 1,
+    "id": 9,
+    "held": "L. 241/1990",
+    "held_date": "1990-08-07",
+    "mismatch": [
+     "date"
+    ],
+    "proved": true,
+    "verdict": "confirmed",
+    "reading": "L. 7 agosto 1990, n. 241; the code says 9 August."
+   },
+   {
+    "cited": "L. 244/2012",
+    "cited_date": "2012-12-24",
+    "citing": [
+     "com 2195-ter"
+    ],
+    "normattiva": "LEGGE 31 dicembre 2012, n. 244",
+    "hits": 1,
+    "id": 10,
+    "held": "L. 244/2012",
+    "held_date": "2012-12-31",
+    "mismatch": [
+     "date"
+    ],
+    "proved": true,
+    "verdict": "confirmed",
+    "reading": "L. 31 dicembre 2012, n. 244; the code says 24 December."
+   },
+   {
+    "cited": "L. 142/2015",
+    "cited_date": "2015-08-18",
+    "citing": [
+     "cpc 473 ter"
+    ],
+    "normattiva": "DECRETO LEGISLATIVO 18 agosto 2015, n. 142",
+    "hits": 1,
+    "id": 11,
+    "held": "D.Lgs. 142/2015",
+    "held_date": "2015-08-18",
+    "mismatch": [
+     "type"
+    ],
+    "proved": true,
+    "verdict": "confirmed",
+    "reading": "The act of 18 August 2015, n. 142 is a legislative decree (reception of applicants for international protection; arts 18 to 19-bis are on unaccompanied minors), not a law."
+   },
+   {
+    "cited": "L. 214/2023",
+    "cited_date": "2023-12-31",
+    "citing": [
+     "cce 44"
+    ],
+    "normattiva": "LEGGE 30 dicembre 2023, n. 214",
+    "hits": 1,
+    "id": 12,
+    "held": "L. 214/2023",
+    "held_date": "2023-12-30",
+    "mismatch": [
+     "date"
+    ],
+    "proved": true,
+    "verdict": "confirmed",
+    "reading": "The law of 30 December 2023 (the 2024 budget law); the code says 31 December."
+   },
+   {
+    "cited": "R.D. 929/1942",
+    "cited_date": "1942-06-29",
+    "citing": [
+     "cpi 233"
+    ],
+    "normattiva": "REGIO DECRETO 21 giugno 1942, n. 929",
+    "hits": 1,
+    "id": 13,
+    "held": "R.D. 929/1942",
+    "held_date": "1942-06-21",
+    "mismatch": [
+     "date"
+    ],
+    "proved": true,
+    "verdict": "confirmed",
+    "reading": "R.D. 21 giugno 1942, n. 929 (the patents law); the code gives 29 June, the date of the Gazzetta is 29 August."
+   }
+  ]
+ },
+ "recall_misses_seen": [
+  "Articles whose every comma Normattiva shows as repealed, with no single repeal stub, count as in force (20 such articles in the cited acts). Two citations name one: c.b.c. art. 157 -> D.P.R. 616/1977 art. 82 and c.o.m. art. 355 -> D.L. 269/2003 art. 27; both name measures taken under them in the past."
+ ]
+}
