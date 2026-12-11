@@ -21,12 +21,13 @@ La Costituzione, i 48 atti della raccolta *Codici* di Normattiva, ogni atto stat
 
 | | Leggi dello Stato | Leggi regionali | Totale |
 |---|--:|--:|--:|
-| Atti raccolti | 204.770 | 52.156 | 256.926 |
-| Atti in vigore di cui è stato letto il testo | 80.720 | 17.231 | 97.951 |
+| Atti indicizzati | 204.770 | 52.156 | 256.926 |
+| Atti in vigore il cui testo è controllato | 80.720 | 17.231 | 97.951 |
 | Rinvii giudicati | 548.018 | 345.664 | 893.682 |
 | **Rinvii a testo abrogato o inesistente** | **29.376** | **11.074** | **40.450** |
 | Date impossibili, termini già scaduti, parole ripetute | 525 | 139 | 664 |
-| Salvati da una clausola di rinvio (riportati a parte) | 8.025 | 3.406 | 11.431 |
+| Riportati a parte, non contati come errori | 12.015 | 14.851 | 26.866 |
+| di cui salvati da una clausola di rinvio | 8.025 | 3.406 | 11.431 |
 | Teoremi di Lean verificati dal kernel | 105.783 | 68.233 | 174.016 |
 
 In più, i 48 codici sono letti a fondo, articolo per articolo e comma per comma, insieme alle 713 altre leggi che citano: altri 5.973 teoremi ([I codici, a fondo](#i-codici-a-fondo)). In tutto, 179.989 teoremi.
@@ -77,40 +78,59 @@ Trovati anche: 61 date impossibili ("31 febbraio"), 58 termini già scaduti il g
 
 ## Le leggi regionali
 
-Normattiva non pubblica leggi regionali: le leggi di ogni Regione vengono dalla banca dati della sua Assemblea, o dalla serie della Gazzetta Ufficiale per le Regioni il cui sito rifiuta le richieste automatiche: 52.156 leggi, regolamenti e decreti, scaricati nel dicembre 2026. Un rinvio regionale a un atto dello Stato è giudicato su Normattiva.
+Normattiva non pubblica leggi regionali: le leggi di ogni Regione vengono dalla banca dati della sua Assemblea, o dalla serie della Gazzetta Ufficiale per le Regioni il cui sito rifiuta le richieste automatiche, scaricate nel dicembre 2026. Dei 52.156 atti indicizzati (leggi, regolamenti e decreti), le 17.231 leggi in vigore di cui la fonte dà il testo degli articoli sono quelle controllate per gli errori; gli altri atti sono letti come destinazione dei rinvii, o riportati a parte. Un rinvio regionale a un atto dello Stato è giudicato su Normattiva.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/chart-regions-it-dark.svg">
   <img src="assets/chart-regions-it-light.svg" alt="Rinvii a testo abrogato o inesistente, per Regione">
 </picture>
 
-| Regione | Atti | Testi vigenti letti | Rinvii a testo morto | Errori nel testo | Riportati a parte |
+| Regione | Atti indicizzati | Leggi controllate | Rinvii a testo morto | Errori nel testo | Riportati a parte |
 |---|--:|--:|--:|--:|--:|
-| Abruzzo | 2.205 | 0 | 0 | 0 | 371 |
-| Basilicata | 2.360 | 351 | 274 | 3 | 257 |
-| Calabria | 2.248 | 1.279 | 438 | 6 | 60 |
-| Campania | 2.026 | 1.195 | 467 | 14 | 0 |
-| Emilia-Romagna | 1.969 | 696 | 829 | 3 | 0 |
-| Friuli-Venezia Giulia | 3.916 | 0 | 0 | 0 | 707 |
-| Lazio | 2.841 | 1.570 | 1.223 | 15 | 166 |
-| Liguria | 2.211 | 1.257 | 950 | 3 | 0 |
+| Abruzzo | 2.205 | 0 | 0 | 0 | 639 |
+| Basilicata | 2.360 | 351 | 274 | 3 | 513 |
+| Calabria | 2.248 | 1.279 | 438 | 6 | 374 |
+| Campania | 2.026 | 1.195 | 467 | 14 | 380 |
+| Emilia-Romagna | 1.969 | 696 | 829 | 3 | 583 |
+| Friuli-Venezia Giulia | 3.916 | 0 | 0 | 0 | 1.014 |
+| Lazio | 2.841 | 1.570 | 1.223 | 15 | 1.136 |
+| Liguria | 2.211 | 1.257 | 950 | 3 | 724 |
 | Lombardia | 2.772 | 0 | 0 | 0 | 0 |
-| Marche | 2.326 | 1.327 | 919 | 9 | 0 |
-| Molise | 853 | 0 | 0 | 0 | 234 |
-| Piemonte | 2.982 | 1.282 | 1.029 | 8 | 0 |
-| Provincia di Bolzano | 1.519 | 0 | 0 | 0 | 80 |
-| Provincia di Trento | 2.731 | 752 | 444 | 7 | 0 |
-| Puglia | 2.729 | 2.023 | 1.020 | 29 | 0 |
-| Sardegna | 2.629 | 2.011 | 1.414 | 9 | 31 |
-| Sicilia | 3.141 | 0 | 0 | 0 | 1.204 |
-| Toscana | 3.838 | 1.318 | 690 | 15 | 6 |
-| Trentino-Alto Adige | 1.231 | 769 | 165 | 3 | 0 |
-| Umbria | 2.289 | 1.401 | 1.212 | 15 | 0 |
-| Valle d'Aosta | 1.664 | 0 | 0 | 0 | 238 |
-| Veneto | 1.676 | 0 | 0 | 0 | 94 |
-| **totale** | **52.156** | **17.231** | **11.074** | **139** | **3.448** |
+| Marche | 2.326 | 1.327 | 919 | 9 | 2.193 |
+| Molise | 853 | 0 | 0 | 0 | 367 |
+| Piemonte | 2.982 | 1.282 | 1.029 | 8 | 354 |
+| Provincia di Bolzano | 1.519 | 0 | 0 | 0 | 111 |
+| Provincia di Trento | 2.731 | 752 | 444 | 7 | 190 |
+| Puglia | 2.729 | 2.023 | 1.020 | 29 | 621 |
+| Sardegna | 2.629 | 2.011 | 1.414 | 9 | 1.351 |
+| Sicilia | 3.141 | 0 | 0 | 0 | 1.731 |
+| Toscana | 3.838 | 1.318 | 690 | 15 | 366 |
+| Trentino-Alto Adige | 1.231 | 769 | 165 | 3 | 235 |
+| Umbria | 2.289 | 1.401 | 1.212 | 15 | 1.379 |
+| Valle d'Aosta | 1.664 | 0 | 0 | 0 | 398 |
+| Veneto | 1.676 | 0 | 0 | 0 | 192 |
+| **totale** | **52.156** | **17.231** | **11.074** | **139** | **14.851** |
 
-Per Abruzzo, Friuli-Venezia Giulia, Lombardia, Molise, Provincia di Bolzano, Sicilia, Valle d'Aosta, Veneto la fonte dà solo il testo originario di ogni legge, senza dire se è ancora in vigore, oppure (Lombardia) solo un catalogo dei titoli: le loro leggi sono lette e i risultati conservati, ma riportati a parte, mai nel totale. Una loro legge è comunque giudicata come destinazione dei rinvii di altre leggi quando se ne conosce lo stato. Fonti, licenze, metodo e campioni: [`docs/regions.md`](docs/regions.md) (in inglese).
+Per Abruzzo, Friuli-Venezia Giulia, Molise, Provincia di Bolzano, Sicilia, Valle d'Aosta, Veneto la fonte dà solo il testo originario di ogni legge, senza dire se è ancora in vigore: le loro leggi sono lette e ciò che citano è conservato, ma riportato a parte come "stato non indicato", mai nel totale. La fonte della Lombardia è un catalogo dei titoli senza testo. Una legge di una di queste Regioni conta comunque come destinazione dei rinvii di altre leggi quando se ne conosce lo stato.
+
+Lacune delle fonti (`results/regions/coverage.csv`): Abruzzo dal 1987, nessuna legge negli anni 2000-2003 e 2017-2019; Friuli-Venezia Giulia dal 1987; Lombardia senza testo degli articoli; Molise 1987-2013; Provincia di Bolzano dal 1988, nessuna legge negli anni 1991-1998; Valle d'Aosta nessuna legge negli anni 1974-1986; Veneto dal 1987.
+
+I 14.851 rinvii riportati a parte, per motivo:
+
+| Motivo | Rinvii |
+|---|--:|
+| abrogazione propria: la legge che cita ha abrogato essa stessa ciò che nomina, come norma transitoria o di salvezza | 1.014 |
+| stato non indicato: la fonte della legge che cita non dice se è ancora in vigore | 3.191 |
+| testo originario: la legge che cita è in vigore, ma la fonte ne dà solo il testo originario | 257 |
+| sanati: una clausola della legge reindirizza il rinvio | 3.406 |
+| esauriti: una cifra di una legge di bilancio per un anno passato, o una norma di spesa per anni passati | 5.082 |
+| abrogazione incerta: la nota della fonte mostra la legge citata abrogata solo in parte, o sotto condizione | 136 |
+| decaduti: il decreto-legge citato è decaduto senza conversione | 43 |
+| probabili: Normattiva indica l'atto statale come abrogato ma lo serve come vigente | 1.148 |
+| non confermati: l'articolo o il comma manca, ma la lettura non ha confermato che il rinvio sia sbagliato | 574 |
+| **totale** | **14.851** |
+
+Fonti, licenze, metodo e campioni: [`docs/regions.md`](docs/regions.md) (in inglese).
 
 ## I codici, a fondo
 
@@ -185,6 +205,8 @@ Lean 4.36.0, solo il nucleo, nessuna dipendenza. La compilazione delle leggi del
 - Sono giudicati solo i rinvii le cui parole indicano un atto e una disposizione precisi. I rinvii relativi ("articolo precedente") e le lettere di un comma ("lettera c)") non sono controllati, e la copertura del lettore non è misurata: gli errori trovati sono un minimo, non un censimento.
 - Un rinvio a un comma è giudicato solo dove i commi dell'articolo si possono contare senza dubbi.
 - Sette tra Regioni e Province pubblicano solo testi originari, e il sito dei testi della Lombardia rifiuta le richieste automatiche: i loro risultati sono riportati a parte.
+- Le fonti regionali hanno lacune, elencate sotto Le leggi regionali: una legge che la fonte non ha non è letta, e un rinvio a essa non è giudicato.
+- Il livello "esauriti" è una regola sulle parole, verificata a campione: può contenere una voce di bilancio che nasconde una norma durevole.
 
 ## Fonti e licenza
 
