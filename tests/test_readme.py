@@ -15,6 +15,16 @@ def test_front_page_is_current():
             assert f.read() == text, f"{rel} is out of date: run python3 -I tools/readme.py"
 
 
+def test_social_preview_is_drawn_from_the_current_banner():
+    """assets/social-preview.png is 1280 x 640 and carries the hash of the banner it was drawn from."""
+    import social_preview
+    with open(social_preview.PNG, "rb") as f:
+        got = social_preview.info(f.read())
+    assert (got["width"], got["height"]) == (1280, 640)
+    assert got["banner"] == social_preview.banner_hash(), \
+        "assets/social-preview.png is out of date: run python3 -I tools/social_preview.py"
+
+
 def test_both_languages_carry_the_same_numbers():
     """The Italian page prints 1.234 where the English prints 1,234; the numbers themselves agree."""
     def numbers(path):

@@ -816,6 +816,7 @@ python3 -I tools/regions/region_report.py --write            # the numbers in do
 
 ```sh
 python3 -I tools/readme.py          # README.md, README.it.md, REPRODUCE.md and the pictures in assets/
+python3 -I tools/social_preview.py  # assets/social-preview.png from the banner (needs Chrome or Chromium)
 python3 -m pytest -q tests
 ```
 
