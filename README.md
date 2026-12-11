@@ -78,7 +78,7 @@ Also found: 61 impossible dates ("31 febbraio"), 58 deadlines already past on th
 
 ## Regional law
 
-Normattiva publishes no regional law, so each Region's laws come from its own Assembly's database, or from the Gazzetta Ufficiale's series for the Regions where that site refused automated requests, downloaded in December 2026. Of the 52,156 laws, regulations and decrees indexed, the 17,231 laws in force whose source gives their article text are the ones checked for faults; the rest are read as the targets of references, or reported apart. A regional reference to a state act is judged against Normattiva.
+Normattiva publishes no regional law, so each Region's laws come from its own Assembly's database, or from the Gazzetta Ufficiale's series for the Regions where that site refused automated requests, downloaded in December 2026. Of the 52,156 laws, regulations and decrees indexed, 35,282 come with their article text, and the 17,231 laws in force whose source gives their article text are the ones checked for faults; the rest are read as the targets of references, or reported apart. A regional reference to a state act is judged against Normattiva.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/chart-regions-en-dark.svg">

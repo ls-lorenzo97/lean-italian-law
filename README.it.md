@@ -78,7 +78,7 @@ Trovati anche: 61 date impossibili ("31 febbraio"), 58 termini già scaduti il g
 
 ## Le leggi regionali
 
-Normattiva non pubblica leggi regionali: le leggi di ogni Regione vengono dalla banca dati della sua Assemblea, o dalla serie della Gazzetta Ufficiale per le Regioni il cui sito rifiuta le richieste automatiche, scaricate nel dicembre 2026. Dei 52.156 atti indicizzati (leggi, regolamenti e decreti), le 17.231 leggi in vigore di cui la fonte dà il testo degli articoli sono quelle controllate per gli errori; gli altri atti sono letti come destinazione dei rinvii, o riportati a parte. Un rinvio regionale a un atto dello Stato è giudicato su Normattiva.
+Normattiva non pubblica leggi regionali: le leggi di ogni Regione vengono dalla banca dati della sua Assemblea, o dalla serie della Gazzetta Ufficiale per le Regioni il cui sito rifiuta le richieste automatiche, scaricate nel dicembre 2026. Dei 52.156 atti indicizzati (leggi, regolamenti e decreti), 35.282 hanno il testo degli articoli, e le 17.231 leggi in vigore di cui la fonte dà il testo degli articoli sono quelle controllate per gli errori; gli altri atti sono letti come destinazione dei rinvii, o riportati a parte. Un rinvio regionale a un atto dello Stato è giudicato su Normattiva.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/chart-regions-it-dark.svg">

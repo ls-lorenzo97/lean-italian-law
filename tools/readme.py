@@ -203,6 +203,7 @@ def derived(D):
     X["state_acts"], X["reg_acts"] = sc.get("corpus:all", 0), rc.get("corpus:all", 0)
     X["state_live"], X["reg_read"] = sc.get("corpus:live", 0), rc.get("corpus:checked", 0)
     X["state_cured"], X["reg_cured"] = sc.get("tier:cured", 0), rc.get("tier:cured", 0)
+    X["reg_text_acts"] = rc["corpus:text"]
     X["state_apart_by"] = collections.Counter(r["tier"] for r in D["sf"] if r["tier"] != "fault")
     X["reg_apart_by"] = collections.Counter(r["tier"] for r in D["rf"] if r["tier"] != "fault")
     X["state_apart"], X["reg_apart"] = sum(X["state_apart_by"].values()), sum(X["reg_apart_by"].values())
@@ -432,14 +433,15 @@ def page(D, X, lang):
         L.append("Normattiva publishes no regional law, so each Region's laws come from its own Assembly's "
                  "database, or from the Gazzetta Ufficiale's series for the Regions where that site refused automated "
                  f"requests, downloaded in December 2026. Of the {N(X['reg_acts'])} laws, regulations and decrees "
-                 f"indexed, the {N(X['reg_read'])} laws in force whose source gives their article text are the ones "
+                 f"indexed, {N(X['reg_text_acts'])} come with their article text, and the {N(X['reg_read'])} laws in force whose source gives their article text are the ones "
                  "checked for faults; the rest are read as the targets of references, or reported apart. A regional "
                  "reference to a state act is judged against Normattiva.\n")
     else:
         L.append("Normattiva non pubblica leggi regionali: le leggi di ogni Regione vengono dalla banca dati della "
                  "sua Assemblea, o dalla serie della Gazzetta Ufficiale per le Regioni il cui sito rifiuta le "
                  f"richieste automatiche, scaricate nel dicembre 2026. Dei {N(X['reg_acts'])} atti indicizzati "
-                 f"(leggi, regolamenti e decreti), le {N(X['reg_read'])} leggi in vigore di cui la fonte dà il testo "
+                 f"(leggi, regolamenti e decreti), {N(X['reg_text_acts'])} hanno il testo degli articoli, e le "
+                 f"{N(X['reg_read'])} leggi in vigore di cui la fonte dà il testo "
                  "degli articoli sono quelle controllate per gli errori; gli altri atti sono letti come destinazione "
                  "dei rinvii, o riportati a parte. Un rinvio regionale a un atto dello Stato è giudicato su Normattiva.\n")
     L.append(picture("chart-regions", lang, "References to repealed or absent text, by Region" if E else
