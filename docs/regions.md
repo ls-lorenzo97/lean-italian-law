@@ -102,8 +102,9 @@ its state repeal for a while. The checks read the state act as Normattiva gives 
   coverage.csv, tools/regions/coverage.py). The widest gaps: Friuli-Venezia Giulia, Abruzzo,
   Veneto and Molise start in 1987 (their bulletins in the Gazzetta Ufficiale), Bolzano in 1988
   with nothing for 1991-1998, Valle d'Aosta has nothing for 1974-1986, Molise stops in 2013, and
-  Lombardia's catalogue has no text at all. Of the 52,156 acts indexed, 35,281 come with article
-  text; the references of the 17,231 laws in force that have it are the ones counted as faults.
+  Lombardia's catalogue has no text at all. The note under the first table of Results says how
+  many of the acts indexed come with article text; the references of the laws in force that have
+  it are the ones counted as faults.
 - A law the source holds without article text (an old law kept as a scanned annex, a budget law
   kept as a PDF): a reference to one of its articles is "unknown", not a fault.
 - A law known only in its original text (a bulletin's, a Tuscan page that gives the "Testo
@@ -349,7 +350,7 @@ not checked for these: it may have been repealed. A live law known only in its o
 | Veneto | 1,676 | 0 | 0 | 1,676 | 0 | 0 | 0 | 0 |
 | **all** | **52,156** | **22,551** | **13,522** | **16,083** | **17,231** | **11,074** | **9,016** | **139** |
 
-Texts checked: laws in force whose source gives their article text. A law whose status the source does not give (an original text from a bulletin) is checked too, but its faults are reported apart ("status not given"), and a reference to one of its articles is not judged.
+Texts checked: laws in force whose source gives their article text. A law whose status the source does not give (an original text from a bulletin) is checked too, but its faults are reported apart ("status not given"), and a reference to one of its articles is not judged. 35,282 of the 52,156 acts indexed come with article text.
 
 | Region | Laws held | With text | First year | Last year | Years in between with no law | Numbers missing |
 |---|--:|--:|--:|--:|---|--:|

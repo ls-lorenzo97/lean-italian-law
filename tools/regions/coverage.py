@@ -46,6 +46,11 @@ def from_models(paths):
         yield k, region, text
 
 
+def with_text(acts) -> int:
+    """How many acts come with article text (from_models: on any of the pages a source gives for them)."""
+    return sum(1 for _, _, text in acts if text)
+
+
 def coverage(acts) -> dict:
     by = {}
     for key, region, has_text in acts:

@@ -50,10 +50,12 @@ def main() -> None:
             for c in cs:
                 for name in (f"corpus:{c}", f"corpus:{reg['src'][k]}:{c}"):
                     counts[name] = counts.get(name, 0) + 1
+        held = list(coverage.from_models(common.models()))
+        counts["corpus:text"] = coverage.with_text(held)  # acts whose source gives their article text
         with open(path, "w") as f:
             json.dump(dict(sorted(counts.items())), f, indent=1)
         # what each source covers (tools/regions/coverage.py)
-        coverage.write(os.path.join(G.RESULTS, "coverage.csv"), coverage.coverage(coverage.from_models(common.models())))
+        coverage.write(os.path.join(G.RESULTS, "coverage.csv"), coverage.coverage(held))
 
     G.write_results = regional_results
     G.main()

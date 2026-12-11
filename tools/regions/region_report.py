@@ -84,7 +84,9 @@ def block() -> str:
     out.append("")
     out.append("Texts checked: laws in force whose source gives their article text. A law whose status the "
                "source does not give (an original text from a bulletin) is checked too, but its faults are "
-               "reported apart (\"status not given\"), and a reference to one of its articles is not judged.")
+               "reported apart (\"status not given\"), and a reference to one of its articles is not judged."
+               + (f" {counts['corpus:text']:,} of the {counts.get('corpus:all', 0):,} acts indexed come with article text."
+                  if "corpus:text" in counts else ""))
     cov = coverage_rows()
     if cov:
         out.append("")

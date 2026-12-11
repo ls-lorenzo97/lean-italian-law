@@ -369,3 +369,22 @@ def test_recording_a_regional_category_keeps_the_regional_method(tmp_path, monke
     monkeypatch.setattr(RV.V, "record", lambda cat, out, method="": seen.update(cat=cat, out=out, method=method))
     RV.record("spent:comma-repealed", write(tmp_path, "v.json", {"R1": ["confirmed", ""]}))
     assert seen == {"cat": "spent:comma-repealed", "out": [("confirmed", "")], "method": RV.METHOD}
+
+
+# --- how many of the acts indexed come with article text ---
+
+def test_coverage_counts_the_acts_that_come_with_text():
+    import coverage
+    assert coverage.with_text([("a", "lazio", True), ("b", "lazio", False), ("c", "molise", True)]) == 2
+
+
+def test_the_results_carry_the_number_of_acts_with_text():
+    counts = json.load(open(os.path.join(ROOT, "results", "regions", "counts.json")))
+    assert counts["corpus:checked"] <= counts["corpus:text"] <= counts["corpus:all"]
+
+
+def test_the_report_says_how_many_acts_come_with_text(monkeypatch):
+    import region_report as REP
+    monkeypatch.setattr(REP.S, "load", lambda: ([], [], {"corpus:all": 10, "corpus:text": 7, "corpus:marche:all": 10}, {"categories": {}}, {}))
+    monkeypatch.setattr(REP, "coverage_rows", lambda: [])
+    assert "7 of the 10 acts indexed come with article text" in REP.block()
