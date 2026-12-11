@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "state"))
 import common  # noqa: E402
+import coverage  # noqa: E402
 import region_refs  # noqa: E402
 
 G = common.private("gen_lean")  # tools/state/gen_lean.py, a copy with the regional names
@@ -51,6 +52,8 @@ def main() -> None:
                     counts[name] = counts.get(name, 0) + 1
         with open(path, "w") as f:
             json.dump(dict(sorted(counts.items())), f, indent=1)
+        # what each source covers (tools/regions/coverage.py)
+        coverage.write(os.path.join(G.RESULTS, "coverage.csv"), coverage.coverage(coverage.from_models(common.models())))
 
     G.write_results = regional_results
     G.main()

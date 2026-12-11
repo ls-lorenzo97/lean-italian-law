@@ -1,0 +1,425 @@
+{
+ "about": "The saving clauses of regional laws (and one of a state decree) that redirect references to repealed texts, read one by one. The extractor lists a clause for the acts its sentence names; these name none (\"tutti i richiami alle leggi e alle norme regionali abrogate ai sensi del comma 1 si intendono riferiti al presente Testo unico\") or word the redirect in a way it does not read, so a reading attaches each one to what it covers. Same shape as data/state-cures.json; read beside it by tools/regions/region_findings.py. general: the clause holds for every reference to a text that the act in repealed_by repealed. clauses: the clause holds for the references to one target (some articles, some citing acts). note: the reading holds only where the source's note on the repealed text has one of these words (a clause for what one comma repealed). covers: all, none, uncertain; why says so when it is not all. words: the clause, from the source.",
+ "general": [
+  {
+   "repealed_by": "legge.regionale.umbria:2015-04-09;11",
+   "clause": [
+    "legge.regionale.umbria:2015-04-09;11",
+    "art410"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "Dalla data di entrata in vigore del presente Testo unico, tutti i richiami alle leggi e alle norme regionali abrogate ai sensi del comma 1, si intendono riferiti al presente Testo unico."
+  },
+  {
+   "repealed_by": "legge.regionale.umbria:2015-01-21;1",
+   "clause": [
+    "legge.regionale.umbria:2015-01-21;1",
+    "art243"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "Le normative, contenute anche nei piani approvati ai sensi del d.lgs. 152/2006, che fanno rinvio alla legge regionale 2 settembre 1974, n. 53 (Prime norme di politica urbanistica), alla l.r. 31/1997 ed alla l.r. 11/2005, comprese quelle che riguardano gli interventi nelle zone agricole, nonché quelle che fanno rinvio alle leggi regionali abrogate al Titolo IX, devono intendersi riferite alle corrispondenti disposizioni del presente TU."
+  },
+  {
+   "repealed_by": "legge.regionale.trentino.alto.adige:2018-05-03;2",
+   "clause": [
+    "legge.regionale.trentino.alto.adige:2018-05-03;2",
+    "art_338"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "words": "Quando norme o provvedimenti fanno riferimento alle disposizioni espressamente abrogate dall’articolo 337, comma 1, o alle corrispondenti disposizioni indicate nella colonna C dell’allegato L/1 il riferimento si intende alle relative disposizioni della presente legge, come riportate nella colonna A dello stesso allegato L/1.",
+   "note": [
+    "337, comma 1"
+   ]
+  },
+  {
+   "repealed_by": "legge.regionale.trentino.alto.adige:2018-05-03;2",
+   "clause": [
+    "legge.regionale.trentino.alto.adige:2018-05-03;2",
+    "art_338"
+   ],
+   "covers": "uncertain",
+   "clause_comma": "1",
+   "words": "Quando norme o provvedimenti fanno riferimento alle disposizioni espressamente abrogate dall’articolo 337, comma 1, o alle corrispondenti disposizioni indicate nella colonna C dell’allegato L/1 il riferimento si intende alle relative disposizioni della presente legge, come riportate nella colonna A dello stesso allegato L/1.",
+   "note": [
+    "337, comma 2"
+   ],
+   "why": "The clause speaks of what article 337, comma 1, repealed (column B of annex L/1) and of the matching provisions of column C. Comma 2 repeals other provisions outright, and the annex was not read, so whether one of them is in column C is not known."
+  },
+  {
+   "repealed_by": "legge.regionale.emilia.romagna:2001-11-15;40",
+   "clause": [
+    "legge.regionale.emilia.romagna:2001-11-15;40",
+    "art74"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "I rinvii operati da leggi regionali o provvedimenti amministrativi alle norme abrogate ai sensi del comma 1, si intendono riferiti alle corrispondenti disposizioni della presente legge, ove compatibili."
+  },
+  {
+   "repealed_by": "legge.regionale.umbria:2018-02-14;1",
+   "clause": [
+    "legge.regionale.umbria:2018-02-14;1",
+    "art50"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "Dalla data di entrata in vigore della presente legge, tutti i richiami alle leggi e alle norme regionali abrogate ai sensi del comma 1, si intendono riferiti alla presente legge."
+  },
+  {
+   "repealed_by": "legge.regionale.calabria:2002-02-04;8",
+   "clause": [
+    "legge.regionale.calabria:2002-02-04;8",
+    "art_64"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "I rinvii operati da leggi regionali alle norme abrogate ai sensi del precedente comma 1, si intendono riferiti alle corrispondenti disposizioni della presente legge."
+  },
+  {
+   "repealed_by": "legge.regionale.marche:2006-07-11;9",
+   "clause": [
+    "legge.regionale.marche:2006-07-11;9",
+    "art75"
+   ],
+   "covers": "all",
+   "clause_comma": "8",
+   "words": "Il rinvio alle disposizioni abrogate dalla presente legge si intende riferito alle corrispondenti disposizioni, ove riportate, della presente legge."
+  },
+  {
+   "repealed_by": "legge.regionale.umbria:2014-08-07;16",
+   "clause": [
+    "legge.regionale.umbria:2015-04-09;12",
+    "art168"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "words": "Ogni rinvio effettuato da leggi regionali e da altri atti, normativi o amministrativi a norme abrogate dalla abroganda l.r. 16/2014 deve intendersi riferito, ove compatibili, alle corrispondenti disposizioni del presente Titolo."
+  },
+  {
+   "repealed_by": "legge.provinciale.provincia.trento:1992-11-13;21",
+   "clause": [
+    "legge.provinciale.provincia.trento:1992-11-13;21",
+    "2000-08-09-13-52-57"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "Dalla data di cui al comma 1, gli eventuali rinvii alle disposizioni abrogate con il medesimo comma, si intendono effettuati alle corrispondenti norme della presente legge."
+  },
+  {
+   "repealed_by": "legge.regionale.emilia.romagna:2013-07-26;11",
+   "clause": [
+    "legge.regionale.emilia.romagna:2013-07-26;11",
+    "art33"
+   ],
+   "covers": "all",
+   "clause_comma": "6",
+   "words": "Ogni riferimento o rinvio agli articoli di legge e alle leggi sopra abrogati deve intendersi riferito al presente testo unico per i relativi pertinenti contenuti, come annotato nella banca dati \"Demetra-normative regionali\" nel sito istituzionale dell'Assemblea legislativa."
+  },
+  {
+   "repealed_by": "legge.regionale.umbria:2025-10-31;9",
+   "clause": [
+    "legge.regionale.umbria:2025-10-31;9",
+    "art15"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "Tutti i riferimenti normativi alle disposizioni abrogate dal presente articolo devono intendersi come richiami alle norme corrispondenti della presente legge."
+  },
+  {
+   "repealed_by": "legge.regionale.marche:2021-07-30;18",
+   "clause": [
+    "legge.regionale.marche:2021-07-30;18",
+    "art45"
+   ],
+   "covers": "all",
+   "clause_comma": "12",
+   "words": "Tutti i riferimenti alla legge regionale 15 ottobre 2001 n. 20 (Norme in materia di organizzazione e di personale della Regione), nonché alle altre disposizioni legislative regionali inerenti all'organizzazione amministrativa abrogate da questa legge si intendono alla stessa riferiti."
+  },
+  {
+   "repealed_by": "legge.provinciale.provincia.trento:1988-07-25;22",
+   "clause": [
+    "legge.provinciale.provincia.trento:1988-07-25;22",
+    "2000-07-21-13-00-10"
+   ],
+   "covers": "all",
+   "clause_comma": "2",
+   "words": "Tutti i riferimenti alle leggi provinciali di cui al comma 1 contenuti nelle leggi provinciali in vigore devono ritenersi sostituiti con il riferimento al testo unico delle leggi provinciali in materia di tutela dell'ambiente dagli inquinamenti, come modificato e integrato dalla presente legge."
+  },
+  {
+   "repealed_by": "legge.regionale.puglia:2025-07-11;11",
+   "clause": [
+    "legge.regionale.puglia:2025-07-11;11",
+    "art_19"
+   ],
+   "covers": "uncertain",
+   "clause_comma": "1",
+   "words": "Ogni richiamo contenuto in disposizioni legislative, regolamentari e amministrative abrogate ai sensi del successivo articolo 20, nonché agli enti elencati nell’articolo 4 del d.lgs. 117/2017, iscritti nel RUNTS, si intende riferito alle corrispondenti disposizioni del d.lgs. 112/2017, del d.lgs. 117/2017 e della presente legge e, in mancanza, ai principi da essa desumibili.",
+   "why": "As written the clause speaks of the references \"contained in\" the provisions that article 20 repeals, not of the references to them; the second reading is the only one that makes sense, but the words do not say it."
+  },
+  {
+   "repealed_by": "legge.regionale.lazio:2001-11-20;25",
+   "clause": [
+    "legge.regionale.lazio:2001-11-20;25",
+    "art_64"
+   ],
+   "covers": "none",
+   "clause_comma": "3",
+   "words": "Tutti i rinvii contenuti nelle leggi regionali alle norme abrogate ai sensi dei commi 1 e 2 si intendono riferiti alle corrispondenti disposizioni della presente legge.",
+   "why": "The law that holds the clause was itself repealed by l.r. 12 August 2020, n. 11, art. 56, comma 3, letter a), which carries no such clause: the reference was sent to a law that is now repealed too, so it still leads nowhere."
+  }
+ ],
+ "clauses": [
+  {
+   "target": "legge.regionale.emilia.romagna:1998-03-04;7",
+   "clause": [
+    "legge.regionale.emilia.romagna:2016-03-25;4",
+    "art18"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "1",
+   "articles": [
+    [
+     5,
+     0
+    ],
+    [
+     14,
+     0
+    ]
+   ],
+   "citing": [
+    "legge.regionale.emilia.romagna:2003-03-31;7"
+   ],
+   "words": "All' articolo 21 della legge regionale n. 7 del 2003: a) il riferimento all' articolo 5 della legge regionale n. 7 del 1998, è da intendersi quale riferimento all'articolo 5 della presente legge; b) i riferimenti all' articolo 14 della legge regionale n. 7 del 1998, sono da intendersi quali riferimenti all'articolo 13 della presente legge."
+  },
+  {
+   "target": "legge.regionale.umbria:1998-04-09;11",
+   "clause": [
+    "legge.regionale.umbria:2010-02-16;12",
+    "art28"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "2",
+   "words": "Ogni rinvio e riferimento alle disposizioni della L.R. n. 11/1998, contenuto in atti, regolamenti e leggi regionali, deve considerarsi effettuato alle corrispondenti previsioni della presente legge."
+  },
+  {
+   "target": "legge.regionale.umbria:1998-10-14;34",
+   "clause": [
+    "legge.regionale.umbria:2007-07-09;23",
+    "art48"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "2",
+   "articles": [
+    [
+     17,
+     0
+    ],
+    [
+     18,
+     0
+    ],
+    [
+     19,
+     0
+    ]
+   ],
+   "words": "Il rinvio agli articoli 17, 18 e 19 della L.R. n. 34/1998, operato da norme regionali, deve intendersi riferito agli articoli 24, 25 e 26 della presente legge."
+  },
+  {
+   "target": "legge.regionale.sardegna:1979-03-06;7",
+   "clause": [
+    "legge.regionale.sardegna:2013-07-26;16",
+    "_art_definitions"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "3",
+   "citing": [
+    "legge.regionale.sardegna:1979-03-06;7"
+   ],
+   "repealed_by": "legge.regionale.sardegna:2013-07-26;16",
+   "words": "I riferimenti fatti nella legge regionale n. 7 del 1979 alle disposizioni di essa abrogate, si intendono fatti alla corrispondente disciplina della presente legge, ovvero nei casi di cui al comma 1 bis dell'articolo 20, alla disciplina nazionale ivi richiamata.."
+  },
+  {
+   "target": "legge:1973-12-06;853",
+   "clause": [
+    "legge.regionale.liguria:2006-08-17;25",
+    "art2bis"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "3",
+   "citing": [
+    "regolamento.regionale.liguria:1984-01-16;1"
+   ],
+   "words": "Compatibilmente con la propria autonomia, tenuto conto dei limiti di spesa così come delineati nella presente legge, al fine di armonizzare il proprio sistema contabile agli schemi di bilancio ed ai relativi termini di presentazione e approvazione, in funzione delle esigenze di programmazione, gestione e rendicontazione della finanza pubblica, il Consiglio regionale, dal 1 gennaio 2015, redige il proprio bilancio in conformità ai meccanismi di rappresentazione contabile delineati dal d.lgs. 118/2011 e successive modificazioni e integrazioni. A tal fine, entro novanta giorni dall’entrata in vigore della presente norma, l’Ufficio di Presidenza adatta il Regolamento interno di contabilità del Consiglio regionale ai principi contabili previsti in sede di armonizzazione. Rimangono ferme le restanti disposizioni riguardanti l’autonomia del Consiglio regionale Assemblea Legislativa della Liguria. I riferimenti alla legge 6 dicembre 1973, n. 853 (Autonomia contabile e funzionale dei consigli regionali delle regioni a statuto ordinario), contenuti in disposizioni riguardanti l’autonomia del Consiglio regionale, in quanto compatibili, si intendono, in applicazione dell’articolo 67 del d.lgs. 118/2011, riferiti al comma 4 del presente articolo. Sono ricondotte a tali modalità di rappresentazione contabile tutte le entrate e le spese del Consiglio regionale Assemblea Legislativa della Liguria. In particolare, tra le altre, sono rappresentate le spese: a) per il trattamento economico dei Consiglieri regionali e dei componenti della Giunta regionale e per il trattamento di missione dei Consiglieri regionali; b) per i trattamenti economici corrisposti agli ex Consiglieri regionali; c) per i contributi di funzionamento e per le spese per il personale dei Gruppi consiliari; d) per il trattamento economico, fisso ed accessorio, del personale addetto al Consiglio regionale anche se posto a supporto degli altri organismi statutari, di controllo, di garanzia o, comunque, in capo al Consiglio regionale; e) per la rappresentanza del Presidente del Consiglio regionale; f) per il funzionamento del Comitato regionale per le Comunicazioni (Co.re.Com.) e del Difensore Civico regionale e degli altri organismi statutari, di controllo, di garanzia o, comunque, posti in capo al Consiglio regionale; g) postali, telefoniche, di cancelleria, di resocontazione e, in genere, di economato; h) per la locazione o l’acquisizione di beni quali, tra gli altri, quelli previsti dalla legge regionale 15 gennaio 1985, n. 3 (Adozione dello stemma e del gonfalone della Regione, ai sensi dell’art. 1 dello Statuto), per l’acquisto, per gli uffici di cui al comma 6, d’arredi e complementi, elementi decorativi, simboli, segnaletica, bandiere, illuminazione d’ambiente, piante ornamentali, elementi di design e altri beni similari o funzionali; i) per l’informatizzazione; l) per convegni, per attività promozionale di carattere istituzionale, di comunicazione e informazione, per attività editoriale, nonché per biblioteca; m) per iniziative e attività comunicazionali deliberate dall’Ufficio di Presidenza, nell’ambito o in occasione di eventi di rilievo mediatico e di diffusione nazionale o internazionale svolti nell’ambito del territorio regionale, utili al fine di approfondire, veicolare, informare o estendere la conoscenza o la fruibilità da parte dei cittadini dei servizi resi e valorizzare presso l'opinione pubblica la personalità, l'immagine e il prestigio delle attività svolte dal Consiglio regionale o dagli organismi statutari, di controllo, di garanzia o, comunque, posti in capo al medesimo Consiglio regionale nell’ambito delle proprie finalità e delle proprie facoltà di proposta al medesimo Ufficio di Presidenza, quali, tra le altre, anche le attività delegate con convenzione o affidate alle medesime dalle leggi regionali. A tal fine possono anche essere assunte e rappresentate spese, nei limiti degli stanziamenti di bilancio del Consiglio, previste dalla legge regionale 28 agosto 1986, n. 21 (Disciplina delle iniziative ed attività per favorire la presenza istituzionale della Regione) e, in particolare, richiamate dall’articolo 7 della medesima legge, nonché per eventuali rimborsi spese documentati a commissioni, giurie ed esperti nominati dall’Ufficio di Presidenza, artisti o comunque collaboratori e per la locazione di eventuali spazi fisici o in modalità telematica, di riunione, di incontro, espositivi o di convegno, compresi, in essi, i collegati eventuali oneri per trasporti di materiali, viaggi e pernottamenti di ospiti, coffee break e buffet, pranzi e cene, qualora non aventi natura di spese di missione o di rappresentanza; n) per ulteriori attività individuate e programmate dall’Ufficio di Presidenza e che trovino copertura finanziaria all’interno del bilancio di previsione annuale del Consiglio regionale e che riguardino il medesimo Consiglio regionale o gli organismi statutari, di controllo, di garanzia o, comunque, a esso posti in capo quali, ferme restando le tipologie di spesa rappresentate e assunte alla lettera m), tra le altre, le celebrazioni relative a: ricorrenze istituzionali, storiche; feste nazionali; annuali e anniversari di fondazione, redazione, promulgazione, entrata in vigore; commemorazioni; cerimonie e sedute solenni; onoranze a personalità e istituzioni; o) connesse ai fini istituzionali del Consiglio regionale e, in particolare, inerenti l’attività di indirizzo, legislativa, di controllo - anche in relazione alle informazioni ricevute ai sensi dell’articolo 4 della l. 42/2009 e successive modificazioni e integrazioni, quali quelle connesse all’approvazione dei documenti di programmazione della finanza regionale e di rendicontazione; p) per ulteriori iniziative o finalità affidate dalle leggi al Consiglio regionale o agli altri organismi statutari, di controllo, di garanzia o, comunque, posti in capo al Consiglio regionale."
+  },
+  {
+   "target": "legge:1973-12-06;853",
+   "clause": [
+    "legge.regionale.liguria:2006-08-17;25",
+    "art2bis"
+   ],
+   "covers": "uncertain",
+   "added": true,
+   "clause_comma": "3",
+   "citing": [
+    "legge.regionale.liguria:1988-01-27;4"
+   ],
+   "words": "Compatibilmente con la propria autonomia, tenuto conto dei limiti di spesa così come delineati nella presente legge, al fine di armonizzare il proprio sistema contabile agli schemi di bilancio ed ai relativi termini di presentazione e approvazione, in funzione delle esigenze di programmazione, gestione e rendicontazione della finanza pubblica, il Consiglio regionale, dal 1 gennaio 2015, redige il proprio bilancio in conformità ai meccanismi di rappresentazione contabile delineati dal d.lgs. 118/2011 e successive modificazioni e integrazioni. A tal fine, entro novanta giorni dall’entrata in vigore della presente norma, l’Ufficio di Presidenza adatta il Regolamento interno di contabilità del Consiglio regionale ai principi contabili previsti in sede di armonizzazione. Rimangono ferme le restanti disposizioni riguardanti l’autonomia del Consiglio regionale Assemblea Legislativa della Liguria. I riferimenti alla legge 6 dicembre 1973, n. 853 (Autonomia contabile e funzionale dei consigli regionali delle regioni a statuto ordinario), contenuti in disposizioni riguardanti l’autonomia del Consiglio regionale, in quanto compatibili, si intendono, in applicazione dell’articolo 67 del d.lgs. 118/2011, riferiti al comma 4 del presente articolo. Sono ricondotte a tali modalità di rappresentazione contabile tutte le entrate e le spese del Consiglio regionale Assemblea Legislativa della Liguria. In particolare, tra le altre, sono rappresentate le spese: a) per il trattamento economico dei Consiglieri regionali e dei componenti della Giunta regionale e per il trattamento di missione dei Consiglieri regionali; b) per i trattamenti economici corrisposti agli ex Consiglieri regionali; c) per i contributi di funzionamento e per le spese per il personale dei Gruppi consiliari; d) per il trattamento economico, fisso ed accessorio, del personale addetto al Consiglio regionale anche se posto a supporto degli altri organismi statutari, di controllo, di garanzia o, comunque, in capo al Consiglio regionale; e) per la rappresentanza del Presidente del Consiglio regionale; f) per il funzionamento del Comitato regionale per le Comunicazioni (Co.re.Com.) e del Difensore Civico regionale e degli altri organismi statutari, di controllo, di garanzia o, comunque, posti in capo al Consiglio regionale; g) postali, telefoniche, di cancelleria, di resocontazione e, in genere, di economato; h) per la locazione o l’acquisizione di beni quali, tra gli altri, quelli previsti dalla legge regionale 15 gennaio 1985, n. 3 (Adozione dello stemma e del gonfalone della Regione, ai sensi dell’art. 1 dello Statuto), per l’acquisto, per gli uffici di cui al comma 6, d’arredi e complementi, elementi decorativi, simboli, segnaletica, bandiere, illuminazione d’ambiente, piante ornamentali, elementi di design e altri beni similari o funzionali; i) per l’informatizzazione; l) per convegni, per attività promozionale di carattere istituzionale, di comunicazione e informazione, per attività editoriale, nonché per biblioteca; m) per iniziative e attività comunicazionali deliberate dall’Ufficio di Presidenza, nell’ambito o in occasione di eventi di rilievo mediatico e di diffusione nazionale o internazionale svolti nell’ambito del territorio regionale, utili al fine di approfondire, veicolare, informare o estendere la conoscenza o la fruibilità da parte dei cittadini dei servizi resi e valorizzare presso l'opinione pubblica la personalità, l'immagine e il prestigio delle attività svolte dal Consiglio regionale o dagli organismi statutari, di controllo, di garanzia o, comunque, posti in capo al medesimo Consiglio regionale nell’ambito delle proprie finalità e delle proprie facoltà di proposta al medesimo Ufficio di Presidenza, quali, tra le altre, anche le attività delegate con convenzione o affidate alle medesime dalle leggi regionali. A tal fine possono anche essere assunte e rappresentate spese, nei limiti degli stanziamenti di bilancio del Consiglio, previste dalla legge regionale 28 agosto 1986, n. 21 (Disciplina delle iniziative ed attività per favorire la presenza istituzionale della Regione) e, in particolare, richiamate dall’articolo 7 della medesima legge, nonché per eventuali rimborsi spese documentati a commissioni, giurie ed esperti nominati dall’Ufficio di Presidenza, artisti o comunque collaboratori e per la locazione di eventuali spazi fisici o in modalità telematica, di riunione, di incontro, espositivi o di convegno, compresi, in essi, i collegati eventuali oneri per trasporti di materiali, viaggi e pernottamenti di ospiti, coffee break e buffet, pranzi e cene, qualora non aventi natura di spese di missione o di rappresentanza; n) per ulteriori attività individuate e programmate dall’Ufficio di Presidenza e che trovino copertura finanziaria all’interno del bilancio di previsione annuale del Consiglio regionale e che riguardino il medesimo Consiglio regionale o gli organismi statutari, di controllo, di garanzia o, comunque, a esso posti in capo quali, ferme restando le tipologie di spesa rappresentate e assunte alla lettera m), tra le altre, le celebrazioni relative a: ricorrenze istituzionali, storiche; feste nazionali; annuali e anniversari di fondazione, redazione, promulgazione, entrata in vigore; commemorazioni; cerimonie e sedute solenni; onoranze a personalità e istituzioni; o) connesse ai fini istituzionali del Consiglio regionale e, in particolare, inerenti l’attività di indirizzo, legislativa, di controllo - anche in relazione alle informazioni ricevute ai sensi dell’articolo 4 della l. 42/2009 e successive modificazioni e integrazioni, quali quelle connesse all’approvazione dei documenti di programmazione della finanza regionale e di rendicontazione; p) per ulteriori iniziative o finalità affidate dalle leggi al Consiglio regionale o agli altri organismi statutari, di controllo, di garanzia o, comunque, posti in capo al Consiglio regionale.",
+   "why": "The clause covers the provisions on the Council's autonomy; this one draws on the Council's funds to cover a deficit of the councillors' allowance fund, and whether that is a provision on its autonomy is a matter of reading."
+  },
+  {
+   "target": "legge.regionale.marche:2005-02-23;16",
+   "clause": [
+    "legge.regionale.marche:2023-11-30;19",
+    "art34"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "5",
+   "citing": [
+    "legge.regionale.marche:2008-06-17;14"
+   ],
+   "words": "I riferimenti contenuti nel comma 1 dell'articolo 5 della legge regionale 17 giugno 2008, n. 14 (Norme per l'edilizia sostenibile) si intendono effettuati agli strumenti della pianificazione urbanistica di cui agli articoli 14 e 16 di questa legge."
+  },
+  {
+   "target": "decreto.legislativo:2003-12-29;387",
+   "clause": [
+    "decreto.legislativo:2024-11-25;190",
+    "art_15"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "1",
+   "articles": [
+    [
+     12,
+     0
+    ]
+   ],
+   "repealed_by": "decreto.legislativo:2024-11-25;190",
+   "words": "Le disposizioni di cui all'allegato D, che costituisce parte integrante del presente decreto, sono abrogate, unitamente a ogni altra disposizione incompatibile. A decorrere dalla data di cui all'articolo 17, eventuali rinvii ad altre disposizioni concernenti la disciplina dei regimi amministrativi per la produzione di energia da fonti rinnovabili si intendono riferiti al presente decreto."
+  },
+  {
+   "target": "decreto.legislativo:2011-03-03;28",
+   "clause": [
+    "decreto.legislativo:2024-11-25;190",
+    "art_15"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "1",
+   "articles": [
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     2
+    ]
+   ],
+   "repealed_by": "decreto.legislativo:2024-11-25;190",
+   "words": "Le disposizioni di cui all'allegato D, che costituisce parte integrante del presente decreto, sono abrogate, unitamente a ogni altra disposizione incompatibile. A decorrere dalla data di cui all'articolo 17, eventuali rinvii ad altre disposizioni concernenti la disciplina dei regimi amministrativi per la produzione di energia da fonti rinnovabili si intendono riferiti al presente decreto."
+  },
+  {
+   "target": "decreto.legislativo:2021-11-08;199",
+   "clause": [
+    "decreto.legislativo:2024-11-25;190",
+    "art_15"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "1",
+   "articles": [
+    [
+     22,
+     0
+    ]
+   ],
+   "repealed_by": "decreto.legislativo:2024-11-25;190",
+   "words": "Le disposizioni di cui all'allegato D, che costituisce parte integrante del presente decreto, sono abrogate, unitamente a ogni altra disposizione incompatibile. A decorrere dalla data di cui all'articolo 17, eventuali rinvii ad altre disposizioni concernenti la disciplina dei regimi amministrativi per la produzione di energia da fonti rinnovabili si intendono riferiti al presente decreto."
+  },
+  {
+   "target": "decreto.legislativo:2021-11-08;199",
+   "clause": [
+    "decreto.legislativo:2024-11-25;190",
+    "art_15"
+   ],
+   "covers": "uncertain",
+   "added": true,
+   "clause_comma": "1",
+   "articles": [
+    [
+     20,
+     0
+    ],
+    [
+     21,
+     0
+    ]
+   ],
+   "repealed_by": "decreto.legislativo:2024-11-25;190",
+   "words": "Le disposizioni di cui all'allegato D, che costituisce parte integrante del presente decreto, sono abrogate, unitamente a ogni altra disposizione incompatibile. A decorrere dalla data di cui all'articolo 17, eventuali rinvii ad altre disposizioni concernenti la disciplina dei regimi amministrativi per la produzione di energia da fonti rinnovabili si intendono riferiti al presente decreto.",
+   "why": "Articles 20 and 21 choose the areas suitable for plants; the clause speaks of the administrative regimes for producing energy from renewable sources, and whether the choice of areas is one of them is a matter of reading."
+  },
+  {
+   "target": "decreto.legislativo:2010-02-11;22",
+   "clause": [
+    "decreto.legislativo:2024-11-25;190",
+    "art_15"
+   ],
+   "covers": "uncertain",
+   "added": true,
+   "clause_comma": "1",
+   "articles": [
+    [
+     10,
+     0
+    ]
+   ],
+   "repealed_by": "decreto.legislativo:2024-11-25;190",
+   "words": "Le disposizioni di cui all'allegato D, che costituisce parte integrante del presente decreto, sono abrogate, unitamente a ogni altra disposizione incompatibile. A decorrere dalla data di cui all'articolo 17, eventuali rinvii ad altre disposizioni concernenti la disciplina dei regimi amministrativi per la produzione di energia da fonti rinnovabili si intendono riferiti al presente decreto.",
+   "why": "Article 10 is on small local uses of geothermal heat; whether it is a rule on the administrative regimes for producing energy from renewable sources is a matter of reading."
+  },
+  {
+   "target": "decreto.legge:2010-07-08;105",
+   "clause": [
+    "decreto.legislativo:2024-11-25;190",
+    "art_15"
+   ],
+   "covers": "uncertain",
+   "added": true,
+   "clause_comma": "1",
+   "articles": [
+    [
+     1,
+     8
+    ]
+   ],
+   "repealed_by": "decreto.legislativo:2024-11-25;190",
+   "words": "Le disposizioni di cui all'allegato D, che costituisce parte integrante del presente decreto, sono abrogate, unitamente a ogni altra disposizione incompatibile. A decorrere dalla data di cui all'articolo 17, eventuali rinvii ad altre disposizioni concernenti la disciplina dei regimi amministrativi per la produzione di energia da fonti rinnovabili si intendono riferiti al presente decreto.",
+   "why": "Whether the article is a rule on the administrative regimes for producing energy from renewable sources is a matter of reading."
+  }
+ ]
+}

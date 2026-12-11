@@ -24,7 +24,25 @@ V = common.private("verdicts")  # tools/state/verdicts.py, a copy that reads res
 
 V.RESULTS = os.path.join(ROOT, "results", "regions")
 V.VERDICTS = os.path.join(V.RESULTS, "verdicts.json")
-V.SIZES = {**V.SIZES, "own repeal:act-repealed": 20, "own repeal:article-repealed": 20}
+V.SIZES = {**V.SIZES, "own repeal:act-repealed": 20, "own repeal:article-repealed": 20,
+           "spent:act-repealed": 40, "spent:article-repealed": 40, "spent:comma-repealed": 20,
+           "repeal in doubt:act-repealed": 20, "repeal in doubt:article-repealed": 20}
+
+METHOD = (
+    "Group sample: the population of a category is split into groups (the dead provision cited: act, article, "
+    "comma; for text faults the act, kind and wording), the n groups with the smallest SHA-256 of seed, category "
+    "and group are drawn, and in each group the row with the smallest SHA-256 of seed, category and row. Each row "
+    "was read in full against the citing law's text, the source's note on the cited provision and, for a state "
+    "act, Normattiva's article and comma table. A cured row is confirmed when the words of its saving clause "
+    "cover the reference, and uncertain when they cover it only on a reading not settled for that row. A spent "
+    "row is confirmed when the citing provision is an entry of a budget law, or an authorisation of spending, for "
+    "years gone by and holds no rule that lasts; uncertain when part of it may still apply. A repeal-in-doubt row "
+    "is confirmed when the source's note does leave open the repeal of the provision cited (a part left standing "
+    "that the reference names, or a start tied to an event the note does not date): the note is read rightly, "
+    "which is not to say the provision is in force. 'uncertain' counts as not confirmed. wilson95_lower is the "
+    "Wilson score lower bound (95%) of the confirmed share. Article-missing and comma-missing references are read "
+    "one by one in data/region-reviews.json and count as faults only when confirmed there, so their rows here "
+    "carry the reading's note.")
 
 
 def _index():
@@ -45,7 +63,7 @@ def record(cat: str, path: str) -> None:
         if v is None:
             raise SystemExit(f"{cat}: no verdict for {pub[cat][k]['id']} {k}")
         out.append(tuple(v))
-    V.record(cat, out, V.json.load(open(os.path.join(ROOT, "results", "state", "verdicts.json")))["method"])
+    V.record(cat, out, METHOD)
 
 
 if __name__ == "__main__":

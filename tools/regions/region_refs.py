@@ -430,10 +430,34 @@ def in_listed_annex(ctx) -> bool:
     return False
 
 
+# The regional wordings of a redirect clause that tools/cite.py does not read: "I riferimenti ... alla
+# legge 27 dicembre 1977, n. 968 devono ritenersi sostituiti con il riferimento ..." (Trento), "i
+# riferimenti ... s'intendono sostituiti con il riferimento ...", "si intendono riferimenti alla l.
+# 234/2012" (Toscana), "si intendono, in applicazione dell'articolo 67 del d.lgs. 118/2011, riferiti
+# al comma 4" (Liguria). The old references between the subject and these words are named on purpose.
+_REG_REDIRECT = re.compile(
+    r"\b(?:dev(?:e|ono)|debbono)\s+(?:ritenersi|intendersi|considerarsi)\s+(?:sostituit|riferit|effettuat|fatt)[oaie]\b"
+    r"|(?:\bsi\s+|\bs['\u2019]\s*)intend(?:e|ono)\s+(?:sostituit[oaie]|riferiment[oi])\b"
+    r"|(?:\bsi\s+|\bs['\u2019]\s*)intend(?:e|ono)\s*,(?:(?!\.\s+[A-Z\u00c8])[^;]){0,160}?,\s*(?:riferit|fatt|effettuat)[oaie]\b", re.I)
+
+
+def redirect_spans(t: str) -> list:
+    """The old references a redirect clause names, in the state wordings (cite.redirect_spans) and
+    the regional ones: from the clause's subject ("i riferimenti") to its redirect words."""
+    out = list(cite.redirect_spans(t))
+    for m in _REG_REDIRECT.finditer(t):
+        start = max((e.end() for e in cite._CLAUSE_END.finditer(t, 0, m.start())), default=0)
+        subject = cite._REDIRECTED.search(t, start, m.start())
+        if subject and (subject.start(), m.start()) not in out:
+            out.append((subject.start(), m.start()))
+    return out
+
+
 def historical(ref: dict, t: str, spans: dict, ctx):
     if "regional amending comma" not in spans:
         spans["regional amending comma"] = [(0, len(t))] if _REG_NOVELLA.search(t) else []
         spans["repeal list annex"] = [(0, len(t))] if in_listed_annex(ctx) else []
+        spans["regional redirect clause"] = [ab for ab in redirect_spans(t) if ab not in cite.redirect_spans(t)]
     why = _STATE_HISTORICAL(ref, t, spans, ctx)
     if why is None and in_title(t, ref["item"][0]):
         return "title of another act"

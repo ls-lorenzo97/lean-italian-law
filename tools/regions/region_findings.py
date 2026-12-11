@@ -12,7 +12,13 @@ timing born broken, broken later, unknown), with what the regional sources add:
             fault in a law whose source does not say whether it is still in force (a bulletin's
             original text: Veneto, Abruzzo, Molise), and "original text": a fault in a law in force
             that the source gives only in its original text (Basilicata's "Testo = Originale",
-            which includes laws amended since), both reported apart
+            which includes laws amended since), both reported apart; also "repeal in doubt":
+            the source's own note makes the repeal of the law named partial ("ad esclusione degli
+            articoli 33, 34, 35 e 36") or dependent on an event it does not date ("con effetto dalla
+            conclusione della procedura di liquidazione"), and the reference may still stand
+            (data/region-repeal-reviews.json); and "spent": a fault in an annual budget law of a
+            year gone by, or in a comma that authorises spending for years gone by
+            (tools/regions/spent.py), reported apart since the rule itself has run its course
   repealer  read from the source's note: "[Abrogata con l.r. 2 aprile 2002, n. 11, art. 1]",
             "Articolo ... ed ora abrogato con l.r. 6 dicembre 2017, n. 68, art. 12.", "(Legge
             abrogata da art. 24 L.R. 12 maggio 1994 n. 19)"; a state repealer as the state notes
@@ -25,7 +31,11 @@ timing born broken, broken later, unknown), with what the regional sources add:
 Needs data/model/regions/refs/*.findings.jsonl.gz (tools/regions/region_refs.py). Reads
 data/region-reviews.json: a missing article or comma is a fault only once a reading confirmed
 it (tier "unconfirmed" until then), since a regional source may drop a repealed provision
-instead of keeping a stub. Writes
+instead of keeping a stub. Reads
+data/region-cures.json beside data/state-cures.json: the regional saving clauses read one by one
+("Tutti i richiami alle leggi e alle norme regionali abrogate ai sensi del comma 1 si intendono
+riferiti al presente Testo unico" names no law, so only a reading can attach it to the laws that
+Testo unico repealed). Writes
 data/model/regions/findings.jsonl.gz (ids R000001, ...) and findings-summary.json.
 """
 import glob
@@ -42,9 +52,12 @@ import common  # noqa: E402
 import region_index  # noqa: E402
 import region_refs  # noqa: E402
 import findings as F  # noqa: E402  (tools/state/findings.py)
+import spent  # noqa: E402
 from actref import _ACT, _from_match  # noqa: E402
 
 REVIEWS = os.path.join(common.ROOT, "data", "region-reviews.json")
+CURES = os.path.join(common.ROOT, "data", "region-cures.json")
+REPEAL_REVIEWS = os.path.join(common.ROOT, "data", "region-repeal-reviews.json")
 # A missing article or comma counts as a fault only once read and confirmed: a regional source may
 # drop a repealed provision instead of keeping a stub, and the reading tells the two apart.
 GATED = ("article-missing", "comma-missing")
@@ -518,10 +531,54 @@ def repealer_named(t: str, target: str, region) -> bool:
     return False
 
 
+NOW = 0  # the year the corpus was read (set by main): a financial year is over when it is earlier
+REPEALS = {"partial": {}, "conditional": {}, "provisions": set()}  # load_repeals(), set by main
+_TEXTS = {}
+
+
+def comma_text(f: dict) -> str:
+    """The words of the citing comma."""
+    if f["citing"] not in _TEXTS:
+        rec = F.refs.act_record(f["citing"])
+        _TEXTS.clear()  # the findings come one citing act after the other
+        _TEXTS[f["citing"]] = {(a, c): t for a, c, t in (rec or {}).get("texts", [])}
+    return _TEXTS[f["citing"]].get((f.get("art_e"), f.get("comma_e")), "")
+
+
+def load_repeals(path: str = REPEAL_REVIEWS) -> dict:
+    """The repeals a reading of the source's note found partial or conditional, by the law they name."""
+    out = {"partial": {}, "conditional": {}, "provisions": set()}
+    if os.path.exists(path):
+        doc = json.load(open(path, encoding="utf-8"))
+        for kind in ("partial", "conditional"):
+            out[kind] = {r["target"]: r for r in doc.get(kind, [])}
+        out["provisions"] = {(r["target"], tuple(r["article"])) for r in doc.get("provisions", [])}
+    return out
+
+
+def repeal_in_doubt(f: dict) -> bool:
+    """The source marks the law named as repealed, but its own note says the repeal waits for an
+    event it does not date, or leaves part of the law standing: the part the reference names (an
+    article the note lists, the law as a whole, or any article when the note names a Title and no
+    articles). The same for an article the note says is repealed from an event it does not date."""
+    if f["result"] in ("article-repealed", "comma-repealed"):
+        return bool(f["d"]) and (f["target"], tuple(f["d"][:2])) in REPEALS.get("provisions", ())
+    if f["result"] != "act-repealed":
+        return False
+    if f["target"] in REPEALS["conditional"]:
+        return True
+    part = REPEALS["partial"].get(f["target"])
+    if part is None:
+        return False
+    return part.get("kept") is None or not f["d"] or list(f["d"][:2]) in part["kept"]
+
+
 def status_tier(f: dict, tier: str) -> str:
     """A fault in a law whose source does not say whether it is still in force, or gives only its
     original text (a later law may have changed the citing words): reported apart. A fault whose
-    provision the citing law itself repealed in another comma: own repeal."""
+    provision the citing law itself repealed in another comma: own repeal. A fault on a law whose
+    repeal the source's note makes partial or conditional: repeal in doubt. A fault in a budget law
+    or a spending comma of years gone by: spent."""
     if tier != "fault":
         return tier
     if f["result"] in ("act-repealed", "article-repealed", "comma-repealed") and own_clause(f):
@@ -531,7 +588,24 @@ def status_tier(f: dict, tier: str) -> str:
         return "status not given"
     if f["citing"] in ORIGINAL:
         return "original text"
+    if repeal_in_doubt(f):
+        return "repeal in doubt"
+    why = spent.spent(a.title, a.date, comma_text(f), NOW) if a is not None else None
+    if why:
+        f["spent"] = why
+        return "spent"
     return tier
+
+
+def load_cures(state: str = F.CURES, regional: str = CURES) -> dict:
+    """The readings of the redirect clauses: the state ones (data/state-cures.json) with the regional
+    ones (data/region-cures.json) beside them, in the shape of tools/state/findings.py load_cures."""
+    cures, more = F.load_cures(state), F.load_cures(regional)
+    for part in ("clauses", "added", "general"):
+        for k, v in more[part].items():
+            cures[part][k].extend(x for x in v if x not in cures[part][k])
+    cures["rows"].update(more["rows"])
+    return cures
 
 
 def load_reviews() -> dict:
@@ -542,8 +616,11 @@ def load_reviews() -> dict:
 
 
 def main() -> None:
+    global NOW
     region_refs.setup()
     F.REPEALER_HOOK = repealer
+    NOW = int(max(F.refs.IX["acts"][k].date for k in region_refs.REG["acts"])[:4])
+    REPEALS.update(load_repeals())
     NOTE_REGION.update(note_regions())
     dates = note_dates()
     for c in own_clauses():
@@ -555,9 +632,10 @@ def main() -> None:
 
     # the readings of the state redirect clauses (data/state-cures.json) hold for regional references too:
     # a clause read as covering the laws in general covers a regional law's reference, one read as
-    # covering some state acts' references does not; a clause nobody read keeps its scope (cure_scope)
+    # covering some state acts' references does not; a clause nobody read keeps its scope (cure_scope).
+    # The regional clauses read one by one (data/region-cures.json) are judged the same way
     F.run(F.refs.IX, region_refs.OUT, common.MODEL, load_reviews(), "R", words_date, GATED, "own repeal", status_tier,
-          cure_scope, readings=F.load_vigenza(), cure_readings=F.load_cures())
+          cure_scope, readings=F.load_vigenza(), cure_readings=load_cures())
 
 
 if __name__ == "__main__":

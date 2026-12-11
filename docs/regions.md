@@ -96,6 +96,14 @@ its state repeal for a while. The checks read the state act as Normattiva gives 
 
 ### What is not checked
 
+- A law the source does not hold. The table "What each source holds" under Results counts, for
+  each Region, the laws held, those with article text, the first and last year, the years in
+  between with no law and the numbers missing below each year's highest (results/regions/
+  coverage.csv, tools/regions/coverage.py). The widest gaps: Friuli-Venezia Giulia, Abruzzo,
+  Veneto and Molise start in 1987 (their bulletins in the Gazzetta Ufficiale), Bolzano in 1988
+  with nothing for 1991-1998, Valle d'Aosta has nothing for 1974-1986, Molise stops in 2013, and
+  Lombardia's catalogue has no text at all. Of the 52,156 acts indexed, 35,281 come with article
+  text; the references of the 17,231 laws in force that have it are the ones counted as faults.
 - A law the source holds without article text (an old law kept as a scanned annex, a budget law
   kept as a PDF): a reference to one of its articles is "unknown", not a fault.
 - A law known only in its original text (a bulletin's, a Tuscan page that gives the "Testo
@@ -112,6 +120,17 @@ its state repeal for a while. The checks read the state act as Normattiva gives 
 - A law whose source leaves out articles below its last one (Toscana drops the chapters a later
   law repealed, "Legge parzialmente abrogata con ..."): a reference to an article it lacks is
   "unknown", not "article missing".
+
+Known limits of the reading, found by the independent re-check and left as they are:
+
+- The heading of an amending article ("Modifiche all'art. 30 della L.R. n. 28 del 1995") is read
+  as citing text when the source gives it as a comma, so it can count as a reference.
+- A Friuli-Venezia Giulia regulation that writes "legge n. 7/2000" for the regional law is
+  resolved to the state law of that number (15 references, all in the unconfirmed tier).
+- A source that runs two commi together (a missing line break) gives the second one the number
+  and the nature of the first.
+- The spent tier is a rule on words, checked by sample (below): a budget entry that hides a
+  lasting rule can be in it, and a spent provision that names no year stays a fault.
 
 ## Format
 
@@ -184,6 +203,11 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
 A state act cited by a regional law is judged against Normattiva (docs/state.md), a regional law
 against its Region's source.
 
+A clause that redirects references names the old ones on purpose, in the regional wordings too
+("i riferimenti ... devono intendersi riferiti a", "si intendono sostituiti da", "si intendono, in
+applicazione dell'articolo 67 del d.lgs. 118/2011, riferiti al comma 4"): the references between
+its subject and those words are not findings.
+
 ## Tiers
 
 - **fault**: as above.
@@ -199,6 +223,27 @@ against its Region's source.
   reason; a rejected one stays unconfirmed).
 - **status not given** and **original text**: a fault in a law whose source does not say whether
   it is in force, or gives only its original text (see "What is not checked").
+- **spent**: a fault in a provision whose time has passed, so nobody applies the dead reference
+  any more. Two cases (tools/regions/spent.py). An entry of a budget law: the law's title names a
+  budget, an adjustment, a provisional exercise, a statement of accounts or a finance law for
+  years gone by, and the comma itself is about that budget (it names a fiscal year, a chapter, an
+  appropriation, residuals, the reserve fund) and carries none of the words of a rule that stays
+  ("a decorrere da", "annualmente", "ogni anno", "a regime"). Budget laws also carry rules that
+  last (Lazio l.r. 29/2003, art. 45, on pharmacists): those stay faults. Or a spending comma of
+  any law: it authorises a sum, a contribution or a commitment for fiscal years that are all gone
+  by ("è autorizzata, per l'anno 1987, la spesa di lire 200 milioni"). A year inside the title of
+  a law the comma cites is not the comma's year. These references are real and their proofs are
+  the same; they are reported apart because repairing them would change nothing.
+- **repeal in doubt**: the source marks the law named as repealed, but its own note says the
+  repeal leaves a part standing or starts with an event it does not date ("ad esclusione del
+  Titolo VIII"; "a decorrere dalla data di costituzione del comitato"; "con effetto dalla
+  conclusione della procedura di liquidazione"). The 99 repeal notes that carry an exception or a
+  condition were read one by one (data/region-repeal-reviews.json: each law, the source's words
+  and the reason). A reference to the part left standing, to the law as a whole, or to a law
+  whose repeal waits for the event, is reported apart; a reference to an article the note does
+  not keep stays a fault. A condition the note dates ("a decorrere dal 1° ottobre 2002") is not in
+  doubt: that repeal happened. A clause of the repealing law that keeps the old one alive for a
+  while ("continuano ad applicarsi fino a") is not in doubt either.
 - **probable**, **lapsed**, **cured**: as for state law. A redirect clause ("i rinvii alla l.r.
   20/2001 contenuti nella presente legge si intendono riferiti ...", "Nella legge regionale 5/2009
   ogni riferimento ...") cures only the references of the laws it names: the law itself, or the
@@ -238,6 +283,18 @@ against its Region's source.
   riferimento a disposizioni espressamente abrogate dal presente decreto, il riferimento si
   intende effettuato alle corrispondenti disposizioni" (d.lgs. 267/2000, art. 275) cures a regional
   law's reference to the l. 142/1990 that the testo unico repealed.
+  A regional law that repeals many others often says the same of its own repeals: "I
+  riferimenti alle disposizioni abrogate dal comma 1 si intendono fatti alle corrispondenti
+  disposizioni del presente testo unico" (Umbria l.r. 11/2015, art. 410). Such a clause names no
+  act, so the search for redirect clauses does not find it. Each one was looked for in the laws
+  that repealed the targets of the faults and read (data/region-cures.json: 16 general clauses
+  and 13 clauses for one act, with the words and the reason). It cures a reference to a text that
+  law repealed, in a citing law older than the clause, when its words cover it: one that speaks
+  of what one comma repealed holds only for the texts the source's note says that comma repealed
+  (Trentino-Alto Adige l.r. 2/2018, art. 338, for art. 337, comma 1). A clause in a law that has
+  since been repealed itself cures nothing (Lazio l.r. 25/2001, art. 64: its 291 references stay
+  faults or spent), and a clause for one earlier repealing law covers only what that law
+  repealed (Umbria l.r. 12/2015, art. 168).
 
 ## Text checks
 
@@ -269,63 +326,95 @@ not checked for these: it may have been repealed. A live law known only in its o
 | Region | Laws | In force | Repealed in full | Status not given | Texts checked | Faults | Citing provisions | Text faults |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | Abruzzo | 2,205 | 0 | 0 | 2,205 | 0 | 0 | 0 | 0 |
-| Basilicata | 2,360 | 1,917 | 443 | 0 | 351 | 313 | 248 | 3 |
-| Calabria | 2,248 | 1,283 | 663 | 302 | 1,279 | 499 | 403 | 6 |
-| Campania | 2,026 | 1,220 | 806 | 0 | 1,195 | 552 | 424 | 14 |
-| Emilia-Romagna | 1,969 | 886 | 1,083 | 0 | 696 | 1,058 | 928 | 3 |
+| Basilicata | 2,360 | 1,917 | 443 | 0 | 351 | 274 | 217 | 3 |
+| Calabria | 2,248 | 1,283 | 663 | 302 | 1,279 | 438 | 351 | 6 |
+| Campania | 2,026 | 1,220 | 806 | 0 | 1,195 | 467 | 356 | 14 |
+| Emilia-Romagna | 1,969 | 886 | 1,083 | 0 | 696 | 829 | 712 | 3 |
 | Friuli-Venezia Giulia | 3,916 | 0 | 0 | 3,916 | 0 | 0 | 0 | 0 |
-| Lazio | 2,841 | 1,578 | 954 | 309 | 1,570 | 1,784 | 1,461 | 15 |
-| Liguria | 2,211 | 1,336 | 859 | 16 | 1,257 | 1,382 | 1,139 | 3 |
+| Lazio | 2,841 | 1,578 | 954 | 309 | 1,570 | 1,223 | 1,004 | 15 |
+| Liguria | 2,211 | 1,336 | 859 | 16 | 1,257 | 950 | 801 | 3 |
 | Lombardia | 2,772 | 2,451 | 237 | 84 | 0 | 0 | 0 | 0 |
-| Marche | 2,326 | 1,327 | 999 | 0 | 1,327 | 2,764 | 2,074 | 9 |
+| Marche | 2,326 | 1,327 | 999 | 0 | 1,327 | 919 | 802 | 9 |
 | Molise | 853 | 0 | 0 | 853 | 0 | 0 | 0 | 0 |
-| Piemonte | 2,982 | 1,283 | 1,698 | 1 | 1,282 | 1,075 | 902 | 8 |
+| Piemonte | 2,982 | 1,283 | 1,698 | 1 | 1,282 | 1,029 | 861 | 8 |
 | Provincia di Bolzano | 1,519 | 0 | 0 | 1,519 | 0 | 0 | 0 | 0 |
-| Provincia di Trento | 2,731 | 1,432 | 1,299 | 0 | 752 | 504 | 366 | 7 |
-| Puglia | 2,729 | 2,039 | 690 | 0 | 2,023 | 1,403 | 1,055 | 29 |
-| Sardegna | 2,629 | 2,048 | 559 | 22 | 2,011 | 2,335 | 1,960 | 9 |
+| Provincia di Trento | 2,731 | 1,432 | 1,299 | 0 | 752 | 444 | 328 | 7 |
+| Puglia | 2,729 | 2,039 | 690 | 0 | 2,023 | 1,020 | 769 | 29 |
+| Sardegna | 2,629 | 2,048 | 559 | 22 | 2,011 | 1,414 | 1,149 | 9 |
 | Sicilia | 3,141 | 0 | 0 | 3,141 | 0 | 0 | 0 | 0 |
-| Toscana | 3,838 | 1,553 | 2,278 | 7 | 1,318 | 715 | 621 | 15 |
-| Trentino-Alto Adige | 1,231 | 797 | 66 | 368 | 769 | 384 | 335 | 3 |
-| Umbria | 2,289 | 1,401 | 888 | 0 | 1,401 | 2,214 | 1,624 | 15 |
+| Toscana | 3,838 | 1,553 | 2,278 | 7 | 1,318 | 690 | 599 | 15 |
+| Trentino-Alto Adige | 1,231 | 797 | 66 | 368 | 769 | 165 | 148 | 3 |
+| Umbria | 2,289 | 1,401 | 888 | 0 | 1,401 | 1,212 | 919 | 15 |
 | Valle d'Aosta | 1,664 | 0 | 0 | 1,664 | 0 | 0 | 0 | 0 |
 | Veneto | 1,676 | 0 | 0 | 1,676 | 0 | 0 | 0 | 0 |
-| **all** | **52,156** | **22,551** | **13,522** | **16,083** | **17,231** | **16,982** | **13,540** | **139** |
+| **all** | **52,156** | **22,551** | **13,522** | **16,083** | **17,231** | **11,074** | **9,016** | **139** |
 
 Texts checked: laws in force whose source gives their article text. A law whose status the source does not give (an original text from a bulletin) is checked too, but its faults are reported apart ("status not given"), and a reference to one of its articles is not judged.
 
+| Region | Laws held | With text | First year | Last year | Years in between with no law | Numbers missing |
+|---|--:|--:|--:|--:|---|--:|
+| Abruzzo | 2,168 | 2,063 | 1987 | 2026 | 2000-2003, 2017-2019 | 168 |
+| Basilicata | 2,355 | 2,175 | 1971 | 2026 |  | 2 |
+| Calabria | 1,946 | 1,941 | 1971 | 2026 |  | 0 |
+| Campania | 1,857 | 1,038 | 1971 | 2026 |  | 5 |
+| Emilia-Romagna | 1,969 | 696 | 1971 | 2026 |  | 72 |
+| Friuli-Venezia Giulia | 1,211 | 1,089 | 1987 | 2026 |  | 55 |
+| Lazio | 2,532 | 2,009 | 1971 | 2026 |  | 4 |
+| Liguria | 2,054 | 1,131 | 1971 | 2026 |  | 243 |
+| Lombardia | 2,573 | 0 | 1971 | 2026 |  | 13 |
+| Marche | 2,144 | 1,124 | 1971 | 2026 |  | 0 |
+| Molise | 800 | 680 | 1987 | 2013 |  | 52 |
+| Piemonte | 2,522 | 986 | 1971 | 2026 |  | 0 |
+| Provincia di Bolzano | 517 | 452 | 1988 | 2025 | 1991-1998 | 23 |
+| Provincia di Trento | 1,542 | 459 | 1951 | 2026 | 1953 | 0 |
+| Puglia | 2,167 | 2,165 | 1972 | 2026 |  | 0 |
+| Sardegna | 2,607 | 2,564 | 1949 | 2026 |  | 18 |
+| Sicilia | 2,995 | 2,986 | 1947 | 2026 |  | 162 |
+| Toscana | 3,838 | 1,295 | 1971 | 2026 |  | 378 |
+| Trentino-Alto Adige | 1,231 | 742 | 1949 | 2026 |  | 27 |
+| Umbria | 1,998 | 1,206 | 1971 | 2026 |  | 47 |
+| Valle d'Aosta | 1,581 | 1,451 | 1973 | 2025 | 1974-1986 | 231 |
+| Veneto | 1,584 | 803 | 1987 | 2026 |  | 60 |
+
+What each source holds, counted on its laws (regulations and decrees are numbered apart): the first and the last year with a law, the years in between with none, and the numbers missing below the highest one of each year that is there. A law that is not held is not read, and a reference to it is not judged.
+
 | Fault | Target | Born broken | Broken later | Timing unknown | Total | Dead provisions |
 |---|---|--:|--:|--:|--:|--:|
-| cites an act repealed in full | regional law | 0 | 8,401 | 1,415 | 9,816 | 4,171 |
-| cites an act repealed in full | state act | 0 | 1,981 | 394 | 2,375 | 1,007 |
-| cites a repealed article | regional law | 0 | 2,292 | 430 | 2,722 | 1,003 |
-| cites a repealed article | state act | 0 | 1,391 | 251 | 1,642 | 536 |
+| cites an act repealed in full | regional law | 0 | 4,865 | 1,052 | 5,917 | 3,116 |
+| cites an act repealed in full | state act | 0 | 1,731 | 384 | 2,115 | 969 |
+| cites a repealed article | regional law | 0 | 1,102 | 357 | 1,459 | 851 |
+| cites a repealed article | state act | 0 | 1,005 | 201 | 1,206 | 501 |
 | cites an article the act never had | regional law | 0 | 0 | 2 | 2 | 2 |
 | cites an article the act never had | state act | 0 | 0 | 2 | 2 | 2 |
-| cites a repealed comma | regional law | 0 | 114 | 73 | 187 | 128 |
-| cites a repealed comma | state act | 0 | 168 | 48 | 216 | 122 |
+| cites a repealed comma | regional law | 0 | 88 | 64 | 152 | 118 |
+| cites a repealed comma | state act | 0 | 155 | 46 | 201 | 116 |
 | cites a comma the article does not have | regional law | 0 | 0 | 9 | 9 | 9 |
 | cites a comma the article does not have | state act | 0 | 0 | 11 | 11 | 9 |
 
-Judged references: 345,676 (282,607 to an article or comma that is there, 37,132 to a live act as a whole).
+Judged references: 345,664 (282,607 to an article or comma that is there, 37,132 to a live act as a whole).
 
 Reported apart, not in the headline:
 
 | Tier | Result | References | Citing provisions |
 |---|---|--:|--:|
-| own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites an act repealed in full | 945 | 722 |
+| own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites an act repealed in full | 905 | 686 |
 | own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites a repealed article | 95 | 82 |
 | own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites a repealed comma | 14 | 7 |
 | status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites an act repealed in full | 1,817 | 1,433 |
-| status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites a repealed article | 1,274 | 1,059 |
-| status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites a repealed comma | 168 | 164 |
+| status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites a repealed article | 1,207 | 1,000 |
+| status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites a repealed comma | 167 | 163 |
 | original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites an act repealed in full | 211 | 174 |
-| original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites a repealed article | 46 | 42 |
+| original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites a repealed article | 37 | 35 |
 | original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites an article the act never had | 1 | 1 |
 | original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites a repealed comma | 8 | 8 |
-| cured: a clause of the law redirects the reference | cites an act repealed in full | 2,270 | 1,879 |
-| cured: a clause of the law redirects the reference | cites a repealed article | 312 | 274 |
-| cured: a clause of the law redirects the reference | cites a repealed comma | 29 | 28 |
+| cured: a clause of the law redirects the reference | cites an act repealed in full | 2,748 | 2,283 |
+| cured: a clause of the law redirects the reference | cites a repealed article | 620 | 528 |
+| cured: a clause of the law redirects the reference | cites a repealed comma | 38 | 37 |
+| spent: the citing provision is a figure of a budget law for a year gone by, or a spending rule for named years gone by | cites an act repealed in full | 3,590 | 2,834 |
+| spent: the citing provision is a figure of a budget law for a year gone by, or a spending rule for named years gone by | cites a repealed article | 1,450 | 1,405 |
+| spent: the citing provision is a figure of a budget law for a year gone by, or a spending rule for named years gone by | cites a repealed comma | 42 | 42 |
+| repeal in doubt: the source's note shows the cited law repealed only in part, or on a condition (data/region-repeal-reviews.json) | cites an act repealed in full | 125 | 108 |
+| repeal in doubt: the source's note shows the cited law repealed only in part, or on a condition (data/region-repeal-reviews.json) | cites a repealed article | 11 | 11 |
 | lapsed: a decree-law that lapsed unconverted | cites a decree-law that lapsed unconverted | 43 | 40 |
 | probable: Normattiva lists the state act as repealed but serves it as in force | cites an act Normattiva lists as repealed but still serves as in force | 1,148 | 939 |
 | unconfirmed: the article or comma is absent, but a reading did not confirm the reference is wrong (data/region-reviews.json) | cites an article the act never had | 109 | 93 |
@@ -339,15 +428,20 @@ Reported apart, not in the headline:
 
 | Sample | Population (distinct references / groups) | Read | Confirmed | Wilson 95% lower bound |
 |---|--:|--:|--:|--:|
-| cured:act-repealed | 2,222 / 724 | 20 | 20 | 0.839 |
-| cured:article-repealed | 308 / 129 | 20 | 20 | 0.839 |
-| fault:act-repealed | 11,692 / 5,178 | 40 | 40 | 0.912 |
-| fault:article-repealed | 4,285 / 1,539 | 40 | 40 | 0.912 |
-| fault:comma-repealed | 384 / 250 | 40 | 40 | 0.912 |
+| cured:act-repealed | 2,683 / 945 | 20 | 20 | 0.839 |
+| cured:article-repealed | 597 / 203 | 20 | 19 | 0.764 |
+| fault:act-repealed | 7,711 / 4,085 | 40 | 39 | 0.871 |
+| fault:article-repealed | 2,611 / 1,352 | 40 | 40 | 0.912 |
+| fault:comma-repealed | 334 / 234 | 40 | 40 | 0.912 |
 | lapsed:act-lapsed | 42 / 31 | 30 | 27 | 0.744 |
-| own repeal:act-repealed | 893 / 707 | 20 | 20 | 0.839 |
+| own repeal:act-repealed | 854 / 687 | 20 | 20 | 0.839 |
 | own repeal:article-repealed | 94 / 77 | 20 | 20 | 0.839 |
 | probable:act-repeal-listed | 1,113 / 432 | 20 | 19 | 0.764 |
+| repeal in doubt:act-repealed | 122 / 54 | 20 | 20 | 0.839 |
+| repeal in doubt:article-repealed | 11 / 4 | 4 | 3 | 0.301 |
+| spent:act-repealed | 3,443 / 1,119 | 40 | 38 | 0.835 |
+| spent:article-repealed | 1,443 / 171 | 40 | 40 | 0.912 |
+| spent:comma-repealed | 42 / 20 | 20 | 17 | 0.640 |
 | text:date | 20 / 19 | 19 | 17 | 0.686 |
 | text:deadline | 23 / 22 | 22 | 19 | 0.667 |
 | text:repeat | 95 / 92 | 60 | 58 | 0.886 |
@@ -358,10 +452,20 @@ Reported apart, not in the headline:
 The faults of each category were sampled and read in full, as for state law: groups by the dead
 provision cited, the seeded SHA-256 ranks of tools/state/verdicts.py, one row per group
 (tools/regions/region_verdicts.py; results/regions/verdicts.json, with the Wilson 95% lower bound
-of the confirmed share). A false positive found in reading was fixed in the reading rules above
-before the counts were taken, and the sample drawn again. A missing article or comma has no sample:
+of the confirmed share). A false positive found in the first reading was fixed in the reading
+rules above before the counts were taken, and the sample drawn again. The independent re-check
+read the rows its fixes brought into the samples and recorded them as found: a row not confirmed
+is in the file with its reason, and the table shows it. A missing article or comma has no sample:
 it counts as a fault only once it has been read and confirmed (data/region-reviews.json), so a
 sample of that tier would confirm itself.
+
+The two tiers added by the re-check have samples of their own. A spent row is confirmed when the
+citing provision is an entry of a budget law or a spending authorisation for years gone by and
+holds no rule that lasts. A repeal-in-doubt row is confirmed when the source's note does leave the
+repeal of the provision cited open; that says the note is read rightly, not that the provision is
+in force. The rows that failed are in the file with their reason (a rule of organisation inside a
+1982 budget law, a provision that lasts until a collective agreement is signed, two commi the
+source ran together).
 
 ## Proofs
 

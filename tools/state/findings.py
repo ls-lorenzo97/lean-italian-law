@@ -117,7 +117,8 @@ def load_cures(path: str = CURES) -> dict:
 
     clauses  (target, clause act, clause article) -> its readings, each "covers" all, none or
              uncertain, for the references it names: those to some "articles" (and one "comma"), those
-             of some "citing" acts or of acts dated "citing_before", those to a text "repealed_by" an act
+             of some "citing" acts or of acts dated "citing_before", those to a text "repealed_by" an act,
+             those whose repeal "note" holds some words ("337, comma 1": what that comma repealed)
     added    target -> the clauses a reading found that the extractor does not list for it
     general  repealing act -> its clauses for "the provisions this act repeals": they name no act, so
              they hold for every reference to a text that act repealed
@@ -151,6 +152,8 @@ def _names(c: dict, f: dict) -> bool:
         return False
     if "citing_before" in c and not f["citing"].split(":")[1][:10] < c["citing_before"]:
         return False
+    if "note" in c and not any(w in (f.get("detail") or "") for w in c["note"]):
+        return False  # a clause for what one comma repealed: the source's note names the comma
     return "repealed_by" not in c or c["repealed_by"] == f.get("repealer")
 
 

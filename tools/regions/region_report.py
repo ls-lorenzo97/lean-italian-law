@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "state"))
 import common  # noqa: E402
+import coverage  # noqa: E402
 
 S = common.private("report")  # tools/state/report.py, a copy that reads results/regions
 START, END = S.START, S.END
@@ -36,6 +37,27 @@ def region(key: str) -> str:
     m = (re.match(r"[a-z.]*?\.regionale\.([^:]+):", key) or re.match(r"legge\.statutaria\.([^:]+):", key)
          or re.search(r"\.(provincia\.[a-z]+):", key) or re.match(r"[a-z.]*?\.regione\.([^:]+):", key))
     return m.group(1).replace(".", "-") if m else "stato"
+
+
+# the tiers reported apart, in the order the table lists them
+APART = (("own repeal", "own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule)"),
+         ("status not given", "status not given: the citing law's source (a bulletin's original text) does not say whether "
+                              "it is still in force"),
+         ("original text", "original text: the citing law is in force, but its source gives only its original text, which a "
+                           "later law may have changed"),
+         ("cured", "cured: a clause of the law redirects the reference"),
+         ("spent", "spent: the citing provision is a figure of a budget law for a year gone by, or a spending rule for named "
+                   "years gone by"),
+         ("repeal in doubt", "repeal in doubt: the source's note shows the cited law repealed only in part, or on a condition "
+                             "(data/region-repeal-reviews.json)"),
+         ("lapsed", "lapsed: a decree-law that lapsed unconverted"),
+         ("probable", "probable: Normattiva lists the state act as repealed but serves it as in force"),
+         ("unconfirmed", "unconfirmed: the article or comma is absent, but a reading did not confirm the reference is wrong "
+                         "(data/region-reviews.json)"))
+
+
+def coverage_rows() -> list:
+    return coverage.read(os.path.join(RESULTS, "coverage.csv"))
 
 
 def block() -> str:
@@ -63,6 +85,20 @@ def block() -> str:
     out.append("Texts checked: laws in force whose source gives their article text. A law whose status the "
                "source does not give (an original text from a bulletin) is checked too, but its faults are "
                "reported apart (\"status not given\"), and a reference to one of its articles is not judged.")
+    cov = coverage_rows()
+    if cov:
+        out.append("")
+        out.append("| Region | Laws held | With text | First year | Last year | Years in between with no law | Numbers missing |")
+        out.append("|---|--:|--:|--:|--:|---|--:|")
+        for r in sorted(cov, key=lambda r: NAMES.get(r["region"].replace(".", "-"), r["region"])):
+            out.append(f"| {NAMES.get(r['region'].replace('.', '-'), r['region'])} | {fmt(int(r['laws']))} | "
+                       f"{fmt(int(r['with_text']))} | {r['first']} | {r['last']} | {r['empty_years']} | "
+                       f"{fmt(int(r['missing_numbers']))} |")
+        out.append("")
+        out.append("What each source holds, counted on its laws (regulations and decrees are numbered apart): the first "
+                   "and the last year with a law, the years in between with none, and the numbers missing below the "
+                   "highest one of each year that is there. A law that is not held is not read, and a reference to it "
+                   "is not judged.")
     out.append("")
     out.append("| Fault | Target | Born broken | Broken later | Timing unknown | Total | Dead provisions |")
     out.append("|---|---|--:|--:|--:|--:|--:|")
@@ -82,17 +118,7 @@ def block() -> str:
     out.append("")
     out.append("| Tier | Result | References | Citing provisions |")
     out.append("|---|---|--:|--:|")
-    for tier, label in (("own repeal", "own repeal: the citing law itself repealed what it names (a deliberate "
-                                       "transitional or saving rule)"),
-                        ("status not given", "status not given: the citing law's source (a bulletin's original "
-                                             "text) does not say whether it is still in force"),
-                        ("original text", "original text: the citing law is in force, but its source gives only "
-                                          "its original text, which a later law may have changed"),
-                        ("cured", "cured: a clause of the law redirects the reference"),
-                        ("lapsed", "lapsed: a decree-law that lapsed unconverted"),
-                        ("probable", "probable: Normattiva lists the state act as repealed but serves it as in force"),
-                        ("unconfirmed", "unconfirmed: the article or comma is absent, but a reading did not confirm "
-                                        "the reference is wrong (data/region-reviews.json)")):
+    for tier, label in APART:
         for res in S.ORDER + ["act-repeal-listed"]:
             rs = [r for r in rows if r["tier"] == tier and r["result"] == res]
             if rs:

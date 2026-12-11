@@ -11,7 +11,7 @@
 <text x="640.0" y="400.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#59636e" text-anchor="middle">Every state and regional act, checked by a proof checker</text>
 <text x="310.0" y="500.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#1f2328" text-anchor="middle">256,926</text>
 <text x="310.0" y="534.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#59636e" text-anchor="middle">state and regional acts</text>
-<text x="640.0" y="500.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#1f2328" text-anchor="middle">46,358</text>
+<text x="640.0" y="500.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#1f2328" text-anchor="middle">40,450</text>
 <text x="640.0" y="534.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#59636e" text-anchor="middle">broken references</text>
 <text x="970.0" y="500.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#1f2328" text-anchor="middle">179,989</text>
 <text x="970.0" y="534.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#59636e" text-anchor="middle">theorems in Lean</text>

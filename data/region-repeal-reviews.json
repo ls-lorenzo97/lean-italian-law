@@ -1,0 +1,243 @@
+{
+ "about": "Laws the regional sources mark as repealed whose own note says the repeal is partial or waits for an event it does not date. A reference to such a law is not counted as a fault when it names the part left standing, or the law of a conditional repeal: it is reported apart as \"repeal in doubt\" (tools/regions/region_findings.py). partial: kept lists the articles [number, suffix rank] the repeal leaves standing; null when the note names a Title or a subject and no articles and the law's text does not show which they are, so every reference is in doubt; a reference to the law as a whole is always in doubt. conditional: the event. note: the source's words. provisions: an article [number, suffix rank] whose own note says it is repealed from an event it does not date (found by reading the article notes of the faults that carry a condition). Found by reading the 99 repeal notes that carry an exception or a condition; the conditions the notes date (\"a decorrere dal 1 ottobre 2002\") are not here: those repeals happened.",
+ "partial": [
+  {
+   "target": "legge.regionale.trentino.alto.adige:1993-03-05;4",
+   "kept": null,
+   "why": "The repeal leaves Title II and fifteen articles standing; the note does not say which articles Title II holds, and the source gives no text of the law.",
+   "note": "Legge abrogata dall’art. 19, comma 21 della l.r. 23 ottobre 1998, n. 10 eccettuati il Titolo II e gli articoli 13, 16, 17, 19, 21, 29, 32, 33, comma 2, 36, 39, 58, 67, 68, 69 e 75."
+  },
+  {
+   "target": "legge.regionale.calabria:1985-03-28;13",
+   "kept": [
+    [
+     65,
+     0
+    ]
+   ],
+   "why": "The repeal leaves Title VIII standing. The source's current text of the law holds one article, 65 (promotion of tourism): that is the part left.",
+   "note": "Legge abrogata dall’art. 39 della L.R. 05 aprile 2008, n. 8 e successive modifiche ed integrazioni ad esclusione del Titolo VIII"
+  },
+  {
+   "target": "legge.regionale.sardegna:1991-10-31;35",
+   "kept": [
+    [
+     33,
+     0
+    ],
+    [
+     34,
+     0
+    ],
+    [
+     35,
+     0
+    ],
+    [
+     36,
+     0
+    ]
+   ],
+   "why": "The repeal leaves articles 33 to 36 standing.",
+   "note": "Legge abrogata dall'art. 43, comma 1, legge regionale 18 maggio 2006, n. 5, ad esclusione degli articoli 33, 34, 35 e 36, a decorrere dal 07 giugno 2006, ai sensi dell'art. 43 della medesima legge."
+  },
+  {
+   "target": "legge.regionale.sardegna:1984-05-14;21",
+   "kept": [
+    [
+     13,
+     0
+    ]
+   ],
+   "why": "Article 13 is repealed only from the day a notice is published, which the note does not date.",
+   "note": "La presente legge è stata abrogata dall'art. 47, comma 1, L.R. 23 maggio 2008, n. 6, ad esclusione dell'art. 13, abrogato dal comma 2 del medesimo articolo con la decorrenza ivi indicata."
+  },
+  {
+   "target": "legge.regionale.puglia:1979-04-17;22",
+   "kept": null,
+   "why": "Repealed in 1988 and brought back into force by l.r. 10/1993; the note that reports a later repeal names another law, and the source's own record says the law is not repealed.",
+   "note": "Pubblicata nel B.U. Puglia 26 aprile 1979, n. 30. La presente legge, pur abrogata dall'art. 18 della l.r. 11 febbraio 1988, n. 6 \"Bilancio di previsione per l'esercizio finanziario 1988 e bilancio pluriennale 1988/1990 della Regione Puglia\", a dar data dal 10 gennaio 1988, rivive per effetto dell'articolo unico della l.r. 23 giugno 1993, n. 10 \"Rergime transitorio per l'espletamento delle funzioni regionali in materia di musei, biblioteche ed archivi\" Legge già abrogata dall'art. 18 della l.r. 6/88, è stata richiamata in vigore dalla l.r. 10/93. La l.r. 10/1979 è stata successivamente abrogata dalla l.r. 17/2013, art. 25, c.1, lett. a) [Abrogato: No nella scheda; nota sul titolo: Legge già a"
+  },
+  {
+   "target": "legge.regionale.puglia:1972-09-05;9",
+   "kept": [
+    [
+     2,
+     0
+    ]
+   ],
+   "why": "The note says the law lives again only for the identification of mountain areas (l.r. 20/2004, art. 3): in the law's text that is article 2, which lists them.",
+   "note": "* La presente legge rivive limitatamente alla identificazione dei territori momtani ai sensi del comma 1 dell'art. 3 della l.r. 4 novembre 2004, n. 20 \"Nuove norme in materia di riordino delle Comunità montane\". legge abrogata dalla l.r. 12/1999, art. 32"
+  },
+  {
+   "target": "legge.regionale.campania:1991-07-04;11",
+   "kept": [
+    [
+     25,
+     0
+    ]
+   ],
+   "why": "The repeal leaves article 25 standing.",
+   "note": "Avvertenze: la presente legge, pubblicata nel Bollettino Ufficiale della Regione n. 29 del 5 luglio 1991, è stata abrogata dapprima dall'articolo 2, comma 2 della legge regionale 6 agosto 2010, n. 8 (Norme per garantire l'efficienza e l'efficacia dell'organizzazione della Giunta regionale e delle nomine di competenza del Consiglio regionale) a decorrere dalla data di entrata in vigore delle norme regolamentari di cui al comma 1 del suddetto articolo 2 in seguito l'articolo 28, comma 1, lettera a) della legge regionale 15 maggio 2024, n. 6 ha ribadito l'abrogazione della presente legge ad eccezione dell'articolo 25. Testo abrogato PDF"
+  },
+  {
+   "target": "legge.regionale.campania:2012-03-30;5",
+   "kept": [
+    [
+     9,
+     0
+    ],
+    [
+     10,
+     0
+    ]
+   ],
+   "why": "The repeal leaves articles 9 and 10 standing.",
+   "note": "Avvertenze: la presente legge, pubblicata nel bollettino ufficiale n. 22 del 10 aprile 2012, è stata abrogata dall'articolo 16, comma 2 della legge regionale 16 ottobre 2025, n. 21 (Disposizioni in materia di agricoltura sociale, fattorie sociali, bonifica e in materia di lavoro e formazione professionale) ad eccezione degli articoli 9 e 10. Testo abrogato PDF"
+  },
+  {
+   "target": "legge.regionale.liguria:2008-07-04;24",
+   "kept": [],
+   "why": "The repeal leaves annex A standing: the law as a whole is not gone, its articles are.",
+   "note": "(Abrogata dall' art. 16 della L.R. 12 aprile 2011, n. 7 , ad eccezione dell'Allegato A) Allegato A: AMBITI TERRITORIALI Note: (1) Atlante statistico dei comuni (ISTAT 2006) (2) Annuario statistico regionale Liguria 2007 (Regione Liguria 2007)"
+  },
+  {
+   "target": "legge.regionale.lazio:1985-05-03;59",
+   "kept": [
+    [
+     10,
+     0
+    ],
+    [
+     27,
+     0
+    ]
+   ],
+   "why": "The repeal leaves article 10 and article 27, comma 1, standing.",
+   "note": "(2) Legge abrogata dall'articolo 59, comma 1, lettera e), della legge regionale 6 agosto 2007, n. 13, a decorrere, ai sensi del comma 1bis del medesimo articolo 59, dalla data di entrata in vigore del regolamento riguardante la materia disciplinata dalla presente legge. Ciò si è verificato con l'emanazione del regolamento 24 ottobre 2008, n. 18, il cui articolo 16 comma 1, lettera a), ha espressamene disposto l'abrogazione della presente legge, ad esclusione dell'articolo 10 e del comma 1 dell'articolo 27, in quanto attinenti alla materia urbanistica"
+  },
+  {
+   "target": "legge.regionale.liguria:1978-03-08;16",
+   "kept": [
+    [
+     18,
+     0
+    ]
+   ],
+   "why": "The 1997 repeal left article 18 standing, and the note does not say that a later law repealed it.",
+   "note": "Ad esclusione dell'articolo 18, i restati articoli sono stati abrogati, salvo norma transitoria, dalla legge regionale 4 settembre 1997, n. 36. Si veda infine l'articolo 2 della legge regionale 1 luglio 2024, n. 9, fermi restando gli effetti abrogativi già prodotti in precedenza."
+  },
+  {
+   "target": "legge.regionale.lazio:1977-11-08;43",
+   "kept": null,
+   "why": "The repeal waits for a committee to be set up and leaves standing the provisions that l.r. 6/1993, art. 6, recalls; the note does not name them.",
+   "note": "(2) Ai sensi dell'articolo 8, comma 1, lettera a) della legge regionale 31 gennaio 2002, n. 5, la presente legge è abrogata a decorrere dalla data di costituzione del comitato regionale dei lavori pubblici istituito dalla l.r. 5/2002 ad eccezione delle disposizioni richiamate nell'articolo 6 della legge regionale 22 gennaio 1993, n. 6 e successive modificazioni che continuano ad applicarsi alla terza sezione del comitato tecnico consultivo regionale istituita con la medesima legge regionale n. 6/1993. Le disposizioni della presente legge che disciplinano la composizione, il funzionamento e le competenze della prima sezione del comitato tecnico consultivo regionale per l'urbanistica, l'assett"
+  }
+ ],
+ "conditional": [
+  {
+   "target": "legge.regionale.marche:1974-11-21;42",
+   "why": "Repealed from the end of the winding-up of Finanziaria regionale Marche spa, which the note does not date.",
+   "note": "Abrogata, con effetto dalla conclusione della procedura di liquidazione della Finanziaria regionale Marche spa, dall'art. 12, l.r. 1 giugno 1999, n. 17."
+  },
+  {
+   "target": "legge.regionale.marche:1981-06-08;12",
+   "why": "Repealed from the end of the winding-up of Finanziaria regionale Marche spa, which the note does not date.",
+   "note": "Abrogata, con effetto dalla conclusione della procedura di liquidazione della Finanziaria regionale Marche spa, dall'art. 12, l.r. 1 giugno 1999, n. 17."
+  },
+  {
+   "target": "legge.regionale.marche:1991-07-16;17",
+   "why": "Repealed from the end of the winding-up of Finanziaria regionale Marche spa, which the note does not date.",
+   "note": "Abrogata, con effetto dalla conclusione della procedura di liquidazione della Finanziaria regionale Marche spa, dall'art. 12, l.r. 1 giugno 1999, n. 17."
+  },
+  {
+   "target": "legge.regionale.lazio:1987-01-14;8",
+   "why": "Repealed from the end of the transformation or extinction of the IPAB, which the note does not date.",
+   "note": "(2) Legge abrogata dall'articolo 24, comma 2, lettera a), della legge regionale 22 febbraio 2019, n. 2 a decorrere dalla conclusione dei procedimenti di trasformazione o estinzione delle IPAB, ai sensi del medesimo comma 2 dell'articolo 24 della l.r. 2/2019"
+  },
+  {
+   "target": "legge.regionale.lazio:1986-09-12;42",
+   "why": "Repealed from the entry into force of rules on a training curriculum, which the note does not date.",
+   "note": "(2) Legge abrogata dall'articolo 90, comma 1, lettera a), della legge regionale 7 giugno 1999, n. 6 a decorrere dalla data di entrata in vigore delle norme che, ai sensi dell'articolo 17 della legge regionale 24 giugno 1980, n. 87 definiscono l'ordinamento didattico sulla formazione degli assistenti domiciliari e dei servizi tutelari."
+  },
+  {
+   "target": "legge.regionale.lazio:1983-01-31;12",
+   "why": "Repealed from the entry into force of the regulation of l.r. 21/2001, art. 3, which the note does not date.",
+   "note": "(2) Legge abrogata dall'articolo 12, comma 1 della legge regionale 3 agosto 2001, n. 21, con effetto dalla data di entrata in vigore del regolamento di cui all'articolo 3 della stessa l.r. 21/2001"
+  },
+  {
+   "target": "legge.regionale.lazio:1985-06-06;90",
+   "why": "Repealed from the entry into force of the regulation of l.r. 21/2001, art. 3, which the note does not date.",
+   "note": "(2) Legge abrogata dall'articolo 12, comma 1 della legge regionale 3 agosto 2001, n. 21 con effetto dalla data di entrata in vigore del regolamento di cui all'articolo 3 della stessa l.r. 21/2001"
+  },
+  {
+   "target": "legge.regionale.lazio:1988-07-28;44",
+   "why": "Repealed from the entry into force of the regulation of l.r. 21/2001, art. 3, which the note does not date.",
+   "note": "(2) Legge abrogata dall'articolo 12, comma 1 della legge regionale 3 agosto 2001, n. 21 con effetto dalla data di entrata in vigore del regolamento di cui all'articolo 3 della stessa l. r. 21/2001."
+  },
+  {
+   "target": "legge.regionale.lazio:1991-02-13;8",
+   "why": "Repealed from the appointment of a director general, which the note does not date.",
+   "note": "(4) Legge abrogata dall'articolo 21, comma 3, lettera b) della legge regionale 1 settembre 1999, n. 16, con effetto dalla nomina del direttore generale previsto dall'articolo 10 della stessa legge regionale 16/1999"
+  },
+  {
+   "target": "legge.regionale.lazio:1989-01-03;1",
+   "why": "Repealed from the day an agency is set up, which the note does not date.",
+   "note": "(2) Legge abrogata dall'articolo 43, comma 2, della legge regionale 18 febbraio 2002, n. 6, con effetto dalla data di costituzione dell'ASAP di cui all'articolo 27 della stessa legge; dalla medesima data è stato sciolto IRFOD, ai sensi del comma 9bis dell'articolo 27, aggiunto dall'articolo 28, comma 1, l.r. n. 2 del 2003"
+  },
+  {
+   "target": "legge.regionale.sardegna:1975-07-07;27",
+   "why": "Repealed from the day of a convention, which the note does not date.",
+   "note": "Legge abrogata dall'art. 68, comma 1, lettera h), legge regionale 2 agosto 2006, n. 11, unitamente al capitolato speciale allegato, a decorrere dalla data della convenzione, stipulata ai sensi dell’articolo 54 (ai sensi dell'art. 68, comma 1, lettera h), della medesima legge regionale)."
+  },
+  {
+   "target": "legge.regionale.sardegna:1984-01-26;7",
+   "why": "Repealed from the day a notice is published (l.r. 6/2008, art. 47, comma 3), which the note does not date.",
+   "note": "Legge abrogata dall'art. 47, comma 3, legge regionale 23 maggio 2008, n. 6, a decorrere dalla data indicata nel citato art. 47, comma 3, della medesima legge."
+  },
+  {
+   "target": "legge.regionale.piemonte:1983-03-28;9",
+   "why": "Repealed from the day of a regional measure under d.lgs. 502/1992, art. 5, comma 2, which the note does not date.",
+   "note": "La legge è abrogata a decorrere dalla data del provvedimento regionale di cui all'articolo 5, comma 2, del decreto legislativo 30 dicembre 1992, n. 502 e s.m.i.; La legge è stata abrogata dal comma 2 dell'articolo 47 della legge regionale 8 del 1995."
+  },
+  {
+   "target": "legge.regionale.puglia:1981-08-31;49",
+   "why": "Repealed from the entry into force of two regulations (l.r. 17/2003, art. 43; l.r. 19/2006, art. 64), which the note does not date.",
+   "note": "Pubblicata nel B.U.R. Puglia 7 settembre 1981, n. 79, S.O. La presente legge è stata abrogata sia dall'art. 48, comma 2, l.r. 25 agosto 2003, n. 17, a decorrere dall'entrata in vigore del regolamento previsto dall'art. 43 della stessa legge (vedi anche, per le norme transitorie, il comma 3 del suddetto art. 48), che dall'art. 70, comma 5, lettera a), l.r. 10 luglio 2006, n. 19, a decorrere dall'entrata in vigore del regolamento previsto dall'art. 64 della stessa legge (vedi anche, per le norme transitorie, il comma 6 del suddetto art. 70; il comma 3 del medesimo articolo ha in pari tempo abrogato la citata l.r. n. 17/2003). Legge già abrogata dalla l.r. 17/2003, è stata nuovamente abrogata d"
+  },
+  {
+   "target": "legge.regionale.puglia:1987-09-07;26",
+   "why": "Repealed from the entry into force of two regulations (l.r. 17/2003, art. 43; l.r. 19/2006, art. 64), which the note does not date.",
+   "note": "Pubblicata nel B.U.R. Puglia 25 settembre 1987, n. 160, S.O. (*) La presente legge è stata abrogata sia dall'art. 48, comma 2, l.r. 25 agosto 2003, n. 17, a decorrere dall'entrata in vigore del regolamento previsto dall'art. 43 della stessa legge (vedi anche, per le norme transitorie, il comma 3 del suddetto art. 48), che dall'art. 70, comma 5, lettera c), l.r. 10 luglio 2006, n. 19, a decorrere dall'entrata in vigore del regolamento previsto dall'art. 64 della stessa legge (vedi anche, per le norme transitorie, il comma 6 del suddetto art. 70; il comma 3 del medesimo articolo ha in pari tempo abrogato la citata l.r. n. 17/2003). Legge abrogata dalla l.r. 19/2006, art. 70 [Abrogato: No nella"
+  }
+ ],
+ "provisions": [
+  {
+   "target": "legge.regionale.sardegna:1995-11-10;28",
+   "article": [
+    30,
+    0
+   ],
+   "why": "Repealed from the approval of the planning acts of l.r. 18/2006, art. 3, which the note does not date.",
+   "note": "Articolo abrogato dall'art. 11, comma 1, lettera f), legge regionale 6 dicembre 2006, n. 18, a decorrere dalla data di approvazione dei relativi atti di programmazione ai sensi dell'art. 3 della medesima legge (come previsto dal comma 2 del suddetto art. 11)."
+  },
+  {
+   "target": "legge.regionale.sardegna:1993-07-08;30",
+   "article": [
+    4,
+    0
+   ],
+   "why": "Repealed from the approval of the planning acts of l.r. 18/2006, art. 3, which the note does not date.",
+   "note": "Articolo abrogato dall'art. 11, comma 1, lettera c), legge regionale 6 dicembre 2006, n. 18, a decorrere dalla data di approvazione dei relativi atti di programmazione, ai sensi dell'art. 3 della stessa legge."
+  },
+  {
+   "target": "legge.regionale.sardegna:2000-07-19;14",
+   "article": [
+    10,
+    0
+   ],
+   "why": "Repealed only after the approval of the European Commission, which the note does not date.",
+   "note": "Articolo abrogato dall'art. 12, comma 1, lettera a), legge regionale 14 aprile 2006, n. 3, a decorrere dopo l'approvazione della Commissione europea (ai sensi dell'art. 14, comma 1, della medesima legge)."
+  }
+ ]
+}
