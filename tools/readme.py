@@ -741,7 +741,9 @@ NUM = {"en": ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eigh
        "it": ["Nessuna", "Una", "Due", "Tre", "Quattro", "Cinque", "Sei", "Sette", "Otto", "Nove", "Dieci"]}
 FIRST = 1970  # the years chart starts here; the few repeals before it are counted in its subtitle
 
-LICENCE = {"en": "not chosen yet.", "it": "non ancora scelta."}
+LICENCE = {"en": "[MIT](LICENSE). The texts and data taken from the sources keep the sources' terms, above.",
+           "it": "[MIT](LICENSE). I testi e i dati presi dalle fonti restano sotto i termini delle fonti, indicati "
+                 "sopra."}
 
 
 def reproduce():

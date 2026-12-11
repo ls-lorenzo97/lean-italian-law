@@ -214,4 +214,4 @@ Lean 4.36.0, core only, no dependencies. The state build takes about 21 minutes 
 
 **Method.** This is the Italian counterpart of Lexifina's [lean-us-law](https://github.com/lexifina/lean-us-law) (US federal law) and Richardson Dackam's [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (Canadian federal law). The code and the data here are independent work, written from scratch for Italian sources.
 
-**Code licence:** not chosen yet.
+**Code licence:** [MIT](LICENSE). The texts and data taken from the sources keep the sources' terms, above.

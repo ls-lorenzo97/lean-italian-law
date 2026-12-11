@@ -214,4 +214,4 @@ Lean 4.36.0, solo il nucleo, nessuna dipendenza. La compilazione delle leggi del
 
 **Metodo.** È la controparte italiana di [lean-us-law](https://github.com/lexifina/lean-us-law) di Lexifina (diritto federale degli Stati Uniti) e di [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) di Richardson Dackam (diritto federale canadese). Il codice e i dati sono un lavoro indipendente, scritto da zero per le fonti italiane.
 
-**Licenza del codice:** non ancora scelta.
+**Licenza del codice:** [MIT](LICENSE). I testi e i dati presi dalle fonti restano sotto i termini delle fonti, indicati sopra.
