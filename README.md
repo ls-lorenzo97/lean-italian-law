@@ -30,7 +30,7 @@ The Constitution, the 48 acts of Normattiva's *Codici* collection, every state a
 | of which saved by a redirect clause | 8,096 | 3,407 | 11,503 |
 | Lean theorems checked by the kernel | 105,783 | 68,233 | 174,016 |
 
-On top of these, the 48 codes are read in depth, article by article and comma by comma, with the 713 other laws they cite: 5,973 more theorems ([The codes, in depth](#the-codes-in-depth)). In all, 179,989 theorems.
+On top of these, the 48 codes are read in depth, article by article and comma by comma, with the 676 other laws they cite: 5,973 more theorems ([The codes, in depth](#the-codes-in-depth)). In all, 179,989 theorems.
 
 ## Some of the findings
 
@@ -48,7 +48,7 @@ Each row is a kernel theorem and was read against Normattiva's text; the full li
 
 ## Where the broken references come from
 
-Most references broke after they were written: 23,844 of the 25,783 in state law named a text that was in force when the citing act was made and was repealed later, and no one updated the reference. Only 429 were broken on the day they were written. The year 2008 alone, with the great simplification repeals, left 9,288 references behind. The repealing acts that left the most:
+Most references broke after they were written: 23,844 of the 25,783 in state law named a text that was in force when the citing act was made and was repealed later, and no one updated the reference. Only 429 were broken on the day they were written. The year 2008 alone, with the great simplification repeals, left 9,288 references behind in state and regional law. The repealing acts that left the most:
 
 | Repealing act | References still pointing to what it repealed |
 |---|--:|
@@ -212,6 +212,6 @@ Lean 4.36.0, core only, no dependencies. The state build takes about 21 minutes 
 
 **State law.** Fonte: Normattiva (https://www.normattiva.it), Istituto Poligrafico e Zecca dello Stato, licenza CC BY 4.0. Testo non autentico e gratuito. **Regional law.** Each Region's source, with its terms, is listed in [`docs/regions.md`](docs/regions.md#sources) and in `data/sources-regions.json`, with the hash of every file read. The laws themselves are official acts, outside copyright (l. 633/1941, art. 5).
 
-**Method.** This is the Italian counterpart of Lexifina's [lean-us-law](https://github.com/lexifina/lean-us-law) (US federal law) and Richardson Dackam's [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (Canadian federal law). The code and the data here are independent work, written from scratch for Italian sources.
+**Method.** This is the Italian counterpart of Lexifina's [lean-us-law](https://github.com/lexifina/lean-us-law) (US federal and state law) and Richardson Dackam's [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (Canadian federal law). The code and the data here are independent work, written from scratch for Italian sources.
 
 **Code licence:** [MIT](LICENSE). The texts and data taken from the sources keep the sources' terms, above.

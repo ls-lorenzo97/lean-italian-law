@@ -342,11 +342,11 @@ def page(D, X, lang):
     L.append("")
     if E:
         L.append(f"On top of these, the {D['n_codes']} codes are read in depth, article by article and comma by comma, "
-                 f"with the {N(ci['lean_acts'])} other laws they cite: {N(X['thm_codes'])} more theorems "
+                 f"with the {N(ci['acts'])} other laws they cite: {N(X['thm_codes'])} more theorems "
                  f"([The codes, in depth](#the-codes-in-depth)). In all, {N(X['thm_total'])} theorems.\n")
     else:
         L.append(f"In più, i {D['n_codes']} codici sono letti a fondo, articolo per articolo e comma per comma, "
-                 f"insieme alle {N(ci['lean_acts'])} altre leggi che citano: altri {N(X['thm_codes'])} teoremi "
+                 f"insieme alle {N(ci['acts'])} altre leggi che citano: altri {N(X['thm_codes'])} teoremi "
                  f"([I codici, a fondo](#i-codici-a-fondo)). In tutto, {N(X['thm_total'])} teoremi.\n")
 
     # --- highlights
@@ -374,14 +374,15 @@ def page(D, X, lang):
                  f"{N(X['state_faults'])} in state law named a text that was in force when the citing act was made and "
                  f"was repealed later, and no one updated the reference. Only {N(X['born'])} were broken on the day "
                  f"they were written. The year {peak} alone, with the great simplification repeals, left "
-                 f"{N(py)} references behind. The repealing acts that left the most:\n")
+                 f"{N(py)} references behind in state and regional law. The repealing acts that left the most:\n")
         L.append("| Repealing act | References still pointing to what it repealed |\n|---|--:|")
     else:
         L.append(f"Quasi tutti i rinvii si sono rotti dopo essere stati scritti: {N(X['later_state'])} dei "
                  f"{N(X['state_faults'])} nelle leggi dello Stato indicavano un testo che era in vigore quando l'atto è "
                  f"stato emanato ed è stato abrogato in seguito, senza che nessuno aggiornasse il rinvio. Solo "
                  f"{N(X['born'])} erano rotti già il giorno in cui sono stati scritti. Il solo {peak}, l'anno delle "
-                 f"grandi abrogazioni di semplificazione, ne ha lasciati {N(py)}. Gli atti abroganti che ne hanno "
+                 f"grandi abrogazioni di semplificazione, ne ha lasciati {N(py)} tra leggi dello Stato e regionali. Gli "
+                 "atti abroganti che ne hanno "
                  "lasciati di più:\n")
         L.append("| Atto abrogante | Rinvii che puntano ancora a ciò che ha abrogato |\n|---|--:|")
     for urn, cnt in X["repealers"]:
@@ -686,7 +687,7 @@ def page(D, X, lang):
                  "[`docs/regions.md`](docs/regions.md#sources) and in `data/sources-regions.json`, with the hash of "
                  "every file read. The laws themselves are official acts, outside copyright (l. 633/1941, art. 5).\n")
         L.append("**Method.** This is the Italian counterpart of Lexifina's "
-                 "[lean-us-law](https://github.com/lexifina/lean-us-law) (US federal law) and Richardson Dackam's "
+                 "[lean-us-law](https://github.com/lexifina/lean-us-law) (US federal and state law) and Richardson Dackam's "
                  "[lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (Canadian federal law). "
                  "The code and the data here are independent work, written from scratch for Italian sources.\n")
         L.append(f"**Code licence:** {LICENCE['en']}\n")
@@ -696,7 +697,7 @@ def page(D, X, lang):
                  "`data/sources-regions.json`, con l'impronta di ogni file letto. Le leggi sono atti ufficiali, "
                  "esclusi dal diritto d'autore (l. 633/1941, art. 5).\n")
         L.append("**Metodo.** È la controparte italiana di [lean-us-law](https://github.com/lexifina/lean-us-law) di "
-                 "Lexifina (diritto federale degli Stati Uniti) e di "
+                 "Lexifina (diritto federale e statale degli Stati Uniti) e di "
                  "[lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) di Richardson Dackam "
                  "(diritto federale canadese). Il codice e i dati sono un lavoro indipendente, scritto da zero per le "
                  "fonti italiane.\n")

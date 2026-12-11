@@ -417,7 +417,7 @@ Numbering of the cited acts, proved the same way as for the codes: 3 order break
 
 Checked by Claude, not by a person: a random sample of 100 checked citations (seed 20261209) was read against the citing text and the cited article: **100 of 100 correct** (right act, right article; 95% lower bound 96.3%). All 168 findings were re-read against the downloaded text: **168 of 168 confirmed**. See [`results/cited-verdicts.json`](../results/cited-verdicts.json).
 
-The 25 most cited of the 713 acts; all are in [`results/cited-acts.csv`](../results/cited-acts.csv).
+The 25 most cited of the 713 texts (the 676 acts and their annexes); all are in [`results/cited-acts.csv`](../results/cited-acts.csv).
 
 | Act | Part | Articles | Repealed | Citations | Consolidated to |
 |---|---|---:|---:|---:|---|

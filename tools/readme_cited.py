@@ -157,7 +157,7 @@ def section(short=None) -> list:
                  "confirmed**. See [`results/cited-verdicts.json`](results/cited-verdicts.json).\n")
     top = sorted(acts, key=lambda a: -int(a["citations"]))[:TOP_ACTS]
     if len(top) < len(acts):
-        L.append(f"The {len(top)} most cited of the {len(acts):,} acts; all are in "
+        L.append(f"The {len(top)} most cited of the {len(acts):,} texts (the {c['acts']:,} acts and their annexes); all are in "
                  "[`results/cited-acts.csv`](results/cited-acts.csv).\n")
     L.append("| Act | Part | Articles | Repealed | Citations | Consolidated to |\n|---|---|---:|---:|---:|---|")
     for a in top:

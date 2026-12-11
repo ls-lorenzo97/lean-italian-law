@@ -30,7 +30,7 @@ La Costituzione, i 48 atti della raccolta *Codici* di Normattiva, ogni atto stat
 | di cui salvati da una clausola di rinvio | 8.096 | 3.407 | 11.503 |
 | Teoremi di Lean verificati dal kernel | 105.783 | 68.233 | 174.016 |
 
-In più, i 48 codici sono letti a fondo, articolo per articolo e comma per comma, insieme alle 713 altre leggi che citano: altri 5.973 teoremi ([I codici, a fondo](#i-codici-a-fondo)). In tutto, 179.989 teoremi.
+In più, i 48 codici sono letti a fondo, articolo per articolo e comma per comma, insieme alle 676 altre leggi che citano: altri 5.973 teoremi ([I codici, a fondo](#i-codici-a-fondo)). In tutto, 179.989 teoremi.
 
 ## Alcuni risultati
 
@@ -48,7 +48,7 @@ Ogni riga è un teorema verificato dal kernel ed è stata riletta sul testo di N
 
 ## Da dove vengono i rinvii rotti
 
-Quasi tutti i rinvii si sono rotti dopo essere stati scritti: 23.844 dei 25.783 nelle leggi dello Stato indicavano un testo che era in vigore quando l'atto è stato emanato ed è stato abrogato in seguito, senza che nessuno aggiornasse il rinvio. Solo 429 erano rotti già il giorno in cui sono stati scritti. Il solo 2008, l'anno delle grandi abrogazioni di semplificazione, ne ha lasciati 9.288. Gli atti abroganti che ne hanno lasciati di più:
+Quasi tutti i rinvii si sono rotti dopo essere stati scritti: 23.844 dei 25.783 nelle leggi dello Stato indicavano un testo che era in vigore quando l'atto è stato emanato ed è stato abrogato in seguito, senza che nessuno aggiornasse il rinvio. Solo 429 erano rotti già il giorno in cui sono stati scritti. Il solo 2008, l'anno delle grandi abrogazioni di semplificazione, ne ha lasciati 9.288 tra leggi dello Stato e regionali. Gli atti abroganti che ne hanno lasciati di più:
 
 | Atto abrogante | Rinvii che puntano ancora a ciò che ha abrogato |
 |---|--:|
@@ -212,6 +212,6 @@ Lean 4.36.0, solo il nucleo, nessuna dipendenza. La compilazione delle leggi del
 
 **Leggi dello Stato.** Fonte: Normattiva (https://www.normattiva.it), Istituto Poligrafico e Zecca dello Stato, licenza CC BY 4.0. Testo non autentico e gratuito. **Leggi regionali.** La fonte di ogni Regione, con le sue condizioni, è elencata in [`docs/regions.md`](docs/regions.md#sources) e in `data/sources-regions.json`, con l'impronta di ogni file letto. Le leggi sono atti ufficiali, esclusi dal diritto d'autore (l. 633/1941, art. 5).
 
-**Metodo.** È la controparte italiana di [lean-us-law](https://github.com/lexifina/lean-us-law) di Lexifina (diritto federale degli Stati Uniti) e di [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) di Richardson Dackam (diritto federale canadese). Il codice e i dati sono un lavoro indipendente, scritto da zero per le fonti italiane.
+**Metodo.** È la controparte italiana di [lean-us-law](https://github.com/lexifina/lean-us-law) di Lexifina (diritto federale e statale degli Stati Uniti) e di [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) di Richardson Dackam (diritto federale canadese). Il codice e i dati sono un lavoro indipendente, scritto da zero per le fonti italiane.
 
 **Licenza del codice:** [MIT](LICENSE). I testi e i dati presi dalle fonti restano sotto i termini delle fonti, indicati sopra.
