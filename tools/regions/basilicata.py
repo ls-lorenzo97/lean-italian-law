@@ -12,8 +12,8 @@ ASP.NET form:
     the text as Word HTML (footnotes as Word footnotes).
 
   python3 -I tools/regions/basilicata.py fetch     # 56 year lists + one page per Codice
-  python3 -I tools/regions/basilicata.py parse     # -> regioni/model/basilicata.jsonl.gz
-  python3 -I tools/regions/basilicata.py sources   # -> regioni/sources/basilicata.json
+  python3 -I tools/regions/basilicata.py parse     # -> $REGIONI_OUT/model/basilicata.jsonl.gz
+  python3 -I tools/regions/basilicata.py sources   # -> $REGIONI_OUT/sources/basilicata.json
 
 Only the law panel of each page is kept (data/raw/regions/basilicata/codice/).
 """

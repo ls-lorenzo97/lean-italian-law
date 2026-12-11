@@ -407392,7 +407392,7 @@
   "gu_catalogue": {
    "added": 14,
    "index": {
-    "built_by": "tools/regions/gu_regioni.py index (another thread)",
+    "built_by": "tools/regions/gu_regioni.py index",
     "bytes": 10430897,
     "file": "sources/gu-regioni-index.json",
     "sha256": "627990897aba2703adbde5a10b2711616f4abc7c7f94a14fc6137a6e9dddd790",
@@ -407425,7 +407425,7 @@
   "gu_catalogue": {
    "added": 81,
    "index": {
-    "built_by": "tools/regions/gu_regioni.py index (another thread)",
+    "built_by": "tools/regions/gu_regioni.py index",
     "bytes": 10430897,
     "file": "sources/gu-regioni-index.json",
     "sha256": "627990897aba2703adbde5a10b2711616f4abc7c7f94a14fc6137a6e9dddd790",
@@ -468523,7 +468523,7 @@
   "gu_catalogue": {
    "added": 1,
    "index": {
-    "built_by": "tools/regions/gu_regioni.py index (another thread)",
+    "built_by": "tools/regions/gu_regioni.py index",
     "bytes": 10430897,
     "file": "sources/gu-regioni-index.json",
     "sha256": "627990897aba2703adbde5a10b2711616f4abc7c7f94a14fc6137a6e9dddd790",
@@ -638355,7 +638355,7 @@
   "gu_catalogue": {
    "added": 811,
    "index": {
-    "built_by": "tools/regions/gu_regioni.py index (another thread)",
+    "built_by": "tools/regions/gu_regioni.py index",
     "bytes": 10430897,
     "file": "sources/gu-regioni-index.json",
     "sha256": "627990897aba2703adbde5a10b2711616f4abc7c7f94a14fc6137a6e9dddd790",

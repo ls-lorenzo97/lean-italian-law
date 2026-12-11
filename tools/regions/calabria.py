@@ -8,8 +8,8 @@ each law its number, date, title, publication date and TESTO = "vigente" or
 with the amending history in footnotes), at /bdf/api/BDF?numero=N&anno=Y.
 
   python3 -I tools/regions/calabria.py fetch     # 13 lists + one PDF per law
-  python3 -I tools/regions/calabria.py parse     # -> regioni/model/calabria.jsonl.gz
-  python3 -I tools/regions/calabria.py sources   # -> regioni/sources/calabria.json
+  python3 -I tools/regions/calabria.py parse     # -> $REGIONI_OUT/model/calabria.jsonl.gz
+  python3 -I tools/regions/calabria.py sources   # -> $REGIONI_OUT/sources/calabria.json
 
 The PDF body is set in 10 pt, footnotes in 8 pt and footnote marks in 5-6.5 pt:
 the text of the commi is the body only, the footnotes (amendment notes) are kept

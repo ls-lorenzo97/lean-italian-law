@@ -36,7 +36,7 @@ STAMPA = G + "/atto/stampa/regioni/originario"
 FIRST_YEAR, LAST_YEAR = 1988, 2026
 NAME = "gu-regioni"
 
-# the emettitore as the GU prints it -> the region names of PIANO.md
+# the emettitore as the GU prints it -> the region names of the common format
 EMETTITORE = {"abruzzo": ["REGIONE ABRUZZO"], "molise": ["REGIONE MOLISE"],
               # Lazio: only what the Consiglio's banca dati lacks (regolamenti, leggi statutarie)
               "lazio": ["REGIONE LAZIO"],

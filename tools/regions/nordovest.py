@@ -2,7 +2,7 @@
 Lombardia, Veneto, Valle d'Aosta): a polite HTTP client that keeps every
 answer on disk, a provenance log, and the writer of the common format.
 
-Rules kept by the client (see regioni/PIANO.md):
+Rules kept by the client (see the common format in docs/regions.md):
   - one request at a time per host, at least PAUSE seconds apart;
   - the User-Agent names the project;
   - TLS is always verified (the default SSL context);
@@ -37,7 +37,7 @@ UA = "lean-italian-law/0.3 (open-data research)"
 PAUSE = 1.0
 RAW = os.path.join(ROOT, "data", "raw", "regions")
 MODEL = os.path.join(ROOT, "data", "model", "regions")
-SHARED = "/mnt/project-files/regioni"
+SHARED = os.environ.get("REGIONI_OUT", os.path.join(ROOT, "data", "raw", "regioni"))  # the shared folder
 
 
 class Blocked(Exception):

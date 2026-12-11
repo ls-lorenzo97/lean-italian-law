@@ -32,7 +32,7 @@ UA = "lean-italian-law/0.3 (open-data research)"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(ROOT, "data", "raw", "regions")
 MODEL = os.path.join(ROOT, "data", "model", "regions")
-SHARED = "/mnt/project-files/regioni"
+SHARED = os.environ.get("REGIONI_OUT", os.path.join(ROOT, "data", "raw", "regioni"))  # the shared folder
 # REGIONS_LOCAL=1: a trial run, nothing is copied to the shared folder
 SHARE = not os.environ.get("REGIONS_LOCAL")
 
@@ -160,7 +160,7 @@ def _notes_of(x: dict) -> None:
 
 
 def finalize(law: dict) -> dict:
-    """The details of the common format that every converter shares (PIANO.md, 10 Dec 10:35):
+    """The details of the common format that every converter shares (docs/regions.md):
     an id for every article and an id unique within its article for every comma, the
     source's notes as lists, "Articolo unico" as article 1, "r" always present."""
     from desig import parse_desig

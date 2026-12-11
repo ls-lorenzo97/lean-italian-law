@@ -12,8 +12,8 @@ So: text = original, status = unknown (left empty, said in the report),
 version = the law's date.
 
   python3 -I tools/regions/sicilia.py fetch     # L_<yyyy>_<nnn>.htm, year by year
-  python3 -I tools/regions/sicilia.py parse     # -> regioni/model/sicilia.jsonl.gz
-  python3 -I tools/regions/sicilia.py sources   # -> regioni/sources/sicilia.json
+  python3 -I tools/regions/sicilia.py parse     # -> $REGIONI_OUT/model/sicilia.jsonl.gz
+  python3 -I tools/regions/sicilia.py sources   # -> $REGIONI_OUT/sources/sicilia.json
 
 There is no index of the files (the folder listing is forbidden), so each year
 is read from n. 1 upwards until 6 numbers in a row are missing.

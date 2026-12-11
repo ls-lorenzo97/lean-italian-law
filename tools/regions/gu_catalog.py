@@ -1,9 +1,8 @@
 """Catalogue entries from the Gazzetta Ufficiale, 3a Serie Speciale (Regioni).
 
 Regional laws and regulations are republished in the GU's regional series
-since 1988. Another thread of this project built an index of that series
-(tools/regions/gu_regioni.py index -> /mnt/project-files/regioni/sources/
-gu-regioni-index.json: for each act the GU date and number, the editorial code,
+since 1988. tools/regions/gu_regioni.py index builds an index of that series
+(sources/gu-regioni-index.json in the shared folder: for each act the GU date and number, the editorial code,
 the issuing Region, the heading "LEGGE REGIONALE 12 agosto 1987 , n. 78" and
 the title). This module reads that file, without any request, and gives:
 
@@ -22,7 +21,8 @@ import json
 import os
 import re
 
-INDEX = "/mnt/project-files/regioni/sources/gu-regioni-index.json"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+INDEX = os.path.join(os.environ.get("REGIONI_OUT", os.path.join(ROOT, "data", "raw", "regioni")), "sources", "gu-regioni-index.json")
 PAGE = ("https://www.gazzettaufficiale.it/atto/regioni/caricaDettaglioAtto/originario?"
         "atto.dataPubblicazioneGazzetta={d}&atto.codiceRedazionale={c}")
 ISSUERS = {"lombardia": "REGIONE LOMBARDIA", "veneto": "REGIONE VENETO", "liguria": "REGIONE LIGURIA",
@@ -42,7 +42,7 @@ def read_index(path: str = INDEX) -> dict:
 def index_provenance(path: str = INDEX) -> dict:
     with open(path, "rb") as f:
         data = f.read()
-    return {"file": "sources/gu-regioni-index.json", "built_by": "tools/regions/gu_regioni.py index (another thread)",
+    return {"file": "sources/gu-regioni-index.json", "built_by": "tools/regions/gu_regioni.py index",
             "site": "https://www.gazzettaufficiale.it", "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 
 

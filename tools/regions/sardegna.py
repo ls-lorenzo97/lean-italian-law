@@ -7,8 +7,8 @@ each law has a current version rendered as Akoma Ntoso 3.0 (LEOS), and the
 laws not yet converted ("XML", "SGML") only as a PDF.
 
   python3 -I tools/regions/sardegna.py fetch      # list + one rendering (or PDF) + vigenze per law
-  python3 -I tools/regions/sardegna.py parse      # -> regioni/model/sardegna.jsonl.gz
-  python3 -I tools/regions/sardegna.py sources    # -> regioni/sources/sardegna.json
+  python3 -I tools/regions/sardegna.py parse      # -> $REGIONI_OUT/model/sardegna.jsonl.gz
+  python3 -I tools/regions/sardegna.py sources    # -> $REGIONI_OUT/sources/sardegna.json
 
 Raw files go to data/raw/regions/sardegna/ (not committed); fetch resumes
 where it stopped. One request at a time, at least one second apart.

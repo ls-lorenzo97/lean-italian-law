@@ -6,7 +6,8 @@
 For each region: runs its converter (data/raw/regions/<r> -> data/model/regions/<r>.jsonl.gz),
 writes data/model/regions/sources/<r>.json (every request: URL, time, status, bytes, SHA-256,
 plus the source's licence and notes) and data/model/regions/report-centro-sud.json/.md.
-With --shared, copies the models and provenance to /mnt/project-files/regioni/{model,sources}/.
+With --shared, copies the models and provenance to {model,sources}/ in the shared folder
+($REGIONI_OUT, by default data/raw/regioni).
 
 The numbering check lists, year by year, the law numbers missing between 1 and the highest
 number held. The Gazzetta Ufficiale check compares the laws held with the laws the GU 3a Serie
@@ -153,7 +154,7 @@ SOURCES.update({
         "\"regolamento\", altrimenti decreto.presidente.provincia; l'intestazione resta nel campo form.",
         "La GU archivia sotto Bolzano anche atti della Regione Trentino-Alto Adige (leggi regionali, decreti del "
         "Presidente della Regione): non presi qui (other_level).",
-        "Chiave: legge.provinciale.provincia.bolzano:aaaa-mm-gg;n, issuer provincia.bolzano (nome di PIANO.md)."],
+        "Chiave: legge.provinciale.provincia.bolzano:aaaa-mm-gg;n, issuer provincia.bolzano (nome del formato comune)."],
         "Provincia di Bolzano, LexBrowser (lexbrowser.provinz.bz.it): HTTP 500 on the home page"),
 })
 
@@ -316,12 +317,12 @@ def _n(x) -> str:
 
 
 def write_md(report: dict, path: str, which: str = "centro-sud") -> None:
-    """The short report of regioni/PIANO.md, in Italian: how many acts, how many live, the period,
+    """The short report of each download, in Italian: how many acts, how many live, the period,
     what is missing and why, the link forms."""
     names = REPORTS[which]["names"]
     out = ["# " + REPORTS[which]["title"], "",
-           ", ".join(names.values()) + ". Dati in /mnt/project-files/regioni/model/<regione>.jsonl.gz, "
-           "provenienza (ogni richiesta con URL, ora, stato, byte, SHA-256) in /mnt/project-files/regioni/sources/<regione>.json. "
+           ", ".join(names.values()) + ". Dati in model/<regione>.jsonl.gz, "
+           "provenienza (ogni richiesta con URL, ora, stato, byte, SHA-256) in sources/<regione>.json. "
            f"Codice: tools/regions/ ({REPORTS[which]['code']}), solo libreria standard.", ""]
     out += ["| Regione | Fonte | Atti | Vigenti | Abrogati | Senza stato | Periodo | Articoli | Commi |",
             "|---|---|---|---|---|---|---|---|---|"]

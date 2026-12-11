@@ -3,7 +3,7 @@
   python3 -I tools/regions/sources.py
 
 One entry per Region, in the form each converter writes (tools/regions/<region>.py; the Regions
-converted in other threads drop theirs in data/raw/regions/sources/<region>.json): the site, the
+converted by the shared fetchers drop theirs in data/raw/regions/sources/<region>.json): the site, the
 terms it states, the bulk files with their SHA-256, and for sites read one page at a time the
 number of pages, their bytes and one SHA-256 over the sorted list of the pages' own SHA-256 (the
 raw pages are not committed; anyone who fetches them again can compare). Regions whose site

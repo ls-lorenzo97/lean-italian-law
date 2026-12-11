@@ -72,7 +72,7 @@ def _tagged_act(art: dict, c: dict):
     return None, None
 
 
-# Codes named by title only; the codes thread resolves them through its registry.
+# Codes named by title only; tools/codes.py resolves them through its registry.
 _CODE_NAME = re.compile(
     r"(?:(?:del|dello|della|delle|dal|dalla|dalle|al|alle|nel|nelle)\s+)?(?:(?:medesimo|stesso|citato)\s+)?"
     r"(?:codice\s+(?:di\s+procedura|della\s+strada|della\s+nautica|dell['\u2019]ambiente|del\s+consumo|"

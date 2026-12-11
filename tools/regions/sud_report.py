@@ -10,7 +10,7 @@ sources/gu-regioni-index.json (written by tools/regions/gu_regioni.py index). A 
 GU counts as present when the model has a law of the same year and number; when the dates
 differ the pair is listed apart (some are misprints of the GU, some of the source).
 
-Writes sources/report-sud.json under the shared folder (REGIONI_OUT or /mnt/project-files/regioni).
+Writes sources/report-sud.json under the shared folder (REGIONI_OUT, by default data/raw/regioni).
 """
 import collections
 import gzip

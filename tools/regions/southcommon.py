@@ -6,9 +6,9 @@
   Resumable: every downloaded file is kept under data/raw/regions/<regione>/;
             a file already there is not fetched again.
   Traced:   every request goes into the region's manifest (URL, date, bytes,
-            SHA-256, HTTP status), written to /mnt/project-files/regioni/sources/.
+            SHA-256, HTTP status), written to sources/ in the shared folder ($REGIONI_OUT, by default data/raw/regioni).
 
-The model rows follow /mnt/project-files/regioni/PIANO.md (the same shape as
+The model rows follow the common regional format of docs/regions.md (the same shape as
 tools/state/parse.py, plus status): see `law_record` and `article`.
 """
 import datetime as dt
@@ -30,7 +30,7 @@ from desig import label_of_num, parse_desig  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 RAW = os.path.join(ROOT, "data", "raw", "regions")
-SHARED = os.environ.get("REGIONI_OUT", "/mnt/project-files/regioni")
+SHARED = os.environ.get("REGIONI_OUT", os.path.join(ROOT, "data", "raw", "regioni"))  # the shared folder
 UA = "lean-italian-law/0.3 (open-data research)"
 PAUSE = 1.0
 
@@ -145,7 +145,7 @@ def file_digest(path: str) -> dict:
 
 
 def write_sources(region: str, info: dict, name: str = "") -> str:
-    """Write the provenance file /mnt/project-files/regioni/sources/<region>.json (or <name>.json).
+    """Write the provenance file sources/<region>.json (or <name>.json) in the shared folder.
     The request log (one line per HTTP request) is summarised and attached."""
     name = name or region
     raw = os.path.join(RAW, region)

@@ -5,7 +5,7 @@ User-Agent, resume from the files already on disk. A refusal (403, a WAF block p
 a login) is recorded and never worked around; TLS is always verified.
 
 Converting: the banche dati of these regions publish each law as an HTML page. The helpers below
-turn a page's text into the common model of regioni/PIANO.md (the same shape as
+turn a page's text into the common regional model (docs/regions.md; the same shape as
 tools/state/parse.py): articles with designation, heading and commi, references as the source
 marks them, repeal stubs flagged.
 """
@@ -29,14 +29,14 @@ sys.path.insert(0, os.path.dirname(HERE))
 from desig import LATIN, label_of_num, parse_desig  # noqa: E402
 
 sys.path.insert(0, HERE)
-from common import Node, tree  # noqa: E402  (the reference helpers of regioni/codice, copied here)
+from common import Node, tree  # noqa: E402  (the shared reference helpers)
 import common  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 RAW = os.path.join(ROOT, "data", "raw", "regions")
 UA = "lean-italian-law/0.3 (open-data research)"
 PAUSE = 1.0
-SHARED = "/mnt/project-files/regioni"
+SHARED = os.environ.get("REGIONI_OUT", os.path.join(ROOT, "data", "raw", "regioni"))  # the shared folder
 
 
 def sha256(b: bytes) -> str:
