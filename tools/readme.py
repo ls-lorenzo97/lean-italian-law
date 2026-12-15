@@ -791,7 +791,8 @@ python3 -I tools/state/refs.py --jobs 4                      # read and judge ev
 python3 -I tools/state/texts.py --jobs 4                     # dates, deadlines, words written twice
 python3 -I tools/state/findings.py                           # classify the findings
 python3 -I tools/state/vigenza.py                            # repeals dated before the citing act: the text in force on its date
-python3 -I tools/state/findings.py                           # again, with those readings (data/state-vigenza.json)
+python3 -I tools/state/dates.py                              # the dates on Normattiva's article pages (data/state-dates.json)
+python3 -I tools/state/findings.py                           # again, with those readings (data/state-vigenza.json, data/state-dates.json)
 python3 -I tools/state/gen_lean.py                           # write StateGen/** and results/state/**
 lake build StateGen                                          # every state act
 lake env lean AuditState.lean > results/state/axioms.txt     # axiom audit

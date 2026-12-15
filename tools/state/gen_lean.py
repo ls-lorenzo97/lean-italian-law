@@ -426,7 +426,8 @@ def main() -> None:
 
 def write_results(rows, trows, keys, acts, judged, unreadable=0) -> None:
     os.makedirs(RESULTS, exist_ok=True)
-    cols = ["id", "tier", "result", "timing", "citing", "article", "comma", "target", "d",
+    cols = ["id", "tier", "result", "timing", "text_from", "words_from", "target_ended", "timing_text",
+            "timing_words", "undated", "citing", "article", "comma", "target", "d",
             "target_comma", "detail", "repealer", "repeal_date", "cured_by", "how", "context"]
     with open(os.path.join(RESULTS, "findings.csv"), "w", newline="") as f:
         w = csv.writer(f)

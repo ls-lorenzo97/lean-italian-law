@@ -80,6 +80,7 @@ MODEL = os.path.join(ROOT, "data", "model", "state")
 REFS = os.path.join(MODEL, "refs")
 REVIEWS = os.path.join(ROOT, "data", "state-reviews.json")
 VIGENZA = os.path.join(ROOT, "data", "state-vigenza.json")
+DATES = os.path.join(ROOT, "data", "state-dates.json")
 CURES = os.path.join(ROOT, "data", "state-cures.json")
 
 
@@ -221,6 +222,70 @@ def load_vigenza(path: str = VIGENZA) -> dict:
     return {vigenza_key(r["target"], r["d"], r["comma"], r["date"]): r["in_force"] for r in doc["readings"]}
 
 
+DATED = ("act-repealed", "article-repealed", "article-missing", "comma-repealed", "comma-missing")
+DATE_COLUMNS = ("text_from", "words_from", "target_ended", "timing_text", "timing_words", "undated")
+_RANK = {2: "bis", 3: "ter", 4: "quater", 5: "quinquies", 6: "sexies", 7: "septies", 8: "octies", 9: "novies",
+         10: "decies", 11: "undecies", 12: "duodecies", 13: "terdecies", 14: "quaterdecies", 15: "quinquiesdecies"}
+
+
+def _list(x):
+    """A field of a finding: a list in the model, its JSON text (or "") in the published file."""
+    if isinstance(x, str):
+        return json.loads(x) if x else None
+    return x
+
+
+def _article(label: str) -> str:
+    """'Art. 3-bis.' -> '3bis', 'Articolo unico' -> '1': the article as Normattiva's URN writes it."""
+    if "unico" in (label or "").lower():
+        return "1"
+    m = re.match(r"^\s*Art(?:icolo|\.)?\s*(\d+)\s*-?\s*([a-z]*)", label or "", re.I)
+    return (m.group(1) + m.group(2).lower()) if m else ""
+
+
+def _designation(d) -> str:
+    """[number, rank, dot, slash] -> '42bis'; '' when the URN has no form for it (a dot or a slash)."""
+    n, r, dot, slash = d
+    if dot or slash or (r > 1 and r not in _RANK):
+        return ""
+    return str(n) + (_RANK[r] if r > 1 else "")
+
+
+def _comma(c) -> str:
+    return "" if not c else str(c[0]) + ("-" + _RANK[c[1]] if c[1] > 1 and c[1] in _RANK else "")
+
+
+def dates_keys(rows: list) -> list:
+    """For each finding, the key its dates are read and stored under, or None when it has none: a fault of a
+    result in DATED whose target names an article. The key is the reference: citing act, article and comma,
+    target act, article and comma, and "#n" when the same reference stands more than once in one comma, in
+    the order of the list. Built from the published columns, so it lacks the citing act's part (#3)."""
+    seen, out = collections.Counter(), []
+    for r in rows:
+        if r["tier"] != "fault" or r["result"] not in DATED:
+            out.append(None)
+            continue
+        d, tc = _list(r["d"]), _list(r.get("target_comma"))
+        base = (r["citing"], r["article"], r["comma"] or "", r["target"], json.dumps(d), json.dumps(tc))
+        seen[base] += 1
+        ca, ta = _article(r["article"]), _designation(d) if d else ""
+        if not ca or not ta:
+            out.append(None)
+            continue
+        out.append((f"{r['citing']}~art{ca}|{r['comma'] or ''}|{r['target']}~art{ta}|{_comma(tc)}", base, seen[base]))
+    total = collections.Counter(k[1] for k in out if k)
+    return [None if k is None else k[0] + (f"#{k[2]}" if total[k[1]] > 1 else "") for k in out]
+
+
+def load_dates(path: str = DATES) -> dict:
+    """The dates of each reference, read by tools/state/dates.py: key -> {column: value}."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        doc = json.load(f)
+    return {r["key"]: {c: r.get(c) for c in DATE_COLUMNS} for r in doc["references"]}
+
+
 def timing_of(res: str, citing_date: str, rdate, confirmed: bool, inserted: bool, in_force) -> str:
     """When the reference broke. rdate is the date of the repealing act (for a lapsed decree-law, the day
     it lapsed); in_force is the reading of the target in the text in force on the citing act's date."""
@@ -298,11 +363,12 @@ def main() -> None:
     apart.NOW = int(max(a.date for a in ix["acts"].values())[:4])
     apart.REPEALS = apart.load_repeals()
     run(ix, REFS, MODEL, load_reviews(), "S", tier_hook=apart.status_tier, readings=load_vigenza(),
-        cure_readings=load_cures())
+        cure_readings=load_cures(), dates=load_dates())
 
 
 def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, words_date=None,
-        gated=READ, own_repeal=None, tier_hook=None, cure_scope=None, readings=None, cure_readings=None) -> None:
+        gated=READ, own_repeal=None, tier_hook=None, cure_scope=None, readings=None, cure_readings=None,
+        dates=None) -> None:
     """words_date(f): the latest day the citing words may date from (the citing act, or a later act
     that rewrote the comma), for sources that say so in notes; None for state law, where words a
     later act put in carry "((...))" (f["inserted"]). gated: the results that count as faults only
@@ -310,7 +376,8 @@ def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, wor
     act itself repealed (None: kept as a fault). tier_hook(f, tier): the tier to keep instead (None:
     as found). cure_scope(redirect record): the citing acts a redirect clause covers, None for all
     (None: every clause covers all); a clause with a reading in cure_readings (load_cures) is judged by
-    that reading instead. readings: the text in force on a date (load_vigenza)."""
+    that reading instead. readings: the text in force on a date (load_vigenza). dates: the dates of each
+    reference (load_dates), added as columns beside timing; None adds none."""
     refs.IX = ix
     readings = readings if readings is not None else {}
     cure_readings = cure_readings if cure_readings is not None else load_cures(path="")
@@ -364,6 +431,12 @@ def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, wor
             out.append(f)
             summary[(tier, res, timing)] += 1
     out.sort(key=lambda f: (f["citing_date"], f["citing"], f.get("art_e") or "", f.get("comma_e") or ""))
+    if dates is not None:
+        for f, k in zip(out, dates_keys(out)):
+            got = dates.get(k) or {}
+            f.update({c: got.get(c) for c in DATE_COLUMNS})
+            if k and not got:
+                f["undated"] = "not read"
     with gzip.open(os.path.join(model_dir, "findings.jsonl.gz"), "wt", encoding="utf-8") as o:
         for i, f in enumerate(out):
             f["id"] = "%s%06d" % (prefix, i + 1)

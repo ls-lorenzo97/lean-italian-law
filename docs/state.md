@@ -244,6 +244,40 @@ Normattiva's amendment brackets "((...))", put there by a later act whose date t
 give. The last rule keeps "broken later" honest: a 1990 law whose comma was rewritten in 2015 to
 cite an act repealed in 2010 is not counted as broken later.
 
+**Dates.** `timing` compares the citing act's date with the date of the repealing act: the day an
+act was made and the day another was signed. Neither is the day a text took effect, and the citing
+words can be younger than the act. Normattiva states those days on its article pages, where each
+version of an article is "Testo in vigore dal ... al ...".
+[`tools/state/dates.py`](../tools/state/dates.py) reads them for each fault whose target names an
+article, and `findings.csv` carries them beside `timing`, which does not change:
+
+- `text_from`: the first day of the citing article's present version on Normattiva.
+- `words_from`: the first day the cited words stand in the citing article, found by going back
+  version by version while they stay, at most 10 versions.
+- `target_ended`: the first day Normattiva no longer prints the cited article or comma.
+- `timing_text` and `timing_words`: when the reference broke, judged on `text_from` and on
+  `words_from`: *born broken*, *broken later*, *same day*, or *not yet in force* when the cited act
+  was published but not yet in force on that day.
+- `undated`: why a date is empty, such as "citing article not served at its URN" or "no version
+  prints the cited provision". "not read" means `data/state-dates.json` has no reading yet.
+
+Normattiva dates a version per article, so `text_from` moves whenever any comma of the citing article
+changes; `words_from` does not. Where they differ, `timing_words` dates the words. In S038089,
+`timing` and the dates disagree. D.M. 10 settembre 2010, n. 249,
+art. 15, comma 13, cites art. 51, comma 6 of l. 449/1997. The repealing act, l. 240/2010, is dated
+30 December 2010, after the citing act's 10 September 2010, so `timing` says *broken later*. On
+Normattiva, art. 15 took effect on 15 February 2011, and comma 6 is marked repealed from 29 January
+2011: `words_from` 2011-02-15, `target_ended` 2011-01-29, `timing_words` *born broken*.
+
+Every page read is in [`data/state-dates.json`](../data/state-dates.json) with the day asked, the
+window it states, its SHA-256 and the day it was read, and each reference keeps what each page gave
+it. The pages stay out of the repository (`data/raw/state/dates/`), and a page fetched on another
+day can hash differently, so `python3 -I tools/state/dates.py --replay` decides every reference again
+from the readings alone. The readings are keyed by the reference, built in `dates_keys` in
+`findings.py`: the citing act, article and comma, the target act, article and comma, and `#n` when
+the same reference stands more than once in one comma. The key does not yet hold the citing act's part
+(#3).
+
 ## How each finding is proved
 
 Every reported reference is a theorem the Lean kernel checks with `decide +kernel`; the only axiom
@@ -409,7 +443,8 @@ python3 -I tools/state/refs.py --jobs 4
 python3 -I tools/state/texts.py --jobs 4
 python3 -I tools/state/findings.py
 python3 -I tools/state/vigenza.py                          # repeals dated before the citing act: the text in force on its date
-python3 -I tools/state/findings.py                         # again, with those readings (data/state-vigenza.json)
+python3 -I tools/state/dates.py                            # the dates on Normattiva's article pages (data/state-dates.json)
+python3 -I tools/state/findings.py                         # again, with those readings (data/state-vigenza.json, data/state-dates.json)
 python3 -I tools/state/gen_lean.py
 lake build StateGen                                        # not in `lake build`: about 106,000 kernel checks
 lake env lean AuditState.lean > results/state/axioms.txt
