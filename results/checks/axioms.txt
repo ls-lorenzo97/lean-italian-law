@@ -2506,9 +2506,9 @@
 'GenChecks.Text.CitedRD329_1938_TESTOUNICO.dates0_ok' does not depend on any axioms
 'GenChecks.Text.CitedRD329_1938_TESTOUNICO.deadlines0_expired' does not depend on any axioms
 'GenChecks.Text.CitedRD329_1938_TESTOUNICO.repeats0_faults' does not depend on any axioms
-'GenChecks.Text.CitedRD329_1938_TestoUnico.dates0_ok' does not depend on any axioms
-'GenChecks.Text.CitedRD329_1938_TestoUnico.deadlines0_expired' does not depend on any axioms
-'GenChecks.Text.CitedRD329_1938_TestoUnico.repeats0_faults' does not depend on any axioms
+'GenChecks.Text.CitedRD329_1938_TestoUnico_2.dates0_ok' does not depend on any axioms
+'GenChecks.Text.CitedRD329_1938_TestoUnico_2.deadlines0_expired' does not depend on any axioms
+'GenChecks.Text.CitedRD329_1938_TestoUnico_2.repeats0_faults' does not depend on any axioms
 'GenChecks.Text.CitedRD470_1921.dates0_ok' does not depend on any axioms
 'GenChecks.Text.CitedRD470_1921.deadlines0_expired' does not depend on any axioms
 'GenChecks.Text.CitedRD470_1921.repeats0_faults' does not depend on any axioms

@@ -695,7 +695,7 @@
 'Cited.Acts.RD267_1942.wf' does not depend on any axioms
 'Cited.Acts.RD329_1938.wf' does not depend on any axioms
 'Cited.Acts.RD329_1938_TESTOUNICO.wf' does not depend on any axioms
-'Cited.Acts.RD329_1938_TestoUnico.wf' does not depend on any axioms
+'Cited.Acts.RD329_1938_TestoUnico_2.wf' does not depend on any axioms
 'Cited.Acts.RD470_1921.wf' does not depend on any axioms
 'Cited.Acts.RD639_1910.wf' does not depend on any axioms
 'Cited.Acts.RD639_1910_TestoUnico.wf' does not depend on any axioms
@@ -2801,9 +2801,9 @@
 'Cited.Numbering.RD329_1938_TESTOUNICO_gaps' depends on axioms: [propext]
 'Cited.Numbering.RD329_1938_TESTOUNICO_needs' does not depend on any axioms
 'Cited.Numbering.RD329_1938_TESTOUNICO_order' does not depend on any axioms
-'Cited.Numbering.RD329_1938_TestoUnico_gaps' depends on axioms: [propext]
-'Cited.Numbering.RD329_1938_TestoUnico_needs' does not depend on any axioms
-'Cited.Numbering.RD329_1938_TestoUnico_order' does not depend on any axioms
+'Cited.Numbering.RD329_1938_TestoUnico_2_gaps' depends on axioms: [propext]
+'Cited.Numbering.RD329_1938_TestoUnico_2_needs' does not depend on any axioms
+'Cited.Numbering.RD329_1938_TestoUnico_2_order' does not depend on any axioms
 'Cited.Numbering.RD329_1938_gaps' depends on axioms: [propext]
 'Cited.Numbering.RD329_1938_needs' does not depend on any axioms
 'Cited.Numbering.RD329_1938_order' does not depend on any axioms

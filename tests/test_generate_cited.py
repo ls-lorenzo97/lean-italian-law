@@ -107,3 +107,39 @@ def test_wrong_details_compare_the_cited_identity_with_the_act_held_under_its_nu
     assert "⟨1, ⟨.decretoLegislativo, 1971, 0, 0, 1199⟩, ⟨.dpr, 1971, 11, 24, 1199⟩, 1⟩" in lean
     assert "⟨2, ⟨.decretoLegge, 1936, 6, 18, 1853⟩, ⟨.regioDecretoLegge, 1936, 6, 18, 1853⟩, 1⟩" in lean
     assert "theorem wrong : wrongDetails named = [(0, [.date]), (1, [.type])] := by decide +kernel" in lean
+
+
+def test_annexed_texts_whose_labels_differ_only_in_case_get_names_one_disk_can_hold(tmp_path, monkeypatch):
+    # R.D. 329/1938 has two annexed texts, "TESTO UNICO" and "Testo unico". RD329_1938_TESTOUNICO.lean and
+    # RD329_1938_TestoUnico.lean are one file on macOS and Windows, where the build then fails.
+    import json
+
+    import generate_cited
+
+    key = "regio.decreto:1938-02-24;329"
+    art = {"desig": [1, 0, 0, 0]}
+    (tmp_path / "cited").mkdir()
+    (tmp_path / "cited" / "regio.decreto_1938-02-24_329.json").write_text(json.dumps({
+        "urn": "urn:nir:stato:" + key, "anomalies": [], "approval_decree": False, "articles": [art],
+        "annexes": {"Testo unico": [art], "TESTO UNICO": [art, art]}}))
+    (tmp_path / "cited.json").write_text("[]")
+    (tmp_path / "sources.json").write_text(json.dumps({"acts": [{"requested": key, "key": key}]}))
+    monkeypatch.setattr(generate_cited, "MODEL", str(tmp_path))
+    monkeypatch.setattr(generate_cited, "SOURCES", str(tmp_path / "sources.json"))
+    acts, _, _ = generate_cited.load()
+    assert [(a["name"], a["part"], len(a["articles"])) for a in acts] == [
+        ("RD329_1938", None, 1), ("RD329_1938_TESTOUNICO", "TESTO UNICO", 2), ("RD329_1938_TestoUnico_2", "Testo unico", 1)]
+
+
+def test_the_later_of_names_one_disk_would_hold_as_one_file_takes_the_next_free_number():
+    from generate_cited import _apart
+
+    for names, want in [
+        (["A", "a", "A"], ["A", "a_2", "A_3"]),                      # three names
+        (["X", "x_2", "x"], ["X", "x_2", "x_3"]),                    # the number is taken too
+        (["RD1_1900", "RD1_1900"], ["RD1_1900", "RD1_1900_2"]),      # the same name twice
+        (["L1_1990", "DL1_1990"], ["L1_1990", "DL1_1990"]),          # different names stay as they are
+    ]:
+        acts = [{"name": n} for n in names]
+        _apart(acts)
+        assert [a["name"] for a in acts] == want

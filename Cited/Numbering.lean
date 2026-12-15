@@ -7918,16 +7918,16 @@ theorem RD329_1938_TESTOUNICO_needs : needsPred Cited.Acts.RD329_1938_TESTOUNICO
 /-- R.D. 329/1938, TESTO UNICO: articles whose predecessor designation (bis before ter, .1 before .2) is missing. -/
 theorem RD329_1938_TESTOUNICO_gaps : gapFaults Cited.Acts.RD329_1938_TESTOUNICO.arts witRD329_1938_TESTOUNICO = [] := by decide +kernel
 
-def witRD329_1938_TestoUnico : List (Nat × Nat) := []
+def witRD329_1938_TestoUnico_2 : List (Nat × Nat) := []
 
 /-- R.D. 329/1938, Testo unico: every designation strictly follows the previous one, except at these positions. -/
-theorem RD329_1938_TestoUnico_order : orderBreaks Cited.Acts.RD329_1938_TestoUnico.arts = [] := by decide +kernel
+theorem RD329_1938_TestoUnico_2_order : orderBreaks Cited.Acts.RD329_1938_TestoUnico_2.arts = [] := by decide +kernel
 
 /-- R.D. 329/1938, Testo unico: the witness list covers exactly the articles that need a predecessor. -/
-theorem RD329_1938_TestoUnico_needs : needsPred Cited.Acts.RD329_1938_TestoUnico.arts = witRD329_1938_TestoUnico.map Prod.fst := by decide +kernel
+theorem RD329_1938_TestoUnico_2_needs : needsPred Cited.Acts.RD329_1938_TestoUnico_2.arts = witRD329_1938_TestoUnico_2.map Prod.fst := by decide +kernel
 
 /-- R.D. 329/1938, Testo unico: articles whose predecessor designation (bis before ter, .1 before .2) is missing. -/
-theorem RD329_1938_TestoUnico_gaps : gapFaults Cited.Acts.RD329_1938_TestoUnico.arts witRD329_1938_TestoUnico = [] := by decide +kernel
+theorem RD329_1938_TestoUnico_2_gaps : gapFaults Cited.Acts.RD329_1938_TestoUnico_2.arts witRD329_1938_TestoUnico_2 = [] := by decide +kernel
 
 def witRD1127_1939 : List (Nat × Nat) := [(33, 32), (63, 62), (64, 63), (65, 64), (66, 65), (73, 72), (74, 73)]
 

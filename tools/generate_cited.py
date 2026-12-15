@@ -60,6 +60,21 @@ def _ident(name: str) -> str:
     return "".join(w[:1].upper() + w[1:] for w in re.findall(r"[A-Za-z0-9]+", name))[:40]
 
 
+def _apart(acts: list) -> None:
+    """A name is a file name, and a disk that ignores case (macOS, Windows) holds two names that
+    differ only in case as one file: R.D. 329/1938 annexes a "TESTO UNICO" and a "Testo unico".
+    The later of two such names takes the next free number. So does the later of two equal names,
+    which would otherwise be written over the first."""
+    held = set()
+    for a in acts:
+        name, n = a["name"], 1
+        while name.lower() in held:
+            n += 1
+            name = f"{a['name']}_{n}"
+        held.add(name.lower())
+        a["name"] = name
+
+
 def load():
     """(acts, rows, sources). Each fetched act gives one Lean act for its own articles,
     plus one per annexed text made of articles. For an approval decree (one or two
@@ -81,6 +96,7 @@ def load():
         for annex, arts in sorted(m["annexes"].items()):
             acts.append(dict(base, key=f"{key}#{annex}", name=f"{lean_name(key)}_{_ident(annex)}",
                              short=f"{short_name(key)}, {annex}", part=annex, articles=arts, main=False))
+    _apart(acts)
     rows = json.load(open(os.path.join(MODEL, "cited.json")))
     return acts, rows, sources
 
