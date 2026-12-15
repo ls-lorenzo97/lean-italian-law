@@ -4,7 +4,7 @@ import ItLaw.Checks.Text
 
 open ItLaw.Checks
 
-namespace GenChecks.Text.CitedRD329_1938_TestoUnico
+namespace GenChecks.Text.CitedRD329_1938_TestoUnico_2
 
 def dates0 : List DateMention := []
 
@@ -21,4 +21,4 @@ def repeats0 : List Repeat := []
 /-- Of the repeated-word candidates, these are faults. -/
 theorem repeats0_faults : repeatedWords repeats0 = [] := by decide +kernel
 
-end GenChecks.Text.CitedRD329_1938_TestoUnico
+end GenChecks.Text.CitedRD329_1938_TestoUnico_2

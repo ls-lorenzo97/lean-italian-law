@@ -4,7 +4,7 @@ import ItLaw.Basic
 
 open ItLaw
 
-namespace Cited.Acts.RD329_1938_TestoUnico
+namespace Cited.Acts.RD329_1938_TestoUnico_2
 
 def part0 : Act := (.leaf ⟨⟨1, 0, 0, 0⟩, true⟩)
 
@@ -14,4 +14,4 @@ def arts : Act := part0
 /-- Positions in the tree are positions in source order (see `Tree.get_eq`). -/
 theorem wf : arts.wf = true := by decide +kernel
 
-end Cited.Acts.RD329_1938_TestoUnico
+end Cited.Acts.RD329_1938_TestoUnico_2
