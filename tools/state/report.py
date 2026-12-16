@@ -123,6 +123,18 @@ def cured_readings(rows: list, cures: dict) -> str:
             f"narrowly, and that was not checked reference by reference (data/state-cures.json).")
 
 
+def dates_read(rows: list) -> str:
+    """How many of the references tools/state/dates.py dates have a reading, and how many of those a date."""
+    keys = [r["key"] for r in rows if F.dated(r)]
+    got = F.load_dates()
+    read = [got[k] for k in keys if k in got]
+    if not read:
+        return ""
+    return (f"Dates (tools/state/dates.py): {fmt(len(read))} of the {fmt(len(keys))} faults whose target names an "
+            f"article are read on Normattiva's article pages (data/state-dates.jsonl), and "
+            f"{fmt(sum(1 for d in read if d['target_ended']))} of them have the day the cited provision ended.")
+
+
 def load():
     with open(os.path.join(RESULTS, "findings.csv"), newline="") as f:
         rows = list(csv.DictReader(f))
@@ -185,6 +197,9 @@ def block() -> str:
     if read_in_full(rows):
         out.append("")
         out.extend(read_in_full(rows))
+    if dates_read(rows):
+        out.append("")
+        out.append(dates_read(rows))
     out.append("")
     out.append("| Text fault | Occurrences | Acts |")
     out.append("|---|--:|--:|")

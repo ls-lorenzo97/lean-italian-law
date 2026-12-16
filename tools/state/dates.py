@@ -1,11 +1,14 @@
 """The dates of a reference to dead text: when the citing words took effect and when the cited text ended.
 
-  python3 -I tools/state/dates.py                       read what data/state-dates.jsonl lacks
-  python3 -I tools/state/dates.py --sample 300          a sample of the references not yet read
-                                                        (seed 20261213 unless --seed)
-  python3 -I tools/state/dates.py --list                only list the references it lacks
   python3 -I tools/state/dates.py --replay              decide every reference again from the committed
                                                         readings, with no request; exit 1 on any difference
+  python3 -I tools/state/dates.py --sample 300          read a sample of the references not yet read
+                                                        (seed 20261213 unless --seed)
+  python3 -I tools/state/dates.py --all                 read every reference data/state-dates.jsonl lacks
+  python3 -I tools/state/dates.py --list                only list the references it lacks
+
+With no option it refuses: reading every reference is tens of thousands of requests, and reproducing the
+published file needs none, since findings.py reads the committed readings.
 
 timing (findings.py) compares the citing act's date with the date of the repealing act. That is the
 day the citing act was made and the day the repealing act was signed; neither is the day a text took
@@ -18,7 +21,8 @@ For each fault whose target names an article, this script reads on those pages:
                 version while they stay (at most 10 versions)
   target_ended  the first day Normattiva no longer prints the cited article or comma
   timing_text   when the reference broke, judged on text_from: "born broken", "broken later",
-                "same day" or "not yet in force" (the cited act was published but not in force)
+                "same day" or "not printed on that day" (Normattiva does not print the cited provision
+                on that day, before it ended: not yet in force, or another article at its address)
   timing_words  the same, judged on words_from
   undated       why a date is empty
 
@@ -43,6 +47,7 @@ import datetime as dt
 import gzip
 import hashlib
 import html
+import http.client
 import json
 import os
 import random
@@ -66,11 +71,13 @@ GAP = 2.0
 STEPS = 10
 PRINTED = ("printed", "unlocated")
 # the notes are in capitals; a run of capitals, digits and punctuation can't take in the lower-case text of a comma
-_CAPS = r"[A-Z0-9 .,;:'\u2019/]"
+_CAPS = r"[A-Z0-9 .,;:'\u2019/-]"
 _CONFIRMED = _CAPS + r"{0,200}?HA\s+CONFERMATO\s+L['\u2019]\s*ABROGAZIONE\s+DEL\s+PRESENTE\s+"
-_COMMA_NOTE = r"COMMA\s+(?:ABROGATO|SOPPRESSO)" + _CAPS + "*"
+# a note ends at the number of the act it names; capitals after it ("N. 720. TABELLA A") are the text's
+_COMMA_NOTE = r"COMMA\s+(?:ABROGATO|SOPPRESSO)(?:" + _CAPS + r"*?N\.\s*\d+|" + _CAPS + "*)"
 TIMING = {"ended_after_source": "broken later", "ended_before_source": "born broken",
-          "ended_on_source_date": "same day", "printed_after_source": "not yet in force"}
+          "ended_on_source_date": "same day", "printed_after_source": "not printed on that day"}
+UNLOCATED = "the cited comma can't be told apart: the cited page numbers no comma"
 
 
 class Refused(Exception):
@@ -166,11 +173,12 @@ def comma_state(p: dict, comma: str) -> tuple:
             if re.match(marker, rest):
                 return "marker", rest[:rest.find("))") + 2] if "))" in rest else rest[:160]
             return "printed", None
-    # the markup can miss a comma: an inserted "((1. ...))", or plain text after the last span
-    m = re.search(r"(?:^|[\s(])" + numpat + r"\s", p["_text"])
+    # the markup can miss a comma: one a later act put in, "((5. ...))", or plain text after the last span,
+    # "<br> 25-bis." (d.l. 95/2012 art. 15). A number anywhere else ("n. 6.", "comma 5.") starts no comma.
+    m = re.search(r"(?:<br\s*/?>|\(\()\s*" + numpat + r"(?:\s|&nbsp;)", h)
     if not m:
         return ("absent" if "comma-num-akn" in h else "unlocated"), None
-    return ("marker", None) if re.match(marker, p["_text"][m.end():m.end() + 260]) else ("printed", None)
+    return ("marker", None) if re.match(marker, _plain(h[m.end():m.end() + 2000])[:260]) else ("printed", None)
 
 
 # --- where the pages come from: Normattiva through a cache, or the committed readings ---
@@ -194,11 +202,12 @@ class Site:
         time.sleep(max(0.0, GAP - (time.time() - self.last)))
         self.requests += 1
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
-                status, body = r.status, r.read()
-        except urllib.error.HTTPError as e:
-            status, body = e.code, e.read()
-        except OSError as e:
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
+                    status, body = r.status, r.read()
+            except urllib.error.HTTPError as e:
+                status, body = e.code, e.read()
+        except (OSError, http.client.HTTPException) as e:  # IncompleteRead and BadStatusLine are not OSError
             raise Refused(f"{e!r} from {url}")
         self.last = time.time()
         if status in (403, 409, 429) or status >= 500 or b"bloccata dai sistemi di protezione" in body[:2000]:
@@ -289,38 +298,46 @@ def walk_back(src, urn, article, start, holds):
 
 def date_of(ref: dict, src, D: dt.date) -> dict:
     """The dates of one reference. ref: citing_urn, citing_article, target_urn, target_article, comma (of the
-    target, '' for the article) and words. src: Site or Readings."""
+    target, '' for the article), words, and citing_part and target_part, the annexed text each article stands
+    in (None for the act's own). src: Site or Readings."""
     cu, ca, tu, ta, tc = ref["citing_urn"], ref["citing_article"], ref["target_urn"], ref["target_article"], ref["comma"]
     out = dict.fromkeys(findings.DATE_COLUMNS)
     out["marker"] = None
+    # Normattiva addresses an annexed text as "<act>:N~artA"; that our ~annN is its :N is not shown, and the
+    # act's own address serves another article
+    if ref.get("citing_part") or ref.get("target_part"):
+        out["undated"] = ("citing" if ref.get("citing_part") else "cited") + " article in an annexed text, not read"
+        return out
     c = src.read(cu, ca, D, "citing on D")
     if c["state"] != "printed" or not c["from"]:
         out["undated"] = {"other_article": "citing article not served at its URN",
                           "not_yet": "citing article not in force on D"}.get(c["state"], "citing article not printed on D")
         return out
+    wn = norm_words(ref["words"])
+    # a page that does not hold the cited words is not shown to be the citing text
+    if not src.words(c, wn):
+        out["undated"] = "words not found in the citing article on D"
+        return out
     S = day(c["from"])
     out["text_from"] = c["from"]
-    wn = norm_words(ref["words"])
-    words_reason = None
-    if src.words(c, wn):
-        w, p = c["from"], c
-        for _ in range(STEPS):
-            if not p["from"]:
-                break
-            prev = src.read(cu, ca, day(p["from"]) - dt.timedelta(days=1), "citing, walking back for the words")
-            if not src.words(prev, wn):
-                break
-            w, p = prev["from"], prev
-        else:
-            w, words_reason = None, f"the words stand in {STEPS} versions walked back"
-        out["words_from"] = w
+    words_reason, oldest = None, None
+    w, p = c["from"], c
+    for _ in range(STEPS):
+        if not p["from"]:
+            break
+        prev = src.read(cu, ca, day(p["from"]) - dt.timedelta(days=1), "citing, walking back for the words")
+        if not src.words(prev, wn):
+            break
+        w, p = prev["from"], prev
     else:
-        words_reason = "words not found in the citing article on D"
+        w, oldest, words_reason = None, p["from"], f"the words stand in {STEPS} versions walked back"
+    out["words_from"] = w
 
     t = src.read(tu, ta, D, "cited on D")
     st, _ = src.comma(t, tc)
     if st in PRINTED:
-        out.update(text_from=None, words_from=None, undated="cited provision printed on D")
+        out.update(text_from=None, words_from=None,
+                   undated=UNLOCATED if st == "unlocated" else "cited provision printed on D")
         return out
     if t["state"] in ("other_article", "no_page", "not_yet"):
         src.read(tu, ta, "originale", "cited, original text")
@@ -337,6 +354,10 @@ def date_of(ref: dict, src, D: dt.date) -> dict:
         else:
             out["undated"] = f"no version prints it in {STEPS} versions walked back"
         return out
+    if src.comma(found, tc)[0] == "unlocated":
+        # the version before numbers no comma: its end is the article's, and the comma may have gone earlier
+        out.update(text_from=None, words_from=None, undated=UNLOCATED)
+        return out
     after = pages[pages.index(found) - 1]
     E = day(after["from"])
     out["target_ended"] = E.isoformat()
@@ -348,6 +369,8 @@ def date_of(ref: dict, src, D: dt.date) -> dict:
             return classify(when, E, found["from"], None), None
         p = src.read(tu, ta, when, why)
         st = src.comma(p, tc)[0]
+        if st == "unlocated":
+            return None, UNLOCATED
         if st == "absent" and p["from"]:
             # d.l. 95/2012 art. 15 from 1-1-2017 ends at comma 11-ter; the versions around it print 25-bis
             prev = src.read(tu, ta, day(p["from"]) - dt.timedelta(days=1), why + ", the version before")
@@ -362,6 +385,10 @@ def date_of(ref: dict, src, D: dt.date) -> dict:
         out["timing_words"] = TIMING.get(case)
         out["undated"] = gap_w or gap
     else:
+        # the words are older than the oldest version read: if that version already stands in the cited
+        # provision's last printed version, before it ended, the reference broke later whatever their first day
+        if day(found["from"]) <= day(oldest) < E:
+            out["timing_words"] = TIMING["ended_after_source"]
         out["undated"] = words_reason or gap
     return out
 
@@ -397,9 +424,12 @@ def references(rows: list) -> list:
     out = []
     for r in filter(findings.dated, rows):
         d, tc = findings._list(r["d"]), findings._list(r.get("target_comma"))
+        part = re.search(r"~ann(\d+)", r["key"].partition("->")[0])
         out.append((r["key"], {"citing_urn": "urn:nir:stato:" + r["citing"], "citing_article": findings._article(r["article"]),
                         "target_urn": "urn:nir:stato:" + r["target"], "target_article": findings._designation(d),
-                        "comma": findings._comma(tc), "words": words_of(r.get("context") or "", str(d[0]))}))
+                        "comma": findings._comma(tc), "words": words_of(r.get("context") or "", str(d[0])),
+                        # the published file does not say which text of the target holds the article (#14)
+                        "citing_part": int(part.group(1)) if part else None, "target_part": r.get("target_part") or None}))
     return out
 
 
@@ -430,10 +460,13 @@ PAGE_FIELDS = ("url", "asked", "status", "from", "to", "sha256", "read_on", "sta
 
 
 def replay(doc: dict, refs: dict) -> list:
-    """Every committed reference decided again from the committed readings: [(key, column, file, replay)]."""
+    """Every committed reference decided again from the committed readings: [(key, column, file, replay)]. The
+    words searched are compared too, since the readings record what was found and not what words_of now gives."""
     pages = {p["url"]: dict(p, _text="", _html="") for p in doc["pages"]}
     bad = []
     for r in doc["references"]:
+        if r.get("words") != refs[r["key"]]["words"]:
+            bad.append((r["key"], "words", r.get("words"), refs[r["key"]]["words"]))
         got = date_of(refs[r["key"]], Readings(pages, r["reads"]), dt.date.fromisoformat(r["D"]))
         bad += [(r["key"], c, r.get(c), got[c]) for c in findings.DATE_COLUMNS + ("marker",) if r.get(c) != got[c]]
     return bad
@@ -442,6 +475,7 @@ def replay(doc: dict, refs: dict) -> list:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", type=int)
+    ap.add_argument("--all", action="store_true", help="read every reference the readings lack")
     ap.add_argument("--seed", type=int, default=20261213)
     ap.add_argument("--on", help="D, the day the pages are asked for (default: the file's, else today)")
     ap.add_argument("--list", action="store_true")
@@ -469,12 +503,14 @@ def main() -> None:
         for k, _ in todo:
             print(k)
         return
+    if not (a.sample or a.all):
+        sys.exit("give --sample N, or --all to read every one of them; --replay checks the readings with no request")
     site, kept = Site(offline=os.environ.get("DATES_OFFLINE") == "1"), {p["url"] for p in doc["pages"]}
     try:
         for i, (k, ref) in enumerate(todo):
             site.log = []
             got = date_of(ref, site, dt.date.fromisoformat(D))
-            doc["references"].append(dict(key=k, D=D, **got, reads=site.log))
+            doc["references"].append(dict(key=k, D=D, words=ref["words"], **got, reads=site.log))
             for url in {x["url"] for x in site.log} - kept:
                 doc["pages"].append({f: site.pages[url][f] for f in PAGE_FIELDS})
                 kept.add(url)

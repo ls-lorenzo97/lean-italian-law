@@ -74,6 +74,8 @@ Of the 8,096 cured references, 6,044 are covered by the plain words of their red
 
 3 of the confirmed references sit in a spent provision and are reported apart, not as faults.
 
+Dates (tools/state/dates.py): 360 of the 16,059 faults whose target names an article are read on Normattiva's article pages (data/state-dates.jsonl), and 249 of them have the day the cited provision ended.
+
 | Text fault | Occurrences | Acts |
 |---|--:|--:|
 | impossible date | 61 | 59 |
@@ -256,10 +258,19 @@ article, and `findings.csv` carries them beside `timing`, which does not change:
   version by version while they stay, at most 10 versions.
 - `target_ended`: the first day Normattiva no longer prints the cited article or comma.
 - `timing_text` and `timing_words`: when the reference broke, judged on `text_from` and on
-  `words_from`: *born broken*, *broken later*, *same day*, or *not yet in force* when the cited act
-  was published but not yet in force on that day.
+  `words_from`: *born broken*, *broken later*, *same day*, or *not printed on that day* when
+  Normattiva does not print the cited provision on that day, before it ended (it was not yet in
+  force, or another article stands at its address). Where the words still stand in the oldest of
+  the 10 versions and that version already cites the provision in force, `timing_words` is *broken
+  later* with no `words_from`.
 - `undated`: why a date is empty, such as "citing article not served at its URN" or "no version
   prints the cited provision". "not read" means `data/state-dates.jsonl` has no reading yet.
+
+A row carries no date at all when the cited words are not found on the citing page (the page is not
+shown to be the citing text), when either article stands in an annexed text (the reader does not yet
+build Normattiva's address of one, and the published file does not say which text of the target act
+holds the cited article, #14), and when a cited comma stands in a version that numbers no comma (the
+end of that version is the article's, and the comma may have gone before it).
 
 Normattiva dates a version per article, so `text_from` moves whenever any comma of the citing article
 changes; `words_from` does not. Where they differ, `timing_words` dates the words. In
@@ -482,7 +493,7 @@ python3 -I tools/state/refs.py --jobs 4
 python3 -I tools/state/texts.py --jobs 4
 python3 -I tools/state/findings.py
 python3 -I tools/state/vigenza.py                          # repeals dated before the citing act: the text in force on its date
-python3 -I tools/state/dates.py                            # the dates on Normattiva's article pages (data/state-dates.jsonl)
+python3 -I tools/state/dates.py --replay                   # the dates on Normattiva's article pages, checked with no request (data/state-dates.jsonl)
 python3 -I tools/state/findings.py                         # again, with those readings (data/state-vigenza.json, data/state-dates.jsonl)
 python3 -I tools/state/gen_lean.py
 lake build StateGen                                        # not in `lake build`: about 106,000 kernel checks

@@ -6,6 +6,7 @@ l. 93/1983, art. 3 of l. 537/1993), art. 52 of l. 622/1959 on D and the version 
 the reader reads for S031372 and S039680."""
 import datetime as dt
 import gzip
+import http.client
 import os
 import re
 import shutil
@@ -170,3 +171,133 @@ def test_every_committed_reading_replays():
     refs = dict(DT.references(DT.load_rows()))
     assert all(r["key"] in refs for r in doc["references"]), "a reading whose key is no longer in the findings"
     assert DT.replay(doc, refs) == []
+
+
+def test_the_replay_sees_a_change_of_the_words(monkeypatch):
+    if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no readings")
+    monkeypatch.setattr(DT, "words_of", lambda context, number: "the same words for every reference")
+    refs = dict(DT.references(DT.load_rows()))
+    bad = DT.replay(DT.load(), refs)
+    assert len({b[0] for b in bad if b[1] == "words"}) == len(DT.load()["references"])
+
+
+def _html(article: str, body: str, start: str, end: str = None) -> bytes:
+    to = f'<span id="artFine">{end}</span>' if end else ""
+    return (f'<div class="bodyTesto"><h2 class="article-num-akn" id="art_{article}">Art. {article}</h2>{body}'
+            f'</div><div class="d-flex justify-content-between"></div><span id="artInizio">{start}</span>{to}').encode()
+
+
+def _put(site, urn, article, when, body, start, end=None):
+    url = DT.BASE + urn + "~art" + article + "!vig=" + when.isoformat()
+    site.pages[url] = dict(DT.read_page(_html(article, body, start, end), article), url=url, asked=when.isoformat(),
+                           status=200, sha256="", read_on="2026-12-16")
+
+
+def _page(body: str) -> dict:
+    return {"state": "printed", "marker": None, "_html": body, "_text": DT._plain(body)}
+
+
+def test_a_number_in_the_text_is_not_a_comma():
+    # Lorenzo's example in his review of 00ce62b: "n. 6." and "comma 5." start no comma
+    p = _page('<span class="comma-num-akn">1. </span>Si applica la legge 4 maggio 1990, n. 6. Restano ferme le '
+              'altre norme. <span class="comma-num-akn">2. </span>Si veda il comma 5. Altro testo.')
+    assert [DT.comma_state(p, c)[0] for c in ("5", "6", "7", "2")] == ["absent", "absent", "absent", "printed"]
+    # a comma the markup misses still counts where a comma starts: after a line break, or inside "((...))"
+    p = _page('<span class="comma-num-akn">1. </span>Testo. <br>\n 25-bis. Altro testo. ((3. Inserito.))')
+    assert [DT.comma_state(p, c)[0] for c in ("25-bis", "3")] == ["printed", "printed"]
+    assert DT.comma_state(_page("Testo senza numeri, dell'articolo 2. Nel caso"), "2")[0] == "unlocated"
+
+
+CU, TU = "urn:nir:stato:legge:2000-01-01;1", "urn:nir:stato:legge:1990-01-01;9"
+REF = {"citing_urn": CU, "citing_article": "3", "target_urn": TU, "target_article": "4", "comma": "2",
+       "words": "l'articolo 4, comma 2, della legge 1 gennaio 1990, n. 9"}
+
+
+def _citing(site, words=True):
+    text = "Si applica l'articolo 4, comma 2, della legge 1 gennaio 1990, n. 9." if words else "Altro testo."
+    _put(site, CU, "3", D, text, "01-01-2005")
+    _put(site, CU, "3", dt.date(2004, 12, 31), "Testo di prima.", "01-01-2000", "31-12-2004")
+
+
+def test_a_comma_in_a_version_that_numbers_no_comma_is_not_dated(tmp_path, monkeypatch):
+    monkeypatch.setattr(DT, "RAW", str(tmp_path))
+    site = DT.Site(offline=True)
+    _citing(site)
+    _put(site, TU, "4", D, "((ARTICOLO ABROGATO DALLA L. 1 GENNAIO 2010, N. 1))", "01-01-2010")
+    _put(site, TU, "4", dt.date(2009, 12, 31), "Primo testo. 2. Secondo testo.", "01-01-1990", "31-12-2009")
+    got = DT.date_of(REF, site, D)
+    assert got["undated"] == DT.UNLOCATED
+    assert not any(got[c] for c in ("text_from", "words_from", "target_ended", "timing_text", "timing_words"))
+
+
+def test_no_date_where_the_words_are_not_found(tmp_path, monkeypatch):
+    monkeypatch.setattr(DT, "RAW", str(tmp_path))
+    site = DT.Site(offline=True)
+    _citing(site, words=False)
+    got = DT.date_of(REF, site, D)
+    assert got["undated"] == "words not found in the citing article on D"
+    assert not any(got[c] for c in ("text_from", "words_from", "target_ended", "timing_text", "timing_words"))
+
+
+def test_an_article_of_an_annexed_text_is_not_asked_at_the_acts_own_address(tmp_path, monkeypatch):
+    monkeypatch.setattr(DT, "RAW", str(tmp_path))
+    site = DT.Site(offline=True)  # offline with no page: any request would raise
+    assert DT.date_of(dict(REF, citing_part=3), site, D)["undated"] == "citing article in an annexed text, not read"
+    assert DT.date_of(dict(REF, target_part=2), site, D)["undated"] == "cited article in an annexed text, not read"
+    assert site.log == []
+    row = {"key": "d.p.r:1967-02-25;905~ann3~art4->legge:1990-01-01;9~art4", "tier": "fault",
+           "result": "article-repealed", "citing": "d.p.r:1967-02-25;905", "article": "Art. 4.", "comma": "",
+           "target": "legge:1990-01-01;9", "d": "[4, 0, 0, 0]", "target_comma": "", "context": ""}
+    assert DT.references([row])[0][1]["citing_part"] == 3
+
+
+def test_the_notes_with_a_hyphen_and_the_end_of_a_comma_note():
+    assert re.match(DT._CONFIRMED, "IL DECRETO-LEGGE 1 GENNAIO 2000, N. 1 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE ")
+    note = re.search(DT._COMMA_NOTE, "COMMA ABROGATO DALLA L. 23 DICEMBRE 1975, N. 720. TABELLA A").group()
+    assert note == "COMMA ABROGATO DALLA L. 23 DICEMBRE 1975, N. 720"
+
+
+def test_a_broken_answer_stops_the_run_as_a_refusal(tmp_path, monkeypatch):
+    monkeypatch.setattr(DT, "RAW", str(tmp_path))
+    monkeypatch.setattr(DT, "GAP", 0)
+    for e in (http.client.IncompleteRead(b""), http.client.BadStatusLine("")):
+        def fail(*a, e=e, **k):
+            raise e
+        monkeypatch.setattr(DT.urllib.request, "urlopen", fail)
+        with pytest.raises(DT.Refused):
+            DT.Site()._get(DT.BASE + "urn:nir:stato:legge:1990-01-01;9~art4!vig=2026-12-10")
+
+
+def test_a_bare_run_reads_nothing(monkeypatch):
+    if not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no findings")
+    monkeypatch.setattr(sys, "argv", ["dates.py"])
+    monkeypatch.setattr(DT, "Site", None)  # a run that went on would fail here, not read
+    with pytest.raises(SystemExit, match="--sample N"):
+        DT.main()
+
+
+def test_findings_take_the_dates_of_their_key_and_only_the_faults_dated_names():
+    base = {"tier": "fault", "result": "comma-repealed", "article": "Art. 3.", "d": [4, 0, 0, 0]}
+    rows = [dict(base, key="a"), dict(base, key="b"), dict(base, key="c", tier="cured"), dict(base, key="d", d=None)]
+    dates = {k: dict.fromkeys(F.DATE_COLUMNS) | {"target_ended": "2001-01-01"} for k in "acd"}
+    F.join_dates(rows, dates)
+    assert [(r["target_ended"], r["undated"]) for r in rows] == [
+        ("2001-01-01", None), (None, "not read"), (None, None), (None, None)]
+
+
+def test_the_date_columns_follow_timing_in_the_state_file_and_stay_out_of_the_regional_one(tmp_path, monkeypatch):
+    import gen_lean as G
+    monkeypatch.setattr(G, "RESULTS", str(tmp_path))
+    row = {"id": "S000001", "key": "k", "tier": "fault", "result": "article-repealed", "timing": "", "citing": "x", "target": "y",
+           "words_from": "2001-01-01"}
+    G.write_results([row], [], [], {}, {})
+    head = open(tmp_path / "findings.csv", encoding="utf-8").readline().strip().split(",")
+    assert head[4:11] == ["timing", *F.DATE_COLUMNS]
+    monkeypatch.setattr(G, "DATES", False)
+    G.write_results([row], [], [], {}, {})
+    head = open(tmp_path / "findings.csv", encoding="utf-8").readline().strip().split(",")
+    assert not set(F.DATE_COLUMNS) & set(head)
+    src = open(os.path.join(ROOT, "tools", "regions", "region_gen_lean.py"), encoding="utf-8").read()
+    assert "\nG.DATES = False\n" in src

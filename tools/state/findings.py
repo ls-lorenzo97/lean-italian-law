@@ -268,6 +268,16 @@ def dated(f: dict) -> bool:
             and bool(_article(f["article"])) and bool(_designation(d)))
 
 
+def join_dates(rows: list, dates: dict) -> None:
+    """Give each finding the date columns of its key (load_dates): empty for a finding dated() leaves out,
+    "not read" in undated for one it names that has no reading yet."""
+    for f in rows:
+        got = dates.get(f["key"]) if dated(f) else {}
+        f.update({c: (got or {}).get(c) for c in DATE_COLUMNS})
+        if got is None:
+            f["undated"] = "not read"
+
+
 def load_dates(path: str = DATES) -> dict:
     """The dates of each reference, read by tools/state/dates.py: key -> {column: value}."""
     if not os.path.exists(path):
@@ -426,11 +436,7 @@ def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, wor
             summary[(tier, res, timing)] += 1
     out.sort(key=lambda f: (f["citing_date"], f["citing"], f.get("art_e") or "", f.get("comma_e") or ""))
     if dates is not None:
-        for f in out:
-            got = dates.get(f["key"]) if dated(f) else {}
-            f.update({c: (got or {}).get(c) for c in DATE_COLUMNS})
-            if got is None:
-                f["undated"] = "not read"
+        join_dates(out, dates)
     with gzip.open(os.path.join(model_dir, "findings.jsonl.gz"), "wt", encoding="utf-8") as o:
         for i, f in enumerate(out):
             f["id"] = "%s%06d" % (prefix, i + 1)
