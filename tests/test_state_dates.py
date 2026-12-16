@@ -231,6 +231,25 @@ def test_a_comma_in_a_version_that_numbers_no_comma_is_not_dated(tmp_path, monke
     assert not any(got[c] for c in ("text_from", "words_from", "target_ended", "timing_text", "timing_words"))
 
 
+def test_a_version_with_the_words_that_states_no_first_day_keeps_its_reason(tmp_path, monkeypatch):
+    monkeypatch.setattr(DT, "RAW", str(tmp_path))
+    site = DT.Site(offline=True)
+    text = "Si applica l'articolo 4, comma 2, della legge 1 gennaio 1990, n. 9."
+    _put(site, CU, "3", D, text, "01-01-2005")
+    url = DT.BASE + CU + "~art3!vig=2004-12-31"
+    page = _html("3", text, "", "31-12-2004").replace(b'<span id="artInizio"></span>', b"")
+    site.pages[url] = dict(DT.read_page(page, "3"), url=url, asked="2004-12-31", status=200, sha256="",
+                           read_on="2026-12-16")
+    assert site.pages[url]["from"] is None
+    _put(site, TU, "4", D, "((ARTICOLO ABROGATO DALLA L. 1 GENNAIO 2010, N. 1))", "01-01-2010")
+    _put(site, TU, "4", dt.date(2009, 12, 31), '<span class="comma-num-akn">2. </span>Secondo testo.',
+         "01-01-1990", "31-12-2009")
+    got = DT.date_of(REF, site, D)
+    assert (got["text_from"], got["target_ended"], got["timing_text"]) == ("2005-01-01", "2010-01-01", "broken later")
+    assert (got["words_from"], got["timing_words"]) == (None, None)
+    assert got["undated"] == "a version with the words states no first day"
+
+
 def test_no_date_where_the_words_are_not_found(tmp_path, monkeypatch):
     monkeypatch.setattr(DT, "RAW", str(tmp_path))
     site = DT.Site(offline=True)

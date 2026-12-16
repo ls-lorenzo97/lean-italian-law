@@ -331,6 +331,8 @@ def date_of(ref: dict, src, D: dt.date) -> dict:
         w, p = prev["from"], prev
     else:
         w, oldest, words_reason = None, p["from"], f"the words stand in {STEPS} versions walked back"
+    if w is None and words_reason is None:
+        words_reason = "a version with the words states no first day"
     out["words_from"] = w
 
     t = src.read(tu, ta, D, "cited on D")
@@ -387,7 +389,7 @@ def date_of(ref: dict, src, D: dt.date) -> dict:
     else:
         # the words are older than the oldest version read: if that version already stands in the cited
         # provision's last printed version, before it ended, the reference broke later whatever their first day
-        if day(found["from"]) <= day(oldest) < E:
+        if oldest and day(found["from"]) <= day(oldest) < E:
             out["timing_words"] = TIMING["ended_after_source"]
         out["undated"] = words_reason or gap
     return out
