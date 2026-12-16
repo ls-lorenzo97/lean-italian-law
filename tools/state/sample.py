@@ -2,24 +2,28 @@
 
   python3 -I tools/state/sample.py           write results/state/sample.json from data/state-sample.json
   python3 -I tools/state/sample.py --check   fail if results/state/sample.json is out of date
-  python3 -I tools/state/sample.py --draw    print the sample drawn from results/state/findings.csv
+  python3 -I tools/state/sample.py --draw [FINDINGS.csv]
+                                             draw the sample again from the findings (default
+                                             results/state/findings.csv); fail if it is not the one read
   python3 -I tools/state/sample.py --tiers   where the rows of the sample sit in results/state/findings.csv now
 
 A fault is a reference whose words name dead text. That is a fact the kernel proves; whether the
 reference is an error someone should fix is another question: the citing rule may have spent its
 effect (a deadline gone by, a one-off measure, a closed set of past cases), or a clause may point
 the reference elsewhere. data/state-sample.json holds a stratified random sample of the fault tier,
-each row read by hand against Normattiva's text in force, with a verdict and a reason. This tool
+each row read one by one by Claude (an AI, not a person) against Normattiva's text in force, with a
+verdict and a reason. This tool
 redraws the sample (so anyone can see the rows were not picked), counts the verdicts, and gives
 each share with its Wilson 95% interval and the count it implies over the population the sample was
 drawn from. docs/state.md ("Which faults are errors to fix") and the front page print these numbers.
 
 The draw: the population is the fault tier; each result gets a share of the n rows in proportion
 to its size, rounded down, and the rows left go to the largest remainders; within a result, the
-rows with the smallest SHA-256 of "seed|result|id". Every row has the same chance, so the shares of
-the sample estimate the shares of the whole tier. The id moves when the findings are generated
-again, so the readings name each row by its key as well, and the draw is defined on the findings of
-the commit the readings name (drawn_at).
+rows with the smallest SHA-256 of "seed|result|id". Up to that rounding every row has the same
+chance, so the shares of the sample estimate the shares of the whole tier; a result too small for a
+row has none, and the estimate weighted by each result's own size is given beside it. The id moves
+when the findings are generated again, so the readings name each row by its key as well, and the
+draw is defined on the findings of the commit the readings name (drawn_at).
 """
 import csv
 import hashlib
@@ -41,9 +45,12 @@ KINDS = {"confirmed": ("", "obsolete"),
                             "not repealed"),
          "doubtful": ("", "spent?", "cover of spending")}
 PATTERNS = ("one-off", "deadline", "closed class", "past years")  # the four ways a rule is spent
-# the checks of the tools, as against the judgement they do not make: whether the rule still has effect
+# the checks of the tools, as against the judgement they do not make: whether the rule still has effect.
+# Enacting formulas and descriptive references are the tools' own business (refs.historical sets aside
+# recitals, lists of amending acts and the like), so a row the tools did not set aside is their miss.
 MECHANICAL_MISSES = {("saved by a clause", ""), ("superseded", ""), ("not verifiable", ""),
-                     ("false positive", "misread"), ("false positive", "not repealed")}
+                     ("false positive", "misread"), ("false positive", "not repealed"),
+                     ("false positive", "enacting formula"), ("false positive", "descriptive")}
 ERAS = (("until 1945", 0, 1945), ("1946-1969", 1946, 1969), ("1970-1989", 1970, 1989), ("from 1990", 1990, 9999))
 
 
@@ -106,6 +113,9 @@ def check_readings(doc: dict) -> None:
             raise ValueError(f"{r['key']}: pattern {pat!r} does not go with kind {kind!r}")
         if v != "confirmed" and not r.get("reason"):
             raise ValueError(f"{r['key']}: a verdict other than confirmed needs a reason")
+        why = r.get("reason", "")
+        if why.startswith('"') and why.endswith('"') and len(why) > 1:
+            raise ValueError(f"{r['key']}: the reason is still quoted as in a CSV file")
 
 
 def summarize(doc: dict, findings: list = None) -> dict:
@@ -136,6 +146,14 @@ def summarize(doc: dict, findings: list = None) -> dict:
         "mechanical checks hold": share(count(lambda r: (r["verdict"], r.get("kind", "")) not in MECHANICAL_MISSES),
                                         n, pop),
     }
+    # the same counts weighted by each result's own size: the allocation rounds, and a result too small
+    # for a row has none (its references are left out of this estimate)
+    out["weighted"] = {"left_out": {k: v for k, v in doc["population"].items() if not out["allocation"].get(k)}}
+    for name, f in (("confirmed", lambda r: r["verdict"] == "confirmed"),
+                    ("confirmed, rule still applied", lambda r: r["verdict"] == "confirmed" and not r.get("kind"))):
+        out["weighted"][name] = round(sum(
+            doc["population"][k] * count(lambda r, k=k, f=f: r["result"] == k and f(r)) / m
+            for k, m in out["allocation"].items() if m))
     out["by_result"] = {k: {"read": out["allocation"][k],
                             "confirmed": count(lambda r, k=k: r["result"] == k and r["verdict"] == "confirmed")}
                         for k in out["allocation"] if out["allocation"][k]}
@@ -176,12 +194,16 @@ def main() -> None:
         return
     if "--draw" in args:
         doc = json.load(open(READINGS, encoding="utf-8"))
-        rows = draw(load_findings(), doc["seed"], len(doc["rows"]))
+        rest = args[args.index("--draw") + 1:]
+        path = rest[0] if rest and not rest[0].startswith("--") else FINDINGS
+        rows = draw(load_findings(path), doc["seed"], len(doc["rows"]))
         for r in rows:
-            print(r["id"], r["key"], sep="\t")
+            print(r["id"], r.get("key", ""), sep="\t")
         same = [r["id"] for r in rows] == sorted(r["id"] for r in doc["rows"])
         print(f"{len(rows)} rows; {'the same' if same else 'not the same'} as data/state-sample.json "
               f"(drawn at {doc['drawn_at']})", file=sys.stderr)
+        if not same:
+            sys.exit(1)
         return
     text = render()
     old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else None

@@ -248,10 +248,16 @@ def sample_block() -> str:
            bare("of which for another reason", fp["k"] - spent["k"])]
     for verdict in ("doubtful", "saved by a clause", "superseded", "not verifiable"):
         out.append(bare(verdict, v[verdict]))
+    w = s["weighted"]
+    left = "; ".join(f"the {fmt(c)} that {RESULT_NAMES[k].replace('cites ', 'cite ', 1)}"
+                     for k, c in w["left_out"].items())
+    out += ["", f"The rows are shared among the results in proportion to their size, rounded. Weighting each result by "
+                f"its own size instead gives {fmt(w['confirmed'])} confirmed, {fmt(w['confirmed, rule still applied'])} "
+                f"of them in a rule still applied" + (f" ({left} drew no row and are left out)." if left else ".")]
     m = sh["mechanical checks hold"]
     out += ["", f"The checks the tools make (the citing words in force, the cited provision repealed or absent, no "
-                f"redirect clause, the reference read right) hold in {m['k']} of {n} rows ({pct(m['share'])}, "
-                f"{pct(m['low'])}-{pct(m['high'])}).", "",
+                f"redirect clause, the reference read right and not an enacting formula or a description) hold in "
+                f"{m['k']} of {n} rows ({pct(m['share'])}, {pct(m['low'])}-{pct(m['high'])}).", "",
             "| Why a false positive | Rows |", "|---|--:|"]
     for p in ("one-off", "deadline", "closed class", "past years"):
         out.append(f"| spent: {p} | {s['patterns'][p]} |")

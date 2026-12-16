@@ -12,7 +12,7 @@ The Constitution, the 48 acts of Normattiva's *Codici* collection, every state a
 
 > **36,855 references in Italian law in force point to text that is repealed or absent:** 25,783 in state law and 11,072 in regional law. Each one is checked by the Lean kernel, in 179,989 theorems that use no axiom beyond `propext`.
 >
-> Not every one is an error to fix. In a random sample of 200 of the state references, read one by one against Normattiva's text in force on 16 December 2026, 46.5% (95% interval 39.7%-53.4%) were broken references in a rule that still has legal effect: about 12,000 of the 25,783 (10,200-13,800). About 5,000 of them are in rules still applied today, the others in rules overtaken in practice. Most of the rest sit in a rule that has spent its effect: a deadline gone by, a one-off measure, a closed set of past cases. The regional references have not been sampled. [How the sample was read](docs/state.md#which-faults-are-errors-to-fix).
+> Not every one is an error to fix. In a random sample of 200 of the state references, read one by one by Claude (an AI) against Normattiva's text in force on 16 December 2026, 46.5% (95% interval 39.7%-53.4%) were broken references in a rule that still has legal effect: about 12,000 of the 25,783 (10,200-13,800). About 5,000 of them are in rules still applied today, the others in rules overtaken in practice. Most of the rest sit in a rule that has spent its effect: a deadline gone by, a one-off measure, a closed set of past cases. The regional references have not been sampled. [How the sample was read](docs/state.md#which-faults-are-errors-to-fix).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/chart-years-en-dark.svg">
@@ -211,7 +211,7 @@ Lean 4.36.0, core only, no dependencies. The state build takes about 21 minutes 
 - Seven Regions and Provinces publish only original texts, and Lombardia's texts site refused automated requests: their findings are reported apart.
 - The regional sources have gaps, listed under Regional law: a law a source does not hold is not read, and a reference to it is not judged.
 - The "spent" tier is a rule on words, checked by sample: a budget entry that hides a lasting rule can be in it.
-- A reference to dead text is not always an error to fix. The "spent" tier takes out budget entries and spending rules for past years only: one-off measures, deadlines gone by and closed sets of past cases are still counted in the headline (see the sample above it).
+- A reference to dead text is not always an error to fix. The "spent" tier takes out budget entries and spending rules for past years only: one-off measures, deadlines gone by and closed sets of past cases are still counted in the headline; the sample just below it says how many.
 
 ## Sources and licence
 

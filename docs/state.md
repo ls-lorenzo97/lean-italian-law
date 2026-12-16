@@ -365,17 +365,22 @@ codes.
 
 The samples above measure the reading: that the words name that provision and that the provision is
 dead. They do not ask whether the reference matters. A second sample, drawn in December 2026, asks
-that. It uses the grid DVNS Law published for checking its own results: a reference is
+that. It uses the grid [DVNS Law](https://github.com/dg996/dvns-law) published for checking its own
+results: a reference is
 **confirmed** when the citing words are in force, the cited provision is repealed or absent, no
 clause points the reference elsewhere and the citing rule still has effect; otherwise it is
 **superseded** (the citing words are no longer in force), **saved by a clause**, a **false
 positive** (with the reason), **doubtful** or **not verifiable**.
 
 - **Population and draw.** The 25,783 references of the fault tier at commit 2105361 (the rows are
-  the same at cd18eb2). 200 rows, shared among the results in proportion to their size; within a
-  result, the rows with the smallest SHA-256 of seed, result and id (seed 20261216). Every reference
-  had the same chance of being drawn, so the shares of the sample estimate those of the whole tier.
-  `python3 -I tools/state/sample.py --draw` draws the sample again.
+  the same at cd18eb2). 200 rows, shared among the results in proportion to their size and rounded;
+  within a result, the rows with the smallest SHA-256 of seed, result and id (seed 20261216). Up to
+  the rounding every reference had the same chance of being drawn, so the shares of the sample
+  estimate those of the whole tier; the 25 references to an article the act never had were too few
+  for a row. The block below also gives the estimate weighted by each result's own size. To draw the
+  sample again: `git show cd18eb2:results/state/findings.csv > findings-cd18eb2.csv`, then
+  `python3 -I tools/state/sample.py --draw findings-cd18eb2.csv`, which fails if the draw is not the
+  one read.
 - **Reading.** The 429 acts involved (citing, cited and repealing acts) were downloaded again from
   Normattiva, text in force on 16 December 2026, one request every two seconds, each by its
   Gazzetta date and *codice redazionale* (the URN resolver can serve another act with the same
@@ -385,7 +390,9 @@ positive** (with the reason), **doubtful** or **not verifiable**.
   reference is read right and is not merely descriptive; the citing rule still has effect.
 - **Files.** The verdicts, each with its reason (in Italian), are in
   [`data/state-sample.json`](../data/state-sample.json); `tools/state/sample.py` counts them into
-  [`results/state/sample.json`](../results/state/sample.json).
+  [`results/state/sample.json`](../results/state/sample.json). The record of each download (address,
+  size, SHA-256) is in [`data/sources-state-sample.json`](../data/sources-state-sample.json); the
+  texts themselves are not committed.
 
 <!-- sample -->
 Sample: 200 of the 25,783 references of the fault tier at commit 2105361, seed 20261216, read against Normattiva's text in force on 2026-12-16.
@@ -403,7 +410,9 @@ Sample: 200 of the 25,783 references of the fault tier at commit 2105361, seed 2
 | superseded | 0 | 0.0% (0.0%-1.9%) | 0 (0-486) |
 | not verifiable | 0 | 0.0% (0.0%-1.9%) | 0 (0-486) |
 
-The checks the tools make (the citing words in force, the cited provision repealed or absent, no redirect clause, the reference read right) hold in 197 of 200 rows (98.5%, 95.7%-99.5%).
+The rows are shared among the results in proportion to their size, rounded. Weighting each result by its own size instead gives 11,940 confirmed, 4,966 of them in a rule still applied (the 25 that cite an article the act never had drew no row and are left out).
+
+The checks the tools make (the citing words in force, the cited provision repealed or absent, no redirect clause, the reference read right and not an enacting formula or a description) hold in 187 of 200 rows (93.5%, 89.2%-96.2%).
 
 | Why a false positive | Rows |
 |---|--:|
@@ -433,11 +442,18 @@ The checks the tools make (the citing words in force, the cited provision repeal
 
 What the sample shows:
 
-- **The checks the tools make hold.** In every row the citing words were still in force and the cited
-  provision was dead; no row was saved by a clause the tools miss. Three rows were misread: twice the
-  law that converted a decree-law ("D.L. X, convertito dalla legge Y") was taken for the act cited,
-  once "art. 29, 2° comma" was read as article 2.
-- **The errors are in a judgement the tools do not make: whether the citing rule still has effect.**
+- **The checks the tools make hold in 187 of 200 rows.** In every row the citing words were still in
+  force and the provision as the tools read it was repealed or absent, and no row was saved by a
+  clause the tools miss. 13 rows the tools should have set aside. Three were misread: twice the law
+  that converted a decree-law ("D.L. X, convertito dalla legge Y") was taken for the act cited, once
+  "art. 29, 2° comma" was read as article 2 (article 29 is there). Four are enacting formulas written
+  inside an article ("In virtù dei poteri conferiti al Governo col R.D.L. ...", "Vista la legge ... è
+  approvato il regolamento"), which the tools' rule for recitals does not catch. Six only describe,
+  or name the old rule on purpose: "istituito con ...", the list of the acts that amended a provision,
+  a decree named as a date ("successivamente al R.D. 736/1923"), a clause that removes a committee's
+  opinion, one that keeps the old rules for 1995 and before.
+- **Most false positives come from a judgement the tools do not make: whether the citing rule still
+  has effect.**
   89 of the 200 rows sit in a rule that has spent it, and they follow four patterns the text shows. A
   *one-off* measure: an act whose subject is one case (the transfer of one company to ENEL in
   1963-1965, an expropriation, a declaration of public utility, the merger of two municipalities, a
@@ -445,12 +461,8 @@ What the sample shows:
   "comunque non oltre il 31 dicembre 2005". A *closed class* of past cases: "in servizio alla data
   del 1° maggio 1948", seamen who sailed "dal 10 giugno 1940 all'8 maggio 1945". *Past years* the
   spent tier misses: "esercizi 1912-13 ... 1923-24", unnumbered commi of the budget laws of 1979 and
-  1984, staff agreements for past three-year periods.
-- **The other false positives** are enacting formulas written inside an article ("In virtù dei poteri
-  conferiti al Governo col R.D.L. ...", "Vista la legge ... è approvato il regolamento"), references
-  that only describe ("istituito con ...", the list of the acts that amended a provision, a decree
-  named as a date: "successivamente al R.D. 736/1923"), and criteria of a delegation already
-  exercised.
+  1984, staff agreements for past three-year periods. Two more cite the criteria of a delegation
+  already exercised.
 - **Many confirmed references are in rules overtaken in practice** (54 of 93): in force on paper, with
   no term in their words, but about bodies that no longer exist or procedures since replaced. They
   are broken references all the same, and weigh less than one in a rule applied every day.

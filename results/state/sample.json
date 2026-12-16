@@ -96,15 +96,22 @@
    "estimate_high": 13259
   },
   "mechanical checks hold": {
-   "k": 197,
+   "k": 187,
    "n": 200,
-   "share": 0.985,
-   "low": 0.9568,
-   "high": 0.9949,
-   "estimate": 25396,
-   "estimate_low": 24670,
-   "estimate_high": 25651
+   "share": 0.935,
+   "low": 0.892,
+   "high": 0.9616,
+   "estimate": 24107,
+   "estimate_low": 22998,
+   "estimate_high": 24794
   }
+ },
+ "weighted": {
+  "left_out": {
+   "article-missing": 25
+  },
+  "confirmed": 11940,
+  "confirmed, rule still applied": 4966
  },
  "by_result": {
   "act-repealed": {

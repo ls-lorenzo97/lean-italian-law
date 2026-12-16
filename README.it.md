@@ -12,7 +12,7 @@ La Costituzione, i 48 atti della raccolta *Codici* di Normattiva, ogni atto stat
 
 > **36.855 rinvii nel diritto italiano in vigore puntano a un testo abrogato o inesistente:** 25.783 nelle leggi dello Stato e 11.072 nelle leggi regionali. Ciascuno è verificato dal kernel di Lean, in 179.989 teoremi che non usano assiomi oltre a `propext`.
 >
-> Non tutti sono errori da correggere. In un campione casuale di 200 rinvii statali, letti uno per uno sul testo vigente di Normattiva il 16 dicembre 2026, il 46,5% (intervallo al 95%: 39,7%-53,4%) è un rinvio rotto in una norma che ha ancora effetti giuridici: circa 12.000 dei 25.783 (10.200-13.800). Di questi, circa 5.000 stanno in norme applicate ancora oggi, gli altri in norme superate nei fatti. Quasi tutti gli altri rinvii stanno in una norma che ha esaurito i suoi effetti: un termine scaduto, un provvedimento una tantum, un insieme chiuso di casi passati. I rinvii regionali non sono stati campionati. [Come è stato letto il campione](docs/state.md#which-faults-are-errors-to-fix) (in inglese).
+> Non tutti sono errori da correggere. In un campione casuale di 200 rinvii statali, letti uno per uno da Claude (un'IA) sul testo vigente di Normattiva il 16 dicembre 2026, il 46,5% (intervallo al 95%: 39,7%-53,4%) è un rinvio rotto in una norma che ha ancora effetti giuridici: circa 12.000 dei 25.783 (10.200-13.800). Di questi, circa 5.000 stanno in norme applicate ancora oggi, gli altri in norme superate nei fatti. La maggior parte degli altri rinvii sta in una norma che ha esaurito i suoi effetti: un termine scaduto, un provvedimento una tantum, un insieme chiuso di casi passati. I rinvii regionali non sono stati campionati. [Come è stato letto il campione](docs/state.md#which-faults-are-errors-to-fix) (in inglese).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/chart-years-it-dark.svg">
@@ -173,7 +173,7 @@ Un teorema dimostra un enunciato sul testo così come è stato letto: che la dis
 
 I rinvii a un articolo o a un comma assente non sono campionati ma letti uno per uno: nelle leggi dello Stato sono stati letti 27 rinvii a un articolo assente e 247 a un comma assente, e contano solo quelli confermati. Nei codici, 117 citazioni su 120 estratte a caso sono risultate lette correttamente, e ogni errore riportato è stato riletto e confermato. Campioni e semi: `results/*/verdicts.json`.
 
-Questi campioni misurano la lettura: che le parole indichino quella disposizione e che sia morta. Se il rinvio sia un errore da correggere è un'altra domanda, a cui risponde un secondo campione di 200 rinvii statali letti sul testo vigente: lo è il 46,5% (39,7%-53,4%), e quasi tutti gli altri stanno in una norma che ha esaurito i suoi effetti ([`docs/state.md`](docs/state.md#which-faults-are-errors-to-fix), in inglese).
+Questi campioni misurano la lettura: che le parole indichino quella disposizione e che sia morta. Se il rinvio sia un errore da correggere è un'altra domanda, a cui risponde un secondo campione di 200 rinvii statali letti sul testo vigente: lo è il 46,5% (39,7%-53,4%), e la maggior parte degli altri sta in una norma che ha esaurito i suoi effetti ([`docs/state.md`](docs/state.md#which-faults-are-errors-to-fix), in inglese).
 
 ## I file dei risultati
 
@@ -211,7 +211,7 @@ Lean 4.36.0, solo il nucleo, nessuna dipendenza. La compilazione delle leggi del
 - Sette tra Regioni e Province pubblicano solo testi originari, e il sito dei testi della Lombardia rifiuta le richieste automatiche: i loro risultati sono riportati a parte.
 - Le fonti regionali hanno lacune, elencate sotto Le leggi regionali: una legge che la fonte non ha non è letta, e un rinvio a essa non è giudicato.
 - Il livello "esauriti" è una regola sulle parole, verificata a campione: può contenere una voce di bilancio che nasconde una norma durevole.
-- Un rinvio a testo non più vigente non è sempre un errore da correggere. Il livello "esauriti" toglie solo le voci di bilancio e le norme di spesa per anni passati: i provvedimenti una tantum, i termini scaduti e gli insiemi chiusi di casi passati sono ancora contati nel numero in apertura (vedi il campione sotto di esso).
+- Un rinvio a testo non più vigente non è sempre un errore da correggere. Il livello "esauriti" toglie solo le voci di bilancio e le norme di spesa per anni passati: i provvedimenti una tantum, i termini scaduti e gli insiemi chiusi di casi passati sono ancora contati nel numero in apertura; il campione subito sotto dice quanti.
 
 ## Fonti e licenza
 

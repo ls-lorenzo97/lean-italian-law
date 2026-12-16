@@ -121,8 +121,8 @@ def pct(x, lang):
 
 
 def sample_note(D, X, lang):
-    """The second paragraph of the headline: how many of the state references a sample read by hand found
-    to be errors to fix (results/state/sample.json, docs/state.md "Which faults are errors to fix")."""
+    """The second paragraph of the headline: how many of the state references a sample read one by one by
+    Claude found to be errors to fix (results/state/sample.json, docs/state.md "Which faults are errors to fix")."""
     s = D["sample"]
     c, a = s["shares"]["confirmed"], s["shares"]["confirmed, rule still applied"]
     N = lambda x: n(int(round(x, -2)), lang)  # noqa: E731
@@ -130,7 +130,8 @@ def sample_note(D, X, lang):
     link = "docs/state.md#which-faults-are-errors-to-fix"
     if lang == "en":
         return (f"> Not every one is an error to fix. In a random sample of {s['n']} of the state references, read one "
-                f"by one against Normattiva's text in force on {day(s['read_on'], lang)}, {P(c['share'])} (95% interval "
+                f"by one by Claude (an AI) against Normattiva's text in force on {day(s['read_on'], lang)}, "
+                f"{P(c['share'])} (95% interval "
                 f"{P(c['low'])}-{P(c['high'])}) were broken references in a rule that still has legal effect: about "
                 f"{N(c['estimate'])} of the {n(X['state_faults'], lang)} ({N(c['estimate_low'])}-{N(c['estimate_high'])}). "
                 f"About {N(a['estimate'])} of them are in rules still applied today, the others in rules overtaken in "
@@ -138,11 +139,12 @@ def sample_note(D, X, lang):
                 "measure, a closed set of past cases. The regional references have not been sampled. "
                 f"[How the sample was read]({link}).")
     return (f"> Non tutti sono errori da correggere. In un campione casuale di {s['n']} rinvii statali, letti uno per uno "
-            f"sul testo vigente di Normattiva il {day(s['read_on'], lang)}, il {P(c['share'])} (intervallo al 95%: "
+            f"da Claude (un'IA) sul testo vigente di Normattiva il {day(s['read_on'], lang)}, il {P(c['share'])} "
+            f"(intervallo al 95%: "
             f"{P(c['low'])}-{P(c['high'])}) è un rinvio rotto in una norma che ha ancora effetti giuridici: circa "
             f"{N(c['estimate'])} dei {n(X['state_faults'], lang)} ({N(c['estimate_low'])}-{N(c['estimate_high'])}). "
             f"Di questi, circa {N(a['estimate'])} stanno in norme applicate ancora oggi, gli altri in norme superate nei "
-            "fatti. Quasi tutti gli altri rinvii stanno in una norma che ha esaurito i suoi effetti: un termine scaduto, "
+            "fatti. La maggior parte degli altri rinvii sta in una norma che ha esaurito i suoi effetti: un termine scaduto, "
             "un provvedimento una tantum, un insieme chiuso di casi passati. I rinvii regionali non sono stati "
             f"campionati. [Come è stato letto il campione]({link}) (in inglese).")
 
@@ -634,7 +636,7 @@ def page(D, X, lang):
         L.append(f"Questi campioni misurano la lettura: che le parole indichino quella disposizione e che sia morta. "
                  f"Se il rinvio sia un errore da correggere è un'altra domanda, a cui risponde un secondo campione di "
                  f"{D['sample']['n']} rinvii statali letti sul testo vigente: lo è il {pct(sc_['share'], lang)} "
-                 f"({pct(sc_['low'], lang)}-{pct(sc_['high'], lang)}), e quasi tutti gli altri stanno in una norma che "
+                 f"({pct(sc_['low'], lang)}-{pct(sc_['high'], lang)}), e la maggior parte degli altri sta in una norma che "
                  "ha esaurito i suoi effetti ([`docs/state.md`](docs/state.md#which-faults-are-errors-to-fix), in "
                  "inglese).\n")
 
@@ -712,7 +714,7 @@ def page(D, X, lang):
               "can be in it.",
               "- A reference to dead text is not always an error to fix. The \"spent\" tier takes out budget entries "
               "and spending rules for past years only: one-off measures, deadlines gone by and closed sets of past "
-              "cases are still counted in the headline (see the sample above it).\n"]
+              "cases are still counted in the headline; the sample just below it says how many.\n"]
     else:
         L += ["- Il testo è quello consolidato e gratuito di Normattiva e delle banche dati regionali, che non è il "
               "testo ufficiale: lo sono solo la Gazzetta Ufficiale e i bollettini regionali.",
@@ -731,8 +733,8 @@ def page(D, X, lang):
               "bilancio che nasconde una norma durevole.",
               "- Un rinvio a testo non più vigente non è sempre un errore da correggere. Il livello \"esauriti\" "
               "toglie solo le voci di bilancio e le norme di spesa per anni passati: i provvedimenti una tantum, i "
-              "termini scaduti e gli insiemi chiusi di casi passati sono ancora contati nel numero in apertura (vedi "
-              "il campione sotto di esso).\n"]
+              "termini scaduti e gli insiemi chiusi di casi passati sono ancora contati nel numero in apertura; il "
+              "campione subito sotto dice quanti.\n"]
 
     # --- sources, credits, licence
     L.append("## Sources and licence\n" if E else "## Fonti e licenza\n")
