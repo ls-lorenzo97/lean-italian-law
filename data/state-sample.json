@@ -1,0 +1,2015 @@
+{
+ "about": "A stratified random sample of the state fault tier, read one by one against Normattiva's text in force to say which faults are errors to fix (docs/state.md, 'Which faults are errors to fix'). Drawn by tools/state/sample.py from results/state/findings.csv at commit 2105361 (the rows are the same at cd18eb2): per result, the rows with the smallest SHA-256 of seed, result and id. 'id' is the row's id at that commit, 'key' its stable key. Each row was read by Claude (an AI, not a person) against the citing act, the cited act and the repealing act as Normattiva served them in force on the day of the reading. verdict: confirmed, saved by a clause, superseded, doubtful, false positive, not verifiable (the grid of the DVNS Law self-check). kind: why a false positive is one (spent, enacting formula, descriptive, misread, delegation exercised, not repealed) or 'obsolete' for a confirmed reference in a rule overtaken in practice. pattern: for a spent rule, which of the four textual patterns it follows. reason: the reading, in Italian.",
+ "seed": "20261216",
+ "drawn_at": "2105361",
+ "read_on": "2026-12-16",
+ "population": {
+  "act-repealed": 19339,
+  "article-missing": 25,
+  "article-repealed": 5318,
+  "comma-missing": 172,
+  "comma-repealed": 929
+ },
+ "rows": [
+  {
+   "key": "regio.decreto:1895-09-05;603~ann2~art117->legge:1890-06-12;6889",
+   "id": "S000215",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"regolamento pensioni 1895 ancora vigente: richiesta documenti \"\"ai termini dell'art. 1 della L. 6889/1890\"\", legge abrogata dal D.L. 200/2008 senza clausola\""
+  },
+  {
+   "key": "regio.decreto:1906-10-01;392~art6->regio.decreto:1906-07-15;391",
+   "id": "S000332",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"diplomi della scuola superiore di commercio di Torino \"\"in conformita'\"\" di tre R.D. del 1903-1906; il R.D. 391/1906 e' abrogato dal D.Lgs. 212/2010; norma senza termine, superata di fatto\""
+  },
+  {
+   "key": "regio.decreto:1907-06-30;667~ann2~art63->legge:1904-07-08;367",
+   "id": "S000341",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "Secondo la L. 367/1904 sono in numero di 425 custodi idraulici: legge abrogata, organico in lire del 1907 superato di fatto"
+  },
+  {
+   "key": "regio.decreto:1908-02-06;150~ann2~art12->legge:1877-07-15;3961~art5",
+   "id": "S000368",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"regolamento generale istruzione elementare 1908: \"\"a norma dell'art. 5 della L. 3961/1877\"\" dichiara la mancanza abituale; legge abrogata dal D.L. 200/2008\""
+  },
+  {
+   "key": "regio.decreto:1909-06-10;612~ann2~art34->regio.decreto:1897-05-20;217",
+   "id": "S000472",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"repertorio \"\"prescritto dalla legge sulle tasse di registro, t.u. R.D. 217/1897\"\": t.u. abrogato dal D.L. 112/2008 (oggi d.P.R. 131/1986), nessuna clausola\""
+  },
+  {
+   "key": "legge:1912-07-06;734~art24->regio.decreto:1866-10-25;3343",
+   "id": "S000582",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"sospensione di diritto \"\"nei casi contemplati nel R.D. 3343/1866\"\": decreto abrogato dal D.Lgs. 212/2010\""
+  },
+  {
+   "key": "regio.decreto:1913-01-02;453~ann1~art38->legge:1874-06-14;1973~art5",
+   "id": "S000595",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "\"premi di rafferma \"\"concesse ... prima del febbraio 1883\"\" e pensioni di riassoldamento: classe chiusa di casi del XIX secolo\""
+  },
+  {
+   "key": "regio.decreto:1913-01-02;453~ann1~art126->legge:1911-06-25;586~art4#2",
+   "id": "S000661",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "past years",
+   "reason": "\"onere dello Stato per gli esercizi 1912-13 ... 1923-24: tutti gli anni nominati sono passati (sfugge al filtro spent per la forma \"\"1912-13\"\")\""
+  },
+  {
+   "key": "regio.decreto:1913-01-02;453~ann1~art229->legge:1908-06-18;286",
+   "id": "S000756",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "\"mutuo del 1908 \"\"estinguibile in 50 anni\"\": operazione chiusa per le sue stesse parole\""
+  },
+  {
+   "key": "decreto.luogotenenziale:1915-07-15;1136~art1->regio.decreto:1914-11-15;1260",
+   "id": "S000905",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "cambio della carta bollata di vecchio tipo entro il 30 settembre 1915 e tre mesi: transitoria esaurita"
+  },
+  {
+   "key": "decreto.luogotenenziale:1916-05-14;854~art1->legge:1911-06-04;487",
+   "id": "S001097",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "\"affidamento delle scuole di Patti al Consiglio scolastico \"\"a cominciare dal 1 luglio 1916\"\": provvedimento puntuale gia' eseguito\""
+  },
+  {
+   "key": "decreto.luogotenenziale:1919-03-23;1058~ann1~art185->regio.decreto:1912-01-11;12",
+   "id": "S001585",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"domande di mutuo corredate dei documenti \"\"prescritti dagli artt. 6 e 7 del regolamento R.D. 12/1912\"\": regolamento abrogato dal D.Lgs. 212/2010\""
+  },
+  {
+   "key": "regio.decreto.legge:1919-10-02;2074~art2->legge:1902-06-12;185",
+   "id": "S001697",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"soprintendenti bibliografici \"\"esercitano le funzioni di uffici per la esportazione ai termini ... della L. 185/1902\"\": legge abrogata dal D.L. 200/2008\""
+  },
+  {
+   "key": "regio.decreto:1927-03-03;478~ann2~art34->regio.decreto.legge:1925-08-07;1732",
+   "id": "S002155",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"specialita' medicinali: \"\"prodotti di cui all'art. 12 del R.D.L. 1732/1925\"\" e tasse della sua tabella; decreto abrogato dal D.L. 200/2008\""
+  },
+  {
+   "key": "regio.decreto:1927-07-29;1814~art42->regio.decreto.legge:1927-03-13;314#1",
+   "id": "S002211",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "transitoria del 1927: iscrizione al PRA entro 30 giorni per i veicoli immatricolati col sistema del R.D.L. 314/1927"
+  },
+  {
+   "key": "regio.decreto:1927-07-29;1814~art42->regio.decreto.legge:1927-03-13;314#3",
+   "id": "S002213",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "stessa transitoria del 1927 (secondo rinvio allo stesso decreto)"
+  },
+  {
+   "key": "regio.decreto:1928-02-16;377~art1->regio.decreto.legge:1927-03-17;383",
+   "id": "S002375",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "enacting formula",
+   "pattern": "",
+   "reason": "In virtu' dei poteri conferiti al Governo col R.D.L. 383/1927: formula di emanazione dentro il testo dell'articolo, non un rinvio da applicare (fusione di comuni del 1928)"
+  },
+  {
+   "key": "regio.decreto:1928-06-28;1603~art1->regio.decreto.legge:1927-03-17;383",
+   "id": "S002547",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "enacting formula",
+   "pattern": "",
+   "reason": "stessa formula di emanazione (aggregazione di comuni del 1928)"
+  },
+  {
+   "key": "regio.decreto:1928-08-10;2039~art1->regio.decreto.legge:1927-03-17;383",
+   "id": "S002586",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "enacting formula",
+   "pattern": "",
+   "reason": "stessa formula di emanazione (fusione di comuni del 1928)"
+  },
+  {
+   "key": "legge:1930-06-02;755~art5->regio.decreto.legge:1927-12-22;2577",
+   "id": "S002813",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"competenza dell'ispettore agrario sui progetti finanziati \"\"in esecuzione dei R.D.L. 2577/1927 e 410/1928\"\": decreto abrogato dal D.L. 200/2008\""
+  },
+  {
+   "key": "regio.decreto.legge:1933-10-16;1334~art5->legge:1865-06-25;2359",
+   "id": "S003071",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "\"ricostruzione dopo il terremoto del 26 settembre 1933: valore dell'area \"\"a termini della L. 2359/1865\"\"; norma per una classe chiusa di casi del 1933\""
+  },
+  {
+   "key": "regio.decreto:1936-02-27;645~ann1~art340->regio.decreto:1925-04-23;506",
+   "id": "S003383",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "Restano ferme nel codice postale del 1936 le convenzioni di concessione approvate nel 1925: salvezza di rapporti del passato"
+  },
+  {
+   "key": "regio.decreto:1938-04-28;1165~ann2~art326->legge:1865-06-25;2359~art71",
+   "id": "S003578",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"t.u. edilizia popolare 1938: opere dichiarate urgenti \"\"agli effetti dell'art. 71 della L. 2359/1865\"\", legge abrogata (oggi d.P.R. 327/2001)\""
+  },
+  {
+   "key": "regio.decreto:1939-06-06;1305~ann2~art14->legge:1934-01-18;293~art45",
+   "id": "S003679",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "statuto dell'ente di assistenza degli agenti di commercio (1939): bilancio e responsabilita' secondo la L. 293/1934, abrogata dal D.L. 200/2008"
+  },
+  {
+   "key": "decreto.legislativo.luogotenenziale:1944-12-28;417~art6->regio.decreto.legge:1944-03-16;90",
+   "id": "S004099",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "restano ferme le disposizioni dei R.D.L. 21/1944 e 90/1944 (regime provvisorio della Sardegna): il R.D.L. 90/1944 e' abrogato dal D.L. 200/2008"
+  },
+  {
+   "key": "decreto.legislativo.luogotenenziale:1945-03-01;82~art30->decreto.legislativo.luogotenenziale:1945-03-01;82~art2",
+   "id": "S004115",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "misread",
+   "pattern": "",
+   "reason": "a norma dell'art. 29, 2° comma letto come rinvio all'art. 2 (abrogato); l'art. 29 c'e'. In piu' e' una variazione di bilancio del 1945"
+  },
+  {
+   "key": "decreto.legislativo.luogotenenziale:1945-04-05;238~art19->regio.decreto.legge:1944-01-06;9",
+   "id": "S004120",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "professori riammessi in servizio nel 1944-45 (R.D.L. 9/1944): classe chiusa di casi del dopoguerra"
+  },
+  {
+   "key": "decreto.legislativo.luogotenenziale:1945-05-28;402~art13->decreto.legislativo.luogotenenziale:1945-05-28;402~art8",
+   "id": "S004133",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "le disposizioni degli articoli 2, 3, 4, 5, 6, 8 e 9 del presente decreto si applicano dal 1 settembre 1942: l'art. 8 e' abrogato dalla L. 4435/1952, il rinvio interno e' rimasto"
+  },
+  {
+   "key": "decreto.legislativo.luogotenenziale:1945-10-19;686~art8->decreto.legislativo.luogotenenziale:1944-11-01;367~art6",
+   "id": "S004163",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "provvidenze per il recupero delle navi mercantili sinistrate in guerra (1945): rinvio al D.Lgs.Lgt. 367/1944, abrogato dalla L. 56/2025; classe chiusa di casi"
+  },
+  {
+   "key": "regio.decreto.legislativo:1946-05-14;420~art3->decreto.legislativo.luogotenenziale:1945-05-25;301",
+   "id": "S004287",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"definizione delle controversie sull'imposta di negoziazione \"\"per gli anni anteriori al 1946\"\", con termini di 60 giorni e tre mesi\""
+  },
+  {
+   "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-10-08;301~art1->decreto.legislativo.luogotenenziale:1946-04-12;236~art2",
+   "id": "S004446",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "esecuzione dei programmi UNRRA (1946): operazione del dopoguerra conclusa"
+  },
+  {
+   "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-11-11;535~art2->regio.decreto:1928-03-29;839",
+   "id": "S004476",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "\"organici dei comuni ricostituiti nel 1946 entro i limiti anteriori alla fusione \"\"disposta con R.D. 839/1928\"\": provvedimento puntuale gia' eseguito\""
+  },
+  {
+   "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-12-23;574~artunico->decreto.legislativo.luogotenenziale:1944-10-05;249~art2",
+   "id": "S004508",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"convalida degli atti degli enti locali sotto la RSI: \"\"le facolta' ... possono essere esercitate sino al 31 maggio 1947\"\"\""
+  },
+  {
+   "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-12-27;469~art8->regio.decreto:1940-01-26;10",
+   "id": "S004523",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"IGE sulle carni equine \"\"giusta le norme ... del titolo XXVI del regolamento R.D. 10/1940\"\": regolamento abrogato dalla L. 56/2025; l'IGE non esiste piu' dal 1973\""
+  },
+  {
+   "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-05-02;499~art4->legge:1940-10-30;1606",
+   "id": "S004629",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"maggiorazioni per servizio \"\"nelle zone di cui al R.D. 1127/1932 ed alla L. 1606/1940\"\": legge abrogata dal D.L. 200/2008\""
+  },
+  {
+   "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-09-15;896~art12->decreto.legislativo.luogotenenziale:1946-04-23;363",
+   "id": "S004773",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"prezzi \"\"determinati a norma ... dei D.Lgs.Lgt. 347/1944 e 363/1946\"\" inseriti di diritto nei contratti: il 363/1946 e' abrogato dalla L. 56/2025\""
+  },
+  {
+   "key": "decreto.legislativo:1948-01-28;52~art1->decreto.legislativo.luogotenenziale:1946-03-26;138",
+   "id": "S004949",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "personale riassunto dopo la guerra ai sensi del D.Lgs.Lgt. 138/1946: classe chiusa di casi"
+  },
+  {
+   "key": "decreto.legislativo:1948-02-03;177~art2->regio.decreto.legge:1942-02-04;11",
+   "id": "S004964",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "vendita dei beni tedeschi in Italia secondo il Memorandum del 1947: operazione del dopoguerra conclusa"
+  },
+  {
+   "key": "decreto.legislativo:1948-03-18;376~art5->legge:1940-04-18;288",
+   "id": "S005081",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "\"promozioni nel \"\"ruolo transitorio\"\" del personale postale del 1948 (posti soppressi man mano che si liberano): ruolo a esaurimento\""
+  },
+  {
+   "key": "decreto.legislativo:1948-04-15;567~art5->decreto.legislativo.luogotenenziale:1945-10-29;683~art1",
+   "id": "S005284",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "ARAR (alienazione dei residuati di guerra) autorizzata a costituire una societa' per esportare i materiali del D.Lgs.Lgt. 683/1945: operazione del dopoguerra"
+  },
+  {
+   "key": "decreto.legislativo:1948-04-17;552~artunico->decreto.legislativo:1948-02-20;62~art3",
+   "id": "S005331",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"norme di controllo \"\"da emanare entro tre mesi\"\" dall'entrata in vigore del D.Lgs. 62/1948\""
+  },
+  {
+   "key": "decreto.legislativo:1948-05-07;1057~art8->decreto.legislativo:1948-02-14;49~art6",
+   "id": "S005424",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "imposta speciale sugli aumenti di capitale da rivalutazione monetaria del 1948, entro sei mesi dall'omologazione"
+  },
+  {
+   "key": "decreto.legislativo:1948-05-07;815~artunico->legge:1937-06-07;913~art7",
+   "id": "S005516",
+   "result": "act-repealed",
+   "timing": "",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "Sino a tutto l'anno 1951 l'avanzamento nella Guardia di finanza resta ad anzianita'"
+  },
+  {
+   "key": "decreto.legislativo:1948-05-07;877~art1->decreto.legislativo.del.capo.provvisorio.dello.stato:1947-05-18;522",
+   "id": "S005523",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "mutuo delle Ferrovie dello Stato elevato a 50 miliardi di lire (1948): autorizzazione una tantum"
+  },
+  {
+   "key": "decreto.legge:1948-10-06;1200~art24->regio.decreto:1933-11-27;1604~art1",
+   "id": "S005562",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"contrassegni sui recipienti di spirito applicati \"\"ai sensi degli articoli 1 e 2 del R.D. 1604/1933\"\": decreto abrogato dal d.P.R. 310/2001\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1949-10-04;695~art5->regio.decreto:1923-12-30;2960~art11",
+   "id": "S006039",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"consiglio di amministrazione dell'Alto Commissariato per l'igiene: \"\"si applicano le disposizioni dell'art. 11 del R.D. 2960/1923\"\", articolo abrogato dal d.P.R. 3/1957\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1950-01-05;180~ann2~art75->regio.decreto.legge:1924-12-28;2133~art1",
+   "id": "S006195",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"t.u. 180/1950 art. 75: estinzione del debito del Fondo \"\"ai sensi ... degli articoli 1 e 2 del R.D.L. 2133/1924\"\", decreto abrogato dal D.L. 200/2008\""
+  },
+  {
+   "key": "legge:1950-02-23;111~art1->decreto.legislativo.del.capo.provvisorio.dello.stato:1947-06-30;783~art2",
+   "id": "S006220",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "past years",
+   "reason": "\"concorso dello Stato per gli impianti telefonici \"\"eseguiti o da eseguirsi negli anni 1949 e 1950\"\"\""
+  },
+  {
+   "key": "legge:1950-06-09;325~art1->decreto.legislativo.del.capo.provvisorio.dello.stato:1947-11-11;1337~art1",
+   "id": "S006338",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "past years",
+   "reason": "\"agevolazioni per gli acquisti di navi \"\"nel periodo 1 settembre 1948-30 giugno 1950\"\"\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1950-11-16;1028~art1->regio.decreto.legge:1936-03-12;375~art47~com1",
+   "id": "S006467",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "\"incorporazione del Monte di credito su pegno di Pesaro (1950), modalita' \"\"a norma dell'art. 47 del R.D.L. 375/1936\"\": provvedimento puntuale gia' eseguito\""
+  },
+  {
+   "key": "legge:1951-01-11;25~art41->legge:1949-02-15;33~art1",
+   "id": "S006517",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"agevolazioni per le fusioni deliberate dal 13 agosto 1949 \"\"fino ad un anno\"\" dall'entrata in vigore della legge (1951)\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1951-02-07;70~art20->legge:1950-03-22;144",
+   "id": "S006631",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"riforma fondiaria: prova delle alienazioni da fornire \"\"nel termine di 30 giorni dall'entrata in vigore del presente decreto\"\" (1951)\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1951-08-30;924~art1->legge:1950-05-12;230~art5",
+   "id": "S006751",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "\"occupazione d'urgenza di terreni di un singolo proprietario (1951) \"\"a norma dell'art. 5 della L. 230/1950\"\": provvedimento puntuale\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1951-11-04;1277~art4->legge:1950-10-21;841~art8",
+   "id": "S006890",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "trascrizione del vincolo su terreni espropriati a un singolo proprietario (1951): provvedimento puntuale"
+  },
+  {
+   "key": "legge:1952-02-22;115~art1->decreto.legislativo.del.capo.provvisorio.dello.stato:1947-05-05;665",
+   "id": "S007054",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "descriptive",
+   "pattern": "",
+   "reason": "tasse di ancoraggio stabilite dall'art. 20 della L. 318/1896, modificato ... dal D.Lgs.C.P.S. 665/1947: elenco delle modifiche, non un rinvio da applicare"
+  },
+  {
+   "key": "legge:1952-02-26;67~art39->legge:1921-08-21;1312~art8",
+   "id": "S007075",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"divieto di assumere salariati non di ruolo \"\"salvo il rispetto della percentuale stabilita dal secondo comma dell'art. 8 della L. 1312/1921\"\": legge abrogata dal D.L. 112/2008\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1952-06-18;1176~ann2~art48->regio.decreto:1922-01-29;92~art10",
+   "id": "S007254",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"compensazioni valide \"\"sino a tutto il secondo anno solare successivo all'entrata in vigore del presente regolamento\"\" (1952)\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1952-12-18;3571~art2->legge:1950-10-21;841~art8",
+   "id": "S007687",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "iscrizione del vincolo su terreni espropriati a un singolo proprietario (1952): provvedimento puntuale"
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1952-12-18;3623~art2->legge:1950-10-21;841~art8",
+   "id": "S007702",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "iscrizione del vincolo su terreni espropriati a un singolo proprietario (1952): provvedimento puntuale"
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1953-03-11;422~art2->regio.decreto:1932-11-24;1627~art4#3",
+   "id": "S008183",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "\"inquadramento degli impiegati non di ruolo \"\"in servizio alla data del 1 maggio 1948\"\": classe chiusa di casi\""
+  },
+  {
+   "key": "legge:1953-04-22;341~art1->legge:1949-06-27;329",
+   "id": "S008275",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "past years",
+   "reason": "ulteriore spesa di lire un miliardo per alloggi dei dipendenti delle finanze (1953): autorizzazione di spesa una tantum"
+  },
+  {
+   "key": "legge:1954-07-31;570~art4->legge:1940-06-19;762",
+   "id": "S008677",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"imposta di conguaglio: \"\"si applicano le norme della L. 762/1940\"\" (IGE), legge abrogata dal D.L. 112/2008; l'IGE non esiste piu' dal 1973\""
+  },
+  {
+   "key": "legge:1954-08-06;719~art2->regio.decreto.legge:1927-04-14;616~art3",
+   "id": "S008727",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "\"marittimi che \"\"nel periodo dal 10 giugno 1940 all'8 maggio 1945\"\" hanno navigato dodici mesi: classe chiusa di casi\""
+  },
+  {
+   "key": "legge:1954-12-12;1178~art5->decreto.legislativo.del.capo.provvisorio.dello.stato:1947-12-13;1582",
+   "id": "S008916",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "\"le anticipazioni gia' date all'A.Ca.I. in base ai decreti 1944-1952 \"\"debbono considerarsi corrisposte a titolo di sovvenzione\"\": regolazione una tantum\""
+  },
+  {
+   "key": "legge:1955-04-11;380~art5->legge:1951-10-18;1128~art109",
+   "id": "S009046",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"pensione privilegiata degli ufficiali giudiziari integrata fino alla meta' \"\"dei proventi di cui all'art. 109 della L. 1128/1951\"\": legge abrogata dal D.Lgs. 212/2010\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1955-09-20;1024~art2->decreto.legislativo.luogotenenziale:1945-01-18;48",
+   "id": "S009190",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "\"ricostituzione del comune di Carentino (1955): rapporti col comune di Bergamasco e revisione degli organici \"\"secondo le norme del D.Lgs.Lgt. 48/1945\"\"; provvedimento puntuale\""
+  },
+  {
+   "key": "legge:1955-12-21;1364~art2->regio.decreto:1923-03-13;736",
+   "id": "S009297",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "descriptive",
+   "pattern": "",
+   "reason": "\"lauree o diplomi di magistero rilasciati \"\"successivamente al R.D. 736/1923\"\": il decreto e' solo un riferimento temporale\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1956-01-11;20~art30->legge:1952-12-22;3595",
+   "id": "S009317",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "\"riliquidazione delle pensioni degli ex dipendenti delle cessate gestioni del dazio \"\"contemplati dalla L. 3595/1952\"\": classe chiusa di pensionati\""
+  },
+  {
+   "key": "legge:1956-03-31;285~art1->regio.decreto.legge:1938-05-10;571~art7",
+   "id": "S009411",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "\"rimborso \"\"in unica soluzione\"\" di 400.000 lire al Fondo massa della Guardia di finanza (1956)\""
+  },
+  {
+   "key": "legge:1956-07-26;853~art2->decreto.legislativo.luogotenenziale:1945-09-22;710~art2",
+   "id": "S009686",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "past years",
+   "reason": "fondi al porto di Genova per la revisione dei prezzi dei lavori di riparazione dei danni bellici (1956)"
+  },
+  {
+   "key": "legge:1957-07-30;673~artunico->regio.decreto.legge:1925-04-07;405~art83",
+   "id": "S010088",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"trattenimento in servizio dei ferrovieri oltre i limiti \"\"previsti dall'art. 83 d) del regolamento R.D.L. 405/1925\"\": decreto abrogato dal D.L. 200/2008\""
+  },
+  {
+   "key": "legge:1958-03-04;174~art11->regio.decreto:1937-08-21;1716~art3",
+   "id": "S010328",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"contributo delle province agli enti turistici \"\"di cui ... all'art. 3 del R.D. 1716/1937\"\": decreto abrogato dal D.Lgs. 212/2010\""
+  },
+  {
+   "key": "legge:1960-06-11;602~art1->decreto.legislativo.del.capo.provvisorio.dello.stato:1947-04-21;373~art17",
+   "id": "S011148",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "professori perseguitati per ragioni politiche o razziali che non poterono partecipare ai concorsi (D.Lgs.C.P.S. 373/1947): classe chiusa di casi"
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1961-01-16;155~ann2~art4->regio.decreto:1926-07-01;1130~art34",
+   "id": "S012077",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"contratto collettivo erga omnes del 1961: categoria A esclude il personale \"\"di cui agli articoli 6 e 34 del R.D. 1130/1926\"\", abrogato dalla L. 56/2025\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1961-06-20;869~art1->legge:1958-03-21;326#2",
+   "id": "S012223",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "enacting formula",
+   "pattern": "",
+   "reason": "Vista la L. 326/1958 ... E' approvato ... il regolamento per la esecuzione della L. 326/1958: formula di emanazione dentro l'articolo"
+  },
+  {
+   "key": "legge:1961-07-05;570~art11->regio.decreto:1924-11-13;2349",
+   "id": "S012240",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "\"transitoria del 1961 per chi si diplomo' nei vecchi corsi di massaggio \"\"previsti dai R.D. 2349/1924 e 1344/1928\"\": classe chiusa\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1961-09-08;1011~art10->regio.decreto.legge:1929-05-27;1285~art17",
+   "id": "S012338",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "norme di esecuzione del 10° censimento della popolazione (1961): operazione conclusa"
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1961-10-30;1191~art1->legge:1865-06-25;2359~art11",
+   "id": "S012717",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "dichiarazione di pubblica utilita' di opere della Marina a Castel San Giorgio (1961): provvedimento puntuale"
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1962-04-27;925~ann2~art2->legge:1958-03-11;238~art2",
+   "id": "S012916",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"statuto della sezione opere pubbliche del Banco di Napoli: mutui \"\"nei limiti previsti dagli articoli 2, 3 e 4 della L. 238/1958\"\", legge abrogata dal D.Lgs. 212/2010\""
+  },
+  {
+   "key": "legge:1962-10-10;1494~art11->regio.decreto:1940-07-30;2041~art116~com1",
+   "id": "S013261",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"alloggi al personale degli istituti di rieducazione \"\"salva l'applicazione del primo comma dell'art. 116 del R.D. 2041/1940\"\", decreto abrogato dalla L. 395/1990\""
+  },
+  {
+   "key": "legge:1962-11-25;1684~art20->decreto.luogotenenziale:1917-01-25;243",
+   "id": "S013377",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"divieto di riparare gli edifici nelle localita' delle \"\"tabelle allegate ai decreti luogotenenziali ... 25 gennaio 1917, n. 243\"\": decreto abrogato dalla L. 56/2025\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1962-12-15;2082~art1->regio.decreto.legge:1937-02-04;100",
+   "id": "S013392",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "inquadramento del personale degli ex uffici coloniali dell'economia che ne fece domanda ai sensi del d.P.R. 1452/1954: classe chiusa"
+  },
+  {
+   "key": "legge:1962-12-29;1745~art17->regio.decreto.legge:1936-03-12;375~art66",
+   "id": "S013457",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"sanzioni per recidiva: \"\"i provvedimenti previsti dagli articoli 57 e 66 del R.D.L. 375/1936\"\", articoli abrogati dal t.u.b. (D.Lgs. 385/1993), che non ha clausola di rinvio\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1963-03-29;343~art2->decreto.del.presidente.della.repubblica:1963-02-25;138",
+   "id": "S013684",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "trasferimento all'ENEL di una singola impresa (1963): indennizzo secondo il d.P.R. 138/1963; provvedimento puntuale"
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1963-10-07;1620~art2->decreto.del.presidente.della.repubblica:1963-02-25;138",
+   "id": "S014016",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "trasferimento all'ENEL di una singola impresa (1963): provvedimento puntuale"
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1963-11-14;1951~art2->decreto.del.presidente.della.repubblica:1963-02-25;138",
+   "id": "S014304",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "trasferimento all'ENEL di una singola impresa (1963): provvedimento puntuale"
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1963-11-14;1985~art2->decreto.del.presidente.della.repubblica:1963-02-25;138",
+   "id": "S014337",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "trasferimento all'ENEL di una singola impresa (1963): provvedimento puntuale"
+  },
+  {
+   "key": "legge:1964-05-31;357~art34->regio.decreto:1940-10-28;1443~art728",
+   "id": "S014546",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "morte presunta delle persone scomparse nella catastrofe del Vajont del 9 ottobre 1963 (artt. 727-728 c.p.c., abrogati dal D.Lgs. 149/2022): classe chiusa di casi"
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1964-06-05;438~art5->legge:1960-08-17;908",
+   "id": "S014549",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"fondi ai compartimenti di traffico aereo \"\"secondo le modalita' di cui alla L. 908/1960\"\", legge abrogata dal D.Lgs. 29/2018\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1964-10-30;1394~art2->decreto.del.presidente.della.repubblica:1963-02-25;138",
+   "id": "S014836",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "trasferimento all'ENEL di una singola impresa (1964): provvedimento puntuale"
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1965-01-18;300~art2->decreto.del.presidente.della.repubblica:1963-02-25;138",
+   "id": "S014942",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "trasferimento all'ENEL di una singola impresa (1965): provvedimento puntuale"
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1965-06-30;1124~art198->regio.decreto:1923-12-30;3269",
+   "id": "S015339",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"t.u. INAIL art. 198: atti di finanziamento soggetti \"\"alla tassa proporzionale di cui all'art. 28 della tariffa ... al R.D. 3269/1923\"\", decreto abrogato dal D.L. 112/2008\""
+  },
+  {
+   "key": "legge:1965-12-20;1435~art4->decreto.del.presidente.della.repubblica:1957-01-10;3~art380",
+   "id": "S015606",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"deroga al limite delle proroghe \"\"fino agli inquadramenti ... e comunque non oltre un anno\"\" dall'entrata in vigore (1965)\""
+  },
+  {
+   "key": "legge:1966-05-24;370~art12->regio.decreto:1939-10-20;1863",
+   "id": "S015738",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"fondo di previdenza delle imposte di consumo: \"\"prestazioni ... previste dall'art. 11 del regolamento R.D. 1863/1939\"\", abrogato dalla L. 56/2025\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1967-01-05;18~art212->decreto.del.presidente.della.repubblica:1967-01-05;18~art14",
+   "id": "S016004",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"riorganizzazione del Ministero degli esteri da fare \"\"entro il 31 dicembre 1968\"\", compreso l'art. 14\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1967-01-05;18~art262->decreto.del.presidente.della.repubblica:1967-01-05;18~art96",
+   "id": "S016028",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"sospensione dell'art. 96 \"\"per un periodo di tre anni\"\" dal 1967\""
+  },
+  {
+   "key": "legge:1967-09-29;955~art25->legge:1949-05-12;206~art9~com2",
+   "id": "S016576",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "esenzioni sugli indennizzi per danni di guerra liquidati in base alla L. 955/1967: classe chiusa di casi"
+  },
+  {
+   "key": "legge:1967-11-24;1190~art2->legge:1964-09-15;755~art2~com1",
+   "id": "S016628",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"imposta di registro \"\"in caso d'uso\"\" per i contratti stipulati \"\"ai sensi dell'art. 2, primo comma, della L. 755/1964\"\", legge abrogata dalla L. 843/1973\""
+  },
+  {
+   "key": "legge:1968-03-01;191~art4->legge:1950-06-03;375",
+   "id": "S016842",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"assunzioni obbligatorie di invalidi di guerra \"\"a norma della L. 375/1950\"\", legge abrogata dal D.Lgs. 212/2010\""
+  },
+  {
+   "key": "legge:1968-03-28;434~art41->regio.decreto:1930-10-19;1398~art140",
+   "id": "S017023",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "periti agrari: sospensione per \"l'applicazione provvisoria di una pena accessoria ... a norma degli articoli 140 e 206 del codice penale\"; l'art. 140 c.p. e' abrogato dal D.Lgs. 271/1989; la clausola dell'art. 208 del D.Lgs. 271/1989 riguarda solo il vecchio codice di procedura penale, non il codice penale"
+  },
+  {
+   "key": "decreto.legge:1970-11-30;870~art4->legge:1929-01-07;4~art20",
+   "id": "S017991",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "Le disposizioni del presente decreto si applicano in deroga all'art. 20 della L. 4/1929: articolo abrogato dal D.Lgs. 507/1999"
+  },
+  {
+   "key": "legge:1971-04-28;287~art2->legge:1961-07-24;729~art8",
+   "id": "S018175",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"nuove convenzioni autostradali per i concessionari che \"\"ne faccia[no] richiesta entro sei mesi\"\" dalla legge del 1971\""
+  },
+  {
+   "key": "legge:1971-11-11;1093~art4->legge:1967-10-17;975",
+   "id": "S018433",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"termine per le domande di abilitazione provvisoria prorogato \"\"sino al compimento di sei mesi dall'entrata in vigore della presente legge\"\" (1971)\""
+  },
+  {
+   "key": "legge:1971-12-06;1074~art16->legge:1960-12-30;1727",
+   "id": "S018469",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "\"sanatoria dei diplomi di educazione fisica gia' \"\"conseguiti, ai sensi della L. 1727/1960\"\": classe chiusa di casi\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1972-01-15;8~art10->regio.decreto:1923-11-18;2440~art36~com2",
+   "id": "S018564",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"competenza statale \"\"fino alla data del 31 dicembre 1972\"\" sui residui dell'art. 36 del R.D. 2440/1923\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1972-09-30;1254~art20->legge:1963-02-15;354",
+   "id": "S018968",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"istituto professionale di Vibo Valentia: nomina degli insegnanti non di ruolo \"\"ai sensi della L. 354/1963\"\", abrogata dal D.Lgs. 212/2010\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1972-10-26;642~ann54~art8->decreto.legislativo.luogotenenziale:1945-03-22;173~art15",
+   "id": "S019189",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"tabella B del d.P.R. 642/1972 (bollo), art. 8: esenzione con certificato di iscrizione \"\"nell'elenco previsto dall'art. 15 del D.Lgs.Lgt. 173/1945\"\", abrogato dal D.L. 200/2008\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1972-12-12;1150~art3->legge:1968-01-04;15",
+   "id": "S019225",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"requisiti accertati \"\"nei modi e nelle forme stabilite dalla L. 15/1968\"\", abrogata dal d.P.R. 445/2000 che non ha clausola di rinvio\""
+  },
+  {
+   "key": "legge:1973-06-17;444~art3->legge:1962-04-18;168~art1",
+   "id": "S019420",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "\"contributi per completare le chiese \"\"costruite al rustico fino al 31 dicembre 1970\"\" gia' finanziate dalla L. 168/1962: classe chiusa\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1974-07-19;486~ann1~art13->legge:1968-01-04;15~art4#1",
+   "id": "S020134",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"fondo di previdenza del catasto: dichiarazione \"\"a norma dell'art. 4 della L. 15/1968\"\", abrogata dal d.P.R. 445/2000\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1974-07-19;486~ann1~art13->legge:1968-01-04;15~art4#2",
+   "id": "S020135",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "stesso comma, secondo rinvio all'art. 4 della L. 15/1968"
+  },
+  {
+   "key": "decreto.legge:1975-02-24;26~art1->legge:1970-05-25;364~art5",
+   "id": "S020196",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"tassi del credito agrario 1975 \"\"per i prestiti di esercizio previsti dagli articoli 5 e 7 della L. 364/1970\"\": art. 5 abrogato dal D.Lgs. 102/2004\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1975-12-12;855~ann1~art8->legge:1968-01-04;15~art4#2",
+   "id": "S020630",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"fondo di previdenza delle finanze: dichiarazione \"\"a norma dell'art. 4 della L. 15/1968\"\", abrogata dal d.P.R. 445/2000\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1975-12-12;856~ann1~art8->legge:1968-01-04;15~art4#4",
+   "id": "S020639",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"fondo di previdenza delle imposte dirette: dichiarazione \"\"a norma dell'art. 4 della L. 15/1968\"\", abrogata dal d.P.R. 445/2000\""
+  },
+  {
+   "key": "legge:1976-04-08;184~art2->legge:1953-04-16;326",
+   "id": "S020833",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "insegnanti di scuola popolare assunti ai sensi del D.Lgs.C.P.S. 1599/1947 in servizio dall'a.s. 1970-71: classe chiusa"
+  },
+  {
+   "key": "legge:1977-04-04;128~artunico->decreto.del.presidente.della.repubblica:1965-12-30;1656~art8",
+   "id": "S021159",
+   "result": "act-repealed",
+   "timing": "",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"estensione ai cittadini CEE degli \"\"articoli 6, 7, 8 e 9 del d.P.R. 1656/1965\"\", abrogato (abrogazione confermata dal D.Lgs. 30/2007)\""
+  },
+  {
+   "key": "legge:1977-06-23;373~art7->legge:1974-12-20;684~art1",
+   "id": "S021244",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "\"oneri entro 18 miliardi di lire per trasformare le navi \"\"Ausonia\"\", \"\"Galilei\"\" e \"\"Marconi\"\" (1977): operazione una tantum\""
+  },
+  {
+   "key": "legge:1977-08-12;675~art7->legge:1977-08-12;675~art3",
+   "id": "S021411",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"mutui agevolati della L. 675/1977: \"\"non puo' superare i limiti di cui al sesto comma del precedente articolo 3\"\", articolo abrogato dal D.L. 83/2012\""
+  },
+  {
+   "key": "legge:1977-08-12;675~art7->decreto.del.presidente.della.repubblica:1976-11-09;902~art5",
+   "id": "S021413",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"stesso art. 7: tasso agevolato per le aree \"\"di cui all'articolo 5 del d.P.R. 902/1976\"\", abrogato dal D.L. 83/2012\""
+  },
+  {
+   "key": "legge:1978-05-25;234~art4->decreto.legislativo.luogotenenziale:1944-11-01;367~art3",
+   "id": "S021745",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "descriptive",
+   "pattern": "",
+   "reason": "non e' piu' richiesto il parere del Comitato di cui all'art. 3 del D.Lgs.Lgt. 367/1944: il rinvio serve proprio a togliere quel parere"
+  },
+  {
+   "key": "legge:1978-08-04;471~art2->legge:1971-03-31;144",
+   "id": "S021831",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "vendita dell'olio d'oliva acquistato dalla Tunisia (1978): operazione una tantum"
+  },
+  {
+   "key": "legge:1978-12-21;843~art37->legge:1976-05-10;319~art19",
+   "id": "S021908",
+   "result": "act-repealed",
+   "timing": "",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "past years",
+   "reason": "\"legge finanziaria 1979: contributi \"\"per gli esercizi finanziari 1979 e 1980 e 15 miliardi per il 1981\"\" (sfugge al filtro spent perche' il comma non e' numerato)\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1979-06-27;553~art2->legge:1879-12-18;5188",
+   "id": "S022145",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "pubblica utilita' di opere della Marina a Castelvolturno (1979), espropri da compiere in dieci anni: provvedimento puntuale"
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1979-06-27;564~art2->legge:1879-12-18;5188",
+   "id": "S022148",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "pubblica utilita' di opere dell'Aeronautica a Gioia del Colle (1979), espropri da compiere in cinque anni: provvedimento puntuale"
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1979-08-02;461~art1->decreto.del.presidente.della.repubblica:1957-01-10;3~art380",
+   "id": "S022153",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"spese in economia del servizio informazioni: \"\"indagini ... che non rientrino nella previsione dell'art. 380 del d.P.R. 3/1957\"\", articolo abrogato dal d.P.R. 338/1994\""
+  },
+  {
+   "key": "decreto.legge:1979-12-30;663~art1->legge:1977-12-09;903~art8",
+   "id": "S022201",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"D.L. 663/1979 art. 1 (conguaglio INPS delle indennita'): \"\"indennita' per riposi giornalieri alle lavoratrici madri di cui all'art. 8 della L. 903/1977\"\", abrogato dal D.Lgs. 151/2001\""
+  },
+  {
+   "key": "legge:1980-01-26;16~art10->legge:1980-01-26;16~art11#3",
+   "id": "S022222",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"commissioni per gli indennizzi dei beni perduti all'estero \"\"previste ... dall'articolo 11 della presente legge\"\": art. 11 abrogato dalla L. 98/1994\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1981-03-17;211~art2->legge:1975-08-04;397~art1",
+   "id": "S022711",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "\"iscrizione al fondo unificato del personale \"\"di cui all'art. 1 della L. 397/1975\"\" purche' in servizio all'entrata in vigore del decreto (1981): classe chiusa\""
+  },
+  {
+   "key": "legge:1981-03-23;93~art7->legge:1975-03-11;72~art2",
+   "id": "S022718",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"assunzioni nelle comunita' montane \"\"entro il termine del 31 dicembre 1981\"\" in deroga all'art. 2 della L. 72/1975\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1981-09-28;542~art39->regio.decreto.legge:1929-05-27;1285~art19",
+   "id": "S023009",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "doubtful",
+   "kind": "spent?",
+   "pattern": "",
+   "reason": "\"segreto sulle notizie del 12° censimento (1981) \"\"tutelato dall'art. 19 del R.D.L. 1285/1929\"\": operazione conclusa, ma la tutela dei dati raccolti dura\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1982-03-10;149~art8->legge:1980-07-11;312~art154",
+   "id": "S023244",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "past years",
+   "reason": "accordo per il triennio 1979-81 del personale ANAS: effetti dei nuovi stipendi sugli elementi degli artt. 153-154 della L. 312/1980"
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1982-10-19;768~art28->legge:1980-12-18;864~art2",
+   "id": "S023529",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "norme di esecuzione del 3° censimento dell'agricoltura (1982): fornitura dei dati dell'art. 2 della L. 864/1980"
+  },
+  {
+   "key": "legge:1983-04-30;132~art1->legge:1982-08-12;546",
+   "id": "S023655",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "misread",
+   "pattern": "",
+   "reason": "art. 2 del D.L. 389/1982, convertito ... dalla L. 546/1982: il bersaglio e' la legge di conversione, nominata solo come parte del nome del decreto; in piu' la norma e' esaurita (proroghe e stanziamenti 1983-84)"
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1983-06-25;348~ann1~art49->legge:1953-04-09;310",
+   "id": "S023700",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"indennita' di profilassi antitubercolare di L. 300 giornaliere \"\"nei modi prescritti dalla L. 310/1953\"\", abrogata dal D.L. 112/2008\""
+  },
+  {
+   "key": "legge:1983-12-27;730~art37->legge:1979-02-07;43",
+   "id": "S023778",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "past years",
+   "reason": "legge finanziaria 1984: spesa per le opere paravalanghe del Brennero (L. 43/1979) ripartita sugli anni 1984-1986"
+  },
+  {
+   "key": "legge:1984-07-26;414~art3->regio.decreto:1937-07-01;2023",
+   "id": "S023934",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "descriptive",
+   "pattern": "",
+   "reason": "\"Quadriennale di Roma \"\"istituito con R.D. 2023/1937\"\": richiamo descrittivo dell'atto istitutivo\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1985-02-07;90~ann1~art13->decreto.del.presidente.della.repubblica:1979-11-30;718",
+   "id": "S024092",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"magazzini del Ministero della sanita': consegnatari soggetti \"\"alle disposizioni recate dal regolamento d.P.R. 718/1979\"\", abrogato dal d.P.R. 254/2002\""
+  },
+  {
+   "key": "legge:1985-02-28;47~art37->legge:1977-01-28;10~art6",
+   "id": "S024119",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"condono 1985: le Regioni possono modificare l'attuazione degli artt. 5, 6 e 10 della L. 10/1977, potere da esercitare \"\"entro novanta giorni dall'entrata in vigore della presente legge\"\"\""
+  },
+  {
+   "key": "legge:1985-10-03;526~art1->legge:1981-10-02;544#2",
+   "id": "S024286",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "misread",
+   "pattern": "",
+   "reason": "art. 5 del D.L. 414/1981, convertito ... dalla L. 544/1981: il bersaglio e' la legge di conversione, parte del nome del decreto; in piu' termini del 1985-87"
+  },
+  {
+   "key": "legge:1986-12-22;910~art3~com3->legge:1975-10-10;517~art6",
+   "id": "S024800",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "past years",
+   "reason": "\"legge finanziaria 1987: fondo integrato \"\"per ciascuno degli anni dal 1987 al 1996\"\"\""
+  },
+  {
+   "key": "decreto:1987-05-07;248~art1->legge:1982-02-17;41~art4",
+   "id": "S024936",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"licenze di pesca \"\"previste dall'art. 4 della L. 41/1982\"\", abrogata dal D.Lgs. 154/2004\""
+  },
+  {
+   "key": "legge:1988-07-19;310~art1~com2->regio.decreto:1895-05-25;350",
+   "id": "S025582",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "riparazione di una gru danneggiata nel porto di Ancona (1988), in deroga all'art. 70 del R.D. 350/1895: intervento una tantum"
+  },
+  {
+   "key": "decreto.legislativo:1989-03-23;103~art2~com1->legge:1987-10-09;417",
+   "id": "S025906",
+   "result": "act-repealed",
+   "timing": "",
+   "verdict": "doubtful",
+   "kind": "cover of spending",
+   "pattern": "",
+   "reason": "\"copertura delle minori entrate del 1989 \"\"e degli anni successivi\"\" con i decreti emanati in forza della L. 417/1987: norma di copertura finanziaria, aperta solo sulla carta\""
+  },
+  {
+   "key": "decreto.legge:1989-04-01;121~art6-bis~com3->decreto.legge:1988-11-04;465~art1~com5",
+   "id": "S025928",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "past years",
+   "reason": "opere per i mondiali di calcio del 1990 finanziate dal D.L. 465/1988"
+  },
+  {
+   "key": "decreto.legge:1989-10-09;338~art6~com8->decreto.legge:1984-10-30;726~art5",
+   "id": "S026106",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"fiscalizzazione degli oneri sociali: lavoro a tempo parziale \"\"di cui all'art. 5 del D.L. 726/1984\"\", articolo abrogato dal D.Lgs. 61/2000\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1991-02-12;171~ann2~art29->legge:1989-05-09;168~art9",
+   "id": "S026845",
+   "result": "article-repealed",
+   "timing": "",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "past years",
+   "reason": "recepimento dell'accordo per il triennio 1988-1990 degli enti di ricerca (diritto di assemblea per gli enti dell'art. 9 della L. 168/1989)"
+  },
+  {
+   "key": "decreto:1991-06-27;248~art2~com1->decreto.del.presidente.della.repubblica:1954-02-08;320",
+   "id": "S026982",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"eradicazione della pleuropolmonite bovina \"\"ai sensi del regolamento di polizia veterinaria d.P.R. 320/1954\"\", abrogato dal D.Lgs. 136/2022\""
+  },
+  {
+   "key": "legge:1991-10-05;317~art13~com4->legge:1991-10-05;317~art12",
+   "id": "S027114",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"revoca delle agevolazioni degli artt. 6, 7, 8 e 12 se i beni sono ceduti \"\"nei tre anni successivi alla concessione\"\": agevolazioni abrogate nel 2012, finestra chiusa\""
+  },
+  {
+   "key": "legge:1991-12-16;398~art2~com2->decreto.del.presidente.della.repubblica:1972-10-26;640~art13",
+   "id": "S027199",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"L. 398/1991 (regime delle associazioni sportive, in uso): proventi da annotare nella \"\"dichiarazione di incasso prevista dall'art. 13 del d.P.R. 640/1972\"\", articolo abrogato dal D.Lgs. 60/1999\""
+  },
+  {
+   "key": "decreto.legislativo:1992-12-14;507~art7-bis~com3->decreto.legislativo:1992-12-14;507~art5~com1",
+   "id": "S027858",
+   "result": "comma-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"dispositivi impiantabili attivi: \"\"secondo le procedure di cui all'articolo 5, comma 1\"\", comma abrogato dal D.Lgs. 137/2022\""
+  },
+  {
+   "key": "decreto:1992-12-30;576~art4~com1->legge:1973-12-27;942~art9",
+   "id": "S028038",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"omologazione: \"\"Resta salva la facolta' prevista dall'art. 9 della L. 942/1973\"\", legge abrogata dal codice della strada (D.Lgs. 285/1992)\""
+  },
+  {
+   "key": "decreto:1993-04-13;263~art2~com3->legge:1968-01-04;15~art20",
+   "id": "S028203",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"regolamento di concorso: firma autenticata \"\"da una delle autorita' indicate dall'art. 20 della L. 15/1968\"\", abrogata dal d.P.R. 445/2000\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1993-08-26;412~art5~com6->legge:1991-01-09;10~art28",
+   "id": "S028379",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"d.P.R. 412/1993 (impianti termici): scelta del generatore motivata \"\"nella relazione tecnica di cui all'art. 28 della L. 10/1991\"\", articolo abrogato dal D.Lgs. 48/2020\""
+  },
+  {
+   "key": "legge:1994-02-22;146~art10~com1->regio.decreto.legge:1933-11-27;1578~art27",
+   "id": "S028781",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"equiparazione dei cittadini UE per l'iscrizione negli albi \"\"di cui agli articoli 17 e 27 del R.D.L. 1578/1933\"\": l'art. 27 e' abrogato dalla L. 27/1997\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1994-04-18;347~art4~com2->decreto.del.presidente.della.repubblica:1999-10-06;407~art4~com4",
+   "id": "S028942",
+   "result": "act-repealed",
+   "timing": "",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"equipaggiamento marittimo antincendio: \"\"organismi notificati di cui all'articolo 4, comma 4, del d.P.R. 407/1999\"\", abrogato dal d.P.R. 239/2017\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1994-08-08;533~art2~com1->decreto.del.presidente.della.repubblica:1984-02-10;21~art1",
+   "id": "S029147",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"postcard: titoli di spesa \"\"di cui all'art. 1 del d.P.R. 21/1984\"\", abrogato dal decreto 8 gennaio 2026, n. 15\""
+  },
+  {
+   "key": "legge:1994-12-23;724~art39~com13->legge:1977-01-28;10~art5",
+   "id": "S029332",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"condono 1994: le Regioni possono modificare l'attuazione degli artt. 5, 6 e 10 della L. 10/1977, potere \"\"esercitabile entro novanta giorni\"\"\""
+  },
+  {
+   "key": "legge:1994-12-23;724~art39~com8->legge:1939-06-29;1497",
+   "id": "S029336",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"condono 1994 (domande ancora in istruttoria): immobili vincolati \"\"ai sensi delle leggi 1089/1939, 1497/1939\"\": la L. 1497/1939 e' abrogata\""
+  },
+  {
+   "key": "legge:1995-12-28;549~art1~com37->decreto.del.presidente.della.repubblica:1967-01-23;215",
+   "id": "S029814",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"personale all'estero \"\"ai sensi ... del d.P.R. 215/1967\"\": indennita' integrativa portata in diminuzione dagli assegni; decreto abrogato dal D.Lgs. 64/2017\""
+  },
+  {
+   "key": "decreto:1996-05-08;348~art2~com2->decreto.del.presidente.della.repubblica:1972-06-23;749~art1",
+   "id": "S030019",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "\"regolamento per un singolo concorso di idoneita' (D.L. 235/1996): requisiti \"\"di cui all'art. 1 del d.P.R. 749/1972\"\"\""
+  },
+  {
+   "key": "decreto.legge:1996-10-01;510~art9-quinquies~com20->decreto.legge:1970-02-03;7~art7",
+   "id": "S030223",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "descriptive",
+   "pattern": "",
+   "reason": "limitatamente all'anno 1995 e precedenti, restano confermate le disposizioni ... [del]l'art. 7 del D.L. 7/1970: rinvio voluto al regime passato"
+  },
+  {
+   "key": "decreto.legge:1996-10-23;542~art6~com2->decreto.legge:1989-12-30;416~art11#2",
+   "id": "S030253",
+   "result": "article-repealed",
+   "timing": "",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "\"riassegnazione delle somme revocate dei contributi \"\"di cui all'art. 11 del D.L. 416/1989\"\" (1996): operazione una tantum\""
+  },
+  {
+   "key": "legge:1997-01-24;6~art1~com2->decreto.del.presidente.della.repubblica:1982-04-24;340",
+   "id": "S030568",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "\"inquadramento del personale comandato al Ministero dell'ambiente \"\"alla data del 15 marzo 1995\"\": classe chiusa\""
+  },
+  {
+   "key": "decreto:1997-06-04;256~art5~com2->legge:1992-02-10;164~art21#1",
+   "id": "S030754",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"consorzi di tutela dei vini: funzioni \"\"di cui all'articolo 21 della L. 164/1992\"\", abrogata dal D.Lgs. 61/2010\""
+  },
+  {
+   "key": "decreto:1997-06-13;194~art2~com2->legge:1991-12-30;413~art21~com4",
+   "id": "S030784",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"comitato antielusione: componenti nominati \"\"in base all'articolo 21, comma 4, ... della L. 413/1991\"\", articolo abrogato dal D.Lgs. 156/2015\""
+  },
+  {
+   "key": "decreto:1997-12-04;516~art1~com1->decreto.legge:1997-03-25;67~art4",
+   "id": "S031126",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"finanziamento dei restauri dei teatri a valere sul \"\"conto speciale previsto dall'articolo 4 del D.L. 67/1997\"\", articolo abrogato dal D.L. 72/2004\""
+  },
+  {
+   "key": "legge:1998-03-06;40~art25~com1->legge:1981-03-23;91",
+   "id": "S031455",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"L. 40/1998 art. 25: sportivi professionisti \"\"ai sensi della L. 91/1981\"\", abrogata dal D.Lgs. 36/2021\""
+  },
+  {
+   "key": "decreto.legislativo:1998-03-31;109~art6~com1->legge:1996-12-31;675~art15",
+   "id": "S031496",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"ISEE: trattamento dei dati \"\"nel rispetto ... della L. 675/1996\"\" e misure minime \"\"emanate ai sensi dell'articolo 15\"\" della stessa legge, abrogata dal codice privacy\""
+  },
+  {
+   "key": "legge:1999-06-25;205~art9~com2->legge:1991-12-30;413~art21",
+   "id": "S032429",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "delegation exercised",
+   "pattern": "",
+   "reason": "\"criterio di delega (L. 205/1999): non punibilita' di chi segue il parere del comitato \"\"istituito ai sensi dell'art. 21 della L. 413/1991\"\"; delega esercitata col D.Lgs. 74/2000\""
+  },
+  {
+   "key": "decreto.ministeriale:1999-10-25;471~art1~com2->decreto.legislativo:1997-02-05;22~art14",
+   "id": "S032729",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"d.m. 471/1999 (siti inquinati): esclude \"\"l'abbandono di rifiuti disciplinato dall'articolo 14 del D.Lgs. 22/1997\"\", abrogato dal D.Lgs. 152/2006\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:1999-12-01;503~art7~com3->decreto.del.presidente.della.repubblica:1997-11-10;513~art3",
+   "id": "S032800",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"Carta dell'agricoltore: firma digitale \"\"conformemente a quanto previsto dal d.P.R. 513/1997\"\", abrogato dal d.P.R. 445/2000\""
+  },
+  {
+   "key": "decreto:2000-02-25;124~art8~com10->decreto.legislativo:1997-02-05;22~art28",
+   "id": "S032974",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"transitoria: domanda di autorizzazione ai sensi dell'art. 28 del D.Lgs. 22/1997 \"\"entro e non oltre sessanta giorni\"\" dall'entrata in vigore (2000)\""
+  },
+  {
+   "key": "decreto:2000-04-28;157~art2~com1->legge:1996-12-23;662~art2~com28",
+   "id": "S033065",
+   "result": "comma-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"Fondo di solidarieta' del credito cooperativo: crisi \"\"ai sensi dell'articolo 2, comma 28, L. 662/1996\"\", comma abrogato dalla L. 92/2012\""
+  },
+  {
+   "key": "decreto.legislativo:2000-05-19;151~art5~com1->decreto.legislativo:1992-12-30;536~art6~com1",
+   "id": "S033088",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"piante ornamentali: fornitori iscritti \"\"nei registri dei produttori di cui all'articolo 6, comma 1, del D.Lgs. 536/1992\"\", abrogato dal D.Lgs. 214/2005\""
+  },
+  {
+   "key": "legge:2000-12-23;388~art145~com17->legge:1997-07-31;249~art1~com24",
+   "id": "S033549",
+   "result": "comma-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"contributo annuo \"\"a decorrere dall'anno 2001\"\" al Forum \"\"di cui all'articolo 1, comma 24, della L. 249/1997\"\", comma abrogato dal D.Lgs. 177/2005\""
+  },
+  {
+   "key": "decreto:2001-10-22;408~art5~com1->decreto.legislativo:1992-01-27;87",
+   "id": "S034225",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "one-off",
+   "reason": "imposte sostitutive della rivalutazione della L. 342/2000 per i conferimenti del D.Lgs. 358/1997: regime di opzione una tantum"
+  },
+  {
+   "key": "decreto:2002-02-25;84~art1~com1->decreto.legislativo:2001-05-09;269~art9",
+   "id": "S034369",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"accreditamento dei laboratori per la \"\"sorveglianza sul mercato prevista dall'articolo 9 del D.Lgs. 269/2001\"\", articolo abrogato dal D.Lgs. 128/2016\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:2002-09-04;254~art1~com1->decreto.legislativo:1995-03-17;157",
+   "id": "S034712",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"d.P.R. 254/2002 (consegnatari, in uso): \"\"servizio\"\" definito dagli \"\"allegati 1 e 2 del D.Lgs. 157/1995\"\", abrogato dal D.Lgs. 163/2006\""
+  },
+  {
+   "key": "decreto.legislativo:2003-07-08;224~art36~com2->decreto.legislativo:1997-02-05;22~art17",
+   "id": "S035157",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"OGM: bonifica \"\"ai sensi e secondo il procedimento di cui all'articolo 17 del D.Lgs. 22/1997\"\", abrogato dal D.Lgs. 152/2006\""
+  },
+  {
+   "key": "decreto.legislativo:2003-09-10;276~art4~com1->decreto.legislativo:2003-09-10;276~art20",
+   "id": "S035269",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"D.Lgs. 276/2003 art. 4 (albo delle agenzie per il lavoro): sezioni definite con le attivita' \"\"di cui all'articolo 20\"\" e \"\"all'articolo 20, comma 3\"\", articolo abrogato dal D.Lgs. 81/2015\""
+  },
+  {
+   "key": "decreto.legge:2003-11-14;314~art5~com4->decreto.legge:2003-11-14;314~art2~com3",
+   "id": "S035331",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"contabilita' speciale del Commissario per le attivita' dell'\"\"articolo 2, comma 3\"\": articolo abrogato dal D.Lgs. 45/2014\""
+  },
+  {
+   "key": "legge:2004-12-30;311~art1~com359->legge:1978-08-05;468~art13",
+   "id": "S035783",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"Fondo rotativo (finanziaria 2005): garanzia elencata \"\"nell'allegato ... di cui all'articolo 13 della L. 468/1978\"\" e oneri \"\"ai sensi dell'articolo 7\"\" della stessa legge, abrogata dalla L. 196/2009\""
+  },
+  {
+   "key": "decreto.legge:2005-01-31;7~art4~com2->decreto.legge:1996-10-01;510~art1",
+   "id": "S035872",
+   "result": "article-repealed",
+   "timing": "born broken",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"proroga delle convenzioni stipulate ai sensi dell'art. 1 del D.L. 510/1996 \"\"comunque non oltre il 31 dicembre 2005\"\"\""
+  },
+  {
+   "key": "legge:2005-02-24;34~art5~com3->decreto.del.presidente.della.repubblica:1998-03-06;99#2",
+   "id": "S035897",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "delegation exercised",
+   "pattern": "",
+   "reason": "criteri di delega della L. 34/2005 (mantenere le funzioni previste dal d.P.R. 99/1998); delega esercitata col D.Lgs. 139/2005"
+  },
+  {
+   "key": "decreto:2005-07-01;178~art1~com2->decreto:1997-11-27;477",
+   "id": "S036015",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"Fondo di solidarieta' di Poste: autonoma gestione \"\"ai sensi dell'articolo 3, comma 1\"\" del d.m. 477/1997, abrogato dalla L. 92/2012 che ha riformato i fondi\""
+  },
+  {
+   "key": "decreto.legislativo:2005-08-19;194~art2~com1->decreto.legislativo:2005-02-18;59",
+   "id": "S036063",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"rumore ambientale: \"\"siti di attivita' industriale\"\" definiti con le attivita' \"\"dell'allegato 1 al D.Lgs. 59/2005\"\", abrogato dal D.Lgs. 128/2010\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:2007-05-14;90~art6~com1->legge:1994-01-05;36~art21",
+   "id": "S036816",
+   "result": "article-repealed",
+   "timing": "born broken",
+   "verdict": "false positive",
+   "kind": "descriptive",
+   "pattern": "",
+   "reason": "\"Comitato di vigilanza sulle risorse idriche \"\"istituito ai sensi dell'articolo 21 della legge 36/1994 e ricostituito dal D.Lgs. 284/2006\"\": richiamo descrittivo dell'origine\""
+  },
+  {
+   "key": "decreto.legge:2007-07-02;81~art4~com3->decreto.legge:2006-07-04;223~art22~com2",
+   "id": "S036857",
+   "result": "comma-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "past years",
+   "reason": "\"somma stanziata \"\"per l'anno 2007\"\" per i rimborsi agli enti che hanno versato le somme accantonate ai sensi dell'art. 22, comma 2, del D.L. 223/2006\""
+  },
+  {
+   "key": "decreto:2009-12-22;216~art5~com5->decreto.legislativo:1998-02-24;58~art61~com8-bis",
+   "id": "S037643",
+   "result": "comma-missing",
+   "timing": "",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"comma inesistente: \"\"Si applica l'articolo 61, comma 8-bis, del TUF\"\"\""
+  },
+  {
+   "key": "decreto.legge:2010-05-31;78~art44~com3-quater->decreto.legislativo:2015-09-14;147~art16~com1#1",
+   "id": "S037989",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "rientro dei ricercatori dal 2020 in poi: requisito di residenza estera \"per il periodo di cui all'art. 16, comma 1, lett. a), del D.Lgs. 147/2015\"; il D.Lgs. 209/2023 (art. 5, c. 9) abroga l'art. 16 e lo tiene in vita solo per chi si e' trasferito entro il 2023, quindi per chi rientra dopo il rinvio punta a una norma abrogata"
+  },
+  {
+   "key": "decreto.legislativo:2010-08-13;141~art10~com4->decreto.legislativo:1998-02-24;58~art1~com4",
+   "id": "S038064",
+   "result": "comma-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "deadline",
+   "reason": "\"transitoria del D.Lgs. 141/2010 con adempimenti \"\"almeno sei mesi prima della scadenza del termine\"\" (2011): precluso agli intermediari l'ambito dell'art. 1, comma 4, del TUF\""
+  },
+  {
+   "key": "legge:2010-11-04;183~art32~com4->decreto.legislativo:2001-09-06;368~art1",
+   "id": "S038134",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "false positive",
+   "kind": "spent",
+   "pattern": "closed class",
+   "reason": "\"decadenze estese ai contratti a termine del D.Lgs. 368/2001 \"\"in corso di esecuzione\"\" o \"\"gia' conclusi\"\" alla data di entrata in vigore della L. 183/2010: classe chiusa\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:2010-11-25;223~art5~com3->legge:2005-12-23;266~art1~com574",
+   "id": "S038147",
+   "result": "comma-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"contributi all'editoria: attestazione dell'assenza di collegamenti \"\"per gli effetti ... dell'articolo 1, comma 574, della L. 266/2005\"\", comma abrogato dal D.Lgs. 70/2017\""
+  },
+  {
+   "key": "decreto.legislativo:2011-10-19;185~art3~com1->legge:2009-07-23;99~art29",
+   "id": "S038378",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"ogni riferimento a CNEN, ENEA-DISP, APAT e ISPRA \"\"e' da intendersi all'Agenzia per la sicurezza nucleare, di cui all'art. 29 della L. 99/2009\"\", articolo abrogato dal D.Lgs. 45/2014\""
+  },
+  {
+   "key": "decreto.del.presidente.della.repubblica:2011-11-15;224~art12~com2->decreto.legislativo:2001-03-30;165~art28~com2",
+   "id": "S038414",
+   "result": "comma-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"concorso per dirigenti: ammessi \"\"i dipendenti ed i soggetti di cui all'articolo 28, comma 2, del D.Lgs. 165/2001\"\", comma abrogato dal d.P.R. 70/2013\""
+  },
+  {
+   "key": "decreto.legislativo:2012-03-29;68~art1~com1->decreto:2002-01-10;38",
+   "id": "S038554",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"diritto allo studio: corsi delle Scuole per mediatori linguistici \"\"abilitate, ai sensi dell'art. 9, comma 2, del regolamento ... d.m. 38/2002\"\", abrogato dal decreto 110/2026\""
+  },
+  {
+   "key": "decreto:2013-03-18;47~art6~com2->decreto:2006-03-01;111",
+   "id": "S038804",
+   "result": "act-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"scommesse a distanza: rimborso \"\"secondo quanto previsto dal d.m. 1 marzo 2006, n. 111\"\", abrogato dal decreto 145/2022\""
+  },
+  {
+   "key": "decreto:2021-05-14;98~art2~com3->decreto.del.presidente.della.repubblica:1994-05-09;487~art7~com2-bis",
+   "id": "S040654",
+   "result": "comma-missing",
+   "timing": "",
+   "verdict": "confirmed",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"comma inesistente: \"\"si applica la disposizione dell'articolo 7, comma 2-bis, del d.P.R. 487/1994\"\"\""
+  },
+  {
+   "key": "decreto.legislativo:2021-12-29;230~art7~com3->decreto.legge:2019-01-28;4~art2~com1",
+   "id": "S040811",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "confirmed",
+   "kind": "obsolete",
+   "pattern": "",
+   "reason": "\"assegno unico: non si computa nel \"\"Reddito familiare di cui all'art. 2, comma 1, lett. b), n. 4\"\" del D.L. 4/2019; reddito di cittadinanza abrogato dalla L. 197/2022\""
+  },
+  {
+   "key": "legge:2021-12-30;234~art1~com169->decreto.legge:2019-01-28;4~art1",
+   "id": "S040819",
+   "result": "article-repealed",
+   "timing": "broken later",
+   "verdict": "doubtful",
+   "kind": "",
+   "pattern": "",
+   "reason": "\"i nuovi LEPS \"\"integrano quelli gia' definiti ai sensi degli articoli 1 e 4 del D.L. 4/2019\"\": richiamo in parte descrittivo, ma i LEPS del reddito di cittadinanza non esistono piu'\""
+  }
+ ]
+}

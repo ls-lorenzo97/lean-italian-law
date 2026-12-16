@@ -8,9 +8,11 @@
 
 Il diritto italiano, scritto in Lean 4, perché un verificatore di dimostrazioni possa controllare ciò che la legge dice di se stessa e trovare dove sbaglia.
 
-La Costituzione, i 48 atti della raccolta *Codici* di Normattiva, ogni atto statale presente su Normattiva dal 1861 e le leggi delle 20 Regioni e delle due Province autonome diventano dati strutturati: atti, articoli, commi e i rinvii tra di essi. Poi il kernel di Lean controlla i rinvii. Quando un rinvio indica un atto, un articolo o un comma abrogato o mai esistito, l'errore è enunciato come teorema e dimostrato.
+La Costituzione, i 48 atti della raccolta *Codici* di Normattiva, ogni atto statale presente su Normattiva dal 1861 e le leggi delle 20 Regioni e delle due Province autonome diventano dati strutturati: atti, articoli, commi e i rinvii tra di essi. Poi il kernel di Lean controlla i rinvii. Quando un rinvio indica un atto, un articolo o un comma abrogato o mai esistito, il fatto è enunciato come teorema e dimostrato.
 
 > **36.855 rinvii nel diritto italiano in vigore puntano a un testo abrogato o inesistente:** 25.783 nelle leggi dello Stato e 11.072 nelle leggi regionali. Ciascuno è verificato dal kernel di Lean, in 179.989 teoremi che non usano assiomi oltre a `propext`.
+>
+> Non tutti sono errori da correggere. In un campione casuale di 200 rinvii statali, letti uno per uno sul testo vigente di Normattiva il 16 dicembre 2026, il 46,5% (intervallo al 95%: 39,7%-53,4%) è un rinvio rotto in una norma che ha ancora effetti giuridici: circa 12.000 dei 25.783 (10.200-13.800). Di questi, circa 5.000 stanno in norme applicate ancora oggi, gli altri in norme superate nei fatti. Quasi tutti gli altri rinvii stanno in una norma che ha esaurito i suoi effetti: un termine scaduto, un provvedimento una tantum, un insieme chiuso di casi passati. I rinvii regionali non sono stati campionati. [Come è stato letto il campione](docs/state.md#which-faults-are-errors-to-fix) (in inglese).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/chart-years-it-dark.svg">
@@ -26,7 +28,7 @@ La Costituzione, i 48 atti della raccolta *Codici* di Normattiva, ogni atto stat
 | Rinvii giudicati | 548.018 | 345.664 | 893.682 |
 | **Rinvii a testo abrogato o inesistente** | **25.783** | **11.072** | **36.855** |
 | Date impossibili, termini già scaduti, parole ripetute | 525 | 139 | 664 |
-| Riportati a parte, non contati come errori | 15.608 | 14.853 | 30.461 |
+| Riportati a parte, non contati sopra | 15.608 | 14.853 | 30.461 |
 | di cui salvati da una clausola di rinvio | 8.096 | 3.407 | 11.503 |
 | Teoremi di Lean verificati dal kernel | 105.783 | 68.233 | 174.016 |
 
@@ -46,7 +48,7 @@ In più, i 48 codici sono letti a fondo, articolo per articolo e comma per comma
 
 Ogni riga è un teorema verificato dal kernel ed è stata riletta sul testo di Normattiva; gli elenchi completi sono in [`docs/codes.md`](docs/codes.md) (in inglese).
 
-## Da dove vengono i rinvii rotti
+## Da dove vengono i rinvii a testo non più vigente
 
 Quasi tutti i rinvii si sono rotti dopo essere stati scritti: 23.844 dei 25.783 nelle leggi dello Stato indicavano un testo che era in vigore quando l'atto è stato emanato ed è stato abrogato in seguito, senza che nessuno aggiornasse il rinvio. Solo 429 erano rotti già il giorno in cui sono stati scritti. Il solo 2008, l'anno delle grandi abrogazioni di semplificazione, ne ha lasciati 9.288 tra leggi dello Stato e regionali. Gli atti abroganti che ne hanno lasciati di più:
 
@@ -65,7 +67,7 @@ Quasi tutti i rinvii si sono rotti dopo essere stati scritti: 23.844 dei 25.783 
 
 Ogni atto degli open data di Normattiva: 204.770 atti dal 1861 al 2026, 80.720 dei quali in vigore, scaricati il 9 e 10 dicembre 2026. I rinvii sono letti solo nei commi in vigore degli atti vigenti, e giudicati solo quando le parole indicano un atto e una disposizione precisi.
 
-| Errore | Già morto quando scritto | Rotto in seguito | Data incerta | Totale |
+| Tipo | Già morto quando scritto | Rotto in seguito | Data incerta | Totale |
 |---|--:|--:|--:|--:|
 | rinvia a un atto abrogato per intero | 225 | 18.332 | 782 | 19.339 |
 | rinvia a un articolo abrogato | 166 | 4.650 | 502 | 5.318 |
@@ -171,6 +173,8 @@ Un teorema dimostra un enunciato sul testo così come è stato letto: che la dis
 
 I rinvii a un articolo o a un comma assente non sono campionati ma letti uno per uno: nelle leggi dello Stato sono stati letti 27 rinvii a un articolo assente e 247 a un comma assente, e contano solo quelli confermati. Nei codici, 117 citazioni su 120 estratte a caso sono risultate lette correttamente, e ogni errore riportato è stato riletto e confermato. Campioni e semi: `results/*/verdicts.json`.
 
+Questi campioni misurano la lettura: che le parole indichino quella disposizione e che sia morta. Se il rinvio sia un errore da correggere è un'altra domanda, a cui risponde un secondo campione di 200 rinvii statali letti sul testo vigente: lo è il 46,5% (39,7%-53,4%), e quasi tutti gli altri stanno in una norma che ha esaurito i suoi effetti ([`docs/state.md`](docs/state.md#which-faults-are-errors-to-fix), in inglese).
+
 ## I file dei risultati
 
 | File | Contiene | Righe |
@@ -185,7 +189,7 @@ I rinvii a un articolo o a un comma assente non sono campionati ma letti uno per
 | [`results/checks/comma-faults.csv`](results/checks/comma-faults.csv) | i codici: rinvii a commi inesistenti o abrogati | 42 |
 | [`results/cited-faults.csv`](results/cited-faults.csv) | le citazioni di altre leggi nei codici che falliscono | 168 |
 
-I campioni riletti sono in `results/*/verdicts.json`, le verifiche degli assiomi in `results/*/axioms.txt`. Ogni riga indica gli atti con il loro URN (`decreto.legge:2008-06-25;112`), l'identificativo standard degli atti normativi italiani.
+I campioni riletti sono in `results/*/verdicts.json`, le verifiche degli assiomi in `results/*/axioms.txt`. Il campione letto sul testo vigente è in `data/state-sample.json`, una lettura per riga con il suo motivo, e contato in `results/state/sample.json`. Ogni riga indica gli atti con il loro URN (`decreto.legge:2008-06-25;112`), l'identificativo standard degli atti normativi italiani.
 
 ## Compilazione
 
@@ -202,11 +206,12 @@ Lean 4.36.0, solo il nucleo, nessuna dipendenza. La compilazione delle leggi del
 
 - Il testo è quello consolidato e gratuito di Normattiva e delle banche dati regionali, che non è il testo ufficiale: lo sono solo la Gazzetta Ufficiale e i bollettini regionali.
 - "Abrogato" significa che la fonte indica la disposizione come abrogata. Un rinvio può ancora funzionare grazie a una norma transitoria; i rinvii salvati da una clausola di rinvio sono letti e riportati a parte.
-- Sono giudicati solo i rinvii le cui parole indicano un atto e una disposizione precisi. I rinvii relativi ("articolo precedente") e le lettere di un comma ("lettera c)") non sono controllati, e la copertura del lettore non è misurata: gli errori trovati sono un minimo, non un censimento.
+- Sono giudicati solo i rinvii le cui parole indicano un atto e una disposizione precisi. I rinvii relativi ("articolo precedente") e le lettere di un comma ("lettera c)") non sono controllati, e la copertura del lettore non è misurata: i rinvii trovati sono un minimo, non un censimento.
 - Un rinvio a un comma è giudicato solo dove i commi dell'articolo si possono contare senza dubbi.
 - Sette tra Regioni e Province pubblicano solo testi originari, e il sito dei testi della Lombardia rifiuta le richieste automatiche: i loro risultati sono riportati a parte.
 - Le fonti regionali hanno lacune, elencate sotto Le leggi regionali: una legge che la fonte non ha non è letta, e un rinvio a essa non è giudicato.
 - Il livello "esauriti" è una regola sulle parole, verificata a campione: può contenere una voce di bilancio che nasconde una norma durevole.
+- Un rinvio a testo non più vigente non è sempre un errore da correggere. Il livello "esauriti" toglie solo le voci di bilancio e le norme di spesa per anni passati: i provvedimenti una tantum, i termini scaduti e gli insiemi chiusi di casi passati sono ancora contati nel numero in apertura (vedi il campione sotto di esso).
 
 ## Fonti e licenza
 
