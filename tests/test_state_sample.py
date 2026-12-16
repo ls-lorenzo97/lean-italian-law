@@ -82,6 +82,30 @@ def test_the_weighted_estimate_uses_each_result_s_own_size():
     assert s["weighted"]["left_out"] == {"article-missing": 1}
 
 
+def test_the_confirmed_rows_still_in_the_fault_tier_are_counted_against_the_tier_as_it_is_now():
+    """The tier shrinks when a rule sets more rows apart. A rule written from the sample's own readings takes out
+    rows that are not independent of it, so the share among the rows left would flatter the result: the count is
+    estimated over the tier the sample was drawn from, from the confirmed rows still in the fault tier, and set
+    against the size of the tier now."""
+    rows = [reading(1, "confirmed"), reading(2, "confirmed", "obsolete"),
+            reading(3, "false positive", "spent", "deadline"), reading(4, "false positive", "misread")]
+    tier = {1: "fault", 2: "expired", 3: "expired", 4: "fault"}
+    findings = [{"key": r["key"], "tier": tier[i], "result": "act-repealed"} for i, r in enumerate(rows, 1)]
+    findings += [{"key": f"other {i}", "tier": "fault", "result": "act-repealed"} for i in range(498)]
+    findings += [{"key": "elsewhere", "tier": "fault", "result": "act-lapsed"}]  # not a result of the population
+    now = S.summarize(doc(rows), findings)["now"]
+    assert now["fault_total"] == 500 and now["rows_in_tier"] == 2 and now["n"] == 4
+    assert now["in_tier"] == {"expired": 2, "fault": 2} and now["no_longer_found"] == []
+    c = now["shares"]["confirmed"]
+    assert c["k"] == 1 and c["estimate"] == 250 and c["of_tier"] == 0.5  # 1/4 of the 1,000 drawn from, of 500 now
+    assert c["of_tier_low"] == round(c["estimate_low"] / 500, 4) and c["of_tier_high"] == round(c["estimate_high"] / 500, 4)
+    assert now["shares"]["confirmed, rule still applied"]["estimate"] == 250
+    assert now["confirmed_moved"] == 1
+    assert now["weighted"]["confirmed"] == 250 and now["weighted"]["left_out"] == {}
+    assert now["moved"] == {"confirmed: obsolete": 1, "false positive: spent": 1}
+    assert "now" not in S.summarize(doc(rows))
+
+
 @pytest.mark.parametrize("bad", [
     reading(1, "maybe"),
     reading(1, "confirmed", "spent", "deadline"),

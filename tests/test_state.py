@@ -236,12 +236,12 @@ def test_every_published_missing_comma_follows_from_its_reading():
     for r in rows:
         want = F.tier_of("comma-missing", None, reviews.get(F.review_key(
             dict(r, d=json.loads(r["d"]), target_comma=json.loads(r["target_comma"]))), "not read"))
-        if want == "fault" and r["tier"] == "spent":  # confirmed, but in a spent provision: reported apart
+        if want == "fault" and r["tier"] in ("spent", "expired"):  # confirmed, but in a provision that is over
             apart.append(r["id"])
         elif r["tier"] != want:
             wrong.append(r["id"])
     assert not wrong, f"{len(wrong)} missing commi whose tier is not their reading's, e.g. {wrong[:5]}"
-    assert len(apart) < len(rows) / 20, "spent is the exception among the confirmed missing commi"
+    assert len(apart) < len(rows) / 20, "a provision that is over is the exception among the confirmed missing commi"
 
 
 # --- a redirect clause cures only the references its words cover ---
@@ -751,12 +751,50 @@ def test_verdicts_reproduce_their_sample_and_arithmetic():
         k = sum(r["verdict"] == "confirmed" for r in block["rows"])
         assert (block["confirmed"], block["read"]) == (k, len(keys))
         assert abs(block["wilson95_lower"] - V.wilson_lower(k, len(keys))) < 1e-3
+        for r in block.get("read_before", []):  # rows read in an earlier round and no longer in the sample
+            assert r["key"] not in keys and r["verdict"] in ("confirmed", "false positive", "uncertain"), cat
+    h = v.get("held_out")
+    if h:
+        keys = V.held_out(pub)
+        assert (h["tier"], h["seed"], h["n"]) == (V.HELD_OUT["tier"], V.HELD_OUT["seed"], V.HELD_OUT["n"])
+        assert [r["key"] for r in h["rows"]] == keys
+        assert h["population_rows"] == sum(len(rows) for c, rows in pub.items() if c.startswith(h["tier"] + ":"))
+        k = sum(r["verdict"] == "confirmed" for r in h["rows"])
+        assert (h["confirmed"], h["read"]) == (k, len(keys))
+        assert abs(h["wilson95_lower"] - V.wilson_lower(k, len(keys))) < 1e-3
+
+
+def test_a_row_read_in_an_earlier_round_is_kept_when_it_leaves_the_sample(tmp_path, monkeypatch):
+    monkeypatch.setattr(V, "VERDICTS", str(tmp_path / "verdicts.json"))
+    pub = {"spent:comma-repealed": {k: {"id": f"S{i}", "target": k, "d": "", "target_comma": ""}
+                                    for i, k in enumerate(["k1", "k2", "k3"])}}
+    monkeypatch.setattr(V, "published", lambda: pub)
+    monkeypatch.setattr(V, "sample", lambda cat, p: sorted(p[cat]))
+    V.record("spent:comma-repealed", [("confirmed", ""), ("uncertain", "part of it may still apply"), ("confirmed", "")])
+    del pub["spent:comma-repealed"]["k2"]  # a rule moves k2 out of the tier
+    V.record("spent:comma-repealed", [("confirmed", ""), ("confirmed", "")],
+             earlier={"k9": ("false positive", "read in the first round")})
+    block = json.load(open(V.VERDICTS))["categories"]["spent:comma-repealed"]
+    assert [r["key"] for r in block["rows"]] == ["k1", "k3"]
+    assert block["read_before"] == [{"key": "k2", "id": "S1", "verdict": "uncertain", "note": "part of it may still apply"},
+                                    {"key": "k9", "id": "", "verdict": "false positive", "note": "read in the first round"}]
+
+
+def test_the_held_out_sample_is_drawn_by_row_from_the_whole_tier(monkeypatch):
+    pub = {"expired:act-repealed": {f"a{i}": {"id": f"S{i}"} for i in range(50)},
+           "expired:comma-repealed": {f"c{i}": {"id": f"T{i}"} for i in range(5)},
+           "fault:act-repealed": {"f": {"id": "F"}}}
+    keys = V.held_out(pub)
+    assert len(keys) == V.HELD_OUT["n"] and "f" not in keys
+    assert keys == sorted(keys, key=lambda k: V.held_rank(k))
 
 
 def test_the_state_verdicts_say_what_confirmed_means_for_the_tiers_reported_apart():
-    assert "spent row is confirmed when" in V.METHOD and "repeal-in-doubt row is confirmed when" in V.METHOD
+    for tier in ("spent row", "expired row", "repeal-in-doubt row"):
+        assert f"{tier} is confirmed when" in V.METHOD, tier
     for cat in ("spent:act-repealed", "spent:article-repealed", "spent:comma-repealed", "repeal in doubt:act-repealed",
-                "repeal in doubt:article-repealed", "repeal in doubt:comma-repealed"):
+                "repeal in doubt:article-repealed", "repeal in doubt:comma-repealed", "expired:act-repealed",
+                "expired:article-repealed", "expired:comma-repealed"):
         assert cat in V.SIZES, cat
     if os.path.exists(V.VERDICTS):
         v = json.load(open(V.VERDICTS, encoding="utf-8"))
@@ -768,11 +806,12 @@ def test_recording_a_state_category_takes_the_verdicts_by_row_and_keeps_the_meth
     seen = {}
     monkeypatch.setattr(V, "published", lambda: {"spent:comma-repealed": {"k1": {"id": "S1"}, "k2": {"id": "S2"}}})
     monkeypatch.setattr(V, "sample", lambda cat, pub: ["k1", "k2"])
-    monkeypatch.setattr(V, "record", lambda cat, out, method="": seen.update(cat=cat, out=out, method=method))
+    monkeypatch.setattr(V, "record", lambda cat, out, method="", earlier=None: seen.update(cat=cat, out=out, method=method,
+                                                                                        earlier=earlier))
     p = tmp_path / "v.json"
     p.write_text(json.dumps({"S1": ["confirmed", ""], "k2": ["uncertain", "part of it may still apply"]}))
     V.record_file("spent:comma-repealed", str(p))
-    assert seen == {"cat": "spent:comma-repealed", "method": V.METHOD,
+    assert seen == {"cat": "spent:comma-repealed", "method": V.METHOD, "earlier": {},
                     "out": [("confirmed", ""), ("uncertain", "part of it may still apply")]}
     p.write_text(json.dumps({"S1": ["confirmed", ""]}))
     with pytest.raises(SystemExit):
@@ -797,11 +836,12 @@ def test_a_confirmed_reading_stays_confirmed_when_its_provision_is_spent():
     # moves the reference out of the faults, not out of the confirmed readings
     import report
     rows = [{"tier": "fault", "result": "article-missing"}, {"tier": "spent", "result": "article-missing"},
-            {"tier": "spent", "result": "article-missing"}, {"tier": "unconfirmed", "result": "article-missing"}]
+            {"tier": "expired", "result": "article-missing"}, {"tier": "unconfirmed", "result": "article-missing"}]
     lines = report.read_in_full(rows)
     assert lines[0] == "| Read in full | References read | Confirmed | Not confirmed |"
     assert "| cites an article the act never had | 4 | 3 | 1 |" in lines
-    assert lines[-1] == "2 of the confirmed references sit in a spent provision and are reported apart, not as faults."
+    assert lines[-1] == ("2 of the confirmed references sit in a spent or expired provision and are reported apart, "
+                         "not as faults.")
     plain = report.read_in_full([{"tier": "fault", "result": "article-missing"}])
     assert plain[-1] == "| cites an article the act never had | 1 | 1 | 0 |"  # no sentence when none is spent
 
@@ -811,13 +851,14 @@ def test_the_page_lists_spent_provisions_and_doubtful_repeals_apart_from_the_fau
     row = {"citing": "legge:1962-10-31;1503", "article": "Art. 5.", "comma": ""}
     rows = [dict(row, tier="spent", result="act-repealed"), dict(row, tier="spent", result="act-repealed", comma="2."),
             dict(row, tier="repeal in doubt", result="article-repealed"), dict(row, tier="fault", result="act-repealed"),
-            dict(row, tier="cured", result="act-repealed")]
+            dict(row, tier="cured", result="act-repealed"), dict(row, tier="expired", result="comma-repealed")]
     lines = report.apart_table(rows)
     assert lines[:2] == ["| Tier | Result | References | Citing provisions |", "|---|---|--:|--:|"]
     tiers = [line.split("|")[1].split(":")[0].strip() for line in lines[2:]]
-    assert tiers == ["cured", "spent", "repeal in doubt"]  # the faults are not in this table
+    assert tiers == ["cured", "spent", "expired", "repeal in doubt"]  # the faults are not in this table
     assert lines[3].endswith("| cites an act repealed in full | 2 | 2 |")
-    assert "data/state-repeal-reviews.json" in lines[4] and lines[4].endswith("| cites a repealed article | 1 | 1 |")
+    assert "by its own words" in lines[4] and lines[4].endswith("| cites a repealed comma | 1 | 1 |")
+    assert "data/state-repeal-reviews.json" in lines[5] and lines[5].endswith("| cites a repealed article | 1 | 1 |")
 
 
 def test_no_sample_stands_in_for_a_full_reading():

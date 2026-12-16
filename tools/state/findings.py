@@ -37,6 +37,10 @@ refs.py (not historical) gets:
                        gone by, or in a comma that authorises spending for
                        named years gone by (tools/state/apart.py): nobody
                        applies those words today
+           "expired"   the citing rule has run its course by its own words:
+                       an act about one case, a term gone by, a closed class
+                       of past cases, a staff agreement for years gone by
+                       (tools/state/apart.py)
   timing   "born broken"   the target was no longer in force on the day the
                            citing act was made: the words were wrong from
                            the start. The repealing act must be older than

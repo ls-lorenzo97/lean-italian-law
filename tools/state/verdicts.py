@@ -3,6 +3,7 @@ the verdicts file.
 
   python3 -I tools/state/verdicts.py show <category>          print the sample to read
   python3 -I tools/state/verdicts.py record <category> FILE   FILE: {row key or id: [verdict, note]}
+  python3 -I tools/state/verdicts.py record-held-out FILE      the held-out sample of a tier (HELD_OUT)
   python3 -I tools/state/verdicts.py check                    recount results/state/verdicts.json
 
 A category is a tier and a result ("fault:act-repealed") or a text check
@@ -18,7 +19,11 @@ weighs once. The sample is the n groups with the smallest SHA-256 of seed,
 category and group key, and in each group the row with the smallest SHA-256
 of seed, category and row key. Small categories are read in full. Keys do
 not depend on the running ids, so a verdict stays attached to its citation
-when the corpus grows.
+when the corpus grows. A row read in an earlier round that a change of the rules took out of the
+sample stays in the file, under "read_before", with the verdict it got.
+
+The held-out sample (HELD_OUT) is drawn by row from the whole of a tier, with a seed of its own, after
+the last change to the rules that make the tier: nothing was tuned on it.
 
 A missing article and a missing comma have no sample here: they count as
 faults only once read and confirmed (data/state-reviews.json), so a sample
@@ -43,10 +48,12 @@ SIZES = {"fault:act-repealed": 40, "fault:article-repealed": 40, "fault:comma-re
          "lapsed:act-lapsed": 30,
          "cured:act-repealed": 20, "cured:article-repealed": 20, "probable:act-repeal-listed": 20,
          "spent:act-repealed": 40, "spent:article-repealed": 40, "spent:comma-repealed": 20,
+         "expired:act-repealed": 40, "expired:article-repealed": 40, "expired:comma-repealed": 40,
          "repeal in doubt:act-repealed": 20, "repeal in doubt:article-repealed": 20,
          "repeal in doubt:comma-repealed": 20,
          "text:date": 60, "text:deadline": 80, "text:repeat": 60}
 SCOPE = ("1861-01-01", "2026-12-31")
+HELD_OUT = {"tier": "expired", "n": 30, "seed": "heldout-20261216"}
 METHOD = (
     "Group sample: the population of a category is split into groups (the dead provision cited: act, article, "
     "comma; for text faults the act, kind and wording), the n groups with the smallest SHA-256 of seed, category "
@@ -55,7 +62,12 @@ METHOD = (
     "confirmed when the words of its redirect clause cover the reference, and uncertain when they cover it only "
     "on a condition not checked for that row. A spent row is confirmed when the citing provision is an entry of a "
     "budget act, or an authorisation or cover of spending, for years gone by and holds no rule that lasts; "
-    "uncertain when part of it may still apply. A repeal-in-doubt row is confirmed when the source's note does "
+    "uncertain when part of it may still apply. An expired row is confirmed when the sentence that holds the "
+    "reference has run its course by its own words: the act is about one case and the case is done (a transfer to "
+    "ENEL, a municipality rebuilt, a declaration of public utility), a term for a one-off task, faculty or "
+    "delegation has gone by, a class of past cases closed fifty years ago or more, or a staff agreement for years "
+    "gone by; uncertain when part of the sentence may still apply, and a false positive when a date it names "
+    "marks a class of cases rather than the end of the rule. A repeal-in-doubt row is confirmed when the source's note does "
     "leave open the repeal of the provision cited (a part left in force that the reference names, a start tied to "
     "an event the note does not date, or a repeal ordered by a provision the Constitutional Court struck down): "
     "the note is read rightly, which is not to say the provision is in force. The results that count only once "
@@ -118,6 +130,16 @@ def sample(cat: str, pub: dict) -> list:
     return [min(gs[g], key=lambda k: rank(cat, k)) for g in order]
 
 
+def held_rank(key: str) -> str:
+    return hashlib.sha256(f"{HELD_OUT['seed']}:{key}".encode()).hexdigest()
+
+
+def held_out(pub: dict) -> list:
+    """The n rows of the tier, of any result, with the smallest SHA-256 of the held-out seed and the row key."""
+    keys = [k for cat, rows in pub.items() if cat.startswith(HELD_OUT["tier"] + ":") for k in rows]
+    return sorted(keys, key=held_rank)[:HELD_OUT["n"]]
+
+
 def wilson_lower(k: int, n: int, z: float = 1.959963984540054) -> float:
     if n == 0:
         return 0.0
@@ -169,16 +191,19 @@ def check() -> dict:
     """Recount the verdicts file: per category, confirmed / read and the Wilson bound."""
     v = json.load(open(VERDICTS))
     out = {}
-    for cat, block in v["categories"].items():
+    for cat, block in list(v["categories"].items()) + ([("held out: " + v["held_out"]["tier"], v["held_out"])]
+                                                        if "held_out" in v else []):
         rows = block["rows"]
         k = sum(1 for r in rows if r["verdict"] == "confirmed")
         out[cat] = (k, len(rows), round(wilson_lower(k, len(rows)), 3))
     return out
 
 
-def record(cat: str, verdicts: list, method: str = "") -> None:
+def record(cat: str, verdicts: list, method: str = "", earlier: dict = None) -> None:
     """Write the verdicts of one category, in sample order: [(verdict, note), ...] with
-    verdict "confirmed", "false positive" or "uncertain" (counted as not confirmed)."""
+    verdict "confirmed", "false positive" or "uncertain" (counted as not confirmed). The rows of the
+    category's last record that are no longer in the sample, and the earlier readings given by row key
+    ({key: (verdict, note)}), are kept under "read_before"."""
     pub = published()
     keys = sample(cat, pub)
     if len(verdicts) != len(keys):
@@ -189,10 +214,21 @@ def record(cat: str, verdicts: list, method: str = "") -> None:
     for k, (verdict, note) in zip(keys, verdicts):
         assert verdict in ("confirmed", "false positive", "uncertain"), verdict
         rows.append({"key": k, "group": group_of(pub[cat][k]), "id": pub[cat][k]["id"], "verdict": verdict, "note": note})
+    old = v["categories"].get(cat, {})
+    before = {r["key"]: r for r in old.get("read_before", [])}
+    for r in old.get("rows", []):
+        before[r["key"]] = {"key": r["key"], "id": r["id"], "verdict": r["verdict"], "note": r["note"]}
+    ids = {k: r["id"] for rows_ in pub.values() for k, r in rows_.items()}
+    for k, (verdict, note) in (earlier or {}).items():
+        assert verdict in ("confirmed", "false positive", "uncertain"), verdict
+        before[k] = {"key": k, "id": before.get(k, {}).get("id") or ids.get(k, ""), "verdict": verdict, "note": note}
+    before = [before[k] for k in sorted(before) if k not in set(keys)]
     n_ok = sum(1 for r in rows if r["verdict"] == "confirmed")
     v["categories"][cat] = {"population_rows": len(pub.get(cat, {})), "population_groups": len(groups(cat, pub)),
                             "read": len(rows), "confirmed": n_ok,
                             "wilson95_lower": round(wilson_lower(n_ok, len(rows)), 3), "rows": rows}
+    if before:
+        v["categories"][cat]["read_before"] = before
     if method:
         v["method"] = method
     with open(VERDICTS + ".tmp", "w", encoding="utf-8") as f:
@@ -201,17 +237,43 @@ def record(cat: str, verdicts: list, method: str = "") -> None:
 
 
 def record_file(cat: str, path: str) -> None:
-    """Record a category from a file of verdicts by row key or id: {key or id: [verdict, note]}."""
+    """Record a category from a file of verdicts by row key or id: {key or id: [verdict, note]}. An entry
+    named by a key of this category that the sample no longer holds is kept as read before."""
     with open(path, encoding="utf-8") as f:
         got = json.load(f)
     pub = published()
+    keys = sample(cat, pub)
     out = []
-    for k in sample(cat, pub):
+    for k in keys:
         v = got.get(k) or got.get(pub[cat][k]["id"])
         if v is None:
             raise SystemExit(f"{cat}: no verdict for {pub[cat][k]['id']} {k}")
         out.append(tuple(v))
-    record(cat, out, METHOD)
+    suffix = "|" + cat.split(":", 1)[1]
+    earlier = {k: tuple(v) for k, v in got.items() if "|" in k and k.endswith(suffix) and k not in keys}
+    record(cat, out, METHOD, earlier)
+
+
+def record_held_out(path: str) -> None:
+    """Record the held-out sample from a file of verdicts by row key or id: {key or id: [verdict, note]}."""
+    with open(path, encoding="utf-8") as f:
+        got = json.load(f)
+    pub = published()
+    tier = {k: r for c, rows in pub.items() if c.startswith(HELD_OUT["tier"] + ":") for k, r in rows.items()}
+    rows = []
+    for k in held_out(pub):
+        v = got.get(k) or got.get(tier[k]["id"])
+        if v is None:
+            raise SystemExit(f"held out: no verdict for {tier[k]['id']} {k}")
+        assert v[0] in ("confirmed", "false positive", "uncertain"), v[0]
+        rows.append({"key": k, "id": tier[k]["id"], "verdict": v[0], "note": v[1]})
+    n_ok = sum(1 for r in rows if r["verdict"] == "confirmed")
+    v = json.load(open(VERDICTS))
+    v["held_out"] = dict(HELD_OUT, population_rows=len(tier), read=len(rows), confirmed=n_ok,
+                         wilson95_lower=round(wilson_lower(n_ok, len(rows)), 3), rows=rows)
+    with open(VERDICTS + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(v, f, ensure_ascii=False, indent=1)
+    os.replace(VERDICTS + ".tmp", VERDICTS)
 
 
 if __name__ == "__main__":
@@ -219,6 +281,8 @@ if __name__ == "__main__":
         show(sys.argv[2])
     elif sys.argv[1] == "record":
         record_file(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "record-held-out":
+        record_held_out(sys.argv[2])
     else:
         for cat, (k, n, w) in check().items():
             print(f"  {cat:30s} {k:3d}/{n:<3d} wilson95 {w}")
