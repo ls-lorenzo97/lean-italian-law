@@ -160,5 +160,57 @@
    "low": 0.5597,
    "high": 0.7972
   }
+ },
+ "now": {
+  "fault_total": 22818,
+  "n": 200,
+  "rows_in_tier": 168,
+  "in_tier": {
+   "expired": 32,
+   "fault": 168
+  },
+  "no_longer_found": [],
+  "shares": {
+   "confirmed": {
+    "k": 93,
+    "n": 200,
+    "share": 0.465,
+    "low": 0.3972,
+    "high": 0.5341,
+    "estimate": 11989,
+    "estimate_low": 10241,
+    "estimate_high": 13772,
+    "of_tier": 0.5254,
+    "of_tier_low": 0.4488,
+    "of_tier_high": 0.6036
+   },
+   "confirmed, rule still applied": {
+    "k": 39,
+    "n": 200,
+    "share": 0.195,
+    "low": 0.1461,
+    "high": 0.2554,
+    "estimate": 5028,
+    "estimate_low": 3766,
+    "estimate_high": 6586,
+    "of_tier": 0.2204,
+    "of_tier_low": 0.165,
+    "of_tier_high": 0.2886
+   }
+  },
+  "confirmed_moved": 0,
+  "weighted": {
+   "left_out": {
+    "article-missing": 25
+   },
+   "confirmed": 11940,
+   "confirmed, rule still applied": 4966
+  },
+  "moved": {
+   "doubtful: spent?": 1,
+   "false positive: descriptive": 1,
+   "false positive: enacting formula": 3,
+   "false positive: spent": 27
+  }
  }
 }

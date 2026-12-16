@@ -306,3 +306,273 @@ def test_the_quoted_words_are_looked_for_in_the_text_as_the_reader_cleaned_it(mo
     assert AP.comma_text(f) == stored
     assert AP.comma_text(dict(f, context="regio decreto n. 2440")) == stored  # not the note, not the annex
     assert AP.comma_text(dict(f, part=1, context="regio decreto n. 2440")) == "Un allegato che cita il regio decreto n. 2440."
+
+
+# --- rules that have run their course by their own words ---
+
+@pytest.mark.parametrize("title, one_off", [
+    ("Trasferimento all'Ente Nazionale per l'Energia Elettrica dell'impresa \"Ditta Pisano e Mameli\".", True),
+    ("Trasferimento in proprieta' all'Ente per la colonizzazione del Delta Padano di terreni di proprieta' di Rossi", True),
+    ("Ricostituzione del comune di Sulzano (Brescia).", True),
+    ("Riunione dei comuni di Goglione Sopra e di Goglione Sotto in un unico Comune denominato «Prevalle».", True),
+    ("Aggregazione del comune di Camo a quello di Santo Stefano Belbo.", True),
+    ("Dichiarazione di pubblica utilita' di opere da costruirsi dalla Marina militare nel comune di Crotone", True),
+    ("Approvazione del piano particolareggiato di espropriazione compilato dall'Ente per la colonizzazione", True),
+    ("Occupazione d'urgenza da parte dell'Ente per la colonizzazione della Maremma tosco-laziale", True),
+    ("Norme di esecuzione del 12° censimento generale della popolazione", True),
+    # a law about the matter is not one case of it
+    ("Testo unico delle disposizioni legislative e regolamentari in materia di espropriazione per pubblica utilita'", False),
+    ("Istituzione del comune di Fonte Nuova, in provincia di Roma", False),
+    ("Disciplina dei censimenti generali", False),
+    ("Nuove norme sull'editoria", False),
+])
+def test_an_act_about_one_case_is_told_by_its_title(title, one_off):
+    assert AP.one_off(title) is one_off
+
+
+SALES = ("E' istituito l'Ente regionale di sviluppo per il Molise, con i poteri previsti dalla legge 14 luglio 1965, n. "
+         "901. Il Ministro provvede con proprio decreto, da emanarsi entro sei mesi dalla entrata in vigore della presente "
+         "legge, a quanto occorre per la costituzione dell'ente.")
+
+
+def quote(text: str, ref: str) -> str:
+    """The words refs.py keeps around a reference: 160 characters before it and 200 after."""
+    at = text.index(ref)
+    return text[max(0, at - 160):at + len(ref) + 200]
+
+
+LONG = ("Le domande sono presentate entro tre anni dalla data di entrata in vigore del presente decreto, presso "
+        "l'ufficio provinciale competente per territorio, con le forme che il Ministro stabilisce.\nIl provvedimento "
+        "di reiezione della domanda e' impugnabile con ricorso alla commissione provinciale di cui all'art. 12 della "
+        "legge 9 gennaio 1963, n. 9. Avverso la decisione e' ammesso ricorso al Ministro per il lavoro e la previdenza "
+        "sociale, il quale decide sentita la commissione centrale, entro novanta giorni dal ricorso stesso.")
+
+
+def test_the_sentence_of_a_reference_is_found_by_the_words_around_it():
+    # the quotation starts 160 characters before the reference
+    ref = "legge 9 gennaio 1963, n. 9"
+    assert AP.reference_sentence(LONG, quote(LONG, ref)) == (
+        "Il provvedimento di reiezione della domanda e' impugnabile con ricorso alla commissione provinciale di cui "
+        "all'art. 12 della legge 9 gennaio 1963, n. 9.")
+    # a reference near the start of the comma: the quotation ends 200 characters after it
+    assert AP.reference_sentence(SALES + " " + "x" * 300, quote(SALES + " " + "x" * 300, "legge 14 luglio 1965, n. 901")) == (
+        "E' istituito l'Ente regionale di sviluppo per il Molise, con i poteri previsti dalla legge 14 luglio 1965, n. 901.")
+    # the initials of "D. Lgs." do not end a sentence
+    two = "Il D. Lgs. 31 marzo 1998, n. 112 si applica alle regioni. Le regioni provvedono entro il 31 dicembre 1999." + " " * 300
+    assert AP.reference_sentence(two, quote(two, "D. Lgs. 31 marzo 1998, n. 112")) == (
+        "Il D. Lgs. 31 marzo 1998, n. 112 si applica alle regioni.")
+    assert AP.reference_sentence(SALES, "") == SALES  # no words to go by: the whole comma
+    assert AP.reference_sentence(SALES, quote(SALES, "legge 14 luglio 1965, n. 901")) == SALES  # all of it quoted: no place
+    assert AP.reference_sentence(SALES, "words that are not there") == ""
+
+
+@pytest.mark.parametrize("sentence, date, over", [
+    ("Chiunque detiene autoveicoli soggetti a recupero ai sensi dell'art. 1 del decreto legislativo luogotenenziale 21 "
+     "gennaio 1945, n. 49, deve farne denuncia nel termine di tre mesi dalla data di entrata in vigore del presente decreto.",
+     "1948-01-22", True),
+    ("((Sino a tutto l'anno 1951 l'avanzamento nei vari gradi dei sottufficiali continuera' ad effettuarsi ad anzianita', "
+     "fermi restando i requisiti di cui agli articoli 7 e 8 della legge 7 giugno 1937, n. 913)).", "1948-05-07", True),
+    ("Fino al completamento delle procedure, e comunque non oltre il 31 dicembre 2005, sono prorogate le convenzioni "
+     "stipulate ai sensi dell'articolo 20 della legge 24 giugno 1997, n. 196.", "2005-01-31", True),
+    ("Il Governo e' delegato ad emanare, entro quattro mesi dalla data di entrata in vigore della presente legge, le norme "
+     "per il trasferimento del personale dei ruoli del soppresso Ministero.", "1953-04-29", True),
+    # a delegation to legislate ends with its term, even when it names the decrees to make
+    ("((Entro il termine del 30 giugno 2003)), il Governo e' delegato ad emanare uno o piu' decreti legislativi volti "
+     "ad introdurre nel testo unico di cui al decreto del Presidente della Repubblica n. 327 del 2001 le modifiche "
+     "necessarie.", "2002-08-01", True),
+    # a regulation or a decree may still be made after its term: the power stands
+    ("Entro il 30 giugno 2003 e' adottato, con decreto del Ministro, il regolamento di attuazione dell'articolo 4 della "
+     "legge 1 marzo 1975, n. 44.", "2002-08-01", False),
+    ("Con apposito regolamento da adottare con decreto del Ministro, entro novanta giorni dalla data di entrata in vigore "
+     "della presente legge, sono definite le modalita' di cui all'articolo 26 del decreto legislativo 5 febbraio 1997, n. 22.",
+     "2001-03-23", False),
+    # a start with no end is a rule that lasts; the words "a decorrere" keep the row even where an end follows
+    # (a miss on the safe side)
+    ("A decorrere dal 1° gennaio 1990 si applica l'articolo 3 della legge 1 marzo 1975, n. 44.", "1989-12-01", False),
+    ("A decorrere dal 1° gennaio 1990 e non oltre il 31 dicembre 1990 si applica l'articolo 3 della legge 1 marzo 1975, n. 44.",
+     "1989-12-01", False),
+    ("Il suddetto termine di tre anni decorre dall'inizio dell'attivita' per coloro che la iniziano dopo l'emanazione "
+     "del presente decreto, entro tre anni dalla data di entrata in vigore del presente decreto.", "1970-12-28", False),
+    # a date that names a class (the plants in operation by then, the rights matured by then, the teachers come back
+    # by then) is not the end of the rule: the rule lasts for that class, however old the date
+    ("Il requisito dell'entrata in esercizio entro il 31 dicembre 2012 si intende riferito anche all'energia termica, "
+     "ai fini dell'articolo 25 del decreto legislativo 3 marzo 2011, n. 28.", "2015-12-28", False),
+    ("Le disposizioni del comma 2-bis dell'articolo 3 della legge 7 agosto 1990, n. 250, si applicano soltanto alle "
+     "imprese che abbiano gia' maturato, entro il 31 dicembre 2005, il diritto ai contributi.", "2005-12-23", False),
+    ("I contratti stipulati entro il 31 dicembre 1960 restano regolati dalla legge 1 marzo 1950, n. 44.", "1961-01-01", False),
+    ("Le persone nate entro il 31 dicembre 1950 conservano il diritto di cui alla legge 1 marzo 1950, n. 44.", "1990-01-01",
+     False),
+    ("I redditi dei docenti e dei ricercatori che, in possesso dei requisiti di cui all'articolo 16, comma 1, del decreto "
+     "legislativo 14 settembre 2015, n. 147, sono rientrati in Italia entro il 31 dicembre 2019 sono imponibili per il "
+     "10 per cento.", "2026-06-19", False),
+    ("Le imprese che abbiano stipulato in sede governativa entro il 31 dicembre 2011 accordi di cui alla legge 1 marzo "
+     "1975, n. 44 accedono al fondo.", "2012-07-06", False),
+    ("L'esenzione di cui alla legge 1 marzo 1975, n. 44 e' concessa alle imprese che si sono costituite entro il 10 "
+     "giugno 1988.", "1988-08-03", False),
+    ("Il riconoscimento si applica ai titoli di formazione iniziata non oltre il 17 gennaio 2014, ai sensi della legge 1 "
+     "marzo 1975, n. 44.", "2016-01-28", False),
+    ("Nelle successioni aperte entro il 31 dicembre 1949, l'imposta prevista dall'art. 8 della legge 12 maggio 1949, "
+     "n. 206, e' assorbita.", "1949-11-10", False),
+    ("Per le infrazioni commesse fino al 31 dicembre 1979 si applicano le sanzioni della legge 1 marzo 1975, n. 44.",
+     "1980-01-01", False),
+    ("I redditi percepiti fino al 31 dicembre 2020 restano regolati dalla legge 1 marzo 1975, n. 44.", "2021-01-01", False),
+    ("I docenti e i ricercatori che sono stabilmente e definitivamente rientrati in Italia entro il 31 dicembre 2019 "
+     "godono dei benefici della legge 1 marzo 1975, n. 44.", "2020-01-01", False),
+    ("Alle imprese che si  sono costituite entro il 10 giugno 1988 si applica la legge 1 marzo 1975, n. 44.",
+     "1988-08-03", False),
+    # the participle names the class from up to six words before the date
+    ("I contratti stipulati dalle singole amministrazioni dello Stato centrale entro il 31 dicembre 1985 restano "
+     "regolati dalla legge 1 marzo 1975, n. 44.", "1986-01-01", False),
+    ("Le richieste, inoltrate entro il termine del 28 marzo 1989, di concessione del contributo previsto dalla legge 3 "
+     "febbraio 1989, n. 41, sono accolte.", "1989-06-01", False),
+    ("La disposizione si applica anche al mercurio metallo prodotto ed immesso entro il 31 gennaio 1959 nei magazzini "
+     "di cui al decreto-legge 24 novembre 1954, n. 1068.", "1958-10-01", False),
+    # a noun is no participle: "richiesta", "richieste", "prodotto", "prodotti"
+    ("Gli enti inviano le richieste entro il 30 giugno 1950, ai sensi della legge 1 marzo 1975, n. 44.", "1950-01-01",
+     True),
+    ("Le ditte dichiarano il prodotto entro il 30 giugno 1950, ai sensi della legge 1 marzo 1975, n. 44.", "1950-01-01",
+     True),
+    ("Il contributo non spetta a chi non abbia fatto richiesta di contributo entro il termine del 5 agosto 1965, ai "
+     "sensi della legge 1 marzo 1975, n. 44.", "1965-01-01", True),
+    ("Gli esportatori presentano la documentazione dei prodotti entro il 30 giugno 1950, ai sensi della legge 1 marzo "
+     "1975, n. 44.", "1950-01-01", True),
+    # words of a yearly rule
+    ("Per il 1988 e per gli anni successivi le domande sono presentate entro il 31 marzo, ai sensi della legge 1 marzo "
+     "1975, n. 44, e comunque non oltre il 31 dicembre 1988.", "1988-01-01", False),
+    ("Per ciascun anno le domande sono presentate entro il 31 marzo, ai sensi della legge 1 marzo 1975, n. 44, e "
+     "comunque non oltre il 31 dicembre 1988.", "1988-01-01", False),
+    # a term set for an act of the administration, in the passive, is a term: the participle names no class
+    ("Il procedimento per l'istituzione del Parco, avviato ai sensi dell'articolo 35, comma 4, della legge 6 dicembre "
+     "1991, n. 394, deve essere perfezionato entro il 31 dicembre 1995.", "1995-03-29", True),
+    ("E' prorogato fino al 31 dicembre 1916 il termine stabilito dall'articolo 31 della legge 4 giugno 1896, n. 183.",
+     "1910-04-28", True),
+    ("I residui possono essere ((utilizzati)) entro il 31 dicembre 2002, in deroga all'articolo 36 del regio decreto 18 "
+     "novembre 1923, n. 2440.", "2001-11-23", True),
+    # a class date keeps the row even beside a term that ends the rule (a miss on the safe side): the workers who
+    # left by one date and met the requirements by another keep their pension
+    ("Limitatamente all'anno di imposizione 2016, per gli atti presentati entro il 15 giugno 2016 le rendite hanno "
+     "effetto dal 1° gennaio 2016, in deroga all'articolo 13 del decreto-legge 6 dicembre 2011, n. 201.", "2015-12-28",
+     False),
+    ("Limitatamente all'anno di imposizione 2016, le rendite hanno effetto dal 1° gennaio 2016, in deroga all'articolo "
+     "13 del decreto-legge 6 dicembre 2011, n. 201.", "2015-12-28", True),
+    ("Le disposizioni si applicano ai lavoratori cessati dal rapporto di lavoro entro il 30 settembre 2012 che abbiano "
+     "perfezionato i requisiti entro il 6 dicembre 2011, ai sensi della legge 1 marzo 1975, n. 44.", "2012-12-24", False),
+    # "entrata in vigore" names no class; a verb between the participle and the term makes it a term
+    ("E' sospesa, dalla data di entrata in vigore del presente decreto fino al 31 dicembre 1971, l'applicazione "
+     "dell'imposta di cui alla legge 1 marzo 1950, n. 44.", "1969-07-02", True),
+    ("Le disposizioni degli articoli 5 e 6 del decreto legislativo 4 dicembre 1946, n. 439, sull'assegnazione di notai "
+     "in esercizio, sono applicabili sino al 24 dicembre 1950.", "1949-07-29", True),
+    # a term counted from the entry into force of a comma or an article, which may have been inserted later: no date
+    ("Entro sei mesi dalla data di entrata in vigore del presente comma il Ministro provvede ai sensi della legge 1 "
+     "marzo 1975, n. 44.", "1997-11-19", False),
+    # a term not over yet, or none at all
+    ("Le domande sono presentate entro il 31 dicembre 2027 ai sensi della legge 1 marzo 1975, n. 44.", "2025-01-01", False),
+    ("Le domande sono presentate entro sei mesi dalla data di entrata in vigore del presente decreto.", "2026-06-01", False),
+    ("Le domande sono presentate entro sessanta giorni dalla pubblicazione del bando.", "1980-01-01", False),
+])
+def test_a_term_gone_by(sentence, date, over):
+    assert AP.term_over(sentence, date, 2026) is over
+
+
+@pytest.mark.parametrize("sentence, date, closed", [
+    ("Gli impiegati non di ruolo in servizio alla data del 1 maggio 1948 vengono collocati nel ruolo di cui all'art. 1.",
+     "1953-03-11", True),
+    ("La pensione spettante agli ufficiali giudiziari cessati dal servizio nel periodo dal 1° gennaio 1924 al 31 dicembre "
+     "1929 viene ridotta del 10 per cento.", "1934-07-12", True),
+    ("Sara' inquadrato il personale in servizio alla data di entrata in vigore del presente decreto presso gli Uffici.",
+     "1937-08-06", True),
+    # a class fixed too recently: its members may still be at work
+    ("Il personale in servizio alla data di entrata in vigore della presente legge e' inquadrato nel ruolo.", "2005-03-01", False),
+    ("Il personale in posizione di comando alla data del 15 marzo 1995 e' inquadrato nei ruoli.", "1997-01-24", False),
+    # being enrolled, or holding a title, is no closed class: it lasts
+    ("Sono esenti i ministri di culto iscritti alla data del 1 gennaio 1950 alla Cassa per le pensioni.", "1973-12-22", False),
+])
+def test_a_closed_class_of_past_cases(sentence, date, closed):
+    assert AP.closed_class(sentence, date, 2026) is closed
+
+
+@pytest.mark.parametrize("title, date, past", [
+    ("Norme risultanti dalla disciplina prevista dall'accordo per il triennio 1988-1990 del 9 giugno 1988 relativo al "
+     "personale del comparto scuola", "1988-08-23", True),
+    ("Norme risultanti dalla disciplina prevista dall'accordo sindacale, per il triennio 1985-1987, relativa al comparto "
+     "del personale dipendente dal Servizio sanitario nazionale", "1987-05-20", True),
+    # since 1993 the terms of public staff are set by collective contracts, which an agreement for past years does not end
+    ("Recepimento dell'accordo sindacale per le Forze di polizia ad ordinamento civile per il quadriennio 2002-2005",
+     "2004-07-18", False),
+    ("Norme sullo stato giuridico del personale della scuola", "1974-05-31", False),
+    # the staff the 1993 reform left under public law (D.Lgs. 29/1993, art. 2, comma 4: police, armed forces,
+    # magistrates, diplomats, prefects) kept their agreements in law: a later one need not end an earlier one
+    ("Copertura per le spese derivanti dall'applicazione dell'accordo per il triennio 1988-1990 relativo al personale "
+     "della Polizia di Stato ed estensione agli altri Corpi di polizia", "1990-08-07", False),
+    ("Recepimento dell'accordo per il triennio 1988-1990 relativo al personale delle Forze armate", "1990-05-01", False),
+])
+def test_a_staff_agreement_for_years_gone_by(title, date, past):
+    assert AP.past_agreement(title, date, 2026) is past
+
+
+def test_a_fault_in_a_rule_that_has_run_its_course_is_reported_apart_with_its_pattern(index, monkeypatch):
+    acts = index
+    acts["decreto.del.presidente.della.repubblica:1963-10-07;1500"] = types.SimpleNamespace(
+        status="live", date="1963-10-07", parts=[1],
+        title="Trasferimento all'Ente Nazionale per l'Energia Elettrica dell'impresa \"Ditta Pisano e Mameli\".")
+    acts["decreto.legislativo:1948-01-22;118"] = types.SimpleNamespace(status="live", date="1948-01-22", parts=[1],
+                                                                       title="Norme integrative")
+    f = fault(citing="decreto.del.presidente.della.repubblica:1963-10-07;1500")
+    assert AP.status_tier(f, "fault") == "expired" and f["expired"] == "one-off" and "spent" not in f
+    # a budget entry is spent before anything else is read; only a fault moves
+    assert AP.status_tier(fault(citing="legge:1963-10-31;1500"), "fault") == "spent"
+    assert AP.status_tier(fault(citing="decreto.del.presidente.della.repubblica:1963-10-07;1500"), "cured") == "cured"
+    monkeypatch.setattr(AP, "comma_text", lambda f: "Chiunque detiene autoveicoli ai sensi dell'art. 1 del decreto n. 49 "
+                                                    "deve farne denuncia entro tre mesi dalla data di entrata in vigore del "
+                                                    "presente decreto.")
+    f = fault(citing="decreto.legislativo:1948-01-22;118")
+    assert AP.status_tier(f, "fault") == "expired" and f["expired"] == "deadline"
+    # the words around the reference name the sentence the rule is read in
+    comma = SALES + " Il presidente dell'ente e' nominato dal Ministro e dura in carica tre anni." * 4
+    monkeypatch.setattr(AP, "comma_text", lambda f: comma)
+    f = fault(citing="decreto.legislativo:1948-01-22;118", context=quote(comma, "legge 14 luglio 1965, n. 901"))
+    assert AP.status_tier(f, "fault") == "fault" and "expired" not in f
+
+
+def test_the_readings_the_expired_rules_were_tuned_on_are_kept_and_their_false_positives_stay_counted():
+    with open(os.path.join(ROOT, "data", "state-expired-tuning.json"), encoding="utf-8") as f:
+        rows = json.load(f)["rows"]
+    with open(os.path.join(ROOT, "results", "state", "findings.csv"), newline="", encoding="utf-8") as f:
+        tier = {r["key"]: r["tier"] for r in csv.DictReader(f)}
+    assert len(rows) == len({r["key"] for r in rows}) == 70
+    for r in rows:
+        assert r["pattern"] in ("one-off", "deadline", "closed class", "past years"), r["key"]
+        assert r["verdict"] in ("confirmed", "false positive"), r["key"]
+        assert r["key"] in tier, f"{r['key']}: no longer a finding"
+        if r["verdict"] == "false positive":  # the rules were narrowed on these: none may come back
+            assert r["note"] and tier[r["key"]] == "fault", r["key"]
+
+
+@pytest.mark.parametrize("title, date, sentence", [
+    ("Disposizioni in campo ambientale.", "2001-03-23",
+     "Al fine di favorire il riciclaggio dei rifiuti e l'utilizzo dei materiali recuperati dai rifiuti, con apposito "
+     "regolamento da adottare, ai sensi dell'articolo 17, comma 3, della legge 23 agosto 1988, n. 400, con decreto del "
+     "Ministro dell'industria, del commercio e dell'artigianato, di concerto con il Ministro dell'ambiente, entro novanta "
+     "giorni dalla data di entrata in vigore della presente legge,"),
+    ("Ordinamento dell'Amministrazione degli affari esteri.", "1967-01-05",
+     "L'assegnazione agli uffici all'estero di impiegati della carriera di cancelleria con mansioni contabili ai sensi "
+     "del primo comma dell'art. 76 ha luogo gradualmente in relazione alle disponibilita' di personale della carriera "
+     "stessa idoneo a svolgere le predette mansioni."),
+    ("Adeguamento delle circoscrizioni provinciali, degli organi e uffici della pubblica amministrazione.", "1970-02-02",
+     "E' istituito l'Ente regionale di sviluppo per il Molise, con sede a Campobasso, con i requisiti, i poteri e i "
+     "compiti previsti dalla legge 14 luglio 1965, n. 901, e dal decreto del Presidente della Repubblica 14 febbraio "
+     "1966, n. 257."),
+    ("Reinserimento, a domanda, dei mezzadri, dei coloni e degli appartenenti ai rispettivi nuclei familiari.", "1970-12-28",
+     "Per coloro i quali iniziano l'attivita' soggetta, all'obbligo assicurativo ai sensi della legge 26 ottobre 1957, "
+     "n. 1047, e successive modificazioni, dopo l'emanazione del presente decreto, il suddetto termine di tre anni "
+     "decorre dall'inizio dell'attivita' stessa."),
+    ("Istituzione del Fondo di previdenza del clero e dei ministri di culto delle confessioni religiose diverse dalla "
+     "cattolica.", "1973-12-22",
+     "Sono esenti dall'obbligo dell'iscrizione al Fondo i rabbini, i vice rabbini e gli altri funzionari di culto ai "
+     "quali sia stato assicurato, dalle comunita' israelitiche dalle quali dipendono, il trattamento di quiescenza "
+     "stabilito dall'articolo 62 del regio decreto 30 ottobre 1930, n. 1731."),
+])
+def test_the_rows_the_expired_rules_were_tuned_on_and_found_not_to_have_run_their_course_stay_counted(title, date,
+                                                                                                     sentence):
+    # the five false positives of data/state-expired-tuning.json, as the rules see them
+    assert AP.expired(title, date, sentence, 2026) is None
