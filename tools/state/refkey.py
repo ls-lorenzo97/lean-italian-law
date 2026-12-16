@@ -30,13 +30,13 @@ _NOT_PLAIN = re.compile(r"[^0-9a-z.\-/]+")
 def _label(label: str, article: bool) -> str:
     """A citing article's or comma's label as the key writes it: "Art. 3 bis" is "3-bis" and "13." is "13",
     as tools/desig.py shows a designation. Zeros before the number stay ("01." is comma 01, which an
-    amendment put before comma 1), and the number of a footnote after the label goes ("Art. 133 (15)"). A
-    label that is not a designation ("Articolo unico", "A)") is written in lower case, with hyphens for
-    spaces and no other sign; an empty label gives ""."""
+    amendment put before comma 1), and the number of a footnote after the label goes ("Art. 133 (15)"; a
+    comma labelled "(1)" is comma 1). A label that is not a designation ("Articolo unico", "A)") is written
+    in lower case, with hyphens for spaces and no other sign; an empty label gives ""."""
     s = (label or "").strip()
     if article:
         s = re.sub(r"^art[a-z]*\.?\s*", "", s, flags=re.I)
-    s = re.sub(r"\s*\(\d+\)$", "", s).rstrip(".) ")
+    s = re.sub(r"(?<=\S)\s*\(\d+\)$", "", s).rstrip(".) ")
     if s[:1].isdigit():  # a letter is a letter: "C." is not the Roman numeral
         try:
             return re.match(r"0*(?=\d)", s).group() + desig.show(desig.parse_desig(s))
@@ -61,8 +61,8 @@ def reference_key(f: dict) -> str:
 
 def number_keys(keys: list) -> list:
     """The keys of a list of references in order: each one's own, with "#1", "#2", ... where two or more of
-    the list share it. The list holds every reference found, not only the ones reported, so that the
-    number of one does not depend on what was made of the others. A reference that stands alone carries no
+    the list share it. The list holds every reference read as naming a provision, not only the ones
+    reported, so that the number of one does not depend on what was made of the others. A reference that stands alone carries no
     number: if a later run finds a second one, the first changes its key, and whatever was stored under
     the old one stops joining instead of joining the wrong reference."""
     total, seen, out = collections.Counter(keys), collections.Counter(), []

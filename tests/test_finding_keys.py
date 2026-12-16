@@ -115,8 +115,10 @@ def test_a_label_that_is_not_a_designation_is_kept_in_plain_signs():
     assert K.reference_key(_finding(article="Artiicolo unico", comma="")).startswith("decreto:2010-09-10;249~artunico->")
     assert K.reference_key(_finding(article="Art. 39-vicessemel.", comma="(2.)")).startswith(
         "decreto:2010-09-10;249~art39-vicessemel~com2->")
-    # the number of a footnote after the label is not part of it
+    # the number of a footnote after the label is not part of it; a number in brackets alone is the label
     assert K.reference_key(_finding(article="Art. 133 (15)", comma="")).startswith("decreto:2010-09-10;249~art133->")
+    assert K.reference_key(_finding(comma="(1)")).startswith("decreto:2010-09-10;249~art15~com1->")
+    assert K.reference_key(_finding(comma="3. (2)")).startswith("decreto:2010-09-10;249~art15~com3->")
     # a letter is a letter, not a Roman numeral; an annex without articles has neither label
     assert K.reference_key(_finding(comma="C.")).startswith("decreto:2010-09-10;249~art15~comc->")
     assert K.reference_key(_finding(article="", comma="", part=4)).startswith("decreto:2010-09-10;249~ann4->")
@@ -194,6 +196,35 @@ def test_the_place_counts_every_time_the_comma_names_the_provision(tmp_path, mon
     found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", [("1.", t)])])])
     assert [f["key"] for f in found] == [f"{CITING}~art1~com1->{LAW9}~art5#1", f"{CITING}~art1~com1->{LAW9}~art5#3"]
     assert [r["key"] for r in _rows(tmp_path)] == [f["key"] for f in found]
+
+
+def test_a_time_left_unresolved_keeps_its_place(tmp_path, monkeypatch, capsys):
+    # "capoverso articolo 5": words another article inserts, which the tools leave unresolved after reading
+    # their target. They are the second time the comma names art. 5
+    t = f"Si applica {ART5}, e non il capoverso articolo 5 della legge 1 gennaio 1990, n. 9, e si applica {ART5}."
+    found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", [("1.", t)])])])
+    assert [f["key"] for f in found] == [f"{CITING}~art1~com1->{LAW9}~art5#1", f"{CITING}~art1~com1->{LAW9}~art5#3"]
+
+
+def test_a_time_set_aside_as_historical_keeps_its_place(tmp_path, monkeypatch, capsys):
+    t = f"Si applica {ART5}. Non si applica l'abrogato articolo 5 della legge 1 gennaio 1990, n. 9. Si applica {ART5}."
+    found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", [("1.", t)])])])
+    assert [(bool(f["historical"]), f["key"]) for f in found] == [
+        (False, f"{CITING}~art1~com1->{LAW9}~art5#1"), (True, f"{CITING}~art1~com1->{LAW9}~art5#2"),
+        (False, f"{CITING}~art1~com1->{LAW9}~art5#3")]
+    assert [(r["id"], r["key"]) for r in _rows(tmp_path)] == [("S000001", found[0]["key"]), ("S000002", found[2]["key"])]
+
+
+def test_the_place_follows_the_words_where_a_link_is_read_after_them(tmp_path, monkeypatch, capsys):
+    # Normattiva's link on "comma 5" names art. 5 of l. 9/1990. The tools read the links after the words, and
+    # leave this one unresolved (a link alone); it stands first in the comma, so the words after it are the
+    # second time
+    t = f"Come detto al comma 5 citato, si applica {ART5}."
+    act = _act(CITING, [("Art. 1.", [("1.", t)])])
+    at = t.index("comma 5")
+    act["parts"][0]["articles"][0]["c"][0]["r"] = [[at, at + len("comma 5"), "/akn/it/act/legge/stato/1990-01-01/9/!main#art_5"]]
+    found = _process(tmp_path, monkeypatch, [act])
+    assert [(f["how"][0], f["key"]) for f in found] == [("text", f"{CITING}~art1~com1->{LAW9}~art5#2")]
 
 
 def test_commi_without_a_number_are_counted_over_the_article_in_the_order_of_the_words(tmp_path, monkeypatch, capsys):

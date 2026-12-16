@@ -261,16 +261,23 @@ the act, by its place in the parsed act, and the act's own articles write nothin
 regulation annexed to a decree is not art. 30 of the decree.
 
 `#N` is written where the comma names the same provision more than once, and says which time the row
-is, in the order of the words. Every time counts, whatever the tools made of it. A time that is no
-finding (it stands in quoted words, or in a range that holds) is no row but keeps its place, so a `#2`
-can stand without a `#1`, and the number of a row does not depend on how the other times are judged.
-Where the commi of an article carry no number, the count runs over the article.
+is, in the order of the words. Every reference the tools read as naming that provision counts,
+whether or not it is a finding. One that is no finding (it is historical, or stands in a range that
+holds, or its words were left unresolved) is no row but keeps its place, so a `#2` can stand without a
+`#1`, and the number of a row does not change when a later run judges the others differently.
+
+Three things the key does not say. Where the commi of an article carry no number, it does not say
+which comma: the count runs over the article, and a reference to the same provision in another comma
+of that article takes part in it. It writes the target as the tools read it (the `d` and
+`target_comma` columns), not which of the target's texts holds the article. And where the parsed act
+holds an article twice, the two rows are equal in every column and only `#N` tells them apart.
 
 The `id` is the row's number in one run. The Lean files name each finding by it, and it moves
 whenever the findings are generated again: quote a row by its key. The key changes when an amendment
-renumbers the citing article or comma or names the same provision once more in the same comma, and
-when the tools read the comma differently (another target, another part, one more reference found).
-In a shell the key goes between single quotes: it holds `;` and `>`.
+renumbers the citing article or comma or names the same provision once more in the same comma, when
+a text is annexed to the citing act before the one the words stand in, and when the tools read the
+comma differently (another target, one more reference found). In a shell the key goes between single
+quotes: it holds `;` and `>`.
 
 ## How each finding is proved
 

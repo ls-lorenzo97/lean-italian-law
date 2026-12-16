@@ -41,10 +41,12 @@ keeps from one run to the next:
   CITING[~annP][~artA][~comC]->TARGET[~artD[~comE]][#N]
 
 "#N" is written where the comma names the same provision more than once, and
-says which time this is, in the order of the words. Every time counts,
-whatever came of checking it (ok, unresolved, historical), so the number of
-one reference does not depend on how the others are judged. Where the commi
-of an article carry no label, the count runs over the article.
+says which time this is, in the order of the words. Every reference read as
+naming that provision counts, whatever came of checking it (ok, historical,
+within a range, unresolved by a veto), so the number of one reference does
+not depend on how the others are judged. One whose act could not be read is
+not counted: it names no provision. Where the commi of an article carry no
+label, the count runs over the article.
 
 Writes, per window, data/model/state/refs/<window>.jsonl.gz (every checked
 reference, one JSON array per line) and .findings.jsonl.gz, and
