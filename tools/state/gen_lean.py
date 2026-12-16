@@ -320,6 +320,11 @@ def read_dates():
         rows += [json.loads(line) for line in gzip.open(p, "rt", encoding="utf-8")]
     rows.sort(key=lambda r: (r["result"] != "date", r["act"], r["part"], r.get("art_e") or "", r.get("comma") or "",
                              r["span"], r["cited"]))
+    none = sum(1 for r in rows if not r.get("key"))
+    shared = {k: n for k, n in Counter(r.get("key") for r in rows if r.get("key")).items() if n > 1}
+    if none or shared:
+        raise SystemExit(f"cited dates: {none} rows without a key, {len(shared)} keys shared, e.g. {sorted(shared)[:3]}: "
+                         "run tools/state/citedates.py again")
     for i, r in enumerate(x for x in rows if x["result"] == "date"):
         r["id"] = "D%06d" % (i + 1)
     return rows, json.load(open(path))["counts"]
@@ -328,7 +333,7 @@ def read_dates():
 def write_dates(rows: list, counts: dict) -> None:
     """results/state/cited-dates.csv (every citation not found as written, faults first) and the
     counts in counts.json."""
-    cols = ["id", "result", "act", "part", "article", "comma", "surface", "cited", "held", "hits", "mismatch",
+    cols = ["id", "key", "result", "act", "part", "article", "comma", "surface", "cited", "held", "hits", "mismatch",
             "likely", "context"]
     with open(os.path.join(RESULTS, "cited-dates.csv"), "w", newline="") as f:
         w = csv.writer(f)

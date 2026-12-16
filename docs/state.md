@@ -265,7 +265,10 @@ agreements and contracts, whose "legge" may be the other party's. The words alon
 detail is wrong, the date or the number: where the index shows it, a row says which act the
 citation seems to mean, the one act of the cited type made on the cited date under another number
 ("number: ...") or the one with the cited number and day in a year at most ten years off ("year:
-..."). That is a hint, not part of the finding. The 11 acts the codes cite with a wrong date
+..."). That is a hint, not part of the finding. Each row of
+[`results/state/cited-dates.csv`](../results/state/cited-dates.csv) carries a key built as a
+finding's (see "The key"), with the act as the words give it in place of the target:
+`decreto.legislativo:2017-07-03;117~art53~com3->legge:1990-08-09;241`. The 11 acts the codes cite with a wrong date
 ([codes.md](codes.md)) are all among the rows; the two the codes cite with only a wrong type are
 set aside here, as below.
 

@@ -186,7 +186,8 @@ def test_a_window_is_read_comma_by_comma(ix, tmp_path):
     act = {"key": "legge:2000-01-01;1", "kind": "legge", "date": "2000-01-01", "number": "1", "parts": [
         {"name": "", "articles": [
             {"e": "art_1", "n": "Art. 1.", "d": [1, 0, 0, 0], "c": [
-                {"n": "1.", "e": "art_1__para_1", "t": "Si applica la legge 9 agosto 1990, n. 241.", "r": []},
+                {"n": "1.", "e": "art_1__para_1", "t": "Si applica la legge 9 agosto 1990, n. 241, e, per quanto "
+                 "non previsto, la legge 9 agosto 1990, n. 241 e la legge 7 agosto 1990, n. 241.", "r": []},
                 {"n": "", "e": "", "t": "Nota: la legge 9 agosto 1990, n. 241.", "r": [], "note": True}]},
             {"e": "art_2", "n": "Art. 2.", "d": [2, 0, 0, 0], "x": True, "c": [
                 {"n": "1.", "e": "", "t": "((ARTICOLO ABROGATO DALLA legge 9 agosto 1990, n. 241))", "r": []}]}]}]}
@@ -198,8 +199,35 @@ def test_a_window_is_read_comma_by_comma(ix, tmp_path):
     win, stats = C.process((str(src), str(out)))
     rows = [json.loads(line) for line in gzip.open(out, "rt", encoding="utf-8")]
     assert [(r["act"], r["article"], r["comma"], r["result"], r["surface"]) for r in rows] == [
-        ("legge:2000-01-01;1", "Art. 1.", "1.", "date", "legge 9 agosto 1990, n. 241")]
-    assert stats == {"checked": 1, "date": 1}
+        ("legge:2000-01-01;1", "Art. 1.", "1.", "date", "legge 9 agosto 1990, n. 241")] * 2
+    assert stats == {"checked": 3, "date": 2}
+    # the key names the citation from one run to the next, as a finding's does (tools/state/refkey.py):
+    # the same act named twice in one comma is told apart by the order of the words
+    assert [r["key"] for r in rows] == ["legge:2000-01-01;1~art1~com1->legge:1990-08-09;241#1",
+                                        "legge:2000-01-01;1~art1~com1->legge:1990-08-09;241#2"]
+
+
+def test_the_published_rows_carry_their_key_and_no_two_share_one(tmp_path, monkeypatch):
+    model, results = tmp_path / "model", tmp_path / "results"
+    (model / "citedates").mkdir(parents=True)
+    results.mkdir()
+    (results / "counts.json").write_text("{}")
+    (model / "citedates" / "summary.json").write_text(json.dumps({"counts": {"date": 1}}))
+    row = {"result": "date", "act": "legge:2000-01-01;1", "part": 0, "article": "Art. 1.", "art_e": "art_1",
+           "comma": "1.", "span": [0, 30], "cited": "legge:1990-08-09;241", "held": "legge:1990-08-07;241", "hits": 1,
+           "mismatch": ["date"], "likely": "", "surface": "legge 9 agosto 1990, n. 241", "context": "",
+           "key": "legge:2000-01-01;1~art1~com1->legge:1990-08-09;241"}
+    with gzip.open(model / "citedates" / "w.jsonl.gz", "wt", encoding="utf-8") as f:
+        f.write(json.dumps(row) + "\n")
+    monkeypatch.setattr(G, "MODEL", str(model))
+    monkeypatch.setattr(G, "RESULTS", str(results))
+    G.write_dates(*G.read_dates())
+    got = list(csv.DictReader(open(results / "cited-dates.csv")))
+    assert list(got[0])[:2] == ["id", "key"] and got[0]["key"] == row["key"]
+    with gzip.open(model / "citedates" / "w.jsonl.gz", "at", encoding="utf-8") as f:
+        f.write(json.dumps(dict(row, span=[40, 70])) + "\n")
+    with pytest.raises(SystemExit):
+        G.read_dates()
 
 
 def test_an_annexed_agreement_cites_the_other_partys_laws(ix, tmp_path):

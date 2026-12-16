@@ -47,8 +47,9 @@ one act of the cited type made on the cited date under another number
 ten years off ("year: ..."). That is a hint, not part of the proof.
 
 Writes data/model/state/citedates/<window>.jsonl.gz, one row per citation that
-is not ok, and summary.json with the counts. tools/state/gen_lean.py states
-the faults as kernel theorems (StateGen/Dates).
+is not ok, with its key (as a finding's, tools/state/refkey.py, the act as the
+words give it in place of the target), and summary.json with the counts.
+tools/state/gen_lean.py states the faults as kernel theorems (StateGen/Dates).
 """
 import argparse
 import glob
@@ -68,6 +69,7 @@ from actref import KINDS, _ACT, _from_match  # noqa: E402
 from commi import amends_other_text  # noqa: E402
 from textchecks import blank_old_words  # noqa: E402
 from texts import _OLD_END, _QUOTED_ERROR, foreign, strip_brackets  # noqa: E402
+import refkey  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 MODEL = os.path.join(ROOT, "data", "model", "state")
@@ -249,6 +251,7 @@ def process(job) -> tuple:
             a = IX["acts"].get(key) if key else None
             if a is None or a.status not in ("live", "repeal-listed") or IX.get("src", {}).get(key, win) != win:
                 continue
+            read = []  # every citation of the act, in the order of its words
             for pi, part in enumerate(act["parts"]):
                 if foreign(act, pi):
                     continue  # an annexed treaty, agreement or contract: its laws may be the other party's
@@ -259,12 +262,19 @@ def process(job) -> tuple:
                         if c.get("note") or c.get("x") or not c.get("t"):
                             continue
                         for r in judge_text(c["t"]):
-                            stats["checked"] = stats.get("checked", 0) + 1
-                            if r["result"] == "ok":
-                                continue
-                            stats[r["result"]] = stats.get(r["result"], 0) + 1
-                            o.write(json.dumps({"act": key, "part": pi, "article": art.get("n"), "art_e": art.get("e"),
-                                                "comma": c.get("n"), **r}, ensure_ascii=False) + "\n")
+                            read.append({"act": key, "part": pi, "article": art.get("n"), "art_e": art.get("e"),
+                                         "comma": c.get("n"), **r})
+            # the key, as a finding's (tools/state/refkey.py): the act as the words give it is the target, and
+            # "#N" tells apart the same act named twice where the citing labels are the same; every citation
+            # read counts, found or not, so the number of a row does not depend on what was made of the others
+            keys = refkey.number_keys([refkey.reference_key({"citing": key, "part": r["part"], "article": r["article"],
+                                                              "comma": r["comma"], "target": r["cited"]}) for r in read])
+            for r, k in zip(read, keys):
+                stats["checked"] = stats.get("checked", 0) + 1
+                if r["result"] == "ok":
+                    continue
+                stats[r["result"]] = stats.get(r["result"], 0) + 1
+                o.write(json.dumps(dict(r, key=k), ensure_ascii=False) + "\n")
     os.replace(out + ".tmp", out)
     return win, stats
 
