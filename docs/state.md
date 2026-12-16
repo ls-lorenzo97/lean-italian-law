@@ -472,7 +472,7 @@ positive** (with the reason), **doubtful** or **not verifiable**.
   one read.
 - **Since the draw.** The expired tier came after the draw and took 32 of the 200 rows out of the
   fault tier, none of them confirmed. Its rules were written from these readings, so the rows they
-  took out are not independent of the sample: they are 16.0% of it, against 11.6% of the tier. The
+  took out are not independent of the sample: they are 16.0% of it, against 11.5% of the tier. The
   share among the 168 rows left would therefore flatter the result. The block below instead counts
   the confirmed rows still in the fault tier, scales them to the 25,783 the sample was drawn from,
   and sets the count against the tier as it is now; the front page uses that. A confirmed reference
