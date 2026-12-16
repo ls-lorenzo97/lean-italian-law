@@ -837,9 +837,10 @@ def test_the_groups_read_before_the_held_out_draw_come_from_every_earlier_readin
 def test_the_held_out_sample_can_be_recorded_again_and_a_new_seed_starts_a_new_round(tmp_path, monkeypatch):
     def row(i):
         return {"id": f"S{i}", "key": f"x{i}", "target": f"t{i}", "d": "", "target_comma": "", "result": "act-repealed"}
-    pub = {"expired:act-repealed": {f"a{i}": row(i) for i in range(80)}}
+    allrows = {f"a{i}": row(i) for i in range(80)}
+    pub = {"expired:act-repealed": dict(allrows)}
     monkeypatch.setattr(V, "published", lambda: pub)
-    monkeypatch.setattr(V, "read_groups", lambda p, v: {"t0||"} | {V.group_of(p["expired:act-repealed"][r["key"]])
+    monkeypatch.setattr(V, "read_groups", lambda p, v: {"t0||"} | {V.group_of(allrows[r["key"]])
                                                                    for r in v.get("held_out", {}).get("read_before", [])})
     monkeypatch.setattr(V, "VERDICTS", str(tmp_path / "verdicts.json"))
     (tmp_path / "verdicts.json").write_text(json.dumps({"categories": {}}))
@@ -866,6 +867,30 @@ def test_the_held_out_sample_can_be_recorded_again_and_a_new_seed_starts_a_new_r
     assert {r["key"] for r in second["read_before"]} == read and len(read) == 31
     assert not {r["key"] for r in second["rows"]} & read
     assert second["eligible_groups"] == 79 - 31
+
+
+def test_re_recording_the_held_out_round_leaves_out_the_group_of_a_drawn_row_it_no_longer_draws(tmp_path, monkeypatch):
+    def row(i, target):
+        return {"id": f"S{i}", "key": f"x{i}", "target": target, "d": "", "target_comma": ""}
+    allrows = {f"a{i}": row(i, f"t{i}") for i in range(80)}
+    pub = {"expired:act-repealed": dict(allrows)}
+    monkeypatch.setattr(V, "published", lambda: pub)
+    monkeypatch.setattr(V, "read_groups", lambda p, v: {V.group_of(allrows[r["key"]])
+                                                        for r in v.get("held_out", {}).get("read_before", [])})
+    monkeypatch.setattr(V, "VERDICTS", str(tmp_path / "verdicts.json"))
+    (tmp_path / "verdicts.json").write_text(json.dumps({"categories": {}}))
+    got = tmp_path / "held.json"
+    got.write_text(json.dumps({k: ["confirmed", ""] for k in list(allrows) + ["p"]}))
+    V.record_held_out(str(got))
+    gone = json.load(open(V.VERDICTS))["held_out"]["rows"][0]
+    allrows["p"] = pub["expired:act-repealed"]["p"] = row(99, allrows[gone["key"]]["target"])
+    del pub["expired:act-repealed"][gone["key"]]  # the drawn row leaves the tier; a row of its group stays
+    V.record_held_out(str(got))
+    again = json.load(open(V.VERDICTS))["held_out"]
+    assert gone["group"] in again["excluded_groups"] and gone["group"] not in {r["group"] for r in again["rows"]}
+    assert [r["key"] for r in again["read_before"]] == [gone["key"]]
+    V.record_held_out(str(got))
+    assert json.load(open(V.VERDICTS))["held_out"] == again  # and the round is stable from then on
 
 
 def test_the_state_verdicts_say_what_confirmed_means_for_the_tiers_reported_apart():
@@ -916,8 +941,13 @@ def test_an_earlier_reading_named_by_its_id_is_kept_not_dropped(tmp_path, monkey
                              "S6": ["uncertain", "b"]}))
     V.record_file("spent:comma-repealed", str(p))
     assert seen["earlier"] == {"m1|comma-repealed": ("confirmed", "a"), "m2|comma-repealed": ("uncertain", "b")}
+    # a tier with no sample has no reading of its own to take it from
+    monkeypatch.setattr(V, "sample", lambda cat, pub: ["m1|comma-repealed"] if not cat.startswith("spent") else ["k1", "k2"])
+    pub["cured:comma-repealed"] = pub.pop("fault:comma-repealed")
+    V.record_file("spent:comma-repealed", str(p))
+    assert seen["earlier"] == {"m1|comma-repealed": ("confirmed", "a"), "m2|comma-repealed": ("uncertain", "b")}
     # but a row in the other tier's own sample is a reading of that sample, not of this one
-    monkeypatch.setattr(V, "sample", lambda cat, pub: ["m1|comma-repealed"] if cat.startswith("fault") else ["k1", "k2"])
+    pub["fault:comma-repealed"] = pub.pop("cured:comma-repealed")
     with pytest.raises(SystemExit):
         V.record_file("spent:comma-repealed", str(p))
     p.write_text(json.dumps({"S1": ["confirmed", ""], "k2": ["confirmed", ""], "S404": ["confirmed", ""]}))

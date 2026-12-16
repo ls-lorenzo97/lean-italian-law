@@ -318,7 +318,7 @@ def record_file(cat: str, path: str) -> None:
         else:
             raise SystemExit(f"{cat}: {name} names no row; give the row by its key")
         if c and c != cat and c.split(":", 1)[1] == cat.split(":", 1)[1]:
-            if k in sample(c, pub):
+            if c in SIZES and k in sample(c, pub):
                 raise SystemExit(f"{cat}: {name} is in the sample of {c}: record it there")
             c = cat  # a row a rule moved to another tier since it was read: a reading of this category
         if c == cat and k not in keys:
@@ -337,14 +337,22 @@ def record_held_out(path: str) -> None:
     v = json.load(open(VERDICTS))
     old = v.get("held_out", {})
     before = {r["key"]: r for r in old.get("read_before", [])}
-    for r in old.get("rows", []):  # a row of the round on file that is no longer drawn stays, as read before
-        before[r["key"]] = {"key": r["key"], "id": r["id"], "verdict": r["verdict"], "note": r["note"]}
+    olds = {r["key"]: {"key": r["key"], "id": r["id"], "verdict": r["verdict"], "note": r["note"]}
+            for r in old.get("rows", [])}
     if old and old.get("seed") != HELD_OUT["seed"]:
-        v["held_out"] = {"read_before": list(before.values())}  # an earlier round counts as read before this draw
-    excluded = read_groups(pub, v)
+        before.update(olds)  # an earlier round counts as read before this draw
+    while True:
+        v["held_out"] = {"read_before": list(before.values())}
+        excluded = read_groups(pub, v)
+        keys = held_out(pub, excluded)
+        # a row of the round on file that it no longer draws (it left the tier, or a new row of its group comes
+        # first) was read before: its group is left out like any other, and the draw is made again
+        displaced = {k: r for k, r in olds.items() if k not in keys and k not in before}
+        if not displaced:
+            break
+        before.update(displaced)
     tier = {k: r for c, rows in pub.items() if c.startswith(HELD_OUT["tier"] + ":") for k, r in rows.items()}
     rows = []
-    keys = held_out(pub, excluded)
     for k in keys:
         x = got.get(k) or got.get(tier[k]["id"])
         if x is None:
