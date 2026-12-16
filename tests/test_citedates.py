@@ -95,6 +95,13 @@ def test_the_old_words_of_an_amendment_and_a_quoted_slip_are_not_citations(ix):
     assert _rows("All'articolo 3, comma 1, del decreto legislativo 30 marzo 2001, n. 165, le parole: \"legge 9 agosto "
                  "1990, n. 241\" sono sostituite dalle seguenti: \"legge 7 agosto 1990, n. 241\".") == []
     assert _rows("nel testo, dove e' scritto: \"legge 9 agosto 1990, n. 241\", leggasi: \"legge 7 agosto 1990, n. 241\"") == []
+    # a quote closed twice (the new text ends with a quotation of its own) throws the pairing of
+    # straight quotes out of step, as in the annexes of conversion laws: the words before
+    # "sono sostituite" are still the old ones
+    annex = ("All'articolo 9, le parole: \"le societa'\" sono sostituite dalle seguenti: \"le societa' e le "
+             "\"imprese controllate\"\". All'articolo 10, comma 1, le parole: \"legge 9 agosto 1990, n. 241\" sono "
+             "sostituite dalle seguenti: \"legge 7 agosto 1990, n. 241\".")
+    assert _rows(annex) == []
 
 
 def test_an_update_note_left_in_the_text_is_not_read(ix):
@@ -252,6 +259,11 @@ def test_the_state_page_names_every_result_it_sets_aside():
               "citedate:two series": 206, "citedate:own series": 207}
     row = {"result": "date", "act": "a", "cited": "legge:1990-08-09;241", "likely": "", "mismatch": '["date"]'}
     text = "\n".join(report.cited_dates([row], counts))
+    said = {"type": "name the date and number of an act of another type", "capitals": "are written in capitals",
+            "split number": "have a number whose digits run on", "none": "name a number and year under which "
+            "Normattiva holds no act", "several": "name a number and year under which it holds more than one",
+            "two series": "name a year in which the collection had two series", "own series": "name a decree of the "
+            "President of the Council"}
     for k, v in counts.items():
         if k not in ("citedate:date", "citedate:checked"):
-            assert str(v) in text, k
+            assert f"{v} {said[k.split(':')[1]]}" in text, k

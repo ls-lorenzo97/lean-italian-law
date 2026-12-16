@@ -82,9 +82,9 @@ Of the 8,096 cured references, 6,044 are covered by the plain words of their red
 
 | Citation of an act by type, date and number | Citations | Citing acts | Identities cited |
 |---|--:|--:|--:|
-| the date is wrong: no act has that date and number, and the one act held under that number and year has another day or month | 3,630 | 2,586 | 2,526 |
+| the date is wrong: no act has that date and number, and the one act held under that number and year has another day or month | 3,623 | 2,580 | 2,521 |
 
-Of these, 1,025 name another type than the act held there, too. For 390 the index holds one act of the cited type made on the cited day under another number, so the number may be what is wrong; for 572, one with the cited number and day in a year at most ten years off. Checked: 445,707 citations by type, date and number. Set aside, not counted: 2,062 name the date and number of an act of another type; 1,244 are written in capitals (the titles that lists of acts to repeal quote); 40 have a number whose digits run on past those read ("n. 1.350", "n. 24-10"); 450 name a number and year under which Normattiva holds no act; 150 name a year in which the collection had two series of numbers, or its supplementary series; and 15 name a decree of the President of the Council under a number the collection gives an act of another type (the Presidency numbers its internal decrees apart).
+Of these, 1,024 name another type than the act held there, too. For 389 the index holds one act of the cited type made on the cited day under another number, so the number may be what is wrong; for 572, one with the cited number and day in a year at most ten years off. Checked: 445,428 citations by type, date and number. Set aside, not counted: 2,062 name the date and number of an act of another type; 1,244 are written in capitals (the titles that lists of acts to repeal quote); 40 have a number whose digits run on past those read ("n. 1.350", "n. 24-10"); 450 name a number and year under which Normattiva holds no act; 150 name a year in which the collection had two series of numbers, or its supplementary series; and 15 name a decree of the President of the Council under a number the collection gives an act of another type (the Presidency numbers its internal decrees apart).
 
 | Sample | Population (distinct references / groups) | Read | Confirmed | Wilson 95% lower bound |
 |---|--:|--:|--:|--:|
@@ -94,7 +94,7 @@ Of these, 1,025 name another type than the act held there, too. For 390 the inde
 | text:date | 61 / 61 | 60 | 60 | 0.940 |
 | text:deadline | 58 / 58 | 58 | 58 | 0.938 |
 | text:repeat | 385 / 378 | 60 | 60 | 0.940 |
-| citedate:date | 3,541 / 2,526 | 60 | 59 | 0.911 |
+| citedate:date | 3,534 / 2,521 | 60 | 59 | 0.911 |
 | cured:act-repealed | 6,623 / 1,716 | 20 | 15 | 0.531 |
 | cured:article-repealed | 1,182 / 526 | 20 | 15 | 0.531 |
 | lapsed:act-lapsed | 161 / 126 | 30 | 7 | 0.118 |
@@ -259,13 +259,15 @@ number and year name one act, and a citation whose day or month is not that act'
 article 53, comma 3, of decreto legislativo 3 luglio 2017, n. 117 cites "legge 9 agosto 1990, n.
 241", and act 241 of 1990 is the law of 7 August. `tools/state/citedates.py` looks up every
 citation with a full date in the commi in force of live acts, read as the references above are (not
-notes, not preambles, not the old words an amendment replaces), and also skips annexed treaties,
+notes, not the old words an amendment replaces; a preamble Normattiva prints inside article 1 is
+read, as the act's own words), and also skips annexed treaties,
 agreements and contracts, whose "legge" may be the other party's. The words alone do not say which
 detail is wrong, the date or the number: where the index shows it, a row says which act the
 citation seems to mean, the one act of the cited type made on the cited date under another number
 ("number: ...") or the one with the cited number and day in a year at most ten years off ("year:
-..."). That is a hint, not part of the finding. The citations of the 12 acts the codes cite with a
-wrong date ([codes.md](codes.md), "wrong date or type") are all among the rows.
+..."). That is a hint, not part of the finding. The 11 acts the codes cite with a wrong date
+([codes.md](codes.md)) are all among the rows; the two the codes cite with only a wrong type are
+set aside here, as below.
 
 Set aside, and not counted: a citation whose date and number are those of an act of another type
 (the types Normattiva gives the acts of the Kingdom and the names drafters gave them, regio decreto
@@ -457,11 +459,14 @@ codes.
   series are set aside; where it holds a second series only in part (the supplementary series of
   the royal decrees, whose acts it holds in some years only, see below), a citation of an act of that series that the index does not hold, and that does not say
   "parte supplementare", is reported against the main-series act under its number. 78 of the
-  3,630 rows cite an act of 1912 or earlier; the sample drew two and confirmed both.
+  3,623 rows cite an act of 1912 or earlier; the sample drew two and confirmed both.
 - A row says which detail is wrong only in the sense of the kernel's check: the date, and the type
   where it differs too. The number may be the detail that is wrong instead (the row's hint, where
   the index gives one, says so), or the citation may be a slip of the digitisation of the
   Gazzetta. Either way the words name an act that does not exist.
+- The act held under the number is taken as the collection's. In two rows it is an ordinanza or
+  a decreto ministeriale (both of 1987), types the series rarely holds, so there the premise that
+  it is the act under that number rests on Normattiva's record alone.
 - Regional law is not covered yet, and neither is the date of an act a regional law cites.
 
 ## Reproduce

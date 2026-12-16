@@ -3,7 +3,8 @@
   python3 -I tools/state/citedates.py [--jobs 4] [--only 1990]
 
 Needs data/model/state/index.pkl (tools/state/index.py). Reads the commi in
-force of every live act, as tools/state/texts.py does (not Normattiva's
+force of every live act (and of every act a repeal list names that is still
+served in force), as tools/state/texts.py does (not Normattiva's
 editorial notes, not repeal stubs, not the preamble; in a comma that rewrites
 another text, only the new words; not an annexed treaty, agreement or
 contract, whose "legge" may be the other party's), and every act named there
@@ -66,7 +67,7 @@ import index as ixm  # noqa: E402
 from actref import KINDS, _ACT, _from_match  # noqa: E402
 from commi import amends_other_text  # noqa: E402
 from textchecks import blank_old_words  # noqa: E402
-from texts import _QUOTED_ERROR, foreign, strip_brackets  # noqa: E402
+from texts import _OLD_END, _QUOTED_ERROR, foreign, strip_brackets  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 MODEL = os.path.join(ROOT, "data", "model", "state")
@@ -218,6 +219,8 @@ def judge_text(raw: str) -> list:
         s = m.start(f"k{k}")
         if _GLUED.search(t, max(0, s - 1), s) or _QUOTED_ERROR.search(t, max(0, s - 80), s):
             continue
+        if _OLD_END.match(t, m.end()):
+            continue  # the words an amendment replaces, where the quotes are out of step for blank_old_words
         row = judge(_from_match(m))
         surface = re.sub(r"\s+", " ", t[s:m.end()])
         if row["result"] != "ok" and surface == surface.upper():

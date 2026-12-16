@@ -3721,8 +3721,8 @@
    ]
   },
   "citedate:date": {
-   "population_rows": 3541,
-   "population_groups": 2526,
+   "population_rows": 3534,
+   "population_groups": 2521,
    "read": 60,
    "confirmed": 59,
    "wilson95_lower": 0.911,
@@ -3730,7 +3730,7 @@
     {
      "key": "legge:2015-12-28;208|0|Art. 1.|834.|legge:2009-07-21;99|legge 21 luglio 2009, n. 99",
      "group": "legge:2009-07-21;99",
-     "id": "D003495",
+     "id": "D003488",
      "verdict": "confirmed",
      "note": "the amended act is L. 23 luglio 2009, n. 99"
     },
@@ -3744,7 +3744,7 @@
     {
      "key": "legge:2005-12-23;266|0|Art. 1.|335.|decreto.del.presidente.della.repubblica:1986-12-27;917|decreto del Presidente della Repubblica 27 dicembre 1986, n. 917",
      "group": "decreto.del.presidente.della.repubblica:1986-12-27;917",
-     "id": "D003407",
+     "id": "D003404",
      "verdict": "confirmed",
      "note": "the TUIR is D.P.R. 22 dicembre 1986, n. 917"
     },
@@ -3786,7 +3786,7 @@
     {
      "key": "legge:2021-12-30;234|0|Art. 1.|335-bis.|decreto.legislativo:2017-04-17;59|decreto legislativo 17 aprile 2017, n. 59",
      "group": "decreto.legislativo:2017-04-17;59",
-     "id": "D003529",
+     "id": "D003522",
      "verdict": "confirmed",
      "note": "D.Lgs. 13 aprile 2017, n. 59"
     },
@@ -3919,7 +3919,7 @@
     {
      "key": "regio.decreto:1934-07-12;1214|2|Art. 28||regio.decreto:1923-11-19;2441|R. D. 19 novembre 1923, n. 2441",
      "group": "regio.decreto:1923-11-19;2441",
-     "id": "D003615",
+     "id": "D003608",
      "verdict": "confirmed",
      "note": "R.D. 18 novembre 1923, n. 2441, on the Corte dei conti"
     },
@@ -3975,14 +3975,14 @@
     {
      "key": "legge:2000-12-23;388|0|Art. 145.|74.|legge:1999-12-27;449|legge 27 dicembre 1999, n. 449",
      "group": "legge:1999-12-27;449",
-     "id": "D003383",
+     "id": "D003381",
      "verdict": "confirmed",
      "note": "the year: L. 27 dicembre 1997, n. 449"
     },
     {
      "key": "legge:2014-12-23;190|0|Art. 1.|553.|legge:2012-04-04;33|legge 4 aprile 2012, n. 33",
      "group": "legge:2012-04-04;33",
-     "id": "D003485",
+     "id": "D003478",
      "verdict": "confirmed",
      "note": "the number: D.L. 5/2012 was converted by L. 4 aprile 2012, n. 35"
     },
@@ -4024,7 +4024,7 @@
     {
      "key": "legge:2000-10-09;293|1|||legge:1999-12-23;454|legge 23 dicembre 1999, n. 454",
      "group": "legge:1999-12-23;454",
-     "id": "D003378",
+     "id": "D003376",
      "verdict": "confirmed",
      "note": "the year: the budget law for 1999 is L. 23 dicembre 1998, n. 454"
     },
@@ -4045,7 +4045,7 @@
     {
      "key": "legge:2001-12-28;448|0|Art. 70.|5.|decreto.legislativo:1991-08-28;281|decreto legislativo 28 agosto 1991, n. 281",
      "group": "decreto.legislativo:1991-08-28;281",
-     "id": "D003390",
+     "id": "D003388",
      "verdict": "confirmed",
      "note": "the year: D.Lgs. 28 agosto 1997, n. 281, on the Conferenza unificata"
     },
@@ -4066,7 +4066,7 @@
     {
      "key": "legge:2009-06-18;69|1|||legge:1886-08-10;4018|legge 10 agosto 1886, n. 4018",
      "group": "legge:1886-08-10;4018",
-     "id": "D003429",
+     "id": "D003425",
      "verdict": "confirmed",
      "note": "L. 11 agosto 1886, n. 4018, in the law's own list"
     },
@@ -4143,7 +4143,7 @@
     {
      "key": "legge:2001-02-22;36|0|Art. 5.|1.|decreto.legislativo:1999-03-31;112|decreto legislativo 31 marzo 1999, n. 112",
      "group": "decreto.legislativo:1999-03-31;112",
-     "id": "D003387",
+     "id": "D003385",
      "verdict": "confirmed",
      "note": "the year: D.Lgs. 31 marzo 1998, n. 112"
     }
