@@ -1,0 +1,295 @@
+"""The date of every state act the text in force cites by type, date and number.
+
+  python3 -I tools/state/citedates.py [--jobs 4] [--only 1990]
+
+Needs data/model/state/index.pkl (tools/state/index.py). Reads the commi in
+force of every live act, as tools/state/texts.py does (not Normattiva's
+editorial notes, not repeal stubs, not the preamble; in a comma that rewrites
+another text, only the new words; not an annexed treaty, agreement or
+contract, whose "legge" may be the other party's), and every act named there
+by type, date and number ("legge 9 agosto 1990, n. 241", tools/actref.py) is looked up in the
+index of every state act:
+
+  ok          an act has that type (up to the royal and lieutenancy variants a
+              citation may drop: ItLaw/Checks/Identity.lean, Kind.family), date
+              and number
+  date        no act has that date and number, and the one act the index holds
+              under that number and year has another day or month (its type may
+              differ too): the citation's details are wrong. This is the fault.
+              The official collection numbers acts in one series per year, laws,
+              decree-laws, legislative decrees and regulations alike, so number
+              and year name one act; constitutional laws have their own series
+  type        an act has that date and number, of another type: set aside, as
+              the types Normattiva gives the acts of the Kingdom and the names
+              drafters gave them disagree too often to be read as faults
+  capitals    the citation is written in capitals, as the lists of acts to
+              repeal quote each act's title: the words are the old act's (set
+              aside, whatever the lookup found)
+  split number  the digits of the number run on past those read ("n. 1.350",
+              "n. 24-10", "n. 1 18"): the number read is not the one written
+              (set aside, whatever the lookup found)
+  none        the index holds no act under that number and year (set aside: an
+              act Normattiva does not hold, or a wrong number)
+  several     it holds more than one (set aside)
+  own series  a decree of the President of the Council, under a number the
+              index gives an act of another type: the Presidency numbers its
+              internal decrees in a series of its own (set aside)
+  two series  the year is one in which the index holds two acts under many
+              numbers (TWO_SERIES): the collection had a second series then, so
+              a number and year do not name one act; or the citation names the
+              supplementary series ("parte supplementare"), which the index
+              holds only in those years (set aside)
+
+A fault also says, where it can, which act the citation seems to mean: the
+one act of the cited type made on the cited date under another number
+("number: ..."), or the one with the cited number and day in a year at most
+ten years off ("year: ..."). That is a hint, not part of the proof.
+
+Writes data/model/state/citedates/<window>.jsonl.gz, one row per citation that
+is not ok, and summary.json with the counts. tools/state/gen_lean.py states
+the faults as kernel theorems (StateGen/Dates).
+"""
+import argparse
+import glob
+import gzip
+import json
+import multiprocessing as mp
+import os
+import re
+import sys
+from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+import index as ixm  # noqa: E402
+from actref import KINDS, _ACT, _from_match  # noqa: E402
+from commi import amends_other_text  # noqa: E402
+from textchecks import blank_old_words  # noqa: E402
+from texts import _QUOTED_ERROR, foreign, strip_brackets  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(HERE))
+MODEL = os.path.join(ROOT, "data", "model", "state")
+OUT = os.path.join(MODEL, "citedates")
+
+# The constructors of ItLaw.Checks.Kind (ItLaw/Checks/Identity.lean) and their families: the
+# types a citation names, and .other for any type the index holds that no citation names.
+LEAN_KIND = {"legge": "legge", "legge.costituzionale": "leggeCostituzionale", "decreto.legge": "decretoLegge",
+             "decreto.legislativo": "decretoLegislativo", "decreto.del.presidente.della.repubblica": "dpr",
+             "decreto.del.presidente.del.consiglio.dei.ministri": "dpcm", "regio.decreto": "regioDecreto",
+             "regio.decreto.legge": "regioDecretoLegge", "regio.decreto.legislativo": "regioDecretoLegislativo",
+             "decreto.legislativo.luogotenenziale": "decretoLegislativoLuogotenenziale",
+             "decreto.legge.luogotenenziale": "decretoLeggeLuogotenenziale",
+             "decreto.luogotenenziale": "decretoLuogotenenziale",
+             "decreto.legislativo.del.capo.provvisorio.dello.stato": "decretoLegislativoCps"}
+LEAN_FAMILY = {"regioDecretoLegge": "decretoLegge", "decretoLeggeLuogotenenziale": "decretoLegge",
+               "regioDecretoLegislativo": "decretoLegislativo", "decretoLegislativoLuogotenenziale": "decretoLegislativo",
+               "decretoLegislativoCps": "decretoLegislativo", "decretoLuogotenenziale": "regioDecreto"}
+
+TWO_SERIES_AT = 10  # numbers held by two acts or more in one year, from which the year had two series
+HINT_YEARS = 10  # how far from the cited year a hint for a wrong year looks
+
+IX = None
+SLOTS = {}  # (series, year, number) -> [key]
+TWO_SERIES = set()  # years
+BY_DATE = {}  # (family, date) -> [key]
+BY_NUMBER = {}  # (family, number, month-day) -> [key]
+
+
+def lean_kind(kind: str) -> str:
+    return LEAN_KIND.get(kind, "other")
+
+
+def family(kind: str) -> str:
+    k = lean_kind(kind)
+    return LEAN_FAMILY.get(k, k)
+
+
+def series(kind: str) -> str:
+    return "cost" if kind == "legge.costituzionale" else "ord"
+
+
+def setup(ix: dict) -> None:
+    """The lookups below, from an index (tools/state/index.py)."""
+    global IX, SLOTS, TWO_SERIES, BY_DATE, BY_NUMBER
+    IX = ix
+    slots, by_date, by_number = defaultdict(list), defaultdict(list), defaultdict(list)
+    for k, a in ix["acts"].items():
+        if not a.date or not str(a.number or "").isdigit():
+            continue
+        slots[(series(a.kind), a.date[:4], str(int(a.number)))].append(k)
+        by_date[(family(a.kind), a.date)].append(k)
+        by_number[(family(a.kind), str(int(a.number)), a.date[5:])].append(k)
+    held_twice = defaultdict(int)
+    for (s, y, _), ks in slots.items():
+        if s == "ord" and len(ks) > 1:
+            held_twice[y] += 1
+    SLOTS, BY_DATE, BY_NUMBER = dict(slots), dict(by_date), dict(by_number)
+    TWO_SERIES = {y for y, n in held_twice.items() if n >= TWO_SERIES_AT}
+
+
+def mismatch(cited: str, held: str) -> list:
+    """What differs between two identities, as ItLaw.Checks.Named.mismatches says it."""
+    ck, cd = cited.split(":")[0], cited.split(":")[1].split(";")[0]
+    hk, hd = held.split(":")[0], held.split(":")[1].split(";")[0]
+    return (["type"] if family(ck) != family(hk) else []) + (["date"] if cd[5:] != hd[5:] else [])
+
+
+def likely(aid) -> str:
+    """The act the citation seems to mean: one of the cited type on the cited date under
+    another number, or one with the cited number and day in a year at most HINT_YEARS off."""
+    out = []
+    same_day = [k for k in BY_DATE.get((family(aid.kind), aid.date), []) if k.split(";")[-1] != str(aid.number)]
+    if len(same_day) == 1:
+        out.append("number: " + same_day[0])
+    near = [k for k in BY_NUMBER.get((family(aid.kind), str(aid.number), aid.date[5:]), [])
+            if 0 < abs(int(k.split(":")[1][:4]) - aid.year) <= HINT_YEARS]
+    if len(near) == 1:
+        out.append("year: " + near[0])
+    return "; ".join(out)
+
+
+# the Presidency of the Council numbers its internal decrees in a series of its own
+# ("decreto del Presidente del Consiglio dei ministri 6 novembre 2015, n. 5")
+OWN_SERIES = {"decreto.del.presidente.del.consiglio.dei.ministri"}
+
+
+def judge(aid) -> dict:
+    """The lookup of one cited identity: result, the act held under its number and year, how
+    many acts are held there, what differs, and a hint."""
+    cited = aid.key
+    slot = SLOTS.get((series(aid.kind), str(aid.year), str(aid.number)), [])
+    row = {"result": "ok", "cited": cited, "held": "", "hits": len(slot), "mismatch": [], "likely": ""}
+    if cited in IX["acts"]:
+        return row
+    same = IX["by_dn"].get((aid.date, str(aid.number)), [])
+    if any(family(IX["acts"][k].kind) == family(aid.kind) for k in same):
+        return row
+    if same:
+        return dict(row, result="type", held=same[0], mismatch=mismatch(cited, same[0]))
+    if str(aid.year) in TWO_SERIES:
+        return dict(row, result="two series")
+    if not slot:
+        return dict(row, result="none")
+    if len(slot) > 1:
+        return dict(row, result="several")
+    if aid.kind in OWN_SERIES and family(IX["acts"][slot[0]].kind) != family(aid.kind):
+        return dict(row, result="own series", held=slot[0])
+    return dict(row, result="date", held=slot[0], mismatch=mismatch(cited, slot[0]), likely=likely(aid))
+
+
+# signs a scan of the Gazzetta puts between "decreto" and "legge" (a soft hyphen, "=", a dash)
+_DASHES = {0xad: "-", ord("="): "-", **{c: "-" for c in range(0x2010, 0x2016)}}
+# "decreti-legge 3 aprile 1985, n. 114, e 13 luglio 1985, n. 255": the first is a decree-law
+_PLURAL = re.compile(r"\bdecreti(?=[\s\-]+legge\b)", re.I)
+# an update note Normattiva left in the text of the comma ("---- AGGIORNAMENTO (1) La L. ... ha disposto")
+_NOTE = re.compile(r"AGGIORNAMENTO\s*\(\d+")
+# a type word glued to the word before ("decreti-legge" seen as "legge"): not a type of its own
+_GLUED = re.compile(r"[\w\-]$")
+# "regio decreto 4 aprile 1889, n. 3240 (serie 3ª, parte supplementare)": the series the
+# collection kept apart until 1910, which the index holds only for some years
+# "n. 1.350", "n. 24-10", "n. 1 18", "n. 870/1178": the digits of the number run on past
+# those read, so the number read is not the number written
+_RUN_ON = re.compile(r"[.,\-/]?\d| \d")
+_SUPPLEMENTARY = re.compile(r"\s*\([^()]{0,40}?parte\s+supplementare", re.I)
+
+
+def prepare(t: str) -> str:
+    """The words of a comma that are its own, same length: amendment brackets out, the old words
+    of an amendment blanked, an update note blanked, the dashes of a decree-law read as one."""
+    t = strip_brackets(t).translate(_DASHES)
+    t = _PLURAL.sub(lambda m: m.group(0)[:-1] + ("O" if m.group(0)[-1].isupper() else "o"), t)
+    note = _NOTE.search(t)
+    if note:
+        t = t[:note.start()] + " " * (len(t) - note.start())
+    if amends_other_text(t):
+        t = blank_old_words(t)
+    return t
+
+
+def judge_text(raw: str) -> list:
+    """Every act named in the comma by type, date and number, with its lookup."""
+    t = prepare(raw)
+    out = []
+    for m in _ACT.finditer(t):
+        if not m.group("n"):
+            continue  # no day and month: nothing to check
+        k = next(i for i in range(len(KINDS)) if m.group(f"k{i}"))
+        s = m.start(f"k{k}")
+        if _GLUED.search(t, max(0, s - 1), s) or _QUOTED_ERROR.search(t, max(0, s - 80), s):
+            continue
+        row = judge(_from_match(m))
+        surface = re.sub(r"\s+", " ", t[s:m.end()])
+        if row["result"] != "ok" and surface == surface.upper():
+            row["result"] = "capitals"
+        elif row["result"] != "ok" and _RUN_ON.match(t, m.end()):
+            row["result"] = "split number"
+        elif row["result"] != "ok" and _SUPPLEMENTARY.match(t, m.end()):
+            row["result"] = "two series"
+        row.update(surface=surface, span=[s, m.end()], context=t[max(0, s - 160):m.end() + 100])
+        out.append(row)
+    return out
+
+
+def check_text(raw: str) -> list:
+    return [r for r in judge_text(raw) if r["result"] != "ok"]
+
+
+def process(job) -> tuple:
+    path, out = job
+    win = os.path.basename(path)[:-len(".jsonl.gz")]
+    stats = {}
+    with gzip.open(path, "rt", encoding="utf-8") as f, gzip.open(out + ".tmp", "wt", encoding="utf-8") as o:
+        for line in f:
+            act = json.loads(line)
+            key = act.get("key")
+            a = IX["acts"].get(key) if key else None
+            if a is None or a.status not in ("live", "repeal-listed") or IX.get("src", {}).get(key, win) != win:
+                continue
+            for pi, part in enumerate(act["parts"]):
+                if foreign(act, pi):
+                    continue  # an annexed treaty, agreement or contract: its laws may be the other party's
+                for art in part["articles"]:
+                    if art.get("x"):
+                        continue
+                    for c in art.get("c", []):
+                        if c.get("note") or c.get("x") or not c.get("t"):
+                            continue
+                        for r in judge_text(c["t"]):
+                            stats["checked"] = stats.get("checked", 0) + 1
+                            if r["result"] == "ok":
+                                continue
+                            stats[r["result"]] = stats.get(r["result"], 0) + 1
+                            o.write(json.dumps({"act": key, "part": pi, "article": art.get("n"), "art_e": art.get("e"),
+                                                "comma": c.get("n"), **r}, ensure_ascii=False) + "\n")
+    os.replace(out + ".tmp", out)
+    return win, stats
+
+
+def main() -> None:
+    p = argparse.ArgumentParser()
+    p.add_argument("--jobs", type=int, default=4)
+    p.add_argument("--only", default="")
+    a = p.parse_args()
+    setup(ixm.load())
+    src = sorted(glob.glob(os.path.join(MODEL, "V", "*.jsonl.gz")))
+    if a.only:
+        src = [s for s in src if a.only in os.path.basename(s)]
+    os.makedirs(OUT, exist_ok=True)
+    jobs = [(s, os.path.join(OUT, os.path.basename(s))) for s in src]
+    total = {}
+    with mp.get_context("fork").Pool(a.jobs) as pool:
+        for _, stats in pool.imap_unordered(process, jobs):
+            for k, v in stats.items():
+                total[k] = total.get(k, 0) + v
+    if not a.only:
+        with open(os.path.join(OUT, "summary.json"), "w") as f:
+            json.dump({"counts": dict(sorted(total.items())), "two_series": sorted(TWO_SERIES)}, f, indent=1)
+            f.write("\n")
+    for k in sorted(total):
+        print("  %-12s %8d" % (k, total[k]))
+    print("  two series:", ", ".join(sorted(TWO_SERIES)))
+
+
+if __name__ == "__main__":
+    main()

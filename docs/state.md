@@ -80,6 +80,12 @@ Of the 8,096 cured references, 6,044 are covered by the plain words of their red
 | deadline already passed on the day the words were published | 58 | 46 |
 | word written twice | 406 | 332 |
 
+| Citation of an act by type, date and number | Citations | Citing acts | Identities cited |
+|---|--:|--:|--:|
+| the date is wrong: no act has that date and number, and the one act held under that number and year has another day or month | 3,630 | 2,586 | 2,526 |
+
+Of these, 1,025 name another type than the act held there, too. For 390 the index holds one act of the cited type made on the cited day under another number, so the number may be what is wrong; for 572, one with the cited number and day in a year at most ten years off. Checked: 445,707 citations by type, date and number. Set aside, not counted: 2,062 name the date and number of an act of another type; 1,244 are written in capitals (the titles that lists of acts to repeal quote); 40 have a number whose digits run on past those read ("n. 1.350", "n. 24-10"); 450 name a number and year under which Normattiva holds no act; 150 name a year in which the collection had two series of numbers, or its supplementary series; and 15 name a decree of the President of the Council under a number the collection gives an act of another type (the Presidency numbers its internal decrees apart).
+
 | Sample | Population (distinct references / groups) | Read | Confirmed | Wilson 95% lower bound |
 |---|--:|--:|--:|--:|
 | fault:act-repealed | 18,759 / 8,202 | 40 | 38 | 0.835 |
@@ -88,6 +94,7 @@ Of the 8,096 cured references, 6,044 are covered by the plain words of their red
 | text:date | 61 / 61 | 60 | 60 | 0.940 |
 | text:deadline | 58 / 58 | 58 | 58 | 0.938 |
 | text:repeat | 385 / 378 | 60 | 60 | 0.940 |
+| citedate:date | 3,541 / 2,526 | 60 | 59 | 0.911 |
 | cured:act-repealed | 6,623 / 1,716 | 20 | 15 | 0.531 |
 | cured:article-repealed | 1,182 / 526 | 20 | 15 | 0.531 |
 | lapsed:act-lapsed | 161 / 126 | 30 | 7 | 0.118 |
@@ -105,6 +112,7 @@ Of the 8,096 cured references, 6,044 are covered by the plain words of their red
 | index (tools/state/index.py) | 0 min 39 s |
 | references (tools/state/refs.py --jobs 4) | 2 min 11 s |
 | text checks (tools/state/texts.py) | 1 min 12 s |
+| cited dates (tools/state/citedates.py --jobs 4) | 2 min 33 s |
 | findings (tools/state/findings.py) | 0 min 31 s |
 | Lean generation (tools/state/gen_lean.py) | 0 min 12 s |
 | kernel checks (lake build StateGen) | 21 min 16 s |
@@ -244,6 +252,35 @@ Normattiva's amendment brackets "((...))", put there by a later act whose date t
 give. The last rule keeps "broken later" honest: a 1990 law whose comma was rewritten in 2015 to
 cite an act repealed in 2010 is not counted as broken later.
 
+**The date of a cited act.** A citation names an act by type, date and number ("legge 9 agosto
+1990, n. 241"). The official collection numbers the acts of a year in one series, laws, decree-laws,
+legislative decrees and regulations alike (constitutional laws have a series of their own), so
+number and year name one act, and a citation whose day or month is not that act's is wrong:
+article 53, comma 3, of decreto legislativo 3 luglio 2017, n. 117 cites "legge 9 agosto 1990, n.
+241", and act 241 of 1990 is the law of 7 August. `tools/state/citedates.py` looks up every
+citation with a full date in the commi in force of live acts, read as the references above are (not
+notes, not preambles, not the old words an amendment replaces), and also skips annexed treaties,
+agreements and contracts, whose "legge" may be the other party's. The words alone do not say which
+detail is wrong, the date or the number: where the index shows it, a row says which act the
+citation seems to mean, the one act of the cited type made on the cited date under another number
+("number: ...") or the one with the cited number and day in a year at most ten years off ("year:
+..."). That is a hint, not part of the finding. The citations of the 12 acts the codes cite with a
+wrong date ([codes.md](codes.md), "wrong date or type") are all among the rows.
+
+Set aside, and not counted: a citation whose date and number are those of an act of another type
+(the types Normattiva gives the acts of the Kingdom and the names drafters gave them, regio decreto
+or regio decreto-legge, decreto luogotenenziale or decreto legislativo luogotenenziale, disagree too
+often to be read as faults; a citation that differs in type and date is counted); a citation in
+capitals, as the repeal lists quote each act's title; a number whose digits run on past those read
+("n. 1.350", "n. 24-10", "n. 1 18"); a number and year under which the index holds no act (an act
+Normattiva does not hold, or a wrong number) or more than one; and the years in which the
+collection kept a second series under the same numbers. Those years are found from the index, as
+the years in which ten or more numbers are held by two acts: 1861-1862, 1871, 1881-1882, 1891-1910,
+1943 and 1946. A citation that names the supplementary series ("parte supplementare") is set aside
+in any year, and so is a decree of the President of the Council cited under a number the
+collection gives an act of another type: the Presidency numbers its internal decrees in a series
+of its own ("decreto del Presidente del Consiglio dei ministri 6 novembre 2015, n. 5").
+
 ## How each finding is proved
 
 Every reported reference is a theorem the Lean kernel checks with `decide +kernel`; the only axiom
@@ -264,6 +301,14 @@ used is `propext` ([`results/state/axioms.txt`](../results/state/axioms.txt)).
   `toRepealListedAct` return exactly the finding ids.
 - **Text faults.** `StateGen/Text/ShardNNN.lean` proves each impossible date, past deadline and
   repeated word with the same kernel definitions the codes use (`ItLaw/Checks/Text.lean`).
+- **Dates of cited acts.** `StateGen/Dates/ShardNNN.lean` lists each wrong citation as two
+  identities, the one its words give and the one the index holds under that number and year, with
+  the definitions the codes use (`ItLaw/Checks/Identity.lean`). Theorem `oneActEach` proves that
+  each pair has one number and one year (one numbering slot), and theorem `wrong` that
+  `wrongDetails` gives, for every row, the details that differ: the date, and the type where it
+  differs too. That the index holds one act under the number and year is the index's fact, recorded
+  in the row (`hits` in [`results/state/cited-dates.csv`](../results/state/cited-dates.csv)), not
+  something the kernel sees.
 
 What the kernel does not prove is the reading: that the words name that act and that provision, that
 Normattiva's table is right, that the reference is not deliberate. That is what the samples below
@@ -291,6 +336,20 @@ gone by and holds no rule that lasts; it is uncertain when part of the comma may
 repeal-in-doubt row is confirmed when the note does leave open the repeal of the provision the
 reference names: the note is read rightly, which is not to say the provision is in force. That tier
 is small, and its sample is one row for each of the 22 provisions it names.
+
+The dates of cited acts (added in December 2026) are grouped by the identity the words give, so the
+same wrong date copied from decree to decree is one group. A row is confirmed when its words, read
+in their comma, are the citing act's own and name the act by a type, date and number that no act
+has: the act meant, found from the subject of the citation, has another date or another number than
+the words give, and the act held under that number and year is another act or the same act with
+another date. The one row not confirmed of the 60 is uncertain: a decree assigning a university post,
+of a kind the collection does not number, cites "decreto del Presidente della Repubblica 1° aprile
+1967, n. 62", and n. 62 of 1967 is a law on new chairs. One false positive found in the reading (a
+law of San Marino named in an agreement annexed to a ratification act) became the rule on annexed
+agreements before the final sample was drawn; the rules on run-on numbers, the supplementary series
+and the Presidency's own numbering came from reading the rows the sample is least sure of (the
+oldest years, and every decree of the President of the Council), and none of them removed a row of
+the final sample.
 
 The reading went in rounds. Most false positives found in a round became a rule of the extractor,
 the pipeline was run again, and the rows the new sample brought in were read; a row still in the
@@ -393,7 +452,17 @@ codes.
   page were not regenerated: those two acts enter at the next full run. The other 71 are members of
   the royal decrees collection cut at 1 MiB; the yearly exports hold all 71 acts whole, and the
   index reads the yearly export first.
-- Regional law is not covered yet.
+- A wrong date of a cited act is judged against the index, so it rests on one premise: that the
+  collection numbers a year's acts in one series. The years in which the index shows a second
+  series are set aside; where it holds a second series only in part (the supplementary series of
+  the royal decrees, whose acts it holds in some years only, see below), a citation of an act of that series that the index does not hold, and that does not say
+  "parte supplementare", is reported against the main-series act under its number. 78 of the
+  3,630 rows cite an act of 1912 or earlier; the sample drew two and confirmed both.
+- A row says which detail is wrong only in the sense of the kernel's check: the date, and the type
+  where it differs too. The number may be the detail that is wrong instead (the row's hint, where
+  the index gives one, says so), or the citation may be a slip of the digitisation of the
+  Gazzetta. Either way the words name an act that does not exist.
+- Regional law is not covered yet, and neither is the date of an act a regional law cites.
 
 ## Reproduce
 
@@ -407,6 +476,7 @@ python3 -I tools/state/parse.py --mode O3 --jobs 4
 python3 -I tools/state/index.py
 python3 -I tools/state/refs.py --jobs 4
 python3 -I tools/state/texts.py --jobs 4
+python3 -I tools/state/citedates.py --jobs 4                # the date of every act cited by type, date and number
 python3 -I tools/state/findings.py
 python3 -I tools/state/vigenza.py                          # repeals dated before the citing act: the text in force on its date
 python3 -I tools/state/findings.py                         # again, with those readings (data/state-vigenza.json)

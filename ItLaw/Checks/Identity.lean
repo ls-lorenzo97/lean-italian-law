@@ -18,11 +18,13 @@ or the **date** (day and month; a citation without a date has no date to be wron
 -/
 namespace ItLaw.Checks
 
+/-- The types a citation names, and `other` for a type the collection holds that no citation
+read here names (a ministerial regulation, a decree of the provisional Head of State). -/
 inductive Kind where
   | legge | leggeCostituzionale | decretoLegge | decretoLegislativo | dpr | dpcm
   | regioDecreto | regioDecretoLegge | regioDecretoLegislativo
   | decretoLegislativoLuogotenenziale | decretoLeggeLuogotenenziale | decretoLuogotenenziale
-  | decretoLegislativoCps
+  | decretoLegislativoCps | other
   deriving DecidableEq, Repr
 
 /-- The type a citation may name instead: a regio decreto-legge is a decreto-legge. -/

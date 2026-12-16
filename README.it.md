@@ -26,6 +26,7 @@ La Costituzione, i 48 atti della raccolta *Codici* di Normattiva, ogni atto stat
 | Rinvii giudicati | 548.018 | 345.664 | 893.682 |
 | **Rinvii a testo abrogato o inesistente** | **25.783** | **11.072** | **36.855** |
 | Date impossibili, termini già scaduti, parole ripetute | 525 | 139 | 664 |
+| Citazioni di un atto con la data sbagliata | 3.630 | non controllate | 3.630 |
 | Riportati a parte, non contati come errori | 15.608 | 14.853 | 30.461 |
 | di cui salvati da una clausola di rinvio | 8.096 | 3.407 | 11.503 |
 | Teoremi di Lean verificati dal kernel | 105.783 | 68.233 | 174.016 |
@@ -74,7 +75,7 @@ Ogni atto degli open data di Normattiva: 204.770 atti dal 1861 al 2026, 80.720 d
 | rinvia a un comma che l'articolo non ha | 0 | 0 | 172 | 172 |
 | **totale** | **429** | **23.844** | **1.510** | **25.783** |
 
-Trovati anche: 61 date impossibili ("31 febbraio"), 58 termini già scaduti il giorno della pubblicazione, 406 parole scritte due volte. Riportati a parte, non contati sopra: 8.096 rinvii il cui testo morto è reindirizzato da una clausola di rinvio della legge, 3.478 che stanno in una voce di bilancio o in una norma di spesa per anni ormai passati, 44 a una disposizione la cui abrogazione la fonte stessa lascia aperta, i rinvii a decreti-legge decaduti e gli atti che Normattiva indica come abrogati ma serve ancora come vigenti. Metodo, livelli, campioni e tempi: [`docs/state.md`](docs/state.md) (in inglese).
+Trovati anche: 61 date impossibili ("31 febbraio"), 58 termini già scaduti il giorno della pubblicazione, 406 parole scritte due volte e 3.630 citazioni che indicano un atto con una data che non è la sua ("legge 9 agosto 1990, n. 241": l'atto 241 del 1990 è la legge del 7 agosto). Riportati a parte, non contati sopra: 8.096 rinvii il cui testo morto è reindirizzato da una clausola di rinvio della legge, 3.478 che stanno in una voce di bilancio o in una norma di spesa per anni ormai passati, 44 a una disposizione la cui abrogazione la fonte stessa lascia aperta, i rinvii a decreti-legge decaduti e gli atti che Normattiva indica come abrogati ma serve ancora come vigenti. Metodo, livelli, campioni e tempi: [`docs/state.md`](docs/state.md) (in inglese).
 
 ## Le leggi regionali
 
@@ -168,6 +169,7 @@ Un teorema dimostra un enunciato sul testo così come è stato letto: che la dis
 | data impossibile | 60 su 60 | 17 su 19 |
 | termine già scaduto il giorno della pubblicazione | 58 su 58 | 19 su 22 |
 | parola scritta due volte | 60 su 60 | 58 su 60 |
+| cita un atto con una data che non è la sua | 59 su 60 | non controllate |
 
 I rinvii a un articolo o a un comma assente non sono campionati ma letti uno per uno: nelle leggi dello Stato sono stati letti 27 rinvii a un articolo assente e 247 a un comma assente, e contano solo quelli confermati. Nei codici, 117 citazioni su 120 estratte a caso sono risultate lette correttamente, e ogni errore riportato è stato riletto e confermato. Campioni e semi: `results/*/verdicts.json`.
 
@@ -177,6 +179,7 @@ I rinvii a un articolo o a un comma assente non sono campionati ma letti uno per
 |---|---|--:|
 | [`results/state/findings.csv`](results/state/findings.csv) | ogni risultato statale giudicato: errori e livelli riportati a parte, con le parole che citano | 41.391 |
 | [`results/state/text-faults.csv`](results/state/text-faults.csv) | date, termini e parole ripetute nelle leggi dello Stato | 525 |
+| [`results/state/cited-dates.csv`](results/state/cited-dates.csv) | le citazioni di un atto con la data sbagliata nelle leggi dello Stato, e quelle messe da parte | 7.591 |
 | [`results/state/acts.csv`](results/state/acts.csv) | ogni atto indicato da un risultato statale, con il suo stato e il titolo | 16.730 |
 | [`results/regions/findings.csv`](results/regions/findings.csv) | ogni risultato regionale giudicato | 25.925 |
 | [`results/regions/text-faults.csv`](results/regions/text-faults.csv) | date, termini e parole ripetute nelle leggi regionali | 139 |

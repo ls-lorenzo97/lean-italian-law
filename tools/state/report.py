@@ -123,6 +123,48 @@ def cured_readings(rows: list, cures: dict) -> str:
             f"narrowly, and that was not checked reference by reference (data/state-cures.json).")
 
 
+def cited_dates(rows: list, counts: dict) -> list:
+    """The table and sentences on the cited act's date (tools/state/citedates.py): the faults, the
+    hints on what is wrong, and what was set aside."""
+    faults = [r for r in rows if r["result"] == "date"]
+    if not counts.get("citedate:checked"):
+        return []
+    n = {k: sum(1 for r in faults if k in r["likely"]) for k in ("number:", "year:")}
+    typed = sum(1 for r in faults if "type" in json.loads(r["mismatch"]))
+
+    aside = [(k, w) for k, w in (
+        ("type", "name the date and number of an act of another type"),
+        ("capitals", "are written in capitals (the titles that lists of acts to repeal quote)"),
+        ("split number", "have a number whose digits run on past those read (\"n. 1.350\", \"n. 24-10\")"),
+        ("none", "name a number and year under which Normattiva holds no act"),
+        ("several", "name a number and year under which it holds more than one"),
+        ("two series", "name a year in which the collection had two series of numbers, or its supplementary series"),
+        ("own series", "name a decree of the President of the Council under a number the collection gives an act of "
+                       "another type (the Presidency numbers its internal decrees apart)"),
+    ) if counts.get(f"citedate:{k}")]
+    clauses = [f"{fmt(counts[f'citedate:{k}'])} {w}" for k, w in aside]
+    listed = "; ".join(clauses[:-1]) + ("; and " if len(clauses) > 1 else "") + clauses[-1] if clauses else "none"
+    return ["| Citation of an act by type, date and number | Citations | Citing acts | Identities cited |",
+            "|---|--:|--:|--:|",
+            f"| the date is wrong: no act has that date and number, and the one act held under that number and year has "
+            f"another day or month | {fmt(len(faults))} | {fmt(len({r['act'] for r in faults}))} | "
+            f"{fmt(len({r['cited'] for r in faults}))} |",
+            "",
+            f"Of these, {fmt(typed)} name another type than the act held there, too. For {fmt(n['number:'])} the index "
+            f"holds one act of the cited type made on the cited day under another number, so the number may be what "
+            f"is wrong; for {fmt(n['year:'])}, one with the cited number and day in a year at most ten years off. "
+            f"Checked: {fmt(counts['citedate:checked'])} citations by type, date and number. Set aside, not counted: "
+            f"{listed}."]
+
+
+def load_dates() -> list:
+    path = os.path.join(RESULTS, "cited-dates.csv")
+    if not os.path.exists(path):
+        return []
+    with open(path, newline="") as f:
+        return list(csv.DictReader(f))
+
+
 def load():
     with open(os.path.join(RESULTS, "findings.csv"), newline="") as f:
         rows = list(csv.DictReader(f))
@@ -191,6 +233,10 @@ def block() -> str:
     for kind in ("date", "deadline", "repeat"):
         ts = [t for t in texts if t["kind"] == kind]
         out.append(f"| {TEXT_NAMES[kind]} | {fmt(len(ts))} | {fmt(len({t['act'] for t in ts}))} |")
+    dates = cited_dates(load_dates(), counts)
+    if dates:
+        out.append("")
+        out.extend(dates)
     cats = verdicts.get("categories", {})
     if cats:
         out.append("")

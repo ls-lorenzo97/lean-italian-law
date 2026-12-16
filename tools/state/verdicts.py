@@ -5,13 +5,15 @@ the verdicts file.
   python3 -I tools/state/verdicts.py record <category> FILE   FILE: {row key or id: [verdict, note]}
   python3 -I tools/state/verdicts.py check                    recount results/state/verdicts.json
 
-A category is a tier and a result ("fault:act-repealed") or a text check
-("text:repeat"). The sample is drawn from the published rows of that
-category (results/state/findings.csv, text-faults.csv) whose citing act is
-dated in the scope the verdicts file names.
+A category is a tier and a result ("fault:act-repealed"), a text check
+("text:repeat") or the date of a cited act ("citedate:date"). The sample is
+drawn from the published rows of that category (results/state/findings.csv,
+text-faults.csv, cited-dates.csv) whose citing act is dated in the scope the
+verdicts file names.
 
 Rows are grouped first: a group is one dead provision (the cited act,
-article and comma) for references, one act and wording for text faults. The
+article and comma) for references, one act and wording for text faults, one
+identity as the words give it ("legge 9 agosto 1990, n. 241") for dates. The
 same sentence repeated in a series of decrees (the 1963-65 ENEL transfer
 decrees all cite the same article) is one group, so it is read once and
 weighs once. The sample is the n groups with the smallest SHA-256 of seed,
@@ -45,7 +47,7 @@ SIZES = {"fault:act-repealed": 40, "fault:article-repealed": 40, "fault:comma-re
          "spent:act-repealed": 40, "spent:article-repealed": 40, "spent:comma-repealed": 20,
          "repeal in doubt:act-repealed": 20, "repeal in doubt:article-repealed": 20,
          "repeal in doubt:comma-repealed": 20,
-         "text:date": 60, "text:deadline": 80, "text:repeat": 60}
+         "text:date": 60, "text:deadline": 80, "text:repeat": 60, "citedate:date": 60}
 SCOPE = ("1861-01-01", "2026-12-31")
 METHOD = (
     "Group sample: the population of a category is split into groups (the dead provision cited: act, article, "
@@ -58,7 +60,11 @@ METHOD = (
     "uncertain when part of it may still apply. A repeal-in-doubt row is confirmed when the source's note does "
     "leave open the repeal of the provision cited (a part left in force that the reference names, a start tied to "
     "an event the note does not date, or a repeal ordered by a provision the Constitutional Court struck down): "
-    "the note is read rightly, which is not to say the provision is in force. The results that count only once "
+    "the note is read rightly, which is not to say the provision is in force. A row of a cited act's date is "
+    "confirmed when its words, read in their comma, are the citing act's own and name the act by a type, date and "
+    "number that no act has: the act meant, found from the subject of the citation, has another date or another "
+    "number than the words give, and the act Normattiva holds under that number and year is another act or the "
+    "same act with another date. The results that count only once "
     "read (a missing article, a missing comma) "
     "have no sample: every such reference is in data/state-reviews.json with its reading. 'uncertain' counts as "
     "not confirmed. wilson95_lower is the Wilson score lower bound (95%) of the confirmed share.")
@@ -70,6 +76,8 @@ def act_date(key: str) -> str:
 
 
 def key_of(r: dict) -> str:
+    if "cited" in r:
+        return "|".join([r["act"], r["part"], r["article"] or "", r["comma"] or "", r["cited"], r["surface"]])
     if "kind" in r:
         return "|".join([r["act"], r["part"], r["article"] or "", r["comma"] or "", r["kind"],
                          r["surface"] or (r["w1"] + r["sep"] + r["w2"])])
@@ -88,6 +96,12 @@ def published() -> dict:
         for r in csv.DictReader(f):
             if SCOPE[0] <= act_date(r["act"]) <= SCOPE[1]:
                 out.setdefault(f"text:{r['kind']}", {}).setdefault(key_of(r), r)
+    path = os.path.join(RESULTS, "cited-dates.csv")
+    if os.path.exists(path):
+        with open(path, newline="") as f:
+            for r in csv.DictReader(f):
+                if r["result"] == "date" and SCOPE[0] <= act_date(r["act"]) <= SCOPE[1]:
+                    out.setdefault("citedate:date", {}).setdefault(key_of(r), r)
     return out
 
 
@@ -96,7 +110,10 @@ def rank(cat: str, key: str) -> str:
 
 
 def group_of(r: dict) -> str:
-    """The dead provision a reference names (act, article, comma), or an act and wording."""
+    """The dead provision a reference names (act, article, comma), an act and wording, or the
+    identity a citation gives (the same wrong date copied from decree to decree is one group)."""
+    if "cited" in r:
+        return r["cited"]
     if "kind" in r:
         return "|".join([r["act"], r["kind"], r["surface"] or (r["w1"] + r["sep"] + r["w2"])])
     return "|".join([r["target"], r["d"] or "", r["target_comma"] or ""])
@@ -142,6 +159,10 @@ def show(cat: str) -> None:
     print(f"{cat}: {len(keys)} groups of {len(groups(cat, pub))} ({len(pub.get(cat, {}))} rows)")
     for i, k in enumerate(keys, 1):
         r = pub[cat][k]
+        if cat.startswith("citedate:"):
+            print(f"\n#{i} {r['id']} {r['act']} {r['article']} c.{r['comma']} part {r['part']} [{r['surface']}]\n"
+                  f"   held: {r['held']} ({r['hits']}) {r['mismatch']} {r['likely']}\n   {r['context'][:420]}")
+            continue
         if cat.startswith("text:"):
             ctx = (r.get("context") or r.get("clause") or "").replace("\n", " / ")
             print(f"\n#{i} {r['id']} {r['act']} {r['article']} c.{r['comma']} part {r['part']} [{r['surface'] or r['w1'] + r['sep'] + r['w2']}]"
