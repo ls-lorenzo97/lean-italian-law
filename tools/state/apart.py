@@ -264,7 +264,7 @@ _BY_YEAR = re.compile(r"\b(?:sino\s+a\s+tutto|fino\s+a\s+tutto|entro|limitatamen
 # words of a rule that lasts beyond its first term
 _LASTS = re.compile(r"\ba\s+(?:decorrere|partire)\s+da|\bsuccessivamente\b|\bannualmente\b|\bogni\s+anno\b|\ba\s+regime\b"
                     r"|\bin\s+via\s+permanente\b|\bdi\s+anno\s+in\s+anno\b|\bdecorr\w*\s+dall['’]\s*inizio\b"
-                    r"|\banni\s+successivi\b|\bciascun\s+anno\b|\bper\s+ogni\s+anno\b", re.I)
+                    r"|\banni\s+successivi\b|\bciascun\s+anno\b", re.I)
 # a term for making a regulation or a decree does not end the power to make it; a delegation to legislate does
 _REGULATION = re.compile(r"\bregolament|\bdecret[oi]\b", re.I)
 _MAKE = re.compile(r"\b(?:adott|adozion|eman)\w*", re.I)
@@ -273,15 +273,18 @@ _DELEGATION = re.compile(r"\bdelegat[oaie]\b|\bdelega\b", re.I)
 # then, the rights matured by then, the teachers come back by then. The rule lasts for that class, so a
 # sentence that names one is not read as a term gone by, however old the class (a miss on the safe side). In
 # the passive of the present or the future ("le domande sono presentate entro") the participle sets a term
-# instead, unless the verb takes "essere" of itself ("sono rientrati entro", "si sono costituite entro"); and a verb between the participle
-# and the term ("i notai in esercizio sono ammessi sino al") makes the term the verb's.
+# instead, unless the verb takes "essere" of itself ("sono rientrati entro", "si sono costituite entro"); and an auxiliary or
+# a modal verb between the participle and the term ("i notai in esercizio sono ammessi sino al") makes the term the verb's.
+# Another verb does not ("piani adottati dalla Regione, sottopone al CIPE entro"): the date stays the participle's, a miss
+# on the safe side.
 _PARTICIPLE = re.compile(r"\b(?P<p>(?:stipulat|sottoscritt|ultimat|costituit|nat|rilasciat|emess|maturat|iscritt|assunt|"
                        r"conseguit|realizzat|costruit|immatricolat|acquistat|rientrat|iniziat|avviat|conclus|presentat|"
                        r"pervenut|ammess|concess|autorizzat|approvat|aggiudicat|deliberat|finanziat|sostenut|effettuat|"
                        r"eseguit|avvenut|decedut|cessat|divenut|assegnat|attribuit|riconosciut|trasferit|accertat|"
                        r"notificat|depositat|raggiunt|compiut|prestat|liquidat|erogat|bandit|indett|commess|apert|"
-                       r"esportat|importat|godut|percepit|adottat|prodott|vendut|pagat|versat|corrispost|dichiarat|"
-                       r"intervenut|sottopost|richiest|ottenut|rilevat)[oaie]"
+                       r"esportat|importat|godut|percepit|adottat|vendut|pagat|versat|corrispost|dichiarat|"
+                       r"intervenut|sottopost|ottenut|rilevat|inoltrat|immess)[oaie]"
+                       r"|richiest[oi]|prodott[ae]"  # not the nouns "richiesta", "richieste", "prodotto", "prodotti"
                        r"|entrat[oaie]\s+in(?!\s+vigore)|aventi\s+scadenza|in\s+esercizio)\b", re.I)
 _NEAR = re.compile(r"\W*(?:\w+\W+){0,6}")
 _AUX = re.compile(r"\b(?:è|e'|sono|viene|vengono|venga|vengano|sia|siano|sarà|saranno|verrà|verranno|essere)\W+"

@@ -420,9 +420,23 @@ def test_the_sentence_of_a_reference_is_found_by_the_words_around_it():
      "godono dei benefici della legge 1 marzo 1975, n. 44.", "2020-01-01", False),
     ("Alle imprese che si  sono costituite entro il 10 giugno 1988 si applica la legge 1 marzo 1975, n. 44.",
      "1988-08-03", False),
+    # the participle names the class from up to six words before the date
+    ("I contratti stipulati dalle singole amministrazioni dello Stato centrale entro il 31 dicembre 1985 restano "
+     "regolati dalla legge 1 marzo 1975, n. 44.", "1986-01-01", False),
+    ("Le richieste, inoltrate entro il termine del 28 marzo 1989, di concessione del contributo previsto dalla legge 3 "
+     "febbraio 1989, n. 41, sono accolte.", "1989-06-01", False),
+    ("La disposizione si applica anche al mercurio metallo prodotto ed immesso entro il 31 gennaio 1959 nei magazzini "
+     "di cui al decreto-legge 24 novembre 1954, n. 1068.", "1958-10-01", False),
+    # a noun is no participle: "richiesta", "prodotti"
+    ("Il contributo non spetta a chi non abbia fatto richiesta di contributo entro il termine del 5 agosto 1965, ai "
+     "sensi della legge 1 marzo 1975, n. 44.", "1965-01-01", True),
+    ("Gli esportatori presentano la documentazione dei prodotti entro il 30 giugno 1950, ai sensi della legge 1 marzo "
+     "1975, n. 44.", "1950-01-01", True),
     # words of a yearly rule
     ("Per il 1988 e per gli anni successivi le domande sono presentate entro il 31 marzo, ai sensi della legge 1 marzo "
      "1975, n. 44, e comunque non oltre il 31 dicembre 1988.", "1988-01-01", False),
+    ("Per ciascun anno le domande sono presentate entro il 31 marzo, ai sensi della legge 1 marzo 1975, n. 44, e "
+     "comunque non oltre il 31 dicembre 1988.", "1988-01-01", False),
     # a term set for an act of the administration, in the passive, is a term: the participle names no class
     ("Il procedimento per l'istituzione del Parco, avviato ai sensi dell'articolo 35, comma 4, della legge 6 dicembre "
      "1991, n. 394, deve essere perfezionato entro il 31 dicembre 1995.", "1995-03-29", True),
@@ -528,3 +542,33 @@ def test_the_readings_the_expired_rules_were_tuned_on_are_kept_and_their_false_p
         assert r["key"] in tier, f"{r['key']}: no longer a finding"
         if r["verdict"] == "false positive":  # the rules were narrowed on these: none may come back
             assert r["note"] and tier[r["key"]] == "fault", r["key"]
+
+
+@pytest.mark.parametrize("title, date, sentence", [
+    ("Disposizioni in campo ambientale.", "2001-03-23",
+     "Al fine di favorire il riciclaggio dei rifiuti e l'utilizzo dei materiali recuperati dai rifiuti, con apposito "
+     "regolamento da adottare, ai sensi dell'articolo 17, comma 3, della legge 23 agosto 1988, n. 400, con decreto del "
+     "Ministro dell'industria, del commercio e dell'artigianato, di concerto con il Ministro dell'ambiente, entro novanta "
+     "giorni dalla data di entrata in vigore della presente legge,"),
+    ("Ordinamento dell'Amministrazione degli affari esteri.", "1967-01-05",
+     "L'assegnazione agli uffici all'estero di impiegati della carriera di cancelleria con mansioni contabili ai sensi "
+     "del primo comma dell'art. 76 ha luogo gradualmente in relazione alle disponibilita' di personale della carriera "
+     "stessa idoneo a svolgere le predette mansioni."),
+    ("Adeguamento delle circoscrizioni provinciali, degli organi e uffici della pubblica amministrazione.", "1970-02-02",
+     "E' istituito l'Ente regionale di sviluppo per il Molise, con sede a Campobasso, con i requisiti, i poteri e i "
+     "compiti previsti dalla legge 14 luglio 1965, n. 901, e dal decreto del Presidente della Repubblica 14 febbraio "
+     "1966, n. 257."),
+    ("Reinserimento, a domanda, dei mezzadri, dei coloni e degli appartenenti ai rispettivi nuclei familiari.", "1970-12-28",
+     "Per coloro i quali iniziano l'attivita' soggetta, all'obbligo assicurativo ai sensi della legge 26 ottobre 1957, "
+     "n. 1047, e successive modificazioni, dopo l'emanazione del presente decreto, il suddetto termine di tre anni "
+     "decorre dall'inizio dell'attivita' stessa."),
+    ("Istituzione del Fondo di previdenza del clero e dei ministri di culto delle confessioni religiose diverse dalla "
+     "cattolica.", "1973-12-22",
+     "Sono esenti dall'obbligo dell'iscrizione al Fondo i rabbini, i vice rabbini e gli altri funzionari di culto ai "
+     "quali sia stato assicurato, dalle comunita' israelitiche dalle quali dipendono, il trattamento di quiescenza "
+     "stabilito dall'articolo 62 del regio decreto 30 ottobre 1930, n. 1731."),
+])
+def test_the_rows_the_expired_rules_were_tuned_on_and_found_not_to_have_run_their_course_stay_counted(title, date,
+                                                                                                     sentence):
+    # the five false positives of data/state-expired-tuning.json, as the rules see them
+    assert AP.expired(title, date, sentence, 2026) is None

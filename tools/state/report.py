@@ -209,7 +209,8 @@ def block() -> str:
                        f"{b['confirmed']} | {b['wilson95_lower']:.3f} |")
         h = verdicts.get("held_out")
         if h:  # drawn from the groups of the tier nobody had read, after its rules were last changed (verdicts.py)
-            out.append(f"| {h['tier']}, held out | {fmt(h['population_rows'])} / {fmt(h['population_groups'])} | "
+            out.append(f"| {h['tier']}, held out (the groups none of whose rows was read before) | "
+                       f"{fmt(h['eligible_rows'])} / {fmt(h['eligible_groups'])} | "
                        f"{h['read']} | {h['confirmed']} | {h['wilson95_lower']:.3f} |")
         if read_before(verdicts):
             out.append("")
@@ -237,13 +238,16 @@ def read_before(verdicts: dict) -> str:
                          for v in ("confirmed", "false positive", "uncertain") if n.get(v))
     parts = [f"{cat} {len(b['read_before'])} ({counts(b['read_before'])})"
              for cat, b in sorted(verdicts.get("categories", {}).items()) if b.get("read_before")]
+    out = []
+    if parts:
+        out.append("Read in an earlier round and no longer in a sample, as a change of the rules took the row out of "
+                   "the tier or out of the sample (kept in results/state/verdicts.json under \"read_before\"): "
+                   + "; ".join(parts) + ".")
     h = verdicts.get("held_out", {})
     if h.get("read_before"):
-        parts.append(f"{h.get('tier', 'expired')}, held out {len(h['read_before'])} ({counts(h['read_before'])})")
-    if not parts:
-        return ""
-    return ("Read in an earlier round and no longer in a sample, as a change of the rules took the row out of the tier "
-            "or out of the sample (kept in results/state/verdicts.json under \"read_before\"): " + "; ".join(parts) + ".")
+        out.append(f"Read in an earlier held-out round of the {h['tier']} tier, drawn again with a new seed: "
+                   f"{len(h['read_before'])} ({counts(h['read_before'])}).")
+    return " ".join(out)
 
 
 def pct(x: float) -> str:
