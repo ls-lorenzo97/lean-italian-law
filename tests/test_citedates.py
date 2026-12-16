@@ -102,6 +102,12 @@ def test_the_old_words_of_an_amendment_and_a_quoted_slip_are_not_citations(ix):
              "\"imprese controllate\"\". All'articolo 10, comma 1, le parole: \"legge 9 agosto 1990, n. 241\" sono "
              "sostituite dalle seguenti: \"legge 7 agosto 1990, n. 241\".")
     assert _rows(annex) == []
+    # new words that open with a capital or after an opening quote are the act's own: still read
+    for text in ("L'art. 14 della legge 9 agosto 1990, n. 241, e' sostituito dal seguente: \"Sono abrogati i commi\".",
+                 "prima delle parole: \"Sono soppressi\" si applica la legge 9 agosto 1990, n. 241, e prima delle "
+                 "parole \"viene soppresso\"", "la legge 9 agosto 1990, n. 241 e le parole sono sostituite dalle "
+                 "parole \"viene soppresso\""):
+        assert [r["result"] for r in _rows(text)] == ["date"], text
 
 
 def test_an_update_note_left_in_the_text_is_not_read(ix):
@@ -205,6 +211,51 @@ def test_a_window_is_read_comma_by_comma(ix, tmp_path):
     # the same act named twice in one comma is told apart by the order of the words
     assert [r["key"] for r in rows] == ["legge:2000-01-01;1~art1~com1->legge:1990-08-09;241#1",
                                         "legge:2000-01-01;1~art1~com1->legge:1990-08-09;241#2"]
+
+
+def test_an_act_held_twice_in_a_window_numbers_its_citations_once(ix, tmp_path):
+    # a window can hold two records of one act (royal decrees of the two series share an identifier):
+    # the count of "#N" runs over the window, so their rows do not share a key
+    act = {"key": "regio.decreto:1865-01-01;1", "parts": [{"name": "", "articles": [
+        {"e": "art_1", "n": "Art. 1.", "d": [1, 0, 0, 0], "c": [
+            {"n": "1.", "e": "", "t": "Si applica la legge 9 agosto 1990, n. 241.", "r": []}]}]}]}
+    C.IX["acts"][act["key"]] = Act("regio.decreto", "1865-01-01", "1", "", "live", "", [])
+    src = tmp_path / "1865-01-01_1865-12-31.jsonl.gz"
+    with gzip.open(src, "wt", encoding="utf-8") as f:
+        f.write(json.dumps(act) + "\n" + json.dumps(act) + "\n")
+    out = tmp_path / "out.jsonl.gz"
+    C.process((str(src), str(out)))
+    assert [json.loads(line)["key"][-2:] for line in gzip.open(out, "rt", encoding="utf-8")] == ["#1", "#2"]
+
+
+def test_the_published_file_has_one_key_per_row_and_each_says_what_its_row_says():
+    import refkey
+    path = os.path.join(RESULTS, "cited-dates.csv")
+    if not os.path.exists(path):
+        pytest.skip("no cited dates yet")
+    rows = list(csv.DictReader(open(path, newline="")))
+    assert len({r["key"] for r in rows}) == len(rows) and all(r["key"] for r in rows)
+    for r in rows:
+        k = refkey.reference_key({"citing": r["act"], "part": int(r["part"]), "article": r["article"],
+                                  "comma": r["comma"], "target": r["cited"]})
+        assert re.sub(r"#\d+$", "", r["key"]) == k, r["id"]
+
+
+def test_dates_are_checked_before_the_library_is_removed(tmp_path, monkeypatch):
+    # a refusal must leave StateGen as it was, as for the findings' keys
+    monkeypatch.setattr(G, "read_dates", lambda: (_ for _ in ()).throw(SystemExit("refused")))
+    monkeypatch.setattr(G, "check_keys", lambda rows: None)
+    monkeypatch.setattr(G.ixm, "load", lambda: {"acts": {}})
+    monkeypatch.setattr(G, "MODEL", str(tmp_path))
+    with gzip.open(tmp_path / "findings.jsonl.gz", "wt") as f:
+        f.write("")
+    out = tmp_path / "StateGen"
+    out.mkdir()
+    (out / "kept.lean").write_text("x")
+    monkeypatch.setattr(G, "OUT", str(out))
+    with pytest.raises(SystemExit):
+        G.main()
+    assert (out / "kept.lean").exists()
 
 
 def test_the_published_rows_carry_their_key_and_no_two_share_one(tmp_path, monkeypatch):

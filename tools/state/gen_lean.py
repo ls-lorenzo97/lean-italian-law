@@ -357,6 +357,7 @@ def main() -> None:
     acts = ix["acts"]
     rows = [json.loads(line) for line in gzip.open(os.path.join(MODEL, "findings.jsonl.gz"), "rt", encoding="utf-8")]
     check_keys(rows)  # before anything is removed
+    dates = read_dates()  # and the cited dates' keys
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     modules, audit = [], []
@@ -493,7 +494,6 @@ def main() -> None:
             shard += 1
 
     # citations of an act by a date the act under its number and year does not have
-    dates = read_dates()
     if dates is not None:
         faults = [r for r in dates[0] if r["result"] == "date"]
         for k in range(0, len(faults), DATE_CHUNK):

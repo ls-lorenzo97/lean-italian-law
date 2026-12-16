@@ -68,7 +68,7 @@ import index as ixm  # noqa: E402
 from actref import KINDS, _ACT, _from_match  # noqa: E402
 from commi import amends_other_text  # noqa: E402
 from textchecks import blank_old_words  # noqa: E402
-from texts import _OLD_END, _QUOTED_ERROR, foreign, strip_brackets  # noqa: E402
+from texts import _QUOTED_ERROR, foreign, strip_brackets  # noqa: E402
 import refkey  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -189,6 +189,11 @@ _PLURAL = re.compile(r"\bdecreti(?=[\s\-]+legge\b)", re.I)
 _NOTE = re.compile(r"AGGIORNAMENTO\s*\(\d+")
 # a type word glued to the word before ("decreti-legge" seen as "legge"): not a type of its own
 _GLUED = re.compile(r"[\w\-]$")
+# the end of the words an amendment replaces ('le parole: "legge 22 dicembre 1990, n. 441" sono
+# sostituite'), for a comma whose quotes run out of step: a closing quote right after a word, then the
+# verb in lower case ('sostituito dal seguente: "Sono abrogati ..."' is the new text, and the act's own)
+_OLD_WORDS = re.compile(r"[^\"“”«»]{0,300}?(?<=\S)[\"”»]\s*,?\s*(?:ovunque\s+ricorr\w+\s*,)?\s*"
+                        r"(?:sono|è|e'|vengono|viene)\s+(?:sostituit|soppress|abrogat)")
 # "regio decreto 4 aprile 1889, n. 3240 (serie 3ª, parte supplementare)": the series the
 # collection kept apart until 1910, which the index holds only for some years
 # "n. 1.350", "n. 24-10", "n. 1 18", "n. 870/1178": the digits of the number run on past
@@ -221,7 +226,7 @@ def judge_text(raw: str) -> list:
         s = m.start(f"k{k}")
         if _GLUED.search(t, max(0, s - 1), s) or _QUOTED_ERROR.search(t, max(0, s - 80), s):
             continue
-        if _OLD_END.match(t, m.end()):
+        if _OLD_WORDS.match(t, m.end()):
             continue  # the words an amendment replaces, where the quotes are out of step for blank_old_words
         row = judge(_from_match(m))
         surface = re.sub(r"\s+", " ", t[s:m.end()])
@@ -243,7 +248,7 @@ def check_text(raw: str) -> list:
 def process(job) -> tuple:
     path, out = job
     win = os.path.basename(path)[:-len(".jsonl.gz")]
-    stats = {}
+    stats, read = {}, []  # every citation of the window, in the order of its words
     with gzip.open(path, "rt", encoding="utf-8") as f, gzip.open(out + ".tmp", "wt", encoding="utf-8") as o:
         for line in f:
             act = json.loads(line)
@@ -251,7 +256,6 @@ def process(job) -> tuple:
             a = IX["acts"].get(key) if key else None
             if a is None or a.status not in ("live", "repeal-listed") or IX.get("src", {}).get(key, win) != win:
                 continue
-            read = []  # every citation of the act, in the order of its words
             for pi, part in enumerate(act["parts"]):
                 if foreign(act, pi):
                     continue  # an annexed treaty, agreement or contract: its laws may be the other party's
@@ -264,17 +268,18 @@ def process(job) -> tuple:
                         for r in judge_text(c["t"]):
                             read.append({"act": key, "part": pi, "article": art.get("n"), "art_e": art.get("e"),
                                          "comma": c.get("n"), **r})
-            # the key, as a finding's (tools/state/refkey.py): the act as the words give it is the target, and
-            # "#N" tells apart the same act named twice where the citing labels are the same; every citation
-            # read counts, found or not, so the number of a row does not depend on what was made of the others
-            keys = refkey.number_keys([refkey.reference_key({"citing": key, "part": r["part"], "article": r["article"],
-                                                              "comma": r["comma"], "target": r["cited"]}) for r in read])
-            for r, k in zip(read, keys):
-                stats["checked"] = stats.get("checked", 0) + 1
-                if r["result"] == "ok":
-                    continue
-                stats[r["result"]] = stats.get(r["result"], 0) + 1
-                o.write(json.dumps(dict(r, key=k), ensure_ascii=False) + "\n")
+        # the key, as a finding's (tools/state/refkey.py): the act as the words give it is the target, and "#N"
+        # tells apart the same act named twice where the citing labels are the same. Every citation read counts,
+        # found or not, so the number of a row does not depend on what was made of the others; the count runs
+        # over the window, as tools/state/refs.py counts, since a window can hold two records of one act
+        keys = refkey.number_keys([refkey.reference_key({"citing": r["act"], "part": r["part"], "article": r["article"],
+                                                          "comma": r["comma"], "target": r["cited"]}) for r in read])
+        for r, k in zip(read, keys):
+            stats["checked"] = stats.get("checked", 0) + 1
+            if r["result"] == "ok":
+                continue
+            stats[r["result"]] = stats.get(r["result"], 0) + 1
+            o.write(json.dumps(dict(r, key=k), ensure_ascii=False) + "\n")
     os.replace(out + ".tmp", out)
     return win, stats
 
