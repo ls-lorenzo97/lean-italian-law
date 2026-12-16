@@ -1,11 +1,12 @@
 """The numbers docs/state.md reports, computed from results/state.
 
   python3 -I tools/state/report.py           print the block
-  python3 -I tools/state/report.py --write   replace the block in docs/state.md
+  python3 -I tools/state/report.py --write   replace the blocks in docs/state.md
 
 The block sits between the markers <!-- numbers --> and <!-- /numbers --> and
 tests/test_state.py checks it matches this output, so the page cannot drift
-from the files it describes.
+from the files it describes. A second block, between <!-- sample --> and
+<!-- /sample -->, gives the sample of results/state/sample.json (tools/state/sample.py).
 """
 import csv
 import json
@@ -16,9 +17,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import findings as F  # noqa: E402
+import sample as S  # noqa: E402
 RESULTS = os.path.join(ROOT, "results", "state")
 DOC = os.path.join(ROOT, "docs", "state.md")
 START, END = "<!-- numbers -->", "<!-- /numbers -->"
+SAMPLE_START, SAMPLE_END = "<!-- sample -->", "<!-- /sample -->"
 
 RESULT_NAMES = {
     "act-repealed": "cites an act repealed in full",
@@ -45,7 +48,8 @@ def fmt(n: int) -> str:
 def read_in_full(rows: list) -> list:
     """The table of the results that are read one by one: how many the reading confirmed.
     Their fault tier holds only confirmed references, so no sample is drawn from it. A confirmed
-    reference in a spent provision is reported apart (tools/state/apart.py): the sentence says how many."""
+    reference in a spent or expired provision is reported apart (tools/state/apart.py): the sentence says
+    how many."""
     out, apart = [], 0
     for res in READ:
         rs = [r for r in rows if r["result"] == res]
@@ -56,8 +60,8 @@ def read_in_full(rows: list) -> list:
     if out:
         out = ["| Read in full | References read | Confirmed | Not confirmed |", "|---|--:|--:|--:|"] + out
     if apart:
-        out += ["", f"{fmt(apart)} of the confirmed references sit in a spent provision and are reported apart, not as "
-                    f"faults."]
+        out += ["", f"{fmt(apart)} of the confirmed references sit in a spent or expired provision and are reported "
+                    f"apart, not as faults."]
     return out
 
 
@@ -65,6 +69,9 @@ def read_in_full(rows: list) -> list:
 APART = (("cured", "cured: the dead text is cited, but a clause of the law redirects the reference"),
          ("spent", "spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for "
                    "named years gone by"),
+         ("expired", "expired: the sentence that holds the reference has run its course by its own words: an act about "
+                     "one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement "
+                     "for years gone by"),
          ("repeal in doubt", "repeal in doubt: Normattiva marks the cited provision as repealed, but its own note leaves part "
                              "of it in force, starts the repeal from an event it does not date, or says the repealing "
                              "provision was struck down (data/state-repeal-reviews.json)"),
@@ -246,6 +253,14 @@ def block() -> str:
             b = cats[cat]
             out.append(f"| {cat} | {fmt(b['population_rows'])} / {fmt(b['population_groups'])} | {b['read']} | "
                        f"{b['confirmed']} | {b['wilson95_lower']:.3f} |")
+        h = verdicts.get("held_out")
+        if h:  # drawn from the groups of the tier nobody had read, after its rules were last changed (verdicts.py)
+            out.append(f"| {h['tier']}, held out (the groups none of whose rows was read before) | "
+                       f"{fmt(h['eligible_rows'])} / {fmt(h['eligible_groups'])} | "
+                       f"{h['read']} | {h['confirmed']} | {h['wilson95_lower']:.3f} |")
+        if read_before(verdicts):
+            out.append("")
+            out.append(read_before(verdicts))
     if build:
         out.append("")
         out.append("| Stage | Wall time |")
@@ -259,11 +274,133 @@ def block() -> str:
     return "\n".join(out)
 
 
+def read_before(verdicts: dict) -> str:
+    """The rows read in an earlier round that are no longer in a sample, per sample, with their verdicts."""
+    def counts(rows):
+        n = {}
+        for r in rows:
+            n[r["verdict"]] = n.get(r["verdict"], 0) + 1
+        return ", ".join(f"{n[v]} {v + 's' if v == 'false positive' and n[v] > 1 else v}"
+                         for v in ("confirmed", "false positive", "uncertain") if n.get(v))
+    parts = [f"{cat} {len(b['read_before'])} ({counts(b['read_before'])})"
+             for cat, b in sorted(verdicts.get("categories", {}).items()) if b.get("read_before")]
+    out = []
+    if parts:
+        out.append("Read in an earlier round and no longer in a sample, as a change of the rules took the row out of "
+                   "the tier or out of the sample (kept in results/state/verdicts.json under \"read_before\"): "
+                   + "; ".join(parts) + ".")
+    h = verdicts.get("held_out", {})
+    if h.get("read_before"):
+        out.append(f"Read in an earlier held-out round of the {h['tier']} tier, drawn again with a new seed: "
+                   f"{len(h['read_before'])} ({counts(h['read_before'])}).")
+    return " ".join(out)
+
+
+def pct(x: float) -> str:
+    return f"{100 * x:.1f}%"
+
+
+def now_block(s: dict) -> list:
+    """The fault tier as it is now: the rows of the sample that left it, and the confirmed ones still in it set
+    against its size now (tools/state/sample.py, now)."""
+    w = s.get("now")
+    if not w or w["rows_in_tier"] == s["n"]:
+        return []
+    moved = s["n"] - w["rows_in_tier"]
+
+    def name(k):
+        verdict, kind = k.split(": ", 1)
+        return verdict if kind == "-" else f"{verdict} ({kind})"
+    what = ", ".join(f"{c} {name(k)}" for k, c in sorted(w["moved"].items(), key=lambda kc: (-kc[1], kc[0])))
+    sh, ww, total, pop = w["shares"], w["weighted"], w["fault_total"], s["population_total"]
+
+    def line(label, b):
+        return (f"| {label} | {b['k']} | {fmt(b['estimate'])} ({fmt(b['estimate_low'])}-{fmt(b['estimate_high'])}) | "
+                f"{pct(b['of_tier'])} ({pct(b['of_tier_low'])}-{pct(b['of_tier_high'])}) |")
+    left = "; ".join(f"the {fmt(c)} that {RESULT_NAMES[k].replace('cites ', 'cite ', 1)}"
+                     for k, c in ww["left_out"].items())
+    rate = (f" ({pct(moved / s['n'])} of the sample, against {pct(1 - total / pop)} of the tier)"
+            if total < pop else "")
+    return ["", f"Since the draw, rules that set more rows apart (the expired tier) have taken {moved} of the {s['n']} "
+                f"rows out of the fault tier: {what}; {w['confirmed_moved'] or 'none'} of them confirmed. Those rules "
+                f"were written from the readings of this sample, so the rows they took out are not independent of it"
+                f"{rate}, and the share among the {w['rows_in_tier']} rows left would flatter the result. The count is "
+                f"therefore estimated over the {fmt(pop)} the sample was drawn from, from the confirmed rows still in "
+                f"the fault tier, and set against the {fmt(total)} references the tier holds now:", "",
+            f"| Fault tier now | Rows | Implied (95% interval) | Share of the {fmt(total)} |", "|---|--:|--:|--:|",
+            line("**confirmed**", sh["confirmed"]),
+            line("of which in a rule still applied", sh["confirmed, rule still applied"]), "",
+            f"Weighting each result by its own size gives {fmt(ww['confirmed'])} confirmed, "
+            f"{fmt(ww['confirmed, rule still applied'])} of them in a rule still applied"
+            + (f" ({left} drew no row and are left out)." if left else ".")]
+
+
+def sample_block() -> str:
+    """The sample read against the text in force: verdicts, shares with their Wilson 95% intervals, and
+    the count each share implies over the population the sample was drawn from."""
+    s = json.load(open(os.path.join(RESULTS, "sample.json"), encoding="utf-8"))
+    pop, n, sh = s["population_total"], s["n"], s["shares"]
+
+    def line(label, b):
+        return (f"| {label} | {b['k']} | {pct(b['share'])} ({pct(b['low'])}-{pct(b['high'])}) | "
+                f"{fmt(b['estimate'])} ({fmt(b['estimate_low'])}-{fmt(b['estimate_high'])}) |")
+
+    def bare(label, k):
+        p, lo, hi = S.wilson(k, n)
+        return (f"| {label} | {k} | {pct(p)} ({pct(lo)}-{pct(hi)}) | "
+                f"{fmt(round(p * pop))} ({fmt(round(lo * pop))}-{fmt(round(hi * pop))}) |")
+
+    v = s["verdicts"]
+    fp, spent = sh["false positive"], sh["false positive, spent rule"]
+    out = [f"Sample: {n} of the {fmt(pop)} references of the fault tier at commit {s['drawn_at']}, seed {s['seed']}, "
+           f"read against Normattiva's text in force on {s['read_on']}.", "",
+           f"| Verdict | Rows | Share (95% interval) | Implied over the {fmt(pop)} |", "|---|--:|--:|--:|",
+           line("**confirmed**", sh["confirmed"]),
+           line("of which in a rule still applied", sh["confirmed, rule still applied"]),
+           line("of which in a rule overtaken in practice", sh["confirmed, rule overtaken in practice"]),
+           line("false positive", fp),
+           line("of which a spent rule", spent),
+           bare("of which for another reason", fp["k"] - spent["k"])]
+    for verdict in ("doubtful", "saved by a clause", "superseded", "not verifiable"):
+        out.append(bare(verdict, v[verdict]))
+    w = s["weighted"]
+    left = "; ".join(f"the {fmt(c)} that {RESULT_NAMES[k].replace('cites ', 'cite ', 1)}"
+                     for k, c in w["left_out"].items())
+    out += ["", f"The rows are shared among the results in proportion to their size, rounded. Weighting each result by "
+                f"its own size instead gives {fmt(w['confirmed'])} confirmed, {fmt(w['confirmed, rule still applied'])} "
+                f"of them in a rule still applied" + (f" ({left} drew no row and are left out)." if left else ".")]
+    out += now_block(s)
+    m = sh["mechanical checks hold"]
+    out += ["", f"The checks the tools make (the citing words in force, the cited provision repealed or absent, no "
+                f"redirect clause, the reference read right and not an enacting formula or a description) hold in "
+                f"{m['k']} of {n} rows ({pct(m['share'])}, {pct(m['low'])}-{pct(m['high'])}).", "",
+            "| Why a false positive | Rows |", "|---|--:|"]
+    for p in ("one-off", "deadline", "closed class", "past years"):
+        out.append(f"| spent: {p} | {s['patterns'][p]} |")
+    for kind in ("enacting formula", "descriptive", "misread", "delegation exercised", "not repealed"):
+        c = s["kinds"].get(f"false positive: {kind}", 0)
+        if c:
+            out.append(f"| {kind} | {c} |")
+    out += ["", "| Result | Read | Confirmed |", "|---|--:|--:|"]
+    for res in ORDER:
+        b = s["by_result"].get(res)
+        if b:
+            out.append(f"| {RESULT_NAMES[res]} | {b['read']} | {b['confirmed']} |")
+    out += ["", "| Citing act made | Read | Confirmed | Share (95% interval) |", "|---|--:|--:|--:|"]
+    for era, b in s["by_era"].items():
+        out.append(f"| {era} | {b['read']} | {b['confirmed']} | {pct(b['share'])} ({pct(b['low'])}-{pct(b['high'])}) |")
+    return "\n".join(out)
+
+
 def write() -> None:
     doc = open(DOC, encoding="utf-8").read()
     a, b = doc.index(START) + len(START), doc.index(END)
+    doc = doc[:a] + "\n" + block() + "\n" + doc[b:]
+    if SAMPLE_START in doc and os.path.exists(os.path.join(RESULTS, "sample.json")):
+        a, b = doc.index(SAMPLE_START) + len(SAMPLE_START), doc.index(SAMPLE_END)
+        doc = doc[:a] + "\n" + sample_block() + "\n" + doc[b:]
     with open(DOC, "w", encoding="utf-8") as f:
-        f.write(doc[:a] + "\n" + block() + "\n" + doc[b:])
+        f.write(doc)
 
 
 if __name__ == "__main__":

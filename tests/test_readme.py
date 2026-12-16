@@ -47,17 +47,17 @@ def test_local_links_resolve():
             assert os.path.exists(os.path.normpath(os.path.join(base, t))), f"{page}: {t}"
 
 
-def test_the_state_section_counts_what_it_leaves_out_as_spent_or_as_a_repeal_in_doubt():
-    """The state section says how many references are set apart as spent and as repeals in doubt,
+def test_the_state_section_counts_what_it_leaves_out_as_spent_expired_or_a_repeal_in_doubt():
+    """The state section says how many references are set apart as spent, expired and repeals in doubt,
     beside the cured ones, in both languages: a reader of the headline sees what was taken out of it."""
     D = readme.load()
     X = readme.derived(D)
     by = X["state_apart_by"]
-    assert by["spent"] and by["repeal in doubt"]
+    assert by["spent"] and by["expired"] and by["repeal in doubt"]
     for lang, start, end in (("en", "## State law", "## Regional law"),
                              ("it", "## Le leggi dello Stato", "## Le leggi regionali")):
         section = readme.page(D, X, lang).split(start)[1].split(end)[0]
-        for tier in ("cured", "spent", "repeal in doubt"):
+        for tier in ("cured", "spent", "expired", "repeal in doubt"):
             assert readme.n(by[tier], lang) in section, (lang, tier)
 
 
@@ -77,3 +77,17 @@ def test_the_front_page_reports_the_wrong_dates_of_cited_acts():
         assert "results/state/cited-dates.csv" in text, lang
         assert readme.KIND_NAME[lang]["citedate"] in text, lang
     assert "tools/state/citedates.py" in readme.outputs()["REPRODUCE.md"]
+
+
+def test_the_headline_sample_note_measures_the_fault_tier_as_it_is_now():
+    """The sample was drawn before rules took more rows out of the fault tier: the note counts the confirmed rows
+    still in it and sets the estimate against the tier the headline counts, in both languages."""
+    D = readme.load()
+    X = readme.derived(D)
+    now = D["sample"]["now"]
+    assert now["fault_total"] == X["state_faults"]
+    c = now["shares"]["confirmed"]
+    for lang in ("en", "it"):
+        note = readme.sample_note(D, X, lang)
+        assert readme.pct(c["of_tier"], lang) in note and readme.pct(c["of_tier_high"], lang) in note, lang
+        assert readme.n(X["state_faults"], lang) in note and readme.n(int(round(c["estimate"], -2)), lang) in note

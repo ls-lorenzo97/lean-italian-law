@@ -122,6 +122,40 @@ def pct(x, lang):
     return s.replace(".", ",") if lang == "it" else s
 
 
+def sample_note(D, X, lang):
+    """The second paragraph of the headline: how many of the state references a sample read one by one by
+    Claude found to be errors to fix (results/state/sample.json, docs/state.md "Which faults are errors to fix")."""
+    s = D["sample"]
+    # the confirmed rows of the sample still in the fault tier, set against the tier the headline counts (sample.now)
+    w = s["now"]
+    c, a = w["shares"]["confirmed"], w["shares"]["confirmed, rule still applied"]
+    every = c["k"] == s["verdicts"]["confirmed"]
+    N = lambda x: n(int(round(x, -2)), lang)  # noqa: E731
+    P = lambda x: pct(x, lang)  # noqa: E731
+    link = "docs/state.md#which-faults-are-errors-to-fix"
+    if lang == "en":
+        return (f"> Not every one is an error to fix. A random sample of {s['n']} of the state references was read one "
+                f"by one by Claude (an AI) against Normattiva's text in force on {day(s['read_on'], lang)}. "
+                f"{s['verdicts']['confirmed']} were broken references in a rule that still has legal effect, "
+                + ("all of them" if every else f"{c['k']} of them") + " still in the count above: about "
+                f"{N(c['estimate'])} of the {n(X['state_faults'], lang)} ({N(c['estimate_low'])}-{N(c['estimate_high'])}), "
+                f"or {P(c['of_tier'])} (95% interval {P(c['of_tier_low'])}-{P(c['of_tier_high'])}). "
+                f"About {N(a['estimate'])} of them are in rules still applied today, the others in rules overtaken in "
+                "practice. Most of the rest sit in a rule that has spent its effect: a deadline gone by, a one-off "
+                "measure, a closed set of past cases. The regional references have not been sampled. "
+                f"[How the sample was read]({link}).")
+    return (f"> Non tutti sono errori da correggere. Un campione casuale di {s['n']} rinvii statali è stato letto uno per "
+            f"uno da Claude (un'IA) sul testo vigente di Normattiva il {day(s['read_on'], lang)}. "
+            f"{s['verdicts']['confirmed']} erano rinvii rotti in una norma che ha ancora effetti giuridici, "
+            + ("tutti" if every else f"{c['k']} dei quali") + " ancora nel conteggio qui sopra: circa "
+            f"{N(c['estimate'])} dei {n(X['state_faults'], lang)} ({N(c['estimate_low'])}-{N(c['estimate_high'])}), "
+            f"cioè il {P(c['of_tier'])} (intervallo al 95%: {P(c['of_tier_low'])}-{P(c['of_tier_high'])}). "
+            f"Di questi, circa {N(a['estimate'])} stanno in norme applicate ancora oggi, gli altri in norme superate nei "
+            "fatti. La maggior parte degli altri rinvii sta in una norma che ha esaurito i suoi effetti: un termine scaduto, "
+            "un provvedimento una tantum, un insieme chiuso di casi passati. I rinvii regionali non sono stati "
+            f"campionati. [Come è stato letto il campione]({link}) (in inglese).")
+
+
 def act_name(urn, lang):
     """"decreto.legge:2008-06-25;112" -> "D.L. 25 giugno 2008, n. 112"; a regional law -> "l.r. Marche ..."."""
     m = re.match(r"([a-z.]+):(\d{4})-(\d\d)-(\d\d);(\w+)", urn or "")
@@ -175,6 +209,7 @@ def load():
     D["sv"] = json.load(open(os.path.join(R, "state", "verdicts.json")))["categories"]
     D["rv"] = json.load(open(os.path.join(R, "regions", "verdicts.json")))["categories"]
     D["sf"] = rows_of(os.path.join(R, "state", "findings.csv"))
+    D["sample"] = json.load(open(os.path.join(R, "state", "sample.json")))
     D["rf"] = rows_of(os.path.join(R, "regions", "findings.csv"))
     D["st"] = rows_of(os.path.join(R, "state", "text-faults.csv"))
     D["rt"] = rows_of(os.path.join(R, "regions", "text-faults.csv"))
@@ -301,22 +336,23 @@ def page(D, X, lang):
                  f"on Normattiva since 1861 and the laws of the 20 Regions and the two autonomous Provinces are turned into "
                  "structured data: acts, articles, commi and the references between them. Then the Lean kernel checks "
                  "the references. Where a reference names an act, an article or a comma that is repealed or was never "
-                 "there, the failure is stated as a theorem and proved.\n")
+                 "there, this is stated as a theorem and proved.\n")
         L.append(f"> **{N(X['faults'])} references in Italian law in force point to text that is repealed or "
                  f"absent:** {N(X['state_faults'])} in state law and {N(X['reg_faults'])} in regional law. Each one is "
-                 f"checked by the Lean kernel, in {N(X['thm_total'])} theorems that use no axiom beyond `propext`.\n")
+                 f"checked by the Lean kernel, in {N(X['thm_total'])} theorems that use no axiom beyond `propext`.\n>\n"
+                 + sample_note(D, X, lang) + "\n")
     else:
         L.append("Il diritto italiano, scritto in Lean 4, perché un verificatore di dimostrazioni possa controllare "
                  "ciò che la legge dice di se stessa e trovare dove sbaglia.\n")
         L.append(f"La Costituzione, i {D['n_codes']} atti della raccolta *Codici* di Normattiva, ogni atto statale "
                  "presente su Normattiva dal 1861 e le leggi delle 20 Regioni e delle due Province autonome diventano dati "
                  "strutturati: atti, articoli, commi e i rinvii tra di essi. Poi il kernel di Lean controlla i rinvii. "
-                 "Quando un rinvio indica un atto, un articolo o un comma abrogato o mai esistito, l'errore è "
+                 "Quando un rinvio indica un atto, un articolo o un comma abrogato o mai esistito, il fatto è "
                  "enunciato come teorema e dimostrato.\n")
         L.append(f"> **{N(X['faults'])} rinvii nel diritto italiano in vigore puntano a un testo abrogato o "
                  f"inesistente:** {N(X['state_faults'])} nelle leggi dello Stato e {N(X['reg_faults'])} nelle leggi "
                  f"regionali. Ciascuno è verificato dal kernel di Lean, in {N(X['thm_total'])} teoremi che non usano "
-                 "assiomi oltre a `propext`.\n")
+                 "assiomi oltre a `propext`.\n>\n" + sample_note(D, X, lang) + "\n")
     L.append(picture("chart-years", lang, "References to repealed text, by the year the text was repealed" if E else
                      "Rinvii a testo abrogato, per anno dell'abrogazione") + "\n")
 
@@ -335,7 +371,7 @@ def page(D, X, lang):
          "Date impossibili, termini già scaduti, parole ripetute", X["state_text"], X["reg_text"]),
         ("Citations of an act by a wrong date" if E else "Citazioni di un atto con la data sbagliata",
          X["state_citedate"], None),
-        ("Reported apart, not counted as faults" if E else "Riportati a parte, non contati come errori",
+        ("Reported apart, not counted above" if E else "Riportati a parte, non contati sopra",
          X["state_apart"], X["reg_apart"]),
         ("of which saved by a redirect clause" if E else "di cui salvati da una clausola di rinvio",
          X["state_cured"], X["reg_cured"]),
@@ -376,7 +412,8 @@ def page(D, X, lang):
                  "completi sono in [`docs/codes.md`](docs/codes.md) (in inglese).\n")
 
     # --- the repeals that left most references behind
-    L.append("## Where the broken references come from\n" if E else "## Da dove vengono i rinvii rotti\n")
+    L.append("## Where the references to dead text come from\n" if E else
+             "## Da dove vengono i rinvii a testo non più vigente\n")
     peak = max(X["by_year"], key=lambda y: sum(X["by_year"][y]))
     py = sum(X["by_year"][peak])
     if E:
@@ -407,13 +444,13 @@ def page(D, X, lang):
                  f"{N(X['state_live'])} of them in force, downloaded on {days(a, b, lang)}. References "
                  "are read only in the commi in force of live acts, and judged only when their words name one act and "
                  "one provision.\n")
-        L.append("| Fault | Already dead when written | Broke later | Timing unknown | Total |\n|---|--:|--:|--:|--:|")
+        L.append("| Kind | Already dead when written | Broke later | Timing unknown | Total |\n|---|--:|--:|--:|--:|")
     else:
         L.append(f"Ogni atto degli open data di Normattiva: {N(X['state_acts'])} atti dal 1861 al 2026, "
                  f"{N(X['state_live'])} dei quali in vigore, scaricati il {days(a, b, lang)}. I rinvii "
                  "sono letti solo nei commi in vigore degli atti vigenti, e giudicati solo quando le parole indicano un "
                  "atto e una disposizione precisi.\n")
-        L.append("| Errore | Già morto quando scritto | Rotto in seguito | Data incerta | Totale |\n|---|--:|--:|--:|--:|")
+        L.append("| Tipo | Già morto quando scritto | Rotto in seguito | Data incerta | Totale |\n|---|--:|--:|--:|--:|")
     tot = [0, 0, 0]
     for kd in KINDS:
         by = X["state_by"][kd]
@@ -430,7 +467,10 @@ def page(D, X, lang):
                  "1990, n. 241\": act 241 of 1990 is the law of 7 August). Reported apart, "
                  f"not counted above: {N(X['state_cured'])} references whose dead text a redirect clause of the law "
                  f"points elsewhere, {N(ab['spent'])} that sit in a budget entry or a spending rule for years gone "
-                 f"by, {N(ab['repeal in doubt'])} to a provision whose repeal the source itself leaves open, "
+                 f"by, {N(ab['expired'])} in a rule that has run its course by its own words (an act about one case, "
+                 "a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for past "
+                 f"years), {N(ab['repeal in doubt'])} to a provision "
+                 "whose repeal the source itself leaves open, "
                  "references to decree-laws that lapsed unconverted, and acts Normattiva lists as "
                  "repealed but still serves as in force. Method, tiers, samples and timings: "
                  "[`docs/state.md`](docs/state.md).\n")
@@ -441,7 +481,10 @@ def page(D, X, lang):
                  "agosto 1990, n. 241\": l'atto 241 del 1990 è la legge del 7 agosto). Riportati a "
                  f"parte, non contati sopra: {N(X['state_cured'])} rinvii il cui testo morto è reindirizzato da una "
                  f"clausola di rinvio della legge, {N(ab['spent'])} che stanno in una voce di bilancio o in una norma "
-                 f"di spesa per anni ormai passati, {N(ab['repeal in doubt'])} a una disposizione la cui abrogazione "
+                 f"di spesa per anni ormai passati, {N(ab['expired'])} in una norma giunta al termine per le sue "
+                 "stesse parole (un atto su un solo caso, un termine scaduto, una classe di casi passati chiusa da "
+                 "cinquant'anni o più, un accordo sindacale per anni passati), "
+                 f"{N(ab['repeal in doubt'])} a una disposizione la cui abrogazione "
                  "la fonte stessa lascia aperta, i rinvii a decreti-legge decaduti e gli atti che Normattiva indica "
                  "come abrogati ma serve ancora come vigenti. Metodo, livelli, campioni e tempi: "
                  "[`docs/state.md`](docs/state.md) (in inglese).\n")
@@ -593,6 +636,8 @@ def page(D, X, lang):
         kd = "citedate" if cat.startswith("citedate:") else cat.split(":")[1]
         reg = sample_line(D["rv"].get(cat), lang) or ("not checked" if E else "non controllate")
         L.append(f"| {K[kd]} | {sample_line(D['sv'].get(cat), lang)} | {reg} |")
+    sw_ = D["sample"]["now"]
+    sc_ = sw_["shares"]["confirmed"]
     sv_am = D["sc"].get("judged:article-missing", 0)
     sv_cm = D["sc"].get("judged:comma-missing", 0)
     if E:
@@ -602,6 +647,13 @@ def page(D, X, lang):
                  "only the confirmed ones count. In the codes, "
                  "117 of 120 citations drawn at random were read right, and every fault reported was re-read and "
                  "confirmed. Samples and their seeds: `results/*/verdicts.json`.\n")
+        L.append(f"These samples measure the reading: that the words name that provision and that it is dead. "
+                 f"Whether the reference is an error anyone should fix is a separate question, answered by a second "
+                 f"sample of {D['sample']['n']} state references read against the text in force: about "
+                 f"{pct(sc_['of_tier'], lang)} ({pct(sc_['of_tier_low'], lang)}-{pct(sc_['of_tier_high'], lang)}) of "
+                 "those counted are, and most of the "
+                 "others sit in a rule that has spent its effect "
+                 "([`docs/state.md`](docs/state.md#which-faults-are-errors-to-fix)).\n")
     else:
         L.append("")
         L.append(f"I rinvii a un articolo o a un comma assente non sono campionati ma letti uno per uno: nelle leggi "
@@ -609,6 +661,13 @@ def page(D, X, lang):
                  "assente, e contano solo quelli confermati. Nei "
                  "codici, 117 citazioni su 120 estratte a caso sono risultate lette correttamente, e ogni errore "
                  "riportato è stato riletto e confermato. Campioni e semi: `results/*/verdicts.json`.\n")
+        L.append(f"Questi campioni misurano la lettura: che le parole indichino quella disposizione e che sia morta. "
+                 f"Se il rinvio sia un errore da correggere è un'altra domanda, a cui risponde un secondo campione di "
+                 f"{D['sample']['n']} rinvii statali letti sul testo vigente: lo è circa il {pct(sc_['of_tier'], lang)} "
+                 f"di quelli contati ({pct(sc_['of_tier_low'], lang)}-{pct(sc_['of_tier_high'], lang)}), e la maggior "
+                 "parte degli altri sta in una norma che "
+                 "ha esaurito i suoi effetti ([`docs/state.md`](docs/state.md#which-faults-are-errors-to-fix), in "
+                 "inglese).\n")
 
     # --- files
     L.append("## Results files\n" if E else "## I file dei risultati\n")
@@ -639,11 +698,15 @@ def page(D, X, lang):
     L.append("")
     if E:
         L.append("The hand-read samples are in `results/*/verdicts.json`, the axiom audits in `results/*/axioms.txt`. "
+                 "The sample read against the text in force is in `data/state-sample.json`, one reading per row with "
+                 "its reason, and counted in `results/state/sample.json`. "
                  "Each row names its acts by their URN (`decreto.legge:2008-06-25;112`), the standard identifier of "
                  "Italian legal acts.\n")
     else:
         L.append("I campioni riletti sono in `results/*/verdicts.json`, le verifiche degli assiomi in "
-                 "`results/*/axioms.txt`. Ogni riga indica gli atti con il loro URN "
+                 "`results/*/axioms.txt`. Il campione letto sul testo vigente è in `data/state-sample.json`, una "
+                 "lettura per riga con il suo motivo, e contato in `results/state/sample.json`. Ogni riga indica gli "
+                 "atti con il loro URN "
                  "(`decreto.legge:2008-06-25;112`), l'identificativo standard degli atti normativi italiani.\n")
 
     # --- build
@@ -672,14 +735,20 @@ def page(D, X, lang):
               "transitional rule; references saved by a redirect clause are read and reported apart.",
               "- Only references whose words name one act and one provision are judged. Relative references "
               "(\"articolo precedente\") and letters of a comma (\"lettera c)\") are not checked, and the recall of "
-              "the reader is not measured: the faults found are a floor, not a census.",
+              "the reader is not measured: the references found are a floor, not a census.",
               "- A comma reference is judged only where the article's commi can be counted without doubt.",
               f"- {NUM['en'][orig]} Regions and Provinces publish only original texts, and Lombardia's texts site "
               "refused automated requests: their findings are reported apart.",
               "- The regional sources have gaps, listed under Regional law: a law a source does not hold is not read, "
               "and a reference to it is not judged.",
-              "- The \"spent\" tier is a rule on words, checked by sample: a budget entry that hides a lasting rule "
-              "can be in it.\n"]
+              "- The \"spent\" and \"expired\" tiers are rules on words, checked by sample: a budget entry or a term "
+              "that hides a lasting rule can be in them, and so can a sentence whose term has passed but whose effect "
+              "stands (a building listed on an application made by a date).",
+              "- A reference to dead text is not always an error to fix. The \"spent\" tier takes out budget entries "
+              "and spending rules for past years, the \"expired\" tier the rules that have run their course by their "
+              "own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, "
+              "a staff agreement for past years. A rule that has run its course but that the four rules do not catch "
+              "is still counted in the headline; the sample just below it says how many.\n"]
     else:
         L += ["- Il testo è quello consolidato e gratuito di Normattiva e delle banche dati regionali, che non è il "
               "testo ufficiale: lo sono solo la Gazzetta Ufficiale e i bollettini regionali.",
@@ -688,14 +757,21 @@ def page(D, X, lang):
               "riportati a parte.",
               "- Sono giudicati solo i rinvii le cui parole indicano un atto e una disposizione precisi. I rinvii "
               "relativi (\"articolo precedente\") e le lettere di un comma (\"lettera c)\") non sono controllati, e "
-              "la copertura del lettore non è misurata: gli errori trovati sono un minimo, non un censimento.",
+              "la copertura del lettore non è misurata: i rinvii trovati sono un minimo, non un censimento.",
               "- Un rinvio a un comma è giudicato solo dove i commi dell'articolo si possono contare senza dubbi.",
               f"- {NUM['it'][orig]} tra Regioni e Province pubblicano solo testi originari, e il sito dei testi della "
               "Lombardia rifiuta le richieste automatiche: i loro risultati sono riportati a parte.",
               "- Le fonti regionali hanno lacune, elencate sotto Le leggi regionali: una legge che la fonte non ha non "
               "è letta, e un rinvio a essa non è giudicato.",
-              "- Il livello \"esauriti\" è una regola sulle parole, verificata a campione: può contenere una voce di "
-              "bilancio che nasconde una norma durevole.\n"]
+              "- I livelli \"esauriti\" e \"scaduti\" sono regole sulle parole, verificate a campione: possono "
+              "contenere una voce di bilancio o un termine che nasconde una norma durevole, e una frase il cui termine "
+              "è passato ma il cui effetto resta (un immobile vincolato su domanda presentata entro una data).",
+              "- Un rinvio a testo non più vigente non è sempre un errore da correggere. Il livello \"esauriti\" "
+              "toglie le voci di bilancio e le norme di spesa per anni passati, il livello \"scaduti\" le norme "
+              "giunte al termine per le loro stesse parole: un atto su un solo caso, un termine scaduto, "
+              "una classe di casi passati chiusa da cinquant'anni o più, un accordo sindacale per anni passati. Una "
+              "norma giunta al termine che le quattro regole non riconoscono è ancora contata nel numero in apertura; "
+              "il campione subito sotto dice quante.\n"]
 
     # --- sources, credits, licence
     L.append("## Sources and licence\n" if E else "## Fonti e licenza\n")
@@ -813,6 +889,7 @@ python3 -I tools/state/findings.py                           # again, with those
 python3 -I tools/state/gen_lean.py                           # write StateGen/** and results/state/**
 lake build StateGen                                          # every state act
 lake env lean AuditState.lean > results/state/axioms.txt     # axiom audit
+python3 -I tools/state/sample.py                             # the sample read against the text in force (data/state-sample.json)
 python3 -I tools/state/report.py --write                     # the numbers in docs/state.md
 ```
 
@@ -854,7 +931,7 @@ def pictures(D, X):
         tag = ("State and regional law, checked by a proof checker" if E else
                "Le leggi dello Stato e delle Regioni, controllate da un verificatore di dimostrazioni")
         stats = [(fmt[lang](acts), "state and regional acts" if E else "atti statali e regionali"),
-                 (fmt[lang](X["faults"]), "broken references" if E else "rinvii rotti"),
+                 (fmt[lang](X["faults"]), "references to dead text" if E else "rinvii a testo non più vigente"),
                  (fmt[lang](X["thm_total"]), "theorems in Lean" if E else "teoremi in Lean")]
         out[f"assets/banner-{lang}.svg"] = charts.banner(title, sub, tag, stats)
         last = max(X["by_year"])
