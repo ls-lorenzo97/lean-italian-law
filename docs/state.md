@@ -8,6 +8,12 @@ act, article or comma that Normattiva's consolidated text shows as repealed or a
 that no clause around it makes deliberate (a repeal, an amendment, a saving clause, a quotation, a
 transitional rule of the act that did the repealing).
 
+**A fault is not always an error to fix.** The kernel proves that the words name dead text. Whether
+anyone should change them is another question: the citing rule may have spent its effect (a
+deadline gone by, a one-off measure, a closed set of past cases). A sample read against the text in
+force puts the errors to fix at 46.5% of the fault tier (95% interval 39.7%-53.4%): see "Which faults
+are errors to fix".
+
 **Born broken** means the cited text was already out of force on the date of the citing act: the
 words named dead text the day they were written. **Broken later** means the cited text was in force
 on that date, died afterwards, and no one updated the reference. The two are never added together
@@ -354,6 +360,119 @@ penale" in an act before 24 October 1989 is the 1930 code, and the codes that re
 1865, 1889 and 1913 (civil code and civil procedure 1942, penal code and penal procedure 1931) are
 set aside as unresolved when an older act names them, because Normattiva does not serve the older
 codes.
+
+## Which faults are errors to fix
+
+The samples above measure the reading: that the words name that provision and that the provision is
+dead. They do not ask whether the reference matters. A second sample, drawn in December 2026, asks
+that. It uses the grid [DVNS Law](https://github.com/dg996/dvns-law) published for checking its own
+results: a reference is
+**confirmed** when the citing words are in force, the cited provision is repealed or absent, no
+clause points the reference elsewhere and the citing rule still has effect; otherwise it is
+**superseded** (the citing words are no longer in force), **saved by a clause**, a **false
+positive** (with the reason), **doubtful** or **not verifiable**.
+
+- **Population and draw.** The 25,783 references of the fault tier at commit 2105361 (the rows are
+  the same at cd18eb2). 200 rows, shared among the results in proportion to their size and rounded;
+  within a result, the rows with the smallest SHA-256 of seed, result and id (seed 20261216). Up to
+  the rounding every reference had the same chance of being drawn, so the shares of the sample
+  estimate those of the whole tier; the 25 references to an article the act never had were too few
+  for a row. The block below also gives the estimate weighted by each result's own size. To draw the
+  sample again: `git show cd18eb2:results/state/findings.csv > findings-cd18eb2.csv`, then
+  `python3 -I tools/state/sample.py --draw findings-cd18eb2.csv`, which fails if the draw is not the
+  one read.
+- **Reading.** The 429 acts involved (citing, cited and repealing acts) were downloaded again from
+  Normattiva, text in force on 16 December 2026, one request every two seconds, each by its
+  Gazzetta date and *codice redazionale* (the URN resolver can serve another act with the same
+  number and year). Each row was read in full by Claude (an AI, not a person), in this order: the
+  citing words are still in force; the cited provision is repealed or absent today; no redirect
+  clause in the repealing act or the citing act, beyond the clauses the tools already apply; the
+  reference is read right and is not merely descriptive; the citing rule still has effect.
+- **Files.** The verdicts, each with its reason (in Italian), are in
+  [`data/state-sample.json`](../data/state-sample.json); `tools/state/sample.py` counts them into
+  [`results/state/sample.json`](../results/state/sample.json). The record of each download (address,
+  size, SHA-256) is in [`data/sources-state-sample.json`](../data/sources-state-sample.json); the
+  texts themselves are not committed.
+
+<!-- sample -->
+Sample: 200 of the 25,783 references of the fault tier at commit 2105361, seed 20261216, read against Normattiva's text in force on 2026-12-16.
+
+| Verdict | Rows | Share (95% interval) | Implied over the 25,783 |
+|---|--:|--:|--:|
+| **confirmed** | 93 | 46.5% (39.7%-53.4%) | 11,989 (10,241-13,772) |
+| of which in a rule still applied | 39 | 19.5% (14.6%-25.5%) | 5,028 (3,766-6,586) |
+| of which in a rule overtaken in practice | 54 | 27.0% (21.3%-33.5%) | 6,961 (5,498-8,649) |
+| false positive | 104 | 52.0% (45.1%-58.8%) | 13,407 (11,629-15,166) |
+| of which a spent rule | 89 | 44.5% (37.8%-51.4%) | 11,473 (9,741-13,259) |
+| of which for another reason | 15 | 7.5% (4.6%-12.0%) | 1,934 (1,185-3,095) |
+| doubtful | 3 | 1.5% (0.5%-4.3%) | 387 (132-1,113) |
+| saved by a clause | 0 | 0.0% (0.0%-1.9%) | 0 (0-486) |
+| superseded | 0 | 0.0% (0.0%-1.9%) | 0 (0-486) |
+| not verifiable | 0 | 0.0% (0.0%-1.9%) | 0 (0-486) |
+
+The rows are shared among the results in proportion to their size, rounded. Weighting each result by its own size instead gives 11,940 confirmed, 4,966 of them in a rule still applied (the 25 that cite an article the act never had drew no row and are left out).
+
+The checks the tools make (the citing words in force, the cited provision repealed or absent, no redirect clause, the reference read right and not an enacting formula or a description) hold in 187 of 200 rows (93.5%, 89.2%-96.2%).
+
+| Why a false positive | Rows |
+|---|--:|
+| spent: one-off | 32 |
+| spent: deadline | 24 |
+| spent: closed class | 21 |
+| spent: past years | 12 |
+| enacting formula | 4 |
+| descriptive | 6 |
+| misread | 3 |
+| delegation exercised | 2 |
+
+| Result | Read | Confirmed |
+|---|--:|--:|
+| cites an act repealed in full | 150 | 64 |
+| cites a repealed article | 41 | 22 |
+| cites a repealed comma | 7 | 5 |
+| cites a comma the article does not have | 2 | 2 |
+
+| Citing act made | Read | Confirmed | Share (95% interval) |
+|---|--:|--:|--:|
+| until 1945 | 29 | 14 | 48.3% (31.4%-65.6%) |
+| 1946-1969 | 71 | 22 | 31.0% (21.4%-42.5%) |
+| 1970-1989 | 45 | 19 | 42.2% (29.0%-56.7%) |
+| from 1990 | 55 | 38 | 69.1% (56.0%-79.7%) |
+<!-- /sample -->
+
+What the sample shows:
+
+- **The checks the tools make hold in 187 of 200 rows.** In every row the citing words were still in
+  force and the provision as the tools read it was repealed or absent, and no row was saved by a
+  clause the tools miss. 13 rows the tools should have set aside. Three were misread: twice the law
+  that converted a decree-law ("D.L. X, convertito dalla legge Y") was taken for the act cited, once
+  "art. 29, 2° comma" was read as article 2 (article 29 is there). Four are enacting formulas written
+  inside an article ("In virtù dei poteri conferiti al Governo col R.D.L. ...", "Vista la legge ... è
+  approvato il regolamento"), which the tools' rule for recitals does not catch. Six only describe,
+  or name the old rule on purpose: "istituito con ...", the list of the acts that amended a provision,
+  a decree named as a date ("successivamente al R.D. 736/1923"), a clause that removes a committee's
+  opinion, one that keeps the old rules for 1995 and before.
+- **Most false positives come from a judgement the tools do not make: whether the citing rule still
+  has effect.**
+  89 of the 200 rows sit in a rule that has spent it, and they follow four patterns the text shows. A
+  *one-off* measure: an act whose subject is one case (the transfer of one company to ENEL in
+  1963-1965, an expropriation, a declaration of public utility, the merger of two municipalities, a
+  census). A *deadline* gone by: "entro sei mesi dall'entrata in vigore", "sino a tutto l'anno 1951",
+  "comunque non oltre il 31 dicembre 2005". A *closed class* of past cases: "in servizio alla data
+  del 1° maggio 1948", seamen who sailed "dal 10 giugno 1940 all'8 maggio 1945". *Past years* the
+  spent tier misses: "esercizi 1912-13 ... 1923-24", unnumbered commi of the budget laws of 1979 and
+  1984, staff agreements for past three-year periods. Two more cite the criteria of a delegation
+  already exercised.
+- **Many confirmed references are in rules overtaken in practice** (54 of 93): in force on paper, with
+  no term in their words, but about bodies that no longer exist or procedures since replaced. They
+  are broken references all the same, and weigh less than one in a rule applied every day.
+- **Recent acts are confirmed most often.** 69% of the rows in acts made from 1990 on are confirmed,
+  against 31% in acts of 1946-1969, whose one-off measures of the post-war years are mostly spent.
+
+The limits: one reader, and no second reading; 200 rows, so each share is known to within about seven
+points either way, and the smaller results hardly at all; redirect clauses looked for in the
+repealing and the citing act only; and only state law. The regional fault tier has not been sampled
+this way.
 
 ## Limits
 

@@ -41,6 +41,7 @@ python3 -I tools/state/findings.py                           # again, with those
 python3 -I tools/state/gen_lean.py                           # write StateGen/** and results/state/**
 lake build StateGen                                          # every state act
 lake env lean AuditState.lean > results/state/axioms.txt     # axiom audit
+python3 -I tools/state/sample.py                             # the sample read against the text in force (data/state-sample.json)
 python3 -I tools/state/report.py --write                     # the numbers in docs/state.md
 ```
 
