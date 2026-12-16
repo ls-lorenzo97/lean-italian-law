@@ -281,6 +281,7 @@ def main() -> None:
     ix = ixm.load()
     acts = ix["acts"]
     rows = [json.loads(line) for line in gzip.open(os.path.join(MODEL, "findings.jsonl.gz"), "rt", encoding="utf-8")]
+    check_keys(rows)  # before anything is removed
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     modules, audit = [], []
@@ -424,13 +425,21 @@ def main() -> None:
           f"{len(trows)} text faults, {len(audit)} theorems")
 
 
+def check_keys(rows: list) -> None:
+    """Stop unless every finding has a key and no two share one (tools/state/refkey.py): the key names the
+    row from one run to the next, the id is its number in this one."""
+    none = sum(1 for r in rows if not r.get("key"))
+    if none:
+        raise SystemExit(f"{none} finding{'s' * (none > 1)} without a key: run tools/state/refs.py "
+                         "(tools/regions/region_refs.py for the regions) and the findings tool again")
+    shared = {k: n for k, n in Counter(r["key"] for r in rows).items() if n > 1}
+    if shared:
+        raise SystemExit(f"{len(shared)} key{'s' * (len(shared) > 1)} shared by {sum(shared.values())} findings, "
+                         f"e.g. {sorted(shared)[:3]}")
+
+
 def write_results(rows, trows, keys, acts, judged, unreadable=0) -> None:
     os.makedirs(RESULTS, exist_ok=True)
-    # the key names the row from one run to the next (findings.py); the id is its number in this one
-    shared = [k for k, n in Counter(r.get("key") or "" for r in rows).items() if n > 1 and k]
-    if shared or not all(r.get("key") for r in rows):
-        raise SystemExit(f"{len(shared)} findings share a key, e.g. {shared[:3]}" if shared
-                         else "findings without a key: run tools/state/findings.py again")
     cols = ["id", "key", "tier", "result", "timing", "citing", "article", "comma", "target", "d",
             "target_comma", "detail", "repealer", "repeal_date", "cured_by", "how", "context"]
     with open(os.path.join(RESULTS, "findings.csv"), "w", newline="") as f:

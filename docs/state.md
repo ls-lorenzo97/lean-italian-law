@@ -245,7 +245,7 @@ give. The last rule keeps "broken later" honest: a 1990 law whose comma was rewr
 cite an act repealed in 2010 is not counted as broken later.
 
 **The key.** Every row of [`results/state/findings.csv`](../results/state/findings.csv) carries a
-`key`, built by [`tools/state/findings.py`](../tools/state/findings.py) from the reference itself:
+`key`, built by [`tools/state/refkey.py`](../tools/state/refkey.py) from the reference itself:
 
 ```
 CITING[~annP][~artA][~comC]->TARGET[~artD[~comE]][#N]
@@ -254,20 +254,23 @@ CITING[~annP][~artA][~comC]->TARGET[~artD[~comE]][#N]
 `decreto:2010-09-10;249~art15~com13->legge:1997-12-27;449~art51~com6` is the reference of art. 15,
 comma 13, of D.M. 10 settembre 2010, n. 249 to art. 51, comma 6, of l. 449/1997. The acts are written
 as in the `citing` and `target` columns, the articles and commi as
-[`tools/desig.py`](../tools/desig.py) shows a designation ("Art. 3-bis." is `3-bis`); a label that
-is not a designation is written in lower case ("Articolo unico" is `unico`). `~ann2` says the citing
-words stand in the second text annexed to the act, by its place in the parsed act, and the act's own
-articles write nothing: art. 30 of a regulation annexed to a decree is not art. 30 of the decree.
-`#N` is written where one comma holds more than one reference to the same provision that the tools
-judged dead, and says which of them the row is, in the order of the file. A reference set aside as
-historical is not a row but keeps its place, so a `#2` can stand without a `#1`, and the others keep
-their number whatever a later run makes of it. Where the commi of an article carry no number, the
-count runs over the article.
+[`tools/desig.py`](../tools/desig.py) shows a designation ("Art. 3-bis." is `3-bis`). Comma 01, which
+an amendment put before comma 1, stays `01`. A label that is not a designation is written in lower
+case ("Articolo unico" is `unico`). `~ann2` says the citing words stand in the second text annexed to
+the act, by its place in the parsed act, and the act's own articles write nothing: art. 30 of a
+regulation annexed to a decree is not art. 30 of the decree.
+
+`#N` is written where the comma names the same provision more than once, and says which time the row
+is, in the order of the words. Every time counts, whatever the tools made of it. A time that is no
+finding (it stands in quoted words, or in a range that holds) is no row but keeps its place, so a `#2`
+can stand without a `#1`, and the number of a row does not depend on how the other times are judged.
+Where the commi of an article carry no number, the count runs over the article.
 
 The `id` is the row's number in one run. The Lean files name each finding by it, and it moves
 whenever the findings are generated again: quote a row by its key. The key changes when an amendment
-renumbers the citing article or comma, or writes the same reference once more in the same comma, and
-when the tools read the reference differently (another target, another part).
+renumbers the citing article or comma or names the same provision once more in the same comma, and
+when the tools read the comma differently (another target, another part, one more reference found).
+In a shell the key goes between single quotes: it holds `;` and `>`.
 
 ## How each finding is proved
 

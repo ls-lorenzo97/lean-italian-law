@@ -57,17 +57,9 @@ refs.py (not historical) gets:
            N. 36"), with its date; when the note says an act "HA CONFERMATO
            L'ABROGAZIONE", that act's date only bounds the repeal from above
 
-  key      the reference itself, so that a row keeps its name at the next run (the
-           id is a row number and moves):
+  key      the reference itself, as tools/state/refs.py wrote it (tools/state/refkey.py):
              CITING[~annP][~artA][~comC]->TARGET[~artD[~comE]][#N]
-           the citing act; "~ann2" when the words stand in the second text annexed
-           to it, by its place in the parsed act (nothing for the act's own
-           articles); the citing article and comma, and the article and comma
-           named, as tools/desig.py shows a designation ("Art. 3-bis." is "3-bis");
-           "#N" when the same comma holds more than one reference the tools judged
-           dead to the same provision: its place among them, in this file's order.
-           One set aside as historical is no row but keeps its place, so that the
-           others keep theirs whatever a later run makes of it
+           It names the row from one run to the next; the id is a row number and moves
 
 Writes data/model/state/findings.jsonl.gz (one finding per line) and
 data/model/state/findings-summary.json.
@@ -83,7 +75,6 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-import desig  # noqa: E402  (tools/desig.py)
 import index as ixm  # noqa: E402
 import refs  # noqa: E402
 from actref import _ACT, _from_match  # noqa: E402
@@ -305,51 +296,6 @@ def add_days(date: str, n: int) -> str:
     return d.isoformat()
 
 
-_NOT_PLAIN = re.compile(r"[^0-9a-z.\-/]+")
-
-
-def _label(label: str, article: bool) -> str:
-    """A citing article's or comma's label as the key writes it: "Art. 3 bis" is "3-bis" and "13." is "13",
-    as tools/desig.py shows a designation. A label that is not one ("Articolo unico", "A)") is written in
-    lower case, with hyphens for spaces and no other sign; an empty label gives ""."""
-    s = (label or "").strip()
-    if article:
-        s = re.sub(r"^art(?:icolo|\.)?\s*", "", s, flags=re.I)
-    s = s.rstrip(". ")
-    if s[:1].isdigit():  # a letter is a letter: "C." is not the Roman numeral
-        try:
-            return desig.show(desig.parse_desig(s))
-        except ValueError:
-            pass
-    return _NOT_PLAIN.sub("", re.sub(r"\s+", "-", s.lower())).strip(".-")
-
-
-def reference_key(f: dict) -> str:
-    """The reference a finding is about: the citing act, its part, article and comma, and the act, article
-    and comma they name. number_keys adds the place where one comma holds it more than once."""
-    k = f["citing"] + ("~ann%d" % f["part"] if f.get("part") else "")
-    a, c = _label(f.get("article"), True), _label(f.get("comma"), False)
-    k += ("~art" + a if a else "") + ("~com" + c if c else "") + "->" + (f.get("target") or "")
-    if f.get("d"):
-        k += "~art" + desig.show(tuple(f["d"]))
-        tc = f.get("target_comma")
-        if tc:  # [6, 1] is comma 6 and [25, 2] comma 25-bis
-            k += "~com" + desig.show((tc[0], tc[1] if tc[1] > 1 else 0, 0, 0))
-    return k
-
-
-def number_keys(keys: list) -> list:
-    """The keys of a list of references in order: each one's own, with "#1", "#2", ... where two or more of
-    the list share it. A reference that stands alone carries no number: if a later run finds a second one,
-    the first changes its key, and whatever was stored under the old one stops joining instead of joining
-    the wrong reference."""
-    total, seen, out = collections.Counter(keys), collections.Counter(), []
-    for k in keys:
-        seen[k] += 1
-        out.append(k + ("#%d" % seen[k] if total[k] > 1 else ""))
-    return out
-
-
 def main() -> None:
     import apart  # what is reported apart from the faults; it reads the corpus through refs, like run()
     ix = ixm.load()
@@ -380,19 +326,20 @@ def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, wor
             key, art_e, comma_e, target, d, comma, _ = rec
             if target:
                 cures[target].append((key, tuple(d) if d else None, art_e, cure_scope(rec) if cure_scope else None))
-    out, aside, summary = [], [], collections.Counter()
+    out, summary = [], collections.Counter()
     for path in sorted(glob.glob(os.path.join(refs_dir, "*.findings.jsonl.gz"))):
         for line in gzip.open(path, "rt", encoding="utf-8"):
             f = json.loads(line)
-            f["_at"] = len(out) + len(aside)  # its place in the files
-            citing_date = acts[f["citing"]].date if f["citing"] in acts else ""
             if f["historical"]:
-                aside.append(dict(f, citing_date=citing_date))  # no finding, but it keeps its place (key)
                 continue
+            if not f.get("key"):
+                raise SystemExit(f"{path}: a reference without a key: run tools/state/refs.py again "
+                                 "(tools/regions/region_refs.py for the regions)")
             target = f["target"]
             d = tuple(f["d"]) if f["d"] else None
             res = f["result"]
             ta = acts.get(target)
+            citing_date = acts[f["citing"]].date if f["citing"] in acts else ""
             rkey, rdate, confirmed = None, None, False
             if res in ("act-repealed", "article-repealed", "comma-repealed", "act-repeal-listed"):
                 rkey, rdate, confirmed = repealer(f["detail"])
@@ -423,17 +370,7 @@ def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, wor
                       "repealer": rkey, "repeal_date": rdate, "timing": timing, "cured_by": cured_by, "tier": tier})
             out.append(f)
             summary[(tier, res, timing)] += 1
-
-    def order(f):
-        return (f["citing_date"], f["citing"], f.get("art_e") or "", f.get("comma_e") or "")
-
-    # the key of each finding: its place is counted among the findings and the references set aside as
-    # historical together, in the order the findings are sorted in and, within it, the order of the files
-    every = sorted(out + aside, key=lambda f: (order(f), f["_at"]))
-    for f, k in zip(every, number_keys([reference_key(f) for f in every])):
-        f["key"] = k
-        del f["_at"]
-    out.sort(key=order)
+    out.sort(key=lambda f: (f["citing_date"], f["citing"], f.get("art_e") or "", f.get("comma_e") or ""))
     with gzip.open(os.path.join(model_dir, "findings.jsonl.gz"), "wt", encoding="utf-8") as o:
         for i, f in enumerate(out):
             f["id"] = "%s%06d" % (prefix, i + 1)
