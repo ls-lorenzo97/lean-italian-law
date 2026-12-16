@@ -48,7 +48,7 @@ import os
 import re
 import shutil
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
@@ -426,7 +426,12 @@ def main() -> None:
 
 def write_results(rows, trows, keys, acts, judged, unreadable=0) -> None:
     os.makedirs(RESULTS, exist_ok=True)
-    cols = ["id", "tier", "result", "timing", "citing", "article", "comma", "target", "d",
+    # the key names the row from one run to the next (findings.py); the id is its number in this one
+    shared = [k for k, n in Counter(r.get("key") or "" for r in rows).items() if n > 1 and k]
+    if shared or not all(r.get("key") for r in rows):
+        raise SystemExit(f"{len(shared)} findings share a key, e.g. {shared[:3]}" if shared
+                         else "findings without a key: run tools/state/findings.py again")
+    cols = ["id", "key", "tier", "result", "timing", "citing", "article", "comma", "target", "d",
             "target_comma", "detail", "repealer", "repeal_date", "cured_by", "how", "context"]
     with open(os.path.join(RESULTS, "findings.csv"), "w", newline="") as f:
         w = csv.writer(f)

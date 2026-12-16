@@ -244,6 +244,31 @@ Normattiva's amendment brackets "((...))", put there by a later act whose date t
 give. The last rule keeps "broken later" honest: a 1990 law whose comma was rewritten in 2015 to
 cite an act repealed in 2010 is not counted as broken later.
 
+**The key.** Every row of [`results/state/findings.csv`](../results/state/findings.csv) carries a
+`key`, built by [`tools/state/findings.py`](../tools/state/findings.py) from the reference itself:
+
+```
+CITING[~annP][~artA][~comC]->TARGET[~artD[~comE]][#N]
+```
+
+`decreto:2010-09-10;249~art15~com13->legge:1997-12-27;449~art51~com6` is the reference of art. 15,
+comma 13, of D.M. 10 settembre 2010, n. 249 to art. 51, comma 6, of l. 449/1997. The acts are written
+as in the `citing` and `target` columns, the articles and commi as
+[`tools/desig.py`](../tools/desig.py) shows a designation ("Art. 3-bis." is `3-bis`); a label that
+is not a designation is written in lower case ("Articolo unico" is `unico`). `~ann2` says the citing
+words stand in the second text annexed to the act, by its place in the parsed act, and the act's own
+articles write nothing: art. 30 of a regulation annexed to a decree is not art. 30 of the decree.
+`#N` is written where one comma holds more than one reference to the same provision that the tools
+judged dead, and says which of them the row is, in the order of the file. A reference set aside as
+historical is not a row but keeps its place, so a `#2` can stand without a `#1`, and the others keep
+their number whatever a later run makes of it. Where the commi of an article carry no number, the
+count runs over the article.
+
+The `id` is the row's number in one run. The Lean files name each finding by it, and it moves
+whenever the findings are generated again: quote a row by its key. The key changes when an amendment
+renumbers the citing article or comma, or writes the same reference once more in the same comma, and
+when the tools read the reference differently (another target, another part).
+
 ## How each finding is proved
 
 Every reported reference is a theorem the Lean kernel checks with `decide +kernel`; the only axiom
@@ -385,8 +410,11 @@ codes.
   out of four), so 350 texts are not in the corpus, 149 of them in force. In 187 of the 337 the
   acts do not share a status, and a reference to the identifier is judged against the text kept.
   Outside three repeal lists, 151 links in 142 other acts point to such an identifier; four of
-  them are published faults (S000252, S000317, S000327, S000342), and in all four the text kept
-  is the act the words name.
+  them are published faults, and in all four the text kept is the act the words name:
+  `regio.decreto:1902-03-27;81~ann2~art30->regio.decreto:1902-01-30;29`,
+  `regio.decreto:1905-09-28;358~art2->regio.decreto:1905-01-22;38`,
+  `legge:1906-07-19;367~ann2~art37->regio.decreto:1902-01-26;22` and
+  `regio.decreto:1907-06-30;667~ann2~art86->regio.decreto:1905-02-26;71`.
 - 96 files of the exports were not read in the run these results come from. A download of 10
   December 2026 shows what they are. 25 of them hold their XML as base64 text (22 acts; decreto legislativo 25 settembre 2026, n. 186 and decreto-legge 16
   ottobre 2026, n. 185 are in no other file). The reader now decodes them, but the results on this

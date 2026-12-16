@@ -4,7 +4,7 @@ Corrections and additions are welcome: a finding that is wrong, a reference the 
 
 ## Reporting a wrong finding
 
-Open an issue and quote the row: the citing act, article and comma, the target, and the commit you read it at. The `id` alone is not enough: it is a position in a sorted list and moves when the findings are generated again ([#3](https://github.com/ls-lorenzo97/lean-italian-law/issues/3)). Say what the source shows, with its address and the day you read it.
+Open an issue and quote the row by its `key`, with the commit you read it at. The key is the reference itself (the citing act, article and comma, and what they cite), so it names the same row after the findings are generated again; the `id` is the row's number in one run and moves ([docs/state.md](docs/state.md), "The key"). Say what the source shows, with its address and the day you read it.
 
 ## Proposing a change
 
