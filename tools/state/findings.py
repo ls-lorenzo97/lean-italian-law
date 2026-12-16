@@ -84,7 +84,8 @@ MODEL = os.path.join(ROOT, "data", "model", "state")
 REFS = os.path.join(MODEL, "refs")
 REVIEWS = os.path.join(ROOT, "data", "state-reviews.json")
 VIGENZA = os.path.join(ROOT, "data", "state-vigenza.json")
-DATES = os.path.join(ROOT, "data", "state-dates.json")
+DATES = os.path.join(ROOT, "data", "state-dates.jsonl")
+DATES_PAGES = os.path.join(ROOT, "data", "state-dates-pages.jsonl")
 CURES = os.path.join(ROOT, "data", "state-cures.json")
 
 
@@ -259,26 +260,12 @@ def _comma(c) -> str:
     return "" if not c else str(c[0]) + ("-" + _RANK[c[1]] if c[1] > 1 and c[1] in _RANK else "")
 
 
-def dates_keys(rows: list) -> list:
-    """For each finding, the key its dates are read and stored under, or None when it has none: a fault of a
-    result in DATED whose target names an article. The key is the reference: citing act, article and comma,
-    target act, article and comma, and "#n" when the same reference stands more than once in one comma, in
-    the order of the list. Built from the published columns, so it lacks the citing act's part (#3)."""
-    seen, out = collections.Counter(), []
-    for r in rows:
-        if r["tier"] != "fault" or r["result"] not in DATED:
-            out.append(None)
-            continue
-        d, tc = _list(r["d"]), _list(r.get("target_comma"))
-        base = (r["citing"], r["article"], r["comma"] or "", r["target"], json.dumps(d), json.dumps(tc))
-        seen[base] += 1
-        ca, ta = _article(r["article"]), _designation(d) if d else ""
-        if not ca or not ta:
-            out.append(None)
-            continue
-        out.append((f"{r['citing']}~art{ca}|{r['comma'] or ''}|{r['target']}~art{ta}|{_comma(tc)}", base, seen[base]))
-    total = collections.Counter(k[1] for k in out if k)
-    return [None if k is None else k[0] + (f"#{k[2]}" if total[k[1]] > 1 else "") for k in out]
+def dated(f: dict) -> bool:
+    """Whether tools/state/dates.py dates this finding: a fault of a result in DATED whose citing article and
+    named article have a form in Normattiva's URN. Its dates are stored under its key."""
+    d = _list(f["d"])
+    return (f["tier"] == "fault" and f["result"] in DATED and bool(d)
+            and bool(_article(f["article"])) and bool(_designation(d)))
 
 
 def load_dates(path: str = DATES) -> dict:
@@ -286,8 +273,8 @@ def load_dates(path: str = DATES) -> dict:
     if not os.path.exists(path):
         return {}
     with open(path, encoding="utf-8") as f:
-        doc = json.load(f)
-    return {r["key"]: {c: r.get(c) for c in DATE_COLUMNS} for r in doc["references"]}
+        rows = [json.loads(line) for line in f]
+    return {r["key"]: {c: r.get(c) for c in DATE_COLUMNS} for r in rows}
 
 
 def timing_of(res: str, citing_date: str, rdate, confirmed: bool, inserted: bool, in_force) -> str:
@@ -439,10 +426,10 @@ def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, wor
             summary[(tier, res, timing)] += 1
     out.sort(key=lambda f: (f["citing_date"], f["citing"], f.get("art_e") or "", f.get("comma_e") or ""))
     if dates is not None:
-        for f, k in zip(out, dates_keys(out)):
-            got = dates.get(k) or {}
-            f.update({c: got.get(c) for c in DATE_COLUMNS})
-            if k and not got:
+        for f in out:
+            got = dates.get(f["key"]) if dated(f) else {}
+            f.update({c: (got or {}).get(c) for c in DATE_COLUMNS})
+            if got is None:
                 f["undated"] = "not read"
     with gzip.open(os.path.join(model_dir, "findings.jsonl.gz"), "wt", encoding="utf-8") as o:
         for i, f in enumerate(out):

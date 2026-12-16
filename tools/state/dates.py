@@ -1,6 +1,6 @@
 """The dates of a reference to dead text: when the citing words took effect and when the cited text ended.
 
-  python3 -I tools/state/dates.py                       read what data/state-dates.json lacks
+  python3 -I tools/state/dates.py                       read what data/state-dates.jsonl lacks
   python3 -I tools/state/dates.py --sample 300          a sample of the references not yet read
                                                         (seed 20261213 unless --seed)
   python3 -I tools/state/dates.py --list                only list the references it lacks
@@ -26,12 +26,14 @@ Normattiva dates a version per article, so S moves when any comma of the citing 
 words_from doesn't. D, the day the pages are asked for, is the day findings.csv's text was downloaded.
 
 Reads the findings of the model (data/model/state/findings.jsonl.gz) or, when the model is not there,
-the published ones (results/state/findings.csv). Writes data/state-dates.json, which findings.py reads:
-every page read (address, day asked, the window it states, SHA-256, day read, what it showed) and, per
-reference, the dates and the facts each page gave it. The pages are kept in data/raw/state/dates/ (not
-committed; DATES_RAW names another folder). One request every 2 seconds; DATES_OFFLINE=1 forbids any;
-DATES_USER_AGENT replaces the User-Agent. A refusal (403, 409, 429, 5xx, the site's block page or a
-network error) stops the run with no retry; what was read before it is kept.
+the published ones (results/state/findings.csv), and joins them by their key (findings.py, 'key'). Writes
+data/state-dates.jsonl, which findings.py reads: one reference per line, sorted by key, with D, the dates
+and the facts each page gave it; and data/state-dates-pages.jsonl: one page per line, sorted by address,
+with the day asked, the window it states, SHA-256, the day read and what it showed. A page fetched on
+another day can hash differently: --replay decides from these readings. The pages are kept in
+data/raw/state/dates/ (not committed; DATES_RAW names another folder). One request every 2 seconds;
+DATES_OFFLINE=1 forbids any; DATES_USER_AGENT replaces the User-Agent. A refusal (403, 409, 429, 5xx,
+the site's block page or a network error) stops the run with no retry; what was read before it is kept.
 
 Source: Normattiva (https://www.normattiva.it), Istituto Poligrafico e Zecca dello Stato, licenza CC BY 4.0.
 """
@@ -63,6 +65,10 @@ UA = os.environ.get("DATES_USER_AGENT") or "Mozilla/5.0 (compatible; open-data r
 GAP = 2.0
 STEPS = 10
 PRINTED = ("printed", "unlocated")
+# the notes are in capitals; a run of capitals, digits and punctuation can't take in the lower-case text of a comma
+_CAPS = r"[A-Z0-9 .,;:'\u2019/]"
+_CONFIRMED = _CAPS + r"{0,200}?HA\s+CONFERMATO\s+L['\u2019]\s*ABROGAZIONE\s+DEL\s+PRESENTE\s+"
+_COMMA_NOTE = r"COMMA\s+(?:ABROGATO|SOPPRESSO)" + _CAPS + "*"
 TIMING = {"ended_after_source": "broken later", "ended_before_source": "born broken",
           "ended_on_source_date": "same day", "printed_after_source": "not yet in force"}
 
@@ -88,7 +94,8 @@ def norm_words(s: str) -> str:
     s = html.unescape(s).lower().replace("\u2019", "'").replace("\u00a0", " ")
     for a, b in (("à", "a'"), ("è", "e'"), ("é", "e'"), ("ì", "i'"), ("ò", "o'"), ("ù", "u'")):
         s = s.replace(a, b)
-    return re.sub(r"\s+", "", s)
+    # words a later act put in stand inside "((...))" in one version and without them in another
+    return re.sub(r"\s+", "", s).replace("((", "").replace("))", "")
 
 
 def read_page(body: bytes, article: str) -> dict:
@@ -126,14 +133,20 @@ def read_page(body: bytes, article: str) -> dict:
             re.search(r"(?:ARTICOLO|PROVVEDIMENTO)\s+(?:ABROGATO|SOPPRESSO)\s+[^.]*(?:\.\s*\d+)?", text)
         p["marker"] = m.group(0) if m else None
     if p["state"] == "printed":
-        # an article whose every comma is marked keeps no text of its own: d.P.R. 616/1977 art. 82
         rest = seg.split("article-heading-akn", 1)[1].split("</div>", 1)[-1] if "article-heading-akn" in seg \
             else seg.split("</h2>")[-1]
-        rest = _plain(rest)
-        marks = re.findall(r"\(\(\s*COMMA\s+(?:ABROGATO|SOPPRESSO)[^)]*\)\)", rest)
-        if marks and not re.search(r"[A-Za-z0-9]", re.sub(r"\(\([^)]*\)\)", "", rest)):
+        # the footnotes ("AGGIORNAMENTO (10) ...") follow a dashed line, and their numbers stand in the text
+        rest = re.sub(r"\(\(\s*\d+\s*\)\)|\(\d+\)", "", _plain(rest).split("-----")[0])
+        # "((IL D. LGS. 30 MARZO 2001, N. 165 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE ARTICOLO))": l. 93/1983 art. 6
+        whole = re.fullmatch(r"\W*(" + _CONFIRMED + r"(?:ARTICOLO|PROVVEDIMENTO))\W*", rest)
+        # an article whose every comma is marked keeps no text of its own (d.P.R. 616/1977 art. 82); older notes
+        # stand outside "((...))" (l. 622/1959 art. 52)
+        marks = [re.sub(r"\s+", " ", m).strip(" .") for m in re.findall(_COMMA_NOTE, rest)]
+        if whole:
+            p["state"], p["marker"] = "marker", re.sub(r"\s+", " ", whole.group(1)).strip()
+        elif marks and not re.search(r"[A-Za-z0-9]", re.sub(_COMMA_NOTE, "", rest).replace("((", "").replace("))", "")):
             p["state"] = "marker"
-            p["marker"] = " ".join(dict.fromkeys(re.sub(r"\s+", " ", x) for x in marks))
+            p["marker"] = " ".join(dict.fromkeys(marks))
     return p
 
 
@@ -144,7 +157,7 @@ def comma_state(p: dict, comma: str) -> tuple:
         return p["state"], p["marker"]
     num, _, suf = comma.partition("-")
     numpat = num + (r"\s*-?\s*" + suf if suf else "") + r"\s*\."
-    marker = r"^\W*COMMA\s+(ABROGATO|SOPPRESSO)"
+    marker = r"^\W*(?:COMMA\s+(?:ABROGATO|SOPPRESSO)|" + _CONFIRMED + r"COMMA)"
     h = p["_html"]
     for part in re.split(r'<span class="comma-num-akn">', h)[1:]:
         m = re.match(r"\s*" + numpat + r"\s*</span>", part)
@@ -157,7 +170,7 @@ def comma_state(p: dict, comma: str) -> tuple:
     m = re.search(r"(?:^|[\s(])" + numpat + r"\s", p["_text"])
     if not m:
         return ("absent" if "comma-num-akn" in h else "unlocated"), None
-    return ("marker", None) if re.match(marker, p["_text"][m.end():m.end() + 60]) else ("printed", None)
+    return ("marker", None) if re.match(marker, p["_text"][m.end():m.end() + 260]) else ("printed", None)
 
 
 # --- where the pages come from: Normattiva through a cache, or the committed readings ---
@@ -226,7 +239,7 @@ class Site:
 
 
 class Readings:
-    """The same pages from data/state-dates.json: what each page stated, and what it gave this reference."""
+    """The same pages from the committed readings: what each page stated, and what it gave this reference."""
 
     def __init__(self, pages: dict, reads: list):
         self.pages, self.reads = pages, reads
@@ -330,15 +343,26 @@ def date_of(ref: dict, src, D: dt.date) -> dict:
     out["marker"] = src.comma(after, tc)[1] or src.comma(t, tc)[1]
 
     def on(when, why):
+        """(case, None), or (None, reason) when the source leaves out the comma on that day only."""
         if when >= day(found["from"]):
-            return classify(when, E, found["from"], None)
-        return classify(when, E, found["from"], src.comma(src.read(tu, ta, when, why), tc)[0] in PRINTED)
+            return classify(when, E, found["from"], None), None
+        p = src.read(tu, ta, when, why)
+        st = src.comma(p, tc)[0]
+        if st == "absent" and p["from"]:
+            # d.l. 95/2012 art. 15 from 1-1-2017 ends at comma 11-ter; the versions around it print 25-bis
+            prev = src.read(tu, ta, day(p["from"]) - dt.timedelta(days=1), why + ", the version before")
+            if src.comma(prev, tc)[0] in PRINTED:
+                return None, "cited comma missing from Normattiva's version of that day only"
+        return classify(when, E, found["from"], st in PRINTED), None
 
-    out["timing_text"] = TIMING[on(S, "cited on text_from")]
+    case, gap = on(S, "cited on text_from")
+    out["timing_text"] = TIMING.get(case)
     if out["words_from"]:
-        out["timing_words"] = TIMING[on(day(out["words_from"]), "cited on words_from")]
+        case, gap_w = on(day(out["words_from"]), "cited on words_from")
+        out["timing_words"] = TIMING.get(case)
+        out["undated"] = gap_w or gap
     else:
-        out["undated"] = words_reason
+        out["undated"] = words_reason or gap
     return out
 
 
@@ -353,55 +377,53 @@ def load_rows() -> list:
 
 
 def words_of(context: str, number: str) -> str:
-    """The cited words: from just before the target's number nearest character 160 of the context, whole
-    words only (the published context starts 160 characters before the reference and keeps 240)."""
+    """The cited words: from just before the target's number nearest character 160 of the context to the end
+    of the reference's clause (the first ";"), whole words only. The context is first cut as gen_lean.py cuts
+    the published one (whitespace collapsed, 240 characters, starting 160 before the reference), so the model's
+    findings and the published file give the same words."""
+    context = re.sub(r"\s+", " ", context or "")[:240]
     hits = [m.start() for m in re.finditer(r"(?<![0-9])" + re.escape(number) + r"(?![0-9])", context)]
     if not hits:
         return context
     at = min(hits, key=lambda i: abs(i - 160))
     start = context.rfind(" ", 0, max(0, at - 40)) + 1 if at > 40 else 0
     end = len(context) if len(context) < 240 else context.rfind(" ") + 1 or len(context)
-    return context[start:end].strip()
+    semi = context.find(";", at)
+    return context[start:end if semi < 0 else min(end, semi)].strip()
 
 
 def references(rows: list) -> list:
-    """[(key, reference)] for every finding with a key, in the order of the findings."""
+    """[(key, reference)] for every finding it dates (findings.dated), in the order of the findings."""
     out = []
-    for k, r in zip(findings.dates_keys(rows), rows):
-        if not k:
-            continue
+    for r in filter(findings.dated, rows):
         d, tc = findings._list(r["d"]), findings._list(r.get("target_comma"))
-        out.append((k, {"citing_urn": "urn:nir:stato:" + r["citing"], "citing_article": findings._article(r["article"]),
+        out.append((r["key"], {"citing_urn": "urn:nir:stato:" + r["citing"], "citing_article": findings._article(r["article"]),
                         "target_urn": "urn:nir:stato:" + r["target"], "target_article": findings._designation(d),
                         "comma": findings._comma(tc), "words": words_of(r.get("context") or "", str(d[0]))}))
     return out
 
 
+def _lines(path: str) -> list:
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(line) for line in f]
+
+
 def load() -> dict:
-    if os.path.exists(findings.DATES):
-        with open(findings.DATES, encoding="utf-8") as f:
-            return json.load(f)
-    return {"pages": [], "references": []}
+    return {"pages": _lines(findings.DATES_PAGES), "references": _lines(findings.DATES)}
 
 
-def save(doc: dict, D: str) -> None:
-    out = {
-        "about": "For each fault whose target names an article: the day the citing article's present text took "
-                 "effect (text_from), the first day the cited words stand in it (words_from), the first day "
-                 "Normattiva no longer prints the cited provision (target_ended), and when the reference broke on "
-                 "each of the two days. Read by tools/state/dates.py from Normattiva's article pages on D and "
-                 "the versions before it. pages: every page read, with the window it states and its SHA-256. "
-                 "references: per reference, the dates and what each page gave it. A page fetched on another "
-                 "day can hash differently: the replay is from these readings.",
-        "source": "Normattiva (https://www.normattiva.it), Istituto Poligrafico e Zecca dello Stato, CC BY 4.0",
-        "D": D,
-        "pages": sorted(doc["pages"], key=lambda p: p["url"]),
-        "references": sorted(doc["references"], key=lambda r: r["key"]),
-    }
-    with open(findings.DATES + ".tmp", "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
-        f.write("\n")
-    os.replace(findings.DATES + ".tmp", findings.DATES)
+def _write(path: str, rows: list) -> None:
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    os.replace(path + ".tmp", path)
+
+
+def save(doc: dict) -> None:
+    _write(findings.DATES_PAGES, sorted(doc["pages"], key=lambda p: p["url"]))
+    _write(findings.DATES, sorted(doc["references"], key=lambda r: r["key"]))
 
 
 PAGE_FIELDS = ("url", "asked", "status", "from", "to", "sha256", "read_on", "state", "heading", "marker")
@@ -410,10 +432,9 @@ PAGE_FIELDS = ("url", "asked", "status", "from", "to", "sha256", "read_on", "sta
 def replay(doc: dict, refs: dict) -> list:
     """Every committed reference decided again from the committed readings: [(key, column, file, replay)]."""
     pages = {p["url"]: dict(p, _text="", _html="") for p in doc["pages"]}
-    D = dt.date.fromisoformat(doc["D"])
     bad = []
     for r in doc["references"]:
-        got = date_of(refs[r["key"]], Readings(pages, r["reads"]), D)
+        got = date_of(refs[r["key"]], Readings(pages, r["reads"]), dt.date.fromisoformat(r["D"]))
         bad += [(r["key"], c, r.get(c), got[c]) for c in findings.DATE_COLUMNS + ("marker",) if r.get(c) != got[c]]
     return bad
 
@@ -434,9 +455,10 @@ def main() -> None:
         for b in bad[:20]:
             print(*b)
         sys.exit(1 if bad else 0)
-    D = a.on or doc.get("D") or dt.date.today().isoformat()
-    if doc.get("D") and doc["D"] != D:
-        sys.exit(f"data/state-dates.json was read on D {doc['D']}, not {D}")
+    was = {r["D"] for r in doc["references"]}
+    D = a.on or min(was, default=None) or dt.date.today().isoformat()
+    if was - {D}:
+        sys.exit(f"data/state-dates.jsonl was read on D {', '.join(sorted(was))}, not {D}")
     have = {r["key"] for r in doc["references"]}
     todo = [x for x in refs if x[0] not in have]
     if a.sample:
@@ -452,15 +474,15 @@ def main() -> None:
         for i, (k, ref) in enumerate(todo):
             site.log = []
             got = date_of(ref, site, dt.date.fromisoformat(D))
-            doc["references"].append(dict(key=k, **got, reads=site.log))
+            doc["references"].append(dict(key=k, D=D, **got, reads=site.log))
             for url in {x["url"] for x in site.log} - kept:
                 doc["pages"].append({f: site.pages[url][f] for f in PAGE_FIELDS})
                 kept.add(url)
             if i % 25 == 24 or i == len(todo) - 1:
-                save(doc, D)
+                save(doc)
                 print(i + 1, "/", len(todo), site.requests, "requests", flush=True)
     except Refused as e:
-        save(doc, D)
+        save(doc)
         sys.exit(f"stopped after {site.requests} requests: {e}")
 
 

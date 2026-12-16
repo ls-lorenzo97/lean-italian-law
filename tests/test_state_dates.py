@@ -1,11 +1,13 @@
-"""tools/state/dates.py: reading Normattiva's article pages for the dates of a reference, and the key the
-dates are joined on. The pages under tests/fixtures/state/ are the eight the reader read for S038089 and
-for one reference whose citing article Normattiva doesn't serve, and art. 2 of l. 349/1989 on D, named as
-the reader's cache names them."""
+"""tools/state/dates.py: reading Normattiva's article pages for the dates of a reference, and the findings
+the dates are joined to. The pages under tests/fixtures/state/ are named as the reader's cache names them:
+the eight the reader read for S038089 and for one reference whose citing article Normattiva doesn't serve,
+art. 2 of l. 349/1989 on D, the two repeal notes that say a later act confirmed the repeal (art. 6 of
+l. 93/1983, art. 3 of l. 537/1993), art. 52 of l. 622/1959 on D and the version before, and every page
+the reader reads for S031372 and S039680."""
 import datetime as dt
 import gzip
-import json
 import os
+import re
 import shutil
 import sys
 
@@ -94,20 +96,77 @@ def test_the_readings_alone_give_the_same_dates(site):
     assert DT.date_of(S038089, DT.Readings(pages, site.log), D) == got
 
 
-def test_the_key_numbers_a_reference_only_when_it_stands_twice():
-    row = {"tier": "fault", "result": "comma-repealed", "citing": "legge:2000-01-01;1", "article": "Art. 3-bis.",
-           "comma": "2.", "target": "legge:1990-01-01;9", "d": "[4, 2, 0, 0]", "target_comma": "[1, 1]"}
-    other = dict(row, target_comma="[2, 1]")
-    keys = F.dates_keys([row, other, dict(row, tier="cured"), row, dict(row, d="")])
-    base = "legge:2000-01-01;1~art3bis|2.|legge:1990-01-01;9~art4bis|1"
-    assert keys == [base + "#1", "legge:2000-01-01;1~art3bis|2.|legge:1990-01-01;9~art4bis|2", None, base + "#2", None]
+def test_a_repeal_the_note_says_a_later_act_confirmed_is_a_repeal(site):
+    p = site.read("urn:nir:stato:legge:1983-03-29;93", "6", D, "t")
+    assert p["state"] == "marker"
+    assert p["marker"] == "IL D. LGS. 30 MARZO 2001, N. 165 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE ARTICOLO"
+    p = site.read("urn:nir:stato:legge:1993-12-24;537", "3", D, "t")
+    assert [DT.comma_state(p, c)[0] for c in ("4", "5", "6", "7")] == ["printed", "marker", "marker", "printed"]
+    assert "HA CONFERMATO L'ABROGAZIONE DEL PRESENTE COMMA" in DT.comma_state(p, "5")[1]
+
+
+def test_an_article_whose_every_comma_carries_a_note_outside_the_brackets_is_repealed(site):
+    p = site.read("urn:nir:stato:legge:1959-07-24;622", "52", D, "t")
+    assert p["state"] == "marker" and "D.LGS. 13 DICEMBRE 2010, N. 212" in p["marker"]
+    p = site.read("urn:nir:stato:legge:1959-07-24;622", "52", dt.date(2010, 12, 15), "t")
+    assert (p["state"], p["to"]) == ("printed", "2010-12-15")
+
+
+def test_the_words_are_the_reference_without_the_brackets_a_later_act_put_round_it(site):
+    # S031372: on D the comma reads "fermo quanto previsto ((dall'articolo 10, comma 2))"; the words stand
+    # since the act took effect, though the rest of the comma changed in 2004.
+    context = ("L'Istituto provvede ai suoi compiti con: a) i redditi del suo patrimonio, fermo quanto previsto "
+               "dall'articolo 10, comma 2; b) i contributi ordinari dello Stato, destinati alle finalita' "
+               "istituzionali della Fondazione, stanziati con determin")
+    words = DT.words_of(context, "10")
+    assert words == "patrimonio, fermo quanto previsto dall'articolo 10, comma 2"
+    assert DT.norm_words("((dall'articolo 10, comma 2))") == DT.norm_words("dall'articolo 10, comma 2")
+    act = "urn:nir:stato:decreto.legislativo:1998-01-29;20"
+    got = DT.date_of({"citing_urn": act, "citing_article": "8", "target_urn": act, "target_article": "10",
+                      "comma": "2", "words": words}, site, D)
+    assert (got["text_from"], got["words_from"], got["target_ended"]) == ("2004-02-24", "1998-02-27", "2004-02-24")
+    assert (got["timing_text"], got["timing_words"]) == ("same day", "broken later")
+
+
+def test_a_comma_one_version_leaves_out_between_two_that_print_it_is_the_sources_gap(site):
+    # S039680: comma 25-bis is printed in the versions on either side of 2017-02-23, not in that one.
+    context = ("nzioni di valutazione degli esiti delle prestazioni assistenziali e delle procedure "
+               "medico-chirurgiche nell'ambito del Servizio sanitario nazionale, di cui all'articolo 15, comma "
+               "25-bis, del decreto-legge 6 luglio 2012, n. 95, convertito, c")
+    got = DT.date_of({"citing_urn": "urn:nir:stato:decreto:2016-12-07;262", "citing_article": "2",
+                      "target_urn": "urn:nir:stato:decreto.legge:2012-07-06;95", "target_article": "15",
+                      "comma": "25-bis", "words": DT.words_of(context, "15")}, site, D)
+    assert (got["text_from"], got["words_from"], got["target_ended"]) == ("2017-02-23", "2017-02-23", "2022-03-01")
+    assert (got["timing_text"], got["timing_words"]) == (None, None)
+    assert got["undated"] == "cited comma missing from Normattiva's version of that day only"
+
+
+def test_the_model_and_the_published_file_give_the_same_words():
+    # refs.py keeps 160 characters before the reference and 200 after, as the page has them; gen_lean.py
+    # publishes them with the spaces collapsed and cut to 240
+    model = ("della  presente legge.\n  Il Ministro per la marina mercantile, salvo quanto previsto\n"
+             "dall'articolo 2 e dall'articolo 6 della presente legge, nonche'   dall'articolo 52 della legge\n"
+             "24 luglio 1959, n. 622, puo' autorizzare la sostituzione delle navi; " + "x " * 120)
+    published = re.sub(r"\s+", " ", model)[:240]
+    assert DT.words_of(model, "52") == DT.words_of(published, "52")
+    assert DT.words_of(model, "52") == ("della presente legge, nonche' dall'articolo 52 della legge 24 luglio 1959, "
+                                        "n. 622, puo' autorizzare la sostituzione delle")
+
+
+def test_the_dates_join_the_findings_by_their_key_and_only_the_faults_they_date():
+    row = {"key": "legge:2000-01-01;1~art3-bis~com2->legge:1990-01-01;9~art4-bis~com1#2", "tier": "fault",
+           "result": "comma-repealed", "citing": "legge:2000-01-01;1", "article": "Art. 3-bis.", "comma": "2.",
+           "target": "legge:1990-01-01;9", "d": "[4, 2, 0, 0]", "target_comma": "[1, 1]", "context": ""}
+    got = DT.references([row, dict(row, key="a", tier="cured"), dict(row, key="b", d=""),
+                         dict(row, key="c", d="[4, 0, 1, 0]"), dict(row, key="d", result="act-lapsed")])
+    assert [(k, r["citing_article"], r["target_article"], r["comma"]) for k, r in got] == [
+        (row["key"], "3bis", "4bis", "1")]
 
 
 def test_every_committed_reading_replays():
     if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
         pytest.skip("no readings")
-    with open(F.DATES, encoding="utf-8") as f:
-        doc = json.load(f)
+    doc = DT.load()
     refs = dict(DT.references(DT.load_rows()))
     assert all(r["key"] in refs for r in doc["references"]), "a reading whose key is no longer in the findings"
     assert DT.replay(doc, refs) == []
