@@ -453,6 +453,11 @@ Reported apart, not in the headline:
 | text:repeat | 95 / 92 | 60 | 58 | 0.886 |
 <!-- /numbers -->
 
+Every row of [`results/regions/findings.csv`](../results/regions/findings.csv) carries the `key` of
+its reference, built as for state law ([state.md](state.md), "The key"):
+`CITING[~annP][~artA][~comC]->TARGET[~artD[~comE]][#N]`. The `id` is the row's number in one run
+and moves when the findings are generated again: quote a row by its key.
+
 ## Samples
 
 The faults of each category were sampled and read in full, as for state law: groups by the dead

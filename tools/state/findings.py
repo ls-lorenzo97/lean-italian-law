@@ -57,6 +57,10 @@ refs.py (not historical) gets:
            N. 36"), with its date; when the note says an act "HA CONFERMATO
            L'ABROGAZIONE", that act's date only bounds the repeal from above
 
+  key      the reference itself, as tools/state/refs.py wrote it (tools/state/refkey.py):
+             CITING[~annP][~artA][~comC]->TARGET[~artD[~comE]][#N]
+           It names the row from one run to the next; the id is a row number and moves
+
 Writes data/model/state/findings.jsonl.gz (one finding per line) and
 data/model/state/findings-summary.json.
 """
@@ -328,6 +332,9 @@ def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, wor
             f = json.loads(line)
             if f["historical"]:
                 continue
+            if not f.get("key"):
+                raise SystemExit(f"{path}: a reference without a key: run tools/state/refs.py again "
+                                 "(tools/regions/region_refs.py for the regions)")
             target = f["target"]
             d = tuple(f["d"]) if f["d"] else None
             res = f["result"]
