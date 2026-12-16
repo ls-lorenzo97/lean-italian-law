@@ -649,9 +649,11 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
         # the link's own comma is trusted only if its words say it
         out.append({"key": key, "d": d, "comma": comma_of(t[s:e]) if comma else None, "how": ("tag", info),
                     "span": (s, e), "item": (s, e)})
-    # whole-act references (no article): links and named acts not used above
-    for ti, (s, e, h) in enumerate(tags):
-        if ti in used_tags:
+    # whole-act references (no article): links and named acts not used above. A link is left out as
+    # used when an article took its act from every piece of it: a piece left over, or a second copy
+    # of the link, still names the act, as it did when the pieces were read one by one
+    for pieces, s, e, h in whole_links(t, tags):
+        if used_tags.issuperset(pieces):
             continue
         key, frag, info = href_act(h)
         if frag:
@@ -661,6 +663,32 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
         if _CONVERTED_BY.search(t, max(0, s - 60), s):
             continue  # "decreto-legge n. 9, convertito, con modificazioni, dalla legge n. 119": the decree is meant
         out.append({"key": key, "d": None, "comma": None, "how": ("tag-act", info), "span": (s, e), "item": (s, e)})
+    return out
+
+
+def whole_links(t: str, tags: list) -> list:
+    """The links of a comma: [(the indexes of its pieces in tags, start, end, address)], in the order of tags.
+
+    A source may cut one link in pieces that carry the same address ("della" and "l.r. 79/1989", the
+    name of an act and the full stop after it, a name broken where a line ends), and may give a piece
+    twice. Pieces with the same address that overlap, touch or have only blank space between them are
+    one link, which runs from the first piece that holds a word to the last that does. Anything else
+    between them keeps them apart: "legge n. 5; legge n. 5" and "decreto n. 82 (codice
+    dell'amministrazione digitale)" are two links to one act."""
+    links, last = [], {}  # last: the link each address is building, [its pieces, where it ends so far]
+    for ti in sorted(range(len(tags)), key=lambda i: (tags[i][0], tags[i][1])):  # a source may give them out of order
+        s, e, h = tags[ti]
+        link = last.get(h)
+        if link is not None and not t[link[1]:s].strip():
+            link[0].append(ti)
+            link[1] = max(link[1], e)
+        else:
+            last[h] = link = [[ti], e]
+            links.append(link)
+    out = []
+    for pieces, _ in sorted(links, key=lambda link: min(link[0])):
+        worded = [ti for ti in pieces if re.search(r"\w", t[tags[ti][0]:tags[ti][1]])] or pieces
+        out.append((pieces, min(tags[ti][0] for ti in worded), max(tags[ti][1] for ti in worded), tags[pieces[0]][2]))
     return out
 
 

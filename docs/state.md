@@ -48,7 +48,7 @@ Corpus: 204,770 acts (80,720 live, 121,616 repealed in full, 1,725 decree-laws l
 | cites a comma the article does not have | 0 | 0 | 172 | 172 | 165 | 122 |
 | **all faults** | **429** | **23,844** | **1,510** | **25,783** | **19,539** | **11,549** |
 
-The faults sit in 9,511 live acts. Judged references: 548,018 (414,864 to an article that is there, and to its comma where the article's commi are numbered without doubt, 91,763 to a live act as a whole).
+The faults sit in 9,511 live acts. Judged references: 548,017 (414,864 to an article that is there, and to its comma where the article's commi are numbered without doubt, 91,762 to a live act as a whole).
 
 555 of the faults cite a text whose repeal was enacted before the citing act. Read in the text in force on the citing act's date (data/state-vigenza.json), 429 were already out of force (born broken), 119 were still in force (the repeal took effect later: broken later) and 7 are left without a timing.
 
@@ -284,7 +284,7 @@ The `id` is the row's number in one run. The Lean files name each finding by it,
 whenever the findings are generated again: quote a row by its key. The key changes when an amendment
 renumbers the citing article or comma or names the same provision once more in the same comma, when
 a text is annexed to the citing act before the one the words stand in, and when the tools read the
-comma differently (another target, one more reference found). In a shell the key goes between single
+comma differently (another target, one reference more or one fewer). In a shell the key goes between single
 quotes: it holds `;` and `>`.
 
 ## How each finding is proved

@@ -201,6 +201,14 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
   dell'articolo 21 octies", linked to comma 2 bis). Words that name no comma leave the link's
   comma standing.
 
+A source may cut one link in pieces that carry the same address ("della" and "l.r. 79/1989", the
+name of an act and the full stop after it, a name broken where a line ends), and the Tuscan files
+give most links twice. Pieces with the same address that overlap, touch or have only blank space
+between them are one link, read once (tools/state/refs.py). Anything else between two links to one
+act keeps them two: the items of a list, an act and its other name in brackets. Where an article
+took its act from one piece of a link, or from one copy, what is left of the link is still read as a
+reference to the act.
+
 A state act cited by a regional law is judged against Normattiva (docs/state.md), a regional law
 against its Region's source.
 
@@ -338,22 +346,22 @@ not checked for these: it may have been repealed. A live law known only in its o
 | Emilia-Romagna | 1,969 | 886 | 1,083 | 0 | 696 | 829 | 712 | 3 |
 | Friuli-Venezia Giulia | 3,916 | 0 | 0 | 3,916 | 0 | 0 | 0 | 0 |
 | Lazio | 2,841 | 1,578 | 954 | 309 | 1,570 | 1,223 | 1,004 | 15 |
-| Liguria | 2,211 | 1,336 | 859 | 16 | 1,257 | 949 | 800 | 3 |
+| Liguria | 2,211 | 1,336 | 859 | 16 | 1,257 | 948 | 800 | 3 |
 | Lombardia | 2,772 | 2,451 | 237 | 84 | 0 | 0 | 0 | 0 |
 | Marche | 2,326 | 1,327 | 999 | 0 | 1,327 | 919 | 802 | 9 |
 | Molise | 853 | 0 | 0 | 853 | 0 | 0 | 0 | 0 |
 | Piemonte | 2,982 | 1,283 | 1,698 | 1 | 1,282 | 1,029 | 861 | 8 |
 | Provincia di Bolzano | 1,519 | 0 | 0 | 1,519 | 0 | 0 | 0 | 0 |
 | Provincia di Trento | 2,731 | 1,432 | 1,299 | 0 | 752 | 444 | 328 | 7 |
-| Puglia | 2,729 | 2,039 | 690 | 0 | 2,023 | 1,020 | 769 | 29 |
+| Puglia | 2,729 | 2,039 | 690 | 0 | 2,023 | 1,000 | 769 | 29 |
 | Sardegna | 2,629 | 2,048 | 559 | 22 | 2,011 | 1,415 | 1,150 | 9 |
 | Sicilia | 3,141 | 0 | 0 | 3,141 | 0 | 0 | 0 | 0 |
-| Toscana | 3,838 | 1,553 | 2,278 | 7 | 1,318 | 691 | 600 | 15 |
+| Toscana | 3,838 | 1,553 | 2,278 | 7 | 1,318 | 677 | 600 | 15 |
 | Trentino-Alto Adige | 1,231 | 797 | 66 | 368 | 769 | 165 | 148 | 3 |
 | Umbria | 2,289 | 1,401 | 888 | 0 | 1,401 | 1,212 | 919 | 15 |
 | Valle d'Aosta | 1,664 | 0 | 0 | 1,664 | 0 | 0 | 0 | 0 |
 | Veneto | 1,676 | 0 | 0 | 1,676 | 0 | 0 | 0 | 0 |
-| **all** | **52,156** | **22,551** | **13,522** | **16,083** | **17,231** | **11,072** | **9,014** | **139** |
+| **all** | **52,156** | **22,551** | **13,522** | **16,083** | **17,231** | **11,037** | **9,014** | **139** |
 
 Texts checked: laws in force whose source gives their article text. A law whose status the source does not give (an original text from a bulletin) is checked too, but its faults are reported apart ("status not given"), and a reference to one of its articles is not judged. 35,282 of the 52,156 acts indexed come with article text.
 
@@ -386,8 +394,8 @@ What each source holds, counted on its laws (regulations and decrees are numbere
 
 | Fault | Target | Born broken | Broken later | Timing unknown | Total | Dead provisions |
 |---|---|--:|--:|--:|--:|--:|
-| cites an act repealed in full | regional law | 0 | 4,867 | 1,052 | 5,919 | 3,117 |
-| cites an act repealed in full | state act | 0 | 1,730 | 384 | 2,114 | 968 |
+| cites an act repealed in full | regional law | 0 | 4,839 | 1,047 | 5,886 | 3,117 |
+| cites an act repealed in full | state act | 0 | 1,728 | 384 | 2,112 | 968 |
 | cites a repealed article | regional law | 0 | 1,102 | 357 | 1,459 | 851 |
 | cites a repealed article | state act | 0 | 1,002 | 201 | 1,203 | 500 |
 | cites an article the act never had | regional law | 0 | 0 | 2 | 2 | 2 |
@@ -397,13 +405,13 @@ What each source holds, counted on its laws (regulations and decrees are numbere
 | cites a comma the article does not have | regional law | 0 | 0 | 9 | 9 | 9 |
 | cites a comma the article does not have | state act | 0 | 0 | 11 | 11 | 9 |
 
-Judged references: 345,664 (282,607 to an article or comma that is there, 37,132 to a live act as a whole).
+Judged references: 345,070 (282,607 to an article or comma that is there, 36,608 to a live act as a whole).
 
 Reported apart, not in the headline:
 
 | Tier | Result | References | Citing provisions |
 |---|---|--:|--:|
-| own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites an act repealed in full | 905 | 686 |
+| own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites an act repealed in full | 883 | 686 |
 | own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites a repealed article | 95 | 82 |
 | own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites a repealed comma | 14 | 7 |
 | status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites an act repealed in full | 1,817 | 1,433 |
@@ -413,16 +421,16 @@ Reported apart, not in the headline:
 | original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites a repealed article | 37 | 35 |
 | original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites an article the act never had | 1 | 1 |
 | original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites a repealed comma | 8 | 8 |
-| cured: a clause of the law redirects the reference | cites an act repealed in full | 2,749 | 2,284 |
+| cured: a clause of the law redirects the reference | cites an act repealed in full | 2,747 | 2,284 |
 | cured: a clause of the law redirects the reference | cites a repealed article | 620 | 528 |
 | cured: a clause of the law redirects the reference | cites a repealed comma | 38 | 37 |
-| spent: the citing provision is a figure of a budget law for a year gone by, or a spending rule for named years gone by | cites an act repealed in full | 3,588 | 2,832 |
+| spent: the citing provision is a figure of a budget law for a year gone by, or a spending rule for named years gone by | cites an act repealed in full | 3,580 | 2,832 |
 | spent: the citing provision is a figure of a budget law for a year gone by, or a spending rule for named years gone by | cites a repealed article | 1,450 | 1,405 |
 | spent: the citing provision is a figure of a budget law for a year gone by, or a spending rule for named years gone by | cites a repealed comma | 42 | 42 |
-| repeal in doubt: the source's note shows the cited law repealed only in part, or on a condition (data/region-repeal-reviews.json; for a state provision, data/state-repeal-reviews.json) | cites an act repealed in full | 125 | 108 |
+| repeal in doubt: the source's note shows the cited law repealed only in part, or on a condition (data/region-repeal-reviews.json; for a state provision, data/state-repeal-reviews.json) | cites an act repealed in full | 124 | 108 |
 | repeal in doubt: the source's note shows the cited law repealed only in part, or on a condition (data/region-repeal-reviews.json; for a state provision, data/state-repeal-reviews.json) | cites a repealed article | 14 | 14 |
 | lapsed: a decree-law that lapsed unconverted | cites a decree-law that lapsed unconverted | 43 | 40 |
-| probable: Normattiva lists the state act as repealed but serves it as in force | cites an act Normattiva lists as repealed but still serves as in force | 1,148 | 939 |
+| probable: Normattiva lists the state act as repealed but serves it as in force | cites an act Normattiva lists as repealed but still serves as in force | 1,146 | 939 |
 | unconfirmed: the article or comma is absent, but a reading did not confirm the reference is wrong (data/region-reviews.json) | cites an article the act never had | 109 | 93 |
 | unconfirmed: the article or comma is absent, but a reading did not confirm the reference is wrong (data/region-reviews.json) | cites a comma the article does not have | 465 | 426 |
 
@@ -445,7 +453,7 @@ Reported apart, not in the headline:
 | probable:act-repeal-listed | 1,113 / 432 | 20 | 19 | 0.764 |
 | repeal in doubt:act-repealed | 122 / 54 | 20 | 20 | 0.839 |
 | repeal in doubt:article-repealed | 14 / 5 | 5 | 4 | 0.376 |
-| spent:act-repealed | 3,441 / 1,118 | 40 | 38 | 0.835 |
+| spent:act-repealed | 3,440 / 1,118 | 40 | 38 | 0.835 |
 | spent:article-repealed | 1,443 / 171 | 40 | 40 | 0.912 |
 | spent:comma-repealed | 42 / 20 | 20 | 17 | 0.640 |
 | text:date | 20 / 19 | 19 | 17 | 0.686 |
