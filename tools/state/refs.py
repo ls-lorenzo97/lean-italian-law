@@ -674,7 +674,9 @@ def whole_links(t: str, tags: list) -> list:
     twice. Pieces with the same address that overlap, touch or have only blank space between them are
     one link, which runs from the first piece that holds a word to the last that does. Anything else
     between them keeps them apart: "legge n. 5; legge n. 5" and "decreto n. 82 (codice
-    dell'amministrazione digitale)" are two links to one act."""
+    dell'amministrazione digitale)" are two links to one act. Only what stands between the pieces is
+    looked at, not what they hold: two links to one act are read as one where a line break alone
+    parts them, or where the semicolon or the bracket is inside a link ("[legge n. 5;] [legge n. 5]")."""
     links, last = [], {}  # last: the link each address is building, [its pieces, where it ends so far]
     for ti in sorted(range(len(tags)), key=lambda i: (tags[i][0], tags[i][1])):  # a source may give them out of order
         s, e, h = tags[ti]

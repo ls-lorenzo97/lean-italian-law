@@ -203,10 +203,12 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
 
 A source may cut one link in pieces that carry the same address ("della" and "l.r. 79/1989", the
 name of an act and the full stop after it, a name broken where a line ends), and the Tuscan files
-give most links twice. Pieces with the same address that overlap, touch or have only blank space
-between them are one link, read once (tools/state/refs.py). Anything else between two links to one
-act keeps them two: the items of a list, an act and its other name in brackets. Where an article
-took its act from one piece of a link, or from one copy, what is left of the link is still read as a
+give about one link in sixteen twice. Pieces with the same address that overlap, touch or have only
+blank space between them are one link, read once (tools/state/refs.py). Anything else between two
+links to one act keeps them two: the items of a list, an act and its other name in brackets. Only
+what stands between the pieces is looked at: two links to one act are read as one where a line break
+alone parts them, or where the semicolon or the bracket is inside a link. Where an article took its
+act from one piece of a link, or from one copy, what is left of the link is still read as a
 reference to the act.
 
 A state act cited by a regional law is judged against Normattiva (docs/state.md), a regional law

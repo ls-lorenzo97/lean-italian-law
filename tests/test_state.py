@@ -636,7 +636,7 @@ def test_a_link_cut_in_pieces_is_one_reference():
     assert _links(t, " ", _NAME5, ".", after="della") == whole
     assert _links(t, "della", _NAME5) == [(_LAW5, "tag-act", "della " + _NAME5)]
     assert _links(t, "legge", "10 gennaio 1990, n. 5") == whole
-    # the Tuscan files give most links twice, so each piece of a cut link comes twice
+    # the Tuscan files give some links twice, and then each piece of a cut link comes twice
     assert _links(t, _NAME5, twice=True) == whole
     assert _links(t, "legge", "10 gennaio 1990, n. 5", twice=True) == whole
     assert _links(t, _NAME5, ".", twice=True) == whole
@@ -683,8 +683,8 @@ def test_a_cut_link_is_read_as_the_whole_link_is():
     t = ("Sono abrogati:\n- decreto-legge n. 9 del 1989, convertito, con modificazioni, dalla legge 10 gennaio 1990, n. 5;\n"
          "- legge 10 gennaio 1990, n. 5.")
     assert _links(t, _NAME5, _NAME5) == [(_LAW5, "tag-act", _NAME5)]
-    # a link that stands round a cited article is that article's: cut in two, the piece without the number
-    # was read as a second reference, to the act
+    # a link that stands round a cited article is that article's. Cut after "articolo", the piece that holds
+    # only that word was read as a second reference, to the act; cut before "della" it was read right, and still is
     t = "Si applica l'articolo 3, terzo comma, della legge 10 gennaio 1990, n. 5."
     assert [r[2] for r in _links(t, "articolo 3, terzo comma, della " + _NAME5)] == ["3"]
     assert [r[2] for r in _links(t, "articolo", "3, terzo comma, della " + _NAME5)] == ["3"]
@@ -702,6 +702,41 @@ def test_what_an_article_leaves_of_a_link_is_one_reference_to_the_act():
     # reference to the act is the only row the comma has
     assert [r[:2] for r in _links(t, "della " + _NAME5)] == [(_LAW5, "tag")]
     assert [r[:2] for r in _links(t, "della " + _NAME5, twice=True)] == [(_LAW5, "tag"), (_LAW5, "tag-act")]
+
+
+def test_only_what_stands_between_the_pieces_parts_two_links():
+    # the limit of the rule: it does not look at what the pieces hold. Two links to one act are read
+    # as one where the semicolon or the bracket is inside a link, or a line break alone parts them
+    t = "Sono abrogate: l. 5/1990; l. 5/1990."
+    assert _links(t, "l. 5/1990;", "l. 5/1990.") == [(_LAW5, "tag-act", "l. 5/1990; l. 5/1990.")]
+    t = "Si applica la legge 10 gennaio 1990, n. 5 (l. 5/1990)."
+    assert _links(t, _NAME5, "(l. 5/1990)") == [(_LAW5, "tag-act", _NAME5 + " (l. 5/1990)")]
+    t = "Sono abrogate:\nl. 5/1990\nl. 5/1990"
+    assert _links(t, "l. 5/1990", "l. 5/1990") == [(_LAW5, "tag-act", "l. 5/1990\nl. 5/1990")]
+
+
+def test_the_blank_between_two_pieces_is_any_white_space():
+    for blank in (" ", "  ", "\t", "\u00a0", "\n", " \n "):
+        t = "Si applicano le disposizioni della legge" + blank + "10 gennaio 1990, n. 5."
+        words = "legge" + blank + "10 gennaio 1990, n. 5"
+        assert _links(t, "legge", "10 gennaio 1990, n. 5") == [(_LAW5, "tag-act", words)], repr(blank)
+    # a zero-width space is no blank: the two stay two
+    t = "Si applicano la l. 5/1990\u200bl. 5/1990."
+    assert _links(t, "l. 5/1990", "l. 5/1990") == [(_LAW5, "tag-act", "l. 5/1990")] * 2
+
+
+def test_whole_links_gives_each_link_once_in_the_order_of_the_source():
+    to8 = "/akn/it/act/legge/stato/1991-03-01/8/!main"
+    t = "Vedi la l. 5/1990 e la legge 1 marzo 1991, n. 8."
+    a, b, c, d = t.index("l. 5/1990"), t.index("legge 1"), t.index("1 marzo"), len(t) - 1
+    # the source gives the pieces out of order: the full stop, the date and number, the other link, "legge"
+    tags = [[d, d + 1, to8], [c, d, to8], [a, a + 9, _TO_LAW5], [b, b + 5, to8]]
+    # a link is listed where its first piece is in the source, with its pieces in the order of the text,
+    # and runs from the first piece that holds a word to the last that does: the full stop is left out
+    assert R.whole_links(t, tags) == [([3, 1, 0], b, d, to8), ([2], a, a + 9, _TO_LAW5)]
+    # a link that holds no word is itself
+    assert R.whole_links(t, [[d, d + 1, to8]]) == [([0], d, d + 1, to8)]
+    assert R.whole_links(t, []) == []
 
 
 def test_a_codes_article_labelled_without_art_is_read():
