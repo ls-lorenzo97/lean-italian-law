@@ -1,0 +1,164 @@
+{
+ "seed": "20261216",
+ "drawn_at": "2105361",
+ "read_on": "2026-12-16",
+ "population": {
+  "act-repealed": 19339,
+  "article-missing": 25,
+  "article-repealed": 5318,
+  "comma-missing": 172,
+  "comma-repealed": 929
+ },
+ "population_total": 25783,
+ "n": 200,
+ "allocation": {
+  "act-repealed": 150,
+  "article-missing": 0,
+  "article-repealed": 41,
+  "comma-missing": 2,
+  "comma-repealed": 7
+ },
+ "verdicts": {
+  "confirmed": 93,
+  "saved by a clause": 0,
+  "superseded": 0,
+  "doubtful": 3,
+  "false positive": 104,
+  "not verifiable": 0
+ },
+ "kinds": {
+  "confirmed: -": 39,
+  "confirmed: obsolete": 54,
+  "false positive: spent": 89,
+  "false positive: enacting formula": 4,
+  "false positive: descriptive": 6,
+  "false positive: misread": 3,
+  "false positive: delegation exercised": 2,
+  "doubtful: -": 1,
+  "doubtful: spent?": 1,
+  "doubtful: cover of spending": 1
+ },
+ "patterns": {
+  "one-off": 32,
+  "deadline": 24,
+  "closed class": 21,
+  "past years": 12
+ },
+ "shares": {
+  "confirmed": {
+   "k": 93,
+   "n": 200,
+   "share": 0.465,
+   "low": 0.3972,
+   "high": 0.5341,
+   "estimate": 11989,
+   "estimate_low": 10241,
+   "estimate_high": 13772
+  },
+  "confirmed, rule still applied": {
+   "k": 39,
+   "n": 200,
+   "share": 0.195,
+   "low": 0.1461,
+   "high": 0.2554,
+   "estimate": 5028,
+   "estimate_low": 3766,
+   "estimate_high": 6586
+  },
+  "confirmed, rule overtaken in practice": {
+   "k": 54,
+   "n": 200,
+   "share": 0.27,
+   "low": 0.2132,
+   "high": 0.3354,
+   "estimate": 6961,
+   "estimate_low": 5498,
+   "estimate_high": 8649
+  },
+  "false positive": {
+   "k": 104,
+   "n": 200,
+   "share": 0.52,
+   "low": 0.451,
+   "high": 0.5882,
+   "estimate": 13407,
+   "estimate_low": 11629,
+   "estimate_high": 15166
+  },
+  "false positive, spent rule": {
+   "k": 89,
+   "n": 200,
+   "share": 0.445,
+   "low": 0.3778,
+   "high": 0.5143,
+   "estimate": 11473,
+   "estimate_low": 9741,
+   "estimate_high": 13259
+  },
+  "mechanical checks hold": {
+   "k": 187,
+   "n": 200,
+   "share": 0.935,
+   "low": 0.892,
+   "high": 0.9616,
+   "estimate": 24107,
+   "estimate_low": 22998,
+   "estimate_high": 24794
+  }
+ },
+ "weighted": {
+  "left_out": {
+   "article-missing": 25
+  },
+  "confirmed": 11940,
+  "confirmed, rule still applied": 4966
+ },
+ "by_result": {
+  "act-repealed": {
+   "read": 150,
+   "confirmed": 64
+  },
+  "article-repealed": {
+   "read": 41,
+   "confirmed": 22
+  },
+  "comma-missing": {
+   "read": 2,
+   "confirmed": 2
+  },
+  "comma-repealed": {
+   "read": 7,
+   "confirmed": 5
+  }
+ },
+ "by_era": {
+  "until 1945": {
+   "read": 29,
+   "confirmed": 14,
+   "share": 0.4828,
+   "low": 0.3139,
+   "high": 0.6557
+  },
+  "1946-1969": {
+   "read": 71,
+   "confirmed": 22,
+   "share": 0.3099,
+   "low": 0.2144,
+   "high": 0.4248
+  },
+  "1970-1989": {
+   "read": 45,
+   "confirmed": 19,
+   "share": 0.4222,
+   "low": 0.2897,
+   "high": 0.567
+  },
+  "from 1990": {
+   "read": 55,
+   "confirmed": 38,
+   "share": 0.6909,
+   "low": 0.5597,
+   "high": 0.7972
+  }
+ }
+}

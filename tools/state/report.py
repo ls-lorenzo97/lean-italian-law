@@ -1,11 +1,12 @@
 """The numbers docs/state.md reports, computed from results/state.
 
   python3 -I tools/state/report.py           print the block
-  python3 -I tools/state/report.py --write   replace the block in docs/state.md
+  python3 -I tools/state/report.py --write   replace the blocks in docs/state.md
 
 The block sits between the markers <!-- numbers --> and <!-- /numbers --> and
 tests/test_state.py checks it matches this output, so the page cannot drift
-from the files it describes.
+from the files it describes. A second block, between <!-- sample --> and
+<!-- /sample -->, gives the sample of results/state/sample.json (tools/state/sample.py).
 """
 import csv
 import json
@@ -16,9 +17,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import findings as F  # noqa: E402
+import sample as S  # noqa: E402
 RESULTS = os.path.join(ROOT, "results", "state")
 DOC = os.path.join(ROOT, "docs", "state.md")
 START, END = "<!-- numbers -->", "<!-- /numbers -->"
+SAMPLE_START, SAMPLE_END = "<!-- sample -->", "<!-- /sample -->"
 
 RESULT_NAMES = {
     "act-repealed": "cites an act repealed in full",
@@ -228,11 +231,75 @@ def block() -> str:
     return "\n".join(out)
 
 
+def pct(x: float) -> str:
+    return f"{100 * x:.1f}%"
+
+
+def sample_block() -> str:
+    """The sample read against the text in force: verdicts, shares with their Wilson 95% intervals, and
+    the count each share implies over the population the sample was drawn from."""
+    s = json.load(open(os.path.join(RESULTS, "sample.json"), encoding="utf-8"))
+    pop, n, sh = s["population_total"], s["n"], s["shares"]
+
+    def line(label, b):
+        return (f"| {label} | {b['k']} | {pct(b['share'])} ({pct(b['low'])}-{pct(b['high'])}) | "
+                f"{fmt(b['estimate'])} ({fmt(b['estimate_low'])}-{fmt(b['estimate_high'])}) |")
+
+    def bare(label, k):
+        p, lo, hi = S.wilson(k, n)
+        return (f"| {label} | {k} | {pct(p)} ({pct(lo)}-{pct(hi)}) | "
+                f"{fmt(round(p * pop))} ({fmt(round(lo * pop))}-{fmt(round(hi * pop))}) |")
+
+    v = s["verdicts"]
+    fp, spent = sh["false positive"], sh["false positive, spent rule"]
+    out = [f"Sample: {n} of the {fmt(pop)} references of the fault tier at commit {s['drawn_at']}, seed {s['seed']}, "
+           f"read against Normattiva's text in force on {s['read_on']}.", "",
+           f"| Verdict | Rows | Share (95% interval) | Implied over the {fmt(pop)} |", "|---|--:|--:|--:|",
+           line("**confirmed**", sh["confirmed"]),
+           line("of which in a rule still applied", sh["confirmed, rule still applied"]),
+           line("of which in a rule overtaken in practice", sh["confirmed, rule overtaken in practice"]),
+           line("false positive", fp),
+           line("of which a spent rule", spent),
+           bare("of which for another reason", fp["k"] - spent["k"])]
+    for verdict in ("doubtful", "saved by a clause", "superseded", "not verifiable"):
+        out.append(bare(verdict, v[verdict]))
+    w = s["weighted"]
+    left = "; ".join(f"the {fmt(c)} that {RESULT_NAMES[k].replace('cites ', 'cite ', 1)}"
+                     for k, c in w["left_out"].items())
+    out += ["", f"The rows are shared among the results in proportion to their size, rounded. Weighting each result by "
+                f"its own size instead gives {fmt(w['confirmed'])} confirmed, {fmt(w['confirmed, rule still applied'])} "
+                f"of them in a rule still applied" + (f" ({left} drew no row and are left out)." if left else ".")]
+    m = sh["mechanical checks hold"]
+    out += ["", f"The checks the tools make (the citing words in force, the cited provision repealed or absent, no "
+                f"redirect clause, the reference read right and not an enacting formula or a description) hold in "
+                f"{m['k']} of {n} rows ({pct(m['share'])}, {pct(m['low'])}-{pct(m['high'])}).", "",
+            "| Why a false positive | Rows |", "|---|--:|"]
+    for p in ("one-off", "deadline", "closed class", "past years"):
+        out.append(f"| spent: {p} | {s['patterns'][p]} |")
+    for kind in ("enacting formula", "descriptive", "misread", "delegation exercised", "not repealed"):
+        c = s["kinds"].get(f"false positive: {kind}", 0)
+        if c:
+            out.append(f"| {kind} | {c} |")
+    out += ["", "| Result | Read | Confirmed |", "|---|--:|--:|"]
+    for res in ORDER:
+        b = s["by_result"].get(res)
+        if b:
+            out.append(f"| {RESULT_NAMES[res]} | {b['read']} | {b['confirmed']} |")
+    out += ["", "| Citing act made | Read | Confirmed | Share (95% interval) |", "|---|--:|--:|--:|"]
+    for era, b in s["by_era"].items():
+        out.append(f"| {era} | {b['read']} | {b['confirmed']} | {pct(b['share'])} ({pct(b['low'])}-{pct(b['high'])}) |")
+    return "\n".join(out)
+
+
 def write() -> None:
     doc = open(DOC, encoding="utf-8").read()
     a, b = doc.index(START) + len(START), doc.index(END)
+    doc = doc[:a] + "\n" + block() + "\n" + doc[b:]
+    if SAMPLE_START in doc and os.path.exists(os.path.join(RESULTS, "sample.json")):
+        a, b = doc.index(SAMPLE_START) + len(SAMPLE_START), doc.index(SAMPLE_END)
+        doc = doc[:a] + "\n" + sample_block() + "\n" + doc[b:]
     with open(DOC, "w", encoding="utf-8") as f:
-        f.write(doc[:a] + "\n" + block() + "\n" + doc[b:])
+        f.write(doc)
 
 
 if __name__ == "__main__":
