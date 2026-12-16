@@ -35,6 +35,20 @@ around it say so ("abrogato", "previgente", "nel testo anteriore").
 Redirect clauses are also collected: a later finding on a provision that a
 redirect clause names is listed as cured, not as a fault.
 
+Every reference reported gets its key (tools/state/refkey.py), the name it
+keeps from one run to the next:
+
+  CITING[~annP][~artA][~comC]->TARGET[~artD[~comE]][#N]
+
+"#N" is written where the comma names the same provision more than once, and
+says which time this is, in the order of the words. Every reference read as
+naming that provision counts, whatever came of checking it (ok, historical,
+within a range, unresolved by a veto), so the number of one reference does
+not depend on how the others are judged. One for which no act was read (its
+words name none the tools know, or are taken for words of another act) is
+not counted: it names no provision. Where the commi of an article carry no
+label, the count runs over the article.
+
 Writes, per window, data/model/state/refs/<window>.jsonl.gz (every checked
 reference, one JSON array per line) and .findings.jsonl.gz, and
 .redirects.jsonl.gz.
@@ -53,6 +67,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import cite  # noqa: E402
 import index as ixm  # noqa: E402
+import refkey  # noqa: E402
 from actref import parse_act, _ACT, _from_match  # noqa: E402
 from desig import LATIN, parse_desig  # noqa: E402
 
@@ -1357,6 +1372,7 @@ def process(job) -> tuple:
     win = os.path.basename(path)[:-len(".jsonl.gz")]
     stats = {}
     n_refs = 0
+    named, found = [], []  # every provision the window names, as a key without its place, and the findings
     with gzip.open(path, "rt", encoding="utf-8") as f, \
             gzip.open(out + ".tmp", "wt", encoding="utf-8", compresslevel=5) as o_all, \
             gzip.open(out.replace(".jsonl.gz", ".findings.jsonl.gz") + ".tmp", "wt", encoding="utf-8") as o_f, \
@@ -1431,6 +1447,12 @@ def process(job) -> tuple:
                                 for g in group:  # "articoli da 3 a 20": the range holds, though some articles in it are gone
                                     if g["_res"] in FAULTS:
                                         g["_res"], g["_detail"] = "ok-range", "within a range"
+                        for r in sorted(refs, key=lambda r: r["item"][0]):  # as the words stand: a tag is read after them
+                            if r.get("target"):
+                                r["_at"] = len(named)
+                                named.append(refkey.reference_key({
+                                    "citing": key, "part": pi, "article": art.get("n"), "comma": c.get("n"),
+                                    "target": r["target"], "d": r["d"], "target_comma": r.get("comma")}))
                         for r in refs:
                             res, detail = r["_res"], r["_detail"]
                             hist = historical(r, t, spans, ctx) if res in FAULTS | PROBABLE or res.startswith("ok") else None
@@ -1446,15 +1468,18 @@ def process(job) -> tuple:
                             o_all.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
                             if res in FAULTS | PROBABLE:
                                 trans = bool(_TRANSITIONAL.search(t))
-                                o_f.write(json.dumps({
+                                found.append((r["_at"], {
                                     "citing": key, "title": act.get("title", "")[:160], "part": pi, "article": art.get("n"),
                                     "art_e": art.get("e"), "comma": c.get("n"), "comma_e": c.get("e"),
                                     "target": r.get("target"), "target_part": r.get("part"), "d": r["d"],
                                     "target_comma": r.get("comma"), "result": res, "detail": detail,
                                     "historical": hist, "transitional": trans, "how": list(r["how"]),
                                     "inserted": inserted(c["t"], r["span"][0]),
-                                    "context": t[max(0, r["span"][0] - 160):r["span"][1] + 200]},
-                                    ensure_ascii=False) + "\n")
+                                    "context": t[max(0, r["span"][0] - 160):r["span"][1] + 200]}))
+        # the place of a reference among the times its comma names the provision is known once all are read
+        keys = refkey.number_keys(named)
+        for at, finding in found:
+            o_f.write(json.dumps(dict(finding, key=keys[at]), ensure_ascii=False) + "\n")
     for suffix in ("", ".findings", ".redirects"):
         p = out.replace(".jsonl.gz", suffix + ".jsonl.gz")
         os.replace(p + ".tmp", p)

@@ -259,24 +259,60 @@ article, and `findings.csv` carries them beside `timing`, which does not change:
   `words_from`: *born broken*, *broken later*, *same day*, or *not yet in force* when the cited act
   was published but not yet in force on that day.
 - `undated`: why a date is empty, such as "citing article not served at its URN" or "no version
-  prints the cited provision". "not read" means `data/state-dates.json` has no reading yet.
+  prints the cited provision". "not read" means `data/state-dates.jsonl` has no reading yet.
 
 Normattiva dates a version per article, so `text_from` moves whenever any comma of the citing article
-changes; `words_from` does not. Where they differ, `timing_words` dates the words. In S038089,
-`timing` and the dates disagree. D.M. 10 settembre 2010, n. 249,
-art. 15, comma 13, cites art. 51, comma 6 of l. 449/1997. The repealing act, l. 240/2010, is dated
+changes; `words_from` does not. Where they differ, `timing_words` dates the words. In
+`decreto:2010-09-10;249~art15~com13->legge:1997-12-27;449~art51~com6`, `timing` and the dates
+disagree. D.M. 10 settembre 2010, n. 249, art. 15, comma 13, cites art. 51, comma 6 of l. 449/1997. The repealing act, l. 240/2010, is dated
 30 December 2010, after the citing act's 10 September 2010, so `timing` says *broken later*. On
 Normattiva, art. 15 took effect on 15 February 2011, and comma 6 is marked repealed from 29 January
 2011: `words_from` 2011-02-15, `target_ended` 2011-01-29, `timing_words` *born broken*.
 
-Every page read is in [`data/state-dates.json`](../data/state-dates.json) with the day asked, the
-window it states, its SHA-256 and the day it was read, and each reference keeps what each page gave
-it. The pages stay out of the repository (`data/raw/state/dates/`), and a page fetched on another
+[`data/state-dates.jsonl`](../data/state-dates.jsonl) holds one reference per line, sorted by key,
+with D, its dates and what each page gave it.
+[`data/state-dates-pages.jsonl`](../data/state-dates-pages.jsonl) holds one page per line, sorted by
+address, with the day asked, the window it states, its SHA-256 and the day it was read. The pages
+themselves stay out of the repository (`data/raw/state/dates/`), and a page fetched on another
 day can hash differently, so `python3 -I tools/state/dates.py --replay` decides every reference again
-from the readings alone. The readings are keyed by the reference, built in `dates_keys` in
-`findings.py`: the citing act, article and comma, the target act, article and comma, and `#n` when
-the same reference stands more than once in one comma. The key does not yet hold the citing act's part
-(#3).
+from the readings alone. The readings are joined to the rows by `key`, described below.
+
+**The key.** Every row of [`results/state/findings.csv`](../results/state/findings.csv) carries a
+`key`, built by [`tools/state/refkey.py`](../tools/state/refkey.py) from the reference itself:
+
+```
+CITING[~annP][~artA][~comC]->TARGET[~artD[~comE]][#N]
+```
+
+`decreto:2010-09-10;249~art15~com13->legge:1997-12-27;449~art51~com6` is the reference of art. 15,
+comma 13, of D.M. 10 settembre 2010, n. 249 to art. 51, comma 6, of l. 449/1997. The acts are written
+as in the `citing` and `target` columns, the articles and commi as
+[`tools/desig.py`](../tools/desig.py) shows a designation ("Art. 3-bis." is `3-bis`). Comma 01, which
+an amendment put before comma 1, stays `01`. A label that is not a designation is written in lower
+case ("Articolo unico" is `unico`). `~ann2` says the citing words stand in the second text annexed to
+the act, by its place in the parsed act, and the act's own articles write nothing: art. 30 of a
+regulation annexed to a decree is not art. 30 of the decree.
+
+`#N` is written where the comma names the same provision more than once, and says which time the row
+is, in the order of the words. Every reference the tools read as naming that provision counts,
+whether or not it is a finding. One that is no finding (it is historical, or stands in a range that
+holds, or was left unresolved after its act was read) is no row but keeps its place, so a `#2` can
+stand without a `#1`, and the number of a row does not change when a later run judges the others
+differently. A reference for which the tools read no act names no provision and is not counted.
+
+Three things the key does not say. Where the commi of an article carry no number, it does not say
+which comma: the count runs over the article, and a reference to the same provision in another comma
+of that article takes part in it. It writes the target as the tools read it (the `d` and
+`target_comma` columns), not which of the target's texts holds the article. And `#N` says the order
+and nothing else: where a text repeats its own words, or the parsed act holds an article twice, two
+rows are equal in every other column and only `#N` tells them apart.
+
+The `id` is the row's number in one run. The Lean files name each finding by it, and it moves
+whenever the findings are generated again: quote a row by its key. The key changes when an amendment
+renumbers the citing article or comma or names the same provision once more in the same comma, when
+a text is annexed to the citing act before the one the words stand in, and when the tools read the
+comma differently (another target, one more reference found). In a shell the key goes between single
+quotes: it holds `;` and `>`.
 
 ## How each finding is proved
 
@@ -419,8 +455,11 @@ codes.
   out of four), so 350 texts are not in the corpus, 149 of them in force. In 187 of the 337 the
   acts do not share a status, and a reference to the identifier is judged against the text kept.
   Outside three repeal lists, 151 links in 142 other acts point to such an identifier; four of
-  them are published faults (S000252, S000317, S000327, S000342), and in all four the text kept
-  is the act the words name.
+  them are published faults, and in all four the text kept is the act the words name:
+  `regio.decreto:1902-03-27;81~ann2~art30->regio.decreto:1902-01-30;29`,
+  `regio.decreto:1905-09-28;358~art2->regio.decreto:1905-01-22;38`,
+  `legge:1906-07-19;367~ann2~art37->regio.decreto:1902-01-26;22` and
+  `regio.decreto:1907-06-30;667~ann2~art86->regio.decreto:1905-02-26;71`.
 - 96 files of the exports were not read in the run these results come from. A download of 10
   December 2026 shows what they are. 25 of them hold their XML as base64 text (22 acts; decreto legislativo 25 settembre 2026, n. 186 and decreto-legge 16
   ottobre 2026, n. 185 are in no other file). The reader now decodes them, but the results on this
@@ -443,8 +482,8 @@ python3 -I tools/state/refs.py --jobs 4
 python3 -I tools/state/texts.py --jobs 4
 python3 -I tools/state/findings.py
 python3 -I tools/state/vigenza.py                          # repeals dated before the citing act: the text in force on its date
-python3 -I tools/state/dates.py                            # the dates on Normattiva's article pages (data/state-dates.json)
-python3 -I tools/state/findings.py                         # again, with those readings (data/state-vigenza.json, data/state-dates.json)
+python3 -I tools/state/dates.py                            # the dates on Normattiva's article pages (data/state-dates.jsonl)
+python3 -I tools/state/findings.py                         # again, with those readings (data/state-vigenza.json, data/state-dates.jsonl)
 python3 -I tools/state/gen_lean.py
 lake build StateGen                                        # not in `lake build`: about 106,000 kernel checks
 lake env lean AuditState.lean > results/state/axioms.txt
