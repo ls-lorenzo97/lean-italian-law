@@ -427,7 +427,11 @@ def test_the_sentence_of_a_reference_is_found_by_the_words_around_it():
      "febbraio 1989, n. 41, sono accolte.", "1989-06-01", False),
     ("La disposizione si applica anche al mercurio metallo prodotto ed immesso entro il 31 gennaio 1959 nei magazzini "
      "di cui al decreto-legge 24 novembre 1954, n. 1068.", "1958-10-01", False),
-    # a noun is no participle: "richiesta", "prodotti"
+    # a noun is no participle: "richiesta", "richieste", "prodotto", "prodotti"
+    ("Gli enti inviano le richieste entro il 30 giugno 1950, ai sensi della legge 1 marzo 1975, n. 44.", "1950-01-01",
+     True),
+    ("Le ditte dichiarano il prodotto entro il 30 giugno 1950, ai sensi della legge 1 marzo 1975, n. 44.", "1950-01-01",
+     True),
     ("Il contributo non spetta a chi non abbia fatto richiesta di contributo entro il termine del 5 agosto 1965, ai "
      "sensi della legge 1 marzo 1975, n. 44.", "1965-01-01", True),
     ("Gli esportatori presentano la documentazione dei prodotti entro il 30 giugno 1950, ai sensi della legge 1 marzo "

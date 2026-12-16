@@ -405,11 +405,10 @@ found one more false positive, left in the tier's count: conventions to be made 
 in a sentence whose rule on the prices they apply lasts.
 
 Once the rules were settled a held-out sample was drawn, with a seed of its own ("heldout-20261216-r2"),
-in the same way as the samples (30 groups, one row in each) but only from the groups of the tier
-none of whose rows had been read: not in a sample of the tier, not in the 200 rows read against the
-text in force, not among the 70 rows the rules were tuned on, not in an earlier held-out round, nor
-read in a sample of another tier and moved into this one since. That leaves 557 of the tier's 732
-groups (685 rows), as the table above says. All 30 rows were confirmed: 21 terms gone by and 9
+in the same way as the samples (30 groups, one row in each) but only from the groups of the tier,
+the dead provisions cited, that no row read before cites, whatever its tier: in a sample, in the 200
+rows read against the text in force, among the 70 rows the rules were tuned on, or in an earlier
+held-out round. That leaves 557 of the tier's 732 groups (685 rows), as the table above says. All 30 rows were confirmed: 21 terms gone by and 9
 acts about one case, 8 of them the staff limits of a municipality rebuilt in 1945-1947. A later fix
 (two nouns read as participles) moved two rows into the tier and left the draw as it was. The groups left out are in
 the verdicts file under "held_out", so the draw can be made again. An earlier held-out round, drawn

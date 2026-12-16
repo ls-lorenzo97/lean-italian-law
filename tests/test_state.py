@@ -763,6 +763,10 @@ def test_verdicts_reproduce_their_sample_and_arithmetic():
         # the text in force, not among the readings the rules were tuned on
         assert V.read_groups(pub, v) <= set(h["excluded_groups"]), "a row of the tier was read after the held-out draw"
         assert not {r["group"] for r in h["rows"]} & set(h["excluded_groups"])
+        tier = [r for c, rows in pub.items() if c.startswith(h["tier"] + ":") for r in rows.values()]
+        eligible = [r for r in tier if V.group_of(r) not in set(h["excluded_groups"])]
+        assert h["population_groups"] == len({V.group_of(r) for r in tier})
+        assert (h["eligible_rows"], h["eligible_groups"]) == (len(eligible), len({V.group_of(r) for r in eligible}))
         for r in h.get("read_before", []):
             assert r["key"] not in keys and r["verdict"] in ("confirmed", "false positive", "uncertain")
         assert h["population_rows"] == sum(len(rows) for c, rows in pub.items() if c.startswith(h["tier"] + ":"))
@@ -846,12 +850,22 @@ def test_the_held_out_sample_can_be_recorded_again_and_a_new_seed_starts_a_new_r
     assert first["eligible_groups"] == 79 and first["eligible_rows"] == 79 and "read_before" not in first
     V.record_held_out(str(got))  # the same round again: the same rows, nothing read before
     assert json.load(open(V.VERDICTS))["held_out"] == first
+    gone = first["rows"][0]
+    del pub["expired:act-repealed"][gone["key"]]  # the findings made again: a drawn row leaves the tier
+    V.record_held_out(str(got))
+    again = json.load(open(V.VERDICTS))["held_out"]
+    assert again["read_before"] == [{k: gone[k] for k in ("key", "id", "verdict", "note")}]  # kept, not dropped
+    pub["expired:act-repealed"][gone["key"]] = row(int(gone["id"][1:]))
+    V.record_held_out(str(got))  # back in the tier, but read before: its replacement stays
+    last = json.load(open(V.VERDICTS))["held_out"]
+    assert [r["key"] for r in last["rows"]] == [r["key"] for r in again["rows"]]
     monkeypatch.setitem(V.HELD_OUT, "seed", "another")
-    V.record_held_out(str(got))  # a new round: the rows of the last one are read before it, and left out
+    V.record_held_out(str(got))  # a new round: every row read in the last one is read before it, and left out
     second = json.load(open(V.VERDICTS))["held_out"]
-    assert {r["key"] for r in second["read_before"]} == {r["key"] for r in first["rows"]}
-    assert not {r["key"] for r in second["rows"]} & {r["key"] for r in first["rows"]}
-    assert second["eligible_groups"] == 79 - 30
+    read = {r["key"] for r in first["rows"]} | {r["key"] for r in last["rows"]}
+    assert {r["key"] for r in second["read_before"]} == read and len(read) == 31
+    assert not {r["key"] for r in second["rows"]} & read
+    assert second["eligible_groups"] == 79 - 31
 
 
 def test_the_state_verdicts_say_what_confirmed_means_for_the_tiers_reported_apart():
@@ -902,6 +916,10 @@ def test_an_earlier_reading_named_by_its_id_is_kept_not_dropped(tmp_path, monkey
                              "S6": ["uncertain", "b"]}))
     V.record_file("spent:comma-repealed", str(p))
     assert seen["earlier"] == {"m1|comma-repealed": ("confirmed", "a"), "m2|comma-repealed": ("uncertain", "b")}
+    # but a row in the other tier's own sample is a reading of that sample, not of this one
+    monkeypatch.setattr(V, "sample", lambda cat, pub: ["m1|comma-repealed"] if cat.startswith("fault") else ["k1", "k2"])
+    with pytest.raises(SystemExit):
+        V.record_file("spent:comma-repealed", str(p))
     p.write_text(json.dumps({"S1": ["confirmed", ""], "k2": ["confirmed", ""], "S404": ["confirmed", ""]}))
     with pytest.raises(SystemExit):
         V.record_file("spent:comma-repealed", str(p))  # an id that names no row: a reading that would be lost

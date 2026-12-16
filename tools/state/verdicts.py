@@ -24,10 +24,9 @@ sample stays in the file, under "read_before", with the verdict it got.
 
 The held-out sample (HELD_OUT) is drawn from the whole of a tier, with a seed of its own, after the last
 change to the rules that make the tier, in the same way as the samples (n groups, one row in each) but
-only from the groups none of whose rows was read before: not in a sample of the tier, nor in another
-tier's sample and moved into this one since, not in the sample read against the text in force, not
-among the readings the rules were tuned on (data/state-expired-tuning.json), not in an earlier held-out
-round. Nothing was tuned on it. The groups left out are kept in the verdicts file, so the draw can be
+only from the groups (dead provisions cited) with no row read before, in any tier: in a sample, in the
+sample read against the text in force, among the readings the rules were tuned on
+(data/state-expired-tuning.json) or in an earlier held-out round. Nothing was tuned on it. The groups left out are kept in the verdicts file, so the draw can be
 made again; with the same seed the same round can be recorded again, a new seed starts a new round.
 
 A missing article and a missing comma have no sample here: they count as
@@ -148,11 +147,12 @@ def findings_rows() -> list:
 
 
 def read_groups(pub: dict, v: dict) -> set:
-    """The groups of the held-out tier (the dead provision cited) with a row read before the held-out draw: a row
-    of any sample (in it or read before) that is in the tier now, or that was read in a sample of the tier and has
-    left it (its key still names its group); a row of an earlier held-out round; a row of the readings the tier's
-    rules were tuned on (TUNING) or of the sample read against the text in force (SAMPLE_READ), which the rules were
-    also drawn from. A key of those two files that names no row of the findings stops the draw."""
+    """The groups of the held-out tier (the dead provision cited) that a row read before the held-out draw belongs
+    to, whatever the tier of that row: a row of any sample (in it or read before; a row read in a sample of the
+    tier that has left it still names its group by its key); a row of an earlier held-out round; a row of the
+    readings the tier's rules were tuned on (TUNING) or of the sample read against the text in force
+    (SAMPLE_READ), which the rules were also drawn from. A dead provision with a row read anywhere is left out
+    of the draw. A key of those two files that names no row of the findings stops the draw."""
     tier = HELD_OUT["tier"] + ":"
     in_tier = {group_of(r) for cat, rows in pub.items() if cat.startswith(tier) for r in rows.values()}
     by_key = {k: group_of(r) for cat, rows in pub.items() if not cat.startswith("text:") for k, r in rows.items()}
@@ -318,6 +318,8 @@ def record_file(cat: str, path: str) -> None:
         else:
             raise SystemExit(f"{cat}: {name} names no row; give the row by its key")
         if c and c != cat and c.split(":", 1)[1] == cat.split(":", 1)[1]:
+            if k in sample(c, pub):
+                raise SystemExit(f"{cat}: {name} is in the sample of {c}: record it there")
             c = cat  # a row a rule moved to another tier since it was read: a reading of this category
         if c == cat and k not in keys:
             earlier[k] = tuple(v)
@@ -335,9 +337,9 @@ def record_held_out(path: str) -> None:
     v = json.load(open(VERDICTS))
     old = v.get("held_out", {})
     before = {r["key"]: r for r in old.get("read_before", [])}
+    for r in old.get("rows", []):  # a row of the round on file that is no longer drawn stays, as read before
+        before[r["key"]] = {"key": r["key"], "id": r["id"], "verdict": r["verdict"], "note": r["note"]}
     if old and old.get("seed") != HELD_OUT["seed"]:
-        for r in old.get("rows", []):
-            before[r["key"]] = {"key": r["key"], "id": r["id"], "verdict": r["verdict"], "note": r["note"]}
         v["held_out"] = {"read_before": list(before.values())}  # an earlier round counts as read before this draw
     excluded = read_groups(pub, v)
     tier = {k: r for c, rows in pub.items() if c.startswith(HELD_OUT["tier"] + ":") for k, r in rows.items()}
@@ -356,8 +358,9 @@ def record_held_out(path: str) -> None:
                          eligible_rows=len(eligible), eligible_groups=len({group_of(r) for r in eligible}),
                          read=len(rows), confirmed=n_ok, wilson95_lower=round(wilson_lower(n_ok, len(rows)), 3),
                          rows=rows, excluded_groups=sorted(excluded))
+    before = [before[k] for k in sorted(before) if k not in set(keys)]
     if before:
-        v["held_out"]["read_before"] = [before[k] for k in sorted(before) if k not in set(keys)]
+        v["held_out"]["read_before"] = before
     with open(VERDICTS + ".tmp", "w", encoding="utf-8") as f:
         json.dump(v, f, ensure_ascii=False, indent=1)
     os.replace(VERDICTS + ".tmp", VERDICTS)
