@@ -263,14 +263,16 @@ regulation annexed to a decree is not art. 30 of the decree.
 `#N` is written where the comma names the same provision more than once, and says which time the row
 is, in the order of the words. Every reference the tools read as naming that provision counts,
 whether or not it is a finding. One that is no finding (it is historical, or stands in a range that
-holds, or its words were left unresolved) is no row but keeps its place, so a `#2` can stand without a
-`#1`, and the number of a row does not change when a later run judges the others differently.
+holds, or was left unresolved after its act was read) is no row but keeps its place, so a `#2` can
+stand without a `#1`, and the number of a row does not change when a later run judges the others
+differently. A reference for which the tools read no act names no provision and is not counted.
 
 Three things the key does not say. Where the commi of an article carry no number, it does not say
 which comma: the count runs over the article, and a reference to the same provision in another comma
 of that article takes part in it. It writes the target as the tools read it (the `d` and
-`target_comma` columns), not which of the target's texts holds the article. And where the parsed act
-holds an article twice, the two rows are equal in every column and only `#N` tells them apart.
+`target_comma` columns), not which of the target's texts holds the article. And `#N` says the order
+and nothing else: where a text repeats its own words, or the parsed act holds an article twice, two
+rows are equal in every other column and only `#N` tells them apart.
 
 The `id` is the row's number in one run. The Lean files name each finding by it, and it moves
 whenever the findings are generated again: quote a row by its key. The key changes when an amendment

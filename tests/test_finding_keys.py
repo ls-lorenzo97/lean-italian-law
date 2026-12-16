@@ -117,6 +117,7 @@ def test_a_label_that_is_not_a_designation_is_kept_in_plain_signs():
         "decreto:2010-09-10;249~art39-vicessemel~com2->")
     # the number of a footnote after the label is not part of it; a number in brackets alone is the label
     assert K.reference_key(_finding(article="Art. 133 (15)", comma="")).startswith("decreto:2010-09-10;249~art133->")
+    assert K.reference_key(_finding(article="Art. 133(15)", comma="")).startswith("decreto:2010-09-10;249~art133->")
     assert K.reference_key(_finding(comma="(1)")).startswith("decreto:2010-09-10;249~art15~com1->")
     assert K.reference_key(_finding(comma="3. (2)")).startswith("decreto:2010-09-10;249~art15~com3->")
     # a letter is a letter, not a Roman numeral; an annex without articles has neither label

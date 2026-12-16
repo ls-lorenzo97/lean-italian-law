@@ -44,7 +44,8 @@ keeps from one run to the next:
 says which time this is, in the order of the words. Every reference read as
 naming that provision counts, whatever came of checking it (ok, historical,
 within a range, unresolved by a veto), so the number of one reference does
-not depend on how the others are judged. One whose act could not be read is
+not depend on how the others are judged. One for which no act was read (its
+words name none the tools know, or are taken for words of another act) is
 not counted: it names no provision. Where the commi of an article carry no
 label, the count runs over the article.
 
