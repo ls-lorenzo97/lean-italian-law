@@ -292,7 +292,10 @@ with D, its dates and what each page gave it.
 address, with the day asked, the window it states, its SHA-256 and the day it was read. The pages
 themselves stay out of the repository (`data/raw/state/dates/`), and a page fetched on another
 day can hash differently, so `python3 -I tools/state/dates.py --replay` decides every reference again
-from the readings alone. The readings are joined to the rows by `key`, described below.
+from the readings alone. When a rule of the reader changes, or the findings publish a column the
+reader uses, `python3 -I tools/state/dates.py --replay --write` decides the readings again and writes
+what changed, with no request; a reference that needs a page it has not read is listed and left as it
+was. The readings are joined to the rows by `key`, described below.
 
 **The key.** Every row of [`results/state/findings.csv`](../results/state/findings.csv) carries a
 `key`, built by [`tools/state/refkey.py`](../tools/state/refkey.py) from the reference itself:

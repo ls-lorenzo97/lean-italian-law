@@ -2,6 +2,13 @@
 
   python3 -I tools/state/dates.py --replay              decide every reference again from the committed
                                                         readings, with no request; exit 1 on any difference
+  python3 -I tools/state/dates.py --replay --write      the same, and write what changed into the readings:
+                                                        a reference whose decision needs no new fact (a
+                                                        rule of the reader changed, or a column the findings
+                                                        now publish) is decided again with no request; one
+                                                        that needs a page is listed, left as it was, exit 1.
+                                                        With nothing changed the files stay as they were,
+                                                        byte for byte.
   python3 -I tools/state/dates.py --sample 300          read a sample of the references not yet read
                                                         (seed 20261213 unless --seed)
   python3 -I tools/state/dates.py --all                 read every reference data/state-dates.jsonl lacks
@@ -430,8 +437,9 @@ def references(rows: list) -> list:
         out.append((r["key"], {"citing_urn": "urn:nir:stato:" + r["citing"], "citing_article": findings._article(r["article"]),
                         "target_urn": "urn:nir:stato:" + r["target"], "target_article": findings._designation(d),
                         "comma": findings._comma(tc), "words": words_of(r.get("context") or "", str(d[0])),
-                        # the published file does not say which text of the target holds the article (#14)
-                        "citing_part": int(part.group(1)) if part else None, "target_part": r.get("target_part") or None}))
+                        "citing_part": int(part.group(1)) if part else None,
+                        # the model records it, the published file does not yet (#14): the two must give one list
+                        "target_part": None}))
     return out
 
 
@@ -474,6 +482,31 @@ def replay(doc: dict, refs: dict) -> list:
     return bad
 
 
+def redecide(doc: dict, refs: dict) -> tuple:
+    """The committed readings decided again from themselves, with no request: (readings, keys that need a
+    page). A reference stays as it was unless its decision changes; one whose words changed, or whose new
+    decision asks for a fact the readings lack, needs the pages and is left as it was."""
+    pages = {p["url"]: dict(p, _text="", _html="") for p in doc["pages"]}
+    out, need = [], []
+    for r in doc["references"]:
+        ref, src = refs[r["key"]], Readings(pages, r["reads"])
+        try:
+            got = date_of(ref, src, dt.date.fromisoformat(r["D"]))
+        except (KeyError, StopIteration):
+            got = None
+        same_words = r.get("words") == ref["words"]
+        if got is None or (not same_words and src.log):
+            need.append(r["key"])
+            out.append(r)
+        elif same_words and all(r.get(c) == got[c] for c in findings.DATE_COLUMNS + ("marker",)):
+            out.append(r)
+        else:
+            reads = [next((x for x in r["reads"] if (x["url"], x["why"]) == (y["url"], y["why"])), y) for y in src.log]
+            out.append(dict(key=r["key"], D=r["D"], words=ref["words"], **got, reads=reads))
+    used = {x["url"] for r in out for x in r["reads"]}
+    return {"pages": [p for p in doc["pages"] if p["url"] in used], "references": out}, need
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", type=int)
@@ -482,9 +515,17 @@ def main() -> None:
     ap.add_argument("--on", help="D, the day the pages are asked for (default: the file's, else today)")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--replay", action="store_true")
+    ap.add_argument("--write", action="store_true", help="with --replay: write the readings decided again")
     a = ap.parse_args()
     doc = load()
     refs = references(load_rows())
+    if a.replay and a.write:
+        doc, need = redecide(doc, dict(refs))
+        save(doc)
+        print(len(doc["references"]), "references decided again with no request,", len(need), "need a page")
+        for k in need[:20]:
+            print(k)
+        sys.exit(1 if need else 0)
     if a.replay:
         bad = replay(doc, dict(refs))
         print(len(doc["references"]), "references replayed,", len(bad), "differ")

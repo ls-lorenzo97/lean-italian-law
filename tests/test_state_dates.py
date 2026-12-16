@@ -271,6 +271,35 @@ def test_an_article_of_an_annexed_text_is_not_asked_at_the_acts_own_address(tmp_
     assert DT.references([row])[0][1]["citing_part"] == 3
 
 
+def test_the_model_and_the_published_file_give_the_same_reference_whatever_the_model_records():
+    row = {"key": "legge:2000-01-01;1~art3->legge:1990-01-01;9~art4", "tier": "fault", "result": "article-repealed",
+           "citing": "legge:2000-01-01;1", "article": "Art. 3.", "comma": "", "target": "legge:1990-01-01;9",
+           "d": "[4, 0, 0, 0]", "target_comma": "", "context": ""}
+    assert DT.references([dict(row, target_part=2)]) == DT.references([row])
+    assert DT.references([row])[0][1]["target_part"] is None
+
+
+def test_replay_write_leaves_the_readings_as_they_are_and_decides_a_changed_reference_again(tmp_path, monkeypatch):
+    if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no readings")
+    for name in ("DATES", "DATES_PAGES"):
+        shutil.copy(getattr(F, name), tmp_path / os.path.basename(getattr(F, name)))
+        monkeypatch.setattr(F, name, str(tmp_path / os.path.basename(getattr(F, name))))
+    before = [open(getattr(F, n), "rb").read() for n in ("DATES", "DATES_PAGES")]
+    refs = dict(DT.references(DT.load_rows()))
+    doc, need = DT.redecide(DT.load(), refs)
+    DT.save(doc)
+    assert need == [] and [open(getattr(F, n), "rb").read() for n in ("DATES", "DATES_PAGES")] == before
+    # once the published file says the cited article stands in an annexed text (#14), with no page read
+    key = next(r["key"] for r in doc["references"]
+               if r["undated"] == "cited article shown neither on D nor in the original text")
+    refs[key] = dict(refs[key], target_part=2)
+    doc, need = DT.redecide(DT.load(), refs)
+    got = next(r for r in doc["references"] if r["key"] == key)
+    assert need == [] and (got["undated"], got["reads"]) == ("cited article in an annexed text, not read", [])
+    assert DT.replay(doc, refs) == []
+
+
 def test_the_notes_with_a_hyphen_and_the_end_of_a_comma_note():
     assert re.match(DT._CONFIRMED, "IL DECRETO-LEGGE 1 GENNAIO 2000, N. 1 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE ")
     note = re.search(DT._COMMA_NOTE, "COMMA ABROGATO DALLA L. 23 DICEMBRE 1975, N. 720. TABELLA A").group()
