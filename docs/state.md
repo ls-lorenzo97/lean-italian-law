@@ -344,10 +344,10 @@ The `id` is the row's number in one run. The Lean files name each finding by it,
 whenever the findings are generated again: quote a row by its key. The key changes when an amendment
 renumbers the citing article or comma or names the same provision once more in the same comma, when
 a text is annexed to the citing act before the one the words stand in, and when the tools read the
-comma differently (another target, one reference more or one fewer). Where the comma named the
-provision twice or more, a mention that comes or goes moves the numbers of the ones after it, and a
-key ending in `#2` can stay a key and name another mention than it did: the `context` column tells
-which. In a shell the key goes between single quotes: it holds `;` and `>`.
+comma differently (another target, one reference more or one fewer). Where two mentions or more
+share a key, one that comes or goes moves the numbers of the ones after it, and a numbered key can
+stay a key and name another mention than it did: the `context` column tells which. In a shell the
+key goes between single quotes: it holds `;` and `>`.
 
 ## How each finding is proved
 

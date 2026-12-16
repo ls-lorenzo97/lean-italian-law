@@ -675,8 +675,9 @@ def whole_links(t: str, tags: list) -> list:
     one link, which runs from the first piece that holds a word to the last that does. Anything else
     between them keeps them apart: "legge n. 5; legge n. 5" and "decreto n. 82 (codice
     dell'amministrazione digitale)" are two links to one act. Only what stands between the pieces is
-    looked at, not what they hold: two links to one act are read as one where a line break alone
-    parts them, or where the semicolon or the bracket is inside a link ("[legge n. 5;] [legge n. 5]")."""
+    looked at, not what they hold, so two links to one act with blank space alone between them are
+    read as one: a short name next to the full one ("[legge fallimentare] [regio decreto n. 267]"),
+    two links on two lines, two links that hold their own semicolon or bracket ("[legge n. 5;] [legge n. 5]")."""
     links, last = [], {}  # last: the link each address is building, [its pieces, where it ends so far]
     for ti in sorted(range(len(tags)), key=lambda i: (tags[i][0], tags[i][1])):  # a source may give them out of order
         s, e, h = tags[ti]

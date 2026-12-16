@@ -66,7 +66,7 @@ def number_keys(keys: list) -> list:
     number: if a later run finds a second one, the first changes its key, and whatever was stored under
     the old one stops joining instead of joining the wrong reference. That holds where one becomes two
     or two become one. Where three share a key before or after, a mention that comes or goes moves
-    the numbers after it, and what was stored under "#2" can join another mention."""
+    the numbers after it, and what was stored under a numbered key can join another mention."""
     total, seen, out = collections.Counter(keys), collections.Counter(), []
     for k in keys:
         seen[k] += 1

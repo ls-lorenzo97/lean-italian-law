@@ -206,10 +206,10 @@ name of an act and the full stop after it, a name broken where a line ends), and
 give about one link in sixteen twice. Pieces with the same address that overlap, touch or have only
 blank space between them are one link, read once (tools/state/refs.py). Anything else between two
 links to one act keeps them two: the items of a list, an act and its other name in brackets. Only
-what stands between the pieces is looked at: two links to one act are read as one where a line break
-alone parts them, or where the semicolon or the bracket is inside a link. Where an article took its
-act from one piece of a link, or from one copy, what is left of the link is still read as a
-reference to the act.
+what stands between the pieces is looked at, so two links to one act with blank space alone between
+them are read as one: a short name next to the full one, two links on two lines, two links that hold
+their own semicolon or bracket. Where an article took its act from one piece of a link, or from one
+copy, what is left of the link is still read as a reference to the act.
 
 A state act cited by a regional law is judged against Normattiva (docs/state.md), a regional law
 against its Region's source.

@@ -636,8 +636,12 @@ def test_a_link_cut_in_pieces_is_one_reference():
     assert _links(t, " ", _NAME5, ".", after="della") == whole
     assert _links(t, "della", _NAME5) == [(_LAW5, "tag-act", "della " + _NAME5)]
     assert _links(t, "legge", "10 gennaio 1990, n. 5") == whole
-    # the Tuscan files give some links twice, and then each piece of a cut link comes twice
+    # the Tuscan files give some links twice. Of a cut link they give one piece twice and the other once
+    # ("della" once, the name twice); every piece twice is in none of the saved files, and is read the same way
     assert _links(t, _NAME5, twice=True) == whole
+    s = t.index("della")
+    name = [s + 6, s + 6 + len(_NAME5), _TO_LAW5]
+    assert _read(t, [[s, s + 5, _TO_LAW5], name, name]) == [(_LAW5, "tag-act", "della " + _NAME5)]
     assert _links(t, "legge", "10 gennaio 1990, n. 5", twice=True) == whole
     assert _links(t, _NAME5, ".", twice=True) == whole
     # a name broken where a line ends
@@ -705,8 +709,11 @@ def test_what_an_article_leaves_of_a_link_is_one_reference_to_the_act():
 
 
 def test_only_what_stands_between_the_pieces_parts_two_links():
-    # the limit of the rule: it does not look at what the pieces hold. Two links to one act are read
-    # as one where the semicolon or the bracket is inside a link, or a line break alone parts them
+    # the limit of the rule: it does not look at what the pieces hold. Two links to one act with blank
+    # space alone between them are read as one: a short name next to the full one, two links that hold
+    # their own semicolon or bracket, two links on two lines
+    t = "Si applica la legge quadro legge 10 gennaio 1990, n. 5."
+    assert _links(t, "legge quadro", _NAME5) == [(_LAW5, "tag-act", "legge quadro " + _NAME5)]
     t = "Sono abrogate: l. 5/1990; l. 5/1990."
     assert _links(t, "l. 5/1990;", "l. 5/1990.") == [(_LAW5, "tag-act", "l. 5/1990; l. 5/1990.")]
     t = "Si applica la legge 10 gennaio 1990, n. 5 (l. 5/1990)."
