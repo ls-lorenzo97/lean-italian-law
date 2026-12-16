@@ -1,11 +1,12 @@
 """Which faults are errors to fix: the sample of the state fault tier read against the text in force.
 
   python3 -I tools/state/sample.py           write results/state/sample.json from data/state-sample.json
+                                             and results/state/findings.csv
   python3 -I tools/state/sample.py --check   fail if results/state/sample.json is out of date
   python3 -I tools/state/sample.py --draw [FINDINGS.csv]
                                              draw the sample again from the findings (default
                                              results/state/findings.csv); fail if it is not the one read
-  python3 -I tools/state/sample.py --tiers   where the rows of the sample sit in results/state/findings.csv now
+  python3 -I tools/state/sample.py --tiers   how many rows of the sample sit in each tier of results/state/findings.csv now
 
 A fault is a reference whose words name dead text. That is a fact the kernel proves; whether the
 reference is an error someone should fix is another question: the citing rule may have spent its
@@ -24,6 +25,12 @@ chance, so the shares of the sample estimate the shares of the whole tier; a res
 row has none, and the estimate weighted by each result's own size is given beside it. The id moves
 when the findings are generated again, so the readings name each row by its key as well, and the
 draw is defined on the findings of the commit the readings name (drawn_at).
+
+The tier the sample was drawn from shrinks when a rule sets more of its rows apart (the "expired"
+tier came after the draw, and was written from these readings). "now" counts the confirmed rows still
+in the fault tier of results/state/findings.csv, scales them to the population the sample was drawn
+from, and sets the result against the size of the tier now; it also gives the verdicts of the rows
+that left.
 """
 import csv
 import hashlib
@@ -164,13 +171,54 @@ def summarize(doc: dict, findings: list = None) -> dict:
         out["by_era"][name] = {"read": len(group), "confirmed": sum(1 for r in group if r["verdict"] == "confirmed"),
                                "share": round(p, 4), "low": round(lo, 4), "high": round(hi, 4)}
     if findings is not None:
-        keys = {r["key"]: r["tier"] for r in findings}
-        out["no_longer_found"] = sorted(r["key"] for r in rows if r["key"] not in keys)
-        out["now_in_tier"] = {}
-        for r in rows:
-            tier = keys.get(r["key"])
-            if tier:
-                out["now_in_tier"][tier] = out["now_in_tier"].get(tier, 0) + 1
+        out["now"] = now(doc, findings)
+    return out
+
+
+def now(doc: dict, findings: list) -> dict:
+    """The fault tier as the findings hold it now. A rule that sets more rows apart (tools/state/apart.py) takes
+    rows out of the tier the sample was drawn from. When the rule was written from this sample's own readings,
+    the rows it takes out are not independent of the sample, and the share among the rows left would flatter
+    the result. So the counts are estimated over the population the sample was drawn from, from the rows still
+    in the fault tier (a row that left counts as not confirmed), and set against the size of the tier now."""
+    tier = {r["key"]: r["tier"] for r in findings}
+    rows, n, pop = doc["rows"], len(doc["rows"]), sum(doc["population"].values())
+    still = lambda r: tier.get(r["key"]) == "fault"  # noqa: E731
+    size = {}
+    for r in findings:
+        if r["tier"] == "fault" and r["result"] in doc["population"]:
+            size[r["result"]] = size.get(r["result"], 0) + 1
+    total = sum(size.values())
+    count = lambda f: sum(1 for r in rows if f(r))  # noqa: E731
+    confirmed = lambda r: r["verdict"] == "confirmed"  # noqa: E731
+    applied = lambda r: r["verdict"] == "confirmed" and not r.get("kind")  # noqa: E731
+
+    def against(k):
+        b = share(k, n, pop)
+        b.update(of_tier=round(b["estimate"] / total, 4) if total else 0.0,
+                 of_tier_low=round(b["estimate_low"] / total, 4) if total else 0.0,
+                 of_tier_high=round(b["estimate_high"] / total, 4) if total else 0.0)
+        return b
+    in_tier, moved = {}, {}
+    for r in rows:
+        t = tier.get(r["key"])
+        if t:
+            in_tier[t] = in_tier.get(t, 0) + 1
+        if t and t != "fault":
+            k = f"{r['verdict']}: {r.get('kind') or '-'}"
+            moved[k] = moved.get(k, 0) + 1
+    alloc = {k: count(lambda r, k=k: r["result"] == k) for k in doc["population"]}
+    out = {"fault_total": total, "n": n, "rows_in_tier": count(still), "in_tier": dict(sorted(in_tier.items())),
+           "no_longer_found": sorted(r["key"] for r in rows if r["key"] not in tier),
+           "shares": {"confirmed": against(count(lambda r: still(r) and confirmed(r))),
+                      "confirmed, rule still applied": against(count(lambda r: still(r) and applied(r)))},
+           "confirmed_moved": count(lambda r: confirmed(r) and r["key"] in tier and not still(r)),
+           "weighted": {"left_out": {k: v for k, v in sorted(doc["population"].items()) if not alloc[k]}},
+           "moved": dict(sorted(moved.items()))}
+    for name, f in (("confirmed", confirmed), ("confirmed, rule still applied", applied)):
+        out["weighted"][name] = round(sum(
+            doc["population"][k] * count(lambda r, k=k, f=f: r["result"] == k and still(r) and f(r)) / m
+            for k, m in alloc.items() if m))
     return out
 
 
@@ -181,16 +229,17 @@ def load_findings(path: str = FINDINGS) -> list:
 
 
 def render() -> str:
-    """results/state/sample.json: it depends on the readings alone, so generating the findings again leaves it as it is."""
+    """results/state/sample.json: the readings, and where their rows sit in results/state/findings.csv now
+    (so it is written again after the findings, before the report)."""
     doc = json.load(open(READINGS, encoding="utf-8"))
-    return json.dumps(summarize(doc), ensure_ascii=False, indent=1) + "\n"
+    return json.dumps(summarize(doc, load_findings()), ensure_ascii=False, indent=1) + "\n"
 
 
 def main() -> None:
     args = sys.argv[1:]
     if "--tiers" in args:
-        got = summarize(json.load(open(READINGS, encoding="utf-8")), load_findings())
-        print(json.dumps({k: got[k] for k in ("now_in_tier", "no_longer_found")}, ensure_ascii=False, indent=1))
+        got = summarize(json.load(open(READINGS, encoding="utf-8")), load_findings())["now"]
+        print(json.dumps({k: got[k] for k in ("in_tier", "no_longer_found")}, ensure_ascii=False, indent=1))
         return
     if "--draw" in args:
         doc = json.load(open(READINGS, encoding="utf-8"))
