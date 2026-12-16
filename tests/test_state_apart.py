@@ -411,6 +411,18 @@ def test_the_sentence_of_a_reference_is_found_by_the_words_around_it():
      "giugno 1988.", "1988-08-03", False),
     ("Il riconoscimento si applica ai titoli di formazione iniziata non oltre il 17 gennaio 2014, ai sensi della legge 1 "
      "marzo 1975, n. 44.", "2016-01-28", False),
+    ("Nelle successioni aperte entro il 31 dicembre 1949, l'imposta prevista dall'art. 8 della legge 12 maggio 1949, "
+     "n. 206, e' assorbita.", "1949-11-10", False),
+    ("Per le infrazioni commesse fino al 31 dicembre 1979 si applicano le sanzioni della legge 1 marzo 1975, n. 44.",
+     "1980-01-01", False),
+    ("I redditi percepiti fino al 31 dicembre 2020 restano regolati dalla legge 1 marzo 1975, n. 44.", "2021-01-01", False),
+    ("I docenti e i ricercatori che sono stabilmente e definitivamente rientrati in Italia entro il 31 dicembre 2019 "
+     "godono dei benefici della legge 1 marzo 1975, n. 44.", "2020-01-01", False),
+    ("Alle imprese che si  sono costituite entro il 10 giugno 1988 si applica la legge 1 marzo 1975, n. 44.",
+     "1988-08-03", False),
+    # words of a yearly rule
+    ("Per il 1988 e per gli anni successivi le domande sono presentate entro il 31 marzo, ai sensi della legge 1 marzo "
+     "1975, n. 44, e comunque non oltre il 31 dicembre 1988.", "1988-01-01", False),
     # a term set for an act of the administration, in the passive, is a term: the participle names no class
     ("Il procedimento per l'istituzione del Parco, avviato ai sensi dell'articolo 35, comma 4, della legge 6 dicembre "
      "1991, n. 394, deve essere perfezionato entro il 31 dicembre 1995.", "1995-03-29", True),
@@ -470,6 +482,11 @@ def test_a_closed_class_of_past_cases(sentence, date, closed):
     ("Recepimento dell'accordo sindacale per le Forze di polizia ad ordinamento civile per il quadriennio 2002-2005",
      "2004-07-18", False),
     ("Norme sullo stato giuridico del personale della scuola", "1974-05-31", False),
+    # the staff the 1993 reform left under public law (D.Lgs. 29/1993, art. 2, comma 4: police, armed forces,
+    # magistrates, diplomats, prefects) kept their agreements in law: a later one need not end an earlier one
+    ("Copertura per le spese derivanti dall'applicazione dell'accordo per il triennio 1988-1990 relativo al personale "
+     "della Polizia di Stato ed estensione agli altri Corpi di polizia", "1990-08-07", False),
+    ("Recepimento dell'accordo per il triennio 1988-1990 relativo al personale delle Forze armate", "1990-05-01", False),
 ])
 def test_a_staff_agreement_for_years_gone_by(title, date, past):
     assert AP.past_agreement(title, date, 2026) is past
@@ -497,3 +514,17 @@ def test_a_fault_in_a_rule_that_has_run_its_course_is_reported_apart_with_its_pa
     monkeypatch.setattr(AP, "comma_text", lambda f: comma)
     f = fault(citing="decreto.legislativo:1948-01-22;118", context=quote(comma, "legge 14 luglio 1965, n. 901"))
     assert AP.status_tier(f, "fault") == "fault" and "expired" not in f
+
+
+def test_the_readings_the_expired_rules_were_tuned_on_are_kept_and_their_false_positives_stay_counted():
+    with open(os.path.join(ROOT, "data", "state-expired-tuning.json"), encoding="utf-8") as f:
+        rows = json.load(f)["rows"]
+    with open(os.path.join(ROOT, "results", "state", "findings.csv"), newline="", encoding="utf-8") as f:
+        tier = {r["key"]: r["tier"] for r in csv.DictReader(f)}
+    assert len(rows) == len({r["key"] for r in rows}) == 70
+    for r in rows:
+        assert r["pattern"] in ("one-off", "deadline", "closed class", "past years"), r["key"]
+        assert r["verdict"] in ("confirmed", "false positive"), r["key"]
+        assert r["key"] in tier, f"{r['key']}: no longer a finding"
+        if r["verdict"] == "false positive":  # the rules were narrowed on these: none may come back
+            assert r["note"] and tier[r["key"]] == "fault", r["key"]

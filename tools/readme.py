@@ -725,12 +725,13 @@ def page(D, X, lang):
               "- The regional sources have gaps, listed under Regional law: a law a source does not hold is not read, "
               "and a reference to it is not judged.",
               "- The \"spent\" and \"expired\" tiers are rules on words, checked by sample: a budget entry or a term "
-              "that hides a lasting rule can be in them.",
+              "that hides a lasting rule can be in them, and so can a sentence whose term has passed but whose effect "
+              "stands (a building listed on an application made by a date).",
               "- A reference to dead text is not always an error to fix. The \"spent\" tier takes out budget entries "
               "and spending rules for past years, the \"expired\" tier the rules that have run their course by their "
               "own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, "
-              "a staff agreement for past years. A rule whose end only a reading of the whole act shows is still "
-              "counted in the headline; the sample just below it says how many.\n"]
+              "a staff agreement for past years. A rule that has run its course but that the four rules do not catch "
+              "is still counted in the headline; the sample just below it says how many.\n"]
     else:
         L += ["- Il testo è quello consolidato e gratuito di Normattiva e delle banche dati regionali, che non è il "
               "testo ufficiale: lo sono solo la Gazzetta Ufficiale e i bollettini regionali.",
@@ -746,13 +747,14 @@ def page(D, X, lang):
               "- Le fonti regionali hanno lacune, elencate sotto Le leggi regionali: una legge che la fonte non ha non "
               "è letta, e un rinvio a essa non è giudicato.",
               "- I livelli \"esauriti\" e \"scaduti\" sono regole sulle parole, verificate a campione: possono "
-              "contenere una voce di bilancio o un termine che nasconde una norma durevole.",
+              "contenere una voce di bilancio o un termine che nasconde una norma durevole, e una frase il cui termine "
+              "è passato ma il cui effetto resta (un immobile vincolato su domanda presentata entro una data).",
               "- Un rinvio a testo non più vigente non è sempre un errore da correggere. Il livello \"esauriti\" "
               "toglie le voci di bilancio e le norme di spesa per anni passati, il livello \"scaduti\" le norme "
               "giunte al termine per le loro stesse parole: un atto su un solo caso, un termine scaduto, "
               "una classe di casi passati chiusa da cinquant'anni o più, un accordo sindacale per anni passati. Una "
-              "norma la cui fine si vede solo leggendo tutto l'atto è ancora contata nel numero in apertura; il "
-              "campione subito sotto dice quante.\n"]
+              "norma giunta al termine che le quattro regole non riconoscono è ancora contata nel numero in apertura; "
+              "il campione subito sotto dice quante.\n"]
 
     # --- sources, credits, licence
     L.append("## Sources and licence\n" if E else "## Fonti e licenza\n")

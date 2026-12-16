@@ -37,7 +37,9 @@ Three kinds of reference to a repealed text are not counted among the faults of 
                                     period, at a date at least 50 years back
                       past years    the citing act carries a staff agreement for a period gone by, and
                                     is older than the collective contracts that replaced such acts
-                                    (D.Lgs. 3 febbraio 1993, n. 29)
+                                    (D.Lgs. 3 febbraio 1993, n. 29); not for the staff that decree left
+                                    under public law (police, armed forces, magistrates, diplomats,
+                                    prefects)
                     A rule is read in the sentence that holds the reference, found by the words the
                     finding quotes around it; where they are not found nothing moves.
 
@@ -261,7 +263,8 @@ _BY_YEAR = re.compile(r"\b(?:sino\s+a\s+tutto|fino\s+a\s+tutto|entro|limitatamen
                       r"(?:di\s+imposizione\s+|d['’]\s*imposta\s+|di\s+imposta\s+)?((?:18|19|20)\d\d)\b", re.I)
 # words of a rule that lasts beyond its first term
 _LASTS = re.compile(r"\ba\s+(?:decorrere|partire)\s+da|\bsuccessivamente\b|\bannualmente\b|\bogni\s+anno\b|\ba\s+regime\b"
-                    r"|\bin\s+via\s+permanente\b|\bdi\s+anno\s+in\s+anno\b|\bdecorr\w*\s+dall['’]\s*inizio\b", re.I)
+                    r"|\bin\s+via\s+permanente\b|\bdi\s+anno\s+in\s+anno\b|\bdecorr\w*\s+dall['’]\s*inizio\b"
+                    r"|\banni\s+successivi\b|\bciascun\s+anno\b|\bper\s+ogni\s+anno\b", re.I)
 # a term for making a regulation or a decree does not end the power to make it; a delegation to legislate does
 _REGULATION = re.compile(r"\bregolament|\bdecret[oi]\b", re.I)
 _MAKE = re.compile(r"\b(?:adott|adozion|eman)\w*", re.I)
@@ -272,13 +275,16 @@ _DELEGATION = re.compile(r"\bdelegat[oaie]\b|\bdelega\b", re.I)
 # the passive of the present or the future ("le domande sono presentate entro") the participle sets a term
 # instead, unless the verb takes "essere" of itself ("sono rientrati entro", "si sono costituite entro"); and a verb between the participle
 # and the term ("i notai in esercizio sono ammessi sino al") makes the term the verb's.
-_CLASS_BY = re.compile(r"\b(?P<p>(?:stipulat|sottoscritt|ultimat|costituit|nat|rilasciat|emess|maturat|iscritt|assunt|"
+_PARTICIPLE = re.compile(r"\b(?P<p>(?:stipulat|sottoscritt|ultimat|costituit|nat|rilasciat|emess|maturat|iscritt|assunt|"
                        r"conseguit|realizzat|costruit|immatricolat|acquistat|rientrat|iniziat|avviat|conclus|presentat|"
                        r"pervenut|ammess|concess|autorizzat|approvat|aggiudicat|deliberat|finanziat|sostenut|effettuat|"
                        r"eseguit|avvenut|decedut|cessat|divenut|assegnat|attribuit|riconosciut|trasferit|accertat|"
-                       r"notificat|depositat|raggiunt|compiut|prestat|liquidat|erogat|bandit|indett)[oaie]"
-                       r"|entrat[oaie]\s+in(?!\s+vigore)|aventi\s+scadenza|in\s+esercizio)\b\W+(?:\w+\W+){0,4}$", re.I)
-_AUX = re.compile(r"(?<!\bsi\s)\b(?:è|e'|sono|viene|vengono|venga|vengano|sia|siano|sarà|saranno|verrà|verranno|essere)\W+"
+                       r"notificat|depositat|raggiunt|compiut|prestat|liquidat|erogat|bandit|indett|commess|apert|"
+                       r"esportat|importat|godut|percepit|adottat|prodott|vendut|pagat|versat|corrispost|dichiarat|"
+                       r"intervenut|sottopost|richiest|ottenut|rilevat)[oaie]"
+                       r"|entrat[oaie]\s+in(?!\s+vigore)|aventi\s+scadenza|in\s+esercizio)\b", re.I)
+_NEAR = re.compile(r"\W*(?:\w+\W+){0,6}")
+_AUX = re.compile(r"\b(?:è|e'|sono|viene|vengono|venga|vengano|sia|siano|sarà|saranno|verrà|verranno|essere)\W+"
                   r"(?:(?:già|gia'|comunque)\W+)?\(*$", re.I)
 _VERB = re.compile(r"\b(?:è|e'|sono|sia|siano|sarà|saranno|può|puo'|possono|deve|devono|dovrà|dovranno|ha|hanno|"
                    r"resta|restano|rimane|rimangono|applica|applicano|applicabil[ei])\b", re.I)
@@ -287,10 +293,16 @@ _OF_ITSELF = re.compile(r"(?:rientrat|entrat|nat|decedut|cessat|divenut|pervenut
 
 def names_class(sentence: str, at: int) -> bool:
     """The term word at this place follows a participle that names a class of cases."""
-    m = _CLASS_BY.search(sentence, max(0, at - 100), at)
-    if not m or _VERB.search(sentence, m.end("p"), at):
+    near = [m for m in _PARTICIPLE.finditer(sentence, max(0, at - 140), at) if _NEAR.fullmatch(sentence, m.end(), at)]
+    if not near:
         return False
-    return not (_AUX.search(sentence, max(0, m.start() - 30), m.start()) and not _OF_ITSELF.match(m.group("p")))
+    m = near[-1]  # the participle nearest the term decides
+    if _VERB.search(sentence, m.end("p"), at):
+        return False
+    aux = _AUX.search(sentence, max(0, m.start() - 30), m.start())
+    if not aux or _OF_ITSELF.match(m.group("p")) or re.search(r"\bsi\s*$", sentence[:aux.start()], re.I):
+        return True  # no passive: the participle names the class ("si sono costituite": a pronominal verb)
+    return False
 
 
 def _count(word: str) -> int:
@@ -342,10 +354,17 @@ _AGREEMENT = re.compile(r"\baccordo\b.{0,120}?\b(?:triennio|biennio|quadriennio|
                         r"((?:19|20)?\d\d)\b", re.I)
 
 
+# the staff D.Lgs. 29/1993 (art. 2, comma 4) left under public law: their agreements stayed acts of law, and a later
+# one need not end an earlier one
+_PUBLIC_LAW_STAFF = re.compile(r"\bpolizia\b|\bforze\s+armate\b|\bmilitar|\bcarabinieri\b|\bguardia\s+di\s+finanza\b|"
+                               r"\bpenitenziari|\bforestale\b|\bmagistrat|\bdiplomatic|\bprefettizi", re.I)
+
+
 def past_agreement(title: str, date: str, now: int) -> bool:
-    """The act carries a staff agreement for a period gone by, from before the collective contracts."""
+    """The act carries a staff agreement for a period gone by, from before the collective contracts, for staff the
+    contracts came to cover."""
     m = _AGREEMENT.search(_squash(title))
-    if not m or not date or date >= CONTRACTS:
+    if not m or not date or date >= CONTRACTS or _PUBLIC_LAW_STAFF.search(title):
         return False
     end = m.group(2)
     return (int(end) if len(end) == 4 else int(m.group(1)[:2] + end)) < now

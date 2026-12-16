@@ -22,8 +22,12 @@ not depend on the running ids, so a verdict stays attached to its citation
 when the corpus grows. A row read in an earlier round that a change of the rules took out of the
 sample stays in the file, under "read_before", with the verdict it got.
 
-The held-out sample (HELD_OUT) is drawn by row from the whole of a tier, with a seed of its own, after
-the last change to the rules that make the tier: nothing was tuned on it.
+The held-out sample (HELD_OUT) is drawn from the whole of a tier, with a seed of its own, after the last
+change to the rules that make the tier, in the same way as the samples (n groups, one row in each) but
+only from the groups none of whose rows was read before: not in a sample of the tier, not in the sample
+read against the text in force, not among the readings the rules were tuned on (data/state-expired-
+tuning.json), not in an earlier held-out round. Nothing was tuned on it. The groups left out are kept in
+the verdicts file, so the draw can be made again.
 
 A missing article and a missing comma have no sample here: they count as
 faults only once read and confirmed (data/state-reviews.json), so a sample
@@ -53,7 +57,9 @@ SIZES = {"fault:act-repealed": 40, "fault:article-repealed": 40, "fault:comma-re
          "repeal in doubt:comma-repealed": 20,
          "text:date": 60, "text:deadline": 80, "text:repeat": 60}
 SCOPE = ("1861-01-01", "2026-12-31")
-HELD_OUT = {"tier": "expired", "n": 30, "seed": "heldout-20261216"}
+HELD_OUT = {"tier": "expired", "n": 30, "seed": "heldout-20261216-r2"}
+TUNING = os.path.join(ROOT, "data", "state-expired-tuning.json")  # the readings the expired tier's rules were tuned on
+SAMPLE_READ = os.path.join(ROOT, "data", "state-sample.json")  # the sample read against the text in force
 METHOD = (
     "Group sample: the population of a category is split into groups (the dead provision cited: act, article, "
     "comma; for text faults the act, kind and wording), the n groups with the smallest SHA-256 of seed, category "
@@ -134,10 +140,37 @@ def held_rank(key: str) -> str:
     return hashlib.sha256(f"{HELD_OUT['seed']}:{key}".encode()).hexdigest()
 
 
-def held_out(pub: dict) -> list:
-    """The n rows of the tier, of any result, with the smallest SHA-256 of the held-out seed and the row key."""
-    keys = [k for cat, rows in pub.items() if cat.startswith(HELD_OUT["tier"] + ":") for k in rows]
-    return sorted(keys, key=held_rank)[:HELD_OUT["n"]]
+def read_groups(pub: dict, v: dict) -> set:
+    """The groups of references (the dead provision cited) with a row read before the held-out draw: in a sample
+    of the held-out tier, in it or read before (a row that left the tier still names its group, from its key), in
+    an earlier held-out round, in the readings the tier's rules were tuned on (TUNING) and in the sample read
+    against the text in force (SAMPLE_READ), which the rules were also drawn from."""
+    tier = HELD_OUT["tier"] + ":"
+    by_key = {k: group_of(r) for rows in pub.values() for k, r in rows.items()}
+    by_row_key = {r["key"]: group_of(r) for rows in pub.values() for r in rows.values() if r.get("key")}
+    keys = [r["key"] for cat, block in v.get("categories", {}).items() if cat.startswith(tier)
+            for r in block["rows"] + block.get("read_before", [])]
+    keys += [r["key"] for r in v.get("held_out", {}).get("read_before", [])]
+    out = {by_key.get(k) or "|".join(k.split("|")[3:6]) for k in keys}
+    for path in (TUNING, SAMPLE_READ):
+        with open(path, encoding="utf-8") as f:
+            out |= {by_row_key[r["key"]] for r in json.load(f)["rows"] if r["key"] in by_row_key}
+    return out
+
+
+def held_out(pub: dict, excluded: set = frozenset()) -> list:
+    """One row from each of the n groups of the tier, of any result, with the smallest SHA-256 of the held-out
+    seed and the group, leaving out the groups read before (read_groups); in each group the row with the
+    smallest SHA-256 of the seed and the row key. By group, as the samples are: the same sentence repeated in a
+    series of decrees weighs once."""
+    gs = {}
+    for cat, rows in pub.items():
+        if cat.startswith(HELD_OUT["tier"] + ":"):
+            for k, r in rows.items():
+                if group_of(r) not in excluded:
+                    gs.setdefault(group_of(r), []).append(k)
+    order = sorted(gs, key=held_rank)[:HELD_OUT["n"]]
+    return [min(gs[g], key=held_rank) for g in order]
 
 
 def wilson_lower(k: int, n: int, z: float = 1.959963984540054) -> float:
@@ -238,7 +271,9 @@ def record(cat: str, verdicts: list, method: str = "", earlier: dict = None) -> 
 
 def record_file(cat: str, path: str) -> None:
     """Record a category from a file of verdicts by row key or id: {key or id: [verdict, note]}. An entry
-    named by a key of this category that the sample no longer holds is kept as read before."""
+    that names a row of this category the sample no longer holds, by key or by id, is kept as read before, and
+    so is one named by a key of this category's result that is no longer in it (a row a rule took out of the
+    tier); an id that names no row stops the recording, as that reading would be lost."""
     with open(path, encoding="utf-8") as f:
         got = json.load(f)
     pub = published()
@@ -249,28 +284,54 @@ def record_file(cat: str, path: str) -> None:
         if v is None:
             raise SystemExit(f"{cat}: no verdict for {pub[cat][k]['id']} {k}")
         out.append(tuple(v))
+    by_key = {k: c for c, rows in pub.items() for k in rows}
+    by_id = {r["id"]: (c, k) for c, rows in pub.items() for k, r in rows.items()}
     suffix = "|" + cat.split(":", 1)[1]
-    earlier = {k: tuple(v) for k, v in got.items() if "|" in k and k.endswith(suffix) and k not in keys}
+    earlier = {}
+    for name, v in got.items():
+        if name in pub.get(cat, {}) or name in by_key:
+            c, k = (cat if name in pub.get(cat, {}) else by_key[name]), name
+        elif name in by_id:
+            c, k = by_id[name]
+        elif "|" in name:
+            c, k = (cat if name.endswith(suffix) else None), name
+        else:
+            raise SystemExit(f"{cat}: {name} names no row; give the row by its key")
+        if c == cat and k not in keys:
+            earlier[k] = tuple(v)
     record(cat, out, METHOD, earlier)
 
 
 def record_held_out(path: str) -> None:
-    """Record the held-out sample from a file of verdicts by row key or id: {key or id: [verdict, note]}."""
+    """Record the held-out sample from a file of verdicts by row key or id: {key or id: [verdict, note]}. The
+    groups read before the draw are kept with it, so the draw can be made again; the rows of an earlier
+    held-out round are kept under "read_before"."""
     with open(path, encoding="utf-8") as f:
         got = json.load(f)
     pub = published()
+    v = json.load(open(VERDICTS))
+    old = v.get("held_out", {})
+    before = {r["key"]: r for r in old.get("read_before", [])}
+    for r in old.get("rows", []):
+        before[r["key"]] = {"key": r["key"], "id": r["id"], "verdict": r["verdict"], "note": r["note"]}
+    v["held_out"] = {"read_before": list(before.values())}  # an earlier round counts as read before this draw
+    excluded = read_groups(pub, v)
     tier = {k: r for c, rows in pub.items() if c.startswith(HELD_OUT["tier"] + ":") for k, r in rows.items()}
     rows = []
-    for k in held_out(pub):
-        v = got.get(k) or got.get(tier[k]["id"])
-        if v is None:
+    keys = held_out(pub, excluded)
+    for k in keys:
+        x = got.get(k) or got.get(tier[k]["id"])
+        if x is None:
             raise SystemExit(f"held out: no verdict for {tier[k]['id']} {k}")
-        assert v[0] in ("confirmed", "false positive", "uncertain"), v[0]
-        rows.append({"key": k, "id": tier[k]["id"], "verdict": v[0], "note": v[1]})
+        assert x[0] in ("confirmed", "false positive", "uncertain"), x[0]
+        rows.append({"key": k, "group": group_of(tier[k]), "id": tier[k]["id"], "verdict": x[0], "note": x[1]})
     n_ok = sum(1 for r in rows if r["verdict"] == "confirmed")
-    v = json.load(open(VERDICTS))
-    v["held_out"] = dict(HELD_OUT, population_rows=len(tier), read=len(rows), confirmed=n_ok,
-                         wilson95_lower=round(wilson_lower(n_ok, len(rows)), 3), rows=rows)
+    v["held_out"] = dict(HELD_OUT, population_rows=len(tier),
+                         population_groups=len({group_of(r) for r in tier.values()}), read=len(rows), confirmed=n_ok,
+                         wilson95_lower=round(wilson_lower(n_ok, len(rows)), 3), rows=rows,
+                         excluded_groups=sorted(excluded))
+    if before:
+        v["held_out"]["read_before"] = [before[k] for k in sorted(before) if k not in set(keys)]
     with open(VERDICTS + ".tmp", "w", encoding="utf-8") as f:
         json.dump(v, f, ensure_ascii=False, indent=1)
     os.replace(VERDICTS + ".tmp", VERDICTS)

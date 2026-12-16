@@ -208,9 +208,12 @@ def block() -> str:
             out.append(f"| {cat} | {fmt(b['population_rows'])} / {fmt(b['population_groups'])} | {b['read']} | "
                        f"{b['confirmed']} | {b['wilson95_lower']:.3f} |")
         h = verdicts.get("held_out")
-        if h:  # drawn by row from the whole tier after its rules were last changed (tools/state/verdicts.py)
-            out.append(f"| {h['tier']}, held out | {fmt(h['population_rows'])} / by row | {h['read']} | "
-                       f"{h['confirmed']} | {h['wilson95_lower']:.3f} |")
+        if h:  # drawn from the groups of the tier nobody had read, after its rules were last changed (verdicts.py)
+            out.append(f"| {h['tier']}, held out | {fmt(h['population_rows'])} / {fmt(h['population_groups'])} | "
+                       f"{h['read']} | {h['confirmed']} | {h['wilson95_lower']:.3f} |")
+        if read_before(verdicts):
+            out.append("")
+            out.append(read_before(verdicts))
     if build:
         out.append("")
         out.append("| Stage | Wall time |")
@@ -222,6 +225,25 @@ def block() -> str:
             out.append("")
             out.append(f"Measured on {build['machine']}. " + " ".join(build.get("notes", [])))
     return "\n".join(out)
+
+
+def read_before(verdicts: dict) -> str:
+    """The rows read in an earlier round that are no longer in a sample, per sample, with their verdicts."""
+    def counts(rows):
+        n = {}
+        for r in rows:
+            n[r["verdict"]] = n.get(r["verdict"], 0) + 1
+        return ", ".join(f"{n[v]} {v + 's' if v == 'false positive' and n[v] > 1 else v}"
+                         for v in ("confirmed", "false positive", "uncertain") if n.get(v))
+    parts = [f"{cat} {len(b['read_before'])} ({counts(b['read_before'])})"
+             for cat, b in sorted(verdicts.get("categories", {}).items()) if b.get("read_before")]
+    h = verdicts.get("held_out", {})
+    if h.get("read_before"):
+        parts.append(f"{h.get('tier', 'expired')}, held out {len(h['read_before'])} ({counts(h['read_before'])})")
+    if not parts:
+        return ""
+    return ("Read in an earlier round and no longer in a sample, as a change of the rules took the row out of the tier "
+            "or out of the sample (kept in results/state/verdicts.json under \"read_before\"): " + "; ".join(parts) + ".")
 
 
 def pct(x: float) -> str:
