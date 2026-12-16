@@ -1,0 +1,72 @@
+"""The key of a reference: the name a finding keeps from one run to the next (#3).
+
+  CITING[~annP][~artA][~comC]->TARGET[~artD[~comE]][#N]
+
+  decreto:2010-09-10;249~art15~com13->legge:1997-12-27;449~art51~com6
+
+The citing act and the act named are written as the tools key them. "~ann2" says the words stand in the
+second text annexed to the citing act, by its place in the parsed act; the act's own articles write
+nothing. The citing article and comma are their labels, and the article and comma named are their
+designations, as tools/desig.py shows one ("Art. 3-bis." is "3-bis"). "#N" is written where the comma
+names the same provision more than once, and says which time this is (number_keys).
+
+tools/state/refs.py gives the key to every reference it reports, where it has every reference of the
+comma at hand (the regional tools run the same function); tools/state/findings.py carries it, and
+tools/state/gen_lean.py publishes it and refuses two findings with one key.
+"""
+import collections
+import functools
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import desig  # noqa: E402  (tools/desig.py)
+
+_NOT_PLAIN = re.compile(r"[^0-9a-z.\-/]+")
+
+
+@functools.lru_cache(maxsize=None)
+def _label(label: str, article: bool) -> str:
+    """A citing article's or comma's label as the key writes it: "Art. 3 bis" is "3-bis" and "13." is "13",
+    as tools/desig.py shows a designation. Zeros before the number stay ("01." is comma 01, which an
+    amendment put before comma 1), and the number of a footnote after the label goes ("Art. 133 (15)"; a
+    comma labelled "(1)" is comma 1). A label that is not a designation ("Articolo unico", "A)") is written
+    in lower case, with hyphens for spaces and no other sign; an empty label gives ""."""
+    s = (label or "").strip()
+    if article:
+        s = re.sub(r"^art[a-z]*\.?\s*", "", s, flags=re.I)
+    s = re.sub(r"(?<=\S)\s*\(\d+\)$", "", s).rstrip(".) ")
+    if s[:1].isdigit():  # a letter is a letter: "C." is not the Roman numeral
+        try:
+            return re.match(r"0*(?=\d)", s).group() + desig.show(desig.parse_desig(s))
+        except ValueError:
+            pass
+    return _NOT_PLAIN.sub("", re.sub(r"\s+", "-", s.lower())).strip(".-")
+
+
+def reference_key(f: dict) -> str:
+    """The reference a finding is about: the citing act, its part, article and comma, and the act, article
+    and comma they name. number_keys adds the place where one comma names the provision more than once."""
+    k = f["citing"] + ("~ann%d" % f["part"] if f.get("part") else "")
+    a, c = _label(f.get("article") or "", True), _label(f.get("comma") or "", False)
+    k += ("~art" + a if a else "") + ("~com" + c if c else "") + "->" + (f.get("target") or "")
+    if f.get("d"):
+        k += "~art" + desig.show(tuple(f["d"]))
+        tc = f.get("target_comma")
+        if tc:  # [6, 1] is comma 6 and [25, 2] comma 25-bis
+            k += "~com" + desig.show((tc[0], tc[1] if tc[1] > 1 else 0, 0, 0))
+    return k
+
+
+def number_keys(keys: list) -> list:
+    """The keys of a list of references in order: each one's own, with "#1", "#2", ... where two or more of
+    the list share it. The list holds every reference read as naming a provision, not only the ones
+    reported, so that the number of one does not depend on what was made of the others. A reference that stands alone carries no
+    number: if a later run finds a second one, the first changes its key, and whatever was stored under
+    the old one stops joining instead of joining the wrong reference."""
+    total, seen, out = collections.Counter(keys), collections.Counter(), []
+    for k in keys:
+        seen[k] += 1
+        out.append(k + ("#%d" % seen[k] if total[k] > 1 else ""))
+    return out
