@@ -105781,3 +105781,41 @@
 'StateGen.Text.Shard001.deadlines_faults' does not depend on any axioms
 'StateGen.Text.Shard002.repeats_faults' does not depend on any axioms
 'StateGen.Text.Shard003.repeats_faults' does not depend on any axioms
+'StateGen.Dates.Shard000.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard000.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard001.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard001.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard002.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard002.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard003.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard003.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard004.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard004.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard005.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard005.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard006.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard006.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard007.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard007.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard008.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard008.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard009.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard009.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard010.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard010.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard011.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard011.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard012.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard012.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard013.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard013.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard014.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard014.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard015.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard015.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard016.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard016.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard017.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard017.wrong' depends on axioms: [propext]
+'StateGen.Dates.Shard018.oneActEach' does not depend on any axioms
+'StateGen.Dates.Shard018.wrong' depends on axioms: [propext]

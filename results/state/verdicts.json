@@ -4635,9 +4635,438 @@
      "note": "the date marks the plants in operation by 2012, a class, not the end of the rule"
     }
    ]
+  },
+  "citedate:date": {
+   "population_rows": 3534,
+   "population_groups": 2521,
+   "read": 60,
+   "confirmed": 59,
+   "wilson95_lower": 0.911,
+   "rows": [
+    {
+     "key": "legge:2015-12-28;208|0|Art. 1.|834.|legge:2009-07-21;99|legge 21 luglio 2009, n. 99",
+     "group": "legge:2009-07-21;99",
+     "id": "D003488",
+     "verdict": "confirmed",
+     "note": "the amended act is L. 23 luglio 2009, n. 99"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1962-12-26;2109|2|Art. 23||legge:1931-04-01;456|legge 1 aprile 1931, n. 456",
+     "group": "legge:1931-04-01;456",
+     "id": "D000472",
+     "verdict": "confirmed",
+     "note": "L. 9 aprile 1931, n. 456, on the pensions of seamen, is the act meant"
+    },
+    {
+     "key": "legge:2005-12-23;266|0|Art. 1.|335.|decreto.del.presidente.della.repubblica:1986-12-27;917|decreto del Presidente della Repubblica 27 dicembre 1986, n. 917",
+     "group": "decreto.del.presidente.della.repubblica:1986-12-27;917",
+     "id": "D003404",
+     "verdict": "confirmed",
+     "note": "the TUIR is D.P.R. 22 dicembre 1986, n. 917"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1953-04-29;411|0|Art. 2.||decreto.legislativo.luogotenenziale:1945-01-38;48|decreto legislativo luogotenenziale 38 gennaio 1945, n. 48",
+     "group": "decreto.legislativo.luogotenenziale:1945-01-38;48",
+     "id": "D000154",
+     "verdict": "confirmed",
+     "note": "a day that does not exist (38 January): D.Lgs.Lgt. 18 gennaio 1945, n. 48"
+    },
+    {
+     "key": "decreto.legge:1982-01-23;9|0|Art. 17.||legge:1980-02-25;25|legge 25 febbraio 1980, n. 25",
+     "group": "legge:1980-02-25;25",
+     "id": "D001609",
+     "verdict": "confirmed",
+     "note": "D.L. 629/1979 was converted by L. 15 febbraio 1980, n. 25"
+    },
+    {
+     "key": "decreto.legislativo:1948-02-15;477|0|Art. 4.||legge:1935-06-06;1026|legge 6 giugno 1935, n. 1026",
+     "group": "legge:1935-06-06;1026",
+     "id": "D001876",
+     "verdict": "confirmed",
+     "note": "L. 16 giugno 1935, n. 1026, on the status of army officers"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1975-02-06;546|1|Art. 17||legge:1956-03-17;303|legge 17 marzo 1956, n. 303",
+     "group": "legge:1956-03-17;303",
+     "id": "D001032",
+     "verdict": "confirmed",
+     "note": "D.P.R. 19 marzo 1956, n. 303, on hygiene at work: type and date wrong"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:2002-05-30;115|0|Art. 299.|1.|legge:1982-10-05;795|legge 5 ottobre 1982, n. 795",
+     "group": "legge:1982-10-05;795",
+     "id": "D001475",
+     "verdict": "confirmed",
+     "note": "L. 25 ottobre 1982, n. 795, on lay judges' allowances"
+    },
+    {
+     "key": "legge:2021-12-30;234|0|Art. 1.|335-bis.|decreto.legislativo:2017-04-17;59|decreto legislativo 17 aprile 2017, n. 59",
+     "group": "decreto.legislativo:2017-04-17;59",
+     "id": "D003522",
+     "verdict": "confirmed",
+     "note": "D.Lgs. 13 aprile 2017, n. 59"
+    },
+    {
+     "key": "legge:1956-06-30;775|0|Art. 11.||legge:1951-01-11;13|legge 11 gennaio 1951, n. 13",
+     "group": "legge:1951-01-11;13",
+     "id": "D002754",
+     "verdict": "confirmed",
+     "note": "L. 4 gennaio 1951, n. 13, on diplomatic staff abroad"
+    },
+    {
+     "key": "decreto.legislativo:1948-03-11;240|0|Art. 2.||regio.decreto.legislativo:1940-06-01;539|regio decreto legislativo 1 giugno 1940, n. 539",
+     "group": "regio.decreto.legislativo:1940-06-01;539",
+     "id": "D001886",
+     "verdict": "confirmed",
+     "note": "the year: R.D.Lgs. 1 giugno 1946, n. 539, on non-tenured school staff"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1956-11-15;1482|0|Art. 1.||regio.decreto:1911-09-02;203|regio decreto 2 settembre 1911, n. 203",
+     "group": "regio.decreto:1911-09-02;203",
+     "id": "D000211",
+     "verdict": "confirmed",
+     "note": "R.D. 2 marzo 1911, n. 203, which renamed the commune"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1961-01-20;101|0|Art. 1.||regio.decreto:1939-10-20;1734|regio decreto 20 ottobre 1939, n. 1734",
+     "group": "regio.decreto:1939-10-20;1734",
+     "id": "D000327",
+     "verdict": "confirmed",
+     "note": "R.D. 26 ottobre 1939, n. 1734, on the statute of the University of Rome"
+    },
+    {
+     "key": "decreto.ministeriale:1994-06-14;774|1|||legge:1989-02-27;154|legge 27 febbraio 1989, n. 154",
+     "group": "legge:1989-02-27;154",
+     "id": "D002368",
+     "verdict": "confirmed",
+     "note": "L. 27 aprile 1989, n. 154, converting D.L. 69/1989"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1995-09-01;473|0|Art. 3.|1.|decreto.del.presidente.della.repubblica:1982-06-30;748|decreto del Presidente della Repubblica 30 giugno 1982, n. 748",
+     "group": "decreto.del.presidente.della.repubblica:1982-06-30;748",
+     "id": "D001422",
+     "verdict": "confirmed",
+     "note": "the year: D.P.R. 30 giugno 1972, n. 748, on senior civil servants"
+    },
+    {
+     "key": "legge:1949-11-21;914|0|Art. 5.||decreto.legislativo:1948-05-07;1666|decreto legislativo 7 maggio 1948, n. 1666",
+     "group": "decreto.legislativo:1948-05-07;1666",
+     "id": "D002596",
+     "verdict": "confirmed",
+     "note": "n. 1666 of 1948 is a D.P.R. of 27 December on budget funds: the number or the date is wrong"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1969-10-23;923|0|Art. 1.||regio.decreto:1927-10-13;2845|regio decreto 13 ottobre 1927, n. 2845",
+     "group": "regio.decreto:1927-10-13;2845",
+     "id": "D000889",
+     "verdict": "confirmed",
+     "note": "n. 2845 of 1927 is a decree on an irrigation consortium, not on the University of Genoa's statute"
+    },
+    {
+     "key": "legge:1968-03-28;422|0|Art. 11.||legge:1965-11-10;1179|legge 10 novembre 1965, n. 1179",
+     "group": "legge:1965-11-10;1179",
+     "id": "D003093",
+     "verdict": "confirmed",
+     "note": "L. 1 novembre 1965, n. 1179, converting D.L. 1022/1965 on building"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1964-11-10;1480|0|Art. 1.||legge:1959-07-18;55|legge 18 luglio 1959, n. 055",
+     "group": "legge:1959-07-18;55",
+     "id": "D000682",
+     "verdict": "confirmed",
+     "note": "the number: L. 18 luglio 1959, n. 555, on the South"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1961-10-23;1503|0|Art. 1.||legge:1958-03-13;206|legge 13 marzo 1958, n. 206",
+     "group": "legge:1958-03-13;206",
+     "id": "D000381",
+     "verdict": "confirmed",
+     "note": "the number: the Ministry of Health was set up by L. 13 marzo 1958, n. 296"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1971-09-18;901|0|Art. 1.||decreto.del.presidente.della.repubblica:1951-04-13;964|decreto del Presidente della Repubblica 13 aprile 1951, n. 964",
+     "group": "decreto.del.presidente.della.repubblica:1951-04-13;964",
+     "id": "D000937",
+     "verdict": "confirmed",
+     "note": "D.P.R. 18 aprile 1951, n. 964, on the statute of the University of Ferrara"
+    },
+    {
+     "key": "decreto.legislativo:2017-05-25;75|0|Art. 20.|3.|legge:2010-07-20;122|legge 20 luglio 2010, n. 122",
+     "group": "legge:2010-07-20;122",
+     "id": "D002242",
+     "verdict": "confirmed",
+     "note": "D.L. 78/2010 was converted by L. 30 luglio 2010, n. 122"
+    },
+    {
+     "key": "legge:1966-04-23;218|0|Art. 72.||regio.decreto.legge:1923-06-14;881|regio decreto-legge 14 giugno 1923, n. 881",
+     "group": "regio.decreto.legge:1923-06-14;881",
+     "id": "D003037",
+     "verdict": "confirmed",
+     "note": "year and number: R.D.L. 14 giugno 1925, n. 884, on the state telephone service"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1976-05-19;442|0|Art. 1.||legge:1962-07-24;1063|legge 24 luglio 1962, n. 1063",
+     "group": "legge:1962-07-24;1063",
+     "id": "D001069",
+     "verdict": "confirmed",
+     "note": "the number: L. 24 luglio 1962, n. 1073, on schools and university chairs"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1976-08-03;716|0|Art. 1.||decreto.del.presidente.della.repubblica:1967-04-01;62|decreto del Presidente della Repubblica 1 aprile 1967, n. 62",
+     "group": "decreto.del.presidente.della.repubblica:1967-04-01;62",
+     "id": "D001075",
+     "verdict": "uncertain",
+     "note": "a decree assigning a university post, of a kind not numbered in the official collection; n. 62 of 1967 is the law on new chairs, which the drafter may have merged with it"
+    },
+    {
+     "key": "decreto.legge:1966-12-05;1036|0|Art. 2.||legge:1948-12-10;1438|legge 10 dicembre 1948, n. 1438",
+     "group": "legge:1948-12-10;1438",
+     "id": "D001559",
+     "verdict": "confirmed",
+     "note": "L. 1 dicembre 1948, n. 1438, on the free zone of Gorizia"
+    },
+    {
+     "key": "decreto.ministeriale:1994-06-14;774|1|||legge:1980-11-19;341|legge 19 novembre 1980, n. 341",
+     "group": "legge:1980-11-19;341",
+     "id": "D002369",
+     "verdict": "confirmed",
+     "note": "the year: L. 19 novembre 1990, n. 341, on university teaching"
+    },
+    {
+     "key": "regio.decreto:1934-07-12;1214|2|Art. 28||regio.decreto:1923-11-19;2441|R. D. 19 novembre 1923, n. 2441",
+     "group": "regio.decreto:1923-11-19;2441",
+     "id": "D003608",
+     "verdict": "confirmed",
+     "note": "R.D. 18 novembre 1923, n. 2441, on the Corte dei conti"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1984-08-31;558|0|Articolo unico||decreto.del.presidente.della.repubblica:1980-07-12;300|decreto del Presidente della Repubblica 12 luglio 1980, n. 300",
+     "group": "decreto.del.presidente.della.repubblica:1980-07-12;300",
+     "id": "D001226",
+     "verdict": "confirmed",
+     "note": "D.P.R. 1 luglio 1980, n. 300, the extension cited"
+    },
+    {
+     "key": "legge:1954-10-29;1049|0|Art. 1.||legge:1940-07-09;1098|legge 9 luglio 1940, n. 1098",
+     "group": "legge:1940-07-09;1098",
+     "id": "D002723",
+     "verdict": "confirmed",
+     "note": "L. 19 luglio 1940, n. 1098, on nursing professions"
+    },
+    {
+     "key": "legge:1963-02-26;259|0|Art. 6.||legge:1962-09-28;1133|legge 28 settembre 1962, n. 1133",
+     "group": "legge:1962-09-28;1133",
+     "id": "D002953",
+     "verdict": "confirmed",
+     "note": "the number: D.L. 955/1962 was converted by L. 28 settembre 1962, n. 1433"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1950-06-11;532|0|Art. 1.||decreto.legislativo:1945-03-06;518|decreto legislativo 6 marzo 1945, n. 518",
+     "group": "decreto.legislativo:1945-03-06;518",
+     "id": "D000079",
+     "verdict": "confirmed",
+     "note": "the year: D.Lgs. 6 marzo 1948, n. 518, on the table of notaries"
+    },
+    {
+     "key": "legge:1953-02-24;142|0|Art. 14.||regio.decreto.legge:1936-10-16;1870|regio decreto-legge 16 ottobre 1936, n. 1870",
+     "group": "regio.decreto.legge:1936-10-16;1870",
+     "id": "D002695",
+     "verdict": "confirmed",
+     "note": "R.D.L. 15 ottobre 1936, n. 1870, the omnibus decree cited"
+    },
+    {
+     "key": "legge:1962-01-26;17|0|Art. 2.||legge:1938-02-07;88|legge 7 febbraio 1938, n. 88",
+     "group": "legge:1938-02-07;88",
+     "id": "D002862",
+     "verdict": "confirmed",
+     "note": "n. 88 of 1938 is a law of 20 January on another subject: the number or the date is wrong"
+    },
+    {
+     "key": "legge:1977-08-04;500|0|Articolo unico||decreto.legge:1977-06-01;307|decreto-legge 1° giugno 1977, n. 307",
+     "group": "decreto.legge:1977-06-01;307",
+     "id": "D003183",
+     "verdict": "confirmed",
+     "note": "the conversion law names its own decree-law wrongly: D.L. 10 giugno 1977, n. 307"
+    },
+    {
+     "key": "legge:2000-12-23;388|0|Art. 145.|74.|legge:1999-12-27;449|legge 27 dicembre 1999, n. 449",
+     "group": "legge:1999-12-27;449",
+     "id": "D003381",
+     "verdict": "confirmed",
+     "note": "the year: L. 27 dicembre 1997, n. 449"
+    },
+    {
+     "key": "legge:2014-12-23;190|0|Art. 1.|553.|legge:2012-04-04;33|legge 4 aprile 2012, n. 33",
+     "group": "legge:2012-04-04;33",
+     "id": "D003478",
+     "verdict": "confirmed",
+     "note": "the number: D.L. 5/2012 was converted by L. 4 aprile 2012, n. 35"
+    },
+    {
+     "key": "legge:1966-04-23;218|0|Art. 19.||regio.decreto:1923-11-18;2410|regio decreto 18 novembre 1923, n. 2410",
+     "group": "regio.decreto:1923-11-18;2410",
+     "id": "D003034",
+     "verdict": "confirmed",
+     "note": "the number: art. 36 of R.D. 18 novembre 1923, n. 2440, on state accounting"
+    },
+    {
+     "key": "decreto.legislativo:1998-12-21;492|0|Art. 10.|2.|legge:1985-04-20;163|legge 20 aprile 1985, n. 163",
+     "group": "legge:1985-04-20;163",
+     "id": "D001995",
+     "verdict": "confirmed",
+     "note": "L. 30 aprile 1985, n. 163, on the performing arts"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1965-03-18;527|0|Art. 2.||legge:1962-12-06;143|legge 6 dicembre 1962, n. 143",
+     "group": "legge:1962-12-06;143",
+     "id": "D000716",
+     "verdict": "confirmed",
+     "note": "the number: L. 6 dicembre 1962, n. 1643, which set up ENEL"
+    },
+    {
+     "key": "legge:1937-12-30;2649|0|Art. 1.||decreto.legge:1927-11-21;2461|decreto-legge 21 novembre 1927 n. 2461",
+     "group": "decreto.legge:1927-11-21;2461",
+     "id": "D002565",
+     "verdict": "confirmed",
+     "note": "R.D.L. 24 novembre 1927, n. 2461, on antiquities"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1971-09-18;903|0|Art. 1.||regio.decreto:1939-04-20;1056|regio decreto 20 aprile 1939, n. 1056",
+     "group": "regio.decreto:1939-04-20;1056",
+     "id": "D000938",
+     "verdict": "confirmed",
+     "note": "n. 1056 of 1939 is a law of 13 July on the Ministry of the Interior's staff, not the University of Padua's statute"
+    },
+    {
+     "key": "legge:2000-10-09;293|1|||legge:1999-12-23;454|legge 23 dicembre 1999, n. 454",
+     "group": "legge:1999-12-23;454",
+     "id": "D003376",
+     "verdict": "confirmed",
+     "note": "the year: the budget law for 1999 is L. 23 dicembre 1998, n. 454"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1964-10-31;1696|5|Art. 14||legge:1962-07-11;1073|legge 11 luglio 1962, n. 1073",
+     "group": "legge:1962-07-11;1073",
+     "id": "D000678",
+     "verdict": "confirmed",
+     "note": "L. 24 luglio 1962, n. 1073, in the deed the decree sets out"
+    },
+    {
+     "key": "legge:1949-05-20;374|0|Art. 3.||regio.decreto.legge:1937-02-01;100|regio decreto-legge 1 febbraio 1937, n. 100",
+     "group": "regio.decreto.legge:1937-02-01;100",
+     "id": "D002585",
+     "verdict": "confirmed",
+     "note": "R.D.L. 4 febbraio 1937, n. 100, on non-tenured state staff"
+    },
+    {
+     "key": "legge:2001-12-28;448|0|Art. 70.|5.|decreto.legislativo:1991-08-28;281|decreto legislativo 28 agosto 1991, n. 281",
+     "group": "decreto.legislativo:1991-08-28;281",
+     "id": "D003388",
+     "verdict": "confirmed",
+     "note": "the year: D.Lgs. 28 agosto 1997, n. 281, on the Conferenza unificata"
+    },
+    {
+     "key": "decreto.legge:1995-05-12;163|1|||legge:1994-01-25;84|Legge 25 gennaio 1994, n. 84",
+     "group": "legge:1994-01-25;84",
+     "id": "D001643",
+     "verdict": "confirmed",
+     "note": "L. 28 gennaio 1994, n. 84, on ports"
+    },
+    {
+     "key": "legge:1978-10-06;636|0|Art. 4.||legge:1966-07-01;519|legge 1 luglio 1966, n. 519",
+     "group": "legge:1966-07-01;519",
+     "id": "D003210",
+     "verdict": "confirmed",
+     "note": "L. 5 luglio 1966, n. 519, on salt"
+    },
+    {
+     "key": "legge:2009-06-18;69|1|||legge:1886-08-10;4018|legge 10 agosto 1886, n. 4018",
+     "group": "legge:1886-08-10;4018",
+     "id": "D003425",
+     "verdict": "confirmed",
+     "note": "L. 11 agosto 1886, n. 4018, in the law's own list"
+    },
+    {
+     "key": "legge:1963-02-18;377|0|Art. 1.||legge:1962-01-20;16|legge 20 gennaio 1962, n. 16",
+     "group": "legge:1962-01-20;16",
+     "id": "D002945",
+     "verdict": "confirmed",
+     "note": "an amending provision names the act it amends wrongly: L. 26 gennaio 1962, n. 16"
+    },
+    {
+     "key": "decreto:1994-11-24;687|0|Art. 6.|1.|legge:1975-07-25;354|legge 25 luglio 1975, n. 354",
+     "group": "legge:1975-07-25;354",
+     "id": "D002436",
+     "verdict": "confirmed",
+     "note": "the ordinamento penitenziario is L. 26 luglio 1975, n. 354"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1966-12-06;1285|1|||decreto.del.presidente.della.repubblica:1965-06-05;549|decreto del Presidente della Repubblica 5 giugno 1965, n. 549",
+     "group": "decreto.del.presidente.della.repubblica:1965-06-05;549",
+     "id": "D000828",
+     "verdict": "confirmed",
+     "note": "the number: the pay consolidation is D.P.R. 5 giugno 1965, n. 749"
+    },
+    {
+     "key": "decreto.legge:2010-05-31;78|0|Art. 49.|2.|decreto.legislativo:2006-04-30;152|decreto legislativo 30 aprile 2006, n. 152",
+     "group": "decreto.legislativo:2006-04-30;152",
+     "id": "D001696",
+     "verdict": "confirmed",
+     "note": "D.Lgs. 3 aprile 2006, n. 152"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1949-07-18;688|1|||legge:1926-03-13;562|legge 13 marzo 1926, n. 562",
+     "group": "legge:1926-03-13;562",
+     "id": "D000062",
+     "verdict": "confirmed",
+     "note": "L. 18 marzo 1926, n. 562, converting R.D.L. 884/1925"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1992-04-26;300|3|||decreto.del.presidente.della.repubblica:1981-11-24;917|DPR 24 novembre 1981, n. 917",
+     "group": "decreto.del.presidente.della.repubblica:1981-11-24;917",
+     "id": "D001373",
+     "verdict": "confirmed",
+     "note": "the number: D.P.R. 24 novembre 1981, n. 927, on dangerous substances"
+    },
+    {
+     "key": "decreto.legislativo:2003-08-11;275|0|Art. 2.|1.|legge:1982-06-04;488|legge 4 giugno 1982, n. 488",
+     "group": "legge:1982-06-04;488",
+     "id": "D002103",
+     "verdict": "confirmed",
+     "note": "the number: the SOLAS protocols of 1978 were acceded to by L. 4 giugno 1982, n. 438"
+    },
+    {
+     "key": "legge:1963-02-21;263|0|Art. 1.||decreto.legge:1953-12-02;878|decreto-legge 2 dicembre 1953, n. 878",
+     "group": "decreto.legge:1953-12-02;878",
+     "id": "D002952",
+     "verdict": "confirmed",
+     "note": "D.L. 3 dicembre 1953, n. 878, on mineral oils"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1978-10-27;924|0|Art. 1.||regio.decreto:1939-04-20;350|regio decreto del 20 aprile 1939, n. 350",
+     "group": "regio.decreto:1939-04-20;350",
+     "id": "D001140",
+     "verdict": "confirmed",
+     "note": "the number: the statute of the University of Rome is R.D. 20 aprile 1939, n. 1350"
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1973-09-29;600|0|Art. 70.||regio.decreto.legge:1926-01-03;898|regio decreto-legge 3 gennaio 1926, n. 898",
+     "group": "regio.decreto.legge:1926-01-03;898",
+     "id": "D000997",
+     "verdict": "confirmed",
+     "note": "n. 898 of 1926 is the law that converted R.D.L. 3 gennaio 1926 with others: the decree-law is cited by its conversion law's number"
+    },
+    {
+     "key": "legge:2001-02-22;36|0|Art. 5.|1.|decreto.legislativo:1999-03-31;112|decreto legislativo 31 marzo 1999, n. 112",
+     "group": "decreto.legislativo:1999-03-31;112",
+     "id": "D003385",
+     "verdict": "confirmed",
+     "note": "the year: D.Lgs. 31 marzo 1998, n. 112"
+    }
+   ]
   }
  },
- "method": "Group sample: the population of a category is split into groups (the dead provision cited: act, article, comma; for text faults the act, kind and wording), the n groups with the smallest SHA-256 of seed, category and group are drawn, and in each group the row with the smallest SHA-256 of seed, category and row. Each row was read in full against the citing text and the cited act's article and comma table. A cured row is confirmed when the words of its redirect clause cover the reference, and uncertain when they cover it only on a condition not checked for that row. A spent row is confirmed when the citing provision is an entry of a budget act, or an authorisation or cover of spending, for years gone by and holds no rule that lasts; uncertain when part of it may still apply. An expired row is confirmed when the sentence that holds the reference has run its course by its own words: the act is about one case and the case is done (a transfer to ENEL, a municipality rebuilt, a declaration of public utility), a term for a one-off task, faculty or delegation has gone by, a class of past cases closed fifty years ago or more, or a staff agreement for years gone by; uncertain when part of the sentence may still apply, and a false positive when a date it names marks a class of cases rather than the end of the rule. A repeal-in-doubt row is confirmed when the source's note does leave open the repeal of the provision cited (a part left in force that the reference names, a start tied to an event the note does not date, or a repeal ordered by a provision the Constitutional Court struck down): the note is read rightly, which is not to say the provision is in force. The results that count only once read (a missing article, a missing comma) have no sample: every such reference is in data/state-reviews.json with its reading. 'uncertain' counts as not confirmed. wilson95_lower is the Wilson score lower bound (95%) of the confirmed share.",
+ "method": "Group sample: the population of a category is split into groups (the dead provision cited: act, article, comma; for text faults the act, kind and wording), the n groups with the smallest SHA-256 of seed, category and group are drawn, and in each group the row with the smallest SHA-256 of seed, category and row. Each row was read in full against the citing text and the cited act's article and comma table. A cured row is confirmed when the words of its redirect clause cover the reference, and uncertain when they cover it only on a condition not checked for that row. A spent row is confirmed when the citing provision is an entry of a budget act, or an authorisation or cover of spending, for years gone by and holds no rule that lasts; uncertain when part of it may still apply. An expired row is confirmed when the sentence that holds the reference has run its course by its own words: the act is about one case and the case is done (a transfer to ENEL, a municipality rebuilt, a declaration of public utility), a term for a one-off task, faculty or delegation has gone by, a class of past cases closed fifty years ago or more, or a staff agreement for years gone by; uncertain when part of the sentence may still apply, and a false positive when a date it names marks a class of cases rather than the end of the rule. A repeal-in-doubt row is confirmed when the source's note does leave open the repeal of the provision cited (a part left in force that the reference names, a start tied to an event the note does not date, or a repeal ordered by a provision the Constitutional Court struck down): the note is read rightly, which is not to say the provision is in force. A row of a cited act's date is confirmed when its words, read in their comma, are the citing act's own and name the act by a type, date and number that no act has: the act meant, found from the subject of the citation, has another date or another number than the words give, and the act Normattiva holds under that number and year is another act or the same act with another date. The results that count only once read (a missing article, a missing comma) have no sample: every such reference is in data/state-reviews.json with its reading. 'uncertain' counts as not confirmed. wilson95_lower is the Wilson score lower bound (95%) of the confirmed share.",
  "held_out": {
   "tier": "expired",
   "n": 30,

@@ -24,9 +24,13 @@ writes the StateGen library:
                                 toLapsedAct, toRepealListedAct)
   StateGen/Text/<k>.lean        impossible dates, expired deadlines, repeated
                                 words (ItLaw.Checks.Text), in shards
+  StateGen/Dates/<k>.lean       citations of an act by a date that the act held
+                                under its number and year does not have
+                                (tools/state/citedates.py, ItLaw.Checks.Identity),
+                                in shards
   StateGen.lean, AuditState.lean
 
-and results/state/: findings.csv, text-faults.csv, counts.json.
+and results/state/: findings.csv, text-faults.csv, cited-dates.csv, counts.json.
 
 "Judged" means every citation tools/state/refs.py checked: all but those it
 left unresolved, outside the corpus, in an unreadable annex, historical (a
@@ -54,6 +58,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import index as ixm  # noqa: E402
+from citedates import lean_kind  # noqa: E402
 from textchecks import find_dates  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -83,6 +88,7 @@ ART_JUDGED = {"ok", "article-missing", "article-repealed", "comma-missing", "com
 COMMA_JUDGED = {"ok", "comma-missing", "comma-repealed"}
 ACT_JUDGED = ART_JUDGED | {"ok-act"} | set(ACT_RESULTS)
 ACT_CHUNK = 3000
+DATE_CHUNK = 200
 SHARD_BYTES = 600_000
 
 
@@ -273,6 +279,75 @@ def gen_target(key: str, act, refs_in: list) -> str:
     return "\n".join(out)
 
 
+def lean_identity(key: str) -> str:
+    """'legge:1990-08-07;241' -> the ItLaw.Checks.ActId ⟨.legge, 1990, 8, 7, 241⟩."""
+    kind, rest = key.split(":")
+    date, number = rest.split(";")
+    y, mo, d = (int(x) for x in date.split("-"))
+    return f"⟨.{lean_kind(kind)}, {y}, {mo}, {d}, {int(number)}⟩"
+
+
+def named_row(r: dict) -> str:
+    """One citation for ItLaw.Checks.Named: its id, the act as its words give it, the act the
+    index holds under that number and year, and how many acts it holds there."""
+    return f"⟨{int(r['id'][1:])}, {lean_identity(r['cited'])}, {lean_identity(r['held'])}, {r['hits']}⟩"
+
+
+def dates_module(ns: str, rows: list) -> str:
+    """A shard of citations whose date is wrong: the premise (one act under each number and year)
+    and what differs in each, proved by the kernel."""
+    exp = ", ".join(f"({int(r['id'][1:])}, [{', '.join('.' + m for m in r['mismatch'])}])" for r in rows)
+    return "\n".join([HEADER, "import ItLaw.Checks.Identity\n", "open ItLaw.Checks\n", f"namespace {ns}\n",
+                      f"/-- {len(rows)} citations of an act by type, date and number (tools/state/citedates.py): the act "
+                      f"as the words give it, the one act the index of every {SOURCE} act holds under that number and "
+                      f"year, and how many acts it holds there. -/",
+                      f"def named : List Named := {lean_list([named_row(r) for r in rows], 1)}\n",
+                      "/-- One act under each number and year: the premise of the comparison. -/",
+                      "theorem oneActEach : named.all Named.sameSlot = true := by decide +kernel\n",
+                      "/-- What is wrong in each citation: the date, and for some the type too. -/",
+                      f"theorem wrong : wrongDetails named = [{exp}] := by decide +kernel\n",
+                      f"end {ns}\n"])
+
+
+def read_dates():
+    """The rows of tools/state/citedates.py, the faults numbered D000001... in citation order,
+    and its counts; None when it has not run (the regional library has no such step)."""
+    path = os.path.join(MODEL, "citedates", "summary.json")
+    if not os.path.exists(path):
+        return None
+    rows = []
+    for p in sorted(glob.glob(os.path.join(MODEL, "citedates", "*.jsonl.gz"))):
+        rows += [json.loads(line) for line in gzip.open(p, "rt", encoding="utf-8")]
+    rows.sort(key=lambda r: (r["result"] != "date", r["act"], r["part"], r.get("art_e") or "", r.get("comma") or "",
+                             r["span"], r["cited"]))
+    none = sum(1 for r in rows if not r.get("key"))
+    shared = {k: n for k, n in Counter(r.get("key") for r in rows if r.get("key")).items() if n > 1}
+    if none or shared:
+        raise SystemExit(f"cited dates: {none} rows without a key, {len(shared)} keys shared, e.g. {sorted(shared)[:3]}: "
+                         "run tools/state/citedates.py again")
+    for i, r in enumerate(x for x in rows if x["result"] == "date"):
+        r["id"] = "D%06d" % (i + 1)
+    return rows, json.load(open(path))["counts"]
+
+
+def write_dates(rows: list, counts: dict) -> None:
+    """results/state/cited-dates.csv (every citation not found as written, faults first) and the
+    counts in counts.json."""
+    cols = ["id", "key", "result", "act", "part", "article", "comma", "surface", "cited", "held", "hits", "mismatch",
+            "likely", "context"]
+    with open(os.path.join(RESULTS, "cited-dates.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        for r in rows:
+            r = dict(r, context=re.sub(r"\s+", " ", r.get("context") or "").strip()[:300])
+            w.writerow([json.dumps(r.get(c)) if isinstance(r.get(c), list) else r.get(c, "") for c in cols])
+    path = os.path.join(RESULTS, "counts.json")
+    out = json.load(open(path))
+    out.update({f"citedate:{k}": v for k, v in counts.items()})
+    with open(path, "w") as f:
+        json.dump(dict(sorted(out.items())), f, indent=1)
+
+
 def theorem_names(text: str, ns: str) -> list:
     return [f"{ns}.{m}" for m in re.findall(r"^theorem (\S+)", text, re.M)]
 
@@ -282,6 +357,7 @@ def main() -> None:
     acts = ix["acts"]
     rows = [json.loads(line) for line in gzip.open(os.path.join(MODEL, "findings.jsonl.gz"), "rt", encoding="utf-8")]
     check_keys(rows)  # before anything is removed
+    dates = read_dates()  # and the cited dates' keys
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     modules, audit = [], []
@@ -417,10 +493,22 @@ def main() -> None:
             audit += theorem_names(text, ns)
             shard += 1
 
+    # citations of an act by a date the act under its number and year does not have
+    if dates is not None:
+        faults = [r for r in dates[0] if r["result"] == "date"]
+        for k in range(0, len(faults), DATE_CHUNK):
+            ns = f"{LIB}.Dates.Shard{k // DATE_CHUNK:03d}"
+            text = dates_module(ns, faults[k:k + DATE_CHUNK])
+            write(os.path.join(OUT, "Dates", f"Shard{k // DATE_CHUNK:03d}.lean"), text)
+            modules.append(ns)
+            audit += theorem_names(text, ns)
+
     write(os.path.join(ROOT, f"{LIB}.lean"), HEADER + "".join(f"import {m}\n" for m in modules))
     write(os.path.join(ROOT, f"{AUDIT}.lean"),
           HEADER + f"import {LIB}\n\n" + "".join(f"#print axioms {t}\n" for t in audit))
     write_results(rows, trows, keys, acts, judged, ix.get("unreadable", 0))
+    if dates is not None:
+        write_dates(*dates)
     print(f"{len(by_target)} cited acts in {len(glob.glob(os.path.join(OUT, 'Targets', '*.lean')))} target shards, {len(act_level)} act-level refs over {len(keys)} acts, "
           f"{len(trows)} text faults, {len(audit)} theorems")
 

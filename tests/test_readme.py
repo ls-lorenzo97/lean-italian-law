@@ -61,6 +61,24 @@ def test_the_state_section_counts_what_it_leaves_out_as_spent_expired_or_a_repea
             assert readme.n(by[tier], lang) in section, (lang, tier)
 
 
+def test_the_front_page_reports_the_wrong_dates_of_cited_acts():
+    """The count of citations whose date is not the cited act's is in the table at a glance and in the
+    state section of both languages, its sample is in the trust table, its file in the results files,
+    and its step in REPRODUCE.md."""
+    D = readme.load()
+    X = readme.derived(D)
+    assert X["state_citedate"] == sum(1 for r in D["sd"] if r["result"] == "date") > 0
+    for lang, start, end, top in (("en", "## State law", "## Regional law", "## At a glance"),
+                                  ("it", "## Le leggi dello Stato", "## Le leggi regionali", "## In sintesi")):
+        text = readme.page(D, X, lang)
+        glance = text.split(top)[1].split("\n## ")[0]
+        assert readme.n(X["state_citedate"], lang) in glance, lang
+        assert readme.n(X["state_citedate"], lang) in text.split(start)[1].split(end)[0], lang
+        assert "results/state/cited-dates.csv" in text, lang
+        assert readme.KIND_NAME[lang]["citedate"] in text, lang
+    assert "tools/state/citedates.py" in readme.outputs()["REPRODUCE.md"]
+
+
 def test_the_headline_sample_note_measures_the_fault_tier_as_it_is_now():
     """The sample was drawn before rules took more rows out of the fault tier: the note counts the confirmed rows
     still in it and sets the estimate against the tier the headline counts, in both languages."""
