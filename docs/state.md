@@ -49,7 +49,7 @@ Corpus: 204,770 acts (80,720 live, 121,616 repealed in full, 1,725 decree-laws l
 | cites a comma the article does not have | 0 | 0 | 168 | 168 | 161 | 120 |
 | **all faults** | **417** | **20,990** | **1,411** | **22,818** | **16,830** | **11,171** |
 
-The faults sit in 7,284 live acts. Judged references: 548,018 (414,864 to an article that is there, and to its comma where the article's commi are numbered without doubt, 91,763 to a live act as a whole).
+The faults sit in 7,284 live acts. Judged references: 548,017 (414,864 to an article that is there, and to its comma where the article's commi are numbered without doubt, 91,762 to a live act as a whole).
 
 538 of the faults cite a text whose repeal was enacted before the citing act. Read in the text in force on the citing act's date (data/state-vigenza.json), 417 were already out of force (born broken), 117 were still in force (the repeal took effect later: broken later) and 4 are left without a timing.
 
@@ -344,8 +344,10 @@ The `id` is the row's number in one run. The Lean files name each finding by it,
 whenever the findings are generated again: quote a row by its key. The key changes when an amendment
 renumbers the citing article or comma or names the same provision once more in the same comma, when
 a text is annexed to the citing act before the one the words stand in, and when the tools read the
-comma differently (another target, one more reference found). In a shell the key goes between single
-quotes: it holds `;` and `>`.
+comma differently (another target, one reference more or one fewer). Where two mentions or more
+share a key, one that comes or goes moves the numbers of the ones after it, and a numbered key can
+stay a key and name another mention than it did: the `context` column tells which. In a shell the
+key goes between single quotes: it holds `;` and `>`.
 
 ## How each finding is proved
 
