@@ -14,6 +14,7 @@ Open an issue first when the change is more than a small fix, so that its shape 
 - **Downloads stay out of version control.** They go under `data/raw/` and `data/model/`, which git ignores. What is committed is the record of each download in `data/sources*.json` (address, date, SHA-256) and, for readings taken from a source, one file of readings such as `data/state-vigenza.json`. [`tools/state/vigenza.py`](tools/state/vigenza.py) is the model for a tool that reads Normattiva.
 - **The tools use only the Python standard library** (Python 3.10 or later; the checks run 3.12) and are run with `python3 -I`.
 - **A change to a tool comes with a test** in `tests/`. Where the tool reads a source, the test reads a small saved input, not the network.
+- **A module under `ItLaw/` is imported from `ItLaw.lean`**, directly or through another module. The checks build the hand-written Lean from that file, and `Audit.lean` and `AuditChecks.lean` import it: a module it does not reach is not compiled there, and an audit that names one of its theorems does not compile.
 - **No two paths may differ only in case.** They are one file on macOS and Windows ([#2](https://github.com/ls-lorenzo97/lean-italian-law/issues/2)).
 
 ## Checks

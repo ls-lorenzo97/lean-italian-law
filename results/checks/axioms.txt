@@ -2679,5 +2679,7 @@
 'GenChecks.Text.Turismo.repeats0_faults' does not depend on any axioms
 'ItLaw.Checks.adjectiveVerbs_spell' does not depend on any axioms
 'ItLaw.Checks.fractions_spell' does not depend on any axioms
+'ItLaw.Checks.missingComma_append' depends on axioms: [propext]
 'ItLaw.Checks.monthNames_spell' does not depend on any axioms
 'ItLaw.Checks.reduplications_spell' does not depend on any axioms
+'ItLaw.Checks.toRepealedComma_append' depends on axioms: [propext]

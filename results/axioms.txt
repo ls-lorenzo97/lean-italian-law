@@ -406,8 +406,10 @@
 'Gen.Refs.Turismo.unresolved0' does not depend on any axioms
 'ItLaw.Checks.adjectiveVerbs_spell' does not depend on any axioms
 'ItLaw.Checks.fractions_spell' does not depend on any axioms
+'ItLaw.Checks.missingComma_append' depends on axioms: [propext]
 'ItLaw.Checks.monthNames_spell' does not depend on any axioms
 'ItLaw.Checks.reduplications_spell' does not depend on any axioms
+'ItLaw.Checks.toRepealedComma_append' depends on axioms: [propext]
 'ItLaw.Legittima.disponibile_ge_quarter' does not depend on any axioms
 'ItLaw.Legittima.kids_exclude_ascendants' depends on axioms: [propext]
 'ItLaw.Legittima.nobody_all_free' does not depend on any axioms
