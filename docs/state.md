@@ -373,20 +373,29 @@ After the arrow it says the same of the cited article.
 `legge:2006-02-08;54~art4~com1->regio.decreto:1940-10-28;1443~ann1~art710` cites art. 710 of the code
 of civil procedure, which is the first text annexed to r.d. 1443/1940 and not the decree. The
 `target_part` column carries the number: `0` for the act's own articles, `1`, `2`, ... for the texts
-annexed to it. It is the text the tools found the article in. An article of another act they read
-in the act's own articles where those have one of that number, and in an annexed text where that
-text alone has one. They do not choose where two annexed texts have it, or where an annexed text has
-it and the act itself has three articles or fewer (a decree that approves a text: the words may mean
-either). An article of the citing act itself they read in the text the words stand in. "Presente
-legge" or "presente decreto" said in an annexed text is the act's own articles, unless the annexed
-text alone has the number; and where an annexed text has no article of the number, they read it in
-the one other annexed text that has. Where the tools stop at the status of the act (it is repealed
-or lapsed as a whole, or listed as repealed) the article is not judged, but it is placed as an
-article of another act is. The column is empty where the tools placed the article in no text: a
-missing article; an act the index holds no text of; an article of an act they stop at that is in
-none of its texts, or that they do not choose a text for; an annex they could not split into
-articles. It is empty too where the reference names an act and no article. The key writes an article
-placed in no text as it writes the act's own: the column tells the two apart.
+annexed to it. It is the text the tools found the article in (`choose_part` in
+[`tools/state/refs.py`](../tools/state/refs.py)):
+
+- Where the words name the act, by type, date and number or by a link, it is the act's own articles
+  if they have one of that number, and otherwise the annexed text that alone has one. The tools do
+  not choose where two annexed texts have it, or where an annexed text has it and the act itself has
+  three articles or fewer (a decree that approves a text: the words may mean either). The rule is
+  the same where the act the words name is the citing act.
+- Where the words name no act ("articolo 5") or say "presente legge", "presente regolamento" and
+  the like, it is the text the words stand in. "Presente legge" or "presente decreto" said in an
+  annexed text is the act's own articles, unless the annexed text has the number and they have not.
+  Otherwise an article that the annexed text the words stand in does not have is read in the one
+  other annexed text that has it, and not in the act's own articles. Where two annexed texts of an
+  act have one name, the words of the second are taken to stand in the first.
+- Where the tools stop at the status of the act (it is repealed or lapsed as a whole, or listed as
+  repealed) the article is not judged, but it is placed by the first rule.
+
+The column is empty where the tools placed the article in no text: a missing article; an act the
+index holds no text of; and, for an act they stop at, an article no text of the act has (the text a
+decree approves may not be held), one they do not choose a text for, and one of an annex they could
+not split into articles or whose number they could not read. It is empty too where the reference
+names an act and no article. The key writes an article placed in no text as it writes the act's
+own: the column tells the two apart.
 
 `#N` is written where the comma names the same provision more than once, and says which time the row
 is, in the order of the words. Every reference the tools read as naming that provision counts,
@@ -409,7 +418,9 @@ The `id` is the row's number in one run. The Lean files name each finding by it,
 whenever the findings are generated again: quote a row by its key. The key changes when an amendment
 renumbers the citing article or comma or names the same provision once more in the same comma, when
 a text is annexed to the citing act before the one the words stand in, or to the cited act before
-the one that holds the article, and when the tools read the
+the one that holds the article, when the texts of the cited act change so that the tools place the
+article otherwise (an article of that number comes or goes in one of them, or the index comes to
+hold a text of the act), and when the tools read the
 comma differently (another target, one reference more or one fewer). Where two mentions or more
 share a key, one that comes or goes moves the numbers of the ones after it, and a numbered key can
 stay a key and name another mention than it did: the `context` column tells which. In a shell the
