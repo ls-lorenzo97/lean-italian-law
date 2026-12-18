@@ -465,7 +465,8 @@ Reported apart, not in the headline:
 
 Every row of [`results/regions/findings.csv`](../results/regions/findings.csv) carries the `key` of
 its reference, built as for state law ([state.md](state.md), "The key"):
-`CITING[~annP][~artA][~comC]->TARGET[~artD[~comE]][#N]`. The `id` is the row's number in one run
+`CITING[~annP][~artA][~comC]->TARGET[[~annQ]~artD[~comE]][#N]`, and the `target_part` column says in
+which text of the cited act the tools found the cited article. The `id` is the row's number in one run
 and moves when the findings are generated again: quote a row by its key.
 
 ## Samples

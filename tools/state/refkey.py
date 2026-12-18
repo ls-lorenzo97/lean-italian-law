@@ -1,14 +1,20 @@
 """The key of a reference: the name a finding keeps from one run to the next (#3).
 
-  CITING[~annP][~artA][~comC]->TARGET[~artD[~comE]][#N]
+  CITING[~annP][~artA][~comC]->TARGET[[~annQ]~artD[~comE]][#N]
 
   decreto:2010-09-10;249~art15~com13->legge:1997-12-27;449~art51~com6
+  legge:2006-02-08;54~art4~com1->regio.decreto:1940-10-28;1443~ann1~art710
 
 The citing act and the act named are written as the tools key them. "~ann2" says the words stand in the
 second text annexed to the citing act, by its place in the parsed act; the act's own articles write
-nothing. The citing article and comma are their labels, and the article and comma named are their
-designations, as tools/desig.py shows one ("Art. 3-bis." is "3-bis"). "#N" is written where the comma
-names the same provision more than once, and says which time this is (number_keys).
+nothing. After the act named it says the same of the article named, where the tools found that article
+in a text (the finding's target_part, #14): art. 710 of the code of civil procedure is art. 710 of the
+first text annexed to r.d. 1443/1940, not of the decree. An article the tools placed in no text (it is
+missing, or the tools stop at the status of the act and do not choose one of its texts) is written
+as the act's own, and target_part tells the two apart. The citing article and comma are their labels,
+and the article and comma named are their designations, as tools/desig.py shows one ("Art. 3-bis." is
+"3-bis"). "#N" is written where the comma names the same provision more than once, and says which
+time this is (number_keys).
 
 tools/state/refs.py gives the key to every reference it reports, where it has every reference of the
 comma at hand (the regional tools run the same function); tools/state/findings.py carries it, and
@@ -46,13 +52,14 @@ def _label(label: str, article: bool) -> str:
 
 
 def reference_key(f: dict) -> str:
-    """The reference a finding is about: the citing act, its part, article and comma, and the act, article
-    and comma they name. number_keys adds the place where one comma names the provision more than once."""
+    """The reference a finding is about: the citing act, its part, article and comma, and the act, part,
+    article and comma they name. number_keys adds the place where one comma names the provision more than
+    once."""
     k = f["citing"] + ("~ann%d" % f["part"] if f.get("part") else "")
     a, c = _label(f.get("article") or "", True), _label(f.get("comma") or "", False)
     k += ("~art" + a if a else "") + ("~com" + c if c else "") + "->" + (f.get("target") or "")
     if f.get("d"):
-        k += "~art" + desig.show(tuple(f["d"]))
+        k += ("~ann%d" % f["target_part"] if f.get("target_part") else "") + "~art" + desig.show(tuple(f["d"]))
         tc = f.get("target_comma")
         if tc:  # [6, 1] is comma 6 and [25, 2] comma 25-bis
             k += "~com" + desig.show((tc[0], tc[1] if tc[1] > 1 else 0, 0, 0))
