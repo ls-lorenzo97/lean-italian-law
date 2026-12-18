@@ -363,8 +363,11 @@ def date_of(ref: dict, src, D: dt.date) -> dict:
                    undated=UNLOCATED if st == "unlocated" else "cited provision printed on D")
         return out
     if t["state"] in ("other_article", "no_page", "not_yet"):
-        src.read(tu, ta, "originale", "cited, original text")
-        out.update(text_from=None, words_from=None, undated="cited article shown neither on D nor in the original text")
+        o = src.read(tu, ta, "originale", "cited, original text")
+        out.update(text_from=None, words_from=None, undated=(
+            "cited article shown neither on D nor in the original text"
+            if o["state"] in ("other_article", "no_page", "not_yet") else
+            "cited article shown in the original text only, not on D"))
         return out
     holds = lambda p: src.comma(p, tc)[0] in PRINTED  # noqa: E731
     found, pages = walk_back(src, tu, ta, t, holds)

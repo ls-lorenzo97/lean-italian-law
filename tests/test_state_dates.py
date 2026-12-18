@@ -287,6 +287,23 @@ def test_a_version_with_the_words_that_states_no_first_day_keeps_its_reason(tmp_
     assert got["undated"] == "a version with the words states no first day"
 
 
+@pytest.mark.parametrize("shown, reason", [("4", "cited article shown in the original text only, not on D"),
+                                           ("5", "cited article shown neither on D nor in the original text")])
+def test_the_original_text_decides_the_reason_by_what_it_shows(tmp_path, monkeypatch, shown, reason):
+    monkeypatch.setattr(DT, "RAW", str(tmp_path))
+    site = DT.Site(offline=True)
+    _citing(site)
+    url = DT.BASE + TU + "~art4!vig=" + D.isoformat()
+    site.pages[url] = dict(DT.read_page(_html("5", "Altro articolo.", "01-01-1990"), "4"), url=url,
+                           asked=D.isoformat(), status=200, sha256="", read_on="2026-12-16")
+    url = DT.BASE + TU + "~art4@originale"
+    site.pages[url] = dict(DT.read_page(_html(shown, "Testo originale.", "01-01-1990"), "4"), url=url,
+                           asked="originale", status=200, sha256="", read_on="2026-12-16")
+    got = DT.date_of(REF, site, D)
+    assert got["undated"] == reason
+    assert not any(got[c] for c in ("text_from", "words_from", "target_ended", "timing_text", "timing_words"))
+
+
 def test_no_date_where_the_words_are_not_found(tmp_path, monkeypatch):
     monkeypatch.setattr(DT, "RAW", str(tmp_path))
     site = DT.Site(offline=True)
