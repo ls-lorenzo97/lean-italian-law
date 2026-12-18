@@ -413,12 +413,12 @@ def test_a_bare_run_reads_nothing(monkeypatch):
 
 
 @pytest.mark.parametrize("run", [["--sample", "1"], ["--all"]])
-def test_no_new_reading_before_the_findings_give_the_cited_part(monkeypatch, run):
+def test_no_new_reading_before_the_reader_takes_the_cited_part_from_the_findings(monkeypatch, run):
     if not os.path.exists(DT.PUBLISHED):
         pytest.skip("no findings")
     monkeypatch.setattr(sys, "argv", ["dates.py", *run])
     monkeypatch.setattr(DT, "Site", None)
-    with pytest.raises(SystemExit, match="#14"):
+    with pytest.raises(SystemExit, match=r"until references\(\) takes target_part from the findings \(#14\)"):
         DT.main()
     refs = DT.references
 

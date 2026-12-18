@@ -343,12 +343,14 @@ article, and `findings.csv` carries them beside `timing`, which does not change:
 A row carries no date at all when the cited words are not found on the citing page (the page is not
 shown to be the citing text), when either article stands in an annexed text (the reader does not yet
 build Normattiva's address of one), and when a cited comma stands in a version that numbers no comma
-(the end of that version is the article's, and the comma may have gone before it). Until #14
-publishes which text of the target act holds the cited article, the annexed text holds for the citing
-side only: a new reading would ask a cited article of an annexed text at the act's own address, where
-an article of that number can answer with a date. So no new reading is made before #14 is in and
-`references()` uses it: `--sample` and `--all` refuse until then, and `--replay` and `--replay --write`,
-which make no request, stay allowed.
+(the end of that version is the article's, and the comma may have gone before it). The findings say
+which text of the target act holds the cited article (`target_part`, #14), and `references()` does
+not take it from them yet, so the annexed text holds for the citing side only: a new reading would
+ask a cited article of an annexed text at the act's own address, where an article of that number can
+answer with a date. So no new reading is made until `references()` uses it: `--sample` and `--all`
+refuse until then, and `--replay` and `--replay --write`, which make no request, stay allowed. 21 of
+the readings in the file were asked that way: their rows have a `target_part` other than 0, all 21
+say "cited article shown neither on D nor in the original text", and none carries a date.
 
 Normattiva dates a version per article, so `text_from` moves whenever any comma of the citing article
 changes; `words_from` does not. Where they differ, `timing_words` dates the words. In
