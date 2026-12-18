@@ -18,7 +18,9 @@
   python3 -I tools/state/dates.py --list                only list the references it lacks
 
 With no option it refuses: reading every reference is tens of thousands of requests, and reproducing the
-published file needs none, since findings.py reads the committed readings.
+published file needs none, since findings.py reads the committed readings. --sample and --all refuse too
+while references() gives no target_part (#14): a cited article in an annexed text would be asked at its
+act's own address.
 
 timing (findings.py) compares the citing act's date with the date of the repealing act. That is the
 day the citing act was made and the day the repealing act was signed; neither is the day a text took
@@ -561,6 +563,9 @@ def main() -> None:
         return
     if not (a.sample or a.all):
         sys.exit("give --sample N, or --all to read every one of them; --replay checks the readings with no request")
+    if all(ref["target_part"] is None for _, ref in refs):
+        sys.exit("no new reading before #14: the findings give no target_part, so a cited article in an annexed text "
+                 "would be asked at its act's own address; --replay and --replay --write make no request")
     site, kept = Site(offline=os.environ.get("DATES_OFFLINE") == "1"), {p["url"] for p in doc["pages"]}
     try:
         for i, (k, ref) in enumerate(todo):

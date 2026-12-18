@@ -358,6 +358,24 @@ def test_a_bare_run_reads_nothing(monkeypatch):
         DT.main()
 
 
+@pytest.mark.parametrize("run", [["--sample", "1"], ["--all"]])
+def test_no_new_reading_before_the_findings_give_the_cited_part(monkeypatch, run):
+    if not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no findings")
+    monkeypatch.setattr(sys, "argv", ["dates.py", *run])
+    monkeypatch.setattr(DT, "Site", None)
+    with pytest.raises(SystemExit, match="#14"):
+        DT.main()
+    refs = DT.references
+
+    def with_part(rows):
+        out = refs(rows)
+        return [(out[0][0], dict(out[0][1], target_part=2))] + out[1:]
+    monkeypatch.setattr(DT, "references", with_part)
+    with pytest.raises(TypeError, match="NoneType"):  # past the guard, at the first request
+        DT.main()
+
+
 def test_findings_take_the_dates_of_their_key_and_only_the_faults_dated_names():
     base = {"tier": "fault", "result": "comma-repealed", "article": "Art. 3.", "d": [4, 0, 0, 0]}
     rows = [dict(base, key="a"), dict(base, key="b"), dict(base, key="c", tier="cured"), dict(base, key="d", d=None),
