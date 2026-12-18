@@ -35,6 +35,7 @@ python3 -I tools/state/parse.py --mode O3 --jobs 4           # the same for the 
 python3 -I tools/state/index.py                              # one index of every act, article and comma
 python3 -I tools/state/refs.py --jobs 4                      # read and judge every reference
 python3 -I tools/state/texts.py --jobs 4                     # dates, deadlines, words written twice
+python3 -I tools/state/citedates.py --jobs 4                 # the date of every act cited by type, date and number
 python3 -I tools/state/findings.py                           # classify the findings
 python3 -I tools/state/vigenza.py                            # repeals dated before the citing act: the text in force on its date
 python3 -I tools/state/dates.py --replay                     # the dates on Normattiva's article pages, checked with no request (data/state-dates.jsonl)

@@ -41,12 +41,14 @@ KIND_NAME = {
            "article-missing": "cites an article the act never had", "comma-repealed": "cites a repealed comma",
            "comma-missing": "cites a comma the article does not have",
            "date": "impossible date", "deadline": "deadline already past on the day it was published",
-           "repeat": "word written twice"},
+           "repeat": "word written twice",
+           "citedate": "cites an act by a date that is not the act's"},
     "it": {"act-repealed": "rinvia a un atto abrogato per intero", "article-repealed": "rinvia a un articolo abrogato",
            "article-missing": "rinvia a un articolo che l'atto non ha mai avuto",
            "comma-repealed": "rinvia a un comma abrogato", "comma-missing": "rinvia a un comma che l'articolo non ha",
            "date": "data impossibile", "deadline": "termine già scaduto il giorno della pubblicazione",
-           "repeat": "parola scritta due volte"},
+           "repeat": "parola scritta due volte",
+           "citedate": "cita un atto con una data che non è la sua"},
 }
 
 
@@ -124,25 +126,30 @@ def sample_note(D, X, lang):
     """The second paragraph of the headline: how many of the state references a sample read one by one by
     Claude found to be errors to fix (results/state/sample.json, docs/state.md "Which faults are errors to fix")."""
     s = D["sample"]
-    c, a = s["shares"]["confirmed"], s["shares"]["confirmed, rule still applied"]
+    # the confirmed rows of the sample still in the fault tier, set against the tier the headline counts (sample.now)
+    w = s["now"]
+    c, a = w["shares"]["confirmed"], w["shares"]["confirmed, rule still applied"]
+    every = c["k"] == s["verdicts"]["confirmed"]
     N = lambda x: n(int(round(x, -2)), lang)  # noqa: E731
     P = lambda x: pct(x, lang)  # noqa: E731
     link = "docs/state.md#which-faults-are-errors-to-fix"
     if lang == "en":
-        return (f"> Not every one is an error to fix. In a random sample of {s['n']} of the state references, read one "
-                f"by one by Claude (an AI) against Normattiva's text in force on {day(s['read_on'], lang)}, "
-                f"{P(c['share'])} (95% interval "
-                f"{P(c['low'])}-{P(c['high'])}) were broken references in a rule that still has legal effect: about "
-                f"{N(c['estimate'])} of the {n(X['state_faults'], lang)} ({N(c['estimate_low'])}-{N(c['estimate_high'])}). "
+        return (f"> Not every one is an error to fix. A random sample of {s['n']} of the state references was read one "
+                f"by one by Claude (an AI) against Normattiva's text in force on {day(s['read_on'], lang)}. "
+                f"{s['verdicts']['confirmed']} were broken references in a rule that still has legal effect, "
+                + ("all of them" if every else f"{c['k']} of them") + " still in the count above: about "
+                f"{N(c['estimate'])} of the {n(X['state_faults'], lang)} ({N(c['estimate_low'])}-{N(c['estimate_high'])}), "
+                f"or {P(c['of_tier'])} (95% interval {P(c['of_tier_low'])}-{P(c['of_tier_high'])}). "
                 f"About {N(a['estimate'])} of them are in rules still applied today, the others in rules overtaken in "
                 "practice. Most of the rest sit in a rule that has spent its effect: a deadline gone by, a one-off "
                 "measure, a closed set of past cases. The regional references have not been sampled. "
                 f"[How the sample was read]({link}).")
-    return (f"> Non tutti sono errori da correggere. In un campione casuale di {s['n']} rinvii statali, letti uno per uno "
-            f"da Claude (un'IA) sul testo vigente di Normattiva il {day(s['read_on'], lang)}, il {P(c['share'])} "
-            f"(intervallo al 95%: "
-            f"{P(c['low'])}-{P(c['high'])}) è un rinvio rotto in una norma che ha ancora effetti giuridici: circa "
-            f"{N(c['estimate'])} dei {n(X['state_faults'], lang)} ({N(c['estimate_low'])}-{N(c['estimate_high'])}). "
+    return (f"> Non tutti sono errori da correggere. Un campione casuale di {s['n']} rinvii statali è stato letto uno per "
+            f"uno da Claude (un'IA) sul testo vigente di Normattiva il {day(s['read_on'], lang)}. "
+            f"{s['verdicts']['confirmed']} erano rinvii rotti in una norma che ha ancora effetti giuridici, "
+            + ("tutti" if every else f"{c['k']} dei quali") + " ancora nel conteggio qui sopra: circa "
+            f"{N(c['estimate'])} dei {n(X['state_faults'], lang)} ({N(c['estimate_low'])}-{N(c['estimate_high'])}), "
+            f"cioè il {P(c['of_tier'])} (intervallo al 95%: {P(c['of_tier_low'])}-{P(c['of_tier_high'])}). "
             f"Di questi, circa {N(a['estimate'])} stanno in norme applicate ancora oggi, gli altri in norme superate nei "
             "fatti. La maggior parte degli altri rinvii sta in una norma che ha esaurito i suoi effetti: un termine scaduto, "
             "un provvedimento una tantum, un insieme chiuso di casi passati. I rinvii regionali non sono stati "
@@ -206,6 +213,7 @@ def load():
     D["rf"] = rows_of(os.path.join(R, "regions", "findings.csv"))
     D["st"] = rows_of(os.path.join(R, "state", "text-faults.csv"))
     D["rt"] = rows_of(os.path.join(R, "regions", "text-faults.csv"))
+    D["sd"] = rows_of(os.path.join(R, "state", "cited-dates.csv"))
     D["thm"] = {k: theorems(os.path.join(R, *p)) for k, p in
                 {"codes": ("axioms.txt",), "cited": ("cited-axioms.txt",), "checks": ("checks", "axioms.txt"),
                  "state": ("state", "axioms.txt"), "regions": ("regions", "axioms.txt")}.items()}
@@ -229,6 +237,7 @@ def derived(D):
     X["state_faults"], X["reg_faults"] = len(sf), len(rf)
     X["faults"] = len(sf) + len(rf)
     X["state_text"], X["reg_text"] = len(D["st"]), len(D["rt"])
+    X["state_citedate"] = sum(1 for r in D["sd"] if r["result"] == "date")
     X["state_judged"], X["reg_judged"] = sc.get("judged:all", 0), rc.get("judged:all", 0)
     X["state_acts"], X["reg_acts"] = sc.get("corpus:all", 0), rc.get("corpus:all", 0)
     X["state_live"], X["reg_read"] = sc.get("corpus:live", 0), rc.get("corpus:checked", 0)
@@ -279,7 +288,8 @@ def derived(D):
     X["unread"] = [g for g in X["regions"] if not g["read"]]
     # file sizes for the results table
     X["rows"] = {}
-    for p in ("state/findings.csv", "state/text-faults.csv", "state/acts.csv", "regions/findings.csv",
+    for p in ("state/findings.csv", "state/text-faults.csv", "state/cited-dates.csv", "state/acts.csv",
+              "regions/findings.csv",
               "regions/text-faults.csv", "regions/acts.csv", "faults.csv", "checks/comma-faults.csv",
               "cited-faults.csv", "historical.csv", "outside-corpus.csv"):
         X["rows"][p] = len(rows_of(os.path.join(R, p)))
@@ -359,6 +369,8 @@ def page(D, X, lang):
          X["state_faults"], X["reg_faults"]),
         ("Impossible dates, past deadlines, words written twice" if E else
          "Date impossibili, termini già scaduti, parole ripetute", X["state_text"], X["reg_text"]),
+        ("Citations of an act by a wrong date" if E else "Citazioni di un atto con la data sbagliata",
+         X["state_citedate"], None),
         ("Reported apart, not counted above" if E else "Riportati a parte, non contati sopra",
          X["state_apart"], X["reg_apart"]),
         ("of which saved by a redirect clause" if E else "di cui salvati da una clausola di rinvio",
@@ -369,7 +381,10 @@ def page(D, X, lang):
     for label, a, b in glance:
         bold = label.startswith("**")
         f = (lambda x: f"**{N(x)}**") if bold else N
-        L.append(f"| {label} | {f(a)} | {f(b)} | {f(a + b)} |")
+        if b is None:  # not checked in regional law
+            L.append(f"| {label} | {f(a)} | {'not checked' if E else 'non controllate'} | {f(a)} |")
+        else:
+            L.append(f"| {label} | {f(a)} | {f(b)} | {f(a + b)} |")
     L.append("")
     if E:
         L.append(f"On top of these, the {D['n_codes']} codes are read in depth, article by article and comma by comma, "
@@ -447,19 +462,29 @@ def page(D, X, lang):
     tb, ab = X["state_text_by"], X["state_apart_by"]
     if E:
         L.append(f"Also found: {N(tb['date'])} impossible dates (\"31 febbraio\"), {N(tb['deadline'])} deadlines "
-                 f"already past on the day they were published, {N(tb['repeat'])} words written twice. Reported apart, "
+                 f"already past on the day they were published, {N(tb['repeat'])} words written twice, and "
+                 f"{N(X['state_citedate'])} citations that name an act by a date it does not have (\"legge 9 agosto "
+                 "1990, n. 241\": act 241 of 1990 is the law of 7 August). Reported apart, "
                  f"not counted above: {N(X['state_cured'])} references whose dead text a redirect clause of the law "
                  f"points elsewhere, {N(ab['spent'])} that sit in a budget entry or a spending rule for years gone "
-                 f"by, {N(ab['repeal in doubt'])} to a provision whose repeal the source itself leaves open, "
+                 f"by, {N(ab['expired'])} in a rule that has run its course by its own words (an act about one case, "
+                 "a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for past "
+                 f"years), {N(ab['repeal in doubt'])} to a provision "
+                 "whose repeal the source itself leaves open, "
                  "references to decree-laws that lapsed unconverted, and acts Normattiva lists as "
                  "repealed but still serves as in force. Method, tiers, samples and timings: "
                  "[`docs/state.md`](docs/state.md).\n")
     else:
         L.append(f"Trovati anche: {N(tb['date'])} date impossibili (\"31 febbraio\"), {N(tb['deadline'])} termini già "
-                 f"scaduti il giorno della pubblicazione, {N(tb['repeat'])} parole scritte due volte. Riportati a "
+                 f"scaduti il giorno della pubblicazione, {N(tb['repeat'])} parole scritte due volte e "
+                 f"{N(X['state_citedate'])} citazioni che indicano un atto con una data che non è la sua (\"legge 9 "
+                 "agosto 1990, n. 241\": l'atto 241 del 1990 è la legge del 7 agosto). Riportati a "
                  f"parte, non contati sopra: {N(X['state_cured'])} rinvii il cui testo morto è reindirizzato da una "
                  f"clausola di rinvio della legge, {N(ab['spent'])} che stanno in una voce di bilancio o in una norma "
-                 f"di spesa per anni ormai passati, {N(ab['repeal in doubt'])} a una disposizione la cui abrogazione "
+                 f"di spesa per anni ormai passati, {N(ab['expired'])} in una norma giunta al termine per le sue "
+                 "stesse parole (un atto su un solo caso, un termine scaduto, una classe di casi passati chiusa da "
+                 "cinquant'anni o più, un accordo sindacale per anni passati), "
+                 f"{N(ab['repeal in doubt'])} a una disposizione la cui abrogazione "
                  "la fonte stessa lascia aperta, i rinvii a decreti-legge decaduti e gli atti che Normattiva indica "
                  "come abrogati ma serve ancora come vigenti. Metodo, livelli, campioni e tempi: "
                  "[`docs/state.md`](docs/state.md) (in inglese).\n")
@@ -607,10 +632,12 @@ def page(D, X, lang):
                  "Prima di fare affidamento su un singolo risultato, fatene controllare un campione da un giurista.\n")
         L.append("| Risultato | Leggi dello Stato: confermati | Leggi regionali: confermati |\n|---|--:|--:|")
     for cat in ("fault:act-repealed", "fault:article-repealed", "fault:comma-repealed", "text:date", "text:deadline",
-                "text:repeat"):
-        kd = cat.split(":")[1]
-        L.append(f"| {K[kd]} | {sample_line(D['sv'].get(cat), lang)} | {sample_line(D['rv'].get(cat), lang)} |")
-    sc_ = D["sample"]["shares"]["confirmed"]
+                "text:repeat", "citedate:date"):
+        kd = "citedate" if cat.startswith("citedate:") else cat.split(":")[1]
+        reg = sample_line(D["rv"].get(cat), lang) or ("not checked" if E else "non controllate")
+        L.append(f"| {K[kd]} | {sample_line(D['sv'].get(cat), lang)} | {reg} |")
+    sw_ = D["sample"]["now"]
+    sc_ = sw_["shares"]["confirmed"]
     sv_am = D["sc"].get("judged:article-missing", 0)
     sv_cm = D["sc"].get("judged:comma-missing", 0)
     if E:
@@ -622,8 +649,9 @@ def page(D, X, lang):
                  "confirmed. Samples and their seeds: `results/*/verdicts.json`.\n")
         L.append(f"These samples measure the reading: that the words name that provision and that it is dead. "
                  f"Whether the reference is an error anyone should fix is a separate question, answered by a second "
-                 f"sample of {D['sample']['n']} state references read against the text in force: "
-                 f"{pct(sc_['share'], lang)} ({pct(sc_['low'], lang)}-{pct(sc_['high'], lang)}) are, and most of the "
+                 f"sample of {D['sample']['n']} state references read against the text in force: about "
+                 f"{pct(sc_['of_tier'], lang)} ({pct(sc_['of_tier_low'], lang)}-{pct(sc_['of_tier_high'], lang)}) of "
+                 "those counted are, and most of the "
                  "others sit in a rule that has spent its effect "
                  "([`docs/state.md`](docs/state.md#which-faults-are-errors-to-fix)).\n")
     else:
@@ -635,8 +663,9 @@ def page(D, X, lang):
                  "riportato è stato riletto e confermato. Campioni e semi: `results/*/verdicts.json`.\n")
         L.append(f"Questi campioni misurano la lettura: che le parole indichino quella disposizione e che sia morta. "
                  f"Se il rinvio sia un errore da correggere è un'altra domanda, a cui risponde un secondo campione di "
-                 f"{D['sample']['n']} rinvii statali letti sul testo vigente: lo è il {pct(sc_['share'], lang)} "
-                 f"({pct(sc_['low'], lang)}-{pct(sc_['high'], lang)}), e la maggior parte degli altri sta in una norma che "
+                 f"{D['sample']['n']} rinvii statali letti sul testo vigente: lo è circa il {pct(sc_['of_tier'], lang)} "
+                 f"di quelli contati ({pct(sc_['of_tier_low'], lang)}-{pct(sc_['of_tier_high'], lang)}), e la maggior "
+                 "parte degli altri sta in una norma che "
                  "ha esaurito i suoi effetti ([`docs/state.md`](docs/state.md#which-faults-are-errors-to-fix), in "
                  "inglese).\n")
 
@@ -647,6 +676,8 @@ def page(D, X, lang):
          "citing words", "ogni risultato statale giudicato: errori e livelli riportati a parte, con le parole che citano"),
         ("results/state/text-faults.csv", "dates, deadlines and repeated words in state law",
          "date, termini e parole ripetute nelle leggi dello Stato"),
+        ("results/state/cited-dates.csv", "state law's citations of an act by a wrong date, and those set aside",
+         "le citazioni di un atto con la data sbagliata nelle leggi dello Stato, e quelle messe da parte"),
         ("results/state/acts.csv", "every act a state finding names, with its status and title",
          "ogni atto indicato da un risultato statale, con il suo stato e il titolo"),
         ("results/regions/findings.csv", "every judged regional finding", "ogni risultato regionale giudicato"),
@@ -710,11 +741,14 @@ def page(D, X, lang):
               "refused automated requests: their findings are reported apart.",
               "- The regional sources have gaps, listed under Regional law: a law a source does not hold is not read, "
               "and a reference to it is not judged.",
-              "- The \"spent\" tier is a rule on words, checked by sample: a budget entry that hides a lasting rule "
-              "can be in it.",
+              "- The \"spent\" and \"expired\" tiers are rules on words, checked by sample: a budget entry or a term "
+              "that hides a lasting rule can be in them, and so can a sentence whose term has passed but whose effect "
+              "stands (a building listed on an application made by a date).",
               "- A reference to dead text is not always an error to fix. The \"spent\" tier takes out budget entries "
-              "and spending rules for past years only: one-off measures, deadlines gone by and closed sets of past "
-              "cases are still counted in the headline; the sample just below it says how many.\n"]
+              "and spending rules for past years, the \"expired\" tier the rules that have run their course by their "
+              "own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, "
+              "a staff agreement for past years. A rule that has run its course but that the four rules do not catch "
+              "is still counted in the headline; the sample just below it says how many.\n"]
     else:
         L += ["- Il testo è quello consolidato e gratuito di Normattiva e delle banche dati regionali, che non è il "
               "testo ufficiale: lo sono solo la Gazzetta Ufficiale e i bollettini regionali.",
@@ -729,12 +763,15 @@ def page(D, X, lang):
               "Lombardia rifiuta le richieste automatiche: i loro risultati sono riportati a parte.",
               "- Le fonti regionali hanno lacune, elencate sotto Le leggi regionali: una legge che la fonte non ha non "
               "è letta, e un rinvio a essa non è giudicato.",
-              "- Il livello \"esauriti\" è una regola sulle parole, verificata a campione: può contenere una voce di "
-              "bilancio che nasconde una norma durevole.",
+              "- I livelli \"esauriti\" e \"scaduti\" sono regole sulle parole, verificate a campione: possono "
+              "contenere una voce di bilancio o un termine che nasconde una norma durevole, e una frase il cui termine "
+              "è passato ma il cui effetto resta (un immobile vincolato su domanda presentata entro una data).",
               "- Un rinvio a testo non più vigente non è sempre un errore da correggere. Il livello \"esauriti\" "
-              "toglie solo le voci di bilancio e le norme di spesa per anni passati: i provvedimenti una tantum, i "
-              "termini scaduti e gli insiemi chiusi di casi passati sono ancora contati nel numero in apertura; il "
-              "campione subito sotto dice quanti.\n"]
+              "toglie le voci di bilancio e le norme di spesa per anni passati, il livello \"scaduti\" le norme "
+              "giunte al termine per le loro stesse parole: un atto su un solo caso, un termine scaduto, "
+              "una classe di casi passati chiusa da cinquant'anni o più, un accordo sindacale per anni passati. Una "
+              "norma giunta al termine che le quattro regole non riconoscono è ancora contata nel numero in apertura; "
+              "il campione subito sotto dice quante.\n"]
 
     # --- sources, credits, licence
     L.append("## Sources and licence\n" if E else "## Fonti e licenza\n")
@@ -845,6 +882,7 @@ python3 -I tools/state/parse.py --mode O3 --jobs 4           # the same for the 
 python3 -I tools/state/index.py                              # one index of every act, article and comma
 python3 -I tools/state/refs.py --jobs 4                      # read and judge every reference
 python3 -I tools/state/texts.py --jobs 4                     # dates, deadlines, words written twice
+python3 -I tools/state/citedates.py --jobs 4                 # the date of every act cited by type, date and number
 python3 -I tools/state/findings.py                           # classify the findings
 python3 -I tools/state/vigenza.py                            # repeals dated before the citing act: the text in force on its date
 python3 -I tools/state/dates.py --replay                     # the dates on Normattiva's article pages, checked with no request (data/state-dates.jsonl)
