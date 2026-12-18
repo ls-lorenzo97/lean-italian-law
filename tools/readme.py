@@ -194,8 +194,17 @@ def rows_of(path):
 
 
 def theorems(path):
+    """The theorems an axiom file names. A line of an audit is a name between quotes and what the theorem
+    depends on. A name may end in a prime, so it runs to the last quote before those words."""
+    names = []
     with open(path) as f:
-        return sum(1 for line in f if line.startswith("'"))
+        for line in f:
+            if line.startswith("'"):
+                end = max(line.rfind(tail) for tail in ("' depends on axioms:", "' does not depend on any axioms"))
+                if end < 2:
+                    raise ValueError(f"{path}: not a line of an axiom audit: {line.rstrip()!r}")
+                names.append(line[1:end])
+    return names
 
 
 def load():
@@ -214,9 +223,10 @@ def load():
     D["st"] = rows_of(os.path.join(R, "state", "text-faults.csv"))
     D["rt"] = rows_of(os.path.join(R, "regions", "text-faults.csv"))
     D["sd"] = rows_of(os.path.join(R, "state", "cited-dates.csv"))
-    D["thm"] = {k: theorems(os.path.join(R, *p)) for k, p in
-                {"codes": ("axioms.txt",), "cited": ("cited-axioms.txt",), "checks": ("checks", "axioms.txt"),
-                 "state": ("state", "axioms.txt"), "regions": ("regions", "axioms.txt")}.items()}
+    D["thm_names"] = {k: theorems(os.path.join(R, *p)) for k, p in
+                      {"codes": ("axioms.txt",), "cited": ("cited-axioms.txt",), "checks": ("checks", "axioms.txt"),
+                       "state": ("state", "axioms.txt"), "regions": ("regions", "axioms.txt")}.items()}
+    D["thm"] = {k: len(names) for k, names in D["thm_names"].items()}
     src = json.load(open(os.path.join(ROOT, "data", "sources.json")))
     D["attribution"] = src["attribution"]
     D["codes_day"] = next(s for s in src["sources"] if s["id"] == "codici")["retrieved"][:10]
@@ -249,8 +259,9 @@ def derived(D):
     X["born"] = sum(1 for r in sf if r["timing"] == "born broken")
     X["later_state"] = sum(1 for r in sf if r["timing"] == "broken later")
     X["later_reg"] = sum(1 for r in rf if r["timing"] == "broken later")
-    X["thm_total"] = sum(D["thm"].values())
-    X["thm_codes"] = D["thm"]["codes"] + D["thm"]["cited"] + D["thm"]["checks"]
+    # a theorem that two audits name is one theorem: Audit.lean and AuditChecks.lean both name those of ItLaw/Checks
+    X["thm_total"] = len({t for names in D["thm_names"].values() for t in names})
+    X["thm_codes"] = len({t for k in ("codes", "cited", "checks") for t in D["thm_names"][k]})
     # by kind and timing
     X["state_by"] = {k: collections.Counter(r["timing"] for r in sf if r["result"] == k) for k in KINDS}
     X["reg_by"] = {k: collections.Counter(r["timing"] for r in rf if r["result"] == k) for k in KINDS}

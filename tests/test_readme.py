@@ -2,6 +2,8 @@
 import os
 import re
 
+import pytest
+
 import readme
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -91,3 +93,44 @@ def test_the_headline_sample_note_measures_the_fault_tier_as_it_is_now():
         note = readme.sample_note(D, X, lang)
         assert readme.pct(c["of_tier"], lang) in note and readme.pct(c["of_tier_high"], lang) in note, lang
         assert readme.n(X["state_faults"], lang) in note and readme.n(int(round(c["estimate"], -2)), lang) in note
+
+
+def test_the_names_of_an_axiom_file_are_read_whole(tmp_path):
+    """A name may hold a prime or end in one: it runs to the last quote before what the theorem depends on.
+    A line that begins with a quote and has neither form of an audit's line is refused. Any other line is
+    not a theorem: Lean goes on with a long list of axioms on a line that begins with a blank."""
+    path = tmp_path / "axioms.txt"
+    path.write_text("'A.foo' depends on axioms: [propext]\n'A.foo'' depends on axioms: [propext,\n"
+                    " Classical.choice]\n'A.it's' does not depend on any axioms\nBuild completed successfully.\n")
+    assert readme.theorems(path) == ["A.foo", "A.foo'", "A.it's"]
+    path.write_text("'A.foo' is not known\n")
+    with pytest.raises(ValueError):
+        readme.theorems(path)
+
+
+def test_a_theorem_that_two_audits_name_is_counted_once():
+    """Audit.lean and AuditChecks.lean both name the theorems of ItLaw/Checks, so their lines are in two axiom
+    files. The page counts the theorems, not the lines, and its three numbers add up."""
+    lines = {}
+    for key, path in (("codes", "axioms.txt"), ("cited", "cited-axioms.txt"), ("checks", "checks/axioms.txt"),
+                      ("state", "state/axioms.txt"), ("regions", "regions/axioms.txt")):
+        with open(os.path.join(ROOT, "results", *path.split("/"))) as f:
+            lines[key] = {line[1:line.rindex("' d")]: line for line in f if line.startswith("'")}
+    different = {t for listed in lines.values() for t in listed}
+    # One name in two files is one theorem where both audits print it from one module: a hand-written one,
+    # which each audit imports from ItLaw, with the same axioms in both files.
+    twice = [t for t in different if sum(t in listed for listed in lines.values()) > 1]
+    assert [t for t in twice if not t.startswith("ItLaw.")] == []
+    assert [t for t in twice if len({listed[t] for listed in lines.values() if t in listed}) > 1] == []
+    D = readme.load()
+    X = readme.derived(D)
+    assert X["thm_total"] == len(different)
+    assert X["thm_total"] == D["thm"]["state"] + D["thm"]["regions"] + X["thm_codes"]
+    for lang, more, total in (("en", ": {} more theorems", "In all, {} theorems."),
+                              ("it", ": altri {} teoremi", "In tutto, {} teoremi.")):
+        text = readme.page(D, X, lang)
+        assert more.format(readme.n(X["thm_codes"], lang)) in text, lang
+        assert total.format(readme.n(X["thm_total"], lang)) in text, lang
+    # a name that a second file repeats does not move the total, whatever the files hold today
+    D["thm_names"]["regions"] = D["thm_names"]["regions"] + D["thm_names"]["state"][:3]
+    assert readme.derived(D)["thm_total"] == len(different)
