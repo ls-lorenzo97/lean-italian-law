@@ -733,6 +733,12 @@ this way.
 - Timing is dated by acts, not by the day each comma took its current words (see "Timing unknown").
   The citing act's date is the date it bears, not the day it was published or came into force: a
   repeal that took effect between the two is read as still in force.
+- The words `tools/state/dates.py` searches start from the occurrence of the target's number nearest
+  character 160 of the context, since the published file does not say where in the context the
+  reference stands. Where the article begins less than 160 characters before the reference, that
+  can be another number of the same sentence: in S001615 the '15' of '15 luglio 1906', in S011095
+  the art. 9 of the next act cited, in S026350 the '3' of '3 dicembre 1948'. In all three the words
+  still hold the number of the cited act; their dates were not checked against the pages again.
 - A reference that was born broken is not always a slip. A law can name a repealed text on purpose
   without any of the clauses the extractor knows (a tax rule for past years, a pension computed
   under the old law). The fault says the words name dead text, not that the legislator erred.
