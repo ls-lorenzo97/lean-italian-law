@@ -199,7 +199,7 @@ def _page(body: str) -> dict:
 
 
 def test_a_number_in_the_text_is_not_a_comma():
-    # Lorenzo's example in his review of 00ce62b: "n. 6." and "comma 5." start no comma
+    # the example in the review of 00ce62b: "n. 6." and "comma 5." start no comma
     p = _page('<span class="comma-num-akn">1. </span>Si applica la legge 4 maggio 1990, n. 6. Restano ferme le '
               'altre norme. <span class="comma-num-akn">2. </span>Si veda il comma 5. Altro testo.')
     assert [DT.comma_state(p, c)[0] for c in ("5", "6", "7", "2")] == ["absent", "absent", "absent", "printed"]

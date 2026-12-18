@@ -171,7 +171,10 @@ def read_page(body: bytes, article: str) -> dict:
 
 def comma_state(p: dict, comma: str) -> tuple:
     """(state, marker) of a comma in an article page: printed, marker, absent, or unlocated when the page
-    numbers no comma at all (older texts), so the comma can't be told apart from the article."""
+    numbers no comma at all (older texts), so the comma can't be told apart from the article. The fallback
+    takes an item of a numbered list for a comma when the list puts each item on a line of its own and no span
+    carries that number: with spans "1." and "3." and "<br> 2. il bilancio" inside comma 1, comma 2 comes out
+    printed (rare: it needs a page whose comma 2 went without a note)."""
     if not comma or p["state"] != "printed":
         return p["state"], p["marker"]
     num, _, suf = comma.partition("-")
