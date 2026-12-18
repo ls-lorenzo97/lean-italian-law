@@ -2683,5 +2683,7 @@ import ItLaw
 #print axioms GenChecks.Text.Turismo.repeats0_faults
 #print axioms ItLaw.Checks.adjectiveVerbs_spell
 #print axioms ItLaw.Checks.fractions_spell
+#print axioms ItLaw.Checks.missingComma_append
 #print axioms ItLaw.Checks.monthNames_spell
 #print axioms ItLaw.Checks.reduplications_spell
+#print axioms ItLaw.Checks.toRepealedComma_append

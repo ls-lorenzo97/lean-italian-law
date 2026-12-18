@@ -13,7 +13,7 @@
 <text x="310.0" y="534.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#59636e" text-anchor="middle">state and regional acts</text>
 <text x="640.0" y="500.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#1f2328" text-anchor="middle">33,855</text>
 <text x="640.0" y="534.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#59636e" text-anchor="middle">references to dead text</text>
-<text x="970.0" y="500.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#1f2328" text-anchor="middle">180,027</text>
+<text x="970.0" y="500.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#1f2328" text-anchor="middle">180,025</text>
 <text x="970.0" y="534.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#59636e" text-anchor="middle">theorems in Lean</text>
 <line x1="475.0" x2="475.0" y1="462" y2="540" stroke="#d0d7de" stroke-width="2"/>
 <line x1="805.0" x2="805.0" y1="462" y2="540" stroke="#d0d7de" stroke-width="2"/>
