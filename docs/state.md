@@ -86,7 +86,7 @@ Of the 8,096 cured references, 6,044 are covered by the plain words of their red
 
 12 of the confirmed references sit in a spent or expired provision and are reported apart, not as faults.
 
-Dates (tools/state/dates.py): 360 of the 16,059 faults whose target names an article are read on Normattiva's article pages (data/state-dates.jsonl), and 249 of them have the day the cited provision ended.
+Dates (tools/state/dates.py): 331 of the 14,835 faults whose target names an article are read on Normattiva's article pages (data/state-dates.jsonl), and 225 of them have the day the cited provision ended. 29 more readings, of rows not dated now, stay in the file.
 
 | Text fault | Occurrences | Acts |
 |---|--:|--:|
