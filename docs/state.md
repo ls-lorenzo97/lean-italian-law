@@ -348,9 +348,10 @@ which text of the target act holds the cited article (`target_part`, #14), and `
 not take it from them yet, so the annexed text holds for the citing side only: a new reading would
 ask a cited article of an annexed text at the act's own address, where an article of that number can
 answer with a date. So no new reading is made until `references()` uses it: `--sample` and `--all`
-refuse until then, and `--replay` and `--replay --write`, which make no request, stay allowed. 21 of
-the readings in the file were asked that way: their rows have a `target_part` other than 0, all 21
-say "cited article shown neither on D nor in the original text", and none carries a date.
+refuse until then, and `--replay` and `--replay --write`, which make no request, stay allowed. 31 of
+the readings in the file are of rows with a `target_part` of 1 or more. 21 of them were asked that
+way: all 21 say "cited article shown neither on D nor in the original text", and none carries a
+date. The other 10 asked no page, since their citing article stands in an annexed text as well.
 
 Normattiva dates a version per article, so `text_from` moves whenever any comma of the citing article
 changes; `words_from` does not. Where they differ, `timing_words` dates the words. In
