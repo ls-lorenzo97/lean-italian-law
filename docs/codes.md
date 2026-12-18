@@ -69,7 +69,7 @@ Citations in the old codes are mostly plain text, so they are **extracted by pat
 
 The newer codes need a few more rules, each with tests: "del codice" in implementing rules means their parent code, and a bare number they lack is looked up there; citations inside a provision that amends or repeals another act, inside quotation marks, or in a bracketed source note are set aside; text written before a code was enacted does not cite it; a lettered list after "del codice:" belongs to that code.
 
-No `sorry`, no `native_decide`, core Lean only (`v4.36.0`). Axiom audit of all 418 theorems: only `propext`.
+No `sorry`, no `native_decide`, core Lean only (`v4.36.0`). Axiom audit of all 420 theorems: only `propext`.
 
 ## Results
 
