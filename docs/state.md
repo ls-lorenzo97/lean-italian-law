@@ -365,10 +365,10 @@ address, with the day asked, the window it states, its SHA-256 and the day it wa
 themselves stay out of the repository (`data/raw/state/dates/`), and a page fetched on another
 day can hash differently, so `python3 -I tools/state/dates.py --replay` decides every reference again
 from the readings alone. It checks the decision from the stored facts, the words asked and the
-addresses asked (an address the readings lack is reported). It does not check the reading of a page,
-`read_page`, `comma_state` and `norm_words`, which needs the pages again: a stored fact about a comma
-is given back whatever comma is asked now, so with `comma_state` made to say 'absent' for every comma,
-or with `findings._comma` made to ask the next comma, the replay still says 0 differ. When a rule of
+addresses asked, and it reports an address the readings lack. It does not read a page again, so it
+does not check `read_page`, `comma_state` or `norm_words`. A stored fact about a comma is given back
+whatever comma is asked now: with `comma_state` made to say "absent" for every comma, or with
+`findings._comma` made to ask the next comma, the replay still says 0 differ. When a rule of
 the decision changes, or the findings publish a column the reader uses,
 `python3 -I tools/state/dates.py --replay --write` decides the readings again and writes
 what changed, with no request; a reference that needs a page it has not read is listed and left as it
@@ -735,10 +735,11 @@ this way.
   repeal that took effect between the two is read as still in force.
 - The words `tools/state/dates.py` searches start from the occurrence of the target's number nearest
   character 160 of the context, since the published file does not say where in the context the
-  reference stands. Where the article begins less than 160 characters before the reference, that
-  can be another number of the same sentence: in S001615 the '15' of '15 luglio 1906', in S011095
-  the art. 9 of the next act cited, in S026350 the '3' of '3 dicembre 1948'. In all three the words
-  still hold the number of the cited act; their dates were not checked against the pages again.
+  reference stands. Where the article begins less than 160 characters before the reference, the
+  nearest occurrence can be another number of the same sentence: in S001615 the "15" of "15 luglio
+  1906", in S011095 the art. 9 of the next act cited, in S026350 the "3" of "3 dicembre 1948". In all
+  three the words still hold the number of the cited act. Their dates were not checked against the
+  pages again.
 - A reference that was born broken is not always a slip. A law can name a repealed text on purpose
   without any of the clauses the extractor knows (a tax rule for past years, a pension computed
   under the old law). The fault says the words name dead text, not that the legislator erred.
