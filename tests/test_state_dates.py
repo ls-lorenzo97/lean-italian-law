@@ -413,6 +413,14 @@ def test_no_new_reading_before_the_findings_give_the_cited_part(monkeypatch, run
         DT.main()
 
 
+def test_a_citing_article_with_a_dot_has_no_form_in_the_urn_and_is_not_dated():
+    labels = {"Art. 38-bis.1.": "", "Art. 14.1.": "", "Art. 3.": "3", "Art. 3-bis.": "3bis", "Art. 1 bis.": "1bis",
+              "Articolo unico": "1", "Art. 2043.": "2043"}
+    assert {a: F._article(a) for a in labels} == labels
+    row = {"tier": "fault", "result": "comma-repealed", "article": "Art. 14.1.", "d": [2, 0, 0, 0]}
+    assert not F.dated(row) and F.dated(dict(row, article="Art. 14."))
+
+
 def test_findings_take_the_dates_of_their_key_and_only_the_faults_dated_names():
     base = {"tier": "fault", "result": "comma-repealed", "article": "Art. 3.", "d": [4, 0, 0, 0]}
     rows = [dict(base, key="a"), dict(base, key="b"), dict(base, key="c", tier="cured"), dict(base, key="d", d=None),
