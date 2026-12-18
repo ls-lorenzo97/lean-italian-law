@@ -7,6 +7,9 @@
                                                         rule of the reader changed, or a column the findings
                                                         now publish) is decided again with no request; one
                                                         that needs a page is listed, left as it was, exit 1.
+                                                        A reading whose row is not dated now (its tier
+                                                        changed: the row may come back) is passed over by
+                                                        both and counted; --write keeps it and its pages.
                                                         With nothing changed the files stay as they were,
                                                         byte for byte.
   python3 -I tools/state/dates.py --sample 300          read a sample of the references not yet read
@@ -471,10 +474,13 @@ PAGE_FIELDS = ("url", "asked", "status", "from", "to", "sha256", "read_on", "sta
 
 def replay(doc: dict, refs: dict) -> list:
     """Every committed reference decided again from the committed readings: [(key, column, file, replay)]. The
-    words searched are compared too, since the readings record what was found and not what words_of now gives."""
+    words searched are compared too, since the readings record what was found and not what words_of now gives.
+    A reading whose key refs lacks (its row is not dated now) is passed over."""
     pages = {p["url"]: dict(p, _text="", _html="") for p in doc["pages"]}
     bad = []
     for r in doc["references"]:
+        if r["key"] not in refs:
+            continue
         if r.get("words") != refs[r["key"]]["words"]:
             bad.append((r["key"], "words", r.get("words"), refs[r["key"]]["words"]))
         got = date_of(refs[r["key"]], Readings(pages, r["reads"]), dt.date.fromisoformat(r["D"]))
@@ -485,10 +491,14 @@ def replay(doc: dict, refs: dict) -> list:
 def redecide(doc: dict, refs: dict) -> tuple:
     """The committed readings decided again from themselves, with no request: (readings, keys that need a
     page). A reference stays as it was unless its decision changes; one whose words changed, or whose new
-    decision asks for a fact the readings lack, needs the pages and is left as it was."""
+    decision asks for a fact the readings lack, needs the pages and is left as it was. A reading whose key
+    refs lacks is kept as it is, with its pages."""
     pages = {p["url"]: dict(p, _text="", _html="") for p in doc["pages"]}
     out, need = [], []
     for r in doc["references"]:
+        if r["key"] not in refs:
+            out.append(r)
+            continue
         ref, src = refs[r["key"]], Readings(pages, r["reads"])
         try:
             got = date_of(ref, src, dt.date.fromisoformat(r["D"]))
@@ -519,16 +529,19 @@ def main() -> None:
     a = ap.parse_args()
     doc = load()
     refs = references(load_rows())
+    dated_now = {k for k, _ in refs}
+    passed = sum(1 for r in doc["references"] if r["key"] not in dated_now)
     if a.replay and a.write:
         doc, need = redecide(doc, dict(refs))
         save(doc)
-        print(len(doc["references"]), "references decided again with no request,", len(need), "need a page")
+        print(len(doc["references"]) - passed, "references decided again with no request,", passed,
+              "not dated now and kept,", len(need), "need a page")
         for k in need[:20]:
             print(k)
         sys.exit(1 if need else 0)
     if a.replay:
         bad = replay(doc, dict(refs))
-        print(len(doc["references"]), "references replayed,", len(bad), "differ")
+        print(len(doc["references"]) - passed, "references replayed,", passed, "not dated now,", len(bad), "differ")
         for b in bad[:20]:
             print(*b)
         sys.exit(1 if bad else 0)

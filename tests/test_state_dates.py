@@ -169,7 +169,7 @@ def test_every_committed_reading_replays():
         pytest.skip("no readings")
     doc = DT.load()
     refs = dict(DT.references(DT.load_rows()))
-    assert all(r["key"] in refs for r in doc["references"]), "a reading whose key is no longer in the findings"
+    assert any(r["key"] in refs for r in doc["references"])
     assert DT.replay(doc, refs) == []
 
 
@@ -179,7 +179,7 @@ def test_the_replay_sees_a_change_of_the_words(monkeypatch):
     monkeypatch.setattr(DT, "words_of", lambda context, number: "the same words for every reference")
     refs = dict(DT.references(DT.load_rows()))
     bad = DT.replay(DT.load(), refs)
-    assert len({b[0] for b in bad if b[1] == "words"}) == len(DT.load()["references"])
+    assert len({b[0] for b in bad if b[1] == "words"}) == sum(1 for r in DT.load()["references"] if r["key"] in refs)
 
 
 def _html(article: str, body: str, start: str, end: str = None) -> bytes:
@@ -300,6 +300,38 @@ def test_replay_write_leaves_the_readings_as_they_are_and_decides_a_changed_refe
     assert DT.replay(doc, refs) == []
 
 
+def test_a_reading_whose_row_leaves_the_dated_rows_is_passed_over_and_kept_and_decided_when_it_comes_back(
+        tmp_path, monkeypatch, capsys):
+    if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no readings")
+    for name in ("DATES", "DATES_PAGES"):
+        shutil.copy(getattr(F, name), tmp_path / os.path.basename(getattr(F, name)))
+        monkeypatch.setattr(F, name, str(tmp_path / os.path.basename(getattr(F, name))))
+
+    def files():
+        return [open(getattr(F, n), "rb").read() for n in ("DATES", "DATES_PAGES")]
+    before, doc, rows = files(), DT.load(), DT.load_rows()
+    stored = {r["key"] for r in doc["references"]}
+    key = next(k for k, _ in DT.references(rows) if k in stored)
+    pages = {x["url"] for r in doc["references"] if r["key"] == key for x in r["reads"]}
+    left = [dict(r, tier="expired") if r["key"] == key else r for r in rows]
+    for now, dated in ((left, False), (rows, True)):
+        refs = dict(DT.references(now))
+        assert (key in refs) == dated and DT.replay(doc, refs) == []
+        out, need = DT.redecide(doc, refs)
+        DT.save(out)
+        assert need == [] and files() == before
+        assert pages <= {p["url"] for p in out["pages"]}
+    monkeypatch.setattr(DT, "load_rows", lambda: left)
+    monkeypatch.setattr(sys, "argv", ["dates.py", "--replay"])
+    with pytest.raises(SystemExit) as e:
+        DT.main()
+    passed = len(stored - set(dict(DT.references(left))))
+    assert e.value.code == 0 and passed >= 1
+    assert capsys.readouterr().out == (f"{len(doc['references']) - passed} references replayed, "
+                                       f"{passed} not dated now, 0 differ\n")
+
+
 def test_the_notes_with_a_hyphen_and_the_end_of_a_comma_note():
     assert re.match(DT._CONFIRMED, "IL DECRETO-LEGGE 1 GENNAIO 2000, N. 1 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE ")
     note = re.search(DT._COMMA_NOTE, "COMMA ABROGATO DALLA L. 23 DICEMBRE 1975, N. 720. TABELLA A").group()
@@ -328,11 +360,26 @@ def test_a_bare_run_reads_nothing(monkeypatch):
 
 def test_findings_take_the_dates_of_their_key_and_only_the_faults_dated_names():
     base = {"tier": "fault", "result": "comma-repealed", "article": "Art. 3.", "d": [4, 0, 0, 0]}
-    rows = [dict(base, key="a"), dict(base, key="b"), dict(base, key="c", tier="cured"), dict(base, key="d", d=None)]
-    dates = {k: dict.fromkeys(F.DATE_COLUMNS) | {"target_ended": "2001-01-01"} for k in "acd"}
+    rows = [dict(base, key="a"), dict(base, key="b"), dict(base, key="c", tier="cured"), dict(base, key="d", d=None),
+            dict(base, key="e", tier="expired")]
+    dates = {k: dict.fromkeys(F.DATE_COLUMNS) | {"target_ended": "2001-01-01"} for k in "acde"}
     F.join_dates(rows, dates)
     assert [(r["target_ended"], r["undated"]) for r in rows] == [
-        ("2001-01-01", None), (None, "not read"), (None, None), (None, None)]
+        ("2001-01-01", None), (None, "not read"), (None, None), (None, None), (None, None)]
+
+
+def test_the_numbers_line_counts_the_readings_of_rows_not_dated_now_apart(monkeypatch):
+    import report
+    base = {"tier": "fault", "result": "comma-repealed", "article": "Art. 3.", "d": [4, 0, 0, 0]}
+    rows = [dict(base, key="a"), dict(base, key="b"), dict(base, key="c", tier="expired")]
+    monkeypatch.setattr(F, "load_dates", lambda: {"a": {"target_ended": "2001-01-01"}, "c": {"target_ended": "2001-01-01"},
+                                                  "z": {"target_ended": None}})
+    assert report.dates_read(rows) == (
+        "Dates (tools/state/dates.py): 1 of the 2 faults whose target names an article are read on Normattiva's "
+        "article pages (data/state-dates.jsonl), and 1 of them have the day the cited provision ended. 2 more "
+        "readings, of rows not dated now, stay in the file.")
+    monkeypatch.setattr(F, "load_dates", lambda: {"a": {"target_ended": None}})
+    assert report.dates_read(rows).endswith("and 0 of them have the day the cited provision ended.")
 
 
 def test_the_date_columns_follow_timing_in_the_state_file_and_stay_out_of_the_regional_one(tmp_path, monkeypatch):

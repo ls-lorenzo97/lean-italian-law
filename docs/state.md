@@ -363,7 +363,10 @@ day can hash differently, so `python3 -I tools/state/dates.py --replay` decides 
 from the readings alone. When a rule of the reader changes, or the findings publish a column the
 reader uses, `python3 -I tools/state/dates.py --replay --write` decides the readings again and writes
 what changed, with no request; a reference that needs a page it has not read is listed and left as it
-was. The readings are joined to the rows by `key`, described below.
+was. A reading whose row is not dated now (its tier changed, as with *expired*) stays in the file:
+both commands pass it over and say how many they passed over ("not dated now"), and
+`--write` keeps it and its pages, since the row may come back. The readings are joined to the rows by
+`key`, described below.
 
 **The date of a cited act.** A citation names an act by type, date and number ("legge 9 agosto
 1990, n. 241"). The official collection numbers the acts of a year in one series, laws, decree-laws,

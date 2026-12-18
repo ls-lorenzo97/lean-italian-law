@@ -137,9 +137,12 @@ def dates_read(rows: list) -> str:
     read = [got[k] for k in keys if k in got]
     if not read:
         return ""
+    kept = len(got) - len(read)
     return (f"Dates (tools/state/dates.py): {fmt(len(read))} of the {fmt(len(keys))} faults whose target names an "
             f"article are read on Normattiva's article pages (data/state-dates.jsonl), and "
-            f"{fmt(sum(1 for d in read if d['target_ended']))} of them have the day the cited provision ended.")
+            f"{fmt(sum(1 for d in read if d['target_ended']))} of them have the day the cited provision ended."
+            + (f" {fmt(kept)} more reading{'s' * (kept > 1)}, of rows not dated now, stay{'s' * (kept == 1)} in the "
+               f"file." if kept else ""))
 
 
 def cited_dates(rows: list, counts: dict) -> list:
