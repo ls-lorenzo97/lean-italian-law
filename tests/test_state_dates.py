@@ -167,10 +167,35 @@ def test_the_dates_join_the_findings_by_their_key_and_only_the_faults_they_date(
 def test_every_committed_reading_replays():
     if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
         pytest.skip("no readings")
-    doc = DT.load()
-    refs = dict(DT.references(DT.load_rows()))
+    doc, rows = DT.load(), DT.load_rows()
+    refs = dict(DT.references(rows))
+    assert {r["key"] for r in doc["references"]} <= {r["key"] for r in rows}, "a reading in no row of the findings"
     assert any(r["key"] in refs for r in doc["references"])
     assert DT.replay(doc, refs) == []
+
+
+def test_a_reading_in_no_row_of_the_findings_is_counted_apart_listed_and_fails_the_replay(tmp_path, monkeypatch, capsys):
+    if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no readings")
+    for name in ("DATES", "DATES_PAGES"):
+        shutil.copy(getattr(F, name), tmp_path / os.path.basename(getattr(F, name)))
+        monkeypatch.setattr(F, name, str(tmp_path / os.path.basename(getattr(F, name))))
+    before = [open(getattr(F, n), "rb").read() for n in ("DATES", "DATES_PAGES")]
+    moved = [dict(r, key=r["key"].replace("->", "=>")) for r in DT.load_rows()]
+    monkeypatch.setattr(DT, "load_rows", lambda: moved)
+    n = len(DT.load()["references"])
+    monkeypatch.setattr(sys, "argv", ["dates.py", "--replay"])
+    with pytest.raises(SystemExit) as e:
+        DT.main()
+    out = capsys.readouterr().out.splitlines()
+    assert e.value.code == 1
+    assert out[0] == f"0 references replayed, 0 not dated now, {n} in no row of the findings, 0 differ"
+    assert out[1] == "in no row of the findings: " + DT.load()["references"][0]["key"]
+    monkeypatch.setattr(sys, "argv", ["dates.py", "--replay", "--write"])
+    with pytest.raises(SystemExit) as e:
+        DT.main()
+    assert e.value.code == 1 and f"{n} in no row of the findings and kept" in capsys.readouterr().out
+    assert [open(getattr(F, n), "rb").read() for n in ("DATES", "DATES_PAGES")] == before
 
 
 def test_the_replay_sees_a_change_of_the_words(monkeypatch):
@@ -394,8 +419,16 @@ def test_the_numbers_line_counts_the_readings_of_rows_not_dated_now_apart(monkey
                                                   "z": {"target_ended": None}})
     assert report.dates_read(rows) == (
         "Dates (tools/state/dates.py): 1 of the 2 faults whose target names an article are read on Normattiva's "
-        "article pages (data/state-dates.jsonl), and 1 of them have the day the cited provision ended. 2 more "
-        "readings, of rows not dated now, stay in the file.")
+        "article pages (data/state-dates.jsonl), and 1 of them have the day the cited provision ended. 1 more "
+        "reading, of rows not dated now, stays in the file. 1 reading is in no row of the findings.")
+    monkeypatch.setattr(F, "load_dates", lambda: {"a": {"target_ended": None}, "y": {}, "z": {}})
+    assert report.dates_read(rows).endswith("ended. 2 readings are in no row of the findings.")
+    monkeypatch.setattr(F, "load_dates", lambda: {"y": {}, "z": {}})
+    assert report.dates_read(rows).endswith("0 of the 2 faults whose target names an article are read on Normattiva's "
+                                            "article pages (data/state-dates.jsonl), and 0 of them have the day the "
+                                            "cited provision ended. 2 readings are in no row of the findings.")
+    monkeypatch.setattr(F, "load_dates", lambda: {})
+    assert report.dates_read(rows) == ""
     monkeypatch.setattr(F, "load_dates", lambda: {"a": {"target_ended": None}})
     assert report.dates_read(rows).endswith("and 0 of them have the day the cited provision ended.")
 

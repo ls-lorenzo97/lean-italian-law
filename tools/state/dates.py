@@ -10,6 +10,9 @@
                                                         A reading whose row is not dated now (its tier
                                                         changed: the row may come back) is passed over by
                                                         both and counted; --write keeps it and its pages.
+                                                        A reading whose key no row of the findings has (the
+                                                        key moved) is counted apart and listed, both exit 1,
+                                                        and --write keeps it as it is.
                                                         With nothing changed the files stay as they were,
                                                         byte for byte.
   python3 -I tools/state/dates.py --sample 300          read a sample of the references not yet read
@@ -480,7 +483,8 @@ PAGE_FIELDS = ("url", "asked", "status", "from", "to", "sha256", "read_on", "sta
 def replay(doc: dict, refs: dict) -> list:
     """Every committed reference decided again from the committed readings: [(key, column, file, replay)]. The
     words searched are compared too, since the readings record what was found and not what words_of now gives.
-    A reading whose key refs lacks (its row is not dated now) is passed over."""
+    A reading whose key refs lacks (its row is not dated now, or no row has its key) is passed over; main counts
+    the two apart."""
     pages = {p["url"]: dict(p, _text="", _html="") for p in doc["pages"]}
     bad = []
     for r in doc["references"]:
@@ -532,24 +536,32 @@ def main() -> None:
     ap.add_argument("--replay", action="store_true")
     ap.add_argument("--write", action="store_true", help="with --replay: write the readings decided again")
     a = ap.parse_args()
-    doc = load()
-    refs = references(load_rows())
-    dated_now = {k for k, _ in refs}
-    passed = sum(1 for r in doc["references"] if r["key"] not in dated_now)
+    doc, rows = load(), load_rows()
+    refs = references(rows)
+    dated_now, any_row = {k for k, _ in refs}, {r["key"] for r in rows}
+    orphans = [r["key"] for r in doc["references"] if r["key"] not in any_row]
+    passed = sum(1 for r in doc["references"] if r["key"] not in dated_now) - len(orphans)
+    replayed = len(doc["references"]) - passed - len(orphans)
+    lost = f" {len(orphans)} in no row of the findings" if orphans else ""
     if a.replay and a.write:
         doc, need = redecide(doc, dict(refs))
         save(doc)
-        print(len(doc["references"]) - passed, "references decided again with no request,", passed,
-              "not dated now and kept,", len(need), "need a page")
+        print(replayed, "references decided again with no request,", passed, "not dated now and kept,"
+              + (lost + " and kept," if orphans else ""), len(need), "need a page")
         for k in need[:20]:
             print(k)
-        sys.exit(1 if need else 0)
+        for k in orphans[:20]:
+            print("in no row of the findings:", k)
+        sys.exit(1 if need or orphans else 0)
     if a.replay:
         bad = replay(doc, dict(refs))
-        print(len(doc["references"]) - passed, "references replayed,", passed, "not dated now,", len(bad), "differ")
+        print(replayed, "references replayed,", passed, "not dated now," + (lost + "," if orphans else ""), len(bad),
+              "differ")
+        for k in orphans[:20]:
+            print("in no row of the findings:", k)
         for b in bad[:20]:
             print(*b)
-        sys.exit(1 if bad else 0)
+        sys.exit(1 if bad or orphans else 0)
     was = {r["D"] for r in doc["references"]}
     D = a.on or min(was, default=None) or dt.date.today().isoformat()
     if was - {D}:
