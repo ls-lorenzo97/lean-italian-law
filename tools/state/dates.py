@@ -4,7 +4,7 @@
                                                         readings, with no request; exit 1 on any difference
   python3 -I tools/state/dates.py --replay --write      the same, and write what changed into the readings:
                                                         a reference whose decision needs no new fact (a
-                                                        rule of the reader changed, or a column the findings
+                                                        rule of date_of changed, or a column the findings
                                                         now publish) is decided again with no request; one
                                                         that needs a page is listed, left as it was, exit 1.
                                                         A reading whose row is not dated now (its tier
@@ -49,8 +49,11 @@ the published ones (results/state/findings.csv), and joins them by their key (fi
 data/state-dates.jsonl, which findings.py reads: one reference per line, sorted by key, with D, the dates
 and the facts each page gave it; and data/state-dates-pages.jsonl: one page per line, sorted by address,
 with the day asked, the window it states, SHA-256, the day read and what it showed. A page fetched on
-another day can hash differently: --replay decides from these readings. The pages are kept in
-data/raw/state/dates/ (not committed; DATES_RAW names another folder). One request every 2 seconds;
+another day can hash differently: --replay decides from these readings. It checks the decision (date_of)
+from the stored facts, the words asked and the addresses asked; it does not check the reading of a page
+(read_page, comma_state, norm_words), which needs the pages again. With comma_state made to say 'absent'
+for every comma, or with findings._comma made to ask the next comma, it still says 0 differ. The pages
+are kept in data/raw/state/dates/ (not committed; DATES_RAW names another folder). One request every 2 seconds;
 DATES_OFFLINE=1 forbids any; DATES_USER_AGENT replaces the User-Agent. A refusal (403, 409, 429, 5xx,
 the site's block page or a network error) stops the run with no retry; what was read before it is kept.
 
@@ -483,8 +486,11 @@ PAGE_FIELDS = ("url", "asked", "status", "from", "to", "sha256", "read_on", "sta
 def replay(doc: dict, refs: dict) -> list:
     """Every committed reference decided again from the committed readings: [(key, column, file, replay)]. The
     words searched are compared too, since the readings record what was found and not what words_of now gives.
-    A reading whose key refs lacks (its row is not dated now, or no row has its key) is passed over; main counts
-    the two apart."""
+    A decision that asks an address or a fact the readings lack is reported as a 'page' not in the readings.
+    The replay does not read a page again: read_page, comma_state and norm_words are not run, and a stored
+    comma or words fact is given back whatever comma or words are asked now (the words asked are compared
+    above, the comma asked is not). A reading whose key refs lacks (its row is not dated now, or no row has its
+    key) is passed over; main counts the two apart."""
     pages = {p["url"]: dict(p, _text="", _html="") for p in doc["pages"]}
     bad = []
     for r in doc["references"]:
@@ -492,7 +498,11 @@ def replay(doc: dict, refs: dict) -> list:
             continue
         if r.get("words") != refs[r["key"]]["words"]:
             bad.append((r["key"], "words", r.get("words"), refs[r["key"]]["words"]))
-        got = date_of(refs[r["key"]], Readings(pages, r["reads"]), dt.date.fromisoformat(r["D"]))
+        try:
+            got = date_of(refs[r["key"]], Readings(pages, r["reads"]), dt.date.fromisoformat(r["D"]))
+        except (KeyError, StopIteration):
+            bad.append((r["key"], "page", None, "not in the readings"))
+            continue
         bad += [(r["key"], c, r.get(c), got[c]) for c in findings.DATE_COLUMNS + ("marker",) if r.get(c) != got[c]]
     return bad
 

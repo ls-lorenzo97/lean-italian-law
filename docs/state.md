@@ -364,8 +364,13 @@ with D, its dates and what each page gave it.
 address, with the day asked, the window it states, its SHA-256 and the day it was read. The pages
 themselves stay out of the repository (`data/raw/state/dates/`), and a page fetched on another
 day can hash differently, so `python3 -I tools/state/dates.py --replay` decides every reference again
-from the readings alone. When a rule of the reader changes, or the findings publish a column the
-reader uses, `python3 -I tools/state/dates.py --replay --write` decides the readings again and writes
+from the readings alone. It checks the decision from the stored facts, the words asked and the
+addresses asked (an address the readings lack is reported). It does not check the reading of a page,
+`read_page`, `comma_state` and `norm_words`, which needs the pages again: a stored fact about a comma
+is given back whatever comma is asked now, so with `comma_state` made to say 'absent' for every comma,
+or with `findings._comma` made to ask the next comma, the replay still says 0 differ. When a rule of
+the decision changes, or the findings publish a column the reader uses,
+`python3 -I tools/state/dates.py --replay --write` decides the readings again and writes
 what changed, with no request; a reference that needs a page it has not read is listed and left as it
 was. A reading whose row is not dated now (its tier changed, as with *expired*) stays in the file:
 both commands pass it over and say how many they passed over ("not dated now"), and

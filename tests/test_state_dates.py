@@ -198,6 +198,18 @@ def test_a_reading_in_no_row_of_the_findings_is_counted_apart_listed_and_fails_t
     assert [open(getattr(F, n), "rb").read() for n in ("DATES", "DATES_PAGES")] == before
 
 
+def test_the_replay_reports_an_address_the_readings_never_asked(monkeypatch):
+    if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no readings")
+    designation = F._designation
+    monkeypatch.setattr(F, "_designation", lambda d: str(int(d[0]) + 1) if designation(d) else designation(d))
+    doc = DT.load()
+    refs = dict(DT.references(DT.load_rows()))
+    bad = DT.replay(doc, refs)
+    assert bad and all(b[1] == "page" and b[3] == "not in the readings" for b in bad if b[1] == "page")
+    assert {b[0] for b in bad if b[1] == "page"} == set(DT.redecide(doc, refs)[1])
+
+
 def test_the_replay_sees_a_change_of_the_words(monkeypatch):
     if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
         pytest.skip("no readings")
