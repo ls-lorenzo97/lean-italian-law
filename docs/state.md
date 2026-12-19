@@ -86,6 +86,8 @@ Of the 8,096 cured references, 6,044 are covered by the plain words of their red
 
 12 of the confirmed references sit in a spent or expired provision and are reported apart, not as faults.
 
+Dates (tools/state/dates.py): 331 of the 14,833 faults whose target names an article are read on Normattiva's article pages (data/state-dates.jsonl), and 225 of them have the day the cited provision ended. 29 more readings, of rows not dated now, stay in the file.
+
 | Text fault | Occurrences | Acts |
 |---|--:|--:|
 | impossible date | 61 | 59 |
@@ -317,6 +319,65 @@ decide (the article number is not in it, or two articles share it); and citing w
 Normattiva's amendment brackets "((...))", put there by a later act whose date the stub does not
 give. The last rule keeps "broken later" honest: a 1990 law whose comma was rewritten in 2015 to
 cite an act repealed in 2010 is not counted as broken later.
+
+**Dates.** `timing` compares the citing act's date with the date of the repealing act: the day an
+act was made and the day another was signed. Neither is the day a text took effect, and the citing
+words can be younger than the act. Normattiva states those days on its article pages, where each
+version of an article is "Testo in vigore dal ... al ...".
+[`tools/state/dates.py`](../tools/state/dates.py) reads them for each fault whose target names an
+article, and `findings.csv` carries them beside `timing`, which does not change:
+
+- `text_from`: the first day of the citing article's present version on Normattiva.
+- `words_from`: the first day the cited words stand in the citing article, found by going back
+  version by version while they stay, at most 10 versions.
+- `target_ended`: the first day Normattiva no longer prints the cited article or comma.
+- `timing_text` and `timing_words`: when the reference broke, judged on `text_from` and on
+  `words_from`: *born broken*, *broken later*, *same day*, or *not printed on that day* when
+  Normattiva does not print the cited provision on that day, before it ended (it was not yet in
+  force, or another article stands at its address). Where the words still stand in the oldest of
+  the 10 versions and that version already cites the provision in force, `timing_words` is *broken
+  later* with no `words_from`.
+- `undated`: why a date is empty, such as "citing article not served at its URN" or "no version
+  prints the cited provision". "not read" means `data/state-dates.jsonl` has no reading yet.
+
+A row carries no date at all when the cited words are not found on the citing page (the page is not
+shown to be the citing text), when either article stands in an annexed text (the reader does not yet
+build Normattiva's address of one), and when a cited comma stands in a version that numbers no comma
+(the end of that version is the article's, and the comma may have gone before it). Until #14
+publishes which text of the target act holds the cited article, the annexed text holds for the citing
+side only: a new reading would ask a cited article of an annexed text at the act's own address, where
+an article of that number can answer with a date. So no new reading is made before #14 is in and
+`references()` uses it: `--sample` and `--all` refuse until then, and `--replay` and `--replay --write`,
+which make no request, stay allowed.
+
+Normattiva dates a version per article, so `text_from` moves whenever any comma of the citing article
+changes; `words_from` does not. Where they differ, `timing_words` dates the words. In
+`decreto:2010-09-10;249~art15~com13->legge:1997-12-27;449~art51~com6`, `timing` and the dates
+disagree. D.M. 10 settembre 2010, n. 249, art. 15, comma 13, cites art. 51, comma 6 of l. 449/1997. The repealing act, l. 240/2010, is dated
+30 December 2010, after the citing act's 10 September 2010, so `timing` says *broken later*. On
+Normattiva, art. 15 took effect on 15 February 2011, and comma 6 is marked repealed from 29 January
+2011: `words_from` 2011-02-15, `target_ended` 2011-01-29, `timing_words` *born broken*.
+
+[`data/state-dates.jsonl`](../data/state-dates.jsonl) holds one reference per line, sorted by key,
+with D, its dates and what each page gave it.
+[`data/state-dates-pages.jsonl`](../data/state-dates-pages.jsonl) holds one page per line, sorted by
+address, with the day asked, the window it states, its SHA-256 and the day it was read. The pages
+themselves stay out of the repository (`data/raw/state/dates/`), and a page fetched on another
+day can hash differently, so `python3 -I tools/state/dates.py --replay` decides every reference again
+from the readings alone. It checks the decision from the stored facts, the words asked and the
+addresses asked, and it reports an address the readings lack. It does not read a page again, so it
+does not check `read_page`, `comma_state` or `norm_words`. A stored fact about a comma is given back
+whatever comma is asked now: with `comma_state` made to say "absent" for every comma, or with
+`findings._comma` made to ask the next comma, the replay still says 0 differ. When a rule of
+the decision changes, or the findings publish a column the reader uses,
+`python3 -I tools/state/dates.py --replay --write` decides the readings again and writes
+what changed, with no request; a reference that needs a page it has not read is listed and left as it
+was. A reading whose row is not dated now (its tier changed, as with *expired*) stays in the file:
+both commands pass it over and say how many they passed over ("not dated now"), and
+`--write` keeps it and its pages, since the row may come back. A reading whose key no row of the
+findings has (a key moved, as a numbered key does when a mention comes or goes) is counted apart
+("in no row of the findings") and listed, and both commands exit 1; `--write` keeps it as it is. The
+readings are joined to the rows by `key`, described below.
 
 **The date of a cited act.** A citation names an act by type, date and number ("legge 9 agosto
 1990, n. 241"). The official collection numbers the acts of a year in one series, laws, decree-laws,
@@ -672,6 +733,13 @@ this way.
 - Timing is dated by acts, not by the day each comma took its current words (see "Timing unknown").
   The citing act's date is the date it bears, not the day it was published or came into force: a
   repeal that took effect between the two is read as still in force.
+- The words `tools/state/dates.py` searches start from the occurrence of the target's number nearest
+  character 160 of the context, since the published file does not say where in the context the
+  reference stands. Where the article begins less than 160 characters before the reference, the
+  nearest occurrence can be another number of the same sentence: in S001615 the "15" of "15 luglio
+  1906", in S011095 the art. 9 of the next act cited, in S026350 the "3" of "3 dicembre 1948". In all
+  three the words still hold the number of the cited act. Their dates were not checked against the
+  pages again.
 - A reference that was born broken is not always a slip. A law can name a repealed text on purpose
   without any of the clauses the extractor knows (a tax rule for past years, a pension computed
   under the old law). The fault says the words name dead text, not that the legislator erred.
@@ -761,7 +829,8 @@ python3 -I tools/state/texts.py --jobs 4
 python3 -I tools/state/citedates.py --jobs 4                # the date of every act cited by type, date and number
 python3 -I tools/state/findings.py
 python3 -I tools/state/vigenza.py                          # repeals dated before the citing act: the text in force on its date
-python3 -I tools/state/findings.py                         # again, with those readings (data/state-vigenza.json)
+python3 -I tools/state/dates.py --replay                   # the dates on Normattiva's article pages, checked with no request (data/state-dates.jsonl)
+python3 -I tools/state/findings.py                         # again, with those readings (data/state-vigenza.json, data/state-dates.jsonl)
 python3 -I tools/state/gen_lean.py
 lake build StateGen                                        # not in `lake build`: about 106,000 kernel checks
 lake env lean AuditState.lean > results/state/axioms.txt
