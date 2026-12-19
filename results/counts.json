@@ -199,9 +199,9 @@
  },
  "citations": {
   "internal": 17371,
-  "corpus": 4098,
+  "corpus": 4100,
   "outsideCorpus": 4522,
-  "unresolved": 3309,
+  "unresolved": 3307,
   "historical": 235
  },
  "historical": {
@@ -216,7 +216,7 @@
   "source note in the heading": 8
  },
  "historical_of_repealed": 69,
- "checked_refs": 21469,
+ "checked_refs": 21471,
  "dangling": 3,
  "toRepealed": 441,
  "numbering": {

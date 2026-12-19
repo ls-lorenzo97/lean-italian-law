@@ -49,8 +49,8 @@
    "k": 93,
    "n": 200,
    "share": 0.465,
-   "low": 0.3972,
-   "high": 0.5341,
+   "low": 0.397184,
+   "high": 0.534135,
    "estimate": 11989,
    "estimate_low": 10241,
    "estimate_high": 13772
@@ -59,8 +59,8 @@
    "k": 39,
    "n": 200,
    "share": 0.195,
-   "low": 0.1461,
-   "high": 0.2554,
+   "low": 0.146054,
+   "high": 0.255442,
    "estimate": 5028,
    "estimate_low": 3766,
    "estimate_high": 6586
@@ -69,8 +69,8 @@
    "k": 54,
    "n": 200,
    "share": 0.27,
-   "low": 0.2132,
-   "high": 0.3354,
+   "low": 0.213234,
+   "high": 0.335436,
    "estimate": 6961,
    "estimate_low": 5498,
    "estimate_high": 8649
@@ -79,8 +79,8 @@
    "k": 104,
    "n": 200,
    "share": 0.52,
-   "low": 0.451,
-   "high": 0.5882,
+   "low": 0.451037,
+   "high": 0.58821,
    "estimate": 13407,
    "estimate_low": 11629,
    "estimate_high": 15166
@@ -89,8 +89,8 @@
    "k": 89,
    "n": 200,
    "share": 0.445,
-   "low": 0.3778,
-   "high": 0.5143,
+   "low": 0.377805,
+   "high": 0.514268,
    "estimate": 11473,
    "estimate_low": 9741,
    "estimate_high": 13259
@@ -99,8 +99,8 @@
    "k": 187,
    "n": 200,
    "share": 0.935,
-   "low": 0.892,
-   "high": 0.9616,
+   "low": 0.89198,
+   "high": 0.961624,
    "estimate": 24107,
    "estimate_low": 22998,
    "estimate_high": 24794
@@ -135,67 +135,72 @@
   "until 1945": {
    "read": 29,
    "confirmed": 14,
-   "share": 0.4828,
-   "low": 0.3139,
-   "high": 0.6557
+   "share": 0.482759,
+   "low": 0.313858,
+   "high": 0.655693
   },
   "1946-1969": {
    "read": 71,
    "confirmed": 22,
-   "share": 0.3099,
-   "low": 0.2144,
-   "high": 0.4248
+   "share": 0.309859,
+   "low": 0.214396,
+   "high": 0.424842
   },
   "1970-1989": {
    "read": 45,
    "confirmed": 19,
-   "share": 0.4222,
-   "low": 0.2897,
-   "high": 0.567
+   "share": 0.422222,
+   "low": 0.289685,
+   "high": 0.566995
   },
   "from 1990": {
    "read": 55,
    "confirmed": 38,
-   "share": 0.6909,
-   "low": 0.5597,
-   "high": 0.7972
+   "share": 0.690909,
+   "low": 0.559712,
+   "high": 0.797179
   }
  },
  "now": {
-  "fault_total": 22818,
+  "fault_total": 22804,
   "n": 200,
-  "rows_in_tier": 168,
+  "rows_in_tier": 167,
   "in_tier": {
    "expired": 32,
-   "fault": 168
+   "fault": 167
   },
-  "no_longer_found": [],
+  "no_longer_found": [
+   "decreto.legislativo.luogotenenziale:1945-03-01;82~art30->decreto.legislativo.luogotenenziale:1945-03-01;82~art2"
+  ],
+  "gone": {
+   "false positive: misread": 1
+  },
   "shares": {
    "confirmed": {
     "k": 93,
     "n": 200,
     "share": 0.465,
-    "low": 0.3972,
-    "high": 0.5341,
+    "low": 0.397184,
+    "high": 0.534135,
     "estimate": 11989,
     "estimate_low": 10241,
     "estimate_high": 13772,
-    "of_tier": 0.5254,
-    "of_tier_low": 0.4488,
-    "of_tier_high": 0.6036
+    "of_tier": 0.525741,
+    "of_tier_low": 0.449088,
+    "of_tier_high": 0.603929
    },
    "confirmed, rule still applied": {
     "k": 39,
     "n": 200,
     "share": 0.195,
-    "low": 0.1461,
-    "high": 0.2554,
+    "low": 0.146054,
+    "high": 0.255442,
     "estimate": 5028,
     "estimate_low": 3766,
     "estimate_high": 6586,
-    "of_tier": 0.2204,
-    "of_tier_low": 0.165,
-    "of_tier_high": 0.2886
+    "of_tier": 0.220488,
+    "of_tier_low": 0.165146,
+    "of_tier_high": 0.288809
    }
   },
   "confirmed_moved": 0,
