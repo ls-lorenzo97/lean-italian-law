@@ -1,0 +1,486 @@
+"""tools/state/dates.py: reading Normattiva's article pages for the dates of a reference, and the findings
+the dates are joined to. The pages under tests/fixtures/state/ are named as the reader's cache names them:
+the eight the reader read for S038089 and for one reference whose citing article Normattiva doesn't serve,
+art. 2 of l. 349/1989 on D, the two repeal notes that say a later act confirmed the repeal (art. 6 of
+l. 93/1983, art. 3 of l. 537/1993), art. 52 of l. 622/1959 on D and the version before, and every page
+the reader reads for S031372 and S039680."""
+import datetime as dt
+import gzip
+import http.client
+import os
+import re
+import shutil
+import sys
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools", "state"))
+
+import dates as DT  # noqa: E402
+import findings as F  # noqa: E402
+
+FIX = os.path.join(ROOT, "tests", "fixtures", "state")
+D = dt.date(2026, 12, 10)
+CITING = "urn:nir:stato:decreto:2010-09-10;249"
+CITED = "urn:nir:stato:legge:1997-12-27;449"
+S038089 = {"citing_urn": CITING, "citing_article": "15", "target_urn": CITED, "target_article": "51", "comma": "6",
+           "words": "comma 6, della legge 27 dicembre 1997, n. 449"}
+
+
+@pytest.fixture
+def site(tmp_path, monkeypatch):
+    for name in os.listdir(FIX):
+        if name.endswith(".json"):
+            shutil.copy(os.path.join(FIX, name), tmp_path / name)
+        else:
+            with gzip.open(os.path.join(FIX, name)) as i:
+                (tmp_path / name[:-3]).write_bytes(i.read())
+    monkeypatch.setattr(DT, "RAW", str(tmp_path))
+    return DT.Site(offline=True)
+
+
+def test_a_page_states_its_window(site):
+    p = site.read(CITING, "15", D, "t")
+    assert (p["state"], p["from"], p["to"]) == ("printed", "2013-07-19", None)
+    p = site.read(CITED, "51", dt.date(2011, 1, 28), "t")
+    assert (p["state"], p["from"], p["to"]) == ("printed", "2007-01-01", "2011-01-28")
+
+
+def test_a_repealed_comma_carries_its_note_and_its_neighbours_dont(site):
+    today = site.read(CITED, "51", D, "t")
+    assert today["state"] == "printed"  # the article stands; one comma of it is a stub
+    assert DT.comma_state(today, "6")[0] == "marker"
+    assert "L. 30 DICEMBRE 2010, N. 240" in DT.comma_state(today, "6")[1]
+    assert DT.comma_state(today, "5")[0] != "marker"
+    before = site.read(CITED, "51", dt.date(2011, 1, 28), "t")
+    assert DT.comma_state(before, "6") == ("printed", None)
+
+
+def test_a_comma_number_quoted_in_the_notes_is_not_the_articles(site):
+    # art. 2 of l. 349/1989 has one comma; its notes quote a text that opens "2."
+    p = site.read("urn:nir:stato:legge:1989-10-10;349", "2", D, "t")
+    assert (p["state"], p["from"]) == ("printed", "1989-11-09")
+    assert DT.comma_state(p, "2")[0] == "absent"
+
+
+def test_another_article_at_the_urn_is_not_read_as_the_one_asked_for(site):
+    p = site.read("urn:nir:stato:regio.decreto:1908-02-06;150", "27", D, "t")
+    assert p["state"] == "other_article"
+
+
+def test_the_walk_back_stops_at_the_first_version_that_prints_the_comma(site):
+    start = site.read(CITED, "51", D, "t")
+    found, pages = DT.walk_back(site, CITED, "51", start, lambda p: DT.comma_state(p, "6")[0] in DT.PRINTED)
+    assert found["to"] == "2011-01-28"
+    assert [p["from"] for p in pages[-2:]] == ["2011-01-29", found["from"]]
+
+
+def test_the_two_days_of_S038089_disagree(site):
+    # timing says "broken later": the repealing act (2010-12-30) is younger than the citing act (2010-09-10).
+    # But art. 15 took effect on 2011-02-15, after comma 6 ended on 2011-01-29.
+    got = DT.date_of(S038089, site, D)
+    assert (got["text_from"], got["words_from"], got["target_ended"]) == ("2013-07-19", "2011-02-15", "2011-01-29")
+    assert (got["timing_text"], got["timing_words"], got["undated"]) == ("born broken", "born broken", None)
+
+
+def test_an_undecided_reference_keeps_its_reason_and_no_date(site):
+    ref = dict(S038089, citing_urn="urn:nir:stato:regio.decreto:1908-02-06;150", citing_article="27")
+    got = DT.date_of(ref, site, D)
+    assert got["undated"] == "citing article not served at its URN"
+    assert not any(got[c] for c in ("text_from", "words_from", "target_ended", "timing_text", "timing_words"))
+
+
+def test_the_readings_alone_give_the_same_dates(site):
+    got = DT.date_of(S038089, site, D)
+    pages = {u: dict({f: p[f] for f in DT.PAGE_FIELDS}, _text="", _html="") for u, p in site.pages.items()}
+    assert DT.date_of(S038089, DT.Readings(pages, site.log), D) == got
+
+
+def test_a_repeal_the_note_says_a_later_act_confirmed_is_a_repeal(site):
+    p = site.read("urn:nir:stato:legge:1983-03-29;93", "6", D, "t")
+    assert p["state"] == "marker"
+    assert p["marker"] == "IL D. LGS. 30 MARZO 2001, N. 165 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE ARTICOLO"
+    p = site.read("urn:nir:stato:legge:1993-12-24;537", "3", D, "t")
+    assert [DT.comma_state(p, c)[0] for c in ("4", "5", "6", "7")] == ["printed", "marker", "marker", "printed"]
+    assert "HA CONFERMATO L'ABROGAZIONE DEL PRESENTE COMMA" in DT.comma_state(p, "5")[1]
+
+
+def test_an_article_whose_every_comma_carries_a_note_outside_the_brackets_is_repealed(site):
+    p = site.read("urn:nir:stato:legge:1959-07-24;622", "52", D, "t")
+    assert p["state"] == "marker" and "D.LGS. 13 DICEMBRE 2010, N. 212" in p["marker"]
+    p = site.read("urn:nir:stato:legge:1959-07-24;622", "52", dt.date(2010, 12, 15), "t")
+    assert (p["state"], p["to"]) == ("printed", "2010-12-15")
+
+
+def test_the_words_are_the_reference_without_the_brackets_a_later_act_put_round_it(site):
+    # S031372: on D the comma reads "fermo quanto previsto ((dall'articolo 10, comma 2))"; the words stand
+    # since the act took effect, though the rest of the comma changed in 2004.
+    context = ("L'Istituto provvede ai suoi compiti con: a) i redditi del suo patrimonio, fermo quanto previsto "
+               "dall'articolo 10, comma 2; b) i contributi ordinari dello Stato, destinati alle finalita' "
+               "istituzionali della Fondazione, stanziati con determin")
+    words = DT.words_of(context, "10")
+    assert words == "patrimonio, fermo quanto previsto dall'articolo 10, comma 2"
+    assert DT.norm_words("((dall'articolo 10, comma 2))") == DT.norm_words("dall'articolo 10, comma 2")
+    act = "urn:nir:stato:decreto.legislativo:1998-01-29;20"
+    got = DT.date_of({"citing_urn": act, "citing_article": "8", "target_urn": act, "target_article": "10",
+                      "comma": "2", "words": words}, site, D)
+    assert (got["text_from"], got["words_from"], got["target_ended"]) == ("2004-02-24", "1998-02-27", "2004-02-24")
+    assert (got["timing_text"], got["timing_words"]) == ("same day", "broken later")
+
+
+def test_a_comma_one_version_leaves_out_between_two_that_print_it_is_the_sources_gap(site):
+    # S039680: comma 25-bis is printed in the versions on either side of 2017-02-23, not in that one.
+    context = ("nzioni di valutazione degli esiti delle prestazioni assistenziali e delle procedure "
+               "medico-chirurgiche nell'ambito del Servizio sanitario nazionale, di cui all'articolo 15, comma "
+               "25-bis, del decreto-legge 6 luglio 2012, n. 95, convertito, c")
+    got = DT.date_of({"citing_urn": "urn:nir:stato:decreto:2016-12-07;262", "citing_article": "2",
+                      "target_urn": "urn:nir:stato:decreto.legge:2012-07-06;95", "target_article": "15",
+                      "comma": "25-bis", "words": DT.words_of(context, "15")}, site, D)
+    assert (got["text_from"], got["words_from"], got["target_ended"]) == ("2017-02-23", "2017-02-23", "2022-03-01")
+    assert (got["timing_text"], got["timing_words"]) == (None, None)
+    assert got["undated"] == "cited comma missing from Normattiva's version of that day only"
+
+
+def test_the_model_and_the_published_file_give_the_same_words():
+    # refs.py keeps 160 characters before the reference and 200 after, as the page has them; gen_lean.py
+    # publishes them with the spaces collapsed and cut to 240
+    model = ("della  presente legge.\n  Il Ministro per la marina mercantile, salvo quanto previsto\n"
+             "dall'articolo 2 e dall'articolo 6 della presente legge, nonche'   dall'articolo 52 della legge\n"
+             "24 luglio 1959, n. 622, puo' autorizzare la sostituzione delle navi; " + "x " * 120)
+    published = re.sub(r"\s+", " ", model)[:240]
+    assert DT.words_of(model, "52") == DT.words_of(published, "52")
+    assert DT.words_of(model, "52") == ("della presente legge, nonche' dall'articolo 52 della legge 24 luglio 1959, "
+                                        "n. 622, puo' autorizzare la sostituzione delle")
+
+
+def test_the_dates_join_the_findings_by_their_key_and_only_the_faults_they_date():
+    row = {"key": "legge:2000-01-01;1~art3-bis~com2->legge:1990-01-01;9~art4-bis~com1#2", "tier": "fault",
+           "result": "comma-repealed", "citing": "legge:2000-01-01;1", "article": "Art. 3-bis.", "comma": "2.",
+           "target": "legge:1990-01-01;9", "d": "[4, 2, 0, 0]", "target_comma": "[1, 1]", "context": ""}
+    got = DT.references([row, dict(row, key="a", tier="cured"), dict(row, key="b", d=""),
+                         dict(row, key="c", d="[4, 0, 1, 0]"), dict(row, key="d", result="act-lapsed")])
+    assert [(k, r["citing_article"], r["target_article"], r["comma"]) for k, r in got] == [
+        (row["key"], "3bis", "4bis", "1")]
+
+
+def test_every_committed_reading_replays():
+    if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no readings")
+    doc, rows = DT.load(), DT.load_rows()
+    refs = dict(DT.references(rows))
+    assert {r["key"] for r in doc["references"]} <= {r["key"] for r in rows}, "a reading in no row of the findings"
+    assert any(r["key"] in refs for r in doc["references"])
+    assert DT.replay(doc, refs) == []
+
+
+def test_a_reading_in_no_row_of_the_findings_is_counted_apart_listed_and_fails_the_replay(tmp_path, monkeypatch, capsys):
+    if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no readings")
+    for name in ("DATES", "DATES_PAGES"):
+        shutil.copy(getattr(F, name), tmp_path / os.path.basename(getattr(F, name)))
+        monkeypatch.setattr(F, name, str(tmp_path / os.path.basename(getattr(F, name))))
+    before = [open(getattr(F, n), "rb").read() for n in ("DATES", "DATES_PAGES")]
+    moved = [dict(r, key=r["key"].replace("->", "=>")) for r in DT.load_rows()]
+    monkeypatch.setattr(DT, "load_rows", lambda: moved)
+    n = len(DT.load()["references"])
+    monkeypatch.setattr(sys, "argv", ["dates.py", "--replay"])
+    with pytest.raises(SystemExit) as e:
+        DT.main()
+    out = capsys.readouterr().out.splitlines()
+    assert e.value.code == 1
+    assert out[0] == f"0 references replayed, 0 not dated now, {n} in no row of the findings, 0 differ"
+    assert out[1] == "in no row of the findings: " + DT.load()["references"][0]["key"]
+    monkeypatch.setattr(sys, "argv", ["dates.py", "--replay", "--write"])
+    with pytest.raises(SystemExit) as e:
+        DT.main()
+    assert e.value.code == 1 and f"{n} in no row of the findings and kept" in capsys.readouterr().out
+    assert [open(getattr(F, n), "rb").read() for n in ("DATES", "DATES_PAGES")] == before
+
+
+def test_the_replay_reports_an_address_the_readings_never_asked(monkeypatch):
+    if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no readings")
+    designation = F._designation
+    monkeypatch.setattr(F, "_designation", lambda d: str(int(d[0]) + 1) if designation(d) else designation(d))
+    doc = DT.load()
+    refs = dict(DT.references(DT.load_rows()))
+    bad = DT.replay(doc, refs)
+    assert bad and all(b[1] == "page" and b[3] == "not in the readings" for b in bad if b[1] == "page")
+    assert {b[0] for b in bad if b[1] == "page"} == set(DT.redecide(doc, refs)[1])
+
+
+def test_the_replay_sees_a_change_of_the_words(monkeypatch):
+    if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no readings")
+    monkeypatch.setattr(DT, "words_of", lambda context, number: "the same words for every reference")
+    refs = dict(DT.references(DT.load_rows()))
+    bad = DT.replay(DT.load(), refs)
+    assert len({b[0] for b in bad if b[1] == "words"}) == sum(1 for r in DT.load()["references"] if r["key"] in refs)
+
+
+def _html(article: str, body: str, start: str, end: str = None) -> bytes:
+    to = f'<span id="artFine">{end}</span>' if end else ""
+    return (f'<div class="bodyTesto"><h2 class="article-num-akn" id="art_{article}">Art. {article}</h2>{body}'
+            f'</div><div class="d-flex justify-content-between"></div><span id="artInizio">{start}</span>{to}').encode()
+
+
+def _put(site, urn, article, when, body, start, end=None):
+    url = DT.BASE + urn + "~art" + article + "!vig=" + when.isoformat()
+    site.pages[url] = dict(DT.read_page(_html(article, body, start, end), article), url=url, asked=when.isoformat(),
+                           status=200, sha256="", read_on="2026-12-16")
+
+
+def _page(body: str) -> dict:
+    return {"state": "printed", "marker": None, "_html": body, "_text": DT._plain(body)}
+
+
+def test_a_number_in_the_text_is_not_a_comma():
+    # the example in the review of 00ce62b: "n. 6." and "comma 5." start no comma
+    p = _page('<span class="comma-num-akn">1. </span>Si applica la legge 4 maggio 1990, n. 6. Restano ferme le '
+              'altre norme. <span class="comma-num-akn">2. </span>Si veda il comma 5. Altro testo.')
+    assert [DT.comma_state(p, c)[0] for c in ("5", "6", "7", "2")] == ["absent", "absent", "absent", "printed"]
+    # a comma the markup misses still counts where a comma starts: after a line break, or inside "((...))"
+    p = _page('<span class="comma-num-akn">1. </span>Testo. <br>\n 25-bis. Altro testo. ((3. Inserito.))')
+    assert [DT.comma_state(p, c)[0] for c in ("25-bis", "3")] == ["printed", "printed"]
+    assert DT.comma_state(_page("Testo senza numeri, dell'articolo 2. Nel caso"), "2")[0] == "unlocated"
+
+
+CU, TU = "urn:nir:stato:legge:2000-01-01;1", "urn:nir:stato:legge:1990-01-01;9"
+REF = {"citing_urn": CU, "citing_article": "3", "target_urn": TU, "target_article": "4", "comma": "2",
+       "words": "l'articolo 4, comma 2, della legge 1 gennaio 1990, n. 9"}
+
+
+def _citing(site, words=True):
+    text = "Si applica l'articolo 4, comma 2, della legge 1 gennaio 1990, n. 9." if words else "Altro testo."
+    _put(site, CU, "3", D, text, "01-01-2005")
+    _put(site, CU, "3", dt.date(2004, 12, 31), "Testo di prima.", "01-01-2000", "31-12-2004")
+
+
+def test_a_comma_in_a_version_that_numbers_no_comma_is_not_dated(tmp_path, monkeypatch):
+    monkeypatch.setattr(DT, "RAW", str(tmp_path))
+    site = DT.Site(offline=True)
+    _citing(site)
+    _put(site, TU, "4", D, "((ARTICOLO ABROGATO DALLA L. 1 GENNAIO 2010, N. 1))", "01-01-2010")
+    _put(site, TU, "4", dt.date(2009, 12, 31), "Primo testo. 2. Secondo testo.", "01-01-1990", "31-12-2009")
+    got = DT.date_of(REF, site, D)
+    assert got["undated"] == DT.UNLOCATED
+    assert not any(got[c] for c in ("text_from", "words_from", "target_ended", "timing_text", "timing_words"))
+
+
+def test_a_version_with_the_words_that_states_no_first_day_keeps_its_reason(tmp_path, monkeypatch):
+    monkeypatch.setattr(DT, "RAW", str(tmp_path))
+    site = DT.Site(offline=True)
+    text = "Si applica l'articolo 4, comma 2, della legge 1 gennaio 1990, n. 9."
+    _put(site, CU, "3", D, text, "01-01-2005")
+    url = DT.BASE + CU + "~art3!vig=2004-12-31"
+    page = _html("3", text, "", "31-12-2004").replace(b'<span id="artInizio"></span>', b"")
+    site.pages[url] = dict(DT.read_page(page, "3"), url=url, asked="2004-12-31", status=200, sha256="",
+                           read_on="2026-12-16")
+    assert site.pages[url]["from"] is None
+    _put(site, TU, "4", D, "((ARTICOLO ABROGATO DALLA L. 1 GENNAIO 2010, N. 1))", "01-01-2010")
+    _put(site, TU, "4", dt.date(2009, 12, 31), '<span class="comma-num-akn">2. </span>Secondo testo.',
+         "01-01-1990", "31-12-2009")
+    got = DT.date_of(REF, site, D)
+    assert (got["text_from"], got["target_ended"], got["timing_text"]) == ("2005-01-01", "2010-01-01", "broken later")
+    assert (got["words_from"], got["timing_words"]) == (None, None)
+    assert got["undated"] == "a version with the words states no first day"
+
+
+@pytest.mark.parametrize("shown, reason", [("4", "cited article shown in the original text only, not on D"),
+                                           ("5", "cited article shown neither on D nor in the original text")])
+def test_the_original_text_decides_the_reason_by_what_it_shows(tmp_path, monkeypatch, shown, reason):
+    monkeypatch.setattr(DT, "RAW", str(tmp_path))
+    site = DT.Site(offline=True)
+    _citing(site)
+    url = DT.BASE + TU + "~art4!vig=" + D.isoformat()
+    site.pages[url] = dict(DT.read_page(_html("5", "Altro articolo.", "01-01-1990"), "4"), url=url,
+                           asked=D.isoformat(), status=200, sha256="", read_on="2026-12-16")
+    url = DT.BASE + TU + "~art4@originale"
+    site.pages[url] = dict(DT.read_page(_html(shown, "Testo originale.", "01-01-1990"), "4"), url=url,
+                           asked="originale", status=200, sha256="", read_on="2026-12-16")
+    got = DT.date_of(REF, site, D)
+    assert got["undated"] == reason
+    assert not any(got[c] for c in ("text_from", "words_from", "target_ended", "timing_text", "timing_words"))
+
+
+def test_no_date_where_the_words_are_not_found(tmp_path, monkeypatch):
+    monkeypatch.setattr(DT, "RAW", str(tmp_path))
+    site = DT.Site(offline=True)
+    _citing(site, words=False)
+    got = DT.date_of(REF, site, D)
+    assert got["undated"] == "words not found in the citing article on D"
+    assert not any(got[c] for c in ("text_from", "words_from", "target_ended", "timing_text", "timing_words"))
+
+
+def test_an_article_of_an_annexed_text_is_not_asked_at_the_acts_own_address(tmp_path, monkeypatch):
+    monkeypatch.setattr(DT, "RAW", str(tmp_path))
+    site = DT.Site(offline=True)  # offline with no page: any request would raise
+    assert DT.date_of(dict(REF, citing_part=3), site, D)["undated"] == "citing article in an annexed text, not read"
+    assert DT.date_of(dict(REF, target_part=2), site, D)["undated"] == "cited article in an annexed text, not read"
+    assert site.log == []
+    row = {"key": "d.p.r:1967-02-25;905~ann3~art4->legge:1990-01-01;9~art4", "tier": "fault",
+           "result": "article-repealed", "citing": "d.p.r:1967-02-25;905", "article": "Art. 4.", "comma": "",
+           "target": "legge:1990-01-01;9", "d": "[4, 0, 0, 0]", "target_comma": "", "context": ""}
+    assert DT.references([row])[0][1]["citing_part"] == 3
+
+
+def test_the_model_and_the_published_file_give_the_same_reference_whatever_the_model_records():
+    row = {"key": "legge:2000-01-01;1~art3->legge:1990-01-01;9~art4", "tier": "fault", "result": "article-repealed",
+           "citing": "legge:2000-01-01;1", "article": "Art. 3.", "comma": "", "target": "legge:1990-01-01;9",
+           "d": "[4, 0, 0, 0]", "target_comma": "", "context": ""}
+    assert DT.references([dict(row, target_part=2)]) == DT.references([row])
+    assert DT.references([row])[0][1]["target_part"] is None
+
+
+def test_replay_write_leaves_the_readings_as_they_are_and_decides_a_changed_reference_again(tmp_path, monkeypatch):
+    if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no readings")
+    for name in ("DATES", "DATES_PAGES"):
+        shutil.copy(getattr(F, name), tmp_path / os.path.basename(getattr(F, name)))
+        monkeypatch.setattr(F, name, str(tmp_path / os.path.basename(getattr(F, name))))
+    before = [open(getattr(F, n), "rb").read() for n in ("DATES", "DATES_PAGES")]
+    refs = dict(DT.references(DT.load_rows()))
+    doc, need = DT.redecide(DT.load(), refs)
+    DT.save(doc)
+    assert need == [] and [open(getattr(F, n), "rb").read() for n in ("DATES", "DATES_PAGES")] == before
+    # once the published file says the cited article stands in an annexed text (#14), with no page read
+    key = next(r["key"] for r in doc["references"]
+               if r["undated"] == "cited article shown neither on D nor in the original text")
+    refs[key] = dict(refs[key], target_part=2)
+    doc, need = DT.redecide(DT.load(), refs)
+    got = next(r for r in doc["references"] if r["key"] == key)
+    assert need == [] and (got["undated"], got["reads"]) == ("cited article in an annexed text, not read", [])
+    assert DT.replay(doc, refs) == []
+
+
+def test_a_reading_whose_row_leaves_the_dated_rows_is_passed_over_and_kept_and_decided_when_it_comes_back(
+        tmp_path, monkeypatch, capsys):
+    if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no readings")
+    for name in ("DATES", "DATES_PAGES"):
+        shutil.copy(getattr(F, name), tmp_path / os.path.basename(getattr(F, name)))
+        monkeypatch.setattr(F, name, str(tmp_path / os.path.basename(getattr(F, name))))
+
+    def files():
+        return [open(getattr(F, n), "rb").read() for n in ("DATES", "DATES_PAGES")]
+    before, doc, rows = files(), DT.load(), DT.load_rows()
+    stored = {r["key"] for r in doc["references"]}
+    key = next(k for k, _ in DT.references(rows) if k in stored)
+    pages = {x["url"] for r in doc["references"] if r["key"] == key for x in r["reads"]}
+    left = [dict(r, tier="expired") if r["key"] == key else r for r in rows]
+    for now, dated in ((left, False), (rows, True)):
+        refs = dict(DT.references(now))
+        assert (key in refs) == dated and DT.replay(doc, refs) == []
+        out, need = DT.redecide(doc, refs)
+        DT.save(out)
+        assert need == [] and files() == before
+        assert pages <= {p["url"] for p in out["pages"]}
+    monkeypatch.setattr(DT, "load_rows", lambda: left)
+    monkeypatch.setattr(sys, "argv", ["dates.py", "--replay"])
+    with pytest.raises(SystemExit) as e:
+        DT.main()
+    passed = len(stored - set(dict(DT.references(left))))
+    assert e.value.code == 0 and passed >= 1
+    assert capsys.readouterr().out == (f"{len(doc['references']) - passed} references replayed, "
+                                       f"{passed} not dated now, 0 differ\n")
+
+
+def test_the_notes_with_a_hyphen_and_the_end_of_a_comma_note():
+    assert re.match(DT._CONFIRMED, "IL DECRETO-LEGGE 1 GENNAIO 2000, N. 1 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE ")
+    note = re.search(DT._COMMA_NOTE, "COMMA ABROGATO DALLA L. 23 DICEMBRE 1975, N. 720. TABELLA A").group()
+    assert note == "COMMA ABROGATO DALLA L. 23 DICEMBRE 1975, N. 720"
+
+
+def test_a_broken_answer_stops_the_run_as_a_refusal(tmp_path, monkeypatch):
+    monkeypatch.setattr(DT, "RAW", str(tmp_path))
+    monkeypatch.setattr(DT, "GAP", 0)
+    for e in (http.client.IncompleteRead(b""), http.client.BadStatusLine("")):
+        def fail(*a, e=e, **k):
+            raise e
+        monkeypatch.setattr(DT.urllib.request, "urlopen", fail)
+        with pytest.raises(DT.Refused):
+            DT.Site()._get(DT.BASE + "urn:nir:stato:legge:1990-01-01;9~art4!vig=2026-12-10")
+
+
+def test_a_bare_run_reads_nothing(monkeypatch):
+    if not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no findings")
+    monkeypatch.setattr(sys, "argv", ["dates.py"])
+    monkeypatch.setattr(DT, "Site", None)  # a run that went on would fail here, not read
+    with pytest.raises(SystemExit, match="--sample N"):
+        DT.main()
+
+
+@pytest.mark.parametrize("run", [["--sample", "1"], ["--all"]])
+def test_no_new_reading_before_the_findings_give_the_cited_part(monkeypatch, run):
+    if not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no findings")
+    monkeypatch.setattr(sys, "argv", ["dates.py", *run])
+    monkeypatch.setattr(DT, "Site", None)
+    with pytest.raises(SystemExit, match="#14"):
+        DT.main()
+    refs = DT.references
+
+    def with_part(rows):
+        out = refs(rows)
+        return [(out[0][0], dict(out[0][1], target_part=2))] + out[1:]
+    monkeypatch.setattr(DT, "references", with_part)
+    with pytest.raises(TypeError, match="NoneType"):  # past the guard, at the first request
+        DT.main()
+
+
+def test_a_citing_article_with_a_dot_has_no_form_in_the_urn_and_is_not_dated():
+    labels = {"Art. 38-bis.1.": "", "Art. 14.1.": "", "Art. 3.": "3", "Art. 3-bis.": "3bis", "Art. 1 bis.": "1bis",
+              "Articolo unico": "1", "Art. 2043.": "2043"}
+    assert {a: F._article(a) for a in labels} == labels
+    row = {"tier": "fault", "result": "comma-repealed", "article": "Art. 14.1.", "d": [2, 0, 0, 0]}
+    assert not F.dated(row) and F.dated(dict(row, article="Art. 14."))
+
+
+def test_findings_take_the_dates_of_their_key_and_only_the_faults_dated_names():
+    base = {"tier": "fault", "result": "comma-repealed", "article": "Art. 3.", "d": [4, 0, 0, 0]}
+    rows = [dict(base, key="a"), dict(base, key="b"), dict(base, key="c", tier="cured"), dict(base, key="d", d=None),
+            dict(base, key="e", tier="expired")]
+    dates = {k: dict.fromkeys(F.DATE_COLUMNS) | {"target_ended": "2001-01-01"} for k in "acde"}
+    F.join_dates(rows, dates)
+    assert [(r["target_ended"], r["undated"]) for r in rows] == [
+        ("2001-01-01", None), (None, "not read"), (None, None), (None, None), (None, None)]
+
+
+def test_the_numbers_line_counts_the_readings_of_rows_not_dated_now_apart(monkeypatch):
+    import report
+    base = {"tier": "fault", "result": "comma-repealed", "article": "Art. 3.", "d": [4, 0, 0, 0]}
+    rows = [dict(base, key="a"), dict(base, key="b"), dict(base, key="c", tier="expired")]
+    monkeypatch.setattr(F, "load_dates", lambda: {"a": {"target_ended": "2001-01-01"}, "c": {"target_ended": "2001-01-01"},
+                                                  "z": {"target_ended": None}})
+    assert report.dates_read(rows) == (
+        "Dates (tools/state/dates.py): 1 of the 2 faults whose target names an article are read on Normattiva's "
+        "article pages (data/state-dates.jsonl), and 1 of them have the day the cited provision ended. 1 more "
+        "reading, of rows not dated now, stays in the file. 1 reading is in no row of the findings.")
+    monkeypatch.setattr(F, "load_dates", lambda: {"a": {"target_ended": None}, "y": {}, "z": {}})
+    assert report.dates_read(rows).endswith("ended. 2 readings are in no row of the findings.")
+    monkeypatch.setattr(F, "load_dates", lambda: {"y": {}, "z": {}})
+    assert report.dates_read(rows).endswith("0 of the 2 faults whose target names an article are read on Normattiva's "
+                                            "article pages (data/state-dates.jsonl), and 0 of them have the day the "
+                                            "cited provision ended. 2 readings are in no row of the findings.")
+    monkeypatch.setattr(F, "load_dates", lambda: {})
+    assert report.dates_read(rows) == ""
+    monkeypatch.setattr(F, "load_dates", lambda: {"a": {"target_ended": None}})
+    assert report.dates_read(rows).endswith("and 0 of them have the day the cited provision ended.")
+
+
+def test_the_date_columns_follow_timing_in_the_state_file_and_stay_out_of_the_regional_one(tmp_path, monkeypatch):
+    import gen_lean as G
+    monkeypatch.setattr(G, "RESULTS", str(tmp_path))
+    row = {"id": "S000001", "key": "k", "tier": "fault", "result": "article-repealed", "timing": "", "citing": "x", "target": "y",
+           "words_from": "2001-01-01"}
+    G.write_results([row], [], [], {}, {})
+    head = open(tmp_path / "findings.csv", encoding="utf-8").readline().strip().split(",")
+    assert head[4:11] == ["timing", *F.DATE_COLUMNS]
+    monkeypatch.setattr(G, "DATES", False)
+    G.write_results([row], [], [], {}, {})
+    head = open(tmp_path / "findings.csv", encoding="utf-8").readline().strip().split(",")
+    assert not set(F.DATE_COLUMNS) & set(head)
+    src = open(os.path.join(ROOT, "tools", "regions", "region_gen_lean.py"), encoding="utf-8").read()
+    assert "\nG.DATES = False\n" in src

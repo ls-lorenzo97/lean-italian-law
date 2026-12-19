@@ -130,6 +130,23 @@ def cured_readings(rows: list, cures: dict) -> str:
             f"narrowly, and that was not checked reference by reference (data/state-cures.json).")
 
 
+def dates_read(rows: list) -> str:
+    """How many of the references tools/state/dates.py dates have a reading, and how many of those a date."""
+    keys = [r["key"] for r in rows if F.dated(r)]
+    got = F.load_dates()
+    read = [got[k] for k in keys if k in got]
+    if not got:
+        return ""
+    lost = len(set(got) - {r["key"] for r in rows})
+    kept = len(got) - len(read) - lost
+    return (f"Dates (tools/state/dates.py): {fmt(len(read))} of the {fmt(len(keys))} faults whose target names an "
+            f"article are read on Normattiva's article pages (data/state-dates.jsonl), and "
+            f"{fmt(sum(1 for d in read if d['target_ended']))} of them have the day the cited provision ended."
+            + (f" {fmt(kept)} more reading{'s' * (kept > 1)}, of rows not dated now, stay{'s' * (kept == 1)} in the "
+               f"file." if kept else "")
+            + (f" {fmt(lost)} reading{' is' if lost == 1 else 's are'} in no row of the findings." if lost else ""))
+
+
 def cited_dates(rows: list, counts: dict) -> list:
     """The table and sentences on the cited act's date (tools/state/citedates.py): the faults, the
     hints on what is wrong, and what was set aside."""
@@ -234,6 +251,9 @@ def block() -> str:
     if read_in_full(rows):
         out.append("")
         out.extend(read_in_full(rows))
+    if dates_read(rows):
+        out.append("")
+        out.append(dates_read(rows))
     out.append("")
     out.append("| Text fault | Occurrences | Acts |")
     out.append("|---|--:|--:|")
