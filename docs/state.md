@@ -391,14 +391,16 @@ Normattiva, art. 15 took effect on 15 February 2011, and comma 6 is marked repea
 with D, its dates and what each page gave it.
 [`data/state-dates-pages.jsonl`](../data/state-dates-pages.jsonl) holds one page per line, sorted by
 address, with the day asked, the window it states, its SHA-256 and the day it was read. The pages
-themselves stay out of the repository (`data/raw/state/dates/`), and a page fetched on another
-day can hash differently, so `python3 -I tools/state/dates.py --replay` decides every reference again
+themselves stay out of the repository (`data/raw/state/dates/`), and a page fetched on another day
+can hash differently, so `python3 -I tools/state/dates.py --replay` decides every reference again
 from the readings alone. It checks the decision from the stored facts, the words asked and the
-addresses asked, and it reports an address the readings lack. It does not read a page again, so it
-does not check `read_page`, `comma_state` or `norm_words`. A stored fact about a comma is given back
-whatever comma is asked now: with `comma_state` made to say "absent" for every comma, or with
-`findings._comma` made to ask the next comma, the replay still says 0 differ. When a rule of
-the decision changes, or the findings publish a column the reader uses,
+addresses asked: the pages are common to the readings, so it compares the addresses a reading lists,
+and the reason each was asked for, with the ones its decision asks now, in their order, and reports
+the first that differs (#26). It reports an address or a fact the readings lack. It does not read a
+page again, so it does not check `read_page`, `comma_state` or `norm_words`. A stored fact about a
+comma is given back whatever comma is asked now: with `comma_state` made to say "absent" for every
+comma, or with `findings._comma` made to ask the next comma, the replay still says 0 differ. When a
+rule of the decision changes, or the findings publish a column the reader uses,
 `python3 -I tools/state/dates.py --replay --write` decides the readings again and writes
 what changed, with no request; a reference that needs a page it has not read is listed and left as it
 was. A reading whose row is not dated now (its tier changed, as with *expired*) stays in the file:
