@@ -1,5 +1,5 @@
 {
- "about": "A stratified random sample of the state fault tier, read one by one against Normattiva's text in force to say which faults are errors to fix (docs/state.md, 'Which faults are errors to fix'). Drawn by tools/state/sample.py from results/state/findings.csv at commit 2105361 (the rows are the same at cd18eb2): per result, the rows with the smallest SHA-256 of seed, result and id. 'id' is the row's id at that commit, 'key' its stable key. Each row was read by Claude (an AI, not a person) against the citing act, the cited act and the repealing act as Normattiva served them in force on the day of the reading. verdict: confirmed, saved by a clause, superseded, doubtful, false positive, not verifiable (the grid of the DVNS Law self-check). kind: why a false positive is one (spent, enacting formula, descriptive, misread, delegation exercised, not repealed) or 'obsolete' for a confirmed reference in a rule overtaken in practice. pattern: for a spent rule, which of the four textual patterns it follows. reason: the reading, in Italian.",
+ "about": "A stratified random sample of the state fault tier, read one by one against Normattiva's text in force to say which faults are errors to fix (docs/state.md, 'Which faults are errors to fix'). Drawn by tools/state/sample.py from results/state/findings.csv at commit 2105361 (the rows are the same at cd18eb2): per result, the rows with the smallest SHA-256 of seed, result and id. 'id' is the row's id at that commit, 'key' its stable key. Each row was read by Claude (an AI, not a person) against the citing act, the cited act and the repealing act as Normattiva served them in force on the day of the reading. verdict: confirmed, saved by a clause, superseded, doubtful, false positive, not verifiable (the grid of the DVNS Law self-check). kind: why a false positive is one (spent, enacting formula, descriptive, misread, delegation exercised, not repealed) or 'obsolete' for a confirmed reference in a rule overtaken in practice. pattern: for a spent rule, which of the four textual patterns it follows. reason: the reading, in Italian. gone: on a row that results/state/findings.csv no longer holds, why the tools no longer report it; the row keeps its reading and is counted on its own (tools/state/refkey.py, gone).",
  "seed": "20261216",
  "drawn_at": "2105361",
  "read_on": "2026-12-16",
@@ -269,7 +269,8 @@
    "verdict": "false positive",
    "kind": "misread",
    "pattern": "",
-   "reason": "a norma dell'art. 29, 2° comma letto come rinvio all'art. 2 (abrogato); l'art. 29 c'e'. In piu' e' una variazione di bilancio del 1945"
+   "reason": "a norma dell'art. 29, 2° comma letto come rinvio all'art. 2 (abrogato); l'art. 29 c'e'. In piu' e' una variazione di bilancio del 1945",
+   "gone": "the tools no longer report it: \"art. 29, 2° comma\" was read as article 2, and is now read as article 29, comma 2 (#18)"
   },
   {
    "key": "decreto.legislativo.luogotenenziale:1945-04-05;238~art19->regio.decreto.legge:1944-01-06;9",

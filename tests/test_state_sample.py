@@ -99,7 +99,7 @@ def test_the_confirmed_rows_still_in_the_fault_tier_are_counted_against_the_tier
     assert now["in_tier"] == {"expired": 2, "fault": 2} and now["no_longer_found"] == []
     c = now["shares"]["confirmed"]
     assert c["k"] == 1 and c["estimate"] == 250 and c["of_tier"] == 0.5  # 1/4 of the 1,000 drawn from, of 500 now
-    assert c["of_tier_low"] == S.kept(c["estimate_low"] / 500) and c["of_tier_high"] == S.kept(c["estimate_high"] / 500)
+    assert c["of_tier_low"] == c["estimate_low"] / 500 and c["of_tier_high"] == c["estimate_high"] / 500
     assert now["shares"]["confirmed, rule still applied"]["estimate"] == 250
     assert now["confirmed_moved"] == 1
     assert now["weighted"]["confirmed"] == 250 and now["weighted"]["left_out"] == {}
@@ -113,6 +113,9 @@ def _now(tiers: dict) -> dict:
             reading(4, "false positive", "misread"), reading(5, "false positive", "misread"), reading(6, "confirmed")]
     findings = [{"key": r["key"], "tier": tiers[i], "result": "act-repealed"} for i, r in enumerate(rows, 1) if i in tiers]
     findings += [{"key": f"other {i}", "tier": "fault", "result": "act-repealed"} for i in range(500 - len(findings))]
+    for i, r in enumerate(rows, 1):
+        if i not in tiers:
+            r["gone"] = "the tools no longer report it"
     return S.summarize(doc(rows), findings)
 
 
@@ -124,23 +127,51 @@ def test_a_row_the_tools_no_longer_report_is_told_apart_from_a_row_a_rule_set_ap
     assert now["no_longer_found"] == [reading(4, "")["key"], reading(6, "")["key"]]
     assert now["moved"] == {"confirmed: obsolete": 1, "false positive: spent": 1}
     assert now["gone"] == {"confirmed: -": 1, "false positive: misread": 1}
-    assert sum(now["gone"].values()) == len(now["no_longer_found"])
     assert now["confirmed_moved"] == 1
     assert _now({i: "fault" for i in range(1, 7)})["now"]["gone"] == {}
 
 
-def test_a_share_of_the_tier_is_printed_from_a_value_with_digits_enough():
-    # 5,028 of 22,804 is 22.05%: kept at four places it is 0.2205, and the page printed 22.1% where the share is 22.0%
+def test_a_reading_names_a_row_of_the_findings_or_says_that_its_row_is_gone():
+    # a row the tools no longer report and a row that is there under another key (its comma came into the key)
+    # look the same from here: no row has the reading's key. The reading says which, and the summary is not written
+    # until it does: the page would say of a row still among the findings that the tools no longer report it
+    rows = [reading(1, "confirmed"), reading(2, "false positive", "misread")]
+    findings = [{"key": rows[0]["key"], "tier": "fault", "result": "act-repealed"}]
+    with pytest.raises(ValueError, match="names no row of the findings: if its row is there under another key"):
+        S.summarize(doc(rows), findings)
+    rows[1]["gone"] = '"art. 29, 2° comma" was read as art. 2'
+    now = S.summarize(doc(rows), findings)["now"]
+    assert now["no_longer_found"] == [rows[1]["key"]] and now["gone"] == {"false positive: misread": 1}
+    # the row comes back, or the reading was written by the key of a row: what it says no longer holds
+    back = findings + [{"key": rows[1]["key"], "tier": "expired", "result": "act-repealed"}]
+    with pytest.raises(ValueError, match="is said to be gone, and it is a row of the findings"):
+        S.summarize(doc(rows), back)
+    # a row is among the findings whatever its tier says, an empty one too
+    del rows[1]["gone"]
+    now = S.summarize(doc(rows), findings + [{"key": rows[1]["key"], "tier": "", "result": "act-repealed"}])["now"]
+    assert now["no_longer_found"] == [] and now["gone"] == {}
+    assert "now" not in S.summarize(doc(rows))  # with no findings at hand nothing is asked of the readings
+
+
+def test_a_share_is_kept_as_it_is_computed_and_a_page_rounds_it_once():
+    # 5,028 of 22,804 is 22.049%: kept at four places it was 0.2205, and the page printed 22.1%. Kept at six places
+    # 4,595 of 22,804, 20.14997%, would still be printed 20.2%. A share is not rounded before the page rounds it
     import report
     rows = [reading(i, "confirmed") for i in range(1, 40)] + [reading(i, "false positive", "misread") for i in range(40, 201)]
+    rows[-1]["gone"] = "the tools no longer report it"
     d = doc(rows)
     d["population"] = {"act-repealed": 25783}
     findings = [{"key": r["key"], "tier": "fault", "result": "act-repealed"} for r in rows[:-1]]
     findings += [{"key": f"other {i}", "tier": "fault", "result": "act-repealed"} for i in range(22804 - len(findings))]
     b = S.summarize(d, findings)["now"]["shares"]["confirmed"]
     assert (b["k"], b["estimate"]) == (39, 5028)
-    assert report.pct(b["of_tier"]) == "22.0%" and abs(b["of_tier"] - 5028 / 22804) < 1e-6
+    assert report.pct(b["of_tier"]) == "22.0%" and b["of_tier"] == 5028 / 22804
     assert report.pct(b["share"]) == "19.5%" and report.pct(b["low"]) == "14.6%" and report.pct(b["high"]) == "25.5%"
+    assert b["share"] == 39 / 200 and b["low"] < b["share"] < b["high"]
+    d["population"] = {"act-repealed": 22975}
+    rows[39]["verdict"], rows[39]["kind"] = "confirmed", ""
+    b = S.summarize(d, findings)["now"]["shares"]["confirmed"]
+    assert (b["k"], b["estimate"]) == (40, 4595) and report.pct(b["of_tier"]) == "20.1%"
 
 
 def test_the_state_page_counts_the_rows_set_apart_and_the_rows_gone_each_on_its_own():

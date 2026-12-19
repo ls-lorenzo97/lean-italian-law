@@ -30,7 +30,9 @@ The tier the sample was drawn from shrinks when a rule sets more of its rows apa
 tier came after the draw, and was written from these readings). "now" counts the confirmed rows still
 in the fault tier of results/state/findings.csv, scales them to the population the sample was drawn
 from, and sets the result against the size of the tier now; it also gives the verdicts of the rows
-that left.
+that left. A reading whose row the tools no longer report says so ("gone", with the reason), and is
+counted on its own; a reading whose key names no row and that does not say so stops the tool, since
+the row may be there under another key (tools/state/refkey.py, gone).
 """
 import csv
 import hashlib
@@ -40,6 +42,9 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import refkey  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(HERE))
 READINGS = os.path.join(ROOT, "data", "state-sample.json")
 FINDINGS = os.path.join(ROOT, "results", "state", "findings.csv")
@@ -101,15 +106,11 @@ def era(key: str) -> str:
     return next(name for name, a, b in ERAS if a <= year <= b)
 
 
-def kept(x: float) -> float:
-    """A share as the summary keeps it. The pages print it as a percentage with one decimal, and at four places
-    that digit could move: 5,028 of 22,804 is 22.05%, kept as 0.2205 it was printed 22.1%."""
-    return round(x, 6)
-
-
 def share(k: int, n: int, population: int) -> dict:
+    """A share with its Wilson interval, as computed: a page rounds it once, to the decimal it prints. Rounded
+    here first, the digit printed could move (5,028 of 22,804 is 22.049%; kept as 0.2205 it was printed 22.1%)."""
     p, lo, hi = wilson(k, n)
-    return {"k": k, "n": n, "share": kept(p), "low": kept(lo), "high": kept(hi),
+    return {"k": k, "n": n, "share": p, "low": lo, "high": hi,
             "estimate": round(p * population), "estimate_low": round(lo * population),
             "estimate_high": round(hi * population)}
 
@@ -175,7 +176,7 @@ def summarize(doc: dict, findings: list = None) -> dict:
         group = [r for r in rows if era(r["key"]) == name]
         p, lo, hi = wilson(sum(1 for r in group if r["verdict"] == "confirmed"), len(group))
         out["by_era"][name] = {"read": len(group), "confirmed": sum(1 for r in group if r["verdict"] == "confirmed"),
-                               "share": kept(p), "low": kept(lo), "high": kept(hi)}
+                               "share": p, "low": lo, "high": hi}
     if findings is not None:
         out["now"] = now(doc, findings)
     return out
@@ -188,9 +189,11 @@ def now(doc: dict, findings: list) -> dict:
     the result. So the counts are estimated over the population the sample was drawn from, from the rows still
     in the fault tier (a row that left counts as not confirmed), and set against the size of the tier now.
     A row the tools no longer report at all was not set apart by a rule: it is counted on its own, with the
-    reading it got (no_longer_found, gone)."""
+    reading it got (no_longer_found, gone). Its reading says that it is gone (refkey.gone): a key that names no
+    row is not taken for one, since the row may be there under another key."""
     tier = {r["key"]: r["tier"] for r in findings}
     rows, n, pop = doc["rows"], len(doc["rows"]), sum(doc["population"].values())
+    lost = {r["key"] for r in rows if refkey.gone(r, tier)}
     still = lambda r: tier.get(r["key"]) == "fault"  # noqa: E731
     size = {}
     for r in findings:
@@ -203,9 +206,9 @@ def now(doc: dict, findings: list) -> dict:
 
     def against(k):
         b = share(k, n, pop)
-        b.update(of_tier=kept(b["estimate"] / total) if total else 0.0,
-                 of_tier_low=kept(b["estimate_low"] / total) if total else 0.0,
-                 of_tier_high=kept(b["estimate_high"] / total) if total else 0.0)
+        b.update(of_tier=b["estimate"] / total if total else 0.0,
+                 of_tier_low=b["estimate_low"] / total if total else 0.0,
+                 of_tier_high=b["estimate_high"] / total if total else 0.0)
         return b
     in_tier, moved, gone = {}, {}, {}
     for r in rows:
@@ -215,11 +218,11 @@ def now(doc: dict, findings: list) -> dict:
             in_tier[t] = in_tier.get(t, 0) + 1
         if t and t != "fault":
             moved[k] = moved.get(k, 0) + 1
-        if r["key"] not in tier:
+        if r["key"] in lost:
             gone[k] = gone.get(k, 0) + 1
     alloc = {k: count(lambda r, k=k: r["result"] == k) for k in doc["population"]}
     out = {"fault_total": total, "n": n, "rows_in_tier": count(still), "in_tier": dict(sorted(in_tier.items())),
-           "no_longer_found": sorted(r["key"] for r in rows if r["key"] not in tier), "gone": dict(sorted(gone.items())),
+           "no_longer_found": sorted(lost), "gone": dict(sorted(gone.items())),
            "shares": {"confirmed": against(count(lambda r: still(r) and confirmed(r))),
                       "confirmed, rule still applied": against(count(lambda r: still(r) and applied(r)))},
            "confirmed_moved": count(lambda r: confirmed(r) and r["key"] in tier and not still(r)),

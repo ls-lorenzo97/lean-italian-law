@@ -172,11 +172,11 @@ def read_groups(pub: dict, v: dict) -> set:
     tier that has left it still names its group by its key); a row of an earlier held-out round; a row of the
     readings the tier's rules were tuned on (TUNING) or of the sample read against the text in force
     (SAMPLE_READ), which the rules were also drawn from. A dead provision with a row read anywhere is left out
-    of the draw. A row of those two files that is no longer a finding names its group by its key, as a row
-    that left a sample does (refkey.named): the provision was read all the same. Two keys stop the draw. One
-    that names neither a row of the findings nor a provision. And one that names no row while the findings hold
-    the same citing provision naming the same article: the row is there under another key (its comma came into
-    the key, or its place among equal references changed), and by the old key it would name another group."""
+    of the draw. A row of those two files that is no longer a finding, and says so (refkey.gone), names its group
+    by its key, as a row that left a sample does (refkey.named): the provision was read all the same. A key that
+    names no row stops the draw until its reading says the row is gone or is written by the key the row has now:
+    by its old key a row under another key would name another group, and the group read would come back into
+    the draw. A key that names neither a row nor a provision stops it too."""
     tier = HELD_OUT["tier"] + ":"
     in_tier = {group_of(r) for cat, rows in pub.items() if cat.startswith(tier) for r in rows.values()}
     by_key = {k: group_of(r) for cat, rows in pub.items() if not cat.startswith("text:") for k, r in rows.items()}
@@ -191,25 +191,14 @@ def read_groups(pub: dict, v: dict) -> set:
                 out.add("|".join(r["key"].split("|")[3:6]))
     for r in v.get("held_out", {}).get("read_before", []):
         out.add(by_key.get(r["key"]) or "|".join(r["key"].split("|")[3:6]))
-    by_row_key, same = {}, {}
-    for r in findings_rows():
-        by_row_key[r["key"]] = group_of(r)
-        same.setdefault((r["key"].partition("->")[0], r["target"], r["d"] or ""), r["key"])
+    by_row_key = {r["key"]: group_of(r) for r in findings_rows()}
     for path in (TUNING, SAMPLE_READ):
         with open(path, encoding="utf-8") as f:
             for r in json.load(f)["rows"]:
-                if r["key"] in by_row_key:
-                    out.add(by_row_key[r["key"]])
-                    continue
                 try:
-                    target, d, comma = refkey.named(r["key"])
-                except ValueError:
-                    raise SystemExit(f"{os.path.basename(path)}: {r['key']} names no row of the findings and no provision")
-                there = same.get((r["key"].partition("->")[0], target, d))
-                if there:
-                    raise SystemExit(f"{os.path.basename(path)}: {r['key']} names no row of the findings, and {there} "
-                                     "may be its row under another key: if it is, write the reading by that key")
-                out.add("|".join((target, d, comma)))
+                    out.add("|".join(refkey.named(r["key"])) if refkey.gone(r, by_row_key) else by_row_key[r["key"]])
+                except ValueError as e:
+                    raise SystemExit(f"{os.path.basename(path)}: {e}")
     return out & in_tier
 
 

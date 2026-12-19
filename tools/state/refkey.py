@@ -67,6 +67,23 @@ def reference_key(f: dict) -> str:
     return k
 
 
+def gone(reading: dict, keys) -> bool:
+    """Whether the row a reading was made of is no longer a row of the findings. A reading names its row by its
+    key (data/state-sample.json, data/state-expired-tuning.json). When no row has the key, the tools no longer
+    report the row, or they report it under another key (they now read a comma they did not, or the article
+    anew): the two look the same from here, and by its old key a row under another key would name another
+    provision. So the reading says it, in "gone", with the reason; ValueError until it does, and where it says
+    so of a key that is a row. keys: the keys of the findings."""
+    if reading["key"] in keys:
+        if reading.get("gone"):
+            raise ValueError(f"{reading['key']} is said to be gone, and it is a row of the findings")
+        return False
+    if not reading.get("gone"):
+        raise ValueError(f"{reading['key']} names no row of the findings: if its row is there under another key, write "
+                         "the reading by that key; if the tools no longer report it, say why in the reading (\"gone\")")
+    return True
+
+
 _NAMED = re.compile(r"(?P<target>[^~#]+)(?:(?:~ann\d+)?~art(?P<d>[^~#]+)(?:~com(?P<comma>[^~#]+))?)?(?:#\d+)?")
 
 
