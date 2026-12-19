@@ -620,3 +620,15 @@ def test_no_extra_articles_when_the_clause_names_an_act_later():
          "564, da 600-bis a 600-sexies puniti con reclusione non inferiore nel massimo a cinque anni, 609-bis e 644 "
          "del codice penale; d) reati")
     assert {tuple(c["article"])[0] for c in extract(t, "cpp")} <= {416, 420, 600, 601, 602, 603, 604, 605}
+
+
+def test_the_ordinal_of_a_comma_is_not_an_article():
+    t = "nei casi previsti dagli articoli 135, 2° comma, e 136 del presente codice"
+    assert [tuple(c["article"])[0] for c in extract(t, "cc")] == [135, 136]
+    t = "a norma dell'articolo 135, 2° e 3° comma, del presente codice"
+    assert [(tuple(c["article"])[0], c.get("comma")) for c in extract(t, "cc")] == [(135, 2)]
+    assert [tuple(c["article"])[0] for c in extract("l'articolo 1° del presente codice", "cc")] == [1]
+
+
+def test_an_article_written_with_a_slash_before_bis_is_the_bis():
+    assert [tuple(c["article"])[:2] for c in extract("gli articoli 36 e 36/bis del presente codice", "cc")] == [(36, 0), (36, 2)]

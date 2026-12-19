@@ -51,7 +51,7 @@ LATIN_WORDS = set(LATIN) | {"sex", "semel", "un", "duo", "duode", "unde"}
 ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
 
 _DESIG = re.compile(
-    rf"^(\d+)(?:[\s\-]*({LATIN_RE}))?(?:\.(\d+))?(?:/(\d+))?$", re.I)
+    rf"^(\d+)(?:(?:[\s\-]*|\s*/\s*)({LATIN_RE}))?(?:\.(\d+))?(?:/(\d+))?$", re.I)
 _NUM_LABEL = re.compile(r"^\s*Art(?:icolo|\.)?\s*(.*?)[\s.]*$", re.I)
 
 
