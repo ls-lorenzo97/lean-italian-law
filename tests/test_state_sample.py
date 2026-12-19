@@ -99,12 +99,69 @@ def test_the_confirmed_rows_still_in_the_fault_tier_are_counted_against_the_tier
     assert now["in_tier"] == {"expired": 2, "fault": 2} and now["no_longer_found"] == []
     c = now["shares"]["confirmed"]
     assert c["k"] == 1 and c["estimate"] == 250 and c["of_tier"] == 0.5  # 1/4 of the 1,000 drawn from, of 500 now
-    assert c["of_tier_low"] == round(c["estimate_low"] / 500, 4) and c["of_tier_high"] == round(c["estimate_high"] / 500, 4)
+    assert c["of_tier_low"] == S.kept(c["estimate_low"] / 500) and c["of_tier_high"] == S.kept(c["estimate_high"] / 500)
     assert now["shares"]["confirmed, rule still applied"]["estimate"] == 250
     assert now["confirmed_moved"] == 1
     assert now["weighted"]["confirmed"] == 250 and now["weighted"]["left_out"] == {}
     assert now["moved"] == {"confirmed: obsolete": 1, "false positive: spent": 1}
     assert "now" not in S.summarize(doc(rows))
+
+
+def _now(tiers: dict) -> dict:
+    """The summary of six readings whose rows sit in these tiers now (a row with no tier is no longer a finding)."""
+    rows = [reading(1, "confirmed"), reading(2, "confirmed", "obsolete"), reading(3, "false positive", "spent", "deadline"),
+            reading(4, "false positive", "misread"), reading(5, "false positive", "misread"), reading(6, "confirmed")]
+    findings = [{"key": r["key"], "tier": tiers[i], "result": "act-repealed"} for i, r in enumerate(rows, 1) if i in tiers]
+    findings += [{"key": f"other {i}", "tier": "fault", "result": "act-repealed"} for i in range(500 - len(findings))]
+    return S.summarize(doc(rows), findings)
+
+
+def test_a_row_the_tools_no_longer_report_is_told_apart_from_a_row_a_rule_set_apart():
+    # #18: "art. 29, 2° comma" had been read as art. 2, and the row went when the reading was corrected. No rule
+    # set it apart: it is not one of the rows the expired tier took, and its reading says what it was
+    now = _now({1: "fault", 2: "expired", 3: "expired", 5: "fault"})["now"]
+    assert now["rows_in_tier"] == 2 and now["in_tier"] == {"expired": 2, "fault": 2}
+    assert now["no_longer_found"] == [reading(4, "")["key"], reading(6, "")["key"]]
+    assert now["moved"] == {"confirmed: obsolete": 1, "false positive: spent": 1}
+    assert now["gone"] == {"confirmed: -": 1, "false positive: misread": 1}
+    assert sum(now["gone"].values()) == len(now["no_longer_found"])
+    assert now["confirmed_moved"] == 1
+    assert _now({i: "fault" for i in range(1, 7)})["now"]["gone"] == {}
+
+
+def test_a_share_of_the_tier_is_printed_from_a_value_with_digits_enough():
+    # 5,028 of 22,804 is 22.05%: kept at four places it is 0.2205, and the page printed 22.1% where the share is 22.0%
+    import report
+    rows = [reading(i, "confirmed") for i in range(1, 40)] + [reading(i, "false positive", "misread") for i in range(40, 201)]
+    d = doc(rows)
+    d["population"] = {"act-repealed": 25783}
+    findings = [{"key": r["key"], "tier": "fault", "result": "act-repealed"} for r in rows[:-1]]
+    findings += [{"key": f"other {i}", "tier": "fault", "result": "act-repealed"} for i in range(22804 - len(findings))]
+    b = S.summarize(d, findings)["now"]["shares"]["confirmed"]
+    assert (b["k"], b["estimate"]) == (39, 5028)
+    assert report.pct(b["of_tier"]) == "22.0%" and abs(b["of_tier"] - 5028 / 22804) < 1e-6
+    assert report.pct(b["share"]) == "19.5%" and report.pct(b["low"]) == "14.6%" and report.pct(b["high"]) == "25.5%"
+
+
+def test_the_state_page_counts_the_rows_set_apart_and_the_rows_gone_each_on_its_own():
+    import report
+    text = " ".join(report.now_block(_now({1: "fault", 2: "expired", 3: "expired", 5: "fault"})))
+    # two rows went to the expired tier and two are no longer findings: four of the six left the fault tier
+    assert "have taken 2 of the 6 rows out of the fault tier: 1 confirmed (obsolete), 1 false positive (spent); 1 of them confirmed." in text
+    assert "2 more rows are no longer among the findings, as the tools no longer report them: 1 confirmed, 1 false positive (misread)." in text
+    assert "(33.3% of the sample, against" in text and "the share among the 2 rows left" in text
+    one = " ".join(report.now_block(_now({1: "fault", 2: "expired", 3: "expired", 5: "fault", 6: "fault"})))
+    assert "have taken 2 of the 6 rows out" in one
+    assert "1 more row is no longer among the findings, as the tools no longer report it: 1 false positive (misread)." in one
+    # no rule set a row apart, and one row is gone: the page does not say that rules took rows out
+    only = " ".join(report.now_block(_now({1: "fault", 2: "fault", 3: "fault", 5: "fault", 6: "fault"})))
+    assert "rules that set more rows apart" not in only and "have taken" not in only
+    assert "Since the draw, 1 of the 6 rows is no longer among the findings, as the tools no longer report it: 1 false positive (misread)." in only
+    assert "| **confirmed** | 3 |" in only
+    # every row where it was: nothing to say
+    assert report.now_block(_now({i: "fault" for i in range(1, 7)})) == []
+    nothing_gone = " ".join(report.now_block(_now({1: "fault", 2: "expired", 3: "fault", 4: "fault", 5: "fault", 6: "fault"})))
+    assert "have taken 1 of the 6 rows out" in nothing_gone and "no longer among the findings" not in nothing_gone
 
 
 @pytest.mark.parametrize("bad", [

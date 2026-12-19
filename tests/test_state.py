@@ -17,6 +17,7 @@ import desig as DG  # noqa: E402
 import findings as F  # noqa: E402
 import gen_lean as G  # noqa: E402
 import parse as P  # noqa: E402
+import refkey as K  # noqa: E402
 import refs as R  # noqa: E402
 import texts as T  # noqa: E402
 import verdicts as V  # noqa: E402
@@ -1061,7 +1062,61 @@ def test_the_groups_read_before_the_held_out_draw_come_from_every_earlier_readin
     assert V.read_groups(pub, v) == {"t1||", "t9||", "t2||", "t4||", "t5||", "t6||", "t7||"}
     (tmp_path / "sample.json").write_text(json.dumps({"rows": [{"key": "gone"}]}))
     with pytest.raises(SystemExit):
-        V.read_groups(pub, v)  # a reading that names no row would be left out unseen
+        V.read_groups(pub, v)  # a reading that names neither a row nor a provision would be left out unseen
+
+
+def test_a_reading_whose_row_is_no_longer_a_finding_still_names_its_group(tmp_path, monkeypatch):
+    # a row of the sample read against the text in force, or of the tuning readings, that the tools no longer
+    # report (#18: "art. 29, 2° comma" had been read as art. 2) says by its key which provision it was about: a
+    # dead provision somebody read stays out of the held-out draw, and a row that goes does not stop the draw
+    def row(i, target, d="", comma=""):
+        return {"id": f"S{i}", "key": f"legge:1950-01-01;{i}~art1->{target}", "target": target, "d": d, "target_comma": comma}
+    pub = {"expired:article-repealed": {"a1": row(1, "legge:1900-01-01;1", "[2, 0, 0, 0]"),
+                                        "a2": row(2, "legge:1900-01-01;2", "[3, 2, 0, 0]", "[4, 1]")},
+           "expired:act-repealed": {"a3": row(3, "legge:1900-01-01;3"), "a4": row(4, "legge:1900-01-01;4")}}
+    monkeypatch.setattr(V, "findings_rows", lambda: [r for rows in pub.values() for r in rows.values()])
+    gone = ["decreto.legislativo.luogotenenziale:1945-03-01;82~art30->legge:1900-01-01;1~art2",  # in the tier
+            "legge:1960-01-01;5~ann1~art7~com2->legge:1900-01-01;2~ann1~art3-bis~com4#2",
+            "legge:1960-01-01;5~art8->legge:1900-01-01;3",
+            "legge:1960-01-01;5~art9->legge:1900-01-01;9~art1"]  # not a provision of the tier: no group of it
+    (tmp_path / "tuning.json").write_text(json.dumps({"rows": [{"key": k} for k in gone[:2]]}))
+    (tmp_path / "sample.json").write_text(json.dumps({"rows": [{"key": k} for k in gone[2:]]}))
+    monkeypatch.setattr(V, "TUNING", str(tmp_path / "tuning.json"))
+    monkeypatch.setattr(V, "SAMPLE_READ", str(tmp_path / "sample.json"))
+    assert V.read_groups(pub, {"categories": {}}) == {"legge:1900-01-01;1|[2, 0, 0, 0]|", "legge:1900-01-01;2|[3, 2, 0, 0]|[4, 1]",
+                                                      "legge:1900-01-01;3||"}
+    assert "a4" in V.held_out(pub, V.read_groups(pub, {"categories": {}})) and len(V.held_out(pub, V.read_groups(pub, {"categories": {}}))) == 1
+
+
+@pytest.mark.parametrize("reading, there", [
+    # the comma was not in the key and is now; the place among equal references came or went; the text of the cited
+    # act was not said and is now (#14)
+    ("legge:1960-01-01;5~art8->legge:1900-01-01;1~art5", "legge:1960-01-01;5~art8->legge:1900-01-01;1~art5~com2"),
+    ("legge:1960-01-01;5~art8->legge:1900-01-01;1~art5#1", "legge:1960-01-01;5~art8->legge:1900-01-01;1~art5"),
+    ("legge:1960-01-01;5~art8->legge:1900-01-01;1~art5", "legge:1960-01-01;5~art8->legge:1900-01-01;1~art5#2"),
+    ("legge:1960-01-01;5~art8->legge:1900-01-01;1~art5~com1", "legge:1960-01-01;5~art8->legge:1900-01-01;1~ann1~art5~com1"),
+    ("legge:1960-01-01;5~art8->legge:1900-01-01;1#2", "legge:1960-01-01;5~art8->legge:1900-01-01;1"),
+])
+def test_a_reading_whose_row_is_there_under_another_key_stops_the_draw(reading, there, tmp_path, monkeypatch):
+    # a row the tools still report, under a key that changed, is not a row that is gone: read by the old key it
+    # would name the provision without its comma, and the group somebody read would come back into the draw
+    target, d, comma = K.named(there)
+    row = {"id": "S1", "key": there, "target": target, "d": d, "target_comma": comma}
+    pub = {"expired:article-repealed": {"a1": row}}
+    monkeypatch.setattr(V, "findings_rows", lambda: [row])
+    (tmp_path / "tuning.json").write_text(json.dumps({"rows": []}))
+    (tmp_path / "sample.json").write_text(json.dumps({"rows": [{"key": reading}]}))
+    monkeypatch.setattr(V, "TUNING", str(tmp_path / "tuning.json"))
+    monkeypatch.setattr(V, "SAMPLE_READ", str(tmp_path / "sample.json"))
+    with pytest.raises(SystemExit, match="under another key"):
+        V.read_groups(pub, {"categories": {}})
+    # the same citing provision names another article of the act, or another provision names this one: the row
+    # read is gone, and its key says what it was about
+    for other in ("legge:1960-01-01;5~art8->legge:1900-01-01;1~art6", "legge:1960-01-01;5~art9->" + there.partition("->")[2]):
+        target, d, comma = K.named(other)
+        left = {"id": "S2", "key": other, "target": target, "d": d, "target_comma": comma}
+        monkeypatch.setattr(V, "findings_rows", lambda left=left: [left])
+        assert V.read_groups({"expired:article-repealed": {"a1": left}}, {"categories": {}}) <= {V.group_of(left)}
 
 
 def test_the_held_out_sample_can_be_recorded_again_and_a_new_seed_starts_a_new_round(tmp_path, monkeypatch):

@@ -22,6 +22,7 @@ tools/state/gen_lean.py publishes it and refuses two findings with one key.
 """
 import collections
 import functools
+import json
 import os
 import re
 import sys
@@ -64,6 +65,27 @@ def reference_key(f: dict) -> str:
         if tc:  # [6, 1] is comma 6 and [25, 2] comma 25-bis
             k += "~com" + desig.show((tc[0], tc[1] if tc[1] > 1 else 0, 0, 0))
     return k
+
+
+_NAMED = re.compile(r"(?P<target>[^~#]+)(?:(?:~ann\d+)?~art(?P<d>[^~#]+)(?:~com(?P<comma>[^~#]+))?)?(?:#\d+)?")
+
+
+def named(key: str) -> tuple:
+    """The provision a key names, as a finding writes it in its columns: the act, the article's designation
+    ("[648, 3, 1, 0]") and the comma's ("[25, 2]"), each "" where the key names none. It is reference_key
+    read the other way round, for a reading whose row is no longer a finding and which has only its key to
+    say what it was about. The text of the act the article stands in ("~ann1") and the place among equal
+    references ("#2") are not part of it. A string that is not the key of a reference gives ValueError."""
+    m = _NAMED.fullmatch(key.partition("->")[2])
+    if not m:
+        raise ValueError(f"not the key of a reference: {key!r}")
+    d = comma = ""
+    if m["d"]:
+        d = json.dumps(list(desig.parse_desig(m["d"])))
+        if m["comma"]:
+            n, rank = desig.parse_desig(m["comma"])[:2]
+            comma = json.dumps([n, rank or 1])  # [6, 1] is comma 6 and [25, 2] comma 25-bis
+    return m["target"], d, comma
 
 
 def number_keys(keys: list) -> list:

@@ -47,6 +47,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+import refkey  # noqa: E402
+
 RESULTS = os.path.join(ROOT, "results", "state")
 VERDICTS = os.path.join(RESULTS, "verdicts.json")
 SEED = 20261210
@@ -169,7 +172,11 @@ def read_groups(pub: dict, v: dict) -> set:
     tier that has left it still names its group by its key); a row of an earlier held-out round; a row of the
     readings the tier's rules were tuned on (TUNING) or of the sample read against the text in force
     (SAMPLE_READ), which the rules were also drawn from. A dead provision with a row read anywhere is left out
-    of the draw. A key of those two files that names no row of the findings stops the draw."""
+    of the draw. A row of those two files that is no longer a finding names its group by its key, as a row
+    that left a sample does (refkey.named): the provision was read all the same. Two keys stop the draw. One
+    that names neither a row of the findings nor a provision. And one that names no row while the findings hold
+    the same citing provision naming the same article: the row is there under another key (its comma came into
+    the key, or its place among equal references changed), and by the old key it would name another group."""
     tier = HELD_OUT["tier"] + ":"
     in_tier = {group_of(r) for cat, rows in pub.items() if cat.startswith(tier) for r in rows.values()}
     by_key = {k: group_of(r) for cat, rows in pub.items() if not cat.startswith("text:") for k, r in rows.items()}
@@ -184,13 +191,25 @@ def read_groups(pub: dict, v: dict) -> set:
                 out.add("|".join(r["key"].split("|")[3:6]))
     for r in v.get("held_out", {}).get("read_before", []):
         out.add(by_key.get(r["key"]) or "|".join(r["key"].split("|")[3:6]))
-    by_row_key = {r["key"]: group_of(r) for r in findings_rows()}
+    by_row_key, same = {}, {}
+    for r in findings_rows():
+        by_row_key[r["key"]] = group_of(r)
+        same.setdefault((r["key"].partition("->")[0], r["target"], r["d"] or ""), r["key"])
     for path in (TUNING, SAMPLE_READ):
         with open(path, encoding="utf-8") as f:
             for r in json.load(f)["rows"]:
-                if r["key"] not in by_row_key:
-                    raise SystemExit(f"{os.path.basename(path)}: {r['key']} names no row of the findings")
-                out.add(by_row_key[r["key"]])
+                if r["key"] in by_row_key:
+                    out.add(by_row_key[r["key"]])
+                    continue
+                try:
+                    target, d, comma = refkey.named(r["key"])
+                except ValueError:
+                    raise SystemExit(f"{os.path.basename(path)}: {r['key']} names no row of the findings and no provision")
+                there = same.get((r["key"].partition("->")[0], target, d))
+                if there:
+                    raise SystemExit(f"{os.path.basename(path)}: {r['key']} names no row of the findings, and {there} "
+                                     "may be its row under another key: if it is, write the reading by that key")
+                out.add("|".join((target, d, comma)))
     return out & in_tier
 
 

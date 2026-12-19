@@ -101,9 +101,15 @@ def era(key: str) -> str:
     return next(name for name, a, b in ERAS if a <= year <= b)
 
 
+def kept(x: float) -> float:
+    """A share as the summary keeps it. The pages print it as a percentage with one decimal, and at four places
+    that digit could move: 5,028 of 22,804 is 22.05%, kept as 0.2205 it was printed 22.1%."""
+    return round(x, 6)
+
+
 def share(k: int, n: int, population: int) -> dict:
     p, lo, hi = wilson(k, n)
-    return {"k": k, "n": n, "share": round(p, 4), "low": round(lo, 4), "high": round(hi, 4),
+    return {"k": k, "n": n, "share": kept(p), "low": kept(lo), "high": kept(hi),
             "estimate": round(p * population), "estimate_low": round(lo * population),
             "estimate_high": round(hi * population)}
 
@@ -169,7 +175,7 @@ def summarize(doc: dict, findings: list = None) -> dict:
         group = [r for r in rows if era(r["key"]) == name]
         p, lo, hi = wilson(sum(1 for r in group if r["verdict"] == "confirmed"), len(group))
         out["by_era"][name] = {"read": len(group), "confirmed": sum(1 for r in group if r["verdict"] == "confirmed"),
-                               "share": round(p, 4), "low": round(lo, 4), "high": round(hi, 4)}
+                               "share": kept(p), "low": kept(lo), "high": kept(hi)}
     if findings is not None:
         out["now"] = now(doc, findings)
     return out
@@ -180,7 +186,9 @@ def now(doc: dict, findings: list) -> dict:
     rows out of the tier the sample was drawn from. When the rule was written from this sample's own readings,
     the rows it takes out are not independent of the sample, and the share among the rows left would flatter
     the result. So the counts are estimated over the population the sample was drawn from, from the rows still
-    in the fault tier (a row that left counts as not confirmed), and set against the size of the tier now."""
+    in the fault tier (a row that left counts as not confirmed), and set against the size of the tier now.
+    A row the tools no longer report at all was not set apart by a rule: it is counted on its own, with the
+    reading it got (no_longer_found, gone)."""
     tier = {r["key"]: r["tier"] for r in findings}
     rows, n, pop = doc["rows"], len(doc["rows"]), sum(doc["population"].values())
     still = lambda r: tier.get(r["key"]) == "fault"  # noqa: E731
@@ -195,21 +203,23 @@ def now(doc: dict, findings: list) -> dict:
 
     def against(k):
         b = share(k, n, pop)
-        b.update(of_tier=round(b["estimate"] / total, 4) if total else 0.0,
-                 of_tier_low=round(b["estimate_low"] / total, 4) if total else 0.0,
-                 of_tier_high=round(b["estimate_high"] / total, 4) if total else 0.0)
+        b.update(of_tier=kept(b["estimate"] / total) if total else 0.0,
+                 of_tier_low=kept(b["estimate_low"] / total) if total else 0.0,
+                 of_tier_high=kept(b["estimate_high"] / total) if total else 0.0)
         return b
-    in_tier, moved = {}, {}
+    in_tier, moved, gone = {}, {}, {}
     for r in rows:
         t = tier.get(r["key"])
+        k = f"{r['verdict']}: {r.get('kind') or '-'}"
         if t:
             in_tier[t] = in_tier.get(t, 0) + 1
         if t and t != "fault":
-            k = f"{r['verdict']}: {r.get('kind') or '-'}"
             moved[k] = moved.get(k, 0) + 1
+        if r["key"] not in tier:
+            gone[k] = gone.get(k, 0) + 1
     alloc = {k: count(lambda r, k=k: r["result"] == k) for k in doc["population"]}
     out = {"fault_total": total, "n": n, "rows_in_tier": count(still), "in_tier": dict(sorted(in_tier.items())),
-           "no_longer_found": sorted(r["key"] for r in rows if r["key"] not in tier),
+           "no_longer_found": sorted(r["key"] for r in rows if r["key"] not in tier), "gone": dict(sorted(gone.items())),
            "shares": {"confirmed": against(count(lambda r: still(r) and confirmed(r))),
                       "confirmed, rule still applied": against(count(lambda r: still(r) and applied(r)))},
            "confirmed_moved": count(lambda r: confirmed(r) and r["key"] in tier and not still(r)),
