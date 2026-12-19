@@ -391,6 +391,19 @@ def test_findings_that_do_not_say_the_text_of_the_cited_article_stop_every_run(t
     assert os.listdir(tmp_path) == []
 
 
+@pytest.mark.parametrize("text", ["citing_part", "target_part"])
+def test_a_reference_that_does_not_say_the_text_of_an_article_is_a_mistake_and_not_a_page_to_read(text):
+    # the reference says the text of both articles. One that lacks either is not an article placed in no text, and
+    # in a replay it is not a page the readings lack (a KeyError there): both would hide the mistake of the caller
+    ref = {k: v for k, v in REF.items() if k != text}
+    with pytest.raises(ValueError, match="the reference does not say its " + text):
+        DT.date_of(ref, DT.Readings({}, []), D)
+    doc = {"pages": [], "references": [{"key": "k", "D": D.isoformat(), "words": REF["words"], "reads": []}]}
+    for decide in (DT.replay, DT.redecide):
+        with pytest.raises(ValueError, match=text):
+            decide(doc, {"k": ref})
+
+
 def test_a_cited_article_the_tools_placed_in_no_text_is_not_asked_at_the_acts_own_address(tmp_path, monkeypatch):
     # the row names an article and the tools found it in none of the act's texts, or stopped at the status of the
     # act and chose none: "art. 2 del regolamento approvato con regio decreto ..." may be art. 2 of the decree or
@@ -400,10 +413,6 @@ def test_a_cited_article_the_tools_placed_in_no_text_is_not_asked_at_the_acts_ow
     got = DT.date_of(dict(REF, target_part=None), site, D)
     assert got["undated"] == "cited article placed in no text of its act, not read" and site.log == []
     assert not any(got[c] for c in ("text_from", "words_from", "target_ended", "timing_text", "timing_words"))
-    # a reference that does not say the text of the cited article is a mistake of the caller, not an article
-    # placed in no text
-    with pytest.raises(KeyError):
-        DT.date_of({k: v for k, v in REF.items() if k != "target_part"}, site, D)
     # the citing article in an annexed text is said first, as before
     assert DT.date_of(dict(REF, citing_part=3, target_part=None), site, D)["undated"] == (
         "citing article in an annexed text, not read")

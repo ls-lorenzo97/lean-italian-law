@@ -20,8 +20,9 @@
   python3 -I tools/state/dates.py --all                 read every reference to read
   python3 -I tools/state/dates.py --list                only list the references to read
 
-A reference is to read when data/state-dates.jsonl has no reading of it, or has one that asked no page for
-a reason that no longer holds. A reference to read may ask no page: its reading is then the reason why.
+A reference is to read when data/state-dates.jsonl has no reading of it, or has one that asked no page
+where a page would be asked now. A reference to read may ask no page: its reading is then the reason why.
+A reading whose reason for asking no page became another reason is decided again by --replay --write.
 
 With no option it refuses: reading every reference is tens of thousands of requests, and reproducing the
 published file needs none, since findings.py reads the committed readings.
@@ -33,11 +34,13 @@ and that the model's ~annN is its :N is not shown. Where the tools placed the ci
 two cases. The result is article-missing: no text of the act has the article, the act's own address is the
 only one that could show it, and is asked. Any other result (today only act-repealed, where the tools stop
 at the act and do not judge the article): the article is not read. The findings do not say why no text
-was chosen there (choose_part in refs.py): the article stands in several texts of the act, or the act has
-a text the tools could not split or lack, and the act's own address can answer with another article of
-that number; or no text has the article, as with article-missing. The last would be asked if the findings
-told them apart: they do not, so none is.
-A reading that asked no page says why (unasked), and is made again once the reason no longer holds.
+was chosen there (choose_part in refs.py). The article stands in several texts of the act, and the act's
+own address can answer with one that is not cited; or the tools take it for an article of a text they
+could not read or the model lacks, and where Normattiva keeps that text is not known; or no text has the
+article, as with article-missing. The last would be asked if the findings told the three apart: they do
+not, so none is.
+A reading that asked no page says why (unasked), and --sample and --all make it again once a page would be
+asked for it.
 A findings file that has no target_part (made before #14) stops every run.
 
 timing (findings.py) compares the citing act's date with the date of the repealing act. That is the
@@ -338,9 +341,13 @@ def unasked(ref: dict):
     text as "<act>:N~artA"; that our ~annN is its :N is not shown, and the act's own address serves another
     article. An article the tools placed in no text (target_part None, see references) may stand in more than
     one: r.d. 391/1933 has an art. 2 and the regulation annexed to it has one, "art. 2 del regolamento approvato
-    con regio decreto ..." is the regulation's, and the decree's own address answers with the decree's. A
-    reference says both texts: one that lacks either is the caller's mistake (KeyError)."""
-    citing, cited = ref["citing_part"], ref["target_part"]
+    con regio decreto ..." is the regulation's, and the decree's own address is not shown to answer with it. A
+    reference says both texts. One that lacks either is the caller's mistake: a ValueError, not the KeyError
+    replay and redecide take for a page the readings lack."""
+    try:
+        citing, cited = ref["citing_part"], ref["target_part"]
+    except KeyError as e:
+        raise ValueError(f"the reference does not say its {e.args[0]}") from None
     if citing or cited:
         return ("citing" if citing else "cited") + " article in an annexed text, not read"
     return NO_TEXT if cited is None else None
@@ -479,8 +486,8 @@ def references(rows: list) -> list:
     model, its text in the published file ("0" is the act's own articles there, "" no text). Where the tools
     placed the article in no text: 0 if the result is article-missing (no text of the act has the article, and
     the act's own address is the only one that could show it), None for any other result (today act-repealed
-    only: the findings do not say whether the article is in several texts, in one the tools could not split,
-    or in none)."""
+    only: the findings do not say whether the article is in several texts, in one the tools could not read or
+    the model lacks, or in none)."""
     out = []
     for r in filter(findings.dated, rows):
         d, tc = findings._list(r["d"]), findings._list(r.get("target_comma"))
