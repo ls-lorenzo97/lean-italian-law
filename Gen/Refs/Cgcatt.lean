@@ -6,10 +6,10 @@ open ItLaw
 
 namespace Gen.Refs.Cgcatt
 
-def refs0 : List Ref := [⟨18885, 41, ⟨6, 0, 0, 0⟩, 5⟩, ⟨18886, 41, ⟨42, 0, 0, 0⟩, 41⟩, ⟨18887, 41, ⟨94, 0, 0, 0⟩, 94⟩, ⟨18888, 41, ⟨39, 0, 0, 0⟩, 38⟩,
-  ⟨18889, 41, ⟨101, 0, 0, 0⟩, 101⟩, ⟨18890, 41, ⟨99, 0, 0, 0⟩, 99⟩, ⟨18891, 41, ⟨109, 0, 0, 0⟩, 109⟩, ⟨18892, 41, ⟨42, 0, 0, 0⟩, 41⟩,
-  ⟨18893, 9, ⟨149, 0, 0, 0⟩, 178⟩, ⟨18894, 5, ⟨429, 0, 0, 0⟩, 486⟩, ⟨18895, 41, ⟨101, 0, 0, 0⟩, 101⟩, ⟨18896, 5, ⟨476, 0, 0, 0⟩, 613⟩,
-  ⟨18897, 5, ⟨476, 0, 0, 0⟩, 613⟩]
+def refs0 : List Ref := [⟨18887, 41, ⟨6, 0, 0, 0⟩, 5⟩, ⟨18888, 41, ⟨42, 0, 0, 0⟩, 41⟩, ⟨18889, 41, ⟨94, 0, 0, 0⟩, 94⟩, ⟨18890, 41, ⟨39, 0, 0, 0⟩, 38⟩,
+  ⟨18891, 41, ⟨101, 0, 0, 0⟩, 101⟩, ⟨18892, 41, ⟨99, 0, 0, 0⟩, 99⟩, ⟨18893, 41, ⟨109, 0, 0, 0⟩, 109⟩, ⟨18894, 41, ⟨42, 0, 0, 0⟩, 41⟩,
+  ⟨18895, 9, ⟨149, 0, 0, 0⟩, 178⟩, ⟨18896, 5, ⟨429, 0, 0, 0⟩, 486⟩, ⟨18897, 41, ⟨101, 0, 0, 0⟩, 101⟩, ⟨18898, 5, ⟨476, 0, 0, 0⟩, 613⟩,
+  ⟨18899, 5, ⟨476, 0, 0, 0⟩, 613⟩]
 
 /-- Every reference in this shard either sits at its claimed position or is listed here. -/
 theorem unresolved0 : unresolved corpus refs0 = [] := by decide +kernel
@@ -18,6 +18,6 @@ theorem unresolved0 : unresolved corpus refs0 = [] := by decide +kernel
 theorem dangling0 : dangling corpus refs0 = [] := by decide +kernel
 
 /-- References that land on a repealed article. -/
-theorem toRepealed0 : toRepealed corpus refs0 = [18896, 18897] := by decide +kernel
+theorem toRepealed0 : toRepealed corpus refs0 = [18898, 18899] := by decide +kernel
 
 end Gen.Refs.Cgcatt

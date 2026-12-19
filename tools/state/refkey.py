@@ -22,6 +22,7 @@ tools/state/gen_lean.py publishes it and refuses two findings with one key.
 """
 import collections
 import functools
+import json
 import os
 import re
 import sys
@@ -64,6 +65,60 @@ def reference_key(f: dict) -> str:
         if tc:  # [6, 1] is comma 6 and [25, 2] comma 25-bis
             k += "~com" + desig.show((tc[0], tc[1] if tc[1] > 1 else 0, 0, 0))
     return k
+
+
+def gone(reading: dict, keys) -> bool:
+    """Whether the row a reading was made of is no longer a row of the findings. A reading names its row by its
+    key (data/state-sample.json; data/state-expired-tuning.json too). When no row has the key, the tools no longer
+    report the row, or they report it under another key (they now read a comma they did not, or the article
+    anew): the two look the same from here, and by its old key a row under another key would name another
+    provision. So the reading says it, in "gone", with the reason; ValueError until it does, and where it says
+    so of a key that is a row. keys: the keys of the findings."""
+    if reading["key"] in keys:
+        if reading.get("gone"):
+            raise ValueError(f"{reading['key']} is said to be gone, and it is a row of the findings")
+        return False
+    if not reading.get("gone"):
+        raise ValueError(f"{reading['key']} names no row of the findings: if its row is there under another key, write "
+                         "the reading by that key; if the tools no longer report it, say why in the reading (\"gone\")")
+    return True
+
+
+def gone_rows(readings: list, keys) -> set:
+    """The keys of the readings whose rows are gone (gone). ValueError where a reading and the findings do not
+    agree, with every such reading in it, one to a line: after the findings are made again several rows may have
+    gone or changed key, and one run says them all."""
+    out, bad = set(), []
+    for r in readings:
+        try:
+            if gone(r, keys):
+                out.add(r["key"])
+        except ValueError as e:
+            bad.append(str(e))
+    if bad:
+        raise ValueError("\n".join(bad))
+    return out
+
+
+_NAMED = re.compile(r"(?P<target>[^~#]+)(?:(?:~ann\d+)?~art(?P<d>[^~#]+)(?:~com(?P<comma>[^~#]+))?)?(?:#\d+)?")
+
+
+def named(key: str) -> tuple:
+    """The provision a key names, as a finding writes it in its columns: the act, the article's designation
+    ("[648, 3, 1, 0]") and the comma's ("[25, 2]"), each "" where the key names none. It is reference_key
+    read the other way round, for a reading whose row is no longer a finding and which has only its key to
+    say what it was about. The text of the act the article stands in ("~ann1") and the place among equal
+    references ("#2") are not part of it. A string that is not the key of a reference gives ValueError."""
+    m = _NAMED.fullmatch(key.partition("->")[2])
+    if not m:
+        raise ValueError(f"not the key of a reference: {key!r}")
+    d = comma = ""
+    if m["d"]:
+        d = json.dumps(list(desig.parse_desig(m["d"])))
+        if m["comma"]:
+            n, rank = desig.parse_desig(m["comma"])[:2]
+            comma = json.dumps([n, rank or 1])  # [6, 1] is comma 6 and [25, 2] comma 25-bis
+    return m["target"], d, comma
 
 
 def number_keys(keys: list) -> list:

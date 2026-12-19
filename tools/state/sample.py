@@ -30,7 +30,10 @@ The tier the sample was drawn from shrinks when a rule sets more of its rows apa
 tier came after the draw, and was written from these readings). "now" counts the confirmed rows still
 in the fault tier of results/state/findings.csv, scales them to the population the sample was drawn
 from, and sets the result against the size of the tier now; it also gives the verdicts of the rows
-that left.
+that left. A reading whose row the tools no longer report says so ("gone", with the reason), and is
+counted on its own; a reading whose key names no row and that does not say so stops the tool, since
+the row may be there under another key, and so does a reading that says so of a key that is a row
+(tools/state/refkey.py, gone). Every such reading is named.
 """
 import csv
 import hashlib
@@ -40,6 +43,9 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import refkey  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(HERE))
 READINGS = os.path.join(ROOT, "data", "state-sample.json")
 FINDINGS = os.path.join(ROOT, "results", "state", "findings.csv")
@@ -102,8 +108,11 @@ def era(key: str) -> str:
 
 
 def share(k: int, n: int, population: int) -> dict:
+    """A share with its Wilson interval, as computed: a page rounds it once, to the decimal it prints. Rounded
+    here first, the digit printed could move, as it did for a share of the tier (now): 5,028 of 22,804 is
+    22.049%, and kept as 0.2205 it was printed 22.1%."""
     p, lo, hi = wilson(k, n)
-    return {"k": k, "n": n, "share": round(p, 4), "low": round(lo, 4), "high": round(hi, 4),
+    return {"k": k, "n": n, "share": p, "low": lo, "high": hi,
             "estimate": round(p * population), "estimate_low": round(lo * population),
             "estimate_high": round(hi * population)}
 
@@ -169,7 +178,7 @@ def summarize(doc: dict, findings: list = None) -> dict:
         group = [r for r in rows if era(r["key"]) == name]
         p, lo, hi = wilson(sum(1 for r in group if r["verdict"] == "confirmed"), len(group))
         out["by_era"][name] = {"read": len(group), "confirmed": sum(1 for r in group if r["verdict"] == "confirmed"),
-                               "share": round(p, 4), "low": round(lo, 4), "high": round(hi, 4)}
+                               "share": p, "low": lo, "high": hi}
     if findings is not None:
         out["now"] = now(doc, findings)
     return out
@@ -180,9 +189,13 @@ def now(doc: dict, findings: list) -> dict:
     rows out of the tier the sample was drawn from. When the rule was written from this sample's own readings,
     the rows it takes out are not independent of the sample, and the share among the rows left would flatter
     the result. So the counts are estimated over the population the sample was drawn from, from the rows still
-    in the fault tier (a row that left counts as not confirmed), and set against the size of the tier now."""
+    in the fault tier (a row that left counts as not confirmed), and set against the size of the tier now.
+    A row the tools no longer report at all was not set apart by a rule: it is counted on its own, with the
+    reading it got (no_longer_found, gone). Its reading says that it is gone (refkey.gone): a key that names no
+    row is not taken for one, since the row may be there under another key."""
     tier = {r["key"]: r["tier"] for r in findings}
     rows, n, pop = doc["rows"], len(doc["rows"]), sum(doc["population"].values())
+    lost = refkey.gone_rows(rows, tier)
     still = lambda r: tier.get(r["key"]) == "fault"  # noqa: E731
     size = {}
     for r in findings:
@@ -195,21 +208,23 @@ def now(doc: dict, findings: list) -> dict:
 
     def against(k):
         b = share(k, n, pop)
-        b.update(of_tier=round(b["estimate"] / total, 4) if total else 0.0,
-                 of_tier_low=round(b["estimate_low"] / total, 4) if total else 0.0,
-                 of_tier_high=round(b["estimate_high"] / total, 4) if total else 0.0)
+        b.update(of_tier=b["estimate"] / total if total else 0.0,
+                 of_tier_low=b["estimate_low"] / total if total else 0.0,
+                 of_tier_high=b["estimate_high"] / total if total else 0.0)
         return b
-    in_tier, moved = {}, {}
+    in_tier, moved, gone = {}, {}, {}
     for r in rows:
         t = tier.get(r["key"])
+        k = f"{r['verdict']}: {r.get('kind') or '-'}"
         if t:
             in_tier[t] = in_tier.get(t, 0) + 1
         if t and t != "fault":
-            k = f"{r['verdict']}: {r.get('kind') or '-'}"
             moved[k] = moved.get(k, 0) + 1
+        if r["key"] in lost:
+            gone[k] = gone.get(k, 0) + 1
     alloc = {k: count(lambda r, k=k: r["result"] == k) for k in doc["population"]}
     out = {"fault_total": total, "n": n, "rows_in_tier": count(still), "in_tier": dict(sorted(in_tier.items())),
-           "no_longer_found": sorted(r["key"] for r in rows if r["key"] not in tier),
+           "no_longer_found": sorted(lost), "gone": dict(sorted(gone.items())),
            "shares": {"confirmed": against(count(lambda r: still(r) and confirmed(r))),
                       "confirmed, rule still applied": against(count(lambda r: still(r) and applied(r)))},
            "confirmed_moved": count(lambda r: confirmed(r) and r["key"] in tier and not still(r)),
@@ -228,17 +243,26 @@ def load_findings(path: str = FINDINGS) -> list:
         return list(csv.DictReader(f))
 
 
+def summary() -> dict:
+    """The summary of the committed readings against the committed findings. A reading the tools cannot take
+    (check_readings, refkey.gone) stops the run, and every such reading is named."""
+    doc = json.load(open(READINGS, encoding="utf-8"))
+    try:
+        return summarize(doc, load_findings())
+    except ValueError as e:
+        sys.exit("\n".join(f"data/state-sample.json: {line}" for line in str(e).splitlines()))
+
+
 def render() -> str:
     """results/state/sample.json: the readings, and where their rows sit in results/state/findings.csv now
     (so it is written again after the findings, before the report)."""
-    doc = json.load(open(READINGS, encoding="utf-8"))
-    return json.dumps(summarize(doc, load_findings()), ensure_ascii=False, indent=1) + "\n"
+    return json.dumps(summary(), ensure_ascii=False, indent=1) + "\n"
 
 
 def main() -> None:
     args = sys.argv[1:]
     if "--tiers" in args:
-        got = summarize(json.load(open(READINGS, encoding="utf-8")), load_findings())["now"]
+        got = summary()["now"]
         print(json.dumps({k: got[k] for k in ("in_tier", "no_longer_found")}, ensure_ascii=False, indent=1))
         return
     if "--draw" in args:

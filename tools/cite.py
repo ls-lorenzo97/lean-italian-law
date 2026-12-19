@@ -38,11 +38,16 @@ SELF_MEANING = {c.key: {"codice": c.codice, "decreto": c.decreto,
                         "testo": "SELF" if c.key == "cpost" else "UNRESOLVED"}
                 for c in REGISTRY}
 
-NUM = rf"\d+(?:[\s\-]*(?:{LATIN_RE})\b)?(?:\.\d+(?!\d))?(?:/\d+)?"
+NUM = rf"\d+(?:(?:[\s\-]*|\s*/\s*)(?:{LATIN_RE})\b)?(?:\.\d+(?!\d))?(?:/\d+)?"  # "36-bis", "36 bis", "36/bis"
+# "art. 29, 2° comma", "art. 7, 2°, 3° e 4° comma", "art. 3, 1ª parte": the ordinal of a comma, or of another
+# division of the article before it, is not an article of the list
+_ORDINAL = r"\d+\s*[°ºª]"
+_ORDINALS = rf"{_ORDINAL}(?:\s*(?:,|\be\b|\bed\b|\bo\b)\s*{_ORDINAL})*"
+_NO_DIVISION = rf"(?!{_ORDINALS}\s*(?:comm[ai]|capovers[oi]|cpv|period[oi]|aline[ae]|part[ei]|paragraf[oi])\b)"
 _CITE = re.compile(
     rf"\b(?:articol[oi]|artt?\.)\s*"
     rf"(?:(?P<from>da\s+(?P<lo>\d+)\s+a\s+(?P<hi>\d+)\b)"
-    rf"|(?P<list>{NUM}(?:\s*(?:,|\be\b|\bed\b|\bo\b)\s*{NUM})*))",
+    rf"|(?P<list>{NUM}(?:\s*(?:,|\be\b|\bed\b|\bo\b)\s*{_NO_DIVISION}{NUM})*))",
     re.I)
 _ONE = re.compile(NUM, re.I)
 
@@ -163,7 +168,7 @@ def _gap_ok(gap: str) -> bool:
             if i + 1 >= len(toks) or toks[i + 1] in CONJ:
                 return False
             continue
-        if t in SPEC_WORDS or t in CHAIN_WORDS or re.fullmatch(r"\d+°?|[a-z]|\d+-?[a-z]+", t):
+        if t in SPEC_WORDS or t in CHAIN_WORDS or re.fullmatch(r"\d+[°ºª]?|[a-z]|\d+-?[a-z]+", t):
             continue
         return False
     return True
@@ -174,6 +179,9 @@ def _comma(gap: str):
     if m:
         return int(m.group(1))
     m = re.search(rf"\b({'|'.join(ORD)})\s+comma\b|\bcommi\s+({'|'.join(ORD)})\b", gap, re.I)
+    s = re.search(rf"\b(\d+)\s*[°º](?:\s*(?:,|\be\b|\bed\b|\bo\b)\s*{_ORDINAL})*\s*comm[ai]\b", gap, re.I)  # "2° e 3° comma"
+    if s and (not m or s.start() < m.start()):
+        return int(s.group(1))
     if m:
         return ORD[(m.group(1) or m.group(2)).lower()]
     return None
@@ -212,7 +220,7 @@ def _qualifiers_end(window: str) -> int:
     """Index where the comma/letter/number qualifiers after a citation stop."""
     for t in _WORD.finditer(window):
         w = t.group(0).rstrip(")").lower()
-        if w in ",()-" or w in SPEC_WORDS or w in CHAIN_WORDS or re.fullmatch(r"\d+°?|[a-z]|\d+-?[a-z]+", w):
+        if w in ",()-" or w in SPEC_WORDS or w in CHAIN_WORDS or re.fullmatch(r"\d+[°ºª]?|[a-z]|\d+-?[a-z]+", w):
             continue
         return t.start()
     return len(window)
@@ -437,10 +445,13 @@ def _more_articles(gap: str, cut: bool = False, prev=None) -> list:
             elif state == "one" or (state == "many" and conj):
                 state = "closed"
         elif t.group("num"):
-            if state == "one" or (state == "many" and conj):
+            sign = gap[t.end():t.end() + 1] in ("°", "º", "ª")  # "2° comma": an ordinal, as "secondo comma"
+            if sign and state in ("start", "article", "closed", "closed_ord", "ordinals"):
+                state = "ordinals"
+            elif state == "one" or (state == "many" and conj):
                 state = "closed"
             elif (state in ("closed", "closed_ord") and sep or state in ("article", "closed_ord") and conj
-                  or state == "article" and sep) and gap[t.end():t.end() + 1] != "°":
+                  or state == "article" and sep) and not sign:
                 try:
                     d = parse_desig(t.group("num"))
                 except ValueError:

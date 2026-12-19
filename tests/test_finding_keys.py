@@ -129,6 +129,39 @@ def test_designations_are_written_as_the_tools_show_them():
     assert K.reference_key(_finding(comma="5bis)")).startswith("decreto:2010-09-10;249~art15~com5-bis->")
 
 
+def test_a_key_says_the_provision_it_names_as_a_finding_writes_it():
+    # the other way round of reference_key: a reading whose row is no longer a finding still says, by its key,
+    # which provision it was about (the act, the article's designation and the comma's, as the columns write them)
+    assert K.named("decreto:2010-09-10;249~art15~com13->legge:1997-12-27;449~art51~com6") == (
+        "legge:1997-12-27;449", "[51, 0, 0, 0]", "[6, 1]")
+    assert K.named("legge:2006-02-08;54~art4~com1->regio.decreto:1940-10-28;1443~ann1~art710") == (
+        "regio.decreto:1940-10-28;1443", "[710, 0, 0, 0]", "")
+    assert K.named("decreto:2010-09-10;249~ann2~art3-bis~com1-ter->legge:1997-12-27;449~art648-ter.1~com25-bis#2") == (
+        "legge:1997-12-27;449", "[648, 3, 1, 0]", "[25, 2]")
+    # a reference to a whole act names no article; the place among equal references is not part of the provision
+    assert K.named("decreto:2010-09-10;249~art15->legge:1997-12-27;449") == ("legge:1997-12-27;449", "", "")
+    assert K.named("decreto:2010-09-10;249->legge:1997-12-27;449#3") == ("legge:1997-12-27;449", "", "")
+    for over in ({}, {"target_comma": None}, {"d": None, "target_comma": None}, {"target_part": 2}, {"part": 3},
+                 {"d": [648, 3, 1, 0], "target_comma": [25, 2]}, {"d": [3, 0, 0, 2], "target_comma": [1, 1]}):
+        f = _finding(**over)
+        assert K.named(K.reference_key(f)) == (f["target"], json.dumps(f["d"]) if f["d"] else "",
+                                               json.dumps(f["target_comma"]) if f["target_comma"] else "")
+    for not_a_key in ("gone", "S004115", "decreto:2010-09-10;249~art15", "decreto:2010-09-10;249~art15->",
+                      "decreto:2010-09-10;249~art15->legge:1997-12-27;449~artunico",
+                      "decreto:2010-09-10;249|Art. 15.||legge:1997-12-27;449|||act-repealed"):
+        with pytest.raises(ValueError):
+            K.named(not_a_key)
+
+
+@pytest.mark.parametrize("corpus", sorted(PUBLISHED))
+def test_every_published_key_says_the_provision_its_row_names(corpus):
+    if not os.path.exists(PUBLISHED[corpus]):
+        pytest.skip("no published findings")
+    with open(PUBLISHED[corpus], newline="", encoding="utf-8") as f:
+        wrong = [(r["id"], r["key"]) for r in csv.DictReader(f) if K.named(r["key"]) != (r["target"], r["d"], r["target_comma"])]
+    assert not wrong, f"{len(wrong)} keys that do not say the provision of their row, e.g. {wrong[:3]}"
+
+
 def test_comma_01_is_not_comma_1():
     # an amendment puts comma 01 before comma 1, and art. 01 before art. 1: they are two provisions
     assert K.reference_key(_finding(comma="01.")).startswith("decreto:2010-09-10;249~art15~com01->")

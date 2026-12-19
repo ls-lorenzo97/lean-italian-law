@@ -47,6 +47,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+import refkey  # noqa: E402
+
 RESULTS = os.path.join(ROOT, "results", "state")
 VERDICTS = os.path.join(RESULTS, "verdicts.json")
 SEED = 20261210
@@ -169,7 +172,12 @@ def read_groups(pub: dict, v: dict) -> set:
     tier that has left it still names its group by its key); a row of an earlier held-out round; a row of the
     readings the tier's rules were tuned on (TUNING) or of the sample read against the text in force
     (SAMPLE_READ), which the rules were also drawn from. A dead provision with a row read anywhere is left out
-    of the draw. A key of those two files that names no row of the findings stops the draw."""
+    of the draw. A row of those two files that is no longer a finding, and says so (refkey.gone), names its group
+    by its key, as a row that left a sample does (refkey.named): the provision was read all the same. A key that
+    names no row stops the draw until its reading says the row is gone or is written by the key the row has now:
+    by its old key a row under another key would name another group, and the group read would come back into
+    the draw. A reading that says so of a key that is a row stops it too, and so does a key that names neither
+    a row nor a provision. Every such reading of the two files is named, with its file."""
     tier = HELD_OUT["tier"] + ":"
     in_tier = {group_of(r) for cat, rows in pub.items() if cat.startswith(tier) for r in rows.values()}
     by_key = {k: group_of(r) for cat, rows in pub.items() if not cat.startswith("text:") for k, r in rows.items()}
@@ -185,12 +193,18 @@ def read_groups(pub: dict, v: dict) -> set:
     for r in v.get("held_out", {}).get("read_before", []):
         out.add(by_key.get(r["key"]) or "|".join(r["key"].split("|")[3:6]))
     by_row_key = {r["key"]: group_of(r) for r in findings_rows()}
+    bad = []
     for path in (TUNING, SAMPLE_READ):
         with open(path, encoding="utf-8") as f:
-            for r in json.load(f)["rows"]:
-                if r["key"] not in by_row_key:
-                    raise SystemExit(f"{os.path.basename(path)}: {r['key']} names no row of the findings")
-                out.add(by_row_key[r["key"]])
+            rows = json.load(f)["rows"]
+        try:
+            lost = refkey.gone_rows(rows, by_row_key)
+            out |= {"|".join(refkey.named(k)) for k in sorted(lost)}
+            out |= {by_row_key[r["key"]] for r in rows if r["key"] not in lost}
+        except ValueError as e:
+            bad += [f"{os.path.basename(path)}: {line}" for line in str(e).splitlines()]
+    if bad:
+        raise SystemExit("\n".join(bad))
     return out & in_tier
 
 

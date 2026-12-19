@@ -992,7 +992,7 @@ def missing_veto(ref: dict, ctx: Ctx, key: str, d) -> str:
         why = bare_elsewhere(t, s0, e0, d)
         if why:
             return why
-        if t[s0:s0 + 3] == "Art" and (s0 == 0 or t[max(0, s0 - 2):s0].strip() in ("", ".", ":", ";")) and _HEADING.match(t, e0):
+        if t[s0:s0 + 3] in ("Art", "ART") and (s0 == 0 or t[max(0, s0 - 2):s0].strip() in ("", ".", ":", ";")) and _HEADING.match(t, e0):
             return "heading"
         if _AMENDED.match(t, e0):
             return "amended act"  # "l'articolo 30, come sostituito dall'articolo 1"
@@ -1033,7 +1033,7 @@ def desig_rx(d) -> re.Pattern:
     lat = {v: k for k, v in LATIN.items()}.get(d[1]) if d[1] else None
     alts = "|".join(sorted(LATIN, key=len, reverse=True))
     if lat:
-        return re.compile(rf"(?<![\w/]){d[0]}[\s\-]*{lat}\b", re.I)
+        return re.compile(rf"(?<![\w/]){d[0]}(?:[\s\-]*|\s*/\s*){lat}\b", re.I)  # "3-bis", "3 bis", "3/bis"
     return re.compile(rf"\bart(?:icol[oi]|t?\.)\s*{d[0]}\b(?![\s\-]*(?:{alts})\b)(?!\s*/)", re.I)
 
 

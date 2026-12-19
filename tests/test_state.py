@@ -13,9 +13,11 @@ import pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools", "state"))
 
+import desig as DG  # noqa: E402
 import findings as F  # noqa: E402
 import gen_lean as G  # noqa: E402
 import parse as P  # noqa: E402
+import refkey as K  # noqa: E402
 import refs as R  # noqa: E402
 import texts as T  # noqa: E402
 import verdicts as V  # noqa: E402
@@ -614,6 +616,58 @@ def _read(t, tags):
         R.IX = old
 
 
+def _articles(t):
+    """The articles read in t, a comma of l. 7/2000 with no link, each with the comma its words name: [(article,
+    comma)]."""
+    old = R.IX
+    R.IX = {"acts": {}, "by_dn": {}, "by_kyn": {}}
+    try:
+        ctx = R.Ctx({"key": "legge:2000-02-02;7", "date": "2000-02-02"}, 0, {}, set())
+        return [(DG.show(tuple(r["d"])), r["comma"] and r["comma"][0]) for r in R.extract(ctx, 0, t, [])]
+    finally:
+        R.IX = old
+
+
+def test_the_ordinal_of_a_comma_is_not_an_article():
+    # "art. 29, 2° comma" was art. 29 with no comma, and art. 2 (#18)
+    assert _articles("a norma dell'art. 29, 2° comma.") == [("29", 2)]
+    assert _articles("a norma dell'art. 29, 2º comma.") == [("29", 2)]
+    assert _articles("a norma dell'art. 29 2° comma.") == [("29", 2)]
+    assert _articles("di cui all'art. 5, 1° comma, ed alle proposte di cui al 3° comma dello stesso articolo") == [("5", 1)]
+    # as the words are read
+    assert _articles("a norma dell'art. 29, secondo comma.") == _articles("a norma dell'art. 29, comma 2.") == [("29", 2)]
+
+
+def test_ordinals_of_several_commi_or_of_another_division_are_not_articles():
+    # of several commi the reference keeps one: the first here, where with words it is the last (#27)
+    assert _articles("a norma dell'art. 29, 2° e 3° comma.") == [("29", 2)]
+    assert _articles("a norma dell'art. 7, 2°, 3° e 4° comma.") == [("7", 2)]
+    assert _articles("a norma dell'art. 29, 2° capoverso.") == [("29", None)]
+    assert _articles("a norma dell'art. 29, 1° e 2° periodo.") == [("29", None)]
+    assert _articles("all'art. 3, 1ª parte.") == [("3", None)]
+    # the list stops at the commi, with signs as with words: art. 30 is not read
+    assert _articles("a norma degli artt. 29, 2° e 3° comma, e 30.") == [("29", 2)]
+    assert [a for a, _ in _articles("a norma degli artt. 29, secondo e terzo comma, e 30.")] == ["29"]
+    # the comma of two articles is of neither, with signs as with words
+    assert _articles("a norma degli artt. 29 e 30, 2° comma.") == [("29", None), ("30", None)]
+    assert _articles("a norma degli artt. 29 e 30, secondo comma.") == [("29", None), ("30", None)]
+
+
+def test_an_article_written_with_the_ordinal_sign_is_still_an_article():
+    assert _articles("a norma dell'art. 1° della presente legge.") == [("1", None)]
+    assert _articles("a norma degli artt. 2, 3 e 4.") == [("2", None), ("3", None), ("4", None)]
+    assert _articles("a norma degli artt. 12 e 13° della presente legge.") == [("12", None), ("13", None)]
+    assert _articles("a norma degli artt. 12, 13° del titolo e 14° comma") == [("12", None), ("13", None)]
+
+
+def test_an_article_written_with_a_slash_before_bis_is_the_bis():
+    # "articoli 36 e 36/bis" was art. 36 twice (#18)
+    assert _articles("agli articoli 36 e 36/bis.") == _articles("agli articoli 36 e 36-bis.") == [("36", None), ("36-bis", None)]
+    assert _articles("a norma dell'articolo 36/bis.") == [("36-bis", None)]
+    assert _articles("a norma dell'articolo 5 / ter.") == [("5-ter", None)]
+    assert _articles("a norma dell'articolo 314/2.") == [("314/2", None)]
+
+
 def _links(t, *pieces, after="", twice=False):
     """The references read in t, where each of pieces is a link: its words, or (words, address). The
     links follow one another in t, the first after the words given. twice: the source gives each link twice."""
@@ -794,6 +848,35 @@ def test_an_article_named_in_the_cited_act_is_matched_exactly():
     rx = R.desig_rx((131, 0, 0, 0))
     assert rx.search("ai sensi dell'art. 131 del testo unico")
     assert not rx.search("art. 131-bis") and not rx.search("articolo 1310")
+
+
+def test_an_article_named_in_the_cited_act_with_a_slash_is_matched():
+    # l.r. Umbria 31/1989 adds "Art. 42/ bis" to another law and its annex cites "art. 42/ bis": with the
+    # slash read as the hyphen (#18) the article is 42-bis, and the act's own words still name it
+    rx = R.desig_rx((42, 2, 0, 0))
+    assert rx.search("e' aggiunto il seguente: \" Art. 42/ bis. (Comitato consultivo permanente")
+    assert rx.search("all'art. 42/bis") and rx.search("all'art. 42 /bis") and rx.search("all'art. 42-bis")
+    assert not rx.search("art. 142/bis") and not rx.search("art. 42/ter") and not rx.search("legge 3/42 bis")
+    assert not R.desig_rx((42, 0, 0, 0)).search("all'art. 42/ bis")
+
+
+def test_a_heading_the_source_left_in_a_comma_is_not_a_missing_article():
+    # l.r. Campania 11/1984: the text of art. 14 holds "ART. 14/ter" and its rubric, which the source did not
+    # split. Read as 14-ter (#18), the heading is not a reference to an article the law lacks
+    old = R.IX
+    R.IX = {"acts": {}, "by_dn": {}, "by_kyn": {}}
+    try:
+        ctx = R.Ctx({"key": "legge:2000-02-02;7", "date": "2000-02-02"}, 0, {}, set())
+        for head, d in (("Art. 14-ter", (14, 3, 0, 0)), ("ART. 14/ter", (14, 3, 0, 0)), ("ART. 15", (15, 0, 0, 0))):
+            t = f"ai sensi del successivo articolo 3 della presente legge.\n{head}\nNorma transitoria per il rimborso\n1. La Giunta"
+            ref = [r for r in R.extract(ctx, 0, t, []) if tuple(r["d"]) == d][0]
+            ref["_t"] = t
+            assert R.missing_veto(ref, ctx, "legge:2000-02-02;7", d) == "heading", head
+        t = "si applica l'art. 15. Il Ministro provvede"  # a citation that ends a sentence is not a heading
+        ref = dict(R.extract(ctx, 0, t, [])[0], _t=t)
+        assert R.missing_veto(ref, ctx, "legge:2000-02-02;7", (15, 0, 0, 0)) != "heading"
+    finally:
+        R.IX = old
 
 
 # --- the generator's encodings ---
@@ -978,8 +1061,102 @@ def test_the_groups_read_before_the_held_out_draw_come_from_every_earlier_readin
     # read against the text in force, repeats included; not the held-out sample itself, and only the tier's groups
     assert V.read_groups(pub, v) == {"t1||", "t9||", "t2||", "t4||", "t5||", "t6||", "t7||"}
     (tmp_path / "sample.json").write_text(json.dumps({"rows": [{"key": "gone"}]}))
-    with pytest.raises(SystemExit):
-        V.read_groups(pub, v)  # a reading that names no row would be left out unseen
+    with pytest.raises(SystemExit, match="sample.json: gone names no row of the findings"):
+        V.read_groups(pub, v)
+    # said to be gone, a key that is not the key of a reference names no provision: it would be left out unseen
+    (tmp_path / "sample.json").write_text(json.dumps({"rows": [{"key": "gone", "gone": "the tools no longer report it"}]}))
+    with pytest.raises(SystemExit, match="sample.json: not the key of a reference: 'gone'"):
+        V.read_groups(pub, v)
+
+
+def test_a_reading_whose_row_is_no_longer_a_finding_still_names_its_group(tmp_path, monkeypatch):
+    # a row of the sample read against the text in force, or of the tuning readings, that the tools no longer
+    # report (#18: "art. 29, 2° comma" had been read as art. 2) says by its key which provision it was about: a
+    # dead provision somebody read stays out of the held-out draw, and a row said to be gone does not stop the draw
+    def row(i, target, d="", comma=""):
+        return {"id": f"S{i}", "key": f"legge:1950-01-01;{i}~art1->{target}", "target": target, "d": d, "target_comma": comma}
+    pub = {"expired:article-repealed": {"a1": row(1, "legge:1900-01-01;1", "[2, 0, 0, 0]"),
+                                        "a2": row(2, "legge:1900-01-01;2", "[3, 2, 0, 0]", "[4, 1]")},
+           "expired:act-repealed": {"a3": row(3, "legge:1900-01-01;3"), "a4": row(4, "legge:1900-01-01;4")}}
+    monkeypatch.setattr(V, "findings_rows", lambda: [r for rows in pub.values() for r in rows.values()])
+    gone = ["decreto.legislativo.luogotenenziale:1945-03-01;82~art30->legge:1900-01-01;1~art2",  # in the tier
+            "legge:1960-01-01;5~ann1~art7~com2->legge:1900-01-01;2~ann1~art3-bis~com4#2",
+            "legge:1960-01-01;5~art8->legge:1900-01-01;3",
+            "legge:1960-01-01;5~art9->legge:1900-01-01;9~art1"]  # not a provision of the tier: no group of it
+    said = "the tools no longer report it"
+    (tmp_path / "tuning.json").write_text(json.dumps({"rows": [{"key": k, "gone": said} for k in gone[:2]]}))
+    (tmp_path / "sample.json").write_text(json.dumps({"rows": [{"key": k, "gone": said} for k in gone[2:]]}))
+    monkeypatch.setattr(V, "TUNING", str(tmp_path / "tuning.json"))
+    monkeypatch.setattr(V, "SAMPLE_READ", str(tmp_path / "sample.json"))
+    assert V.read_groups(pub, {"categories": {}}) == {"legge:1900-01-01;1|[2, 0, 0, 0]|", "legge:1900-01-01;2|[3, 2, 0, 0]|[4, 1]",
+                                                      "legge:1900-01-01;3||"}
+    assert "a4" in V.held_out(pub, V.read_groups(pub, {"categories": {}})) and len(V.held_out(pub, V.read_groups(pub, {"categories": {}}))) == 1
+
+
+@pytest.mark.parametrize("reading, there", [
+    # the row may be there under another key: the comma was not in the key and is now; the place among equal
+    # references came or went; the text of the cited act was not said and is now (#14); the article came into the
+    # key, or was read anew ("36/bis", #18); the citing comma came into the key
+    ("legge:1960-01-01;5~art8->legge:1900-01-01;1~art5", "legge:1960-01-01;5~art8->legge:1900-01-01;1~art5~com2"),
+    ("legge:1960-01-01;5~art8->legge:1900-01-01;1~art5#1", "legge:1960-01-01;5~art8->legge:1900-01-01;1~art5"),
+    ("legge:1960-01-01;5~art8->legge:1900-01-01;1~art5", "legge:1960-01-01;5~art8->legge:1900-01-01;1~art5#2"),
+    ("legge:1960-01-01;5~art8->legge:1900-01-01;1~art5~com1", "legge:1960-01-01;5~art8->legge:1900-01-01;1~ann1~art5~com1"),
+    ("legge:1960-01-01;5~art8->legge:1900-01-01;1#2", "legge:1960-01-01;5~art8->legge:1900-01-01;1~art5"),
+    ("legge:1960-01-01;5~art8->legge:1900-01-01;1~art36", "legge:1960-01-01;5~art8->legge:1900-01-01;1~art36-bis"),
+    ("legge:1960-01-01;5~art8->legge:1900-01-01;1~art5", "legge:1960-01-01;5~art8~com3->legge:1900-01-01;1~art5~com2"),
+    # or the row is gone, and the row at hand is another reference: another comma of the same article, another
+    # article, another citing provision
+    ("legge:1960-01-01;5~art8->legge:1900-01-01;1~art5~com2", "legge:1960-01-01;5~art8->legge:1900-01-01;1~art5~com3"),
+    ("legge:1960-01-01;5~art8->legge:1900-01-01;1~art5", "legge:1960-01-01;5~art8->legge:1900-01-01;1~art6"),
+    ("legge:1960-01-01;5~art8->legge:1900-01-01;1~art5", "legge:1960-01-01;5~art9->legge:1900-01-01;1~art5"),
+])
+def test_a_reading_that_names_no_row_stops_the_draw_until_it_says_its_row_is_gone(reading, there, tmp_path, monkeypatch):
+    # whether a row is gone or is there under another key is not for the tools to say: by its old key a row under
+    # another key would name the provision without its comma, and the group somebody read would come back into
+    # the draw. The reading says it, and until it does the draw stops
+    def row(i, key):
+        target, d, comma = K.named(key)
+        return {"id": f"S{i}", "key": key, "target": target, "d": d, "target_comma": comma}
+    now = row(1, there)
+    # another act names the provision the reading was about, so that provision has a group in the tier
+    same = dict(row(2, reading), key="legge:1970-01-01;7~art1->" + reading.partition("->")[2].partition("#")[0])
+    pub = {"expired:article-repealed": {"a1": now, "a2": same}}
+    monkeypatch.setattr(V, "findings_rows", lambda: [now, same])
+    (tmp_path / "tuning.json").write_text(json.dumps({"rows": []}))
+    monkeypatch.setattr(V, "TUNING", str(tmp_path / "tuning.json"))
+    monkeypatch.setattr(V, "SAMPLE_READ", str(tmp_path / "sample.json"))
+
+    def groups(r):
+        (tmp_path / "sample.json").write_text(json.dumps({"rows": [r]}))
+        return V.read_groups(pub, {"categories": {}})
+    with pytest.raises(SystemExit, match="names no row of the findings: if its row is there under another key"):
+        groups({"key": reading})
+    # said to be gone, it names the provision its key says; written by the key its row has now, the row's
+    assert groups({"key": reading, "gone": "the tools no longer report it"}) == {V.group_of(same)}
+    assert groups({"key": there}) == {V.group_of(now)}
+    # and a reading can't say that a row of the findings is gone
+    with pytest.raises(SystemExit, match="is said to be gone, and it is a row of the findings"):
+        groups({"key": there, "gone": "the tools no longer report it"})
+
+
+def test_every_reading_that_names_no_row_is_named_at_once_with_its_file(tmp_path, monkeypatch):
+    # after the findings are made again several rows may have gone or changed key: one run says them all
+    row = {"id": "S1", "key": "legge:1960-01-01;5~art8->legge:1900-01-01;1~art5", "target": "legge:1900-01-01;1",
+           "d": "[5, 0, 0, 0]", "target_comma": ""}
+    monkeypatch.setattr(V, "findings_rows", lambda: [row])
+    missing = ["legge:1960-01-01;5~art8->legge:1900-01-01;1~art6", "legge:1960-01-01;5~art8->legge:1900-01-01;1~art7",
+               "legge:1960-01-01;5~art8->legge:1900-01-01;1~art8"]
+    (tmp_path / "tuning.json").write_text(json.dumps({"rows": [{"key": missing[0]}, {"key": row["key"]}]}))
+    (tmp_path / "sample.json").write_text(json.dumps({"rows": [{"key": missing[1]}, {"key": row["key"], "gone": "why"},
+                                                               {"key": missing[2]}]}))
+    monkeypatch.setattr(V, "TUNING", str(tmp_path / "tuning.json"))
+    monkeypatch.setattr(V, "SAMPLE_READ", str(tmp_path / "sample.json"))
+    with pytest.raises(SystemExit) as e:
+        V.read_groups({"expired:article-repealed": {"a1": row}}, {"categories": {}})
+    said = str(e.value).splitlines()
+    assert [x.split(" names no row")[0] for x in said if " names no row of the findings" in x] == [
+        "tuning.json: " + missing[0], "sample.json: " + missing[1], "sample.json: " + missing[2]]
+    assert f"sample.json: {row['key']} is said to be gone, and it is a row of the findings" in said and len(said) == 4
 
 
 def test_the_held_out_sample_can_be_recorded_again_and_a_new_seed_starts_a_new_round(tmp_path, monkeypatch):

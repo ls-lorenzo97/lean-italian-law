@@ -322,16 +322,23 @@ def pct(x: float) -> str:
 
 def now_block(s: dict) -> list:
     """The fault tier as it is now: the rows of the sample that left it, and the confirmed ones still in it set
-    against its size now (tools/state/sample.py, now)."""
+    against its size now (tools/state/sample.py, now). The rows a rule set apart and the rows the tools no
+    longer report at all are counted each on its own: no rule took the second ones out."""
     w = s.get("now")
     if not w or w["rows_in_tier"] == s["n"]:
         return []
-    moved = s["n"] - w["rows_in_tier"]
+    gone = sum(w.get("gone", {}).values())
+    moved = s["n"] - w["rows_in_tier"] - gone
 
     def name(k):
         verdict, kind = k.split(": ", 1)
         return verdict if kind == "-" else f"{verdict} ({kind})"
-    what = ", ".join(f"{c} {name(k)}" for k, c in sorted(w["moved"].items(), key=lambda kc: (-kc[1], kc[0])))
+
+    def listed(counts):
+        return ", ".join(f"{c} {name(k)}" for k, c in sorted(counts.items(), key=lambda kc: (-kc[1], kc[0])))
+    what = listed(w["moved"])
+    lost = (f"no longer among the findings, as the tools no longer report {'it' if gone == 1 else 'them'}: "
+            f"{listed(w.get('gone', {}))}.")
     sh, ww, total, pop = w["shares"], w["weighted"], w["fault_total"], s["population_total"]
 
     def line(label, b):
@@ -341,11 +348,17 @@ def now_block(s: dict) -> list:
                      for k, c in ww["left_out"].items())
     rate = (f" ({pct(moved / s['n'])} of the sample, against {pct(1 - total / pop)} of the tier)"
             if total < pop else "")
-    return ["", f"Since the draw, rules that set more rows apart (the expired tier) have taken {moved} of the {s['n']} "
-                f"rows out of the fault tier: {what}; {w['confirmed_moved'] or 'none'} of them confirmed. Those rules "
-                f"were written from the readings of this sample, so the rows they took out are not independent of it"
-                f"{rate}, and the share among the {w['rows_in_tier']} rows left would flatter the result. The count is "
-                f"therefore estimated over the {fmt(pop)} the sample was drawn from, from the confirmed rows still in "
+    if moved:
+        intro = (f"Since the draw, rules that set more rows apart (the expired tier) have taken {moved} of the {s['n']} "
+                 f"rows out of the fault tier: {what}; {w['confirmed_moved'] or 'none'} of them confirmed. "
+                 + (f"{gone} more {'row is' if gone == 1 else 'rows are'} {lost} " if gone else "") +
+                 f"Those rules were written from the readings of this sample, so the rows they took out are not "
+                 f"independent of it{rate}, and the share among the {w['rows_in_tier']} rows left would flatter the "
+                 f"result. The count is therefore estimated")
+    else:
+        intro = (f"Since the draw, {gone} of the {s['n']} rows {'is' if gone == 1 else 'are'} {lost} The count is "
+                 f"estimated")
+    return ["", f"{intro} over the {fmt(pop)} the sample was drawn from, from the confirmed rows still in "
                 f"the fault tier, and set against the {fmt(total)} references the tier holds now:", "",
             f"| Fault tier now | Rows | Implied (95% interval) | Share of the {fmt(total)} |", "|---|--:|--:|--:|",
             line("**confirmed**", sh["confirmed"]),

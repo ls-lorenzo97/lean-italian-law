@@ -12,7 +12,7 @@ transitional rule of the act that did the repealing).
 anyone should change them is another question: the citing rule may have spent its effect (a
 deadline gone by, a one-off measure, a closed set of past cases). Where the words of the rule say so,
 the reference is reported apart as *expired* (see "Expired provisions"). A sample read against the
-text in force puts the errors to fix at about 12,000 references, 52.5% of what is left in the fault
+text in force puts the errors to fix at about 12,000 references, 52.6% of what is left in the fault
 tier (95% interval 44.9%-60.4%): see "Which faults are errors to fix".
 
 **Born broken** means the cited text was already out of force on the date of the citing act: the
@@ -42,14 +42,14 @@ Corpus: 204,770 acts (80,720 live, 121,616 repealed in full, 1,725 decree-laws l
 
 | Fault | Born broken | Broken later | Timing unknown | Total | Citing provisions | Dead provisions |
 |---|--:|--:|--:|--:|--:|--:|
-| cites an act repealed in full | 218 | 15,648 | 732 | 16,598 | 11,983 | 7,895 |
-| cites a repealed article | 161 | 4,504 | 463 | 5,128 | 4,211 | 2,660 |
+| cites an act repealed in full | 218 | 15,635 | 731 | 16,584 | 11,973 | 7,892 |
+| cites a repealed article | 161 | 4,504 | 463 | 5,128 | 4,211 | 2,659 |
 | cites an article the act never had | 0 | 0 | 20 | 20 | 19 | 20 |
 | cites a repealed comma | 38 | 838 | 28 | 904 | 863 | 476 |
 | cites a comma the article does not have | 0 | 0 | 168 | 168 | 161 | 120 |
-| **all faults** | **417** | **20,990** | **1,411** | **22,818** | **16,830** | **11,171** |
+| **all faults** | **417** | **20,977** | **1,410** | **22,804** | **16,819** | **11,167** |
 
-The faults sit in 7,284 live acts. Judged references: 548,017 (414,864 to an article that is there, and to its comma where the article's commi are numbered without doubt, 91,762 to a live act as a whole).
+The faults sit in 7,281 live acts. Judged references: 547,823 (414,693 to an article that is there, and to its comma where the article's commi are numbered without doubt, 91,749 to a live act as a whole).
 
 538 of the faults cite a text whose repeal was enacted before the citing act. Read in the text in force on the citing act's date (data/state-vigenza.json), 417 were already out of force (born broken), 117 were still in force (the repeal took effect later: broken later) and 4 are left without a timing.
 
@@ -61,7 +61,7 @@ Reported apart, not in the headline:
 | cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed article | 1,202 | 967 |
 | cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed comma | 74 | 73 |
 | spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites an act repealed in full | 2,592 | 1,548 |
-| spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites a repealed article | 844 | 768 |
+| spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites a repealed article | 848 | 768 |
 | spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites an article the act never had | 2 | 2 |
 | spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites a repealed comma | 39 | 37 |
 | spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites a comma the article does not have | 1 | 1 |
@@ -86,7 +86,7 @@ Of the 8,096 cured references, 6,044 are covered by the plain words of their red
 
 12 of the confirmed references sit in a spent or expired provision and are reported apart, not as faults.
 
-Dates (tools/state/dates.py): 331 of the 14,833 faults whose target names an article are read on Normattiva's article pages (data/state-dates.jsonl), and 225 of them have the day the cited provision ended. 29 more readings, of rows not dated now, stay in the file.
+Dates (tools/state/dates.py): 331 of the 14,834 faults whose target names an article are read on Normattiva's article pages (data/state-dates.jsonl), and 225 of them have the day the cited provision ended. 29 more readings, of rows not dated now, stay in the file.
 
 | Text fault | Occurrences | Acts |
 |---|--:|--:|
@@ -102,8 +102,8 @@ Of these, 1,024 name another type than the act held there, too. For 389 the inde
 
 | Sample | Population (distinct references / groups) | Read | Confirmed | Wilson 95% lower bound |
 |---|--:|--:|--:|--:|
-| fault:act-repealed | 16,050 / 7,895 | 40 | 38 | 0.835 |
-| fault:article-repealed | 4,991 / 2,660 | 40 | 40 | 0.912 |
+| fault:act-repealed | 16,037 / 7,892 | 40 | 38 | 0.835 |
+| fault:article-repealed | 4,991 / 2,659 | 40 | 40 | 0.912 |
 | fault:comma-repealed | 889 / 476 | 40 | 40 | 0.912 |
 | text:date | 61 / 61 | 60 | 60 | 0.940 |
 | text:deadline | 58 / 58 | 58 | 58 | 0.938 |
@@ -120,7 +120,7 @@ Of these, 1,024 name another type than the act held there, too. For 389 the inde
 | repeal in doubt:article-repealed | 29 / 16 | 16 | 16 | 0.806 |
 | repeal in doubt:comma-repealed | 9 / 5 | 5 | 5 | 0.566 |
 | spent:act-repealed | 2,519 / 619 | 40 | 36 | 0.769 |
-| spent:article-repealed | 841 / 132 | 40 | 35 | 0.739 |
+| spent:article-repealed | 845 / 132 | 40 | 35 | 0.739 |
 | spent:comma-repealed | 39 / 31 | 20 | 14 | 0.481 |
 | expired, held out (the groups none of whose rows was read before) | 685 / 557 | 30 | 30 | 0.886 |
 
@@ -636,13 +636,14 @@ positive** (with the reason), **doubtful** or **not verifiable**.
   one read.
 - **Since the draw.** The expired tier came after the draw and took 32 of the 200 rows out of the
   fault tier, none of them confirmed. Its rules were written from these readings, so the rows they
-  took out are not independent of the sample: they are 16.0% of it, against 11.5% of the tier. The
-  share among the 168 rows left would therefore flatter the result. The block below instead counts
-  the confirmed rows still in the fault tier, scales them to the 25,783 the sample was drawn from,
-  and sets the count against the tier as it is now; the front page uses that. A confirmed reference
-  the tier took out of the population would make it a little high; the expired samples put such
-  rows at a few in a hundred. `python3 -I tools/state/sample.py --tiers` counts where the rows sit
-  now.
+  took out are not independent of the sample: they are 16.0% of it, against 11.6% of the tier. One
+  more row, a false positive, is no longer a finding: its reference had been misread, and the tools
+  now read it right. The share among the 167 rows left would therefore flatter the result. The block
+  below instead counts the confirmed rows still in the fault tier, scales them to the 25,783 the
+  sample was drawn from, and sets the count against the tier as it is now; the front page uses that.
+  A confirmed reference the tier took out of the population would make it a little high; the expired
+  samples put such rows at a few in a hundred. `python3 -I tools/state/sample.py --tiers` counts
+  where the rows sit now.
 - **Reading.** The 429 acts involved (citing, cited and repealing acts) were downloaded again from
   Normattiva, text in force on 16 December 2026, one request every two seconds, each by its
   Gazzetta date and *codice redazionale* (the URN resolver can serve another act with the same
@@ -652,7 +653,11 @@ positive** (with the reason), **doubtful** or **not verifiable**.
   reference is read right and is not merely descriptive; the citing rule still has effect.
 - **Files.** The verdicts, each with its reason (in Italian), are in
   [`data/state-sample.json`](../data/state-sample.json); `tools/state/sample.py` counts them into
-  [`results/state/sample.json`](../results/state/sample.json). The record of each download (address,
+  [`results/state/sample.json`](../results/state/sample.json). A reading names its row by the row's
+  key. Where the tools no longer report the row, the reading says so (`gone`, with the reason); a
+  key that names no row, in a reading that does not say so, stops the tools, since the row may be
+  there under another key, and so does a reading that says so of a key that is a row. The record of
+  each download (address,
   size, SHA-256) is in [`data/sources-state-sample.json`](../data/sources-state-sample.json); the
   texts themselves are not committed.
 
@@ -674,11 +679,11 @@ Sample: 200 of the 25,783 references of the fault tier at commit 2105361, seed 2
 
 The rows are shared among the results in proportion to their size, rounded. Weighting each result by its own size instead gives 11,940 confirmed, 4,966 of them in a rule still applied (the 25 that cite an article the act never had drew no row and are left out).
 
-Since the draw, rules that set more rows apart (the expired tier) have taken 32 of the 200 rows out of the fault tier: 27 false positive (spent), 3 false positive (enacting formula), 1 doubtful (spent?), 1 false positive (descriptive); none of them confirmed. Those rules were written from the readings of this sample, so the rows they took out are not independent of it (16.0% of the sample, against 11.5% of the tier), and the share among the 168 rows left would flatter the result. The count is therefore estimated over the 25,783 the sample was drawn from, from the confirmed rows still in the fault tier, and set against the 22,818 references the tier holds now:
+Since the draw, rules that set more rows apart (the expired tier) have taken 32 of the 200 rows out of the fault tier: 27 false positive (spent), 3 false positive (enacting formula), 1 doubtful (spent?), 1 false positive (descriptive); none of them confirmed. 1 more row is no longer among the findings, as the tools no longer report it: 1 false positive (misread). Those rules were written from the readings of this sample, so the rows they took out are not independent of it (16.0% of the sample, against 11.6% of the tier), and the share among the 167 rows left would flatter the result. The count is therefore estimated over the 25,783 the sample was drawn from, from the confirmed rows still in the fault tier, and set against the 22,804 references the tier holds now:
 
-| Fault tier now | Rows | Implied (95% interval) | Share of the 22,818 |
+| Fault tier now | Rows | Implied (95% interval) | Share of the 22,804 |
 |---|--:|--:|--:|
-| **confirmed** | 93 | 11,989 (10,241-13,772) | 52.5% (44.9%-60.4%) |
+| **confirmed** | 93 | 11,989 (10,241-13,772) | 52.6% (44.9%-60.4%) |
 | of which in a rule still applied | 39 | 5,028 (3,766-6,586) | 22.0% (16.5%-28.9%) |
 
 Weighting each result by its own size gives 11,940 confirmed, 4,966 of them in a rule still applied (the 25 that cite an article the act never had drew no row and are left out).
@@ -717,7 +722,8 @@ What the sample shows:
   force and the provision as the tools read it was repealed or absent, and no row was saved by a
   clause the tools miss. 13 rows the tools should have set aside. Three were misread: twice the law
   that converted a decree-law ("D.L. X, convertito dalla legge Y") was taken for the act cited, once
-  "art. 29, 2° comma" was read as article 2 (article 29 is there). Four are enacting formulas written
+  "art. 29, 2° comma" was read as article 2 (article 29 is there; the tools have since been
+  corrected, and that row is no longer a finding). Four are enacting formulas written
   inside an article ("In virtù dei poteri conferiti al Governo col R.D.L. ...", "Vista la legge ... è
   approvato il regolamento"), which the tools' rule for recitals does not catch. Six only describe,
   or name the old rule on purpose: "istituito con ...", the list of the acts that amended a provision,
@@ -738,8 +744,8 @@ What the sample shows:
   the 89 rows in a spent rule, 27 are now in the expired tier, with three enacting formulas of
   one-off acts, one descriptive reference and one doubtful row. The 62 left (20 closed classes, 17
   deadlines, 15 one-off measures, 10 past years) are the ones the four rules, as written, do not
-  catch. All 93 confirmed rows are still in the fault tier: about 12,000 references, 52.5% of the
-  22,818 it holds now.
+  catch. All 93 confirmed rows are still in the fault tier: about 12,000 references, 52.6% of the
+  22,804 it holds now.
 - **Many confirmed references are in rules overtaken in practice** (54 of 93): in force on paper, with
   no term in their words, but about bodies that no longer exist or procedures since replaced. They
   are broken references all the same, and weigh less than one in a rule applied every day.
@@ -773,10 +779,14 @@ this way.
 - The words `tools/state/dates.py` searches start from the occurrence of the target's number nearest
   character 160 of the context, since the published file does not say where in the context the
   reference stands. Where the article begins less than 160 characters before the reference, the
-  nearest occurrence can be another number of the same sentence: in S001615 the "15" of "15 luglio
-  1906", in S011095 the art. 9 of the next act cited, in S026350 the "3" of "3 dicembre 1948". In all
-  three the words still hold the number of the cited act. Their dates were not checked against the
-  pages again.
+  nearest occurrence can be another number of the same sentence: the "15" of "15 luglio 1906" in
+  `decreto.luogotenenziale:1919-05-01;1100~art1->legge:1901-12-26;518~art15`, the art. 9 of the next
+  act cited in
+  `legge:1960-03-03;167~art1->decreto.legislativo.del.capo.provvisorio.dello.stato:1947-12-14;1598~art9`,
+  the "3" of "3 dicembre 1948" in
+  `legge:1990-05-02;102~art11~com6->decreto.legge:1948-10-06;1199~art3`. In all three the words still
+  hold the number of the cited act. Their dates were not checked against the pages again. The rows are
+  named by key: the number of a row in the file moves when a row before it goes or comes.
 - A reference that was born broken is not always a slip. A law can name a repealed text on purpose
   without any of the clauses the extractor knows (a tax rule for past years, a pension computed
   under the old law). The fault says the words name dead text, not that the legislator erred.

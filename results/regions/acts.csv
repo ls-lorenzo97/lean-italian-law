@@ -1092,6 +1092,7 @@ legge.regionale.basilicata:1983-07-05;17,live,NORME PER L' ATTUAZIONE DI UN PROG
 legge.regionale.basilicata:1983-08-18;24,live,COSTITUZIONE DEL CONSORZIO FRA IMPRESE ARTIGIANE - LIMITI ENTRO I QUALI AMMETTERE LA LORO PARTECIPAZIONE AGLI APPALTI DI OPERE PUBBLICHE
 legge.regionale.basilicata:1983-11-14;33,live,PROVVEDIMENTI A FAVORE DELLE AZIENDE AGRICOLE DANNEGGIATE DA CALAMITA' NATURALI O DA ECCEZIONALI AVVERSITA' ATMOSFERICHE
 legge.regionale.basilicata:1984-02-20;3,live,"MODIFICHE ALLA L.R. 2-6-1983, N. 15 E RIDETERMINAZIONE DELLA PIANTA ORGANICA DEL PERSONALE REGIONALE"
+legge.regionale.basilicata:1984-02-20;4,live,CONCESSIONE CONTRIBUTI IN C / INTERESSI A FAVORE DEI CONSORZI DI DIFESA DELLE COLTURE DI PREGIO DA AVVERSITA' ATMOSFERICHE
 legge.regionale.basilicata:1984-03-08;5,live,INTERVENTO STRAORDINARIO A FAVORE DELL'I.A.C.P. DI POTENZA
 legge.regionale.basilicata:1984-06-21;14,live,AUTORIZZAZIONE ACQUISTO IMMOBILE DA ADIBIRE AD UFFICI REGIONALI
 legge.regionale.basilicata:1984-06-21;16,live,"RIFINANZIAMENTO DELLA L.R. 22 DICEMBRE 1980, N. 56 E SUCCESSIVE MODIFICAZIONI SUI MIGLIORAMENTI FONDIARI"
@@ -1437,6 +1438,7 @@ legge.regionale.calabria:1996-12-23;43,live,"Riordino della normativa in materia
 legge.regionale.calabria:1997-02-10;4,repealed,"Legge organica di protezione civile della Regione Calabria (Articolo 12 Legge 24 febbraio 1992, n. 225)."
 legge.regionale.calabria:1997-03-17;6,live,Disposizioni per la determinazione del contributo per le concessioni in sanatoria.
 legge.regionale.calabria:1997-10-03;10,live,Norme in materia di valorizzazione e razionale utilizzazione delle risorse idriche e di tutela delle acque dall'inquinamento. Delimitazione degli ambiti territoriali ottimali (A.T.O.) per la gestione del servizio idrico integrato.
+legge.regionale.calabria:1997-10-17;12,live,Disposizioni per la formazione del bilancio annuale 1997 e pluriennale 1997/1999 della Regione Calabria (Legge finanziaria).
 legge.regionale.calabria:1998-04-27;7,repealed,"Disciplina per le costruzioni ricadenti in zone sismiche. Snellimento delle procedure in attuazione dell'art. 20 della Legge 10 dicembre 1981, n. 741."
 legge.regionale.calabria:1998-07-23;8,live,Eliminazione delle barriere architettoniche.
 legge.regionale.calabria:1998-07-23;9,live,"Attribuzione delle funzioni amministrative in materia di agricoltura, foreste, caccia, pesca, sviluppo rurale, agriturismo e alimentazione, conferite alla Regione dal decreto legislativo 4 giugno 1997, n. 143."
@@ -1626,7 +1628,6 @@ legge.regionale.campania:1974-08-09;35,live,Sovvenzioni a favore delle Associazi
 legge.regionale.campania:1974-08-20;42,repealed,Finanziamento del programma di interventi per la balneazione 1974.
 legge.regionale.campania:1974-08-20;44,repealed,Interventi a favore delle aziende agricole colpite da calamità naturali
 legge.regionale.campania:1974-09-04;46,repealed,Concessione di prestiti di conduzione a tasso agevolato in agricoltura
-legge.regionale.campania:1974-09-04;48,live,"Costruzione, gestione e controllo degli asili - nido comunali"
 legge.regionale.campania:1974-11-09;60,repealed,Interventi a favore della cooperazione agricola
 legge.regionale.campania:1974-11-09;63,repealed,Istituzione di botteghe scuola nel territorio della Regione Campania
 legge.regionale.campania:1974-11-09;64,repealed,Istituzione del titolo di maestro artigiano e dell'albo dei maestri artigiani della Campania
@@ -2176,6 +2177,7 @@ legge.regionale.emilia.romagna:1990-04-27;37,repealed,"APPROVAZIONE DELL'ACCORDO
 legge.regionale.emilia.romagna:1990-05-05;42,repealed,NORME PER LA PROMOZIONE DELL'ATTIVITA' DELLE UNIVERSITA' DELLA TERZA ETA' IN EMILIA-ROMAGNA
 legge.regionale.emilia.romagna:1990-12-10;52,repealed,"FINANZIAMENTO DEI PROGRAMMI PROVINCIALI DI SVILUPPO AGRICOLO E MODIFICA ALL'ART. 15 DELLA L.R. 9 MAGGIO 1988, N. 17"
 legge.regionale.emilia.romagna:1990-12-18;53,live,ADESIONE DELLA REGIONE EMILIA-ROMAGNA ALL'ENTE DI PIACENZA E CREMONA PER L'ISTRUZIONE SUPERIORE AGRARIA(EPISA)
+legge.regionale.emilia.romagna:1991-05-17;12,live,"PARTECIPAZIONE DELLA REGIONE EMILIA-ROMAGNA ALLA FONDAZIONE ""FLAMINIA"""
 legge.regionale.emilia.romagna:1991-06-13;15,live,INTERVENTI DI LOTTA AI CULICIDI NELLE LOCALITÀ TURISTICHE COSTIERE INSERITE NELL'AREA DEL DELTA DEL PO
 legge.regionale.emilia.romagna:1991-07-18;17,live,DISCIPLINA DELLE ATTIVITÀ ESTRATTIVE
 legge.regionale.emilia.romagna:1991-09-02;22,live,NORME IN MATERIA DI ISTRUTTORIA PER IL RIORDINO DEGLI USI CIVICI
@@ -3530,7 +3532,6 @@ legge.regionale.liguria:1973-12-28;48,live,Costituzione della società finanziar
 legge.regionale.liguria:1974-02-06;7,repealed,Norme per la formazione e la revisione degli strumenti urbanistici e per la concessione ai Comuni dei relativi contributi.
 legge.regionale.liguria:1974-06-06;17,repealed,Istituzione dell'Ufficio del Difensore civico.
 legge.regionale.liguria:1974-09-09;35,repealed,Tutela della salute dei lavoratori negli ambienti e luoghi di lavoro.
-legge.regionale.liguria:1974-09-09;37,live,"Norme in materia di viabilità, acquedotti e lavori pubblici di interesse regionale."
 legge.regionale.liguria:1974-11-29;40,repealed,Formazione della Carta tecnica regionale.
 legge.regionale.liguria:1975-01-18;4,live,"Modifiche ed integrazioni alle LL.RR. 24 maggio 1972, n. 8 e 6 febbraio 1974, n. 7 contenenti norme in materia urbanistica."
 legge.regionale.liguria:1975-01-24;6,repealed,Istituzione dell'albo regionale delle associazioni pro loco.
@@ -4133,6 +4134,7 @@ legge.regionale.liguria:2022-07-15;7,live,"MODIFICHE ALLA LEGGE REGIONALE 29 DIC
 legge.regionale.liguria:2022-08-01;10,live,ADEMPIMENTI PER I SOGGETTI BENEFICIARI DI CONTRIBUTI A CARICO DEL BILANCIO REGIONALE E DISPOSIZIONI DI CARATTERE FINANZIARIO
 legge.regionale.liguria:2023-02-28;5,live,DISCIPLINA DEL SERVIZIO CIVILE REGIONALE
 legge.regionale.liguria:2024-02-06;1,live,TESTO UNICO IN MATERIA DI STRUTTURE TURISTICO RICETTIVE E DI LOCAZIONI BREVI
+legge.regionale.marche:1971-12-16;2,live,Istituzione delle tasse regionali di circolazione.
 legge.regionale.marche:1971-12-16;3,live,Istituzione dell'imposta regionale sulle concessioni statali dei beni del demanio e del patrimonio indisponibile.
 legge.regionale.marche:1972-08-10;5,live,Disciplina transitoria per l'esercizio delle funzioni amministrative trasferite dallo Stato alla Regione.
 legge.regionale.marche:1973-01-31;5,live,Variazioni al bilancio per l'anno 1972. Esercizio delle funzioni delegate alla Regione dal Ministero della Sanità - Piani di profilassi per il risanamento degli allevamenti dalla tubercolisi bovina e dalla brucellosi.
@@ -7528,7 +7530,6 @@ legge.regionale.toscana:1984-12-06;70,repealed,Piano sanitario regionale 1984/19
 legge.regionale.toscana:1984-12-31;74,live,Norme urbanistiche integrative (*)
 legge.regionale.toscana:1984-12-31;75,repealed,"Contributi alle Fondazioni Orchestra Regionale Toscana, Toscana Spettacolo e Mediateca Regionale Toscana"
 legge.regionale.toscana:1985-01-21;5,repealed,Istituzione del Parco delle Alpi Apuane
-legge.regionale.toscana:1985-03-05;23,live,Assegnazione delle funzioni relative alla gestione dell’acquedotto del Fiora.
 legge.regionale.toscana:1985-05-02;43,live,"Partecipazione finanziaria di soggetti terzi alle iniziative culturali, promozionali e di comunicazione della Regione Toscana."
 legge.regionale.toscana:1985-05-07;51,live,"Prime disposizioni di attuazione L. 47/1985 recante norme in materia di controllo attività urbanistico-edilizia, sanzioni, recupero e sanatoria opere abusive."
 legge.regionale.toscana:1985-05-07;54,live,"Modifica della L.R. 17 marzo 1978, n. 18 concernente attribuzione ad uffici regionali dei compiti e funzioni di cui al R.D. 2669/37 e previsione delega funzioni amministrative ai dirigenti degli uffici del Genio Civile."
@@ -8154,7 +8155,6 @@ legge.regionale.umbria:1972-07-10;5,live,Mutuo di lire 300.000.000 per l' acquis
 legge.regionale.umbria:1972-08-01;15,repealed,Indennità ai consiglieri regionali.
 legge.regionale.umbria:1972-09-06;23,repealed,"Attuazione degli artt. 3 e 4 della legge 3 dicembre 1971, n. 1102 Nuove norme per lo sviluppo della montagna."
 legge.regionale.umbria:1972-10-31;24,live,Interventi per il diritto allo studio in materia di borse di studio per studenti bisognosi e meritevoli delle scuole secondarie superiori ed artistiche statali o riconosciute dallo Stato.
-legge.regionale.umbria:1973-01-10;2,live,"Delega ai Comuni e alle Province delle funzioni di vigilanza, controllo e tutela esercitate dalla Regione sui Consorzi provinciali dei Patronati scolastici."
 legge.regionale.umbria:1973-01-15;8,live,Norme sulla previdenza dei consiglieri regionali.
 legge.regionale.umbria:1973-02-23;12,repealed,"Norme per l'assistenza a favore dei minori, anziani e inabili al lavoro."
 legge.regionale.umbria:1973-02-26;14,repealed,"Costituzione della SpA denominata ""Società regionale per la promozione dello sviluppo economico dell'Umbria""."
@@ -8571,7 +8571,6 @@ legge.regionale.umbria:1995-02-14;6,live,Ristrutturazione organica e funzionale 
 legge.regionale.umbria:1995-03-03;7,repealed,"Ulteriore modificazione ed integrazione della LR 17 maggio 1980, n. 45 - Provvedimenti per lo snellimento delle procedure in materia di concorsi per l'accesso agli impieghi regionali."
 legge.regionale.umbria:1995-03-03;8,live,Realizzazione di strumenti per lo studio e per la prevenzione del rischio sismico in Umbria
 legge.regionale.umbria:1995-03-03;9,live,Tutela dell'ambiente e nuove norme in materia di Aree naturali protette
-legge.regionale.umbria:1995-03-13;10,repealed,Norme per il trasporto pubblico locale.
 legge.regionale.umbria:1995-03-23;12,repealed,Agevolazioni per favorire l'occupazione giovanile con il sostegno di nuove iniziative imprenditoriali.
 legge.regionale.umbria:1995-03-23;13,live,"Ulteriore proroga di alcuni termini di cui alle leggi regionali 1 luglio 1981, n. 34 e 20 agosto 1987, n. 41, sulle attività di ripristino e ricostruzione delle opere e dei beni colpiti dal sisma del 19 settembre 1979 e successivi, e fissazione del termine per la concedibilità delle provvidenze prev"
 legge.regionale.umbria:1995-04-03;21,live,Bilancio di previsione per l'esercizio finanziario 1995 e annesso bilancio pluriennale 1995/ 1997.
