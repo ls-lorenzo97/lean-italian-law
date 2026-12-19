@@ -343,8 +343,8 @@ article, and `findings.csv` carries them beside `timing`, which does not change:
 A row carries no date at all when the cited words are not found on the citing page (the page is not
 shown to be the citing text), when either article stands in an annexed text (the reader does not yet
 build Normattiva's address of one), when the cited article is one of an act repealed in full that
-the tools placed in no text of it, and when a cited comma stands in a version that numbers no comma (the end of that version is the
-article's, and the comma may have gone before it).
+the tools placed in no text of it, and when a cited comma stands in a version that numbers no comma
+(the end of that version is the article's, and the comma may have gone before it).
 
 A page is asked only at an act's own address. The key says in which text the citing article stands,
 the findings say it of the cited one (`target_part`, #14), and `references()` takes it from them
