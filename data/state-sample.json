@@ -802,7 +802,7 @@
    "reason": "statuto della sezione opere pubbliche del Banco di Napoli: mutui \"nei limiti previsti dagli articoli 2, 3 e 4 della L. 238/1958\", legge abrogata dal D.Lgs. 212/2010"
   },
   {
-   "key": "legge:1962-10-10;1494~art11->regio.decreto:1940-07-30;2041~art116~com1",
+   "key": "legge:1962-10-10;1494~art11->regio.decreto:1940-07-30;2041~ann1~art116~com1",
    "id": "S013261",
    "result": "act-repealed",
    "timing": "broken later",
@@ -882,7 +882,7 @@
    "reason": "trasferimento all'ENEL di una singola impresa (1963): provvedimento puntuale"
   },
   {
-   "key": "legge:1964-05-31;357~art34->regio.decreto:1940-10-28;1443~art728",
+   "key": "legge:1964-05-31;357~art34->regio.decreto:1940-10-28;1443~ann1~art728",
    "id": "S014546",
    "result": "article-repealed",
    "timing": "broken later",
@@ -1002,7 +1002,7 @@
    "reason": "assunzioni obbligatorie di invalidi di guerra \"a norma della L. 375/1950\", legge abrogata dal D.Lgs. 212/2010"
   },
   {
-   "key": "legge:1968-03-28;434~art41->regio.decreto:1930-10-19;1398~art140",
+   "key": "legge:1968-03-28;434~art41->regio.decreto:1930-10-19;1398~ann1~art140",
    "id": "S017023",
    "result": "article-repealed",
    "timing": "broken later",

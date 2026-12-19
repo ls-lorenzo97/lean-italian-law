@@ -1,6 +1,7 @@
 """The sample of the state fault tier read against the text in force (tools/state/sample.py)."""
 import json
 import os
+import re
 import sys
 
 import pytest
@@ -132,6 +133,19 @@ def test_the_committed_readings_fit_the_grid_and_the_allocation():
     for r in d["rows"]:
         got[r["result"]] = got.get(r["result"], 0) + 1
     assert got == {k: v for k, v in alloc.items() if v}
+
+
+def test_no_reading_names_its_row_by_the_key_it_had_before_the_text_of_the_target_was_in_it():
+    # a reading is joined to its row by the key, and one whose key names no row is counted as gone from the tier
+    # (now.no_longer_found): the estimate over the tier falls with it. Since #14 the key says in which text of the
+    # cited act the article stands. A reading that kept the key without it would be counted as gone though its row
+    # is there; a row that is gone because the tools no longer report it is another matter, and is not looked at here
+    with open(S.READINGS, encoding="utf-8") as f:
+        rows = json.load(f)["rows"]
+    keys = {r["key"] for r in S.load_findings()}
+    before = {re.sub(r"(->[^~#]*)~ann\d+", r"\1", k) for k in keys}
+    stale = [r["key"] for r in rows if r["key"] not in keys and r["key"] in before]
+    assert not stale, f"{len(stale)} readings name a row by its key before #14, e.g. {stale[:3]}"
 
 
 def test_results_sample_is_current():

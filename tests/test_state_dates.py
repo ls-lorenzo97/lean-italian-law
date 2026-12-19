@@ -4,6 +4,7 @@ the eight the reader read for S038089 and for one reference whose citing article
 art. 2 of l. 349/1989 on D, the two repeal notes that say a later act confirmed the repeal (art. 6 of
 l. 93/1983, art. 3 of l. 537/1993), art. 52 of l. 622/1959 on D and the version before, and every page
 the reader reads for S031372 and S039680."""
+import csv
 import datetime as dt
 import gzip
 import http.client
@@ -174,6 +175,20 @@ def test_every_committed_reading_replays():
     assert DT.replay(doc, refs) == []
 
 
+def test_the_published_file_carries_the_dates_of_the_readings_after_timing():
+    if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no readings")
+    with open(DT.PUBLISHED, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    cols = list(rows[0])
+    after = cols.index("timing") + 1
+    assert tuple(cols[after:after + len(F.DATE_COLUMNS)]) == F.DATE_COLUMNS
+    want = [dict(r) for r in rows]
+    F.join_dates(want, F.load_dates())
+    assert [[r[c] for c in F.DATE_COLUMNS] for r in rows] == [[w[c] or "" for c in F.DATE_COLUMNS] for w in want]
+    assert any(r["target_ended"] for r in rows) and any(r["undated"] == "not read" for r in rows)
+
+
 def test_a_reading_in_no_row_of_the_findings_is_counted_apart_listed_and_fails_the_replay(tmp_path, monkeypatch, capsys):
     if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
         pytest.skip("no readings")
@@ -325,7 +340,16 @@ def test_an_article_of_an_annexed_text_is_not_asked_at_the_acts_own_address(tmp_
     assert DT.references([row])[0][1]["citing_part"] == 3
 
 
-def test_the_model_and_the_published_file_give_the_same_reference_whatever_the_model_records():
+def test_the_annexed_text_of_the_cited_article_in_the_key_is_not_taken_for_the_citing_one():
+    row = {"key": "legge:2000-01-01;1~art3->legge:1990-01-01;9~ann2~art4", "tier": "fault",
+           "result": "article-repealed", "citing": "legge:2000-01-01;1", "article": "Art. 3.", "comma": "",
+           "target": "legge:1990-01-01;9", "target_part": "2", "d": "[4, 0, 0, 0]", "target_comma": "", "context": ""}
+    assert DT.references([row])[0][1]["citing_part"] is None
+    both = dict(row, key="legge:2000-01-01;1~ann3~art3->legge:1990-01-01;9~ann2~art4")
+    assert DT.references([both])[0][1]["citing_part"] == 3
+
+
+def test_a_row_gives_the_same_reference_whatever_target_part_it_carries():
     row = {"key": "legge:2000-01-01;1~art3->legge:1990-01-01;9~art4", "tier": "fault", "result": "article-repealed",
            "citing": "legge:2000-01-01;1", "article": "Art. 3.", "comma": "", "target": "legge:1990-01-01;9",
            "d": "[4, 0, 0, 0]", "target_comma": "", "context": ""}
@@ -344,7 +368,8 @@ def test_replay_write_leaves_the_readings_as_they_are_and_decides_a_changed_refe
     doc, need = DT.redecide(DT.load(), refs)
     DT.save(doc)
     assert need == [] and [open(getattr(F, n), "rb").read() for n in ("DATES", "DATES_PAGES")] == before
-    # once the published file says the cited article stands in an annexed text (#14), with no page read
+    # once references() takes from the findings that the cited article stands in an annexed text (#14), with no
+    # page read
     key = next(r["key"] for r in doc["references"]
                if r["undated"] == "cited article shown neither on D nor in the original text")
     refs[key] = dict(refs[key], target_part=2)
@@ -413,12 +438,12 @@ def test_a_bare_run_reads_nothing(monkeypatch):
 
 
 @pytest.mark.parametrize("run", [["--sample", "1"], ["--all"]])
-def test_no_new_reading_before_the_findings_give_the_cited_part(monkeypatch, run):
+def test_no_new_reading_before_the_reader_takes_the_cited_part_from_the_findings(monkeypatch, run):
     if not os.path.exists(DT.PUBLISHED):
         pytest.skip("no findings")
     monkeypatch.setattr(sys, "argv", ["dates.py", *run])
     monkeypatch.setattr(DT, "Site", None)
-    with pytest.raises(SystemExit, match="#14"):
+    with pytest.raises(SystemExit, match=r"until references\(\) takes target_part from the findings \(#14\)"):
         DT.main()
     refs = DT.references
 

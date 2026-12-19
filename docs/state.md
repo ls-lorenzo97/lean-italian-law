@@ -343,12 +343,15 @@ article, and `findings.csv` carries them beside `timing`, which does not change:
 A row carries no date at all when the cited words are not found on the citing page (the page is not
 shown to be the citing text), when either article stands in an annexed text (the reader does not yet
 build Normattiva's address of one), and when a cited comma stands in a version that numbers no comma
-(the end of that version is the article's, and the comma may have gone before it). Until #14
-publishes which text of the target act holds the cited article, the annexed text holds for the citing
-side only: a new reading would ask a cited article of an annexed text at the act's own address, where
-an article of that number can answer with a date. So no new reading is made before #14 is in and
-`references()` uses it: `--sample` and `--all` refuse until then, and `--replay` and `--replay --write`,
-which make no request, stay allowed.
+(the end of that version is the article's, and the comma may have gone before it). The findings say
+which text of the target act holds the cited article (`target_part`, #14), and `references()` does
+not take it from them yet, so the annexed text holds for the citing side only: a new reading would
+ask a cited article of an annexed text at the act's own address, where an article of that number can
+answer with a date. So no new reading is made until `references()` uses it: `--sample` and `--all`
+refuse until then, and `--replay` and `--replay --write`, which make no request, stay allowed. 31 of
+the readings in the file are of rows with a `target_part` of 1 or more. 21 of them were asked that
+way: all 21 say "cited article shown neither on D nor in the original text", and none carries a
+date. The other 10 asked no page, since their citing article stands in an annexed text as well.
 
 Normattiva dates a version per article, so `text_from` moves whenever any comma of the citing article
 changes; `words_from` does not. Where they differ, `timing_words` dates the words. In
@@ -418,7 +421,7 @@ of its own ("decreto del Presidente del Consiglio dei ministri 6 novembre 2015, 
 `key`, built by [`tools/state/refkey.py`](../tools/state/refkey.py) from the reference itself:
 
 ```
-CITING[~annP][~artA][~comC]->TARGET[~artD[~comE]][#N]
+CITING[~annP][~artA][~comC]->TARGET[[~annQ]~artD[~comE]][#N]
 ```
 
 `decreto:2010-09-10;249~art15~com13->legge:1997-12-27;449~art51~com6` is the reference of art. 15,
@@ -430,6 +433,34 @@ case ("Articolo unico" is `unico`). `~ann2` says the citing words stand in the s
 the act, by its place in the parsed act, and the act's own articles write nothing: art. 30 of a
 regulation annexed to a decree is not art. 30 of the decree.
 
+After the arrow it says the same of the cited article.
+`legge:2006-02-08;54~art4~com1->regio.decreto:1940-10-28;1443~ann1~art710` cites art. 710 of the code
+of civil procedure, which is the first text annexed to r.d. 1443/1940 and not the decree. The
+`target_part` column carries the number: `0` for the act's own articles, `1`, `2`, ... for the texts
+annexed to it. It is the text the tools found the article in (`choose_part` in
+[`tools/state/refs.py`](../tools/state/refs.py)):
+
+- Where the words name the act, by type, date and number or by a link, it is the act's own articles
+  if they have one of that number, and otherwise the annexed text that alone has one. The tools do
+  not choose where two annexed texts have it, or where an annexed text has it and the act itself has
+  three articles or fewer (a decree that approves a text: the words may mean either). The rule is
+  the same where the act the words name is the citing act.
+- Where the words name no act ("articolo 5") or say "presente legge", "presente regolamento" and
+  the like, it is the text the words stand in. "Presente legge" or "presente decreto" said in an
+  annexed text is the act's own articles, unless the annexed text has the number and they have not.
+  Otherwise an article that the annexed text the words stand in does not have is read in the one
+  other annexed text that has it, and not in the act's own articles. Where two annexed texts of an
+  act have one name, the words of the second are taken to stand in the first.
+- Where the tools stop at the status of the act (it is repealed or lapsed as a whole, or listed as
+  repealed) the article is not judged, but it is placed by the first rule.
+
+The column is empty where the tools placed the article in no text: a missing article; an act the
+index holds no text of; and, for an act they stop at, an article no text of the act has (the text a
+decree approves may not be held), one they do not choose a text for, and one of an annex they could
+not split into articles or whose number they could not read. It is empty too where the reference
+names an act and no article. The key writes an article placed in no text as it writes the act's
+own: the column tells the two apart.
+
 `#N` is written where the comma names the same provision more than once, and says which time the row
 is, in the order of the words. Every reference the tools read as naming that provision counts,
 whether or not it is a finding. One that is no finding (it is historical, or stands in a range that
@@ -439,15 +470,21 @@ differently. A reference for which the tools read no act names no provision and 
 
 Three things the key does not say. Where the commi of an article carry no number, it does not say
 which comma: the count runs over the article, and a reference to the same provision in another comma
-of that article takes part in it. It writes the target as the tools read it (the `d` and
-`target_comma` columns), not which of the target's texts holds the article. And `#N` says the order
+of that article takes part in it. The number of an annexed text is its place among the texts of the
+act as the tools parsed them, on both sides of the arrow. Every text the source serves apart counts,
+one without articles too, so the number is not the annex's own (Allegato U of l. 486/1895 is
+`~ann45`), and it is not shown to be the number under which Normattiva serves that text. And `#N`
+says the order
 and nothing else: where a text repeats its own words, or the parsed act holds an article twice, two
 rows are equal in every other column and only `#N` tells them apart.
 
 The `id` is the row's number in one run. The Lean files name each finding by it, and it moves
 whenever the findings are generated again: quote a row by its key. The key changes when an amendment
 renumbers the citing article or comma or names the same provision once more in the same comma, when
-a text is annexed to the citing act before the one the words stand in, and when the tools read the
+a text is annexed to the citing act before the one the words stand in, or to the cited act before
+the one that holds the article, when the texts of the cited act change so that the tools place the
+article otherwise (an article of that number comes or goes in one of them, or the index comes to
+hold a text of the act), and when the tools read the
 comma differently (another target, one reference more or one fewer). Where two mentions or more
 share a key, one that comes or goes moves the numbers of the ones after it, and a numbered key can
 stay a key and name another mention than it did: the `context` column tells which. In a shell the

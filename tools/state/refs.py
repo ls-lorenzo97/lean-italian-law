@@ -38,9 +38,11 @@ redirect clause names is listed as cured, not as a fault.
 Every reference reported gets its key (tools/state/refkey.py), the name it
 keeps from one run to the next:
 
-  CITING[~annP][~artA][~comC]->TARGET[~artD[~comE]][#N]
+  CITING[~annP][~artA][~comC]->TARGET[[~annQ]~artD[~comE]][#N]
 
-"#N" is written where the comma names the same provision more than once, and
+"~annQ" is the text annexed to the act named in which the article named was found, and each finding
+carries it as target_part (0 for the act's own articles, nothing where the article was placed in no
+text). "#N" is written where the comma names the same provision more than once, and
 says which time this is, in the order of the words. Every reference read as
 naming that provision counts, whatever came of checking it (ok, historical,
 within a range, unresolved by a veto), so the number of one reference does
@@ -777,6 +779,19 @@ def choose_part(a, d, self_part):
     return None, "missing"
 
 
+def place(ref: dict, a) -> None:
+    """Record in which text of act a the article a reference names stands, where check() stops at the status of
+    the act (repealed, lapsed, listed as repealed) and does not judge the article: the row names the article all
+    the same, and art. 5 of a repealed decree and art. 5 of the regulation annexed to it are two provisions (#14).
+    Nothing is recorded where the article is in none of the act's texts, or choose_part does not choose among
+    them. A rule that later leaves the reference unresolved does not take the text away: it is counted with the
+    other times the comma names that article of that text."""
+    if ref["d"] is not None and a.parts:
+        pi, _ = choose_part(a, ref["d"], None)
+        if pi is not None:
+            ref["part"] = pi
+
+
 _TREATY_ACT = re.compile(r"\s*(?:Ratifica|Adesione|Esecuzione|Approvazione\s+(?:ed\s+esecuzione\s+)?(?:del(?:l['\u2019])?|della|degli|dei|delle)\s*"
                          r"(?:accord[oi]|convenzion[ei]|trattat[oi]|protocoll[oi]|scamb[io]))"
                          # texts whose articles are another text's: collective agreements made binding (law
@@ -822,13 +837,9 @@ def check(ref: dict, ctx: Ctx) -> tuple:
     a = IX["acts"].get(key)
     if a is None:
         return "outside", ""
-    if key != ctx.key:
-        if a.status == "lapsed":
-            return "act-lapsed", a.note
-        if a.status == "repealed":
-            return "act-repealed", a.note
-        if a.status == "repeal-listed":
-            return "act-repeal-listed", a.note
+    if key != ctx.key and a.status in ("lapsed", "repealed", "repeal-listed"):
+        place(ref, a)
+        return "act-" + a.status, a.note
     d = ref["d"]
     if d is None:
         return "ok-act", ""
@@ -841,10 +852,9 @@ def check(ref: dict, ctx: Ctx) -> tuple:
             # "articolo 3 della legge 15 luglio 1994, n. 444": the article of the decree-law it converted
             ref["target"], ref["via"] = dl, key
             key, a = dl, IX["acts"][dl]
-            if a.status == "lapsed":
-                return "act-lapsed", a.note
-            if a.status == "repealed":
-                return "act-repealed", a.note
+            if a.status in ("lapsed", "repealed"):
+                place(ref, a)
+                return "act-" + a.status, a.note
             pi, why = choose_part(a, d, None)
     if pi is None:
         if why == "ambiguous":
@@ -894,7 +904,12 @@ def check(ref: dict, ctx: Ctx) -> tuple:
             if dl and IX["acts"].get(dl) and IX["acts"][dl].status == "live":
                 # "articolo 1, comma 7, della legge n. 236 del 1993": the decree-law it converted
                 ref["target"], ref["via"] = dl, key
-                return check({**ref, "key": dl, "via": key}, ctx)
+                del ref["part"]  # the text the article has in the law is not the one it has in the decree
+                there = {**ref, "key": dl}
+                found = check(there, ctx)
+                if "part" in there:
+                    ref["part"] = there["part"]
+                return found
             if ref["how"][0] == "bare" and other_act_before(ctx, ref):
                 return "unresolved", "elliptical"  # "articolo 6, comma 8-bis dell'allegato I.7"
             if trusted(commi):
@@ -1483,7 +1498,8 @@ def process(job) -> tuple:
                                 r["_at"] = len(named)
                                 named.append(refkey.reference_key({
                                     "citing": key, "part": pi, "article": art.get("n"), "comma": c.get("n"),
-                                    "target": r["target"], "d": r["d"], "target_comma": r.get("comma")}))
+                                    "target": r["target"], "target_part": r.get("part"), "d": r["d"],
+                                    "target_comma": r.get("comma")}))
                         for r in refs:
                             res, detail = r["_res"], r["_detail"]
                             hist = historical(r, t, spans, ctx) if res in FAULTS | PROBABLE or res.startswith("ok") else None

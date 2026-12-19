@@ -531,8 +531,8 @@ def check_keys(rows: list) -> None:
 def write_results(rows, trows, keys, acts, judged, unreadable=0) -> None:
     os.makedirs(RESULTS, exist_ok=True)
     cols = ["id", "key", "tier", "result", "timing"] + (list(DATE_COLUMNS) if DATES else []) + [
-        "citing", "article", "comma", "target", "d", "target_comma", "detail", "repealer", "repeal_date", "cured_by",
-        "how", "context"]
+        "citing", "article", "comma", "target", "target_part", "d", "target_comma", "detail", "repealer",
+        "repeal_date", "cured_by", "how", "context"]
     with open(os.path.join(RESULTS, "findings.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)

@@ -36,14 +36,21 @@ def check_keys(path: str) -> None:
     assert not twice, f"{len(twice)} keys shared by two or more rows, e.g. {twice[:5]}"
     if "citing" not in rows[0]:
         return
+    assert "target_part" in rows[0], f"{path} has no target_part column"
     wrong = []
     for r in rows:
         # the columns leave out the part of the citing act and the place among equal references
         said = K.reference_key({"citing": r["citing"], "article": r["article"], "comma": r["comma"], "target": r["target"],
+                                "target_part": int(r["target_part"]) if r["target_part"] else None,
                                 "d": json.loads(r["d"] or "null"), "target_comma": json.loads(r["target_comma"] or "null")})
         if re.sub(r"#\d+$", "", re.sub(r"^([^~]*)~ann\d+", r"\1", r["key"])) != said:
             wrong.append((r["id"], r["key"], said))
     assert not wrong, f"{len(wrong)} keys that do not name their row, e.g. {wrong[:3]}"
+    # the text of the target is said for an article the tools found, and for no other row
+    odd = [r["id"] for r in rows if r["target_part"] and (not r["d"] or r["result"] == "article-missing")]
+    assert not odd, f"{len(odd)} rows that place an article they do not name or did not find, e.g. {odd[:5]}"
+    lost = [r["id"] for r in rows if not r["target_part"] and r["result"] in ("article-repealed", "comma-missing", "comma-repealed")]
+    assert not lost, f"{len(lost)} rows about an article the tools read that do not say in which text, e.g. {lost[:5]}"
 
 
 def _file(tmp_path, keys) -> str:
@@ -74,7 +81,8 @@ def test_every_published_row_has_a_key_of_its_own_that_names_it(corpus):
 
 def _finding(**over) -> dict:
     f = {"citing": "decreto:2010-09-10;249", "part": 0, "article": "Art. 15.", "art_e": "art_15", "comma": "13.",
-         "comma_e": "art_15__para_13", "target": "legge:1997-12-27;449", "d": [51, 0, 0, 0], "target_comma": [6, 1],
+         "comma_e": "art_15__para_13", "target": "legge:1997-12-27;449", "target_part": 0, "d": [51, 0, 0, 0],
+         "target_comma": [6, 1],
          "result": "comma-missing", "detail": "", "historical": None, "how": ["text", ""], "context": "",
          "key": "decreto:2010-09-10;249~art15~com13->legge:1997-12-27;449~art51~com6"}
     return dict(f, **over)
@@ -93,6 +101,25 @@ def test_the_key_tells_an_annexed_text_from_the_acts_own_articles():
     annexed = K.reference_key(_finding(citing="regio.decreto:1902-03-27;81", article="Art. 30", comma="", part=2))
     assert own == "regio.decreto:1902-03-27;81~art30->legge:1997-12-27;449~art51~com6"
     assert annexed == "regio.decreto:1902-03-27;81~ann2~art30->legge:1997-12-27;449~art51~com6"
+
+
+def test_the_key_tells_the_cited_article_of_an_annexed_text_from_the_acts_own():
+    # art. 5 of the civil code is art. 5 of the second text annexed to r.d. 262/1942: not art. 5 of the decree, and
+    # not art. 5 of the first text annexed to it (#14)
+    code = {"target": "regio.decreto:1942-03-16;262", "d": [5, 0, 0, 0], "target_comma": None}
+    left = "decreto:2010-09-10;249~art15~com13->regio.decreto:1942-03-16;262"
+    assert K.reference_key(_finding(**code, target_part=2)) == left + "~ann2~art5"
+    assert K.reference_key(_finding(**code, target_part=1)) == left + "~ann1~art5"
+    assert K.reference_key(_finding(**code, target_part=0)) == left + "~art5"
+    # an article the tools placed in no text is written as the act's own: the column tells the two apart
+    assert K.reference_key(_finding(**code, target_part=None)) == left + "~art5"
+    assert K.reference_key({k: v for k, v in _finding(**code).items() if k != "target_part"}) == left + "~art5"
+    # the comma follows the article, and each side of the arrow says its own text
+    assert K.reference_key(_finding(part=1, target_part=2)) == (
+        "decreto:2010-09-10;249~ann1~art15~com13->legge:1997-12-27;449~ann2~art51~com6")
+    # a reference to a whole act names no article, so no text of it
+    assert K.reference_key(_finding(d=None, target_comma=None, target_part=2)) == (
+        "decreto:2010-09-10;249~art15~com13->legge:1997-12-27;449")
 
 
 def test_designations_are_written_as_the_tools_show_them():
@@ -152,15 +179,16 @@ def _act(key: str, articles: list) -> dict:
             "parts": [{"name": "", "articles": arts}]}
 
 
-def _process(tmp_path, monkeypatch, acts: list) -> list:
+def _process(tmp_path, monkeypatch, acts: list, others: dict = None) -> list:
     """The findings refs.process writes for a window of parsed acts that cite l. 9/1990, whose articles 5 and 7
-    are repealed."""
+    are repealed. others: more acts of the index by key, in place of the one made here where the key is the same."""
     live, gone = (False, {}, "", {}), (True, {}, "ARTICOLO ABROGATO DALLA L. 2 FEBBRAIO 1995, N. 3", {})
     law9 = {(n, 0, 0, 0): gone if n in (5, 7) else live for n in range(1, 9)}
     known = {LAW9: ixm.Act("legge", "1990-01-01", "9", "", "live", "", [("", law9, 8, 0)])}
     for a in acts:
         own = {(i + 1, 0, 0, 0): live for i in range(len(a["parts"][0]["articles"]))}
         known[a["key"]] = ixm.Act("legge", a["date"], a["key"].split(";")[1], "", "live", "", [("", own, len(own), 0)])
+    known.update(others or {})
     by_dn, by_kyn = collections.defaultdict(list), collections.defaultdict(list)
     for k, a in known.items():
         by_dn[(a.date, a.number)].append(k)
@@ -250,6 +278,109 @@ def test_a_key_stays_when_the_findings_around_it_change(tmp_path, monkeypatch, c
     assert len(second) == 4 and len({r["key"] for r in second}) == 4
 
 
+# --- the text of the target act the cited article stands in (#14) ---
+
+LAW7, LAW6, LAW4 = "legge:1985-02-02;7", "legge:1980-03-03;6", "legge:1975-04-04;4"
+LIVE, GONE = (False, {}, "", {}), (True, {}, "ARTICOLO ABROGATO DALLA L. 2 FEBBRAIO 1995, N. 3", {})
+NOTE = "PROVVEDIMENTO ABROGATO DAL D.L. 22 DICEMBRE 2008, N. 200"
+
+
+def _texts(key: str, own: int, annexed: int = 0, status: str = "live", gone=()) -> ixm.Act:
+    """An act of `own` articles with, where `annexed` is given, a regulation of that many articles annexed to it. gone:
+    the (part, article number) that are repealed."""
+    def arts(pi, n):
+        return {(i, 0, 0, 0): GONE if (pi, i) in gone else LIVE for i in range(1, n + 1)}
+    parts = [("", arts(0, own), own, 0)] + ([("Regolamento", arts(1, annexed), annexed, 0)] if annexed else [])
+    return ixm.Act("legge", key.split(":")[1][:10], key.split(";")[1], "", status, NOTE if status == "repealed" else "", parts)
+
+
+def test_an_article_read_in_an_annexed_text_says_so_in_the_finding_and_its_key(tmp_path, monkeypatch, capsys):
+    # l. 7/1985 has two articles and a regulation annexed to it: its art. 5 is the regulation's
+    t = f"Si applicano l'articolo 5 della legge 2 febbraio 1985, n. 7, e {ART5}."
+    found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", [("1.", t)])])],
+                     {LAW7: _texts(LAW7, 2, 8, gone={(1, 5)})})
+    assert [(f["result"], f["target_part"], f["key"]) for f in found] == [
+        ("article-repealed", 1, f"{CITING}~art1~com1->{LAW7}~ann1~art5"),
+        ("article-repealed", 0, f"{CITING}~art1~com1->{LAW9}~art5")]
+    assert [(r["target_part"], r["key"]) for r in _rows(tmp_path)] == [(f["target_part"], f["key"]) for f in found]
+
+
+def test_a_reference_to_a_repealed_act_says_in_which_of_its_texts_the_article_stands(tmp_path, monkeypatch, capsys):
+    # the tools do not judge the article of an act repealed as a whole, but the row names it: l. 6/1980 has two
+    # articles and a regulation of eight annexed to it, l. 4/1975 has eight articles and nothing annexed
+    commi = [("1.", "Si applica l'articolo 5 della legge 3 marzo 1980, n. 6."),
+             ("2.", "Si applica l'articolo 2 della legge 3 marzo 1980, n. 6."),  # art. 2 of the law, or of the regulation
+             ("3.", "Si applica l'articolo 9 della legge 3 marzo 1980, n. 6."),  # in neither
+             ("4.", "Si applica l'articolo 5 della legge 4 aprile 1975, n. 4."),
+             ("5.", "Si applica la legge 3 marzo 1980, n. 6.")]  # the act and no article: Normattiva's link
+    act = _act(CITING, [("Art. 1.", commi)])
+    at = commi[4][1].index("legge")
+    act["parts"][0]["articles"][0]["c"][4]["r"] = [[at, len(commi[4][1]) - 1, "/akn/it/act/legge/stato/1980-03-03/6/!main"]]
+    found = _process(tmp_path, monkeypatch, [act], {LAW6: _texts(LAW6, 2, 8, "repealed"), LAW4: _texts(LAW4, 8, 0, "repealed")})
+    assert [(f["result"], f["target_part"], f["key"]) for f in found] == [
+        ("act-repealed", 1, f"{CITING}~art1~com1->{LAW6}~ann1~art5"),
+        ("act-repealed", None, f"{CITING}~art1~com2->{LAW6}~art2"),
+        ("act-repealed", None, f"{CITING}~art1~com3->{LAW6}~art9"),
+        ("act-repealed", 0, f"{CITING}~art1~com4->{LAW4}~art5"),
+        ("act-repealed", None, f"{CITING}~art1~com5->{LAW6}")]
+
+
+@pytest.mark.parametrize("status", ["repealed", "lapsed", "repeal-listed"])
+def test_the_article_is_placed_whichever_status_stops_the_tools_at_the_act(status, tmp_path, monkeypatch, capsys):
+    found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", [("1.", "Si applica l'articolo 5 della legge 3 marzo 1980, n. 6.")])])],
+                     {LAW6: _texts(LAW6, 2, 8, status)})
+    assert [(f["result"], f["target_part"], f["key"]) for f in found] == [
+        ("act-" + status, 1, f"{CITING}~art1~com1->{LAW6}~ann1~art5")]
+
+
+@pytest.mark.parametrize("status, own, part, target", [("repealed", 2, 1, "~ann1~art3"), ("lapsed", 4, 0, "~art3")])
+def test_an_article_read_in_a_decree_that_is_no_longer_law_is_placed_in_the_decree(status, own, part, target, tmp_path, monkeypatch,
+                                                                                    capsys):
+    # "articolo 3 della legge 19 luglio 1993, n. 236": the law has no art. 3, and the article is the one of the
+    # decree-law it converted (refs.check). The decree is repealed or lapsed as a whole: its art. 3 is not judged,
+    # but the row names it, in the regulation annexed to the decree or among the decree's own articles
+    law = ixm.Act("legge", "1993-07-19", "236", "Conversione in legge, con modificazioni, del decreto-legge 20 maggio "
+                  "1993, n. 148, recante interventi urgenti a sostegno dell'occupazione", "live", "",
+                  [("", {(i, 0, 0, 0): LIVE for i in (1, 2, 4, 5)}, 4, 0)])
+    decree = _texts("decreto.legge:1993-05-20;148", own, 8, status)._replace(kind="decreto.legge")
+    t = "Si applica l'articolo 3 della legge 19 luglio 1993, n. 236."
+    found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", [("1.", t)])])],
+                     {"legge:1993-07-19;236": law, "decreto.legge:1993-05-20;148": decree})
+    assert [(f["result"], f["target_part"], f["key"]) for f in found] == [
+        ("act-" + status, part, f"{CITING}~art1~com1->decreto.legge:1993-05-20;148" + target)]
+
+
+def test_the_article_of_an_act_and_the_article_of_its_annexed_text_are_two_references(tmp_path, monkeypatch, capsys):
+    # art. 9 of the regulation annexed to a law names art. 5 of the law and art. 5 of the regulation: both are
+    # repealed, and before #14 the two findings had one key and were told apart by "#1" and "#2"
+    t = "Restano fermi l'articolo 5 della presente legge e l'articolo 5 del presente regolamento."
+    act = _act(CITING, [("Art. %d." % i, [("1.", "Il Ministro provvede.")]) for i in range(1, 7)])
+    act["parts"].append({"name": "Regolamento", "articles": [
+        {"e": "art_%d" % i, "n": "Art. %d." % i, "c": [{"e": "art_%d__para_1" % i, "n": "1.", "t": t if i == 9 else "Il Ministro provvede.", "r": []}]}
+        for i in range(1, 10)]})
+    found = _process(tmp_path, monkeypatch, [act], {CITING: _texts(CITING, 6, 9, gone={(0, 5), (1, 5)})})
+    assert [(f["part"], f["target_part"], f["key"]) for f in found] == [
+        (1, 0, f"{CITING}~ann1~art9~com1->{CITING}~art5"), (1, 1, f"{CITING}~ann1~art9~com1->{CITING}~ann1~art5")]
+
+
+def test_a_comma_read_in_the_decree_a_law_converted_is_placed_in_the_decree(tmp_path, monkeypatch, capsys):
+    # "articolo 1, comma 7, della legge 19 luglio 1993, n. 236": art. 1 of the law has two commi, and the tools read
+    # the comma in the decree-law it converted, which the row then names as its target (refs.check). Here art. 1
+    # of the decree stands in a text annexed to it: the text is the decree's, not the one art. 1 has in the law
+    law = ixm.Act("legge", "1993-07-19", "236", "Conversione in legge, con modificazioni, del decreto-legge 20 maggio "
+                  "1993, n. 148, recante interventi urgenti a sostegno dell'occupazione", "live", "",
+                  [("", {(1, 0, 0, 0): (False, {(1, 1): False, (2, 1): False}, "", {})}, 1, 0)])
+    commi = {(i, 1): i == 7 for i in range(1, 9)}
+    decree = ixm.Act("decreto.legge", "1993-05-20", "148", "", "live", "",
+                     [("", {(9, 0, 0, 0): LIVE}, 1, 0),
+                      ("Allegato", {(1, 0, 0, 0): (False, commi, "", {(7, 1): "COMMA ABROGATO DALLA L. 2 FEBBRAIO 1995, N. 3"})}, 1, 0)])
+    t = "Si applica l'articolo 1, comma 7, della legge 19 luglio 1993, n. 236."
+    found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", [("1.", t)])])],
+                     {"legge:1993-07-19;236": law, "decreto.legge:1993-05-20;148": decree})
+    assert [(f["result"], f["target_part"], f["key"]) for f in found] == [
+        ("comma-repealed", 1, f"{CITING}~art1~com1->decreto.legge:1993-05-20;148~ann1~art1~com7")]
+
+
 # --- findings.py carries the key, and the generator publishes it ---
 
 def _run(tmp_path, records) -> list:
@@ -286,6 +417,24 @@ def test_the_published_file_carries_the_key_after_the_id(tmp_path, monkeypatch):
         rows = list(csv.reader(f))
     assert rows[0][:3] == ["id", "key", "tier"]
     assert rows[1][:2] == ["S000001", row["key"]]
+    check_keys(str(tmp_path / "findings.csv"))
+
+
+def test_the_published_file_says_the_text_of_the_target_beside_the_target(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "RESULTS", str(tmp_path))
+    rows = []
+    for i, part in enumerate((None, 0, 2), 1):  # three commi of the citing article, so that no two rows share a key
+        f = _finding(comma="%d." % i, target_part=part, **({} if part is not None else {"result": "article-missing"}))
+        rows.append(dict(f, key=K.reference_key(f), id="S%06d" % i, tier="unconfirmed", timing=""))
+    G.write_results(rows, [], [], {}, {})
+    with open(tmp_path / "findings.csv", newline="", encoding="utf-8") as f:
+        head, *lines = csv.reader(f)
+    at = head.index("target")
+    assert head[at:at + 4] == ["target", "target_part", "d", "target_comma"]
+    # no text where the tools placed the article in none, 0 for the act's own articles, the annexed text's number
+    assert [x[at + 1] for x in lines] == ["", "0", "2"]
+    assert [x[1].partition("->")[2] for x in lines] == [
+        "legge:1997-12-27;449~art51~com6", "legge:1997-12-27;449~art51~com6", "legge:1997-12-27;449~ann2~art51~com6"]
     check_keys(str(tmp_path / "findings.csv"))
 
 

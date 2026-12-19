@@ -62,8 +62,12 @@ refs.py (not historical) gets:
            L'ABROGAZIONE", that act's date only bounds the repeal from above
 
   key      the reference itself, as tools/state/refs.py wrote it (tools/state/refkey.py):
-             CITING[~annP][~artA][~comC]->TARGET[~artD[~comE]][#N]
+             CITING[~annP][~artA][~comC]->TARGET[[~annQ]~artD[~comE]][#N]
            It names the row from one run to the next; the id is a row number and moves
+  target_part
+           the text of the cited act the tools found the cited article in, as refs.py wrote it: 0 the
+           act's own articles, 1, 2, ... the texts annexed to it (the key's ~annQ), nothing where they
+           placed the article in no text or the reference names no article
 
 Writes data/model/state/findings.jsonl.gz (one finding per line) and
 data/model/state/findings-summary.json.
