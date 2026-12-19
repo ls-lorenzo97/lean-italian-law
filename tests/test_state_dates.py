@@ -377,15 +377,17 @@ def test_an_article_no_text_of_the_act_has_is_asked_at_the_acts_own_address():
 
 @pytest.mark.parametrize("run", [["--replay"], ["--replay", "--write"], ["--list"], ["--all"], ["--sample", "1"]])
 def test_findings_that_do_not_say_the_text_of_the_cited_article_stop_every_run(tmp_path, monkeypatch, run):
-    # a findings file made before #23 has no target_part. Read as "placed in no text", every row of it would get
+    # a findings file made before #14 has no target_part. Read as "placed in no text", every row of it would get
     # that reason with no request, and --all would write it for every reference
     for name in ("DATES", "DATES_PAGES"):
         monkeypatch.setattr(F, name, str(tmp_path / os.path.basename(getattr(F, name))))
     monkeypatch.setattr(DT, "load_rows", lambda: [dict(ROW, target_part="0"), ROW])
     monkeypatch.setattr(DT, "Site", None)
     monkeypatch.setattr(sys, "argv", ["dates.py", *run])
-    with pytest.raises(SystemExit, match="do not say in which text of the cited act the cited article stands"):
+    with pytest.raises(SystemExit, match="do not say in which text of the cited act the cited article stands") as e:
         DT.main()
+    # the way out names the tools that make the findings again, the one that writes the published file too
+    assert all("tools/state/" + t in str(e.value) for t in ("refs.py", "findings.py", "gen_lean.py"))
     assert os.listdir(tmp_path) == []
 
 
@@ -398,6 +400,10 @@ def test_a_cited_article_the_tools_placed_in_no_text_is_not_asked_at_the_acts_ow
     got = DT.date_of(dict(REF, target_part=None), site, D)
     assert got["undated"] == "cited article placed in no text of its act, not read" and site.log == []
     assert not any(got[c] for c in ("text_from", "words_from", "target_ended", "timing_text", "timing_words"))
+    # a reference that does not say the text of the cited article is a mistake of the caller, not an article
+    # placed in no text
+    with pytest.raises(KeyError):
+        DT.date_of({k: v for k, v in REF.items() if k != "target_part"}, site, D)
     # the citing article in an annexed text is said first, as before
     assert DT.date_of(dict(REF, citing_part=3, target_part=None), site, D)["undated"] == (
         "citing article in an annexed text, not read")

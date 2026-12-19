@@ -348,20 +348,28 @@ the tools placed in no text of it, and when a cited comma stands in a version th
 
 A page is asked only at an act's own address. The key says in which text the citing article stands,
 the findings say it of the cited one (`target_part`, #14), and `references()` takes it from them
-(#25). Where the tools placed the cited article in no text there are two cases. No text of the act
-has the article (*cites an article the act never had*): the act's own address is the only one that
-could show it, and is asked. Or the act is repealed in full and the tools chose none of its texts:
-"art. 2 del regolamento approvato con regio decreto 6 febbraio 1933, n. 391" may be art. 2 of the
-decree or of the regulation, the decree's own address can answer with the one that is not cited,
-and the article is not read. A reading that asked no page says why, and `--sample` and `--all` make
-it again once the reason no longer holds.
+(#25). Where the tools placed the cited article in no text there are two cases. The row *cites an
+article the act never had*: no text of the act has the article, the act's own address is the only
+one that could show it, and is asked. Or the row cites an act repealed in full, where the tools stop
+at the act and do not judge the article: the article is not read. The findings do not say why no
+text was chosen there, and there are three reasons (`choose_part` in `tools/state/refs.py`). The
+article stands in more than one text of the act: "art. 2 del regolamento approvato con regio decreto
+6 febbraio 1933, n. 391", where the decree has an art. 2 and the regulation annexed to it has one.
+Or the act has a text the tools could not split, an article whose number they could not read, or
+approves a text the model lacks. Or no text of the act has the article. For the first two the act's
+own address can answer with another article of that number. The third is like an article the act
+never had, and would be asked if the findings told the three apart: they do not, so none is asked.
+When #25 was made the findings had 266 such rows, and the tools' choice made again on the model gave
+43 of the first kind, 193 of the second and 30 of the third. A reading that asked no page says why,
+and `--sample` and `--all` make it again once the reason no longer holds.
 
-Before #25 the reader asked the act's own address whatever the text. 29 readings in the file had
-been made that way, 21 of an article in an annexed text and 8 of one in an act repealed in full
-that the tools placed in no text: 27 said "cited article shown neither on D nor in the original
-text", and the 2 that cite art. 2 of the regulation of r.d. 391/1933 carried a date, the day the
-whole decree was repealed. All 29 are decided again with no request and carry the reason. The two
-dates are not kept: the page read was not shown to be the page of the cited article.
+Before #25 the reader asked the act's own address whatever the text. Of the 331 readings of rows
+dated now, 29 had been made that way: 21 of an article in an annexed text and 8 of one in an act
+repealed in full that the tools placed in no text. 27 said "cited article shown neither on D nor in
+the original text". The 2 that cite art. 2 of the regulation of r.d. 391/1933 carried a date, the
+day the whole decree was repealed, read on the page of the decree's own art. 2, which is not the
+cited article. All 29 are decided again with no request and carry the reason, and the two dates are
+not kept.
 
 Normattiva dates a version per article, so `text_from` moves whenever any comma of the citing article
 changes; `words_from` does not. Where they differ, `timing_words` dates the words. In

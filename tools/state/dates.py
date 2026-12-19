@@ -15,10 +15,13 @@
                                                         and --write keeps it as it is.
                                                         With nothing changed the files stay as they were,
                                                         byte for byte.
-  python3 -I tools/state/dates.py --sample 300          read a sample of the references not yet read
+  python3 -I tools/state/dates.py --sample 300          read a sample of the references to read
                                                         (seed 20261213 unless --seed)
-  python3 -I tools/state/dates.py --all                 read every reference data/state-dates.jsonl lacks
-  python3 -I tools/state/dates.py --list                only list the references it lacks
+  python3 -I tools/state/dates.py --all                 read every reference to read
+  python3 -I tools/state/dates.py --list                only list the references to read
+
+A reference is to read when data/state-dates.jsonl has no reading of it, or has one that asked no page for
+a reason that no longer holds. A reference to read may ask no page: its reading is then the reason why.
 
 With no option it refuses: reading every reference is tens of thousands of requests, and reproducing the
 published file needs none, since findings.py reads the committed readings.
@@ -27,10 +30,14 @@ A page is asked only at an act's own address. The findings say in which text of 
 article stands (target_part, #14; the key says it of the citing one), and references() takes it from them
 (#25). An article in an annexed text is not read: Normattiva addresses an annexed text as "<act>:N~artA",
 and that the model's ~annN is its :N is not shown. Where the tools placed the cited article in no text,
-two cases. No text of the act has it (article-missing): the act's own address is the only one that could
-show it, and is asked. The act is repealed in full and the tools chose none of its texts: the article is
-not read, since the act's own address can answer with another article of that number. A reading that
-asked no page says why (unasked), and is made again by --sample and --all once the reason no longer holds.
+two cases. The result is article-missing: no text of the act has the article, the act's own address is the
+only one that could show it, and is asked. Any other result (today only act-repealed, where the tools stop
+at the act and do not judge the article): the article is not read. The findings do not say why no text
+was chosen there (choose_part in refs.py): the article stands in several texts of the act, or the act has
+a text the tools could not split or lack, and the act's own address can answer with another article of
+that number; or no text has the article, as with article-missing. The last would be asked if the findings
+told them apart: they do not, so none is.
+A reading that asked no page says why (unasked), and is made again once the reason no longer holds.
 A findings file that has no target_part (made before #14) stops every run.
 
 timing (findings.py) compares the citing act's date with the date of the repealing act. That is the
@@ -329,12 +336,14 @@ def walk_back(src, urn, article, start, holds):
 def unasked(ref: dict):
     """Why no page is asked for a reference, or None where its pages are asked. Normattiva addresses an annexed
     text as "<act>:N~artA"; that our ~annN is its :N is not shown, and the act's own address serves another
-    article. An article the tools placed in no text of an act repealed in full ("art. 2 del regolamento
-    approvato con regio decreto ...") may be the decree's or the regulation's: the decree's own address can
-    answer with the one that is not cited."""
-    if ref.get("citing_part") or ref.get("target_part"):
-        return ("citing" if ref.get("citing_part") else "cited") + " article in an annexed text, not read"
-    return NO_TEXT if ref.get("target_part") is None else None
+    article. An article the tools placed in no text (target_part None, see references) may stand in more than
+    one: r.d. 391/1933 has an art. 2 and the regulation annexed to it has one, "art. 2 del regolamento approvato
+    con regio decreto ..." is the regulation's, and the decree's own address answers with the decree's. A
+    reference says both texts: one that lacks either is the caller's mistake (KeyError)."""
+    citing, cited = ref["citing_part"], ref["target_part"]
+    if citing or cited:
+        return ("citing" if citing else "cited") + " article in an annexed text, not read"
+    return NO_TEXT if cited is None else None
 
 
 def date_of(ref: dict, src, D: dt.date) -> dict:
@@ -468,8 +477,10 @@ def references(rows: list) -> list:
     """[(key, reference)] for every finding it dates (findings.dated), in the order of the findings. The text of
     the citing article is in the key; the text of the cited one is the finding's target_part: a number in the
     model, its text in the published file ("0" is the act's own articles there, "" no text). Where the tools
-    placed the article in no text: 0 if no text of the act has it (article-missing: the act's own address is
-    the only one that could show it), None otherwise (the act is repealed in full and they chose no text)."""
+    placed the article in no text: 0 if the result is article-missing (no text of the act has the article, and
+    the act's own address is the only one that could show it), None for any other result (today act-repealed
+    only: the findings do not say whether the article is in several texts, in one the tools could not split,
+    or in none)."""
     out = []
     for r in filter(findings.dated, rows):
         d, tc = findings._list(r["d"]), findings._list(r.get("target_comma"))
@@ -567,7 +578,7 @@ def redecide(doc: dict, refs: dict) -> tuple:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", type=int)
-    ap.add_argument("--all", action="store_true", help="read every reference the readings lack")
+    ap.add_argument("--all", action="store_true", help="read every reference to read (see the top of this file)")
     ap.add_argument("--seed", type=int, default=20261213)
     ap.add_argument("--on", help="D, the day the pages are asked for (default: the file's, else today)")
     ap.add_argument("--list", action="store_true")
@@ -578,7 +589,7 @@ def main() -> None:
     if any("target_part" not in r for r in rows):
         sys.exit("the findings do not say in which text of the cited act the cited article stands (target_part, #14): "
                  "they were made before it, and every cited article would be taken for one placed in no text; make "
-                 "them again (tools/state/refs.py, tools/state/findings.py)")
+                 "them again (tools/state/refs.py, tools/state/findings.py, tools/state/gen_lean.py)")
     refs = references(rows)
     dated_now, any_row = {k for k, _ in refs}, {r["key"] for r in rows}
     orphans = [r["key"] for r in doc["references"] if r["key"] not in any_row]
