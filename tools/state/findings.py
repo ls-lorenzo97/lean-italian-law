@@ -288,12 +288,13 @@ def join_dates(rows: list, dates: dict) -> None:
 
 
 def load_dates(path: str = DATES) -> dict:
-    """The dates of each reference, read by tools/state/dates.py: key -> {column: value}."""
+    """The dates of each reference, read by tools/state/dates.py: key -> {column: value}, and under "asked" how
+    many pages the reading asked (none where it says why no page is asked)."""
     if not os.path.exists(path):
         return {}
     with open(path, encoding="utf-8") as f:
         rows = [json.loads(line) for line in f]
-    return {r["key"]: {c: r.get(c) for c in DATE_COLUMNS} for r in rows}
+    return {r["key"]: {c: r.get(c) for c in DATE_COLUMNS} | {"asked": len(r.get("reads") or [])} for r in rows}
 
 
 def timing_of(res: str, citing_date: str, rdate, confirmed: bool, inserted: bool, in_force) -> str:

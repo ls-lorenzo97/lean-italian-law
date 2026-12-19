@@ -131,7 +131,8 @@ def cured_readings(rows: list, cures: dict) -> str:
 
 
 def dates_read(rows: list) -> str:
-    """How many of the references tools/state/dates.py dates have a reading, and how many of those a date."""
+    """How many of the references tools/state/dates.py dates have a reading, how many of the readings asked a
+    page (one of an article in an annexed text, or placed in no text, asks none), and how many have a date."""
     keys = [r["key"] for r in rows if F.dated(r)]
     got = F.load_dates()
     read = [got[k] for k in keys if k in got]
@@ -139,9 +140,12 @@ def dates_read(rows: list) -> str:
         return ""
     lost = len(set(got) - {r["key"] for r in rows})
     kept = len(got) - len(read) - lost
+    asked = sum(1 for d in read if d["asked"])
+    none = len(read) - asked
     return (f"Dates (tools/state/dates.py): {fmt(len(read))} of the {fmt(len(keys))} faults whose target names an "
-            f"article are read on Normattiva's article pages (data/state-dates.jsonl), and "
-            f"{fmt(sum(1 for d in read if d['target_ended']))} of them have the day the cited provision ended."
+            f"article have a reading (data/state-dates.jsonl): {fmt(asked)} asked Normattiva's article pages, and "
+            f"{fmt(sum(1 for d in read if d['target_ended']))} of them have the day the cited provision ended"
+            + (f"; {fmt(none)} asked no page, and say{'s' * (none == 1)} why" if none else "") + "."
             + (f" {fmt(kept)} more reading{'s' * (kept > 1)}, of rows not dated now, stay{'s' * (kept == 1)} in the "
                f"file." if kept else "")
             + (f" {fmt(lost)} reading{' is' if lost == 1 else 's are'} in no row of the findings." if lost else ""))
