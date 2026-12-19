@@ -656,7 +656,8 @@ positive** (with the reason), **doubtful** or **not verifiable**.
   [`results/state/sample.json`](../results/state/sample.json). A reading names its row by the row's
   key. Where the tools no longer report the row, the reading says so (`gone`, with the reason); a
   key that names no row, in a reading that does not say so, stops the tools, since the row may be
-  there under another key. The record of each download (address,
+  there under another key, and so does a reading that says so of a key that is a row. The record of
+  each download (address,
   size, SHA-256) is in [`data/sources-state-sample.json`](../data/sources-state-sample.json); the
   texts themselves are not committed.
 

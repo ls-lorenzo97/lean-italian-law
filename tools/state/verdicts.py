@@ -176,7 +176,8 @@ def read_groups(pub: dict, v: dict) -> set:
     by its key, as a row that left a sample does (refkey.named): the provision was read all the same. A key that
     names no row stops the draw until its reading says the row is gone or is written by the key the row has now:
     by its old key a row under another key would name another group, and the group read would come back into
-    the draw. A key that names neither a row nor a provision stops it too."""
+    the draw. A reading that says so of a key that is a row stops it too, and so does a key that names neither
+    a row nor a provision. Every such reading of the two files is named, with its file."""
     tier = HELD_OUT["tier"] + ":"
     in_tier = {group_of(r) for cat, rows in pub.items() if cat.startswith(tier) for r in rows.values()}
     by_key = {k: group_of(r) for cat, rows in pub.items() if not cat.startswith("text:") for k, r in rows.items()}
@@ -192,13 +193,18 @@ def read_groups(pub: dict, v: dict) -> set:
     for r in v.get("held_out", {}).get("read_before", []):
         out.add(by_key.get(r["key"]) or "|".join(r["key"].split("|")[3:6]))
     by_row_key = {r["key"]: group_of(r) for r in findings_rows()}
+    bad = []
     for path in (TUNING, SAMPLE_READ):
         with open(path, encoding="utf-8") as f:
-            for r in json.load(f)["rows"]:
-                try:
-                    out.add("|".join(refkey.named(r["key"])) if refkey.gone(r, by_row_key) else by_row_key[r["key"]])
-                except ValueError as e:
-                    raise SystemExit(f"{os.path.basename(path)}: {e}")
+            rows = json.load(f)["rows"]
+        try:
+            lost = refkey.gone_rows(rows, by_row_key)
+            out |= {"|".join(refkey.named(k)) for k in sorted(lost)}
+            out |= {by_row_key[r["key"]] for r in rows if r["key"] not in lost}
+        except ValueError as e:
+            bad += [f"{os.path.basename(path)}: {line}" for line in str(e).splitlines()]
+    if bad:
+        raise SystemExit("\n".join(bad))
     return out & in_tier
 
 

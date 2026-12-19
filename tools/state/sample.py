@@ -32,7 +32,8 @@ in the fault tier of results/state/findings.csv, scales them to the population t
 from, and sets the result against the size of the tier now; it also gives the verdicts of the rows
 that left. A reading whose row the tools no longer report says so ("gone", with the reason), and is
 counted on its own; a reading whose key names no row and that does not say so stops the tool, since
-the row may be there under another key (tools/state/refkey.py, gone).
+the row may be there under another key, and so does a reading that says so of a key that is a row
+(tools/state/refkey.py, gone). Every such reading is named.
 """
 import csv
 import hashlib
@@ -108,7 +109,8 @@ def era(key: str) -> str:
 
 def share(k: int, n: int, population: int) -> dict:
     """A share with its Wilson interval, as computed: a page rounds it once, to the decimal it prints. Rounded
-    here first, the digit printed could move (5,028 of 22,804 is 22.049%; kept as 0.2205 it was printed 22.1%)."""
+    here first, the digit printed could move, as it did for a share of the tier (now): 5,028 of 22,804 is
+    22.049%, and kept as 0.2205 it was printed 22.1%."""
     p, lo, hi = wilson(k, n)
     return {"k": k, "n": n, "share": p, "low": lo, "high": hi,
             "estimate": round(p * population), "estimate_low": round(lo * population),
@@ -193,7 +195,7 @@ def now(doc: dict, findings: list) -> dict:
     row is not taken for one, since the row may be there under another key."""
     tier = {r["key"]: r["tier"] for r in findings}
     rows, n, pop = doc["rows"], len(doc["rows"]), sum(doc["population"].values())
-    lost = {r["key"] for r in rows if refkey.gone(r, tier)}
+    lost = refkey.gone_rows(rows, tier)
     still = lambda r: tier.get(r["key"]) == "fault"  # noqa: E731
     size = {}
     for r in findings:
@@ -241,17 +243,26 @@ def load_findings(path: str = FINDINGS) -> list:
         return list(csv.DictReader(f))
 
 
+def summary() -> dict:
+    """The summary of the committed readings against the committed findings. A reading the tools cannot take
+    (check_readings, refkey.gone) stops the run, and every such reading is named."""
+    doc = json.load(open(READINGS, encoding="utf-8"))
+    try:
+        return summarize(doc, load_findings())
+    except ValueError as e:
+        sys.exit("\n".join(f"data/state-sample.json: {line}" for line in str(e).splitlines()))
+
+
 def render() -> str:
     """results/state/sample.json: the readings, and where their rows sit in results/state/findings.csv now
     (so it is written again after the findings, before the report)."""
-    doc = json.load(open(READINGS, encoding="utf-8"))
-    return json.dumps(summarize(doc, load_findings()), ensure_ascii=False, indent=1) + "\n"
+    return json.dumps(summary(), ensure_ascii=False, indent=1) + "\n"
 
 
 def main() -> None:
     args = sys.argv[1:]
     if "--tiers" in args:
-        got = summarize(json.load(open(READINGS, encoding="utf-8")), load_findings())["now"]
+        got = summary()["now"]
         print(json.dumps({k: got[k] for k in ("in_tier", "no_longer_found")}, ensure_ascii=False, indent=1))
         return
     if "--draw" in args:

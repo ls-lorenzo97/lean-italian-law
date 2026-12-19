@@ -153,6 +153,23 @@ def test_a_reading_names_a_row_of_the_findings_or_says_that_its_row_is_gone():
     assert "now" not in S.summarize(doc(rows))  # with no findings at hand nothing is asked of the readings
 
 
+def test_the_tool_names_every_reading_it_cannot_take_and_stops_with_no_traceback(tmp_path, monkeypatch):
+    # --tiers is what one runs after the findings are made again, to see where the sample's rows are now
+    rows = [reading(1, "confirmed"), reading(2, "false positive", "misread"), reading(3, "confirmed")]
+    (tmp_path / "readings.json").write_text(json.dumps(doc(rows)))
+    monkeypatch.setattr(S, "READINGS", str(tmp_path / "readings.json"))
+    monkeypatch.setattr(S, "load_findings", lambda: [{"key": rows[0]["key"], "tier": "fault", "result": "act-repealed"}])
+    for args in (["--tiers"], ["--check"], []):
+        monkeypatch.setattr(S, "OUT", str(tmp_path / "out.json"))
+        monkeypatch.setattr(sys, "argv", ["sample.py", *args])
+        with pytest.raises(SystemExit) as e:
+            S.main()
+        said = str(e.value).splitlines()
+        assert [x.split(" names no row")[0] for x in said] == ["data/state-sample.json: " + rows[1]["key"],
+                                                              "data/state-sample.json: " + rows[2]["key"]]
+        assert not os.path.exists(tmp_path / "out.json")
+
+
 def test_a_share_is_kept_as_it_is_computed_and_a_page_rounds_it_once():
     # 5,028 of 22,804 is 22.049%: kept at four places it was 0.2205, and the page printed 22.1%. Kept at six places
     # 4,595 of 22,804, 20.14997%, would still be printed 20.2%. A share is not rounded before the page rounds it
@@ -167,7 +184,15 @@ def test_a_share_is_kept_as_it_is_computed_and_a_page_rounds_it_once():
     assert (b["k"], b["estimate"]) == (39, 5028)
     assert report.pct(b["of_tier"]) == "22.0%" and b["of_tier"] == 5028 / 22804
     assert report.pct(b["share"]) == "19.5%" and report.pct(b["low"]) == "14.6%" and report.pct(b["high"]) == "25.5%"
-    assert b["share"] == 39 / 200 and b["low"] < b["share"] < b["high"]
+    # the interval and the shares by era are as computed too: no value of them is one rounded to a few places
+    assert (b["share"], b["low"], b["high"]) == S.wilson(39, 200)
+    assert b["low"] != round(b["low"], 12) and b["high"] != round(b["high"], 12)
+    assert b["of_tier_low"] == b["estimate_low"] / 22804 and b["of_tier_high"] == b["estimate_high"] / 22804
+    all_of = S.summarize(d)
+    assert all_of["shares"]["confirmed"]["low"] == S.wilson(39, 200)[1]
+    era = next(e for e in all_of["by_era"].values() if e["read"])
+    assert (era["share"], era["low"], era["high"]) == S.wilson(era["confirmed"], era["read"])
+    assert era["low"] != round(era["low"], 12)
     d["population"] = {"act-repealed": 22975}
     rows[39]["verdict"], rows[39]["kind"] = "confirmed", ""
     b = S.summarize(d, findings)["now"]["shares"]["confirmed"]
@@ -224,10 +249,10 @@ def test_the_committed_readings_fit_the_grid_and_the_allocation():
 
 
 def test_no_reading_names_its_row_by_the_key_it_had_before_the_text_of_the_target_was_in_it():
-    # a reading is joined to its row by the key, and one whose key names no row is counted as gone from the tier
-    # (now.no_longer_found): the estimate over the tier falls with it. Since #14 the key says in which text of the
-    # cited act the article stands. A reading that kept the key without it would be counted as gone though its row
-    # is there; a row that is gone because the tools no longer report it is another matter, and is not looked at here
+    # a reading is joined to its row by the key. Since #14 the key says in which text of the cited act the article
+    # stands. A reading that kept the key without it would name no row though its row is there; the tool stops at
+    # such a key (refkey.gone), and this says which keys are of that kind. A row that is gone because the tools no
+    # longer report it is another matter (its reading says so), and is not looked at here
     with open(S.READINGS, encoding="utf-8") as f:
         rows = json.load(f)["rows"]
     keys = {r["key"] for r in S.load_findings()}

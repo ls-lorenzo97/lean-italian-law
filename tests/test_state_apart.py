@@ -543,6 +543,9 @@ def test_the_readings_the_expired_rules_were_tuned_on_are_kept_and_their_false_p
     for r in rows:
         assert r["pattern"] in ("one-off", "deadline", "closed class", "past years"), r["key"]
         assert r["verdict"] in ("confirmed", "false positive"), r["key"]
+        if r.get("gone"):  # the tools no longer report the row, and its reading says so: no rule is tried on it
+            assert r["key"] not in tier, f"{r['key']}: said to be gone, and it is a row of the findings"
+            continue
         assert r["key"] in tier, f"{r['key']}: no longer a finding"
         if r["verdict"] == "false positive":  # the rules were narrowed on these: none may come back
             assert r["note"] and tier[r["key"]] == "fault", r["key"]

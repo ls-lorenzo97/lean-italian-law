@@ -1061,8 +1061,12 @@ def test_the_groups_read_before_the_held_out_draw_come_from_every_earlier_readin
     # read against the text in force, repeats included; not the held-out sample itself, and only the tier's groups
     assert V.read_groups(pub, v) == {"t1||", "t9||", "t2||", "t4||", "t5||", "t6||", "t7||"}
     (tmp_path / "sample.json").write_text(json.dumps({"rows": [{"key": "gone"}]}))
-    with pytest.raises(SystemExit):
-        V.read_groups(pub, v)  # a reading that names neither a row nor a provision would be left out unseen
+    with pytest.raises(SystemExit, match="sample.json: gone names no row of the findings"):
+        V.read_groups(pub, v)
+    # said to be gone, a key that is not the key of a reference names no provision: it would be left out unseen
+    (tmp_path / "sample.json").write_text(json.dumps({"rows": [{"key": "gone", "gone": "the tools no longer report it"}]}))
+    with pytest.raises(SystemExit, match="sample.json: not the key of a reference: 'gone'"):
+        V.read_groups(pub, v)
 
 
 def test_a_reading_whose_row_is_no_longer_a_finding_still_names_its_group(tmp_path, monkeypatch):
@@ -1133,6 +1137,26 @@ def test_a_reading_that_names_no_row_stops_the_draw_until_it_says_its_row_is_gon
     # and a reading can't say that a row of the findings is gone
     with pytest.raises(SystemExit, match="is said to be gone, and it is a row of the findings"):
         groups({"key": there, "gone": "the tools no longer report it"})
+
+
+def test_every_reading_that_names_no_row_is_named_at_once_with_its_file(tmp_path, monkeypatch):
+    # after the findings are made again several rows may have gone or changed key: one run says them all
+    row = {"id": "S1", "key": "legge:1960-01-01;5~art8->legge:1900-01-01;1~art5", "target": "legge:1900-01-01;1",
+           "d": "[5, 0, 0, 0]", "target_comma": ""}
+    monkeypatch.setattr(V, "findings_rows", lambda: [row])
+    missing = ["legge:1960-01-01;5~art8->legge:1900-01-01;1~art6", "legge:1960-01-01;5~art8->legge:1900-01-01;1~art7",
+               "legge:1960-01-01;5~art8->legge:1900-01-01;1~art8"]
+    (tmp_path / "tuning.json").write_text(json.dumps({"rows": [{"key": missing[0]}, {"key": row["key"]}]}))
+    (tmp_path / "sample.json").write_text(json.dumps({"rows": [{"key": missing[1]}, {"key": row["key"], "gone": "why"},
+                                                               {"key": missing[2]}]}))
+    monkeypatch.setattr(V, "TUNING", str(tmp_path / "tuning.json"))
+    monkeypatch.setattr(V, "SAMPLE_READ", str(tmp_path / "sample.json"))
+    with pytest.raises(SystemExit) as e:
+        V.read_groups({"expired:article-repealed": {"a1": row}}, {"categories": {}})
+    said = str(e.value).splitlines()
+    assert [x.split(" names no row")[0] for x in said if " names no row of the findings" in x] == [
+        "tuning.json: " + missing[0], "sample.json: " + missing[1], "sample.json: " + missing[2]]
+    assert f"sample.json: {row['key']} is said to be gone, and it is a row of the findings" in said and len(said) == 4
 
 
 def test_the_held_out_sample_can_be_recorded_again_and_a_new_seed_starts_a_new_round(tmp_path, monkeypatch):
