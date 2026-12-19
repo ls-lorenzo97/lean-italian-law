@@ -773,10 +773,14 @@ this way.
 - The words `tools/state/dates.py` searches start from the occurrence of the target's number nearest
   character 160 of the context, since the published file does not say where in the context the
   reference stands. Where the article begins less than 160 characters before the reference, the
-  nearest occurrence can be another number of the same sentence: in S001615 the "15" of "15 luglio
-  1906", in S011095 the art. 9 of the next act cited, in S026350 the "3" of "3 dicembre 1948". In all
-  three the words still hold the number of the cited act. Their dates were not checked against the
-  pages again.
+  nearest occurrence can be another number of the same sentence: the "15" of "15 luglio 1906" in
+  `decreto.luogotenenziale:1919-05-01;1100~art1->legge:1901-12-26;518~art15`, the art. 9 of the next
+  act cited in
+  `legge:1960-03-03;167~art1->decreto.legislativo.del.capo.provvisorio.dello.stato:1947-12-14;1598~art9`,
+  the "3" of "3 dicembre 1948" in
+  `legge:1990-05-02;102~art11~com6->decreto.legge:1948-10-06;1199~art3`. In all three the words still
+  hold the number of the cited act. Their dates were not checked against the pages again. The rows are
+  named by key: the number of a row in the file moves when a row before it goes or comes.
 - A reference that was born broken is not always a slip. A law can name a repealed text on purpose
   without any of the clauses the extractor knows (a tax rule for past years, a pension computed
   under the old law). The fault says the words name dead text, not that the legislator erred.
