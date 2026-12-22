@@ -41830,7 +41830,6 @@ import RegionGen
 #print axioms RegionGen.Targets.LeggeRegionalePuglia36_2016_12_19.commaRepealed_exact
 #print axioms RegionGen.Targets.LeggeRegionalePuglia40_2016_12_30.p0_wf
 #print axioms RegionGen.Targets.LeggeRegionalePuglia40_2016_12_30.p1_wf
-#print axioms RegionGen.Targets.LeggeRegionalePuglia40_2016_12_30.p2_wf
 #print axioms RegionGen.Targets.LeggeRegionalePuglia40_2016_12_30.missing_exact
 #print axioms RegionGen.Targets.LeggeRegionalePuglia40_2016_12_30.repealed_exact
 #print axioms RegionGen.Targets.LeggeRegionalePuglia41_2016_12_30.p0_wf
@@ -42602,8 +42601,6 @@ import RegionGen
 #print axioms RegionGen.Targets.LeggeRegionalePuglia51_2021_12_30.p0_wf
 #print axioms RegionGen.Targets.LeggeRegionalePuglia51_2021_12_30.t0_aligned
 #print axioms RegionGen.Targets.LeggeRegionalePuglia51_2021_12_30.p1_wf
-#print axioms RegionGen.Targets.LeggeRegionalePuglia51_2021_12_30.t1_aligned
-#print axioms RegionGen.Targets.LeggeRegionalePuglia51_2021_12_30.p2_wf
 #print axioms RegionGen.Targets.LeggeRegionalePuglia51_2021_12_30.missing_exact
 #print axioms RegionGen.Targets.LeggeRegionalePuglia51_2021_12_30.repealed_exact
 #print axioms RegionGen.Targets.LeggeRegionalePuglia51_2021_12_30.commaMissing_exact
