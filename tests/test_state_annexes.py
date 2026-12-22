@@ -71,6 +71,17 @@ def test_the_links_of_the_opening_and_of_the_article_keep_their_words():
         assert (art["c"][0]["t"][s:e], h) == (words, href)
 
 
+def test_a_link_that_runs_into_the_label_keeps_the_words_before_it():
+    # d.P.R. 7 agosto 1968, n. 1116: the link of the source ends inside "Art. 1"
+    href = "/akn/it/act/legge/stato/1965-04-23/458/!main"
+    act = _act(("Statuto-art. 1", f'Ente istituito con <ref href="{href}">legge 23 aprile 1965, n. 458\n\nArt. 1</ref>.\n\n'
+                                  f'La <ref href="{href}">legge n. 458</ref> si applica.'))
+    opening, first = act["parts"][1]["articles"]
+    t = opening["c"][0]["t"]
+    assert opening["c"][0]["r"] == [[t.index("legge"), len(t), href]] and t.endswith("n. 458")
+    assert first["c"][0]["r"] == [[3, 15, href]]
+
+
 def test_an_article_after_the_heading_of_a_section_is_read_in_its_place():
     # d.P.R. 25 settembre 1955, n. 1038: "Gestione." stands before art. 6 of the statute
     act = _act(("Statuto-art. 5", "Art. 5.\n\nIl consiglio delibera."), ("Statuto-art. 6", "Gestione.\n\nArt. 6.\n\nL'Ente provvede."),
@@ -105,6 +116,15 @@ def test_the_first_article_of_an_agreement_can_be_labelled_in_words():
     assert P.doc_article("Convenzione-art. 2", t, [])[1]["d"][0] == 2
 
 
+def test_the_article_an_amendment_quotes_is_not_the_one_it_stands_in():
+    # l. 9 febbraio 1982, n. 106: "ART. I" is the article, and "Art. 1" the one it writes anew in another text
+    t = "Regolamento aggiuntivo.\n\nART. I\n\nL'articolo 1 del regolamento e' sostituito:\n\nArt. 1.\n\nIl presente regolamento."
+    assert P.doc_article("Regolamento aggiuntivo-art. 1", t, []) is None
+    # after the label it is the quoted one
+    t = "Regolamento aggiuntivo.\n\nArt. 1.\n\nL'articolo I del regolamento e' sostituito:\n\nART. I\n\nIl presente regolamento."
+    assert P.doc_article("Regolamento aggiuntivo-art. 1", t, [])[1]["d"][0] == 1
+
+
 def test_a_text_that_holds_the_next_article_too_is_not_one_article():
     # l. 30 luglio 1998, n. 290: "Allegato A - art. 1" holds the four articles of a protocol
     t = "Protocollo sulle armi laser.\n\nArticolo 1\nE' proibito l'uso.\n\nArticolo 2\nLe Parti prendono ogni precauzione."
@@ -122,6 +142,19 @@ def test_the_first_article_of_a_second_text_of_the_same_name_stays_apart():
     # nor where the art. 1 of the first was not read
     act = _act(("Accordo-art. 2", "Art. 2.\n\nDura un anno."), ("Accordo-art. 1", "Accordo di transito.\n\nArt. 1.\n\nIl transito e' libero."))
     assert _shape(act) == [("Accordo", [2]), ("Accordo-art. 1", [None])]
+    # nor an article of the number the part ends with
+    act = _act(("Accordo-art. 1", "Art. 1.\n\nLa pesca e' libera."), ("Accordo-art. 2", "Art. 2.\n\nDura un anno."),
+               ("Accordo-art. 2", "Accordo di transito.\n\nArt. 2.\n\nDura due anni."))
+    assert _shape(act) == [("Accordo", [1, 2]), ("Accordo-art. 2", [None])]
+
+
+def test_the_articles_after_the_first_of_a_second_text_go_with_it():
+    # l. 6 dicembre 1993, n. 570: two protocols, one with Spain, of one article, and one with Portugal
+    act = _act(("Protocollo - art. 1", "Protocollo con la Spagna.\n\nArt. 1.\n\nLa Spagna aderisce."),
+               ("Protocollo - art. 1", "Protocollo con il Portogallo.\n\nArt. 1.\n\nIl Portogallo aderisce."),
+               ("Protocollo - art. 2", "Art. 2.\n\nIl Portogallo e l'Italia si consultano."))
+    assert _shape(act) == [("Protocollo", [None, 1]), ("Protocollo", [None, 1, 2])]
+    assert act["parts"][2]["articles"][1]["c"][0]["t"] == "Il Portogallo aderisce."
 
 
 def test_a_second_text_without_words_before_its_label_is_put_as_before():

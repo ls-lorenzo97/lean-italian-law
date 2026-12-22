@@ -25,7 +25,8 @@ Each line is one act:
 
 and each article:
 
-  e        AKN eId ("art_16-bis"), n: its number as printed ("Art. 16-bis."),
+  e        AKN eId ("art_16-bis"), n: its number as printed ("Art. 16-bis."; "Art. 1" too
+           where the source serves the article apart and prints "ART. 1" or "Articolo primo"),
   d        designation [num, latin rank, dot, slash] or null ("Articolo unico")
   h        heading
   c        commi: [{"n": "2-bis.", "e": eId, "t": text,
@@ -444,6 +445,7 @@ _DOC_LABEL = re.compile(r"^[ \t(]*(?:ART(?:ICOLO)?|Art(?:icolo)?)\.?[ \t]*(\d+(?
 # agreements put it in words ("Article premier") and number the others: read only where the doc is named after art. 1.
 # "Articolo I" is not taken: the articles after it are II, III, ... and are not read
 _FIRST_LABEL = re.compile(r"^[ \t(]*(?:ART(?:ICOLO)?|Art(?:icolo)?)\.?[ \t]*([Pp]rimo|PRIMO)[ \t]*[.)]*[ \t]*$", re.M)
+_ROMAN_LABEL = re.compile(r"^[ \t(]*(?:ART(?:ICOLO)?|Art(?:icolo)?)\.?[ \t]*[IVXLC]+[ \t]*[.)]*[ \t]*$", re.M)
 _HEAD = re.compile(r"^[ \t]*(\(\(?)?[ \t]*(\d+(?:[ \t\-]*[a-z]+)?)\.(?=\s)", re.M)
 
 
@@ -497,6 +499,8 @@ def _named_label(t: str, number: str):
     at = next((i for i, (d, _) in enumerate(labels) if d == want), None)
     if at is None or at + 1 < len(labels) and labels[at + 1][0] == (want[0] + 1, 0, 0, 0):
         return None
+    if _ROMAN_LABEL.search(t, 0, labels[at][1].start()):
+        return None  # "ART. I" is the article, and the label found is of an article it quotes
     return labels[at][1]
 
 
@@ -581,22 +585,28 @@ def doc_article(name: str, t: str, r: list):
     if "((" in full:
         art["ins"] = True
     if opening:
-        art["_opening"] = _no_article(opening, [x for x in r if x[1] <= len(opening)])
+        art["_opening"] = _no_article(opening, [[a, min(b, len(opening)), h] for a, b, h in r if a < len(opening)])
     return prefix, art
 
 
 def add_doc(parts: list, doc_parts: dict, prefix: str, art: dict) -> bool:
-    """Put the article of a one-article <doc> in the part of its annex. False, and nothing is put, where it has
-    an opening and the part already holds an article of its number or a later one: a second text of the same name
-    begins there (two agreements, each "Accordo"), and its article is not one of the first."""
+    """Put the article of a one-article <doc> in the part of its annex, after the ones already there.
+
+    An article with an opening, where the part holds one of its number or a later one, begins a second text of the
+    same name (two agreements, each "Accordo"). Where the part holds that article alone, the second text has a part
+    of its own, and the articles to come go there. Elsewhere False, and nothing is put: the articles to come,
+    of either text, go on being put in the first part."""
     opening = art.pop("_opening", None)
-    arts = parts[doc_parts[prefix]]["articles"] if prefix in doc_parts else []
-    if opening and any(x.get("d") and tuple(x["d"]) >= tuple(art["d"]) for x in arts):
+    at, d = doc_parts.get(prefix), tuple(art["d"])
+    there = [tuple(x["d"]) for x in parts[at]["articles"] if x.get("d")] if at is not None else []
+    if opening and there == [d]:
+        at = None
+    elif opening and any(x >= d for x in there):
         return False
-    if prefix not in doc_parts:
-        doc_parts[prefix] = len(parts)
-        parts.append({"name": prefix, "articles": arts, "docs": True})
-    arts.extend([opening, art] if opening else [art])
+    if at is None:
+        at = doc_parts[prefix] = len(parts)
+        parts.append({"name": prefix, "articles": [], "docs": True})
+    parts[at]["articles"].extend([opening, art] if opening else [art])
     return True
 
 
