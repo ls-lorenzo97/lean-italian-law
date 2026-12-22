@@ -1699,8 +1699,11 @@ def process(job) -> tuple:
                     continue  # the annex of a conversion law lists amendments to the decree
                 ipart = pi
                 if pi > 0:
+                    # the text's own place, as two texts of an act may have one name (#24); by the name where the index
+                    # holds the texts in other places
                     names = [p[0] for p in a.parts]
-                    ipart = names.index(part["name"]) if part["name"] in names else None
+                    if part["name"] not in names[pi:pi + 1]:
+                        ipart = names.index(part["name"]) if part["name"] in names else None
                 for art in part["articles"]:
                     if art.get("x") or art.get("noart") or ipart is None:
                         continue

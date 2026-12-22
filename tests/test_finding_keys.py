@@ -267,6 +267,27 @@ def test_every_finding_gets_its_key_from_the_reference_tool(tmp_path, monkeypatc
     assert [(r["id"], r["key"]) for r in _rows(tmp_path)] == [("S000001", found[0]["key"]), ("S000002", found[1]["key"])]
 
 
+def test_an_annexed_text_is_told_from_an_earlier_one_with_its_name(tmp_path, monkeypatch, capsys):
+    # two annexed texts named "Allegato": "l'articolo 5" in the second is its own, and was judged in the first (#24)
+    live, gone = (False, {}, "", {}), (True, {}, "ARTICOLO ABROGATO DALLA L. 2 FEBBRAIO 1995, N. 3", {})
+    whole, broken = {(n, 0, 0, 0): live for n in range(1, 7)}, {(n, 0, 0, 0): gone if n == 5 else live for n in range(1, 7)}
+    act = _act(CITING, [("Art. 1.", [("1.", "Sono approvati gli allegati.")])])
+    annex = _act(CITING, [("Art. 1.", [("1.", "Si applica l'articolo 5.")])])["parts"][0]["articles"]
+    act["parts"] += [{"name": "Allegato", "articles": []}, {"name": "Allegato", "articles": annex}]
+    for i, (first, second, want) in enumerate(((broken, whole, []), (whole, broken, [f"{CITING}~ann2~art1~com1->{CITING}~ann2~art5"]))):
+        known = ixm.Act("legge", "2000-01-01", "1", "", "live", "",
+                        [("", {(1, 0, 0, 0): live}, 1, 0), ("Allegato", first, 6, 0), ("Allegato", second, 6, 0)])
+        assert [f["key"] for f in _process(tmp_path / str(i), monkeypatch, [act], {CITING: known})] == want
+    # where the index holds the texts in other places than the parsed act, the name gives the place, as it did
+    known = ixm.Act("legge", "2000-01-01", "1", "", "live", "", [("", {(1, 0, 0, 0): live}, 1, 0), ("Allegato", broken, 6, 0)])
+    act["parts"][1]["name"] = "Tabella"
+    assert [f["key"] for f in _process(tmp_path / "joined", monkeypatch, [act], {CITING: known})] == [
+        f"{CITING}~ann2~art1~com1->{CITING}~ann1~art5"]
+    # and a text whose name the index does not hold is not judged in the text that has its place
+    known = ixm.Act("legge", "2000-01-01", "1", "", "live", "", [("", {(1, 0, 0, 0): live}, 1, 0), ("Tabella", whole, 6, 0), ("Nota", broken, 6, 0)])
+    assert _process(tmp_path / "unknown", monkeypatch, [act], {CITING: known}) == []
+
+
 def test_the_place_counts_every_time_the_comma_names_the_provision(tmp_path, monkeypatch, capsys):
     # the comma names art. 5 three times. The second time stands in a range that holds ("articoli da 4 a 6") and
     # is no finding, but the third stays the third: its key does not depend on what the tools make of the second
