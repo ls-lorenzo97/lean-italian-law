@@ -110,6 +110,32 @@ def test_timing_needs_no_reading_where_the_dates_decide():
     assert F.timing_of("act-lapsed", "1995-06-01", "1995-03-01", False, False, None) == "born broken"
 
 
+def test_the_day_the_cited_text_ended_decides_the_timing_where_it_was_read():
+    # Art. 7 of l. 64/1986 carries today the note of d.l. 83/2012, which repealed the whole act, and
+    # "ARTICOLO SOPPRESSO DALLA L. 19 DICEMBRE 1992 N. 488" from 1 May 1993. D.l. 510/1996 cites it: by today's
+    # note the reference broke later, and the article was gone when the decree was made (#9)
+    note = dict(res="act-repealed", citing_date="1996-10-01", rdate="2012-06-22", confirmed=False, inserted=False,
+                in_force=None)
+    assert F.timing_of(**note) == "broken later"
+    assert F.timing_of(ended="1993-05-01", **note) == "born broken"
+    assert F.timing_of(ended="1996-10-01", **note) == "born broken"  # the first day the text is no longer there
+    assert F.timing_of(ended="1996-10-02", **note) == "broken later"
+    # the day settles what the note leaves open: a repeal a later act only confirmed, one whose act the note does not
+    # name, one whose act is older than the citing act
+    assert F.timing_of(ended="2005-03-02", **dict(note, confirmed=True)) == "broken later"
+    assert F.timing_of(ended="2005-03-02", **dict(note, rdate=None)) == "broken later"
+    assert F.timing_of(ended="1997-01-01", **dict(note, rdate="1996-09-01")) == "broken later"
+    assert F.timing_of(ended="1996-09-15", **dict(note, rdate="1996-09-01", in_force=True)) == "born broken"
+    # a comma that is absent has no note of a repeal: the day says when it went, not that it was there when the citing
+    # act was made. L. 400/1988, art. 26, comma 3-ter, cites a comma that came in 2000 and went in 2003
+    assert F.timing_of(ended="2003-04-29", **dict(note, res="comma-missing", rdate=None)) == ""
+    assert F.timing_of(ended="1993-05-01", **dict(note, res="comma-missing", rdate=None)) == "born broken"
+    # words a later act put in: gone before the citing act is gone before them; else their day is not known here
+    assert F.timing_of(ended="1993-05-01", **dict(note, inserted=True)) == "born broken"
+    assert F.timing_of(ended="2005-03-02", **dict(note, inserted=True)) == ""
+    assert F.timing_of(ended="1993-05-01", **dict(note, citing_date="")) == ""
+
+
 def test_readings_are_keyed_by_provision_and_date(tmp_path):
     p = tmp_path / "v.json"
     p.write_text(json.dumps({"readings": [
@@ -167,7 +193,8 @@ def test_the_candidates_are_the_repeals_dated_before_the_citing_act():
 
 def test_every_published_timing_follows_from_the_readings():
     # the published file does not say whether the citing words were inserted by a later act, so a target
-    # read in force may be "broken later" or, for inserted words, unknown; nothing else is left open
+    # read in force may be "broken later" or, for inserted words, unknown; nothing else is left open. Where the
+    # file has the day the cited text ended (target_ended), that day decides, whatever the note says
     path = os.path.join(RESULTS, "findings.csv")
     if not os.path.exists(path):
         pytest.skip("no published findings")
@@ -176,14 +203,46 @@ def test_every_published_timing_follows_from_the_readings():
         rows = list(csv.DictReader(f))
     wrong = []
     for key, r in zip(VG.keys_of(rows), rows):
-        if key is None:
+        date = r["citing"].split(":")[1].split(";")[0]
+        if r["target_ended"]:
+            allowed = {F.timing_of(r["result"], date, r["repeal_date"], False, ins, None, ended=r["target_ended"])
+                       for ins in (False, True)}
+        elif key is None:
             allowed = {"born broken", "broken later", ""} if r["result"] == "act-lapsed" else {"broken later", ""}
         else:
             allowed = {F.timing_of(r["result"], key[3], r["repeal_date"], False, ins, readings.get(key))
                        for ins in (False, True)}
         if r["timing"] not in allowed:
             wrong.append(r["id"])
-    assert not wrong, f"{len(wrong)} published timings do not follow from data/state-vigenza.json, e.g. {wrong[:5]}"
+    assert not wrong, f"{len(wrong)} published timings do not follow from the readings, e.g. {wrong[:5]}"
+    # a provision read both ways, in the act's text of the citing act's date and on its own pages, says one thing
+    both = [(r["id"], readings[key], key[3] < r["target_ended"]) for key, r in zip(VG.keys_of(rows), rows)
+            if key is not None and r["target_ended"] and readings.get(key) is not None]
+    assert both and not [b for b in both if b[1] != b[2]]
+    # a day after the citing act leaves few without a timing: words put in by a later act, and absent text
+    later = [r for r in rows if r["target_ended"] > r["citing"].split(":")[1].split(";")[0]]
+    assert len(later) > 1000 and sum(1 for r in later if not r["timing"]) < len(later) / 10
+
+
+def test_the_rows_an_earlier_repeal_was_not_seen_in_are_born_broken():
+    # the two rows of #9 whose cited article was gone years before the citing act; the third, whose citing act is
+    # itself the act that repeals l. 679/1940, is judged on the act's date and has no day: its page numbers no comma
+    path = os.path.join(RESULTS, "findings.csv")
+    if not os.path.exists(path):
+        pytest.skip("no published findings")
+    want = {"decreto.legge:1996-10-01;510~art4~com12->legge:1986-03-01;64~art7": ("born broken", "1993-05-01"),
+            # two with no reading of their own: another reference to the same article has one
+            "decreto.legge:1994-09-23;547~art8-bis~com1->legge:1986-03-01;64~art7": ("born broken", "1993-05-01"),
+            "decreto.legge:1995-06-23;244~art17~com1->legge:1986-03-01;64~art1": ("born broken", "1993-05-01"),
+            # D.P.R. 469/1999 repealed the third comma of art. 17 of l. 468/1978, and Normattiva's page of the article
+            # marks all of it from 30 December 1999: the end of an article is not taken for the end of its comma
+            "legge:2007-12-24;244~art1~com4->legge:1978-08-05;468~art17~com1": ("broken later", ""),
+            "legge:2000-12-23;388~art53~com18->decreto.legislativo:1993-11-15;507~art25": ("born broken", "1998-01-01"),
+            "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-05-12;601~art4->legge:1940-05-30;679~art2~com4":
+                ("broken later", "")}
+    with open(path, newline="", encoding="utf-8") as f:
+        got = {r["key"]: (r["timing"], r["target_ended"]) for r in csv.DictReader(f) if r["key"] in want}
+    assert got == want
 
 
 # --- a missing article or comma counts once it has been read ---

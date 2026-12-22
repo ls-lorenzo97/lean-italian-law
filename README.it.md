@@ -51,7 +51,7 @@ Ogni riga è un teorema verificato dal kernel ed è stata riletta sul testo di N
 
 ## Da dove vengono i rinvii a testo non più vigente
 
-Quasi tutti i rinvii si sono rotti dopo essere stati scritti: 20.977 dei 22.804 nelle leggi dello Stato indicavano un testo che era in vigore quando l'atto è stato emanato ed è stato abrogato in seguito, senza che nessuno aggiornasse il rinvio. Solo 417 erano rotti già il giorno in cui sono stati scritti. Il solo 2008, l'anno delle grandi abrogazioni di semplificazione, ne ha lasciati 7.634 tra leggi dello Stato e regionali. Gli atti abroganti che ne hanno lasciati di più:
+Quasi tutti i rinvii si sono rotti dopo essere stati scritti: 21.010 dei 22.804 nelle leggi dello Stato indicavano un testo che era in vigore quando l'atto è stato emanato ed è stato abrogato in seguito, senza che nessuno aggiornasse il rinvio. Solo 418 erano rotti già il giorno in cui sono stati scritti. Il solo 2008, l'anno delle grandi abrogazioni di semplificazione, ne ha lasciati 7.634 tra leggi dello Stato e regionali. Gli atti abroganti che ne hanno lasciati di più:
 
 | Atto abrogante | Rinvii che puntano ancora a ciò che ha abrogato |
 |---|--:|
@@ -70,12 +70,12 @@ Ogni atto degli open data di Normattiva: 204.770 atti dal 1861 al 2026, 80.720 d
 
 | Tipo | Già morto quando scritto | Rotto in seguito | Data incerta | Totale |
 |---|--:|--:|--:|--:|
-| rinvia a un atto abrogato per intero | 218 | 15.635 | 731 | 16.584 |
-| rinvia a un articolo abrogato | 161 | 4.504 | 463 | 5.128 |
+| rinvia a un atto abrogato per intero | 219 | 15.646 | 719 | 16.584 |
+| rinvia a un articolo abrogato | 161 | 4.520 | 447 | 5.128 |
 | rinvia a un articolo che l'atto non ha mai avuto | 0 | 0 | 20 | 20 |
-| rinvia a un comma abrogato | 38 | 838 | 28 | 904 |
+| rinvia a un comma abrogato | 38 | 844 | 22 | 904 |
 | rinvia a un comma che l'articolo non ha | 0 | 0 | 168 | 168 |
-| **totale** | **417** | **20.977** | **1.410** | **22.804** |
+| **totale** | **418** | **21.010** | **1.376** | **22.804** |
 
 Trovati anche: 61 date impossibili ("31 febbraio"), 58 termini già scaduti il giorno della pubblicazione, 406 parole scritte due volte e 3.623 citazioni che indicano un atto con una data che non è la sua ("legge 9 agosto 1990, n. 241": l'atto 241 del 1990 è la legge del 7 agosto). Riportati a parte, non contati sopra: 8.096 rinvii il cui testo morto è reindirizzato da una clausola di rinvio della legge, 3.482 che stanno in una voce di bilancio o in una norma di spesa per anni ormai passati, 2.965 in una norma giunta al termine per le sue stesse parole (un atto su un solo caso, un termine scaduto, una classe di casi passati chiusa da cinquant'anni o più, un accordo sindacale per anni passati), 44 a una disposizione la cui abrogazione la fonte stessa lascia aperta, i rinvii a decreti-legge decaduti e gli atti che Normattiva indica come abrogati ma serve ancora come vigenti. Metodo, livelli, campioni e tempi: [`docs/state.md`](docs/state.md) (in inglese).
 
