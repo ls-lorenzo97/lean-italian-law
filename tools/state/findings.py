@@ -16,7 +16,9 @@ refs.py (not historical) gets:
                        names the dead act, or a clause of the repealing act
                        for "le disposizioni abrogate" as a whole. A clause no
                        one has read yet, or one that covers the reference
-                       only on a condition, still cures
+                       only on a condition, still cures. An absent article or
+                       comma is cured like a repealed one, once a reading
+                       confirmed that it is absent
            "probable"  Normattiva lists the act as repealed in full but still
                        serves a text in force (a deferred repeal)
            "lapsed"    the decree-law it names lapsed unconverted; most such
@@ -133,7 +135,8 @@ def tier_of(res: str, cured_by, review) -> str:
     if res in READ:
         # an article or comma the model lacks is often a gap in Normattiva's text, a comma the source
         # merged into its neighbour, or a bare number that belongs to another text
-        return "fault" if review == "confirmed" else "unconfirmed"
+        if review != "confirmed":
+            return "unconfirmed"
     if cured_by:
         return "cured"
     return "lapsed" if res == "act-lapsed" else "fault"
@@ -163,6 +166,9 @@ def load_cures(path: str = CURES) -> dict:
         return out
     with open(path, encoding="utf-8") as f:
         doc = json.load(f)
+    for c in doc.get("clauses", []) + doc.get("general", []):
+        if not isinstance(c.get("note", []), list):
+            raise ValueError(f"{path}: the note of clause {c['clause']} is a remark, not a list of words: it goes in 'why'")
     for c in doc.get("clauses", []):
         out["clauses"][(c["target"], c["clause"][0], c["clause"][1])].append(c)
         if c.get("added") and c["clause"] not in out["added"][c["target"]]:
@@ -460,8 +466,10 @@ def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, wor
             timing = timing_of(res, citing_date, rdate, confirmed, later_words,
                                readings.get(vigenza_key(target, d, f.get("target_comma"), citing_date)),
                                ended_of(f, dates or {}, days))
+            if res in gated:
+                f["review"] = reviews.get(review_key(f), "not read")
             cured_by = None
-            if "repealed" in res or "lapsed" in res:
+            if "repealed" in res or "lapsed" in res or f.get("review") == "confirmed":
                 named = []
                 for k, cd, art_e, scope in cures.get(target, ()):
                     # a clause whose words someone read is judged by that reading (cure_of); another one
@@ -470,8 +478,6 @@ def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, wor
                             scope is None or f["citing"] in scope or (target, k, art_e) in cure_readings["clauses"]):
                         named.append([k, art_e])
                 cured_by, f["cure"] = cure_of(dict(f, repealer=rkey), named, cure_readings)
-            if res in gated:
-                f["review"] = reviews.get(review_key(f), "not read")
             tier = tier_of(res, cured_by, f.get("review"))
             if own_repeal and tier == "fault" and rkey and rkey == f["citing"]:
                 tier = own_repeal

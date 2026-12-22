@@ -439,6 +439,34 @@ def test_a_clause_for_whatever_its_act_repealed_cures_without_naming_the_target(
     assert F.tier_of("act-repealed", F.cure_of(dict(old, repealer=code), [], c)[0], None) == "cured"
 
 
+def test_a_clause_is_asked_for_a_confirmed_absent_comma_too():
+    # d.lgs. 344/2003 art. 2 c. 4 redirects the references to the income tax code under its old numbers, whether
+    # today's article of that number is repealed or has no such comma (#38)
+    clause = ["decreto.legislativo:2003-12-12;344", "art_2"]
+    for res in ("comma-missing", "article-missing"):
+        assert F.tier_of(res, clause, "confirmed") == "cured"
+        assert F.tier_of(res, None, "confirmed") == "fault"
+        for review in ("not read", "false positive", "uncertain"):
+            assert F.tier_of(res, clause, review) == "unconfirmed"
+    absent = dict(_REF, citing="decreto.legge:2002-09-24;209", target="decreto.del.presidente.della.repubblica:1986-12-22;917",
+                  d=[61, 0, 0, 0], target_comma=[3, 1], detail="", repealer=None)
+    assert F.cure_of(absent, [], F.load_cures()) == (clause, "uncertain")
+    assert F.cure_of(dict(absent, citing="legge:2014-12-23;190"), [], F.load_cures()) == (None, "not covered")
+
+
+def test_the_words_a_repeal_note_must_hold_are_a_list(tmp_path):
+    # a remark written in that field was looked up letter by letter in the note of the repeal: it held for any
+    # note and never for a reference that has none (#38)
+    clause = {"target": _CPP, "clause": ["legge:2020-01-01;1", "art_1"], "covers": "all"}
+    c = _cures(tmp_path, [dict(clause, note=["212"])])
+    assert F.clause_reading(c, _REF, clause["clause"]) == "covered"
+    assert F.clause_reading(c, dict(_REF, detail=""), clause["clause"]) == "not covered"
+    with pytest.raises(ValueError, match="note"):
+        _cures(tmp_path, [dict(clause, note="read as general")])
+    with pytest.raises(ValueError, match="note"):
+        _cures(tmp_path, [], general=[{"repealed_by": _CPP, "clause": clause["clause"], "covers": "all", "note": "read as general"}])
+
+
 def _published(result_filter=None):
     path = os.path.join(RESULTS, "findings.csv")
     if not os.path.exists(path):
@@ -452,7 +480,7 @@ def _published(result_filter=None):
 def test_every_published_cure_follows_from_the_reading_of_its_clause():
     cures = F.load_cures()
     wrong, unread = [], []
-    for r in _published(("act-repealed", "article-repealed", "comma-repealed")):
+    for r in _published(("act-repealed", "article-repealed", "comma-repealed", "article-missing", "comma-missing")):
         if r["tier"] == "cured":
             clause = json.loads(r["cured_by"])
             reading = F.clause_reading(cures, r, clause)

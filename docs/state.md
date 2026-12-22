@@ -290,6 +290,15 @@ references and not as what they point to ("i riferimenti al regolamento CEE n. 5
 negli articoli 124 e 127 del testo unico"). A reference is cured by the first clause whose words
 cover it, and is a fault when every clause that names its target was read and none covers it.
 
+The same holds for a provision that is absent rather than repealed, once a reading has confirmed
+that the act does not have it (`data/state-reviews.json`). A renumbered act is the usual case: d.lgs.
+12 dicembre 2003, n. 344 gave the income tax code new numbers and redirects the references to the
+old ones, so a decree of 2002 that cites "articolo 61, comma 3" of the code still points to a rule,
+though today's article 61 has no comma 3. Until December 2026 the clauses were asked only about
+repealed provisions (#38); asked about the confirmed absent ones too, they cover 34 references, 28
+of them to that code, 31 of which had been counted as faults. A comma written after 2003 cites the
+new numbers, and the clause does not cover it.
+
 The file also holds the clauses the extractor cannot list because they name no act. A repealing act
 often redirects "il rinvio alle disposizioni abrogate" as a whole; such a clause applies to the
 references whose stub note names that act as the repealer. 26 are recorded: article 275 of the
