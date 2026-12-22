@@ -6,7 +6,7 @@ open ItLaw
 
 namespace Gen.Refs.Cpatrans
 
-def refs0 : List Ref := [⟨17709, 33, ⟨24, 0, 0, 0⟩, 23⟩, ⟨17710, 33, ⟨82, 0, 0, 0⟩, 83⟩, ⟨17711, 33, ⟨101, 0, 0, 0⟩, 102⟩]
+def refs0 : List Ref := [⟨17733, 33, ⟨24, 0, 0, 0⟩, 23⟩, ⟨17734, 33, ⟨82, 0, 0, 0⟩, 83⟩, ⟨17735, 33, ⟨101, 0, 0, 0⟩, 102⟩]
 
 /-- Every reference in this shard either sits at its claimed position or is listed here. -/
 theorem unresolved0 : unresolved corpus refs0 = [] := by decide +kernel

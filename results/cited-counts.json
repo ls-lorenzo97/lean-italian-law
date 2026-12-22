@@ -2,7 +2,7 @@
  "acts": 676,
  "lean_acts": 713,
  "articles": 33172,
- "checked_refs": 2563,
+ "checked_refs": 2568,
  "approval_decrees": [
   {
    "act": "D.P.R. 180/1950",
@@ -78,14 +78,14 @@
   }
  ],
  "dangling": 0,
- "annexOnly": 27,
- "toRepealed": 141,
- "cited_refs": 2536,
+ "annexOnly": 28,
+ "toRepealed": 142,
+ "cited_refs": 2540,
  "set_aside": {
-  "code": 745,
-  "set_aside": 846,
-  "unresolved": 2669,
-  "historical": 989,
+  "code": 746,
+  "set_aside": 838,
+  "unresolved": 2677,
+  "historical": 998,
   "not_found": 16
  },
  "not_fetched": [
