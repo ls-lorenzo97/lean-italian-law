@@ -17,6 +17,7 @@ from html.parser import HTMLParser
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.dirname(HERE))
+from copies import law_once  # noqa: E402
 from desig import parse_desig  # noqa: E402
 
 RAW = os.path.join(ROOT, "data", "raw", "regions")
@@ -233,7 +234,7 @@ def write_model(slug: str, acts: list) -> str:
     path = os.path.join(MODEL, f"{slug}.jsonl.gz")
     with gzip.open(path, "wt", encoding="utf-8") as f:
         for a in acts:
-            f.write(json.dumps(a, ensure_ascii=False, separators=(",", ":")) + "\n")
+            f.write(json.dumps(law_once(a), ensure_ascii=False, separators=(",", ":")) + "\n")
     log(path, len(acts), "acts")
     return path
 

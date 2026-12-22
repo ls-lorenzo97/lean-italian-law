@@ -203,6 +203,49 @@ def test_sicilia_whole_act(tmp_path):
     assert gone == []
 
 
+SICILIA_PIECES = """<html><body><p>Legge Regionale n. 13 del 25 03 1986</p>
+<p>ARTICOLO 1</p><p>Dalla data della presente legge cessano di essere applicate le seguenti norme:</p>
+<p>- legge regionale 6 giugno 1968, n. 14, articolo 5;</p><p>- legge regionale 3 giugno 1975, n. 24, articolo 2.</p>
+<p>Le richieste sono definite con le norme anteriori.</p>
+<p>ARTICOLO 1 SUBARTICOLO 1</p><p>Dalla data della presente legge cessano di essere applicate le seguenti norme:</p>
+<p>- legge regionale 6 giugno 1968, n. 14, articolo 5; OMISSIS Le richieste sono definite con le norme anteriori.</p>
+<p>Testo : ARTICOLO 2</p><p>All'onere si provvede con il bilancio 1986.</p><p>OMISSIS</p>
+<p>ARTICOLO 3</p><p>La presente legge sara' pubblicata nella Gazzetta Ufficiale.</p><p>Palermo, 25 marzo 1986.</p>
+<p>ARTICOLO 1 SUBARTICOLO 2</p><p>Dalla data della presente legge cessano di essere applicate le seguenti norme:</p>
+<p>OMISSIS - legge regionale 3 giugno 1975, n. 24, articolo 2.</p><p>Una riga che manca sopra.</p>
+<p>ARTICOLO 2 SUBARTICOLO 1</p><p>All'onere si provvede con il bilancio 1986.</p>
+</body></html>"""
+
+
+def test_sicilia_pieces_of_an_article_are_not_the_article_again(tmp_path):
+    """The source prints a long article whole, then again in pieces ("SUBARTICOLO 1", "SUBARTICOLO 2"), each
+    with the article's opening and closing words (l.r. 13/1986, artt. 53 and 56)."""
+    import sicilia
+    p = tmp_path / "L_1986_013.htm"
+    p.write_bytes(SICILIA_PIECES.encode("cp1252"))
+    _, arts, _ = sicilia.parse_file(str(p))
+    assert [(a["n"], a["h"]) for a in arts] == [("ARTICOLO 1", ""), ("ARTICOLO 2", ""), ("ARTICOLO 3", "")]
+    one = "\n".join(c["t"] for c in arts[0]["c"])
+    assert one.count("n. 14, articolo 5") == one.count("n. 24, articolo 2") == one.count("cessano di essere") == 1
+    assert "Una riga che manca sopra." in one  # words only a piece has are kept
+    assert [c["t"] for c in arts[1]["c"]] == ["All'onere si provvede con il bilancio 1986.", "OMISSIS"]
+    assert [c["t"] for c in arts[2]["c"]] == ["La presente legge sara' pubblicata nella Gazzetta Ufficiale."]
+
+
+def test_sicilia_article_printed_only_in_pieces(tmp_path):
+    """With no whole print, the pieces are the article: each paragraph once, in its place."""
+    import sicilia
+    p = tmp_path / "L_1949_008.htm"
+    p.write_bytes("""<html><body><p>Legge Regionale n. 8 del 25 03 1949</p>
+<p>ARTICOLO 1 SUBARTICOLO 1</p><p>Sono istituiti i seguenti comuni:</p><p>Primo comune.</p><p>Il Governo provvede.</p>
+<p>ARTICOLO 1 SUBARTICOLO 2</p><p>Sono istituiti i seguenti comuni:</p><p>Secondo comune.</p><p>Il Governo provvede.</p>
+<p>ARTICOLO 2</p><p>La presente legge entra in vigore.</p></body></html>""".encode("cp1252"))
+    _, arts, _ = sicilia.parse_file(str(p))
+    assert [(a["n"], a["h"]) for a in arts] == [("ARTICOLO 1", ""), ("ARTICOLO 2", "")]
+    assert [c["t"] for c in arts[0]["c"]] == ["Sono istituiti i seguenti comuni:", "Primo comune.", "Secondo comune.",
+                                             "Il Governo provvede."]
+
+
 GU_ACT = """<html><body><pre>
   Regolamento  di esecuzione della legge regionale 28 luglio 1990, n.
 12, concernente lo stemma.

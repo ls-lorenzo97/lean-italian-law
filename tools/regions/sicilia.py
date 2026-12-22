@@ -160,7 +160,7 @@ def complete(args):
 # ---------------------------------------------------------------------------
 # parse
 
-ART = re.compile(r"^(?:ART(?:ICOLO|\.)\s*(\d+)(?:\s*[-\s]?\s*(%s))?|ARTICOLO\s+UNICO)\b\.?\s*(.*)$" % sc.LATIN, re.I)
+ART = re.compile(r"^(?:Testo\s*:\s*)?(?:ART(?:ICOLO|\.)\s*(\d+)(?:\s*[-\s]?\s*(%s))?|ARTICOLO\s+UNICO)\b\.?\s*(.*)$" % sc.LATIN, re.I)
 HEAD = re.compile(r"Legge\s+Regionale\s+n\.\s*(\d+)\s+del\s+(\d{1,2})\s+(\d{1,2})\s+(\d{4})", re.I)
 GURS = re.compile(r"Gazzetta\s+Ufficiale\s+(?:della\s+)?Regione\s+Siciliana\s+(\d{1,2})\s+(\d{1,2})\s+(\d{4})\s+n\.\s*(\d+)", re.I)
 
@@ -197,9 +197,11 @@ def parse_file(path):
         m = ART.match(p)
         if m and len(m.group(3) or "") < 300 and not re.match(r"^\d", m.group(3) or ""):
             label = p[:m.start(3)].strip(" .-–") if m.group(3) else p.strip(" .")
+            label = re.sub(r"^Testo\s*:\s*", "", label, flags=re.I)
             lay.article({"n": label, "h": (m.group(3) or "").strip(" .-–()"), "p": []})
             continue
         lay.line(p, p)
+    join_pieces(lay)
     if lay.arts:  # the place, date and signatures after the last article are not law text
         ps_last = lay.arts[-1]["p"]
         k = next((i for i, p in enumerate(ps_last) if SIGNED.match(p)), None)
@@ -214,6 +216,59 @@ def parse_file(path):
             c.pop("x", None)
         out.append(sc.article(eid, a["n"], a["h"], commi))
     return lay.head, out, sc.gone_entries(lay.blocks, out)
+
+
+PIECE = re.compile(r"^SUBARTICOLO\s+\d+$", re.I)
+
+
+def _w(t: str) -> str:
+    return " " + " ".join(re.findall(r"\w+", t.lower())) + " "
+
+
+def join_pieces(lay) -> None:
+    """The files cut a long article in pieces ("ARTICOLO 53 SUBARTICOLO 1", "ARTICOLO 53 SUBARTICOLO 2"), and
+    each piece prints again the opening and the closing words of the article (l.r. 13/1986, artt. 53
+    and 56). Some files hold the whole article too, before its pieces. The pieces go into the
+    article, each paragraph once: a provision is not read again in every piece."""
+    arts, place, last = [], [], {}
+    for a in lay.arts:
+        label = _w(a["n"])
+        if not PIECE.match(a["h"]):
+            last[label] = (a, True)
+            arts.append(a)
+        elif label not in last:
+            a["h"] = ""
+            last[label] = (a, False)
+            arts.append(a)
+        else:
+            _add_piece(*last[label], a["p"])
+        place.append(len(arts) - 1)
+    for b in lay.blocks:
+        if b["after"] >= 0:
+            b["after"] = place[b["after"]]
+    lay.arts[:] = arts
+
+
+def _add_piece(art: dict, whole: bool, piece: list) -> None:
+    """Puts into art the paragraphs of a piece that it does not hold yet, before the paragraph that
+    follows them in the piece. Beside the whole article a paragraph is cut at "OMISSIS" and only
+    the words the article lacks are new; beside other pieces only an equal paragraph is known."""
+    have = [_w(p) for p in art["p"]]
+    text = _w(" ".join(art["p"]))
+    new = []
+    for p in piece:
+        if whole:
+            segs = [s.strip() for s in re.split(r"\bOMISSIS\b", p) if _w(s).strip()]
+            p = " OMISSIS ".join(s for s in segs if _w(s) not in text)
+            if not p:
+                continue
+        elif _w(p) in have:
+            i = have.index(_w(p))
+            art["p"][i:i], have[i:i] = new, [_w(x) for x in new]
+            new = []
+            continue
+        new.append(p)
+    art["p"] += new
 
 
 def rejoin(paras):

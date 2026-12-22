@@ -26,6 +26,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
+from copies import law_once  # noqa: E402
 from desig import LATIN, label_of_num, parse_desig  # noqa: E402
 
 sys.path.insert(0, HERE)
@@ -863,13 +864,13 @@ def write_model(region: str, laws: list, dest: str = None) -> str:
     path = os.path.join(dest, f"{region}.jsonl.gz")
     laws = sorted(laws, key=lambda x: (x["kind"], x["date"] or "", _numkey(x["number"])))
     for law in laws:
-        for part in law["parts"]:
+        for part in law_once(law)["parts"]:
             seen = {}
             for a in part["articles"]:
                 for k in [k for k in a if k.startswith("_")]:
                     del a[k]
                 seen[a["e"]] = seen.get(a["e"], 0) + 1
-                if seen[a["e"]] > 1:  # the same article printed twice (a page's own repeat): ids stay unique
+                if seen[a["e"]] > 1:  # two versions of an article on the page: ids stay unique
                     a["e"] = f"{a['e']}_{seen[a['e']]}"
     with gzip.open(path + ".part", "wt", encoding="utf-8") as f:
         for law in laws:

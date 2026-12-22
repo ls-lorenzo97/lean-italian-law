@@ -145,6 +145,28 @@ def _notes_and_marks(frag) -> dict:
     return notes
 
 
+def one_print(parts: list) -> list:
+    """Two pages (l.r. 40/2016, l.r. 51/2021) print the law, its annex, then the whole law again in its
+    first wording and the annex again. An annex that ends with the law's own run of articles, the
+    same numbers with the same headings, ends with that second print: it is left out, and so is
+    the annex printed again after it."""
+    def run(articles):  # a heading may carry a mark, "(\u2022)"
+        return [(a["n"], re.findall(r"\w+", _unmark(a["h"]))) for a in articles]
+
+    def text(part):
+        return part["name"], [c["t"] for a in part["articles"] for c in a["c"]]
+
+    law = parts[0]["articles"]
+    out, again = [parts[0]], False
+    for part in parts[1:]:
+        if len(law) > 2 and run(part["articles"][-len(law):]) == run(law):
+            part["articles"] = part["articles"][:-len(law)]
+            again = True
+        if not (again and text(part) in [text(p) for p in out[1:]]):
+            out.append(part)
+    return out
+
+
 def parse_act(raw: bytes) -> dict:
     s = raw.decode("utf-8", errors="replace")
     doc = C.parse_html(s)
@@ -212,6 +234,7 @@ def parse_act(raw: bytes) -> dict:
                 parts[-1]["articles"].append(a)
         else:
             skipped.append(desc)
+    parts = one_print(parts)
     for part in parts:  # markers whose note the page does not have: back to the source's "(N)"
         for a in part["articles"]:
             a["n"], a["h"] = _unmark(a["n"]), _unmark(a["h"])
