@@ -86,7 +86,7 @@ Of the 8,096 cured references, 6,044 are covered by the plain words of their red
 
 12 of the confirmed references sit in a spent or expired provision and are reported apart, not as faults.
 
-Dates (tools/state/dates.py): 331 of the 14,834 faults whose target names an article are read on Normattiva's article pages (data/state-dates.jsonl), and 225 of them have the day the cited provision ended. 29 more readings, of rows not dated now, stay in the file.
+Dates (tools/state/dates.py): 331 of the 14,834 faults whose target names an article have a reading (data/state-dates.jsonl): 254 asked Normattiva's article pages, and 223 of them have the day the cited provision ended; 77 asked no page, and say why. 29 more readings, of rows not dated now, stay in the file.
 
 | Text fault | Occurrences | Acts |
 |---|--:|--:|
@@ -342,16 +342,42 @@ article, and `findings.csv` carries them beside `timing`, which does not change:
 
 A row carries no date at all when the cited words are not found on the citing page (the page is not
 shown to be the citing text), when either article stands in an annexed text (the reader does not yet
-build Normattiva's address of one), and when a cited comma stands in a version that numbers no comma
-(the end of that version is the article's, and the comma may have gone before it). The findings say
-which text of the target act holds the cited article (`target_part`, #14), and `references()` does
-not take it from them yet, so the annexed text holds for the citing side only: a new reading would
-ask a cited article of an annexed text at the act's own address, where an article of that number can
-answer with a date. So no new reading is made until `references()` uses it: `--sample` and `--all`
-refuse until then, and `--replay` and `--replay --write`, which make no request, stay allowed. 31 of
-the readings in the file are of rows with a `target_part` of 1 or more. 21 of them were asked that
-way: all 21 say "cited article shown neither on D nor in the original text", and none carries a
-date. The other 10 asked no page, since their citing article stands in an annexed text as well.
+build Normattiva's address of one), when the cited article is one of an act repealed in full that
+the tools placed in no text of it, and when a cited comma stands in a version that numbers no comma
+(the end of that version is the article's, and the comma may have gone before it).
+
+A page is asked only at an act's own address. The key says in which text the citing article stands,
+the findings say it of the cited one (`target_part`, #14), and `references()` takes it from them
+(#25). Where the tools placed the cited article in no text there are two cases. The row *cites an
+article the act never had*: no text of the act has the article, the act's own address is the only
+one that could show it, and is asked. Or the row cites an act repealed in full, where the tools stop
+at the act and do not judge the article: the article is not read. The findings do not say why no
+text was chosen there, and there are three reasons (`choose_part` in `tools/state/refs.py`):
+
+- The article stands in more than one text of the act. "Art. 2 del regolamento approvato con regio
+  decreto 6 febbraio 1933, n. 391": the decree has an art. 2 and the regulation annexed to it has
+  one, and the act's own address can answer with the one that is not cited.
+- The tools take the article for one of a text they could not read: an annex they could not split,
+  an article whose number they could not read, or a text the act approves of which the model has no
+  article. Where Normattiva keeps that text is not known.
+- No text of the act has the article, as with an article the act never had. These would be asked at
+  the act's own address if the findings told the three apart.
+
+They do not, so none is asked. When #25 was made the findings had 266 such rows, and the tools'
+choice made again on the model gave 43 of the first kind, 193 of the second and 30 of the third. All
+193 were of a text the act approves: the act's own text has at most three articles, the cited number
+is beyond the last of them, and the model has no article of any other text of the act. A reading
+that asked no page says why, and `--sample` and `--all` make it again once a page would be asked for
+it.
+
+Before #25 the reader asked the act's own address whatever the text. Of the 331 readings of rows
+dated now, 29 had been made that way: 21 of an article in an annexed text and 8 of one in an act
+repealed in full that the tools placed in no text. 27 said "cited article shown neither on D nor in
+the original text": the 21, and 6 of the 8, all six of a text the act approves. The other 2 cite
+art. 2 of the regulation of r.d. 391/1933 and carried a date, the day the whole decree was repealed,
+read at the decree's own address: the decree has an art. 2 of its own, and the page was not shown to
+be the regulation's. All 29 are decided again with no request and carry the reason, and the two
+dates are not kept.
 
 Normattiva dates a version per article, so `text_from` moves whenever any comma of the citing article
 changes; `words_from` does not. Where they differ, `timing_words` dates the words. In
