@@ -42,12 +42,12 @@ Corpus: 204,770 acts (80,720 live, 121,616 repealed in full, 1,725 decree-laws l
 
 | Fault | Born broken | Broken later | Timing unknown | Total | Citing provisions | Dead provisions |
 |---|--:|--:|--:|--:|--:|--:|
-| cites an act repealed in full | 218 | 15,635 | 731 | 16,584 | 11,973 | 7,892 |
-| cites a repealed article | 161 | 4,504 | 463 | 5,128 | 4,211 | 2,659 |
+| cites an act repealed in full | 219 | 15,646 | 719 | 16,584 | 11,973 | 7,892 |
+| cites a repealed article | 161 | 4,520 | 447 | 5,128 | 4,211 | 2,659 |
 | cites an article the act never had | 0 | 0 | 20 | 20 | 19 | 20 |
-| cites a repealed comma | 38 | 838 | 28 | 904 | 863 | 476 |
+| cites a repealed comma | 38 | 844 | 22 | 904 | 863 | 476 |
 | cites a comma the article does not have | 0 | 0 | 168 | 168 | 161 | 120 |
-| **all faults** | **417** | **20,977** | **1,410** | **22,804** | **16,819** | **11,167** |
+| **all faults** | **418** | **21,010** | **1,376** | **22,804** | **16,819** | **11,167** |
 
 The faults sit in 7,281 live acts. Judged references: 547,823 (414,693 to an article that is there, and to its comma where the article's commi are numbered without doubt, 91,749 to a live act as a whole).
 
@@ -86,7 +86,9 @@ Of the 8,096 cured references, 6,044 are covered by the plain words of their red
 
 12 of the confirmed references sit in a spent or expired provision and are reported apart, not as faults.
 
-Dates (tools/state/dates.py): 331 of the 14,834 faults whose target names an article have a reading (data/state-dates.jsonl): 254 asked Normattiva's article pages, and 223 of them have the day the cited provision ended; 77 asked no page, and say why. 29 more readings, of rows not dated now, stay in the file.
+Dates (tools/state/dates.py): 331 of the 14,834 faults whose target names an article have a reading (data/state-dates.jsonl): 254 asked Normattiva's article pages, and 223 of them have the day the cited provision ended; 77 asked no page, and say why. 29 more readings are of references reported apart.
+
+2,033 references are timed by the day a reading says the cited text ended, not by the date of the act today's note names: every reference to a provision takes the day a reading of one of them gives. 49 of them have no timing all the same: their words were put in by a later act, or the text has no note of a repeal. In 160 that day comes before the note's date: an earlier repeal, or one with effect from an earlier day. 4 of these were born broken, which the note's date does not show: the text was gone when the citing act was made.
 
 | Text fault | Occurrences | Acts |
 |---|--:|--:|
@@ -311,21 +313,45 @@ force, the reference is *broken later*. Every reading is in
 [`data/state-vigenza.json`](../data/state-vigenza.json). A reference to a decree-law that had
 already lapsed is born broken by its dates alone.
 
-**Timing unknown** covers: acts repealed before 1943, which Normattiva serves only in the
-"abrogati in originale" collection, without the repealing act; stub notes that name no repealing
-act; articles and commi that are absent rather than repealed (the text does not say when they went,
-or whether they ever were); repeals dated before the citing act that the text of that date does not
-decide (the article number is not in it, or two articles share it); and citing words inside
-Normattiva's amendment brackets "((...))", put there by a later act whose date the stub does not
-give. The last rule keeps "broken later" honest: a 1990 law whose comma was rewritten in 2015 to
-cite an act repealed in 2010 is not counted as broken later.
+Today's note names the last act that repealed a provision, and an earlier repeal is not in it. Art. 7
+of l. 1 marzo 1986, n. 64 carries the note of d.l. 22 giugno 2012, n. 83, which repealed the whole
+law, and Normattiva's page of the article shows it suppressed by l. 19 dicembre 1992, n. 488 from 1 May
+1993: d.l. 1 ottobre 1996, n. 510 cited it when it was gone
+(`decreto.legge:1996-10-01;510~art4~com12->legge:1986-03-01;64~art7`). So where a reading gives the
+day the cited provision ended (`target_ended`, see "Dates"), that day is judged and not the note's date
+(#9): the reference is *born broken* if the provision was gone on the citing act's date, and *broken
+later* if it ended after it. The day also settles a repeal that a later act only confirmed. `repealer`
+and `repeal_date` still say what the note says.
+
+The day belongs to the cited provision and not to the reference, so every reference to the same
+provision takes it: the same act, text, article and comma, or the same article with no comma. It does
+not pass from an article to its commi. D.P.R. 10 novembre 1999, n. 469 repealed only the third comma of
+art. 17 of l. 5 agosto 1978, n. 468, and Normattiva's page marks the whole article as repealed from 30
+December 1999: a law of 2007 that cites its first comma, still in force then, is *broken later*
+(`legge:2007-12-24;244~art1~com4->legge:1978-08-05;468~art17~com1`). Most provisions have no reading,
+and there the note, and the text of the citing act's date where it was read, are all there is (see
+"Limits").
+
+**Timing unknown** covers: acts repealed before 1943, which Normattiva serves only in the "abrogati
+in originale" collection, without the repealing act; stub notes that name no repealing act; articles
+and commi that are absent rather than repealed (the text does not say when they went, or whether
+they ever were there; and where a reading says they went after the citing act, they may have come
+after it too: art. 26 of l. 23 agosto 1988, n. 400 cites a comma that Normattiva shows from 2000 to
+2003); repeals dated before the citing act that the text of that date does not decide (the article
+number is not in it, or two articles share it); and citing words inside Normattiva's amendment
+brackets "((...))", put there by a later act whose date the stub does not give. The last rule keeps
+"broken later" honest: a 1990 law whose comma was rewritten in 2015 to cite an act repealed in 2010
+is not counted as broken later. A reading of the day the cited text ended does not change that rule,
+and `timing_words` dates such words (see "Dates"); only a text gone before the citing act itself
+makes them born broken whatever their day.
 
 **Dates.** `timing` compares the citing act's date with the date of the repealing act: the day an
 act was made and the day another was signed. Neither is the day a text took effect, and the citing
 words can be younger than the act. Normattiva states those days on its article pages, where each
 version of an article is "Testo in vigore dal ... al ...".
 [`tools/state/dates.py`](../tools/state/dates.py) reads them for each fault whose target names an
-article, and `findings.csv` carries them beside `timing`, which does not change:
+article, and `findings.csv` carries them beside `timing`, which takes `target_ended` from them and
+stays a judgement on the citing act's date (see "Timing"):
 
 - `text_from`: the first day of the citing article's present version on Normattiva.
 - `words_from`: the first day the cited words stand in the citing article, found by going back
@@ -339,6 +365,12 @@ article, and `findings.csv` carries them beside `timing`, which does not change:
   later* with no `words_from`.
 - `undated`: why a date is empty, such as "citing article not served at its URN" or "no version
   prints the cited provision". "not read" means `data/state-dates.jsonl` has no reading yet.
+
+Pages are asked for the faults only. A reading made while its reference was a fault stays its reading
+when a change of the rules reports the reference apart (as *expired*): the row keeps its dates, and
+they are decided again with the others. A row that has no reading of its own, or one that gives no day,
+takes `target_ended` from another reference to the same provision; `undated` says "not read" beside it
+for a fault that has none.
 
 A row carries no date at all when the cited words are not found on the citing page (the page is not
 shown to be the citing text), when either article stands in an annexed text (the reader does not yet
@@ -371,8 +403,8 @@ that asked no page says why, and `--sample` and `--all` make it again once a pag
 it.
 
 Before #25 the reader asked the act's own address whatever the text. Of the 331 readings of rows
-dated now, 29 had been made that way: 21 of an article in an annexed text and 8 of one in an act
-repealed in full that the tools placed in no text. 27 said "cited article shown neither on D nor in
+that were faults then, 29 had been made that way: 21 of an article in an annexed text and 8 of one in
+an act repealed in full that the tools placed in no text. 27 said "cited article shown neither on D nor in
 the original text": the 21, and 6 of the 8, all six of a text the act approves. The other 2 cite
 art. 2 of the regulation of r.d. 391/1933 and carried a date, the day the whole decree was repealed,
 read at the decree's own address: the decree has an art. 2 of its own, and the page was not shown to
@@ -381,11 +413,11 @@ dates are not kept.
 
 Normattiva dates a version per article, so `text_from` moves whenever any comma of the citing article
 changes; `words_from` does not. Where they differ, `timing_words` dates the words. In
-`decreto:2010-09-10;249~art15~com13->legge:1997-12-27;449~art51~com6`, `timing` and the dates
-disagree. D.M. 10 settembre 2010, n. 249, art. 15, comma 13, cites art. 51, comma 6 of l. 449/1997. The repealing act, l. 240/2010, is dated
-30 December 2010, after the citing act's 10 September 2010, so `timing` says *broken later*. On
-Normattiva, art. 15 took effect on 15 February 2011, and comma 6 is marked repealed from 29 January
-2011: `words_from` 2011-02-15, `target_ended` 2011-01-29, `timing_words` *born broken*.
+`decreto:2010-09-10;249~art15~com13->legge:1997-12-27;449~art51~com6`, `timing` and `timing_words`
+disagree. D.M. 10 settembre 2010, n. 249, art. 15, comma 13, cites art. 51, comma 6, of l. 449/1997.
+On Normattiva comma 6 is marked repealed from 29 January 2011, after the citing act's 10 September 2010,
+so `timing` says *broken later*. But art. 15 took effect on 15 February 2011, when the comma was gone:
+`words_from` 2011-02-15, `target_ended` 2011-01-29, `timing_words` *born broken*.
 
 [`data/state-dates.jsonl`](../data/state-dates.jsonl) holds one reference per line, sorted by key,
 with D, its dates and what each page gave it.
@@ -403,9 +435,9 @@ comma, or with `findings._comma` made to ask the next comma, the replay still sa
 rule of the decision changes, or the findings publish a column the reader uses,
 `python3 -I tools/state/dates.py --replay --write` decides the readings again and writes
 what changed, with no request; a reference that needs a page it has not read is listed and left as it
-was. A reading whose row is not dated now (its tier changed, as with *expired*) stays in the file:
-both commands pass it over and say how many they passed over ("not dated now"), and
-`--write` keeps it and its pages, since the row may come back. A reading whose key no row of the
+was. A reading whose row takes no dates now (its result changed, as from a repealed to a lapsed
+act) stays in the file: both commands pass it over and say how many they passed over ("not dated
+now"), and `--write` keeps it and its pages, since the row may come back. A reading whose key no row of the
 findings has (a key moved, as a numbered key does when a mention comes or goes) is counted apart
 ("in no row of the findings") and listed, and both commands exit 1; `--write` keeps it as it is. The
 readings are joined to the rows by `key`, described below.
@@ -803,7 +835,18 @@ this way.
   not draw any of them.
 - Timing is dated by acts, not by the day each comma took its current words (see "Timing unknown").
   The citing act's date is the date it bears, not the day it was published or came into force: a
-  repeal that took effect between the two is read as still in force.
+  repeal that took effect between the two is read as still in force. A decree that itself repeals the
+  law it cites, from a day after its own date, is *broken later* by the same rule
+  (`decreto.legislativo.del.capo.provvisorio.dello.stato:1947-05-12;601~art4->legge:1940-05-30;679~art2~com4`).
+- Where no reading gives the day the cited provision ended, timing takes the repeal from the note of
+  today's text, which names the last act that repealed the provision: a reference written after an
+  earlier repeal is dated *broken later* and was born broken (#9). How often was counted on the
+  readings of December 2026, drawn at random among the faults that name an article. Of the 221
+  references with a reading of their own that the note alone calls *broken later*, 2 were born broken
+  (0.9%, 95% interval 0.2%-3.2%); both are reported apart as *expired* now, and none of the 198 that are
+  faults was (95% upper bound 1.9%). For 12,129 more faults that name an article the note alone says
+  *broken later*: no reading gives a day for the provision. So it is for 7,594 that name a whole act, for
+  which no reading is made.
 - The words `tools/state/dates.py` searches start from the occurrence of the target's number nearest
   character 160 of the context, since the published file does not say where in the context the
   reference stands. Where the article begins less than 160 characters before the reference, the

@@ -57,6 +57,12 @@ refs.py (not historical) gets:
                            that a later act inserted (they may be born
                            broken), or a repeal older than the citing act
                            whose text of that date has not been read
+           Where a reading of this or of another reference to the same
+           provision gives the day the provision ended (target_ended,
+           data/state-dates.jsonl, tools/state/dates.py), that day is judged
+           and not the note's date: today's note names the last act that
+           repealed the provision, and an earlier repeal is not in it (#9).
+           repealer and repeal_date still say what the note says
   repealer the act the stub note names ("ABROGATO DAL D.LGS. 31 MARZO 2023,
            N. 36"), with its date; when the note says an act "HA CONFERMATO
            L'ABROGAZIONE", that act's date only bounds the repeal from above
@@ -272,21 +278,61 @@ def _comma(c) -> str:
     return "" if not c else str(c[0]) + ("-" + _RANK[c[1]] if c[1] > 1 and c[1] in _RANK else "")
 
 
-def dated(f: dict) -> bool:
-    """Whether tools/state/dates.py dates this finding: a fault of a result in DATED whose citing article and
-    named article have a form in Normattiva's URN. Its dates are stored under its key."""
+def datable(f: dict) -> bool:
+    """Whether a finding takes the dates of a reading, whatever its tier: its result is in DATED, and its citing
+    article and named article have a form in Normattiva's URN. Its dates are stored under its key."""
     d = _list(f["d"])
-    return (f["tier"] == "fault" and f["result"] in DATED and bool(d)
-            and bool(_article(f["article"])) and bool(_designation(d)))
+    return f["result"] in DATED and bool(d) and bool(_article(f["article"])) and bool(_designation(d))
+
+
+def dated(f: dict) -> bool:
+    """Whether tools/state/dates.py asks pages for this finding: a fault that takes dates."""
+    return f["tier"] == "fault" and datable(f)
+
+
+def reading_of(f: dict, dates: dict):
+    """The reading of a finding (load_dates), or None: where it has none, or takes no dates. A reading made while
+    the finding was a fault stays its reading when it is reported apart: the tier says whether the reference
+    counts, not when the text it names ended (#9)."""
+    return dates.get(f["key"]) if datable(f) else None
+
+
+def _provision(key: str) -> str:
+    """The cited provision in the key of a reference (refs.refkey): the act, the text, the article and the comma."""
+    return key.partition("->")[2].partition("#")[0]
+
+
+def ended_days(dates: dict) -> dict:
+    """The day each cited provision ended, by provision, from the readings that give one. The day is the cited
+    text's and not the citing one's, so two readings of one provision cannot differ: it stops if they do."""
+    out = {}
+    for key, got in dates.items():
+        day = got.get("target_ended")
+        if day and out.setdefault(_provision(key), day) != day:
+            raise ValueError(f"{_provision(key)}: one reading says it ended on {out[_provision(key)]}, another on {day}")
+    return out
+
+
+def ended_of(f: dict, dates: dict, days: dict):
+    """The day the provision a finding names ended, or None: its reading's or, where that gives none or there is none,
+    that of another reference to the same provision (days: ended_days). Not another's for a finding whose article the
+    tools placed in no text: its key does not say which article it is. And not from an article to its commi, or back:
+    Normattiva marks a whole article as repealed where one of its commi was (l. 5 agosto 1978, n. 468, art. 17)."""
+    if not datable(f):
+        return None
+    placed = f.get("target_part") not in (None, "")
+    return (dates.get(f["key"]) or {}).get("target_ended") or (days.get(_provision(f["key"])) if placed else None)
 
 
 def join_dates(rows: list, dates: dict) -> None:
-    """Give each finding the date columns of its key (load_dates): empty for a finding dated() leaves out,
-    "not read" in undated for one it names that has no reading yet."""
+    """Give each finding the date columns of its reading (reading_of): empty where it has none, with "not read" in
+    undated for one dated() names. target_ended is the provision's (ended_of), and may stand beside "not read"."""
+    days = ended_days(dates)
     for f in rows:
-        got = dates.get(f["key"]) if dated(f) else {}
+        got = reading_of(f, dates)
         f.update({c: (got or {}).get(c) for c in DATE_COLUMNS})
-        if got is None:
+        f["target_ended"] = ended_of(f, dates, days)
+        if got is None and dated(f):
             f["undated"] = "not read"
 
 
@@ -300,9 +346,16 @@ def load_dates(path: str = DATES) -> dict:
     return {r["key"]: {c: r.get(c) for c in DATE_COLUMNS} | {"asked": len(r.get("reads") or [])} for r in rows}
 
 
-def timing_of(res: str, citing_date: str, rdate, confirmed: bool, inserted: bool, in_force) -> str:
+def timing_of(res: str, citing_date: str, rdate, confirmed: bool, inserted: bool, in_force, ended=None) -> str:
     """When the reference broke. rdate is the date of the repealing act (for a lapsed decree-law, the day
-    it lapsed); in_force is the reading of the target in the text in force on the citing act's date."""
+    it lapsed); in_force is the reading of the target in the text in force on the citing act's date; ended is
+    the first day the target was no longer there, where a reading of its own pages gives it (target_ended)."""
+    if ended and citing_date:
+        # the day itself: the note names the last repeal only, and its act may take effect on another day (#9)
+        if ended <= citing_date:
+            return "born broken"  # words a later act put in are younger still
+        # absent text has no note of a repeal, and may have come after the citing act as well as gone after it
+        return "" if inserted or res in ("article-missing", "comma-missing") else "broken later"
     if not rdate or not citing_date:
         return ""
     if citing_date > rdate:
@@ -391,7 +444,8 @@ def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, wor
     as found). cure_scope(redirect record): the citing acts a redirect clause covers, None for all
     (None: every clause covers all); a clause with a reading in cure_readings (load_cures) is judged by
     that reading instead. readings: the text in force on a date (load_vigenza). dates: the dates of each
-    reference (load_dates), added as columns beside timing; None adds none."""
+    reference (load_dates), added as columns beside timing, which takes from them the day the target ended (ended_of);
+    None adds none."""
     refs.IX = ix
     readings = readings if readings is not None else {}
     cure_readings = cure_readings if cure_readings is not None else load_cures(path="")
@@ -404,6 +458,7 @@ def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, wor
             if target:
                 cures[target].append((key, tuple(d) if d else None, art_e, cure_scope(rec) if cure_scope else None))
     out, summary = [], collections.Counter()
+    days = ended_days(dates or {})
     for path in sorted(glob.glob(os.path.join(refs_dir, "*.findings.jsonl.gz"))):
         for line in gzip.open(path, "rt", encoding="utf-8"):
             f = json.loads(line)
@@ -425,7 +480,8 @@ def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, wor
             # words a later act may have written (state: "((...))"; regional sources: notes that date the comma)
             later_words = bool(f.get("inserted")) or bool(words_date is not None and rdate and words_date(f) >= rdate)
             timing = timing_of(res, citing_date, rdate, confirmed, later_words,
-                               readings.get(vigenza_key(target, d, f.get("target_comma"), citing_date)))
+                               readings.get(vigenza_key(target, d, f.get("target_comma"), citing_date)),
+                               ended_of(f, dates or {}, days))
             cured_by = None
             if "repealed" in res or "lapsed" in res:
                 named = []
