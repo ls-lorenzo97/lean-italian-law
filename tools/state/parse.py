@@ -35,6 +35,9 @@ and each article:
   c[].note true for Normattiva's editorial notes after the text ("AGGIORNAMENTO (3) ...")
   note     the stub's words when x ("ARTICOLO ABROGATO DAL D.LGS. ...")
   ins      true if some of its text was inserted by a later act ("((...))")
+  noart    true for a text without articles, kept whole as one entry. Where the source serves the
+           articles of an annex one by one, the words before an article ("Riforma delle tasse...",
+           the preamble of an agreement) are such an entry of the annex, before the article
 
 Text keeps the amendment markers "((" and "))" so later steps can tell
 inserted text apart; authorial notes are dropped. Nothing is guessed: an
@@ -438,11 +441,14 @@ def parse_meta(act) -> dict:
 # text starts with "ART. 1" (after the annex's own heading, for the first one).
 _DOC_NAME = re.compile(r"^(.*?)\s*-\s*art\.\s*(.*)$", re.I)
 _DOC_LABEL = re.compile(r"^[ \t(]*(?:ART(?:ICOLO)?|Art(?:icolo)?)\.?[ \t]*(\d+(?:[ \t\-]*[A-Za-z]+)?(?:\.\d+)?)[ \t]*[.)]*[ \t]*$", re.M)
+# agreements put it in words ("Article premier") and number the others: read only where the doc is named after art. 1.
+# "Articolo I" is not taken: the articles after it are II, III, ... and are not read
+_FIRST_LABEL = re.compile(r"^[ \t(]*(?:ART(?:ICOLO)?|Art(?:icolo)?)\.?[ \t]*([Pp]rimo|PRIMO)[ \t]*[.)]*[ \t]*$", re.M)
 _HEAD = re.compile(r"^[ \t]*(\(\(?)?[ \t]*(\d+(?:[ \t\-]*[a-z]+)?)\.(?=\s)", re.M)
 
 
 class _NameLine:
-    """A match-like label taken from a doc's name."""
+    """A match-like label whose number the doc's name gives."""
     def __init__(self, label, start, end):
         self._label, self._start, self._end = label, start, end
 
@@ -456,8 +462,52 @@ class _NameLine:
         return self._end
 
 
+def _no_article(t: str, r: list) -> dict:
+    """A text without articles, kept whole."""
+    return {"e": "", "n": "", "d": None, "h": "", "c": [{"n": "", "e": "", "t": t, "r": r}], "noart": True}
+
+
+def _only_heading(before: str) -> bool:
+    """Nothing but an annex's heading: "Allegato 1", a line in brackets, lines in capitals."""
+    for ln in before.split("\n"):
+        ln = ln.strip()
+        letters = [ch for ch in ln if ch.isalpha()]
+        if ln and not (re.match(r"^\(*\s*allegat", ln, re.I) or ln.startswith("(")
+                       or letters and sum(ch.isupper() for ch in letters) >= 0.8 * len(letters)):
+            return False
+    return True
+
+
+def _named_label(t: str, number: str):
+    """The line that starts the article a <doc> is named after, or None. A text that goes on with the next
+    article holds more than one, and is not the article of its name."""
+    labels = []
+    for m in _DOC_LABEL.finditer(t):
+        try:
+            labels.append((tuple(parse_desig(m.group(1))), m))
+        except ValueError:
+            pass
+    try:
+        want = tuple(parse_desig(number))
+    except ValueError:
+        return None
+    if want == (1, 0, 0, 0):
+        labels += [(want, _NameLine("1", m.start(), m.end())) for m in _FIRST_LABEL.finditer(t)]
+        labels.sort(key=lambda x: x[1].start())
+    at = next((i for i, (d, _) in enumerate(labels) if d == want), None)
+    if at is None or at + 1 < len(labels) and labels[at + 1][0] == (want[0] + 1, 0, 0, 0):
+        return None
+    return labels[at][1]
+
+
 def doc_article(name: str, t: str, r: list):
-    """(part name, article) for a <doc> that holds one article, or None."""
+    """(part name, article) for a <doc> that holds one article, or None.
+
+    Before "ART. 1" may stand the annex's heading in capitals, which is left out. Where the doc is named after
+    the article ("Allegato B-art. 1") any words may: the first article of an annex carries its title in small
+    letters ("Riforma delle tasse sulla cicoria e sul glucosio."), or the preamble of the decree or agreement the
+    annex is, and another article the heading of the section it opens. They are the article's "_opening", a text
+    without articles."""
     nm = _DOC_NAME.match(name)
     m = _DOC_LABEL.search(t, 0, 1500)
     lead_ws = len(t) - len(t.lstrip())
@@ -473,14 +523,12 @@ def doc_article(name: str, t: str, r: list):
                 m = _NameLine(fm.group(1), lead_ws, lead_ws + len(first))
         except ValueError:
             pass
-    if not m:
-        return None
-    for ln in t[:m.start()].split("\n"):  # only an annex heading may come before "ART. 1"
-        ln = ln.strip()
-        letters = [ch for ch in ln if ch.isalpha()]
-        if ln and not (re.match(r"^\(*\s*allegat", ln, re.I) or ln.startswith("(")
-                       or letters and sum(ch.isupper() for ch in letters) >= 0.8 * len(letters)):
+    opening = None
+    if not m or not _only_heading(t[:m.start()]):
+        m = _named_label(t, nm.group(2).strip()) if nm else None
+        if not m:
             return None
+        opening = t[:m.start()].rstrip()
     label = m.group(1)
     try:
         d = list(parse_desig(label))
@@ -532,7 +580,24 @@ def doc_article(name: str, t: str, r: list):
                 c["x"] = True
     if "((" in full:
         art["ins"] = True
+    if opening:
+        art["_opening"] = _no_article(opening, [x for x in r if x[1] <= len(opening)])
     return prefix, art
+
+
+def add_doc(parts: list, doc_parts: dict, prefix: str, art: dict) -> bool:
+    """Put the article of a one-article <doc> in the part of its annex. False, and nothing is put, where it has
+    an opening and the part already holds an article of its number or a later one: a second text of the same name
+    begins there (two agreements, each "Accordo"), and its article is not one of the first."""
+    opening = art.pop("_opening", None)
+    arts = parts[doc_parts[prefix]]["articles"] if prefix in doc_parts else []
+    if opening and any(x.get("d") and tuple(x["d"]) >= tuple(art["d"]) for x in arts):
+        return False
+    if prefix not in doc_parts:
+        doc_parts[prefix] = len(parts)
+        parts.append({"name": prefix, "articles": arts, "docs": True})
+    arts.extend([opening, art] if opening else [art])
+    return True
 
 
 def parse_xml(data: bytes, member: str) -> dict:
@@ -560,15 +625,9 @@ def parse_xml(data: bytes, member: str) -> dict:
             if not arts and mb is not None:
                 t, r = text_of(mb)
                 da = doc_article(name, t, r)
-                if da is not None:
-                    prefix, art = da
-                    if prefix in doc_parts:
-                        parts[doc_parts[prefix]]["articles"].append(art)
-                    else:
-                        doc_parts[prefix] = len(parts)
-                        parts.append({"name": prefix, "articles": [art], "docs": True})
+                if da is not None and add_doc(parts, doc_parts, *da):
                     continue
-                arts = [{"e": "", "n": "", "d": None, "h": "", "c": [{"n": "", "e": "", "t": t, "r": r}], "noart": True}]
+                arts = [_no_article(t, r)]
             parts.append({"name": name, "articles": arts})
     # a lone "Art. N" heading in an annex is a section, not a code: a code has many such docs
     for i, p in enumerate(parts):
