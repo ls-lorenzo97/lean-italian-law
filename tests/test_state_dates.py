@@ -210,7 +210,9 @@ def test_a_reading_in_no_row_of_the_findings_is_counted_apart_listed_and_fails_t
     monkeypatch.setattr(sys, "argv", ["dates.py", "--replay", "--write"])
     with pytest.raises(SystemExit) as e:
         DT.main()
-    assert e.value.code == 1 and f"{n} in no row of the findings and kept" in capsys.readouterr().out
+    out = capsys.readouterr().out.splitlines()
+    assert e.value.code == 1 and f"{n} in no row of the findings and kept" in out[0]
+    assert "in no row of the findings: " + DT.load()["references"][0]["key"] in out[1:]
     assert [open(getattr(F, n), "rb").read() for n in ("DATES", "DATES_PAGES")] == before
 
 
@@ -224,6 +226,99 @@ def test_the_replay_reports_an_address_the_readings_never_asked(monkeypatch):
     bad = DT.replay(doc, refs)
     assert bad and all(b[1] == "page" and b[3] == "not in the readings" for b in bad if b[1] == "page")
     assert {b[0] for b in bad if b[1] == "page"} == set(DT.redecide(doc, refs)[1])
+
+
+def _asked(reads: list) -> list:
+    return [(x["url"], x["why"]) for x in reads]
+
+
+def test_the_replay_sees_a_reading_that_does_not_list_the_addresses_its_decision_asks():
+    if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no readings")
+    # the pages are common to the readings, so a page another reference asked answers this one too: before, the
+    # replay did not see that a reading never asked an address its decision takes a fact from (#26)
+    doc, refs = DT.load(), dict(DT.references(DT.load_rows()))
+    with_pages = [r for r in doc["references"] if r["key"] in refs and r["reads"]]
+    assert len(with_pages) > 100
+    # fifty readings, however many the file comes to hold: forty across it, and ten that ask an address twice
+    twice = [r for r in with_pages if len({x["url"] for x in r["reads"]}) < len(r["reads"])]
+    for r in with_pages[::len(with_pages) // 40][:40] + twice[:10]:
+        key, reads = r["key"], r["reads"]
+        own = [p for p in doc["pages"] if p["url"] in {x["url"] for x in reads}]
+        whole = ({"pages": own, "references": [r]}, [])
+
+        def one(other):
+            return {"pages": own, "references": [dict(r, reads=other)]}
+
+        assert DT.replay(one(reads), refs) == [] and DT.redecide(one(reads), refs) == whole
+        for i in range(len(reads)):
+            # an address dropped is seen: as an address not listed, or as a fact the readings lack. --replay
+            # --write lists it again from the common pages, or says the reading needs a page
+            less = reads[:i] + reads[i + 1:]
+            bad = DT.replay(one(less), refs)
+            assert bad and {b[1] for b in bad} <= {"page", "reads"}, (key, reads[i]["url"])
+            out, need = DT.redecide(one(less), refs)
+            assert need == [key] or (_asked(out["references"][0]["reads"]) == _asked(reads)
+                                     and DT.replay(out, refs) == [])
+            # an address asked for another reason is seen where it stands, and --replay --write gives the
+            # reading back with the facts the address gave: the decision finds a fact by its address
+            other = reads[:i] + [dict(reads[i], why="for another reason")] + reads[i + 1:]
+            assert DT.replay(one(other), refs) == [
+                (key, "reads", (reads[i]["url"], "for another reason"), _asked(reads)[i])]
+            assert DT.redecide(one(other), refs) == whole
+            # an address listed once more with no fact, before or after: its facts stay with the address,
+            # whichever of the two entries has them
+            bare = dict(url=reads[i]["url"], why=reads[i]["why"])
+            for again in (reads[:i] + [bare] + reads[i:], reads[:i + 1] + [bare] + reads[i + 1:]):
+                assert [b[1] for b in DT.replay(one(again), refs)] == ["reads"]
+                assert DT.redecide(one(again), refs) == whole
+        for i in range(len(reads) - 1):
+            # two addresses in the other order
+            if _asked(reads)[i] != _asked(reads)[i + 1]:
+                swapped = reads[:i] + [reads[i + 1], reads[i]] + reads[i + 2:]
+                assert DT.replay(one(swapped), refs) == [(key, "reads", _asked(reads)[i + 1], _asked(reads)[i])]
+                assert DT.redecide(one(swapped), refs) == whole
+        # an address the decision does not ask is seen as well, and --replay --write takes it away
+        more = reads + [dict(url=reads[0]["url"], why="asked for nothing")]
+        assert DT.replay(one(more), refs) == [(key, "reads", (reads[0]["url"], "asked for nothing"), None)]
+        assert DT.redecide(one(more), refs) == whole
+
+
+def test_the_replay_reports_a_fact_the_readings_lack():
+    if not os.path.exists(F.DATES) or not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no readings")
+    doc, refs = DT.load(), dict(DT.references(DT.load_rows()))
+    r = next(r for r in doc["references"] if r["key"] in refs and r["words_from"])
+    one = {"pages": doc["pages"], "references": [dict(r, reads=[{k: v for k, v in x.items() if k != "words"}
+                                                                for x in r["reads"]])]}
+    assert DT.replay(one, refs) == [(r["key"], "page", None, "not in the readings")]
+    assert DT.redecide(one, refs)[1] == [r["key"]]
+
+
+@pytest.mark.parametrize("error", [KeyError("comma"), StopIteration()])
+def test_a_mistake_in_the_decision_is_not_taken_for_a_page_the_readings_lack(monkeypatch, error):
+    # replay and redecide report an address or a fact the readings lack. Before, they caught KeyError and
+    # StopIteration around the whole decision, and a mistake in date_of that raised one was reported the same (#26)
+    def broken(ref):
+        raise error
+    monkeypatch.setattr(DT, "unasked", broken)
+    doc = {"pages": [], "references": [{"key": "k", "D": D.isoformat(), "words": REF["words"], "reads": []}]}
+    for decide in (DT.replay, DT.redecide):
+        with pytest.raises(type(error)):
+            decide(doc, {"k": REF})
+
+
+@pytest.mark.parametrize("label, article", [
+    ("Art. 3.", "3"), ("Art. 3", "3"), ("Articolo 3", "3"), ("Art. 3-bis.", "3bis"), ("Art. 3 bis", "3bis"),
+    ("Articolo 3-quater", "3quater"), ("Articolo unico.", "1"), ("ARTICOLO UNICO", "1"),
+    # no form in the URN: a dot, and (#26) anything after the Latin word. "Art. 1 bis 5" is not art. 1-bis
+    ("Art. 14.1.", ""), ("Art. 54-bis.1.", ""), ("Art. 473-bis.43", ""), ("Art. 1.2", ""),
+    ("Art. 1 bis 5", ""), ("Art. 1 bis 1.1", ""), ("Art. 71 octies decies", ""), ("Art. 9-vicies-bis.", ""),
+    ("Art. 3 - Finalita'", ""), ("17 ter", ""), ("", ""), (None, ""),
+    # a parenthesis after the article is a note or a rubric, and the article is the one before it
+    ("Art. 6-ter (2)", "6ter"), ("ARTICOLO 4 (3)", "4"), ("Art. 3. (Finalita')", "3")])
+def test_the_article_of_a_label_as_the_urn_writes_it(label, article):
+    assert F._article(label) == article
 
 
 def test_the_replay_sees_a_change_of_the_words(monkeypatch):
@@ -394,7 +489,7 @@ def test_findings_that_do_not_say_the_text_of_the_cited_article_stop_every_run(t
 @pytest.mark.parametrize("text", ["citing_part", "target_part"])
 def test_a_reference_that_does_not_say_the_text_of_an_article_is_a_mistake_and_not_a_page_to_read(text):
     # the reference says the text of both articles. One that lacks either is not an article placed in no text, and
-    # in a replay it is not a page the readings lack (a KeyError there): both would hide the mistake of the caller
+    # in a replay it is not a page the readings lack: both would hide the mistake of the caller
     ref = {k: v for k, v in REF.items() if k != text}
     with pytest.raises(ValueError, match="the reference does not say its " + text):
         DT.date_of(ref, DT.Readings({}, []), D)

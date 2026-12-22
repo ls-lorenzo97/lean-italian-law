@@ -250,11 +250,14 @@ def _list(x):
 
 def _article(label: str) -> str:
     """'Art. 3-bis.' -> '3bis', 'Articolo unico' -> '1': the article as Normattiva's URN writes it; '' when
-    the URN has no form for it ('Art. 14.1.', a dot), as _designation."""
+    the URN has no form for it ('Art. 14.1.', a dot), as _designation, and when the label carries another
+    number or word after the number and its Latin word: 'Art. 1 bis 5' is not art. 1-bis, and 'Art. 71 octies
+    decies' is not art. 71-octies (#26). A parenthesis after the article is a note or a rubric ('Art. 6-ter
+    (2)'), and the article is the one before it."""
     if "unico" in (label or "").lower():
         return "1"
-    m = re.match(r"^\s*Art(?:icolo|\.)?\s*(\d+)\s*-?\s*([a-z]*)(\s*\.\s*\d)?", label or "", re.I)
-    return (m.group(1) + m.group(2).lower()) if m and not m.group(3) else ""
+    m = re.fullmatch(r"\s*Art(?:icolo|\.)?\s*(\d+)\s*-?\s*([a-z]*)\s*\.?\s*(?:\([^()]*\)\s*\.?\s*)?", label or "", re.I)
+    return (m.group(1) + m.group(2).lower()) if m else ""
 
 
 def _designation(d) -> str:
