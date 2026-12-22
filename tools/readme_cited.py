@@ -25,6 +25,18 @@ def _load(name: str):
     return json.load(open(p)) if name.endswith(".json") else list(csv.DictReader(open(p)))
 
 
+def finding(f: dict) -> tuple:
+    """What a row of cited-faults.csv says, as cited-verdicts.json writes it: its kind, the citing article and the
+    one it cites. The number of a row is no name for it: it moves when a citation is added before it (#27)."""
+    return f["kind"], f"{f['citing_act']} {f['citing_article']}", f"{f['cited_act']} art. {f['cited_article']}"
+
+
+def notes_of(verdicts: dict):
+    """The note of the reading of a row of cited-faults.csv, or ""."""
+    notes = {(r["kind"], r["citing"], r["cites"]): r.get("note", "") for r in verdicts.get("faults", {}).get("rows", [])}
+    return lambda f: notes.get(finding(f), "")
+
+
 def _n(x: int, one: str, many: str) -> str:
     return f"{x:,} {one if x == 1 else many}"
 
@@ -39,7 +51,7 @@ def section(short=None) -> list:
     v = _load("cited-verdicts.json") or {}
     rc = _load("cited-redirect-check.json")
     sa = c["set_aside"]
-    notes = {r["id"]: r.get("note", "") for r in v.get("faults", {}).get("rows", [])}
+    note = notes_of(v)
     L = ["## Citations of other laws\n",
          f"The codes also cite articles of {c['acts']:,} other state acts: laws, decree-laws, legislative decrees, "
          "presidential and royal decrees. Each act is identified from the words of the citation (type, date and "
@@ -102,7 +114,7 @@ def section(short=None) -> list:
             L.append(f"- {who(x)}: {named(x)} ({x['reason']}).")
         L.append("")
     if faults:
-        shown = faults if len(faults) <= ALL_FAULTS else [f for f in faults if notes.get(int(f["id"]))]
+        shown = faults if len(faults) <= ALL_FAULTS else [f for f in faults if note(f)]
         if len(shown) < len(faults):
             L.append(f"The {len(shown)} findings below carry a note from the reading; all {len(faults):,} are in "
                      "[`results/cited-faults.csv`](results/cited-faults.csv).\n")
@@ -111,7 +123,7 @@ def section(short=None) -> list:
             for f in shown:
                 L.append(f"| C{f['id']} | {short(f['citing_act'])} art. {_art(f['citing_article'])} "
                          f"| {f['cited_act']} art. {f['cited_article']} | {KIND[f['kind']]} "
-                         f"| {notes.get(int(f['id']), '')} |")
+                         f"| {note(f)} |")
             L.append("")
     if rc:
         for a in rc["acts"]:

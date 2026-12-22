@@ -1,5 +1,5 @@
 {
- "about": "Every reference to an article the cited act never had, and every reference to a comma the cited article does not have, read one by one. tools/state/findings.py counts such a reference as a fault only when it is here as confirmed; any other, read or not, is reported apart as unconfirmed. article-missing: read against Normattiva's text in force and, where in doubt, its original text (format O). comma-missing: read against the article as Normattiva serves it in force on the day of the reading, both its page and its Akoma Ntoso export, and against the citing words. A missing comma is confirmed when neither rendering of the article has it and the words name that article of that act; it is a false positive when the comma is in the text (the source runs commi together, prints them after a table or a quoted amendment, or the article is an amendment whose inserted text carries the comma) or when the number belongs to another text; uncertain when the source does not let it be settled.",
+ "about": "Every reference to an article the cited act never had, and every reference to a comma the cited article does not have, read one by one. tools/state/findings.py counts such a reference as a fault only when it is here as confirmed; any other, read or not, is reported apart as unconfirmed. article-missing: read against Normattiva's text in force and, where in doubt, its original text (format O). comma-missing: read against the article as Normattiva serves it in force on the day of the reading, both its page and its Akoma Ntoso export, and against the citing words. A missing comma is confirmed when neither rendering of the article has it and the words name that article of that act; it is a false positive when the comma is in the text (the source runs commi together, prints them after a table or a quoted amendment, or the article is an amendment whose inserted text carries the comma) or when the number belongs to another text; uncertain when the source does not let it be settled, or when the comma is not in the export and the page was not read (the note says so).",
  "judged_by": "Claude (AI), not a person",
  "read_on": "2026-12-10",
  "article-missing": [
@@ -927,6 +927,25 @@
    "verdict": "false positive",
    "note": "article 6 is one comma that lists the regions' tasks as points 1) to 6); the words name point 5), the yearly report",
    "context": "I registri sono a disposizione delle autorita' competenti e deve esserne trasmessa annualmente copia alla Regione ai fini della relazione di cui all'art. 6, comma 5."
+  },
+  {
+   "citing": "decreto.legislativo:1992-04-30;285",
+   "article": "Art. 202.",
+   "comma": "3-bis.",
+   "target": "decreto.legislativo:1992-04-30;285",
+   "d": [
+    136,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "uncertain",
+   "note": "article 136, rewritten by d.lgs. 59/2011, has four commi in the Akoma Ntoso export of 2026-12-10; Normattiva's page was not read",
+   "context": "Il pagamento in misura ridotta non e' inoltre consentito per le violazioni previste dagli articoli 83, comma 6; 88, comma 3; 97, comma 9; 100, comma 12; 113, comma 5; 114, comma 7; 116, comma 13; 124, comma 4; 136, comma 6; 168, comma 8; 176, comma 19; 216, comma 6; 217, comma 6; 218, comma 6. Per ta"
   },
   {
    "citing": "decreto.legge:1992-09-19;384",
@@ -2297,6 +2316,25 @@
    "context": "inazione del valore minimo delle partecipazioni, che costituiscono immobilizzazioni finanziarie, in societa' non negoziate in mercati regolamentati di cui agli articoli 61, comma 3, e 66, comma 1-bis,"
   },
   {
+   "citing": "decreto.legge:2002-09-24;209",
+   "article": "Art. 1.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    66,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "uncertain",
+   "note": "article 66 of 2002 is article 101 since d.lgs. 344/2003, and today's article 66 has no comma 1-bis in the Akoma Ntoso export of 2026-12-10; Normattiva's page was not read",
+   "context": "inazione del valore minimo delle partecipazioni, che costituiscono immobilizzazioni finanziarie, in societa' non negoziate in mercati regolamentati di cui agli articoli 61, comma 3, e 66, comma 1-bis, del testo unico delle imposte sui redditi, di cui al decreto del Presidente della Repubblica 22 dicembre 1986, n. 917, non si tiene conto delle diminuzioni patrimoniali d"
+  },
+  {
    "citing": "decreto.legislativo:2002-12-19;297",
    "article": "Art. 3.",
    "comma": "2.",
@@ -2601,6 +2639,25 @@
    "context": "i amministrazione nella composizione vigente alla medesima data. Qualora alla predetta scadenza il consiglio di amministrazione non sia operativo ai sensi dell'articolo 5, comma 4, il Ministro per i b"
   },
   {
+   "citing": "decreto.legislativo:2004-05-21;170",
+   "article": "Art. 1.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1993-09-01;385",
+   "d": [
+    107,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "uncertain",
+   "note": "article 107, rewritten by d.lgs. 141/2010, has three commi in the Akoma Ntoso export of 2026-12-10; Normattiva's page was not read",
+   "context": "one controllata, il concordato preventivo, il provvedimento di sospensione dei pagamenti delle passivita' e delle restituzioni dei beni ai terzi ai sensi degli articoli 74, 77, comma 2, 107, comma 6, del testo unico bancario, e dell'articolo 56, comma 3, del testo unico della finanza, nonche' ogni altra misura destinata al risanamento delle imprese e che incide sui diritti"
+  },
+  {
    "citing": "decreto.legge:2004-08-03;220",
    "article": "Art. 3-quinquies.",
    "comma": "1.",
@@ -2675,6 +2732,25 @@
    "verdict": "confirmed",
    "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
    "context": "a' contributiva mancante per il diritto alla pensione di anzianita'; 2) l'importo delle ritenute di legge sull'assegno straordinario, cosi' come stabilito dall'articolo 17, comma 4-bis, del decreto de"
+  },
+  {
+   "citing": "decreto.legislativo:2005-09-07;209",
+   "article": "Art. 102.",
+   "comma": "3.",
+   "target": "decreto.legislativo:2005-09-07;209",
+   "d": [
+    156,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "article 156 of the testo unico dell'intermediazione finanziaria, named before the list; not of the insurance code",
+   "context": "sizioni sulla revisione legale dei conti di cui alla sezione VI del capo II del titolo III del testo unico dell'intermediazione finanziaria, ad eccezione degli articoli 155, comma 2, 156, comma 4, 157, comma 2, e 159, comma 1."
   },
   {
    "citing": "decreto.legislativo:2005-10-13;217",
@@ -3454,6 +3530,44 @@
    "verdict": "confirmed",
    "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
    "context": "uanto stabilito dall'articolo 24 della legge 27 dicembre 1941, n. 1570, e dall'articolo 12 della legge 13 maggio 1961, n. 469, come richiamati dal comma 3 dell'articolo 40 del decreto legislativo 13 o"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2012-02-28;64",
+   "article": "Art. 14.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2005-10-13;217",
+   "d": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "uncertain",
+   "note": "article 39, rewritten by d.lgs. 127/2018, has one comma in the Akoma Ntoso export of 2026-12-10; Normattiva's page was not read",
+   "context": ", del personale direttivo e dirigente e del personale che espleta attivita' tecniche, amministrativo - contabili e tecnico - informatiche e' disciplinato dagli articoli 1, comma 3, 39, comma 4, 50, comma 4, 59, comma 4, e 85, comma 3, del decreto legislativo 13 ottobre 2005, n. 217."
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2012-02-28;64",
+   "article": "Art. 14.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2005-10-13;217",
+   "d": [
+    85,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 85 has one comma, as read for the reference of article 54 of the same decree to its comma 2; the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": ", del personale direttivo e dirigente e del personale che espleta attivita' tecniche, amministrativo - contabili e tecnico - informatiche e' disciplinato dagli articoli 1, comma 3, 39, comma 4, 50, comma 4, 59, comma 4, e 85, comma 3, del decreto legislativo 13 ottobre 2005, n. 217."
   },
   {
    "citing": "decreto:2012-04-16;80",
@@ -4423,6 +4537,25 @@
    "verdict": "false positive",
    "note": "the comma is there: the source prints commi 1-bis to 1-quinquies after the text that comma 1 inserts into another law",
    "context": "zione dei titoli, nel rispetto dei principi di imparzialita' e trasparenza. Tra i titoli valutabili ai sensi del presente comma sono compresi quelli di cui all'articolo 50, commi 1-quater e 1-quinquie"
+  },
+  {
+   "citing": "decreto:2020-09-22;168",
+   "article": "Art. 2.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2007-11-09;206",
+   "d": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "false positive",
+   "note": "comma 2-bis is in the text of article 23, printed after comma 2 as '2-bis:'",
+   "context": "o almeno due volte l'anno con un intervallo di almeno sei mesi, presso il Consiglio dell'ordine nazionale dei tecnologi alimentari, fermo quanto previsto dagli articoli 22, comma 8-ter, e 23, comma 2-bis, del decreto legislativo 9 novembre 2007, n. 206. L'esame, da svolgersi in lingua italiana, si articola in una prova scritta o pratica e in una prova orale, ovvero in "
   },
   {
    "citing": "legge:2020-12-30;178",

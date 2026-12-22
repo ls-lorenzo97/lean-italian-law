@@ -39,11 +39,27 @@ SELF_MEANING = {c.key: {"codice": c.codice, "decreto": c.decreto,
                 for c in REGISTRY}
 
 NUM = rf"\d+(?:(?:[\s\-]*|\s*/\s*)(?:{LATIN_RE})\b)?(?:\.\d+(?!\d))?(?:/\d+)?"  # "36-bis", "36 bis", "36/bis"
+ORD = {"primo": 1, "secondo": 2, "terzo": 3, "quarto": 4, "quinto": 5,
+       "sesto": 6, "settimo": 7, "ottavo": 8, "nono": 9, "decimo": 10,
+       "undicesimo": 11, "dodicesimo": 12, "ultimo": -1, "penultimo": -2}
+_ORD = "|".join(ORD)
 # "art. 29, 2° comma", "art. 7, 2°, 3° e 4° comma", "art. 3, 1ª parte": the ordinal of a comma, or of another
 # division of the article before it, is not an article of the list
-_ORDINAL = r"\d+\s*[°ºª]"
+# The sign may stand after a space ("2 °") or a dot ("2.°"); without it the ordinal is "2^", or "2o", "2.o" and "2a"
+# with the letter joined to the number. "c." and "co." are short for "comma" where no other abbreviation follows
+# ("2° c.", not "c.p.") (#27)
+_SIGN = r"(?:(?:\s*|\.)[°ºª^]|\.?[oa]\b)"
+_ORDINAL = rf"\d+{_SIGN}"
 _ORDINALS = rf"{_ORDINAL}(?:\s*(?:,|\be\b|\bed\b|\bo\b)\s*{_ORDINAL})*"
-_NO_DIVISION = rf"(?!{_ORDINALS}\s*(?:comm[ai]|capovers[oi]|cpv|period[oi]|aline[ae]|part[ei]|paragraf[oi])\b)"
+_COMMA_WORD = r"(?:comm[ai]\b|co?\.(?!\s*[a-z]\.))"
+# "art. 10, 10 comma", "art. 39, 1 e 11 comma": a plain number is an ordinal before "comma" when nothing after it says
+# which comma. "articoli 5, 7 comma 3" is article 7, and so are "7 commi da 1 a 8", "7 comma (1)", "7 comma n. 3",
+# "7 comma II", "7 comma secondo", "7 comma due", "7 comma b)" and "7 comma l", a one misprinted (#27)
+_SAID = (rf"[-(]?\d|dal?\s+\d|nn?\.\s*\d|(?:{_ORD}|unico|\w+esim[oi]|uno|due|tre|quattro|cinque|sei|sette|otto|nove|dieci)\b|"
+         r"(?-i:[IVX]+)\b(?!['\u2019])|[a-z]\s*\)|[b-df-hj-np-z]\b(?!['\u2019])|[ai]\s+(?:lett|e\s+[b-z]\b|del)")
+_PLAIN = rf"\d+(?:\s+ed?\s+\d+)?\s*comm[ai]\b(?!\s*(?:{_SAID}))"
+_NO_DIVISION = (rf"(?!{_ORDINALS}\s*(?:{_COMMA_WORD}|"
+                rf"(?:capovers[oi]|cpv|period[oi]|aline[ae]|part[ei]|paragraf[oi])\b)|{_PLAIN})")
 _CITE = re.compile(
     rf"\b(?:articol[oi]|artt?\.)\s*"
     rf"(?:(?P<from>da\s+(?P<lo>\d+)\s+a\s+(?P<hi>\d+)\b)"
@@ -51,9 +67,6 @@ _CITE = re.compile(
     re.I)
 _ONE = re.compile(NUM, re.I)
 
-ORD = {"primo": 1, "secondo": 2, "terzo": 3, "quarto": 4, "quinto": 5,
-       "sesto": 6, "settimo": 7, "ottavo": 8, "nono": 9, "decimo": 10,
-       "undicesimo": 11, "dodicesimo": 12, "ultimo": -1, "penultimo": -2}
 # Words allowed between the article numbers and the act phrase.
 SPEC_WORDS = set(ORD) | {
     "comma", "commi", "lettera", "lettere", "lett", "numero", "numeri", "n",
@@ -62,6 +75,7 @@ SPEC_WORDS = set(ORD) | {
     "quarti", "primi", "ultimi", "bis", "ter", "quater", "quinquies",
     "sexies", "septies", "octies", "e", "ed", "o", "nonche", "nonché",
     "paragrafo", "paragrafi", "par", "parr", "ss", "segg", "seguenti",  # "articolo 14 e ss.", "art. 14, par. 5"
+    "co",  # "art. 47, 2° co."
 } | LATIN_WORDS
 # Words of a chained list: "dell'articolo 3, commi 1 e 2, dell'articolo 4, ... del regolamento".
 CHAIN_WORDS = {"articolo", "articoli", "art", "artt", "dell", "all", "dall", "nell",
@@ -116,7 +130,9 @@ ACT_PHRASES = [
      r"statuto|ordinanza|tabella|allegato|norme|disposizioni|regolamenti)", None),
 ]
 ACT_RES = [(re.compile(p, re.I), k) for p, k in ACT_PHRASES]
-_WORD = re.compile(r"[\w°]+\)?|[,()\-]", re.I)
+# "2°", "2 °", "2.o" and the "2°" of "2°comma" are one word
+_WORD = re.compile(r"\d+(?:\s*|\.)[°ºª^]|\d+\.[oa]\b|[\w°]+\)?|[,()\-]", re.I)
+_QUALIFIER = re.compile(r"\d+(?:(?:\s*|\.)[°ºª^])?|[a-z]|\d+[\-.]?[a-z]+")
 
 HREF_ACTS = [
     (re.compile(r"/codice\.civile/stato/1942-03-16/262\b"), "cc"),
@@ -168,20 +184,27 @@ def _gap_ok(gap: str) -> bool:
             if i + 1 >= len(toks) or toks[i + 1] in CONJ:
                 return False
             continue
-        if t in SPEC_WORDS or t in CHAIN_WORDS or re.fullmatch(r"\d+[°ºª]?|[a-z]|\d+-?[a-z]+", t):
+        if t in SPEC_WORDS or t in CHAIN_WORDS or _QUALIFIER.fullmatch(t):
             continue
         return False
     return True
 
 
+_AND = r"\s*(?:,|\be\b|\bed\b|\bo\b)\s*"
+_COMMA_WORDS = re.compile(rf"\b({_ORD})(?:{_AND}(?:{_ORD}))*\s+comm[ai]\b|\bcommi\s+({_ORD})\b", re.I)
+_COMMA_SIGNS = re.compile(rf"\b(?:(\d+){_SIGN}(?:{_AND}{_ORDINAL})*\s*{_COMMA_WORD}|(?={_PLAIN})(\d+))", re.I)
+
+
 def _comma(gap: str):
+    """The comma the qualifiers name. Of several ("commi 2 e 3", "secondo e terzo comma", "2° e 3° comma") it is
+    the first, however they are written (#27)."""
     m = re.search(r"\b(?:comma|commi)\s+(\d+)", gap, re.I)
     if m:
         return int(m.group(1))
-    m = re.search(rf"\b({'|'.join(ORD)})\s+comma\b|\bcommi\s+({'|'.join(ORD)})\b", gap, re.I)
-    s = re.search(rf"\b(\d+)\s*[°º](?:\s*(?:,|\be\b|\bed\b|\bo\b)\s*{_ORDINAL})*\s*comm[ai]\b", gap, re.I)  # "2° e 3° comma"
+    m = _COMMA_WORDS.search(gap)
+    s = _COMMA_SIGNS.search(gap)
     if s and (not m or s.start() < m.start()):
-        return int(s.group(1))
+        return int(s.group(1) or s.group(2))
     if m:
         return ORD[(m.group(1) or m.group(2)).lower()]
     return None
@@ -220,7 +243,7 @@ def _qualifiers_end(window: str) -> int:
     """Index where the comma/letter/number qualifiers after a citation stop."""
     for t in _WORD.finditer(window):
         w = t.group(0).rstrip(")").lower()
-        if w in ",()-" or w in SPEC_WORDS or w in CHAIN_WORDS or re.fullmatch(r"\d+[°ºª]?|[a-z]|\d+-?[a-z]+", w):
+        if w in ",()-" or w in SPEC_WORDS or w in CHAIN_WORDS or _QUALIFIER.fullmatch(w):
             continue
         return t.start()
     return len(window)
@@ -412,22 +435,42 @@ def _lead_in(text: str, pos: int, self_key: str):
 
 _QUAL_ONE = {"comma", "numero", "n", "lettera", "lett", "punto", "periodo", "capoverso", "alinea", "paragrafo"}
 _QUAL_MANY = {"commi", "numeri", "nn", "lettere", "punti", "periodi", "paragrafi"}
-_GAP_TOK = re.compile(rf"(?P<num>{NUM})|(?P<word>[^\W\d_]+)\.?\)?|(?P<sep>,)", re.I)
+# after a number, the comma of the article that number is: "104, comma 1", "6, settimo comma", "8 paragrafo 2"
+_OWN = re.compile(rf"\s*,?\s*(?:comm[ai]\b|paragraf[oi]\b|(?:(?:{_ORD})\b|{_ORDINAL})"
+                  rf"(?:{_AND}(?:(?:{_ORD})\b|{_ORDINAL}))*\s*{_COMMA_WORD}|{_PLAIN})", re.I)
+_ORD_OF = re.compile(r"\s+(?:periodo|capoverso|alinea)\b", re.I)  # after an ordinal: the division it counts
+_GAP_TOK = re.compile(rf"(?P<ord>{_ORDINAL}|(?={_PLAIN})\d+)|(?P<num>{NUM})|(?P<word>[^\W\d_]+)\.?\)?|(?P<sep>,)", re.I)
 
 
-def _more_articles(gap: str, cut: bool = False, prev=None) -> list:
+def _more_articles(gap: str, cut: bool = False, prev=None, one: bool = False) -> list:
     """Articles named after a qualifier group in the gap, as in "articoli 22, commi
     3 e 4, e 22-bis, comma 1, della legge" or "articolo 12, commi 1 e 3, 12-bis del".
     A number is a new article only after a comma, once the qualifier list before it
     is closed: a singular keyword took its one item, a plural list took its item
-    after "e", or ordinals ended with "comma" ("terzo comma e 147"). A list of
-    articles may go on after it ("962, 965 e 973"). A chained "dell'articolo" ends
-    the scan: that article is a citation of its own. cut: the gap stops at running
-    text, so a lone number just before it ("e 25 per cento") is not taken; the last
-    of two or more is. prev: the article before; a list of articles goes up, so a
-    number not above it is a comma ("29-sexies, comma 9-bis, 9-bis.1"). Returns
-    (desig, start, end) in gap."""
+    after "e", or ordinals ended with "comma" ("terzo comma e 147"). A division of
+    one item of a plural list does not close the list: in "commi 1, lettere a) e b),
+    2, 3 e 7" the commi go on after the letters, and in "commi 5, 6, primo periodo,
+    7 e 8" after the sentence, as after "primo e secondo periodo", whose "e" joins
+    the sentences (#27). A number with a comma of its own is no comma, and closes
+    the list it stands in ("commi 1, 6, 7, 8 e 104, comma 1", "comma 4, 46 e 47,
+    comma 2"). A list of articles may go on after it ("962, 965 e 973"). A chained
+    "dell'articolo" ends the scan: that article is a citation of its own. cut: the
+    gap stops at running text, so a lone number just before it ("e 25 per cento") is
+    not taken; the last of two or more is. prev: the article before; a list of
+    articles goes up, so a number not above it is a comma ("29-sexies, comma 9-bis,
+    9-bis.1"). one: the words announce one article ("articolo 1, comma 1, 2 e 3"),
+    and the first number taken must have a comma of its own. Returns (desig, start,
+    end) in gap."""
     out, state, sep, conj, last = [], "start", False, False, None
+    around = 0  # plural lists still open around the one being read
+
+    def closed() -> str:
+        nonlocal around
+        if around:
+            around -= 1
+            return "many"
+        return "closed"
+
     for t in _GAP_TOK.finditer(gap):
         last = t
         w = (t.group("word") or "").lower()
@@ -435,28 +478,32 @@ def _more_articles(gap: str, cut: bool = False, prev=None) -> list:
             sep = True
         elif w in CONJ:
             conj = True
-        elif w in _QUAL_ONE:
-            state = "closed_ord" if state == "ordinals" else "one"
+        elif w in _QUAL_ONE or state == "ordinals" and w in ("c", "co"):  # "2° c.", "2° co.": the comma
+            if state != "many":  # in a list still open its one item is an item of the list as any other
+                state = "closed_ord" if state == "ordinals" else "one"
         elif w in _QUAL_MANY:
-            state = "many"
+            around, state = around + (state == "many"), "many"
         elif (w in ORD or w in SPEC_WORDS or len(w) == 1) and w not in CHAIN_WORDS:  # ordinals, letters a), latin
             if state in ("start", "article", "closed", "closed_ord") and w in ORD:
                 state = "ordinals"
-            elif state == "one" or (state == "many" and conj):
-                state = "closed"
-        elif t.group("num"):
-            sign = gap[t.end():t.end() + 1] in ("°", "º", "ª")  # "2° comma": an ordinal, as "secondo comma"
+            elif state == "one" or (state == "many" and conj and not (w in ORD and _ORD_OF.match(gap, t.end()))):
+                state = closed()
+        elif t.group("ord") or t.group("num"):
+            sign = bool(t.group("ord"))  # "2° comma": an ordinal, as "secondo comma"
+            own = _OWN.match(gap, t.end())
+            if own and state in ("many", "closed"):
+                state, around, sep = "closed", 0, True
             if sign and state in ("start", "article", "closed", "closed_ord", "ordinals"):
                 state = "ordinals"
             elif state == "one" or (state == "many" and conj):
-                state = "closed"
+                state = closed()
             elif (state in ("closed", "closed_ord") and sep or state in ("article", "closed_ord") and conj
                   or state == "article" and sep) and not sign:
                 try:
                     d = parse_desig(t.group("num"))
                 except ValueError:
                     return out
-                if prev is not None and tuple(d) <= tuple(prev):
+                if prev is not None and tuple(d) <= tuple(prev) or one and not out and not own:
                     state = "closed"  # "commi 2, lettera c), 2-bis e 7": still the commi
                 else:
                     out.append((d, t.start(), t.end()))
