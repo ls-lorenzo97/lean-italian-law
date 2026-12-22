@@ -55,8 +55,10 @@ _COMMA_WORD = r"(?:comm[ai]\b|co?\.(?!\s*[a-z]\.))"
 # "art. 10, 10 comma", "art. 39, 1 e 11 comma": a plain number is an ordinal before "comma" when nothing after it says
 # which comma. "articoli 5, 7 comma 3" is article 7, and so are "7 commi da 1 a 8", "7 comma (1)", "7 comma n. 3",
 # "7 comma II", "7 comma secondo", "7 comma due", "7 comma b)" and "7 comma l", a one misprinted (#27)
+# but not "3 comma D.P.R. 3/57", "2 comma L. 241/1990", "2 comma c.p.": the letter begins the short name of the act
+_SHORT = r"\.\s*(?:[a-z]{1,4}\.|n\b|\d)"
 _SAID = (rf"[-(]?\d|dal?\s+\d|nn?\.\s*\d|(?:{_ORD}|unico|\w+esim[oi]|uno|due|tre|quattro|cinque|sei|sette|otto|nove|dieci)\b|"
-         r"(?-i:[IVX]+)\b(?!['\u2019])|[a-z]\s*\)|[b-df-hj-np-z]\b(?!['\u2019])|[ai]\s+(?:lett|e\s+[b-z]\b|del)")
+         rf"(?-i:[IVX]+)\b(?!['\u2019])|[a-z]\s*\)|[b-df-hj-np-z]\b(?!['\u2019]|{_SHORT})|[ai]\s+(?:lett|e\s+[b-z]\b|del)")
 _PLAIN = rf"\d+(?:\s+ed?\s+\d+)?\s*comm[ai]\b(?!\s*(?:{_SAID}))"
 _NO_DIVISION = (rf"(?!{_ORDINALS}\s*(?:{_COMMA_WORD}|"
                 rf"(?:capovers[oi]|cpv|period[oi]|aline[ae]|part[ei]|paragraf[oi])\b)|{_PLAIN})")

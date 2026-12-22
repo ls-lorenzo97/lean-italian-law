@@ -642,6 +642,10 @@ def test_the_ordinal_of_a_comma_is_not_an_article():
     for said in ("comma 3", "comma II", "comma (3)", "commi da 1 a 3", "comma n. 3", "comma a)", "comma b)", "comma tredicesimo"):
         t = f"a norma degli articoli 135, 136 {said}, del presente codice"
         assert [tuple(c["article"])[0] for c in extract(t, "cc")] == [135, 136], said
+    # the letter an act's short name begins with is not the letter of a comma: d.m. 540/1995 "art. 10, 3 e 4 comma D.P.R. 3/57"
+    for act in ("D.P.R. 3/57", "D. P. R. 3/57", "D.Lgs. 5/2000", "D. Lgs. 5/2000", "L. 241/1990", "l. n. 241/1990", "R.D. 5/1930", "c.p."):
+        for words in ("3 comma", "3 e 4 comma"):
+            assert [(tuple(c["article"])[0], c.get("comma")) for c in extract(f"art. 10, {words} {act}", "cc")] == [(10, 3)], act
 
 
 def test_an_article_written_with_a_slash_before_bis_is_the_bis():
