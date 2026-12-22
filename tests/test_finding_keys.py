@@ -286,6 +286,27 @@ def test_an_annexed_text_is_told_from_an_earlier_one_with_its_name(tmp_path, mon
     # and a text whose name the index does not hold is not judged in the text that has its place
     known = ixm.Act("legge", "2000-01-01", "1", "", "live", "", [("", {(1, 0, 0, 0): live}, 1, 0), ("Tabella", whole, 6, 0), ("Nota", broken, 6, 0)])
     assert _process(tmp_path / "unknown", monkeypatch, [act], {CITING: known}) == []
+    # the first text of that name, also when the index holds it after the place the text has in the parsed act
+    act["parts"] = [act["parts"][0], act["parts"][2]]
+    known = ixm.Act("legge", "2000-01-01", "1", "", "live", "",
+                    [("", {(1, 0, 0, 0): live}, 1, 0), ("Nota", whole, 6, 0), ("Allegato", broken, 6, 0), ("Allegato", whole, 6, 0)])
+    assert [f["key"] for f in _process(tmp_path / "later", monkeypatch, [act], {CITING: known})] == [
+        f"{CITING}~ann1~art1~com1->{CITING}~ann2~art5"]
+
+
+def test_the_second_convention_of_a_ratification_law_has_its_own_articles(tmp_path, monkeypatch, capsys):
+    # two texts named "Convenzione": "all'articolo 5" in the second was not judged, as the first has three articles (#24)
+    live = (False, {}, "", {})
+    act = _act(CITING, [("Art. 1.", [("1.", "E' autorizzata la ratifica.")])])
+    act["title"] = "Ratifica ed esecuzione di due convenzioni"
+    act["parts"] += [{"name": "Convenzione", "articles": []},
+                     {"name": "Convenzione", "articles": _act(CITING, [("Art. 1.", [("1.", "Si provvede in conformita' all'articolo 5.")])])["parts"][0]["articles"]}]
+    known = ixm.Act("legge", "2000-01-01", "1", "", "live", "", [("", {(1, 0, 0, 0): live}, 1, 0)] + [
+        ("Convenzione", {(n, 0, 0, 0): live for n in range(1, last + 1)}, last, 0) for last in (3, 6)])
+    _process(tmp_path, monkeypatch, [act], {CITING: known})
+    with gzip.open(tmp_path / "refs" / "w.jsonl.gz", "rt", encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f]
+    assert [(r[4], r[5], r[6], r[-1]) for r in rows] == [(CITING, 2, [5, 0, 0, 0], "ok")]
 
 
 def test_the_place_counts_every_time_the_comma_names_the_provision(tmp_path, monkeypatch, capsys):
