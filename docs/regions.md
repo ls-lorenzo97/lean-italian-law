@@ -150,7 +150,7 @@ Some pages print the same text twice, and each print would be read as a provisio
 - Puglia, l.r. 40/2016 and 51/2021: after the annex the page prints the whole law again, in its first
   wording. The first print, which has the later changes, is the law;
 - Sicilia: 209 files cut a long article in pieces ("ARTICOLO 53 SUBARTICOLO 1"), and each piece prints
-  again the article's opening and closing words. The pieces are read as one article, each paragraph
+  again the article's opening and closing words. The pieces are read as one article, each passage
   once. Where the file prints the whole article too, only the words it lacks are taken from them;
 - Liguria, l.r. 14/2003, art. 4: the file holds the table of the comma twice in a row.
 

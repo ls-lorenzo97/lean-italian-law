@@ -246,6 +246,32 @@ def test_sicilia_article_printed_only_in_pieces(tmp_path):
                                              "Il Governo provvede."]
 
 
+def test_sicilia_a_line_of_a_piece_that_stands_elsewhere_is_kept(tmp_path):
+    """Two items of a list can end with the same line, or begin with it (l.r. 36/1970, art. 1), and a
+    heading can come again under the next letter (l.r. 8/1949). The opening may stand on the line of the
+    number: "ARTICOLO 2 SUBARTICOLO 1 Sono abrogati:" (l.r. 20/1986, art. 12)."""
+    import sicilia
+    pieces = [["a) In aumento:"], ["a) In aumento:", "FINANZE", "- Cap. n. 71 Spese per", "missioni L. 1.000.000"],
+              ["a) In aumento:", "OMISSIS", "- Cap. n. 296 Spese per", "missioni L. 2.000.000"],
+              ["a) In aumento:", "OMISSIS", "- Cap. n. 344 Spese per", "missioni L. 1.000.000"],
+              ["a) In aumento:", "OMISSIS", "- Cap. n. 296 Spese per", "missioni L. 1.000.000"],
+              ["OMISSIS", "b) In diminuzione:"], ["OMISSIS", "b) In diminuzione:", "FINANZE", "- Cap. n. 9 Fondo."]]
+    text = "<p>Legge Regionale n. 36 del 15 10 1970</p>" + "".join(
+        f"<p>ARTICOLO 1 SUBARTICOLO {i}</p><p>I capitoli sono i seguenti:</p>" + "".join(f"<p>{x}</p>" for x in p)
+        for i, p in enumerate(pieces, 1))
+    text += ("<p>ARTICOLO 2</p><p>Sono abrogati:</p><p>ARTICOLO 2 SUBARTICOLO 1 Sono abrogati:</p><p>- la legge n. 1;</p>"
+             "<p>ARTICOLO 2 SUBARTICOLO 2 Sono abrogati:</p><p>OMISSIS</p><p>- la legge n. 2.</p>")
+    p = tmp_path / "L_1970_036.htm"
+    p.write_bytes(f"<html><body>{text}</body></html>".encode("cp1252"))
+    _, arts, _ = sicilia.parse_file(str(p))
+    assert [a["n"] for a in arts] == ["ARTICOLO 1", "ARTICOLO 2"]
+    one, two = ("\n".join(c["t"] for c in a["c"]).split("\n") for a in arts)
+    assert " ".join(one) == ("I capitoli sono i seguenti: a) In aumento: FINANZE - Cap. n. 71 Spese per missioni L. 1.000.000 "
+                             "- Cap. n. 296 Spese per missioni L. 2.000.000 - Cap. n. 344 Spese per missioni L. 1.000.000 "
+                             "- Cap. n. 296 Spese per missioni L. 1.000.000 b) In diminuzione: FINANZE - Cap. n. 9 Fondo.")
+    assert two == ["Sono abrogati:", "- la legge n. 1;", "- la legge n. 2."]
+
+
 GU_ACT = """<html><body><pre>
   Regolamento  di esecuzione della legge regionale 28 luglio 1990, n.
 12, concernente lo stemma.
