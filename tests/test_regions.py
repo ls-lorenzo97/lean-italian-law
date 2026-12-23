@@ -816,3 +816,6 @@ def test_the_first_numbered_item_of_a_list_is_of_the_act_the_list_hangs_on(monke
     t = "Sono abrogate le seguenti disposizioni della legge 10 gennaio 1990, n. 5:\n1) articolo 8;\n2) articolo 9;"
     assert [RR.lead_in(t, t.index(a), [], ctx, 0)[0] for a in ("articolo 8", "articolo 9")] == [law, law]
     assert RR.lead_in("Sono abrogate le seguenti disposizioni:\n1) articolo 8;", 43, [], ctx, 0) is None
+    # the title of the law names another: l.r. Toscana 74/2004, art. 14
+    t = t.replace("n. 5:", "n. 5(Disciplina delle spese: attuazione della legge 3 marzo 1995, n. 30):")
+    assert [RR.lead_in(t, t.index(a), [], ctx, 0)[0] for a in ("articolo 8", "articolo 9")] == [law, law]

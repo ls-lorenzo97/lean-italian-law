@@ -724,6 +724,23 @@ def more_articles(t: str, m, gap: str, bare: bool, last) -> list:
                                ranged=bool(m.group("from")), many=many and one)
 
 
+# what may stand between the act a list hangs on and the colon: its title in brackets, and the acts that amended it
+# ("della legge 10 dicembre 1993, n. 515 (Disciplina ...), come da ultimo modificata dalla presente legge:")
+_BRACKET = r"\((?:[^()]|\([^()]*\))*\)"
+_ACT_TAIL = re.compile(rf"\s*(?:{_BRACKET})?(?:\s*,?\s*(?:e\s+)?(?:come\s+)?(?:da\s+ultimo\s+|successivamente\s+)?"
+                       rf"(?:modificat|integrat|sostituit|attuat)[oaie]\b"
+                       rf"(?:{_BRACKET}|(?!\b(?:seguent[ei]|disposizion[ei]|norm[ae]|articoli|commi)\b)[^:;()\n])*)?\s*", re.I)
+
+
+def list_act(t: str, colon: int, tags: list, ctx: Ctx, ci: int):
+    """The act a list hangs on, named before its colon: not one its title or its amendments name."""
+    for wm in _WORDSTART.finditer(t, max(0, colon - 480), colon):
+        found = act_at(t, wm.start(), tags, ctx, ci)
+        if found and (found[2] >= colon - 2 or _ACT_TAIL.fullmatch(t, found[2], colon)):
+            return found[0], ("lead-in", found[1])
+    return None
+
+
 def lead_in(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
     """"le seguenti disposizioni del decreto ...:\\na) articolo 104;": the act named before the colon."""
     line = t.rfind("\n", 0, pos) + 1
@@ -737,12 +754,7 @@ def lead_in(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
     colon = t.rfind(":", 0, first + 1)
     if colon < 0 or t[colon + 1:first + 1].strip():
         return None
-    head0 = max(0, colon - 160)
-    for wm in _WORDSTART.finditer(t, head0, colon):
-        found = act_at(t, wm.start(), tags, ctx, ci)
-        if found and found[2] >= colon - 2:
-            return found[0], ("lead-in", found[1])
-    return None
+    return list_act(t, colon, tags, ctx, ci)
 
 
 def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:

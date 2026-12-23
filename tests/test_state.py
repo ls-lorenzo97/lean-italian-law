@@ -1519,6 +1519,23 @@ def test_the_first_item_of_a_list_is_of_the_act_the_list_hangs_on():
     assert [k for k, *_ in _links("Sono abrogate le seguenti disposizioni:\na) articolo 2;")] == [R.SELF]
 
 
+def test_a_list_hangs_on_the_act_and_not_on_those_its_title_or_its_amendments_name():
+    # l. 96/2012: "le seguenti disposizioni della legge 10 dicembre 1993, n. 515, come da ultimo modificata dalla
+    # presente legge: a) articolo 7, ...". The last act before the colon was taken for the one of the list (#48)
+    other = "legge 3 marzo 1995, n. 30"
+    for tail in (f" (Attuazione della {other})", f", come modificata dalla {other}", ", come da ultimo modificata dalla presente legge",
+                 f" (Norme sui rifiuti: attuazione della {other}) da ultimo modificata dalla {other} e come attuata "
+                 f"dall'articolo 3 della {other}"):
+        t = f"Si applicano le seguenti disposizioni della {_NAME5}{tail}:\na) articolo 2;\nb) articolo 3;"
+        assert _links(t)[-2:] == [(_LAW5, "lead-in", "2"), (_LAW5, "lead-in", "3")], t
+    # an act named before the one of the list is not its act
+    for head in (f"In attuazione della {other}, come modificata dalla presente legge, si applicano le seguenti disposizioni",
+                 f"Ai sensi della {other}, modificata dalla presente legge, sono abrogati gli articoli",
+                 f"Ai fini della {other} (Norme sui rifiuti) si applicano le norme"):
+        t = f"{head} della {_NAME5}:\na) articolo 2;"
+        assert _links(t)[-1] == (_LAW5, "lead-in", "2"), t
+
+
 def test_the_link_of_an_act_that_a_conjunction_adds_is_read():
     # d.lgs. 58/1998: "negli articoli 30 e 30-bis e nel decreto legislativo 19 agosto 2005, n. 190". The articles are not
     # of that act, and its link was lost with them (#48)

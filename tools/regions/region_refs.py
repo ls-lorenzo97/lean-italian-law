@@ -294,11 +294,7 @@ def lead_in(t: str, pos: int, tags: list, ctx, ci: int):
     colon = t.rfind(":", 0, first + 1)
     if colon < 0 or t[colon + 1:first + 1].strip():
         return None
-    for wm in R._WORDSTART.finditer(t, max(0, colon - 160), colon):
-        found = R.act_at(t, wm.start(), tags, ctx, ci)
-        if found and found[2] >= colon - 2:
-            return found[0], ("lead-in", found[1])
-    return None
+    return R.list_act(t, colon, tags, ctx, ci)
 
 
 def other_has(ctx, ref: dict) -> bool:
