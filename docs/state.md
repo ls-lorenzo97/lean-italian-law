@@ -784,11 +784,12 @@ its own link.
 A range in the qualifiers of an article or in a list of articles is one item of the list ("articolo
 71, commi da 1 a 5 del decreto ...", "articoli 1, 2 e dal 4 all'8"), and the act after it is read. Of a
 range of articles each number is read by itself, with its two ends as they are written ("da 7 a
-9-bis"); of more than 50 articles only the ends are read. Of a range of commi the row names the first.
-Neither is a fault while one article, or one comma, between the ends is in force. After "articoli" and
-one article, the number that a conjunction adds to a range of commi is the next article ("articoli 71,
-commi da 1 a 5, e 72"). A list that a conjunction joins to running words ends before the conjunction
-("e 36, comma 1, e la relativa disciplina").
+9-bis"); of more than 50 articles only the ends are read. Normattiva links the ends alone, and where
+the act of a range is found by its link the articles between them are of that act too. Of a range of
+commi the row names the first. Neither is a fault while one article, or one comma, between the ends is
+in force. After "articoli" and one article, the number that a conjunction adds to a range of commi is
+the next article ("articoli 71, commi da 1 a 5, e 72"). A list that a conjunction joins to running
+words ends before the conjunction ("e 36, comma 1, e la relativa disciplina").
 
 ## Which faults are errors to fix
 

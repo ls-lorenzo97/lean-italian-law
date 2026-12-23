@@ -846,6 +846,7 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
         # the link's own comma is trusted only if its words say it
         out.append({"key": key, "d": d, "comma": comma_of(t[s:e]) if comma else None, "how": ("tag", info),
                     "span": (s, e), "item": (s, e)})
+    link_ranges(out)
     # whole-act references (no article): links and named acts not used above. Where an article took its act from a link
     # alone, whose words do not name it, a piece left over or a second copy of the link still names the act
     for pieces, s, e, h in whole:
@@ -860,6 +861,23 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
             continue  # "decreto-legge n. 9, convertito, con modificazioni, dalla legge n. 119": the decree is meant
         out.append({"key": key, "d": None, "comma": None, "how": ("tag-act", info), "span": (s, e), "item": (s, e)})
     return out
+
+
+def link_ranges(refs: list) -> None:
+    """A range is of one act. Normattiva links its ends alone ("gli articoli da [87] a [97]"): the articles between them, and
+    an end without a link, take the act the links give. Where the law itself has the ends as well, and the links decide
+    nothing, the articles between them are in doubt as the ends are."""
+    ranges = {}
+    for r in refs:
+        ranges.setdefault(r["item"], []).append(r)  # the articles of a range stand on the same words
+    for group in ranges.values():
+        linked = {r["key"]: r["how"] for r in group if r["how"][0] == "tag"} or {
+            r["key"]: r["how"] for r in group if r["how"][0] == "tag-conflict"}
+        if len(linked) == 1:
+            (key, how), = linked.items()
+            for r in group:
+                if r["how"][0] in ("bare", "tag-conflict") or r["key"] == UNRES and r["how"][0] in ("chain", "actish", "long"):
+                    r["key"], r["how"] = key, how
 
 
 def whole_links(t: str, tags: list) -> list:

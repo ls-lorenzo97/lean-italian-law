@@ -2512,6 +2512,46 @@ def test_a_range_is_read_with_its_two_ends_and_the_numbers_between_them():
     assert R.cite.range_articles("7", "7") == R.cite.range_articles("9", "7") == R.cite.range_articles("0", "7") == []
 
 
+def test_the_articles_between_the_ends_of_a_range_are_of_the_act_the_links_give_the_ends():
+    def read(t, own=(), linked=(0, -1), more=()):
+        """The act of each article of the range in t, a law with the articles own. The numbers of the range whose places are in
+        linked, and the words in more, are links to l. 5/1990."""
+        numbers = list(re.finditer(r"\d+", t))
+        tags = [[m.start(), m.end(), f"{_TO_LAW5}#art_{m.group()}"] for m in (numbers[i] for i in linked)]
+        tags += [[t.index(w), t.index(w) + len(w), h] for w, h in more]
+        arts = {(n, 0, 0, 0): (False, {}, "", {}) for n in own}
+        old = R.IX
+        R.IX = {"acts": {_LAW5: None, "legge:1991-03-01;8": None, "legge:2000-02-02;7": R.ixm.Act("legge", "2000-02-02", "7", "", "live", "", [("", arts, len(arts), 0)])},
+                "by_dn": {}, "by_kyn": {}}
+        try:
+            ctx = R.Ctx({"key": "legge:2000-02-02;7", "date": "2000-02-02"}, 0, {}, set())
+            return [(r["d"][0], r["key"], r["how"][0]) for r in R.extract(ctx, 0, t, tags) if r["d"]]
+        finally:
+            R.IX = old
+    whole = [(n, _LAW5, "tag") for n in (87, 88, 89, 90)]
+    # r.d. 1736/1933 in d.lgs. 73/2022: the act stands before the articles, and Normattiva links the ends alone (#36)
+    assert read("gli articoli da 87 a 90 sono abrogati") == whole
+    # words that name an act without its number ("del decreto del Ministro della giustizia 27 marzo 2000, n. 264")
+    assert read("gli articoli da 87 a 90 del decreto del Ministro della giustizia") == whole
+    assert read("gli articoli da 87 a 90 e l'articolo 95 della convenzione")[:4] == whole
+    # words too long to follow to the act
+    assert read(f"gli articoli da 87 a 90, commi {', '.join(map(str, range(1, 90)))}, della convenzione", linked=(0, 1)) == whole
+    # the range alone, not the article before it, which this law has
+    assert read("l'articolo 5 si applica; gli articoli da 87 a 90 sono abrogati", own=(5,), linked=(1, 2)) == [(5, R.SELF, "bare")] + whole
+    # one link is enough, and one article that this law does not have
+    assert read("gli articoli da 87 a 90 sono abrogati", linked=(0,)) == read("gli articoli da 87 a 90 sono abrogati", linked=(1,)) == whole
+    assert read("gli articoli da 87 a 90 sono abrogati", own=(87, 88, 89)) == whole
+    # this law has both ends: the links and the bare numbers disagree on the whole range
+    doubt = [(n, R.UNRES, "tag-conflict") for n in (87, 88, 89, 90)]
+    assert read("gli articoli da 87 a 90 sono abrogati", own=(87, 88, 89, 90)) == doubt
+    # no link, no change; and what the words say stands
+    assert read("gli articoli da 87 a 90 sono abrogati", linked=()) == [(n, R.SELF, "bare") for n in (87, 88, 89, 90)]
+    assert {k for _, k, _ in read("gli articoli da 87 a 90 della legge 1 marzo 1991, n. 8", linked=(0, 1))} == {"legge:1991-03-01;8"}
+    # two ends linked to two acts say nothing of the articles between them
+    two = read("gli articoli da 87 a 90 sono abrogati", linked=(0,), more=[("90", "/akn/it/act/legge/stato/1991-03-01/8/!main#art_90")])
+    assert two == [(87, _LAW5, "tag"), (88, R.SELF, "bare"), (89, R.SELF, "bare"), (90, "legge:1991-03-01;8", "tag")]
+
+
 def test_the_article_after_a_range_of_commi_is_an_article_where_the_words_announce_more():
     dlgs = "decreto.legislativo:2010-03-26;59"
     law = "del decreto legislativo 26 marzo 2010, n. 59"
@@ -2544,4 +2584,4 @@ def test_a_range_goes_up_from_the_article_before_it():
     # a range that a conjunction adds to a list of commi closes it, and the next number is an article
     assert read("degli articoli 71, commi 1, 2 e da 4 a 6, 72, comma 3") == [("71", 1), ("72", 3)]
     assert read("degli articoli 71, commi 1, 2 e da 4 a 6, 72") == [("71", 1), ("72", None)]
-    assert read("degli articoli 5, 7 commi dal primo al terzo") == [("5", None), ("7", 1)] or read("degli articoli 5, 7 commi dal primo al terzo")[1][0] == "7"
+    assert read("degli articoli 5, 7 commi dal primo al terzo") == [("5", None), ("7", None)]
