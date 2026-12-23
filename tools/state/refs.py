@@ -724,12 +724,20 @@ def more_articles(t: str, m, gap: str, bare: bool, last) -> list:
                                ranged=bool(m.group("from")), many=many and one)
 
 
-# what may stand between the act a list hangs on and the colon: its title in brackets, and the acts that amended it
+# what may stand between the act a list hangs on and the colon: its title and the acts that amended it
 # ("della legge 10 dicembre 1993, n. 515 (Disciplina ...), come da ultimo modificata dalla presente legge:")
 _BRACKET = r"\((?:[^()]|\([^()]*\))*\)"
-_ACT_TAIL = re.compile(rf"\s*(?:{_BRACKET})?(?:\s*,?\s*(?:e\s+)?(?:come\s+)?(?:da\s+ultimo\s+|successivamente\s+)?"
-                       rf"(?:modificat|integrat|sostituit|attuat)[oaie]\b"
-                       rf"(?:{_BRACKET}|(?!\b(?:seguent[ei]|disposizion[ei]|norm[ae]|articoli|commi)\b)[^:;()\n])*)?\s*", re.I)
+_AMENDS = r"(?:modific(?:he|azion[ei])|integrazion[ei]|aggiunte|variazioni)"
+_LATER_ACTS = rf",?\s*(?:e\s+)?(?:successiv[ei]\s+{_AMENDS}(?:(?:\s*,\s*|\s+ed?\s+)(?:successiv[ei]\s+)?{_AMENDS})*|ss?\.\s?mm?\.\s?(?:e\s+)?ii?\.?)"
+# what amended an act: the words of the names of acts, articles and dates, and no others, so that the tail does not run into the clause that
+# follows ("convertito nella legge ..., e' dovuta ...:"). "e del decreto ..." names another act, not one that amends.
+_HISTORY = (r",?\s*(?:e\s+)?(?:come\s+)?(?:da\s+ultimo\s+|successivamente\s+)?(?:modificat|integrat|sostituit|attuat|convertit)[oaie]\b"
+            rf"(?:{_BRACKET}|(?!e\s+(?:del|dei|degli))(?:da(?:l|gli|i|ll[aeo])?|con(?:\s+(?:il|la|i|le))?|nella|in|ed|come|da\s+ultimo|successivamente|poi|modificazioni|modifiche|"
+            r"modificat[oaie]|integrat[oaie]|sostituit[oaie]|attuat[oaie]|convertit[oaie]|del|dell[aeo]|dei|degli|presente|"
+            r"legg[ei]|decret[oi]|legislativ[oi]|regi[oa]?|presidente|repubblica|giunta|regional[ei]|provincial[ei]|costituzional[ei]|articol[oi]|artt?|comm[ai]|"
+            rf"letter[ae]|lett|nn|numer[oi]|lgs|{_MONTHS}|{'|'.join(LATIN)}|[a-z])\b|d[ae]ll['\u2019]|\d+(?!\d)[°º]?|[^\S\n]|[,./'\u2019)-])*"
+            r"(?:(?:e['\u2019]|è)\s+(?:cos[iì]['\u2019]?\s+modificat[oa]|modificat[oa]\s+come\s+segue))?")
+_ACT_TAIL = re.compile(rf"\s*(?:{_BRACKET}|\"[^\"\n]*\"|[\u201c\u00ab][^\u201d\u00bb\n]*[\u201d\u00bb])?(?:{_LATER_ACTS})?(?:{_HISTORY})?(?:{_LATER_ACTS})?\s*", re.I)
 
 
 def list_act(t: str, colon: int, tags: list, ctx: Ctx, ci: int):

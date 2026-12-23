@@ -1528,12 +1528,34 @@ def test_a_list_hangs_on_the_act_and_not_on_those_its_title_or_its_amendments_na
                  f"dall'articolo 3 della {other}"):
         t = f"Si applicano le seguenti disposizioni della {_NAME5}{tail}:\na) articolo 2;\nb) articolo 3;"
         assert _links(t)[-2:] == [(_LAW5, "lead-in", "2"), (_LAW5, "lead-in", "3")], t
+    # l. 43/1995, art. 5, l.r. Abruzzo 44/2014, art. 6, l. 228/2012, art. 1, d.lgs. 507/1999, art. 66
+    for t in (f"previste dalla {_NAME5}, e successive modificazioni:", f"della {_NAME5} (Norme sui rifiuti) e successive modifiche ed integrazioni:",
+              f"della {_NAME5} \"Norme sui rifiuti\", modificata dalla {other}, e s.m.i.:", f"Alla {_NAME5}, convertita, con modificazioni, dalla {other}:",
+              f"La {_NAME5}, convertita dalla {other}, e' cosi' modificata:",
+              f"La {_NAME5}, modificata da ultimo con la {other}, e' modificata come segue:", f"della {_NAME5}, modificata dagli articoli 3 e 4 della {other}:",
+              f"della {_NAME5}, come sostituita dall'articolo 1, commi 3 e 4, della {other}, e successivamente dalla L.R. 3 marzo 1996, n. 7:",
+              # l.r. Toscana 74/2004, art. 14
+              f"della {_NAME5} da ultimo modificata dalla {other} e come attuata dall' articolo 3 della {other}:",
+              f"della {_NAME5}, ss.mm.ii.:", f"della {_NAME5} e ss. mm. e ii.:", f"della {_NAME5}, e successive modificazioni, convertita dalla {other}:",
+              f"della {_NAME5}, convertita dalla {other}, e successive modifiche:"):
+        assert _links(f"{t}\na) articolo 2;\nb) articolo 3;")[-2:] == [(_LAW5, "lead-in", "2"), (_LAW5, "lead-in", "3")], t
     # an act named before the one of the list is not its act
     for head in (f"In attuazione della {other}, come modificata dalla presente legge, si applicano le seguenti disposizioni",
                  f"Ai sensi della {other}, modificata dalla presente legge, sono abrogati gli articoli",
-                 f"Ai fini della {other} (Norme sui rifiuti) si applicano le norme"):
+                 f"Ai fini della {other} (Norme sui rifiuti) si applicano le norme",
+                 f"Si applica la {other}, come modificata dalla presente legge. Sono abrogati, nell'ambito", f"In attuazione della {other}, sono abrogate le norme",
+                 f"In attuazione della {other}, come modificata dalla presente legge, sono abrogati, in tutto,",
+                 f"In attuazione della {other}, e successive modificazioni, si applica l'articolo 9",
+                 f"Ai fini della {other}, convertita dalla presente legge, i termini indicati nel citato articolo",
+                 f"ai sensi della {other}, convertita dalla {other}, e"):
         t = f"{head} della {_NAME5}:\na) articolo 2;"
         assert _links(t)[-1] == (_LAW5, "lead-in", "2"), t
+    # nor when the list is of something else: l. 1161/1971, art. 16, "convertito nella legge ..., e' dovuta ...:"
+    for t in (f"Ai sensi della {_NAME5}, convertita, con modificazioni, dalla {other}, e' punito chi viola:",
+              f"Fermo quanto previsto dalla {_NAME5}, modificata dalla {other}, entrano in vigore dal 1° gennaio 2009:",
+              f"Ai sensi della {_NAME5}, convertita dalla {other}, per la sottoscrizione dei titoli:",
+              f"y) {_NAME5}, convertita con {other}.\n2. Dal 13 gennaio 1996 (art. 10):"):
+        assert _LAW5 not in {k for k, how, _ in _links(f"{t}\na) articolo 2;") if how == "lead-in"}, t
 
 
 def test_the_link_of_an_act_that_a_conjunction_adds_is_read():
@@ -1731,6 +1753,14 @@ def test_the_words_after_a_long_list_are_read_in_no_time():
             assert time.perf_counter() - start < 0.5, (item, n)
             t = t.replace(". Per tali violazioni", " del decreto sui veicoli.")
             assert R.bare_elsewhere(t, s0, s0 + len("articoli 83"), (83, 0, 0, 0)) == "another text"
+
+
+def test_the_words_that_amend_the_act_of_a_list_are_read_in_no_time():
+    import time
+    for words in ("dalla legge n. 3, ", "e e e e ", "da ultimo dalla legge ", "12345678901234567890 ", "1°, a) ", "e successive modificazioni ", "dall' articolo 3 ", "dell'", "ss.mm.ii. "):
+        start = time.perf_counter()
+        assert not R._ACT_TAIL.fullmatch(", come modificata " + words * 40 + "zz")
+        assert time.perf_counter() - start < 0.5, words
 
 
 def test_species_names_forms_and_done_by_an_agent_are_not_faults():
