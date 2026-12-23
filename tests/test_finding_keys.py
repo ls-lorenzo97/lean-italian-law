@@ -564,6 +564,15 @@ def test_a_redirect_clause_cures_a_confirmed_absent_comma_and_no_other(tmp_path,
     assert got == {"k1": ("cured", clause), "k2": ("unconfirmed", None), "k3": ("fault", None)}
 
 
+def test_a_redirect_clause_cures_a_confirmed_absent_article(tmp_path, capsys):
+    row = _finding(key="k1", result="article-missing", detail="")
+    cures = F.load_cures(path="")
+    clause = ["legge:2012-01-01;1", "art_1"]
+    cures["added"][row["target"]].append(clause)
+    cures["clauses"][(row["target"], *clause)].append({"covers": "all"})
+    assert [r["tier"] for r in _run(tmp_path, [row], {F.review_key(row): "confirmed"}, cures)] == ["cured"]
+
+
 def test_a_reference_set_aside_as_historical_is_no_row_and_the_others_keep_their_keys(tmp_path, capsys):
     base = "decreto:2010-09-10;249~art15~com13->legge:1997-12-27;449~art51~com6"
     rows = _run(tmp_path, [_finding(key=base + "#1"), _finding(key=base + "#2", historical="quoted text"), _finding(key=base + "#3")])

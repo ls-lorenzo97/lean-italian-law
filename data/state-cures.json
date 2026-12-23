@@ -1806,6 +1806,8 @@
     "art_8"
    ],
    "covers": "all",
+   "added": true,
+   "citing_before": "2016-07-28",
    "articles": [
     [
      14,
@@ -2733,7 +2735,30 @@
     "decreto.legislativo:2019-01-12;14",
     "art_294"
    ],
-   "verdict": "not covered"
+   "verdict": "not covered",
+   "why": "the clause redirects the references special laws on compulsory liquidation make to the 1942 decree; this one is about the collection of taxes in an arrangement with creditors"
+  },
+  {
+   "citing": "decreto.legge:1993-08-30;331",
+   "article": "Art. 62.",
+   "comma": "22.",
+   "target": "decreto.del.presidente.della.repubblica:1986-12-22;917",
+   "d": [
+    48,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "clause": [
+    "decreto.legislativo:2003-12-12;344",
+    "art_2"
+   ],
+   "verdict": "not covered",
+   "why": "the clause redirects references to the provisions in force on 1 January 2004; the comma meant, on pensions and life annuities (l. 537/1993, art. 14, c. 17), was replaced by d.lgs. 314/1997, art. 3, c. 1"
   },
   {
    "citing": "decreto.legislativo:1997-12-18;471",

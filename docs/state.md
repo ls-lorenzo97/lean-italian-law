@@ -91,7 +91,7 @@ Of the 8,470 cured references, 6,395 are covered by the plain words of their red
 | cites an article the act never had | 28 | 28 | 0 |
 | cites a comma the article does not have | 255 | 175 | 80 |
 
-12 of the confirmed references sit in a spent or expired provision and are reported apart, not as faults.
+Of the confirmed references 12 sit in a spent or expired provision: they are reported apart, not as faults.
 
 Dates (tools/state/dates.py): 331 of the 15,697 faults whose target names an article have a reading (data/state-dates.jsonl): 254 asked Normattiva's article pages, and 223 of them have the day the cited provision ended; 77 asked no page, and say why. 29 more readings are of references reported apart. 296 of the 15,697 name an article the tools placed in no text of its act: 113 `unknown`, 96 `annexed`, 45 `ambiguous`, 42 `missing` (see "Dates").
 
@@ -171,8 +171,9 @@ repeal), so the reference may still be good. *Unconfirmed*: the cited article or
 from Normattiva's text of the act. An absent provision is as often a feature of that text as a slip
 in the law, so these two results are read in full, not sampled: every such reference is in
 [`data/state-reviews.json`](../data/state-reviews.json) with its reading, and only the confirmed
-ones count as faults. A reference no one has read yet stays unconfirmed. An absent article was
-checked, where in doubt, against the act's original text (Normattiva's format O). An absent comma
+ones count as faults, unless a clause redirects them. A reference no one has read yet stays
+unconfirmed. An absent article was checked, where in doubt, against the act's original text
+(Normattiva's format O). An absent comma
 was read against the page Normattiva serves for the article and against the citing words. The
 references the reading did not confirm are of a few kinds: two commi that Normattiva prints as one,
 or a comma printed after a table or after a quoted amendment (article 46 of decreto-legge 24 aprile
@@ -291,13 +292,14 @@ negli articoli 124 e 127 del testo unico"). A reference is cured by the first cl
 cover it, and is a fault when every clause that names its target was read and none covers it.
 
 The same holds for a provision that is absent rather than repealed, once a reading has confirmed
-that the act does not have it (`data/state-reviews.json`). A renumbered act is the usual case: d.lgs.
-12 dicembre 2003, n. 344 gave the income tax code new numbers and redirects the references to the
-old ones, so a decree of 2002 that cites "articolo 61, comma 3" of the code still points to a rule,
-though today's article 61 has no comma 3. Until December 2026 the clauses were asked only about
-repealed provisions (#38); asked about the confirmed absent ones too, they cover 34 references, 28
-of them to that code, 31 of which had been counted as faults. A comma written after 2003 cites the
-new numbers, and the clause does not cover it.
+that the act does not have it (`data/state-reviews.json`). A renumbered act is the usual case:
+d.lgs. 12 dicembre 2003, n. 344 gave the income tax code new numbers and redirects the references to
+the old ones, so d.lgs. 507/1993, which cites "art. 67, comma 2" of the code for the rates of
+depreciation, still points to a rule, today in article 102. Until December 2026 the clauses were
+asked only about repealed provisions (#38); asked about the confirmed absent ones too, they cover 37
+references, 27 of them to that code, 34 of which had been counted as faults. Two references are read
+by themselves: a comma of 2015 in d.lgs. 471/1997, an act older than the clause, cites the new
+numbers, and a decree-law of 1993 cites a comma that was replaced before the clause.
 
 The file also holds the clauses the extractor cannot list because they name no act. A repealing act
 often redirects "il rinvio alle disposizioni abrogate" as a whole; such a clause applies to the
