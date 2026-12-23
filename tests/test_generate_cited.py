@@ -1,3 +1,9 @@
+import collections
+import csv
+import json
+import os
+
+import readme_cited
 from generate_cited import build_refs
 
 
@@ -143,3 +149,27 @@ def test_the_later_of_names_one_disk_would_hold_as_one_file_takes_the_next_free_
         acts = [{"name": n} for n in names]
         _apart(acts)
         assert [a["name"] for a in acts] == want
+
+
+def test_the_notes_of_the_readings_follow_their_findings_when_the_numbers_move():
+    # a citation added before the others moves every number: each note stood beside another finding (#27)
+    faults = [{"id": "3", "kind": "toRepealed", "citing_act": "cc", "citing_article": "2638",
+               "cited_act": "D.Lgs. 58/1998", "cited_article": "116"},
+              {"id": "4", "kind": "annexOnly", "citing_act": "cc", "citing_article": "2638",
+               "cited_act": "D.Lgs. 58/1998", "cited_article": "116"}]
+    readings = [{"id": 2, "kind": "toRepealed", "citing": "cc 2638", "cites": "D.Lgs. 58/1998 art. 116", "note": "moved"},
+                {"id": 3, "kind": "toRepealed", "citing": "cc 1", "cites": "L. 1/1990 art. 1", "note": "another"}]
+    note = readme_cited.notes_of({"faults": {"rows": readings}})
+    assert [note(f) for f in faults] == ["moved", ""]
+    assert readme_cited.notes_of({})(faults[0]) == ""
+
+
+def test_every_finding_on_the_cited_acts_has_its_reading():
+    results = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
+    with open(os.path.join(results, "cited-faults.csv"), encoding="utf-8", newline="") as f:
+        faults = list(csv.DictReader(f))
+    with open(os.path.join(results, "cited-verdicts.json"), encoding="utf-8") as f:
+        read = json.load(f)["faults"]
+    assert read["of"] == read["read"] == len(read["rows"]) == len(faults)
+    assert collections.Counter((int(r["id"]), r["kind"], r["citing"], r["cites"]) for r in read["rows"]) == \
+        collections.Counter((int(f["id"]), *readme_cited.finding(f)) for f in faults)

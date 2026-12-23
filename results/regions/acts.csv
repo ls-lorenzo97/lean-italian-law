@@ -689,6 +689,7 @@ legge.provinciale.provincia.trento:1986-08-04;23,live,Interventi straordinari pe
 legge.provinciale.provincia.trento:1986-09-01;27,live,"Disposizioni concernenti i compensi spettanti ai componenti di commissioni, consigli e comitati"
 legge.provinciale.provincia.trento:1986-11-04;29,repealed,Interventi a favore dell'edilizia scolastica
 legge.provinciale.provincia.trento:1987-01-26;6,repealed,Provvedimenti urgenti in materia di edilizia abitativa
+legge.provinciale.provincia.trento:1987-04-21;7,live,Disciplina delle linee funiviarie in servizio pubblico e delle piste da sci
 legge.provinciale.provincia.trento:1987-05-18;9,repealed,Norme concernenti l'utilizzo di sacchetti e contenitori in genere da usare in commercio
 legge.provinciale.provincia.trento:1987-06-08;10,live,Norme concernenti inquadramenti nel ruolo unico provinciale e disposizioni in materia di personale
 legge.provinciale.provincia.trento:1987-07-30;12,repealed,Programmazione e sviluppo delle attività culturali nel Trentino
@@ -1317,6 +1318,7 @@ legge.regionale.basilicata:2014-04-30;7,live,COLLEGATO ALLA LEGGE DI BILANCIO 20
 legge.regionale.basilicata:2014-08-18;26,live,ASSESTAMENTO DEL BILANCIO DI PREVISIONE PER L’ESERCIZIO FINANZIARIO 2014 E BILANCIO PLURIENNALE 2014/2016
 legge.regionale.basilicata:2014-11-05;32,live,Risanamento e rilancio dei Consorzi per lo Sviluppo Industriale
 legge.regionale.basilicata:2015-01-27;4,live,Collegato alla legge di stabilità regionale 2015
+legge.regionale.basilicata:2015-08-13;30,live,SISTEMA INTEGRATO PER L’APPRENDIMENTO PERMANENTE ED IL SOSTEGNO ALLE TRANSIZIONI NELLA VITA ATTIVA (S.I.A.P.)
 legge.regionale.basilicata:2015-11-07;50,live,“DISPOSIZIONI URGENTI INERENTI MISURE DI SALVAGUARDIA AMBIENTALE IN MATERIA DI CONCESSIONE ACQUA PUBBLICA AD USO IDROELETTRICO”
 legge.regionale.basilicata:2015-12-30;54,live,RECEPIMENTO DEI CRITERI PER IL CORRETTO INSERIMENTO NEL PAESAGGIO E SUL TERRITORIO DEGLI IMPIANTI DA FONTI DI ENERGIA RINNOVABILI AI SENSI DEL D.M. 10.09.2010”
 legge.regionale.basilicata:2016-02-09;4,live,“BILANCIO DI PREVISIONE PLURIENNALE PER IL TRIENNIO 2016-2018”.
@@ -1528,7 +1530,6 @@ legge.regionale.calabria:2009-10-19;31,live,Norme per il reclutamento del person
 legge.regionale.calabria:2009-10-19;34,live,Norme in materia di inquinamento acustico per la tutela dell’ambiente nella Regione Calabria.
 legge.regionale.calabria:2009-10-19;35,repealed,"Procedure per la denuncia, il deposito e l’autorizzazione di interventi di carattere strutturale e per la pianificazione territoriale in prospettiva sismica."
 legge.regionale.calabria:2009-11-05;41,live,Norme per l’istituzione e la disciplina del servizio civile in Calabria.
-legge.regionale.calabria:2009-11-05;42,live,"Modifiche ed integrazioni alla legge regionale 30 ottobre 2003, n. 17 concernente prestazioni assistenziali ed integrative a favore dei grandi invalidi di guerra, mutilati ed invalidi di guerra, vittime civili di guerra e mutilati ed invalidi per servizio."
 legge.regionale.calabria:2009-12-07;47,live,Tutela e valorizzazione degli alberi monumentali e della flora spontanea autoctona della Calabria.
 legge.regionale.calabria:2009-12-28;52,live,"Modifiche ed integrazioni alla legge regionale 19 ottobre 2009, n. 31 «Norme per il reclutamento del personale - Presidi idraulici»."
 legge.regionale.calabria:2010-02-26;8,live,"Provvedimento generale recante norme di tipo ordinamentale e finanziario (collegato alla manovra di finanza regionale per l’anno 2010, art. 3, comma 4 della legge regionale n. 8/2002)."
@@ -1792,7 +1793,6 @@ legge.regionale.campania:1986-03-16;11,live,Norme per la disciplina delle attivi
 legge.regionale.campania:1986-05-23;14,live,Trasferimento delle Comunità socio - assistenziali Case di Riposo ex ONPI ai Comuni di Cava dei Tirreni e di Torre del Greco
 legge.regionale.campania:1986-06-12;17,live,Norme sull'indennità di fine mandato dei consiglieri regionali della Campania
 legge.regionale.campania:1986-08-13;22,live,Iniziative culturali per i giovani attraverso scambi con Paesi esteri
-legge.regionale.campania:1986-08-18;27,live,Determinazione delle aliquote della tassa regionale di circolazione
 legge.regionale.campania:1986-11-29;32,repealed,"Variazione alla Legge regionale 6 maggio 1985, n. 46 e successive modificazioni: «Interventi a favore degli anziani"
 legge.regionale.campania:1986-11-29;34,live,Norme per la revoca dei finanziamenti regionali non attivati nei termini di legge
 legge.regionale.campania:1986-11-29;37,live,Intervento regionale per la realizzazione di impianti idonei a depurare le acque di vegetazione dei frantoi oleari campani
@@ -4133,6 +4133,7 @@ legge.regionale.liguria:2022-05-05;5,live,"DISPOSIZIONI IN MERITO ALLE COMMISSIO
 legge.regionale.liguria:2022-07-15;7,live,"MODIFICHE ALLA LEGGE REGIONALE 29 DICEMBRE 2021, N. 22 (DISPOSIZIONI COLLEGATE ALLA LEGGE DI STABILITÀ REGIONALE 2022 (DISPOSIZIONI PER LA FORMAZIONE DEL BILANCIO DI PREVISIONE 2022-2024)) E ALTRE DISPOSIZIONI DI ADEGUAMENTO"
 legge.regionale.liguria:2022-08-01;10,live,ADEMPIMENTI PER I SOGGETTI BENEFICIARI DI CONTRIBUTI A CARICO DEL BILANCIO REGIONALE E DISPOSIZIONI DI CARATTERE FINANZIARIO
 legge.regionale.liguria:2023-02-28;5,live,DISCIPLINA DEL SERVIZIO CIVILE REGIONALE
+legge.regionale.liguria:2023-12-28;20,live,DISPOSIZIONI COLLEGATE ALLA LEGGE DI STABILITÀ DELLA REGIONE LIGURIA PER L’ANNO FINANZIARIO 2024 (DISPOSIZIONI PER LA FORMAZIONE DEL BILANCIO DI PREVISIONE 2024 – 2026)
 legge.regionale.liguria:2024-02-06;1,live,TESTO UNICO IN MATERIA DI STRUTTURE TURISTICO RICETTIVE E DI LOCAZIONI BREVI
 legge.regionale.marche:1971-12-16;2,live,Istituzione delle tasse regionali di circolazione.
 legge.regionale.marche:1971-12-16;3,live,Istituzione dell'imposta regionale sulle concessioni statali dei beni del demanio e del patrimonio indisponibile.
@@ -5863,6 +5864,7 @@ legge.regionale.puglia:1999-01-15;2,live,Istituzione dell'Agenzia regionale di s
 legge.regionale.puglia:1999-01-15;3,repealed,"Norme di attuazione della legge 5 ottobre 1991, n.317(•)"
 legge.regionale.puglia:1999-01-22;6,live,Sistema regionale della prevenzione. Istituzione dell'Agenzia regionale per la protezione ambientale (ARPA).(•)
 legge.regionale.puglia:1999-02-11;10,live,Sviluppo degli interventi in favore dell'infanzia e dell'adolescenza.(•)
+legge.regionale.puglia:1999-02-11;11,live,"Disciplina delle strutture ricettive ex artt. 5, 6 e 10 della legge 17 maggio 1983, n, 217, delle attività turistiche ad uso pubblico gestite in regime di concessione e delle associazioni senza scopo di lucro.(•)"
 legge.regionale.puglia:1999-02-11;9,live,Disciplina delle sanzioni amministrative pecuniarie in materia di igiene e sanità pubblica e di polizia veterinaria.(•)
 legge.regionale.puglia:1999-02-24;12,repealed,Riordino delle Comunità montane.(•)
 legge.regionale.puglia:1999-03-25;13,repealed,Testo unico sulla disciplina del trasporto pubblico di linea.(•)
@@ -6024,6 +6026,7 @@ legge.regionale.puglia:2013-02-05;4,live,"Testo unico delle disposizioni legisla
 legge.regionale.puglia:2013-02-06;7,live,Norme urgenti in materia socio-assistenziale (•)
 legge.regionale.puglia:2013-06-25;16,live,Norma di interpretazione autentica in materia di efficacia dei provvedimenti di verifica di assoggettabilità a valutazione di impatto ambientale
 legge.regionale.puglia:2013-06-25;17,live,Disposizioni in materia di beni culturali
+legge.regionale.puglia:2013-07-19;18,live,"Semplificazioni in materia di rilascio di certificazioni di idoneità all’attività sportiva agonistica - Integrazioni alla legge regionale 9 agosto 2006, n. 26 (Interventi in materia sanitaria)"
 legge.regionale.puglia:2013-07-19;19,live,Norme in materia di riordino degli organismi collegiali operanti a livello tecnico-amministrativo e consultivo e di semplificazione dei procedimenti amministrativi
 legge.regionale.puglia:2013-08-05;23,repealed,[Norme in materia di percorsi formativi diretti all’orientamento e all’inserimento nel mercato del lavoro] (•)
 legge.regionale.puglia:2013-08-05;24,repealed,"Norme per lo sviluppo, la promozione e la tutela dell’artigianato pugliese(•)"
@@ -6066,7 +6069,6 @@ legge.regionale.puglia:2018-04-09;11,live,Norme sulla partecipazione della Regio
 legge.regionale.puglia:2018-04-17;15,live,"Norme in materia di nomina dei direttori generali delle aziende ed enti del Servizio sanitario regionale in attuazione del decreto legislativo 4 agosto 2016 n. 171, e interventi finanziari in favore della ricerca per la cura delle malattie rare"
 legge.regionale.puglia:2018-04-30;16,live,Norme per la valorizzazione e la promozione dei prodotti agricoli e agroalimentari a chilometro zero e in materia di vendita diretta dei prodotti agricoli.
 legge.regionale.puglia:2018-06-19;26,live,Disciplina dell’apprendistato e norme in materia di “Bottega scuola”
-legge.regionale.puglia:2018-06-29;28,live,"Norme in materia di prevenzione, contenimento ed indennizzo dei danni da fauna selvatica. Disposizioni in materia di smaltimento degli animali da allevamento oggetto di predazione e di tutela dell’incolumità"
 legge.regionale.puglia:2018-06-29;29,live,Norme in materia di politica regionale dei servizi per le politiche attive del lavoro e per il contrasto al lavoro nero e al caporalato.
 legge.regionale.puglia:2018-07-16;35,live,"Riconoscimento di debiti fuori bilancio ai sensi dell’articolo 73, comma 1, lettere a) ed e), del decreto legislativo 23 giugno 2011, n. 118, come modificato dal decreto legislativo 10 agosto 2014, n. 126."
 legge.regionale.puglia:2018-07-16;39,live,Disciplina dell’attività di trasporto di viaggiatori mediante noleggio di autobus con conducente
@@ -7319,6 +7321,7 @@ legge.regionale.sicilia:1998-08-11;13,,Rendiconto generale della Regione sicilia
 legge.regionale.sicilia:1998-08-31;14,,Norme in materia di protezione civile
 legge.regionale.sicilia:1998-09-02;19,,Rendiconto generale della Regione siciliana e della Azienda
 legge.regionale.sicilia:1998-09-02;21,,"Norme in materia di lavori pubblici ed urbanistica. Proroghe dei termini di cui alle leggi regionali 24 luglio 1997, n. 25 e 3 novembre 1994, n. 43."
+legge.regionale.sicilia:1998-09-07;23,,"Modifiche all'articolo 2 della legge regionale 5 luglio 1997, n. 23 concernente il rinnovo del Comitato regionale di controllo. Modernizzazione amministrativa e recepimento nella Regione siciliana di norme della legge 15 maggio 1997, n. 127. Interpretazione autentica del comma 5 dell'articolo 52 del"
 legge.regionale.sicilia:1998-10-09;27,,Disposizioni finanziarie urgenti per l'anno 1998.
 legge.regionale.sicilia:1999-01-05;4,,"Integrazione del fondo per i comuni di cui all'articolo 11 della legge regionale 30 marzo 1998, n. 5. Realizzazione di progetti di utilità collettiva. Disposizioni finanziarie."
 legge.regionale.sicilia:1999-01-20;5,,Soppressione e liquidazione degli enti economici regionali
@@ -7411,6 +7414,7 @@ legge.regionale.sicilia:2010-04-26;10,,"Disposizioni sulla partecipazione della 
 legge.regionale.sicilia:2010-05-12;11,,Disposizioni programmatiche e correttive per l'anno 2010
 legge.regionale.sicilia:2010-08-03;16,,Modifiche ed integrazioni alla normativa regionale in materia
 legge.regionale.sicilia:2010-12-29;24,,Proroga di interventi per l'esercizio finanziario 2011. Misure di stabilizzazione dei rapporti di lavoro a tempo determinato.
+legge.regionale.sicilia:2011-04-05;5,,"Disposizioni per la trasparenza, la semplificazione,"
 legge.regionale.sicilia:2011-05-11;7,,Disposizioni programmatiche e correttive per l'anno 2011.
 legge.regionale.sicilia:2011-07-12;12,,"Disciplina dei contratti pubblici relativi a lavori, servizi e forniture. Recepimento del decreto legislativo 12 aprile 2006, n. 163 e successive modifiche ed integrazioni e del D.P.R. 5 ottobre 2010, n. 207 e successive modifiche ed integrazioni. Disposizioni in materia di organizzazione dell'ammin"
 legge.regionale.sicilia:2011-07-12;14,,Riorganizzazione e potenziamento della rete regionale di residenzialità per i soggetti fragili. Misure finanziarie relative al personale comandato utilizzato in convenzione presso le aziende del Servizio sanitario regionale
@@ -8986,7 +8990,9 @@ legge.regionale.valle.d.aosta:1996-07-11;15,,"Norme per la coltivazione di cave 
 legge.regionale.valle.d.aosta:1996-07-12;19,,"Norme sull'assetto contabile, gestionale e di controllo dell'Unita' sanitaria locale della Valle d'Aosta, in attuazione del decreto legislativo 30 dicembre 1992, n. 502 (Riordino della disciplina in materia sanitaria, a norma dell'articolo 1 della legge 23 ottobre 1992, n. 421), come modificato dal "
 legge.regionale.valle.d.aosta:1996-09-02;32,,"Ulteriori modificazioni alle leggi regionali 15 giugno 1978, n. 14 (Norme in materia urbanistica e di pianificazione territoriale) e 12 gennaio 1993, n. 1 (Piano urbanistico-territoriale avente specifica considerazione dei valo ri paesistici ed ambientali, denominato Piano territoriale paesistico de"
 legge.regionale.valle.d.aosta:1996-11-29;41,,Esercizio delle funzioni amministrative in materia di impianti di distribuzione automatica di carburanti per autotrazione.
+legge.regionale.valle.d.aosta:1996-12-24;42,,Disciplina delle professioni di guida turistica e di accompagnatore turistico
 legge.regionale.valle.d.aosta:1997-01-15;2,,Disciplina del servizio di soccorso sulle piste di sci della Regione
+legge.regionale.valle.d.aosta:1997-03-07;7,,Disciplina della professione di guida alpina e di aspirante guida alpina in Valle d'Aosta
 legge.regionale.valle.d.aosta:1997-04-16;13,,"Nuova disciplina del Servizio sanitario regionale, approvazione del piano socio-sanitario regionale per il triennio 1997/1999 e modificazioni alla dotazione organica di cui alla legge regionale 29 maggio 1992, n. 19 (Modificazioni ed integrazioni alle norme sull'ordinamento dei servizi regionali e s"
 legge.regionale.valle.d.aosta:1997-05-22;18,,"Modificazioni alla legge regionale 1 giugno 1982, n. 12 (Promozione di una fondazione per la formazione professionale agricola e per la sperimentazione agricola e contributo regionale alla fondazione medesima), gia' modificata dalla legge regionale 24 agosto 1992, n. 53"
 legge.regionale.valle.d.aosta:1997-07-21;27,,"Norme per la partecipazione della Regione autonoma Valle d'Aosta alle iniziative di riordino, inventariazione, conservazione, tutela e valorizzazione degli archivi di interesse storico."
@@ -9040,6 +9046,7 @@ legge.regionale.valle.d.aosta:2009-12-23;53,,Disposizioni in materia di Consulta
 legge.regionale.valle.d.aosta:2012-08-01;26,,"Disposizioni regionali in materia di pianificazione energetica, di promozione dell'efficienza energetica e di sviluppo delle fonti rinnovabili."
 legge.regionale.valle.d.aosta:2013-04-08;8,,"Assestamento del bilancio di previsione per l'anno finanziario 2013, modifiche a disposizioni legislative e variazioni al bilancio di previsione per il triennio 2013/2015."
 legge.regionale.valle.d.aosta:2013-12-27;21,,Adeguamento del bilancio di previsione per l'anno 2013 agli obiettivi complessivi di politica economica e di contenimento della spesa pubblica. Modifiche a disposizioni legislative.
+legge.regionale.valle.d.aosta:2014-06-30;4,,"Assestamento del bilancio di previsione per l'anno finanziario 2014, modifiche a disposizioni legislative e variazioni al bilancio di previsione per il triennio 2014/2016."
 legge.regionale.valle.d.aosta:2014-12-19;13,,Disposizioni per la formazione del bilancio annuale e pluriennale della Regione autonoma Valle d'Aosta (Legge finanziaria per gli anni 2015/2017). Modificazioni di leggi regionali.
 legge.regionale.valle.d.aosta:2015-05-25;13,,"Disposizioni per l'adempimento degli obblighi della Regione autonoma Valle d'Aosta derivanti dall'appartenenza dell'Italia all'Unione europea. Attuazione della direttiva 2006/123/CE, relativa ai servizi nel mercato interno (direttiva servizi), della direttiva 2009/128/CE, che istituisce un quadro pe"
 legge.regionale.valle.d.aosta:2015-12-11;21,,Disposizioni in materia di inconferibilita' e incompatibilita' di incarichi conferiti o di nomine disposte dalla Regione.
@@ -10144,6 +10151,7 @@ regolamento.regionale.puglia:2020-03-31;5,live,"“Attuazione della L.R. n. 9/20
 regolamento.regionale.puglia:2020-08-20;15,live,"Attuazione della L.R. n. 9/2017 e s.m.i.. Definizione dei requisiti strutturali, organizzativi e tecnologici delle strutture specialistiche eroganti prestazioni chirurgiche e procedure diagnostico-terapeutiche"
 regolamento.regionale.puglia:2020-09-07;16,live,"Modifica al R.R. n. 12/2015 e s.m.i., al R.R. n. 4/2019, al R.R. n. 5/2019 ed al R.R. n. 6/2019."
 regolamento.regionale.puglia:2020-09-21;17,live,"Attuazione della L.R. n. 9/2017 e ss.mm.ii. Individuazione delle prestazioni erogabili negli studi e negli ambulatori odontoiatrici e definizione dei requisiti strutturali, organizzativi e tecnologici”"
+regolamento.regionale.puglia:2020-10-28;19,live,Esenzione dal pagamento dell’imposta regionale sulle attività produttive (IRAP).
 regolamento.regionale.puglia:2021-05-10;5,live,Ambiti Territoriali di Caccia - ATC”
 regolamento.regionale.puglia:2021-09-06;7,live,Istituzione del energetico regionale
 regolamento.regionale.puglia:2021-09-23;9,live,"Modifiche al Regolamento regionale per gli aiuti in esenzione (R.R. 30 settembre 2014, n.17 “Regolamento della Puglia per gli aiuti compatibili con il mercato interno ai sensi del TFUE” e successive modifiche e integrazioni)"

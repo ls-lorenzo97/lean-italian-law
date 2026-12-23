@@ -198,11 +198,11 @@
   }
  },
  "citations": {
-  "internal": 17371,
-  "corpus": 4100,
-  "outsideCorpus": 4522,
-  "unresolved": 3307,
-  "historical": 235
+  "internal": 17392,
+  "corpus": 4106,
+  "outsideCorpus": 4527,
+  "unresolved": 3325,
+  "historical": 239
  },
  "historical": {
   "amending comma": 101,
@@ -212,11 +212,11 @@
   "repealed by the citing act itself": 17,
   "repealed rules kept for pending matters": 3,
   "repealing comma": 42,
-  "source note after the rubric": 45,
+  "source note after the rubric": 49,
   "source note in the heading": 8
  },
  "historical_of_repealed": 69,
- "checked_refs": 21471,
+ "checked_refs": 21498,
  "dangling": 3,
  "toRepealed": 441,
  "numbering": {
