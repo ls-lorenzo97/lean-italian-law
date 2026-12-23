@@ -743,7 +743,12 @@ named by an act older than the code means the code in force at the time: "codice
 penale" in an act before 24 October 1989 is the 1930 code, and the codes that replaced those of
 1865, 1889 and 1913 (civil code and civil procedure 1942, penal code and penal procedure 1931) are
 set aside as unresolved when an older act names them, because Normattiva does not serve the older
-codes.
+codes. Normattiva links the name of a code to one act wherever it stands, "codice dei contratti
+pubblici" to D.Lgs. 163/2006, so the words around the name decide: the act named right after it ("di
+cui al decreto legislativo 31 marzo 2023, n. 36", "approvato con ..."), or the one whose title it is
+("n. 50, recante il codice dei contratti pubblici"). Where they name none, that name in an act made
+since 19 April 2016, when a second code took it, is left unresolved. A title that goes on past the
+known name ("testo unico della finanza locale") is another act's.
 
 ## Which faults are errors to fix
 
