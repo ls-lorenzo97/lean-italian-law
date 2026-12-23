@@ -102,6 +102,28 @@ NOT_ADAPTED = {CPC: ((118, 0, 0, 0), (227, 0, 0, 0), (297, 0, 0, 0)), CP: ((501,
 # causando accidenti nella marcia dei treni" (art. 45)
 STILL_BEFORE = {("regio.decreto:1931-01-08;148", CP)}
 LAST_ARTICLE = {CC: 2147, CP: 498}  # of the codes of 1865 and 1889
+# the rules on trials of minors and on the courts, made with the code of criminal procedure of 1988, and its three decrees of implementation
+WITH_CPP = {"decreto.del.presidente.della.repubblica:1988-09-22;448", "decreto.del.presidente.della.repubblica:1988-09-22;449",
+            "decreto.legislativo:1989-07-28;271", "decreto.legislativo:1989-07-28;272", "decreto.legislativo:1989-07-28;273"}
+# articles of older acts that were written anew for that code, read one by one: nothing but their meaning tells
+FOR_CPP = {
+    "regio.decreto:1941-01-30;12": ((46, 0, 0, 0), (50, 2, 0, 0), (53, 0, 0, 0), (58, 0, 0, 0), (70, 0, 0, 0),
+                                  (98, 0, 0, 0)),  # by d.P.R. 449/1988 and later, the preliminary investigations
+    "legge:1969-10-07;742": ((2, 0, 0, 0),),  # evidence taken before the trial
+    "decreto.del.presidente.della.repubblica:1972-10-26;633": ((52, 0, 0, 0),),  # professional secrets, art. 103
+    "decreto.del.presidente.della.repubblica:1973-09-29;600": ((33, 0, 0, 0),),  # secrecy of the investigation, art. 329
+    "legge:1975-07-26;354": ((18, 0, 0, 0), (51, 2, 0, 0)),  # talks with counsel, art. 104, and orders of execution, art. 655
+    "legge:1975-12-22;685": ((81, 0, 0, 0), (95, 0, 0, 0)),
+    "legge:1981-04-01;121": ((10, 0, 0, 0),),  # anonymous papers, art. 240
+    "legge:1981-11-24;689": ((37, 0, 0, 0), (102, 0, 0, 0)),  # the register of offences, art. 335
+    "legge:1986-12-23;898": ((2, 0, 0, 0),),  # penalties on request, art. 444
+    "legge:1988-04-13;117": ((4, 0, 0, 0), (8, 0, 0, 0)),  # trials of judges, art. 11
+    "decreto.del.presidente.della.repubblica:1988-07-15;574": ((14, 0, 0, 0), (15, 0, 0, 0), (19, 0, 0, 0)),
+    "legge.provinciale.provincia.trento:1983-04-29;12": ((74, 0, 0, 0),),  # officers of the criminal police, art. 57
+    "legge.regionale.lazio:1982-12-03;52": ((10, 0, 0, 0),),  # penalties on request, art. 444
+    "legge.regionale.liguria:1987-02-16;3": ((6, 0, 0, 0),),  # the end of precautionary measures, art. 299 and 306
+    "legge.regionale.piemonte:1987-11-05;55": ((16, 0, 0, 0),),  # officers of the criminal police, art. 57
+}
 # three codes with one short name, "codice dei contratti pubblici", and the day the second came into force
 CONTRACTS = {2006: "decreto.legislativo:2006-04-12;163", 2016: "decreto.legislativo:2016-04-18;50",
              2023: "decreto.legislativo:2023-03-31;36"}
@@ -130,13 +152,40 @@ def dated_code(key: str, ctx, t: str = "", s: int = 0, e: int = 0) -> str:
         return OLD_CPP if key == CPP and (former[1] == "1930" or not former[1] and day >= "1988-09-22") else UNRES
     if ctx.key in KEPT_CODES:
         return OLD_CPP if key == CPP and tuple(ctx.art.get("d") or ()) in NOT_ADAPTED.get(ctx.key, ()) else key
-    if key == CPP and day < CPP_IN_FORCE:
+    if key == CPP and day < CPP_IN_FORCE and not of_1988(ctx, t, s):
         key = OLD_CPP  # before 24 October 1989 "codice di procedura penale" is the 1930 code
     if (ctx.key, key) in STILL_BEFORE:
         return UNRES
     if key in APPROVED and day < APPROVED[key] and not put_in_later(ctx, t, s, APPROVED[key]) and not only_now(key, t, s):
         return UNRES
     return key
+
+
+def cpp_by_number(t: str, s: int) -> str:
+    """The code of criminal procedure that alone has an article the words before t[s:] give: "articolo 371-bis del" is the
+    one of 1988, "articolo 165-ter del" that of 1930. The commas of the older code have no numbers."""
+    m = _ITS_NUMBERS.search(t, max(0, s - 120), s)
+    if not m:
+        return ""
+    for n in re.finditer(rf"(\d+)(?:[\s-]*({'|'.join(LATIN)})\b)?", m[1], re.I):
+        d = (int(n[1]), LATIN[n[2].lower()] if n[2] else 0, 0, 0)
+        new, old = (k in IX["acts"] and any(d in p[1] for p in IX["acts"][k].parts) for k in (CPP, OLD_CPP))
+        if new != old:
+            return CPP if new else OLD_CPP
+    return CPP if re.search(r"\bcomm[ai]\s+\d", m[1], re.I) else ""
+
+
+_CPP_NAME = re.compile(rf"(?:{cite.GEN})?codice\s+di\s+procedura\s+penale\b", re.I)
+
+
+def of_1988(ctx, t: str, s: int) -> bool:
+    """"codice di procedura penale" at t[s:], in an act made before the code of 1988 was in force, means that code."""
+    d = tuple(ctx.art.get("d") or ())
+    if ctx.key in WITH_CPP or d in FOR_CPP.get(ctx.key, ()):
+        return True
+    said = cpp_by_number(t, s)
+    return said == CPP or not said and (put_in_later(ctx, t, s, CPP_IN_FORCE) or any(
+        cpp_by_number(x, m.start()) == CPP for x in ctx.texts or [t] for m in _CPP_NAME.finditer(x)))
 
 
 def put_in_later(ctx, t: str, s: int, since: str) -> bool:

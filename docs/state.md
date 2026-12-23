@@ -774,12 +774,20 @@ and no earlier act amended it) names the new code. In the others Normattiva mark
 what the last act to amend them put in, so the words in the mark name the new code when that act is
 later than it. Without a mark, an article that the older code did not have (after 2147 of the civil
 code of 1865, after 498 of the penal code of 1889, or with a suffix as "473-bis") is of the new one.
-For "codice di procedura penale" this is not done yet between the codes of 1930 and 1988: words put
-in since 1989 in an older act are read as the 1930 code. "Nuovo codice di procedura penale" is the
-one of 1988 since the law that delegated it (l. 108/1974). "Codice penale abrogato" and "codice
-civile del 1865" are the older code in an act of any date. Normattiva links the name of a code to
-one act wherever it stands, "codice dei contratti pubblici" to D.Lgs. 163/2006, so the words around
-the name decide: the act named right after it ("di cui al decreto legislativo 31 marzo 2023, n. 36",
+The same holds between the codes of criminal procedure of 1930 and 1988, from the day the second
+came into force: words put into an older act before 24 October 1989 mean the first, those put in
+later the second, and so does an article that the second alone has ("371-bis"), or a comma with a
+number, which the commas of the first do not have. The other names of the code in that article go
+with it. An article that only the first had ("304-bis") stays with it. D.P.R. 448 and 449/1988, made
+with the code of 1988, and its three decrees of implementation (D.Lgs. 271, 272 and 273/1989) name
+that code whatever their day. In 26 articles of fifteen older acts, four of them regional laws,
+nothing but the meaning says that they were written anew for it, as in L. 742/1969, art. 2, on
+evidence taken before the trial: the articles that cite the code of 1930 and were amended since 1988
+were read one by one, and `refs.py` lists the 26. "Nuovo codice di procedura penale" is the one of
+1988 since the law that delegated it (l. 108/1974). "Codice penale abrogato" and "codice civile del
+1865" are the older code in an act of any date. Normattiva links the name of a code to one act
+wherever it stands, "codice dei contratti pubblici" to D.Lgs. 163/2006, so the words around the name
+decide: the act named right after it ("di cui al decreto legislativo 31 marzo 2023, n. 36",
 "approvato con ..."), or the one whose title it is ("n. 50, recante il codice dei contratti
 pubblici"). An act that carries the code out does not count ("norme di attuazione del codice di
 procedura penale, di cui al decreto legislativo 28 luglio 1989, n. 271"), nor one whose title names
