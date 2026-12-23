@@ -142,7 +142,10 @@ its state repeal for a while. The checks read the state act as Normattiva gives 
 Known limits of the reading, found by the independent re-check and left as they are:
 
 - The heading of an amending article ("Modifiche all'art. 30 della L.R. n. 28 del 1995") is read
-  as citing text when the source gives it as a comma, so it can count as a reference.
+  as citing text when the source gives it as a comma, so it can count as a reference. Lines
+  between "Art. N" and comma 1 are read as the heading when they are all in brackets, or when they
+  are short, with no list and none of the words of a rule in them (heading_lines in
+  tools/regions/cs_common.py); in an article whose commi have no numbers nothing tells them apart.
 - A Friuli-Venezia Giulia regulation that writes "legge n. 7/2000" for the regional law is
   resolved to the state law of that number (15 references, all in the unconfirmed tier).
 - A source that runs two commi together (a missing line break) gives the second one the number

@@ -779,6 +779,30 @@ def _fills_gap(hidden: list, last: int, following: int) -> bool:
     return n - last >= 3 and following == n + 1
 
 
+_RULE = re.compile(r"\b(?:è|sono|si|sarà|saranno|viene|vengono|deve|devono|può|possono|(?:sostituit|abrogat|aggiunt|inserit|soppress)[oaie]"
+                   r"|omissis)\b|\b(?:e|puo|sara)['’](?!\w)", re.I)
+_POINT = re.compile(r"^\W*(?:[a-z]{1,2}\s?\)|[A-Z]\s?[)–-]\s|1\s+[A-ZÀ-Ý])")  # "a) i comuni", "A - Fascia protetta", "1 Requisiti"
+_HEAD_MARK = re.compile(r"^\(\d[\da-z.]*\)$")
+
+
+def heading_lines(heading: str, body: list) -> int:
+    """How many blocks between "Art. N" and comma 1 are the heading, or go on with it, where the
+    source breaks it on more lines: all of them, when they are in brackets from the first to the
+    last ("(Modifiche all'articolo 13", "della l.r. 25/1996)"), or are short, with no list and none
+    of the words of a rule ("La l.r. 2/1990 è abrogata."). None, where the number and the heading of
+    the next article are among them ("255", "(Capitoli)")."""
+    n = next((i for i, b in enumerate(body) if COMMA_HEAD.match(b["t"])), 0)
+    text = " ".join(b["t"].strip() for b in body[:n])
+    if not n or not re.match(r"^\s*\[?\s*1\s*\.", body[n]["t"]) or OMISSIS.match(text) or NOTE_ITEM.match(text) \
+            or not re.match(r"(?!\W*giurisprudenza).*[^\W\d_]{2}", text, re.I) or any(ART_HEAD.match(b["t"]) for b in body[:n]) \
+            or re.search(r"^\W*\d+\W*\n\s*\(", "\n".join(b["t"] for b in body[:n]), re.M):
+        return 0
+    if (not heading or _HEAD_MARK.match(heading)) and re.match(r"^\(.*\)\.?$", text) and text.count("(") == text.count(")"):
+        return n
+    rule = len(text) >= 400 or _RULE.search(text) or any(b["t"].rstrip().endswith((":", ";")) or _POINT.match(b["t"]) for b in body[:n])
+    return 0 if rule or text.endswith(",") else n
+
+
 def articles_from_blocks(blocks: list, heading_cls=(), cut_formula=True) -> tuple:
     """Split a law's blocks into (preamble blocks, articles). An article head is a block that
     is only "Art. N" (with, at most, its heading in brackets or after a dash), whose number
@@ -848,7 +872,9 @@ def articles_from_blocks(blocks: list, heading_cls=(), cut_formula=True) -> tupl
                 and not NOTE_ITEM.match(body[0]["t"]):
             heading = body[0]["t"]  # an unbracketed heading line before comma 1
             body = body[1:]
-        heading = heading.strip()
+        more = heading_lines(heading, body)
+        heading = " ".join([heading, *(b["t"].strip() for b in body[:more])]).strip()
+        body = body[more:]
         mk = re.search(r"(?:\s*\(\d+\))+\s*$", heading)
         if mk and heading[:mk.start()].strip():
             printed += " " + mk.group(0).strip()
