@@ -12,1309 +12,774 @@ def p0 : Act := p0c0
 
 theorem p0_wf : p0.wf = true := by decide +kernel
 
-def p1c0 : Act := .nil
+def p1c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 1 (Accordo economico collettivo per la provincia di Agrigento a): 0 articles. -/
+/-- Part 1 (Accordo economico collettivo per la provincia di Agrigento): 8 articles. -/
 def p1 : Act := p1c0
 
 theorem p1_wf : p1.wf = true := by decide +kernel
 
-def p2c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
+def p2c0 : Act := (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 2 (Accordo economico collettivo per la provincia di Agrigento): 7 articles. -/
+/-- Part 2 (Accordo economico collettivo per la provincia di Alessandria): 10 articles. -/
 def p2 : Act := p2c0
 
 theorem p2_wf : p2.wf = true := by decide +kernel
 
-def p3c0 : Act := .nil
+def p3c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 3 (Accordo economico collettivo per la provincia di Alessandria): 0 articles. -/
+/-- Part 3 (Accordo economico collettivo per la provincia di Ancona): 9 articles. -/
 def p3 : Act := p3c0
 
 theorem p3_wf : p3.wf = true := by decide +kernel
 
-def p4c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)))))
+def p4c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 4 (Accordo economico collettivo per la provincia di Alessandria): 9 articles. -/
+/-- Part 4 (Accordo economico collettivo per la provincia di Aosta): 9 articles. -/
 def p4 : Act := p4c0
 
 theorem p4_wf : p4.wf = true := by decide +kernel
 
-def p5c0 : Act := .nil
+def p5c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 5 (Accordo economico collettivo per la provincia di Ancona art.): 0 articles. -/
+/-- Part 5 (Accordo economico collettivo per la provincia di Apuania): 8 articles. -/
 def p5 : Act := p5c0
 
 theorem p5_wf : p5.wf = true := by decide +kernel
 
-def p6c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p6c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 6 (Accordo economico collettivo per la provincia di Ancona): 8 articles. -/
+/-- Part 6 (Accordo economico collettivo per la provincia di Arezzo): 9 articles. -/
 def p6 : Act := p6c0
 
 theorem p6_wf : p6.wf = true := by decide +kernel
 
-def p7c0 : Act := .nil
+def p7c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 7 (Accordo economico collettivo per la provincia di Aosta art. ): 0 articles. -/
+/-- Part 7 (Accordo economico collettivo per la provincia di Ascoli Pice): 9 articles. -/
 def p7 : Act := p7c0
 
 theorem p7_wf : p7.wf = true := by decide +kernel
 
-def p8c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p8c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 8 (Accordo economico collettivo per la provincia di Aosta): 8 articles. -/
+/-- Part 8 (Accordo economico collettivo per la provincia di Asti): 9 articles. -/
 def p8 : Act := p8c0
 
 theorem p8_wf : p8.wf = true := by decide +kernel
 
-def p9c0 : Act := .nil
+def p9c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 9 (Accordo economico collettivo per la provincia di Apuania art): 0 articles. -/
+/-- Part 9 (Accordo economico collettivo per la provincia di Avellino): 9 articles. -/
 def p9 : Act := p9c0
 
 theorem p9_wf : p9.wf = true := by decide +kernel
 
-def p10c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
+def p10c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 10 (Accordo economico collettivo per la provincia di Apuania): 7 articles. -/
+/-- Part 10 (Accordo economico collettivo per la provincia di Bari): 8 articles. -/
 def p10 : Act := p10c0
 
 theorem p10_wf : p10.wf = true := by decide +kernel
 
-def p11c0 : Act := .nil
+def p11c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 11 (Accordo economico collettivo per la provincia di Arezzo art.): 0 articles. -/
+/-- Part 11 (Accordo economico collettivo per la provincia di Belluno): 9 articles. -/
 def p11 : Act := p11c0
 
 theorem p11_wf : p11.wf = true := by decide +kernel
 
-def p12c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p12c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 12 (Accordo economico collettivo per la provincia di Arezzo): 8 articles. -/
+/-- Part 12 (Accordo economico collettivo per la provincia di Benevento): 8 articles. -/
 def p12 : Act := p12c0
 
 theorem p12_wf : p12.wf = true := by decide +kernel
 
-def p13c0 : Act := .nil
+def p13c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 13 (Accordo economico collettivo per la provincia di Ascoli Pice): 0 articles. -/
+/-- Part 13 (Accordo economico collettivo per la provincia di Bergamo): 9 articles. -/
 def p13 : Act := p13c0
 
 theorem p13_wf : p13.wf = true := by decide +kernel
 
-def p14c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p14c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 14 (Accordo economico collettivo per la provincia di Ascoli Pice): 8 articles. -/
+/-- Part 14 (Accordo economico collettivo per la provincia di Bologna): 9 articles. -/
 def p14 : Act := p14c0
 
 theorem p14_wf : p14.wf = true := by decide +kernel
 
-def p15c0 : Act := .nil
+def p15c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 15 (Accordo economico collettivo per la provincia di Asti art. 1): 0 articles. -/
+/-- Part 15 (Accordo economico collettivo per la provincia di Brescia): 9 articles. -/
 def p15 : Act := p15c0
 
 theorem p15_wf : p15.wf = true := by decide +kernel
 
-def p16c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p16c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 16 (Accordo economico collettivo per la provincia di Asti): 8 articles. -/
+/-- Part 16 (Accordo economico collettivo per la provincia di Brindisi): 9 articles. -/
 def p16 : Act := p16c0
 
 theorem p16_wf : p16.wf = true := by decide +kernel
 
-def p17c0 : Act := .nil
+def p17c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 17 (Accordo economico collettivo per la provincia di Avellino ar): 0 articles. -/
+/-- Part 17 (Accordo economico collettivo per la provincia di Cagliari): 9 articles. -/
 def p17 : Act := p17c0
 
 theorem p17_wf : p17.wf = true := by decide +kernel
 
-def p18c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p18c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 18 (Accordo economico collettivo per la provincia di Avellino): 8 articles. -/
+/-- Part 18 (Accordo economico collettivo per la provincia di Caltanisset): 8 articles. -/
 def p18 : Act := p18c0
 
 theorem p18_wf : p18.wf = true := by decide +kernel
 
-def p19c0 : Act := .nil
+def p19c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 19 (Accordo economico collettivo per la provincia di Bari art. 1): 0 articles. -/
+/-- Part 19 (Accordo economico collettivo per la provincia di Campobasso): 9 articles. -/
 def p19 : Act := p19c0
 
 theorem p19_wf : p19.wf = true := by decide +kernel
 
-def p20c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
+def p20c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 20 (Accordo economico collettivo per la provincia di Bari): 7 articles. -/
+/-- Part 20 (Accordo economico collettivo per la provincia di Catania): 8 articles. -/
 def p20 : Act := p20c0
 
 theorem p20_wf : p20.wf = true := by decide +kernel
 
-def p21c0 : Act := .nil
+def p21c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 21 (Accordo economico collettivo per la provincia di Belluno art): 0 articles. -/
+/-- Part 21 (Accordo economico collettivo per la provincia di Catanzaro): 9 articles. -/
 def p21 : Act := p21c0
 
 theorem p21_wf : p21.wf = true := by decide +kernel
 
-def p22c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p22c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 22 (Accordo economico collettivo per la provincia di Belluno): 8 articles. -/
+/-- Part 22 (Accordo economico collettivo per la provincia di Chieti): 9 articles. -/
 def p22 : Act := p22c0
 
 theorem p22_wf : p22.wf = true := by decide +kernel
 
-def p23c0 : Act := .nil
+def p23c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 23 (Accordo economico collettivo per la provincia di Benevento a): 0 articles. -/
+/-- Part 23 (Accordo economico collettivo per la provincia di Como): 9 articles. -/
 def p23 : Act := p23c0
 
 theorem p23_wf : p23.wf = true := by decide +kernel
 
-def p24c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
+def p24c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 24 (Accordo economico collettivo per la provincia di Benevento): 7 articles. -/
+/-- Part 24 (Accordo economico collettivo per la provincia di Cosenza): 9 articles. -/
 def p24 : Act := p24c0
 
 theorem p24_wf : p24.wf = true := by decide +kernel
 
-def p25c0 : Act := .nil
+def p25c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 25 (Accordo economico collettivo per la provincia di Bergamo art): 0 articles. -/
+/-- Part 25 (Accordo economico collettivo per la provincia di Cremona): 9 articles. -/
 def p25 : Act := p25c0
 
 theorem p25_wf : p25.wf = true := by decide +kernel
 
-def p26c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p26c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 26 (Accordo economico collettivo per la provincia di Bergamo): 8 articles. -/
+/-- Part 26 (Accordo economico collettivo per la provincia di Cuneo): 9 articles. -/
 def p26 : Act := p26c0
 
 theorem p26_wf : p26.wf = true := by decide +kernel
 
-def p27c0 : Act := .nil
+def p27c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 27 (Accordo economico collettivo per la provincia di Bologna art): 0 articles. -/
+/-- Part 27 (Accordo economico collettivo per la provincia di Enna): 8 articles. -/
 def p27 : Act := p27c0
 
 theorem p27_wf : p27.wf = true := by decide +kernel
 
-def p28c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p28c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 28 (Accordo economico collettivo per la provincia di Bologna): 8 articles. -/
+/-- Part 28 (Accordo economico collettivo per la provincia di Ferrara): 9 articles. -/
 def p28 : Act := p28c0
 
 theorem p28_wf : p28.wf = true := by decide +kernel
 
-def p29c0 : Act := .nil
+def p29c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 29 (Accordo economico collettivo per la provincia di Brescia art): 0 articles. -/
+/-- Part 29 (Accordo economico collettivo per la provincia di Firenze): 8 articles. -/
 def p29 : Act := p29c0
 
 theorem p29_wf : p29.wf = true := by decide +kernel
 
-def p30c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p30c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 30 (Accordo economico collettivo per la provincia di Brescia): 8 articles. -/
+/-- Part 30 (Accordo economico collettivo per la provincia di Fiume): 8 articles. -/
 def p30 : Act := p30c0
 
 theorem p30_wf : p30.wf = true := by decide +kernel
 
-def p31c0 : Act := .nil
+def p31c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 31 (Accordo economico collettivo per la provincia di Brindisi ar): 0 articles. -/
+/-- Part 31 (Accordo economico collettivo per la provincia di Foggia): 8 articles. -/
 def p31 : Act := p31c0
 
 theorem p31_wf : p31.wf = true := by decide +kernel
 
-def p32c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p32c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 32 (Accordo economico collettivo per la provincia di Brindisi): 8 articles. -/
+/-- Part 32 (Accordo economico collettivo per la provincia di Forlì): 8 articles. -/
 def p32 : Act := p32c0
 
 theorem p32_wf : p32.wf = true := by decide +kernel
 
-def p33c0 : Act := .nil
+def p33c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 33 (Accordo economico collettivo per la provincia di Cagliari ar): 0 articles. -/
+/-- Part 33 (Accordo economico collettivo per la provincia di Frosinone): 9 articles. -/
 def p33 : Act := p33c0
 
 theorem p33_wf : p33.wf = true := by decide +kernel
 
-def p34c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p34c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 34 (Accordo economico collettivo per la provincia di Cagliari): 8 articles. -/
+/-- Part 34 (Accordo economico collettivo per la provincia di Genova): 9 articles. -/
 def p34 : Act := p34c0
 
 theorem p34_wf : p34.wf = true := by decide +kernel
 
-def p35c0 : Act := .nil
+def p35c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 35 (Accordo economico collettivo per la provincia di Caltanisset): 0 articles. -/
+/-- Part 35 (Accordo economico collettivo per la provincia di Gorizia): 9 articles. -/
 def p35 : Act := p35c0
 
 theorem p35_wf : p35.wf = true := by decide +kernel
 
-def p36c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
+def p36c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 36 (Accordo economico collettivo per la provincia di Caltanisset): 7 articles. -/
+/-- Part 36 (Accordo economico collettivo per la provincia di Grosseto): 9 articles. -/
 def p36 : Act := p36c0
 
 theorem p36_wf : p36.wf = true := by decide +kernel
 
-def p37c0 : Act := .nil
+def p37c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 37 (Accordo economico collettivo per la provincia di Campobasso ): 0 articles. -/
+/-- Part 37 (Accordo economico collettivo per la provincia di Imperia): 9 articles. -/
 def p37 : Act := p37c0
 
 theorem p37_wf : p37.wf = true := by decide +kernel
 
-def p38c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p38c0 : Act := (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 38 (Accordo economico collettivo per la provincia di Campobasso): 8 articles. -/
+/-- Part 38 (Accordo economico collettivo per la provincia di L'Aquila): 10 articles. -/
 def p38 : Act := p38c0
 
 theorem p38_wf : p38.wf = true := by decide +kernel
 
-def p39c0 : Act := .nil
+def p39c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 39 (Accordo economico collettivo per la provincia di Catania art): 0 articles. -/
+/-- Part 39 (Accordo economico collettivo per la provincia di La Spezia): 9 articles. -/
 def p39 : Act := p39c0
 
 theorem p39_wf : p39.wf = true := by decide +kernel
 
-def p40c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
+def p40c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 40 (Accordo economico collettivo per la provincia di Catania): 7 articles. -/
+/-- Part 40 (Accordo economico collettivo per la provincia di Lecce): 8 articles. -/
 def p40 : Act := p40c0
 
 theorem p40_wf : p40.wf = true := by decide +kernel
 
-def p41c0 : Act := .nil
+def p41c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 41 (Accordo economico collettivo per la provincia di Catanzaro a): 0 articles. -/
+/-- Part 41 (Accordo economico collettivo per la provincia di Littoria): 9 articles. -/
 def p41 : Act := p41c0
 
 theorem p41_wf : p41.wf = true := by decide +kernel
 
-def p42c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p42c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 42 (Accordo economico collettivo per la provincia di Catanzaro): 8 articles. -/
+/-- Part 42 (Accordo economico collettivo per la provincia di Livorno): 9 articles. -/
 def p42 : Act := p42c0
 
 theorem p42_wf : p42.wf = true := by decide +kernel
 
-def p43c0 : Act := .nil
+def p43c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 43 (Accordo economico collettivo per la provincia di Chieti art.): 0 articles. -/
+/-- Part 43 (Accordo economico collettivo per la provincia di Lucca): 9 articles. -/
 def p43 : Act := p43c0
 
 theorem p43_wf : p43.wf = true := by decide +kernel
 
-def p44c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p44c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 44 (Accordo economico collettivo per la provincia di Chieti): 8 articles. -/
+/-- Part 44 (Accordo economico collettivo per la provincia di Macerata): 9 articles. -/
 def p44 : Act := p44c0
 
 theorem p44_wf : p44.wf = true := by decide +kernel
 
-def p45c0 : Act := .nil
+def p45c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 45 (Accordo economico collettivo per la provincia di Como art. 1): 0 articles. -/
+/-- Part 45 (Accordo economico collettivo per la provincia di Mantova): 9 articles. -/
 def p45 : Act := p45c0
 
 theorem p45_wf : p45.wf = true := by decide +kernel
 
-def p46c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p46c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 46 (Accordo economico collettivo per la provincia di Como): 8 articles. -/
+/-- Part 46 (Accordo economico collettivo per la provincia di Matera): 9 articles. -/
 def p46 : Act := p46c0
 
 theorem p46_wf : p46.wf = true := by decide +kernel
 
-def p47c0 : Act := .nil
+def p47c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 47 (Accordo economico collettivo per la provincia di Cosenza art): 0 articles. -/
+/-- Part 47 (Accordo economico collettivo per la provincia di Messina): 8 articles. -/
 def p47 : Act := p47c0
 
 theorem p47_wf : p47.wf = true := by decide +kernel
 
-def p48c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p48c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 48 (Accordo economico collettivo per la provincia di Cosenza): 8 articles. -/
+/-- Part 48 (Accordo economico collettivo per la provincia di Milano): 9 articles. -/
 def p48 : Act := p48c0
 
 theorem p48_wf : p48.wf = true := by decide +kernel
 
-def p49c0 : Act := .nil
+def p49c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 49 (Accordo economico collettivo per la provincia di Cremona art): 0 articles. -/
+/-- Part 49 (Accordo economico collettivo per la provincia di Modena): 9 articles. -/
 def p49 : Act := p49c0
 
 theorem p49_wf : p49.wf = true := by decide +kernel
 
-def p50c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p50c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 50 (Accordo economico collettivo per la provincia di Cremona): 8 articles. -/
+/-- Part 50 (Accordo economico collettivo per la provincia di Napoli): 9 articles. -/
 def p50 : Act := p50c0
 
 theorem p50_wf : p50.wf = true := by decide +kernel
 
-def p51c0 : Act := .nil
+def p51c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 51 (Accordo economico collettivo per la provincia di Cuneo art. ): 0 articles. -/
+/-- Part 51 (Accordo economico collettivo per la provincia di Novara): 9 articles. -/
 def p51 : Act := p51c0
 
 theorem p51_wf : p51.wf = true := by decide +kernel
 
-def p52c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p52c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 52 (Accordo economico collettivo per la provincia di Cuneo): 8 articles. -/
+/-- Part 52 (Accordo economico collettivo per la provincia di Nuoro): 9 articles. -/
 def p52 : Act := p52c0
 
 theorem p52_wf : p52.wf = true := by decide +kernel
 
-def p53c0 : Act := .nil
+def p53c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 53 (Accordo economico collettivo per la provincia di Enna art. 1): 0 articles. -/
+/-- Part 53 (Accordo economico collettivo per la provincia di Padova): 9 articles. -/
 def p53 : Act := p53c0
 
 theorem p53_wf : p53.wf = true := by decide +kernel
 
-def p54c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
+def p54c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 54 (Accordo economico collettivo per la provincia di Enna): 7 articles. -/
+/-- Part 54 (Accordo economico collettivo per la provincia di Palermo): 8 articles. -/
 def p54 : Act := p54c0
 
 theorem p54_wf : p54.wf = true := by decide +kernel
 
-def p55c0 : Act := .nil
+def p55c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 55 (Accordo economico collettivo per la provincia di Ferrara art): 0 articles. -/
+/-- Part 55 (Accordo economico collettivo per la provincia di Parma): 9 articles. -/
 def p55 : Act := p55c0
 
 theorem p55_wf : p55.wf = true := by decide +kernel
 
-def p56c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p56c0 : Act := (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 56 (Accordo economico collettivo per la provincia di Ferrara): 8 articles. -/
+/-- Part 56 (Accordo economico collettivo per la provincia di Pavia): 10 articles. -/
 def p56 : Act := p56c0
 
 theorem p56_wf : p56.wf = true := by decide +kernel
 
-def p57c0 : Act := .nil
+def p57c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 57 (Accordo economico collettivo per la provincia di Firenze art): 0 articles. -/
+/-- Part 57 (Accordo economico collettivo per la provincia di Perugia): 9 articles. -/
 def p57 : Act := p57c0
 
 theorem p57_wf : p57.wf = true := by decide +kernel
 
-def p58c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
+def p58c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 58 (Accordo economico collettivo per la provincia di Firenze): 7 articles. -/
+/-- Part 58 (Accordo economico collettivo per la provincia di Pesaro): 9 articles. -/
 def p58 : Act := p58c0
 
 theorem p58_wf : p58.wf = true := by decide +kernel
 
-def p59c0 : Act := .nil
+def p59c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 59 (Accordo economico collettivo per la provincia di Fiume art. ): 0 articles. -/
+/-- Part 59 (Accordo economico collettivo per la provincia di Pescara): 9 articles. -/
 def p59 : Act := p59c0
 
 theorem p59_wf : p59.wf = true := by decide +kernel
 
-def p60c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
+def p60c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 60 (Accordo economico collettivo per la provincia di Fiume): 7 articles. -/
+/-- Part 60 (Accordo economico collettivo per la provincia di Piacenza): 9 articles. -/
 def p60 : Act := p60c0
 
 theorem p60_wf : p60.wf = true := by decide +kernel
 
-def p61c0 : Act := .nil
+def p61c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 61 (Accordo economico collettivo per la provincia di Foggia art.): 0 articles. -/
+/-- Part 61 (Accordo economico collettivo per la provincia di Pisa): 9 articles. -/
 def p61 : Act := p61c0
 
 theorem p61_wf : p61.wf = true := by decide +kernel
 
-def p62c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
+def p62c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 62 (Accordo economico collettivo per la provincia di Foggia): 7 articles. -/
+/-- Part 62 (Accordo economico collettivo per la provincia di Pistoia): 9 articles. -/
 def p62 : Act := p62c0
 
 theorem p62_wf : p62.wf = true := by decide +kernel
 
-def p63c0 : Act := .nil
+def p63c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 63 (Accordo economico collettivo per la provincia di Forlì art. ): 0 articles. -/
+/-- Part 63 (Accordo economico collettivo per la provincia di Pola): 9 articles. -/
 def p63 : Act := p63c0
 
 theorem p63_wf : p63.wf = true := by decide +kernel
 
-def p64c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
+def p64c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 64 (Accordo economico collettivo per la provincia di Forlì): 7 articles. -/
+/-- Part 64 (Accordo economico collettivo per la provincia di Potenza): 8 articles. -/
 def p64 : Act := p64c0
 
 theorem p64_wf : p64.wf = true := by decide +kernel
 
-def p65c0 : Act := .nil
+def p65c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 65 (Accordo economico collettivo per la provincia di Frosinone a): 0 articles. -/
+/-- Part 65 (Accordo economico collettivo per la provincia di Ragusa): 8 articles. -/
 def p65 : Act := p65c0
 
 theorem p65_wf : p65.wf = true := by decide +kernel
 
-def p66c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p66c0 : Act := (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 66 (Accordo economico collettivo per la provincia di Frosinone): 8 articles. -/
+/-- Part 66 (Accordo economico collettivo per la provincia di Ravenna): 10 articles. -/
 def p66 : Act := p66c0
 
 theorem p66_wf : p66.wf = true := by decide +kernel
 
-def p67c0 : Act := .nil
+def p67c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 67 (Accordo economico collettivo per la provincia di Genova art.): 0 articles. -/
+/-- Part 67 (Accordo economico collettivo per la provincia di Reggio Cala): 9 articles. -/
 def p67 : Act := p67c0
 
 theorem p67_wf : p67.wf = true := by decide +kernel
 
-def p68c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p68c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 68 (Accordo economico collettivo per la provincia di Genova): 8 articles. -/
+/-- Part 68 (Accordo economico collettivo per la provincia di Reggio Emil): 9 articles. -/
 def p68 : Act := p68c0
 
 theorem p68_wf : p68.wf = true := by decide +kernel
 
-def p69c0 : Act := .nil
+def p69c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 69 (Accordo economico collettivo per la provincia di Gorizia art): 0 articles. -/
+/-- Part 69 (Accordo economico collettivo per la provincia di Rieti): 9 articles. -/
 def p69 : Act := p69c0
 
 theorem p69_wf : p69.wf = true := by decide +kernel
 
-def p70c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p70c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 70 (Accordo economico collettivo per la provincia di Gorizia): 8 articles. -/
+/-- Part 70 (Accordo economico collettivo per la provincia di Roma): 9 articles. -/
 def p70 : Act := p70c0
 
 theorem p70_wf : p70.wf = true := by decide +kernel
 
-def p71c0 : Act := .nil
+def p71c0 : Act := (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 71 (Accordo economico collettivo per la provincia di Grosseto ar): 0 articles. -/
+/-- Part 71 (Accordo economico collettivo per la provincia di Rovigo): 10 articles. -/
 def p71 : Act := p71c0
 
 theorem p71_wf : p71.wf = true := by decide +kernel
 
-def p72c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p72c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 72 (Accordo economico collettivo per la provincia di Grosseto): 8 articles. -/
+/-- Part 72 (Accordo economico collettivo per la provincia di Salerno): 9 articles. -/
 def p72 : Act := p72c0
 
 theorem p72_wf : p72.wf = true := by decide +kernel
 
-def p73c0 : Act := .nil
+def p73c0 : Act := (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 73 (Accordo economico collettivo per la provincia di Imperia art): 0 articles. -/
+/-- Part 73 (Accordo economico collettivo per la provincia di Sassari): 10 articles. -/
 def p73 : Act := p73c0
 
 theorem p73_wf : p73.wf = true := by decide +kernel
 
-def p74c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p74c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 74 (Accordo economico collettivo per la provincia di Imperia): 8 articles. -/
+/-- Part 74 (Accordo economico collettivo per la provincia di Savona): 9 articles. -/
 def p74 : Act := p74c0
 
 theorem p74_wf : p74.wf = true := by decide +kernel
 
-def p75c0 : Act := .nil
+def p75c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 75 (Accordo economico collettivo per la provincia di L'Aquila ar): 0 articles. -/
+/-- Part 75 (Accordo economico collettivo per la provincia di Siena): 9 articles. -/
 def p75 : Act := p75c0
 
 theorem p75_wf : p75.wf = true := by decide +kernel
 
-def p76c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)))))
+def p76c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 76 (Accordo economico collettivo per la provincia di L'Aquila): 9 articles. -/
+/-- Part 76 (Accordo economico collettivo per la provincia di Siracusa): 8 articles. -/
 def p76 : Act := p76c0
 
 theorem p76_wf : p76.wf = true := by decide +kernel
 
-def p77c0 : Act := .nil
+def p77c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 77 (Accordo economico collettivo per la provincia di La Spezia a): 0 articles. -/
+/-- Part 77 (Accordo economico collettivo per la provincia di Sondrio): 8 articles. -/
 def p77 : Act := p77c0
 
 theorem p77_wf : p77.wf = true := by decide +kernel
 
-def p78c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p78c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 78 (Accordo economico collettivo per la provincia di La Spezia): 8 articles. -/
+/-- Part 78 (Accordo economico collettivo per la provincia di Taranto): 9 articles. -/
 def p78 : Act := p78c0
 
 theorem p78_wf : p78.wf = true := by decide +kernel
 
-def p79c0 : Act := .nil
+def p79c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 79 (Accordo economico collettivo per la provincia di Lecce art. ): 0 articles. -/
+/-- Part 79 (Accordo economico collettivo per la provincia di Teramo): 9 articles. -/
 def p79 : Act := p79c0
 
 theorem p79_wf : p79.wf = true := by decide +kernel
 
-def p80c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
+def p80c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 80 (Accordo economico collettivo per la provincia di Lecce): 7 articles. -/
+/-- Part 80 (Accordo economico collettivo per la provincia di Terni): 9 articles. -/
 def p80 : Act := p80c0
 
 theorem p80_wf : p80.wf = true := by decide +kernel
 
-def p81c0 : Act := .nil
+def p81c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 81 (Accordo economico collettivo per la provincia di Littoria ar): 0 articles. -/
+/-- Part 81 (Accordo economico collettivo per la provincia di Torino): 9 articles. -/
 def p81 : Act := p81c0
 
 theorem p81_wf : p81.wf = true := by decide +kernel
 
-def p82c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p82c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
 
-/-- Part 82 (Accordo economico collettivo per la provincia di Littoria): 8 articles. -/
+/-- Part 82 (Accordo economico collettivo per la provincia di Trapani): 8 articles. -/
 def p82 : Act := p82c0
 
 theorem p82_wf : p82.wf = true := by decide +kernel
 
-def p83c0 : Act := .nil
+def p83c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 83 (Accordo economico collettivo per la provincia di Livorno art): 0 articles. -/
+/-- Part 83 (Accordo economico collettivo per la provincia di Trento): 9 articles. -/
 def p83 : Act := p83c0
 
 theorem p83_wf : p83.wf = true := by decide +kernel
 
-def p84c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p84c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 84 (Accordo economico collettivo per la provincia di Livorno): 8 articles. -/
+/-- Part 84 (Accordo economico collettivo per la provincia di Treviso): 9 articles. -/
 def p84 : Act := p84c0
 
 theorem p84_wf : p84.wf = true := by decide +kernel
 
-def p85c0 : Act := .nil
+def p85c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 85 (Accordo economico collettivo per la provincia di Lucca art. ): 0 articles. -/
+/-- Part 85 (Accordo economico collettivo per la provincia di Trieste): 9 articles. -/
 def p85 : Act := p85c0
 
 theorem p85_wf : p85.wf = true := by decide +kernel
 
-def p86c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p86c0 : Act := (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 86 (Accordo economico collettivo per la provincia di Lucca): 8 articles. -/
+/-- Part 86 (Accordo economico collettivo per la provincia di Udine): 10 articles. -/
 def p86 : Act := p86c0
 
 theorem p86_wf : p86.wf = true := by decide +kernel
 
-def p87c0 : Act := .nil
+def p87c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 87 (Accordo economico collettivo per la provincia di Macerata ar): 0 articles. -/
+/-- Part 87 (Accordo economico collettivo per la provincia di Varese): 9 articles. -/
 def p87 : Act := p87c0
 
 theorem p87_wf : p87.wf = true := by decide +kernel
 
-def p88c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p88c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 88 (Accordo economico collettivo per la provincia di Macerata): 8 articles. -/
+/-- Part 88 (Accordo economico collettivo per la provincia di Venezia): 9 articles. -/
 def p88 : Act := p88c0
 
 theorem p88_wf : p88.wf = true := by decide +kernel
 
-def p89c0 : Act := .nil
+def p89c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 89 (Accordo economico collettivo per la provincia di Mantova art): 0 articles. -/
+/-- Part 89 (Accordo economico collettivo per la provincia di Vercelli): 9 articles. -/
 def p89 : Act := p89c0
 
 theorem p89_wf : p89.wf = true := by decide +kernel
 
-def p90c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p90c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 90 (Accordo economico collettivo per la provincia di Mantova): 8 articles. -/
+/-- Part 90 (Accordo economico collettivo per la provincia di Verona): 9 articles. -/
 def p90 : Act := p90c0
 
 theorem p90_wf : p90.wf = true := by decide +kernel
 
-def p91c0 : Act := .nil
+def p91c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 91 (Accordo economico collettivo per la provincia di Matera art.): 0 articles. -/
+/-- Part 91 (Accordo economico collettivo per la provincia di Vicenza): 9 articles. -/
 def p91 : Act := p91c0
 
 theorem p91_wf : p91.wf = true := by decide +kernel
 
-def p92c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
+def p92c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
 
-/-- Part 92 (Accordo economico collettivo per la provincia di Matera): 8 articles. -/
+/-- Part 92 (Accordo economico collettivo per la provincia di Viterbo): 9 articles. -/
 def p92 : Act := p92c0
 
 theorem p92_wf : p92.wf = true := by decide +kernel
 
-def p93c0 : Act := .nil
-
-/-- Part 93 (Accordo economico collettivo per la provincia di Messina art): 0 articles. -/
-def p93 : Act := p93c0
-
-theorem p93_wf : p93.wf = true := by decide +kernel
-
-def p94c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
-
-/-- Part 94 (Accordo economico collettivo per la provincia di Messina): 7 articles. -/
-def p94 : Act := p94c0
-
-theorem p94_wf : p94.wf = true := by decide +kernel
-
-def p95c0 : Act := .nil
-
-/-- Part 95 (Accordo economico collettivo per la provincia di Milano art.): 0 articles. -/
-def p95 : Act := p95c0
-
-theorem p95_wf : p95.wf = true := by decide +kernel
-
-def p96c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 96 (Accordo economico collettivo per la provincia di Milano): 8 articles. -/
-def p96 : Act := p96c0
-
-theorem p96_wf : p96.wf = true := by decide +kernel
-
-def p97c0 : Act := .nil
-
-/-- Part 97 (Accordo economico collettivo per la provincia di Modena art.): 0 articles. -/
-def p97 : Act := p97c0
-
-theorem p97_wf : p97.wf = true := by decide +kernel
-
-def p98c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 98 (Accordo economico collettivo per la provincia di Modena): 8 articles. -/
-def p98 : Act := p98c0
-
-theorem p98_wf : p98.wf = true := by decide +kernel
-
-def p99c0 : Act := .nil
-
-/-- Part 99 (Accordo economico collettivo per la provincia di Napoli art.): 0 articles. -/
-def p99 : Act := p99c0
-
-theorem p99_wf : p99.wf = true := by decide +kernel
-
-def p100c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 100 (Accordo economico collettivo per la provincia di Napoli): 8 articles. -/
-def p100 : Act := p100c0
-
-theorem p100_wf : p100.wf = true := by decide +kernel
-
-def p101c0 : Act := .nil
-
-/-- Part 101 (Accordo economico collettivo per la provincia di Novara art.): 0 articles. -/
-def p101 : Act := p101c0
-
-theorem p101_wf : p101.wf = true := by decide +kernel
-
-def p102c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 102 (Accordo economico collettivo per la provincia di Novara): 8 articles. -/
-def p102 : Act := p102c0
-
-theorem p102_wf : p102.wf = true := by decide +kernel
-
-def p103c0 : Act := .nil
-
-/-- Part 103 (Accordo economico collettivo per la provincia di Nuoro art. ): 0 articles. -/
-def p103 : Act := p103c0
-
-theorem p103_wf : p103.wf = true := by decide +kernel
-
-def p104c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 104 (Accordo economico collettivo per la provincia di Nuoro): 8 articles. -/
-def p104 : Act := p104c0
-
-theorem p104_wf : p104.wf = true := by decide +kernel
-
-def p105c0 : Act := .nil
-
-/-- Part 105 (Accordo economico collettivo per la provincia di Padova art.): 0 articles. -/
-def p105 : Act := p105c0
-
-theorem p105_wf : p105.wf = true := by decide +kernel
-
-def p106c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 106 (Accordo economico collettivo per la provincia di Padova): 8 articles. -/
-def p106 : Act := p106c0
-
-theorem p106_wf : p106.wf = true := by decide +kernel
-
-def p107c0 : Act := .nil
-
-/-- Part 107 (Accordo economico collettivo per la provincia di Palermo art): 0 articles. -/
-def p107 : Act := p107c0
-
-theorem p107_wf : p107.wf = true := by decide +kernel
-
-def p108c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
-
-/-- Part 108 (Accordo economico collettivo per la provincia di Palermo): 7 articles. -/
-def p108 : Act := p108c0
-
-theorem p108_wf : p108.wf = true := by decide +kernel
-
-def p109c0 : Act := .nil
-
-/-- Part 109 (Accordo economico collettivo per la provincia di Parma art. ): 0 articles. -/
-def p109 : Act := p109c0
-
-theorem p109_wf : p109.wf = true := by decide +kernel
-
-def p110c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 110 (Accordo economico collettivo per la provincia di Parma): 8 articles. -/
-def p110 : Act := p110c0
-
-theorem p110_wf : p110.wf = true := by decide +kernel
-
-def p111c0 : Act := .nil
-
-/-- Part 111 (Accordo economico collettivo per la provincia di Pavia art. ): 0 articles. -/
-def p111 : Act := p111c0
-
-theorem p111_wf : p111.wf = true := by decide +kernel
-
-def p112c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)))))
-
-/-- Part 112 (Accordo economico collettivo per la provincia di Pavia): 9 articles. -/
-def p112 : Act := p112c0
-
-theorem p112_wf : p112.wf = true := by decide +kernel
-
-def p113c0 : Act := .nil
-
-/-- Part 113 (Accordo economico collettivo per la provincia di Perugia art): 0 articles. -/
-def p113 : Act := p113c0
-
-theorem p113_wf : p113.wf = true := by decide +kernel
-
-def p114c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 114 (Accordo economico collettivo per la provincia di Perugia): 8 articles. -/
-def p114 : Act := p114c0
-
-theorem p114_wf : p114.wf = true := by decide +kernel
-
-def p115c0 : Act := .nil
-
-/-- Part 115 (Accordo economico collettivo per la provincia di Pesaro art.): 0 articles. -/
-def p115 : Act := p115c0
-
-theorem p115_wf : p115.wf = true := by decide +kernel
-
-def p116c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 116 (Accordo economico collettivo per la provincia di Pesaro): 8 articles. -/
-def p116 : Act := p116c0
-
-theorem p116_wf : p116.wf = true := by decide +kernel
-
-def p117c0 : Act := .nil
-
-/-- Part 117 (Accordo economico collettivo per la provincia di Pescara art): 0 articles. -/
-def p117 : Act := p117c0
-
-theorem p117_wf : p117.wf = true := by decide +kernel
-
-def p118c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 118 (Accordo economico collettivo per la provincia di Pescara): 8 articles. -/
-def p118 : Act := p118c0
-
-theorem p118_wf : p118.wf = true := by decide +kernel
-
-def p119c0 : Act := .nil
-
-/-- Part 119 (Accordo economico collettivo per la provincia di Piacenza ar): 0 articles. -/
-def p119 : Act := p119c0
-
-theorem p119_wf : p119.wf = true := by decide +kernel
-
-def p120c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 120 (Accordo economico collettivo per la provincia di Piacenza): 8 articles. -/
-def p120 : Act := p120c0
-
-theorem p120_wf : p120.wf = true := by decide +kernel
-
-def p121c0 : Act := .nil
-
-/-- Part 121 (Accordo economico collettivo per la provincia di Pisa art. 1): 0 articles. -/
-def p121 : Act := p121c0
-
-theorem p121_wf : p121.wf = true := by decide +kernel
-
-def p122c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 122 (Accordo economico collettivo per la provincia di Pisa): 8 articles. -/
-def p122 : Act := p122c0
-
-theorem p122_wf : p122.wf = true := by decide +kernel
-
-def p123c0 : Act := .nil
-
-/-- Part 123 (Accordo economico collettivo per la provincia di Pistoia art): 0 articles. -/
-def p123 : Act := p123c0
-
-theorem p123_wf : p123.wf = true := by decide +kernel
-
-def p124c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 124 (Accordo economico collettivo per la provincia di Pistoia): 8 articles. -/
-def p124 : Act := p124c0
-
-theorem p124_wf : p124.wf = true := by decide +kernel
-
-def p125c0 : Act := .nil
-
-/-- Part 125 (Accordo economico collettivo per la provincia di Pola art. 1): 0 articles. -/
-def p125 : Act := p125c0
-
-theorem p125_wf : p125.wf = true := by decide +kernel
-
-def p126c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 126 (Accordo economico collettivo per la provincia di Pola): 8 articles. -/
-def p126 : Act := p126c0
-
-theorem p126_wf : p126.wf = true := by decide +kernel
-
-def p127c0 : Act := .nil
-
-/-- Part 127 (Accordo economico collettivo per la provincia di Potenza art): 0 articles. -/
-def p127 : Act := p127c0
-
-theorem p127_wf : p127.wf = true := by decide +kernel
-
-def p128c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
-
-/-- Part 128 (Accordo economico collettivo per la provincia di Potenza): 7 articles. -/
-def p128 : Act := p128c0
-
-theorem p128_wf : p128.wf = true := by decide +kernel
-
-def p129c0 : Act := .nil
-
-/-- Part 129 (Accordo economico collettivo per la provincia di Ragusa art.): 0 articles. -/
-def p129 : Act := p129c0
-
-theorem p129_wf : p129.wf = true := by decide +kernel
-
-def p130c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
-
-/-- Part 130 (Accordo economico collettivo per la provincia di Ragusa): 7 articles. -/
-def p130 : Act := p130c0
-
-theorem p130_wf : p130.wf = true := by decide +kernel
-
-def p131c0 : Act := .nil
-
-/-- Part 131 (Accordo economico collettivo per la provincia di Ravenna art): 0 articles. -/
-def p131 : Act := p131c0
-
-theorem p131_wf : p131.wf = true := by decide +kernel
-
-def p132c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)))))
-
-/-- Part 132 (Accordo economico collettivo per la provincia di Ravenna): 9 articles. -/
-def p132 : Act := p132c0
-
-theorem p132_wf : p132.wf = true := by decide +kernel
-
-def p133c0 : Act := .nil
-
-/-- Part 133 (Accordo economico collettivo per la provincia di Reggio Cala): 0 articles. -/
-def p133 : Act := p133c0
-
-theorem p133_wf : p133.wf = true := by decide +kernel
-
-def p134c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 134 (Accordo economico collettivo per la provincia di Reggio Cala): 8 articles. -/
-def p134 : Act := p134c0
-
-theorem p134_wf : p134.wf = true := by decide +kernel
-
-def p135c0 : Act := .nil
-
-/-- Part 135 (Accordo economico collettivo per la provincia di Reggio Emil): 0 articles. -/
-def p135 : Act := p135c0
-
-theorem p135_wf : p135.wf = true := by decide +kernel
-
-def p136c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 136 (Accordo economico collettivo per la provincia di Reggio Emil): 8 articles. -/
-def p136 : Act := p136c0
-
-theorem p136_wf : p136.wf = true := by decide +kernel
-
-def p137c0 : Act := .nil
-
-/-- Part 137 (Accordo economico collettivo per la provincia di Rieti art. ): 0 articles. -/
-def p137 : Act := p137c0
-
-theorem p137_wf : p137.wf = true := by decide +kernel
-
-def p138c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 138 (Accordo economico collettivo per la provincia di Rieti): 8 articles. -/
-def p138 : Act := p138c0
-
-theorem p138_wf : p138.wf = true := by decide +kernel
-
-def p139c0 : Act := .nil
-
-/-- Part 139 (Accordo economico collettivo per la provincia di Roma art. 1): 0 articles. -/
-def p139 : Act := p139c0
-
-theorem p139_wf : p139.wf = true := by decide +kernel
-
-def p140c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 140 (Accordo economico collettivo per la provincia di Roma): 8 articles. -/
-def p140 : Act := p140c0
-
-theorem p140_wf : p140.wf = true := by decide +kernel
-
-def p141c0 : Act := .nil
-
-/-- Part 141 (Accordo economico collettivo per la provincia di Rovigo art.): 0 articles. -/
-def p141 : Act := p141c0
-
-theorem p141_wf : p141.wf = true := by decide +kernel
-
-def p142c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)))))
-
-/-- Part 142 (Accordo economico collettivo per la provincia di Rovigo): 9 articles. -/
-def p142 : Act := p142c0
-
-theorem p142_wf : p142.wf = true := by decide +kernel
-
-def p143c0 : Act := .nil
-
-/-- Part 143 (Accordo economico collettivo per la provincia di Salerno art): 0 articles. -/
-def p143 : Act := p143c0
-
-theorem p143_wf : p143.wf = true := by decide +kernel
-
-def p144c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 144 (Accordo economico collettivo per la provincia di Salerno): 8 articles. -/
-def p144 : Act := p144c0
-
-theorem p144_wf : p144.wf = true := by decide +kernel
-
-def p145c0 : Act := .nil
-
-/-- Part 145 (Accordo economico collettivo per la provincia di Sassari art): 0 articles. -/
-def p145 : Act := p145c0
-
-theorem p145_wf : p145.wf = true := by decide +kernel
-
-def p146c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)))))
-
-/-- Part 146 (Accordo economico collettivo per la provincia di Sassari): 9 articles. -/
-def p146 : Act := p146c0
-
-theorem p146_wf : p146.wf = true := by decide +kernel
-
-def p147c0 : Act := .nil
-
-/-- Part 147 (Accordo economico collettivo per la provincia di Savona art.): 0 articles. -/
-def p147 : Act := p147c0
-
-theorem p147_wf : p147.wf = true := by decide +kernel
-
-def p148c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 148 (Accordo economico collettivo per la provincia di Savona): 8 articles. -/
-def p148 : Act := p148c0
-
-theorem p148_wf : p148.wf = true := by decide +kernel
-
-def p149c0 : Act := .nil
-
-/-- Part 149 (Accordo economico collettivo per la provincia di Siena art. ): 0 articles. -/
-def p149 : Act := p149c0
-
-theorem p149_wf : p149.wf = true := by decide +kernel
-
-def p150c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 150 (Accordo economico collettivo per la provincia di Siena): 8 articles. -/
-def p150 : Act := p150c0
-
-theorem p150_wf : p150.wf = true := by decide +kernel
-
-def p151c0 : Act := .nil
-
-/-- Part 151 (Accordo economico collettivo per la provincia di Siracusa ar): 0 articles. -/
-def p151 : Act := p151c0
-
-theorem p151_wf : p151.wf = true := by decide +kernel
-
-def p152c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
-
-/-- Part 152 (Accordo economico collettivo per la provincia di Siracusa): 7 articles. -/
-def p152 : Act := p152c0
-
-theorem p152_wf : p152.wf = true := by decide +kernel
-
-def p153c0 : Act := .nil
-
-/-- Part 153 (Accordo economico collettivo per la provincia di Sondrio art): 0 articles. -/
-def p153 : Act := p153c0
-
-theorem p153_wf : p153.wf = true := by decide +kernel
-
-def p154c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
-
-/-- Part 154 (Accordo economico collettivo per la provincia di Sondrio): 7 articles. -/
-def p154 : Act := p154c0
-
-theorem p154_wf : p154.wf = true := by decide +kernel
-
-def p155c0 : Act := .nil
-
-/-- Part 155 (Accordo economico collettivo per la provincia di Taranto art): 0 articles. -/
-def p155 : Act := p155c0
-
-theorem p155_wf : p155.wf = true := by decide +kernel
-
-def p156c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 156 (Accordo economico collettivo per la provincia di Taranto): 8 articles. -/
-def p156 : Act := p156c0
-
-theorem p156_wf : p156.wf = true := by decide +kernel
-
-def p157c0 : Act := .nil
-
-/-- Part 157 (Accordo economico collettivo per la provincia di Teramo art.): 0 articles. -/
-def p157 : Act := p157c0
-
-theorem p157_wf : p157.wf = true := by decide +kernel
-
-def p158c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 158 (Accordo economico collettivo per la provincia di Teramo): 8 articles. -/
-def p158 : Act := p158c0
-
-theorem p158_wf : p158.wf = true := by decide +kernel
-
-def p159c0 : Act := .nil
-
-/-- Part 159 (Accordo economico collettivo per la provincia di Terni art. ): 0 articles. -/
-def p159 : Act := p159c0
-
-theorem p159_wf : p159.wf = true := by decide +kernel
-
-def p160c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 160 (Accordo economico collettivo per la provincia di Terni): 8 articles. -/
-def p160 : Act := p160c0
-
-theorem p160_wf : p160.wf = true := by decide +kernel
-
-def p161c0 : Act := .nil
-
-/-- Part 161 (Accordo economico collettivo per la provincia di Torino art.): 0 articles. -/
-def p161 : Act := p161c0
-
-theorem p161_wf : p161.wf = true := by decide +kernel
-
-def p162c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 162 (Accordo economico collettivo per la provincia di Torino): 8 articles. -/
-def p162 : Act := p162c0
-
-theorem p162_wf : p162.wf = true := by decide +kernel
-
-def p163c0 : Act := .nil
-
-/-- Part 163 (Accordo economico collettivo per la provincia di Trapani art): 0 articles. -/
-def p163 : Act := p163c0
-
-theorem p163_wf : p163.wf = true := by decide +kernel
-
-def p164c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
-
-/-- Part 164 (Accordo economico collettivo per la provincia di Trapani): 7 articles. -/
-def p164 : Act := p164c0
-
-theorem p164_wf : p164.wf = true := by decide +kernel
-
-def p165c0 : Act := .nil
-
-/-- Part 165 (Accordo economico collettivo per la provincia di Trento art.): 0 articles. -/
-def p165 : Act := p165c0
-
-theorem p165_wf : p165.wf = true := by decide +kernel
-
-def p166c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 166 (Accordo economico collettivo per la provincia di Trento): 8 articles. -/
-def p166 : Act := p166c0
-
-theorem p166_wf : p166.wf = true := by decide +kernel
-
-def p167c0 : Act := .nil
-
-/-- Part 167 (Accordo economico collettivo per la provincia di Treviso art): 0 articles. -/
-def p167 : Act := p167c0
-
-theorem p167_wf : p167.wf = true := by decide +kernel
-
-def p168c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 168 (Accordo economico collettivo per la provincia di Treviso): 8 articles. -/
-def p168 : Act := p168c0
-
-theorem p168_wf : p168.wf = true := by decide +kernel
-
-def p169c0 : Act := .nil
-
-/-- Part 169 (Accordo economico collettivo per la provincia di Trieste art): 0 articles. -/
-def p169 : Act := p169c0
-
-theorem p169_wf : p169.wf = true := by decide +kernel
-
-def p170c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 170 (Accordo economico collettivo per la provincia di Trieste): 8 articles. -/
-def p170 : Act := p170c0
-
-theorem p170_wf : p170.wf = true := by decide +kernel
-
-def p171c0 : Act := .nil
-
-/-- Part 171 (Accordo economico collettivo per la provincia di Udine art. ): 0 articles. -/
-def p171 : Act := p171c0
-
-theorem p171_wf : p171.wf = true := by decide +kernel
-
-def p172c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)))))
-
-/-- Part 172 (Accordo economico collettivo per la provincia di Udine): 9 articles. -/
-def p172 : Act := p172c0
-
-theorem p172_wf : p172.wf = true := by decide +kernel
-
-def p173c0 : Act := .nil
-
-/-- Part 173 (Accordo economico collettivo per la provincia di Varese art.): 0 articles. -/
-def p173 : Act := p173c0
-
-theorem p173_wf : p173.wf = true := by decide +kernel
-
-def p174c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 174 (Accordo economico collettivo per la provincia di Varese): 8 articles. -/
-def p174 : Act := p174c0
-
-theorem p174_wf : p174.wf = true := by decide +kernel
-
-def p175c0 : Act := .nil
-
-/-- Part 175 (Accordo economico collettivo per la provincia di Venezia art): 0 articles. -/
-def p175 : Act := p175c0
-
-theorem p175_wf : p175.wf = true := by decide +kernel
-
-def p176c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 176 (Accordo economico collettivo per la provincia di Venezia): 8 articles. -/
-def p176 : Act := p176c0
-
-theorem p176_wf : p176.wf = true := by decide +kernel
-
-def p177c0 : Act := .nil
-
-/-- Part 177 (Accordo economico collettivo per la provincia di Vercelli ar): 0 articles. -/
-def p177 : Act := p177c0
-
-theorem p177_wf : p177.wf = true := by decide +kernel
-
-def p178c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 178 (Accordo economico collettivo per la provincia di Vercelli): 8 articles. -/
-def p178 : Act := p178c0
-
-theorem p178_wf : p178.wf = true := by decide +kernel
-
-def p179c0 : Act := .nil
-
-/-- Part 179 (Accordo economico collettivo per la provincia di Verona art.): 0 articles. -/
-def p179 : Act := p179c0
-
-theorem p179_wf : p179.wf = true := by decide +kernel
-
-def p180c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 180 (Accordo economico collettivo per la provincia di Verona): 8 articles. -/
-def p180 : Act := p180c0
-
-theorem p180_wf : p180.wf = true := by decide +kernel
-
-def p181c0 : Act := .nil
-
-/-- Part 181 (Accordo economico collettivo per la provincia di Vicenza art): 0 articles. -/
-def p181 : Act := p181c0
-
-theorem p181_wf : p181.wf = true := by decide +kernel
-
-def p182c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 182 (Accordo economico collettivo per la provincia di Vicenza): 8 articles. -/
-def p182 : Act := p182c0
-
-theorem p182_wf : p182.wf = true := by decide +kernel
-
-def p183c0 : Act := .nil
-
-/-- Part 183 (Accordo economico collettivo per la provincia di Viterbo art): 0 articles. -/
-def p183 : Act := p183c0
-
-theorem p183_wf : p183.wf = true := by decide +kernel
-
-def p184c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))
-
-/-- Part 184 (Accordo economico collettivo per la provincia di Viterbo): 8 articles. -/
-def p184 : Act := p184c0
-
-theorem p184_wf : p184.wf = true := by decide +kernel
-
-/-- decreto.del.capo.del.governo,.primo.ministro.segretario.di.stato:1943-08-18;726: 185 part(s), in Normattiva's order. -/
-def parts : Corpus := (.node 92 (.node 46 (.node 23 (.node 11 (.node 5 (.node 2 (.node 1 (.leaf p0) (.leaf p1)) (.node 1 (.leaf p2) (.node 1 (.leaf p3) (.leaf p4)))) (.node 3 (.node 1 (.leaf p5) (.node 1 (.leaf p6) (.leaf p7))) (.node 1 (.leaf p8) (.node 1 (.leaf p9) (.leaf p10))))) (.node 6 (.node 3 (.node 1 (.leaf p11) (.node 1 (.leaf p12) (.leaf p13))) (.node 1 (.leaf p14) (.node 1 (.leaf p15) (.leaf p16)))) (.node 3 (.node 1 (.leaf p17) (.node 1 (.leaf p18) (.leaf p19))) (.node 1 (.leaf p20) (.node 1 (.leaf p21) (.leaf p22)))))) (.node 11 (.node 5 (.node 2 (.node 1 (.leaf p23) (.leaf p24)) (.node 1 (.leaf p25) (.node 1 (.leaf p26) (.leaf p27)))) (.node 3 (.node 1 (.leaf p28) (.node 1 (.leaf p29) (.leaf p30))) (.node 1 (.leaf p31) (.node 1 (.leaf p32) (.leaf p33))))) (.node 6 (.node 3 (.node 1 (.leaf p34) (.node 1 (.leaf p35) (.leaf p36))) (.node 1 (.leaf p37) (.node 1 (.leaf p38) (.leaf p39)))) (.node 3 (.node 1 (.leaf p40) (.node 1 (.leaf p41) (.leaf p42))) (.node 1 (.leaf p43) (.node 1 (.leaf p44) (.leaf p45))))))) (.node 23 (.node 11 (.node 5 (.node 2 (.node 1 (.leaf p46) (.leaf p47)) (.node 1 (.leaf p48) (.node 1 (.leaf p49) (.leaf p50)))) (.node 3 (.node 1 (.leaf p51) (.node 1 (.leaf p52) (.leaf p53))) (.node 1 (.leaf p54) (.node 1 (.leaf p55) (.leaf p56))))) (.node 6 (.node 3 (.node 1 (.leaf p57) (.node 1 (.leaf p58) (.leaf p59))) (.node 1 (.leaf p60) (.node 1 (.leaf p61) (.leaf p62)))) (.node 3 (.node 1 (.leaf p63) (.node 1 (.leaf p64) (.leaf p65))) (.node 1 (.leaf p66) (.node 1 (.leaf p67) (.leaf p68)))))) (.node 11 (.node 5 (.node 2 (.node 1 (.leaf p69) (.leaf p70)) (.node 1 (.leaf p71) (.node 1 (.leaf p72) (.leaf p73)))) (.node 3 (.node 1 (.leaf p74) (.node 1 (.leaf p75) (.leaf p76))) (.node 1 (.leaf p77) (.node 1 (.leaf p78) (.leaf p79))))) (.node 6 (.node 3 (.node 1 (.leaf p80) (.node 1 (.leaf p81) (.leaf p82))) (.node 1 (.leaf p83) (.node 1 (.leaf p84) (.leaf p85)))) (.node 3 (.node 1 (.leaf p86) (.node 1 (.leaf p87) (.leaf p88))) (.node 1 (.leaf p89) (.node 1 (.leaf p90) (.leaf p91)))))))) (.node 46 (.node 23 (.node 11 (.node 5 (.node 2 (.node 1 (.leaf p92) (.leaf p93)) (.node 1 (.leaf p94) (.node 1 (.leaf p95) (.leaf p96)))) (.node 3 (.node 1 (.leaf p97) (.node 1 (.leaf p98) (.leaf p99))) (.node 1 (.leaf p100) (.node 1 (.leaf p101) (.leaf p102))))) (.node 6 (.node 3 (.node 1 (.leaf p103) (.node 1 (.leaf p104) (.leaf p105))) (.node 1 (.leaf p106) (.node 1 (.leaf p107) (.leaf p108)))) (.node 3 (.node 1 (.leaf p109) (.node 1 (.leaf p110) (.leaf p111))) (.node 1 (.leaf p112) (.node 1 (.leaf p113) (.leaf p114)))))) (.node 11 (.node 5 (.node 2 (.node 1 (.leaf p115) (.leaf p116)) (.node 1 (.leaf p117) (.node 1 (.leaf p118) (.leaf p119)))) (.node 3 (.node 1 (.leaf p120) (.node 1 (.leaf p121) (.leaf p122))) (.node 1 (.leaf p123) (.node 1 (.leaf p124) (.leaf p125))))) (.node 6 (.node 3 (.node 1 (.leaf p126) (.node 1 (.leaf p127) (.leaf p128))) (.node 1 (.leaf p129) (.node 1 (.leaf p130) (.leaf p131)))) (.node 3 (.node 1 (.leaf p132) (.node 1 (.leaf p133) (.leaf p134))) (.node 1 (.leaf p135) (.node 1 (.leaf p136) (.leaf p137))))))) (.node 23 (.node 11 (.node 5 (.node 2 (.node 1 (.leaf p138) (.leaf p139)) (.node 1 (.leaf p140) (.node 1 (.leaf p141) (.leaf p142)))) (.node 3 (.node 1 (.leaf p143) (.node 1 (.leaf p144) (.leaf p145))) (.node 1 (.leaf p146) (.node 1 (.leaf p147) (.leaf p148))))) (.node 6 (.node 3 (.node 1 (.leaf p149) (.node 1 (.leaf p150) (.leaf p151))) (.node 1 (.leaf p152) (.node 1 (.leaf p153) (.leaf p154)))) (.node 3 (.node 1 (.leaf p155) (.node 1 (.leaf p156) (.leaf p157))) (.node 1 (.leaf p158) (.node 1 (.leaf p159) (.leaf p160)))))) (.node 12 (.node 6 (.node 3 (.node 1 (.leaf p161) (.node 1 (.leaf p162) (.leaf p163))) (.node 1 (.leaf p164) (.node 1 (.leaf p165) (.leaf p166)))) (.node 3 (.node 1 (.leaf p167) (.node 1 (.leaf p168) (.leaf p169))) (.node 1 (.leaf p170) (.node 1 (.leaf p171) (.leaf p172))))) (.node 6 (.node 3 (.node 1 (.leaf p173) (.node 1 (.leaf p174) (.leaf p175))) (.node 1 (.leaf p176) (.node 1 (.leaf p177) (.leaf p178)))) (.node 3 (.node 1 (.leaf p179) (.node 1 (.leaf p180) (.leaf p181))) (.node 1 (.leaf p182) (.node 1 (.leaf p183) (.leaf p184)))))))))
-
-/-- Every judged citation of an article of this act (62). -/
-def refs : List Ref := [⟨0, 4, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 6, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 8, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 10, ⟨5, 0, 0, 0⟩, 3⟩, ⟨0, 12, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 14, ⟨6, 0, 0, 0⟩, 4⟩,
-  ⟨0, 16, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 18, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 22, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 24, ⟨5, 0, 0, 0⟩, 3⟩, ⟨0, 26, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 30, ⟨6, 0, 0, 0⟩, 4⟩,
-  ⟨0, 34, ⟨7, 0, 0, 0⟩, 5⟩, ⟨0, 42, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 42, ⟨3, 0, 0, 0⟩, 1⟩, ⟨0, 44, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 46, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 48, ⟨6, 0, 0, 0⟩, 4⟩,
-  ⟨0, 52, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 56, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 64, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 66, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 72, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 82, ⟨6, 0, 0, 0⟩, 4⟩,
-  ⟨0, 84, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 86, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 88, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 98, ⟨2, 0, 0, 0⟩, 0⟩, ⟨0, 98, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 102, ⟨6, 0, 0, 0⟩, 4⟩,
-  ⟨0, 104, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 106, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 110, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 112, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 112, ⟨2, 0, 0, 0⟩, 0⟩, ⟨0, 114, ⟨6, 0, 0, 0⟩, 4⟩,
-  ⟨0, 116, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 118, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 120, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 122, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 126, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 132, ⟨7, 0, 0, 0⟩, 5⟩,
-  ⟨0, 134, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 136, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 138, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 140, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 142, ⟨7, 0, 0, 0⟩, 5⟩, ⟨0, 144, ⟨6, 0, 0, 0⟩, 4⟩,
-  ⟨0, 146, ⟨7, 0, 0, 0⟩, 5⟩, ⟨0, 150, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 158, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 160, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 166, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 168, ⟨6, 0, 0, 0⟩, 4⟩,
-  ⟨0, 170, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 172, ⟨7, 0, 0, 0⟩, 5⟩, ⟨0, 174, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 176, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 178, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 180, ⟨6, 0, 0, 0⟩, 4⟩,
-  ⟨0, 182, ⟨6, 0, 0, 0⟩, 4⟩, ⟨0, 184, ⟨6, 0, 0, 0⟩, 4⟩]
+/-- decreto.del.capo.del.governo,.primo.ministro.segretario.di.stato:1943-08-18;726: 93 part(s), in Normattiva's order. -/
+def parts : Corpus := (.node 46 (.node 23 (.node 11 (.node 5 (.node 2 (.node 1 (.leaf p0) (.leaf p1)) (.node 1 (.leaf p2) (.node 1 (.leaf p3) (.leaf p4)))) (.node 3 (.node 1 (.leaf p5) (.node 1 (.leaf p6) (.leaf p7))) (.node 1 (.leaf p8) (.node 1 (.leaf p9) (.leaf p10))))) (.node 6 (.node 3 (.node 1 (.leaf p11) (.node 1 (.leaf p12) (.leaf p13))) (.node 1 (.leaf p14) (.node 1 (.leaf p15) (.leaf p16)))) (.node 3 (.node 1 (.leaf p17) (.node 1 (.leaf p18) (.leaf p19))) (.node 1 (.leaf p20) (.node 1 (.leaf p21) (.leaf p22)))))) (.node 11 (.node 5 (.node 2 (.node 1 (.leaf p23) (.leaf p24)) (.node 1 (.leaf p25) (.node 1 (.leaf p26) (.leaf p27)))) (.node 3 (.node 1 (.leaf p28) (.node 1 (.leaf p29) (.leaf p30))) (.node 1 (.leaf p31) (.node 1 (.leaf p32) (.leaf p33))))) (.node 6 (.node 3 (.node 1 (.leaf p34) (.node 1 (.leaf p35) (.leaf p36))) (.node 1 (.leaf p37) (.node 1 (.leaf p38) (.leaf p39)))) (.node 3 (.node 1 (.leaf p40) (.node 1 (.leaf p41) (.leaf p42))) (.node 1 (.leaf p43) (.node 1 (.leaf p44) (.leaf p45))))))) (.node 23 (.node 11 (.node 5 (.node 2 (.node 1 (.leaf p46) (.leaf p47)) (.node 1 (.leaf p48) (.node 1 (.leaf p49) (.leaf p50)))) (.node 3 (.node 1 (.leaf p51) (.node 1 (.leaf p52) (.leaf p53))) (.node 1 (.leaf p54) (.node 1 (.leaf p55) (.leaf p56))))) (.node 6 (.node 3 (.node 1 (.leaf p57) (.node 1 (.leaf p58) (.leaf p59))) (.node 1 (.leaf p60) (.node 1 (.leaf p61) (.leaf p62)))) (.node 3 (.node 1 (.leaf p63) (.node 1 (.leaf p64) (.leaf p65))) (.node 1 (.leaf p66) (.node 1 (.leaf p67) (.leaf p68)))))) (.node 12 (.node 6 (.node 3 (.node 1 (.leaf p69) (.node 1 (.leaf p70) (.leaf p71))) (.node 1 (.leaf p72) (.node 1 (.leaf p73) (.leaf p74)))) (.node 3 (.node 1 (.leaf p75) (.node 1 (.leaf p76) (.leaf p77))) (.node 1 (.leaf p78) (.node 1 (.leaf p79) (.leaf p80))))) (.node 6 (.node 3 (.node 1 (.leaf p81) (.node 1 (.leaf p82) (.leaf p83))) (.node 1 (.leaf p84) (.node 1 (.leaf p85) (.leaf p86)))) (.node 3 (.node 1 (.leaf p87) (.node 1 (.leaf p88) (.leaf p89))) (.node 1 (.leaf p90) (.node 1 (.leaf p91) (.leaf p92))))))))
+
+/-- Every judged citation of an article of this act (708). -/
+def refs_0 : List Ref := [⟨0, 1, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 1, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 1, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 1, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 1, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 1, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 1, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 2, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 2, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 2, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 2, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 2, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 2, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 2, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 2, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 3, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 3, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 3, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 3, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 3, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 3, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 3, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 3, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 4, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 4, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 4, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 4, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 4, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 4, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 4, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 4, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 4, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 5, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 5, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 5, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 5, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 5, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 5, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 5, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 6, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 6, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 6, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 6, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 6, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 6, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 6, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 7, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 7, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 7, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 7, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 7, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 7, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 7, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 7, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 7, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 7, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 8, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 8, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 8, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 8, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 8, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 8, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 9, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 9, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 9, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 9, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 9, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 9, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 9, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 9, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 9, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 10, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 10, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 10, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 10, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 10, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 10, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 10, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 10, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 11, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 11, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 11, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 11, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 11, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 11, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 11, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 11, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 12, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 12, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 12, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 12, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 12, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 12, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 12, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 13, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 13, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 13, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 13, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 13, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 13, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 13, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 13, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 14, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 14, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 14, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 15, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 15, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 15, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 15, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 15, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 15, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 15, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 15, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 16, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 16, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 16, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 16, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 16, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 16, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 16, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 17, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 17, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 17, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 17, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 17, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 17, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 17, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 17, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 17, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 18, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 18, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 18, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 18, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 18, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 18, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 18, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 19, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 19, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 19, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 19, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 19, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 19, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 19, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 20, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 20, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 20, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 20, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 20, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 20, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 20, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 21, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 21, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 21, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 21, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 21, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 21, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 21, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 21, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 21, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 22, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 22, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 22, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 22, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 22, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 22, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 22, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 22, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 23, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 23, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 23, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 23, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 23, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 23, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 23, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 23, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 24, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 24, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 24, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 24, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 24, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 24, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 24, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 24, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 24, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 25, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 25, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 25, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 25, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 25, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 25, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 25, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 26, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 26, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 26, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 26, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 26, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 26, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 26, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 26, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 26, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 27, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 27, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 27, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 27, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 27, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 27, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 27, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 28, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 28, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 28, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 28, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 28, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 28, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 28, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 28, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 29, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 29, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 29, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 29, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 30, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 30, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 30, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 31, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 31, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 31, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 32, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 32, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 32, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 32, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 32, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 32, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 32, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 33, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 33, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 33, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 33, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 33, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 33, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 33, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 33, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 33, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 34, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 34, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 34, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 34, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 34, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 34, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 34, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 35, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 35, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 35, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 35, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 35, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 35, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 35, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 35, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 35, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 36, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 36, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 36, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 36, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 36, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 36, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 36, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 36, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 37, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 37, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 37, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 37, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 37, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 37, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 37, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 38, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 38, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 38, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 38, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 38, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 38, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 38, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 39, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 39, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 39, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 39, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 39, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 39, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 39, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 39, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 40, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 40, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 40, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 40, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 40, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 40, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 40, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 41, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 41, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 41, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 41, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 41, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 41, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 41, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 41, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 41, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 42, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 42, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 42, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 42, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 42, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 42, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 42, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 42, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 43, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 43, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 43, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 43, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 43, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 43, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 43, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 43, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 43, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 44, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 44, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 44, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 44, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 44, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 44, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 44, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 44, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 44, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 44, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 45, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 45, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 45, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 45, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 45, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 45, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 46, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 46, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 46, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 46, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 46, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 47, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 47, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 47, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 47, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 47, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 47, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 47, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 48, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 48, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 48, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 48, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 48, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 48, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 48, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 49, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 49, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 49, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 49, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 49, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 49, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 49, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 49, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 49, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 50, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 50, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 50, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 50, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 50, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 50, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 50, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 51, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 51, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 51, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 51, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 51, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 51, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 51, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 51, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 52, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 52, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 52, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 52, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 52, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 52, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 52, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 52, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 53, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 53, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 53, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 53, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 53, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 53, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 53, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 53, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 54, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 54, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 54, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 54, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 54, ⟨1, 0, 0, 0⟩, 0⟩]
+def refs_1 : List Ref := [⟨0, 54, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 54, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 55, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 55, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 55, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 55, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 55, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 55, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 55, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 55, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 56, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 56, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 56, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 56, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 56, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 56, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 56, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 56, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 56, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 56, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 57, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 57, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 57, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 57, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 57, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 57, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 57, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 57, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 57, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 58, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 58, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 58, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 58, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 58, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 58, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 58, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 58, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 58, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 58, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 59, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 59, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 59, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 59, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 59, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 59, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 59, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 59, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 60, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 60, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 60, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 60, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 60, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 60, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 60, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 60, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 61, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 61, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 61, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 61, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 61, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 61, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 61, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 61, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 61, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 62, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 62, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 62, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 62, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 62, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 62, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 63, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 63, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 63, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 63, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 63, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 63, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 63, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 63, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 64, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 64, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 64, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 64, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 64, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 64, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 65, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 65, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 65, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 65, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 65, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 65, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 65, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 66, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 66, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 66, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 66, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 66, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 66, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 66, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 66, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 67, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 67, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 67, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 67, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 67, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 67, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 67, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 67, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 67, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 68, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 68, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 68, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 68, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 68, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 68, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 68, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 68, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 69, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 69, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 69, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 69, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 69, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 69, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 69, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 69, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 69, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 70, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 70, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 70, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 70, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 70, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 70, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 70, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 70, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 71, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 71, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 71, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 71, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 71, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 71, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 71, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 71, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 71, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 72, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 72, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 72, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 72, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 72, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 72, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 72, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 72, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 73, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 73, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 73, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 73, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 73, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 73, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 73, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 73, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 73, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 74, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 74, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 74, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 74, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 74, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 74, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 74, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 75, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 75, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 75, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 75, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 75, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 75, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 75, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 76, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 76, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 76, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 76, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 76, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 76, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 76, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 77, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 77, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 77, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 77, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 77, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 77, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 78, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 78, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 78, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 78, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 78, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 78, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 78, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 79, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 79, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 79, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 79, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 79, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 79, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 79, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 79, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 79, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 80, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 80, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 80, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 80, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 80, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 80, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 80, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 80, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 80, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 81, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 81, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 81, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 81, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 81, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 81, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 82, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 82, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 82, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 82, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 82, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 82, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 82, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 83, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 83, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 83, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 83, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 83, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 83, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 83, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 83, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 83, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 84, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 84, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 84, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 84, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 84, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 84, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 84, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 84, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 85, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 85, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 85, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 85, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 85, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 85, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 85, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 85, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 86, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 86, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 86, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 86, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 86, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 86, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 86, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 86, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 86, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 87, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 87, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 87, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 87, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 87, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 87, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 87, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 87, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 88, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 88, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 88, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 88, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 88, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 88, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 88, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 88, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 89, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 89, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 89, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 89, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 89, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 89, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 89, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 89, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 90, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 90, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 90, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 90, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 90, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 90, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 90, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 90, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 90, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 90, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 91, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 91, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 91, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 91, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 91, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 91, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 91, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 91, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 92, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 92, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 92, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 92, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 92, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 92, ⟨1, 0, 0, 0⟩, 0⟩,
+  ⟨0, 92, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 92, ⟨1, 0, 0, 0⟩, 0⟩]
+def refs : List Ref := refs_0 ++ refs_1
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
@@ -1331,25 +796,18 @@ def p0 : Act := p0c0
 
 theorem p0_wf : p0.wf = true := by decide +kernel
 
-def p1c0 : Act := .nil
+def p1c0 : Act := (.node 9 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨12, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨13, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨15, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨16, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨18, 0, 0, 0⟩, false⟩))))))
 
-/-- Part 1 (Accordo art. 1): 0 articles. -/
+/-- Part 1 (Accordo): 18 articles. -/
 def p1 : Act := p1c0
 
 theorem p1_wf : p1.wf = true := by decide +kernel
 
-def p2c0 : Act := (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨12, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨13, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨15, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨16, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨18, 0, 0, 0⟩, false⟩))))))
-
-/-- Part 2 (Accordo): 17 articles. -/
-def p2 : Act := p2c0
-
-theorem p2_wf : p2.wf = true := by decide +kernel
-
-/-- decreto.del.capo.del.governo:1935-07-05;1203: 3 part(s), in Normattiva's order. -/
-def parts : Corpus := (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2)))
+/-- decreto.del.capo.del.governo:1935-07-05;1203: 2 part(s), in Normattiva's order. -/
+def parts : Corpus := (.node 1 (.leaf p0) (.leaf p1))
 
 /-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨0, 2, ⟨7, 0, 0, 0⟩, 5⟩]
+def refs : List Ref := [⟨0, 1, ⟨7, 0, 0, 0⟩, 6⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
@@ -1366,25 +824,18 @@ def p0 : Act := p0c0
 
 theorem p0_wf : p0.wf = true := by decide +kernel
 
-def p1c0 : Act := .nil
+def p1c0 : Act := (.node 11 (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩))))) (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨12, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨13, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨15, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨16, 0, 0, 0⟩, false⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨18, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨19, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨20, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨21, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨22, 0, 0, 0⟩, false⟩))))))
 
-/-- Part 1 (Regolamento collettivo art. 1): 0 articles. -/
+/-- Part 1 (Regolamento collettivo): 22 articles. -/
 def p1 : Act := p1c0
 
 theorem p1_wf : p1.wf = true := by decide +kernel
 
-def p2c0 : Act := (.node 10 (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩))))) (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨12, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨13, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨15, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨16, 0, 0, 0⟩, false⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨18, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨19, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨20, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨21, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨22, 0, 0, 0⟩, false⟩))))))
-
-/-- Part 2 (Regolamento collettivo): 21 articles. -/
-def p2 : Act := p2c0
-
-theorem p2_wf : p2.wf = true := by decide +kernel
-
-/-- decreto.del.capo.del.governo:1936-01-28;123: 3 part(s), in Normattiva's order. -/
-def parts : Corpus := (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2)))
+/-- decreto.del.capo.del.governo:1936-01-28;123: 2 part(s), in Normattiva's order. -/
+def parts : Corpus := (.node 1 (.leaf p0) (.leaf p1))
 
 /-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨0, 2, ⟨2, 0, 0, 0⟩, 0⟩]
+def refs : List Ref := [⟨0, 1, ⟨2, 0, 0, 0⟩, 1⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
@@ -1615,25 +1066,18 @@ def p0 : Act := p0c0
 
 theorem p0_wf : p0.wf = true := by decide +kernel
 
-def p1c0 : Act := .nil
+def p1c0 : Act := (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)))
 
-/-- Part 1 (Allegato art. 1): 0 articles. -/
+/-- Part 1 (Allegato): 3 articles. -/
 def p1 : Act := p1c0
 
 theorem p1_wf : p1.wf = true := by decide +kernel
 
-def p2c0 : Act := (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩))
-
-/-- Part 2 (Allegato): 2 articles. -/
-def p2 : Act := p2c0
-
-theorem p2_wf : p2.wf = true := by decide +kernel
-
-/-- decreto.del.duce.del.fascismo,.capo.del.governo:1943-05-10;380: 3 part(s), in Normattiva's order. -/
-def parts : Corpus := (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2)))
+/-- decreto.del.duce.del.fascismo,.capo.del.governo:1943-05-10;380: 2 part(s), in Normattiva's order. -/
+def parts : Corpus := (.node 1 (.leaf p0) (.leaf p1))
 
 /-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨0, 2, ⟨3, 0, 0, 0⟩, 1⟩]
+def refs : List Ref := [⟨0, 1, ⟨3, 0, 0, 0⟩, 2⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
@@ -1675,11 +1119,11 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (3). -/
-def refs : List Ref := [⟨26406, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨33277, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨33285, 0, ⟨3, 0, 0, 0⟩, 2⟩]
+def refs : List Ref := [⟨26629, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨33502, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨33510, 0, ⟨3, 0, 0, 0⟩, 2⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [26406, 33277, 33285] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [26629, 33502, 33510] := by decide +kernel
 
 end StateGen.Targets.DPCM411_1987_07_22
 
@@ -2979,11 +2423,11 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (3). -/
-def refs : List Ref := [⟨31271, 0, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩]
+def refs : List Ref := [⟨31496, 0, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [31271] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [31496] := by decide +kernel
 
 end StateGen.Targets.DPCM609_1994_04_14
 
@@ -4991,12 +4435,12 @@ def tables : CommaTables := (.leaf t0)
 
 /-- Every judged citation of an article of this act (16). -/
 def refs : List Ref := [⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩,
-  ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩, ⟨36948, 0, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 32⟩,
+  ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩, ⟨37174, 0, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 32⟩,
   ⟨0, 0, ⟨36, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 15⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [36948] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [37174] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (5). -/
 def commaRefs : List CommaRef := [⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 14, ⟨15, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 15, ⟨16, 0, 0, 0⟩, ⟨6, 0⟩, false⟩]
@@ -6004,7 +5448,7 @@ def tables : CommaTables := (.node 1 (.leaf t0) (.leaf (.nil : CommaTable)))
 def refs : List Ref := [⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 16⟩,
   ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩,
   ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 9⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩,
-  ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨40963, 0, ⟨16, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨5, 2, 0, 0⟩, 5⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 6⟩]
+  ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨41189, 0, ⟨16, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨5, 2, 0, 0⟩, 5⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 6⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
@@ -6013,9 +5457,9 @@ theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
 /-- Every judged citation of a comma of this act (17). -/
 def commaRefs : List CommaRef := [⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨6, 0⟩, false⟩, ⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨6, 0⟩, false⟩, ⟨0, 0, 3, ⟨4, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 3, ⟨4, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
   ⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 6, ⟨6, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
-  ⟨0, 0, 6, ⟨6, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 7, ⟨7, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 16, ⟨16, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 16, ⟨16, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨40963, 0, 16, ⟨16, 0, 0, 0⟩, ⟨12, 0⟩, false⟩]
+  ⟨0, 0, 6, ⟨6, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 7, ⟨7, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 16, ⟨16, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 16, ⟨16, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨41189, 0, 16, ⟨16, 0, 0, 0⟩, ⟨12, 0⟩, false⟩]
 
-theorem commaMissing_exact : missingComma parts tables commaRefs = [40963] := by decide +kernel
+theorem commaMissing_exact : missingComma parts tables commaRefs = [41189] := by decide +kernel
 
 theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
 
@@ -7666,7 +7110,7 @@ def tables : CommaTables := (.leaf t0)
 def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 12⟩,
   ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩,
   ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩,
-  ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨40788, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩,
+  ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨41014, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩,
   ⟨0, 0, ⟨12, 0, 0, 0⟩, 11⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
@@ -7674,11 +7118,11 @@ theorem missing_exact : dangling parts refs = [] := by decide +kernel
 theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (13). -/
-def commaRefs : List CommaRef := [⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 3, ⟨4, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨40788, 0, 3, ⟨4, 0, 0, 0⟩, ⟨6, 0⟩, false⟩,
+def commaRefs : List CommaRef := [⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 3, ⟨4, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨41014, 0, 3, ⟨4, 0, 0, 0⟩, ⟨6, 0⟩, false⟩,
   ⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 5, ⟨6, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 7, ⟨8, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 7, ⟨8, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 7, ⟨8, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 8, ⟨9, 0, 0, 0⟩, ⟨3, 0⟩, false⟩,
   ⟨0, 0, 11, ⟨12, 0, 0, 0⟩, ⟨2, 0⟩, false⟩]
 
-theorem commaMissing_exact : missingComma parts tables commaRefs = [40788] := by decide +kernel
+theorem commaMissing_exact : missingComma parts tables commaRefs = [41014] := by decide +kernel
 
 theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
 

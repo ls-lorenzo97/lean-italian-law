@@ -6,7 +6,7 @@ open ItLaw.Checks
 
 namespace StateGen.Dates.Shard018
 
-/-- 23 citations of an act by type, date and number (tools/state/citedates.py): the act as the words give it, the one act the index of every Normattiva act holds under that number and year, and how many acts it holds there. -/
+/-- 22 citations of an act by type, date and number (tools/state/citedates.py): the act as the words give it, the one act the index of every Normattiva act holds under that number and year, and how many acts it holds there. -/
 def named : List Named := [⟨3601, ⟨.decretoLegge, 1924, 10, 28, 1850⟩, ⟨.regioDecretoLegge, 1924, 10, 23, 1850⟩, 1⟩,
   ⟨3602, ⟨.legge, 1913, 6, 10, 641⟩, ⟨.legge, 1913, 6, 19, 641⟩, 1⟩,
   ⟨3603, ⟨.decretoLuogotenenziale, 1916, 11, 20, 1661⟩, ⟨.decretoLeggeLuogotenenziale, 1916, 11, 5, 1661⟩, 1⟩,
@@ -20,21 +20,20 @@ def named : List Named := [⟨3601, ⟨.decretoLegge, 1924, 10, 28, 1850⟩, ⟨
   ⟨3611, ⟨.decretoLegge, 1923, 4, 19, 561⟩, ⟨.regioDecreto, 1923, 3, 11, 561⟩, 1⟩,
   ⟨3612, ⟨.decretoLegge, 1925, 4, 19, 541⟩, ⟨.regioDecreto, 1925, 2, 26, 541⟩, 1⟩,
   ⟨3613, ⟨.legge, 1931, 1, 5, 50⟩, ⟨.legge, 1931, 1, 8, 50⟩, 1⟩,
-  ⟨3614, ⟨.legge, 1927, 6, 13, 1168⟩, ⟨.legge, 1927, 6, 23, 1168⟩, 1⟩,
-  ⟨3615, ⟨.legge, 1931, 8, 15, 889⟩, ⟨.legge, 1931, 6, 15, 889⟩, 1⟩,
-  ⟨3616, ⟨.decretoLeggeLuogotenenziale, 1947, 8, 23, 1450⟩, ⟨.other, 1947, 10, 19, 1450⟩, 1⟩,
-  ⟨3617, ⟨.legge, 1926, 4, 17, 473⟩, ⟨.legge, 1926, 3, 18, 473⟩, 1⟩,
-  ⟨3618, ⟨.legge, 1932, 12, 8, 143⟩, ⟨.regioDecreto, 1932, 2, 4, 143⟩, 1⟩,
-  ⟨3619, ⟨.decretoLuogotenenziale, 1918, 6, 20, 1019⟩, ⟨.decretoLeggeLuogotenenziale, 1918, 6, 30, 1019⟩, 1⟩,
-  ⟨3620, ⟨.legge, 1934, 7, 22, 1265⟩, ⟨.regioDecreto, 1934, 7, 27, 1265⟩, 1⟩,
-  ⟨3621, ⟨.decretoLuogotenenziale, 1949, 4, 13, 568⟩, ⟨.dpr, 1949, 6, 18, 568⟩, 1⟩,
-  ⟨3622, ⟨.decretoLegge, 1938, 9, 24, 1926⟩, ⟨.regioDecretoLegge, 1938, 11, 24, 1926⟩, 1⟩,
-  ⟨3623, ⟨.legge, 1985, 2, 25, 49⟩, ⟨.legge, 1985, 2, 27, 49⟩, 1⟩]
+  ⟨3614, ⟨.legge, 1931, 8, 15, 889⟩, ⟨.legge, 1931, 6, 15, 889⟩, 1⟩,
+  ⟨3615, ⟨.decretoLeggeLuogotenenziale, 1947, 8, 23, 1450⟩, ⟨.other, 1947, 10, 19, 1450⟩, 1⟩,
+  ⟨3616, ⟨.legge, 1926, 4, 17, 473⟩, ⟨.legge, 1926, 3, 18, 473⟩, 1⟩,
+  ⟨3617, ⟨.legge, 1932, 12, 8, 143⟩, ⟨.regioDecreto, 1932, 2, 4, 143⟩, 1⟩,
+  ⟨3618, ⟨.decretoLuogotenenziale, 1918, 6, 20, 1019⟩, ⟨.decretoLeggeLuogotenenziale, 1918, 6, 30, 1019⟩, 1⟩,
+  ⟨3619, ⟨.legge, 1934, 7, 22, 1265⟩, ⟨.regioDecreto, 1934, 7, 27, 1265⟩, 1⟩,
+  ⟨3620, ⟨.decretoLuogotenenziale, 1949, 4, 13, 568⟩, ⟨.dpr, 1949, 6, 18, 568⟩, 1⟩,
+  ⟨3621, ⟨.decretoLegge, 1938, 9, 24, 1926⟩, ⟨.regioDecretoLegge, 1938, 11, 24, 1926⟩, 1⟩,
+  ⟨3622, ⟨.legge, 1985, 2, 25, 49⟩, ⟨.legge, 1985, 2, 27, 49⟩, 1⟩]
 
 /-- One act under each number and year: the premise of the comparison. -/
 theorem oneActEach : named.all Named.sameSlot = true := by decide +kernel
 
 /-- What is wrong in each citation: the date, and for some the type too. -/
-theorem wrong : wrongDetails named = [(3601, [.date]), (3602, [.date]), (3603, [.type, .date]), (3604, [.type, .date]), (3605, [.date]), (3606, [.type, .date]), (3607, [.date]), (3608, [.date]), (3609, [.date]), (3610, [.type, .date]), (3611, [.type, .date]), (3612, [.type, .date]), (3613, [.date]), (3614, [.date]), (3615, [.date]), (3616, [.type, .date]), (3617, [.date]), (3618, [.type, .date]), (3619, [.type, .date]), (3620, [.type, .date]), (3621, [.type, .date]), (3622, [.date]), (3623, [.date])] := by decide +kernel
+theorem wrong : wrongDetails named = [(3601, [.date]), (3602, [.date]), (3603, [.type, .date]), (3604, [.type, .date]), (3605, [.date]), (3606, [.type, .date]), (3607, [.date]), (3608, [.date]), (3609, [.date]), (3610, [.type, .date]), (3611, [.type, .date]), (3612, [.type, .date]), (3613, [.date]), (3614, [.date]), (3615, [.type, .date]), (3616, [.date]), (3617, [.type, .date]), (3618, [.type, .date]), (3619, [.type, .date]), (3620, [.type, .date]), (3621, [.date]), (3622, [.date])] := by decide +kernel
 
 end StateGen.Dates.Shard018
