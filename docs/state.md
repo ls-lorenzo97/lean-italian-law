@@ -488,10 +488,11 @@ CITING[~annP][~artA][~comC]->TARGET[[~annQ]~artD[~comE]][#N]
 comma 13, of D.M. 10 settembre 2010, n. 249 to art. 51, comma 6, of l. 449/1997. The acts are written
 as in the `citing` and `target` columns, the articles and commi as
 [`tools/desig.py`](../tools/desig.py) shows a designation ("Art. 3-bis." is `3-bis`). Comma 01, which
-an amendment put before comma 1, stays `01`. A label that is not a designation is written in lower
-case ("Articolo unico" is `unico`). `~ann2` says the citing words stand in the second text annexed to
-the act, by its place in the parsed act, and the act's own articles write nothing: art. 30 of a
-regulation annexed to a decree is not art. 30 of the decree.
+an amendment put before comma 1, is `01` on both sides of the arrow, and the `target_comma` column
+has it as `[0, 1]`, where comma 1 is `[1, 1]` and comma 25-bis `[25, 2]`. A label that is not a
+designation is written in lower case ("Articolo unico" is `unico`). `~ann2` says the citing words
+stand in the second text annexed to the act, by its place in the parsed act, and the act's own
+articles write nothing: art. 30 of a regulation annexed to a decree is not art. 30 of the decree.
 
 After the arrow it says the same of the cited article.
 `legge:2006-02-08;54~art4~com1->regio.decreto:1940-10-28;1443~ann1~art710` cites art. 710 of the code
@@ -871,7 +872,8 @@ this way.
   not yet broken in practice.
 - A comma is judged missing or repealed only where the cited article's commi are numbered from 1
   and no number is used twice. Elsewhere a reference to a comma counts as fine once its article is
-  there, so "judged fine" does not mean every cited comma was found.
+  there, so "judged fine" does not mean every cited comma was found. Comma 01 and comma 1 are two
+  numbers. A comma 01-bis is not read: of a reference to it only the article is checked.
 - An article numbered "01", put before article 1 by a later act, takes the designation of article
   1. Where one of the two is repealed and the other is not, the pair is read as live (decreto-legge
   23 giugno 1995, n. 244: its article 1 is repealed, its article 01 is not).

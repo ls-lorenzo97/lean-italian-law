@@ -99,6 +99,35 @@ def show(d: Desig) -> str:
     return s
 
 
+# --- commi ---------------------------------------------------------------------------------
+
+COMMA_NUM = r"(?:0\.[1-9]\d*(?!\d|\.\d)|\d+)"  # "25", "01", and "0.1", as some sources write comma 01
+
+
+def parse_comma(num: str, lat: str | None = None, plain: int = 1):
+    """The designation of a comma, (number, latin rank), from its number as printed (COMMA_NUM) and its Latin
+    word: "25", "bis" is (25, 2). plain is the rank of a comma with no Latin word: 1 in the state and regional
+    tools, 0 in the codes (tools/commi.py) and in Lean (ItLaw.Checks.CommaD).
+
+    A zero before the number makes another comma: an amendment puts 01, 02, ... before comma 1, or 02 before
+    comma 2 (#11). Comma 01 is (0, 1) and comma 02 (0, 2) everywhere, as article 01 is (0, 0, 1, 0) in
+    tools/akn_cited.py. No other comma has the number 0. None for what the pair cannot hold ("01-bis", "001"),
+    for "0", and for a word that is no rank: such a comma is not read, and is not taken for another one."""
+    rank = LATIN.get(lat.lower()) if lat else plain
+    if rank is None:
+        return None
+    if not num.startswith("0"):
+        return int(num), rank
+    m = re.fullmatch(r"0\.?([1-9]\d*)", num)
+    return (0, int(m.group(1))) if m and not lat else None
+
+
+def show_comma(c) -> str:
+    """"25-bis" for (25, 2), "01" for (0, 1), "1" for (1, 0) and for (1, 1)."""
+    n, rank = c
+    return f"0{rank}" if n == 0 else show((n, rank if rank > 1 else 0, 0, 0))
+
+
 def numbering_faults(articles: list) -> list:
     """Duplicates and gaps within each numbering run (context).
 

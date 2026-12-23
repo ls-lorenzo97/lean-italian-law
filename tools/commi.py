@@ -13,8 +13,9 @@ other act follows it ("comma 2 della legge ..."). "ultimo", "penultimo",
 "precedente" and "successivo" are not resolved.
 
 The comma table of an article lists its commi in order: the designation from
-the AKN <num> when the model has one ("1-bis." -> (1, 2)), else the position
-(1, 2, 3, ...), and whether the comma is a repeal stub ("COMMA ABROGATO ...").
+the AKN <num> when the model has one ("1-bis." -> (1, 2), "01." -> (0, 1)),
+else the position (1, 2, 3, ...), and whether the comma is a repeal stub
+("COMMA ABROGATO ...").
 """
 import os
 import re
@@ -22,7 +23,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cite  # noqa: E402
-from desig import LATIN  # noqa: E402
+from desig import LATIN, parse_comma  # noqa: E402
 
 ORDINALS = ["primo", "secondo", "terzo", "quarto", "quinto", "sesto", "settimo", "ottavo", "nono",
             "decimo", "undicesimo", "dodicesimo", "tredicesimo", "quattordicesimo", "quindicesimo",
@@ -71,7 +72,8 @@ _STUB = re.compile(
 
 
 def comma_desig(s: str):
-    """(number, latin rank) of a comma designation, None for 'ultimo'/'penultimo'."""
+    """(number, latin rank) of a comma designation, None for 'ultimo'/'penultimo'; comma 01 is (0, 1), and what
+    the pair cannot hold ("01-bis") is None (desig.parse_comma)."""
     s = s.strip().lower()
     if s in ORD:
         return (ORD[s], 0)
@@ -80,7 +82,7 @@ def comma_desig(s: str):
     m = re.fullmatch(rf"(\d+)\s*[°º]?(?:[\s\-]*({LATIN_RE}))?\.?", s, re.I)
     if not m:
         return None
-    return (int(m.group(1)), LATIN[m.group(2).lower()] if m.group(2) else 0)
+    return parse_comma(m.group(1), m.group(2), plain=0)
 
 
 def is_stub(comma_text: str) -> bool:
@@ -156,16 +158,19 @@ def _numbered_commi(article: dict):
     return out
 
 
+_FIRST = ((1, 0), (0, 1))  # what an article's commi start with: comma 1, or a comma 01 put before it
+
+
 def _labelled(commi: list):
     """Paragraphs without <num> whose commi carry their own labels at line starts:
     "(Rubrica)\n1. Testo\n2. Testo" (Normattiva often gives a whole article as one
-    paragraph). Applies when the first label is "1." and what precedes it is a
+    paragraph). Applies when the first label is "1." or "01." and what precedes it is a
     rubric (text not ending like a sentence); returns (rows, certain) or None."""
     if not commi:
         return None
     first = commi[0]
     m = _INLINE_LABEL.search(first)
-    if not m or comma_desig(m.group(1)) != (1, 0):
+    if not m or comma_desig(m.group(1)) not in _FIRST:
         return None
     lead = first[:m.start()].strip()
     if lead and lead[-1] in ".;:,":
@@ -181,9 +186,12 @@ _INNER_BOUNDARY = re.compile(r"\.[ \t]+\(*[ \t]*(?-i:[A-ZÀ-Ý])")
 
 
 def _steady(ds: list) -> bool:
-    """Designations start at 1, strictly increase and skip no number: a gap may hide a comma."""
-    return (bool(ds) and all(ds) and ds[0][0] == 1
-            and all(a < b and b[0] - a[0] in (0, 1) for a, b in zip(ds, ds[1:])))
+    """Designations start at 1, or at 01 with 1 after the last of 01, 02, ...; they strictly increase and skip no
+    number: a gap may hide a comma."""
+    zeros = [d for d in ds if d and d[0] == 0]
+    rest = ds[len(zeros):]
+    return (bool(rest) and all(rest) and ds == [(0, i + 1) for i in range(len(zeros))] + rest and rest[0][0] == 1
+            and all(a < b and b[0] - a[0] in (0, 1) for a, b in zip(rest, rest[1:])))
 
 
 def _hidden_comma(article: dict) -> bool:
@@ -236,6 +244,8 @@ def _items(m) -> list:
     """Comma designations of a phrase, in order; a list must increase."""
     if m.group("lo"):
         lo, hi = int(m.group("lo")), int(m.group("hi"))
+        if m.group("lo").startswith("0") or m.group("hi").startswith("0"):
+            return []  # "commi da 01 a 3": which commi 0N the article has, the words do not say
         return [(n, 0) for n in range(lo, hi + 1)] if 0 < lo < hi <= lo + 30 else []
     raw = m.group("list") or m.group("one") or m.group("blist")
     out = [comma_desig(x.group(0)) for x in _ITEM_RE.finditer(raw)]
@@ -287,7 +297,7 @@ def _blank_rubric(text: str) -> str:
     """Blank a rubric printed before "1." (Normattiva sometimes puts the heading,
     with its source notes, in the article text): its citations are notes."""
     m = _INLINE_LABEL.search(text)
-    if not m or comma_desig(m.group(1)) != (1, 0):
+    if not m or comma_desig(m.group(1)) not in _FIRST:
         return text
     lead = text[:m.start()].strip()
     if not lead or lead[-1] in ".;:,":

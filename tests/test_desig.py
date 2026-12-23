@@ -1,4 +1,4 @@
-from desig import numbering_faults, parse_desig
+from desig import numbering_faults, parse_comma, parse_desig, show_comma
 
 
 def test_plain_number():
@@ -104,3 +104,22 @@ def test_latin_spelling_variants():
     from desig import parse_desig
     assert parse_desig("29-quattuordecies") == parse_desig("29-quaterdecies")
     assert parse_desig("5-septemdecies") == parse_desig("5-septiesdecies")
+
+
+def test_a_comma_with_a_zero_before_its_number():
+    # an amendment puts comma 01 before comma 1, or 02 before 2 (#11)
+    for plain in (0, 1):  # a comma with no Latin word has rank 0 in the codes, 1 in the state and regional tools
+        assert parse_comma("1", None, plain) == (1, plain)
+        assert parse_comma("10", None, plain) == (10, plain)
+        assert parse_comma("01", None, plain) == (0, 1)
+        assert parse_comma("02", None, plain) == (0, 2)
+        assert parse_comma("0.1", None, plain) == (0, 1)  # as some sources write it
+        assert parse_comma("25", "bis", plain) == (25, 2)
+        # what the pair cannot hold is no other comma
+        assert parse_comma("01", "bis", plain) is None
+        for num in ("0", "00", "001"):
+            assert parse_comma(num, None, plain) is None
+        for num, lat in (("1", None), ("10", None), ("01", None), ("09", None), ("25", "bis"), ("3", "vicies")):
+            assert show_comma(parse_comma(num, lat, plain)) == num + (f"-{lat}" if lat else "")
+    assert parse_comma("3", "") == (3, 1)
+    assert parse_comma("3", "primo") is None

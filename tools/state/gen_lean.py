@@ -109,9 +109,10 @@ def lean_desig(d) -> str:
 
 
 def comma_d(c) -> str:
-    """Index comma designation (num, rank with 1 = plain, 2 = bis) to ItLaw.Checks.CommaD."""
+    """Index comma designation (num, rank with 1 = plain, 2 = bis) to ItLaw.Checks.CommaD. Comma 01 is (0, 1) in both:
+    under the number 0 the second place is no rank."""
     n, r = c
-    return f"⟨{n}, {0 if r <= 1 else r}⟩"
+    return f"⟨{n}, {0 if r <= 1 and n else r}⟩"
 
 
 LIST_CHUNK = 400  # a longer list literal overflows the elaborator's recursion depth

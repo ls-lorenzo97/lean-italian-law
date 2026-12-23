@@ -19,6 +19,40 @@ def test_comma_designations():
     assert comma_desig("ultimo") is None
 
 
+def _article(*commi):
+    """An article of the paragraph layout. commi: (label, text)."""
+    return {"commi_nums": [n for n, _ in commi], "commi": [t for _, t in commi], "text": "\n\n".join(t for _, t in commi)}
+
+
+def test_comma_01_is_not_comma_1():
+    # an amendment puts comma 01 before comma 1: art. 161 of the code of criminal procedure (#11)
+    assert comma_desig("01.") == (0, 1) and comma_desig("1.") == (1, 0) and comma_desig("02") == (0, 2)
+    assert comma_desig("01-bis") is None
+    assert _refs("gli avvertimenti di cui all'articolo 161, comma 01, che", "cpp") == [("article", "cpp", (161, 0, 0, 0), [(0, 1)])]
+    assert _refs("previsti dall'articolo 161, commi 01, 1 e 3 e la", "cpp") == [
+        ("article", "cpp", (161, 0, 0, 0), [(0, 1), (1, 0), (3, 0)])]
+    assert _refs("La Commissione di cui al comma 01 assume", "com") == [("self", "com", None, [(0, 1)])]
+    assert _refs("di cui ai commi da 01 a 3", "cp") == []  # how many commi that is depends on the article
+
+
+def test_the_table_of_an_article_with_a_comma_01():
+    gone = "(( COMMA ABROGATO DALLA L. 1 GENNAIO 2010, N. 1 ))"
+    a = _article(("01.", gone), ("1.", "Testo."), ("2.", "Testo."))
+    assert comma_table(a) == [((0, 1), True), ((1, 0), False), ((2, 0), False)] and table_certain(a)
+    b = _article(("01.", "Testo."), ("1.", gone), ("1-bis.", "Testo."), ("2.", "Testo."))
+    assert comma_table(b) == [((0, 1), False), ((1, 0), True), ((1, 2), False), ((2, 0), False)] and table_certain(b)
+    assert table_certain(_article(("01.", "Testo."), ("02.", "Testo."), ("1.", "Testo.")))
+    # a number is skipped, or the order is not the one the numbers say: the count is not trusted
+    assert not table_certain(_article(("01.", "Testo."), ("03.", "Testo."), ("1.", "Testo.")))
+    assert not table_certain(_article(("02.", "Testo."), ("1.", "Testo.")))
+    assert not table_certain(_article(("01.", "Testo."), ("2.", "Testo.")))
+
+
+def test_the_labels_in_the_text_may_start_from_01():
+    a = {"commi": ["(Rubrica)\n01. Testo primo.\n1. Testo secondo.\n2. Testo terzo."]}
+    assert comma_table(a) == [((0, 1), False), ((1, 0), False), ((2, 0), False)] and table_certain(a)
+
+
 def test_post_article_ordinal():
     assert _refs("ai sensi dell'articolo 1136, secondo comma, si applica") == [("article", "cc", (1136, 0, 0, 0), [(2, 0)])]
 

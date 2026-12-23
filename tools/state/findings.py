@@ -92,6 +92,7 @@ sys.path.insert(0, HERE)
 import index as ixm  # noqa: E402
 import refs  # noqa: E402
 from actref import _ACT, _from_match  # noqa: E402
+from desig import show_comma  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 MODEL = os.path.join(ROOT, "data", "model", "state")
@@ -275,6 +276,9 @@ def _designation(d) -> str:
 
 
 def _comma(c) -> str:
+    """[25, 2] -> '25-bis', [0, 1] -> '01' (tools/desig.py, parse_comma); '' for no comma."""
+    if c and c[0] == 0:
+        return show_comma(c)
     return "" if not c else str(c[0]) + ("-" + _RANK[c[1]] if c[1] > 1 and c[1] in _RANK else "")
 
 
