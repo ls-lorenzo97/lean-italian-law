@@ -274,13 +274,39 @@ def href_hook(href: str):
 
 
 _ITEM_HEAD = re.compile(r"[ \t]*(?:[a-z]{1,2}|\d{1,2})\)\s*(?:l['\u2019]\s*)?")
+# A table of a budget law gives a law by its number alone, at the head of the row: "17/2024, art. 24 – Disposizioni
+# relative al compendio immobiliare" (l.r. Lazio 22/2026), "27/98 Art. 38 - Rifiuti solidi urbani", and under it, still of
+# the same law, "Art. 39 - Discariche dimesse" (l.r. Lazio 9/2005)
+_ROW = re.compile(r"[ \t]*(?P<n>\d{1,3})[ \t]?/[ \t]?(?P<y>(?:19|20)\d\d|\d\d)(?P<more>[ \t]?[-\u2013][ \t]?\d{1,3}/\d{2,4})?"
+                  r"(?![\d/])[ \t]*[,:;.\u2013-]?[ \t]*")
+_ROW_TITLE = re.compile(r"[ \t]*(?:l\.?[ \t]?r\.?|legg[ei][ \t]+reg(?:ional[ei]|\.))[ \t]*", re.I)  # the head of the column
+_ROW_UNDER = re.compile(r"art(?:icol[oi]|t?\.)[ \t]*\d[^\n]{0,25}?[ \t][-\u2013][ \t]", re.I)
+
+
+def row_act(t: str, pos: int, ctx, ci: int):
+    """The law a row of a table names by its number, where the article at `pos` opens the row or follows that number. The
+    law is regional if the column's title says so; if not, the article is another act's, and which is not known."""
+    line = t.rfind("\n", 0, pos) + 1
+    row = _ROW.fullmatch(t, line, pos)
+    if row is None and (t[line:pos].strip() or not _ROW_UNDER.match(t, pos)):
+        return None
+    above = [x for before in (ctx.texts or [])[:ci] for x in before.split("\n")] + t[:line].split("\n")[:-1]
+    while row is None and above:
+        row = _ROW.match(above.pop())
+    if row is None:
+        return None
+    if row.group("more") or not any(_ROW_TITLE.fullmatch(x) for x in above):
+        return R.UNRES, ("act-before", "")
+    number = f"{row.group('n')}/{row.group('y')}"
+    key = regional_key(region_index.region_of(ctx.key), None, year4(row.group("y")), row.group("n"))
+    return (key or R.OUTSIDE), ("lead-in", number)
 
 
 def lead_in(t: str, pos: int, tags: list, ctx, ci: int):
     """The state reading of a list under a lead-in ("le seguenti disposizioni della l.r. 51/2014:
     a) articolo 8, comma 8;"), and the same with numbered items ("1) articolo 8, comma 8;"), which
-    the regional texts use."""
-    r = STATE_LEAD_IN(t, pos, tags, ctx, ci)
+    the regional texts use; and the law a row of a table names by its number."""
+    r = STATE_LEAD_IN(t, pos, tags, ctx, ci) or row_act(t, pos, ctx, ci)
     if r is not None:
         return r
     line = t.rfind("\n", 0, pos) + 1

@@ -857,3 +857,28 @@ def test_the_first_numbered_item_of_a_list_is_of_the_act_the_list_hangs_on(monke
     # the title of the law names another: l.r. Toscana 74/2004, art. 14
     t = t.replace("n. 5:", "n. 5(Disciplina delle spese: attuazione della legge 3 marzo 1995, n. 30):")
     assert [RR.lead_in(t, t.index(a), [], ctx, 0)[0] for a in ("articolo 8", "articolo 9")] == [law, law]
+
+
+def test_a_row_of_a_table_names_its_law_by_the_number_before_the_article(monkeypatch):
+    # l.r. Lazio 22/2026, "Legge reg. / ... / 17/2024, art. 24 – ..."; l.r. Lazio 9/2005, "27/98 Art. 38 - ..." (#53)
+    lazio = "legge.regionale.lazio:"
+    monkeypatch.setattr(RR, "REG", {"dn": {}, "yn": {("lazio", "2024", "17"): [lazio + "2024-08-07;17"], ("lazio", "1998", "27"): [lazio + "1998-07-09;27"]}})
+    ctx = RF.F.refs.Ctx({"key": lazio + "2026-09-30;22", "date": "2026-09-30"}, 0, {}, set())
+
+    def of(texts, ci, words):
+        ctx.texts = texts
+        got = RR.lead_in(texts[ci], texts[ci].index(words), [], ctx, ci)
+        return got and (got[0], got[1][0])
+    row, own = "17/2024, art. 24 – Disposizioni relative al compendio immobiliare", (lazio + "2024-08-07;17", "lead-in")
+    assert of(["Missione", "Legge reg.", "2026", row], 3, "art. 24") == own  # each cell a comma of its own
+    assert of(["variazioni:\nTit.\nLegge regionale\n2025\n1\n" + row + "\n+ € 300.000,00"], 0, "art. 24") == own
+    old = ["LR\nCAP.\n2005\n27/98 Art. 38 - Rifiuti solidi urbani\nE32501\n500", "Art. 39 - Discariche dimesse\nE32504",
+           "30/98 Trasporti", "Art. 40 - Taxi", "88/80-47/84 Art. 18 – Acque reflue", "ai sensi dell'art. 7 il fondo"]
+    law = (lazio + "1998-07-09;27", "lead-in")
+    assert of(old, 0, "Art. 38") == of(old, 1, "Art. 39") == law  # the row under it is of the same law
+    assert of(old, 3, "Art. 40") == (RF.F.refs.OUTSIDE, "lead-in")  # a law the index does not hold
+    assert of(old, 4, "Art. 18") == (RF.F.refs.UNRES, "act-before")  # two laws
+    assert of(old, 5, "art. 7") is None  # a sentence: the law's own article
+    # no title says the numbers are of regional laws: the act is another, and it is not known which
+    assert of([row], 0, "art. 24") == (RF.F.refs.UNRES, "act-before")
+    assert of(["Legge reg.", "Art. 2 - Disposizioni finali"], 1, "Art. 2") is None  # no row above

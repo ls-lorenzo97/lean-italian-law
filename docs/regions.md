@@ -198,6 +198,10 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
 - lists numbered "1)", "2)" under a lead-in ("le seguenti disposizioni della l.r. 51/2014: 1)
   articolo 8, comma 8;"), and a bare article number that the article's other acts have, in force
   or not, is set aside as elliptical;
+- the row of a budget table that names a law by its number alone, before the article ("17/2024,
+  art. 24 – Disposizioni ..."), and the rows under it that open with an article ("Art. 39 - Discariche
+  dimesse"): the law is regional where the column's title says so ("Legge regionale", "Legge reg.",
+  "LR"); elsewhere the reference is set aside, because the kind of the act is not said;
 - an act named inside the bracketed title of another act ("l.r. 3 maggio 2007, n. 27 (Misure di
   razionalizzazione ... Modifiche alla legge regionale 5 agosto 2003, n. 44)") is the title's, not
   a reference; so is the act that amended ("come modificata da ultimo dalla legge regionale 2
