@@ -389,8 +389,8 @@ def anaphora(ctx: Ctx, ci: int, pos: int, noun: str, number=None):
     return UNRES
 
 
-_LINK = re.compile(r",?\s*(?:di\s+cui\s+(?:al|alla|all['\u2019])|approvat[oa]\s+(?:con|dal|dalla)|emanat[oa]\s+con|"
-                   r"adottat[oa]\s+con|recat[oa]\s+(?:dal|dalla))\s*", re.I)
+_LINK = re.compile(r",?\s*(?:di\s+cui\s+(?:al|alla|all['\u2019])|approvat[oaie]\s+(?:con|col(?:la)?|dal|dalla)|"
+                   r"(?:emanat|adottat)[oaie]\s+(?:con|col(?:la)?)|recat[oaie]\s+(?:dal|dalla))\s*", re.I)
 
 
 _ACRONYM = re.compile(r"(?-i:\bTU[A-Z]{1,4})\b|\bt\.\s?u\.\s?[a-z]\.", re.I)

@@ -1505,6 +1505,32 @@ def test_a_link_on_the_name_of_an_act_belongs_to_the_article_before_it():
     assert _links(t, _NAME5 + ", sui comuni")[:2] == [(_LAW5, "lead-in", "2"), (_LAW5, "lead-in", "3")]
 
 
+def test_the_act_that_approved_a_text_is_read_in_the_plural_and_after_col():
+    # "Approvato con" was read, "approvato col" and "approvate con" were not, and the act after them was lost (#45)
+    post, rules = "regio.decreto:1936-02-27;645", "decreto.legislativo:1989-07-28;271"
+    def read(t, day="1995-02-02"):
+        old = R.IX
+        R.IX = {"acts": dict.fromkeys([post, rules, _LAW5, "decreto.del.presidente.della.repubblica:1973-03-29;156"]), "by_dn": {}, "by_kyn": {}}
+        try:
+            return [(r["d"][0], r["key"]) for r in R.extract(R.Ctx({"key": f"legge:{day};7", "date": day}, 0, {}, set()), 0, t, []) if r["d"]]
+        finally:
+            R.IX = old
+    # l. 35/1949, art. 4: read as the postal code of 1973
+    code = "agli articoli 304 e 334 del Codice postale e delle telecomunicazioni, approvato {} regio decreto 27 febbraio 1936, n. 645"
+    for said in ("col", "con", "con il"):
+        assert read(code.format(said), "1949-01-26") == [(304, post), (334, post)], said
+    # l. 633/1941, art. 171-sexies: read as the code of criminal procedure
+    norms = "dell'articolo 83 delle norme di attuazione, di coordinamento e transitorie del codice di procedura penale, {} decreto legislativo 28 luglio 1989, n. 271"
+    for said in ("approvate con", "approvate col", "emanate con", "adottate con", "recate dal"):
+        assert read(norms.format(said)) == [(83, rules)], said
+    law = "dell'articolo 3 {} legge 10 gennaio 1990, n. 5"
+    for said in ("delle norme recate dalla", "delle norme approvate dalla", "del regolamento approvato con la", "del testo unico approvato colla", "della disciplina recata dalla"):
+        assert read(law.format(said)) == [(3, _LAW5)], said
+    # a text approved by a body, or under a law, is not of the act named after it
+    for said in ("delle norme approvate dal Consiglio ai sensi della", "delle norme emanate ai sensi della"):
+        assert read(law.format(said)) != [(3, _LAW5)], said
+
+
 def test_the_first_item_of_a_list_is_of_the_act_the_list_hangs_on():
     # d.lgs. 192/2005: "Sono abrogate le seguenti norme della legge 9 gennaio 1991, n. 10: a) l'articolo 4 ...; b) ...". The
     # items after the first were read so, and the first as an article of the citing law (#48)
