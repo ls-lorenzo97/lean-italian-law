@@ -174,7 +174,10 @@ NAMED_ACTS.append((re.compile(rf"(?:{cite.GEN})?codice\s+dei\s+contratti\s+pubbl
 
 _HREF = re.compile(r"^/akn/it/act/([^/]*)/([^/]*)/([^/]*)/([^/!#]*)/?(?:!main)?(?:#(.*))?$")
 _FRAG = re.compile(r"^art_(\d+)([a-z]*)(?:\.(\d+))?(?:-com(\d+)([a-z]*))?")
-_COMMA_TXT = re.compile(r"\b(?:al\s+|il\s+|del\s+)?comma\s+(\d+)(?:[\s\-]*(" + "|".join(sorted(LATIN, key=len, reverse=True)) + r")\b)?", re.I)
+# "comma 3-bis", "comma 3 bis", "comma 3/bis" (#27)
+_COMMA_LATIN = r"(?:(?:[\s\-]*|\s*/\s*)(" + "|".join(sorted(LATIN, key=len, reverse=True)) + r")\b)?"
+_COMMA_TXT = re.compile(r"\b(?:al\s+|il\s+|del\s+)?comma\s+(\d+)" + _COMMA_LATIN, re.I)
+_COMMI_TXT = re.compile(r"\bcommi\s+(\d+)" + _COMMA_LATIN, re.I)
 
 
 def latin_rank(s: str) -> int:
@@ -486,13 +489,17 @@ _NOT_OF = re.compile(r"\s*(?:al|alla|allo|ai|agli|alle|dal|dalla|dallo|dai|dagli
                      r"con|per|in)\b|\s*(?:all|dall|nell)['\u2019]", re.I)
 
 
+def qualifiers_end(window: str) -> int:
+    """Where the qualifiers after a citation stop. In "dell'Accordo" the preposition belongs to the act's name."""
+    q = cite._qualifiers_end(window)
+    back = re.search(r"(?:\b(?:dell|all|dall|nell)['\u2019]\s*)$", window[:q], re.I)
+    return back.start() if back else q
+
+
 def target_after(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
     """The act a citation ending at pos belongs to: (key, how, gap)."""
     window = cite._window(t, pos)
-    q = cite._qualifiers_end(window)
-    back = re.search(r"(?:\b(?:dell|all|dall|nell)['\u2019]\s*)$", window[:q], re.I)
-    if back:
-        q = back.start()  # "dell'Accordo": the preposition belongs to the act's name
+    q = qualifiers_end(window)
     gap = window[:q]
     w = pos + q
     if q < len(window):
@@ -529,7 +536,7 @@ def comma_of(gap: str):
     stop = re.search(r"\barticol[oi]\b|\bartt?\.|;", gap, re.I)  # ";": "articolo 247; 210; 211, comma 2": the next item's
     if stop:
         gap = gap[:stop.start()]
-    m = re.search(r"\bcommi\s+(\d+)(?:[\s\-]*(" + "|".join(sorted(LATIN, key=len, reverse=True)) + r")\b)?", gap, re.I)
+    m = _COMMI_TXT.search(gap)
     if m and (not _COMMA_TXT.search(gap) or m.start() < _COMMA_TXT.search(gap).start()):
         r = comma_rank(m.group(2))
         return (int(m.group(1)), r) if r else None
@@ -539,6 +546,23 @@ def comma_of(gap: str):
         return (int(m.group(1)), r) if r else None
     c = cite._comma(gap or "")
     return (c, 1) if c and c > 0 else None
+
+
+def more_articles(t: str, m, gap: str, bare: bool, last) -> list:
+    """The articles a list goes on with after the commi of one: "artt. 29, secondo e terzo comma, e 30", "articoli
+    22, commi 3 e 4, e 22-bis, comma 1, della legge" (#27). [(designation, start, end)] in gap, as
+    cite._more_articles reads them: a number after a closed group of qualifiers that goes up from the article
+    before (last). After "articolo" with one article the first of them must have a comma of its own ("articolo
+    310, comma 1, 310-bis, comma 1"): in "articolo 1, comma 1, 2 e 3" the numbers are as often commi. Where the
+    qualifiers stop at running words and no act follows (bare), a lone number before them is not taken ("comma 2,
+    e 25 per cento"), unless the words say "articoli" and one article was read so far: the list they announce
+    must go on."""
+    if m.group("from") or not cite._gap_ok(gap):
+        return []
+    many = bool(re.match(r"articoli|artt", m.group(0), re.I))
+    one = len(cite._ONE.findall(m.group("list"))) == 1
+    running = bare and len(gap) < len(cite._window(t, m.end()))
+    return cite._more_articles(gap, cut=running and not (many and one), prev=last, one=one and not many)
 
 
 def lead_in(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
@@ -584,6 +608,7 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
         if not items:
             continue
         key, how, gap = target_after(t, m.end(), tags, ctx, ci)
+        more = more_articles(t, m, gap, how[0] == "bare", items[-1][0])
         if how[0] == "tag":
             used_tags.add(how[1])
         elif how[0] == "chain" and how[1][0] == "tag":
@@ -601,10 +626,14 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
                 li = lead_in(t, m.start(), tags, ctx, ci)
                 if li:
                     key, how = li
-        comma = comma_of(gap)
+        comma = comma_of(gap[:more[0][1]] if more else gap)
         for d, s0, e0 in items:
             out.append({"key": key, "d": d, "comma": comma if len(items) == 1 else None, "how": how,
                         "span": (m.start(), m.end()), "item": (s0, e0)})
+        # the articles the list goes on with, each with the comma of its own qualifiers
+        for (d, s0, e0), nxt in zip(more, [x[1] for x in more[1:]] + [len(gap)]):
+            out.append({"key": key, "d": tuple(d), "comma": comma_of(gap[e0:nxt]), "how": how,
+                        "span": (m.start(), m.end()), "item": (m.end() + s0, m.end() + e0)})
     # Normattiva's links: confirm, contradict or add
     for ti, (s, e, h) in enumerate(tags):
         key, frag, info = href_act(h)
@@ -934,9 +963,19 @@ def check(ref: dict, ctx: Ctx) -> tuple:
 
 # A missing article is the weakest kind of finding: the number may belong to another text the
 # words do not name. These are left unresolved (each was seen in a read sample).
-_GEN_AFTER = re.compile(r"(?:[\s,;]*(?:e|ed)?\s*(?:\d+(?:[\s\-]*[a-z]+)?\b\)?|comm[ai]\s+[\w\-]+|lettera\s+\w+\)|lettere\s+\w+\)|"
-                        r"n\.\s*\d+|numer[oi]\s+\d+\)?|(?:primo|secondo|terzo|quarto|quinto|ultimo)\s+comma))*"
-                        r"[\s,;]*(?:della|dello|delle|degli|dei|del|dell['\u2019])(?:\s+|(?<=['\u2019]))(\w+)", re.I)
+#
+# One number or qualifier of a list, with what parts it from the one before. A number takes the word after it ("12 bis",
+# "1 comma") unless that word begins what comes next ("3 e 4", "88 comma 3", "5 del decreto").
+# A comma takes the word after a dash: "comma 12 - Gestione delle dighe" is a line of a table, with the comma's title.
+_LAT = r"(?:" + "|".join(sorted(LATIN, key=len, reverse=True)) + r")\b"
+_DEL = r"(?:della|dello|delle|degli|dei|del|dell['\u2019])"
+_ORDS = r"(?:primo|secondo|terzo|quarto|quinto|ultimo)\s+comma"
+_NEXT = rf"comm[ai]\s+(?!{_DEL}\b)\w|letter[ae]\s+\w+\)|(?:n\.\s*|numer[oi]\s+)\d|{_ORDS}"
+_LISTED = (rf"[\s,;]*(?:(?:e|ed)\s*)?(?:\d+(?:[\s\-]*(?!(?:e|ed|{_DEL})\b|{_NEXT})[a-z]+)?\b\)?|"
+           rf"comm[ai]\s+[\w\-]+(?:[\s\-]*{_LAT}|\s+-\s+(?!{_DEL}\b)[a-z]+)?\)?|letter[ae]\s+\w+\)")
+_LISTED_PERIOD = re.compile(_LISTED + ")", re.I)
+_LISTED_GEN = re.compile(_LISTED + rf"|(?:n\.\s*|numer[oi]\s+)\d+(?:[\s\-]*{_LAT})?\)?|{_ORDS})", re.I)
+_GEN_AFTER = re.compile(rf"[\s,;]*{_DEL}(?:\s+|(?<=['\u2019]))(\w+)", re.I)
 _OWN = re.compile(r"present|stess|medesim|suddett|predett|citat|richiamat|art|comm|lett|par|capo|titolo|sezion|allegat|tabell", re.I)
 _HEADING = re.compile(r"\.?\s+(?:\(|[A-Z][a-z'\u2019])")  # "Art. 2 Il dott. ing. ...": a heading the source left in a comma
 _NEW_ART = re.compile(r"\b(?:il|i|del|dei)\s+seguent[ei]\s*:?\s*[\"«\u201c]?\s*$", re.I)  # "e' introdotto il seguente art. 12-bis"
@@ -946,22 +985,40 @@ _INTRODUCED = re.compile(r"[^.;:]{0,90}?,\s*(?:come\s+)?(?:introdott|inserit|agg
 _SAME_ART = re.compile(r"\b(?:stess|medesim|predett|citat|suddett|richiamat)[oi]\s*$", re.I)  # "dello stesso articolo 15"
 
 
-_PERIOD_AFTER = re.compile(r"(?:[\s,;]*(?:e|ed)?\s*(?:\d+(?:[\s\-]*[a-z]+)?\b\)?|comm[ai]\s+[\w\-]+|lettera\s+\w+\)|lettere\s+\w+\)))*"
-                           r"[\s,;]*(?:(?:del|dello)\s+)?(?:primo|secondo|terzo|quarto|precedente)\s+(?:quadriennio|biennio|triennio)\b", re.I)
+_PERIOD_AFTER = re.compile(r"[\s,;]*(?:(?:del|dello)\s+)?"
+                           r"(?:primo|secondo|terzo|quarto|precedente)\s+(?:quadriennio|biennio|triennio)\b", re.I)
+
+
+_AND_END = re.compile(r"[\s,;]*\b(?:e|ed|o|nonch[eé]['\u2019]?)\s*$", re.I)  # "comma 6 e dell'ammontare": of something else
+
+
+def after_list(t: str, e: int, listed, after):
+    """after, matched in t where the numbers and the qualifiers that follow e end, or None. They are read one by one
+    and never again another way: as one pattern, each article of "articoli 83, comma 6; 88, comma 3; ..." doubled
+    the time. They end too where the list of the citation itself does ("8, primo comma, 10, primo e secondo comma,
+    11 e 12 del R. decreto"), if no other "articolo" comes before (#27)."""
+    window = cite._window(t, e)
+    gap = _AND_END.sub("", window[:qualifiers_end(window)])
+    ends = [e] if re.search(r"\bart", gap, re.I) else [e, e + len(gap)]
+    i = e
+    while m := listed.match(t, i):
+        i = m.end()
+        ends.append(i)
+    return next((g for i in sorted(set(ends), reverse=True) if (g := after.match(t, i))), None)
 
 
 def bare_elsewhere(t: str, s0: int, e0: int, d) -> str:
     """Why a bare number is another text's: "art. 49 delle vigenti istruzioni", "articoli 9; 11;
     16, del decreto", or "all'articolo 2, comma 22, della legge ..., a norma dell'articolo 2,
     comma 12" (the same article of the act just named)."""
-    g = _GEN_AFTER.match(t, e0)
+    g = after_list(t, e0, _LISTED_GEN, _GEN_AFTER)
     if g and not _OWN.match(g.group(1)):
         return "another text"
-    if _PERIOD_AFTER.match(t, e0):
+    if after_list(t, e0, _LISTED_PERIOD, _PERIOD_AFTER):
         return "another text"  # "articolo 6, comma 3, secondo quadriennio normativo": the earlier contract
     sent = max(t.rfind(".", 0, s0), t.rfind(";", 0, s0), t.rfind("\n", 0, s0)) + 1
     for m in re.finditer(rf"\bart(?:icol[oi]|t?\.)\s*{d[0]}\b", t[sent:s0], re.I):
-        g = _GEN_AFTER.match(t, sent + m.end())
+        g = after_list(t, sent + m.end(), _LISTED_GEN, _GEN_AFTER)
         if g and not _OWN.match(g.group(1)):
             return "elliptical"
     return ""
@@ -1269,6 +1326,7 @@ def clean(t: str) -> str:
     t = re.sub(r";(?=\d)", ",", t)
     t = re.sub(r"(?<=\W)([a-z]{1,2}|\d{1,2}) \)", r"\1) ", t)  # "lettere da a ) a d)"
     t = re.sub(r"(\d(?:-[a-z]+)?)\.(\s+(?:del|dell['\u2019]|della|dei|degli|delle)\b)", r"\1 \2", t)  # "29-bis. dell'allegato"
+    t = re.sub(rf"(?<=\d)\u00ad(?=(?:{cite.LATIN_RE})\b)", "-", t)  # "comma 3\u00adbis": a hidden hyphen (#27)
     t = re.sub(r"(\d)- (bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)\b", r"\1-\2 ", t)  # "15- bis"
     t = re.sub(r"(\d+-(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)) (\d)(?=\s*[,;)]|\s+e\b)", r"\1.\2", t)
     # "lett.\n\na) della legge": a letter cited inline, put on a line of its own by the layout

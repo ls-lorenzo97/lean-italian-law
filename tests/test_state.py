@@ -110,6 +110,32 @@ def test_timing_needs_no_reading_where_the_dates_decide():
     assert F.timing_of("act-lapsed", "1995-06-01", "1995-03-01", False, False, None) == "born broken"
 
 
+def test_the_day_the_cited_text_ended_decides_the_timing_where_it_was_read():
+    # Art. 7 of l. 64/1986 carries today the note of d.l. 83/2012, which repealed the whole act, and
+    # "ARTICOLO SOPPRESSO DALLA L. 19 DICEMBRE 1992 N. 488" from 1 May 1993. D.l. 510/1996 cites it: by today's
+    # note the reference broke later, and the article was gone when the decree was made (#9)
+    note = dict(res="act-repealed", citing_date="1996-10-01", rdate="2012-06-22", confirmed=False, inserted=False,
+                in_force=None)
+    assert F.timing_of(**note) == "broken later"
+    assert F.timing_of(ended="1993-05-01", **note) == "born broken"
+    assert F.timing_of(ended="1996-10-01", **note) == "born broken"  # the first day the text is no longer there
+    assert F.timing_of(ended="1996-10-02", **note) == "broken later"
+    # the day settles what the note leaves open: a repeal a later act only confirmed, one whose act the note does not
+    # name, one whose act is older than the citing act
+    assert F.timing_of(ended="2005-03-02", **dict(note, confirmed=True)) == "broken later"
+    assert F.timing_of(ended="2005-03-02", **dict(note, rdate=None)) == "broken later"
+    assert F.timing_of(ended="1997-01-01", **dict(note, rdate="1996-09-01")) == "broken later"
+    assert F.timing_of(ended="1996-09-15", **dict(note, rdate="1996-09-01", in_force=True)) == "born broken"
+    # a comma that is absent has no note of a repeal: the day says when it went, not that it was there when the citing
+    # act was made. L. 400/1988, art. 26, comma 3-ter, cites a comma that came in 2000 and went in 2003
+    assert F.timing_of(ended="2003-04-29", **dict(note, res="comma-missing", rdate=None)) == ""
+    assert F.timing_of(ended="1993-05-01", **dict(note, res="comma-missing", rdate=None)) == "born broken"
+    # words a later act put in: gone before the citing act is gone before them; else their day is not known here
+    assert F.timing_of(ended="1993-05-01", **dict(note, inserted=True)) == "born broken"
+    assert F.timing_of(ended="2005-03-02", **dict(note, inserted=True)) == ""
+    assert F.timing_of(ended="1993-05-01", **dict(note, citing_date="")) == ""
+
+
 def test_readings_are_keyed_by_provision_and_date(tmp_path):
     p = tmp_path / "v.json"
     p.write_text(json.dumps({"readings": [
@@ -167,7 +193,8 @@ def test_the_candidates_are_the_repeals_dated_before_the_citing_act():
 
 def test_every_published_timing_follows_from_the_readings():
     # the published file does not say whether the citing words were inserted by a later act, so a target
-    # read in force may be "broken later" or, for inserted words, unknown; nothing else is left open
+    # read in force may be "broken later" or, for inserted words, unknown; nothing else is left open. Where the
+    # file has the day the cited text ended (target_ended), that day decides, whatever the note says
     path = os.path.join(RESULTS, "findings.csv")
     if not os.path.exists(path):
         pytest.skip("no published findings")
@@ -176,14 +203,46 @@ def test_every_published_timing_follows_from_the_readings():
         rows = list(csv.DictReader(f))
     wrong = []
     for key, r in zip(VG.keys_of(rows), rows):
-        if key is None:
+        date = r["citing"].split(":")[1].split(";")[0]
+        if r["target_ended"]:
+            allowed = {F.timing_of(r["result"], date, r["repeal_date"], False, ins, None, ended=r["target_ended"])
+                       for ins in (False, True)}
+        elif key is None:
             allowed = {"born broken", "broken later", ""} if r["result"] == "act-lapsed" else {"broken later", ""}
         else:
             allowed = {F.timing_of(r["result"], key[3], r["repeal_date"], False, ins, readings.get(key))
                        for ins in (False, True)}
         if r["timing"] not in allowed:
             wrong.append(r["id"])
-    assert not wrong, f"{len(wrong)} published timings do not follow from data/state-vigenza.json, e.g. {wrong[:5]}"
+    assert not wrong, f"{len(wrong)} published timings do not follow from the readings, e.g. {wrong[:5]}"
+    # a provision read both ways, in the act's text of the citing act's date and on its own pages, says one thing
+    both = [(r["id"], readings[key], key[3] < r["target_ended"]) for key, r in zip(VG.keys_of(rows), rows)
+            if key is not None and r["target_ended"] and readings.get(key) is not None]
+    assert both and not [b for b in both if b[1] != b[2]]
+    # a day after the citing act leaves few without a timing: words put in by a later act, and absent text
+    later = [r for r in rows if r["target_ended"] > r["citing"].split(":")[1].split(";")[0]]
+    assert len(later) > 1000 and sum(1 for r in later if not r["timing"]) < len(later) / 10
+
+
+def test_the_rows_an_earlier_repeal_was_not_seen_in_are_born_broken():
+    # the two rows of #9 whose cited article was gone years before the citing act; the third, whose citing act is
+    # itself the act that repeals l. 679/1940, is judged on the act's date and has no day: its page numbers no comma
+    path = os.path.join(RESULTS, "findings.csv")
+    if not os.path.exists(path):
+        pytest.skip("no published findings")
+    want = {"decreto.legge:1996-10-01;510~art4~com12->legge:1986-03-01;64~art7": ("born broken", "1993-05-01"),
+            # two with no reading of their own: another reference to the same article has one
+            "decreto.legge:1994-09-23;547~art8-bis~com1->legge:1986-03-01;64~art7": ("born broken", "1993-05-01"),
+            "decreto.legge:1995-06-23;244~art17~com1->legge:1986-03-01;64~art1": ("born broken", "1993-05-01"),
+            # D.P.R. 469/1999 repealed the third comma of art. 17 of l. 468/1978, and Normattiva's page of the article
+            # marks all of it from 30 December 1999: the end of an article is not taken for the end of its comma
+            "legge:2007-12-24;244~art1~com4->legge:1978-08-05;468~art17~com1": ("broken later", ""),
+            "legge:2000-12-23;388~art53~com18->decreto.legislativo:1993-11-15;507~art25": ("born broken", "1998-01-01"),
+            "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-05-12;601~art4->legge:1940-05-30;679~art2~com4":
+                ("broken later", "")}
+    with open(path, newline="", encoding="utf-8") as f:
+        got = {r["key"]: (r["timing"], r["target_ended"]) for r in csv.DictReader(f) if r["key"] in want}
+    assert got == want
 
 
 # --- a missing article or comma counts once it has been read ---
@@ -225,6 +284,20 @@ def test_a_reading_is_attached_to_the_comma_it_read(tmp_path):
                                  "article": "Art. 46", "comma": "", "target": "regio.decreto:1909-01-31;242",
                                  "d": [165, 0, 0, 0]})] == "confirmed"
     assert F.load_reviews(str(tmp_path / "absent.json")) == {}
+
+
+def test_every_published_missing_article_or_comma_has_its_reading():
+    # the front page and docs/state.md say that each was read
+    path = os.path.join(RESULTS, "findings.csv")
+    if not os.path.exists(path):
+        pytest.skip("no published findings")
+    reviews = F.load_reviews()
+    part = lambda key: int((re.match(r".*?~ann(\d+)", key.split("->")[0]) or [0, 0])[1])
+    with open(path, newline="") as f:
+        rows = [r for r in csv.DictReader(f) if r["result"] in F.READ]
+    unread = [r["key"] for r in rows if F.review_key(dict(
+        r, d=json.loads(r["d"]), part=part(r["key"]), target_comma=json.loads(r["target_comma"] or "null"))) not in reviews]
+    assert len(rows) > 200 and not unread
 
 
 def test_every_published_missing_comma_follows_from_its_reading():
@@ -485,7 +558,7 @@ def test_a_bare_number_followed_by_another_text_is_that_texts():
                         ("al capitolo 121 ed art. 13 dell'esercizio 1956-57", "art. 13", True),
                         ("di cui all'articolo 5, comma 2, del presente decreto", "articolo 5", False),
                         ("di cui all'articolo 5, comma 2, dello stesso decreto", "articolo 5", False)]:
-        g = R._GEN_AFTER.match(t, _after(t, w))
+        g = R.after_list(t, _after(t, w), R._LISTED_GEN, R._GEN_AFTER)
         assert bool(g and not R._OWN.match(g.group(1))) == other, t
 
 
@@ -639,15 +712,11 @@ def test_the_ordinal_of_a_comma_is_not_an_article():
 
 
 def test_ordinals_of_several_commi_or_of_another_division_are_not_articles():
-    # of several commi the reference keeps one: the first here, where with words it is the last (#27)
     assert _articles("a norma dell'art. 29, 2° e 3° comma.") == [("29", 2)]
     assert _articles("a norma dell'art. 7, 2°, 3° e 4° comma.") == [("7", 2)]
     assert _articles("a norma dell'art. 29, 2° capoverso.") == [("29", None)]
     assert _articles("a norma dell'art. 29, 1° e 2° periodo.") == [("29", None)]
     assert _articles("all'art. 3, 1ª parte.") == [("3", None)]
-    # the list stops at the commi, with signs as with words: art. 30 is not read
-    assert _articles("a norma degli artt. 29, 2° e 3° comma, e 30.") == [("29", 2)]
-    assert [a for a, _ in _articles("a norma degli artt. 29, secondo e terzo comma, e 30.")] == ["29"]
     # the comma of two articles is of neither, with signs as with words
     assert _articles("a norma degli artt. 29 e 30, 2° comma.") == [("29", None), ("30", None)]
     assert _articles("a norma degli artt. 29 e 30, secondo comma.") == [("29", None), ("30", None)]
@@ -666,6 +735,155 @@ def test_an_article_written_with_a_slash_before_bis_is_the_bis():
     assert _articles("a norma dell'articolo 36/bis.") == [("36-bis", None)]
     assert _articles("a norma dell'articolo 5 / ter.") == [("5-ter", None)]
     assert _articles("a norma dell'articolo 314/2.") == [("314/2", None)]
+
+
+def _commi(t):
+    """As _articles, with the comma whole: [(article, (number, rank of its Latin word))]."""
+    old = R.IX
+    R.IX = {"acts": {}, "by_dn": {}, "by_kyn": {}}
+    try:
+        ctx = R.Ctx({"key": "legge:2000-02-02;7", "date": "2000-02-02"}, 0, {}, set())
+        return [(DG.show(tuple(r["d"])), r["comma"]) for r in R.extract(ctx, 0, t, [])]
+    finally:
+        R.IX = old
+
+
+def test_of_several_commi_the_first_is_kept_with_words_as_with_signs_and_numbers():
+    # with words it was the last: "secondo e terzo comma" was comma 3 (#27)
+    assert _articles("a norma dell'art. 29, secondo e terzo comma.") == [("29", 2)]
+    assert _articles("a norma dell'art. 29, primo, secondo e quarto comma.") == [("29", 1)]
+    assert _articles("a norma dell'art. 29, 2° e 3° comma.") == [("29", 2)]
+    assert _articles("a norma dell'art. 29, commi 2 e 3.") == [("29", 2)]
+    assert _articles("a norma dell'art. 29, commi secondo e terzo.") == [("29", 2)]
+    # one comma, and a division of it
+    assert _articles("a norma dell'art. 29, terzo comma.") == [("29", 3)]
+    assert _articles("a norma dell'art. 29, terzo comma, secondo periodo.") == [("29", 3)]
+    assert _articles("a norma dell'art. 29, secondo periodo, terzo comma.") == [("29", 3)]
+
+
+def test_a_list_of_articles_goes_on_after_the_commi_of_one():
+    # the list stopped at the commi, and art. 30 was not read (#27)
+    assert _articles("a norma degli artt. 29, secondo e terzo comma, e 30.") == [("29", 2), ("30", None)]
+    assert _articles("a norma degli artt. 29, 2° e 3° comma, e 30.") == [("29", 2), ("30", None)]
+    assert _articles("a norma degli artt. 29, comma 2, e 30.") == [("29", 2), ("30", None)]
+    assert _articles("a norma degli articoli 22, commi 3 e 4, e 22-bis, comma 1.") == [("22", 3), ("22-bis", 1)]
+    assert _articles("a norma degli articoli 3, 2° e 3° comma, 4 e 8.") == [("3", 2), ("4", None), ("8", None)]
+    assert _articles("a norma degli articoli 12, commi 1 e 3, 12-bis e 14, comma 2.") == [
+        ("12", 1), ("12-bis", None), ("14", 2)]
+    # a number that does not go up is still a comma of the article before
+    assert _articles("a norma dell'articolo 29, commi 2, 3 e 7.") == [("29", 2)]
+    assert _articles("a norma dell'articolo 29-sexies, comma 9-bis, 9-bis.1.") == [("29-sexies", 9)]
+    # the comma of two articles is of neither, with signs as with words, and the list goes on after it
+    assert _articles("a norma degli artt. 29 e 30, 2° comma.") == [("29", None), ("30", None)]
+    assert _articles("a norma degli artt. 29 e 30, secondo comma, e 31.") == [("29", None), ("30", None), ("31", None)]
+    # an article with its own "articolo" is a reference of its own, as before
+    assert _articles("a norma dell'articolo 4, commi 1 e 2, e dell'articolo 29, comma 3.") == [("4", 1), ("29", 3)]
+    # a number before running words is not an article
+    assert _articles("a norma dell'articolo 29, comma 2, e 25 per cento del totale.") == [("29", 2)]
+    assert _articles("a norma dell'articolo 29, comma 2, 60 giorni dopo.") == [("29", 2)]
+
+
+def test_the_commi_of_one_article_go_on_after_a_division_of_one_of_them():
+    # "commi 1, lettere a) e b), 2, 3": the letters are of comma 1 and the commi go on; they were articles 2, 3 (#27)
+    assert _articles("derivante dall'articolo 1, commi 1, lettere a) e b), 2, 3, 4, 5, e 7, del presente decreto.") == [
+        ("1", 1)]
+    assert _articles("previsto dall'articolo 3, commi 1, 2, 5, 6, primo periodo, 7, 8 e 9, del presente decreto.") == [
+        ("3", 1)]
+    assert _articles("a norma dell'articolo 2, commi 1, lettera a), 4 e 5.") == [("2", 1)]
+    assert _articles("a norma degli articoli 2, commi 1, lettera a), 4 e 5, 6 e 7.") == [
+        ("2", 1), ("6", None), ("7", None)]
+    # one comma is closed by its number, and what follows its letters is the list of articles
+    assert _articles("a norma degli articoli 2, comma 1, lettere a) e b), 6 e 7.") == [("2", 1), ("6", None), ("7", None)]
+    assert _articles("a norma degli articoli 83, commi 3 e 4, 85, comma 2, e 86, comma 1.") == [
+        ("83", 3), ("85", 2), ("86", 1)]
+    # a number with a comma of its own is an article, also where the commi before it were not closed
+    assert _articles("a norma degli articoli 2, commi 1, lettera a), e 3, comma 2.") == [("2", 1), ("3", 2)]
+    assert _articles("previste dagli articoli 103, commi 1, 6, 7, 8 e 104, comma 1.") == [("103", 1), ("104", 1)]
+    assert _articles("a norma degli articoli 2, commi 1, lettere a), b), 3, comma 2, 4 e 5.") == [
+        ("2", 1), ("3", 2), ("4", None), ("5", None)]
+    # the sentence of a comma has its ordinal before it, and the number after it is the next comma
+    assert _articles("a norma degli articoli 3, commi 5, 6, primo periodo, e 7, 8 e 9.") == [
+        ("3", 5), ("8", None), ("9", None)]
+
+
+def test_after_one_article_a_number_is_another_only_with_a_comma_of_its_own():
+    # "articolo 1, comma 1, 2 e 3": the words announce one article, and the numbers after its comma are as often
+    # its commi as other articles (#27)
+    assert _articles("gli sgravi di cui all'articolo 1, comma 1, 2 e 3, del presente decreto.") == [("1", 1)]
+    assert _articles("a norma dell'articolo 1, commi 53, 218 e 219, e 360, della presente legge.") == [("1", 53)]
+    assert _articles("(articolo 1, comma 126, 128, 129, 130, della presente legge)") == [("1", 126)]
+    assert _articles("nei casi di cui all'art. 41, secondo comma, e 52, il ricorso ha effetto.") == [("41", 2)]
+    # with a comma of its own it is an article, and the list of articles goes on from it
+    assert _articles("a norma dell'articolo 310, comma 1, 310-bis, comma 1, e 311.") == [
+        ("310", 1), ("310-bis", 1), ("311", None)]
+    assert _articles("a norma dell'art. 3, secondo comma, e 6, settimo comma.") == [("3", 2), ("6", 7)]
+    assert _articles("a norma dell'art. 17, comma 1, 19, 21, ultimo comma, e 84, primo comma.") == [
+        ("17", 1), ("21", None), ("84", 1)]
+    assert _articles("a norma dell'articolo 22, comma 4, 46 e 47, comma 2.") == [("22", 4), ("47", 2)]
+    # "articoli" announce several, and so do two articles read before the comma
+    assert _articles("a norma degli articoli 1, comma 1, 2 e 3.") == [("1", 1), ("2", None), ("3", None)]
+    assert _articles("a norma dell'art. 7 e 8, comma 2, 9 e 11.") == [("7", None), ("8", None), ("9", None), ("11", None)]
+
+
+def test_the_sentences_of_a_comma_do_not_close_the_list_of_commi():
+    # "commi 1, primo e secondo periodo, 2, 3 e 4": the "e" joins the sentences, and the commi go on (#27)
+    assert _articles("a norma degli articoli 1, commi 1, primo e secondo periodo, 2, 3 e 4, e 5.") == [
+        ("1", 1), ("5", None)]
+    assert _articles("a norma degli articoli 4, commi 4, primo periodo, 5, 5-bis, 5-ter, primo e secondo periodo, "
+                     "6 e 7, e 60.") == [("4", 4), ("60", None)]
+    # commi written as ordinals are closed by their "e"
+    assert _articles("a norma degli articoli 1, commi terzo, quarto e sesto, 2-bis e 3.") == [
+        ("1", 3), ("2-bis", None), ("3", None)]
+
+
+def test_a_slash_before_the_latin_word_of_a_comma():
+    # "comma 3/bis" was comma 3 (#27)
+    assert _commi("a norma dell'art. 3, comma 3/bis.") == _commi("a norma dell'art. 3, comma 3-bis.") == [("3", (3, 2))]
+    assert _commi("a norma dell'art. 3, commi 3/bis e 4.") == _commi("a norma dell'art. 3, commi 3-bis e 4.") == [
+        ("3", (3, 2))]
+    assert _commi("a norma dell'art. 17, comma 6 / ter, della presente legge.") == [("17", (6, 3))]
+    assert _commi("a norma dell'art. 3, comma 3.") == [("3", (3, 1))]
+
+
+def test_an_ordinal_of_a_comma_written_with_a_dot_or_as_a_plain_number():
+    # l.r. Sardegna 50/1976 "1.o e 2.o comma", l.r. Umbria 9/1997 "10 comma": the ordinal was an article (#27)
+    for t, want in [("all'articolo 5, 1.o e 2.o comma, della presente legge", [("5", 1)]),
+                    ("all'articolo 5, 2.° comma, della presente legge", [("5", 2)]),
+                    ("all'art. 10, 10 comma, della presente legge", [("10", 10)]),
+                    ("all'art. 9, 7 comma della presente legge", [("9", 7)]),
+                    ("all'art. 39, 1 e 11 comma, della presente legge", [("39", 1)]),
+                    ("agli articoli 5, 2 comma, e 7, 3 comma, della presente legge", [("5", 2), ("7", 3)]),
+                    ("agli articoli 5, comma 1, 7, 3 comma, e 9 della presente legge", [("5", 1), ("7", 3), ("9", None)]),
+                    ("agli articoli 5, 7, 2 comma, della presente legge", [("5", None), ("7", None)]),
+                    # a comma with its number after it is the comma of the article before it
+                    ("agli articoli 5, 7 comma 3, della presente legge", [("5", None), ("7", None)]),
+                    ("agli articoli 5 e 7 comma secondo, della presente legge", [("5", None), ("7", None)]),
+                    ("agli articoli 5, comma 1, 7 comma 3, della presente legge", [("5", 1), ("7", 3)])]:
+        assert _articles(t) == want, t
+    # and a comma said another way than by a digit is said all the same: d.P.R. 114/2001 art. 23 "68 commi da 1 a 8",
+    # l.r. Abruzzo 12/2016 "640 comma II", l. 283/2005 "comma (1)", l.r. Toscana 37/1994 "comma n. 3"
+    for said in ("commi da 1 a 8", "comma II", "comma (1)", "comma n. 3", "commi nn. 1 e 2", "commi -3-4", "comma l", "comma a)", "comma b)",
+                 "comma f.", "comma due", "comma sedicesimo"):
+        assert [a for a, _ in _articles(f"agli articoli 5, 7 {said}, della presente legge")] == ["5", "7"], said
+    assert _articles("agli articoli 5, 7 comma a della presente legge") == [("5", None), ("7", None)]
+    for said in ("comma (1)", "comma n. 3", "comma b)"):
+        assert [a for a, _ in _articles(f"agli articoli 5, comma 1, 7 {said}, della presente legge")] == ["5", "7"], said
+    # what follows an ordinal is not a number of the comma: "10 comma - della legge", "3 comma lett. d)", "1 comma) che"
+    for then in (" - della presente legge", " lett. d) della presente legge", ") della presente legge", " e dell'allegato",
+                 " dell'allegato", " la Regione concede"):
+        assert _articles(f"all'art. 10, 3 comma{then}") == [("10", 3)], then
+
+
+def test_an_ordinal_of_a_comma_written_without_the_sign_or_with_a_space():
+    # "2o comma", "2^ comma" and "2° c." were art. 29 with no comma, and art. 2 (#27)
+    for words in ("2o comma", "2^ comma", "2° c.", "2° co.", "2º c.", "2 ° comma", "2°comma", "2 º comma"):
+        assert _articles(f"a norma dell'art. 29, {words}, della presente legge.") == [("29", 2)], words
+        assert _articles(f"a norma dell'art. 29, {words}.") == [("29", 2)], words
+    assert _articles("a norma dell'art. 29, 2o e 3o comma.") == [("29", 2)]
+    assert _articles("a norma degli artt. 29, 2o comma, e 30.") == [("29", 2), ("30", None)]
+    # "o" between two articles is "or", and "c" after a number is a letter
+    assert _articles("a norma degli artt. 2 o 3 della presente legge.") == [("2", None), ("3", None)]
+    assert _articles("a norma dell'art. 5, lettera c.") == [("5", None)]
 
 
 def _links(t, *pieces, after="", twice=False):
@@ -820,6 +1038,48 @@ def test_the_comma_of_a_listed_article_and_a_contract_period():
     t = "ai sensi dell'articolo 6, comma 3, del secondo quadriennio normativo"
     e0 = t.index("articolo 6") + len("articolo 6")
     assert R.bare_elsewhere(t, t.index("articolo 6"), e0, (6, 0, 0, 0)) == "another text"
+
+
+def test_the_act_is_looked_for_after_every_qualifier_of_the_list():
+    # r.d.l. 1542/1937, art. 36: articles 10, 11 and 12 of another decree, not of the act itself (#27)
+    for t, w, d, why in [
+            ("le norme di cui agli articoli 8, primo comma, 10, primo e secondo comma, 11 e 12 del R. decreto 22 marzo "
+             "1934-XII, n. 654, concernenti", "articoli 8", 12, "another text"),
+            ("a norma degli articoli 3, lettere a), b) e d), e 7 del vecchio ordinamento", "articoli 3", 7, "another text"),
+            ("a norma degli articoli 3, 2° e 3° comma, e 7 del presente decreto", "articoli 3", 7, ""),
+            ("a norma degli articoli 3, primo e secondo comma, e 7 dell'Accordo", "articoli 3", 7, "another text"),
+            # l.r. Calabria 36/2021, art. 5: a line of a table, with the title of another law's comma
+            ("Legge di stabilita' regionale 2016 Art. 3, comma 12 - Gestione delle dighe regionali", "Art. 3", 3, "another text"),
+            # what a conjunction adds is no act of the articles before it
+            ("alle societa' di cui all'articolo 3, comma 6 e dell'ammontare del capitale conferito", "articolo 3", 3, ""),
+            ("ai benefici di cui agli articoli 6, 7, 8 e 9, nonche' delle domande di agevolazione", "articoli 6, 7, 8 e 9",
+             7, ""),
+            # the act after a second citation is that citation's
+            ("a norma dell'articolo 3, primo e secondo comma, e dell'articolo 7 delle vigenti istruzioni", "articolo 3", 3, "")]:
+        assert R.bare_elsewhere(t, t.index(w), _after(t, w), (d, 0, 0, 0)) == why, t
+
+
+def test_a_hidden_hyphen_before_the_latin_word_of_a_number():
+    # d.lgs. 82/2005, art. 18-bis: "64, comma 3\u00adbis" was the repealed comma 3 (#27)
+    t = "dagli articoli 64, comma 3\u00adbis, 64\u00adter del presente Codice, e' decreto\u00adlegge"
+    c = R.clean(t)
+    assert c == "dagli articoli 64, comma 3-bis, 64-ter del presente Codice, e' decreto\u00adlegge"
+    assert len(c) == len(t)
+
+
+def test_the_words_after_a_long_list_are_read_in_no_time():
+    # d.lgs. 285/1992, art. 202: "articoli 83, comma 6; 88, comma 3; ...": each article of the list doubled the time (#27)
+    import time
+    for item in ("; {}, comma 6", "; {}, comma 12", ", {} comma 3", " e {}", ", {}, lettera a)", ", {} numero 12)",
+                 "; {}, n. 14", ", {} secondo comma", "; {}, comma 12-bis", "; {}, commi 12 e 13", ", {} comma numero 14"):
+        for n in (8, 10, 12, 60):
+            t = "previste dagli articoli 83" + "".join(item.format(100 + i) for i in range(n)) + ". Per tali violazioni"
+            s0 = t.index("articoli")
+            start = time.perf_counter()
+            assert R.bare_elsewhere(t, s0, s0 + len("articoli 83"), (83, 0, 0, 0)) == ""
+            assert time.perf_counter() - start < 0.5, (item, n)
+            t = t.replace(". Per tali violazioni", " del decreto sui veicoli.")
+            assert R.bare_elsewhere(t, s0, s0 + len("articoli 83"), (83, 0, 0, 0)) == "another text"
 
 
 def test_species_names_forms_and_done_by_an_agent_are_not_faults():
