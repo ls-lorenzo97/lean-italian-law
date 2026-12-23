@@ -1479,17 +1479,37 @@ def test_a_cut_link_is_read_as_the_whole_link_is():
     assert [r[2] for r in _links(t, "articolo 3, terzo comma,", "della " + _NAME5)] == ["3"]
 
 
-def test_what_an_article_leaves_of_a_link_is_one_reference_to_the_act():
-    # "articolo 3 [della][legge ..., n. 5][.]": the article takes its act from one piece, and each piece
-    # left over was read as a reference to the act. They are one reference
+def test_a_link_on_the_name_of_an_act_belongs_to_the_article_before_it():
+    # "articolo 3 [della][legge ..., n. 5][.]": the article took its act from one piece, and what was left over was
+    # read as a reference to the act. The words name the act and the link names the same one: they are one
+    # reference, however the source cut the link or gave it twice (#15)
     t = "Si applica l'articolo 3 della legge 10 gennaio 1990, n. 5."
-    for pieces in ((_NAME5, "."), ("della", _NAME5), ("della", _NAME5, "."), ("della", "legge", "10 gennaio 1990, n. 5")):
-        assert [r[:2] for r in _links(t, *pieces)] == [(_LAW5, "tag"), (_LAW5, "tag-act")], pieces
-    # a link the article took whole is not read again; a second copy of it is. The reader is not of one
-    # mind here, and is left so: where the article's fault is set aside as resting on a link alone, the
-    # reference to the act is the only row the comma has
-    assert [r[:2] for r in _links(t, "della " + _NAME5)] == [(_LAW5, "tag")]
-    assert [r[:2] for r in _links(t, "della " + _NAME5, twice=True)] == [(_LAW5, "tag"), (_LAW5, "tag-act")]
+    one = [(_LAW5, "tag+text", "3")]
+    for pieces in ((_NAME5,), (_NAME5, "."), ("della", _NAME5), ("della", _NAME5, "."), ("della", "legge", "10 gennaio 1990, n. 5"),
+                   ("della " + _NAME5,)):
+        for twice in (False, True):
+            assert _links(t, *pieces, twice=twice) == one, (pieces, twice)
+    # a link to the same act further on is a reference of its own
+    t = "Si applica l'articolo 3 della legge 10 gennaio 1990, n. 5, e resta ferma la l. 5/1990."
+    assert _links(t, _NAME5, "l. 5/1990") == one + [(_LAW5, "tag-act", "l. 5/1990")]
+
+
+def test_a_link_whose_words_do_not_name_its_act_is_not_read_with_them():
+    # the words name another act, or none: the act is the link's alone, as before (#15)
+    t = "Si applica l'articolo 3 della legge 11 gennaio 1991, n. 6."
+    assert [r[:2] for r in _links(t, "legge 11 gennaio 1991, n. 6")] == [(_LAW5, "tag")]
+    t = "Si applica l'articolo 3 della predetta norma."
+    assert [r[:2] for r in _links(t, "predetta norma")] == [(_LAW5, "tag")]
+    assert R.veto({"how": ("tag", 0), "item": (0, 1)}, t, "act-repealed", "") == ("unresolved", "link only")
+    assert R.veto({"how": ("tag+text", "text"), "item": (0, 1)}, t, "act-repealed", "") == ("act-repealed", "")
+
+
+def test_the_link_on_an_article_does_not_undo_the_words_and_the_link_on_the_act():
+    # "articolo [3](law 8) della [legge 10 gennaio 1990, n. 5](law 5)": the words and the link after them agree
+    t = "Si applica l'articolo 3 della legge 10 gennaio 1990, n. 5."
+    s, n = t.index("3"), t.index("legge")
+    to8 = "/akn/it/act/legge/stato/1991-03-01/8/!main#art_3"
+    assert [r[:2] for r in _read(t, [[s, s + 1, to8], [n, n + len(_NAME5), _TO_LAW5]])] == [(_LAW5, "words>tag")]
 
 
 def test_only_what_stands_between_the_pieces_parts_two_links():

@@ -774,6 +774,10 @@ lavori, servizi e forniture"). A few titles go on past a known name and are anot
 unico della finanza locale"). The name of the code and the act that says which one it is count as
 one reference.
 
+A link of Normattiva on the name of an act is read with the words it stands on. Where they name the
+same act, the reference rests on both and its faults are judged. Where the words say nothing, or
+another act, the link is not enough by itself and the fault is left unresolved.
+
 ## Which faults are errors to fix
 
 The samples above measure the reading: that the words name that provision and that the provision is

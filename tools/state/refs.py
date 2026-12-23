@@ -524,6 +524,9 @@ def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
     for ti, (s, e, h) in enumerate(tags):
         if w <= s <= w + 40 and _PREP_ONLY.match(t[w:s]):
             key, frag, info = href_act(h)
+            said = act_at(t, w, [], ctx, ci)
+            if said and said[0] == key and key not in (OUTSIDE, UNRES):
+                return key, ("tag+text", ti, said[1][0]), max(e, said[2])  # the words name the act the link names (#15)
             return key, ("tag", ti), e
     if ACT_HOOK is not None:
         r = ACT_HOOK(t, w, ctx, ci)
@@ -731,8 +734,11 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
         more = more_articles(t, m, gap, how[0] == "bare", items[-1][0])
         if how[0] == "tag":
             used_tags.add(how[1])
-        elif how[0] == "chain" and how[1][0] == "tag":
+        elif how[0] == "chain" and how[1][0] in ("tag", "tag+text"):
             used_tags.add(how[1][1])
+        elif how[0] == "tag+text":  # the whole link is this article's, in every piece and copy of it (#15)
+            used_tags.update(next(pieces for pieces, *_ in whole_links(t, tags) if how[1] in pieces))
+            how = ("tag+text", how[2])
         if key == SELF:
             if cite._ANAPHORA.search(t, max(0, m.start() - 20), m.start()) or _ANAPHORA_NEAR.search(t, max(0, m.start() - 50), m.start()):
                 key, how = UNRES, ("anaphora-before", "")
@@ -770,10 +776,11 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
             for c in hit:
                 if h.startswith("=") and c["key"] == key:
                     if key != UNRES:  # the link said another act: it confirms nothing, and its comma holds if its words say it
-                        c["how"] = ("words>tag", f"{c['how'][0]} vs {info}")
+                        if c["how"][0] != "tag+text":
+                            c["how"] = ("words>tag", f"{c['how'][0]} vs {info}")
                         c["comma"] = c["comma"] or (comma_of(t[s:e]) if comma else None)
                 elif c["key"] == key:
-                    c["how"] = ("tag+text", c["how"][0])
+                    c["how"] = c["how"] if c["how"][0] == "tag+text" else ("tag+text", c["how"][0])
                     c["comma"] = c["comma"] or comma
                 elif c["how"][0] in ("bare",) and c["key"] == SELF:
                     if key != ctx.key:
@@ -791,7 +798,7 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
                     pass  # an annex, a treaty, a vague act: the link does not decide
                 elif c["key"] == SELF and key == ctx.key:
                     c["how"] = ("tag+text", c["how"][0])
-                elif c["how"][0] in ("text", "tag", "named"):
+                elif c["how"][0] in ("text", "tag", "tag+text", "named"):
                     # the words name the act right after the number; a link that runs over
                     # other words ("legge ..., n. 77, all'articolo 78") does not override them
                     c["how"] = ("words>tag", f"{c['how'][0]} vs {info}")
