@@ -287,7 +287,7 @@ def lead_in(t: str, pos: int, tags: list, ctx, ci: int):
     if not _ITEM_HEAD.fullmatch(t, line, pos):
         return None
     first = None
-    for fm in re.finditer(r"(?:^|\n)[ \t]*1\)\s", t[:line + 1]):
+    for fm in re.finditer(r"(?:^|\n)[ \t]*1\)\s", t[:pos]):
         first = fm.start()
     if first is None:
         return None

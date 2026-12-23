@@ -1502,7 +1502,33 @@ def test_a_link_on_the_name_of_an_act_belongs_to_the_article_before_it():
                   ("legge 3 marzo 1992, n. 9", "/akn/it/act/legge/stato/1992-03-03/9/!main")) == [(R.OUTSIDE, "tag", "3")]
     # the act a list hangs on, whose link runs past the words that name it up to the colon
     t = "Sono abrogate le seguenti disposizioni della legge 10 gennaio 1990, n. 5, sui comuni:\na) articolo 2;\nb) articolo 3;"
-    assert (_LAW5, "lead-in", "3") in _links(t, _NAME5 + ", sui comuni")
+    assert _links(t, _NAME5 + ", sui comuni")[:2] == [(_LAW5, "lead-in", "2"), (_LAW5, "lead-in", "3")]
+
+
+def test_the_first_item_of_a_list_is_of_the_act_the_list_hangs_on():
+    # d.lgs. 192/2005: "Sono abrogate le seguenti norme della legge 9 gennaio 1991, n. 10: a) l'articolo 4 ...; b) ...". The
+    # items after the first were read so, and the first as an article of the citing law (#48)
+    act = f"Sono abrogate le seguenti disposizioni della {_NAME5}:"
+    for t in (f"{act}\na) articolo 2;\nb) articolo 3;", f"{act}\na) l'articolo 2, comma 1;\nb) l'articolo 3;", f"{act}\na)  articolo 2;\n b) articolo 3;"):
+        assert _links(t) == [(_LAW5, "lead-in", "2"), (_LAW5, "lead-in", "3")], t
+    # the list that an item belongs to is its own, not one before it
+    t = f"{act}\na) articolo 2;\nb) articolo 3.\nSi applicano inoltre:\na) articolo 4;\nb) articolo 5."
+    assert [(k, n) for k, _, n in _links(t)] == [(_LAW5, "2"), (_LAW5, "3"), (R.SELF, "4"), (R.SELF, "5")]
+    # an item that is no more than its words, and a list with no act before it
+    assert [k for k, *_ in _links(f"{act}\na) sono fatti salvi gli atti di cui all'articolo 2.")] == [R.SELF]
+    assert [k for k, *_ in _links("Sono abrogate le seguenti disposizioni:\na) articolo 2;")] == [R.SELF]
+
+
+def test_the_link_of_an_act_that_a_conjunction_adds_is_read():
+    # d.lgs. 58/1998: "negli articoli 30 e 30-bis e nel decreto legislativo 19 agosto 2005, n. 190". The articles are not
+    # of that act, and its link was lost with them (#48)
+    for t in (f"i principi stabiliti negli articoli 30 e 31 e nella {_NAME5}.", f"di cui all'articolo 30 e alla {_NAME5}.",
+              f"previste dall'articolo 30 nonché dalla {_NAME5}."):
+        got = _links(t, _NAME5)
+        assert got[-1] == (_LAW5, "tag-act", _NAME5) and {k for k, *_ in got[:-1]} == {R.UNRES}, t
+    # an article that takes its act from the link still uses it up
+    got = _links(f"dell'articolo 3, comma 1, e dell'articolo 4 della {_NAME5}.", _NAME5)
+    assert [(k, n) for k, _, n in got] == [(R.UNRES, "3"), (_LAW5, "4")]
 
 
 def test_the_link_an_article_does_not_start_on_belongs_to_it_too():

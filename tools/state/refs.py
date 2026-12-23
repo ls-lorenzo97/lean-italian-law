@@ -648,7 +648,7 @@ def target_after(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
             if how[0] in ("text", "tag+text") and _ENDS_AND.search(gap) and not _LETTER_E.search(gap):
                 # "ai sensi del citato articolo 1 e della legge 22 ottobre 1971, n. 865": the law is a second
                 # thing cited, and the article is of the act before it. A link on the law is the law's own
-                return UNRES, ("chain", ("and", how[-1])), gap, None
+                return UNRES, ("chain", how), gap, None
             if re.search(r"\barticol[oi]\b|\bartt?\.", gap, re.I):
                 # "dell'articolo 3, comma 1, e dell'articolo 4 del decreto ...": the act may
                 # belong to the last article only
@@ -730,7 +730,7 @@ def lead_in(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
     if not cite._ITEM_HEAD.fullmatch(t, line, pos):
         return None
     first = None  # the list's first item, "a)"
-    for fm in re.finditer(r"(?:^|\n)[ \t]*a\)\s", t[:line + 1]):
+    for fm in re.finditer(r"(?:^|\n)[ \t]*a\)\s", t[:pos]):
         first = fm.start()
     if first is None:
         return None
@@ -767,8 +767,6 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
         more = more_articles(t, m, gap, how[0] == "bare", items[-1][0])
         if how[0] == "tag":
             used_tags.add(how[1])
-        elif how[0] == "chain" and how[1][0] in ("tag", "tag+text"):
-            used_tags.add(how[1][1])
         elif act and key not in (SELF, UNRES, OUTSIDE):  # the words name the act: a link to it on them, in every piece and
             for pieces, s, e, h in whole:                # copy of it, is this article's and not a second reference (#15)
                 if s < act[1] and act[0] < e and href_act(h)[0] == key:

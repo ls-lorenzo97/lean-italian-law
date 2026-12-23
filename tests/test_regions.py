@@ -806,3 +806,13 @@ def test_the_repeal_of_a_long_note_is_not_the_effects_it_kept():
     twice = "Abrogata, salvo norma transitoria, dalla legge regionale 4 settembre 1997, n. 36 e successivamente "
     again = "abrogata, salvo norma transitoria, dalla legge regionale 2 aprile 2015, n. 11."
     assert RI.repeal_part(twice + again + tail)[30:] == again + tail  # from the last repeal, with thirty characters before it
+
+
+def test_the_first_numbered_item_of_a_list_is_of_the_act_the_list_hangs_on(monkeypatch):
+    # "disposizioni della l.r. ...: 1) articolo 8; 2) articolo 9;" (#48)
+    law = "legge:1990-01-10;5"
+    monkeypatch.setattr(RF.F.refs, "IX", {"acts": {law: None}, "by_dn": {}, "by_kyn": {}}, raising=False)
+    ctx = RF.F.refs.Ctx({"key": "legge.regionale.toscana:2000-02-02;7", "date": "2000-02-02"}, 0, {}, set())
+    t = "Sono abrogate le seguenti disposizioni della legge 10 gennaio 1990, n. 5:\n1) articolo 8;\n2) articolo 9;"
+    assert [RR.lead_in(t, t.index(a), [], ctx, 0)[0] for a in ("articolo 8", "articolo 9")] == [law, law]
+    assert RR.lead_in("Sono abrogate le seguenti disposizioni:\n1) articolo 8;", 43, [], ctx, 0) is None
