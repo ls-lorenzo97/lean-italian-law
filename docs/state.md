@@ -756,7 +756,9 @@ update marker "(77)"), articles of a code that Normattiva labels "149-bis." with
 clauses that follow the reference ("Gli atti adottati in applicazione del decreto-legge n. 902
 restano validi", "i cui effetti sono stati fatti salvi"), lists of the decrees that amended a text,
 the older repeal formula "rimangono abrogati:", Latin species names, old reduplications ("tratto
-tratto"), blank forms, and deadlines restated by a *testo unico* that gathers earlier laws. A code
+tratto"), blank forms, deadlines restated by a *testo unico* that gathers earlier laws, and the lines
+on which a *testo unico* prints the source of each provision ("(2) Art. 14, c. 3°, L. n. 853/1971").
+A code
 named by an act older than the code means the code in force at the time: "codice di procedura
 penale" in an act before 24 October 1989 is the 1930 code, and the codes that replaced those of
 1865, 1889 and 1913 (penal code and penal procedure 1930, civil procedure 1940, civil code 1942) are
@@ -793,7 +795,10 @@ same act, the reference rests on both and its faults are judged. Where the words
 another act, the link is not enough by itself and the fault is left unresolved. A link on the name of
 the act a cited article belongs to is part of that reference, not a second one to the act. In "article
 1 and of law X" the law is another thing cited: the article is left unresolved, and the law is read by
-its own link.
+its own link. Some links give the year of the act and not the day: the act is the one of that kind,
+year and number, where the collection holds only one. Those on a sum in lire or on an issue of the
+Official Journal ("L. 32 - 2ª Categoria", "GU n. L 336 del 31.12.1993"), or that take the day of the
+act for its number ("31/V/1974, n. 419"), are dropped.
 
 A range in the qualifiers of an article or in a list of articles is one item of the list ("articolo
 71, commi da 1 a 5 del decreto ...", "articoli 1, 2 e dal 4 all'8"), and the act after it is read. Of a

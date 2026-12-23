@@ -988,6 +988,78 @@ def test_the_penal_code_of_the_army_is_not_the_penal_code():
     assert _coded("dell'articolo 5 del [cp|codice penale] per la tutela", "1936-05-04")[0][0] == "cp"
 
 
+def test_a_link_by_year_on_words_that_name_no_act_is_dropped():
+    # d.P.R. 1089/1960, art. 11 (lire), d.P.R. 780/1973 (lire), l. 686/1994 (Official Journal), d.m. 488/1997 (collective agreement):
+    # Normattiva reads "L." and two numbers as a law (#49)
+    old = R.IX
+    R.IX = {"acts": {"legge:1932-01-04;2": None}, "by_dn": {}, "by_kyn": {("legge", "1932", "2"): ["legge:1932-01-04;2"]}}
+    href = "/akn/it/act/legge/stato/1932/2/!main"
+    kept = lambda t, w, h=href: R.coded_links(t, [[t.index(w), t.index(w) + len(w), h]], R.Ctx({"key": "k"}, 0, {}, set()))
+    try:
+        for t, w in (("............ L. 32 - 2ª Categoria", "L. 32 - 2"), ("da L. 20 - 30 - 40 - 50 - 100", "L. 20 - 30 - 40 - 50"),
+                     ("mq. 1132 r.c. L. 4754, 1702/42 via IV Novembre", "L. 4754, 1702/42"), ("DI L. 1300 IN 29 LICEI", "L. 1300 IN 29"),
+                     ("(GU n. L 2 del 32 12.1993, pag. 1)", "L 2 del 32"), ("Idem n. L 2/32 77/143/CEE", "L 2/32"),
+                     ("sativa L.; - 2/32/CEE", "L.; - 2/32/CEE"), ("tra i cippi 65 L e 2/32, e'", "L e 2/32"),
+                     ("articolo 14 C.C.N.L. 1994-1997 personale", "L. 1994-1997"), ("dell'art. 6 del c.c.n.l. 2/32 le parti", "l. 2/32"),
+                     ("disposto della legge 17-2-9518 n. 140", "legge 17-2"), ("75/34/CEE (GU L 14 del 1975, pag. 10", "L 14 del 1975"),
+                     ("(G.U.C.E. L 213 del 15", "L 213 del 15"), ("(GU [L 213 del 15].", "L 213 del 15")):
+            assert kept(t, w) == [], t
+        # d.P.R. 605/1987, art. 6: the day was read as the number
+        t, dpr = "il decreto del Presidente della Repubblica 31/V/1974, n. 419, e", "/akn/it/act/decretoPresidenteRepubblica/stato/1974/31/!main"
+        assert kept(t, t[3:-9], dpr) == [] and len(kept(t.replace("31/V/", ""), "decreto del Presidente della Repubblica 1974", dpr)) == 1
+        for t, w in (("Art. 4, L n. 2/1932. Il comune", "L n. 2/1932"), ("L 2/1932 ART. 1, C. 43", "L 2/1932"), ("ai sensi della l. n. 2/32, si", "l. n. 2/32"),
+                     ("L. 2/1932, art. 3", "L. 2/1932"), ("dalla legge n. 2 del 1932", "legge n. 2 del 1932"), ("articolo 3, commi 1 e 2, della l.", "articolo 3, commi 1"),
+                     ("(Tabella, n. 3 l. 2/1932)", "l. 2/1932"), ("al n. L. 2/1932", "L. 2/1932"), ("GU 3 L. 2/1932", "L. 2/1932")):
+            assert len(kept(t, w)) == 1, t
+        assert len(kept("legge 4-1-1932, n. 2", "legge 4-1-1932, n. 2", "/akn/it/act/legge/stato/1932-01-04/2/!main")) == 1
+    finally:
+        R.IX = old
+
+
+def test_the_source_line_of_a_testo_unico_is_a_note():
+    # d.P.R. 218/1978, art. 38 and 87, d.lgs. 76/1990, art. 30, 34 and 91, d.P.R. 1523/1967, art. 165, 190 and 220 (#49)
+    def seen(t, title="Testo unico delle leggi sugli interventi nel Mezzogiorno."):
+        ctx = R.Ctx({"key": "k", "title": title}, 0, {}, set())
+        spans = {}
+        return [m[0] for m in re.finditer(r"\d+/\d{2,4}|n\. \d+(?= \*)", t)
+                if R.historical({"item": (m.start(), m.end()), "span": (m.start(), m.end()), "d": None, "_res": "x"}, t, spans, ctx) == "source note"]
+    t = ("Le tariffe sono ridotte ai sensi della L. n. 5/1960.(1)\nI mutui.(2)\n\n(1) Art. 61, c. 2° e 3°, R.D. n. 215/1933; modificato da art. 5 "
+         "D.P.R. n. 947/1962\n\n(2) Idem, c. 3°\n\n(3)Art. 13 bis, D.L. n. 377/1975, conv. con modif. L. n. 493/1975")
+    assert seen(t) == ["215/1933", "947/1962", "377/1975", "493/1975"]
+    t = ("Art. 1 bis D.L. n. 48/1986, conv. con mod. L.n. 119/1986; Art. 12, c. 1, L.n. 80/1984 norma di coordinamento 1. Le regioni di cui alla "
+         "L. n. 6/1980 provvedono.\n\nIdem, lett. e)\ne) le opere di cui all'art. 5, L. n. 7/1980;")
+    assert seen(t) == ["48/1986", "119/1986", "80/1984"]
+    t = "Mutui\n\nArt. 7, c. 1°, legge n. 1465/1963, che modifica l'art. 16\nc. 1° L. n. 1431/1962.\nI mutui di cui all'art. 3 della legge n. 9/1962 sono"
+    assert seen(t) == ["1465/1963", "1431/1962"]
+    # d.lgs. 504/1995, art. 29: what the note under the rubric means
+    t = "alcole.\n------------\n(*) Il riferimento al D.L. n. 3/1956 riguarda il decreto-legge 11 gennaio 1956, n. 3/56, convertito.\nLa L. n. 5/1960 resta"
+    assert seen(t) == ["3/1956", "3/56"]
+    # misprints, and a day with its month (d.lgs. 76/1990, art. 9 and 11, d.lgs. 504/1995, art. 29)
+    t = "Art. 1 mexies, D.L. n. 48/1986; Art. 1 quarter, D.L. n. 474/1987\n\nArt. 5 D.L. 30 agosto 1968, n. 918, conv. L. n. 1089/1968\nI mutui della L. n. 4/1961 sono"
+    assert seen(t) == seen(t, "Approvazione del testo unico delle leggi") == ["48/1986", "474/1987", "1089/1968"]
+    # a table of another act that gives the law of each item (d.P.C.M. 178/2011) is no such note
+    assert seen("Contributi\nArt. 3, L. n. 1622/1947", "Regolamento di attuazione del testo unico") == []
+
+
+def test_a_link_that_gives_an_act_by_its_year_is_read():
+    # d.lgs. 19/2023, art. 16: ".../act/decretoLegislativo/stato/2005/188/!main". The day is missing, and the act was
+    # taken for one the corpus does not hold (#49)
+    acts = ["legge:1990-01-10;5", "decreto.legge:1990-02-10;5", "legge:1990-03-01;6", "legge:1990-12-01;6"]
+    old = R.IX
+    R.IX = {"acts": dict.fromkeys(acts), "by_dn": {}, "by_kyn": {("legge", "1990", "5"): acts[:1], ("decreto.legge", "1990", "5"): acts[1:2],
+                                                                 ("legge", "1990", "6"): acts[2:], ("direttiva.ue", "1990", "5"): acts[:1]}}
+    try:
+        href = "/akn/it/act/{}/{}/!main".format
+        assert R.href_act(href("legge/stato", "1990/5")) == (acts[0], "", "legge:1990;5")
+        assert R.href_act(href("legge/stato", "1990/5") + "#art_3-com2") == (acts[0], "art_3-com2", "legge:1990;5")
+        assert R.href_act(href("decretoLegge/stato", "1990/5"))[0] == acts[1]
+        # two acts of one year with one number, no act, a directive, an act of a body whose numbers are its own
+        for kind, act in (("legge/stato", "1990/6"), ("legge/stato", "1990/7"), ("direttivaUe/eu", "1990/5"), ("legge/ministero.salute", "1990/5")):
+            assert R.href_act(href(kind, act))[0] == R.OUTSIDE, (kind, act)
+    finally:
+        R.IX = old
+
+
 def test_a_link_on_the_name_of_a_code_means_the_code_of_the_day():
     # r.d. 260/1891, r.d. 827/1924, l. 4/1929: Normattiva links the name of a code to the present one in acts older than it (#44)
     for text, day in (("ai termini del capoverso dell'[cp#art_47|articolo 47 del codice penale]", "1891-02-01"),

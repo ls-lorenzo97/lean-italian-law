@@ -295,12 +295,13 @@ def href_act(href: str):
         return OUTSIDE, "", href
     kind_raw, issuer, date, number, frag = m.groups()
     frag = frag or ""
-    if issuer in ("eu", "") or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date or "") or not number.isdigit():
+    by_year = issuer == "stato" and re.fullmatch(r"\d{4}", date or "")  # ".../legge/stato/1953/87/!main": the day is not given (#49)
+    if issuer in ("eu", "") or not (by_year or re.fullmatch(r"\d{4}-\d{2}-\d{2}", date or "")) or not number.isdigit():
         if kind_raw == "costituzione":
             return COST(), frag, href
         return OUTSIDE, frag, href
     kind = re.sub(r"(?<=[a-z])([A-Z])", lambda x: "." + x.group(1).lower(), kind_raw).lower()
-    key = resolve_key(kind, date, None, number)
+    key = resolve_key(kind, None if by_year else date, date[:4], number)
     return (key or OUTSIDE), frag, f"{kind}:{date};{number}"
 
 
@@ -560,12 +561,30 @@ def coded_act(t: str, s: int, e: int, key: str, ctx):
     return key
 
 
+# Normattiva reads "L." and two numbers as a law of a year: sums in lire ("L. 32 - 2ª Categoria", "L. 1300 IN 29"), the
+# Official Journal ("GU n. L 336 del 31.12.1993", "Idem n. L 128/79", "GU L 14 del 1975"), a collective agreement ("C.C.N.L.
+# 1994-1997"); and the day of "31/V/1974, n. 419" as the number of the act
+_NO_LAW = re.compile(r"(?:l\.?|legge)(?:;|\s+e\b|\s*\d[\d.]*\s*(?:-|,|in\b))", re.I)
+
+
+def no_law(t: str, s: int, e: int, info: str) -> bool:
+    """Whether the words t[s:e] of a link that gives an act by its year alone name none, or another."""
+    if not re.match(r"[a-z.]+:\d{4};", info):
+        return False
+    before = t[max(0, s - 12):s]
+    return bool(re.search(r"\b\d{1,2}/[IVX]+/\d{4}\b", t[s:e]) or info.startswith("legge:") and (
+        _NO_LAW.match(t, s) or re.search(r"\bc\.\s?c\.\s?n\.\s*$", before, re.I)
+        or re.match(r"L\s+\d", t[s:e]) and re.search(r"\b(?:n\.|G\.?\s?U\.?(?:\s?C\.?\s?E\.?)?)\s*\[?$", before)))
+
+
 def coded_links(t: str, tags: list, ctx) -> list:
     """The links of a comma, those on the name of a code sent to the act that the words around it say. A link whose words
     name an act by its number stays as it is."""
     out = []
     for s, e, h in tags:
         key, frag, info = href_act(h)
+        if no_law(t, s, e, info):
+            continue
         if key in IX["acts"] and not _ACT.search(t, s, e):
             new, name = key, None
             for name in _CODE_NAME.finditer(t, s, e):
@@ -1492,9 +1511,9 @@ def note_text(note: str) -> str:
 
 
 _BY = re.compile(r"\b(?:DAL|DALLA|DALL['\u2019]|DAGLI|DALLO)\s*", re.I)
-_MONTHS = {m: i + 1 for i, m in enumerate(
+_MONTH_NO = {m: i + 1 for i, m in enumerate(
     "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split())}
-_DATE_N = re.compile(r"(\d{1,2})[°º]?\s+(%s)\s+(\d{4})\s*,?\s*n\.\s*(\d+)" % "|".join(_MONTHS), re.I)
+_DATE_N = re.compile(r"(\d{1,2})[°º]?\s+(%s)\s+(\d{4})\s*,?\s*n\.\s*(\d+)" % "|".join(_MONTH_NO), re.I)
 _CONFIRMED = re.compile(r"\bHA\s+(?:(?:NUOVAMENTE\s+)?(?:RI)?CO[NM]FER[NM]ATO|RIPROPOSTO)\s+(?:L['\u2019]\s*ABROGAZIONE|LA\s+SOPPRESSIONE)", re.I)
 # the repealing act is the subject: "LA L. 26 FEBBRAIO 1982, N. 58 HA DISPOSTO (...) CHE IL PRESENTE ARTICOLO E' ..."
 _ORDERED = re.compile(r"^\W*(?:(?:IL|LA)\s+)?(?:D\.|L\.|R\.|REGIO\s|DECRETO|LEGGE).*\bHA\s+(?:DISPOSTO|SOSTITUITO)\b", re.I | re.S)
@@ -1513,7 +1532,7 @@ def _act_at(note: str, start: int, dated=True) -> tuple:
     dn = _DATE_N.search(note, start) if dated else None
     if not dn or dn.start() - start > 40:
         return None, None
-    date = "%s-%02d-%02d" % (dn.group(3), _MONTHS[dn.group(2).lower()], int(dn.group(1)))
+    date = "%s-%02d-%02d" % (dn.group(3), _MONTH_NO[dn.group(2).lower()], int(dn.group(1)))
     ks = IX["by_dn"].get((date, dn.group(4)), [])
     return (ks[0] if len(ks) == 1 else None), date
 
@@ -1641,6 +1660,34 @@ _DATE_OF = re.compile(r"(?:entrata\s+in\s+vigore|pubblicazione(?:\s+nella\s+Gazz
                       r"\s+(?:del(?:la|lo|l['\u2019])?|dei|degli)\s*$", re.I)
 
 
+# A testo unico prints the source of each provision on a line of its own, under the rubric or as a note at the foot of the
+# article: "Art. 14, L. n. 619/1952", "(2) Idem, c. 3°", "Art. 20, c. 2, D.L. n. 19/84, conv. con mod. L.n. 80/1984; Norma di
+# coordinamento 1. Le regioni ...". The line ends where other words begin.
+_TESTO_UNICO = re.compile(r"\s*(?:approvazione\s+del\s+)?testo\s+unico\b", re.I)
+_SOURCE_HEAD = re.compile(r"^[ \t]*\(?(?:\(?\d+\)[ \t]*)?(?=Artt?\.|Articol[oi]\b|Idem\b|L\.\s?n|D\.\s?[LP]|R\.\s?D)", re.M | re.I)
+_SOURCE_WORD = re.compile(
+    r"(?:(?:artt?|articol[oi]|idem|comm[ai]|c|cc|co|cpv|lett|letter[ae]|nn?|numero|u|ult|ultimo|unico|penultimo|alinea|tab|tabell[ae]|all|allegato"
+    r"|l|d|p|r|s|lgs|lgt|leg|vo|cps|dl|dlgs|dpr|legge|decreto|legislativo|t|conv|convertit[oa]|conversione|con|modif|modific|mod|modificazioni|modificat[oa]"
+    r"|sostituit[oa]|ratificat[oa]|come|che|risulta|modifica|sostituisce|e|ed|di|in|da|dal|dalla|dell|della|dello|del|dall|nell|norm[ae]\s+di\s+coordinamento|ord|sent|cost"
+    r"|bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|undecies|duodecies|terdecies|quaterdecies|mexies|quarter"  # the last two are misprints
+    rf"|{_MONTHS}|[a-z])\b|\d+[°ºªo]?|[\s.,;:()°ºª'\u2019/*\-\u2013])", re.I)
+_SOURCE_GLOSS = re.compile(r"^[ \t]*\(\*+\)[ \t]*Il\s+riferimento\s+al\b[^\n]*\briguarda\b[^\n]*", re.M)
+
+
+def source_lines(t: str) -> list:
+    """The lines of a testo unico that give the source of its provisions, and those that say what such a line means."""
+    out, end = [m.span() for m in _SOURCE_GLOSS.finditer(t)], 0
+    for m in _SOURCE_HEAD.finditer(t):
+        if m.start() < end:
+            continue
+        end = m.end()
+        while w := _SOURCE_WORD.match(t, end):
+            end = w.end()
+        if re.search(r"\d\s*/\s*\d\d", t[m.start():end]):
+            out.append((m.start(), end))
+    return out
+
+
 def historical(ref: dict, t: str, spans: dict, ctx: Ctx):
     at = ref["item"][0]
     if "repealing comma" not in spans:
@@ -1650,7 +1697,8 @@ def historical(ref: dict, t: str, spans: dict, ctx: Ctx):
                       "amending comma": [(0, len(t))] if cite._NOVELLA.search(t) or _NOVELLA2.search(t) else [],
                       "quoted text": cite.quoted_spans(t),
                       "source note": [(a, b) for a, b in cite.note_spans(t)
-                                      if cite._NOTE_HEAD.match(t, t.index("(", a) + 1)]})
+                                      if cite._NOTE_HEAD.match(t, t.index("(", a) + 1)]
+                                     + (source_lines(t) if _TESTO_UNICO.match(ctx.act.get("title") or "") else [])})
     why = next((w for w, sp in spans.items() if any(a <= at < b for a, b in sp)), None)
     if why:
         return why
