@@ -26,7 +26,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from desig import LATIN, label_of_num, parse_desig  # noqa: E402
+from desig import LATIN, comma_place, label_of_num, next_comma, parse_desig  # noqa: E402
 
 sys.path.insert(0, HERE)
 from common import Node, tree  # noqa: E402  (the shared reference helpers)
@@ -380,17 +380,17 @@ def split_commi(blocks: list) -> list:
             commi.append({"n": "", "e": "", "t": b["t"], "r": [list(x) for x in b["r"]]})
     else:
         cur = None
-        cur_d = (0, 0)
+        last = {False: (0, 0), True: (0, 0)}  # the last comma of 1, 2, ... and of 01, 02, ...
         quote = 0
         for b in blocks:
             t, r = b["t"], b["r"]
             m = COMMA_HEAD.match(t)
             ok = False
             if m and quote <= 0:
-                n = int(m.group(1))
                 rank = LATIN.get(re.sub(r"[\s\-]", "", (m.group(2) or "").lower()), 1) if m.group(2) else 1
-                d = (n, rank)
-                ok = d > cur_d and n <= cur_d[0] + 15
+                n, rank, zero = comma_place(m.group(1), rank)
+                at = last[False][0]  # 02 stands before 2: it comes when 2 has not come yet
+                ok = (n, rank) > last[zero] and n <= at + 15 and not (zero and n <= at)
             if ok:
                 label = t[:m.end()].strip().lstrip("[ ")
                 shift = m.end()
@@ -398,7 +398,7 @@ def split_commi(blocks: list) -> list:
                 cur = {"n": label, "e": "", "t": lb + t[shift:],
                        "r": [[a - shift + len(lb), e - shift + len(lb), h] for a, e, h in r if a >= shift]}
                 commi.append(cur)
-                cur_d = d
+                last[zero] = (n, rank)
                 quote = _quote_balance(cur["t"])
             elif cur is None:
                 cur = {"n": "", "e": "", "t": t, "r": [list(x) for x in r]}
@@ -430,21 +430,20 @@ def split_inline(commi: list) -> list:
         if not m0:
             out.append(c)
             continue
-        cur = (int(m0.group(1)), LATIN.get((m0.group(2) or "").lower().replace(" ", "").replace("-", ""), 1) if m0.group(2) else 1)
+        cur = comma_place(m0.group(1), LATIN.get((m0.group(2) or "").lower().replace(" ", "").replace("-", ""), 1) if m0.group(2) else 1)
         t, refs, start = c["t"], c["r"], 0
         pieces = []
         label = c["n"]
         for m in _INLINE.finditer(t):
-            n = int(m.group(1))
-            rank = LATIN.get(re.sub(r"[\s\-]", "", (m.group(2) or "").lower()), 1) if m.group(2) else 1
-            if not ((n == cur[0] + 1 and rank == 1) or (n == cur[0] and rank == cur[1] + 1)):
+            n = comma_place(m.group(1), LATIN.get(re.sub(r"[\s\-]", "", (m.group(2) or "").lower()), 1) if m.group(2) else 1)
+            if not next_comma(cur, n):
                 continue
             if _quote_balance(t[start:m.start()]) > 0 or _quote_balance(t[:m.start()]) > 0:
                 continue
             pieces.append((label, start, m.start()))
             label = t[m.start():m.end()].strip()
             start = m.end()
-            cur = (n, rank)
+            cur = n
         if not pieces:
             out.append(c)
             continue

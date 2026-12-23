@@ -1126,8 +1126,11 @@ def gapless(commi) -> bool:
     number's bis, ter, ... follow one another: nothing can have been lost between
     them. Normattiva keeps a repealed comma as a stub, so a gap is a comma missing
     from the source (or from our reading of it), not one the law removed. The commi
-    01, 02, ... an amendment put before one of these, (0, 1), (0, 2), ..., are
-    beside that count: 02 may stand before comma 2 with no 01."""
+    01, 02, ... an amendment put before one of these, (0, 1), (0, 2), ..., are not
+    part of that count, but each has its place: 01 comes first, 02 after 01 or before
+    comma 2. A 02 with neither may be how the source prints comma 2 ("1.", "02.")."""
+    if any(not n and m != 1 and (m, 1) not in commi and (0, m - 1) not in commi for n, m in commi):
+        return False
     nums = sorted({k[0] for k in commi if k[0]})
     if nums != list(range(1, len(nums) + 1)):
         return False

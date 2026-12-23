@@ -1,4 +1,4 @@
-from desig import numbering_faults, parse_comma, parse_desig, show_comma
+from desig import comma_place, next_comma, numbering_faults, parse_comma, parse_desig, show_comma
 
 
 def test_plain_number():
@@ -123,3 +123,17 @@ def test_a_comma_with_a_zero_before_its_number():
             assert show_comma(parse_comma(num, lat, plain)) == num + (f"-{lat}" if lat else "")
     assert parse_comma("3", "") == (3, 1)
     assert parse_comma("3", "primo") is None
+
+
+def test_the_comma_that_comes_next_when_01_is_not_1():
+    def nxt(a, b):
+        return next_comma(comma_place(*a), comma_place(*b))
+    assert comma_place("3", 1) == (3, 1, False) and comma_place("01", 1) == comma_place("0.1", 1) == (1, 1, True)
+    assert comma_place("10", 2) == (10, 2, False)
+    for a, b in ((("1", 1), ("2", 1)), (("1", 1), ("1", 2)), (("1", 2), ("2", 1)),  # as before
+                 (("01", 1), ("02", 1)), (("01", 1), ("01", 2)), (("01", 1), ("1", 1)), (("02", 1), ("1", 1)),
+                 (("1", 1), ("02", 1)), (("1", 2), ("02", 1)), (("02", 1), ("2", 1)), (("02", 1), ("3", 1))):
+        assert nxt(a, b), (a, b)
+    for a, b in ((("1", 1), ("1", 1)), (("2", 1), ("1", 1)), (("1", 1), ("01", 1)), (("2", 1), ("02", 1)),
+                 (("01", 1), ("3", 1)), (("01", 1), ("1", 2)), (("01", 1), ("03", 1))):
+        assert not nxt(a, b), (a, b)

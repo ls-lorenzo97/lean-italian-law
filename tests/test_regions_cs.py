@@ -21,6 +21,22 @@ def test_commi_follow_numbers_and_keep_lettere():
     assert c[0]["t"] == "Primo comma:\na) lettera;"
 
 
+def test_comma_01_and_comma_1_are_two_commi():
+    def heads(*texts):
+        return [x["n"] for x in C.split_commi(B(*texts))]
+    # Lazio l.r. 22/1997 art. 3, Campania l.r. 14/2016 art. 40: comma 1 after a comma 01 put before it
+    assert heads("01. Inserito.", "1. Primo.", "2. Secondo.") == ["01.", "1.", "2."]
+    assert heads("01. Inserito.", "02. Inserito.", "1. Primo.", "2. Secondo.") == ["01.", "02.", "1.", "2."]
+    assert heads("1. Primo.", "02. Inserito.", "2. Secondo.") == ["1.", "02.", "2."]
+    assert heads("1. Primo.", "2. Secondo.", "02. voce;", "3. Terzo.") == ["1.", "2.", "3."]  # not a comma: 2 is past
+    # a source that writes one of the numbers with a zero
+    assert heads("01. Primo.", "2. Secondo.", "3. Terzo.") == ["01.", "2.", "3."]
+    assert heads("3. Terzo.", "04. Quarto.", "5. Quinto.") == ["3.", "04.", "5."]
+    # in one paragraph
+    assert heads("01. Inserito. 1. Primo. 2. Secondo.") == ["01.", "1.", "2."]
+    assert heads("1. Primo. 02. Inserito. 2. Secondo.") == ["1.", "02.", "2."]
+
+
 def test_numbers_inside_a_quotation_do_not_split():
     c = C.split_commi(B("1. L'articolo 3 è sostituito dal seguente: «Art. 3", "1. Nuovo testo.",
                         "2. Altro.»", "2. Secondo comma."))

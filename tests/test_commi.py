@@ -264,6 +264,9 @@ def test_self_comma_after_a_semicolon_following_another_article_is_skipped():
 def test_rubric_with_source_notes_is_not_read():
     assert _refs("Attivita' (Articolo 14, commi 27 e ss., decreto-legge 78/2010)\n\n1. Fanno parte i soggetti "
                  "di cui al comma 2.\n2. Altro.", "protciv") == [("self", "protciv", None, [(2, 0)])]
+    # an article that starts with a comma 01
+    assert _refs("Attivita' (Articolo 14, commi 27 e ss., decreto-legge 78/2010)\n\n01. Fanno parte i soggetti "
+                 "di cui al comma 2.\n1. Altro.", "protciv") == [("self", "protciv", None, [(2, 0)])]
 
 
 def test_act_named_later_in_the_sentence_makes_the_target_unknown():

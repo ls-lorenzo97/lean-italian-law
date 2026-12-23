@@ -128,6 +128,22 @@ def show_comma(c) -> str:
     return f"0{rank}" if n == 0 else show((n, rank if rank > 1 else 0, 0, 0))
 
 
+def comma_place(num: str, rank: int) -> tuple:
+    """Where a comma stands in the text, for the converters that look for the next one: (number, rank, whether the
+    number has a zero before it). "3", 1 is (3, 1, False) and "01", 1 is (1, 1, True)."""
+    m = re.fullmatch(r"0\.?([1-9]\d*)", num)
+    return int(m.group(1) if m else num), rank, bool(m)
+
+
+def next_comma(a: tuple, b: tuple) -> bool:
+    """b is the comma that comes right after a (comma_place): 2 or 1-bis after 1, 02 after 01. A run 01, 02, ...
+    stands before comma 1, and 02 may stand before comma 2: after 02 comes 1, 2 or, where 2 is lost, 3."""
+    (n, rank, zero), (m, r, z) = a, b
+    if zero == z:
+        return m == n + 1 and r == 1 or m == n and r == rank + 1
+    return r == 1 and (1 <= m <= n + 1 if zero else m == n + 1)
+
+
 def numbering_faults(articles: list) -> list:
     """Duplicates and gaps within each numbering run (context).
 

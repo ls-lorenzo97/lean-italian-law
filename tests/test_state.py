@@ -591,6 +591,22 @@ def test_merged_commi_split_outside_replacement_text():
     assert split("1.", "f-bis) ai delitti del codice penale. (77) 2. I dirigenti adottano i provvedimenti.") == ["1.", "2."]
 
 
+def test_comma_1_run_into_comma_01_is_split_off():
+    import parse as P
+    split = lambda n, t: [(c["n"], c["t"]) for c in P.split_merged([{"n": n, "e": "x", "t": t, "r": []}])]
+    # d.l. 162/2019 art. 34-bis, d.l. 77/2021 art. 66 ("1." inside "02.")
+    assert split("01.", "Il termine e' prorogato.\n1. Il comma 2 e' abrogato.\n2. Altro.") == [
+        ("01.", "Il termine e' prorogato."), ("1.", "Il comma 2 e' abrogato."), ("2.", "Altro.")]
+    assert split("02.", "Testo.\n((1. Altro testo.))") == [("02.", "Testo."), ("1.", "Altro testo.))")]
+    assert split("0.1.", "Testo.\n1. Altro.") == [("0.1.", "Testo."), ("1.", "Altro.")]
+    assert split("", "01. Testo.\n02. Altro.\n1. Terzo.") == [("01.", "Testo."), ("02.", "Altro."), ("1.", "Terzo.")]
+    # a comma 02 before comma 2, and the numbers of a quoted text, which stay in their comma
+    assert [n for n, _ in split("1.", "Testo.\n02. Altro.\n2. Terzo.\n3. Quarto.")] == ["1.", "02.", "2.", "3."]
+    assert [n for n, _ in split("01.", "E' sostituito dal seguente: \"Art. 2. - 1. Uno.\n2. Due.\".\n1. Altro.")] == [
+        "01.", "1."]
+    assert [n for n, _ in split("2.", "Testo:\n01. voce;\n1. altra voce.")] == ["2."]
+
+
 def test_the_gazettes_notes_are_not_text():
     import parse as P
     out = P.split_notes([{"n": "3.", "e": "", "t": "Il decreto entra in vigore.\nAVVERTENZA:\nIl testo delle note "
@@ -1190,6 +1206,10 @@ def test_the_status_of_comma_01_does_not_stand_for_comma_1():
 def test_commi_numbered_with_a_zero_leave_no_gap_and_hide_none():
     assert R.gapless({(0, 1): False, (0, 2): False, (1, 1): False, (2, 1): False})
     assert R.gapless({(1, 1): False, (0, 2): False, (2, 1): False})  # a comma 02 put before comma 2
+    # "1.", "02.": the source writes comma 2 so (Sardegna, l.r. 28/1995 art. 42), or 02, ..., 05 are commi of a
+    # quoted text that hides the comma 2 after them (Friuli-Venezia Giulia, l.r. 34/1997 art. 64)
+    assert not R.gapless({(1, 1): False, (0, 2): False})
+    assert not R.gapless({(1, 1): False, **{(0, n): False for n in range(2, 6)}})
     assert not R.gapless({(0, 1): False, (1, 1): False, (3, 1): False})
     assert not R.gapless({(0, 1): False, (1, 1): False, (1, 3): False})
     assert not R.trusted({(0, 1): False})  # no comma 1: the numbering does not start

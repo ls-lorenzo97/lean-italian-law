@@ -49,6 +49,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import refkey  # noqa: E402
+from desig import show_comma  # noqa: E402
 
 RESULTS = os.path.join(ROOT, "results", "state")
 VERDICTS = os.path.join(RESULTS, "verdicts.json")
@@ -266,7 +267,7 @@ def show(cat: str) -> None:
                 for pi, p in enumerate(a.parts):
                     if cat.endswith("comma-missing") and d in p[1]:
                         cm = sorted(p[1][d][1])
-                        print(f"   target part {pi} art {d[:2]} commi: {[c if c[1] > 1 else c[0] for c in cm]}")
+                        print(f"   target part {pi} art {d[:2]} commi: {[show_comma(c) for c in cm]}")
                     if cat.endswith("article-missing"):
                         near = sorted(x for x in p[1] if abs(x[0] - d[0]) <= 2)
                         nums = [x[0] for x in p[1]]
