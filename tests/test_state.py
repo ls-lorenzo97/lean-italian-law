@@ -896,7 +896,7 @@ def test_a_code_named_before_it_existed_is_the_earlier_code():
 _CODES = {"c06": "decreto.legislativo:2006-04-12;163", "c16": "decreto.legislativo:2016-04-18;50",
           "c23": "decreto.legislativo:2023-03-31;36", "cpp": "decreto.del.presidente.della.repubblica:1988-09-22;447",
           "cpp30": "regio.decreto:1930-10-19;1399", "attuazione": "decreto.legislativo:1989-07-28;271",
-          "cc": "regio.decreto:1942-03-16;262", "cp": "regio.decreto:1930-10-19;1398", "nav": "regio.decreto:1942-03-30;327",
+          "cc": "regio.decreto:1942-03-16;262", "cp": "regio.decreto:1930-10-19;1398", "cpc": "regio.decreto:1940-10-28;1443", "nav": "regio.decreto:1942-03-30;327",
           "strada": "decreto.legislativo:1992-04-30;285", "strada-reg": "decreto.del.presidente.della.repubblica:1992-12-16;495",
           "tuf": "decreto.legislativo:1998-02-24;58", "registro": "decreto.del.presidente.della.repubblica:1986-04-26;131",
           "registro25": "decreto.legislativo:2025-08-01;123", "dpr207": "decreto.del.presidente.della.repubblica:2010-10-05;207",
@@ -918,9 +918,10 @@ def _linked(text):
     return t, tags
 
 
-def _coded(text, day="2021-05-31", show=lambda r, t: (r["d"] and r["d"][0], r["how"][0])):
-    """The references of a comma of an act made on a day: [(the code or None, article, how)]. show: what to say of a
-    reference after the code, from the reference and the text."""
+def _coded(text, day="2021-05-31", show=lambda r, t: (r["d"] and r["d"][0], r["how"][0]), key=None, amended=None, article=None):
+    """The references of a comma of an act made on a day, in an article amended for the first and the last time on two
+    others: [(the code or None, article, how)]. show: what to say of a reference after the code, from the reference and the
+    text."""
     t, tags = _linked(text)
     old = R.IX
     acts = {k: R.ixm.Act(*re.split("[:;]", k), "Codice" if name != "riforma" else "Attuazione della legge", "live", "", [])
@@ -929,9 +930,11 @@ def _coded(text, day="2021-05-31", show=lambda r, t: (r["d"] and r["d"][0], r["h
     for k in acts:
         kind, date, number = re.split("[:;]", k)
         kyn.setdefault((kind, date[:4], number), []).append(k)
-    R.IX = {"acts": acts, "by_dn": {}, "by_kyn": kyn}
+    key = key or "legge:%s;77" % day
+    R.IX = {"acts": acts, "by_dn": {}, "by_kyn": kyn, "amended": {key: {("", tuple(article or ())): amended}} if amended else {}}
     try:
-        ctx = R.Ctx({"key": "legge:%s;77" % day, "date": day}, 0, {}, set())
+        ctx = R.Ctx({"key": key, "date": day}, 0, {"d": article}, set())
+        t = ctx.clean([t])[0]
         names = {v: k for k, v in _CODES.items()}
         return [(names.get(r["key"], r["key"]), *show(r, t))
                 for r in R.extract(ctx, 0, t, R.coded_links(t, tags, ctx))]
@@ -983,6 +986,124 @@ def test_the_penal_code_of_the_army_is_not_the_penal_code():
     assert _coded("dell'articolo 5 del [cp|codice penale] per l'esercito", "1936-05-04")[0][0] != "cp"
     assert _coded("dell'articolo 5 del [cp|codice penale] per la marina", "1936-05-04")[0][0] != "cp"
     assert _coded("dell'articolo 5 del [cp|codice penale] per la tutela", "1936-05-04")[0][0] == "cp"
+
+
+def test_a_link_on_the_name_of_a_code_means_the_code_of_the_day():
+    # r.d. 260/1891, r.d. 827/1924, l. 4/1929: Normattiva links the name of a code to the present one in acts older than it (#44)
+    for text, day in (("ai termini del capoverso dell'[cp#art_47|articolo 47 del codice penale]", "1891-02-01"),
+                      ("ai termini degli [cc#art_1285|articoli 1285] e [cc#art_1286|1286 del Codice civile]", "1924-05-23"),
+                      ("nelle forme stabilite dal [cpp|Codice di procedura penale]", "1929-01-07"),
+                      ("ai termini degli articoli 1285 e 1286 del [cc|Codice civile]", "1924-05-23")):
+        got = _coded(text, day)
+        assert got and {r[0] for r in got} == {R.UNRES}, text
+    # an act that names the code by its number means that code
+    t = "l'[cp#art_47|articolo 47 del codice penale], approvato con [cp|regio decreto 19 ottobre 1930, n. 1398]"
+    assert {r[0] for r in _coded(t, "1929-01-07")} == {"cp"}
+
+
+def test_an_act_made_since_a_code_was_approved_names_that_code():
+    # r.d. 267/1942, of the same day as the civil code, r.d. 601/1931 and r.d. 773/1931: the codes were approved and not yet
+    # in force, and the names read in the words were set aside, those with a link were not (#44)
+    for name, code, day in (("civile", "cc", "1942-03-16"), ("penale", "cp", "1931-05-28"), ("di procedura civile", "cpc", "1941-01-30"),
+                            ("di procedura penale", "cpp30", "1931-06-18")):
+        link = {"cpp30": "cpp"}.get(code, code)
+        for t in (f"l'articolo 54 del codice {name}", f"l'[{link}#art_54|articolo 54 del codice {name}]"):
+            assert [r[:2] for r in _coded(t, day)] == [(code, 54)], t
+
+
+def test_words_put_in_later_name_the_present_code():
+    # r.d. 499/1929, art. 10, and l. 611/1913, art. 8: Normattiva marks what the last act to amend an article put in with
+    # "((...))" (#44)
+    for t in ("((dell'articolo 847)) del [cc|Codice civile]", "((dell'[cc#art_847|articolo 847 del codice civile]))",
+              "((le norme dell'articolo 847 del codice civile))"):
+        for days in (("1974-11-30", "1974-11-30"), ("1932-06-30", "1974-11-30")):
+            assert _coded(t, "1929-03-28", amended=days, article=[10, 0, 0, 0])[0][:2] == ("cc", 847), t
+        # r.d.l. 1357/1919, amended in 1925: the words mean the code of 1865
+        for days in (("1925-12-10", "1925-12-10"), None):
+            assert _coded(t, "1919-07-31", amended=days, article=[10, 0, 0, 0])[0][0] == R.UNRES, (t, days)
+    t = "((comma abrogato)). Si applica l'articolo 27 del [cc|codice civile]"
+    assert _coded(t, "1929-03-28", amended=("1974-11-30", "1974-11-30"), article=[10, 0, 0, 0])[0][0] == R.UNRES  # the mark ends before the words
+    # l. 89/1913, art. 47-bis, put in in 2010, without marks; not art. 47, nor an article of 1937 amended since
+    t = "l'atto di cui all'[cc#art_2700|articolo 2700 del codice civile]"
+    for article, days, code in (([47, 2, 0, 0], ("2010-07-02", "2010-07-02"), "cc"), ([50, 0, 5, 0], ("1974-11-30", "2022-10-10"), "cc"),
+                                ([47, 0, 0, 0], ("2010-07-02", "2010-07-02"), R.UNRES), ([47, 2, 0, 0], ("1937-10-14", "2010-07-02"), R.UNRES)):
+        assert _coded(t.replace("2700", "270"), "1913-02-16", amended=days, article=article)[0][0] == code, (article, days)
+    # the texts of the codes are kept up to date: the penal code names the civil code and the procedure of today
+    for own, name, link, code in ((R.CP, "civile", "cc", "cc"), (R.CP, "di procedura penale", "cpp", "cpp"), (R.CPC, "civile", "cc", "cc"),
+                                  (R.CC, "di procedura civile", "cpc", "cpc"), (R.CC, "di procedura penale", "cpp", "cpp")):
+        for t in (f"l'articolo 330 del codice {name}", f"l'[{link}#art_330|articolo 330 del codice {name}]"):
+            assert [r[:2] for r in _coded(t, own.split(":")[1][:10], key=own)] == [(code, 330)], (own, t)
+    # some of their articles were not brought up to date: c.p.c., art. 118, 227 and 297, c.p., art. 501-bis
+    for own, article, n in ((R.CPC, [118, 0, 0, 0], 351), (R.CPC, [227, 0, 0, 0], 481), (R.CPC, [297, 0, 0, 0], 3), (R.CP, [501, 2, 0, 0], 625)):
+        for t in (f"previsti nell'articolo {n} del codice di procedura penale", f"di cui all'[cpp#art_{n}|art. {n} del Codice di procedura penale]"):
+            assert [r[:2] for r in _coded(t, own.split(":")[1][:10], key=own, article=article)] == [("cpp30", n)], (own, t)
+    # that of the code of criminal procedure of 1930 is not
+    assert [r[0] for r in _coded("l'articolo 5 del [cpp|codice di procedura penale]", "1930-10-19", key=R.OLD_CPP)] == ["cpp30"]
+
+
+def test_a_mark_can_hold_several_commi(monkeypatch):
+    # l. 633/1941, art. 158: "((", the commi 1, 2 and 3 and "))" are five commi for Normattiva (#44)
+    monkeypatch.setattr(R, "IX", {"acts": {}, "amended": {"k": {("", (158, 0, 0, 0)): ("2006-03-16", "2006-03-16")}}})
+    words = ("il danno dell'articolo 1223 del codice civile", "il lucro cessante dell'articolo 2056 del codice civile")
+    def inside(*commi):
+        ctx = R.Ctx({"key": "k"}, 0, {"d": [158, 0, 0, 0]}, set())
+        return [w for t in ctx.clean(list(commi)) for w in words if w in t and R.put_in_later(ctx, t, t.index(w) + 20, R.APPROVED[R.CC])]
+    assert inside("((", *words, "))") == inside("((1. L'autore", *words, "3. il resto)) o altro") == list(words)
+    assert inside("((1. L'autore))", *words) == inside("((", "))", *words, "((3. altro))") == inside("((1. senza fine", *words) == []
+    assert inside("((1. L'autore", words[0] + ")).", words[1]) == [words[0]]
+
+
+def test_an_article_of_an_annex_is_dated_by_the_name_of_its_annex(monkeypatch):
+    # r.d. 303/1941: art. 261-bis was put in in 1998 in the code of peace, not in that of war (#44)
+    key, names = "regio.decreto:1941-02-20;303", ("", "Codice penale militare di pace", "Codice penale militare di guerra")
+    monkeypatch.setattr(R, "IX", {"acts": {key: R.ixm.Act("regio.decreto", "1941-02-20", "303", "", "live", "", [(n, {}, 0, 0) for n in names])},
+                                  "amended": {key: {("codice penale militare di pace", (261, 2, 0, 0)): ("1998-12-02", "1998-12-02")}}})
+    later = lambda part: R.put_in_later(R.Ctx({"key": key}, part, {"d": [261, 2, 0, 0]}, set()), "il codice", 3, "1989-10-24")
+    assert [later(part) for part in range(3)] == [False, True, False]
+
+
+def test_an_article_that_only_the_present_code_has_is_of_the_present_code():
+    # l. 89/1913, art. 47-bis, r.d.l. 1948/1934, art. 18, r.d.l. 1404/1934, art. 25: no mark says that a later act put the words in (#44)
+    for t, day, want in (("degli articoli 2700 e 2703 del codice civile", "1913-02-16", ("cc", 2700)), ("ai sensi dell'articolo 2947 del codice civile", "1934-11-08", ("cc", 2947)),
+                         ("l'[cpc#art_473bis.8|articolo 473-bis.8 del codice di procedura civile]", "1934-07-20", ("cpc", 473)),
+                         ("degli articoli 2817, n. 4, del [cc|codice civile]", "1929-03-28", ("cc", 2817)), ("l'articolo 499 del codice penale", "1929-03-28", ("cp", 499)),
+                         ("degli articoli da 2850 a 2854 del codice civile", "1929-03-28", ("cc", 2850)), ("dell'articolo 2643, numero 2-bis), del codice civile", "1929-03-28", ("cc", 2643)),
+                         ("dell'articolo 2751, secondo comma, lettera a), del codice civile", "1929-03-28", ("cc", 2751))):
+        assert _coded(t, day)[0][:2] == want, t
+    # the words inside a link agree with it: the reference rests on both
+    assert _coded("l'[cc#art_2700|articolo 2700 del codice civile]", "1913-02-16") == [("cc", 2700, "tag+text")]
+    # the codes of 1865 and 1889 end with articles 2147 and 498; the year of a law is no article
+    for t, day in (("l'articolo 2147 del codice civile", "1934-11-08"), ("l'articolo 498 del codice penale", "1929-03-28"),
+                   ("l'articolo 941 del codice di procedura civile", "1934-11-08")):
+        assert _coded(t, day)[-1][0] == R.UNRES, t
+    import time
+    start = time.perf_counter()
+    assert not R.only_now(R.CC, "articolo " + "a n e 2 " * 14 + "§ ", 120) and time.perf_counter() - start < 0.5
+    t = "l'articolo 7 della legge 5 aprile 1908, n. 2951, e del codice civile"
+    assert not R.only_now(R.CC, t, t.index("codice"))
+    # r.d. 148/1931, art. 45: "accidenti nella marcia dei treni" is art. 314 of the code of 1889, which the act still means
+    assert _coded("nei casi previsti dall'[cp#art_314|art. 314 del Codice penale]", "1931-01-08", key="regio.decreto:1931-01-08;148")[0][0] == R.UNRES
+
+
+def test_a_code_named_as_the_old_one_is_the_old_one():
+    # r.d. 601/1931, art. 47 and 43, r.d. 318/1942, art. 165, l. 517/1955, art. 19: the words say that it is the code before (#44)
+    for t, day in (("l'[cp#art_394|articolo 394 del codice penale] abrogato", "1931-05-28"), ("l'articolo 394 del codice penale abrogato;", "1931-05-28"),
+                   ("l'[cpp#art_7|articolo 7 del codice di procedura penale] del 1913", "1931-05-28"),
+                   ("le disposizioni del [cc|codice civile] del 1865", "1942-03-30"), ("gli articoli 120 e 252 del [cp|codice penale] del 1889", "1955-06-18"),
+                   ("l'articolo 120 del codice penale del 1889", "1955-06-18"), ("l'articolo 120 del codice penale 30 giugno 1889", "1955-06-18"),
+                   ("l'articolo 7 del codice di procedura penale abrogato", "1955-06-18")):
+        got = _coded(t, day)
+        assert got and {r[0] for r in got} == {R.UNRES}, t
+    # l. 73/1990, art. 4: the code before that of 1988 is the one of 1930, which Normattiva serves
+    for t in ("l'[cpp#art_421|articolo 421 del codice di procedura penale] abrogato;", "l'articolo 421 del codice di procedura penale del 1930"):
+        assert [r[:2] for r in _coded(t, "1990-04-11")] == [("cpp30", 421)], t
+    # d.P.R. 857/1950 says the year of the code itself, and in l. 48/1994 it is the article that was repealed
+    for t, day in (("l'[cpc#art_173|art. 173 del Codice di procedura civile] del 1940", "1950-10-17"),
+                   ("l'[cpc#art_173|articolo 173 del codice di procedura civile], abrogato dall'articolo 77 della legge", "1994-01-20"),
+                   ("l'articolo 173 del codice di procedura civile abrogato dalla legge", "1994-01-20"),
+                   ("l'articolo 173 del codice di procedura civile abrogato con la legge", "1994-01-20"),
+                   ("gli articoli 173 e 174 del codice di procedura civile abrogati nel 1994", "1995-01-20")):
+        assert _coded(t, day)[0][:2] == ("cpc", 173), t
 
 
 def test_the_act_named_after_a_code_says_which_code_it_is():

@@ -759,20 +759,34 @@ the older repeal formula "rimangono abrogati:", Latin species names, old redupli
 tratto"), blank forms, and deadlines restated by a *testo unico* that gathers earlier laws. A code
 named by an act older than the code means the code in force at the time: "codice di procedura
 penale" in an act before 24 October 1989 is the 1930 code, and the codes that replaced those of
-1865, 1889 and 1913 (civil code and civil procedure 1942, penal code and penal procedure 1931) are
-set aside as unresolved when an older act names them by the name alone. "Nuovo codice di procedura
-penale" is the one of 1988 since the law that delegated it (l. 108/1974). Normattiva links the name
-of a code to one act wherever it stands, "codice dei contratti pubblici" to D.Lgs. 163/2006, so the
-words around the name decide: the act named right after it ("di cui al decreto legislativo 31 marzo
-2023, n. 36", "approvato con ..."), or the one whose title it is ("n. 50, recante il codice dei
-contratti pubblici"). An act that carries the code out does not count ("norme di attuazione del
-codice di procedura penale, di cui al decreto legislativo 28 luglio 1989, n. 271"), nor one whose
-title names no code, and a slip in the date or the number leaves the code as it is. Where the words
-name none, "codice dei contratti pubblici" in an act made since 19 April 2016, when a second code
-took the name, is left unresolved, unless the title goes on as only that of 2006 does ("relativi a
-lavori, servizi e forniture"). A few titles go on past a known name and are another act's ("testo
-unico della finanza locale"). The name of the code and the act that says which one it is count as
-one reference.
+1865, 1889 and 1913 (penal code and penal procedure 1930, civil procedure 1940, civil code 1942) are
+set aside as unresolved when an older act names them by the name alone. The day that counts is the
+one the new code was approved: the bankruptcy law, of the same day as the civil code, names that one
+(R.D. 148/1931 still means the penal code of 1889). Two kinds of text name the codes of today
+whatever their date: the codes themselves, which are kept up to date, and words that a later act put
+in. Four articles of the codes were not adapted to the code of criminal procedure of 1988 and still
+mean that of 1930 (118, 227 and 297 of civil procedure, and 501-*bis* of the penal code). For the
+words of a later act the day comes from Normattiva's lists of what each act amends, article by
+article. An article put into an older act since the new code was approved (its number has a suffix,
+and no earlier act amended it) names the new code. In the others Normattiva marks with "((...))"
+what the last act to amend them put in, so the words in the mark name the new code when that act is
+later than it. Without a mark, an article that the older code did not have (after 2147 of the civil
+code of 1865, after 498 of the penal code of 1889, or with a suffix as "473-bis") is of the new one.
+For "codice di procedura penale" this is not done yet between the codes of 1930 and 1988: words put
+in since 1989 in an older act are read as the 1930 code. "Nuovo codice di procedura penale" is the
+one of 1988 since the law that delegated it (l. 108/1974). "Codice penale abrogato" and "codice
+civile del 1865" are the older code in an act of any date. Normattiva links the name of a code to
+one act wherever it stands, "codice dei contratti pubblici" to D.Lgs. 163/2006, so the words around
+the name decide: the act named right after it ("di cui al decreto legislativo 31 marzo 2023, n. 36",
+"approvato con ..."), or the one whose title it is ("n. 50, recante il codice dei contratti
+pubblici"). An act that carries the code out does not count ("norme di attuazione del codice di
+procedura penale, di cui al decreto legislativo 28 luglio 1989, n. 271"), nor one whose title names
+no code, and a slip in the date or the number leaves the code as it is. Where the words name none,
+"codice dei contratti pubblici" in an act made since 19 April 2016, when a second code took the
+name, is left unresolved, unless the title goes on as only that of 2006 does ("relativi a lavori,
+servizi e forniture"). A few titles go on past a known name and are another act's ("testo unico
+della finanza locale"). The name of the code and the act that says which one it is count as one
+reference.
 
 A link of Normattiva on the name of an act is read with the words it stands on. Where they name the
 same act, the reference rests on both and its faults are judged. Where the words say nothing, or
