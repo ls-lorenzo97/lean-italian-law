@@ -3,6 +3,7 @@ generator's encodings, and the published results against the generated
 Lean files."""
 import csv
 import glob
+import gzip
 import json
 import os
 import re
@@ -804,12 +805,14 @@ _CODES = {"c06": "decreto.legislativo:2006-04-12;163", "c16": "decreto.legislati
           "cc": "regio.decreto:1942-03-16;262", "nav": "regio.decreto:1942-03-30;327",
           "strada": "decreto.legislativo:1992-04-30;285", "strada-reg": "decreto.del.presidente.della.repubblica:1992-12-16;495",
           "tuf": "decreto.legislativo:1998-02-24;58", "registro": "decreto.del.presidente.della.repubblica:1986-04-26;131",
-          "registro25": "decreto.legislativo:2025-08-01;123", "dpr207": "decreto.del.presidente.della.repubblica:2010-10-05;207"}
+          "registro25": "decreto.legislativo:2025-08-01;123", "dpr207": "decreto.del.presidente.della.repubblica:2010-10-05;207",
+          "riforma": "decreto.legislativo:2022-10-10;150", "tulps": "regio.decreto:1931-06-18;773",
+          "cad": "decreto.legislativo:2005-03-07;82"}
 
 
-def _coded(text, day="2021-05-31"):
-    """The references of a comma of an act made on a day: [(the code or None, article, how)]. "[c06|codice ...]"
-    is a link of Normattiva's to that code, "[c06#art_5|articolo 5 ...]" one to its article 5."""
+def _linked(text):
+    """(t, tags): "[c06|codice ...]" is a link of Normattiva's to that code, "[c06#art_5|articolo 5 ...]" one to its
+    article 5."""
     t, tags = "", []
     for piece in re.split(r"(\[[^\]|]+\|[^\]]*\])", text):
         m = re.fullmatch(r"\[([^\]|#]+)(#[^\]|]+)?\|([^\]]*)\]", piece)
@@ -818,8 +821,15 @@ def _coded(text, day="2021-05-31"):
             tags.append([len(t), len(t) + len(m.group(3)), "/akn/it/act/%s/stato/%s/!main%s" % (
                 kind, rest.replace(";", "/"), m.group(2) or "")])
         t += m.group(3) if m else piece
+    return t, tags
+
+
+def _coded(text, day="2021-05-31"):
+    """The references of a comma of an act made on a day: [(the code or None, article, how)]."""
+    t, tags = _linked(text)
     old = R.IX
-    acts = {k: None for k in _CODES.values()}
+    acts = {k: R.ixm.Act(*re.split("[:;]", k), "Codice" if name != "riforma" else "Attuazione della legge", "live", "", [])
+            for name, k in _CODES.items()}
     kyn = {}
     for k in acts:
         kind, date, number = re.split("[:;]", k)
@@ -841,6 +851,9 @@ def test_the_act_named_after_a_code_says_which_code_it_is():
     # l. 160/2019, art. 1 c. 31: the link stands on the name alone, or on the article and the name
     t = "di cui all'articolo 37 del [c06|codice dei contratti pubblici] di cui al decreto legislativo 31 marzo 2023, n. 36"
     assert _coded(t)[0][:2] == ("c23", 37)
+    t = ("all'articolo 18 del codice dei contratti pubblici, di cui al decreto legislativo di attuazione della legge 21 giugno "
+         "2022, n. 78, si")
+    assert [r[:2] for r in _coded(t)] == [("c23", 18)]
     t = "all'[c06#art_37|articolo 37 del codice dei contratti pubblici], di cui al decreto legislativo n. 36 del 2023"
     assert [r[:2] for r in _coded(t)] == [("c23", 37)]
     # c.p.a., art. 121: the decree is named by the law it carries out
@@ -861,17 +874,24 @@ def test_the_act_named_after_a_code_says_which_code_it_is():
     assert {r[0] for r in _coded(t, "2021-11-08")} == {"c16"}
     t = "previste dal [c06|codice dei contratti pubblici], di cui agli articoli 4 e 5 del decreto-legge 16 luglio 2020, n. 76."
     assert _coded(t, "2010-11-08")[-1][0] == "c06"  # only a contracts code is named by its articles
-    # l. 91/1992, art. 20: a code the index does not hold
-    t = "e 9 del [cc|codice civile] approvato con regio decreto 25 giugno 1865, n. 2358, e' consi"
-    assert [r[0] for r in _coded(t, "1992-02-05")] == [R.OUTSIDE]
+    assert [r[0] for r in _coded("del [c06|codice dei contratti pubblici n. 163 del 2006].")] == ["c06"]
+    # l. 91/1992, art. 3-bis: a list, and a code this index does not hold
+    t = ("agli [cc#art_4|articoli 4], [cc#art_8|8] e [cc#art_9|9 del codice civile] approvato con regio decreto 25 giugno "
+         "1865, n. 2358, e' considerato")
+    assert [r[:2] for r in _coded(t, "1992-02-05")] == [(R.OUTSIDE, 4), (R.OUTSIDE, 8), (R.OUTSIDE, 9)]
+    assert [r[0] for r in _coded("dal [cc|codice civile] approvato con regio decreto 25 giugno 1865, n. 2358")] == [R.OUTSIDE]
 
 
 def test_the_act_whose_title_a_code_is_says_which_code_it_is():
     for t in ("il [c16|decreto legislativo 18 aprile 2016, n. 50], recante \u00ab[c06|Codice dei contratti pubblici]\u00bb;",
               "il [c16|decreto legislativo 18 aprile 2016, n. 50], e successive modificazioni, recante [c06|codice dei contratti pubblici].",
               "il [c16|decreto legislativo 18 aprile 2016, n. 50] ([c06|Codice dei contratti pubblici])",
+              "il [c16|decreto legislativo 18 aprile 2016, n. 50] (nel seguito: \u00ab[c06|Codice dei contratti pubblici]\u00bb)",
+              "del [c16|decreto legislativo 18 aprile 2016, n. 50], di seguito denominato \u00ab[c06|Codice dei contratti pubblici]\u00bb",
               "\u00ab[c06|Codice dei contratti pubblici]\u00bb: il [c16|decreto legislativo 18 aprile 2016, n. 50];"):
         assert {r[0] for r in _coded(t)} == {"c16"}, t
+    t = "il [cpp|decreto del Presidente della Repubblica 22 settembre 1988, n. 447], recante il [cpp|codice di procedura penale]"
+    assert {r[0] for r in _coded(t, "1989-07-28")} == {"cpp"}
 
 
 def test_the_name_three_contracts_codes_share_does_not_say_which():
@@ -911,6 +931,11 @@ def test_the_code_of_1988_named_before_it_was_in_force():
          "22 settembre 1988, n. 447]")
     assert {r[0] for r in _coded(t, "1989-07-28")} == {"cpp"}
     assert [r[0] for r in _coded("a norma del [cpp|codice di procedura penale]", "1989-07-28")] == ["cpp30"]
+    # l. 438/1978, art. 1: the code to come. An act of 1931 calls the code of 1930 new
+    t = "e' delegato ad emanare il nuovo [cpp|codice di procedura penale], di cui alla legge 3 aprile 1974, n. 108"
+    assert [r[0] for r in _coded("all'attuazione del nuovo [cpp|codice di procedura penale]", "1989-06-15")] == ["cpp"]
+    assert _coded(t, "1978-08-01")[0][0] == "cpp"
+    assert [r[0] for r in _coded("secondo il nuovo [cpp|codice di procedura penale]", "1931-09-05")] == ["cpp30"]
     assert [r[:2] for r in _coded("l'[cpp#art_5|articolo 5] del codice di procedura penale", "1975-05-22")] == [("cpp30", 5)]
     assert [r[:2] for r in _coded("l'[cpp#art_5|art. 5 c.p.p.]", "1975-05-22")] == [("cpp30", 5)]
     assert [r[0] for r in _coded("a norma del [cpp|codice di procedura penale]", "1990-01-01")] == ["cpp"]
@@ -923,6 +948,79 @@ def test_the_code_of_1988_named_before_it_was_in_force():
     assert _coded(t, "1950-05-05")[-1][0] == "cpp30"
 
 
+def _written(tmp_path, monkeypatch, commi, day):
+    """What refs.process writes for an act of one article: ([(comma, the code or the act, article, comma cited, how,
+    result)], [the acts its redirect clauses name])."""
+    keys = dict(_CODES, x="legge:%s;77" % day)
+    known, by_dn, by_kyn = {}, {}, {}
+    for name, k in keys.items():
+        kind, date, number = re.split("[:;]", k)
+        arts = {(n, 0, 0, 0): (False, {}, "", {}) for n in range(1, 60)}
+        known[k] = R.ixm.Act(kind, date, number, "Codice", "repealed" if name in ("cpp30", "c16") else "live", "",
+                             [("", arts, 59, 0)])
+        by_dn.setdefault((date, number), []).append(k)
+        by_kyn.setdefault((kind, date[:4], number), []).append(k)
+    monkeypatch.setattr(R, "IX", {"acts": known, "by_dn": by_dn, "by_kyn": by_kyn, "src": {}})
+    read = []
+    for i, text in enumerate(commi):
+        t, tags = _linked(text)
+        read.append({"e": "c%d" % (i + 1), "n": "%d." % (i + 1), "t": t, "r": tags})
+    act = {"key": keys["x"], "title": "Disposizioni varie", "date": day, "mods": [],
+           "parts": [{"name": "", "articles": [{"e": "art_1", "n": "Art. 1.", "c": read}]}]}
+    (tmp_path / "refs").mkdir(exist_ok=True)
+    with gzip.open(tmp_path / "w.jsonl.gz", "wt", encoding="utf-8") as f:
+        f.write(json.dumps(act) + "\n")
+    R.process((str(tmp_path / "w.jsonl.gz"), str(tmp_path / "refs" / "w.jsonl.gz")))
+    names = {v: k for k, v in keys.items()}
+    lines = lambda end: [json.loads(x) for x in gzip.open(tmp_path / "refs" / ("w" + end + ".jsonl.gz"), "rt", encoding="utf-8")]
+    return ([(int(r[3][1:]), names.get(r[4], r[4]), r[6] and r[6][0], r[7] and r[7][0], r[8], r[9]) for r in lines("")],
+            [names.get(r[3], r[3]) for r in lines(".redirects")])
+
+
+def test_the_reader_of_an_act_goes_by_the_words(tmp_path, monkeypatch):
+    # d.lgs. 271/1989, art. 1 c. 2, published as a reference to the repealed code of 1930
+    refs, _ = _written(tmp_path, monkeypatch, [
+        "entrano in vigore contestualmente al [cpp|codice di procedura penale], approvato con [cpp|decreto del Presidente "
+        "della Repubblica 22 settembre 1988, n. 447].", "Si applica l'articolo 5 del codice di procedura penale approvato "
+        "con decreto del Presidente della Repubblica 22 settembre 1988, n. 447.", "Resta fermo il [cpp|codice di procedura "
+        "penale]; si applica l'articolo 9."], "1989-07-28")
+    assert {(r[0], r[1], r[5]) for r in refs if r[0] < 3} == {(1, "cpp", "ok-act"), (2, "cpp", "ok")}
+    assert (3, "cpp30", None, None, "tag-act", "act-repealed") in refs
+    # d.l. 142/2019, art. 1 c. 1-quater, published as a reference to the code of 2006
+    refs, _ = _written(tmp_path, monkeypatch, ["ai sensi del [c06|codice dei contratti pubblici], di cui al decreto legislativo 18 "
+                                               "aprile 2016, n. 50, art. 3, e dell'[c06#art_37-com2|articolo 37 del "
+                                               "codice dei contratti pubblici], di cui al decreto legislativo n. 36 del 2023."], "2019-12-16")
+    assert ("c16", None, "act-repealed") in [(r[1], r[2], r[5]) for r in refs]
+    # the link to another code confirms nothing, and its comma is not taken
+    assert [(r[1], r[2], r[3], r[4]) for r in refs if r[2] == 37] == [("c23", 37, None, "words>tag")]
+
+
+def test_the_same_decree_is_the_one_the_words_named(tmp_path, monkeypatch):
+    same = lambda commi, day: [r[1] for r in _written(tmp_path, monkeypatch, commi, day)[0] if r[2] == 5]
+    code = "secondo il [c06|codice dei contratti pubblici], di cui al decreto legislativo 31 marzo 2023, n. 36;"
+    assert same([code, "ai sensi dell'articolo 5 del medesimo decreto legislativo."], "2024-01-01") == ["c23"]
+    # the name of a code is not "regio decreto": the 1930 code is not the decree meant
+    assert same(["Visto il [tulps|regio decreto 18 giugno 1931, n. 773]; visto il [cpp|codice di procedura penale];",
+                 "ai sensi dell'articolo 5 del medesimo regio decreto."], "1975-05-05") == ["tulps"]
+    assert same(["Visto il [strada-reg|decreto del Presidente della Repubblica 16 dicembre 1992, n. 495]; visto il "
+                 "[cpp|codice di procedura penale];", "ai sensi dell'articolo 5 del medesimo d.P.R."], "1975-05-05") == ["strada-reg"]
+    # an unresolved name may be the decree meant: no act before it is taken in its place
+    assert same(["Visto il [cad|decreto legislativo 7 marzo 2005, n. 82]; visto il [c06|codice dei contratti pubblici];",
+                 "ai sensi dell'articolo 5 del medesimo decreto legislativo."], "2024-01-01") == [R.UNRES]
+
+
+def test_a_redirect_clause_names_the_code_of_the_words(tmp_path, monkeypatch):
+    # d.lgs. 36/2023, art. 226 c. 5
+    t = ("Ogni richiamo in disposizioni vigenti al [c06|codice dei contratti pubblici], di cui al [c16|decreto legislativo 18 "
+         "aprile 2016, n. 50], si intende riferito alle corrispondenti disposizioni del presente decreto.")
+    assert set(_written(tmp_path, monkeypatch, [t], "2023-03-30")[1]) == {"c16"}
+
+
+def test_an_act_that_only_touches_a_code_is_not_the_code():
+    t = "la riforma del [cpp|codice di procedura penale], di cui al [riforma|decreto legislativo 10 ottobre 2022, n. 150]"
+    assert [r[0] for r in _coded(t, "2023-01-01")] == ["cpp", "riforma"]
+
+
 def test_a_title_that_goes_on_is_another_acts():
     t = "dell'art. 286 del testo unico della finanza locale, approvato con regio decreto 14 settembre 1931, n. 1175, e"
     assert [r[:2] for r in _coded(t, "1973-11-05")] == [(R.OUTSIDE, 286)]
@@ -930,6 +1028,8 @@ def test_a_title_that_goes_on_is_another_acts():
     t = ("all'articolo 13 del [registro|testo unico delle disposizioni legislative in materia di imposta di registro] e altri "
          "tributi indiretti, di cui al decreto legislativo 1\u00b0 agosto 2025, n. 123.")
     assert [r[:2] for r in _coded(t, "2026-08-05")] == [("registro25", 13)]
+    t = "alle norme del [registro|testo unico in materia di imposta di registro] e altri tributi indiretti."
+    assert [r[0] for r in _coded(t, "2026-08-05")] == [R.UNRES]
     assert [r[0] for r in _coded("l'art. 15 del testo unico della finanza.")] == ["tuf"]
 
 

@@ -746,9 +746,12 @@ set aside as unresolved when an older act names them, because Normattiva does no
 codes. Normattiva links the name of a code to one act wherever it stands, "codice dei contratti
 pubblici" to D.Lgs. 163/2006, so the words around the name decide: the act named right after it ("di
 cui al decreto legislativo 31 marzo 2023, n. 36", "approvato con ..."), or the one whose title it is
-("n. 50, recante il codice dei contratti pubblici"). Where they name none, that name in an act made
-since 19 April 2016, when a second code took it, is left unresolved. A title that goes on past the
-known name ("testo unico della finanza locale") is another act's.
+("n. 50, recante il codice dei contratti pubblici"). An act that carries the code out does not count
+("norme di attuazione del codice di procedura penale, di cui al decreto legislativo 28 luglio 1989,
+n. 271"), nor one whose title names no code. Where the words name none, "codice dei contratti
+pubblici" in an act made since 19 April 2016, when a second code took the name, is left unresolved,
+unless the title goes on as only that of 2006 does ("relativi a lavori, servizi e forniture"). A few
+titles go on past a known name and are another act's ("testo unico della finanza locale").
 
 ## Which faults are errors to fix
 

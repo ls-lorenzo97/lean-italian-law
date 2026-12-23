@@ -89,6 +89,7 @@ CPC = "regio.decreto:1940-10-28;1443"
 CPP = "decreto.del.presidente.della.repubblica:1988-09-22;447"
 OLD_CPP = "regio.decreto:1930-10-19;1399"
 CPP_IN_FORCE = "1989-10-24"
+CPP_DELEGATED = "1974-04-03"  # l. 108/1974, the first to delegate it: since then "nuovo codice di procedura penale" is this one
 # before these days the name meant the code these replaced (c.c. and c.p.c. of 1865, c.p. of 1889, c.p.p. of
 # 1913), which Normattiva does not serve: the reference is set aside as unresolved
 EARLIER_CODE = {CC: "1942-04-21", CPC: "1942-04-21", CP: "1931-07-01", OLD_CPP: "1931-07-01"}
@@ -430,13 +431,21 @@ _CONTRACTS_2006 = re.compile(r",?\s*(?:relativi\s+a|di)\s+lavori,?\s+servizi\s+e
 # that follows is the one of the rules
 _RULES_OF = re.compile(r"\b(?:regolament\w+|attuazione|attuativ[aei]|esecuzione|coordinamento|transitori[ea])\b(?:(?!\bart(?:icol|\.|t\.))[^;:.])"
                        r"{0,60}$", re.I)
-_TITLE_OF = re.compile(r"[\s,]*(?:e\s+successiv[ei][^;:.()]{0,40},\s*)?(?:(?:recante|concernente|contenente)\s*:?\s*(?:il\s+)?|\(\s*)"
+_TITLE_OF = re.compile(r"[\s,]*(?:e\s+successiv[ei][^;:.()]{0,40},\s*)?(?:(?:recante|concernente|contenente)\s*:?\s*(?:il\s+)?|"
+                       r"\(?\s*(?:nel|di)\s+seguito\s*:?\s*(?:(?:anche\s+)?(?:denominat|indicat|definit)[oa]\s*:?\s*)?(?:il\s+)?|\(\s*)"
                        r"(?:nuovo\s+)?[\"\u00ab\u201c]?\s*$", re.I)
+_A_CODE = re.compile(r"\bcodic[ei]\b|\btest[oi]\s+unic[oi]\b", re.I)
 _MEANS = re.compile(r"[\"\u00bb\u201d]?\s*(?::\s*(?:indica\s+)?(?:il\s+)?|\(\s*)", re.I)  # "«codice ...»: il decreto ..."
 # "codice dei contratti pubblici ..., di cui agli articoli 4 e 17 del decreto legislativo 18 aprile 2016, n. 50"
 _ITS_ARTICLES = re.compile(r",?\s*di\s+cui\s+a(?:ll['\u2019]\s*articolo|gli\s+articoli)\s+\d[\d\s,a-z-]{0,40}?\s(?=del\s)", re.I)
 # the number of an article in a list, and the name after the list: "32, [36], da 59 a 65 e 106 del codice dei contratti pubblici"
 _LIST_OF_CONTRACTS = re.compile(r"(?:(?!\bart(?:icol|t?\.)|\blegge\b|\bdecreto\b)[^;:.()]){0,200}?\b(codice\s+dei\s+contratti\s+pubblici)\b", re.I)
+
+
+def titled(t: str, s: int):
+    """The act whose title starts at s: "decreto legislativo 18 aprile 2016, n. 50 (Codice dei contratti pubblici)"."""
+    before = [m for m in _ACT.finditer(t, max(0, s - 200), s)]
+    return before[-1] if before and _TITLE_OF.fullmatch(t, before[-1].end(), s) else None
 
 
 def coded_act(t: str, s: int, e: int, key: str, ctx):
@@ -458,10 +467,7 @@ def coded_act(t: str, s: int, e: int, key: str, ctx):
         aid = named and _from_match(named)
         if not (named and resolve_key(aid.kind, aid.date, aid.year, aid.number) in CONTRACTS.values()):
             named = None
-    if named is None:
-        before = [m for m in _ACT.finditer(t, max(0, s - 200), s)]
-        if before and _TITLE_OF.fullmatch(t, before[-1].end(), s):
-            named = before[-1]
+    named = named or titled(t, s)
     if named is not None:
         aid = _from_match(named)
         k = resolve_key(aid.kind, aid.date, aid.year, aid.number)
@@ -471,6 +477,9 @@ def coded_act(t: str, s: int, e: int, key: str, ctx):
         k = k or resolve_key(aid.kind, None, (aid.date or "")[:4], aid.number)
         if k not in CONTRACTS.values() and _RULES_OF.search(t, max(0, s - 160), s):
             return key  # the act of the rules that carry the code out
+        if aid.kind == "legge" or k and not _A_CODE.search(IX["acts"][k].title or ""):
+            return key  # "la riforma del codice di procedura penale, di cui al decreto legislativo n. 150 del 2022", or
+            # the law that delegates a code
         return k or OUTSIDE
     if other:
         return UNRES
@@ -495,12 +504,13 @@ def coded_links(t: str, tags: list, ctx) -> list:
                 name = _LIST_OF_CONTRACTS.match(t, e)
                 new = coded_act(t, name.start(1), name.end(), key, ctx) if name else key
             if new == key == CPP and (ctx.act.get("date") or "") < CPP_IN_FORCE:
-                # before 24 October 1989 "codice di procedura penale" is the 1930 code, unless an act of 1988 or
-                # later follows: words put in later
+                # before 24 October 1989 "codice di procedura penale" is the 1930 code, unless the words name an act
+                # of 1988 or later with it, or say "nuovo" since the law that delegated the code of 1988
                 link = name and _LINK.match(t, e)
-                act = link and _ACT.match(t, link.end())
+                act = link and _ACT.match(t, link.end()) or name and titled(t, name.start())
                 aid = act and _from_match(act)
-                if not (act and str(aid.date or aid.year) >= "1988"):
+                to_come = name and (ctx.act.get("date") or "") >= CPP_DELEGATED and re.search(r"\bnuovo\s+$", t[:name.start()], re.I)
+                if not (to_come or act and str(aid.date or aid.year) >= "1988"):
                     new = OLD_CPP
             if new != key:
                 h = f"={new}|{frag}|{info}"
@@ -560,6 +570,9 @@ def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
                 return COST(), ("named", "Cost."), am.end()
             if key == SELF:
                 return SELF, ("named", am.group(0)), am.end()
+            link = cite_link(t, am.end()) if key in EARLIER_CODE or key == CPP else None
+            if link:
+                return link  # "codice civile approvato con regio decreto 25 giugno 1865, n. 2358"
             key = dated_code(key, ctx)
             if key == UNRES:
                 return UNRES, ("earlier code", am.group(0)), am.end()  # a 1914 "Codice di procedura civile": 1865's
@@ -881,7 +894,9 @@ def own_has(ctx: Ctx, d) -> bool:
 def record_mentions(ctx: Ctx, ci: int, t: str, tags: list) -> None:
     for s, e, h in tags:
         key, frag, info = href_act(h)
-        kind = key if h.startswith("=") else info
+        # a code's name does not say "regio decreto": the 1930 code is named by its number or not at all. A name left
+        # unresolved keeps the kind of its link, and "medesimo decreto legislativo" after it stays unresolved
+        kind = info if key == UNRES or not h.startswith("=") else "" if key == OLD_CPP else key
         ctx.mentions.append((ci, s, key, kind.split(":")[0] if ":" in kind else ""))
     for m in _ACT.finditer(t):
         aid = _from_match(m)
