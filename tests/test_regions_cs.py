@@ -388,6 +388,44 @@ def test_puglia_notes_and_text_inside_the_heading():
     assert a["c"][0]["notes"] == ["Parole sostituite dalla l.r. 5/93, art. 1."]
 
 
+def test_the_index_of_a_budget_law_is_skipped():
+    # l.r. Lazio 28/2019 and 17/2016: the index names the commi of article 3, more than six lines for one article, or in heads
+    # of its own; the law was all in the last line of the index
+    text = ["Art. 1", "(Leggi di spesa)", "1. Primo.", "Art. 2", "(Imposte)", "1. Primo.", "Art. 3", "(Disposizioni varie)", "1. Primo.", "2. Secondo.",
+            "Art. 4", "(Entrata in vigore)", "1. Oggi."]
+    lines = [f"comma {n} Modifiche alla l.r. {n}/2010" for n in range(1, 30)]
+    for index in (["S O M M A R I O", "Art. 1 (Leggi di spesa)", "Art. 2 (Imposte)", "Art. 3 (Disposizioni varie)", *lines, "Art. 4 (Entrata in vigore)"],
+                  ["Sommario", "Art. 1 (Leggi di spesa)", "Art. 2 (Imposte)", *("Art. 3 " + t for t in lines), "Art. 3 comma 30 (Entrata in vigore)"]):
+        pre, arts = C.articles_from_blocks(B("Legge di stabilità", *index, *text))
+        assert [(a["n"], a["h"], len(a["c"])) for a in arts] == [
+            ("Art. 1", "Leggi di spesa", 1), ("Art. 2", "Imposte", 1), ("Art. 3", "Disposizioni varie", 2), ("Art. 4", "Entrata in vigore", 1)]
+        assert len(pre) == 1 + len(index)
+
+
+def test_a_comma_number_alone_on_its_line():
+    # l.r. Lazio 17/2016, art. 3: 160 commi in one
+    link = {"t": "La l.r. 2/2010 si applica.", "r": [[3, 14, "x"]], "cls": ""}
+    c = C.split_commi(B("1.", "Primo.", "1 bis.") + [link] + B("a) punto", "2.", "sotto il numero", "3."))
+    assert [(x["n"], x["t"]) for x in c] == [
+        ("1.", "Primo."), ("1 bis.", "La l.r. 2/2010 si applica.\na) punto\n2.\nsotto il numero\n3.")]
+    assert [c[1]["t"][a:b] for a, b, _ in c[1]["r"]] == ["l.r. 2/2010"]
+    # the heading before a "1." alone: l.r. Lazio 24/2003, art. 3
+    _, arts = C.articles_from_blocks(B("Art. 3", "(Disposizioni finanziarie", "e urgenza)", "1.", "Primo."))
+    assert [(a["h"], [c["n"] for c in a["c"]]) for a in arts] == [("Disposizioni finanziarie e urgenza", ["1."])]
+    # repealed commi: l.r. Lazio 17/2016, art. 3, l.r. Friuli-Venezia Giulia 20/2015, art. 3, and l.r. Lazio 17/2004, art. 8
+    c = C.split_commi(B("1. Primo.", "2.", "(1.1)", "3.", "( ABROGATO )", "4.", "5.", "6. Sesto.", "7."))
+    assert [(x["n"], x["t"]) for x in c] == [
+        ("1.", "Primo."), ("2.", "(1.1)"), ("3.", "( ABROGATO )"), ("4.", ""), ("5.", ""), ("6.", "Sesto."), ("7.", "")]
+
+
+def test_a_number_alone_on_its_line_that_is_not_a_commas():
+    # l.r. Puglia 4/2003, art. 52: the quoted "5 bis." has no marks, and comma 2 of the law was lost; a cell of a table, l.r. Puglia
+    # 31/1982, art. 9; the head of a quoted article, l.r. Lazio 7/2017, art. 10; a comma in an open quotation
+    for lines in (["sono aggiunti i seguenti:", "5 bis.", "Qualora."], ["III qualifica", "10.", "Custode"], ["è aggiunto il seguente:", "1.", "\"Art. 1 quater"],
+                  ["è inserito: “1. Citato.", "2.", "Citato.”"]):
+        assert [x["n"] for x in C.split_commi(B("1. Dopo il comma 5", *lines, "2. Il comma 4 è abrogato."))] == ["1.", "2."], lines
+
+
 def test_puglia_heading_on_more_lines():
     # l.r. Puglia 42/2008, art. 12 (#51); a decision printed under the heading is a note, not the heading
     def first(heading, *more):
