@@ -165,7 +165,7 @@
    "note": ""
   },
   {
-   "key": "regio.decreto:1910-04-28;204~ann2~art101->legge:1896-06-04;183~art31",
+   "key": "regio.decreto:1910-04-28;204~ann1~art101->legge:1896-06-04;183~art31",
    "pattern": "deadline",
    "verdict": "confirmed",
    "note": ""
@@ -309,7 +309,7 @@
    "note": ""
   },
   {
-   "key": "regio.decreto:1933-08-31;1592~ann2~art313->regio.decreto:1923-09-30;2102",
+   "key": "regio.decreto:1933-08-31;1592~ann1~art313->regio.decreto:1923-09-30;2102",
    "pattern": "closed class",
    "verdict": "confirmed",
    "note": ""
@@ -333,7 +333,7 @@
    "note": ""
   },
   {
-   "key": "regio.decreto:1934-07-12;2312~ann2~art66->regio.decreto.legge:1925-04-19;561~art37",
+   "key": "regio.decreto:1934-07-12;2312~ann1~art66->regio.decreto.legge:1925-04-19;561~art37",
    "pattern": "closed class",
    "verdict": "confirmed",
    "note": ""
@@ -357,7 +357,7 @@
    "note": ""
   },
   {
-   "key": "regio.decreto:1934-07-12;2312~ann2~art66->regio.decreto.legge:1925-04-19;561~art44",
+   "key": "regio.decreto:1934-07-12;2312~ann1~art66->regio.decreto.legge:1925-04-19;561~art44",
    "pattern": "closed class",
    "verdict": "confirmed",
    "note": ""
@@ -393,7 +393,7 @@
    "note": ""
   },
   {
-   "key": "decreto.del.presidente.della.repubblica:1991-02-12;171~ann2~art19->legge:1983-03-29;93~art13",
+   "key": "decreto.del.presidente.della.repubblica:1991-02-12;171~ann1~art19->legge:1983-03-29;93~art13",
    "pattern": "past years",
    "verdict": "confirmed",
    "note": ""
@@ -417,7 +417,7 @@
    "note": ""
   },
   {
-   "key": "decreto.del.presidente.della.repubblica:1991-02-12;171~ann2~art40->decreto.del.presidente.della.repubblica:1967-11-23;1318~art51",
+   "key": "decreto.del.presidente.della.repubblica:1991-02-12;171~ann1~art40->decreto.del.presidente.della.repubblica:1967-11-23;1318~art51",
    "pattern": "past years",
    "verdict": "confirmed",
    "note": ""

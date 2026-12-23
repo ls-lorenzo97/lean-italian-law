@@ -407,7 +407,7 @@ What each source holds, counted on its laws (regulations and decrees are numbere
 | cites a comma the article does not have | regional law | 0 | 0 | 9 | 9 | 9 |
 | cites a comma the article does not have | state act | 0 | 0 | 11 | 11 | 9 |
 
-Judged references: 346,508 (283,970 to an article or comma that is there, 36,591 to a live act as a whole).
+Judged references: 346,496 (283,958 to an article or comma that is there, 36,591 to a live act as a whole).
 
 Reported apart, not in the headline:
 
