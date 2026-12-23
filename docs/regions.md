@@ -125,6 +125,16 @@ its state repeal for a while. The checks read the state act as Normattiva gives 
 - A law whose source runs the next article into a comma (an "Art. 12" heading inside the text
   of article 11, outside quotation marks): its articles are not all there, so a reference to an
   article it lacks is "unknown". An article the source gives as "(Omissis)" has no known commi.
+- A law whose source has a quotation mark too few or too many. A number in an open quotation is of
+  the quoted text; the converters take it as the law's own when it follows the last one read and
+  the quotation is never closed, or when it does not go on from the quoted numbers and no later
+  number outside is the same. Where the quotation is never closed and the comma replaces or adds a
+  text ("è sostituito dal seguente: «Art. 5"), the commi after it are the quoted ones when they go
+  on from the quoted numbers to the end of the article, or when the last of them ends with the
+  mark that closes the quotation (own_numbers and still_quoted in tools/regions/common.py). Some
+  quoted commi are still read as the law's: where the source has no opening mark, where the quoted
+  text opens with words, and in an amendment inside a quoted article. Veneto's converter has a rule
+  of its own, which was not changed.
 - A law whose source leaves out articles below its last one (Toscana drops the chapters a later
   law repealed, "Legge parzialmente abrogata con ..."): a reference to an article it lacks is
   "unknown", not "article missing".

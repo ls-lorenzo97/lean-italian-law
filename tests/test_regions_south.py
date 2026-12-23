@@ -33,6 +33,44 @@ def test_quoted_comma_stays_in_the_amending_comma():
     assert "3-ter. Secondo." in c[0]["t"]
 
 
+def test_a_quotation_never_closed_does_not_hide_the_next_commi():
+    # l.r. Calabria 8/2010, art. 14: a mark too few in comma 1, and commi 2 to 7 were in it (#39)
+    c = sc.split_commi(["1. I giovani del Programma Stages\" di cui alla legge.", "2. Il Consiglio provvede.", "3. La Regione indice."], "art_14")
+    assert [x["n"] for x in c] == ["1.", "2.", "3."]
+    paras = ["1. Primo.", "2. Il comma 3 è sostituito dal seguente:", "“3. La Giunta “regionale” provvede.", "5. Un numero della legge modificata.",
+             "3. Terzo:", "1) un punto;", "4. Quarto: “4 bis. Citato.", "5. Citato.”", "5. Quinto."]
+    c = sc.split_commi(paras, "art_1")
+    assert [x["n"] for x in c] == ["1.", "2.", "3.", "4.", "5."]
+    assert c[1]["t"].endswith("5. Un numero della legge modificata.") and c[2]["t"] == "Terzo:\n1) un punto;"
+    # closed by a mark too many of a later comma: the next number outside skips one
+    c = sc.split_commi(["1. È inserito: «2. Citato.", "2. Secondo.", "3. Terzo.»", "4. Quarto."], "art_1")
+    assert [x["n"] for x in c] == ["1.", "2.", "3.", "4."]
+    # a quotation closed where it should be is one text
+    c = sc.split_commi(["1. È inserito: «1. Citato.", "2. Citato.»", "2. Secondo.", "3. È inserito: «3. Citato.", "4. Citato.»"], "art_1")
+    assert [x["n"] for x in c] == ["1.", "2.", "3."]
+
+
+def test_the_commi_of_a_quoted_article_with_straight_marks():
+    # l.r. Calabria 34/2010, art. 34: the article quoted in comma 1 has commi 1 to 8, with names in the same marks (#39)
+    c = sc.split_commi(["1. L'articolo 7 è sostituito dal seguente: \"1. La gestione è affidata all'associazione \"Amici della Terra\" riconosciuta.",
+                        "2. L'Ente predispone lo Statuto.", "8. Il Programma è trasmesso al Dipartimento \"Politiche dell'Ambiente\", con le risorse.\"",
+                        "9. Dopo l'articolo 7 è inserito il seguente: \"Per quanto non previsto.\"",
+                        "10. Il comma 4 è sostituito dal seguente: \"Il bilancio.\""], "art_34")
+    assert [x["n"] for x in c] == ["1.", "9.", "10."]
+
+
+def test_quoted_commi_that_do_not_go_on_from_the_quoted_ones():
+    # l.r. Sardegna 8/2025, art. 13: comma 1 of the second quoted article has no number, and "2." comes after "3."
+    c = sc.split_commi(["1. Dopo l'articolo 37 sono inseriti i seguenti articoli:", "\"Art. 37 bis (Centro)", "2. Il centro è istituito.", "3. Il direttore è nominato.",
+                        "Art. 37 ter (Dipartimento)", "2. Il dipartimento opera.", "3. Il direttore è scelto.\"."], "art_13")
+    assert [x["n"] for x in c] == ["1."]
+    # l.r. Basilicata 8/2001, art. 12: the clause names the commi it quotes; not so for one that names others
+    text = ["1. Primo.", "2. Secondo.", "3. I commi 1 e 4 dell'art. 3 sono così modificati:", "\"1. La Commissione.", "4. Le funzioni di segretario.\"."]
+    assert [x["n"] for x in sc.split_commi(text, "art_12")] == ["1.", "2.", "3."]
+    text[2] = "3. I commi 1 e 2 dell'art. 3 sono così modificati:"
+    assert [x["n"] for x in sc.split_commi(text, "art_12")] == ["1.", "2.", "3.", "4."]
+
+
 def test_unnumbered_paragraphs_are_commi():
     paras = ["Primo comma senza numero.", "Secondo comma:", "a) lettera;", "Terzo."]
     c = sc.split_commi(paras, "art_2")
@@ -325,6 +363,17 @@ def test_gu_regulation_decree_and_annex():
     assert ann["articles"][0]["e"].startswith("allegato__art_1")
     assert ann["articles"][0]["c"][0]["t"] == "Lo stemma della regione sara' riprodotto:\nsugli atti ufficiali;"
     assert ann["articles"][1]["h"] == "Sigilli"
+
+
+def test_gu_regulation_after_a_quotation_never_closed():
+    # reg. Sicilia 28/1998: articles 2 and 3 were in the quotation that article 1 opens and does not close (#39)
+    import gu_regolamenti as G
+    items = [("Art. 1.", True), ("1. Il comma 2 e' sostituito dal seguente: \"2. Citato.", False), ("Art. 2.", True), ("1. Secondo.", False),
+             ("Art. 3.", True), ("1. E' inserito il seguente:", False), ("Art. 9", False), ("1. Citato.", False), ("Art. 4.", True), ("1. E' inserito: \"Art. 5", False),
+             ("Art. 6.", True), ("1. Citato.\"", False), ("Art. 5.", True), ("1. Ultimo.", False)]
+    _, arts, _ = G.articles(items)
+    assert [a["n"] for a in arts] == ["Art. 1", "Art. 2", "Art. 3", "Art. 4", "Art. 5"]
+    assert arts[3]["c"][0]["t"].endswith("Art. 6.\n1. Citato.\"")
 
 
 def test_calabria_act_in_one_block():

@@ -30,6 +30,7 @@ import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import common  # noqa: E402
 import southcommon as sc  # noqa: E402
 
 G = "https://www.gazzettaufficiale.it"
@@ -122,14 +123,26 @@ def lines_of(pre):
     return [(" ".join(t.split()), c) for t, c in out]
 
 
+def article_heads(items) -> set:
+    """The paragraphs that are only "Art. N." (centred, or at column 0 in some acts) and not of a
+    quoted text: in an open quotation, or at column 0 after a line that ends with a colon."""
+    numbers = []
+    for i, (t, centred) in enumerate(items):
+        after_colon = any(numbers) and not centred and items[i - 1][0].endswith(":")
+        d = ART.match(t) and not after_colon and (sc.desig_of(t) or (1, 0))
+        numbers.append((d[0], d[1]) if d else None)
+    start = next((i for i, n in enumerate(numbers) if n), 0)
+    own = common.own_numbers(numbers[start:], [t for t, _ in items[start:]], sc.marks_open, starts=common.QUOTED_HEAD)
+    return {start + i for i in own}
+
+
 def articles(items, eid_prefix=""):
     """[(text, centred)] -> (head lines, articles, gone)."""
     lay = sc.Layout()
     want_heading = False
-    for t, centred in items:
-        prev = lay.arts[-1]["p"] if lay.arts else []
-        quoted = bool(prev) and (sc.quote_open(" ".join(prev)) or (not centred and prev[-1].rstrip().endswith(":")))
-        if ART.match(t) and not quoted:  # a paragraph that is only "Art. N." (centred, or at column 0 in some acts)
+    heads = article_heads(items)
+    for i, (t, centred) in enumerate(items):
+        if i in heads:
             lay.article({"n": t.rstrip(" ."), "h": "", "p": []})
             want_heading = True
             continue
