@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.dirname(HERE))
 from copies import law_once  # noqa: E402
-from desig import parse_desig  # noqa: E402
+from desig import LATIN_RE, parse_desig  # noqa: E402
 
 RAW = os.path.join(ROOT, "data", "raw", "regions")
 MODEL = os.path.join(ROOT, "data", "model", "regions")
@@ -80,6 +80,35 @@ def desig(label: str):
         return list(parse_desig(s))
     except (ValueError, KeyError):
         return None
+
+
+# "Art. 36 ter 1", "Art. 1 bis 1.10": an article put in between "36 ter" and "36 quater", with its second suffix written
+# apart (Trento, Toscana). Written "36 ter.1", tools/desig.py and tools/cite.py read it
+_SUFFIXED = rf"\d+[ \xa0\-]*(?:{LATIN_RE})\b"
+_TWO = re.compile(rf"(\d+[ \xa0\-]*(?:{LATIN_RE}))[ \xa0]?(\d{{1,2}})(?:\.(\d{{1,2}}))?", re.I)
+_ITEM = rf"\d+(?:[ \xa0\-]*(?:{LATIN_RE})\b(?:\.\d+(?:/\d+)?)?)?"
+# cited: not the ordinal of a comma ("5 bis 1 comma"), a list with a comma left out ("8 bis 9, 10", "14 quater 14 quinquies"),
+# or, after a heading, the number of its first comma ("Art. 68-bis 1. Il servizio ...")
+_CITED_TWO = re.compile(rf"((?P<art>articol[oi]|\bartt?\.)\s*(?:{_ITEM}\s*(?:,|\be\b|\bed\b|\bo\b)\s*)*{_SUFFIXED})[ \xa0]([1-8])(?:\.(\d{{1,2}}))?"
+                        rf"(?![\d/°ºª]|\s+\d|\s+(?:{LATIN_RE})\b|\s*comm[ai]\b(?!\s+\d))(?P<dot>\.\s)?", re.I)
+
+
+def join_suffixes(t: str) -> str:
+    """The citations of t with the second suffix of an article joined to the first, "36 ter 1" -> "36 ter.1" and
+    "1 bis 1.10" -> "1 bis.1/10": as long as t, so that its links keep their places."""
+    def joined(m):
+        if m["dot"] and m["art"] == "Art.":
+            return m[0]
+        return f"{m[1]}.{m[3]}" + (f"/{m[4]}" if m[4] else "") + (m["dot"] or "")
+    while (u := _CITED_TWO.sub(joined, t)) != t:
+        t = u
+    return t
+
+
+def desig_of(art: dict):
+    """The number of a parsed article, from its heading where that has two suffixes."""
+    two = _TWO.fullmatch(_ART_LABEL.sub(r"\1", art.get("n") or "").strip())
+    return desig(f"{two[1]}.{two[2]}" + (f"/{two[3]}" if two[3] else "")) if two else art.get("d")
 
 
 # --- a small HTML tree -----------------------------------------------------------------------

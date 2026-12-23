@@ -62,6 +62,13 @@ Demetra marks a comma or an article inserted later ("1 bis", "Art. 10 ter") by i
 only, without the anchor the others carry: each such number starts a comma or an article of its
 own, instead of running into the one before it.
 
+Trento and Toscana, and at times other Regions, write apart the second suffix of an article put in
+between two others: "Art. 36 ter 1" stands between "36 ter" and "36 quater", "Art. 1 bis 1.10"
+after "1 bis 1". Such a number is read as "36 ter.1", in the headings and in the words that cite an
+article, which are written so in Friuli Venezia Giulia too. Left alone are the number of a comma
+("comma 4 bis 1", "art. 5 bis, 1° comma"), a list that lost a comma ("artt. 40, 41 bis 49") and the
+number of the first comma after a heading ("Art. 68-bis 1. Il servizio ...").
+
 Lazio gives two long laws over two pages each ("(artt. 1-90)" and "(artt. 91-209)"): the two pages
 are one law, with the articles of both. When two pages share a key but differ in status or title,
 the repealed one is kept (Lazio 1982/60: the same law, one page with the note of its repeal).

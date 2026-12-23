@@ -515,8 +515,9 @@ def table(t: str) -> bool:
 
 
 def clean(t: str) -> str:
-    """The state cleaning, and a table blanked (same length, so link offsets still hold)."""
-    return " " * len(t) if table(t) else STATE_CLEAN(t)
+    """The state cleaning, a table blanked, and an article with two suffixes written as the reader of citations knows it
+    (same length, so link offsets still hold)."""
+    return " " * len(t) if table(t) else common.join_suffixes(STATE_CLEAN(t))
 
 
 STATE_CLEAN = R.clean

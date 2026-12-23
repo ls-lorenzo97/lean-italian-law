@@ -104,7 +104,7 @@ def act_of(a: dict):
             # "5 ter)": a comma number with a bracket for the dot
             x["c"] = [{**c, "n": re.sub(r"\)\s*$", ".", c["n"])} if re.match(r"^\d+(?:\s*[a-z]+)?\s*\)\s*$", c.get("n") or "") else c
                       for c in x["c"]]
-            arts.append(x)
+            arts.append({**x, "d": common.desig_of(x)})
         am = stix.article_map(arts)
         for lo, hi, note in p.get("gone", []):
             note = repeal_part(note)

@@ -755,6 +755,44 @@ def test_a_provinces_legge_regionale_is_a_law_of_trentino_alto_adige(monkeypatch
     assert RR.act_hook("legge provinciale 12 agosto 1972, n. 10, con esclusione", 0, ctx, 0)[0] == own
 
 
+def test_an_article_with_two_suffixes_written_apart_has_its_number():
+    # l.p. Trento 4/1998, l.r. Toscana 32/2002: "Art. 1 bis 1.10" had no number, and l.r. Sardegna 8/2016 had two
+    # articles 14 ter (#47)
+    arts = [{**_art(1, ["1."]), "n": n, "d": d} for n, d in (("Art. 36 ter", [36, 3, 0, 0]), ("Art. 36 ter 1", None), ("Art. 1 bis 1.10", None),
+                                                             ("Art. 14 ter 2", [14, 3, 0, 0]), ("Articolo 33-bis 1.", None), ("Art. 9", [9, 0, 0, 0]),
+                                                             ("25 bis 2", None), ("Art. 6 bis1", None))]
+    assert set(RI.act_of(_act(arts)).parts[0][1]) == {(36, 3, 0, 0), (36, 3, 1, 0), (1, 2, 1, 10), (14, 3, 2, 0), (33, 2, 1, 0), (9, 0, 0, 0),
+                                                 (25, 2, 2, 0), (6, 2, 1, 0)}
+
+
+@pytest.mark.parametrize("t, want", [
+    ("dall'articolo 36 ter 1 della legge provinciale n. 23 del 1990", ["36 ter.1"]),
+    ("dell'articolo 1 bis 1, comma 3, e dell'articolo 1 bis 1.10.", ["1 bis.1", "1 bis.1/10"]),
+    ("gli articoli 6, 6 bis, 6 ter, 6 ter 1, 16 e 18 bis 2 della legge", ["6 ter.1", "18 bis.2"]),
+    ("all'art. 9-bis 1 della legge; l'articolo 82 undecies 1; b)", ["9-bis.1", "82 undecies.1"]),
+    ("ai sensi dell'articolo 35 bis 1. In tali casi; l'art. 416 bis 1 comma 1 c.p.", ["35 bis.1", "416 bis.1"]),
+    # commi, the number of a comma after a heading, lists with a comma left out, "1 comma"
+    ("all'articolo 84, comma 4 bis 1", []), ("articoli 36 ter, 1 e 2", []), ("Art. 68-bis 1. Il servizio per la promozione", []),
+    ("articoli 14, 14 ter, 14 quater 14 quinquies", []), ("artt. 39-39 bis 9 5 1 12 2", []), ("artt. 40, 41 bis 49", []),
+    ("dell'art. 5 bis 1° comma", []), ("dell'art. 5 bis 1 comma", []), ("dell'articolo 5 bis 3/2001", []), ("articoli 7, 8, 8 bis 9, 10", []),
+    ("artt. 8 bis 5 12 14", []), ("gli articoli 14 ter 7 quinquies e 8", []),
+])
+def test_a_citation_of_an_article_with_two_suffixes(t, want):
+    got = common.join_suffixes(t)
+    assert len(got) == len(t)  # the links of the text keep their places
+    assert re.findall(r"\d+[ -]\w+\.\d(?:/\d+)?", got) == want
+
+
+def test_the_regional_reading_finds_an_article_with_two_suffixes(monkeypatch):
+    key = "legge.provinciale.provincia.trento:1990-08-06;23"
+    monkeypatch.setattr(RR.R, "IX", {"acts": {key: None}, "by_dn": {}, "by_kyn": {}})
+    raw = "ai sensi dell'articolo 36 ter 1, comma 2, della legge provinciale n. 23 del 1990"
+    s, t = raw.index("legge"), RR.clean(raw)
+    ctx = RR.R.Ctx({"key": "legge.provinciale.provincia.trento:2006-06-16;3", "date": "2006-06-16"}, 0, {}, set())
+    refs = RR.R.extract(ctx, 0, t, [[s, len(raw), f"={key}||"]])
+    assert [(r["key"], tuple(r["d"]), r["comma"]) for r in refs] == [(key, (36, 3, 1, 0), (2, 1))] and len(t) == len(raw)
+
+
 def test_a_trento_comma_4_bis_1_is_not_comma_4_bis():
     assert RR.comma_of(", comma 4 bis 1.") is None
     assert RR.comma_of(", comma 4 bis, della legge") == (4, 2)
