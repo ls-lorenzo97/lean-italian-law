@@ -63,7 +63,8 @@ _PLAIN = rf"\d+(?:\s+ed?\s+\d+)?\s*comm[ai]\b(?!\s*(?:{_SAID}))"
 _NO_DIVISION = (rf"(?!{_ORDINALS}\s*(?:{_COMMA_WORD}|"
                 rf"(?:capovers[oi]|cpv|period[oi]|aline[ae]|part[ei]|paragraf[oi])\b)|{_PLAIN})")
 _CITE = re.compile(
-    rf"\b(?:articol[oi]|artt?\.)\s*"
+    # "allart. 10", "dellart. 3": the apostrophe is lost in some sources, mostly the Apulian one
+    rf"(?:\b|(?<=\ball)|(?<=\bdell)|(?<=\bdall)|(?<=\bnell)|(?<=\bsull))(?:articol[oi]|artt?\.)\s*"
     rf"(?:(?P<from>da\s+(?P<lo>\d+)\s+a\s+(?P<hi>\d+)\b)"
     rf"|(?P<list>{NUM}(?:\s*(?:,|\be\b|\bed\b|\bo\b)\s*{_NO_DIVISION}{NUM})*))",
     re.I)

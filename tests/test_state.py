@@ -1489,9 +1489,53 @@ def test_a_link_on_the_name_of_an_act_belongs_to_the_article_before_it():
                    ("della " + _NAME5,)):
         for twice in (False, True):
             assert _links(t, *pieces, twice=twice) == one, (pieces, twice)
+    assert _links(t, "legge", "n. 5") == one  # two links on one name, with words not linked between them
     # a link to the same act further on is a reference of its own
     t = "Si applica l'articolo 3 della legge 10 gennaio 1990, n. 5, e resta ferma la l. 5/1990."
     assert _links(t, _NAME5, "l. 5/1990") == one + [(_LAW5, "tag-act", "l. 5/1990")]
+    # so is a link to another act that stands on the words
+    to8 = "/akn/it/act/legge/stato/1991-03-01/8/!main"
+    assert _links("Si applica l'articolo 3 della predetta legge 10 gennaio 1990, n. 5.", (_NAME5, to8)) == [
+        (_LAW5, "text", "3"), ("legge:1991-03-01;8", "tag-act", _NAME5)]
+    # an act that is not in the corpus: the words confirm nothing
+    assert _links("Si applica l'articolo 3 della legge 3 marzo 1992, n. 9.",
+                  ("legge 3 marzo 1992, n. 9", "/akn/it/act/legge/stato/1992-03-03/9/!main")) == [(R.OUTSIDE, "tag", "3")]
+    # the act a list hangs on, whose link runs past the words that name it up to the colon
+    t = "Sono abrogate le seguenti disposizioni della legge 10 gennaio 1990, n. 5, sui comuni:\na) articolo 2;\nb) articolo 3;"
+    assert (_LAW5, "lead-in", "3") in _links(t, _NAME5 + ", sui comuni")
+
+
+def test_the_link_an_article_does_not_start_on_belongs_to_it_too():
+    # "della predetta [legge ...]", "della[ legge ...]": the words were read and the link was not marked as theirs
+    for t, name in (("Si applica l'articolo 3 della predetta legge 10 gennaio 1990, n. 5.", _NAME5),
+                    ("Si applica l'articolo 3 della legge 10 gennaio 1990, n. 5.", " " + _NAME5)):
+        assert [r[0] for r in _links(t, name)] == [_LAW5], t
+    # the law named before the article and linked there is another reference
+    t = "La legge 10 gennaio 1990, n. 5, si applica; vale l'articolo 3 della predetta legge 10 gennaio 1990, n. 5."
+    assert len(_links(t, _NAME5)) == 2
+
+
+def test_an_article_read_by_its_link_alone_is_read_with_the_words_after_it():
+    # reg. Puglia 3/2004, art. 6: "allart.[10] della [l.r. n.42/80.]", an apostrophe lost in the source
+    t = "Si applica allart.3 della legge 10 gennaio 1990, n. 5."
+    s, n = t.index("3"), t.index("legge")
+    assert [r[:2] for r in _read(t, [[s, s + 1, _TO_LAW5 + "#art_3"], [n, n + len(_NAME5), _TO_LAW5]])] == [(_LAW5, "tag+text")]
+    assert [r[0] for r in _articles("Allart. 1, dellart. 3, comma 2, dallart. 6, sullart. 7 e nellarticolo 4; il quart. 5 no.")] == ["1", "3", "6", "7", "4"]
+
+
+def test_an_article_is_not_of_the_act_that_a_conjunction_adds():
+    # d.l. 376/1975: "ai sensi del citato articolo 1 e della legge 22 ottobre 1971, n. 865": two things are cited (#15)
+    for before in ("citato articolo 1 e", "articolo 1, comma 2, nonché", "articolo 1, lettera b), o", "articolo 1, lettere a) ed"):
+        t = f"Si provvede ai sensi dell'{before} della {_NAME5}."
+        assert _read(t, []) == [(R.UNRES, "chain", "1")], before
+        assert _links(t, _NAME5) == [(R.UNRES, "chain", "1"), (_LAW5, "tag-act", _NAME5)], before
+    # "lettera e" is a letter, and the preposition "del" of the article's own comma does not end the list
+    for before in ("articolo 1, lettera e", "articolo 1, comma 2, lett. e", "articolo 1, lettere c, d, e"):
+        t = f"Si provvede ai sensi dell'{before} della {_NAME5}."
+        assert _read(t, []) == [(_LAW5, "text", "1")], before
+        assert _links(t, _NAME5) == [(_LAW5, "tag+text", "1")], before
+    # the act itself, named after a conjunction, takes nothing from the article: it is still this act's
+    assert _read("Ai fini dell'articolo 1 e del presente capo.", []) == [(R.SELF, "named", "1")]
 
 
 def test_a_link_whose_words_do_not_name_its_act_is_not_read_with_them():
@@ -1510,6 +1554,9 @@ def test_the_link_on_an_article_does_not_undo_the_words_and_the_link_on_the_act(
     s, n = t.index("3"), t.index("legge")
     to8 = "/akn/it/act/legge/stato/1991-03-01/8/!main#art_3"
     assert [r[:2] for r in _read(t, [[s, s + 1, to8], [n, n + len(_NAME5), _TO_LAW5]])] == [(_LAW5, "words>tag")]
+    # nor does a link that said another act and was corrected ("="), and one that names the act adds nothing
+    for h in ("=" + _LAW5 + "|art_3|law 8", _TO_LAW5 + "#art_3"):
+        assert [r[:2] for r in _read(t, [[s, s + 1, h], [n, n + len(_NAME5), _TO_LAW5]])] == [(_LAW5, "tag+text")], h
 
 
 def test_only_what_stands_between_the_pieces_parts_two_links():
@@ -1555,9 +1602,9 @@ def test_a_short_name_and_the_full_one_after_di_cui_al_are_one_reference():
     # Normattiva's link leaves out the end of the name of the 2006 code (d.l. 50/2022, art. 26)
     t = "Si applica il codice dei contratti pubblici relativi a lavori, servizi e forniture di cui alla " + _NAME5 + "."
     assert [r[:2] for r in _links(t, "codice dei contratti pubblici", _NAME5)] == [(_LAW5, "tag-act")]
-    # an article that took its act from the short name leaves the full one, which still names the act
+    # an article takes its act from both names, and the full one is not a second reference (#15)
     t = "Si applica l'articolo 3 dello statuto dei lavoratori, di cui alla " + _NAME5 + "."
-    assert [r[:2] for r in _links(t, "statuto dei lavoratori", _NAME5)] == [(_LAW5, "tag"), (_LAW5, "tag-act")]
+    assert [r[:2] for r in _links(t, "statuto dei lavoratori", _NAME5)] == [(_LAW5, "tag+text")]
 
 
 def test_whole_links_gives_each_link_once_in_the_order_of_the_source():

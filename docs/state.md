@@ -776,7 +776,10 @@ one reference.
 
 A link of Normattiva on the name of an act is read with the words it stands on. Where they name the
 same act, the reference rests on both and its faults are judged. Where the words say nothing, or
-another act, the link is not enough by itself and the fault is left unresolved.
+another act, the link is not enough by itself and the fault is left unresolved. A link on the name of
+the act a cited article belongs to is part of that reference, not a second one to the act. In "article
+1 and of law X" the law is another thing cited: the article is left unresolved, and the law is read by
+its own link.
 
 ## Which faults are errors to fix
 
