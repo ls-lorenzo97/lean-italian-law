@@ -771,3 +771,38 @@ def test_comma_01_of_a_regional_law_is_not_comma_1():
                               ("al comma 01 bis dell'articolo 5", (1, 1), None)):
         assert RR.tag_comma(words, 0, len(words), link) == kept, (words, link)
     assert RR.frag_of("art30-com01") == "art_30-com01"
+
+
+def test_an_article_of_trento_that_repeals_is_not_a_repealed_one():
+    # l.p. 20/2012, art. 36: the site prints "omissis" and a note that says what the article did (#46)
+    from regions import trento
+    omitted = lambda *notes: {"n": "Art. 36", "d": [36, 0, 0, 0], "h": "omissis", "c": [], "notes": list(notes)}
+    def settled(art):
+        trento.settle(art)
+        return art.get("x", False), art.get("omissis", False), art.get("note")
+    repeals = "Articolo abrogativo dell'art. 52 della l.p. 28 marzo 2009, n. 2."
+    assert settled(omitted(repeals)) == (False, True, None)
+    assert settled(omitted("Articoli modificativi degli articoli 18 e 19, abrogativi dell'art. 52 della l.p. 21 marzo 1977, n. 13.")) == (False, True, None)
+    repealed = "Articolo abrogato dall'art. 9 della l.p. 7 agosto 2006, n. 5."
+    assert settled(omitted(repealed)) == (True, False, repealed)
+    assert settled(omitted(repeals, repealed)) == (True, False, repealed)  # it repealed another, and was then repealed
+    # the article's text is not even marked as omitted
+    assert settled(dict(omitted(repeals), h="Abrogazioni")) == (False, True, None)
+    assert settled(dict(omitted(repealed), h="Abrogazioni")) == (True, False, repealed)
+    # and a comma
+    def comma(note):
+        art = {"n": "Art. 7", "d": [7, 0, 0, 0], "h": "Norme finali", "c": [{"n": "1.", "t": "Resta fermo."}, {"n": "2.", "t": "omissis"}], "notes": [note]}
+        trento.settle(art)
+        return art["c"][1].get("x", False), art["c"][1].get("omissis", False)
+    assert comma("Comma 2 abrogativo dell'art. 4 della l.p. 3 aprile 1997, n. 7.") == (False, True)
+    assert comma("Comma 2 abrogato dall'art. 4 della l.p. 3 aprile 1997, n. 7.") == (True, False)
+
+
+def test_the_repeal_of_a_long_note_is_not_the_effects_it_kept():
+    # l.r. Liguria 28/1976: the note was cut from "abrogativi" on, and with it the law that repealed (#46)
+    tail = " Si veda infine l'articolo 2 della legge regionale 1 luglio 2024, n. 9, fermi restando gli effetti abrogativi già prodotti in precedenza."
+    once = "Abrogata, salvo norma transitoria, dall'art. 88 della L.R. 4 settembre 1997, n. 36."
+    assert RI.repeal_part(once + tail) == once + tail
+    twice = "Abrogata, salvo norma transitoria, dalla legge regionale 4 settembre 1997, n. 36 e successivamente "
+    again = "abrogata, salvo norma transitoria, dalla legge regionale 2 aprile 2015, n. 11."
+    assert RI.repeal_part(twice + again + tail)[30:] == again + tail  # from the last repeal, with thirty characters before it

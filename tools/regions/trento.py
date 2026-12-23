@@ -289,12 +289,16 @@ def convert_text(raw: str):
     return head, parts, law_notes, preamble
 
 
+# "Articolo abrogativo dell'art. 52 della l.p. 28 marzo 2009, n. 2": what the article did, not what became of it
+REPEALED = re.compile(r"\b(articol[oi]|legge|cap[oi]|titol[oi]|sezion[ei])\b[^.]*\babrogat(?!iv)", re.I)
+
+
 def settle(art: dict):
     """Mark repealed and omitted articles and commi from the article's notes."""
     notes = art.get("notes") or []
     allnote = " ".join(notes)
     if OMISSIS.match(art.get("h") or "") and not any(c["t"] and not OMISSIS.match(c["t"]) for c in art["c"]):
-        rep = [n for n in notes if re.search(r"\b(articol[oi]|legge|cap[oi]|titol[oi]|sezion[ei])\b[^.]*\babrogat", n, re.I)]
+        rep = [n for n in notes if REPEALED.search(n)]
         if rep:
             art["x"] = True
             art["note"] = " ".join(rep)
@@ -313,7 +317,7 @@ def settle(art: dict):
         if OMISSIS.match(c["t"]):
             n = c["n"].rstrip(".").strip()
             rep = [s for s in re.split(r"(?<=\.)\s+", allnote)
-                   if n and re.search(r"\bcomm[ai]\b[^.]*\b" + re.escape(n) + r"\b[^.]*\babrogat", s, re.I)]
+                   if n and re.search(r"\bcomm[ai]\b[^.]*\b" + re.escape(n) + r"\b[^.]*\babrogat(?!iv)", s, re.I)]
             c["t"] = ""
             if rep:
                 c["x"] = True
@@ -325,7 +329,7 @@ def settle(art: dict):
         art["note"] = "; ".join(dict.fromkeys(c.get("note") or "; ".join(c.get("notes", [])) for c in art["c"]))
     elif not any(c["t"] for c in art["c"]):
         # no text and no "omissis" heading: the words live elsewhere (e.g. a statute replaced by deliberation)
-        rep = [n for n in notes if re.search(r"\b(articol[oi]|legge|cap[oi]|titol[oi]|sezion[ei])\b[^.]*\babrogat", n, re.I)]
+        rep = [n for n in notes if REPEALED.search(n)]
         if rep:
             art["x"] = True
             art["note"] = " ".join(rep)

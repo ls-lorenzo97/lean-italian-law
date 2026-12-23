@@ -63,7 +63,7 @@ def repeal_part(note: str) -> str:
     # abrogazione espressa di leggi tacitamente abrogate ...")
     hits = (list(re.finditer(r"abrogat\w*\s*,?\s*(?:(?:l['’]\s*)?articolo\s+|(?:il\s+)?comma\s+)?"
                              r"(?:dall['’]|(?:con|da|dal|dalla|dai|dagli|ai\s+sensi)(?=\W|l\.))", note or "", re.I))
-            or list(re.finditer(r"abrogat", note or "", re.I)))
+            or list(re.finditer(r"abrogat(?!iv)", note or "", re.I)))  # not "fermi restando gli effetti abrogativi"
     if len(note or "") > 150 and hits:
         return note[max(0, hits[-1].start() - 30):]
     return note
