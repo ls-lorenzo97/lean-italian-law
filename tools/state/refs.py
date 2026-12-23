@@ -182,8 +182,8 @@ _HREF = re.compile(r"^/akn/it/act/([^/]*)/([^/]*)/([^/]*)/([^/!#]*)/?(?:!main)?(
 _FRAG = re.compile(r"^art_(\d+)([a-z]*)(?:\.(\d+))?(?:-com(\d+)([a-z]*))?")
 # "comma 3-bis", "comma 3 bis", "comma 3/bis" (#27)
 _COMMA_LATIN = r"(?:(?:[\s\-]*|\s*/\s*)(" + "|".join(sorted(LATIN, key=len, reverse=True)) + r")\b)?"
-_COMMA_TXT = re.compile(r"\b(?:al\s+|il\s+|del\s+)?comma\s+(" + COMMA_NUM + ")" + _COMMA_LATIN, re.I)
-_COMMI_TXT = re.compile(r"\bcommi\s+(" + COMMA_NUM + ")" + _COMMA_LATIN, re.I)
+_COMMA_TXT = re.compile(r"\b(?:al\s+|il\s+|del\s+)?comma\s+(?:dal?\s+)?(" + COMMA_NUM + ")" + _COMMA_LATIN, re.I)
+_COMMI_TXT = re.compile(r"\bcommi\s+(?:dal?\s+)?(" + COMMA_NUM + ")" + _COMMA_LATIN, re.I)
 
 
 def latin_rank(s: str) -> int:
@@ -688,12 +688,14 @@ def more_articles(t: str, m, gap: str, bare: bool, last) -> list:
     qualifiers stop at running words and no act follows (bare), a lone number before them is not taken ("comma 2,
     e 25 per cento"), unless the words say "articoli" and one article was read so far: the list they announce
     must go on."""
-    if m.group("from") or not cite._gap_ok(gap):
+    said = cite._less_conj(gap)
+    if not cite._gap_ok(said):
         return []
     many = bool(re.match(r"articoli|artt", m.group(0), re.I))
-    one = len(cite._ONE.findall(m.group("list"))) == 1
+    one = not m.group("from") and len(cite._ONE.findall(m.group("list"))) == 1
     running = bare and len(gap) < len(cite._window(t, m.end()))
-    return cite._more_articles(gap, cut=running and not (many and one), prev=last, one=one and not many)
+    return cite._more_articles(said, cut=running and not (many and one), prev=last, one=one and not many,
+                               ranged=bool(m.group("from")))
 
 
 def lead_in(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
@@ -769,7 +771,7 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
                         "span": (m.start(), m.end()), "item": (s0, e0)})
         # the articles the list goes on with, each with the comma of its own qualifiers
         for (d, s0, e0), nxt in zip(more, [x[1] for x in more[1:]] + [len(gap)]):
-            out.append({"key": key, "d": tuple(d), "comma": comma_of(gap[e0:nxt]), "how": how,
+            out.append({"key": key, "d": tuple(d), "comma": None if cite._is_range(gap, s0) else comma_of(gap[e0:nxt]), "how": how,
                         "span": (m.start(), m.end()), "item": (m.end() + s0, m.end() + e0)})
     # Normattiva's links: confirm, contradict or add
     for ti, (s, e, h) in enumerate(tags):

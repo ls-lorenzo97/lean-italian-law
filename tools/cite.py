@@ -57,11 +57,20 @@ _COMMA_WORD = r"(?:comm[ai]\b|co?\.(?!\s*[a-z]\.))"
 # "7 comma II", "7 comma secondo", "7 comma due", "7 comma b)" and "7 comma l", a one misprinted (#27)
 # but not "3 comma D.P.R. 3/57", "2 comma L. 241/1990", "2 comma c.p.": the letter begins the short name of the act
 _SHORT = r"\.\s*(?:[a-z]{1,4}\.|n\b|\d)"
-_SAID = (rf"[-(]?\d|dal?\s+\d|nn?\.\s*\d|(?:{_ORD}|unico|\w+esim[oi]|uno|due|tre|quattro|cinque|sei|sette|otto|nove|dieci)\b|"
+_SAID = (rf"[-(]?\d|dal?\s+(?:\d|(?:{_ORD})\b)|nn?\.\s*\d|(?:{_ORD}|unico|\w+esim[oi]|uno|due|tre|quattro|cinque|sei|sette|otto|nove|dieci)\b|"
          rf"(?-i:[IVX]+)\b(?!['\u2019])|[a-z]\s*\)|[b-df-hj-np-z]\b(?!['\u2019]|{_SHORT})|[ai]\s+(?:lett|e\s+[b-z]\b|del)")
 _PLAIN = rf"\d+(?:\s+ed?\s+\d+)?\s*comm[ai]\b(?!\s*(?:{_SAID}))"
 _NO_DIVISION = (rf"(?!{_ORDINALS}\s*(?:{_COMMA_WORD}|"
                 rf"(?:capovers[oi]|cpv|period[oi]|aline[ae]|part[ei]|paragraf[oi])\b)|{_PLAIN})")
+# "da 1 a 5", "dal 687 al 689", "da 2 a 2-quater", "dal primo al terzo", "da a) ad f)", "dalla lettera a) alla lettera g)":
+# a range of what the word before it counts, commi or letters, or of the articles of a list (#36)
+_END = (r"(?:(?:comma|lettera|lett\.|numero|n\.|punto|periodo)\s*)?"
+        rf"(?:\d+\s*[°ºª]|(?P<%s>\d+(?:(?:[\s\-]*|\s*/\s*)(?:{LATIN_RE})\b)?)(?!\w)|(?:{_ORD})\b|"
+        rf"[a-z]{{1,2}}(?:-(?:{LATIN_RE}))?(?![\w'\u2019]))\)?")
+_RANGE = (rf"\b(?:(?:da|dal|dalla)\s+|dall['\u2019]\s*){_END % 'low'}\s+"
+          rf"(?:(?:a|ad|al|alla)\s+|all['\u2019]\s*){_END % 'high'}")
+_RANGE_RE = re.compile(_RANGE, re.I)
+_ANY_RANGE = re.sub(r"\?P<(?:low|high)>", "?:", _RANGE)
 _CITE = re.compile(
     # "allart. 10", "dellart. 3": the apostrophe is lost in some sources, mostly the Apulian one
     rf"(?:\b|(?<=\ball)|(?<=\bdell)|(?<=\bdall)|(?<=\bnell)|(?<=\bsull))(?:articol[oi]|artt?\.)\s*"
@@ -134,8 +143,8 @@ ACT_PHRASES = [
 ]
 ACT_RES = [(re.compile(p, re.I), k) for p, k in ACT_PHRASES]
 # "2°", "2 °", "2.o" and the "2°" of "2°comma" are one word
-_WORD = re.compile(r"\d+(?:\s*|\.)[°ºª^]|\d+\.[oa]\b|[\w°]+\)?|[,()\-]", re.I)
-_QUALIFIER = re.compile(r"\d+(?:(?:\s*|\.)[°ºª^])?|[a-z]|\d+[\-.]?[a-z]+")
+_WORD = re.compile(rf"{_ANY_RANGE}|\d+(?:\s*|\.)[°ºª^]|\d+\.[oa]\b|[\w°]+\)?|[,()\-]", re.I)
+_QUALIFIER = re.compile(rf"\d+(?:(?:\s*|\.)[°ºª^])?|[a-z]|\d+[\-.]?[a-z]+|{_ANY_RANGE}")
 
 HREF_ACTS = [
     (re.compile(r"/codice\.civile/stato/1942-03-16/262\b"), "cc"),
@@ -193,9 +202,18 @@ def _gap_ok(gap: str) -> bool:
     return True
 
 
+_ENDS_OPEN = re.compile(rf"(?:[\s,]*(?<!\w)(?:{'|'.join(sorted(CONJ, key=len, reverse=True))})['\u2019]?(?!\w))+[\s,]*$", re.I)
+
+
+def _less_conj(gap: str) -> str:
+    """The qualifiers without the conjunction that joins them to running words: "e 36, comma 1, e" (la relativa
+    disciplina)."""
+    return _ENDS_OPEN.sub("", gap)
+
+
 _AND = r"\s*(?:,|\be\b|\bed\b|\bo\b)\s*"
-_COMMA_WORDS = re.compile(rf"\b({_ORD})(?:{_AND}(?:{_ORD}))*\s+comm[ai]\b|\bcommi\s+({_ORD})\b", re.I)
-_COMMA_SIGNS = re.compile(rf"\b(?:(\d+){_SIGN}(?:{_AND}{_ORDINAL})*\s*{_COMMA_WORD}|(?={_PLAIN})(\d+))", re.I)
+_COMMA_WORDS = re.compile(rf"\b({_ORD})(?:(?:{_AND}|\s+al\s+)(?:{_ORD}))*\s+comm[ai]\b|\bcommi\s+(?:dal?\s+)?({_ORD})\b", re.I)
+_COMMA_SIGNS = re.compile(rf"\b(?:(\d+){_SIGN}(?:(?:{_AND}|\s+al\s+){_ORDINAL})*\s*{_COMMA_WORD}|(?={_PLAIN})(\d+))", re.I)
 
 
 def _plain(num: str):
@@ -205,7 +223,7 @@ def _plain(num: str):
 def _comma(gap: str):
     """The comma the qualifiers name. Of several ("commi 2 e 3", "secondo e terzo comma", "2° e 3° comma") it is
     the first, however they are written (#27). None for comma 01: a number alone cannot tell it from comma 1."""
-    m = re.search(r"\b(?:comma|commi)\s+(\d+)", gap, re.I)
+    m = re.search(r"\b(?:comma|commi)\s+(?:dal?\s+)?(\d+)", gap, re.I)
     if m:
         return _plain(m.group(1))
     m = _COMMA_WORDS.search(gap)
@@ -446,10 +464,10 @@ _QUAL_MANY = {"commi", "numeri", "nn", "lettere", "punti", "periodi", "paragrafi
 _OWN = re.compile(rf"\s*,?\s*(?:comm[ai]\b|paragraf[oi]\b|(?:(?:{_ORD})\b|{_ORDINAL})"
                   rf"(?:{_AND}(?:(?:{_ORD})\b|{_ORDINAL}))*\s*{_COMMA_WORD}|{_PLAIN})", re.I)
 _ORD_OF = re.compile(r"\s+(?:periodo|capoverso|alinea)\b", re.I)  # after an ordinal: the division it counts
-_GAP_TOK = re.compile(rf"(?P<ord>{_ORDINAL}|(?={_PLAIN})\d+)|(?P<num>{NUM})|(?P<word>[^\W\d_]+)\.?\)?|(?P<sep>,)", re.I)
+_GAP_TOK = re.compile(rf"(?P<rng>{_ANY_RANGE})|(?P<ord>{_ORDINAL}|(?={_PLAIN})\d+)|(?P<num>{NUM})|(?P<word>[^\W\d_]+)\.?\)?|(?P<sep>,)", re.I)
 
 
-def _more_articles(gap: str, cut: bool = False, prev=None, one: bool = False) -> list:
+def _more_articles(gap: str, cut: bool = False, prev=None, one: bool = False, ranged: bool = False) -> list:
     """Articles named after a qualifier group in the gap, as in "articoli 22, commi
     3 e 4, e 22-bis, comma 1, della legge" or "articolo 12, commi 1 e 3, 12-bis del".
     A number is a new article only after a comma, once the qualifier list before it
@@ -466,9 +484,12 @@ def _more_articles(gap: str, cut: bool = False, prev=None, one: bool = False) ->
     not taken; the last of two or more is. prev: the article before; a list of
     articles goes up, so a number not above it is a comma ("29-sexies, comma 9-bis,
     9-bis.1"). one: the words announce one article ("articolo 1, comma 1, 2 e 3"),
-    and the first number taken must have a comma of its own. Returns (desig, start,
-    end) in gap."""
-    out, state, sep, conj, last = [], "start", False, False, None
+    and the first number taken must have a comma of its own. A range is an item as a
+    number is: of the commi in "commi da 1 a 5", of the articles in "articoli 1, 2 e
+    da 4 a 8", whose articles are returned one by one with the place of the range
+    (#36). ranged: the citation is itself a range ("articoli da 1 a 17, 20 e 21"),
+    which ends before the first comma. Returns (desig, start, end) in gap."""
+    out, state, sep, conj, last = [], "article" if ranged else "start", False, False, None
     around = 0  # plural lists still open around the one being read
 
     def closed() -> str:
@@ -485,6 +506,18 @@ def _more_articles(gap: str, cut: bool = False, prev=None, one: bool = False) ->
             sep = True
         elif w in CONJ:
             conj = True
+        elif t.group("rng"):
+            r = _RANGE_RE.fullmatch(t.group("rng"))
+            if state == "one" or state == "many" and (conj or not re.search(r"\d", t.group("rng"))):  # letters: a number is none
+                state = closed()
+            elif state in ("start", "article", "closed", "closed_ord") and (sep or conj) and r.group("low") and r.group("high"):
+                low, high = parse_desig(r.group("low")), parse_desig(r.group("high"))
+                if prev is not None and tuple(low) <= tuple(prev) or one or tuple(low) >= tuple(high):
+                    state = "closed"
+                else:
+                    if not any(low[1:]) and not any(high[1:]) and high[0] - low[0] <= 50:  # which articles stand between
+                        out += [((n, 0, 0, 0), t.start(), t.end()) for n in range(low[0], high[0] + 1)]  # 5-bis and 5-octies is not known
+                    prev, state = high, "article"
         elif w in _QUAL_ONE or state == "ordinals" and w in ("c", "co"):  # "2° c.", "2° co.": the comma
             if state != "many":  # in a list still open its one item is an item of the list as any other
                 state = "closed_ord" if state == "ordinals" else "one"
@@ -519,23 +552,28 @@ def _more_articles(gap: str, cut: bool = False, prev=None, one: bool = False) ->
             return out
         if not t.group("sep") and w not in CONJ:
             sep = conj = False
-    if cut and len(out) == 1 and out[0][1] == last.start():
-        out.pop()  # a lone number before running text: "e 25 per cento"
+    if cut and out and out[0][1] == last.start():
+        out = []  # a lone number before running text: "e 25 per cento", "da 25 a 75 euro"
     return out
 
 
-def _gap_articles(gap: str, internal: bool, prev, clause: str) -> list:
+def _is_range(text: str, pos: int) -> bool:
+    """Whether an item _more_articles gave stands in a range: "da 4 a 8"."""
+    return bool(_RANGE_RE.match(text, pos))
+
+
+def _gap_articles(gap: str, internal: bool, prev, clause: str, ranged: bool = False) -> list:
     """_more_articles over the gap before the act phrase, or, for an internal
     citation whose clause goes on in running text, over its qualifiers only, and
     only when the rest of the clause names no act ("564, da 600-bis a 600-sexies
     ... del codice penale": the list may belong to it)."""
     if _gap_ok(gap):
-        return _more_articles(gap, prev=prev)
+        return _more_articles(gap, prev=prev, ranged=ranged)
     q = _qualifiers_end(gap)
     rest = clause[q:]
-    if not internal or not _gap_ok(gap[:q]) or _ACTISH.search(rest) or any(rx.search(rest) for rx, _ in ACT_RES):
+    if not internal or not _gap_ok(_less_conj(gap[:q])) or _ACTISH.search(rest) or any(rx.search(rest) for rx, _ in ACT_RES):
         return []
-    return _more_articles(gap[:q], cut=True, prev=prev)
+    return _more_articles(_less_conj(gap[:q]), cut=True, prev=prev, ranged=ranged)
 
 
 def extract(text: str, self_key: str) -> list:
@@ -566,15 +604,15 @@ def extract(text: str, self_key: str) -> list:
         elif key == self_key and raw is None:
             key, raw = _lead_in(text, m.start(), self_key) or (key, raw)
         commas = [_comma(gap or "")] * len(items)
-        more = [] if m.group("from") or not items else _gap_articles(
-            gap or "", key == self_key and raw is None, items[-1][0], _window(text, m.end(), 4000))
+        more = [] if not items else _gap_articles(
+            gap or "", key == self_key and raw is None, items[-1][0], _window(text, m.end(), 4000), bool(m.group("from")))
         ends = [s for _, s, _ in more] + [_qualifiers_end(gap or "")]
         for (d, s, e), nxt in zip(more, ends[1:]):  # "articoli 22, commi 3 e 4, e 22-bis": 22-bis too
             items.append((d, m.end() + s, m.end() + e))
-            commas.append(_comma(gap[e:nxt]))
+            commas.append(_comma(gap[e:nxt]) if not _is_range(gap, s) else None)
         for (d, s0, e0), cm in zip(items, commas):
             out.append({"span": [m.start(), m.end()], "item": [s0, e0],
-                        "via_range": bool(m.group("from")),
+                        "via_range": bool(m.group("from")) or s0 >= m.end() and _is_range(text, s0),
                         "target_key": _decree_low(_rd262(key, d), d), "target_raw": raw, "article": list(d),
                         "comma": cm,
                         "text": text[max(0, s0 - 60):e0 + 60], **({"ambiguous": True} if ambiguous else {})})

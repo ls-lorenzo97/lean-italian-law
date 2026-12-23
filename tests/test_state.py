@@ -2371,3 +2371,72 @@ def test_the_state_page_says_what_was_read_in_earlier_rounds():
         "(1 confirmed, 2 false positives, 1 uncertain). Read in an earlier held-out round of the expired tier, drawn "
         "again with a new seed: 30 (29 confirmed, 1 uncertain).")
     assert report.read_before({"categories": {"fault:act-repealed": {}}}) == ""
+
+
+def _named(t):
+    """As _articles, with the act: [(article, comma, act)], "" for the law itself."""
+    old = R.IX
+    R.IX = {"acts": dict.fromkeys(["decreto.legislativo:2010-03-26;59", "legge:2021-12-30;234", "legge:1975-08-06;427"]),
+            "by_dn": {}, "by_kyn": {}}
+    try:
+        ctx = R.Ctx({"key": "legge:2000-02-02;7", "date": "2000-02-02"}, 0, {}, set())
+        return [(DG.show(tuple(r["d"])), r["comma"] and r["comma"][0], "" if r["key"] == R.SELF else r["key"])
+                for r in R.extract(ctx, 0, t, [])]
+    finally:
+        R.IX = old
+
+
+def test_the_act_is_read_after_a_range_of_commi():
+    # l.r. Piemonte 3/2015 art. 2: art. 71 was read as one of the regional law (#36)
+    dlgs, legge = "decreto.legislativo:2010-03-26;59", "legge:2021-12-30;234"
+    assert _named("dell'articolo 71, commi da 1 a 5 del decreto legislativo 26 marzo 2010, n. 59") == [("71", 1, dlgs)]
+    assert _named("dell'articolo 1, commi dal 687 al 689, della legge 30 dicembre 2021, n. 234") == [("1", 687, legge)]
+    assert _named("dell'articolo 1, comma da 682 a 686 e comma 722, della legge 30 dicembre 2021, n. 234") == [("1", 682, legge)]
+    for said, comma in (("commi da 2 a 2-quater e 2-septies", 2), ("commi da 8-sexies a 8-terdecies", 8), ("commi 1, da 3 a 5 e 7", 1),
+                        ("commi dal primo al terzo", 1), ("commi da sesto a undicesimo", 6), ("i commi dal quarto all'ultimo", 4),
+                        ("dal secondo al quarto comma", 2), ("dal 2° al 4° comma", 2), ("dal comma 2 al comma 4", 2),
+                        ("comma 1, lettere da a) ad f)", 1), ("comma 1, lettere da c-bis) a c-quinquies)", 1), ("comma 1, lettere da A a D", 1),
+                        ("comma 2, lettere dalla a) alla f)", 2), ("comma 4, dalla lettera a) alla lettera g)", 4),
+                        ("comma 2, lettera a), numeri da 1) a 6)", 2), ("comma 1, punti da 2 a 6", 1), ("comma 2, periodi dal secondo al quarto", 2)):
+        assert _named(f"dell'articolo 5, {said}, del decreto legislativo 26 marzo 2010, n. 59") == [("5", comma, dlgs)], said
+
+
+def test_a_list_goes_on_after_a_range_of_commi():
+    dlgs = "decreto.legislativo:2010-03-26;59"
+    assert _named("degli articoli 71, commi da 1 a 5, 72, comma 2, e 73 del decreto legislativo 26 marzo 2010, n. 59") == [
+        ("71", 1, dlgs), ("72", 2, dlgs), ("73", None, dlgs)]
+    assert _named("degli articoli 30, comma 1, lettere da a) a l), 31 e 32, comma 1, lettera a), del decreto legislativo 26 marzo 2010, n. 59") == [
+        ("30", 1, dlgs), ("31", None, dlgs), ("32", 1, dlgs)]
+    # the numbers after a range are commi as they are after "commi 1, 5"
+    assert _named("dell'articolo 71, commi da 1 a 5, 8 e 9, del decreto legislativo 26 marzo 2010, n. 59") == [("71", 1, dlgs)]
+
+
+def test_a_range_of_articles_in_a_list_is_of_the_act_the_list_names():
+    legge = "legge:1975-08-06;427"
+    assert _named("dagli articoli 1, 2, e da 4 a 6 della legge 6 agosto 1975, n. 427") == [
+        ("1", None, legge), ("2", None, legge), ("4", None, legge), ("5", None, legge), ("6", None, legge)]
+    assert _named("dagli articoli 14, dal 16 al 18 della legge 6 agosto 1975, n. 427") == [
+        ("14", None, legge), ("16", None, legge), ("17", None, legge), ("18", None, legge)]
+    assert _named("dagli articoli da 1 a 2, da 5 a 6, 8 della legge 6 agosto 1975, n. 427") == [
+        (n, None, legge) for n in ("1", "2", "5", "6", "8")]
+    assert _named("dagli articoli 18, commi 3 e 3-bis, da 20 a 21 della legge 6 agosto 1975, n. 427") == [
+        ("18", 3, legge), ("20", None, legge), ("21", None, legge)]
+
+
+def test_what_is_no_range_of_the_article_stops_the_reader_as_before():
+    # sums, years and what is to be done are not commi, nor articles
+    for t in ("dell'articolo 17, comma 1, da 25 a 75 euro", "dell'articolo 17, da corrispondersi al fondo", "dell'articolo 17 da 3 a 5 anni",
+              "degli articoli 16 e 17, da 25 a 75 euro", "dell'articolo 17, comma 1, da destinare al fondo"):
+        got = _named(t)
+        assert got[-1][0] == "17" and all(act == "" for _, _, act in got) and len(got) == t.count("16") + 1, t
+
+
+def test_a_list_before_running_words_is_read_when_a_conjunction_joins_them():
+    # d.lgs. 113/2022 art. 1: "35-duodecies e la relativa disciplina di attuazione" (#36)
+    said = [("34", None, ""), ("35", 2, ""), ("35-bis", None, ""), ("36", 1, "")]
+    for after in ("si applicano", "e la relativa disciplina", "nonche' le norme di attuazione", "o altre norme", "e, in quanto compatibile, il regolamento"):
+        got = _named(f"gli articoli 34, 35, commi 2 e 3, 35-bis e 36, comma 1, {after}")
+        assert [g[0] for g in got] == [g[0] for g in said] and got[2:] == said[2:], after
+    # a number just before the running words is not an article, with or without the conjunction
+    for t in ("l'articolo 17, comma 1, e 25 e la quota", "gli articoli 16 e 17, comma 1, e 25 e la quota"):
+        assert _named(t)[-1][0] == "17", t

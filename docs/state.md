@@ -781,6 +781,10 @@ the act a cited article belongs to is part of that reference, not a second one t
 1 and of law X" the law is another thing cited: the article is left unresolved, and the law is read by
 its own link.
 
+A range in the qualifiers of an article or in a list of articles is one item of the list ("articolo
+71, commi da 1 a 5 del decreto ...", "articoli 1, 2 e da 4 a 8"): the act after it is read, of the
+commi the first is kept, and each article of a range is read by itself.
+
 ## Which faults are errors to fix
 
 The samples above measure the reading: that the words name that provision and that the provision is

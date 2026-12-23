@@ -606,6 +606,15 @@ def test_chained_article_is_not_taken_twice():
     assert arts.count(4) <= 1 and arts.count(3) == 1
 
 
+def test_a_list_is_kept_when_a_conjunction_joins_it_to_running_text():
+    # "e 35-duodecies e la relativa disciplina di attuazione" (#36)
+    for after in ("si applicano.", "e la relativa disciplina.", "nonche' le norme di attuazione.", "o altre norme."):
+        cs = extract(f"Gli articoli 34, 35, commi 2 e 3, 35-bis e 36, comma 1, {after}", "codice.civile")
+        assert [(c["article"][:2], c["comma"]) for c in cs][2:] == [([35, 2], None), ([36, 0], 1)], after
+    cs = extract("Gli articoli 16 e 17, comma 1, e 25 e la quota.", "codice.civile")
+    assert [c["article"][0] for c in cs] == [16, 17]
+
+
 def test_numbers_lower_than_the_article_are_commi_not_articles():
     t1 = "ai sensi degli articoli 186, commi 2, lettera c), 2-bis e 7, 186-bis, comma 6, e 187, sono assegnati"
     assert [tuple(c["article"]) for c in extract(t1, "cds")] == [(186, 0, 0, 0), (186, 2, 0, 0), (187, 0, 0, 0)]
