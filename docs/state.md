@@ -432,9 +432,7 @@ the findings say it of the cited one (`target_part`, #14), and `references()` ta
   personnel regulation that r.d.l. 405/1925 approved). The tools do not say which annex it is.
 - `unknown`: the tools take the article for one of a text they do not have, and it is not read: one of
   an annex they could not split, one whose number they could not read, or one beyond the last article
-  of an act that has three or fewer. Such an act may approve a text that the source does not serve, or
-  be the law that converted a decree-law ("Conversione in legge ..."), and then the article is most
-  likely the decree's, where the tools do not look for it.
+  of an act that has three or fewer: such an act may approve a text that the source does not serve.
 - `no articles`: the tools read no article of the act, and the article is not read. No row of state law
   has it today.
 
@@ -593,6 +591,10 @@ annexed to it. It is the text the tools found the article in (`choose_part` in
   not choose where two annexed texts have it, or where an annexed text has it and the act itself has
   three articles or fewer (a decree that approves a text: the words may mean either). The rule is
   the same where the act the words name is the citing act.
+- Where the act is a law that converted a decree-law ("Conversione in legge del ...") and the article is
+  not one of its own, it is the decree's: "articolo 7 della legge 19 giugno 1940, n. 762" is article 7 of
+  r.d.l. 2/1940. The row then names the decree as the cited act. Where the law is repealed as a whole and
+  the decree is not, the row stays on the law.
 - Where the words name no act ("articolo 5") or say "presente legge", "presente regolamento" and
   the like, it is the text the words stand in. "Presente legge" or "presente decreto" said in an
   annexed text is the act's own articles, unless the annexed text has the number and they have not.

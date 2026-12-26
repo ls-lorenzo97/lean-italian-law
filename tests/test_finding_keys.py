@@ -537,6 +537,32 @@ def test_the_repealer_in_a_note_with_a_slip(monkeypatch):
     assert F.repealer(note) == (dl, "2008-06-25", False)
 
 
+def test_an_article_beyond_the_last_of_a_short_conversion_law_is_the_decree_s(tmp_path, monkeypatch, capsys):
+    # "l'aliquota ... stabilita dall'articolo 7 della legge 19 giugno 1940, n. 762": the law has one article, and converted
+    # r.d.l. 2/1940. A law of three articles or fewer may approve a text the tools lack, so its article 7 was "unknown"
+    law_key, dl_key = "legge:1940-06-19;762", "regio.decreto.legge:1940-01-09;2"
+    law = ixm.Act("legge", "1940-06-19", "762", "Conversione in legge, con modificazioni, del R. decreto-legge 9 gennaio 1940-XVIII, n. 2, "
+                  "concernente la istituzione di una imposta generale sull'entrata", "live", "", [("", {(1, 0, 0, 0): LIVE}, 1, 0)])
+
+    def rows(name, law_status, decree_status, n=7):
+        decree = _texts(dl_key, 8, 0, decree_status, gone={(0, 7)})._replace(kind="regio.decreto.legge")
+        found = _process(tmp_path / name, monkeypatch,
+                         [_act(CITING, [("Art. 1.", [("1.", f"Si applica l'articolo {n} della legge 19 giugno 1940, n. 762.")])])],
+                         {law_key: law._replace(status=law_status), dl_key: decree})
+        return [(f["result"], f["target"], f["target_part"], f["unplaced"]) for f in found]
+    assert rows("a", "live", "live") == [("article-repealed", dl_key, 0, None)]
+    assert rows("b", "live", "live", 8) == []  # the decree has it in force
+    assert rows("c", "live", "live", 9) == []  # the decree does not have it either: not known, as before
+    for gone in ("repealed", "lapsed", "repeal-listed"):
+        assert rows("d" + gone, "live", gone) == [("act-" + gone, dl_key, 0, None)]
+    # the law is repealed as well: the row is on the text the article is in
+    assert rows("e", "repealed", "repealed") == [("act-repealed", dl_key, 0, None)]
+    assert rows("f", "repealed", "repealed", 1) == [("act-repealed", law_key, 0, None)]  # an article of the law itself
+    assert rows("g", "repealed", "repealed", 9) == [("act-repealed", law_key, None, "unknown")]
+    # the law is repealed and the decree is not: the act named is gone all the same
+    assert rows("h", "repealed", "live") == [("act-repealed", law_key, None, "unknown")]
+
+
 def test_the_article_of_an_act_and_the_article_of_its_annexed_text_are_two_references(tmp_path, monkeypatch, capsys):
     # art. 9 of the regulation annexed to a law names art. 5 of the law and art. 5 of the regulation: both are
     # repealed, and before #14 the two findings had one key and were told apart by "#1" and "#2"
