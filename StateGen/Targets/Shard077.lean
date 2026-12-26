@@ -571,8 +571,15 @@ theorem p60_wf : p60.wf = true := by decide +kernel
 /-- legge:1992-11-03;454: 61 part(s), in Normattiva's order. -/
 def parts : Corpus := (.node 30 (.node 15 (.node 7 (.node 3 (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2))) (.node 2 (.node 1 (.leaf p3) (.leaf p4)) (.node 1 (.leaf p5) (.leaf p6)))) (.node 4 (.node 2 (.node 1 (.leaf p7) (.leaf p8)) (.node 1 (.leaf p9) (.leaf p10))) (.node 2 (.node 1 (.leaf p11) (.leaf p12)) (.node 1 (.leaf p13) (.leaf p14))))) (.node 7 (.node 3 (.node 1 (.leaf p15) (.node 1 (.leaf p16) (.leaf p17))) (.node 2 (.node 1 (.leaf p18) (.leaf p19)) (.node 1 (.leaf p20) (.leaf p21)))) (.node 4 (.node 2 (.node 1 (.leaf p22) (.leaf p23)) (.node 1 (.leaf p24) (.leaf p25))) (.node 2 (.node 1 (.leaf p26) (.leaf p27)) (.node 1 (.leaf p28) (.leaf p29)))))) (.node 15 (.node 7 (.node 3 (.node 1 (.leaf p30) (.node 1 (.leaf p31) (.leaf p32))) (.node 2 (.node 1 (.leaf p33) (.leaf p34)) (.node 1 (.leaf p35) (.leaf p36)))) (.node 4 (.node 2 (.node 1 (.leaf p37) (.leaf p38)) (.node 1 (.leaf p39) (.leaf p40))) (.node 2 (.node 1 (.leaf p41) (.leaf p42)) (.node 1 (.leaf p43) (.leaf p44))))) (.node 8 (.node 4 (.node 2 (.node 1 (.leaf p45) (.leaf p46)) (.node 1 (.leaf p47) (.leaf p48))) (.node 2 (.node 1 (.leaf p49) (.leaf p50)) (.node 1 (.leaf p51) (.leaf p52)))) (.node 4 (.node 2 (.node 1 (.leaf p53) (.leaf p54)) (.node 1 (.leaf p55) (.leaf p56))) (.node 2 (.node 1 (.leaf p57) (.leaf p58)) (.node 1 (.leaf p59) (.leaf p60)))))))
 
-/-- Every judged citation of an article of this act (7). -/
-def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 54, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 54, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 54, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 54, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 54, ⟨1, 0, 0, 0⟩, 0⟩,
+/-- Every judged citation of an article of this act (49). -/
+def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 42, ⟨42, 0, 0, 0⟩, 41⟩, ⟨0, 42, ⟨42, 0, 0, 0⟩, 41⟩, ⟨0, 42, ⟨28, 0, 0, 0⟩, 27⟩, ⟨0, 42, ⟨29, 0, 0, 0⟩, 28⟩, ⟨0, 42, ⟨30, 0, 0, 0⟩, 29⟩,
+  ⟨0, 42, ⟨32, 0, 0, 0⟩, 31⟩, ⟨0, 42, ⟨33, 0, 0, 0⟩, 32⟩, ⟨0, 42, ⟨51, 0, 0, 0⟩, 50⟩, ⟨0, 42, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 42, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 42, ⟨39, 0, 0, 0⟩, 38⟩,
+  ⟨0, 42, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 42, ⟨42, 0, 0, 0⟩, 41⟩, ⟨0, 42, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 42, ⟨42, 0, 0, 0⟩, 41⟩, ⟨0, 42, ⟨29, 0, 0, 0⟩, 28⟩, ⟨0, 42, ⟨29, 0, 0, 0⟩, 28⟩,
+  ⟨0, 42, ⟨42, 0, 0, 0⟩, 41⟩, ⟨0, 42, ⟨42, 0, 0, 0⟩, 41⟩, ⟨0, 42, ⟨23, 0, 0, 0⟩, 22⟩, ⟨0, 42, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 42, ⟨19, 0, 0, 0⟩, 18⟩, ⟨0, 42, ⟨32, 0, 0, 0⟩, 31⟩,
+  ⟨0, 42, ⟨42, 0, 0, 0⟩, 41⟩, ⟨0, 42, ⟨42, 0, 0, 0⟩, 41⟩, ⟨0, 42, ⟨44, 0, 0, 0⟩, 43⟩, ⟨0, 42, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 42, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 42, ⟨15, 0, 0, 0⟩, 14⟩,
+  ⟨0, 42, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 42, ⟨29, 0, 0, 0⟩, 28⟩, ⟨0, 42, ⟨36, 0, 0, 0⟩, 35⟩, ⟨0, 42, ⟨32, 0, 0, 0⟩, 31⟩, ⟨0, 42, ⟨32, 0, 0, 0⟩, 31⟩, ⟨0, 42, ⟨43, 0, 0, 0⟩, 42⟩,
+  ⟨0, 42, ⟨44, 0, 0, 0⟩, 43⟩, ⟨0, 42, ⟨45, 0, 0, 0⟩, 44⟩, ⟨0, 42, ⟨46, 0, 0, 0⟩, 45⟩, ⟨0, 42, ⟨47, 0, 0, 0⟩, 46⟩, ⟨0, 42, ⟨48, 0, 0, 0⟩, 47⟩, ⟨0, 42, ⟨22, 0, 0, 0⟩, 21⟩,
+  ⟨0, 42, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 54, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 54, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 54, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 54, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 54, ⟨1, 0, 0, 0⟩, 0⟩,
   ⟨0, 54, ⟨1, 0, 0, 0⟩, 0⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
@@ -1587,8 +1594,9 @@ theorem p2_wf : p2.wf = true := by decide +kernel
 /-- legge:1993-07-14;257: 3 part(s), in Normattiva's order. -/
 def parts : Corpus := (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2)))
 
-/-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩]
+/-- Every judged citation of an article of this act (7). -/
+def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 2, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 2, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 2, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 2, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 2, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 2, ⟨7, 0, 0, 0⟩, 6⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
@@ -1622,8 +1630,8 @@ theorem p2_wf : p2.wf = true := by decide +kernel
 /-- legge:1993-07-14;258: 3 part(s), in Normattiva's order. -/
 def parts : Corpus := (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2)))
 
-/-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩]
+/-- Every judged citation of an article of this act (5). -/
+def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 2, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 2, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 2, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 2, ⟨7, 0, 0, 0⟩, 6⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
@@ -10197,48 +10205,3 @@ theorem missing_exact : dangling parts refs = [] := by decide +kernel
 theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
 
 end StateGen.Targets.L706_1994_12_14
-
-namespace StateGen.Targets.L707_1994_12_14
-
-def p0c0 : Act := (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)))
-
-/-- Part 0: 3 articles. -/
-def p0 : Act := p0c0
-
-theorem p0_wf : p0.wf = true := by decide +kernel
-
-def p1c0 : Act := .nil
-
-/-- Part 1 (Agreement): 0 articles. -/
-def p1 : Act := p1c0
-
-theorem p1_wf : p1.wf = true := by decide +kernel
-
-def p2c0 : Act := (.node 15 (.node 7 (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨12, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨13, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨15, 0, 0, 0⟩, false⟩))))) (.node 7 (.node 3 (.node 1 (.leaf ⟨⟨16, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨18, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨19, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨20, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨21, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨22, 0, 0, 0⟩, false⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨23, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨24, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨25, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨26, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨27, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨28, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨29, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨30, 0, 0, 0⟩, false⟩))))))
-
-/-- Part 2 (Accordo): 30 articles. -/
-def p2 : Act := p2c0
-
-theorem p2_wf : p2.wf = true := by decide +kernel
-
-def p3c0 : Act := .nil
-
-/-- Part 3 (Protocollo): 0 articles. -/
-def p3 : Act := p3c0
-
-theorem p3_wf : p3.wf = true := by decide +kernel
-
-/-- legge:1994-12-14;707: 4 part(s), in Normattiva's order. -/
-def parts : Corpus := (.node 2 (.node 1 (.leaf p0) (.leaf p1)) (.node 1 (.leaf p2) (.leaf p3)))
-
-/-- Every judged citation of an article of this act (22). -/
-def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 2, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 2, ⟨16, 0, 0, 0⟩, 15⟩, ⟨0, 2, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 2, ⟨19, 0, 0, 0⟩, 18⟩, ⟨0, 2, ⟨20, 0, 0, 0⟩, 19⟩,
-  ⟨0, 2, ⟨21, 0, 0, 0⟩, 20⟩, ⟨0, 2, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 2, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 2, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 2, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 2, ⟨15, 0, 0, 0⟩, 14⟩,
-  ⟨0, 2, ⟨19, 0, 0, 0⟩, 18⟩, ⟨0, 2, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 2, ⟨16, 0, 0, 0⟩, 15⟩, ⟨0, 2, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 2, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 2, ⟨9, 0, 0, 0⟩, 8⟩,
-  ⟨0, 2, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 2, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 2, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 2, ⟨1, 0, 0, 0⟩, 0⟩]
-
-theorem missing_exact : dangling parts refs = [] := by decide +kernel
-
-theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
-
-end StateGen.Targets.L707_1994_12_14
