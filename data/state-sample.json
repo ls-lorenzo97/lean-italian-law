@@ -943,7 +943,7 @@
    "reason": "deroga al limite delle proroghe \"fino agli inquadramenti ... e comunque non oltre un anno\" dall'entrata in vigore (1965)"
   },
   {
-   "key": "legge:1966-05-24;370~art12->regio.decreto:1939-10-20;1863",
+   "key": "legge:1966-05-24;370~art12->regio.decreto:1939-10-20;1863~ann1~art11",
    "id": "S015738",
    "result": "act-repealed",
    "timing": "broken later",
@@ -1423,7 +1423,7 @@
    "reason": "licenze di pesca \"previste dall'art. 4 della L. 41/1982\", abrogata dal D.Lgs. 154/2004"
   },
   {
-   "key": "legge:1988-07-19;310~art1~com2->regio.decreto:1895-05-25;350",
+   "key": "legge:1988-07-19;310~art1~com2->regio.decreto:1895-05-25;350~ann1~art70",
    "id": "S025582",
    "result": "act-repealed",
    "timing": "broken later",

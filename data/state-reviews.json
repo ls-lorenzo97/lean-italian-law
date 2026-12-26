@@ -340,6 +340,22 @@
    "context": "Analogamente a quanto disposto dal terzo comma dell'articolo 44 della legge 4 aprile 1977, n. 135, deve essere costituita apposita-idonea garanzia bancaria a tu"
   },
   {
+   "citing": "legge:1985-02-28;47",
+   "part": 0,
+   "article": "Art. 32.",
+   "comma": "2.",
+   "target": "legge:1991-06-13;190",
+   "d": [
+    16,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "the law, which delegates the making of the highway code, has five articles; the articles on building near roads are 16, 17 and 18 of that code, d.lgs. 285/1992",
+   "context": "\n\n\n\n\n\n\nc)   in contrasto con le norme del decreto ministeriale 1 aprile 1968, n. 1404, pubblicato nella Gazzetta Ufficiale n. 96 del 13 aprile 1968, e con agli articoli 16, 17 e 18 della legge 13 giugno 1991, n. 190, e successive modificazioni, sempre che le opere stesse non costituiscano minaccia alla sicurezza del traffico."
+  },
+  {
    "citing": "decreto:1992-12-30;576",
    "part": 0,
    "article": "Art. 5.",
@@ -2957,6 +2973,44 @@
    "verdict": "confirmed",
    "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
    "context": "imento di autorizzazione si conclude nel termine massimo di duecento giorni dalla data di presentazione della relativa istanza. L'autorizzazione, ai sensi dell'articolo 14-ter, comma 9, della legge 7 "
+  },
+  {
+   "citing": "decreto:2007-10-12;237",
+   "article": "Art. 1.",
+   "comma": "5.",
+   "target": "decreto.legislativo:2005-10-13;217",
+   "d": [
+    16,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 16 has one comma, as read for the reference of article 6 of the same decree to its comma 5; the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "olo 2, viene formata la graduatoria per la successiva ammissione al corso di formazione professionale. A parita' di punteggio si applicano i criteri di cui all'articolo 16, comma 3, prima parte, del decreto legislativo 13 ottobre 2005, n. 217."
+  },
+  {
+   "citing": "decreto:2007-10-12;237",
+   "article": "Art. 3.",
+   "comma": "10.",
+   "target": "decreto.legislativo:2005-10-13;217",
+   "d": [
+    16,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 16 has one comma, as read for the reference of article 6 of the same decree to its comma 5; the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "uatoria viene formata sommando i punteggi riportati nell'esame scritto e nella valutazione dei titoli. A parita' di punteggio si applicano i criteri di cui all'articolo 16, comma 3, seconda parte, del decreto legislativo 13 ottobre 2005, n. 217."
   },
   {
    "citing": "decreto:2007-10-12;237",
