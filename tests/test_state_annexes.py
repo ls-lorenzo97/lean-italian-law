@@ -172,3 +172,52 @@ def test_a_reference_to_the_first_article_stays_in_its_annex(monkeypatch):
     ctx = R.Ctx(act, 1, act["parts"][1]["articles"][-1], set())
     found = R.extract(ctx, 0, ctx.art["c"][0]["t"], [])
     assert [(r["d"][0], R.check(r, ctx)[0], r["part"]) for r in found] == [(1, "ok", 1), (2, "ok", 1)]
+
+
+def _article(text, number):
+    return P.doc_article(f"Allegato F-art. {number}", f"Art. {number}.\n\n{text}", [])[1]
+
+
+def test_the_line_that_says_an_article_is_repealed_is_not_its_heading():
+    # l. 20 marzo 1865, n. 2248, allegato F, art. 308: the line, the number of a note, and the note
+    art = _article("((ARTICOLO ABROGATO DAL D.P.R. 11 LUGLIO 1980, N. 753))\n((37))\n\n---------------\n\nAGGIORNAMENTO (37)\n\n\n"
+                   "Il D.P.R. 11 luglio 1980, n. 753 ha disposto l'abrogazione del presente articolo.", 308)
+    assert (art["h"], art.get("x"), art["note"]) == ("", True, "ARTICOLO ABROGATO DAL D.P.R. 11 LUGLIO 1980, N. 753")
+    # art. 210: the source writes "AGGIORAMENTO"
+    art = _article("((ARTICOLO ABROGATO DAL D.P.R. 11 LUGLIO 1980, N. 753))\n((37))\n\n-----------------\nAGGIORAMENTO (37)\n"
+                   "Il D.P.R. 11 luglio 1980, n. 753 ha disposto l'abrogazione del presente articolo.", 210)
+    assert (art["h"], art.get("x")) == ("", True)
+    assert [c.get("note", False) for c in art["c"]] == [False, True]
+    # r.d. 30 gennaio 1941, n. 12, art. 30: the number of the note has a letter
+    art = _article("((ARTICOLO ABROGATO DAL D.LGS. 19 FEBBRAIO 1998, N. 51))\n((110a))", 30)
+    assert (art.get("x"), art["note"]) == (True, "ARTICOLO ABROGATO DAL D.LGS. 19 FEBBRAIO 1998, N. 51")
+
+
+def test_a_note_with_the_word_misspelt_is_a_note_in_a_paragraph_of_its_own_too():
+    # l. 7 agosto 1990, n. 241, art. 2, writes "AGGIORAMENTO" as l. 2248/1865 does
+    commi = [{"n": n, "e": "", "t": t, "r": []} for n, t in (("1.", "Il procedimento si conclude."), ("", "AGGIORAMENTO (3)\nLa L. 15/2005 ha disposto."))]
+    assert [c.get("note", False) for c in P.split_notes(commi)] == [False, True]
+
+
+def test_the_last_article_is_repealed_though_the_signatures_follow():
+    # r.d. 22 novembre 1914, n. 1486, art. 37: the annex ends with the words of the minister who signed it
+    art = _article("((ARTICOLO ABROGATO DAL D.P.R. 30 MAGGIO 2002, N. 115))\n\nVisto, d'ordine di Sua Maesta':\n\nIl ministro\nCavasola.", 37)
+    assert (art["h"], art.get("x"), art["note"]) == ("", True, "ARTICOLO ABROGATO DAL D.P.R. 30 MAGGIO 2002, N. 115")
+    # d.P.R. 29 marzo 1973, n. 156, art. 413
+    art = _article("((ARTICOLO ABROGATO DAL D.LGS. 1 AGOSTO 2003, N. 259))\n\nIl Presidente del Consiglio dei Ministri\nANDREOTTI", 413)
+    assert art.get("x")
+    # any other text after the line is law until someone reads it
+    art = _article("((ARTICOLO SOSTITUITO DAL D.P.R. 30 MAGGIO 2002, N. 115))\n\nLe spese sono a carico dello Stato.", 37)
+    assert (art["h"], art.get("x")) == ("", None)
+
+
+def test_a_repealed_first_comma_leaves_the_article_in_force():
+    # r.d. 10 settembre 1914, n. 1326, art. 84: the line speaks of the first comma, and stays in its place
+    art = _article("((COMMA ABROGATO DAL REGIO D.L. 23 OTTOBRE 1924, N. 1737)).\n\nPer le copie il notaro non puo' servirsi della stampa.", 84)
+    assert (art["h"], art.get("x")) == ("", None)
+    assert art["c"][0]["t"].startswith("((COMMA ABROGATO DAL REGIO D.L. 23 OTTOBRE 1924, N. 1737)).\n\nPer le copie")
+
+
+def test_a_heading_in_brackets_is_still_a_heading():
+    art = _article("(Abrogazioni).\n\nSono abrogate le leggi 7 aprile 1881, n. 133, e 8 agosto 1895, n. 486.", 5)
+    assert (art["h"], art.get("x")) == ("Abrogazioni", None)

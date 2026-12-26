@@ -99524,10 +99524,6 @@ import StateGen
 #print axioms StateGen.Targets.RD1111_1875_09_05.p0_wf
 #print axioms StateGen.Targets.RD1111_1875_09_05.missing_exact
 #print axioms StateGen.Targets.RD1111_1875_09_05.repealed_exact
-#print axioms StateGen.Targets.RD3296_1876_08_09.p0_wf
-#print axioms StateGen.Targets.RD3296_1876_08_09.p1_wf
-#print axioms StateGen.Targets.RD3296_1876_08_09.missing_exact
-#print axioms StateGen.Targets.RD3296_1876_08_09.repealed_exact
 #print axioms StateGen.Targets.RD3732_1877_03_08.p0_wf
 #print axioms StateGen.Targets.RD3732_1877_03_08.missing_exact
 #print axioms StateGen.Targets.RD3732_1877_03_08.repealed_exact
