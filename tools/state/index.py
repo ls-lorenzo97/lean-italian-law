@@ -55,6 +55,7 @@ class Act(NamedTuple):
     note: str
     parts: list  # [(name, {desig: (repealed, {comma: repealed})}, n_articles, n_unreadable)]
     loose: frozenset = frozenset()  # designations seen in annexes we could not split into articles
+    annexed: frozenset = frozenset()  # designations in the annexes of the original text, for an act repealed in full
 
 
 _LOOSE = re.compile(r"^[ \t(]*(?:ART(?:ICOLO)?|Art(?:icolo)?)\.?[ \t]*(\d+(?:[ \t\-]*[A-Za-z]+)?)\b", re.M)
@@ -138,6 +139,14 @@ def parts_of(act: dict) -> list:
     return parts
 
 
+def annexed_designations(original: dict) -> frozenset:
+    """The articles of the texts annexed to an act in its original text (O3). The stub Normattiva serves of a repealed
+    act often lacks them, and the index does not keep them as a part: which text of the stub each is, is not known.
+    refs.py must not take such an article for one no text of the act has (#30)."""
+    return frozenset(d for p in original["parts"][1:]
+                     for d in article_map([x for x in p["articles"] if not x.get("noart")]))
+
+
 def status_of(act: dict, repealed_in_full: set) -> tuple:
     body = act["parts"][0]["articles"] if act["parts"] else []
     notes = [a.get("note") or "" for a in body if a.get("x")]
@@ -158,6 +167,8 @@ def load() -> dict:
     """The index, with each act as an Act."""
     with open(INDEX, "rb") as f:
         ix = pickle.load(f)
+    if any(len(a) != len(Act._fields) for a in ix["acts"].values()):
+        raise SystemExit(f"{INDEX} was made by an earlier version of tools/state/index.py: run it again")
     ix["acts"] = {k: Act._make(a) for k, a in ix["acts"].items()}
     return ix
 
@@ -191,13 +202,15 @@ def main() -> None:
                     if d not in body:
                         body[d] = (True, {k: True for k in v[1]}, note, {})
             acts[a["key"]] = Act(a["kind"], a["date"], a["number"], a.get("title", ""), status, note, parts,
-                                 loose_designations(a["parts"]))
+                                 loose_designations(a["parts"]),
+                                 annexed_designations(o3[a["key"]]) if a["key"] in o3 else frozenset())
     # acts known only from the repealed-in-full export
     for k, a in o3.items():
         if k not in acts:
             m = article_map(a["parts"][0]["articles"]) if a["parts"] else {}
             acts[k] = Act(a["kind"], a["date"], a["number"], a.get("title", ""), "repealed", "classe 3",
-                          [("", {d: (True, {c: True for c in v[1]}, "", {}) for d, v in m.items()}, len(m), 0)])
+                          [("", {d: (True, {c: True for c in v[1]}, "", {}) for d, v in m.items()}, len(m), 0)],
+                          annexed=annexed_designations(a))
     by_dn, by_kyn = defaultdict(list), defaultdict(list)
     for k, a in acts.items():
         by_dn[(a.date, a.number)].append(k)

@@ -136,6 +136,32 @@ def test_puglia_page():
     assert p["skipped"] == ["Disposizioni finali"]
 
 
+def _puglia_anchor(name, heading, text):
+    return (f"""<CENTER><a href="#" class="articolo" description="{name}" name="{name}" data-level='2'>{name}</a></CENTER>"""
+            f"""<p class='titoloArt'>{heading}</p><p>{text}</p>""")
+
+
+def _puglia_law(*pieces):
+    return (PUGLIA[:PUGLIA.index("<CENTER>")] + "".join(pieces) + "</span>\n</div>\n</td></body></html>").encode()
+
+
+def test_puglia_law_printed_again_after_its_annex():
+    """L.r. 40/2016 and 51/2021: after the annex "TABELLA" the page prints the whole law again, in its first
+    wording, and the annex again. The first print, with the later changes, is the law."""
+    now = [_puglia_anchor("Art. 1", "Oggetto (\u2022)", "1. Spetta 1 milione."), _puglia_anchor("Art. 2", "Spese", "1. Uno."),
+           _puglia_anchor("Art. 3", "Fine", "1. Due.")]
+    first = [_puglia_anchor("Art. 1", "Oggetto", "1. Spetta 300 mila."), *now[1:]]
+    table = _puglia_anchor("TABELLA", "Importi", "Capitolo 1")
+    p = puglia.parse_act(_puglia_law(*now, table, *first, table))
+    assert [(x["name"], [a["n"] for a in x["articles"]]) for x in p["parts"]] == [
+        ("", ["Art. 1", "Art. 2", "Art. 3"]), ("TABELLA", [""])]
+    assert "1 milione" in p["parts"][0]["articles"][0]["c"][0]["t"]
+    # an annex with articles of its own is not the law again, even with the same numbers
+    own = [_puglia_anchor(f"Art. {i}", h, "1. Altro.") for i, h in ((1, "Sede"), (2, "Organi"), (3, "Fine"))]
+    p = puglia.parse_act(_puglia_law(*now, table, *own))
+    assert [len(x["articles"]) for x in p["parts"]] == [3, 4]
+
+
 GU = """
 (Pubblicata nel Bollettino Ufficiale della Regione Molise n. 5
                          del 16 marzo 1995)

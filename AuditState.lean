@@ -103050,9 +103050,6 @@ import StateGen
 #print axioms StateGen.ActRefs.Shard114.toRepealedAct_found
 #print axioms StateGen.ActRefs.Shard114.toLapsedAct_found
 #print axioms StateGen.ActRefs.Shard114.toRepealListedAct_found
-#print axioms StateGen.ActRefs.Shard115.toRepealedAct_found
-#print axioms StateGen.ActRefs.Shard115.toLapsedAct_found
-#print axioms StateGen.ActRefs.Shard115.toRepealListedAct_found
 #print axioms StateGen.Text.Shard000.dates_faults
 #print axioms StateGen.Text.Shard001.deadlines_faults
 #print axioms StateGen.Text.Shard002.repeats_faults

@@ -42,7 +42,8 @@ keeps from one run to the next:
 
 "~annQ" is the text annexed to the act named in which the article named was found, and each finding
 carries it as target_part (0 for the act's own articles, nothing where the article was placed in no
-text). "#N" is written where the comma names the same provision more than once, and
+text: unplaced then says why, see place()). "#N" is written where the comma
+names the same provision more than once, and
 says which time this is, in the order of the words. Every reference read as
 naming that provision counts, whatever came of checking it (ok, historical,
 within a range, unresolved by a veto), so the number of one reference does
@@ -680,7 +681,7 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
     # whole-act references (no article): links and named acts not used above. A link is left out as
     # used when an article took its act from every piece of it: a piece left over, or a second copy
     # of the link, still names the act, as it did when the pieces were read one by one
-    for pieces, s, e, h in whole_links(t, tags):
+    for pieces, s, e, h in named_twice(t, whole_links(t, tags)):
         if used_tags.issuperset(pieces):
             continue
         key, frag, info = href_act(h)
@@ -720,6 +721,26 @@ def whole_links(t: str, tags: list) -> list:
     for pieces, _ in sorted(links, key=lambda link: min(link[0])):
         worded = [ti for ti in pieces if re.search(r"\w", t[tags[ti][0]:tags[ti][1]])] or pieces
         out.append((pieces, min(tags[ti][0] for ti in worded), max(tags[ti][1] for ti in worded), tags[pieces[0]][2]))
+    return out
+
+
+# between the two names of an act; a link on "codice dei contratti pubblici" leaves out the rest of the 2006 code's name
+_FULL_NAME = re.compile(r"(?:\s+relativi\s+a\s+lavori,\s+servizi\s+e\s+forniture)?" + _LINK.pattern, re.I)
+
+
+def named_twice(t: str, links: list) -> list:
+    """The links of whole_links, where a short name and the full one after it are one link: "[Codice dei contratti
+    pubblici], di cui al [decreto legislativo 12 aprile 2006, n. 163]" names the act once (#10). The short name is
+    a link with no number in its words; only "di cui al", "approvato con" and the like stand between the two, and
+    both give the same act. Where they give two acts, both links stay."""
+    out = list(links)
+    for link in links:
+        pieces, s, e, h = link
+        name = not re.search(r"\d", t[s:e])
+        full = next((x for x in out if name and _FULL_NAME.fullmatch(t, e, max(e, x[1]))), None)
+        if full and href_act(h)[:2] == href_act(full[3])[:2] != (OUTSIDE, ""):
+            out[out.index(full)] = (pieces + full[0], s, full[2], full[3])
+            out.remove(link)
     return out
 
 
@@ -791,13 +812,15 @@ def choose_part(a, d, self_part):
     body = parts[0][1] if parts else {}
     others = [i for i in range(1, len(parts)) if d in parts[i][1]]
     if d in body:
-        if others and parts[0][2] <= 3:
+        if (others or d in a.annexed) and parts[0][2] <= 3:
             return None, "ambiguous"
         return 0, "body"
     if len(others) == 1:
         return others[0], "attachment"
     if others:
         return None, "ambiguous"
+    if d in a.annexed:
+        return None, "annexed"  # the original text of a repealed act has it in an annex
     if d in a.loose or any(p[3] for p in parts):
         return None, "unknown"  # an annex we could not split, or an article whose number we could not read
     if all(p[2] == 0 for p in parts[1:]) and parts[0][2] <= 3 and body and d[0] > max(x[0] for x in body):
@@ -809,13 +832,15 @@ def place(ref: dict, a) -> None:
     """Record in which text of act a the article a reference names stands, where check() stops at the status of
     the act (repealed, lapsed, listed as repealed) and does not judge the article: the row names the article all
     the same, and art. 5 of a repealed decree and art. 5 of the regulation annexed to it are two provisions (#14).
-    Nothing is recorded where the article is in none of the act's texts, or choose_part does not choose among
-    them. A rule that later leaves the reference unresolved does not take the text away: it is counted with the
-    other times the comma names that article of that text."""
-    if ref["d"] is not None and a.parts:
-        pi, _ = choose_part(a, ref["d"], None)
-        if pi is not None:
-            ref["part"] = pi
+    Where the article is placed in no text, "unplaced" records why (#30): choose_part's "ambiguous" (more than one
+    text of the act has it), "annexed" (a text annexed to the original of the act has it, which the index does not
+    hold as a part), "unknown" (it may be one of a text the tools could not read or the source does not serve) or
+    "missing" (no text of the act has it), or "no articles" where the tools read no article of the act. A rule that
+    later leaves the reference unresolved does not take the text away: it is counted with the other times the comma
+    names that article of that text."""
+    if ref["d"] is not None:
+        pi, why = choose_part(a, ref["d"], None) if a.parts else (None, "no articles")
+        ref.update({"unplaced": why} if pi is None else {"part": pi})
 
 
 _TREATY_ACT = re.compile(r"\s*(?:Ratifica|Adesione|Esecuzione|Approvazione\s+(?:ed\s+esecuzione\s+)?(?:del(?:l['\u2019])?|della|degli|dei|delle)\s*"
@@ -912,6 +937,7 @@ def check(ref: dict, ctx: Ctx) -> tuple:
         why = missing_veto(ref, ctx, key, d)
         if why:
             return "unresolved", why
+        ref["unplaced"] = "missing"
         return "article-missing", ""
     ref["part"] = pi
     rep, commi, note, cnotes = a.parts[pi][1][d]
@@ -933,8 +959,7 @@ def check(ref: dict, ctx: Ctx) -> tuple:
                 del ref["part"]  # the text the article has in the law is not the one it has in the decree
                 there = {**ref, "key": dl}
                 found = check(there, ctx)
-                if "part" in there:
-                    ref["part"] = there["part"]
+                ref.update({k: there[k] for k in ("part", "unplaced") if k in there})
                 return found
             if ref["how"][0] == "bare" and other_act_before(ctx, ref):
                 return "unresolved", "elliptical"  # "articolo 6, comma 8-bis dell'allegato I.7"
@@ -1578,7 +1603,8 @@ def process(job) -> tuple:
                                 found.append((r["_at"], {
                                     "citing": key, "title": act.get("title", "")[:160], "part": pi, "article": art.get("n"),
                                     "art_e": art.get("e"), "comma": c.get("n"), "comma_e": c.get("e"),
-                                    "target": r.get("target"), "target_part": r.get("part"), "d": r["d"],
+                                    "target": r.get("target"), "target_part": r.get("part"),
+                                    "unplaced": r.get("unplaced"), "d": r["d"],
                                     "target_comma": r.get("comma"), "result": res, "detail": detail,
                                     "historical": hist, "transitional": trans, "how": list(r["how"]),
                                     "inserted": inserted(c["t"], r["span"][0]),

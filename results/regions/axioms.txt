@@ -6867,7 +6867,6 @@
 'RegionGen.Targets.DLgs118_2011_06_23.commaMissing_32' depends on axioms: [propext]
 'RegionGen.Targets.DLgs118_2011_06_23.commaMissing_33' depends on axioms: [propext]
 'RegionGen.Targets.DLgs118_2011_06_23.commaMissing_34' depends on axioms: [propext]
-'RegionGen.Targets.DLgs118_2011_06_23.commaMissing_35' depends on axioms: [propext]
 'RegionGen.Targets.DLgs118_2011_06_23.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.DLgs118_2011_06_23.commaRepealed_0' depends on axioms: [propext]
 'RegionGen.Targets.DLgs118_2011_06_23.commaRepealed_1' depends on axioms: [propext]
@@ -6904,7 +6903,6 @@
 'RegionGen.Targets.DLgs118_2011_06_23.commaRepealed_32' depends on axioms: [propext]
 'RegionGen.Targets.DLgs118_2011_06_23.commaRepealed_33' depends on axioms: [propext]
 'RegionGen.Targets.DLgs118_2011_06_23.commaRepealed_34' depends on axioms: [propext]
-'RegionGen.Targets.DLgs118_2011_06_23.commaRepealed_35' depends on axioms: [propext]
 'RegionGen.Targets.DLgs118_2011_06_23.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.DLgs123_2011_06_30.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DLgs123_2011_06_30.t0_aligned' does not depend on any axioms
@@ -41781,7 +41779,6 @@
 'RegionGen.Targets.LeggeRegionalePuglia36_2016_12_19.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionalePuglia40_2016_12_30.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionalePuglia40_2016_12_30.p1_wf' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionalePuglia40_2016_12_30.p2_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionalePuglia40_2016_12_30.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionalePuglia40_2016_12_30.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionalePuglia41_2016_12_30.p0_wf' does not depend on any axioms
@@ -42553,8 +42550,6 @@
 'RegionGen.Targets.LeggeRegionalePuglia51_2021_12_30.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionalePuglia51_2021_12_30.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionalePuglia51_2021_12_30.p1_wf' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionalePuglia51_2021_12_30.t1_aligned' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionalePuglia51_2021_12_30.p2_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionalePuglia51_2021_12_30.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionalePuglia51_2021_12_30.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionalePuglia51_2021_12_30.commaMissing_exact' depends on axioms: [propext]

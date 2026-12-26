@@ -160,7 +160,7 @@ def complete(args):
 # ---------------------------------------------------------------------------
 # parse
 
-ART = re.compile(r"^(?:ART(?:ICOLO|\.)\s*(\d+)(?:\s*[-\s]?\s*(%s))?|ARTICOLO\s+UNICO)\b\.?\s*(.*)$" % sc.LATIN, re.I)
+ART = re.compile(r"^(?:Testo\s*:\s*)?(?:ART(?:ICOLO|\.)\s*(\d+)(?:\s*[-\s]?\s*(%s))?|ARTICOLO\s+UNICO)\b\.?\s*(.*)$" % sc.LATIN, re.I)
 HEAD = re.compile(r"Legge\s+Regionale\s+n\.\s*(\d+)\s+del\s+(\d{1,2})\s+(\d{1,2})\s+(\d{4})", re.I)
 GURS = re.compile(r"Gazzetta\s+Ufficiale\s+(?:della\s+)?Regione\s+Siciliana\s+(\d{1,2})\s+(\d{1,2})\s+(\d{4})\s+n\.\s*(\d+)", re.I)
 
@@ -197,9 +197,11 @@ def parse_file(path):
         m = ART.match(p)
         if m and len(m.group(3) or "") < 300 and not re.match(r"^\d", m.group(3) or ""):
             label = p[:m.start(3)].strip(" .-–") if m.group(3) else p.strip(" .")
+            label = re.sub(r"^Testo\s*:\s*", "", label, flags=re.I)
             lay.article({"n": label, "h": (m.group(3) or "").strip(" .-–()"), "p": []})
             continue
         lay.line(p, p)
+    join_pieces(lay)
     if lay.arts:  # the place, date and signatures after the last article are not law text
         ps_last = lay.arts[-1]["p"]
         k = next((i for i, p in enumerate(ps_last) if SIGNED.match(p)), None)
@@ -214,6 +216,84 @@ def parse_file(path):
             c.pop("x", None)
         out.append(sc.article(eid, a["n"], a["h"], commi))
     return lay.head, out, sc.gone_entries(lay.blocks, out)
+
+
+PIECE = re.compile(r"^SUBARTICOLO\s+\d+\b\s*(.*)$", re.I)
+PIECE_LABEL = re.compile(r"^(?:ATTO ALLEGATO\s+)?SUBARTICOLO\s+\d+$", re.I)  # the file's, not the law's
+# a line that goes on from the one before it: "missioni » L. 400.000", "L. 300.000", "66.000.000"
+GOES_ON = re.compile(r"(?![a-z]{1,2}\)\s|n\.\s*\d)[a-zà-ù»>]|L\.\s*\d|\d{1,3}(?:\.\d{3})+\b")
+
+
+def _w(t: str) -> str:
+    return " " + " ".join(re.findall(r"\w+", t.lower())) + " "
+
+
+def join_pieces(lay) -> None:
+    """The files cut a long article in pieces ("ARTICOLO 53 SUBARTICOLO 1", "ARTICOLO 53 SUBARTICOLO 2"), and
+    each piece prints again the opening and the closing words of the article (l.r. 13/1986, artt. 53
+    and 56). Some files hold the whole article too, before its pieces. The pieces go into the
+    article, each passage once: a provision is not read again in every piece."""
+    arts, place, last = [], [], {}
+    for a in lay.arts:
+        label, m = _w(a["n"]), PIECE.match(a["h"])
+        if not m:
+            last[label] = (a, _add_missing)
+            arts.append(a)
+        else:
+            a["h"], a["p"] = "", [m.group(1)] * bool(m.group(1)) + a["p"]
+            if label in last:
+                art, add = last[label]
+                add(art, a["p"])
+            else:
+                last[label] = (a, _add_piece)
+                arts.append(a)
+        place.append(len(arts) - 1)
+    for b in lay.blocks:
+        if b["after"] >= 0:
+            b["after"] = place[b["after"]]
+    lay.arts[:] = arts
+
+
+def _add_piece(art: dict, piece: list) -> None:
+    """Puts a piece into the pieces before it, without its opening (the paragraphs that art holds in
+    the same order) and its closing (the last paragraphs of art). What is between them is new, also
+    where a line of it stands elsewhere in art: a list can give the same sum to two items."""
+    have, words = [_w(p) for p in art["p"]], [_w(p) for p in piece]
+    start, pos = 0, 0
+    for i, w in enumerate(words):
+        if w == " omissis ":
+            continue
+        if w not in (have[pos:pos + 1] if GOES_ON.match(piece[i]) else have[pos:]):
+            break
+        start, pos = i + 1, have.index(w, pos) + 1
+    while start < len(words) and words[start] == " omissis ":
+        start += 1
+    if start == len(words):
+        return
+    if start and GOES_ON.match(piece[start]) and not piece[start - 1].endswith(("OMISSIS", ":")) \
+            and pos < len(have) and GOES_ON.match(art["p"][pos]):
+        start -= 1  # two items begin with the same line, and go on differently
+    end, size = len(piece), 0
+    for i in range(start, len(piece)):
+        for k in range(size + 1, len(piece) - i + 1):
+            if words[i:i + k] == have[-k:] and not GOES_ON.match(piece[i]):
+                end, size = i, k
+    cut = len(have) - size
+    art["p"][cut:] = piece[start:end] + art["p"][cut:] + piece[end + size:]
+
+
+def _add_missing(art: dict, piece: list) -> None:
+    """Adds to the whole article what only a piece has: its paragraphs from the first to the last with
+    words that the article lacks. "OMISSIS" stands for words left out, so each side of it is looked up."""
+    text = _w(" ".join(art["p"]))
+
+    def lacks(p):
+        return [s.strip() for s in re.split(r"\bOMISSIS\b", p) if _w(s).strip() and _w(s) not in text]
+
+    piece = [p for p in piece if not PIECE_LABEL.match(p)]
+    new = [i for i, p in enumerate(piece) if lacks(p)]
+    if new:
+        art["p"] += [" OMISSIS ".join(lacks(p)) or p for p in piece[new[0]:new[-1] + 1]]
 
 
 def rejoin(paras):

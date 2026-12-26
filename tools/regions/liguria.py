@@ -214,8 +214,14 @@ def _text(s, out, st):
 
 def _flat_children(el, out, refs, notes, st):
     _text(el.text, out, st)
+    before = None  # the table right before c, as its words
     for c in el:
-        _flat(c, out, refs, notes, st)
+        words = " ".join("".join(c.itertext()).split()) if _local(c.tag) == "table" else ""
+        if words and words == before:  # the file prints the table twice in a row (l.r. 14/2003, art. 4)
+            _text(c.tail, out, st)
+        else:
+            _flat(c, out, refs, notes, st)
+        before = words if not (c.tail or "").strip() else None
 
 
 def text_of(el, skip=("num",)):

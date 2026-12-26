@@ -74,6 +74,9 @@ refs.py (not historical) gets:
            the text of the cited act the tools found the cited article in, as refs.py wrote it: 0 the
            act's own articles, 1, 2, ... the texts annexed to it (the key's ~annQ), nothing where they
            placed the article in no text or the reference names no article
+  unplaced why the tools placed the cited article in no text of the act, as refs.py wrote it (place()):
+           "ambiguous", "annexed", "unknown", "missing" or "no articles"; nothing where target_part names
+           one
 
 Writes data/model/state/findings.jsonl.gz (one finding per line) and
 data/model/state/findings-summary.json.

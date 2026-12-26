@@ -5,6 +5,7 @@ import csv
 import gzip
 import json
 import os
+import pickle
 import re
 import sys
 import types
@@ -51,6 +52,13 @@ def check_keys(path: str) -> None:
     assert not odd, f"{len(odd)} rows that place an article they do not name or did not find, e.g. {odd[:5]}"
     lost = [r["id"] for r in rows if not r["target_part"] and r["result"] in ("article-repealed", "comma-missing", "comma-repealed")]
     assert not lost, f"{len(lost)} rows about an article the tools read that do not say in which text, e.g. {lost[:5]}"
+    if "unplaced" not in rows[0]:
+        return  # the regional file: the column is for the dates, which are of state law
+    # an article is in a text of the act, or the row says why it is in none (#30)
+    mute = [r["id"] for r in rows if bool(r["unplaced"]) != bool(r["d"] and not r["target_part"])]
+    assert not mute, f"{len(mute)} rows that do not say why their article is in no text, or say it of another, e.g. {mute[:5]}"
+    assert {r["unplaced"] for r in rows if r["result"] == "article-missing"} <= {"missing"}
+    assert {r["unplaced"] for r in rows} <= {"", "ambiguous", "annexed", "unknown", "missing", "no articles"}
 
 
 def _file(tmp_path, keys) -> str:
@@ -364,6 +372,64 @@ def test_a_reference_to_a_repealed_act_says_in_which_of_its_texts_the_article_st
         ("act-repealed", None, f"{CITING}~art1~com3->{LAW6}~art9"),
         ("act-repealed", 0, f"{CITING}~art1~com4->{LAW4}~art5"),
         ("act-repealed", None, f"{CITING}~art1~com5->{LAW6}")]
+    # and why, where it stands in none (#30): the fifth names no article
+    assert [f["unplaced"] for f in found] == [None, "ambiguous", "missing", None, None]
+
+
+@pytest.mark.parametrize("status", ["repealed", "lapsed", "repeal-listed"])
+def test_a_reference_to_an_article_in_no_text_of_its_act_says_why(status, tmp_path, monkeypatch, capsys):
+    # l. 6/1980 has two articles and no text annexed to it: art. 5 may be one of a text it approves, which the source
+    # does not serve. l. 4/1975 has eight: its art. 9 is in no text. l. 7/1985 has no article the tools read
+    commi = [("1.", "Si applica l'articolo 5 della legge 3 marzo 1980, n. 6."),
+             ("2.", "Si applica l'articolo 9 della legge 4 aprile 1975, n. 4."),
+             ("3.", "Si applica l'articolo 1 della legge 2 febbraio 1985, n. 7.")]
+    found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", commi)])],
+                     {LAW6: _texts(LAW6, 2, 0, status), LAW4: _texts(LAW4, 8, 0, status),
+                      LAW7: _texts(LAW7, 0, 0, status)._replace(parts=[])})
+    assert [(f["result"], f["target_part"], f["unplaced"]) for f in found] == [
+        ("act-" + status, None, "unknown"), ("act-" + status, None, "missing"), ("act-" + status, None, "no articles")]
+
+
+def test_an_article_of_an_annex_only_the_original_text_has_is_not_missing(tmp_path, monkeypatch, capsys):
+    # Normattiva's stub of a repealed act often lacks the annexes. l. 6/1980 has two articles and l. 4/1975 eight, and
+    # the original of each has a regulation of ten: "art. 9 della legge" is the regulation's, and art. 2 may be either's
+    # where the law has three articles or fewer
+    ten = frozenset((i, 0, 0, 0) for i in range(1, 11))
+    commi = [("%d." % i, f"Si applica l'articolo {n}.") for i, n in enumerate(
+        ("9 della legge 3 marzo 1980, n. 6", "2 della legge 3 marzo 1980, n. 6", "9 della legge 4 aprile 1975, n. 4",
+         "2 della legge 4 aprile 1975, n. 4", "11 della legge 4 aprile 1975, n. 4"), 1)]
+    found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", commi)])],
+                     {k: _texts(k, own, 0, "repealed")._replace(annexed=ten) for k, own in ((LAW6, 2), (LAW4, 8))})
+    assert [(f["target_part"], f["unplaced"]) for f in found] == [
+        (None, "annexed"), (None, "ambiguous"), (None, "annexed"), (0, None), (None, "missing")]
+
+
+def test_the_index_keeps_the_articles_annexed_to_the_original_of_a_repealed_act(tmp_path, monkeypatch):
+    def act(key, *parts, x=False):
+        return dict(_act(key, []), kind="legge", number=key.split(";")[1], title="", parts=[{"name": "", "articles": [
+            {"n": "Art. %d." % n, "d": [n, 0, 0, 0], "x": x, "c": []} for n in p]} for p in parts])
+    stub, only = "legge:1980-03-03;6", "legge:1975-04-04;4"
+    for window, acts in {"V": [act(stub, [1, 2], x=True), act("legge:1990-01-01;9", [1], [7])],
+                         "O3": [act(stub, [1, 2, 3], [1, 9], [10]), act(only, [1], [5])]}.items():
+        (tmp_path / window).mkdir()
+        with gzip.open(tmp_path / window / "w.jsonl.gz", "wt", encoding="utf-8") as o:
+            o.writelines(json.dumps(a) + "\n" for a in acts)
+    monkeypatch.setattr(ixm, "MODEL", str(tmp_path))
+    monkeypatch.setattr(ixm, "INDEX", str(tmp_path / "index.pkl"))
+    ixm.main()
+    acts = ixm.load()["acts"]
+    assert {k: sorted(d[0] for d in a.annexed) for k, a in acts.items()} == {stub: [1, 9, 10], only: [5], "legge:1990-01-01;9": []}
+    assert sorted(d[0] for d in acts[stub].parts[0][1]) == [1, 2, 3]
+    # an index made before the field stops the tools: read without it, those articles would be in no text
+    with open(ixm.INDEX, "wb") as f:
+        pickle.dump({"acts": {k: tuple(a)[:-1] for k, a in acts.items()}}, f)
+    with pytest.raises(SystemExit, match="run it again"):
+        ixm.load()
+
+
+def test_an_article_the_act_never_had_is_missing_from_its_texts(tmp_path, monkeypatch, capsys):
+    found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", [("1.", "Si applica l'articolo 9 della legge 1 gennaio 1990, n. 9.")])])])
+    assert [(f["result"], f["target_part"], f["unplaced"]) for f in found] == [("article-missing", None, "missing")]
 
 
 @pytest.mark.parametrize("status", ["repealed", "lapsed", "repeal-listed"])
@@ -389,6 +455,7 @@ def test_an_article_read_in_a_decree_that_is_no_longer_law_is_placed_in_the_decr
                      {"legge:1993-07-19;236": law, "decreto.legge:1993-05-20;148": decree})
     assert [(f["result"], f["target_part"], f["key"]) for f in found] == [
         ("act-" + status, part, f"{CITING}~art1~com1->decreto.legge:1993-05-20;148" + target)]
+    assert found[0]["unplaced"] is None  # it was in no text of the law, and is in one of the decree the row names
 
 
 def test_the_article_of_an_act_and_the_article_of_its_annexed_text_are_two_references(tmp_path, monkeypatch, capsys):
@@ -420,6 +487,12 @@ def test_a_comma_read_in_the_decree_a_law_converted_is_placed_in_the_decree(tmp_
                      {"legge:1993-07-19;236": law, "decreto.legge:1993-05-20;148": decree})
     assert [(f["result"], f["target_part"], f["key"]) for f in found] == [
         ("comma-repealed", 1, f"{CITING}~art1~com1->decreto.legge:1993-05-20;148~ann1~art1~com7")]
+    # and where the decree has no art. 1 at all, the reason is the decree's too
+    bare = decree._replace(parts=[("", {(i, 0, 0, 0): LIVE for i in range(2, 10)}, 8, 0)])
+    found = _process(tmp_path / "bare", monkeypatch, [_act(CITING, [("Art. 1.", [("1.", t)])])],
+                     {"legge:1993-07-19;236": law, "decreto.legge:1993-05-20;148": bare})
+    assert [(f["result"], f["target"], f["target_part"], f["unplaced"]) for f in found] == [
+        ("article-missing", "decreto.legge:1993-05-20;148", None, "missing")]
 
 
 # --- findings.py carries the key, and the generator publishes it ---
@@ -465,18 +538,35 @@ def test_the_published_file_says_the_text_of_the_target_beside_the_target(tmp_pa
     monkeypatch.setattr(G, "RESULTS", str(tmp_path))
     rows = []
     for i, part in enumerate((None, 0, 2), 1):  # three commi of the citing article, so that no two rows share a key
-        f = _finding(comma="%d." % i, target_part=part, **({} if part is not None else {"result": "article-missing"}))
+        f = _finding(comma="%d." % i, target_part=part,
+                     **({} if part is not None else {"result": "article-missing", "unplaced": "missing"}))
         rows.append(dict(f, key=K.reference_key(f), id="S%06d" % i, tier="unconfirmed", timing=""))
     G.write_results(rows, [], [], {}, {})
     with open(tmp_path / "findings.csv", newline="", encoding="utf-8") as f:
         head, *lines = csv.reader(f)
     at = head.index("target")
-    assert head[at:at + 4] == ["target", "target_part", "d", "target_comma"]
+    assert head[at:at + 5] == ["target", "target_part", "unplaced", "d", "target_comma"]
+    assert [x[at + 2] for x in lines] == ["missing", "", ""]
     # no text where the tools placed the article in none, 0 for the act's own articles, the annexed text's number
     assert [x[at + 1] for x in lines] == ["", "0", "2"]
     assert [x[1].partition("->")[2] for x in lines] == [
         "legge:1997-12-27;449~art51~com6", "legge:1997-12-27;449~art51~com6", "legge:1997-12-27;449~ann2~art51~com6"]
     check_keys(str(tmp_path / "findings.csv"))
+    # the regional file takes no dates, and not the column that says for which articles they can be read
+    monkeypatch.setattr(G, "DATES", False)
+    G.write_results(rows, [], [], {}, {})
+    with open(tmp_path / "findings.csv", newline="", encoding="utf-8") as f:
+        assert "unplaced" not in next(csv.reader(f))
+    check_keys(str(tmp_path / "findings.csv"))
+
+
+def test_a_row_that_does_not_say_why_its_article_is_in_no_text_fails_the_check(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "RESULTS", str(tmp_path))
+    for part, why in ((None, None), (0, "missing")):
+        f = _finding(target_part=part, unplaced=why, result="act-repealed")
+        G.write_results([dict(f, key=K.reference_key(f), id="S000001", tier="fault", timing="")], [], [], {}, {})
+        with pytest.raises(AssertionError, match="why their article is in no text"):
+            check_keys(str(tmp_path / "findings.csv"))
 
 
 def test_the_generator_refuses_rows_that_share_a_key_or_have_none():
