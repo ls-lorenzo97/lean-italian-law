@@ -103047,6 +103047,7 @@ import StateGen
 #print axioms StateGen.Text.Shard001.deadlines_faults
 #print axioms StateGen.Text.Shard002.repeats_faults
 #print axioms StateGen.Text.Shard003.repeats_faults
+#print axioms StateGen.Text.Shard004.repeatGroups_faults
 #print axioms StateGen.Dates.Shard000.oneActEach
 #print axioms StateGen.Dates.Shard000.wrong
 #print axioms StateGen.Dates.Shard001.oneActEach
@@ -103085,3 +103086,4 @@ import StateGen
 #print axioms StateGen.Dates.Shard017.wrong
 #print axioms StateGen.Dates.Shard018.oneActEach
 #print axioms StateGen.Dates.Shard018.wrong
+#print axioms StateGen.NoAct.Shard000.noAct

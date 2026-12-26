@@ -103044,6 +103044,7 @@
 'StateGen.Text.Shard001.deadlines_faults' does not depend on any axioms
 'StateGen.Text.Shard002.repeats_faults' does not depend on any axioms
 'StateGen.Text.Shard003.repeats_faults' does not depend on any axioms
+'StateGen.Text.Shard004.repeatGroups_faults' depends on axioms: [propext]
 'StateGen.Dates.Shard000.oneActEach' does not depend on any axioms
 'StateGen.Dates.Shard000.wrong' depends on axioms: [propext]
 'StateGen.Dates.Shard001.oneActEach' does not depend on any axioms
@@ -103082,3 +103083,4 @@
 'StateGen.Dates.Shard017.wrong' depends on axioms: [propext]
 'StateGen.Dates.Shard018.oneActEach' does not depend on any axioms
 'StateGen.Dates.Shard018.wrong' depends on axioms: [propext]
+'StateGen.NoAct.Shard000.noAct' depends on axioms: [propext]

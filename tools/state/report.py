@@ -35,7 +35,7 @@ RESULT_NAMES = {
 }
 ORDER = ["act-repealed", "act-lapsed", "article-repealed", "article-missing", "comma-repealed", "comma-missing"]
 TEXT_NAMES = {"date": "impossible date", "deadline": "deadline already passed on the day the words were published",
-              "repeat": "word written twice"}
+              "repeat": "word written twice", "repeat-group": "group of words written twice"}
 
 
 READ = ("article-missing", "comma-missing")  # results that count only once read (tools/state/findings.py)
@@ -184,9 +184,10 @@ def timed_by_day(rows: list) -> str:
 
 
 def cited_dates(rows: list, counts: dict) -> list:
-    """The table and sentences on the cited act's date (tools/state/citedates.py): the faults, the
-    hints on what is wrong, and what was set aside."""
+    """The table and sentences on the cited act's identity (tools/state/citedates.py): the wrong dates and
+    the acts that do not exist, the hints on what is wrong, and what was set aside."""
     faults = [r for r in rows if r["result"] == "date"]
+    none = [r for r in rows if r["result"] == "no act"]
     if not counts.get("citedate:checked"):
         return []
     n = {k: sum(1 for r in faults if k in r["likely"]) for k in ("number:", "year:")}
@@ -196,7 +197,9 @@ def cited_dates(rows: list, counts: dict) -> list:
         ("type", "name the date and number of an act of another type"),
         ("capitals", "are written in capitals (the titles that lists of acts to repeal quote)"),
         ("split number", "have a number whose digits run on past those read (\"n. 1.350\", \"n. 24-10\")"),
-        ("none", "name a number and year under which Normattiva holds no act"),
+        ("none", "name a number and year under which Normattiva holds no act, which alone does not show that there "
+                 "is none (an act of the States before 1861, a number Normattiva's exports lack, a year held in part, "
+                 "a decree of the Italian Social Republic, the number of a ministry's register)"),
         ("several", "name a number and year under which it holds more than one"),
         ("two series", "name a year in which the collection had two series of numbers, or its supplementary series"),
         ("own series", "name a decree of the President of the Council under a number the collection gives an act of "
@@ -204,13 +207,23 @@ def cited_dates(rows: list, counts: dict) -> list:
     ) if counts.get(f"citedate:{k}")]
     clauses = [f"{fmt(counts[f'citedate:{k}'])} {w}" for k, w in aside]
     listed = "; ".join(clauses[:-1]) + ("; and " if len(clauses) > 1 else "") + clauses[-1] if clauses else "none"
+    def line(label, rs):
+        return f"| {label} | {fmt(len(rs))} | {fmt(len({r['act'] for r in rs}))} | {fmt(len({r['cited'] for r in rs}))} |"
+
+    why = {k: sum(1 for r in none if json.loads(r["mismatch"]) == [k]) for k in ("number", "year")}
     return ["| Citation of an act by type, date and number | Citations | Citing acts | Identities cited |",
             "|---|--:|--:|--:|",
-            f"| the date is wrong: no act has that date and number, and the one act held under that number and year has "
-            f"another day or month | {fmt(len(faults))} | {fmt(len({r['act'] for r in faults}))} | "
-            f"{fmt(len({r['cited'] for r in faults}))} |",
+            line("the date is wrong: no act has that date and number, and the one act held under that number and year has "
+                 "another day or month", faults),
+            line("there is no such act: the number is beyond the last of its year, or no act of that type was numbered "
+                 "in that year", none),
             "",
-            f"Of these, {fmt(typed)} name another type than the act held there, too. For {fmt(n['number:'])} the index "
+            f"Of the citations of an act that does not exist, {fmt(why['number'])} have a number beyond the last of its "
+            f"year and {fmt(why['year'])} a year without acts of that type. For {fmt(sum(1 for r in none if r['likely']))} "
+            f"the index holds one act that the words seem to mean: the same type and date and a number one digit away, or "
+            f"the same number and day in a year one digit away or at most ten years off.",
+            "",
+            f"Of the wrong dates, {fmt(typed)} name another type than the act held there, too. For {fmt(n['number:'])} the index "
             f"holds one act of the cited type made on the cited day under another number, so the number may be what "
             f"is wrong; for {fmt(n['year:'])}, one with the cited number and day in a year at most ten years off. "
             f"Checked: {fmt(counts['citedate:checked'])} citations by type, date and number. Set aside, not counted: "
@@ -294,7 +307,7 @@ def block() -> str:
     out.append("")
     out.append("| Text fault | Occurrences | Acts |")
     out.append("|---|--:|--:|")
-    for kind in ("date", "deadline", "repeat"):
+    for kind in TEXT_NAMES:
         ts = [t for t in texts if t["kind"] == kind]
         out.append(f"| {TEXT_NAMES[kind]} | {fmt(len(ts))} | {fmt(len({t['act'] for t in ts}))} |")
     dates = cited_dates(load_dates(), counts)

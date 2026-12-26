@@ -99,14 +99,18 @@ Dates (tools/state/dates.py): 331 of the 15,093 faults whose target names an art
 | Text fault | Occurrences | Acts |
 |---|--:|--:|
 | impossible date | 61 | 59 |
-| deadline already passed on the day the words were published | 58 | 46 |
-| word written twice | 406 | 332 |
+| deadline already passed on the day the words were published | 61 | 48 |
+| word written twice | 440 | 360 |
+| group of words written twice | 244 | 205 |
 
 | Citation of an act by type, date and number | Citations | Citing acts | Identities cited |
 |---|--:|--:|--:|
 | the date is wrong: no act has that date and number, and the one act held under that number and year has another day or month | 3,622 | 2,579 | 2,520 |
+| there is no such act: the number is beyond the last of its year, or no act of that type was numbered in that year | 195 | 185 | 177 |
 
-Of these, 1,024 name another type than the act held there, too. For 389 the index holds one act of the cited type made on the cited day under another number, so the number may be what is wrong; for 572, one with the cited number and day in a year at most ten years off. Checked: 445,413 citations by type, date and number. Set aside, not counted: 2,060 name the date and number of an act of another type; 1,246 are written in capitals (the titles that lists of acts to repeal quote); 40 have a number whose digits run on past those read ("n. 1.350", "n. 24-10"); 450 name a number and year under which Normattiva holds no act; 150 name a year in which the collection had two series of numbers, or its supplementary series; and 15 name a decree of the President of the Council under a number the collection gives an act of another type (the Presidency numbers its internal decrees apart).
+Of the citations of an act that does not exist, 125 have a number beyond the last of its year and 70 a year without acts of that type. For 154 the index holds one act that the words seem to mean: the same type and date and a number one digit away, or the same number and day in a year one digit away or at most ten years off.
+
+Of the wrong dates, 1,024 name another type than the act held there, too. For 389 the index holds one act of the cited type made on the cited day under another number, so the number may be what is wrong; for 572, one with the cited number and day in a year at most ten years off. Checked: 445,413 citations by type, date and number. Set aside, not counted: 2,060 name the date and number of an act of another type; 1,246 are written in capitals (the titles that lists of acts to repeal quote); 40 have a number whose digits run on past those read ("n. 1.350", "n. 24-10"); 255 name a number and year under which Normattiva holds no act, which alone does not show that there is none (an act of the States before 1861, a number Normattiva's exports lack, a year held in part, a decree of the Italian Social Republic, the number of a ministry's register); 150 name a year in which the collection had two series of numbers, or its supplementary series; and 15 name a decree of the President of the Council under a number the collection gives an act of another type (the Presidency numbers its internal decrees apart).
 
 | Sample | Population (distinct references / groups) | Read | Confirmed | Wilson 95% lower bound |
 |---|--:|--:|--:|--:|
@@ -114,9 +118,11 @@ Of these, 1,024 name another type than the act held there, too. For 389 the inde
 | fault:article-repealed | 5,124 / 2,739 | 40 | 40 | 0.912 |
 | fault:comma-repealed | 915 / 486 | 40 | 40 | 0.912 |
 | text:date | 61 / 61 | 60 | 60 | 0.940 |
-| text:deadline | 58 / 58 | 58 | 58 | 0.938 |
-| text:repeat | 385 / 378 | 60 | 60 | 0.940 |
+| text:deadline | 61 / 61 | 61 | 61 | 0.941 |
+| text:repeat | 419 / 411 | 60 | 60 | 0.940 |
+| text:repeat-group | 234 / 229 | 229 | 224 | 0.950 |
 | citedate:date | 3,533 / 2,520 | 60 | 59 | 0.911 |
+| citedate:no act | 194 / 177 | 177 | 176 | 0.969 |
 | cured:act-repealed | 6,649 / 1,727 | 20 | 15 | 0.531 |
 | cured:article-repealed | 1,202 / 538 | 20 | 15 | 0.531 |
 | expired:act-repealed | 2,737 / 569 | 40 | 39 | 0.871 |
@@ -132,7 +138,7 @@ Of these, 1,024 name another type than the act held there, too. For 389 the inde
 | spent:comma-repealed | 39 / 31 | 20 | 14 | 0.481 |
 | expired, held out (the groups none of whose rows was read before) | 691 / 562 | 30 | 30 | 0.886 |
 
-Read in an earlier round and no longer in a sample, as a change of the rules took the row out of the tier or out of the sample (kept in results/state/verdicts.json under "read_before"): citedate:date 1 (1 confirmed); cured:article-repealed 1 (1 confirmed); expired:act-repealed 4 (4 confirmed); expired:article-repealed 11 (11 confirmed); expired:comma-repealed 8 (3 confirmed, 2 false positives, 3 uncertain); fault:act-repealed 2 (2 confirmed); fault:article-repealed 5 (5 confirmed); fault:comma-repealed 2 (2 confirmed); lapsed:act-lapsed 1 (1 false positive); spent:article-repealed 1 (1 confirmed). Read in an earlier held-out round of the expired tier, drawn again with a new seed: 30 (29 confirmed, 1 uncertain).
+Read in an earlier round and no longer in a sample, as a change of the rules took the row out of the tier or out of the sample (kept in results/state/verdicts.json under "read_before"): citedate:date 1 (1 confirmed); cured:article-repealed 1 (1 confirmed); expired:act-repealed 4 (4 confirmed); expired:article-repealed 11 (11 confirmed); expired:comma-repealed 8 (3 confirmed, 2 false positives, 3 uncertain); fault:act-repealed 2 (2 confirmed); fault:article-repealed 5 (5 confirmed); fault:comma-repealed 2 (2 confirmed); lapsed:act-lapsed 1 (1 false positive); spent:article-repealed 1 (1 confirmed); text:deadline 1 (1 confirmed); text:repeat 4 (4 confirmed). Read in an earlier held-out round of the expired tier, drawn again with a new seed: 30 (29 confirmed, 1 uncertain).
 
 | Stage | Wall time |
 |---|--:|
@@ -479,14 +485,57 @@ Set aside, and not counted: a citation whose date and number are those of an act
 or regio decreto-legge, decreto luogotenenziale or decreto legislativo luogotenenziale, disagree too
 often to be read as faults; a citation that differs in type and date is counted); a citation in
 capitals, as the repeal lists quote each act's title; a number whose digits run on past those read
-("n. 1.350", "n. 24-10", "n. 1 18"); a number and year under which the index holds no act (an act
-Normattiva does not hold, or a wrong number) or more than one; and the years in which the
+("n. 1.350", "n. 24-10", "n. 1 18"); a number and year under which the index holds no act, where that
+does not show that there is none (see the next paragraph), or more than one; and the years in which the
 collection kept a second series under the same numbers. Those years are found from the index, as
 the years in which ten or more numbers are held by two acts: 1861-1862, 1871, 1881-1882, 1891-1910,
 1943 and 1946. A citation that names the supplementary series ("parte supplementare") is set aside
 in any year, and so is a decree of the President of the Council cited under a number the
 collection gives an act of another type: the Presidency numbers its internal decrees in a series
 of its own ("decreto del Presidente del Consiglio dei ministri 6 novembre 2015, n. 5").
+
+**Acts that do not exist.** Article 171 of the environment code (decreto legislativo 3 aprile 2006, n.
+152) cites "legge 26 giugno 1990, n. 1651", and the acts of 1990 end at number 461: the law of that day is
+number 165. A citation under whose number and year the index holds no act is not a fault by that alone,
+because the index may lack the act. It is one in two cases, and the row says which (`mismatch`):
+
+- *the year*: no act of that type can have been numbered in it. The year is after the last one in the index
+  ("legge 28 dicembre 2041, n. 448"), or before 1800 ("legge 7 aprile 1038, n. 473"), 1848 for a decree-law
+  or legislative decree, 1948 for a decree of the President of the Republic;
+- *the number*: it is beyond the last number of its year. The index holds the whole series of nearly every
+  year from 1911 on, so its last number is the year's last. Where it lacks numbers below the last
+  (`highest` and `missing` in the row), it may lack the last ones too, so the number must be beyond the last
+  by more than ten for each number missing: nine of 1940 are, its last is 2073, and "regio decreto 26 ottobre
+  1940, n. 2096" is set aside. The last year of the index is not over, and no number of it is judged.
+
+What stays set aside, as `none`: the acts of the States before 1861 ("legge 13 novembre 1859, n. 3725", the
+Casati law on schools, of the kingdom of Sardinia); acts that Normattiva's website has and its exports lack
+("decreto del Presidente della Repubblica 30 giugno 2000, n. 230"); the years of the 1800s held in part; the
+decrees of the Italian Social Republic, which had a collection of its own; constitutional laws and decrees
+of the President of the Council, which have series of their own; and a royal decree in a list of numbered
+decrees of a minister, whose number is the one of the ministry's register ("col regio decreto 7 agosto 1921, n.
+7451, col decreto Ministeriale 7 marzo 1922, n. 1937", on water concessions). Every citation reported was read in its
+comma, and each act was looked up on Normattiva's website by its type, date and number (26 December 2026):
+the site has none of them. The hint in a row, where there is one, is the act of the same type and date whose
+number is one digit away, or the act of the same number and day in a year one digit away or at most ten years
+off.
+
+**Groups of words written twice.** Article 1, comma 1, letter s), of the digital administration code (decreto
+legislativo 7 marzo 2005, n. 82) defines the digital signature as one "basata su un su un sistema di chiavi
+crittografiche". `tools/textchecks.py` finds two words or more written twice in a row, or one with an
+apostrophe ("l'ufficio l'ufficio"), with only spaces between; `tools/state/texts.py`
+leaves out what the layout repeats, as for single words: tables, names in capitals one after the other, the
+head of a line below the first, a pair beside another pair. A phrase that repeats its words on purpose is not
+a slip ("a mano a mano", "di volta in volta", "di tre mesi in tre mesi", "fideiussore del fideiussore",
+"tessuti non tessuti"), nor is a second one that takes a capital ("la capitaneria di porto di Porto Torres");
+these two rules are in the Lean definition (`Repeat.groupFault`). An office of the State before the budget
+estimates ("Ragioneria generale dello Stato dello stato di previsione") is not one either. Two forms are not
+reported, because the words can be right (139 in all, counted in the tool's output): the item of a list and the
+start of the next, longer one ("dell'industria e del commercio e del commercio con l'estero", "o in chimica o in
+chimica industriale"), and a verb after a relative clause ("ogni Stato che diviene parte del Protocollo diviene
+parte del Protocollo come modificato"). About 20 of them read as slips all the same ("o l'esportazione o
+l'esportazione siano soddisfatte"), and no rule on the words alone tells them from the others. A group with a comma or another sign between the
+two is not read at all. Every group reported was read.
 
 **The key.** Every row of [`results/state/findings.csv`](../results/state/findings.csv) carries a
 `key`, built by [`tools/state/refkey.py`](../tools/state/refkey.py) from the reference itself:
@@ -584,7 +633,8 @@ used is `propext` ([`results/state/axioms.txt`](../results/state/axioms.txt)).
   act's status (`StateGen/Statuses.lean`), and proves that `toRepealedAct`, `toLapsedAct` and
   `toRepealListedAct` return exactly the finding ids.
 - **Text faults.** `StateGen/Text/ShardNNN.lean` proves each impossible date, past deadline and
-  repeated word with the same kernel definitions the codes use (`ItLaw/Checks/Text.lean`).
+  repeated word with the same kernel definitions the codes use, and each repeated group of words
+  with its own (`ItLaw/Checks/Text.lean`).
 - **Dates of cited acts.** `StateGen/Dates/ShardNNN.lean` lists each wrong citation as two
   identities, the one its words give and the one the index holds under that number and year, with
   the definitions the codes use (`ItLaw/Checks/Identity.lean`). Theorem `oneActEach` proves that
@@ -593,6 +643,11 @@ used is `propext` ([`results/state/axioms.txt`](../results/state/axioms.txt)).
   differs too. That the index holds one act under the number and year is the index's fact, recorded
   in the row (`hits` in [`results/state/cited-dates.csv`](../results/state/cited-dates.csv)), not
   something the kernel sees.
+- **Acts that do not exist.** `StateGen/NoAct/ShardNNN.lean` lists each of these citations as the
+  identity its words give, with the last number the index holds of that year and how many it lacks
+  below it. Theorem `noAct` proves that `noSuchAct` gives, for every row, why no act has that number
+  and year: the year, or the number. The last number and the count are the index's facts, recorded in
+  the row (`highest`, `missing`).
 
 What the kernel does not prove is the reading: that the words name that act and that provision, that
 Normattiva's table is right, that the reference is not deliberate. That is what the samples below
@@ -610,7 +665,8 @@ Claude (an AI, not a person), against the citing text and the cited act's table,
 confirmed, false positive or uncertain; uncertain counts as not confirmed. The verdicts, with a note
 on every row that is not confirmed, are in
 [`results/state/verdicts.json`](../results/state/verdicts.json), and `tools/state/verdicts.py check`
-recounts them. The two results that are read in full (an absent article, an absent comma) have no
+recounts them. The groups of words written twice and the citations of an act that does not exist
+are few enough to be read in full: their sample takes one row from every group. The two results that are read in full (an absent article, an absent comma) have no
 sample: their fault tier holds only what the reading confirmed, so a sample of it would confirm
 itself. The "Read in full" table above gives the outcome of the reading.
 
@@ -843,11 +899,16 @@ this way.
 - Texts of 1950s-1960s acts were digitised from paper; an impossible date or a doubled word there may
   be a digitisation slip rather than an error in the Gazzetta. The text faults are faults of the text
   Normattiva publishes.
-- A word written twice is reported as the text shows it. At least 13 of the 406 are not slips:
+- A word written twice is reported as the text shows it. At least 13 of the 440 are not slips:
   "mano mano" is an idiom (4), and a table printed as text in columns side by side puts the last
   word of one column next to the same word in the next (legge 29 dicembre 1994, n. 747; legge 3
   febbraio 1997, n. 31; decreto ministeriale 5 giugno 1991, n. 353: 9 in all). The sample of 60 did
   not draw any of them.
+- Of the 244 groups of words written twice, all of them read, 4 are not slips: three are the cells or columns
+  of a table (decreto ministeriale 27 febbraio 1996, n. 209; legge 27 maggio 1999, n. 197; decreto legislativo 9
+  aprile 2008, n. 81), and in decreto del Presidente della Repubblica 24 luglio 1981, n. 552, art. 2, the second
+  group belongs to the next rank of a list. One more is uncertain (decreto legislativo 27 gennaio 1992, n. 111,
+  art. 10: "in chimica in chimica e tecnologia farmaceutica" can be two degrees with the comma lost).
 - Timing is dated by acts, not by the day each comma took its current words (see "Timing unknown").
   The citing act's date is the date it bears, not the day it was published or came into force: a
   repeal that took effect between the two is read as still in force. A decree that itself repeals the
@@ -946,7 +1007,16 @@ this way.
 - The act held under the number is taken as the collection's. In two rows it is an ordinanza or
   a decreto ministeriale (both of 1987), types the series rarely holds, so there the premise that
   it is the act under that number rests on Normattiva's record alone.
-- Regional law is not covered yet, and neither is the date of an act a regional law cites.
+- Regional law is not covered yet, and neither is the date of an act a regional law cites, nor whether
+  that act exists.
+- An act that does not exist is told from one the index lacks by the last number of its year. The premise
+  is that a year held without gaps is held to its end, and it was checked on Normattiva's website for every
+  act reported. The website cannot show a decree that was never published: "decreto del Presidente della
+  Repubblica 13 gennaio 1978, n. 3237", on the statute of an association, may be one, and its verdict is
+  uncertain. A wrong number below the last of its year is a citation of another act, and usually shows as
+  a wrong date.
+- A group of words written twice is found only where nothing but spaces stands between the two, so the count
+  is a lower bound.
 
 ## Reproduce
 
