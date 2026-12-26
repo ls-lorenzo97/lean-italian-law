@@ -317,7 +317,37 @@ def text(el) -> tuple:
 
 
 CONTAINERS = {"title", "chapter", "section", "part", "book", "subsection", "subtitle", "subchapter"}
-_ABROGATO = re.compile(r"^\(?\s*(?:comma\s+|articolo\s+)?abrogat[oa]\b[\s.;)]*$", re.I)
+# "Abrogato.", "Comma abrogato.", "Soppresso.", "Articoli abrogati.", "Abrogato.(1)" with the mark of a note, "2) Abrogato." in a list
+_ABROGATO = re.compile(r"\W*(?:\d+\W+)?(?:(?:comma|articol[oi])\s+)?(?:abrogat|soppress)[oaie]\b[\s.;)]*(?:\(\d+\))?[\s.;)]*", re.I)
+# one heading for several articles: "Artt. 05 - 12", "Art. 1 – Art. 6", "Artt. da 15 a 34 :"
+_SEVERAL = re.compile(r"^\W*artt?\.\s*(?:da\s+)?(\d+)\s*(?:[-–]|a\b)\s*(?:art\.\s*)?(\d+)\W*$", re.I)
+
+
+_GONE = re.compile(r"^\W*(?:(?:articol[oi]|capo|titolo|sezione)\b.*)?\babrogat", re.I | re.S)
+_ACT_DATE = re.compile(r"(\d{1,2})[°º]?\s+([a-z]+)\s+(\d{4})", re.I)
+
+
+def says_repealed(t: str) -> bool:
+    """Whether the text says only that it is repealed, on each of its lines."""
+    return bool(t) and all(_ABROGATO.fullmatch(line) for line in t.split("\n"))
+
+
+def several_repealed(art: dict) -> list:
+    """The entry of "gone" for an article that stands for several repealed ones: the numbers before and after them, the note."""
+    m = _SEVERAL.match(art["n"] or art["h"])
+    return [[int(m.group(1)) - 1, int(m.group(2)) + 1, art.get("note") or ""]] if m and art.get("x") else []
+
+
+def mark_repealed(art: dict) -> None:
+    """Mark the article art (art["x"], with the note that names the repealing law in art["note"]) when each of its commi
+    says "Abrogato.", wherever the note stands, and whether there is one or not; an article without any text, only when its
+    note says that it, or its chapter, is repealed."""
+    if not all(c.get("x") for c in art["c"]) or not art["c"] and not any(_GONE.match(t) for t in art.get("notes", [])):
+        return
+    art["x"] = True
+    says = [t for x in (art, *art["c"]) for t in x.get("notes", []) if re.search(r"\babrogat", t, re.I)]
+    if says:  # repealed comma by comma, it is gone with the last
+        art["note"] = max(says, key=lambda t: max((common.date_it(*m) or "" for m in _ACT_DATE.findall(t)), default=""))
 
 
 def parse_xml(data: bytes, source: str) -> dict | None:
@@ -365,15 +395,13 @@ def parse_xml(data: bytes, source: str) -> dict | None:
             rep = [t for t in hn if re.search(r"\babrogat", t, re.I)]
             if rep:
                 seq.append(("gone", rep[0]))
-    gone = []
+    gone = act["parts"][0]["gone"] = []
     for i, (kind, v) in enumerate(seq):
         if kind != "gone":
             continue
         before = next((d for k, d in reversed(seq[:i]) if k == "art" and d), None)
         after = next((d for k, d in seq[i + 1:] if k == "art" and d), None)
         gone.append([before[0] if before else 0, after[0] if after else None, v])
-    if gone:
-        act["parts"][0]["gone"] = gone
     for a in body.iter("article"):
         n_el, h_el = a.find("num"), a.find("heading")
         label = text(n_el)[0]
@@ -402,15 +430,15 @@ def parse_xml(data: bytes, source: str) -> dict | None:
             if not c["e"] or c["e"] == "cla" or c["e"] in seen:
                 c["e"] = f"{art['e'] or 'art'}-c{i + 1}"  # the files repeat id="cla": each comma gets its own
             seen.add(c["e"])
-            if _ABROGATO.match(c["t"]):
+            if says_repealed(c["t"]):
                 c["x"] = True
             if not c["notes"]:
                 del c["notes"]
-        if all(c.get("x") for c in art["c"]) and any(
-                re.search(r"articolo\b.*\babrogat", t, re.I) for t in art.get("notes", [])):
-            art["x"] = True  # "Abrogato." under the note "Articolo abrogato con ...", or no text at all
-            art["note"] = next(t for t in art["notes"] if re.search(r"articolo\b.*\babrogat", t, re.I))
+        mark_repealed(art)
         arts.append(art)
+        gone += several_repealed(art)
+    if not gone:
+        del act["parts"][0]["gone"]
     return act
 
 

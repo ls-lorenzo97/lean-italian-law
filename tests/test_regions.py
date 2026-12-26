@@ -75,6 +75,89 @@ def test_toscana_akoma_ntoso():
     assert a["parts"][0]["gone"] == [[1, 4, "Capo abrogato con l.r. 5 gennaio 2010, n. 2, art. 4."]]
 
 
+def _tuscan_article(commi, article_note="", comma_notes=()):
+    """Art. 5 of a law of Tuscany: its commi, a note on its number, a note on each comma."""
+    notes = [t for t in (article_note, *comma_notes) if t]
+    ref = {t: f'<noteRef href="n{i}"/>' for i, t in enumerate(notes)} | {"": ""}
+    clauses = "".join(f'<clause id="cla"><num>{n}</num><content><p>{t}{ref[c]}</p></content></clause>'
+                      for (n, t), c in zip(commi, (*comma_notes, *[""] * len(commi))))
+    return _tuscan_act(f'<article id="art5"><num>Art. 5{ref[article_note]}</num><heading/>{clauses}</article>', notes)["parts"][0]["articles"][0]
+
+
+def _tuscan_act(articles, notes=()):
+    x = (AKN.split("<notes>")[0] + "<notes>" + "".join(f'<note id="n{i}"><p>{t}</p></note>' for i, t in enumerate(notes))
+         + "</notes></meta>" + AKN.split("</meta>")[1].split("<article")[0] + articles + "</body></akomaNtoso>")
+    return TO.parse_xml(x.encode(), "made-up")
+
+
+def test_toscana_an_article_is_repealed_wherever_the_note_stands():
+    # l.r. 30 dicembre 1971, n. 2, art. 14: the note hangs on the comma
+    says = "Articolo abrogato con l.r. 18 febbraio 2005, n. 31, art. 28."
+    art = _tuscan_article([("", "Abrogato.")], comma_notes=[says])
+    assert (art.get("x"), art.get("note")) == (True, says)
+    # l.r. 19 dicembre 1996, n. 95, art. 1, and l.r. 3 marzo 2010, n. 28: on the article, in other words
+    for says in ("Abrogato con l.r. 27 dicembre 2011, n. 68, art. 116.", "Capo abrogato con l.r. 9 luglio 2012, n. 35, art. 4.",
+                 "Articoli abrogati dall'art. 18 di questa stessa legge."):
+        art = _tuscan_article([("", "Abrogato.")], article_note=says)
+        assert (art.get("x"), art.get("note")) == (True, says)
+    # l.r. 5 dicembre 1995, n. 104, art. 2: no note; a note that says something else does not date the repeal
+    assert _tuscan_article([("", "Abrogato.")])["x"] is True and "note" not in _tuscan_article([("", "Abrogato.")])
+    art = _tuscan_article([("", "abrogato")], article_note="Articolo inserito con l.r. 2 agosto 2013, n. 46, art. 3.")
+    assert art.get("x") is True and "note" not in art
+
+
+def test_toscana_an_article_repealed_comma_by_comma_is_gone_with_the_last():
+    # l.r. 7 maggio 1985, n. 57, art. 5
+    art = _tuscan_article([("1.", "Abrogato"), ("2.", "Abrogato")],
+                          comma_notes=["Comma abrogato con l.r. 3 gennaio 2005, n. 1, art. 150.", "Comma abrogato con l.r. 16 gennaio 1995, n. 5, art. 41."])
+    assert (art.get("x"), art.get("note")) == (True, "Comma abrogato con l.r. 3 gennaio 2005, n. 1, art. 150.")
+
+
+@pytest.mark.parametrize("text", [
+    "Soppresso.",  # l.r. 21 maggio 1975, n. 46, art. 3
+    "Abrogato.(1)",  # l.r. 11 settembre 1989, n. 62, artt. 2-4: the mark of a note
+    "1) Abrogato.</p><p>2) Abrogato.</p><p>3) Abrogato.",  # l.r. 7 maggio 1985, n. 51, art. 3
+])
+def test_toscana_an_article_is_repealed_in_other_words(text):
+    assert _tuscan_article([("", text)]).get("x")
+
+
+def test_toscana_words_that_repeal_something_else_are_a_rule():
+    # l.r. 6 aprile 1993, n. 23, art. 10; l.r. 27 luglio 1995, n. 83, art. 3
+    assert not _tuscan_article([("", "\u00c8 abrogato l'art. 4 della L.R. 3 febbraio 1975 n. 10.")]).get("x")
+    assert not _tuscan_article([("1.", "Sono organi dell'Azienda:\na) l'Amministratore;\nb) il Collegio dei revisori;\nc) abrogata.")]).get("x")
+
+
+@pytest.mark.parametrize("num, heading, text, span", [
+    ("Art. 1 \u2013 5", "", "Abrogati.", (0, 6)),  # l.r. 10 maggio 1982, n. 35
+    ("", "Artt. 05 - 12", "Abrogati.", (4, 13)),  # l.r. 21 agosto 1989, n. 51
+    ("Artt. da 15 a 34 :", "", "Abrogati.", (14, 35)),  # l.r. 2 settembre 1992, n. 42
+    ("Art. 1 \u2013 Art. 6", "", "Abrogati.", (0, 7)),  # l.r. 26 aprile 1993, n. 28
+    ("Art. 37- Art. 61", "", "Articoli abrogati.", (36, 62)),  # l.r. 21 novembre 2008, n. 62
+])
+def test_toscana_articles_repealed_under_one_heading(num, heading, text, span):
+    says = "Articolo abrogato con l.r. 2 aprile 2002, n.11 , art.1."
+    act = _tuscan_act(f'<article id="art5"><num>{num}<noteRef href="n0"/></num><heading>{heading}</heading>'
+                      f'<clause id="cla"><num/><content><p>{text}</p></content></clause></article>', [says])
+    assert act["parts"][0]["gone"] == [[*span, says]]
+
+
+def test_toscana_articles_left_out_under_one_heading_are_not_repealed():
+    # l.r. 8 febbraio 1994, n. 18: "omissis" says only that the source leaves the text out
+    act = _tuscan_act('<article id="art1"><num>Art. 1 - 4</num><heading/><clause id="cla"><num/><content><p>omissis</p></content></clause></article>')
+    assert "gone" not in act["parts"][0]
+
+
+def test_toscana_an_article_stands_while_one_comma_does():
+    says = "Comma abrogato con l.r. 3 gennaio 2005, n. 1, art. 150."
+    art = _tuscan_article([("1.", "Abrogato."), ("2.", "La Regione applica la legge.")], comma_notes=[says])
+    assert not art.get("x") and [bool(c.get("x")) for c in art["c"]] == [True, False]
+    # nothing is served of an annex, or of an article of a repealed chapter
+    assert not _tuscan_article([]).get("x")
+    assert _tuscan_article([], article_note="Capo abrogato con l.r. 3 marzo 2015, n. 22, art. 26.").get("x")
+    assert not _tuscan_article([], article_note="Allegato cos\u00ec sostituito con l.r. 4 agosto 2014, n. 46, art. 51.").get("x")
+
+
 def test_toscana_a_law_repealed_in_full():
     x = AKN.replace('<body xmlns="">', '<body xmlns="" status="removed">').replace(
         "<docTitle>Norme di prova.</docTitle>",
@@ -288,6 +371,9 @@ def test_a_link_to_an_article_of_the_act_itself():
     ("Dopo l' articolo 34 della l.r. 9/2004 , \u00e9 inserito il seguente: \" Art. 34 quinquies.", True),
     ("Dalla data di entrata in vigore della presente legge, il comma 5 dell\u2019articolo 28 bis della l.r. 33/2013 cessa di avere effetto", True),
     ("L'articolo 3 della l.r. 2/2010 si interpreta nel senso di applicazione dell'articolo 125 del d.lgs. 163/2006", True),
+    ("Nella lettera c) del comma 1 dell'articolo 61 della l.r. 68/2011 le parole: “ 1° dicembre 2012” sono, in entrambi i casi, sostituite dalle seguenti:", True),
+    ("Alla legge regionale 28 agosto 2001, n. 18 le date \"1 luglio 2000\" e \"29 febbraio 2000\" sono, rispettivamente, sostituite dalle date", True),
+    ("In caso di assenza ne fa le veci il membro piu' anziano il quale e', a sua volta, sostituito dal rispettivo membro supplente.", False),
     ("La Giunta può sostituire il commissario di cui all'articolo 3 della legge regionale n. 5 del 1990.", False),
     ("La commissione di cui all'articolo 5 della legge regionale n. 3 del 1990 è integrata da due esperti.", False),
     ("Gli interventi previsti dalla legge regionale n. 20 del 1979 vengono finanziati con lire 860.000.000.", False),
