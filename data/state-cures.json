@@ -70,6 +70,7 @@
     "art_22"
    ],
    "covers": "all",
+   "repealed_by": "decreto.legislativo:2018-08-10;101",
    "clause_comma": "6",
    "words": "Dalla data di entrata in vigore del presente decreto, i rinvii alle disposizioni del codice in materia di protezione dei dati personali, di cui al decreto legislativo n. 196 del 2003, abrogate dal presente decreto, contenuti in norme di legge e di regolamento, si intendono riferiti alle corrispondenti disposizioni del Regolamento (UE) 2016/679 e a quelle introdotte o modificate dal presente decreto, in quanto compatibili."
   },
@@ -1797,6 +1798,141 @@
    "repealed_by": "decreto.legge:2010-05-31;78",
    "clause_comma": "31-septies",
    "words": "Al testo unico di cui al decreto legislativo 18 agosto 2000, n. 267, sono abrogati gli articoli 102 e 103. Tutti i richiami alla soppressa Agenzia di cui al citato articolo 102 sono da intendere riferiti al Ministero dell'interno."
+  },
+  {
+   "target": "decreto.legislativo:2006-04-12;163",
+   "clause": [
+    "decreto.legislativo:2023-03-31;36",
+    "art_226"
+   ],
+   "covers": "none",
+   "why": "the clause is for d.lgs. 50/2016 and for the code in force when the code of 2023 came in, which is the same act: the code of 2006 had been repealed seven years before",
+   "clause_comma": "5",
+   "words": "Ogni richiamo in disposizioni legislative, regolamentari o amministrative vigenti al decreto legislativo 18 aprile 2016, n. 50, o al codice dei contratti pubblici vigente alla data di entrata in vigore del codice, si intende riferito alle corrispondenti disposizioni del codice o, in mancanza, ai principi desumibili dal codice stesso."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1973-01-23;43",
+   "clause": [
+    "legge:1985-03-07;77",
+    "art_3"
+   ],
+   "covers": "none",
+   "why": "the act is named as the place of the references to regulation (EEC) 542/69, not as what they point to",
+   "words": "I riferimenti contenuti nel testo unico delle disposizioni legislative in materia doganale, approvato con decreto del Presidente della Repubblica 23 gennaio 1973, n. 43, al regolamento CEE n. 542/69, adottato dal Consiglio dei Ministri delle Comunita' europee il 18 marzo 1969, debbono intendersi fatti al regolamento CEE n. 222/77, dello stesso Consiglio, adottato in data 13 dicembre 1976."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1973-01-23;43",
+   "clause": [
+    "decreto.legislativo:2024-09-26;141",
+    "art_7"
+   ],
+   "covers": "all",
+   "added": true,
+   "repealed_by": "decreto.legislativo:2024-09-26;141",
+   "clause_comma": "1",
+   "words": "Quando leggi, regolamenti, decreti o altre norme o provvedimenti, fanno riferimento a disposizioni contenute in articoli del testo unico delle disposizioni legislative in materia doganale, di cui al decreto del Presidente della Repubblica 23 gennaio 1973, n. 43, vigenti alla data di entrata in vigore del presente decreto, il riferimento si intende alle corrispondenti disposizioni nazionali complementari al codice doganale dell'Unione di cui all'allegato 1 al presente decreto."
+  },
+  {
+   "target": "decreto.legge:1989-03-02;66",
+   "clause": [
+    "decreto.legislativo:1995-02-25;77",
+    "art_120"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     25,
+     0
+    ]
+   ],
+   "citing": [
+    "decreto.del.presidente.della.repubblica:1993-08-24;378"
+   ],
+   "clause_comma": "1",
+   "words": "Ove nel decreto del Presidente della Repubblica 24 agosto 1993, n. 378, si faccia riferimento all'articolo 25 del decreto-legge 2 marzo 1989, n. 66, convertito, con modificazioni, dalla legge 24 aprile 1989, n. 144, od all'articolo 21 del decreto-legge 18 gennaio 1993, n. 8, convertito, con modificazioni, dalla legge 19 marzo 1993, n. 68, il riferimento deve intendersi al capo settimo del presente testo di legge."
+  },
+  {
+   "target": "decreto.legge:1993-01-18;8",
+   "clause": [
+    "decreto.legislativo:1995-02-25;77",
+    "art_120"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     21,
+     0
+    ]
+   ],
+   "citing": [
+    "decreto.del.presidente.della.repubblica:1993-08-24;378"
+   ],
+   "clause_comma": "1",
+   "words": "Ove nel decreto del Presidente della Repubblica 24 agosto 1993, n. 378, si faccia riferimento all'articolo 25 del decreto-legge 2 marzo 1989, n. 66, convertito, con modificazioni, dalla legge 24 aprile 1989, n. 144, od all'articolo 21 del decreto-legge 18 gennaio 1993, n. 8, convertito, con modificazioni, dalla legge 19 marzo 1993, n. 68, il riferimento deve intendersi al capo settimo del presente testo di legge."
+  },
+  {
+   "target": "decreto.legge:1991-01-12;6",
+   "clause": [
+    "decreto.legislativo:1995-02-25;77",
+    "art_120"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     12,
+     2
+    ]
+   ],
+   "citing": [
+    "decreto.del.presidente.della.repubblica:1993-08-24;378"
+   ],
+   "clause_comma": "2",
+   "words": "Ove nel decreto del Presidente della Repubblica di cui al comma 1 si faccia riferimento all'articolo 12-bis del decreto-legge 12 gennaio 1991, n. 6, convertito, con modificazioni, dalla legge 15 marzo 1991, n. 80, il riferimento deve intendersi all'articolo 37 del presente testo di legge."
+  },
+  {
+   "target": "decreto.legislativo:2003-06-30;196",
+   "clause": [
+    "decreto.legislativo:2018-08-10;101",
+    "art_23"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     165,
+     0
+    ]
+   ],
+   "citing": [
+    "decreto.legislativo:2018-05-18;51"
+   ],
+   "why": "the other letters redirect references of d.lgs. 51/2018 to articles of the code that are in force",
+   "clause_comma": "1",
+   "words": "c) all'articolo 42 del decreto legislativo 18 maggio 2018, n. 51, il riferimento all'articolo 165 del codice in materia di protezione dei dati personali, di cui al decreto legislativo n. 196 del 2003, si intende effettuato all'articolo 166, comma 7, del medesimo codice;"
+  },
+  {
+   "target": "decreto.legge:1982-12-30;953",
+   "clause": [
+    "decreto.legge:1987-11-20;474",
+    "art_8"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     17,
+     0
+    ]
+   ],
+   "citing": [
+    "decreto.legge:1987-11-20;474",
+    "decreto.legislativo:1990-03-30;76"
+   ],
+   "why": "the reference itself says which article took the place of art. 17; art. 76 of the consolidated text of d.lgs. 76/1990 repeats it",
+   "clause_comma": "2",
+   "words": "Le disposizioni dell'articolo 17 del decreto-legge 30 dicembre 1982, n. 953, come sostituite da quelle contenute nell'articolo 5 del nuovo testo del decreto stesso risultante dalle modificazioni introdotte con la legge di conversione 28 febbraio 1983, n. 53, devono intendersi non applicabili nei confronti dei soggetti interessati [...]"
   }
  ],
  "general": [

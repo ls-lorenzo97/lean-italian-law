@@ -1087,7 +1087,7 @@ def check(ref: dict, ctx: Ctx) -> tuple:
             why = bare_elsewhere(ref.get("_t") or "", ref["span"][0], ref["span"][1], d)
             if why:
                 return "unresolved", why  # "art. 63 del R. decreto 8 maggio 1924, numero 843": that decree's
-        return "article-repealed", note
+        return "article-repealed", cnotes.get(ref.get("comma"), note)  # its commi may have ended by several acts
     c = ref.get("comma")
     if c and commi:
         if c not in commi:
@@ -1309,9 +1309,6 @@ FAULTS = {"act-lapsed", "act-repealed", "article-missing", "article-repealed", "
 PROBABLE = {"act-repeal-listed"}  # reported apart: the evidence is weaker
 
 
-_BY = re.compile(r"\b(?:DAL|DALLA|DALL['\u2019])\s*", re.I)
-
-
 _MONTH_COMMA = re.compile(r"\b(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|"
                           r"dicembre),\s*(\d{4})\b", re.I)
 
@@ -1321,17 +1318,50 @@ def note_text(note: str) -> str:
     return _MONTH_COMMA.sub(r"\1 \2", note or "")
 
 
-def repealed_by(note: str):
-    """The act a stub says repealed it: "ARTICOLO ABROGATO DAL D.LGS. 31 LUGLIO 2020, N. 101"."""
+_BY = re.compile(r"\b(?:DAL|DALLA|DALL['\u2019]|DAGLI|DALLO)\s*", re.I)
+_MONTHS = {m: i + 1 for i, m in enumerate(
+    "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split())}
+_DATE_N = re.compile(r"(\d{1,2})[°º]?\s+(%s)\s+(\d{4})\s*,?\s*n\.\s*(\d+)" % "|".join(_MONTHS), re.I)
+_CONFIRMED = re.compile(r"\bHA\s+(?:(?:NUOVAMENTE\s+)?(?:RI)?CO[NM]FER[NM]ATO|RIPROPOSTO)\s+(?:L['\u2019]\s*ABROGAZIONE|LA\s+SOPPRESSIONE)", re.I)
+# the repealing act is the subject: "LA L. 26 FEBBRAIO 1982, N. 58 HA DISPOSTO (...) CHE IL PRESENTE ARTICOLO E' ..."
+_ORDERED = re.compile(r"^\W*(?:(?:IL|LA)\s+)?(?:D\.|L\.|R\.|REGIO\s|DECRETO|LEGGE).*\bHA\s+(?:DISPOSTO|SOSTITUITO)\b", re.I | re.S)
+_PUBLISHED = re.compile(r"\bPUBBLICAT[OA]\s+IN\s+ALLEGATO\s+AL(?:LA|L['\u2019])?\s+", re.I)
+
+
+def _act_at(note: str, start: int, dated=True) -> tuple:
+    """(key or None, date or None) of the act a stub note names just after start; dated: by its date and number too,
+    where its kind is not read ("DAL D. M. 30 APRILE 1999, N. 224", "DAL DECRETO 21 DICEMBRE 2010, N. 258")."""
+    a = _ACT.search(note, start)
+    if a and a.start() - start < 40:
+        aid = _from_match(a)
+        k = resolve_key(aid.kind, aid.date, aid.year, aid.number)
+        if k or aid.date:
+            return k, IX["acts"][k].date if k else aid.date
+    dn = _DATE_N.search(note, start) if dated else None
+    if not dn or dn.start() - start > 40:
+        return None, None
+    date = "%s-%02d-%02d" % (dn.group(3), _MONTHS[dn.group(2).lower()], int(dn.group(1)))
+    ks = IX["by_dn"].get((date, dn.group(4)), [])
+    return (ks[0] if len(ks) == 1 else None), date
+
+
+def repealing_act(note: str) -> tuple:
+    """(key or None, date or None, confirmed) for the act a stub note names: "ARTICOLO ABROGATO DAL
+    D.LGS. 31 LUGLIO 2020, N. 101", or "IL D.LGS. 24 MARZO 2025, N. 33 HA CONFERMATO L'ABROGAZIONE"
+    (confirmed: the repeal itself may be older)."""
     note = note_text(note)
-    m = _BY.search(note or "")
-    if not m:
-        return None
-    a = _ACT.match(note, m.end())
-    if not a:
-        return None
-    aid = _from_match(a)
-    return resolve_key(aid.kind, aid.date, aid.year, aid.number)
+    confirmed = bool(_CONFIRMED.search(note))
+    if confirmed or _ORDERED.match(note):
+        return (*_act_at(note, 0), confirmed)
+    m = _BY.search(note)
+    return (*(_act_at(note, m.end()) if m else _act_at(note, 0, dated=False)), False)  # "ARTICOLO ABROGATO D.LGS. 5 AGOSTO ..."
+
+
+def repealed_by(note: str) -> set:
+    """The acts whose own text did what a stub note says: the repealing act, and the act it is an annex of
+    ("IL REGIO D.L. 20 GENNAIO 1944, N. 26, PUBBLICATO IN ALLEGATO AL D.LGS. LUOGOTENENZIALE 5 OTTOBRE 1944, N. 252")."""
+    m = _PUBLISHED.search(note)
+    return {repealing_act(note)[0], _act_at(note, m.end())[0] if m else None} - {None}
 
 
 def veto(ref: dict, t: str, res: str, detail: str) -> tuple:
@@ -1453,7 +1483,7 @@ def historical(ref: dict, t: str, spans: dict, ctx: Ctx):
         return why
     if ref.get("target") in ctx.mod_dests:
         return "amending article"
-    if ref.get("_res") in ("act-repealed", "article-repealed", "comma-repealed", "act-lapsed") and repealed_by(ref.get("_detail") or "") == ctx.key:
+    if ref.get("_res") in ("act-repealed", "article-repealed", "comma-repealed", "act-lapsed") and ctx.key in repealed_by(ref.get("_detail") or ""):
         return "the act that repealed it"  # transitional rules of the repealing act name what it repealed
     s0 = min(at, ref["span"][0])
     if _AMENDER.search(t, max(0, s0 - 50), s0) or _AMENDER_LIST.search(t, max(0, s0 - 800), s0):

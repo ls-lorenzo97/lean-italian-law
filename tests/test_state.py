@@ -466,6 +466,59 @@ def test_every_published_cure_follows_from_the_reading_of_its_clause():
     assert not wrong, f"{len(wrong)} published tiers do not follow from data/state-cures.json, e.g. {wrong[:5]}"
 
 
+def test_a_clause_for_what_its_act_repeals_leaves_the_later_repeals_out():
+    """D.lgs. 101/2018, art. 22, c. 6: "i rinvii alle disposizioni del codice in materia di protezione dei dati personali [...]
+    abrogate dal presente decreto". Art. 2-quinquiesdecies of the code came in with that decree and d.l. 139/2021 repealed it."""
+    cures, code, decree = F.load_cures(), "decreto.legislativo:2003-06-30;196", "decreto.legislativo:2018-08-10;101"
+    row = {"citing": "decreto.legge:2020-04-30;28", "article": "Art. 6", "comma": "2.", "target": code, "detail": ""}
+    clause = [decree, "art_22"]
+    assert F.clause_reading(cures, dict(row, d=[13, 0], repealer=decree), clause) == "covered"
+    assert F.clause_reading(cures, dict(row, d=[2, 15], repealer="decreto.legge:2021-10-08;139"), clause) == "not covered"
+
+
+@pytest.mark.parametrize("target, d, repealer, citing, clause, covers", [
+    # "Ogni richiamo [...] al decreto legislativo 18 aprile 2016, n. 50, o al codice dei contratti pubblici vigente alla data di entrata in
+    # vigore del codice": the code of 2006 was no longer in force on that date
+    ("decreto.legislativo:2006-04-12;163", None, "decreto.legislativo:2016-04-18;50", "legge:2010-08-13;136",
+     ["decreto.legislativo:2023-03-31;36", "art_226"], False),
+    # "I riferimenti contenuti nel testo unico [...] n. 43, al regolamento CEE n. 542/69": the act holds the references
+    ("decreto.del.presidente.della.repubblica:1973-01-23;43", None, "decreto.legislativo:2024-09-26;141", "legge:1990-12-29;428",
+     ["legge:1985-03-07;77", "art_3"], False),
+    # "Quando leggi [...] fanno riferimento a disposizioni contenute in articoli del testo unico [...] n. 43"
+    ("decreto.del.presidente.della.repubblica:1973-01-23;43", [282, 0], "decreto.legislativo:2024-09-26;141", "legge:1990-12-29;428",
+     ["decreto.legislativo:2024-09-26;141", "art_7"], True),
+    # "Ove nel decreto [...] n. 378, si faccia riferimento all'articolo 25 del decreto-legge [...] n. 66, [...] od all'articolo 21 del
+    # decreto-legge [...] n. 8": that decree only, and those articles only; c. 2 for art. 12-bis of d.l. 6/1991
+    ("decreto.legge:1989-03-02;66", [25, 0], "decreto.legislativo:1995-02-25;77", "decreto.del.presidente.della.repubblica:1993-08-24;378",
+     ["decreto.legislativo:1995-02-25;77", "art_120"], True),
+    ("decreto.legge:1989-03-02;66", [23, 0], "decreto.legislativo:1995-02-25;77", "decreto.del.presidente.della.repubblica:1993-08-24;378",
+     ["decreto.legislativo:1995-02-25;77", "art_120"], False),
+    ("decreto.legge:1993-01-18;8", [21, 0], "decreto.legislativo:1995-02-25;77", "decreto.del.presidente.della.repubblica:1993-08-24;378",
+     ["decreto.legislativo:1995-02-25;77", "art_120"], True),
+    ("decreto.legge:1993-01-18;8", [21, 0], "decreto.legislativo:1995-02-25;77", "legge:1994-12-23;724",
+     ["decreto.legislativo:1995-02-25;77", "art_120"], False),
+    ("decreto.legge:1991-01-12;6", [12, 2], "decreto.legislativo:1995-02-25;77", "decreto.del.presidente.della.repubblica:1993-08-24;378",
+     ["decreto.legislativo:1995-02-25;77", "art_120"], True),
+    # "all'articolo 42 del decreto legislativo [...] n. 51, il riferimento all'articolo 165 del codice [...] si intende effettuato
+    # all'articolo 166, comma 7": of the references of that decree the clause names, the only one to a repealed article
+    ("decreto.legislativo:2003-06-30;196", [165, 0], "decreto.legislativo:2018-08-10;101", "decreto.legislativo:2018-05-18;51",
+     ["decreto.legislativo:2018-08-10;101", "art_23"], True),
+    ("decreto.legislativo:2003-06-30;196", [165, 0], "decreto.legislativo:2018-08-10;101", "legge:2010-08-13;136",
+     ["decreto.legislativo:2018-08-10;101", "art_23"], False),
+    ("decreto.legislativo:2003-06-30;196", [53, 0], "decreto.legislativo:2018-08-10;101", "decreto.legislativo:2018-05-18;51",
+     ["decreto.legislativo:2018-08-10;101", "art_23"], False),
+    # "Le disposizioni dell'articolo 17 [...] come sostituite da quelle contenute nell'articolo 5 del nuovo testo del decreto stesso":
+    # the reference itself says which article took the place of the one it cites
+    ("decreto.legge:1982-12-30;953", [17, 0], "legge:1983-02-28;53", "decreto.legge:1987-11-20;474",
+     ["decreto.legge:1987-11-20;474", "art_8"], True),
+    ("decreto.legge:1982-12-30;953", [6, 0], "legge:1983-02-28;53", "decreto.legge:1983-12-29;746",
+     ["decreto.legge:1987-11-20;474", "art_8"], False),
+])
+def test_the_clauses_read_for_the_acts_repealed_in_other_words(target, d, repealer, citing, clause, covers):
+    row = {"citing": citing, "article": "Art. 1", "comma": "", "target": target, "detail": "", "d": d, "repealer": repealer}
+    assert F.clause_reading(F.load_cures(), row, clause) == ("covered" if covers else "not covered")
+
+
 # --- text checks: what is layout, a list, or old words, not the drafter's slip ---
 
 def _rep(t, w):

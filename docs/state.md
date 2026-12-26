@@ -325,6 +325,10 @@ force, the reference is *broken later*. Every reading is in
 [`data/state-vigenza.json`](../data/state-vigenza.json). A reference to a decree-law that had
 already lapsed is born broken by its dates alone.
 
+Where the commi of an article were repealed by different acts, each comma has a line of its own. A
+reference to one comma takes the act its line names, and a reference to the whole article the act of
+the last repeal.
+
 Today's note names the last act that repealed a provision, and an earlier repeal is not in it. Art. 7
 of l. 1 marzo 1986, n. 64 carries the note of d.l. 22 giugno 2012, n. 83, which repealed the whole
 law, and Normattiva's page of the article shows it suppressed by l. 19 dicembre 1992, n. 488 from 1 May
