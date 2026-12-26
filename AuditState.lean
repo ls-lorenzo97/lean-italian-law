@@ -11271,7 +11271,6 @@ import StateGen
 #print axioms StateGen.Targets.DPR1069_1960_07_28.p3_wf
 #print axioms StateGen.Targets.DPR1069_1960_07_28.p4_wf
 #print axioms StateGen.Targets.DPR1069_1960_07_28.p5_wf
-#print axioms StateGen.Targets.DPR1069_1960_07_28.t5_aligned
 #print axioms StateGen.Targets.DPR1069_1960_07_28.p6_wf
 #print axioms StateGen.Targets.DPR1069_1960_07_28.p7_wf
 #print axioms StateGen.Targets.DPR1069_1960_07_28.p8_wf
@@ -11280,8 +11279,6 @@ import StateGen
 #print axioms StateGen.Targets.DPR1069_1960_07_28.p11_wf
 #print axioms StateGen.Targets.DPR1069_1960_07_28.missing_exact
 #print axioms StateGen.Targets.DPR1069_1960_07_28.repealed_exact
-#print axioms StateGen.Targets.DPR1069_1960_07_28.commaMissing_exact
-#print axioms StateGen.Targets.DPR1069_1960_07_28.commaRepealed_exact
 #print axioms StateGen.Targets.DPR1070_1960_07_28.p0_wf
 #print axioms StateGen.Targets.DPR1070_1960_07_28.p1_wf
 #print axioms StateGen.Targets.DPR1070_1960_07_28.p2_wf

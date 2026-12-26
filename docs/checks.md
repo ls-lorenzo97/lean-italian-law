@@ -128,7 +128,7 @@ The whole corpus (the 48 acts: the Constitution, the preleggi and the 46 texts o
 collection, with the annexes of the c.p.a. and the c.g.c. as acts of their own; 49 Lean acts, as the
 Constitution's transitional provisions are one), all proved:
 
-- 16,465 comma references, 12,776 judged; **42 faults** (13 missing commi, 29 repealed commi), every one
+- 16,465 comma references, 12,795 judged; **42 faults** (13 missing commi, 29 repealed commi), every one
   re-read and confirmed. Examples: protezione civile art. 32 cites "articolo 2, secondo comma, della
   Costituzione" (art. 2 Cost. is one comma); c.p.p. art. 381 cites "articolo 319 comma 4" of the c.p.
   (one comma since 1990); c.p.p. art. 157-ter cites art. 581, c.1-ter (repealed in 2024); cod. strada

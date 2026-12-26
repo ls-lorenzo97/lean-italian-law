@@ -13,7 +13,7 @@ anyone should change them is another question: the citing rule may have spent it
 deadline gone by, a one-off measure, a closed set of past cases). Where the words of the rule say so,
 the reference is reported apart as *expired* (see "Expired provisions"). A sample read against the
 text in force puts the errors to fix at about 12,000 references, 51.7% of what is left in the fault
-tier (95% interval 44.2%-59.4%): see "Which faults are errors to fix".
+tier (95% interval 44.1%-59.4%): see "Which faults are errors to fix".
 
 **Born broken** means the cited text was already out of force on the date of the citing act: the
 words named dead text the day they were written. **Broken later** means the cited text was in force
@@ -48,14 +48,14 @@ Corpus: 204,770 acts (80,720 live, 121,616 repealed in full, 1,725 decree-laws l
 
 | Fault | Born broken | Broken later | Timing unknown | Total | Citing provisions | Dead provisions |
 |---|--:|--:|--:|--:|--:|--:|
-| cites an act repealed in full | 221 | 15,866 | 724 | 16,811 | 12,102 | 7,986 |
+| cites an act repealed in full | 221 | 15,866 | 724 | 16,811 | 12,102 | 7,987 |
 | cites a repealed article | 161 | 4,642 | 462 | 5,265 | 4,272 | 2,739 |
 | cites an article the act never had | 0 | 0 | 21 | 21 | 20 | 21 |
-| cites a repealed comma | 38 | 861 | 22 | 921 | 878 | 482 |
-| cites a comma the article does not have | 0 | 0 | 169 | 169 | 162 | 121 |
-| **all faults** | **420** | **21,369** | **1,398** | **23,187** | **17,012** | **11,349** |
+| cites a repealed comma | 38 | 870 | 24 | 932 | 888 | 486 |
+| cites a comma the article does not have | 0 | 0 | 170 | 170 | 163 | 122 |
+| **all faults** | **420** | **21,378** | **1,401** | **23,199** | **17,022** | **11,355** |
 
-The faults sit in 7,314 live acts. Judged references: 557,561 (424,546 to an article that is there, and to its comma where the article's commi are numbered without doubt, 91,162 to a live act as a whole).
+The faults sit in 7,317 live acts. Judged references: 557,539 (424,512 to an article that is there, and to its comma where the article's commi are numbered without doubt, 91,162 to a live act as a whole).
 
 541 of the faults cite a text whose repeal was enacted before the citing act. Read in the text in force on the citing act's date (data/state-vigenza.json), 419 were already out of force (born broken), 118 were still in force (the repeal took effect later: broken later) and 4 are left without a timing.
 
@@ -88,11 +88,11 @@ Of the 8,138 cured references, 6,079 are covered by the plain words of their red
 | Read in full | References read | Confirmed | Not confirmed |
 |---|--:|--:|--:|
 | cites an article the act never had | 28 | 28 | 0 |
-| cites a comma the article does not have | 254 | 174 | 80 |
+| cites a comma the article does not have | 255 | 175 | 80 |
 
 12 of the confirmed references sit in a spent or expired provision and are reported apart, not as faults.
 
-Dates (tools/state/dates.py): 331 of the 15,082 faults whose target names an article have a reading (data/state-dates.jsonl): 254 asked Normattiva's article pages, and 223 of them have the day the cited provision ended; 77 asked no page, and say why. 29 more readings are of references reported apart. 291 of the 15,082 name an article the tools placed in no text of its act: 108 `unknown`, 96 `annexed`, 45 `ambiguous`, 42 `missing` (see "Dates").
+Dates (tools/state/dates.py): 331 of the 15,093 faults whose target names an article have a reading (data/state-dates.jsonl): 254 asked Normattiva's article pages, and 223 of them have the day the cited provision ended; 77 asked no page, and say why. 29 more readings are of references reported apart. 291 of the 15,093 name an article the tools placed in no text of its act: 108 `unknown`, 96 `annexed`, 45 `ambiguous`, 42 `missing` (see "Dates").
 
 2,035 references are timed by the day a reading says the cited text ended, not by the date of the act today's note names: every reference to a provision takes the day a reading of one of them gives. 49 of them have no timing all the same: their words were put in by a later act, or the text has no note of a repeal. In 160 that day comes before the note's date: an earlier repeal, or one with effect from an earlier day. 4 of these were born broken, which the note's date does not show: the text was gone when the citing act was made.
 
@@ -110,9 +110,9 @@ Of these, 1,024 name another type than the act held there, too. For 389 the inde
 
 | Sample | Population (distinct references / groups) | Read | Confirmed | Wilson 95% lower bound |
 |---|--:|--:|--:|--:|
-| fault:act-repealed | 16,261 / 7,986 | 40 | 38 | 0.835 |
+| fault:act-repealed | 16,261 / 7,987 | 40 | 38 | 0.835 |
 | fault:article-repealed | 5,124 / 2,739 | 40 | 40 | 0.912 |
-| fault:comma-repealed | 905 / 482 | 40 | 40 | 0.912 |
+| fault:comma-repealed | 915 / 486 | 40 | 40 | 0.912 |
 | text:date | 61 / 61 | 60 | 60 | 0.940 |
 | text:deadline | 58 / 58 | 58 | 58 | 0.938 |
 | text:repeat | 385 / 378 | 60 | 60 | 0.940 |
@@ -754,11 +754,11 @@ Sample: 200 of the 25,783 references of the fault tier at commit 2105361, seed 2
 
 The rows are shared among the results in proportion to their size, rounded. Weighting each result by its own size instead gives 11,940 confirmed, 4,966 of them in a rule still applied (the 25 that cite an article the act never had drew no row and are left out).
 
-Since the draw, rules that set more rows apart (the expired tier) have taken 32 of the 200 rows out of the fault tier: 27 false positive (spent), 3 false positive (enacting formula), 1 doubtful (spent?), 1 false positive (descriptive); none of them confirmed. 1 more row is no longer among the findings, as the tools no longer report it: 1 false positive (misread). Those rules were written from the readings of this sample, so the rows they took out are not independent of it (16.0% of the sample, against 10.1% of the tier), and the share among the 167 rows left would flatter the result. The count is therefore estimated over the 25,783 the sample was drawn from, from the confirmed rows still in the fault tier, and set against the 23,187 references the tier holds now:
+Since the draw, rules that set more rows apart (the expired tier) have taken 32 of the 200 rows out of the fault tier: 27 false positive (spent), 3 false positive (enacting formula), 1 doubtful (spent?), 1 false positive (descriptive); none of them confirmed. 1 more row is no longer among the findings, as the tools no longer report it: 1 false positive (misread). Those rules were written from the readings of this sample, so the rows they took out are not independent of it (16.0% of the sample, against 10.0% of the tier), and the share among the 167 rows left would flatter the result. The count is therefore estimated over the 25,783 the sample was drawn from, from the confirmed rows still in the fault tier, and set against the 23,199 references the tier holds now:
 
-| Fault tier now | Rows | Implied (95% interval) | Share of the 23,187 |
+| Fault tier now | Rows | Implied (95% interval) | Share of the 23,199 |
 |---|--:|--:|--:|
-| **confirmed** | 93 | 11,989 (10,241-13,772) | 51.7% (44.2%-59.4%) |
+| **confirmed** | 93 | 11,989 (10,241-13,772) | 51.7% (44.1%-59.4%) |
 | of which in a rule still applied | 39 | 5,028 (3,766-6,586) | 21.7% (16.2%-28.4%) |
 
 Weighting each result by its own size gives 11,940 confirmed, 4,966 of them in a rule still applied (the 25 that cite an article the act never had drew no row and are left out).
@@ -820,7 +820,7 @@ What the sample shows:
   one-off acts, one descriptive reference and one doubtful row. The 62 left (20 closed classes, 17
   deadlines, 15 one-off measures, 10 past years) are the ones the four rules, as written, do not
   catch. All 93 confirmed rows are still in the fault tier: about 12,000 references, 51.7% of the
-  23,187 it holds now.
+  23,199 it holds now.
 - **Many confirmed references are in rules overtaken in practice** (54 of 93): in force on paper, with
   no term in their words, but about bodies that no longer exist or procedures since replaced. They
   are broken references all the same, and weigh less than one in a rule applied every day.

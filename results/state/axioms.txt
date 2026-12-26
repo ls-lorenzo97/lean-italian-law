@@ -11268,7 +11268,6 @@
 'StateGen.Targets.DPR1069_1960_07_28.p3_wf' does not depend on any axioms
 'StateGen.Targets.DPR1069_1960_07_28.p4_wf' does not depend on any axioms
 'StateGen.Targets.DPR1069_1960_07_28.p5_wf' does not depend on any axioms
-'StateGen.Targets.DPR1069_1960_07_28.t5_aligned' does not depend on any axioms
 'StateGen.Targets.DPR1069_1960_07_28.p6_wf' does not depend on any axioms
 'StateGen.Targets.DPR1069_1960_07_28.p7_wf' does not depend on any axioms
 'StateGen.Targets.DPR1069_1960_07_28.p8_wf' does not depend on any axioms
@@ -11277,8 +11276,6 @@
 'StateGen.Targets.DPR1069_1960_07_28.p11_wf' does not depend on any axioms
 'StateGen.Targets.DPR1069_1960_07_28.missing_exact' does not depend on any axioms
 'StateGen.Targets.DPR1069_1960_07_28.repealed_exact' does not depend on any axioms
-'StateGen.Targets.DPR1069_1960_07_28.commaMissing_exact' depends on axioms: [propext]
-'StateGen.Targets.DPR1069_1960_07_28.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DPR1070_1960_07_28.p0_wf' does not depend on any axioms
 'StateGen.Targets.DPR1070_1960_07_28.p1_wf' does not depend on any axioms
 'StateGen.Targets.DPR1070_1960_07_28.p2_wf' does not depend on any axioms
