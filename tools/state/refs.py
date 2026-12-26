@@ -1204,9 +1204,16 @@ def gone_note(ref: dict, a) -> str:
     """What the source says of the repeal of an act that is gone, for the article a reference names. An act may be
     emptied by several repeals, one article at a time: the note of the cited article is the one that says when it
     went (#54). The act's own note, which is the one of its first article, where place() found no text of the
-    article or its note names no act."""
+    article or its note names no act; and where it says that the whole act was repealed, by an older act than the one the
+    article's note names: d.P.R. 554/1999 repealed r.d. 422/1923, and d.P.R. 327/2001 its article 32 again. A note that
+    confirms a repeal ("IL D.P.R. 4 DICEMBRE 1997, N. 465 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE ARTICOLO") says no
+    more than the act's own, where that one names an older act."""
     own = a.parts[ref["part"]][1][ref["d"]][2] if a.status == "repealed" and ref.get("part") is not None else ""
-    return own if repealed_by(own) else a.note
+    _, since, confirms = repealing_act(own)
+    _, before, confirmed = repealing_act(a.note)
+    if since and before and not confirmed and before < since and (confirms or a.note.lstrip("( ").startswith("PROVVEDIMENTO")):
+        return a.note
+    return own if since else a.note
 
 
 _TREATY_ACT = re.compile(r"\s*(?:Ratifica|Adesione|Esecuzione|Approvazione\s+(?:ed\s+esecuzione\s+)?(?:del(?:l['\u2019])?|della|degli|dei|delle)\s*"

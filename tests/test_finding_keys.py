@@ -536,6 +536,18 @@ def test_a_row_on_an_article_of_a_repealed_act_gives_the_repeal_of_that_article(
         (12, "act-repealed", whole)]
     others[LAW6] = gone._replace(parts=gone.parts[:1])
     assert details("b", f"Si applica l'articolo 6{law}.") == [(6, "act-repealed", whole)]  # its note names no act
+    # r.d. 422/1923: d.P.R. 554/1999 repealed the act, and d.P.R. 327/2001 its articles 32 and 34 again
+    again = "ARTICOLO ABROGATO DAL D.P.R. 8 GIUGNO 2011, N. 327"
+    others["decreto.del.presidente.della.repubblica:2011-06-08;327"] = act("decreto.del.presidente.della.repubblica", "2011-06-08", "327")
+    others[LAW6] = gone._replace(parts=[("", {**gone.parts[0][1], (5, 0, 0, 0): own(again)}, 3, 0)])
+    assert details("d", f"Si applica l'articolo 5{law}.") == [(5, "act-repealed", whole)]
+    # where the act's note is that of its first article, the act was emptied one article at a time
+    others[LAW6] = others[LAW6]._replace(note=before)
+    assert details("e", f"Si applica l'articolo 5{law}.") == [(5, "act-repealed", again)]
+    # d.P.R. 749/1972, art. 26: an earlier act repealed the article, and the note does not say which
+    confirmed = "IL D.P.R. 4 DICEMBRE 1997, N. 465 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE ARTICOLO"
+    others[LAW6] = gone._replace(parts=[("", {**gone.parts[0][1], (5, 0, 0, 0): own(confirmed)}, 3, 0)])
+    assert details("f", f"Si applica l'articolo 5{law}.") == [(5, "act-repealed", confirmed)]
     others[LAW6] = gone._replace(status="lapsed", note="DECRETO DECADUTO")
     assert details("c", f"Si applica l'articolo 5{law}.") == [(5, "act-lapsed", "DECRETO DECADUTO")]
 
