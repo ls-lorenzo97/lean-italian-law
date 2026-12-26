@@ -484,7 +484,9 @@ findings has (a key moved, as a numbered key does when a mention comes or goes) 
 readings are joined to the rows by `key`, described below.
 
 **The date of a cited act.** A citation names an act by type, date and number ("legge 9 agosto
-1990, n. 241"). The official collection numbers the acts of a year in one series, laws, decree-laws,
+1990, n. 241"), also under the abbreviations of its time ("R. decreto-legge 9 gennaio 1940-XVIII, n. 2",
+"REGIO D.L.", "D.L.L.", "D.Lgs. C.P.S.") and with a slip between the year and the number ("1977, n 952"): the reader is
+[`tools/actref.py`](../tools/actref.py), the same for every tool. The official collection numbers the acts of a year in one series, laws, decree-laws,
 legislative decrees and regulations alike (constitutional laws have a series of their own), so
 number and year name one act, and a citation whose day or month is not that act's is wrong:
 article 53, comma 3, of decreto legislativo 3 luglio 2017, n. 117 cites "legge 9 agosto 1990, n.

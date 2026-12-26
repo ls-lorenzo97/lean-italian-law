@@ -33,23 +33,33 @@ class ActId(NamedTuple):
 MONTHS = {"gennaio": 1, "febbraio": 2, "marzo": 3, "aprile": 4, "maggio": 5, "giugno": 6,
           "luglio": 7, "agosto": 8, "settembre": 9, "ottobre": 10, "novembre": 11, "dicembre": 12}
 
-_SP = r"\s*"
+_SP = r"\s*,?\s*"
 _D = r"\.?\s*"  # a dot in an abbreviation, possibly spaced: "d. lgs."
+_DLEG = r"(?:decreto[\s\-]+legislativo|d" + _D + r"(?:lgs|lg|legisl)(?![a-z])\.?)"
+_DL = r"(?:decreto[\s\-=\u2013\u00ad]*legge|d" + _D + r"l\.|d\.\s*l\b\s*\.?)"
+_CPS = r"(?:del\s+)?(?:capo\s+provvisorio\s+dello\s+stato|c\.\s?p\.\s?s\.)"
+# The acts of the kingdom name each other "R. decreto" and "R. decreto-legge", Normattiva's notes "REGIO D.L.". The "r" of
+# "per d.l." is no abbreviation.
+_R = r"(?:regio\s+|(?<!\w)r\.\s*)"
 # Longest names first: "decreto legislativo luogotenenziale" before "decreto legislativo".
 KINDS = [
-    (r"decreto\s+legislativo\s+luogotenenziale|d" + _D + r"lgs" + _D + r"(?:lgt|luog)\.?", "decreto.legislativo.luogotenenziale"),
-    (r"decreto\s+legislativo\s+del\s+capo\s+provvisorio\s+dello\s+stato", "decreto.legislativo.del.capo.provvisorio.dello.stato"),
-    (r"decreto[\s\-]+legge\s+luogotenenziale", "decreto.legge.luogotenenziale"),
-    (r"regio\s+decreto[\s\-]+legge|r" + _D + r"d" + _D + r"l\.", "regio.decreto.legge"),
-    (r"regio\s+decreto\s+legislativo", "regio.decreto.legislativo"),
-    (r"decreto\s+legislativo|d" + _D + r"(?:lgs|lg|legisl)\.?", "decreto.legislativo"),
-    (r"decreto[\s\-]+legge|d" + _D + r"l\.", "decreto.legge"),
+    (_DLEG + r"\s*(?:luogotenenziale|lgt\b\.?|luog\.)|d\.\s?l\.\s?l\.", "decreto.legislativo.luogotenenziale"),
+    (_DLEG + r"\s*" + _CPS, "decreto.legislativo.del.capo.provvisorio.dello.stato"),
+    (_DLEG + r"\s+presidenziale", "decreto.legislativo.presidenziale"),
+    (_DL + r"\s*luogoten(?:en)?ziale", "decreto.legge.luogotenenziale"),
+    (_R + _DL + r"|(?<!\w)r" + _D + r"d" + _D + r"l\.", "regio.decreto.legge"),
+    (_R + _DLEG, "regio.decreto.legislativo"),
+    (_DLEG, "decreto.legislativo"),
+    (_DL, "decreto.legge"),
     (r"decreto\s+del\s+presidente\s+della\s+repubblica|d" + _D + r"p" + _D + r"r\.?", "decreto.del.presidente.della.repubblica"),
     (r"decreto\s+del\s+presidente\s+del\s+consiglio\s+dei\s+ministri|d" + _D + r"p" + _D + r"c" + _D + r"m\.?",
      "decreto.del.presidente.del.consiglio.dei.ministri"),
+    (r"decreto\s+" + _CPS, "decreto.del.capo.provvisorio.dello.stato"),
+    (r"decreto\s+presidenziale", "decreto.presidenziale"),
+    (r"decreto\s+reale", "decreto.reale"),
     (r"decreto\s+luogotenenziale", "decreto.luogotenenziale"),
-    (r"regio\s+decreto|r" + _D + r"d\.", "regio.decreto"),
-    (r"legge\s+costituzionale|l" + _D + r"cost\.", "legge.costituzionale"),
+    (_R + r"decreto|(?<!\w)r" + _D + r"d\.", "regio.decreto"),
+    (r"legge\s+costituzionale|l" + _D + r"cost(?:\.|ituzionale\b)", "legge.costituzionale"),
     (r"legge(?!\s+(?:regionale|provinciale|delega|quadro\b))|l\.", "legge"),
 ]
 _KIND_RE = "|".join(f"(?P<k{i}>{p})" for i, (p, _) in enumerate(KINDS))
@@ -57,9 +67,13 @@ _KIND_RE = "|".join(f"(?P<k{i}>{p})" for i, (p, _) in enumerate(KINDS))
 _PREP = (r"(?:(?:del|dello|della|delle|dei|degli|di|al|allo|alla|alle|ai|agli|dal|dallo|dalla|dalle|dai|"
          r"dagli|nel|nello|nella|nelle|nei|negli|con\s+(?:il|lo|la)?|il|lo|la)\s+|(?:dell|all|dall|nell)['’]\s*)?")
 _ADJ = r"(?:(?:citat[oa]|predett[oa]|suddett[oa]|richiamat[oa])\s+)?"
-_NUM = r"(?:n\.|n°|nr\.|numero)\s*(?P<n>\d+)"
-_DATE = (r"(?:del\s+)?(?P<d>\d{1,2})\s*(?:°|º|o\b)?\s+(?P<m>" + "|".join(MONTHS) + r")\s+(?P<y>\d{4})\s*,?\s*"
-         + _NUM)
+# After a date the number is sure to follow, so a slip of the pen between the two is no bar: "1977, n 952", "1977. n. 952",
+# "1977, ((n. 952".
+_NUM = r"(?:\(\(\s*)?(?:n(?:r|um)?\s?[.,:;°º]{0,2}|numero)\s*(?P<n>\d+)"
+# the year of the fascist era: "1941-XIX", also with another sign, in brackets or with a "1" for an "I"
+_ERA = r"(?:\s*[\-=.\u2013\u00ad]?\s*\(?(?:anno\s+)?[ivx][ivx1]{0,5}\b\)?(?:\s*\-)?)?"
+_DATE = (r"(?:(?:del|in\s+data)\s+)?(?P<d>\d{1,2})\s*(?:°|º|o\b)?\s+(?P<m>" + "|".join(MONTHS) + r")\s+(?P<y>\d{4})"
+         + _ERA + r"\s*[,.]?\s*" + _NUM)
 _NUM_YEAR = r"(?:n\.|n°|numero)\s*(?P<n2>\d+)\s+del(?:l')?\s*(?:anno\s+)?(?P<y2>\d{4})\b"
 _SLASH = r"(?:(?:n\.|n°)\s*)?(?P<n3>\d+)\s*/\s*(?P<y3>\d{4})\b"
 _ACT = re.compile(rf"{_PREP}{_ADJ}(?:{_KIND_RE}){_SP}(?:{_DATE}|{_NUM_YEAR}|{_SLASH})", re.I)

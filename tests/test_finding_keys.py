@@ -500,6 +500,16 @@ def test_an_article_read_in_a_decree_that_is_no_longer_law_is_placed_in_the_decr
     assert found[0]["unplaced"] is None  # it was in no text of the law, and is in one of the decree the row names
 
 
+@pytest.mark.parametrize("said", ["R. decreto 3 marzo 1935, n. 6", "Regio decreto 3 marzo 1935-XIII, n. 6", "R. decreto 3 marzo 1935 - XIII, n. 6"])
+def test_an_article_of_a_royal_decree_is_not_the_citing_act_s_own(said, tmp_path, monkeypatch, capsys):
+    # "l'articolo 9 del R. decreto ..." was read as article 9 of the act that cites it, and with the year of the
+    # fascist era as an article of an act the tools do not know
+    rd = "regio.decreto:1935-03-03;6"
+    found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", [("1.", f"Si applica l'articolo 5 del {said}.")])])],
+                     {rd: _texts(rd, 8, 0, gone={(0, 5)})._replace(kind="regio.decreto")})
+    assert [(f["result"], f["key"]) for f in found] == [("article-repealed", f"{CITING}~art1~com1->{rd}~art5")]
+
+
 def test_the_article_of_an_act_and_the_article_of_its_annexed_text_are_two_references(tmp_path, monkeypatch, capsys):
     # art. 9 of the regulation annexed to a law names art. 5 of the law and art. 5 of the regulation: both are
     # repealed, and before #14 the two findings had one key and were told apart by "#1" and "#2"

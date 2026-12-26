@@ -1762,6 +1762,9 @@ def test_the_act_that_approved_a_text_is_read_in_the_plural_and_after_col():
     law = "dell'articolo 3 {} legge 10 gennaio 1990, n. 5"
     for said in ("delle norme recate dalla", "delle norme approvate dalla", "del regolamento approvato con la", "del testo unico approvato colla", "della disciplina recata dalla"):
         assert read(law.format(said)) == [(3, _LAW5)], said
+    # nor is a text with another article between the two: a source line of d.l.lgt. 1399/1917, art. 223
+    t = "Art. 204 testo unico - Art. 20 norme approvate con legge 10 gennaio 1990, n. 5 - Art. 2 legge 10 gennaio 1990, n. 5."
+    assert [n for n, k in read(t) if k == _LAW5] == [20, 2]
     # a text approved by a body, or under a law, is not of the act named after it
     for said in ("delle norme approvate dal Consiglio ai sensi della", "delle norme emanate ai sensi della"):
         assert read(law.format(said)) != [(3, _LAW5)], said

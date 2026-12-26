@@ -1,4 +1,4 @@
-from actref import ActId, from_akn_href, parse_act
+from actref import ActId, _ACT, _from_match, from_akn_href, parse_act
 
 
 def test_dated_decreto_legislativo():
@@ -82,3 +82,53 @@ def test_named_act_stops_at_the_next_named_act():
          "e' presentata all'autorita' marittima competente, ai sensi del regolamento di cui al decreto del "
          "Presidente della Repubblica 18 aprile 2000, n. 135.")
     assert parse_act(t) is None
+
+
+def test_the_king_s_acts_are_read_under_their_old_abbreviations():
+    # the kingdom's acts name each other "R. decreto" and "R. decreto-legge", Normattiva's notes "REGIO D.L."
+    for said in ("R. decreto-legge", "R. decreto legge", "R. decreto - legge", "R. DECRETO=LEGGE", "REGIO D.L.", "R.D.L.",
+                 "R. D. L.", "Regio decreto\u00adlegge"):
+        assert parse_act("del " + said + " 6 ottobre 1930, n. 1379") == \
+            ActId("regio.decreto.legge", 1930, 1379, "1930-10-06"), said
+    for said in ("R. decreto", "R.decreto", "R. D.", "regio decreto"):
+        assert parse_act("del " + said + " 18 novembre 1923, n. 2440") == \
+            ActId("regio.decreto", 1923, 2440, "1923-11-18"), said
+    assert parse_act("del Regio D.Lgs. 17 maggio 1946, n. 473").kind == "regio.decreto.legislativo"
+    assert parse_act("del decreto Reale 26 febbraio 1920, n. 241").kind == "decreto.reale"
+
+
+def test_the_acts_of_1944_to_1948_are_read_under_their_short_names():
+    for said, kind in (("D.Lgs. luogotenenziale 24 maggio 1945, n. 336", "decreto.legislativo.luogotenenziale"),
+                       ("D.L.L. 7 gennaio 1946, n. 1", "decreto.legislativo.luogotenenziale"),
+                       ("D.L. luogotenenziale 4 gennaio 1917, n. 59", "decreto.legge.luogotenenziale"),
+                       ("D.Lgs. del Capo provvisorio dello Stato 13 settembre 1946, n. 240",
+                        "decreto.legislativo.del.capo.provvisorio.dello.stato"),
+                       ("d.lgs. C.P.S. 13 settembre 1946, n. 240", "decreto.legislativo.del.capo.provvisorio.dello.stato"),
+                       ("decreto del Capo provvisorio dello Stato 5 agosto 1947, n. 878", "decreto.del.capo.provvisorio.dello.stato"),
+                       ("decreto legislativo presidenziale 27 giugno 1946, n. 38", "decreto.legislativo.presidenziale"),
+                       ("decreto presidenziale 12 novembre 1952, n. 4471", "decreto.presidenziale"),
+                       ("L. costituzionale 18 maggio 2026, n. 2", "legge.costituzionale")):
+        assert parse_act("del " + said).kind == kind, said
+
+
+def test_the_year_of_the_fascist_era_is_not_a_bar():
+    want = ActId("regio.decreto.legge", 1941, 40, "1941-01-30")
+    for year in ("1941-XIX", "1941 - XIX", "1941=XIX", "1941\u00adXIX", "1941 XIX", "1941-X1X", "1941 (XIX)", "1941-Anno XIX", "1941.XIX"):
+        for sep in (", n. ", ". n. ", " n. "):
+            assert parse_act("del Regio decreto-legge 30 gennaio " + year + sep + "40") == want, year + sep
+
+
+def test_slips_between_the_year_and_the_number():
+    for said in ("legge 23 dicembre 1977, n 952", "legge 23 dicembre 1977, n, 952", "legge 23 dicembre 1977. n. 952",
+                 "legge 23 dicembre 1977,n . 952", "legge 23 dicembre 1977, n.\u00b0 952", "legge 23 dicembre 1977, num. 952",
+                 "legge 23 dicembre 1977, ((n. 952", "legge, 23 dicembre 1977, n. 952", "legge in data 23 dicembre 1977, n. 952"):
+        assert parse_act("della " + said) == ActId("legge", 1977, 952, "1977-12-23"), said
+    assert parse_act("del D.L 25 giugno 2008, n. 112") == parse_act("del D.L . 25 giugno 2008, n. 112") == \
+        ActId("decreto.legge", 2008, 112, "2008-06-25")
+
+
+def test_the_end_of_a_word_is_not_an_abbreviation():
+    # "per d.l." was read from the "r" on, as "r d.l."
+    for said, at in (("per d.l. 25 giugno 2008, n. 112", "d.l."), ("per decreto-legge 25 giugno 2008, n. 112", "decreto")):
+        m = _ACT.search(said)
+        assert _from_match(m).kind == "decreto.legge" and m.start() == said.index(at), said

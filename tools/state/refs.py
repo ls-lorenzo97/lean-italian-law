@@ -727,6 +727,8 @@ def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
         for lk in _LINK.finditer(t, w + nm.end(), min(len(t), w + 220)):
             between = t[w:lk.start()]
             if re.search(r";|:|,\s*(?:e|ed|o|nonch[eé]'?)\s|\b(?:che|sono|non|si)\b|\be['’]\s|\b[eè]\s+(?:stat|previst)"
+                         # nor is there another article in it: "Art. 204 testo unico - Art. 20 norme approvate con ..."
+                         r"|\bart(?:icol[oi]\b|t?\.)"
                          # the name ends where a clause or a new item starts: "del regolamento, al fine
                          # della corresponsione ...", "del testo unico e delle profumerie alcoliche"
                          r"|,\s*(?:al|ai|alla|per|ove|qualora|in\s+caso|secondo|salv[oaie]|fatt[oaie]\s+salv|ferm[oaie]|anche|purch[eé])\b"

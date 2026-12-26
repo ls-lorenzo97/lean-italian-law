@@ -205,8 +205,8 @@ def cited_dates(rows: list, counts: dict) -> list:
                  "a decree of the Italian Social Republic, the number of a ministry's register)"),
         ("several", "name a number and year under which it holds more than one"),
         ("two series", "name a year in which the collection had two series of numbers, or its supplementary series"),
-        ("own series", "name a decree of the President of the Council under a number the collection gives an act of "
-                       "another type (the Presidency numbers its internal decrees apart)"),
+        ("own series", "name a decree of the President of the Council, or a \"decreto presidenziale\", under a number the "
+                       "collection gives an act of another type (the Presidency numbers its internal decrees apart)"),
     ) if counts.get(f"citedate:{k}")]
     clauses = [f"{fmt(counts[f'citedate:{k}'])} {w}" for k, w in aside]
     listed = "; ".join(clauses[:-1]) + ("; and " if len(clauses) > 1 else "") + clauses[-1] if clauses else "none"

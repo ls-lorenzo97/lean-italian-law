@@ -87,7 +87,7 @@ def test_a_listed_acts_title_in_capitals_is_set_aside(ix):
     # the lists of acts to repeal quote each act's title, in capitals: the words are the old act's
     assert _rows("REGIO DECRETO 18 OTTOBRE 1935. - NORME PER L'APPLICAZIONE DEL R. DECRETO-LEGGE 6 LUGLIO 1934, "
                  "N. 1445, CONCERNENTE GLI AUTOVEICOLI") == [
-        {"result": "capitals", "cited": "decreto.legge:1934-07-06;1445", "held": "regio.decreto.legge:1934-07-05;1445",
+        {"result": "capitals", "cited": "regio.decreto.legge:1934-07-06;1445", "held": "regio.decreto.legge:1934-07-05;1445",
          "hits": 1, "mismatch": ["date"], "likely": ""}]
 
 
@@ -234,6 +234,10 @@ def test_a_number_whose_digits_run_on_is_set_aside(ix):
     for text in ("la legge 7 agosto 1990, n. 2.41, sul procedimento", "la legge 7 agosto 1990, n. 2-41.",
                  "la legge 7 agosto 1990, n. 2 41, e", "la legge 7 agosto 1990, n. 2/41", "la legge 7 agosto 1990, n. 2,41"):
         assert [r["result"] for r in _rows(text.replace("7 agosto", "9 agosto"))] == ["split number"], text
+    # "n. 2l5" for 215 (d.lgs.lgt. 416/1944, art. 9), "n. 5O" for 50: a letter in the place of a digit
+    for number in ("2l1", "2l", "24O", "24I", "2l02"):
+        assert [r["result"] for r in _rows(f"la legge 9 agosto 1990, n. {number}, sul procedimento")] == ["split number"], number
+    assert [r["result"] for r in _rows("la legge 9 agosto 1990, n. 241e successive modificazioni")] == ["date"]
     assert [r["result"] for r in _rows("la legge 9 agosto 1990, n. 241, 6 e 7")] == ["date"]
     assert [r["result"] for r in _rows("la legge 9 agosto 1990, n. 241.\n2. Il comma")] == ["date"]
 
@@ -243,6 +247,11 @@ def test_a_decree_of_the_presidency_numbered_in_its_own_series_is_set_aside(ix):
     # cited under a number the collection gives an act of another type is set aside
     assert [r["result"] for r in _rows("il DPCM 3 aprile 1990, n. 241, sull'ordinamento")] == ["own series"]
     assert [r["result"] for r in _rows("il d.P.C.M. 24 settembre 2009, n. 126")] == ["date"]
+    # a "decreto presidenziale" can be of the president of a Region or of an institute
+    assert [r["result"] for r in _rows("il decreto presidenziale 3 aprile 1990, n. 241")] == ["own series"]
+    # but it is most often the name the 1950s gave a d.P.R., as "decreto Reale" is a regio decreto
+    assert _rows("il decreto Presidenziale 21 ottobre 1981, n. 874") == _rows("il decreto Reale 1 febbraio 1955, n. 7") == []
+    assert [r["result"] for r in _rows("il decreto Presidenziale 22 ottobre 1981, n. 874")] == ["date"]
 
 
 def test_a_citation_of_the_supplementary_series_is_set_aside(ix):
