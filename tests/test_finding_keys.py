@@ -510,6 +510,33 @@ def test_an_article_of_a_royal_decree_is_not_the_citing_act_s_own(said, tmp_path
     assert [(f["result"], f["key"]) for f in found] == [("article-repealed", f"{CITING}~art1~com1->{rd}~art5")]
 
 
+RDL = "regio.decreto.legge:1930-01-01;5"
+
+
+@pytest.mark.parametrize("text", [
+    # "R. decreto-legge" is read as the kind it is, and "decreto-legge" or "decreto n. 5" after it is still the same act (#57)
+    "Visto il R. decreto-legge 1 gennaio 1930, n. 5, si applica l'articolo 7 dello stesso decreto-legge.",
+    "Visto il R. decreto-legge 1 gennaio 1930, n. 5, si applica l'articolo 7 del medesimo decreto n. 5.",
+    # the act that approved a text, over the words on another one: l. 384/1991, art. 6
+    "Si applica l'articolo 7 del regolamento in esecuzione dell'articolo 2 della legge n. 406, approvato con R. decreto-legge 1 gennaio 1930, n. 5.",
+    # and not the act of the next item
+    "Restano in vigore: Art. 7 testo unico - Art. 5 norme approvate con R. decreto-legge 1 gennaio 1930, n. 5."])
+def test_an_act_under_its_old_name_is_found_again_in_the_words_after_it(text, tmp_path, monkeypatch, capsys):
+    act = _texts(RDL, 8, gone={(0, 5), (0, 7)})._replace(kind="regio.decreto.legge")
+    found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", [("1.", text)])])], {RDL: act})
+    assert [(f["target"], f["d"][0]) for f in found] == [(RDL, 5 if "norme approvate" in text else 7)]
+
+
+def test_the_repealer_in_a_note_with_a_slip(monkeypatch):
+    # l. 50/1976: "DA L D.L. 25 GIUGNO 2008, N. 112" was passed over, and the conversion law was taken for the repealer
+    dl, law = "decreto.legge:2008-06-25;112", "legge:2008-08-06;133"
+    acts = {k: ixm.Act(k.split(":")[0], k.split(":")[1][:10], k.split(";")[1], "", "live", "", []) for k in (dl, law)}
+    monkeypatch.setattr(R, "IX", {"acts": acts, "by_dn": {(a.date, a.number): [k] for k, a in acts.items()}, "by_kyn": {}, "src": {}})
+    note = "PROVVEDIMENTO ABROGATO DA L D.L. 25 GIUGNO 2008, N. 112, CONVERTITO, CON MODIFICAZIONI, DALLA L. 6 AGOSTO 2008, N 133"
+    assert R.repealed_by(note) == {dl}
+    assert F.repealer(note) == (dl, "2008-06-25", False)
+
+
 def test_the_article_of_an_act_and_the_article_of_its_annexed_text_are_two_references(tmp_path, monkeypatch, capsys):
     # art. 9 of the regulation annexed to a law names art. 5 of the law and art. 5 of the regulation: both are
     # repealed, and before #14 the two findings had one key and were told apart by "#1" and "#2"

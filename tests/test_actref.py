@@ -127,7 +127,27 @@ def test_slips_between_the_year_and_the_number():
         ActId("decreto.legge", 2008, 112, "2008-06-25")
 
 
+def test_the_signs_between_the_words_of_a_name():
+    for said, kind in (("decreto-legislativo 25 giugno 2008, n. 112", "decreto.legislativo"),
+                       ("decreto\u2013legge 25 giugno 2008, n. 112", "decreto.legge"),
+                       ("DLGSLGT 25 GIUGNO 1945, N. 112", "decreto.legislativo.luogotenenziale"),
+                       ("decreto-legge luogotenziale 25 giugno 1918, n. 112", "decreto.legge.luogotenenziale")):
+        a = parse_act("del " + said)
+        assert (a.kind, a.number) == (kind, 112), said
+    for said in ("legge 25 giugno 1935-XIII -, n. 112", "legge 25 giugno 1935, n: 112", "legge 25 giugno 1935, n; 112"):
+        assert parse_act("della " + said) == ActId("legge", 1935, 112, "1935-06-25"), said
+
+
+def test_the_number_of_the_next_row_is_not_the_act_s():
+    # the lists of d.lgs. 212/2010 cut the names: "28846 - LEGGE 5 LUGLIO 1908, N", and the next row is number 28847
+    assert _ACT.search("LEGGE 5 LUGLIO 1908, N\n\n28847 - REGIO DECRETO") is None
+    assert parse_act("della legge 5 luglio 1908, n.\n417").number == 417
+
+
 def test_the_end_of_a_word_is_not_an_abbreviation():
+    # "REG.PROV.COLL., n. 06970/2014", the register of a court
+    assert _ACT.search("REG.PROV.COLL., n. 06970/2014") is None
+    assert _ACT.search("dlgsx 25 giugno 2008, n. 112") is None
     # "per d.l." was read from the "r" on, as "r d.l."
     for said, at in (("per d.l. 25 giugno 2008, n. 112", "d.l."), ("per decreto-legge 25 giugno 2008, n. 112", "decreto")):
         m = _ACT.search(said)

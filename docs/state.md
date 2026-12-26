@@ -538,11 +538,12 @@ What stays set aside, as `none`: the acts of the States before 1861 ("legge 13 n
 Casati law on schools, of the kingdom of Sardinia); acts that Normattiva's website has and its exports lack
 ("decreto del Presidente della Repubblica 30 giugno 2000, n. 230"); the years of the 1800s held in part; the
 decrees of the Italian Social Republic, which had a collection of its own; constitutional laws and decrees
-of the President of the Council, which have series of their own; and a royal decree in a list of numbered
+of the President of the Council, which have series of their own, and a "decreto presidenziale", which may be of either kind; and a royal decree in a list of numbered
 decrees of a minister, whose number is the one of the ministry's register ("col regio decreto 7 agosto 1921, n.
 7451, col decreto Ministeriale 7 marzo 1922, n. 1937", on water concessions). Every citation reported was read in its
 comma, and each act was looked up on Normattiva's website by its type, date and number (26 December 2026):
-the site has none of them. The hint in a row, where there is one, is the act of the same type and date whose
+the site has none of them. (19 rows are not among those: they came when the old names of acts were read, and were read in
+their comma only.) The hint in a row, where there is one, is the act of the same type and date whose
 number is one digit away, or the act of the same number and day in a year one digit away or at most ten years
 off.
 
