@@ -69,6 +69,7 @@ decreto.del.presidente.della.repubblica:1976-11-09;902,repealed,Disciplina del c
 decreto.del.presidente.della.repubblica:1977-07-24;616,live,"Attuazione della delega di cui all'art. 1 della legge 22 luglio 1975, n. 382."
 decreto.del.presidente.della.repubblica:1977-11-28;1139,repealed,"Norme di attuazione della legge 15 dicembre 1972, n. 772, sul riconoscimento dell'obiezione di coscienza."
 decreto.del.presidente.della.repubblica:1978-01-09;56,repealed,"Norme di esecuzione relative al titolo III della legge 6 giugno 1974, n. 298, concernente istituzione dell'Albo nazionale degli autotrasportatori di cose per conto di terzi, disciplina degli autotrasporti di cose e istituzione di un sistema di tariffe a forcella per i trasporti di merci su strada, e"
+decreto.del.presidente.della.repubblica:1978-03-06;218,live,Testo unico delle leggi sugli interventi nel Mezzogiorno.
 decreto.del.presidente.della.repubblica:1978-04-27;384,repealed,"Regolamento di attuazione dell'art. 27 della legge 30 marzo 1971, n. 118, a favore dei mutilati e invalidi civili, in materia di barriere architettoniche e trasporti pubblici."
 decreto.del.presidente.della.repubblica:1979-06-01;191,repealed,Disciplina del rapporto di lavoro del personale degli enti locali.
 decreto.del.presidente.della.repubblica:1979-06-19;421,repealed,"Coordinamento delle disposizioni regolanti la contabilita' delle province e dei comuni con le disposizioni di cui alla legge 5 agosto 1978, n. 468 e di cui alla legge 19 maggio 1976, n. 335."
@@ -136,6 +137,7 @@ decreto.del.presidente.della.repubblica:2004-09-16;303,repealed,Regolamento rela
 decreto.del.presidente.della.repubblica:2010-07-09;139,repealed,"Regolamento recante procedimento semplificato di autorizzazione paesaggistica per gli interventi di lieve entita', a norma dell'articolo 146, comma 9, del decreto legislativo 22 gennaio 2004, n. 42, e successive modificazioni. (10G0157)"
 decreto.del.presidente.della.repubblica:2010-10-05;207,live,"Regolamento di esecuzione ed attuazione del decreto legislativo 12 aprile 2006, n. 163, recante «Codice dei contratti pubblici relativi a lavori, servizi e forniture in attuazione delle direttive 2004/17/CE e 2004/18/CE». (10G0226)"
 decreto.del.presidente.della.repubblica:2013-04-16;74,repeal-listed,"Regolamento recante definizione dei criteri generali in materia di esercizio, conduzione, controllo, manutenzione e ispezione degli impianti termici per la climatizzazione invernale ed estiva degli edifici e per la preparazione dell'acqua calda per usi igienici sanitari, a norma dell'articolo 4, com"
+decreto.legge.luogotenenziale:1917-08-19;1399,live,Col quale e' approvato il testo unico delle disposizioni di legge emanate in conseguenza del terremoto del 28 dicembre 1908. (017U1399)
 decreto.legge.luogotenenziale:1918-06-30;1019,repealed,"Che apporta modificazioni ed aggiunte al decreto-legge Luogotenenziale 4 ottobre 1917, n. 1679, recante provvedimenti per opere pubbliche a favore delle provincie di Aquila, Avellino, Benevento, Campobasso, Chieti e Teramo. (018U1019)"
 decreto.legge:1954-07-31;533,repeal-listed,Disciplina relativa ai diritti compensi e proventi percepiti dal personale dell'Amministrazione dello Stato.
 decreto.legge:1955-09-16;836,repealed,Proroga e modifica del regime fiscale degli alcoli.
@@ -7391,6 +7393,7 @@ legge.regionale.sicilia:2006-02-06;9,,Riproposizione di norme in materia di pers
 legge.regionale.sicilia:2006-04-14;14,,"Modifiche ed integrazioni alla legge regionale 6 aprile 1996, n. 16, Riordino della legislazione in materia forestale e di tutela della vegetazione . Istituzione dell'Agenzia della Regione Siciliana per le erogazioni in agricoltura - A.R.S.E.A."
 legge.regionale.sicilia:2006-04-14;16,,Misure per la stabilizzazione del personale precario proveniente dal regime transitorio dei lavori socialmente utili. Disposizioni varie.
 legge.regionale.sicilia:2006-11-16;19,,Rendiconto generale dell'Amministrazione della Regione e
+legge.regionale.sicilia:2006-12-05;21,,Provvedimenti urgenti per il funzionamento dell'Amministrazione
 legge.regionale.sicilia:2007-02-08;2,,Disposizioni programmatiche e finanziarie per l'anno 2007
 legge.regionale.sicilia:2007-02-08;3,,Bilancio di previsione della Regione siciliana per l'anno finanziario 2007 e bilancio pluriennale per il triennio 2007-2009
 legge.regionale.sicilia:2007-08-21;18,,Rendiconto generale della Regione siciliana e dell'Azienda delle foreste demaniali della Regione siciliana per l'esercizio finanziario 2006
@@ -7511,6 +7514,7 @@ legge.regionale.toscana:1982-05-10;35,live,Trattamento previdenziale del persona
 legge.regionale.toscana:1982-05-29;45,repealed,Composizione e funzionamento delle commissioni di disciplina delle Unità Sanitarie Locali
 legge.regionale.toscana:1982-06-29;52,repealed,Norme per la formazione del sistema delle aree protette dei Parchi e delle riserve naturali in Toscana
 legge.regionale.toscana:1982-11-08;80,live,Delega agli enti locali delle funzioni attribuite alla Regione in materia di sicurezza della circolazione su strade di interesse regionale e relativa disciplina.
+legge.regionale.toscana:1982-12-06;89,live,Divieto di usare volatili di allevamento per il tiro a volo.(1)
 legge.regionale.toscana:1982-12-31;96,live,Procedure amministrative per l'estinzione delle Istituzioni Pubbliche di assistenza e beneficenza.
 legge.regionale.toscana:1983-05-02;20,live,Costituzione della Fondazione Mediateca Regionale Toscana.
 legge.regionale.toscana:1983-05-10;26,live,Edilizia Residenziale pubblica. Programmazione territoriale degli interventi e scelta degli operatori. Delega delle funzioni amministrative ai Comuni.
@@ -9591,6 +9595,7 @@ regio.decreto:1932-05-26;772,repealed,Elenco delle piante dichiarate officinali.
 regio.decreto:1933-10-05;1577,repealed,Approvazione dello statuto-regolamento dell'Azienda di Stato per le foreste demaniali. (033U1577)
 regio.decreto:1933-10-12;1700,repealed,"Approvazione del regolamento per l'applicazione della legge 18 giugno 1931, n. 987, recante disposizioni per la difesa delle piante coltivate e dei prodotti agrari dalle cause nemiche e sui relativi servizi e successive modificazioni. (033U1700)"
 regio.decreto:1933-12-08;1740,repealed,Testo unico di norme per la tutela delle strade e per la circolazione. (033U1740)
+regio.decreto:1933-12-11;1775,live,Approvazione del testo unico delle disposizioni di legge sulle acque e sugli impianti elettrici. (033U1775)
 regio.decreto:1934-03-03;383,repealed,Approvazione del testo unico della legge comunale e provinciale. (034U0383)
 regio.decreto:1934-07-27;1265,live,Approvazione del testo unico delle leggi sanitarie. (034U1265)
 regio.decreto:1934-09-20;2011,repealed,Approvazione del testo unico delle leggi sui Consigli provinciali dell'economia corporativa e sugli Uffici provinciali dell'economia corporativa. (034U2011)

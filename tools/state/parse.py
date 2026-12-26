@@ -201,10 +201,10 @@ def parse_article(art) -> dict:
 _RULE = re.compile(r"(?:^|\n)[ \t]*-{5,}[ \t]*(?:\n|$)")
 # a rule of dashes starts a note only when a note head follows it; otherwise it is a table's rule
 # ("-----|----", "Totale Entrate L. ...") and the text goes on
-_NOTE_HEAD = r"(?:AGGIORN|Nota\b|Note\b|NOTE\b|\(\d+\)|\d+\)\s)"
-_NOTE_START = re.compile(r"^\W*(?:AGGIORN|-{5,}[ \t]*\n\s*" + _NOTE_HEAD + ")")
+_NOTE_HEAD = r"(?:AGGIORN|AGGIORAM|Nota\b|Note\b|NOTE\b|\(\d+\)|\d+\)\s)"
+_NOTE_START = re.compile(r"^\W*(?:AGGIORN|AGGIORAM|-{5,}[ \t]*\n\s*" + _NOTE_HEAD + ")")
 _NOTE_AFTER = re.compile(r"\s*" + _NOTE_HEAD)
-_MARK = re.compile(r"\(\(\d+\)\)")  # "((3))": the number of a note, not text
+_MARK = re.compile(r"\(\(\d+[a-z]?\)\)")  # "((3))", "((110a))": the number of a note, not text
 
 
 # the notes the Gazzetta Ufficiale prints after an act (DPR 1092/1985, art. 10): "AVVERTENZA:\nIl testo
@@ -447,6 +447,8 @@ _DOC_LABEL = re.compile(r"^[ \t(]*(?:ART(?:ICOLO)?|Art(?:icolo)?)\.?[ \t]*(\d+(?
 # "Articolo I" is not taken: the articles after it are II, III, ... and are not read
 _FIRST_LABEL = re.compile(r"^[ \t(]*(?:ART(?:ICOLO)?|Art(?:icolo)?)\.?[ \t]*([Pp]rimo|PRIMO)[ \t]*[.)]*[ \t]*$", re.M)
 _ROMAN_LABEL = re.compile(r"^[ \t(]*(?:ART(?:ICOLO)?|Art(?:icolo)?)\.?[ \t]*[IVXLC]+[ \t]*[.)]*[ \t]*$", re.M)
+# the words an annex ends with: "Visto, d'ordine di Sua Maesta' il Re: ...", "Il Presidente del Consiglio dei Ministri"
+_SIGNED = re.compile(r"\s*(?:Visto\b|Il Presidente del Consiglio\b)")
 _HEAD = re.compile(r"^[ \t]*(\(\(?)?[ \t]*(\d+(?:[ \t\-]*[a-z]+)?)\.(?=\s)", re.M)
 
 
@@ -505,6 +507,13 @@ def _named_label(t: str, number: str):
     return labels[at][1]
 
 
+def _repeal_line(t: str) -> str:
+    """The first line of the last article of an annex, where it says that the article is repealed and only the
+    signatures follow it. Before any other text the line is not enough: it may speak of one comma."""
+    line, _, rest = t.strip().partition("\n")
+    return line if is_stub(line) and _SIGNED.match(rest) else ""
+
+
 def doc_article(name: str, t: str, r: list):
     """(part name, article) for a <doc> that holds one article, or None.
 
@@ -552,7 +561,7 @@ def doc_article(name: str, t: str, r: list):
     body_start += lead
     head = ""
     hm = re.match(r"\(\(\s*(\([^\n]*\))\.?\s*\)\)[ \t]*\n|(\([^\n]{2,300}\))\.?[ \t]*\n", t[body_start:])
-    if hm:
+    if hm and not is_stub(hm.group()):  # "((ARTICOLO ABROGATO DAL ...))" is the text, not a heading
         head = (hm.group(1) or hm.group(2) or "").strip("() ")
         nxt = t[body_start + hm.end():]
         body_start += hm.end() + (len(nxt) - len(nxt.lstrip()))
@@ -573,10 +582,11 @@ def doc_article(name: str, t: str, r: list):
     commi = split_notes(commi)
     full = "\n\n".join(_MARK.sub(" ", c["t"]) for c in commi if not c.get("note"))
     art = {"e": "", "n": "Art. " + label, "d": d, "h": head, "c": commi, "doc": True, "_raw": (t, r), "_named": bool(nm)}
-    if is_stub(full) or not full.strip():
-        art["x"] = bool(full.strip()) or None
+    gone = full if is_stub(full) else _repeal_line(full)
+    if gone or not full.strip():
+        art["x"] = bool(gone) or None
         if art["x"]:
-            art["note"] = " ".join(full.replace("((", "").replace("))", "").split())[:300]
+            art["note"] = " ".join(gone.replace("((", "").replace("))", "").split())[:300]
         else:
             del art["x"]
     else:
