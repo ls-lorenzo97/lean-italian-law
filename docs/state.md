@@ -822,6 +822,11 @@ year and number, where the collection holds only one. Those on a sum in lire or 
 Official Journal ("L. 32 - 2ª Categoria", "GU n. L 336 del 31.12.1993"), or that take the day of the
 act for its number ("31/V/1974, n. 419"), are dropped.
 
+An article cited by its number alone, in a comma that names another act, is left unresolved where it is
+missing or repealed: it may be the other act's. It is judged as the act's own where the words say so
+("ai precedenti articoli 1 e 2", "dal successivo art. 14"). The act that Normattiva names in its note on
+a number, a comma or a sentence that is gone ("NUMERO ABROGATO DALLA L. ...") is not one the comma cites.
+
 A range in the qualifiers of an article or in a list of articles is one item of the list ("articolo
 71, commi da 1 a 5 del decreto ...", "articoli 1, 2 e dal 4 all'8"), and the act after it is read. Of a
 range of articles each number is read by itself, with its two ends as they are written ("da 7 a

@@ -537,6 +537,23 @@ def test_the_repealer_in_a_note_with_a_slip(monkeypatch):
     assert F.repealer(note) == (dl, "2008-06-25", False)
 
 
+@pytest.mark.parametrize("text, faults", [
+    # l. 9/1990 is named in the sentence too, but the words say that the article is the act's own
+    ("Il contributo della legge 1 gennaio 1990, n. 9, spetta anche per gli atti di cui ai precedenti articoli 2 e 3.", 1),
+    ("Il contributo della legge 1 gennaio 1990, n. 9, spetta nei casi previsti dal successivo art. 3.", 1),
+    # nothing says whose the article is
+    ("Il contributo della legge 1 gennaio 1990, n. 9, spetta anche per gli atti di cui agli articoli 2 e 3.", 0),
+    # an act that Normattiva names in the note on a number that is gone is not one the comma cites
+    ("Sono esenti: 1) NUMERO ABROGATO DALLA L. 1 GENNAIO 1990, N. 9; 2) gli atti di cui all'articolo 3.", 1),
+    # and the words after the note are the comma's
+    ("1) NUMERO ABROGATO DALLA L. 2 FEBBRAIO 1995, N. 3; 2) L. 1 gennaio 1990, n. 9, per gli atti di cui all'articolo 3.", 0),
+    ("1) NUMERO ABROGATO DALLA L. 2 FEBBRAIO 1995, N. 3; 2) ai sensi della legge 1 gennaio 1990, n. 9, gli atti di cui all'articolo 3.", 0)])
+def test_an_article_beside_the_name_of_another_act_is_the_act_s_own_where_the_words_say_so(text, faults, tmp_path, monkeypatch, capsys):
+    own = {CITING: _texts(CITING, 4, 0, gone={(0, 3)})}
+    found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", [("1.", text)])])], own)
+    assert [f["key"] for f in found if f["result"] == "article-repealed"] == [f"{CITING}~art1~com1->{CITING}~art3"] * faults
+
+
 def test_an_article_beyond_the_last_of_a_short_conversion_law_is_the_decree_s(tmp_path, monkeypatch, capsys):
     # "l'aliquota ... stabilita dall'articolo 7 della legge 19 giugno 1940, n. 762": the law has one article, and converted
     # r.d.l. 2/1940. A law of three articles or fewer may approve a text the tools lack, so its article 7 was "unknown"
