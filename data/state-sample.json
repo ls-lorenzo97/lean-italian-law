@@ -249,7 +249,8 @@
    "verdict": "confirmed",
    "kind": "obsolete",
    "pattern": "",
-   "reason": "statuto dell'ente di assistenza degli agenti di commercio (1939): bilancio e responsabilita' secondo la L. 293/1934, abrogata dal D.L. 200/2008"
+   "reason": "statuto dell'ente di assistenza degli agenti di commercio (1939): bilancio e responsabilita' secondo la L. 293/1934, abrogata dal D.L. 200/2008",
+   "gone": "the law has no article 45: it converted r.d.l. 1399/1933, whose article 45 the row now names, with the repeal and the date of the decree (#56). The reading is of the law"
   },
   {
    "key": "decreto.legislativo.luogotenenziale:1944-12-28;417~art6->regio.decreto.legge:1944-03-16;90",
