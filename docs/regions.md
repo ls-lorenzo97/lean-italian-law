@@ -16,8 +16,8 @@ the act that orders it, and that text has been read for state citing acts only, 
 reference to a text repealed before the citing law is reported as timing unknown. **Broken later**
 means the cited text died after every act that wrote the citing words: the citing law, and each
 later law that a note on the comma or its article names ("Comma sostituito con l.r. 1 dicembre
-1998, n. 88"). Words that cite an act younger than all of these were put in by a law that no note
-names, and when is not known. Anything else is reported as timing unknown.
+1998, n. 88"). Words that cite an act younger than all of these were put in by a law whose date no
+note gives in a form the tools read, and when is not known. Anything else is reported as timing unknown.
 
 ## Sources
 
@@ -209,8 +209,8 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
   articolo 8, comma 8;"), and a bare article number that the article's other acts have, in force
   or not, is set aside as elliptical;
 - the row of a budget table that names a law by its number alone, before the article ("17/2024,
-  art. 24 – Disposizioni ..."), and the rows under it that open with an article ("Art. 39 - Discariche
-  dimesse"): the law is regional where the column's title says so ("Legge regionale", "Legge reg.",
+  art. 24 – Disposizioni ..."), and the rows under it that open with an article and a dash ("Art. 28 -
+  Contributi ..."; a row that has the article alone, "Art. 14", is not recognised): the law is regional where the column's title says so ("Legge regionale", "Legge reg.",
   "LR"); elsewhere the reference is set aside, because the kind of the act is not said;
 - an act named inside the bracketed title of another act ("l.r. 3 maggio 2007, n. 27 (Misure di
   razionalizzazione ... Modifiche alla legge regionale 5 agosto 2003, n. 44)") is the title's, not
