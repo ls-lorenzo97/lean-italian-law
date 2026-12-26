@@ -1749,6 +1749,8 @@ def other_act_before(ctx: Ctx, ref: dict) -> bool:
     if _FOREIGN.search(t, 0, at):
         return True
     lo = max((m.end() for m in re.finditer(r"[;:]|\.\s+[A-Z]", t[:at])), default=0)
+    if re.search(r"\bcodice\s+di\s+commercio\b", t[lo:at], re.I):
+        return True  # the code of 1882, which has no registry entry: "prescrizioni del Codice di commercio, ... dagli articoli 146"
     if re.search(r"\b(?:legge|decreto|d\.\s?m\.|regolamento|circolare)\b[^;:]{0,40}?\d{1,2}[°º]?\s+(?:gennaio|febbraio|marzo|aprile|"
                  r"maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\s+\d{4}", t[lo:at], re.I):
         return True  # "del decreto ministeriale 21 marzo 1973 ..., ed in particolare gli articoli 6 e 7"

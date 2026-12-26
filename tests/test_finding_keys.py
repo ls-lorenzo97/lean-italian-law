@@ -548,6 +548,10 @@ def test_the_repealer_in_a_note_with_a_slip(monkeypatch):
     ("Il contributo della legge 1 gennaio 1990, n. 9, spetta anche per gli atti di cui agli articoli 2 e 3.", 0, 1),
     # an act that Normattiva names in the note on a number that is gone is not one the comma cites
     ("Sono esenti: 1) NUMERO ABROGATO DALLA L. 1 GENNAIO 1990, N. 9; 2) gli atti di cui all'articolo 3.", 1, 1),
+    # the code of commerce of 1882 is another text too: r.d. 204/1910, art. 124
+    ("LETTERA ABROGATA DALLA L. 2 FEBBRAIO 1995, N. 3; f) di accertare l'osservanza delle prescrizioni del Codice di commercio, "
+     "particolarmente di quelle recate dagli articoli 3 e 4;", 0, 1),
+    ("3) non osservino le disposizioni del Codice di commercio; 4) ricusino di presentare i libri ai funzionari di cui agli articoli 2 e 3;", 1, 1),
     # and the words after the note are the comma's
     ("1) NUMERO ABROGATO DALLA L. 2 FEBBRAIO 1995, N. 3; 2) L. 1 gennaio 1990, n. 9, per gli atti di cui all'articolo 3.", 0, 1),
     ("1) NUMERO ABROGATO DALLA L. 2 FEBBRAIO 1995, N. 3; 2) ai sensi della legge 1 gennaio 1990, n. 9, gli atti di cui all'articolo 3.", 0, 1)])
