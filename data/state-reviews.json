@@ -1151,6 +1151,25 @@
    "context": "L'ordine di pagare, nei casi previsti dall'articolo 50, comma 4, del regio decreto 18 novembre 1923, n. 2440, puo' essere contestuale all'impegno. Nei casi in cui il pagamento non avvenga in unica sol"
   },
   {
+   "citing": "legge:1995-02-23;43",
+   "article": "Art. 1.",
+   "comma": "3.",
+   "target": "decreto.legislativo:1993-12-20;533",
+   "d": [
+    9,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "uncertain",
+   "note": "the comma is not in Normattiva's Akoma Ntoso export of the article, whose commi are 1 to 5; the page was not read",
+   "context": "ione delle liste provinciali interessate. La presentazione della lista regionale deve essere sottoscritta da un numero di elettori pari a quello stabilito dall'articolo 9, comma 6, primo periodo, del decreto legislativo 20 dicembre 1993, n 533. In caso di scioglimento del consiglio regionale che ne anticipi la scadenza di oltre centoventi giorni e in sede di prima app"
+  },
+  {
    "citing": "decreto.legislativo:1995-05-12;200",
    "article": "Art. 8.",
    "comma": "2.",
