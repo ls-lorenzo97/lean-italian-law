@@ -327,7 +327,9 @@ richiami alla soppressa Agenzia di cui al citato articolo 102 sono da intendere 
 Ministero dell'interno" (the agency of the municipal secretaries, suppressed in 2010).
 
 **Timing.** A stub note names the act that repealed a provision, and that act's date is taken as
-the date of the repeal. When it is the same as or later than the citing act's date, the reference is
+the date of the repeal. An act can be emptied by several repeals, one article at a time, so for an
+article of a repealed act the note is that article's own, and the act's where the article is in none
+of its texts or its note names no act (#54). When it is the same as or later than the citing act's date, the reference is
 *broken later*. When it is earlier, the two dates do not decide: a repeal often takes effect months
 after the act that orders it. The banking code of 1 September 1993 repealed the 1990 rules on bank
 groups from 1 January 1994, and a law of 4 December 1993 that cites them cited text in force. For

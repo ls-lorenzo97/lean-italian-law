@@ -513,6 +513,33 @@ def test_the_article_of_an_act_and_the_article_of_its_annexed_text_are_two_refer
         (1, 0, f"{CITING}~ann1~art9~com1->{CITING}~art5"), (1, 1, f"{CITING}~ann1~art9~com1->{CITING}~ann1~art5")]
 
 
+def test_a_row_on_an_article_of_a_repealed_act_gives_the_repeal_of_that_article(tmp_path, monkeypatch, capsys):
+    # l. 610/1952 cites art. 13 of d.lgs.C.p.S. 143/1946: the act went with d.lgs. 212/2010, and art. 13 before it, with
+    # l. 274/1991 (#54). The act's note is the one of the first article the source serves as repealed
+    own = lambda n: (True, {}, n, {})  # noqa: E731
+    whole, before = "PROVVEDIMENTO ABROGATO DAL D.LGS. 13 DICEMBRE 2010, N. 212", "ARTICOLO ABROGATO DALLA L. 8 AGOSTO 1991, N. 274"
+    act = lambda kind, date, n, status="live", note="", parts=(): ixm.Act(kind, date, n, "", status, note, list(parts))  # noqa: E731
+    gone = act("legge", "1986-01-01", "6", "repealed", whole, [
+        ("", {(1, 0, 0, 0): own(whole), (5, 0, 0, 0): own(before), (6, 0, 0, 0): own("ARTICOLO ABROGATO")}, 3, 0),
+        ("Regolamento", {(d, 0, 0, 0): own(before.replace("ARTICOLO", "PROVVEDIMENTO")) for d in (6, 9)}, 2, 0)])
+    others = {LAW6: gone, "legge:1991-08-08;274": act("legge", "1991-08-08", "274"),
+              "decreto.legislativo:2010-12-13;212": act("decreto.legislativo", "2010-12-13", "212")}
+
+    def details(name, words):
+        found = _process(tmp_path / name, monkeypatch, [_act(CITING, [("Art. 1.", [("1.", words)])])], others)
+        return [(f["d"][0], f["result"], f["detail"]) for f in found]
+    law = " della legge 1 gennaio 1986, n. 6"
+    t = f"Si applicano l'articolo 1{law}, l'articolo 5{law}, l'articolo 9{law}, l'articolo 6{law} e l'articolo 12{law}."
+    assert details("a", t) == [
+        (1, "act-repealed", whole), (5, "act-repealed", before), (9, "act-repealed", before.replace("ARTICOLO", "PROVVEDIMENTO")),
+        (6, "act-repealed", whole),  # two texts of the act have an article 6
+        (12, "act-repealed", whole)]
+    others[LAW6] = gone._replace(parts=gone.parts[:1])
+    assert details("b", f"Si applica l'articolo 6{law}.") == [(6, "act-repealed", whole)]  # its note names no act
+    others[LAW6] = gone._replace(status="lapsed", note="DECRETO DECADUTO")
+    assert details("c", f"Si applica l'articolo 5{law}.") == [(5, "act-lapsed", "DECRETO DECADUTO")]
+
+
 def test_a_comma_read_in_the_decree_a_law_converted_is_placed_in_the_decree(tmp_path, monkeypatch, capsys):
     # "articolo 1, comma 7, della legge 19 luglio 1993, n. 236": art. 1 of the law has two commi, and the tools read
     # the comma in the decree-law it converted, which the row then names as its target (refs.check). Here art. 1
