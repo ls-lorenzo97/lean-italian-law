@@ -240,6 +240,12 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
   characters, mostly article numbers): it is not read;
 - a repeal note that names its repealer by number and year ("abrogata dal comma 1 dell'articolo 2
   della legge regionale 13 del 2005", Piemonte), in the note's own Region;
+- a repeal note with other words between the repeal and the act ("abrogata, unitamente alle sue
+  successive modifiche ed integrazioni, dall'art. 72 ...", Sardegna; "abrogata dalla data di entrata
+  in vigore del d.p.g.r. 24 dicembre 2010, n. 61/R, in base alle disposizioni dell'art. 52 della l.r.
+  5 agosto 2009, n. 51", Toscana): the act is the law, and the date is the day the words give, where
+  it is later. A repeal the note tells of besides ("ad esclusione dell'art. 13, abrogato dal comma 2
+  ...") is not taken for the law's own;
 - the Provincia autonoma di Trento: "legge provinciale 3 novembre 2009, n. 13" and "l.p." in the
   words, the Council's links (by the act's id, or to an archive page named by its date and number),
   and repeal notes that name a decree of the President ("dall'art. 39 del d.p.p. 1 ottobre 2008, n.

@@ -55,15 +55,43 @@ def kind_of(key: str) -> str:
     return key.split(".regionale.")[0] + ".regionale"
 
 
+# words on another repeal, after the law's own (#66)
+_ASIDE = re.compile(
+    # "ad esclusione dell'art. 13, abrogato dal comma 2 del medesimo articolo" (l.r. Sardegna 21/1984), "tranne che per gli articoli 11,
+    # 12 e 13, successivamente abrogati dall'art. 6 ..." (l.p. Trento 25/1980), "escluso l'art. 3, già abrogato ..." (l.p. 3/1979)
+    r"\b(?:(?:ad?|con)\s+(?:esclusione|eccezione)|fatta\s+eccezione|tranne|esclus[oaie]|salvo)\s+(?:che\s+)?(?:per\s+)?"
+    r"(?:d|(?:l['\u2019]|gli|il|i|la|le)\s*(?=art|comm|allegat|tabell))(?:[^.;]|\bartt?\.){0,90}?\babrogat(?!iv)[^.;]*"
+    # "Le disposizioni abrogate con la suddetta legge continuano ad applicarsi" (l.r. Sardegna 15/1950), "le leggi abrogate dalla
+    # medesima legge regionale" (l.r. Marche 22/1994)
+    r"|\b(?:disposizioni(?:\s+legislative)?|norme|leggi)\s+(?:gi\u00e0\s+)?abrogate\b[^.;,]*"
+    # an earlier one: "La presente legge era già stata abrogata implicitamente dall'art. 26 ..." (l.r. Marche 16/1997), "La sua
+    # precedente abrogazione da parte dell'art. 26 ... era subordinata a una condizione" (l.p. Trento 39/1983)
+    r"|\b(?:presente\s+legge|disposizioni\b[^;]{0,400}?)\s+era(?:no)?\s+(?:gi\u00e0\s+stat[aeio]|stat[aeio]\s+gi\u00e0)\s+abrogat\w+"
+    r"|\bprecedente\s+abrogazione\b"
+    # of the law that repealed this one: "dalla legge regionale 9 agosto 1991, n. 35, a sua volta abrogata dall'articolo 30 ..." (l.r.
+    # Lazio 25/1986), "1° luglio 1996, n. 25, successivamente abrogata dall'articolo 43 ..." (l.r. Lazio 48/1978)
+    r"|\ba\s+sua\s+volta\s+(?:[a-z]+\s+)?abrogat\w+|(?<=\d),\s+successivamente\s+abrogata\b"
+    # of one article: "L'art. 15 è da intendersi abrogato dall'art. 14 ..." (l.r. Puglia 29/1990)
+    r"|(?<=[.;]\s)l['\u2019]\s*(?:art\.|articolo)\s*\d+(?:\s+(?:bis|ter|quater))?\s+(?:del\s[^;]{0,120}?)?(?:\u00e8|era)\s[^.;]{0,40}?abrogat\w+", re.I)
+
+
+def on_the_repeal(note: str) -> str:
+    """A note with the words on another repeal blanked out, at the same length (#66)."""
+    first = re.search(r"\babrogat", note, re.I)
+    # only after the repeal itself: "Ad esclusione dell'articolo 18, i restanti articoli sono stati abrogati, ... dalla l.r. 36/1997"
+    return _ASIDE.sub(lambda m: "_" * len(m.group(0)) if m.start() > first.start() else m.group(0), note)
+
+
 def repeal_part(note: str) -> str:
     """The part of a long note that says who repealed ("Articolo prima sostituito con ..., ed ora
     abrogato con l.r. 6 dicembre 2017, n. 68, art. 12."): the index keeps 160 characters."""
     # the last "abrogato con / da / dall'articolo", not an "abrogate" inside a quoted title ("è stata
     # abrogata dall'articolo 3 della legge regionale 5 dicembre 2005, n. 21 "Riordino normativo ed
     # abrogazione espressa di leggi tacitamente abrogate ...")
+    t = on_the_repeal(note or "")
     hits = (list(re.finditer(r"abrogat\w*\s*,?\s*(?:(?:l['’]\s*)?articolo\s+|(?:il\s+)?comma\s+)?"
-                             r"(?:dall['’]|(?:con|da|dal|dalla|dai|dagli|ai\s+sensi)(?=\W|l\.))", note or "", re.I))
-            or list(re.finditer(r"abrogat(?!iv)", note or "", re.I)))  # not "fermi restando gli effetti abrogativi"
+                             r"(?:dall['’]|(?:con|da|dal|dalla|dai|dagli|ai\s+sensi)(?=\W|l\.))", t, re.I))
+            or list(re.finditer(r"abrogat(?!iv)", t, re.I)))  # not "fermi restando gli effetti abrogativi"
     if len(note or "") > 150 and hits:
         return note[max(0, hits[-1].start() - 30):]
     return note
@@ -79,6 +107,7 @@ _STATEMENT = re.compile(r"(?:(?<=[.;])\s+|\s+(?-i:(?=[A-Z])))(?=" + _THE + r"(?:
                         r"|articol[oi]|legge|provvedimento|regolamento|titolo|capo)\b(?:\s+[^\s,;]+){0,5}?\s+"
                         r"(?:abrogat|soppress|modificat|sostituit|aggiunt|inserit|introdott)|" + _OTHER + r"[^.;]{0,40}?\sabrogat)", re.I)
 _OF_PART = re.compile(r"\W*" + _THE + r"(?:[a-zà]+\s+)?" + _PART + r"(?!\w)", re.I)
+_OF_THE_LAW = re.compile(r"[.;:)]\s+(?:legge\s+)?abrogata\b", re.I)  # "Il comma 2 è stato abrogato ... Abrogata dall'art. 3, l.r. ..."
 _OF_WHOLE = re.compile(r"\babrogazione\s+de(?:l\s+presente\s+articolo|lla\s+presente\s+legge)"
                        r"|\babrogato\s+(?:il\s+presente\s+articolo|la\s+presente\s+legge)", re.I)
 # "La norma citata ha soppresso le parole finali"; "detto art. 14 è stato abrogato ...", of the law that changed the article
@@ -153,6 +182,9 @@ def act_of(a: dict):
     number, year = str(a["number"]), a["date"][:4]
     if a["status"] == "repealed" and any(of_another_law(s, number, year) for s in statements(law)):
         law = " ".join(s for s in statements(law) if repeals_the_article(s, number, year)) or law
+    told = [s for s in statements(law) if re.search(r"abrogat", s, re.I)]
+    if a["status"] == "repealed" and told and all(_OF_PART.match(s) and not _OF_THE_LAW.search(s) for s in told):
+        law = ""  # "comma abrogato dall'art. 1, lettera a), L.R. 31 agosto 1995, n. 58", the only note of l.r. Basilicata 18/1978 (#66)
     law = repeal_part(law)
     parts = []
     for p in a["parts"]:
