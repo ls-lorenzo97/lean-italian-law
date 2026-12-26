@@ -552,6 +552,10 @@ def test_a_row_on_an_article_of_a_repealed_act_gives_the_repeal_of_that_article(
     since = confirmed.replace("IL D.P.R. 4 DICEMBRE 1997, N. 465", "IL D.LGS. 24 MARZO 2025, N. 33")
     others[LAW6] = gone._replace(parts=[("", {**gone.parts[0][1], (5, 0, 0, 0): own(since)}, 3, 0)])
     assert details("g", f"Si applica l'articolo 5{law}.") == [(5, "act-repealed", whole)]
+    # d.P.R. 162/1965, art. 34: the act that repealed the whole act confirmed that the article was gone before it
+    same = confirmed.replace("IL D.P.R. 4 DICEMBRE 1997, N. 465", "IL D.LGS. 13 DICEMBRE 2010, N. 212")
+    others[LAW6] = gone._replace(parts=[("", {**gone.parts[0][1], (5, 0, 0, 0): own(same)}, 3, 0)])
+    assert details("h", f"Si applica l'articolo 5{law}.") == [(5, "act-repealed", same)]
     others[LAW6] = gone._replace(status="lapsed", note="DECRETO DECADUTO")
     assert details("c", f"Si applica l'articolo 5{law}.") == [(5, "act-lapsed", "DECRETO DECADUTO")]
 

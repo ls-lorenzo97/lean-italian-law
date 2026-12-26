@@ -331,7 +331,8 @@ the date of the repeal. An act can be emptied by several repeals, one article at
 article of a repealed act the note is that article's own, and the act's where the article is in none
 of its texts, where its note names no act, or where an older act repealed the whole act (d.P.R.
 554/1999 repealed r.d. 422/1923, and d.P.R. 327/2001 its article 32 again) (#54). A note that says
-that an act "ha confermato l'abrogazione" gives no date: the repeal is older. When it is the same as or later than the citing act's date, the reference is
+that an act "ha confermato l'abrogazione" does not decide the timing: the repeal may be older. When the
+date of the repeal is the same as or later than the citing act's date, the reference is
 *broken later*. When it is earlier, the two dates do not decide: a repeal often takes effect months
 after the act that orders it. The banking code of 1 September 1993 repealed the 1990 rules on bank
 groups from 1 January 1994, and a law of 4 December 1993 that cites them cited text in force. For

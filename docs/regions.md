@@ -184,6 +184,14 @@ its commi says only that, whatever the note; the note kept is the one of the lat
 heading may stand for several articles ("Art. 37- Art. 61", "Articoli abrogati."): each of those
 numbers is marked repealed.
 
+In a law repealed in full a reference to an article gives the repeal of that article, from the notes on
+it, also where the source does not mark the article itself as repealed (#54). The notes hold several
+statements, on the law, on the article or on a part of it ("Legge abrogata dalla l.r. 13/99, art. 37
+Comma abrogato dal terzo comma ..."): one on a rewording, on one comma, on an interpretation or on the
+repeal of another law is left out, and one on the article counts before one on the law. Where an article
+went twice, by its own repeal and then with others, the first counts. Where nothing is left, the
+reference gives the repeal of the law.
+
 ## How a reference is read
 
 The reading is the state one (tools/state/refs.py: the same historical, elliptical and quotation

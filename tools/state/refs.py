@@ -327,6 +327,7 @@ def COST() -> str:
 HREF_HOOK = None  # href -> (key, frag, info) or None
 ACT_HOOK = None   # (t, w, ctx, ci) -> (key, how, end) or None
 TAG_COMMA_HOOK = None  # (t, s, e, comma) -> the comma a link may give, or None
+NAMES_ACT_HOOK = None  # (note) -> whether it names an act in one of the forms of the regional sources
 CITING = ("live", "repeal-listed")  # the statuses of the acts whose references are read
 
 
@@ -1205,15 +1206,12 @@ def gone_note(ref: dict, a) -> str:
     emptied by several repeals, one article at a time: the note of the cited article is the one that says when it
     went (#54). The act's own note, which is the one of its first article, where place() found no text of the
     article or its note names no act; and where it says that the whole act was repealed, by an older act than the one the
-    article's note names: d.P.R. 554/1999 repealed r.d. 422/1923, and d.P.R. 327/2001 its article 32 again. A note that
-    confirms a repeal ("IL D.P.R. 4 DICEMBRE 1997, N. 465 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE ARTICOLO") says no
-    more than the act's own, where that one names an older act."""
+    article's note names: d.P.R. 554/1999 repealed r.d. 422/1923, and d.P.R. 327/2001 its article 32 again."""
     own = a.parts[ref["part"]][1][ref["d"]][2] if a.status == "repealed" and ref.get("part") is not None else ""
-    _, since, confirms = repealing_act(own)
-    _, before, confirmed = repealing_act(a.note)
-    if since and before and not confirmed and before < since and (confirms or a.note.lstrip("( ").startswith("PROVVEDIMENTO")):
+    since, before = repealing_act(own)[1], repealing_act(a.note)[1]
+    if since and before and before < since and a.note.lstrip("( ").startswith("PROVVEDIMENTO"):
         return a.note
-    return own if since else a.note
+    return own if since or NAMES_ACT_HOOK is not None and NAMES_ACT_HOOK(own) else a.note
 
 
 _TREATY_ACT = re.compile(r"\s*(?:Ratifica|Adesione|Esecuzione|Approvazione\s+(?:ed\s+esecuzione\s+)?(?:del(?:l['\u2019])?|della|degli|dei|delle)\s*"
