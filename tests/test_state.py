@@ -1521,8 +1521,15 @@ def test_the_act_that_approved_a_text_is_read_in_the_plural_and_after_col():
         assert read(code.format(said), "1949-01-26") == [(304, post), (334, post)], said
     # l. 633/1941, art. 171-sexies: read as the code of criminal procedure
     norms = "dell'articolo 83 delle norme di attuazione, di coordinamento e transitorie del codice di procedura penale, {} decreto legislativo 28 luglio 1989, n. 271"
-    for said in ("approvate con", "approvate col", "emanate con", "adottate con", "recate dal"):
+    for said in ("approvate con", "approvate col", "emanate con", "emanate col", "adottate con", "adottate col", "recate dal"):
         assert read(norms.format(said)) == [(83, rules)], said
+    # d.P.R. 646/1958: "approvati", of the laws of the testo unico
+    laws = "dell'articolo 100 del testo unico delle leggi sulla istruzione superiore, approvati {} regio decreto 27 febbraio 1936, n. 645"
+    for said in ("con", "col"):
+        assert read(laws.format(said)) == [(100, post)], said
+    # the name of a second text stands between: the act follows it
+    for said in ("recate dal regolamento di cui al", "approvate con regolamento emanato con", "recata dal testo unico approvato col"):
+        assert read(f"dell'articolo 3 delle norme {said} regio decreto 27 febbraio 1936, n. 645") == [(3, post)], said
     law = "dell'articolo 3 {} legge 10 gennaio 1990, n. 5"
     for said in ("delle norme recate dalla", "delle norme approvate dalla", "del regolamento approvato con la", "del testo unico approvato colla", "della disciplina recata dalla"):
         assert read(law.format(said)) == [(3, _LAW5)], said

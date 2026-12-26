@@ -389,6 +389,8 @@ def anaphora(ctx: Ctx, ci: int, pos: int, noun: str, number=None):
     return UNRES
 
 
+_TEXT_NAME = re.compile(r"(?:(?:del|della|dello|dei|degli|delle|al|alla|il|lo|la|di)\s+|(?:dell|all)['’]\s*)?"
+                        r"(?:testo\s+unico|t\.\s?u\.|codice|regolamento|disciplina|norme)\b", re.I)
 _LINK = re.compile(r",?\s*(?:di\s+cui\s+(?:al|alla|all['\u2019])|approvat[oaie]\s+(?:con|col(?:la)?|dal|dalla)|"
                    r"(?:emanat|adottat)[oaie]\s+(?:con|col(?:la)?)|recat[oaie]\s+(?:dal|dalla))\s*", re.I)
 
@@ -581,8 +583,7 @@ def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
             if key == UNRES:
                 return UNRES, ("earlier code", am.group(0)), am.end()  # a 1914 "Codice di procedura civile": 1865's
             return key, ("named", am.group(0)), am.end()
-    nm = re.match(r"(?:(?:del|della|dello|dei|degli|delle|al|alla|il|lo|la|di)\s+|(?:dell|all)['’]\s*)?"
-                  r"(?:testo\s+unico|t\.\s?u\.|codice|regolamento|disciplina|norme)\b", t[w:w + 40], re.I)
+    nm = _TEXT_NAME.match(t[w:w + 40])
     if nm:
         # the name of an act, then its decree: only within the name, before the clause goes on
         for lk in _LINK.finditer(t, w + nm.end(), min(len(t), w + 220)):
@@ -602,7 +603,8 @@ def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
                     # a law provides for a regulation, the decree that approves it holds it
                 aid_key = resolve_key(aid.kind, aid.date, aid.year, aid.number)
                 return (aid_key or OUTSIDE), ("text", aid.key), a.end()
-            break
+            if not _TEXT_NAME.match(t, lk.end()):  # "le norme recate dal regolamento di cui al decreto ...": its act is further on
+                break
     return None
 
 
