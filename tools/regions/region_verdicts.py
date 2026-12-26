@@ -39,7 +39,9 @@ METHOD = (
     "years gone by and holds no rule that lasts; uncertain when part of it may still apply. A repeal-in-doubt row "
     "is confirmed when the source's note does leave open the repeal of the provision cited (a part left standing "
     "that the reference names, or a start tied to an event the note does not date): the note is read rightly, "
-    "which is not to say the provision is in force. 'uncertain' counts as not confirmed. wilson95_lower is the "
+    "which is not to say the provision is in force. A group of words written twice is confirmed when the sentence, "
+    "read in its comma, needs the group once; a false positive when the second is a word of its own (the next cell "
+    "of a table). 'uncertain' counts as not confirmed. wilson95_lower is the "
     "Wilson score lower bound (95%) of the confirmed share. Article-missing and comma-missing references are read "
     "one by one in data/region-reviews.json and count as faults only when confirmed there, so their rows here "
     "carry the reading's note.")
