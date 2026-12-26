@@ -844,6 +844,23 @@ def _coded(text, day="2021-05-31"):
         R.IX = old
 
 
+@pytest.mark.parametrize("text, found", [
+    # d.lgs. 231/2007, art. 1: one act, with two links on its name and one on its number
+    ("[c06|Codice dei contratti pubblici]: indica il [c16|decreto legislativo 18 aprile 2016, n. 50], recante il "
+     "[c06|codice dei contratti pubblici];", ["c16"]),
+    # d.P.C.M. 76/2018, art. 2
+    ("codice: il [c16|decreto legislativo 18 aprile 2016, n. 50], e successive modificazioni, recante [c06|codice dei contratti pubblici].",
+     ["c16"]),
+    # another item, and another sentence, name the act again
+    ("dei principi del [c16|decreto legislativo 18 aprile 2016, n. 50]; b) del [c06|codice dei contratti pubblici], di cui al decreto "
+     "legislativo 18 aprile 2016, n. 50", ["c16", "c16"]),
+    # two codes are two acts
+    ("[c06|codice dei contratti pubblici], di cui al [c16|decreto legislativo 18 aprile 2016, n. 50], e "
+     "[c06|decreto legislativo 12 aprile 2006, n. 163]", ["c06", "c16"])])
+def test_a_code_and_the_act_that_says_which_one_it_is_are_one_reference(text, found):
+    assert sorted(r[0] for r in _coded(text)) == found
+
+
 def test_the_act_named_after_a_code_says_which_code_it_is():
     # d.l. 142/2019, art. 1: Normattiva links every "codice dei contratti pubblici" to the code of 2006
     t = "ai sensi del [c06|codice dei contratti pubblici], di cui al [c16|decreto legislativo 18 aprile 2016, n. 50]"

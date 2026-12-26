@@ -751,7 +751,8 @@ cui al decreto legislativo 31 marzo 2023, n. 36", "approvato con ..."), or the o
 n. 271"), nor one whose title names no code. Where the words name none, "codice dei contratti
 pubblici" in an act made since 19 April 2016, when a second code took the name, is left unresolved,
 unless the title goes on as only that of 2006 does ("relativi a lavori, servizi e forniture"). A few
-titles go on past a known name and are another act's ("testo unico della finanza locale").
+titles go on past a known name and are another act's ("testo unico della finanza locale"). The
+name of the code and the act that says which one it is count as one reference.
 
 ## Which faults are errors to fix
 

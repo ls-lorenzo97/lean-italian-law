@@ -852,11 +852,16 @@ def whole_links(t: str, tags: list) -> list:
 _FULL_NAME = re.compile(r"(?:\s+relativi\s+a\s+lavori,\s+servizi\s+e\s+forniture)?" + _LINK.pattern, re.I)
 
 
+_SAME_ITEM = re.compile(r"[^;.\d\n]{0,80}")  # what may stand between the name of a code and the act that says which one it is
+
+
 def named_twice(t: str, links: list) -> list:
     """The links of whole_links, where a short name and the full one after it are one link: "[Codice dei contratti
     pubblici], di cui al [decreto legislativo 12 aprile 2006, n. 163]" names the act once (#10). The short name is
     a link with no number in its words; only "di cui al", "approvato con" and the like stand between the two, and
-    both give the same act. Where they give two acts, both links stay."""
+    both give the same act. Where they give two acts, both links stay. A link that coded_links sent to the act the words
+    name is one with the link on that act, before or after it in the same item: "[Codice dei contratti pubblici]: indica
+    il [decreto legislativo 18 aprile 2016, n. 50], recante il [codice dei contratti pubblici]" (#42)."""
     out = list(links)
     for link in links:
         pieces, s, e, h = link
@@ -864,6 +869,13 @@ def named_twice(t: str, links: list) -> list:
         full = next((x for x in out if name and _FULL_NAME.fullmatch(t, e, max(e, x[1]))), None)
         if full and href_act(h)[:2] == href_act(full[3])[:2] != (OUTSIDE, ""):
             out[out.index(full)] = (pieces + full[0], s, full[2], full[3])
+            out.remove(link)
+    for link in [x for x in out if x[3].startswith("=")]:
+        pieces, s, e, h = link
+        full = next((x for x in out if not x[3].startswith("=") and href_act(x[3])[:2] == href_act(h)[:2]
+                     and _SAME_ITEM.fullmatch(t, min(e, x[2]), max(s, x[1]))), None)
+        if full:
+            out[out.index(full)] = (pieces + full[0], min(s, full[1]), max(e, full[2]), full[3])
             out.remove(link)
     return out
 
