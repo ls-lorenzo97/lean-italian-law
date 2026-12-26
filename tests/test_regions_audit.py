@@ -357,6 +357,7 @@ def test_coverage_reads_each_law_once_from_the_models_and_sees_whether_it_has_te
 def test_the_regional_verdicts_say_what_confirmed_means_for_the_new_tiers():
     import region_verdicts as RV
     assert "spent row is confirmed when" in RV.METHOD and "repeal-in-doubt row is confirmed when" in RV.METHOD
+    assert "A group of words written twice is confirmed when" in RV.METHOD
     path = os.path.join(ROOT, "results", "regions", "verdicts.json")
     assert json.load(open(path, encoding="utf-8"))["method"] == RV.METHOD
 

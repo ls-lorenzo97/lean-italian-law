@@ -69,7 +69,7 @@ Citations in the old codes are mostly plain text, so they are **extracted by pat
 
 The newer codes need a few more rules, each with tests: "del codice" in implementing rules means their parent code, and a bare number they lack is looked up there; citations inside a provision that amends or repeals another act, inside quotation marks, or in a bracketed source note are set aside; text written before a code was enacted does not cite it; a lettered list after "del codice:" belongs to that code.
 
-No `sorry`, no `native_decide`, core Lean only (`v4.36.0`). Axiom audit of all 420 theorems: only `propext`.
+No `sorry`, no `native_decide`, core Lean only (`v4.36.0`). Axiom audit of all 425 theorems: only `propext`.
 
 ## Results
 
@@ -179,7 +179,7 @@ The same method, one level down and in the text itself. Each candidate goes to t
 
 | Check | Checked | Faults |
 |---|---:|---:|
-| Reference to a comma that does not exist | 12,776 comma references | 13 |
+| Reference to a comma that does not exist | 12,795 comma references | 13 |
 | Reference to a repealed comma | (same) | 29 |
 | Impossible date (31 aprile, 29 febbraio 1900) | 120,862 dates | 0 |
 | Deadline already past when the act was made | 1,184 deadlines | 10 |
@@ -280,7 +280,7 @@ The same method, one level down and in the text itself. Each candidate goes to t
 - Deadline past at publication: L. 266/1999 art. 19: 30 aprile 1999.
 - Deadline past at publication: L. 166/2002 art. 13: 31 dicembre 2001.
 
-How the comma count is read: from the AKN `<paragraph>` numbers, or from the labels "1.", "1-bis." at line starts when Normattiva gives an article as one block, otherwise from blank lines plus single line breaks after a full stop. A count in doubt is not judged: numbers that skip (1, 3), labels written wrongly ("2 Le parti", "2-bis) Le utenze"), list items printed as blocks, a capital after a list item, or a sentence break inside an amended passage, where Normattiva sometimes joins two commi (1618 articles here, 3689 references set aside). Repeal stubs ("COMMA ABROGATO DAL ...") keep their place, so a reference to one is detected. A bare "secondo comma" is read as the citing article's own only when no other article is named earlier in the sentence; provisions that rewrite or repeal other acts are skipped, and so is a citation written before the cited act existed (the c.p.m.p. of 1941 citing the c.p.p. means the 1930 code).
+How the comma count is read: from the AKN `<paragraph>` numbers, or from the labels "1.", "1-bis." at line starts when Normattiva gives an article as one block, otherwise from blank lines plus single line breaks after a full stop. A count in doubt is not judged: numbers that skip (1, 3), labels written wrongly ("2 Le parti", "2-bis) Le utenze"), list items printed as blocks, a capital after a list item, or a sentence break inside an amended passage, where Normattiva sometimes joins two commi (1615 articles here, 3670 references set aside). Repeal stubs ("COMMA ABROGATO DAL ...") keep their place, so a reference to one is detected. A bare "secondo comma" is read as the citing article's own only when no other article is named earlier in the sentence; provisions that rewrite or repeal other acts are skipped, and so is a citation written before the cited act existed (the c.p.m.p. of 1941 citing the c.p.p. means the 1930 code).
 
 A deadline is past at publication when it falls before the act's own date; any passage of an act, original or inserted later, was published on or after that date, so the test is sound but misses deadlines inserted by a later amendment after they had passed. In a provision that amends another act, the quoted words it replaces are left out and the new text is read; a cited act's tables are read cell by cell. Editorial notes are not the act and are not read ([`docs/checks.md`](checks.md)).
 

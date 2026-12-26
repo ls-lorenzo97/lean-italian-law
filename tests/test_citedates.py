@@ -135,6 +135,100 @@ def test_where_a_number_and_year_do_not_name_one_act_the_citation_is_set_aside(i
     assert [(r["result"], r["hits"], r["held"]) for r in _rows("la legge 26 giugno 1990, n. 1651")] == [("none", 0, "")]
 
 
+# --- an act that does not exist ---
+
+@pytest.fixture
+def full():
+    """An index that holds the whole series of 1990, 1933 and 1944 (461, 2435 and 511 numbers), 1940 but for
+    nine numbers, 1865 with a third of its numbers, and one act of 2026."""
+    keys = [f"legge:1990-0{1 + i % 9}-10;{i}" for i in range(1, 462) if i != 165] + ["legge:1990-06-26;165"]
+    keys += [f"regio.decreto:1933-0{1 + i % 9}-10;{i}" for i in range(1, 2436) if i != 1592]
+    keys += ["regio.decreto:1933-08-31;1592", "legge:1997-12-30;1", "decreto.del.presidente.della.repubblica:1963-02-04;36"]
+    keys += [f"decreto.legislativo.luogotenenziale:1944-0{1 + i % 9}-10;{i}" for i in range(1, 512)]
+    keys += [f"regio.decreto:1940-0{1 + i % 9}-10;{i}" for i in range(10, 2074)]
+    keys += [f"regio.decreto:1865-0{1 + i % 9}-10;{i}" for i in range(1500, 2300)]
+    keys += ["legge:2026-08-07;148", "regio.decreto.legge:1934-07-20;1404", "legge.costituzionale:1948-02-26;4"]
+    C.setup(_index(*keys))
+    return C.IX
+
+
+def _found(text):
+    return [(r["result"], r["mismatch"], r["highest"], r["missing"]) for r in C.check_text(text)]
+
+
+def test_a_number_beyond_the_last_of_its_year_is_of_no_act(full):
+    # D.Lgs. 152/2006, art. 171: the law that converted D.L. 90/1990 is L. 26 giugno 1990, n. 165
+    assert _rows("dalla legge 26 giugno 1990, n. 1651, non si applicano") == [
+        {"result": "no act", "cited": "legge:1990-06-26;1651", "held": "", "hits": 0, "mismatch": ["number"],
+         "likely": "number: legge:1990-06-26;165"}]
+    assert _found("dalla legge 26 giugno 1990, n. 1651") == [("no act", ["number"], 461, 0)]
+    assert _found("dalla legge 26 giugno 1990, n. 462") == [("no act", ["number"], 461, 0)]
+
+
+def test_where_numbers_of_the_year_are_missing_the_number_must_be_well_beyond_the_last(full):
+    # nine numbers of 1940 are not in the index, so its last may not be the year's last: "regio decreto 26
+    # ottobre 1940, n. 2096" is cited by three decrees. Each missing number moves the limit ten numbers on
+    assert _found("modificato con regio decreto 26 ottobre 1940, n. 2096") == [("none", [], 2073, 9)]
+    assert _found("modificato con regio decreto 26 ottobre 1940, n. 2163") == [("none", [], 2073, 9)]
+    assert _found("modificato con regio decreto 26 ottobre 1940, n. 2164") == [("no act", ["number"], 2073, 9)]
+    # a number under the last of its year is an act the index lacks
+    assert _found("modificato con regio decreto 26 ottobre 1940, n. 5") == [("none", [], 2073, 9)]
+    # the last year of the index is not over: its last number may be yesterday's
+    assert _found("la legge 7 agosto 2026, n. 149") == [("none", [], 148, 147)]
+    assert C.lack("legge", 2026, 5000, 148, 0, 2026) == [] and C.lack("legge", 2025, 5000, 148, 0, 2026) == ["number"]
+    # a year held in part says nothing
+    assert _found("la legge 25 giugno 1865, n. 2959") == [("none", [], 2299, 1499)]
+
+
+def test_a_year_in_which_the_type_had_no_acts_is_of_no_act(full):
+    assert _rows("approvato con regio decreto 31 agosto 1033, n. 1592") == [
+        {"result": "no act", "cited": "regio.decreto:1033-08-31;1592", "held": "", "hits": 0, "mismatch": ["year"],
+         "likely": "year: regio.decreto:1933-08-31;1592"}]
+    # after the last year of the index
+    assert _found("la legge 28 dicembre 2041, n. 448") == [("no act", ["year"], 0, 0)]
+    assert _found("con regio decreto 20 aprile 3939, n. 1350") == [("no act", ["year"], 0, 0)]
+    # there was no President of the Republic before 1948, no decree-law before the Statuto of 1848
+    assert _rows("il decreto del Presidente della Repubblica 4 febbraio 1863, n. 36") == [
+        {"result": "no act", "cited": "decreto.del.presidente.della.repubblica:1863-02-04;36", "held": "", "hits": 0,
+         "mismatch": ["year"], "likely": "year: decreto.del.presidente.della.repubblica:1963-02-04;36"}]
+    assert _rows("dal regio decreto-legge 20 luglio 1834, n. 1404")[0]["likely"] == "year: regio.decreto.legge:1934-07-20;1404"
+
+
+def test_the_acts_of_the_states_before_1861_are_set_aside(full):
+    # the kingdom of Sardinia numbered its laws and decrees, and Normattiva does not hold them
+    for t in ("la legge 13 novembre 1859, n. 3725", "la legge 5 giugno 1850, n. 1037", "il regio decreto 24 giugno 1860, n. 4152",
+              "col decreto luogotenenziale 25 agosto 1848, n. 777", "la legge 25 giugno 1805, n. 2359"):
+        assert _found(t) == [("none", [], 0, 0)], t
+
+
+def test_the_decrees_of_the_italian_social_republic_are_set_aside(full):
+    # D.Lgs.C.P.S. 277/1947: "decreto legislativo 14 settembre 1944, n. 563, del Governo della sedicente
+    # Repubblica sociale italiana", which had a collection of its own
+    assert _found("istituite con decreto legislativo 14 settembre 1944, n. 563") == [("none", [], 511, 0)]
+    assert _found("il decreto legislativo luogotenenziale 12 ottobre 1944, n. 823") == [("no act", ["number"], 511, 0)]
+    assert _found("il regio decreto 17 ottobre 1944, n. 1282") == [("no act", ["number"], 511, 0)]
+
+
+def test_a_royal_decree_among_numbered_decrees_of_a_minister_has_the_ministrys_number(full):
+    # d.P.R. 1374/1955, art. 2, water concessions: the ministry of public works numbered them all in its register
+    t = ("gli impianti costruiti col regio decreto 7 agosto 1933, n. 7451, col decreto Ministeriale 7 marzo 1934, n. 1937, col regio "
+         "decreto 24 agosto 1933, n. 6066, con i decreti Ministeriali 14 giugno 1935, n. 5152 e 4 luglio 1934, n. 7905")
+    assert _found(t) == [("none", [], 2435, 0)] * 2
+    # not a law, which the ministry does not number, and not where the year is what is wrong
+    assert _found("la legge 26 giugno 1990, n. 1651, e il decreto ministeriale 7 marzo 1991, n. 137") == [("no act", ["number"], 461, 0)]
+    assert _found("il regio decreto 31 agosto 1033, n. 1592, e il decreto ministeriale 7 marzo 1991, n. 137") == [("no act", ["year"], 0, 0)]
+
+
+def test_series_of_their_own_have_no_last_number(full):
+    assert _found("la legge costituzionale 26 febbraio 1984, n. 4") == [("none", [], 0, 0)]
+    assert _found("il DPCM 3 aprile 1990, n. 1200") == [("none", [], 0, 0)]
+
+
+def test_words_set_aside_for_another_reason_stay_so(full):
+    assert [r["result"] for r in C.check_text("LEGGE 26 GIUGNO 1990, N. 1651")] == ["capitals"]
+    assert [r["result"] for r in C.check_text("la legge 26 giugno 1990, n. 165.1")] in ([], ["split number"])
+
+
 def test_a_number_whose_digits_run_on_is_set_aside(ix):
     # "n. 4.40", "n. 4-40", "n. 4 40": the number written is not the 4 the pattern reads
     for text in ("la legge 7 agosto 1990, n. 2.41, sul procedimento", "la legge 7 agosto 1990, n. 2-41.",
@@ -306,6 +400,27 @@ def test_an_annexed_agreement_cites_the_other_partys_laws(ix, tmp_path):
 
 # --- the Lean data ---
 
+def test_the_lean_data_of_an_act_that_does_not_exist():
+    row = {"id": "N000003", "cited": "legge:1990-06-26;1651", "held": "", "hits": 0, "mismatch": ["number"],
+           "highest": 461, "missing": 0}
+    assert G.unheld_row(row) == "⟨3, ⟨.legge, 1990, 6, 26, 1651⟩, 461, 0⟩"
+    text = G.no_act_module("StateGen.NoAct.Shard000", [row, dict(row, id="N000004", cited="legge:1038-04-07;473",
+                                                                 mismatch=["year"], highest=0)], 2026)
+    assert "def lastYear : Nat := 2026" in text
+    assert "theorem noAct : noSuchAct lastYear unheld = [(3, .number), (4, .year)] := by decide +kernel" in text
+
+
+def test_every_published_citation_of_no_act_has_a_kernel_theorem():
+    path = os.path.join(RESULTS, "cited-dates.csv")
+    with open(path, newline="") as f:
+        rows = [r for r in csv.DictReader(f) if r["result"] == "no act"]
+    proved = {}
+    for p in glob.glob(os.path.join(ROOT, "StateGen", "NoAct", "*.lean")):
+        m = re.search(r"theorem noAct : noSuchAct lastYear unheld = \[(.*)\] := by", open(p, encoding="utf-8").read(), re.S)
+        proved.update({int(i): [w] for i, w in re.findall(r"\((\d+), \.(\w+)\)", m.group(1))})
+    assert rows and {int(r["id"][1:]): json.loads(r["mismatch"]) for r in rows} == proved
+
+
 def test_the_lean_data_is_the_kernels_identity():
     row = {"id": "D000007", "cited": "legge:1987-10-29;359", "held": "decreto.legge:1987-08-31;359", "hits": 1,
            "mismatch": ["type", "date"]}
@@ -335,14 +450,23 @@ def test_the_state_page_names_every_result_it_sets_aside():
     import report
     counts = {"citedate:checked": 1000, "citedate:date": 1, "citedate:type": 201, "citedate:capitals": 202,
               "citedate:split number": 203, "citedate:none": 204, "citedate:several": 205,
-              "citedate:two series": 206, "citedate:own series": 207}
+              "citedate:two series": 206, "citedate:own series": 207, "citedate:no act": 3}
     row = {"result": "date", "act": "a", "cited": "legge:1990-08-09;241", "likely": "", "mismatch": '["date"]'}
-    text = "\n".join(report.cited_dates([row], counts))
+    rows = [row, {"result": "no act", "act": "a", "cited": "legge:1990-06-26;1651", "mismatch": '["number"]',
+                  "likely": "number: legge:1990-06-26;165"},
+            {"result": "no act", "act": "b", "cited": "legge:1038-04-07;473", "mismatch": '["year"]',
+             "likely": "year: legge:1938-04-07;473"},
+            {"result": "no act", "act": "b", "cited": "legge:1038-04-07;473", "mismatch": '["year"]', "likely": ""}]
+    text = "\n".join(report.cited_dates(rows, counts))
+    # the second fault has a row of its own, and says what is wrong in how many
+    assert "| 3 | 2 | 2 |" in text and "there is no such act" in text
+    assert "1 have a number beyond the last of its year and 2 a year" in text
+    assert "For 2 the index holds one act" in text
     said = {"type": "name the date and number of an act of another type", "capitals": "are written in capitals",
             "split number": "have a number whose digits run on", "none": "name a number and year under which "
-            "Normattiva holds no act", "several": "name a number and year under which it holds more than one",
+            "Normattiva holds no act, which alone does not show that there is none", "several": "name a number and year under which it holds more than one",
             "two series": "name a year in which the collection had two series", "own series": "name a decree of the "
             "President of the Council"}
     for k, v in counts.items():
-        if k not in ("citedate:date", "citedate:checked"):
+        if k not in ("citedate:date", "citedate:no act", "citedate:checked"):
             assert f"{v} {said[k.split(':')[1]]}" in text, k

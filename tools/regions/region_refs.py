@@ -36,6 +36,7 @@ import region_index  # noqa: E402
 import refs as R  # noqa: E402  (tools/state/refs.py)
 import index as stix  # noqa: E402  (tools/state/index.py)
 import cite  # noqa: E402
+from desig import COMMA_NUM, parse_comma  # noqa: E402
 
 OUT = os.path.join(common.MODEL, "refs")
 REG = None  # the regional index
@@ -477,7 +478,7 @@ def historical(ref: dict, t: str, spans: dict, ctx):
 # few just before it ("al comma 2 dell'<ref>articolo 5</ref>"), name commas and none is the link's, the
 # words win and only the article is checked. Words that name no comma leave the link's comma standing.
 _LAT = "|".join(sorted(R.LATIN, key=len, reverse=True))
-_COMMA_SAID = re.compile(r"\bcomm[ai]\s+(\d+)(?:[\s\-]*(" + _LAT + r")\b)?"
+_COMMA_SAID = re.compile(r"\bcomm[ai]\s+(" + COMMA_NUM + r")(?:[\s\-]*(" + _LAT + r")\b)?"
                          r"|(?:\b(?:del|al|dal|nel|il)\s+(?=\d)|(?=\d+\s*[º°ª]))(\d+)\s*[º°ª]?\s*(?:(" + _LAT + r")\s+)?comma\b"
                          r"|\b(" + "|".join(cite.ORD) + r")\s+comma\b|\bcomm[ai]\s+(" + "|".join(cite.ORD) + r")\b"
                          r"|\b([IVX]{1,4})\s+comma\b", re.I)
@@ -488,9 +489,9 @@ def said_commas(t: str, s: int, e: int) -> set:
     out = set()
     for m in _COMMA_SAID.finditer(t, max(0, s - 30), e):
         if m.group(1):
-            out.add((int(m.group(1)), R.comma_rank(m.group(2))))
+            out.add(parse_comma(m.group(1), m.group(2)))  # None for "comma 01 bis": it is not the link's comma 1
         elif m.group(3):
-            out.add((int(m.group(3)), R.comma_rank(m.group(4))))
+            out.add(parse_comma(m.group(3), m.group(4)))
         elif m.group(5) or m.group(6):
             out.add((cite.ORD[(m.group(5) or m.group(6)).lower()], 1))
         elif m.group(7).upper() in _ROMAN and m.group(7).isupper():

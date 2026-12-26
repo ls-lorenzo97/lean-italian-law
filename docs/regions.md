@@ -331,7 +331,7 @@ its subject and those words are not findings.
 ## Text checks
 
 The text checks of docs/state.md (impossible dates, deadlines already passed when the law was
-made, repeated words), on the text in force of every live regional law
+made, repeated words and groups of words), on the text in force of every live regional law
 (tools/regions/region_texts.py), with these additions found in reading the samples:
 
 - a date that says when something was done is not a deadline: "debiti sorti entro il", "mutui
@@ -358,28 +358,28 @@ not checked for these: it may have been repealed. A live law known only in its o
 | Region | Laws | In force | Repealed in full | Status not given | Texts checked | Faults | Citing provisions | Text faults |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | Abruzzo | 2,205 | 0 | 0 | 2,205 | 0 | 0 | 0 | 0 |
-| Basilicata | 2,360 | 1,917 | 443 | 0 | 351 | 271 | 217 | 3 |
-| Calabria | 2,248 | 1,283 | 663 | 302 | 1,279 | 443 | 353 | 6 |
-| Campania | 2,026 | 1,220 | 806 | 0 | 1,195 | 466 | 352 | 14 |
-| Emilia-Romagna | 1,969 | 886 | 1,083 | 0 | 696 | 832 | 713 | 3 |
+| Basilicata | 2,360 | 1,917 | 443 | 0 | 351 | 271 | 217 | 25 |
+| Calabria | 2,248 | 1,283 | 663 | 302 | 1,279 | 443 | 353 | 13 |
+| Campania | 2,026 | 1,220 | 806 | 0 | 1,195 | 466 | 352 | 25 |
+| Emilia-Romagna | 1,969 | 886 | 1,083 | 0 | 696 | 832 | 713 | 11 |
 | Friuli-Venezia Giulia | 3,916 | 0 | 0 | 3,916 | 0 | 0 | 0 | 0 |
-| Lazio | 2,841 | 1,578 | 954 | 309 | 1,570 | 1,224 | 1,004 | 15 |
-| Liguria | 2,211 | 1,336 | 859 | 16 | 1,257 | 951 | 801 | 3 |
+| Lazio | 2,841 | 1,578 | 954 | 309 | 1,570 | 1,224 | 1,004 | 22 |
+| Liguria | 2,211 | 1,336 | 859 | 16 | 1,257 | 951 | 801 | 7 |
 | Lombardia | 2,772 | 2,451 | 237 | 84 | 0 | 0 | 0 | 0 |
-| Marche | 2,326 | 1,327 | 999 | 0 | 1,327 | 921 | 804 | 9 |
+| Marche | 2,326 | 1,327 | 999 | 0 | 1,327 | 921 | 804 | 11 |
 | Molise | 853 | 0 | 0 | 853 | 0 | 0 | 0 | 0 |
-| Piemonte | 2,982 | 1,283 | 1,698 | 1 | 1,282 | 1,027 | 860 | 8 |
+| Piemonte | 2,982 | 1,283 | 1,698 | 1 | 1,282 | 1,027 | 860 | 24 |
 | Provincia di Bolzano | 1,519 | 0 | 0 | 1,519 | 0 | 0 | 0 | 0 |
-| Provincia di Trento | 2,731 | 1,432 | 1,299 | 0 | 752 | 450 | 331 | 7 |
-| Puglia | 2,729 | 2,039 | 690 | 0 | 2,023 | 1,006 | 772 | 28 |
-| Sardegna | 2,629 | 2,048 | 559 | 22 | 2,011 | 1,421 | 1,151 | 9 |
+| Provincia di Trento | 2,731 | 1,432 | 1,299 | 0 | 752 | 450 | 331 | 15 |
+| Puglia | 2,729 | 2,039 | 690 | 0 | 2,023 | 1,006 | 772 | 50 |
+| Sardegna | 2,629 | 2,048 | 559 | 22 | 2,011 | 1,421 | 1,151 | 19 |
 | Sicilia | 3,141 | 0 | 0 | 3,141 | 0 | 0 | 0 | 0 |
-| Toscana | 3,838 | 1,553 | 2,278 | 7 | 1,318 | 678 | 601 | 15 |
+| Toscana | 3,838 | 1,553 | 2,278 | 7 | 1,318 | 678 | 601 | 46 |
 | Trentino-Alto Adige | 1,231 | 797 | 66 | 368 | 769 | 165 | 148 | 3 |
-| Umbria | 2,289 | 1,401 | 888 | 0 | 1,401 | 1,211 | 917 | 15 |
+| Umbria | 2,289 | 1,401 | 888 | 0 | 1,401 | 1,211 | 917 | 19 |
 | Valle d'Aosta | 1,664 | 0 | 0 | 1,664 | 0 | 0 | 0 | 0 |
 | Veneto | 1,676 | 0 | 0 | 1,676 | 0 | 0 | 0 | 0 |
-| **all** | **52,156** | **22,551** | **13,522** | **16,083** | **17,231** | **11,066** | **9,024** | **138** |
+| **all** | **52,156** | **22,551** | **13,522** | **16,083** | **17,231** | **11,066** | **9,024** | **290** |
 
 Texts checked: laws in force whose source gives their article text. A law whose status the source does not give (an original text from a bulletin) is checked too, but its faults are reported apart ("status not given"), and a reference to one of its articles is not judged. 35,282 of the 52,156 acts indexed come with article text.
 
@@ -423,7 +423,7 @@ What each source holds, counted on its laws (regulations and decrees are numbere
 | cites a comma the article does not have | regional law | 0 | 0 | 9 | 9 | 9 |
 | cites a comma the article does not have | state act | 0 | 0 | 11 | 11 | 9 |
 
-Judged references: 346,000 (283,591 to an article or comma that is there, 36,508 to a live act as a whole).
+Judged references: 345,989 (283,580 to an article or comma that is there, 36,508 to a live act as a whole).
 
 Reported apart, not in the headline:
 
@@ -456,7 +456,8 @@ Reported apart, not in the headline:
 |---|--:|--:|
 | impossible date | 20 | 19 |
 | deadline already passed on the day the words were published | 23 | 20 |
-| word written twice | 95 | 87 |
+| word written twice | 97 | 89 |
+| group of words written twice | 150 | 135 |
 
 | Sample | Population (distinct references / groups) | Read | Confirmed | Wilson 95% lower bound |
 |---|--:|--:|--:|--:|
@@ -476,7 +477,8 @@ Reported apart, not in the headline:
 | spent:comma-repealed | 42 / 20 | 20 | 17 | 0.640 |
 | text:date | 20 / 19 | 19 | 17 | 0.686 |
 | text:deadline | 23 / 22 | 22 | 19 | 0.667 |
-| text:repeat | 94 / 92 | 60 | 58 | 0.886 |
+| text:repeat | 96 / 94 | 60 | 58 | 0.886 |
+| text:repeat-group | 144 / 139 | 139 | 139 | 0.973 |
 <!-- /numbers -->
 
 Every row of [`results/regions/findings.csv`](../results/regions/findings.csv) carries the `key` of

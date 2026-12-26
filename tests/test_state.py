@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools", "state"))
 import desig as DG  # noqa: E402
 import findings as F  # noqa: E402
 import gen_lean as G  # noqa: E402
+import index as X  # noqa: E402
 import parse as P  # noqa: E402
 import refkey as K  # noqa: E402
 import refs as R  # noqa: E402
@@ -494,6 +495,125 @@ def test_lists_and_acronyms_are_not_slips():
     assert T.listed(t, {"w1": "SE", "w2": "se", "sep": " ", "span": [i, i + 5]})
 
 
+def _slips(raw):
+    return [r["w1"] for r in T.repeated_groups(T.strip_brackets(raw), raw)[0]]
+
+
+def test_a_group_of_words_written_twice_in_a_sentence_is_a_slip():
+    # D.Lgs. 82/2005, art. 1, comma 1
+    assert _slips("creata su un su un dispositivo per la creazione di una firma elettronica qualificata") == ["su un"]
+    # L. 232/1990, and a comma that opens with the slip
+    assert _slips("Gli uffici alle cui dipendenze, in linea diretta, l'ufficio l'ufficio di appartenenza operi.") == [
+        "l'ufficio"]
+    assert _slips("Ai fini ai fini della presente legge si intende per strada l'area ad uso pubblico.") == ["Ai fini"]
+
+
+def test_the_brackets_of_an_amendment_are_not_the_columns_of_a_table():
+    # D.Lgs. 82/2005, art. 1, comma 1, lettera s): the blanks left by "((" and "))" are no column gap
+    raw = "firma digitale: un particolare tipo di firma qualificata basata su un su un sistema di chiavi crittografiche, " \
+          "che consente al titolare ((di firma elettronica)) tramite la chiave privata"
+    t = T.strip_brackets(raw)
+    assert _slips(raw) == ["su un"]
+    s = t.index("su un su un")
+    assert not T.tabular(raw, s, s + 11)
+
+
+def test_words_around_the_old_words_of_an_amendment_do_not_meet():
+    # D.Lgs. 114/2019, art. 58: the old words between the two are blanked, not absent
+    raw = "al comma 1, lettera d), dopo le parole \"entro il 31 marzo\" le parole \"del Ministro\" sono soppresse e il resto"
+    t = T.blank_old_words(raw)
+    assert "le parole                     le parole" in t
+    assert T.repeated_groups(t, raw) == ([], [])
+
+
+def test_the_text_after_an_update_note_is_not_the_laws():
+    # D.Lgs. 66/2010: "---- AGGIORNAMENTO (31) Il D.Lgs. ... ha disposto (con l'art. 2) che che la nota ..."
+    raw = "La nota della tabella e' sostituita. ---- AGGIORNAMENTO (31) Il D.Lgs. 173/2019 ha disposto che che la nota a)"
+    t = T.own_words(raw)
+    assert t == "La nota della tabella e' sostituita. "
+    assert T.own_words("Tabella\n------\nTotale") == "Tabella\n------\nTotale"
+
+
+def test_people_put_in_a_post_by_a_date_are_a_class_and_not_a_deadline():
+    # D.L. 415/1989, art. 10
+    t = "contributi per il personale assunto ed immesso, in applicazione del medesimo articolo 12, nei ruoli speciali ad " \
+        "esaurimento entro il 31 dicembre 1988, sono corrisposti"
+    assert T.done_by(t, t.index("31 dicembre"))
+    t = "gli idonei sono immessi in ruolo entro il 31 dicembre 1988"
+    assert not T.done_by(t, t.index("31 dicembre"))
+
+
+def test_a_group_repeated_by_the_layout_is_not_a_slip():
+    # two columns of signatures under a treaty, read across
+    t = "in lingua italiana e araba, i due testi facenti egualmente fede.\nper il Governo della per il Governo della " \
+        "Repubblica italiana Repubblica Algerina democratica e popolare"
+    assert _slips(t) == []
+    # a table run into one line: another word or group is written twice next to it
+    t = "le emissioni di gas a effetto serra a decorrere dalla notifica dalla notifica della direttiva della direttiva " \
+        "per ogni motore della categoria"
+    assert _slips(t) == []
+    # names, one after the other
+    assert _slips("con il concerto del Ministero dell'industria Ministero dell'industria e degli altri enti interessati") == []
+    # a pair that ends its line in a sentence that goes on: the line is a row
+    assert _slips("Lo studente non puo' sostenere, se non ha superato l'esame di l'esame di\nDiritto commerciale") == []
+    # ... but not where the break is the one Normattiva puts before an amended passage
+    assert _slips("Entro il termine il Ministero adotta il manuale operativo di cui di cui\n((all'articolo 2, comma 1)), e lo "
+                  "pubblica") == ["di cui"]
+    # the words an amendment replaces, and a slip the text itself corrects
+    assert _slips("e' errata la dizione di cui di cui al comma 1 della medesima legge, che va letta altrimenti") == []
+
+
+def test_the_cells_of_a_table_and_a_longer_name_are_not_a_group_written_twice():
+    # L. 281/1963, D.L. 283/1981: a cell that opens with a capital after a word that carries meaning
+    assert _slips("Proteina grezza Sostanze grasse grezze Ceneri grezze Ceneri insolubili in acido, se superiori al 3") == []
+    assert _slips("Collaboratore capo settore tecnico Vice dirigente tecnico Vice dirigente amministrativo e contabile") == []
+    # ... but not after a preposition or an article
+    assert _slips("decreto col quale, sulla proposta del Capo del Capo del Governo, e' approvato lo statuto") == ["del Capo"]
+    assert _slips("autorizzata una delegazione d'un Membro d'un Membro dell'Unione a partecipare ai lavori") == ["d'un Membro"]
+    assert _slips("intestati alla ditta Lubrano Raffaele fu Francesco fu Francesco, in comune di Genzano") == ["fu Francesco"]
+    # D. 403/1992: the table says which columns it has
+    assert _slips("per i servizi svolti Personale fuori dell'ufficio fuori dell'ufficio adibito al servizio (colonna 1) "
+                  "(colonna 2)") == []
+    # d.P.R. 952/1973: Marina di Massa, in the province of Massa Carrara; L. 97/2011: two signatures side by side
+    assert _slips("con sede nella localita' Partaccia di Marina di Massa di Massa Carrara, e' eretta in ente morale") == []
+    assert _slips("Per il Consiglio dei Ministri, per il Governo della Repubblica della Repubblica Italiana di Albania") == []
+    assert _slips("terreni nel comune di Venosa di Venosa (provincia di Potenza), per una superficie di ettari 3") == ["di Venosa"]
+
+
+def test_a_list_that_grows_and_a_verb_after_its_relative_clause_are_counted_apart():
+    t = "un laureato in scienze biologiche o in chimica o in chimica industriale iscritto al relativo albo professionale"
+    slips, lists = T.repeated_groups(t, t)
+    assert slips == [] and [r["w1"] for r in lists] == ["o in chimica"]
+    # L. 87/2006, art. 21: "every State that becomes a Party ... becomes a Party ... as amended"
+    t = "ogni Stato che diviene parte del presente Protocollo diviene parte del presente Protocollo come modificato"
+    slips, lists = T.repeated_groups(t, t)
+    assert slips == [] and [r["w1"] for r in lists] == ["diviene parte del presente Protocollo"]
+
+
+def test_a_list_that_does_not_grow_is_a_slip():
+    # D.L. 243/2016, D.Lgs. 545/1992, D.Lgs. 165/2001: the second time the words end there, as the first
+    for t, w in (("su proposta del Ministro per il Sud e la coesione territoriale e la coesione territoriale, di concerto con", "e la coesione territoriale"),
+                 ("le corti di giustizia tributaria di primo e secondo grado ((di primo e secondo grado)), in possesso", "di primo e secondo grado"),
+                 ("delle Forze armate nonche' del Corpo nazionale dei vigili del fuoco nonche' del Corpo nazionale dei vigili del fuoco", "nonche' del Corpo nazionale dei vigili del fuoco")):
+        slips, lists = T.repeated_groups(T.strip_brackets(t), t)
+        assert [r["w1"] for r in slips] == [w] and lists == [], t
+    # "sia" is a verb here (d.P.R. 1400/1960)
+    t = "per gli impiegati di prima e seconda categoria sia stato sia stato espressamente pattuito il diritto dell'azienda"
+    slips, lists = T.repeated_groups(t, t)
+    assert [r["w1"] for r in slips] == ["sia stato"] and lists == []
+    t = "si applicano sia fra i terzi sia fra i terzi e i fornitori del servizio universale"
+    slips, lists = T.repeated_groups(t, t)
+    assert slips == [] and [r["w1"] for r in lists] == ["sia fra i terzi"]
+
+
+def test_the_state_and_its_budget_are_two_things():
+    # L. 389/2000, art. 2: the office "Ragioneria generale dello Stato", then "dello stato di previsione" (the budget)
+    t = "nel centro di responsabilita' \"Ragioneria generale dello Stato dello stato di previsione del Ministero dell'economia"
+    assert T.repeated_groups(t, t) == ([], [])
+    t = "nel bilancio dello stato dello stato e delle aziende autonome per l'anno finanziario"
+    assert [r["w1"] for r in T.repeated_groups(t, t)[0]] == ["dello stato"]
+
+
 def test_a_date_across_cells_or_split_digits_is_layout():
     t = "0\n\n\naprile 45 0 5"
     assert T.tabular(t, 0, t.index("aprile") + 6)
@@ -588,6 +708,22 @@ def test_merged_commi_split_outside_replacement_text():
                         "b) i commi 1 e 6 sono abrogati.\n90. Dall'attuazione non derivano oneri.") == ["89.", "90."]
     # the next comma after an update marker, on the same line (disp. att. c.p.p., art. 132-bis)
     assert split("1.", "f-bis) ai delitti del codice penale. (77) 2. I dirigenti adottano i provvedimenti.") == ["1.", "2."]
+
+
+def test_comma_1_run_into_comma_01_is_split_off():
+    import parse as P
+    split = lambda n, t: [(c["n"], c["t"]) for c in P.split_merged([{"n": n, "e": "x", "t": t, "r": []}])]
+    # d.l. 162/2019 art. 34-bis, d.l. 77/2021 art. 66 ("1." inside "02.")
+    assert split("01.", "Il termine e' prorogato.\n1. Il comma 2 e' abrogato.\n2. Altro.") == [
+        ("01.", "Il termine e' prorogato."), ("1.", "Il comma 2 e' abrogato."), ("2.", "Altro.")]
+    assert split("02.", "Testo.\n((1. Altro testo.))") == [("02.", "Testo."), ("1.", "Altro testo.))")]
+    assert split("0.1.", "Testo.\n1. Altro.") == [("0.1.", "Testo."), ("1.", "Altro.")]
+    assert split("", "01. Testo.\n02. Altro.\n1. Terzo.") == [("01.", "Testo."), ("02.", "Altro."), ("1.", "Terzo.")]
+    # a comma 02 before comma 2, and the numbers of a quoted text, which stay in their comma
+    assert [n for n, _ in split("1.", "Testo.\n02. Altro.\n2. Terzo.\n3. Quarto.")] == ["1.", "02.", "2.", "3."]
+    assert [n for n, _ in split("01.", "E' sostituito dal seguente: \"Art. 2. - 1. Uno.\n2. Due.\".\n1. Altro.")] == [
+        "01.", "1."]
+    assert [n for n, _ in split("2.", "Testo:\n01. voce;\n1. altra voce.")] == ["2."]
 
 
 def test_the_gazettes_notes_are_not_text():
@@ -1053,6 +1189,11 @@ def test_a_codes_article_labelled_without_art_is_read():
 def test_compiled_texts_and_reduplications_are_not_text_faults():
     assert T.compiled({"title": "Approvazione del testo unico delle disposizioni riguardanti le imposte straordinarie"})
     assert not T.compiled({"title": "Disposizioni urgenti in materia fiscale"})
+    # the tax texts of 2024-2025 restate the laws in force too: "Entro il 21 marzo 2003 gli apparecchi ..."
+    for title in ("Testo unico dei tributi erariali minori.", "Testo unico delle sanzioni tributarie amministrative e penali.",
+                  "Testo unico della giustizia tributaria.", "Testo unico in materia di versamenti e di riscossione."):
+        assert T.compiled({"title": title}), title
+    assert not T.compiled({"title": "Testo unico in materia di societa' a partecipazione pubblica."})
     assert "tratto" in T._OLD_REDUPLICATIONS  # "visita tratto tratto i poderi": from time to time
 
 
@@ -1174,6 +1315,88 @@ def test_identifiers_are_unique_per_act():
 def test_comma_designations_map_to_the_kernel_encoding():
     assert G.comma_d((2, 1)) == "⟨2, 0⟩"   # plain comma 2
     assert G.comma_d((2, 2)) == "⟨2, 2⟩"   # 2-bis
+    assert G.comma_d((0, 1)) == "⟨0, 1⟩"   # comma 01, which is not ⟨1, 0⟩ (#11)
+    assert G.comma_d((0, 2)) == "⟨0, 2⟩"   # comma 02
+
+
+# --- comma 01, put before comma 1 by an amendment (#11) ---
+
+def _commi_of(*commi):
+    """The commi of an article as the index holds them. commi: (label, text), a repeal stub where the text says so."""
+    art = {"e": "art_5", "n": "Art. 5.", "d": [5, 0, 0, 0],
+           "c": [{"e": "", "n": n, "t": t, "x": t.startswith("COMMA ABROGATO")} for n, t in commi]}
+    return X.article_map([art])[(5, 0, 0, 0)][1]
+
+
+def test_comma_01_is_not_comma_1_in_the_index():
+    assert X.comma_desig({"n": "1.", "t": "1. Testo."}) == (1, 1)
+    assert X.comma_desig({"n": "01.", "t": "01. Testo."}) == (0, 1)
+    assert X.comma_desig({"n": "02.", "t": "02. Testo."}) == (0, 2)
+    assert X.comma_desig({"n": "", "t": "((0.1. Per l'anno 1991 l'ammontare"}) == (0, 1)  # d.l. 310/1990 art. 5
+    assert X.comma_desig({"n": "", "t": "Testo.", "e": "art_5__para_01"}) == (0, 1)
+    assert X.comma_desig({"n": "10.", "t": "10. Testo."}) == (10, 1)
+    # a label the pair cannot hold is not read as another comma
+    assert X.comma_desig({"n": "01-bis.", "t": "01-bis. Testo."}) is None
+    assert X.comma_desig({"n": "001.", "t": "001. Testo."}) is None
+
+
+def test_the_status_of_comma_01_does_not_stand_for_comma_1():
+    gone = "COMMA ABROGATO DALLA L. 1 GENNAIO 2010, N. 1"
+    assert _commi_of(("01.", gone), ("1.", "Testo.")) == {(0, 1): True, (1, 1): False}
+    assert _commi_of(("01.", "Testo."), ("1.", gone)) == {(0, 1): False, (1, 1): True}
+    # both live: two numbers, not one number used twice (the mark (0, 0)), so the article's commi are judged
+    both = _commi_of(("01.", "Testo."), ("1.", "Testo."), ("2.", "Testo."))
+    assert both == {(0, 1): False, (1, 1): False, (2, 1): False}
+    assert R.trusted(both) and G.certain(both) and R.gapless(both)
+    assert not R.trusted(_commi_of(("1.", "Testo."), ("1.", "Altro testo.")))
+
+
+def test_commi_numbered_with_a_zero_leave_no_gap_and_hide_none():
+    assert R.gapless({(0, 1): False, (0, 2): False, (1, 1): False, (2, 1): False})
+    assert R.gapless({(1, 1): False, (0, 2): False, (2, 1): False})  # a comma 02 put before comma 2
+    # "1.", "02.": the source writes comma 2 so (Sardegna, l.r. 28/1995 art. 42), or 02, ..., 05 are commi of a
+    # quoted text that hides the comma 2 after them (Friuli-Venezia Giulia, l.r. 34/1997 art. 64)
+    assert not R.gapless({(1, 1): False, (0, 2): False})
+    assert not R.gapless({(1, 1): False, **{(0, n): False for n in range(2, 6)}})
+    assert not R.gapless({(0, 1): False, (1, 1): False, (3, 1): False})
+    assert not R.gapless({(0, 1): False, (1, 1): False, (1, 3): False})
+    assert not R.trusted({(0, 1): False})  # no comma 1: the numbering does not start
+
+
+def test_a_reference_to_comma_01_is_not_one_to_comma_1():
+    assert R.comma_of(", comma 1") == (1, 1) and R.comma_of(", comma 01") == (0, 1)
+    assert R.comma_of(", comma 02, lettera a)") == (0, 2)
+    assert R.comma_of(", commi 01 e 1") == (0, 1) and R.comma_of(", commi 1 e 01") == (1, 1)
+    assert R.comma_of(", comma 0.1.") == (0, 1) and R.comma_of(", commi 0.1 e 1") == (0, 1)
+    assert R.comma_of(", comma 10") == (10, 1) and R.comma_of(", comma 1-bis") == (1, 2)
+    # a comma the pair cannot hold is left unread, not read as another one; the article is still checked
+    assert R.comma_of(", comma 01-bis") is None and R.comma_of(", comma 0.1-bis") is None
+    assert R.comma_of(", comma 0") is None and R.comma_of(", comma 0.3.2") is None
+    assert R.frag_target("art_161-com01") == ((161, 0, 0, 0), (0, 1))
+    assert R.frag_target("art_161-com1") == ((161, 0, 0, 0), (1, 1))
+    assert R.frag_target("art_43-com01bis") == ((43, 0, 0, 0), None)
+
+
+def test_a_repealed_comma_01_is_reported_and_comma_1_beside_it_is_not():
+    commi = _commi_of(("01.", "COMMA ABROGATO DALLA L. 1 GENNAIO 2010, N. 1"), ("1.", "Testo."), ("2.", "Testo."))
+    old = R.IX
+    key = "legge:2000-02-02;7"
+    act = X.Act("legge", "2000-02-02", "7", "", "live", "", [("", {(5, 0, 0, 0): (False, commi, "", {}),
+                                                                 (6, 0, 0, 0): (False, {}, "", {})}, 2, 0)])
+    R.IX = {"acts": {key: act}, "by_dn": {}, "by_kyn": {}}
+    try:
+        def judged(t):
+            ctx = R.Ctx({"key": key, "date": "2000-02-02", "title": "", "parts": []}, 0, {"e": "art_6", "c": []}, set())
+            return [R.check({**r, "_t": t}, ctx)[0] for r in R.extract(ctx, 0, t, [])]
+        assert judged("a norma dell'articolo 5, comma 01, della presente legge.") == ["comma-repealed"]
+        assert judged("a norma dell'articolo 5, comma 1, della presente legge.") == ["ok"]
+        assert judged("a norma dell'articolo 5, comma 02, della presente legge.") == ["comma-missing"]
+    finally:
+        R.IX = old
+
+
+def test_the_dates_are_asked_of_comma_01():
+    assert F._comma([0, 1]) == "01" and F._comma([1, 1]) == "1" and F._comma([25, 2]) == "25-bis"
 
 
 def _of_list(xs):
@@ -1288,6 +1511,28 @@ def test_verdicts_reproduce_their_sample_and_arithmetic():
         k = sum(r["verdict"] == "confirmed" for r in h["rows"])
         assert (h["confirmed"], h["read"]) == (k, len(keys))
         assert abs(h["wilson95_lower"] - V.wilson_lower(k, len(keys))) < 1e-3
+
+
+def test_the_acts_that_do_not_exist_and_the_groups_written_twice_are_read_in_full(tmp_path, monkeypatch):
+    for name, cols, rows in (
+            ("findings.csv", ["citing", "tier", "result"], []),
+            ("text-faults.csv", ["id", "act", "part", "article", "comma", "kind", "surface", "w1", "sep", "w2"],
+             [["T1", "decreto.legislativo:2005-03-07;82", "0", "[1]", "1", "repeat-group", "", "su un", " ", "su un"]]),
+            ("cited-dates.csv", ["id", "result", "act", "part", "article", "comma", "cited", "surface"],
+             [["N1", "no act", "decreto.legislativo:2006-04-03;152", "0", "[171]", "1", "legge:1990-06-26;1651", "legge ... 1651"],
+              ["D1", "date", "decreto.legislativo:2017-07-03;117", "0", "[53]", "3", "legge:1990-08-09;241", "legge ... 241"],
+              ["", "none", "legge:1871-01-01;1", "0", "[1]", "1", "legge:1859-11-13;3725", "legge ... 3725"]])):
+        with open(tmp_path / name, "w", newline="") as f:
+            csv.writer(f).writerows([cols] + rows)
+    monkeypatch.setattr(V, "RESULTS", str(tmp_path))
+    pub = V.published()
+    assert {c: [r["id"] for r in rows.values()] for c, rows in pub.items()} == {
+        "text:repeat-group": ["T1"], "citedate:no act": ["N1"], "citedate:date": ["D1"]}
+    many = {"citedate:no act": {f"k{i}": {"cited": f"legge:1038-04-07;{i}"} for i in range(400)},
+            "text:repeat-group": {f"k{i}": {"kind": "repeat-group", "act": f"a{i}", "surface": "", "w1": "a", "sep": " ", "w2": "a"}
+                                  for i in range(400)}}
+    assert len(V.sample("citedate:no act", many)) == len(V.sample("text:repeat-group", many)) == 400
+    assert "A group of words written twice is confirmed when" in V.METHOD and "A citation of an act that does not exist is confirmed when" in V.METHOD
 
 
 def test_a_row_read_in_an_earlier_round_is_kept_when_it_leaves_the_sample(tmp_path, monkeypatch):
@@ -1512,7 +1757,7 @@ def test_the_state_verdicts_say_what_confirmed_means_for_the_tiers_reported_apar
     if os.path.exists(V.VERDICTS):
         v = json.load(open(V.VERDICTS, encoding="utf-8"))
         assert v["method"] == V.METHOD
-        assert {c for c in V.SIZES if not c.startswith("text:")} <= set(v["categories"])  # every tier sampled was read
+        assert set(V.SIZES) <= set(v["categories"])  # every tier sampled was read
 
 
 def test_recording_a_state_category_takes_the_verdicts_by_row_and_keeps_the_method(tmp_path, monkeypatch):

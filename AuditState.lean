@@ -11271,7 +11271,6 @@ import StateGen
 #print axioms StateGen.Targets.DPR1069_1960_07_28.p3_wf
 #print axioms StateGen.Targets.DPR1069_1960_07_28.p4_wf
 #print axioms StateGen.Targets.DPR1069_1960_07_28.p5_wf
-#print axioms StateGen.Targets.DPR1069_1960_07_28.t5_aligned
 #print axioms StateGen.Targets.DPR1069_1960_07_28.p6_wf
 #print axioms StateGen.Targets.DPR1069_1960_07_28.p7_wf
 #print axioms StateGen.Targets.DPR1069_1960_07_28.p8_wf
@@ -11280,8 +11279,6 @@ import StateGen
 #print axioms StateGen.Targets.DPR1069_1960_07_28.p11_wf
 #print axioms StateGen.Targets.DPR1069_1960_07_28.missing_exact
 #print axioms StateGen.Targets.DPR1069_1960_07_28.repealed_exact
-#print axioms StateGen.Targets.DPR1069_1960_07_28.commaMissing_exact
-#print axioms StateGen.Targets.DPR1069_1960_07_28.commaRepealed_exact
 #print axioms StateGen.Targets.DPR1070_1960_07_28.p0_wf
 #print axioms StateGen.Targets.DPR1070_1960_07_28.p1_wf
 #print axioms StateGen.Targets.DPR1070_1960_07_28.p2_wf
@@ -103050,6 +103047,7 @@ import StateGen
 #print axioms StateGen.Text.Shard001.deadlines_faults
 #print axioms StateGen.Text.Shard002.repeats_faults
 #print axioms StateGen.Text.Shard003.repeats_faults
+#print axioms StateGen.Text.Shard004.repeatGroups_faults
 #print axioms StateGen.Dates.Shard000.oneActEach
 #print axioms StateGen.Dates.Shard000.wrong
 #print axioms StateGen.Dates.Shard001.oneActEach
@@ -103088,3 +103086,4 @@ import StateGen
 #print axioms StateGen.Dates.Shard017.wrong
 #print axioms StateGen.Dates.Shard018.oneActEach
 #print axioms StateGen.Dates.Shard018.wrong
+#print axioms StateGen.NoAct.Shard000.noAct

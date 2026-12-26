@@ -387,6 +387,11 @@ def test_the_clause_of_a_redirect_window_that_names_the_act():
     ("Il rinvio all'articolo 68 comma 3, lettere a) e b), del decreto legislativo n. 82 del 2005, si intende riferito "
      "all'articolo 1, comma 1, rispettivamente alle lettere l-bis) e m-bis).",
      "decreto.legislativo:2005-03-07;82", [68, 0, 0, 0], None, [([68, 0, 0, 0], [3, 1])], [([68, 0, 0, 0], [1, 1])]),
+    # comma 01 is not comma 1 (#11)
+    ("Il rinvio all'articolo 68, comma 01, del decreto legislativo n. 82 del 2005, si intende riferito all'articolo 1.",
+     "decreto.legislativo:2005-03-07;82", [68, 0, 0, 0], None, [([68, 0, 0, 0], [0, 1])], [([68, 0, 0, 0], [1, 1])]),
+    ("Il rinvio al comma 01 dell'articolo 68 del decreto legislativo n. 82 del 2005, si intende riferito all'articolo 1.",
+     "decreto.legislativo:2005-03-07;82", [68, 0, 0, 0], None, [([68, 0, 0, 0], [0, 1])], [([68, 0, 0, 0], [1, 1])]),
 ])
 def test_a_state_clause_on_one_part_of_an_act_cures_references_to_that_part_only(t, target, d, comma, covered, not_covered):
     n = RF.state_narrow(t, target, d, comma)
@@ -668,3 +673,15 @@ def test_a_trento_comma_4_bis_1_is_not_comma_4_bis():
     assert RR.comma_of(", comma 4 bis 1.") is None
     assert RR.comma_of(", comma 4 bis, della legge") == (4, 2)
     assert RR.comma_of(", comma 14 e 15") == (14, 1)
+
+
+def test_comma_01_of_a_regional_law_is_not_comma_1():
+    assert RR.comma_of(", comma 01, della legge") == (0, 1)
+    # the words and the link of a reference: comma 01 and comma 1 are two (#11)
+    for words in ("al comma 01 dell'articolo 5", "al 01 comma dell'articolo 5", "al comma 0.1 dell'articolo 5"):
+        assert RR.said_commas(words, 0, len(words)) == {(0, 1)}, words
+    for words, link, kept in (("al comma 01 dell'articolo 5", (0, 1), (0, 1)), ("al comma 01 dell'articolo 5", (1, 1), None),
+                              ("al comma 1 dell'articolo 5", (0, 1), None), ("al comma 1 dell'articolo 5", (1, 1), (1, 1)),
+                              ("al comma 01 bis dell'articolo 5", (1, 1), None)):
+        assert RR.tag_comma(words, 0, len(words), link) == kept, (words, link)
+    assert RR.frag_of("art30-com01") == "art_30-com01"

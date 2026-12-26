@@ -72,7 +72,7 @@ import cite  # noqa: E402
 import index as ixm  # noqa: E402
 import refkey  # noqa: E402
 from actref import parse_act, _ACT, _from_match  # noqa: E402
-from desig import LATIN, parse_desig  # noqa: E402
+from desig import COMMA_NUM, LATIN, parse_comma, parse_desig  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 MODEL = os.path.join(ROOT, "data", "model", "state")
@@ -177,8 +177,8 @@ _HREF = re.compile(r"^/akn/it/act/([^/]*)/([^/]*)/([^/]*)/([^/!#]*)/?(?:!main)?(
 _FRAG = re.compile(r"^art_(\d+)([a-z]*)(?:\.(\d+))?(?:-com(\d+)([a-z]*))?")
 # "comma 3-bis", "comma 3 bis", "comma 3/bis" (#27)
 _COMMA_LATIN = r"(?:(?:[\s\-]*|\s*/\s*)(" + "|".join(sorted(LATIN, key=len, reverse=True)) + r")\b)?"
-_COMMA_TXT = re.compile(r"\b(?:al\s+|il\s+|del\s+)?comma\s+(\d+)" + _COMMA_LATIN, re.I)
-_COMMI_TXT = re.compile(r"\bcommi\s+(\d+)" + _COMMA_LATIN, re.I)
+_COMMA_TXT = re.compile(r"\b(?:al\s+|il\s+|del\s+)?comma\s+(" + COMMA_NUM + ")" + _COMMA_LATIN, re.I)
+_COMMI_TXT = re.compile(r"\bcommi\s+(" + COMMA_NUM + ")" + _COMMA_LATIN, re.I)
 
 
 def latin_rank(s: str) -> int:
@@ -257,10 +257,9 @@ def frag_target(frag: str):
     d = (int(num), rank, int(dot or 0), 0)
     comma = None
     if cnum:
-        cr = comma_rank(clat)
-        if cr is None:
+        if comma_rank(clat) is None:
             return None
-        comma = (int(cnum), cr)
+        comma = parse_comma(cnum, clat)  # None for "com01bis": the link still names the article
     return d, comma
 
 
@@ -539,12 +538,10 @@ def comma_of(gap: str):
         gap = gap[:stop.start()]
     m = _COMMI_TXT.search(gap)
     if m and (not _COMMA_TXT.search(gap) or m.start() < _COMMA_TXT.search(gap).start()):
-        r = comma_rank(m.group(2))
-        return (int(m.group(1)), r) if r else None
+        return parse_comma(*m.groups())
     m = _COMMA_TXT.search(gap)
     if m:
-        r = comma_rank(m.group(2))
-        return (int(m.group(1)), r) if r else None
+        return parse_comma(*m.groups())
     c = cite._comma(gap or "")
     return (c, 1) if c and c > 0 else None
 
@@ -1153,8 +1150,13 @@ def gapless(commi) -> bool:
     """The article's commi are numbered 1, 2, ... n with no number skipped, and each
     number's bis, ter, ... follow one another: nothing can have been lost between
     them. Normattiva keeps a repealed comma as a stub, so a gap is a comma missing
-    from the source (or from our reading of it), not one the law removed."""
-    nums = sorted({k[0] for k in commi})
+    from the source (or from our reading of it), not one the law removed. The commi
+    01, 02, ... an amendment put before one of these, (0, 1), (0, 2), ..., are not
+    part of that count, but each has its place: 01 comes first, 02 after 01 or before
+    comma 2. A 02 with neither may be how the source prints comma 2 ("1.", "02.")."""
+    if any(not n and m != 1 and (m, 1) not in commi and (0, m - 1) not in commi for n, m in commi):
+        return False
+    nums = sorted({k[0] for k in commi if k[0]})
     if nums != list(range(1, len(nums) + 1)):
         return False
     for n in nums:
