@@ -1,7 +1,7 @@
 import ItLaw.Basic
 
 /-!
-# Text checks: dates, deadlines, repeated words
+# Text checks: dates, deadlines, repeated words and groups of words
 
 The generator hands the kernel every candidate it finds in the text, with the
 characters it read (as Unicode code points, which the kernel compares with
@@ -19,6 +19,9 @@ faults; each generated shard proves the exact list with `decide +kernel`.
   case aside), at least two letters long, and neither an Italian
   reduplication ("via via") nor a repeated fraction ordinal ("il terzo terzo",
   the third third).
+* A **repeated group** is the same two words or more twice ("basata su un su un sistema"), or one
+  word with an apostrophe ("l'ufficio l'ufficio"), with only spaces between, and not a phrase that
+  repeats a word on purpose ("a mano a mano").
 -/
 namespace ItLaw.Checks
 
@@ -212,6 +215,122 @@ def Repeat.fault (r : Repeat) : Bool :=
 def repeatedWords (rs : List Repeat) : List Nat :=
   (rs.filter Repeat.fault).map Repeat.id
 
+/-! ## Repeated groups of words -/
+
+/-- An apostrophe, straight or curly. -/
+def isApostrophe (c : Nat) : Bool := c == 39 || c == 8217
+
+/-- The words of a group: what stands between its spaces. -/
+def wordsOf (s : List Nat) : List (List Nat) :=
+  (s.foldr (fun c ws => if isSpace c then [] :: ws else match ws with
+    | w :: rest => (c :: w) :: rest
+    | [] => [[c]]) [[]]).filter (!·.isEmpty)
+
+/-- The noun of a phrase that repeats it on purpose: "a mano a mano", "di volta in volta",
+"caso per caso". -/
+def distributives : List (List Nat) :=
+  [[109, 97, 110, 111], [112, 111, 99, 111], [117, 110, 111], [117, 110, 97], [100, 117, 101],
+   [116, 114, 101], [113, 117, 97, 116, 116, 114, 111], [99, 105, 110, 113, 117, 101],
+   [115, 101, 105], [100, 105, 101, 99, 105], [103, 114, 97, 100, 111],
+   [103, 111, 99, 99, 105, 97], [99, 111, 114, 112, 111], [102, 97, 99, 99, 105, 97],
+   [118, 111, 108, 116, 97], [97, 110, 110, 111], [97, 110, 110, 105], [109, 101, 115, 101],
+   [109, 101, 115, 105], [103, 105, 111, 114, 110, 111], [103, 105, 111, 114, 110, 105],
+   [111, 114, 97], [99, 97, 115, 111], [116, 101, 109, 112, 111], [116, 97, 110, 116, 111],
+   [99, 101, 110, 116, 111], [112, 111, 110, 116, 101], [114, 117, 111, 108, 111]]
+
+theorem distributives_spell : distributives =
+    [['m', 'a', 'n', 'o'],
+     ['p', 'o', 'c', 'o'],
+     ['u', 'n', 'o'],
+     ['u', 'n', 'a'],
+     ['d', 'u', 'e'],
+     ['t', 'r', 'e'],
+     ['q', 'u', 'a', 't', 't', 'r', 'o'],
+     ['c', 'i', 'n', 'q', 'u', 'e'],
+     ['s', 'e', 'i'],
+     ['d', 'i', 'e', 'c', 'i'],
+     ['g', 'r', 'a', 'd', 'o'],
+     ['g', 'o', 'c', 'c', 'i', 'a'],
+     ['c', 'o', 'r', 'p', 'o'],
+     ['f', 'a', 'c', 'c', 'i', 'a'],
+     ['v', 'o', 'l', 't', 'a'],
+     ['a', 'n', 'n', 'o'],
+     ['a', 'n', 'n', 'i'],
+     ['m', 'e', 's', 'e'],
+     ['m', 'e', 's', 'i'],
+     ['g', 'i', 'o', 'r', 'n', 'o'],
+     ['g', 'i', 'o', 'r', 'n', 'i'],
+     ['o', 'r', 'a'],
+     ['c', 'a', 's', 'o'],
+     ['t', 'e', 'm', 'p', 'o'],
+     ['t', 'a', 'n', 't', 'o'],
+     ['c', 'e', 'n', 't', 'o'],
+     ['p', 'o', 'n', 't', 'e'],
+     ['r', 'u', 'o', 'l', 'o']].map (·.map Char.toNat) := by
+  decide +kernel
+
+/-- What such a phrase opens with: "a mano a mano", "ad uno ad uno". -/
+def toWords : List (List Nat) :=
+  [[97], [97, 100]]
+
+theorem toWords_spell : toWords =
+    [['a'],
+     ['a', 'd']].map (·.map Char.toNat) := by
+  decide +kernel
+
+/-- What joins its two halves: "volta in volta in rapporto", "in 5 in 5 chilometri". -/
+def linkWords : List (List Nat) :=
+  [[97], [97, 100], [105, 110], [112, 101, 114]]
+
+theorem linkWords_spell : linkWords =
+    [['a'],
+     ['a', 'd'],
+     ['i', 'n'],
+     ['p', 'e', 'r']].map (·.map Char.toNat) := by
+  decide +kernel
+
+/-- Who can have one of his own kind: "Obbligazione del fideiussore del fideiussore" (Codice civile,
+art. 1948). -/
+def chained : List (List Nat) :=
+  [[102, 105, 100, 101, 105, 117, 115, 115, 111, 114, 101]]
+
+theorem chained_spell : chained =
+    [['f', 'i', 'd', 'e', 'i', 'u', 's', 's', 'o', 'r', 'e']].map (·.map Char.toNat) := by
+  decide +kernel
+
+/-- A thing that is not what it is called: "i tessuti non tessuti non possono" (nonwovens). -/
+def negated : List (List Nat) :=
+  [[116, 101, 115, 115, 117, 116, 105], [116, 101, 115, 115, 117, 116, 111]]
+
+theorem negated_spell : negated =
+    [['t', 'e', 's', 's', 'u', 't', 'i'],
+     ['t', 'e', 's', 's', 'u', 't', 'o']].map (·.map Char.toNat) := by
+  decide +kernel
+
+/-- A group that its phrase repeats on purpose: "a mano (a mano)", "volta in (volta in)",
+"tre mesi in (tre mesi in)", "in 5 (in 5)", "del fideiussore (del fideiussore)",
+"tessuti non (tessuti non)". The words are in lower case. -/
+def distributive (ws : List (List Nat)) : Bool := match ws with
+  | [a, b] => (toWords.contains a && distributives.contains b) ||
+      (distributives.contains a && linkWords.contains b) || (linkWords.contains a && b.all isDigit) ||
+      (a == [100, 101, 108] && chained.contains b) || (negated.contains a && b == [110, 111, 110])
+  | [_, b, c] => distributives.contains b && linkWords.contains c
+  | _ => false
+
+/-- The same group of words twice, separated only by spaces: two words or more, or one with an
+apostrophe ("l'ufficio l'ufficio"; `Repeat.fault` reads the other single words). No word takes a
+capital only the second time ("la capitaneria di porto di Porto Torres"), and the group is not one
+that its phrase repeats on purpose. -/
+def Repeat.groupFault (r : Repeat) : Bool :=
+  let a := wordsOf r.w1
+  let b := wordsOf r.w2
+  a.map lower == b.map lower && (2 ≤ a.length || a.any (·.any isApostrophe)) &&
+    !r.sep.isEmpty && r.sep.all isSpace &&
+    !((a.zip b).any fun (x, y) => capital y && !capital x) && !distributive (a.map lower)
+
+def repeatedGroups (rs : List Repeat) : List Nat :=
+  (rs.filter Repeat.groupFault).map Repeat.id
+
 /-! ## Unit checks -/
 
 private def cp (s : String) : List Nat := s.toList.map Char.toNat
@@ -231,6 +350,16 @@ example : repeatedWords
      ⟨3, cp "terzo", cp " ", cp "terzo"⟩, ⟨4, cp "e", cp " ", cp "e"⟩, ⟨5, cp "di", cp ", ", cp "di"⟩,
      ⟨6, cp "Misure", cp "\n", cp "misure"⟩, ⟨7, cp "consegna", cp " ", cp "Consegna"⟩,
      ⟨8, cp "DEL", cp " ", cp "DEL"⟩, ⟨9, cp "pubblica", cp " ", cp "pubblica"⟩] = [0, 1, 8] := by
+  decide +kernel
+example : wordsOf (cp " su  un ") = [cp "su", cp "un"] := by decide +kernel
+example : repeatedGroups
+    [⟨0, cp "su un", cp " ", cp "su un"⟩, ⟨1, cp "Per la", cp "  ", cp "per la"⟩, ⟨2, cp "e'", cp " ", cp "e'"⟩,
+     ⟨3, cp "su un", cp ", ", cp "su un"⟩, ⟨4, cp "su un", cp "", cp "su un"⟩, ⟨5, cp "anni", cp " ", cp "anni"⟩,
+     ⟨6, cp "di porto", cp " ", cp "di Porto"⟩, ⟨7, cp "a mano", cp " ", cp "a mano"⟩,
+     ⟨8, cp "volta in", cp " ", cp "volta in"⟩, ⟨9, cp "tre mesi in", cp " ", cp "tre mesi in"⟩,
+     ⟨10, cp "in 5", cp " ", cp "in 5"⟩, ⟨11, cp "legge 25", cp " ", cp "legge 25"⟩,
+     ⟨12, cp "del fideiussore", cp " ", cp "del fideiussore"⟩, ⟨13, cp "tessuti non", cp " ", cp "tessuti non"⟩,
+     ⟨14, cp "e non", cp " ", cp "e non"⟩, ⟨15, cp "su un", cp " ", cp "su una"⟩] = [0, 1, 2, 11, 14] := by
   decide +kernel
 
 end ItLaw.Checks
