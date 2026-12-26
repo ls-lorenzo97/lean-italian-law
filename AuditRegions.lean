@@ -819,11 +819,7 @@ import RegionGen
 #print axioms RegionGen.Targets.DPR616_1977_07_24.p2_wf
 #print axioms RegionGen.Targets.DPR616_1977_07_24.missing_exact
 #print axioms RegionGen.Targets.DPR616_1977_07_24.repealed_exact
-#print axioms RegionGen.Targets.DPR616_1977_07_24.commaMissing_0
-#print axioms RegionGen.Targets.DPR616_1977_07_24.commaMissing_1
 #print axioms RegionGen.Targets.DPR616_1977_07_24.commaMissing_exact
-#print axioms RegionGen.Targets.DPR616_1977_07_24.commaRepealed_0
-#print axioms RegionGen.Targets.DPR616_1977_07_24.commaRepealed_1
 #print axioms RegionGen.Targets.DPR616_1977_07_24.commaRepealed_exact
 #print axioms RegionGen.Targets.DPR846_1977_10_19.p0_wf
 #print axioms RegionGen.Targets.DPR846_1977_10_19.p1_wf

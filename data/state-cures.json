@@ -1800,17 +1800,6 @@
    "words": "Al testo unico di cui al decreto legislativo 18 agosto 2000, n. 267, sono abrogati gli articoli 102 e 103. Tutti i richiami alla soppressa Agenzia di cui al citato articolo 102 sono da intendere riferiti al Ministero dell'interno."
   },
   {
-   "target": "decreto.legislativo:2006-04-12;163",
-   "clause": [
-    "decreto.legislativo:2023-03-31;36",
-    "art_226"
-   ],
-   "covers": "none",
-   "why": "the clause is for d.lgs. 50/2016 and for the code in force when the code of 2023 came in, which is the same act: the code of 2006 had been repealed seven years before",
-   "clause_comma": "5",
-   "words": "Ogni richiamo in disposizioni legislative, regolamentari o amministrative vigenti al decreto legislativo 18 aprile 2016, n. 50, o al codice dei contratti pubblici vigente alla data di entrata in vigore del codice, si intende riferito alle corrispondenti disposizioni del codice o, in mancanza, ai principi desumibili dal codice stesso."
-  },
-  {
    "target": "decreto.del.presidente.della.repubblica:1973-01-23;43",
    "clause": [
     "legge:1985-03-07;77",

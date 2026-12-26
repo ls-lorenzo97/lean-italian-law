@@ -112,6 +112,8 @@ def test_the_headline_sample_note_measures_the_fault_tier_as_it_is_now():
         note = readme.sample_note(D, X, lang)
         assert readme.pct(c["of_tier"], lang) in note and readme.pct(c["of_tier_high"], lang) in note, lang
         assert readme.n(X["state_faults"], lang) in note and readme.n(int(round(c["estimate"], -2)), lang) in note
+        # the references that came in after the draw are in the total and not in the estimate
+        assert {"en": "is on the low side", "it": "è per difetto"}[lang] in note, lang
 
 
 def test_the_names_of_an_axiom_file_are_read_whole(tmp_path):

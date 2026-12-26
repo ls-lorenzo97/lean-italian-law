@@ -396,20 +396,20 @@ def now_block(s: dict) -> list:
                 f"{pct(b['of_tier'])} ({pct(b['of_tier_low'])}-{pct(b['of_tier_high'])}) |")
     left = "; ".join(f"the {fmt(c)} that {RESULT_NAMES[k].replace('cites ', 'cite ', 1)}"
                      for k, c in ww["left_out"].items())
-    rate = (f" ({pct(moved / s['n'])} of the sample, against {pct(1 - total / pop)} of the tier)"
-            if total < pop else "")
     if moved:
         intro = (f"Since the draw, rules that set more rows apart (the expired tier) have taken {moved} of the {s['n']} "
                  f"rows out of the fault tier: {what}; {w['confirmed_moved'] or 'none'} of them confirmed. "
                  + (f"{gone} more {'row is' if gone == 1 else 'rows are'} {lost} " if gone else "") +
                  f"Those rules were written from the readings of this sample, so the rows they took out are not "
-                 f"independent of it{rate}, and the share among the {w['rows_in_tier']} rows left would flatter the "
+                 f"independent of it ({pct(moved / s['n'])} of the sample), and the share among the {w['rows_in_tier']} rows left would flatter the "
                  f"result. The count is therefore estimated")
     else:
         intro = (f"Since the draw, {gone} of the {s['n']} rows {'is' if gone == 1 else 'are'} {lost} The count is "
                  f"estimated")
     return ["", f"{intro} over the {fmt(pop)} the sample was drawn from, from the confirmed rows still in "
-                f"the fault tier, and set against the {fmt(total)} references the tier holds now:", "",
+                f"the fault tier, and set against the {fmt(total)} references the tier holds now. Rows that entered the "
+                f"tier after the draw could not be drawn: they are in that total and not in the estimate, so the count "
+                f"and the share are on the low side.", "",
             f"| Fault tier now | Rows | Implied (95% interval) | Share of the {fmt(total)} |", "|---|--:|--:|--:|",
             line("**confirmed**", sh["confirmed"]),
             line("of which in a rule still applied", sh["confirmed, rule still applied"]), "",

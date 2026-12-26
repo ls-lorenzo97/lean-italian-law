@@ -477,10 +477,6 @@ def test_a_clause_for_what_its_act_repeals_leaves_the_later_repeals_out():
 
 
 @pytest.mark.parametrize("target, d, repealer, citing, clause, covers", [
-    # "Ogni richiamo [...] al decreto legislativo 18 aprile 2016, n. 50, o al codice dei contratti pubblici vigente alla data di entrata in
-    # vigore del codice": the code of 2006 was no longer in force on that date
-    ("decreto.legislativo:2006-04-12;163", None, "decreto.legislativo:2016-04-18;50", "legge:2010-08-13;136",
-     ["decreto.legislativo:2023-03-31;36", "art_226"], False),
     # "I riferimenti contenuti nel testo unico [...] n. 43, al regolamento CEE n. 542/69": the act holds the references
     ("decreto.del.presidente.della.repubblica:1973-01-23;43", None, "decreto.legislativo:2024-09-26;141", "legge:1990-12-29;428",
      ["legge:1985-03-07;77", "art_3"], False),
