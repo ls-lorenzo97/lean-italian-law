@@ -20,8 +20,9 @@ and writes data/model/state/index.pkl:
   by_kyn[(kind, year, number)]    -> [key, ...]
 
 A designation is a tuple (num, latin rank, dot, slash), as tools/desig.py
-reads it; comma designations are (num, latin rank). Articles whose number
-cannot be read are left out of the designation map but counted in order.
+reads it; comma designations are (num, latin rank), and comma 01 is (0, 1)
+(desig.parse_comma). Articles whose number cannot be read are left out of the
+designation map but counted in order.
 """
 import glob
 import gzip
@@ -34,15 +35,17 @@ from collections import defaultdict
 from typing import NamedTuple
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(HERE))
-from desig import LATIN, parse_desig  # noqa: E402
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
+from desig import COMMA_NUM, parse_comma, parse_desig  # noqa: E402
+from parse import STUB, _in_capitals  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 MODEL = os.path.join(ROOT, "data", "model", "state")
 INDEX = os.path.join(MODEL, "index.pkl")
 
-LAPSED = re.compile(r"DECRETO\s+DECADUTO|DECRETO-LEGGE\s+DECADUTO|NON\s+CONVERTITO|DECADUT[OA]\s+PER\s+MANCATA\s+CONVERSIONE", re.I)
-_COMMA = re.compile(r"^\(*\s*(\d+)(?:[\s\-]*([a-z]+))?\s*\.", re.I)
+LAPSED = re.compile(r"D+ECRE[TD]O\s+DECADUTO|DECRETO-LEGGE\s+DECADUTO|NON\s+CONVERTITO|DECADUT[OA]\s+PER\s+MANCATA\s+CONVERSIONE", re.I)
+_COMMA = re.compile(rf"^\(*\s*({COMMA_NUM})(?:[\s\-]*([a-z]+))?\s*\.", re.I)
+_ROW = re.compile(r"^\W*(\d+(?:[ \-]*[a-z]+)?)(\.\d+)?\s*\.", re.I)  # the same before a line of a text, "13-ter.1." too
 
 
 class Act(NamedTuple):
@@ -76,19 +79,64 @@ def loose_designations(parts: list) -> frozenset:
 
 
 def comma_desig(c: dict):
-    """(num, rank) of a comma from its printed number "2-bis." or its eId "...__para_2-bis"."""
+    """(num, rank) of a comma from its printed number "2-bis." or its eId "...__para_2-bis", None for one the
+    pair cannot hold (desig.parse_comma)."""
     m = _COMMA.match(c.get("n") or "") or (None if c.get("n") else _COMMA.match(c.get("t") or ""))
     if not m:
         m2 = re.search(r"__para_(\d+)(?:-([a-z]+))?$", c.get("e") or "")
         if not m2:
             return None
-        num, lat = m2.groups()
-    else:
-        num, lat = m.groups()
-    rank = LATIN.get((lat or "").lower(), 1) if lat else 1
-    if lat and (lat or "").lower() not in LATIN:
-        return None
-    return (int(num), rank)
+        m = m2
+    return parse_comma(*m.groups())
+
+
+def _cut(note: str) -> str:
+    """The note the index keeps: a repeal line of the source whole, for its last words may say that the act named only
+    confirmed the repeal; of another note (the regional sources' own) the beginning."""
+    m = STUB.match(note)
+    return note if m and _in_capitals(m.group()) else note[:160]
+
+
+_MONTHS = {m: i + 1 for i, m in enumerate("GENNAIO FEBBRAIO MARZO APRILE MAGGIO GIUGNO LUGLIO AGOSTO SETTEMBRE OTTOBRE NOVEMBRE DICEMBRE".split())}
+_DAY = re.compile(r"\b(\d{1,2})[°º]?\s+(%s),?\s+(\d{4})\b" % "|".join(_MONTHS), re.I)
+
+
+# a comma's own repeal, by an act it names: "Comma abrogato con l.r. 16 gennaio 1995, n. 5", "Il secondo comma dell'articolo 9
+# è stato abrogato ..."; not "Comma modificato dalla ..." or "Abrogato."
+_OWN_REPEAL = re.compile(r"^\W*(?:(?:il|questo)\s+(?:\w+\s+)?)?comma\b.{0,200}?\babrogat.*?\d", re.I | re.S)
+_CONFIRMS = re.compile(r"\bHA\s+(?:NUOVAMENTE\s+)?(?:RI)?CO[NM]FER[NM]ATO\b", re.I)
+
+
+def _repeals(words: str) -> bool:
+    """Whether a line, or the note of a regional source, starts with the words of a repeal. In the notes "Comma sostituito
+    dall'art. 7 ..." gives a comma its new text; the state source writes SOSTITUITO, in capitals, of one that is gone."""
+    m = STUB.match(words)
+    return bool(m) and (_in_capitals(m.group()) or bool(re.search(r"abrogat|soppress", m.group(), re.I)))
+
+
+def _repealed_on(line: str) -> tuple:
+    """The date of the act a repeal line names (the first one: a law of conversion comes after the decree-law)."""
+    m = _DAY.search(line)
+    return (int(m.group(3)), _MONTHS[m.group(2).upper()], int(m.group(1))) if m else (0, 0, 0)
+
+
+def repeal_lines(a: dict) -> list:
+    """The repeal lines of a repealed article, [(comma or None, line)]: the comma by its number, or by its place in the one
+    text of an article that numbers none. A line may be broken in the middle: a new one starts where the words of repeal do."""
+    law = [c for c in a.get("c", []) if not c.get("note")]
+    out = []
+    for c in law:
+        first = len(out)
+        for row in (c.get("t") or "").split("\n"):
+            m = _ROW.match(row)  # "13-quinquies.COMMA ABROGATO ...", in the text of comma 13-quater
+            words = row[m.end():] if m else row
+            if _repeals(words):
+                out.append([comma_desig({"n": m.group(1) + "."}) if m and not m.group(2) else None if m else comma_desig(c), words])
+            elif len(out) > first:
+                out[-1][1] += " " + row
+    if len(law) == 1 and not law[0].get("n"):
+        out = [[(i + 1, 1) if len(out) > 1 else None, words] for i, (_, words) in enumerate(out)]
+    return [(d, re.sub(r"\s+", " ", words.replace("((", " ").replace("))", " ")).strip(" ().")) for d, words in out]
 
 
 def article_map(articles: list) -> dict:
@@ -116,9 +164,16 @@ def article_map(articles: list) -> dict:
                     live_seen.add(cd)
                 commi[cd] = commi.get(cd, True) and bool(c.get("x"))  # a live duplicate wins
                 if c.get("x"):
-                    cnotes[cd] = re.sub(r"\s+", " ", c.get("t") or "").strip(" ()")[:160]
-        rep = bool(a.get("x"))
-        note = (a.get("note") or "")[:160] if rep else ""
+                    cnotes[cd] = _cut(re.sub(r"\s+", " ", c.get("t") or "").strip(" ()"))
+        rep, note = bool(a.get("x")), ""
+        if rep:
+            note, lines = _cut(a.get("note") or ""), repeal_lines(a)
+            for cd, line in lines:
+                if cd is not None and not _OWN_REPEAL.match(cnotes.get(cd, "")):
+                    cnotes[cd] = line
+            if len({_repealed_on(line) for _, line in lines}) > 1:
+                # repealed in more than one step: the last one ended it (of two lines of one day, the order, not the confirmation)
+                note = _cut(max((line for _, line in lines), key=lambda x: (_repealed_on(x), not _CONFIRMS.search(x))))
         if d in out:  # duplicate designation: live wins, commi merge
             prev_rep, prev_c, prev_note, prev_cn = out[d]
             for k, v in commi.items():
@@ -127,7 +182,9 @@ def article_map(articles: list) -> dict:
             out[d] = (prev_rep and rep, prev_c, prev_note if prev_rep and rep else "", cn)
         else:
             out[d] = (rep, commi, note, cnotes)
-    return out
+    # of the commi of a repealed article, the lines that name an act ("Comma abrogato." does not, and the article's note may)
+    return {d: (rep, commi, note, {cd: n for cd, n in cnotes.items() if _OWN_REPEAL.match(n) or _repeals(n) and re.search(r"\d", n)}
+                if rep else cnotes) for d, (rep, commi, note, cnotes) in out.items()}
 
 
 def parts_of(act: dict) -> list:

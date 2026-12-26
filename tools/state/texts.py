@@ -1,5 +1,5 @@
 """Text checks on every live state act: impossible dates, deadlines already
-passed when the act was published, repeated words.
+passed when the act was published, repeated words and repeated groups of words.
 
   python3 -I tools/state/texts.py [--jobs 4] [--only 1993]
 
@@ -14,8 +14,8 @@ schedules and lists, which Normattiva gives as plain lines, are left out
 (tabular, listed): their repeated column headings and split cells are layout.
 
 Writes data/model/state/texts/<window>.jsonl.gz: one candidate per line,
-{"kind": "date"|"deadline"|"repeat", "fault": bool, ...}, every candidate
-kept so the kernel can check the split.
+{"kind": "date"|"deadline"|"repeat"|"repeat-group", "fault": bool, ...}. Only the faults are written; the
+counts say how many candidates there were.
 """
 import argparse
 import glob
@@ -32,7 +32,8 @@ sys.path.insert(0, HERE)
 import index as ixm  # noqa: E402
 from refs import _TREATY_ACT  # noqa: E402
 from commi import amends_other_text  # noqa: E402
-from textchecks import blank_old_words, date_valid, find_dates, find_deadlines, find_repeats, repeat_is_fault  # noqa: E402
+from textchecks import (_SMALL, _TABLE, REDUPLICATIONS, blank_old_words, date_valid, find_dates, find_deadlines, find_groups,  # noqa: E402
+                        find_repeats, group_is_fault, growing_list, repeat_is_fault)
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 MODEL = os.path.join(ROOT, "data", "model", "state")
@@ -41,8 +42,21 @@ IX = None
 
 
 def strip_brackets(t: str) -> str:
-    """Normattiva's amendment brackets "((" "))" out, same length."""
+    """Normattiva's amendment brackets "((" "))" out, same length: a place in the result is the same
+    place in the text, and the layout is judged on the text (tabular), where the blanks left by the
+    brackets, or by the old words of an amendment, are no column gap."""
     return t.replace("((", "  ").replace("))", "  ")
+
+
+# a note on a later change that Normattiva prints after a rule of dashes inside a table or an annex,
+# where parse.py keeps the text in one piece: its words are the editor's and not the law's
+_UPDATE_NOTE = re.compile(r"(?<!-)-{4,}\s*AGGIORNAMENTO\s*\(\d+")
+
+
+def own_words(t: str) -> str:
+    """The text up to Normattiva's update notes."""
+    m = _UPDATE_NOTE.search(t)
+    return t if m is None else t[:m.start()]
 
 
 # a table flattened into text: column gaps, dot leaders, rules, bars
@@ -125,6 +139,74 @@ def listed(t: str, r: dict) -> bool:
             or (len(before) == 2 and before[0].lower() == before[1].lower()))
 
 
+# a cell that opens with a capital after a word that carries meaning: "grezze Ceneri", "tecnico Vice dirigente"
+_NEW_CELL = re.compile(r"(?<![\w'’])([^\W\d_][\w'’]*)[ \t\xa0]+[A-ZÀ-Ý]")
+# ... but not "del presente Protocollo", "la citata Convenzione"
+_BEFORE_A_NAME = re.compile(r"(?:(?:present|citat|dett|stess|predett|suddett|medesim|competent|relativ|rispettiv)[oaie]|"
+                            r"fu|d['’]un[ao]?)$", re.I)
+# a table that numbers its columns, run into one line: "(colonna 1) (colonna 2)"
+_COLUMN_NUMBER = re.compile(r"\(colonna\s+\d", re.I)
+_CAPITAL_END = re.compile(r"(?:^|\s|['’])[A-ZÀ-Ý][^\W\d_]+$")
+_TWICE = re.compile(r"\b([^\W\d_]{2,})[ \t\xa0]+\1\b", re.I)
+
+
+def group_layout(t: str, r: dict) -> bool:
+    """A group of words written twice by the layout and not by the drafter: names in capitals one after
+    the other ("Ministero dell'industria Ministero dell'industria"), the head of a line below the first
+    (two columns read across: "per il Governo della per il Governo della"), a group that runs over two cells
+    ("Sostanze grasse grezze Ceneri grezze Ceneri insolubili"), a name and a longer one that starts with it
+    ("Marina di Massa di Massa Carrara"), or a pair next to another word or group written twice ("dalla
+    notifica dalla notifica della direttiva della direttiva")."""
+    if r["w1"][:1].isupper() and r["w2"][:1].isupper():
+        return True
+    if any(m.group(1)[:1].islower() and m.group(1).lower() not in _SMALL and not _BEFORE_A_NAME.match(m.group(1))
+           for m in _NEW_CELL.finditer(r["w1"])):
+        return True
+    s, e = r["span"]
+    if "\n" in t[:s] and not t[t.rfind("\n", 0, s) + 1:s].strip():
+        return True
+    if _CAPITAL_END.search(r["w2"]) and re.match(r"[ \t\xa0]+[A-ZÀ-Ý][^\W\d_]", t[e:e + 6]):
+        return True
+    a, b = max(0, s - 100), min(len(t), e + 100)
+    if _TABLE.search(t, max(0, s - 80), min(len(t), e + 80)) or _COLUMN_NUMBER.search(t, a, b):
+        return True
+    for near in (t[a:s], t[e:b]):
+        if find_groups(near) or any(m.group(1).lower() not in REDUPLICATIONS for m in _TWICE.finditer(near)):
+            return True
+    # the group once more on either side: a third column
+    w = r["w1"].lower()
+    return t[a:s].rstrip().lower().endswith(w) or t[e:b].lstrip().lower().startswith(w)
+
+
+# the pair ends its line and the text goes on: a row of a table. The break Normattiva puts before an
+# amended passage ("\n((") is no row
+_ROW_END = re.compile(r"[ \t\xa0]*\n(?!\s*\(\()\s*\S")
+_RELATIVE = re.compile(r"\b(?:che|chi)\s+$", re.I)
+# the sentence, or its part, ends with the second copy: the item of a list did not grow
+_STOPS = re.compile(r"\s*(?:[,;:.)\"»]|$)")
+# "Ragioneria generale dello Stato dello stato di previsione": an office of the State, then the budget estimates
+_ESTIMATES = re.compile(r"\s+di\s+previsione\b", re.I)
+
+
+def repeated_groups(t: str, raw: str) -> tuple:
+    """The groups of words written twice in a comma (t, cleaned; raw, the same places as the source gives
+    them): the slips, and those left out of the count because the words can be right: the item of a list
+    and the start of the next, longer one (textchecks.growing_list), or a relative clause and the verb after it ("ogni
+    Stato che diviene parte del Protocollo diviene parte del Protocollo come modificato")."""
+    slips, lists = [], []
+    for r in find_groups(t):
+        s, e = r["span"]
+        if any(x == " " and not (y.isspace() or y in "()") for x, y in zip(t[s:e], raw[s:e])):
+            continue  # 'dopo le parole "..." le parole "..."': the old words between the two are blanked
+        if (not group_is_fault(r["w1"], r["sep"], r["w2"]) or tabular(raw, s, e) or group_layout(t, r)
+                or r["w1"].lower().split() == ["dello", "stato"] and _ESTIMATES.match(t, e)
+                or _ROW_END.match(raw, e) or _QUOTED_ERROR.search(t, max(0, s - 80), s) or _OLD_END.match(t, e)):
+            continue
+        grows = growing_list(r["w1"]) and not _STOPS.match(t, e)
+        (lists if grows or _RELATIVE.search(t, max(0, s - 8), s) else slips).append(r)
+    return slips, lists
+
+
 # the text quotes a mistake it corrects ("errata indicazione del termine del 31
 # novembre", "dove e' scritto: ... leggasi")
 _QUOTED_ERROR = re.compile(r"errat[aoie]\b|(?:dove|ove)\s+(?:e'|è)\s+scritto|leggasi|si\s+legga", re.I)
@@ -157,6 +239,12 @@ _PAST_AFTER = re.compile(r"\d{1,2}[°º]?\s+[a-z]+\s+\d{4}(?:-[IVX]+)?\s*,?\s+(?
                          r"[a-zà-ù]{2,}(?:at|ut|it|tt|ss|ns|us|ot|st)[oaie]\b", re.I)
 
 
+# "personale assunto ed immesso, in applicazione del medesimo articolo 12, nei ruoli speciali ad
+# esaurimento entro il": the people who had been given a post by that date
+_STAFF_BY = re.compile(r"\bpersonale\s+(?:gia['’]\s+)?(?:(?:assunto|immesso|inquadrato|nominato|trasferito)(?:\s+ed?\s+)?)+"
+                       r"[^;:]{1,160}$", re.I)
+
+
 def done_by(t: str, start: int) -> bool:
     """The date says when something was done, not by when it must be."""
     e = t.rfind("entro", max(0, start - 40), start)
@@ -164,7 +252,7 @@ def done_by(t: str, start: int) -> bool:
         e = t.rfind("oltre", max(0, start - 40), start)
     if e < 0:
         return False
-    if _ALREADY.search(t, max(0, e - 120), e):
+    if _ALREADY.search(t, max(0, e - 120), e) or _STAFF_BY.search(t, max(0, e - 240), e):
         return True
     if _PAST_AFTER.match(t, start):
         return True  # "purche' entro il 5 agosto 1926 siansi iscritti": a condition on what was done
@@ -181,7 +269,9 @@ def foreign(act: dict, pi: int) -> bool:
     return bool(_TREATY_ACT.match(act.get("title") or "") or _FOREIGN_PART.search(act["parts"][pi].get("name") or ""))
 
 
-_COMPILED = re.compile(r"\btesto\s+unico\s+(?:delle|dei|degli)\s+(?:leggi|disposizioni|norme)\b", re.I)
+# ... and the four tax texts of 2024-2025 whose title does not say so
+_COMPILED = re.compile(r"\btesto\s+unico\s+(?:(?:delle|dei|degli)\s+(?:leggi|disposizioni|norme)|delle\s+sanzioni\s+tributarie|"
+                       r"dei\s+tributi\s+erariali|della\s+giustizia\s+tributaria|in\s+materia\s+di\s+versamenti)\b", re.I)
 
 
 def compiled(act: dict) -> bool:
@@ -209,7 +299,10 @@ def process(job) -> tuple:
                     texts = [("heading", art.get("h") or "", None)] if art.get("h") else []
                     texts += [("text", c.get("t") or "", c) for c in art.get("c", []) if not c.get("note") and not c.get("x")]
                     for where, raw, c in texts:
+                        raw = own_words(raw)
                         t = strip_brackets(raw)
+                        if len(t) != len(raw):
+                            raw = t  # a regional cleaning that takes characters out: its text has no brackets
                         if not re.search(r"\d|[A-Za-z]", t):
                             continue
                         amends = where == "text" and amends_other_text(t)
@@ -220,7 +313,7 @@ def process(job) -> tuple:
                                 "comma": c.get("n") if c else None, "where": where}
                         for d in find_dates(t):
                             s0 = d["span"][0]
-                            if (tabular(t, *d["span"]) or re.search(r"\d\s$|\bn\.\s*$", t[max(0, s0 - 4):s0])
+                            if (tabular(raw, *d["span"]) or re.search(r"\d\s$|\bn\.\s*$", t[max(0, s0 - 4):s0])
                                     or d["surface"].startswith("00") or _QUOTED_ERROR.search(t, max(0, s0 - 80), s0)
                                     or _OLD_END.match(t, d["span"][1])):
                                 # a cell, a number split by a space ("1 0 marzo"), a number ("circolare n. 36
@@ -235,7 +328,7 @@ def process(job) -> tuple:
                             stats["date" + (":fault" if not ok else "")] = stats.get("date" + (":fault" if not ok else ""), 0) + 1
                         if where == "text":
                             for d in find_deadlines(t):
-                                if (tabular(t, *d["span"]) or foreign(act, pi) or compiled(act) or _OLD_END.match(t, d["span"][1])
+                                if (tabular(raw, *d["span"]) or foreign(act, pi) or compiled(act) or _OLD_END.match(t, d["span"][1])
                                         or done_by(t, d["span"][0]) or d["clause"].upper() == d["clause"]):
                                     # ... or a clause all in capitals: an old act's title in a list
                                     continue
@@ -248,7 +341,7 @@ def process(job) -> tuple:
                                 k = "deadline" + (":fault" if expired else "")
                                 stats[k] = stats.get(k, 0) + 1
                         for r in find_repeats(t):
-                            if (tabular(t, *r["span"]) or listed(t, r) or species(t, r) or blank_form(t, r) or r["w1"].lower() in _OLD_REDUPLICATIONS or _QUOTED_ERROR.search(t, max(0, r["span"][0] - 80), r["span"][0])
+                            if (tabular(raw, *r["span"]) or listed(t, r) or species(t, r) or blank_form(t, r) or r["w1"].lower() in _OLD_REDUPLICATIONS or _QUOTED_ERROR.search(t, max(0, r["span"][0] - 80), r["span"][0])
                                     or _OLD_END.match(t, r["span"][1])):
                                 continue
                             bad = repeat_is_fault(r["w1"], r["sep"], r["w2"])
@@ -257,6 +350,13 @@ def process(job) -> tuple:
                                                         context=r["text"]), ensure_ascii=False) + "\n")
                             k = "repeat" + (":fault" if bad else "")
                             stats[k] = stats.get(k, 0) + 1
+                        slips, lists = repeated_groups(t, raw)
+                        for r in slips:
+                            o.write(json.dumps(dict(base, kind="repeat-group", fault=True, w1=r["w1"], sep=r["sep"], w2=r["w2"],
+                                                    context=r["text"]), ensure_ascii=False) + "\n")
+                        for k, n in (("repeat-group:fault", len(slips)), ("repeat-group:list", len(lists))):
+                            if n:
+                                stats[k] = stats.get(k, 0) + n
     os.replace(out + ".tmp", out)
     return win, stats
 

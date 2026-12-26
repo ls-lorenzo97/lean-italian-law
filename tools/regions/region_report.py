@@ -129,7 +129,7 @@ def block() -> str:
     out.append("")
     out.append("| Text fault | Occurrences | Laws |")
     out.append("|---|--:|--:|")
-    for kind in ("date", "deadline", "repeat"):
+    for kind in S.TEXT_NAMES:
         ts = [t for t in texts if t["kind"] == kind]
         out.append(f"| {S.TEXT_NAMES[kind]} | {fmt(len(ts))} | {fmt(len({t['act'] for t in ts}))} |")
     cats = verdicts.get("categories", {})

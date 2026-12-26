@@ -1,7 +1,9 @@
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import textchecks  # noqa: E402
 from textchecks import date_valid, find_dates, find_deadlines, find_repeats, repeat_is_fault  # noqa: E402
 
 
@@ -155,3 +157,128 @@ def test_deadlines_in_an_amending_provision_come_from_the_new_text_only():
     assert "31 marzo" not in blank_old_words(t)
     t = "dopo le parole: «adotta entro il 31 marzo 1990» sono inserite le seguenti: «, sentite le regioni,»"
     assert "31 marzo" not in blank_old_words(t)
+
+
+# --- a group of words written twice ---------------------------------------------
+
+def _groups(t):
+    from textchecks import find_groups
+    return [(g["w1"], g["sep"], g["w2"]) for g in find_groups(t)]
+
+
+def test_a_group_of_words_written_twice_is_found_once():
+    # D.Lgs. 82/2005, art. 1: the case that asked for this check
+    assert _groups("firma elettronica qualificata su un su un dispositivo") == [("su un", " ", "su un")]
+    # D.Lgs. 28/2010: "di cui di cui alle lettere"
+    assert _groups("di cui di cui alle lettere c) e d)") == [("di cui", " ", "di cui")]
+    # a longer group, with a number in it
+    assert _groups("dal primo comma dell'articolo 31 dell'articolo 31 puo' essere") == [
+        ("dell'articolo 31", " ", "dell'articolo 31")]
+    t = "un metodo di previsione della propagazione da utilizzare per la pianificazione della propagazione da " \
+        "utilizzare per la pianificazione delle bande"
+    assert _groups(t) == [("della propagazione da utilizzare per la pianificazione", " ",
+                           "della propagazione da utilizzare per la pianificazione")]
+
+
+def test_a_group_gives_its_place_and_its_words():
+    from textchecks import find_groups
+    t = "Le agevolazioni di cui al cui al comma 1-bis"
+    (g,) = find_groups(t)
+    assert t[g["span"][0]:g["span"][1]] == "cui al cui al"
+    assert g["text"] in t
+
+
+def test_letter_case_and_the_number_of_spaces_do_not_part_the_two_halves():
+    assert _groups("Per la  per la radiodiffusione") == [("Per la", "  ", "per la")]
+    # Normattiva's brackets are blanked before the text is read
+    assert _groups("i dati di   cui di cui alle lettere") == [("di   cui", " ", "di cui")]
+
+
+def test_a_single_word_is_a_group_only_with_an_apostrophe():
+    # the check of single words (find_repeats) reads the others
+    assert _groups("Ogni due anni anni il comitato") == []
+    # L. 232/1990: "in linea diretta, l'ufficio l'ufficio di appartenenza"
+    assert _groups("in linea diretta, l'ufficio l'ufficio di appartenenza") == [("l'ufficio", " ", "l'ufficio")]
+    assert _groups("la sospensione dall'incarico, e' e' ammesso ricorso") == [("e'", " ", "e'")]
+    # a word four times is a column, not a group
+    assert _groups("comune comune comune comune") == []
+
+
+def test_punctuation_or_a_line_break_between_the_words_makes_no_group():
+    assert _groups("in fisica, in chimica, in chimica industriale") == []
+    assert _groups("lire 100 milioni, lire 100 milioni, lire 200 milioni") == []
+    assert _groups("della notifica\ndella notifica") == []
+    assert _groups("di cui all'articolo 98 all'articolo 98-bis") == []
+    assert _groups("al comma 3 al comma 3.1") == []
+    # cells of a table: numbers alone, or parted by a rule
+    assert _groups("150 200 150 200") == []
+    assert _groups("Titolo I _ Titolo I _ Titolo II") == []
+    # a size: "maglie 100 x 100 x 0,5 m", "di 1m x 1m x 20 mm"
+    assert _groups("n. 4 maglie 100 x 100 x 1 m di spessore") == [] and _groups("tavola di 1m x 1m x 20 mm") == []
+
+
+def test_group_fault_rule():
+    from textchecks import group_is_fault
+    assert group_is_fault("su un", " ", "su un")
+    assert group_is_fault("Per la", "  ", "per la")
+    assert group_is_fault("e'", " ", "e'")
+    assert group_is_fault("per cento", " ", "per cento")  # "nel limite del 27 per cento per cento dei posti"
+    assert group_is_fault("a livello", " ", "a livello")
+    assert group_is_fault("oneri a", " ", "oneri a")
+    assert not group_is_fault("su un", ", ", "su un")
+    assert not group_is_fault("su un", "\n", "su un")
+    assert not group_is_fault("su un", "", "su un")
+    assert not group_is_fault("su un", " ", "su una")
+    assert not group_is_fault("anni", " ", "anni")  # one word: the other check
+    # "la capitaneria di porto di Porto Torres": a name that starts with the word before it
+    assert not group_is_fault("di porto", " ", "di Porto")
+
+
+def test_phrases_that_repeat_a_word_on_purpose_are_not_faults():
+    from textchecks import group_is_fault
+    for w in ("a mano", "a poco", "ad uno", "ad una", "a due", "a grado"):
+        assert not group_is_fault(w, " ", w), w  # "a mano a mano", "ad uno ad uno"
+    # "di volta in volta in rapporto", "caso per caso per i Tribunali", "dal 35 al cento per cento per infortunio"
+    for w in ("volta in", "anno in", "caso per", "tempo per", "cento per", "anno per", "tanto in", "mano a", "ruolo a"):
+        assert not group_is_fault(w, " ", w), w
+    assert not group_is_fault("tre mesi in", " ", "tre mesi in")  # "di tre mesi in tre mesi in relazione"
+    assert not group_is_fault("in 5", " ", "in 5")  # "da 101 a 200 chilometri, in 5 in 5 chilometri"
+    # Codice civile, art. 1948: "Obbligazione del fideiussore del fideiussore", who stands surety for the surety
+    assert not group_is_fault("del fideiussore", " ", "del fideiussore")
+    assert not group_is_fault("tessuti non", " ", "tessuti non")  # "i tessuti non tessuti non possono": nonwovens
+    assert group_is_fault("e non", " ", "e non")  # L. 232/1999: "e non e non puo' essere giudicata"
+    assert group_is_fault("legge 25", " ", "legge 25")  # "della legge 25 legge 25 luglio 1952, n. 991"
+
+
+def test_a_list_whose_next_item_starts_as_the_last_one_is_told_apart():
+    from textchecks import growing_list
+    # "in scienze biologiche o in chimica o in chimica industriale": two degrees
+    assert growing_list("o in chimica")
+    assert growing_list("e del commercio")  # "dell'industria e del commercio e del commercio con l'estero"
+    assert growing_list("per il latino e")
+    assert growing_list("degli enti o del fondo di finanziamento")
+    # only small words: there is no item to grow
+    for w in ("e la", "e degli", "e non", "ed in"):
+        assert not growing_list(w), w
+    assert growing_list("o e'")  # L. 99/1993: "o e' o e' stata loro dipendente": is or has been
+    assert not growing_list("su un") and not growing_list("della direttiva")
+
+
+def test_the_word_lists_are_the_kernels():
+    """Each list of words in ItLaw/Checks/Text.lean, as its `_spell` theorem spells it, is the one the tools use."""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ItLaw", "Checks", "Text.lean")
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    lean = {}
+    for name, body in re.findall(r"^theorem (\w+)_spell : \w+ =\n(.*?)\.map \(", text, re.S | re.M):
+        lean[name] = {"".join(re.findall(r"'(\\?.)'", w)).replace("\\", "") for w in re.findall(r"\[((?:'\\?.'(?:, )?)+)\]", body)}
+    ours = {"distributives": textchecks.DISTRIBUTIVE, "toWords": textchecks.TO, "linkWords": textchecks.LINKS,
+            "chained": textchecks.CHAINED, "negated": textchecks.NEGATED, "reduplications": textchecks.REDUPLICATIONS,
+            "fractions": textchecks.FRACTIONS, "adjectiveVerbs": textchecks.ADJECTIVE_VERBS}
+    assert {k: lean[k] for k in ours} == {k: set(v) for k, v in ours.items()}
+
+
+def test_a_decimal_is_not_cut_at_its_comma():
+    assert textchecks.find_groups("con aliquote del 3,5 per cento 5 per cento e del 7 per cento") == []
+    assert textchecks.find_groups("con aliquote del 2.5 per cento 5 per cento e del 7 per cento") == []
+    assert [r["w1"] for r in textchecks.find_groups("nella misura fino al 100 per cento per cento della spesa")] == ["per cento"]

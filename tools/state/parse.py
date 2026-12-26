@@ -60,7 +60,7 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from copies import commi_once  # noqa: E402
-from desig import label_of_num, parse_desig  # noqa: E402
+from desig import COMMA_NUM, comma_place, label_of_num, next_comma, parse_desig  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 RAW = os.path.join(ROOT, "data", "raw", "state")
@@ -68,27 +68,36 @@ MODEL = os.path.join(ROOT, "data", "model", "state")
 A = "{http://docs.oasis-open.org/legaldocml/ns/akn/3.0}"
 NA = "{http://normattiva.it/akn/vocabulary}"
 
+# The line Normattiva writes in place of what is repealed. The noun is misspelt now and then (ARTCOLO, ARICOLO,
+# COMMMA, PROVVIDEMENTO, PROVVEIMENTO, DECREDO), and so is the verb (ABROGRATO, HA CONFERNATO, HA COMFERMATO).
 STUB = re.compile(
-    r"^\W*(?:(?:ARTICOLO|ARITCOLO|ART\.|ARTICOLI|COMMA|COMMI|PERIODO|LETTERA|NUMERO|PARAGRAFO|CAPO|TITOLO)\s+"
-    r"(?:UNICO\s+)?(?:DA\s+RITENERSI\s+)?(?:ABROGAT|A?SOPPRESS|NON\s+PIU'?\s+PREVIST|SOSTITUIT)"
-    r"|(?:PROVVEDIMENTO|DECRETO|LEGGE|ATTO)\s+(?:ABROGAT|DECADUT|NON\s+CONVERTIT|SOPPRESS)"
-    r"|DECRETO\s+DECADUTO|DECRETO-LEGGE\s+(?:DECADUTO|NON\s+CONVERTITO)"
-    r"|(?:IL|LA|LE|I)\s+(?:D\.|L\.|R\.|DECRETO|LEGGE)[^\n]{0,400}?\bHA\s+(?:CONFERMATO\s+L'ABROGAZIONE"
-    r"|DISPOSTO\b[^\n]{0,120}?\bCHE\s+IL\s+PRESENTE\s+(?:ARTICOLO|COMMA)\s+E'\s+(?:ABROGATO|SOPPRESSO|SOSTITUITO)"
-    r"|DISPOSTO\s+L'ABROGAZIONE))",
+    r"^\W*(?:(?:AR\w{2,6}OLO|ART\.|ARTICOLI|COMM+A|COMMI|PERIODO|LETTERA|NUMERO|PARAGRAFO|CAPO|TITOLO)\s+"
+    r"(?:UNICO\s+)?(?:DA\s+RITENERSI\s+)?(?:ABROGR?AT|A?SOPPRESS|NON\s+PIU'?\s+PREVIST|SOSTITUIT)"
+    r"|(?:P+ROVV\w+TO|D+ECRE[TD]O|LEGGE|ATTO|ORDINANZA|D\.P\.R\.?)\s+"
+    r"(?:ABROGR?AT|REVOCAT|ABOLIT|ANNULLAT|DECADUT|NON\s+CONVERTIT|SOPPRESS)"
+    r"|DECRETO-LEGGE\s+(?:DECADUTO|NON\s+CONVERTITO)"
+    r"|IL\s+PRESENTE\s+(?:ARTICOLO|COMMA)\s+E'\s+SOSTITUITO"
+    r"|(?:(?:IL|LA|LE|I)\s+)?(?:D\.|L\.|R\.|REGIO\s|DECRETO|LEGGE).{0,400}?\bHA\s+(?:"
+    r"(?:(?:NUOVAMENTE\s+)?(?:RI)?CO[NM]FER[NM]ATO|RIPROPOSTO|DISPOSTO)\s+(?:L'\s?ABROGAZIONE|LA\s+SOPPRESSIONE)"
+    r"|DISPOSTO\b.{0,120}?\bCHE\b,?(?:\s+A\s+DECORRERE\s+DAL\s+[^,]{1,30},)?\s+(?:IL\s+PRESENTE\s+(?:ARTICOLO|COMMA)|L'ART\.\s+[\w-]+)"
+    r"\s+E'\s+(?:ABROGATO|SOPPRESSO|SOSTITUITO)"
+    r"|SOSTITUITO\s+GLI\s+ARTICOLI\s+.{1,30}?\s+CON\s+L'ATTUALE\b))",
     re.I)
+# what the line may write in small letters: the month of a date, "n.", and the "bis" of "4-bis"
+_SMALL = re.compile(r"\b(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|n)\b|(?<=\d-)[a-z]+")
 _URN = re.compile(r"^urn:nir:([^:]+):([^:]+):(\d{4}-\d{2}-\d{2})(?:;(.+))?$")
 
 
+def _in_capitals(line: str) -> bool:
+    letters = [c for c in _SMALL.sub("", line) if c.isalpha()]
+    return sum(c.isupper() for c in letters) >= 0.8 * len(letters)
+
+
 def is_stub(text: str) -> bool:
-    """The whole text says the provision was repealed, replaced or lapsed."""
+    """The whole text says the provision was repealed, replaced or lapsed: every line of it is in capitals, for a line
+    in small letters after a repealed comma is law."""
     t = text.replace("((", " ").replace("))", " ").strip(" .;\n\t")
-    if not t or len(t) > 600:
-        return False
-    if not STUB.match(t):
-        return False
-    letters = [c for c in t if c.isalpha()]
-    return sum(c.isupper() for c in letters) > 0.8 * len(letters)
+    return bool(STUB.match(" ".join(t.split()))) and all(_in_capitals(ln) for ln in t.split("\n"))
 
 
 def flatten(el, out: list, refs: list) -> None:
@@ -182,18 +191,46 @@ def parse_article(art) -> dict:
             continue
         commi.append({"n": cn, "e": p.get("eId") or "", "t": t, "r": r})
     commi = commi_once(split_merged(split_notes(commi)))
-    full = "\n\n".join(_MARK.sub(" ", c["t"]) for c in commi if not c.get("note"))
     a = {"e": art.get("eId") or "", "n": num, "d": d, "h": heading, "c": commi}
-    if is_stub(full):
+    mark_repealed(a)
+    return a
+
+
+_MARK = re.compile(r"\(\(\d+[a-z]?\)\)")  # "((3))", "((110a))": the number of a note, not text
+# what may stand before the line: the article's own number ("Art. 11 bis.\n\n((ARTICOLO ABROGATO", "Art. art. 1 ((", or
+# "Art" alone), or the comma's ("4. COMMA ABROGATO")
+_OWN_NUMBER = re.compile(r"^\W*(?:Art(?:icolo)?\b[^\n]{0,30}?(?=\n|\(\()|(?:\d+|l)(?:[ \-]?[a-z]+)?[ .)]*(?=\(\(|[A-Z]{4}))")
+# what may follow it, in the last article: the formula of promulgation, the date and the signatures, or the words an
+# annex ends with ("Visto, d'ordine di Sua Maesta' il Re: ...", "Il Presidente del Consiglio dei Ministri\nANDREOTTI")
+_CLOSING = re.compile(r"(?:\n|\)\))\W*(?:Ordiniamo\b|(?:La|Il)\s+presente\s+(?:legge|[Dd]ecreto)\s*,?\s+munit[ao]\b|Dat[ao]\s+a\b|Visto\b"
+                      r"|Il\s+Presidente\s+del\s+Consiglio(?:\s+dei\s+Ministri)?[ \t]*(?:\n|$))")
+
+
+def repeal_line(text: str) -> str:
+    """The line that says the provision is repealed, where the text holds nothing else but the provision's own number
+    before it and the closing words of the act after it; otherwise "". Before any other text the line is not enough:
+    it may speak of one comma."""
+    t = _OWN_NUMBER.sub("", _MARK.sub(" ", text), count=1)
+    end = _CLOSING.search(t)
+    t = t[:end.start()] if end else t
+    return t if is_stub(t) else ""
+
+
+def mark_repealed(a: dict) -> None:
+    """Mark the article a (a["x"], with the line in a["note"]) or the commi of it (c["x"]) that are repealed, and the
+    article whose text has words inserted later (a["ins"])."""
+    law = [c for c in a["c"] if not c.get("note")]
+    full = "\n\n".join(_MARK.sub(" ", c["t"]) for c in law)
+    line = repeal_line(full)
+    if line:
         a["x"] = True
-        a["note"] = " ".join(full.replace("((", "").replace("))", "").split())[:300]
+        a["note"] = " ".join(line.replace("((", "").replace("))", "").split())[:300]
     else:
-        for c in commi:
-            if not c.get("note") and is_stub(_MARK.sub(" ", c["t"])):
+        for c in law:
+            if repeal_line(c["t"]):
                 c["x"] = True
     if "((" in full:
         a["ins"] = True
-    return a
 
 
 # Normattiva's editorial notes follow the text of an article after a rule of dashes:
@@ -204,7 +241,6 @@ _RULE = re.compile(r"(?:^|\n)[ \t]*-{5,}[ \t]*(?:\n|$)")
 _NOTE_HEAD = r"(?:AGGIORN|AGGIORAM|Nota\b|Note\b|NOTE\b|\(\d+\)|\d+\)\s)"
 _NOTE_START = re.compile(r"^\W*(?:AGGIORN|AGGIORAM|-{5,}[ \t]*\n\s*" + _NOTE_HEAD + ")")
 _NOTE_AFTER = re.compile(r"\s*" + _NOTE_HEAD)
-_MARK = re.compile(r"\(\(\d+[a-z]?\)\)")  # "((3))", "((110a))": the number of a note, not text
 
 
 # the notes the Gazzetta Ufficiale prints after an act (DPR 1092/1985, art. 10): "AVVERTENZA:\nIl testo
@@ -255,7 +291,7 @@ def split_notes(commi: list) -> list:
 
 # "\n17. ", "\n((3-bis. ", "\n((6)). ", "\n((6.Il bilancio" and "\n2 Le parti" (no dot: only the next number, then a capital)
 _NUMHEAD = re.compile(r"\n[ \t]*(?:\(\([ \t]*)?(\d+)(?:[ \t\-]*([a-z]+))?(?:\)\))?(?:\.[ \t]+(?=\S)|\.(?=[A-Z][a-z']|\(\()|(?P<nodot>[ \t]+(?=[A-Z])))")
-_CNUM = re.compile(r"^\(*\s*(\d+)")
+_CNUM = re.compile(rf"^\(*\s*({COMMA_NUM})")
 _AFTER_MARKER = re.compile(r"(?:(?<=[.;] \(\d\))|(?<=[.;] \(\d\d\))|(?<=[.;] \(\d\d\d\))) (?=\d+\.[ \t]+[A-Z])")
 
 
@@ -315,24 +351,25 @@ def split_merged(commi: list) -> list:
         if c.get("note") or not m0:
             out.append(c)
             continue
-        lat0 = re.match(r"\(*\s*\d+[ \t\-]*([a-z]+)", c.get("n") or "")
+        lat0 = re.match(rf"\(*\s*{COMMA_NUM}[ \t\-]*([a-z]+)", c.get("n") or "")
         # "... del codice penale. (77) 2. I dirigenti ...": the next comma after an update marker,
         # on the same line; a newline in place of the space keeps every offset
         t = _AFTER_MARKER.sub("\n", c["t"])
-        cur, start = (int(m0.group(1)), _rank(lat0.group(1) if lat0 else "")), 0
+        cur, start = comma_place(m0.group(1), _rank(lat0.group(1) if lat0 else "")), 0
         pieces = []
         for m in _NUMHEAD.finditer(t):
-            n = (int(m.group(1)), _rank(m.group(2) or ""))
+            n = comma_place(m.group(1), _rank(m.group(2) or ""))
             if n[1] is None:
                 continue
             before = t[start:m.start()]
             curly = inside_quote(t, start, m.start()) or inside_replacement(before, n[0])
-            nxt = n[0] == cur[0] + 1 and n[1] == 1 or n[0] == cur[0] and n[1] == cur[1] + 1
+            nxt = next_comma(cur, n)
             if m.group("nodot") is not None and not nxt:
                 continue
             capital = re.match(r"[ \t]*(?:\(\()?[A-Z]", t[m.end():m.end() + 4])
             near = n[0] <= cur[0] + 3 or capital and n[0] <= cur[0] + 12  # commi gone without a stub
-            if not (cur < n and near) or curly or (before.count('"') % 2 and not nxt):
+            later = nxt if cur[2] or n[2] else cur < n and near  # 1 is after 01, and 02 before 2 is after 1
+            if not later or curly or (before.count('"') % 2 and not nxt):
                 continue
             pieces.append((start, m.start(), None))
             start = m.start() + 1
@@ -447,8 +484,6 @@ _DOC_LABEL = re.compile(r"^[ \t(]*(?:ART(?:ICOLO)?|Art(?:icolo)?)\.?[ \t]*(\d+(?
 # "Articolo I" is not taken: the articles after it are II, III, ... and are not read
 _FIRST_LABEL = re.compile(r"^[ \t(]*(?:ART(?:ICOLO)?|Art(?:icolo)?)\.?[ \t]*([Pp]rimo|PRIMO)[ \t]*[.)]*[ \t]*$", re.M)
 _ROMAN_LABEL = re.compile(r"^[ \t(]*(?:ART(?:ICOLO)?|Art(?:icolo)?)\.?[ \t]*[IVXLC]+[ \t]*[.)]*[ \t]*$", re.M)
-# the words an annex ends with: "Visto, d'ordine di Sua Maesta' il Re: ...", "Il Presidente del Consiglio dei Ministri"
-_SIGNED = re.compile(r"\s*(?:Visto\b|Il Presidente del Consiglio\b)")
 _HEAD = re.compile(r"^[ \t]*(\(\(?)?[ \t]*(\d+(?:[ \t\-]*[a-z]+)?)\.(?=\s)", re.M)
 
 
@@ -505,13 +540,6 @@ def _named_label(t: str, number: str):
     if _ROMAN_LABEL.search(t, 0, labels[at][1].start()):
         return None  # "ART. I" is the article, and the label found is of an article it quotes
     return labels[at][1]
-
-
-def _repeal_line(t: str) -> str:
-    """The first line of the last article of an annex, where it says that the article is repealed and only the
-    signatures follow it. Before any other text the line is not enough: it may speak of one comma."""
-    line, _, rest = t.strip().partition("\n")
-    return line if is_stub(line) and _SIGNED.match(rest) else ""
 
 
 def doc_article(name: str, t: str, r: list):
@@ -580,21 +608,8 @@ def doc_article(name: str, t: str, r: list):
     else:
         commi.append({"n": "", "e": "", "t": body.strip(), "r": [[p - (len(body) - len(body.lstrip())), q - (len(body) - len(body.lstrip())), h] for p, q, h in rs]})
     commi = split_notes(commi)
-    full = "\n\n".join(_MARK.sub(" ", c["t"]) for c in commi if not c.get("note"))
     art = {"e": "", "n": "Art. " + label, "d": d, "h": head, "c": commi, "doc": True, "_raw": (t, r), "_named": bool(nm)}
-    gone = full if is_stub(full) else _repeal_line(full)
-    if gone or not full.strip():
-        art["x"] = bool(gone) or None
-        if art["x"]:
-            art["note"] = " ".join(gone.replace("((", "").replace("))", "").split())[:300]
-        else:
-            del art["x"]
-    else:
-        for c in commi:
-            if not c.get("note") and is_stub(_MARK.sub(" ", c["t"])):
-                c["x"] = True
-    if "((" in full:
-        art["ins"] = True
+    mark_repealed(art)
     if opening:
         art["_opening"] = _no_article(opening, [[a, min(b, len(opening)), h] for a, b, h in r if a < len(opening)])
     return prefix, art

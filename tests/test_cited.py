@@ -139,6 +139,8 @@ def test_source_note_after_the_rubric_in_the_text():
     t = ("Pianificazione di protezione civile (Articolo 3, commi 3 e 6, legge 225/1992)\n"
          "1. Si applica l'articolo 5 della legge 24 febbraio 1992, n. 225.")
     assert [s for s, _, _ in _rows(t, key="protciv")] == ["historical", "resolved"]
+    # an article that starts with a comma 01
+    assert [s for s, _, _ in _rows(t.replace("\n1. ", "\n01. "), key="protciv")] == ["historical", "resolved"]
 
 
 def test_source_note_with_a_lettered_point_inside():

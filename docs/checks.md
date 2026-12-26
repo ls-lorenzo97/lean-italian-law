@@ -21,6 +21,10 @@ Pipeline: `fetch.py → akn.py → cite.py → generate.py → gen_checks.py →
 | Expired deadline | `expiredAtPublication` | a valid date with a year, introduced by "entro (il)", "non oltre il" in a clause that imposes something (deve, provvede, è adottato ...), falls before the act's own date |
 | Repeated word | `Repeat.fault` | the same word twice (case folded, at least two letters), separated only by spaces, and not a reduplication (via via, piano piano, passo passo, così così, quasi quasi, appena appena, poco poco, bene bene, pian pian) or a fraction (terzo, quarti ...), and not a lower-case word followed by a capital |
 
+Groups of words written twice ("su un su un"; `repeatedGroups`, in the same file) and citations of an act
+that does not exist (`noSuchAct` in `ItLaw/Checks/Identity.lean`) are checked on every state act, the codes
+included: [`state.md`](state.md).
+
 The month names and exception lists are code points in Lean; theorems `monthNames_spell`,
 `reduplications_spell` and `fractions_spell` show they spell the intended words (Char lists, no axioms).
 
@@ -128,7 +132,7 @@ The whole corpus (the 48 acts: the Constitution, the preleggi and the 46 texts o
 collection, with the annexes of the c.p.a. and the c.g.c. as acts of their own; 49 Lean acts, as the
 Constitution's transitional provisions are one), all proved:
 
-- 16,465 comma references, 12,776 judged; **42 faults** (13 missing commi, 29 repealed commi), every one
+- 16,465 comma references, 12,795 judged; **42 faults** (13 missing commi, 29 repealed commi), every one
   re-read and confirmed. Examples: protezione civile art. 32 cites "articolo 2, secondo comma, della
   Costituzione" (art. 2 Cost. is one comma); c.p.p. art. 381 cites "articolo 319 comma 4" of the c.p.
   (one comma since 1990); c.p.p. art. 157-ter cites art. 581, c.1-ter (repealed in 2024); cod. strada

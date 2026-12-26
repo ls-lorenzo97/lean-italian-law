@@ -62,8 +62,8 @@ def reference_key(f: dict) -> str:
     if f.get("d"):
         k += ("~ann%d" % f["target_part"] if f.get("target_part") else "") + "~art" + desig.show(tuple(f["d"]))
         tc = f.get("target_comma")
-        if tc:  # [6, 1] is comma 6 and [25, 2] comma 25-bis
-            k += "~com" + desig.show((tc[0], tc[1] if tc[1] > 1 else 0, 0, 0))
+        if tc:  # [6, 1] is comma 6, [25, 2] comma 25-bis and [0, 1] comma 01
+            k += "~com" + desig.show_comma(tc)
     return k
 
 
@@ -116,8 +116,11 @@ def named(key: str) -> tuple:
     if m["d"]:
         d = json.dumps(list(desig.parse_desig(m["d"])))
         if m["comma"]:
-            n, rank = desig.parse_desig(m["comma"])[:2]
-            comma = json.dumps([n, rank or 1])  # [6, 1] is comma 6 and [25, 2] comma 25-bis
+            num, _, lat = m["comma"].partition("-")
+            c = desig.parse_comma(num, lat) if num.isdigit() else None
+            if c is None:
+                raise ValueError(f"not the key of a reference: {key!r}")
+            comma = json.dumps(c)  # [6, 1] is comma 6, [25, 2] comma 25-bis and [0, 1] comma 01
     return m["target"], d, comma
 
 

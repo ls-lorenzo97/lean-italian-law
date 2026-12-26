@@ -2682,8 +2682,13 @@ import ItLaw
 #print axioms GenChecks.Text.Turismo.deadlines0_expired
 #print axioms GenChecks.Text.Turismo.repeats0_faults
 #print axioms ItLaw.Checks.adjectiveVerbs_spell
+#print axioms ItLaw.Checks.chained_spell
+#print axioms ItLaw.Checks.distributives_spell
 #print axioms ItLaw.Checks.fractions_spell
+#print axioms ItLaw.Checks.linkWords_spell
 #print axioms ItLaw.Checks.missingComma_append
 #print axioms ItLaw.Checks.monthNames_spell
+#print axioms ItLaw.Checks.negated_spell
 #print axioms ItLaw.Checks.reduplications_spell
 #print axioms ItLaw.Checks.toRepealedComma_append
+#print axioms ItLaw.Checks.toWords_spell

@@ -81,6 +81,25 @@ def test_the_front_page_reports_the_wrong_dates_of_cited_acts():
     assert "tools/state/citedates.py" in readme.outputs()["REPRODUCE.md"]
 
 
+def test_the_front_page_reports_the_acts_that_do_not_exist_and_the_groups_written_twice():
+    """The citations of an act that does not exist, and the groups of words written twice, are in the state
+    section, in the table at a glance and in the trust table of both languages."""
+    D = readme.load()
+    X = readme.derived(D)
+    assert X["state_noact"] == sum(1 for r in D["sd"] if r["result"] == "no act") > 0
+    groups = X["state_text_by"]["repeat-group"]
+    assert groups == sum(1 for r in D["st"] if r["kind"] == "repeat-group") > 0
+    assert X["reg_text_by"]["repeat-group"] > 0
+    for lang, start, end, top in (("en", "## State law", "## Regional law", "## At a glance"),
+                                  ("it", "## Le leggi dello Stato", "## Le leggi regionali", "## In sintesi")):
+        text = readme.page(D, X, lang)
+        assert readme.n(X["state_noact"], lang) in text.split(top)[1].split("\n## ")[0], lang
+        section = text.split(start)[1].split(end)[0]
+        assert readme.n(X["state_noact"], lang) in section and readme.n(groups, lang) in section, lang
+        for kind in ("noact", "repeat-group"):
+            assert f"| {readme.KIND_NAME[lang][kind]} | " in text, (lang, kind)
+
+
 def test_the_headline_sample_note_measures_the_fault_tier_as_it_is_now():
     """The sample was drawn before rules took more rows out of the fault tier: the note counts the confirmed rows
     still in it and sets the estimate against the tier the headline counts, in both languages."""
@@ -93,6 +112,8 @@ def test_the_headline_sample_note_measures_the_fault_tier_as_it_is_now():
         note = readme.sample_note(D, X, lang)
         assert readme.pct(c["of_tier"], lang) in note and readme.pct(c["of_tier_high"], lang) in note, lang
         assert readme.n(X["state_faults"], lang) in note and readme.n(int(round(c["estimate"], -2)), lang) in note
+        # the references that came in after the draw are in the total and not in the estimate
+        assert {"en": "is on the low side", "it": "è per difetto"}[lang] in note, lang
 
 
 def test_the_names_of_an_axiom_file_are_read_whole(tmp_path):
