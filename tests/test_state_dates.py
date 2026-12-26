@@ -811,6 +811,31 @@ def test_the_findings_are_timed_by_the_day_a_reading_gives(tmp_path):
             "undated": ("broken later", None), "lapsed": ("born broken", None), "inserted": ("", "2012-06-26")}
 
 
+def test_words_that_cite_a_younger_act_are_a_later_acts(tmp_path):
+    # d.l. 557/1993, art. 9, cites art. 1 of l. 97/1994, repealed in 2025: a later act wrote those words, and when is not
+    # known, as for the words in "((...))" (#55)
+    import types
+    act = lambda date, status="live": types.SimpleNamespace(date=date, status=status, title="", note="")  # noqa: E731
+    young, old, same = "legge:1994-01-31;97", "legge:1990-01-01;9", "legge:1993-12-30;550"
+    ix = {"acts": {"decreto.legge:1993-12-30;557": act("1993-12-30"), young: act("1994-01-31"), old: act("1990-01-01"), same: act("1993-12-30"),
+                   "decreto.legislativo:2025-09-12;131": act("2025-09-12")},
+          "by_dn": {}, "by_kyn": {("decreto.legislativo", "2025", "131"): ["decreto.legislativo:2025-09-12;131"]}}
+    f = {"citing": "decreto.legge:1993-12-30;557", "part": 0, "article": "Art. 9.", "comma": "3.", "target_part": 0, "d": [1, 0, 0, 0],
+         "target_comma": None, "result": "article-repealed", "detail": "ARTICOLO ABROGATO DAL D.LGS. 12 SETTEMBRE 2025, N. 131",
+         "historical": None, "inserted": False}
+    with gzip.open(tmp_path / "w.findings.jsonl.gz", "wt", encoding="utf-8") as o:
+        o.writelines(json.dumps(dict(f, key=k, target=t)) + "\n" for k, t in (("young", young), ("old", old), ("same day", same)))
+
+    def timings(**more):
+        F.run(ix, str(tmp_path), str(tmp_path), {}, "S", **more)
+        with gzip.open(tmp_path / "findings.jsonl.gz", "rt", encoding="utf-8") as i:
+            return {r["key"]: r["timing"] for r in map(json.loads, i)}
+    assert timings() == {"young": "", "old": "broken later", "same day": "broken later"}
+    # a regional source says when the comma was last written: after the cited act, and the repeal came later still
+    assert timings(words_date=lambda f: "2010-01-01") == dict.fromkeys(("young", "old", "same day"), "broken later")
+    assert timings(words_date=lambda f: "1993-12-31")["young"] == ""
+
+
 def test_the_readings_give_a_provision_one_day():
     days = F.ended_days({"a->x~art1#2": {"target_ended": "2001-01-01"}, "b->x~art1": {"target_ended": "2001-01-01"},
                          "c->x~art1~com1": {"target_ended": "2000-01-01"}, "d->x~ann1~art1": {"target_ended": None}})

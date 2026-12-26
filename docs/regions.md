@@ -16,7 +16,8 @@ the act that orders it, and that text has been read for state citing acts only, 
 reference to a text repealed before the citing law is reported as timing unknown. **Broken later**
 means the cited text died after every act that wrote the citing words: the citing law, and each
 later law that a note on the comma or its article names ("Comma sostituito con l.r. 1 dicembre
-1998, n. 88"). Anything else is reported as timing unknown.
+1998, n. 88"). Words that cite an act younger than all of these were put in by a law that no note
+names, and when is not known. Anything else is reported as timing unknown.
 
 ## Sources
 

@@ -372,8 +372,9 @@ and commi that are absent rather than repealed (the text does not say when they 
 they ever were there; and where a reading says they went after the citing act, they may have come
 after it too: art. 26 of l. 23 agosto 1988, n. 400 cites a comma that Normattiva shows from 2000 to
 2003); repeals dated before the citing act that the text of that date does not decide (the article
-number is not in it, or two articles share it); and citing words inside Normattiva's amendment
-brackets "((...))", put there by a later act whose date the stub does not give. The last rule keeps
+number is not in it, or two articles share it); and citing words that a later act put in, whose date
+the stub does not give: those inside Normattiva's amendment brackets "((...))", and those that cite an
+act younger than the citing one, which cannot be the original words (#55). The last rule keeps
 "broken later" honest: a 1990 law whose comma was rewritten in 2015 to cite an act repealed in 2010
 is not counted as broken later. A reading of the day the cited text ended does not change that rule,
 and `timing_words` dates such words (see "Dates"); only a text gone before the citing act itself
