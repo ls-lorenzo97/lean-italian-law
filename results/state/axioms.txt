@@ -11268,7 +11268,6 @@
 'StateGen.Targets.DPR1069_1960_07_28.p3_wf' does not depend on any axioms
 'StateGen.Targets.DPR1069_1960_07_28.p4_wf' does not depend on any axioms
 'StateGen.Targets.DPR1069_1960_07_28.p5_wf' does not depend on any axioms
-'StateGen.Targets.DPR1069_1960_07_28.t5_aligned' does not depend on any axioms
 'StateGen.Targets.DPR1069_1960_07_28.p6_wf' does not depend on any axioms
 'StateGen.Targets.DPR1069_1960_07_28.p7_wf' does not depend on any axioms
 'StateGen.Targets.DPR1069_1960_07_28.p8_wf' does not depend on any axioms
@@ -11277,8 +11276,6 @@
 'StateGen.Targets.DPR1069_1960_07_28.p11_wf' does not depend on any axioms
 'StateGen.Targets.DPR1069_1960_07_28.missing_exact' does not depend on any axioms
 'StateGen.Targets.DPR1069_1960_07_28.repealed_exact' does not depend on any axioms
-'StateGen.Targets.DPR1069_1960_07_28.commaMissing_exact' depends on axioms: [propext]
-'StateGen.Targets.DPR1069_1960_07_28.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DPR1070_1960_07_28.p0_wf' does not depend on any axioms
 'StateGen.Targets.DPR1070_1960_07_28.p1_wf' does not depend on any axioms
 'StateGen.Targets.DPR1070_1960_07_28.p2_wf' does not depend on any axioms
@@ -103047,6 +103044,7 @@
 'StateGen.Text.Shard001.deadlines_faults' does not depend on any axioms
 'StateGen.Text.Shard002.repeats_faults' does not depend on any axioms
 'StateGen.Text.Shard003.repeats_faults' does not depend on any axioms
+'StateGen.Text.Shard004.repeatGroups_faults' depends on axioms: [propext]
 'StateGen.Dates.Shard000.oneActEach' does not depend on any axioms
 'StateGen.Dates.Shard000.wrong' depends on axioms: [propext]
 'StateGen.Dates.Shard001.oneActEach' does not depend on any axioms
@@ -103085,3 +103083,4 @@
 'StateGen.Dates.Shard017.wrong' depends on axioms: [propext]
 'StateGen.Dates.Shard018.oneActEach' does not depend on any axioms
 'StateGen.Dates.Shard018.wrong' depends on axioms: [propext]
+'StateGen.NoAct.Shard000.noAct' depends on axioms: [propext]

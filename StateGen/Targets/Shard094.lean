@@ -3824,11 +3824,11 @@ def parts : Corpus := (.node 3 (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2
 
 /-- Every judged citation of an article of this act (8). -/
 def refs : List Ref := [⟨0, 1, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 1, ⟨39, 0, 0, 0⟩, 38⟩, ⟨0, 1, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 1, ⟨46, 0, 0, 0⟩, 45⟩, ⟨0, 1, ⟨47, 0, 0, 0⟩, 46⟩,
-  ⟨31940, 1, ⟨81, 0, 0, 0⟩, 80⟩, ⟨0, 1, ⟨32, 0, 0, 0⟩, 31⟩]
+  ⟨31923, 1, ⟨81, 0, 0, 0⟩, 80⟩, ⟨0, 1, ⟨32, 0, 0, 0⟩, 31⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [31940] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [31923] := by decide +kernel
 
 end StateGen.Targets.RD666_1909_08_20
 

@@ -72,7 +72,7 @@ import cite  # noqa: E402
 import index as ixm  # noqa: E402
 import refkey  # noqa: E402
 from actref import parse_act, _ACT, _from_match  # noqa: E402
-from desig import LATIN, parse_desig  # noqa: E402
+from desig import COMMA_NUM, LATIN, parse_comma, parse_desig  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 MODEL = os.path.join(ROOT, "data", "model", "state")
@@ -89,9 +89,14 @@ CPC = "regio.decreto:1940-10-28;1443"
 CPP = "decreto.del.presidente.della.repubblica:1988-09-22;447"
 OLD_CPP = "regio.decreto:1930-10-19;1399"
 CPP_IN_FORCE = "1989-10-24"
+CPP_DELEGATED = "1974-04-03"  # l. 108/1974, the first to delegate it: since then "nuovo codice di procedura penale" is this one
 # before these days the name meant the code these replaced (c.c. and c.p.c. of 1865, c.p. of 1889, c.p.p. of
-# 1913), which Normattiva does not serve: the reference is set aside as unresolved
+# 1913), which the tools do not look for: the reference is set aside as unresolved
 EARLIER_CODE = {CC: "1942-04-21", CPC: "1942-04-21", CP: "1931-07-01", OLD_CPP: "1931-07-01"}
+# three codes with one short name, "codice dei contratti pubblici", and the day the second came into force
+CONTRACTS = {2006: "decreto.legislativo:2006-04-12;163", 2016: "decreto.legislativo:2016-04-18;50",
+             2023: "decreto.legislativo:2023-03-31;36"}
+CONTRACTS_SHARED = "2016-04-19"
 
 
 def dated_code(key: str, ctx) -> str:
@@ -177,8 +182,8 @@ _HREF = re.compile(r"^/akn/it/act/([^/]*)/([^/]*)/([^/]*)/([^/!#]*)/?(?:!main)?(
 _FRAG = re.compile(r"^art_(\d+)([a-z]*)(?:\.(\d+))?(?:-com(\d+)([a-z]*))?")
 # "comma 3-bis", "comma 3 bis", "comma 3/bis" (#27)
 _COMMA_LATIN = r"(?:(?:[\s\-]*|\s*/\s*)(" + "|".join(sorted(LATIN, key=len, reverse=True)) + r")\b)?"
-_COMMA_TXT = re.compile(r"\b(?:al\s+|il\s+|del\s+)?comma\s+(\d+)" + _COMMA_LATIN, re.I)
-_COMMI_TXT = re.compile(r"\bcommi\s+(\d+)" + _COMMA_LATIN, re.I)
+_COMMA_TXT = re.compile(r"\b(?:al\s+|il\s+|del\s+)?comma\s+(" + COMMA_NUM + ")" + _COMMA_LATIN, re.I)
+_COMMI_TXT = re.compile(r"\bcommi\s+(" + COMMA_NUM + ")" + _COMMA_LATIN, re.I)
 
 
 def latin_rank(s: str) -> int:
@@ -227,6 +232,9 @@ CITING = ("live", "repeal-listed")  # the statuses of the acts whose references 
 
 def href_act(href: str):
     """(key or OUTSIDE, frag, info) for a Normattiva link."""
+    if href.startswith("="):  # put by coded_links: the act the words say, the article, what the link says
+        key, frag, info = href[1:].split("|", 2)
+        return key, frag, info
     if HREF_HOOK is not None:
         r = HREF_HOOK(href)
         if r is not None:
@@ -257,10 +265,9 @@ def frag_target(frag: str):
     d = (int(num), rank, int(dot or 0), 0)
     comma = None
     if cnum:
-        cr = comma_rank(clat)
-        if cr is None:
+        if comma_rank(clat) is None:
             return None
-        comma = (int(cnum), cr)
+        comma = parse_comma(cnum, clat)  # None for "com01bis": the link still names the article
     return d, comma
 
 
@@ -389,17 +396,127 @@ _LINK = re.compile(r",?\s*(?:di\s+cui\s+(?:al|alla|all['\u2019])|approvat[oa]\s+
 _ACRONYM = re.compile(r"(?-i:\bTU[A-Z]{1,4})\b|\bt\.\s?u\.\s?[a-z]\.", re.I)
 
 
+# "decreto legislativo di attuazione della legge n. 78 del 2022": the contracts code of 2023 before it had a number
+_CODE_2023 = re.compile(r"(?:decreto\s+legislativo\s+)(?:recante\s+il\s+codice\s+)?di\s+attuazione\s+(?:dell['\u2019]articolo\s+1\s+)?"
+                        r"della\s+legge\s+(?:21\s+giugno\s+2022,\s*)?n\.\s*78\b(?:\s+del\s+2022)?", re.I)
+
+
 def cite_link(t: str, pos: int):
     """"del citato regolamento di cui al decreto ... n. 230 del 2000": the act after "di cui al"."""
     m = _LINK.match(t, pos)
     if not m:
         return None
+    a = _CODE_2023.match(t, m.end())
+    if a:
+        return CONTRACTS[2023], ("text", CONTRACTS[2023]), a.end()
     a = _ACT.match(t, m.end())
     if not a:
         return None
     aid = _from_match(a)
     key = resolve_key(aid.kind, aid.date, aid.year, aid.number)
     return (key or OUTSIDE), ("text", aid.key), a.end()
+
+
+# --- which act a code's name means ------------------------------------------------------
+# Normattiva links a name to one act wherever it stands: "codice dei contratti pubblici" to the code of 2006, also
+# where the words go on with the code of 2016 or of 2023.
+_CODE_NAME = re.compile(r"\b(?:codice|testo\s+unico)\b", re.I)
+# the words with which the title of another act begins like that of one known by name: "testo unico della finanza
+# [locale]", "imposta di registro [e altri tributi indiretti]"
+_OTHER_TITLE = re.compile(r"\s*(?:stradale|locale|militare(?:\s+di\s+(?:pace|guerra)|\s+marittimo)?|per\s+(?:l['\u2019]\s*esercito|la\s+marina)|economica\s+e\s+popolare|"
+                          r"popolare(?:\s+ed\s+economica|\s+e\s+(?:sovvenzionata|economica))?|e\s+(?:di\s+|gli\s+)?altri\s+tributi\s+indiretti)\b", re.I)
+_CONTRACTS_2006 = re.compile(r",?\s*(?:relativi\s+a|di)\s+lavori,?\s+servizi\s+e\s+forniture(?:\s+in\s+attuazione\s+delle\s+direttive\s+"
+                             r"2004/17/CE\s+e\s+2004/18/CE)?", re.I)
+# "norme di attuazione del codice di procedura penale, di cui al decreto legislativo 28 luglio 1989, n. 271": the act
+# that follows is the one of the rules
+_RULES_OF = re.compile(r"\b(?:regolament\w+|attuazione|attuativ[aei]|esecuzione|coordinamento|transitori[ea])\b(?:(?!\bart(?:icol|\.|t\.))[^;:.])"
+                       r"{0,60}$", re.I)
+_TITLE_OF = re.compile(r"[\s,]*(?:e\s+successiv[ei][^;:.()]{0,40},\s*)?(?:(?:recante|concernente|contenente)\s*:?\s*(?:il\s+)?|"
+                       r"\(?\s*(?:nel|di)\s+seguito\s*:?\s*(?:(?:anche\s+)?(?:denominat|indicat|definit)[oa]\s*:?\s*)?(?:il\s+)?|\(\s*)"
+                       r"(?:nuovo\s+)?[\"\u00ab\u201c]?\s*$", re.I)
+_A_CODE = re.compile(r"\bcodic[ei]\b|\btest[oi]\s+unic[oi]\b", re.I)
+# "«codice ...»: il decreto ...", "«codice ...»: il codice di cui al decreto ..."
+_MEANS = re.compile(r"[\"\u00bb\u201d]?\s*(?::\s*(?:indica\s+)?(?:il\s+)?(?:codice\s+di\s+cui\s+al\s+)?|\(\s*)", re.I)
+# "codice dei contratti pubblici ..., di cui agli articoli 4 e 17 del decreto legislativo 18 aprile 2016, n. 50"
+_ITS_ARTICLES = re.compile(r",?\s*di\s+cui\s+a(?:ll['\u2019]\s*articolo|gli\s+articoli)\s+\d[\d\s,a-z-]{0,40}?\s(?=del\s)", re.I)
+# the number of an article in a list, and the name after the list: "32, [36], da 59 a 65 e 106 del codice dei contratti pubblici"
+_LIST_OF_CONTRACTS = re.compile(r"(?:(?!\bart(?:icol|t?\.)|\blegge\b|\bdecreto\b)[^;:.()]){0,200}?\b(codice\s+dei\s+contratti\s+pubblici)\b", re.I)
+
+
+def titled(t: str, s: int):
+    """The act whose title starts at s: "decreto legislativo 18 aprile 2016, n. 50 (Codice dei contratti pubblici)"."""
+    before = [m for m in _ACT.finditer(t, max(0, s - 200), s)]
+    return before[-1] if before and _TITLE_OF.fullmatch(t, before[-1].end(), s) else None
+
+
+def coded_act(t: str, s: int, e: int, key: str, ctx):
+    """The act the words mean where a link on t[s:e], a code's name, goes to key: key itself, another act, OUTSIDE or
+    UNRES. The act named right after the name decides, or the one whose title the name is."""
+    end, other = e, _OTHER_TITLE.match(t, e)
+    full = _CONTRACTS_2006.match(t, e) if key == CONTRACTS[2006] else None
+    if other or full:
+        end = (other or full).end()
+    named = None
+    link = _LINK.match(t, end) or _MEANS.match(t, end)
+    if link:
+        if _CODE_2023.match(t, link.end()):
+            return CONTRACTS[2023]
+        named = _ACT.match(t, link.end())
+    elif key == CONTRACTS[2006]:
+        link = _ITS_ARTICLES.match(t, end)
+        named = link and _ACT.match(t, link.end())
+        aid = named and _from_match(named)
+        if not (named and resolve_key(aid.kind, aid.date, aid.year, aid.number) in CONTRACTS.values()):
+            named = None
+    named = named or titled(t, s)
+    if named is not None:
+        aid = _from_match(named)
+        k = resolve_key(aid.kind, aid.date, aid.year, aid.number)
+        date, number = key.split(":")[1].split(";")
+        if str(aid.number) == number or k is None and aid.date == date:
+            return key  # the code itself, or a slip in the date or in the number
+        k = k or resolve_key(aid.kind, None, (aid.date or "")[:4], aid.number)
+        if k not in CONTRACTS.values() and _RULES_OF.search(t, max(0, s - 160), s):
+            return key  # the act of the rules that carry the code out
+        if aid.kind == "legge" or k and not _A_CODE.search(IX["acts"][k].title or ""):
+            return key  # "la riforma del codice di procedura penale, di cui al decreto legislativo n. 150 del 2022", or
+            # the law that delegates a code
+        return k or OUTSIDE
+    if other:
+        return UNRES
+    if key == CONTRACTS[2006] and not full and not _CONTRACTS_2006.search(t, s, e) and (ctx.act.get("date") or "") >= CONTRACTS_SHARED:
+        return UNRES  # the name of three codes
+    return key
+
+
+def coded_links(t: str, tags: list, ctx) -> list:
+    """The links of a comma, those on the name of a code sent to the act that the words around it say. A link whose words
+    name an act by its number stays as it is."""
+    out = []
+    for s, e, h in tags:
+        key, frag, info = href_act(h)
+        if key in IX["acts"] and not _ACT.search(t, s, e):
+            new, name = key, None
+            for name in _CODE_NAME.finditer(t, s, e):
+                pass
+            if name is not None and not re.search(r"\d", t[name.end():e]):
+                new = coded_act(t, name.start(), e, key, ctx)
+            elif name is None and key == CONTRACTS[2006]:
+                name = _LIST_OF_CONTRACTS.match(t, e)
+                new = coded_act(t, name.start(1), name.end(), key, ctx) if name else key
+            if new == key == CPP and (ctx.act.get("date") or "") < CPP_IN_FORCE:
+                # before 24 October 1989 "codice di procedura penale" is the 1930 code, unless the words name an act
+                # of 1988 or later with it, or say "nuovo" since the law that delegated the code of 1988
+                link = name and _LINK.match(t, e)
+                act = link and _ACT.match(t, link.end()) or name and titled(t, name.start())
+                aid = act and _from_match(act)
+                to_come = name and (ctx.act.get("date") or "") >= CPP_DELEGATED and re.search(r"\bnuovo\s+$", t[:name.start()], re.I)
+                if not (to_come or act and str(aid.date or aid.year) >= "1988"):
+                    new = OLD_CPP
+            if new != key:
+                h = f"={new}|{frag}|{info}"
+        out.append([s, e, h])
+    return out
 
 
 def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
@@ -422,10 +539,11 @@ def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
         if am:
             # "codice ..., di cui al decreto legislativo ...": the decree decides; but an acronym names one
             # act, so in "articolo 106 TUB, di cui alla legge 23 novembre 1939" the law is another act's
-            link = None if _ACRONYM.search(am.group(0)) else cite_link(t, am.end())
+            other = _OTHER_TITLE.match(t, am.end())
+            link = None if _ACRONYM.search(am.group(0)) else cite_link(t, other.end() if other else am.end())
             if link:
                 return link
-            if kdn is None:
+            if kdn is None or other:  # "testo unico della finanza locale" is not the one of finance
                 return UNRES, ("named", am.group(0)), am.end()
             key = dated_code(f"{kdn[0]}:{kdn[1]};{kdn[2]}", ctx)
             if key == UNRES:
@@ -453,6 +571,9 @@ def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
                 return COST(), ("named", "Cost."), am.end()
             if key == SELF:
                 return SELF, ("named", am.group(0)), am.end()
+            link = cite_link(t, am.end()) if key in EARLIER_CODE or key == CPP else None
+            if link:
+                return link  # "codice civile approvato con regio decreto 25 giugno 1865, n. 2358"
             key = dated_code(key, ctx)
             if key == UNRES:
                 return UNRES, ("earlier code", am.group(0)), am.end()  # a 1914 "Codice di procedura civile": 1865's
@@ -539,12 +660,10 @@ def comma_of(gap: str):
         gap = gap[:stop.start()]
     m = _COMMI_TXT.search(gap)
     if m and (not _COMMA_TXT.search(gap) or m.start() < _COMMA_TXT.search(gap).start()):
-        r = comma_rank(m.group(2))
-        return (int(m.group(1)), r) if r else None
+        return parse_comma(*m.groups())
     m = _COMMA_TXT.search(gap)
     if m:
-        r = comma_rank(m.group(2))
-        return (int(m.group(1)), r) if r else None
+        return parse_comma(*m.groups())
     c = cite._comma(gap or "")
     return (c, 1) if c and c > 0 else None
 
@@ -649,7 +768,11 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
             continue  # Normattiva tagged the wrong words
         if hit:
             for c in hit:
-                if c["key"] == key:
+                if h.startswith("=") and c["key"] == key:
+                    if key != UNRES:  # the link said another act: it confirms nothing, and its comma holds if its words say it
+                        c["how"] = ("words>tag", f"{c['how'][0]} vs {info}")
+                        c["comma"] = c["comma"] or (comma_of(t[s:e]) if comma else None)
+                elif c["key"] == key:
                     c["how"] = ("tag+text", c["how"][0])
                     c["comma"] = c["comma"] or comma
                 elif c["how"][0] in ("bare",) and c["key"] == SELF:
@@ -731,13 +854,25 @@ def whole_links(t: str, tags: list) -> list:
 _FULL_NAME = re.compile(r"(?:\s+relativi\s+a\s+lavori,\s+servizi\s+e\s+forniture)?" + _LINK.pattern, re.I)
 
 
+_SAME_ITEM = re.compile(r"[^;.\d\n]{0,80}")  # what may stand between the name of a code and the act that says which one it is
+
+
 def named_twice(t: str, links: list) -> list:
     """The links of whole_links, where a short name and the full one after it are one link: "[Codice dei contratti
     pubblici], di cui al [decreto legislativo 12 aprile 2006, n. 163]" names the act once (#10). The short name is
     a link with no number in its words; only "di cui al", "approvato con" and the like stand between the two, and
-    both give the same act. Where they give two acts, both links stay."""
+    both give the same act. Where they give two acts, both links stay. A link that coded_links sent to the act the words
+    name is one with the link on that act, before or after it in the same item: "[Codice dei contratti pubblici]: indica
+    il [decreto legislativo 18 aprile 2016, n. 50], recante il [codice dei contratti pubblici]" (#42)."""
     out = list(links)
-    for link in links:
+    for link in [x for x in links if x[3].startswith("=")]:
+        pieces, s, e, h = link
+        full = next((x for x in out if not x[3].startswith("=") and href_act(x[3])[:2] == href_act(h)[:2]
+                     and _SAME_ITEM.fullmatch(t, min(e, x[2]), max(s, x[1]))), None)
+        if full:  # it stands where the act is named: what the words before the code's name say may be of another act
+            out[out.index(full)] = (pieces + full[0], *full[1:])
+            out.remove(link)
+    for link in list(out):
         pieces, s, e, h = link
         name = not re.search(r"\d", t[s:e])
         full = next((x for x in out if name and _FULL_NAME.fullmatch(t, e, max(e, x[1]))), None)
@@ -773,7 +908,10 @@ def own_has(ctx: Ctx, d) -> bool:
 def record_mentions(ctx: Ctx, ci: int, t: str, tags: list) -> None:
     for s, e, h in tags:
         key, frag, info = href_act(h)
-        ctx.mentions.append((ci, s, key, info.split(":")[0] if ":" in info else ""))
+        # a code's name does not say "regio decreto": the 1930 code is named by its number or not at all. A name left
+        # unresolved keeps the kind of its link, and "medesimo decreto legislativo" after it stays unresolved
+        kind = info if key == UNRES or not h.startswith("=") else "" if key == OLD_CPP else key
+        ctx.mentions.append((ci, s, key, kind.split(":")[0] if ":" in kind else ""))
     for m in _ACT.finditer(t):
         aid = _from_match(m)
         key = resolve_key(aid.kind, aid.date, aid.year, aid.number) or OUTSIDE
@@ -885,8 +1023,6 @@ def check(ref: dict, ctx: Ctx) -> tuple:
                 self_part = 0
         if how and _WRONG_KIND(ctx, how):
             return "unresolved", "quoted text"  # "presente legge" in a decree: words of the law it amends
-    elif key == CPP and (ctx.act.get("date") or "") < CPP_IN_FORCE:
-        key = ref["key"] = OLD_CPP  # before 24 October 1989 "codice di procedura penale" is the 1930 code
     ref["target"] = key
     a = IX["acts"].get(key)
     if a is None:
@@ -1153,8 +1289,13 @@ def gapless(commi) -> bool:
     """The article's commi are numbered 1, 2, ... n with no number skipped, and each
     number's bis, ter, ... follow one another: nothing can have been lost between
     them. Normattiva keeps a repealed comma as a stub, so a gap is a comma missing
-    from the source (or from our reading of it), not one the law removed."""
-    nums = sorted({k[0] for k in commi})
+    from the source (or from our reading of it), not one the law removed. The commi
+    01, 02, ... an amendment put before one of these, (0, 1), (0, 2), ..., are not
+    part of that count, but each has its place: 01 comes first, 02 after 01 or before
+    comma 2. A 02 with neither may be how the source prints comma 2 ("1.", "02.")."""
+    if any(not n and m != 1 and (m, 1) not in commi and (0, m - 1) not in commi for n, m in commi):
+        return False
+    nums = sorted({k[0] for k in commi if k[0]})
     if nums != list(range(1, len(nums) + 1)):
         return False
     for n in nums:
@@ -1539,14 +1680,15 @@ def process(job) -> tuple:
                     texts = [clean(c["t"]) for c in commi]
                     carried = carried_quotes(texts)
                     ctx.texts = texts
+                    links = [coded_links(texts[ci], c["r"], ctx) for ci, c in enumerate(commi)]
                     for ci, c in enumerate(commi):
-                        record_mentions(ctx, ci, texts[ci], c["r"])
+                        record_mentions(ctx, ci, texts[ci], links[ci])
                     leads = list_leads(commi, texts)
                     for ci, c in enumerate(commi):
                         t = texts[ci]
                         if not t or not re.search(r"\d", t) or _STUB_TEXT.match(t):
                             continue  # a stub ("Art. 3. DECRETO DECADUTO; ...") cites nothing
-                        refs = extract(ctx, ci, t, c["r"])
+                        refs = extract(ctx, ci, t, links[ci])
                         spans = {"quoted text (continued)": carried[ci]} if carried[ci] else {}
                         if leads[ci]:
                             spans[leads[ci]] = [(0, len(t))]
@@ -1555,7 +1697,7 @@ def process(job) -> tuple:
                             if r["how"][0] not in ("bare", "tag", "tag-act") and r["key"] not in (SELF, UNRES, OUTSIDE, None):
                                 ctx.mentions.append((ci, r["span"][0], r["key"], ""))  # "del codice penale"
                         ctx.mentions.sort(key=lambda x: (x[0], x[1]))
-                        for k, s0, s1 in redirected_acts(t, c["r"]):
+                        for k, s0, s1 in redirected_acts(t, links[ci]):
                             # "fanno riferimento a norme del d.lgs n. 29 del 1993 ... il riferimento si
                             # intende effettuato alle corrispondenti disposizioni del presente decreto"
                             o_r.write(json.dumps([key, art.get("e"), c.get("e"), k, None, None,

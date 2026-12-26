@@ -27,6 +27,8 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from desig import comma_place, next_comma  # noqa: E402
 from nordovest import (Blocked, Client, Node, act_key, clean, desig_of,  # noqa: E402
                        norm, now, parse_html, read_log, unique_ids, write_json, write_model, MODEL)
 from gu_catalog import merge_missing  # noqa: E402
@@ -266,17 +268,20 @@ _ORD = ["", "bis", "ter", "quater", "quinquies", "sexies", "septies", "octies", 
 
 
 def _cnum(n: str):
+    """(number, 0 or the place of its bis, ter, ..., whether a zero is before the number: "01.")"""
     m = re.match(r"\s*(\d+)[\s\-]*([a-z]*)", n or "", re.I)
     if not m:
         return None
     suf = m.group(2).lower()
-    return (int(m.group(1)), _ORD.index(suf) if suf in _ORD else (0 if suf == "nonies" else 9))
+    return comma_place(m.group(1), _ORD.index(suf) if suf in _ORD else (0 if suf == "nonies" else 9))
 
 
 def _next(prev, cur) -> bool:
     """Is comma/article number cur a plausible successor of prev?"""
     if prev is None:
         return cur is not None and cur[0] <= 1
+    if cur is not None and prev[2] != cur[2]:
+        return next_comma((prev[0], prev[1] + 1, prev[2]), (cur[0], cur[1] + 1, cur[2]))
     return cur is not None and (cur[0] == prev[0] + 1 and cur[1] == 0 or cur[0] == prev[0] and cur[1] > prev[1])
 
 
@@ -353,7 +358,7 @@ def _articles(lines: list):
             num, h = t[:am.end()].strip(), t[am.end():].strip(" .-\u2013\u2014")
             art = {"e": "", "n": num, "d": desig_of(num), "h": h, "c": []}
             arts.append(art)
-            last_art = (art["d"][0], art["d"][1]) if art["d"] else last_art
+            last_art = (art["d"][0], art["d"][1], False) if art["d"] else last_art
             comma, quoted, nested, depth, straight = None, False, None, 0, False
             # the rubrica may follow on its own line(s): centered ones, or plain
             # ones when a numbered comma comes right after them
@@ -401,7 +406,8 @@ def _articles(lines: list):
                     nested, cm = cur, None
                 else:
                     nested = None
-            elif outer is not None and cur is not None and cur <= outer and comma is not None:
+            elif (outer is not None and cur is not None and cur <= outer and not _next(outer, cur)
+                  and comma is not None):
                 nested, cm = cur, None
         if cm:
             n = t[:cm.end()].strip()

@@ -176,6 +176,14 @@ def test_comma_01_is_not_comma_1():
     assert K.reference_key(_finding(comma="1.")).startswith("decreto:2010-09-10;249~art15~com1->")
     assert K.reference_key(_finding(article="Art. 01.", comma="")).startswith("decreto:2010-09-10;249~art01->")
     assert K.reference_key(_finding(article="Art. 03-bis.", comma="02-ter.")).startswith("decreto:2010-09-10;249~art03-bis~com02-ter->")
+    # the comma named: [0, 1] is comma 01 and [1, 1] comma 1 (#11)
+    assert K.reference_key(_finding(target_comma=[0, 1])).endswith("->legge:1997-12-27;449~art51~com01")
+    assert K.reference_key(_finding(target_comma=[1, 1])).endswith("->legge:1997-12-27;449~art51~com1")
+    for tc in ([0, 1], [0, 2], [1, 1], [1, 2]):
+        assert K.named(K.reference_key(_finding(target_comma=tc))) == ("legge:1997-12-27;449", "[51, 0, 0, 0]", json.dumps(tc))
+    for label in ("0", "001", "01-bis", "0.1"):  # no key writes these for a comma named
+        with pytest.raises(ValueError):
+            K.named(f"decreto:2010-09-10;249~art15->legge:1997-12-27;449~art51~com{label}")
 
 
 def test_a_label_that_is_not_a_designation_is_kept_in_plain_signs():
