@@ -76,6 +76,18 @@ def test_liguria_akn():
     assert d["annexes"] == ["Allegato A"]
 
 
+def test_liguria_table_printed_twice_in_a_row_is_read_once():
+    """L.r. 14/2003, art. 4: the file holds the table of the comma twice, one right after the other."""
+    row = "<tr><td>\n<ref href=\"/it/legge/regione.liguria/{y}/{n}/main\" id=\"{i}\">l.r. {n}/{y}</ref></td><td>U.P.B. {i}</td></tr>"
+    one = "<table>" + row.format(y=2001, n=23, i=4) + row.format(y=2002, n=27, i=5) + "</table>"
+    again = one.replace("<table>", '<table id="Tabella1" width="100%">').replace('id="4"', 'id="91"')
+    other = "<table>" + row.format(y=2001, n=23, i=4) + "</table>"
+    akn = LIG_AKN.decode().replace("<p>“3. testo citato.”</p>", f"<p>Copertura:{one}{again}{other}</p>").encode()
+    [c, *_] = liguria.parse_akn(akn)["articles"][0]["c"]
+    assert c["t"].count("U.P.B. 5") == 1 and c["t"].count("U.P.B. 4") == 2  # the other table is not the same
+    assert [c["t"][a:b] for a, b, _ in c["r"][1:]] == ["l.r. 23/2001", "l.r. 27/2002", "l.r. 23/2001"]
+
+
 def test_liguria_convert_one():
     leaf = {"top": "legge", "urn": "urn:nir:regione.liguria:legge:2022-04-06;4", "title": "x"}
     a = liguria.convert_one(leaf, LIG_PAGE, LIG_AKN)

@@ -26,6 +26,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
+from copies import law_once  # noqa: E402
 from desig import label_of_num, parse_desig  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -515,7 +516,7 @@ def write_model(region: str, records: list) -> str:
     tmp = out + ".part"
     with gzip.open(tmp, "wt", encoding="utf-8") as f:
         for r in sorted(records, key=lambda r: (r["date"], _numkey(r["number"]))):
-            f.write(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n")
+            f.write(json.dumps(law_once(r), ensure_ascii=False, separators=(",", ":")) + "\n")
     os.replace(tmp, out)
     return out
 

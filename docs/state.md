@@ -31,6 +31,12 @@ before the citing act and take effect after it (see "Timing").
 - References are read only in the commi in force of live acts: not in repeal stubs, not in
   Normattiva's editorial notes, not in the notes the Gazzetta Ufficiale prints after an act, not in
   preambles ("Visto ...").
+- What stands twice is read once ([#10](https://github.com/ls-lorenzo97/lean-italian-law/issues/10)): a run
+  of commi that the export prints again right after itself (D.P.R. 315/1997, artt. 2 and 6;
+  tools/copies.py), and an act named by a short name and then by its full one, with a link on each
+  ("Codice dei contratti pubblici, di cui al decreto legislativo 12 aprile 2006, n. 163";
+  tools/state/refs.py). Two versions of an article whose words differ both stay (d.lgs. 259/2003,
+  art. 11): the export does not say which one is in force.
 - A reference is judged only when its words name one act and one provision: type, date and number,
   a named code ("del TUF", "del codice civile"), or a bare number inside the act itself. A reference
   the extractor cannot pin down is set aside as unresolved and never reported.
@@ -49,7 +55,7 @@ Corpus: 204,770 acts (80,720 live, 121,616 repealed in full, 1,725 decree-laws l
 | cites a comma the article does not have | 0 | 0 | 169 | 169 | 162 | 121 |
 | **all faults** | **420** | **21,322** | **1,391** | **23,133** | **16,985** | **11,319** |
 
-The faults sit in 7,310 live acts. Judged references: 558,913 (424,898 to an article that is there, and to its comma where the article's commi are numbered without doubt, 92,205 to a live act as a whole).
+The faults sit in 7,310 live acts. Judged references: 557,883 (424,895 to an article that is there, and to its comma where the article's commi are numbered without doubt, 91,198 to a live act as a whole).
 
 541 of the faults cite a text whose repeal was enacted before the citing act. Read in the text in force on the citing act's date (data/state-vigenza.json), 419 were already out of force (born broken), 118 were still in force (the repeal took effect later: broken later) and 4 are left without a timing.
 
@@ -57,8 +63,8 @@ Reported apart, not in the headline:
 
 | Tier | Result | References | Citing provisions |
 |---|---|--:|--:|
-| cured: the dead text is cited, but a clause of the law redirects the reference | cites an act repealed in full | 6,847 | 4,729 |
-| cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed article | 1,219 | 973 |
+| cured: the dead text is cited, but a clause of the law redirects the reference | cites an act repealed in full | 6,843 | 4,728 |
+| cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed article | 1,217 | 973 |
 | cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed comma | 75 | 74 |
 | spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites an act repealed in full | 2,592 | 1,548 |
 | spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites a repealed article | 851 | 768 |
@@ -74,10 +80,10 @@ Reported apart, not in the headline:
 | repeal in doubt: Normattiva marks the cited provision as repealed, but its own note leaves part of it in force, starts the repeal from an event it does not date, or says the repealing provision was struck down (data/state-repeal-reviews.json) | cites a repealed article | 29 | 28 |
 | repeal in doubt: Normattiva marks the cited provision as repealed, but its own note leaves part of it in force, starts the repeal from an event it does not date, or says the repealing provision was struck down (data/state-repeal-reviews.json) | cites a repealed comma | 10 | 9 |
 | lapsed: mostly deliberate references within chains of reiterated decree-laws | cites a decree-law that lapsed unconverted | 165 | 134 |
-| probable: Normattiva's own data disagree with themselves | cites an act Normattiva lists as repealed but still serves as in force | 3,787 | 2,853 |
+| probable: Normattiva's own data disagree with themselves | cites an act Normattiva lists as repealed but still serves as in force | 3,773 | 2,853 |
 | unconfirmed: the article or comma is absent from Normattiva's text, but a reading did not confirm the reference is wrong (data/state-reviews.json) | cites a comma the article does not have | 80 | 71 |
 
-Of the 8,141 cured references, 6,080 are covered by the plain words of their redirect clause; for 2,061 the clause sets a condition, or can be read more narrowly, and that was not checked reference by reference (data/state-cures.json).
+Of the 8,135 cured references, 6,076 are covered by the plain words of their redirect clause; for 2,059 the clause sets a condition, or can be read more narrowly, and that was not checked reference by reference (data/state-cures.json).
 
 | Read in full | References read | Confirmed | Not confirmed |
 |---|--:|--:|--:|
@@ -100,7 +106,7 @@ Dates (tools/state/dates.py): 331 of the 15,028 faults whose target names an art
 |---|--:|--:|--:|
 | the date is wrong: no act has that date and number, and the one act held under that number and year has another day or month | 3,622 | 2,579 | 2,520 |
 
-Of these, 1,024 name another type than the act held there, too. For 389 the index holds one act of the cited type made on the cited day under another number, so the number may be what is wrong; for 572, one with the cited number and day in a year at most ten years off. Checked: 445,430 citations by type, date and number. Set aside, not counted: 2,060 name the date and number of an act of another type; 1,244 are written in capitals (the titles that lists of acts to repeal quote); 40 have a number whose digits run on past those read ("n. 1.350", "n. 24-10"); 450 name a number and year under which Normattiva holds no act; 150 name a year in which the collection had two series of numbers, or its supplementary series; and 15 name a decree of the President of the Council under a number the collection gives an act of another type (the Presidency numbers its internal decrees apart).
+Of these, 1,024 name another type than the act held there, too. For 389 the index holds one act of the cited type made on the cited day under another number, so the number may be what is wrong; for 572, one with the cited number and day in a year at most ten years off. Checked: 445,426 citations by type, date and number. Set aside, not counted: 2,060 name the date and number of an act of another type; 1,244 are written in capitals (the titles that lists of acts to repeal quote); 40 have a number whose digits run on past those read ("n. 1.350", "n. 24-10"); 450 name a number and year under which Normattiva holds no act; 150 name a year in which the collection had two series of numbers, or its supplementary series; and 15 name a decree of the President of the Council under a number the collection gives an act of another type (the Presidency numbers its internal decrees apart).
 
 | Sample | Population (distinct references / groups) | Read | Confirmed | Wilson 95% lower bound |
 |---|--:|--:|--:|--:|
@@ -111,7 +117,7 @@ Of these, 1,024 name another type than the act held there, too. For 389 the inde
 | text:deadline | 58 / 58 | 58 | 58 | 0.938 |
 | text:repeat | 385 / 378 | 60 | 60 | 0.940 |
 | citedate:date | 3,533 / 2,520 | 60 | 59 | 0.911 |
-| cured:act-repealed | 6,650 / 1,727 | 20 | 15 | 0.531 |
+| cured:act-repealed | 6,649 / 1,727 | 20 | 15 | 0.531 |
 | cured:article-repealed | 1,199 / 535 | 20 | 15 | 0.531 |
 | expired:act-repealed | 2,737 / 569 | 40 | 39 | 0.871 |
 | expired:article-repealed | 195 / 141 | 40 | 36 | 0.769 |

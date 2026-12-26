@@ -684,7 +684,7 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
     # whole-act references (no article): links and named acts not used above. A link is left out as
     # used when an article took its act from every piece of it: a piece left over, or a second copy
     # of the link, still names the act, as it did when the pieces were read one by one
-    for pieces, s, e, h in whole_links(t, tags):
+    for pieces, s, e, h in named_twice(t, whole_links(t, tags)):
         if used_tags.issuperset(pieces):
             continue
         key, frag, info = href_act(h)
@@ -724,6 +724,26 @@ def whole_links(t: str, tags: list) -> list:
     for pieces, _ in sorted(links, key=lambda link: min(link[0])):
         worded = [ti for ti in pieces if re.search(r"\w", t[tags[ti][0]:tags[ti][1]])] or pieces
         out.append((pieces, min(tags[ti][0] for ti in worded), max(tags[ti][1] for ti in worded), tags[pieces[0]][2]))
+    return out
+
+
+# between the two names of an act; a link on "codice dei contratti pubblici" leaves out the rest of the 2006 code's name
+_FULL_NAME = re.compile(r"(?:\s+relativi\s+a\s+lavori,\s+servizi\s+e\s+forniture)?" + _LINK.pattern, re.I)
+
+
+def named_twice(t: str, links: list) -> list:
+    """The links of whole_links, where a short name and the full one after it are one link: "[Codice dei contratti
+    pubblici], di cui al [decreto legislativo 12 aprile 2006, n. 163]" names the act once (#10). The short name is
+    a link with no number in its words; only "di cui al", "approvato con" and the like stand between the two, and
+    both give the same act. Where they give two acts, both links stay."""
+    out = list(links)
+    for link in links:
+        pieces, s, e, h = link
+        name = not re.search(r"\d", t[s:e])
+        full = next((x for x in out if name and _FULL_NAME.fullmatch(t, e, max(e, x[1]))), None)
+        if full and href_act(h)[:2] == href_act(full[3])[:2] != (OUTSIDE, ""):
+            out[out.index(full)] = (pieces + full[0], s, full[2], full[3])
+            out.remove(link)
     return out
 
 

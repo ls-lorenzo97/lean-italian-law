@@ -59,6 +59,7 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
+from copies import commi_once  # noqa: E402
 from desig import label_of_num, parse_desig  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -180,7 +181,7 @@ def parse_article(art) -> dict:
         if not t and not cn:
             continue
         commi.append({"n": cn, "e": p.get("eId") or "", "t": t, "r": r})
-    commi = split_merged(split_notes(commi))
+    commi = commi_once(split_merged(split_notes(commi)))
     full = "\n\n".join(_MARK.sub(" ", c["t"]) for c in commi if not c.get("note"))
     a = {"e": art.get("eId") or "", "n": num, "d": d, "h": heading, "c": commi}
     if is_stub(full):

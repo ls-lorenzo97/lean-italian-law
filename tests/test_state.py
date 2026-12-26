@@ -1004,6 +1004,30 @@ def test_the_blank_between_two_pieces_is_any_white_space():
     assert _links(t, "l. 5/1990", "l. 5/1990") == [(_LAW5, "tag-act", "l. 5/1990")] * 2
 
 
+def test_a_short_name_and_the_full_one_after_di_cui_al_are_one_reference():
+    # "Codice dei contratti pubblici, di cui al decreto legislativo 12 aprile 2006, n. 163", a link on each
+    # name, was two equal rows (#10)
+    for said in (", di cui alla ", " di cui alla ", ", approvata con "):
+        t = "Si applica lo statuto dei lavoratori" + said + _NAME5 + ", e il suo regolamento."
+        whole = "statuto dei lavoratori" + said + _NAME5
+        assert _links(t, "statuto dei lavoratori", _NAME5) == [(_LAW5, "tag-act", whole)], said
+    # links to two acts stay two: which of them is right is not for this rule
+    t = "Si applica lo statuto dei lavoratori, di cui alla " + _NAME5 + "."
+    to8 = "/akn/it/act/legge/stato/1991-03-01/8/!main"
+    assert [r[0] for r in _links(t, ("statuto dei lavoratori", to8), _NAME5)] == ["legge:1991-03-01;8", _LAW5]
+    # so do two full names, and a short name that other words part from the full one
+    t = "Si applica la l. 5/1990, di cui alla " + _NAME5 + "."
+    assert len(_links(t, "l. 5/1990", _NAME5)) == 2
+    t = "Si applicano lo statuto dei lavoratori e le norme di cui alla " + _NAME5 + "."
+    assert len(_links(t, "statuto dei lavoratori", _NAME5)) == 2
+    # Normattiva's link leaves out the end of the name of the 2006 code (d.l. 50/2022, art. 26)
+    t = "Si applica il codice dei contratti pubblici relativi a lavori, servizi e forniture di cui alla " + _NAME5 + "."
+    assert [r[:2] for r in _links(t, "codice dei contratti pubblici", _NAME5)] == [(_LAW5, "tag-act")]
+    # an article that took its act from the short name leaves the full one, which still names the act
+    t = "Si applica l'articolo 3 dello statuto dei lavoratori, di cui alla " + _NAME5 + "."
+    assert [r[:2] for r in _links(t, "statuto dei lavoratori", _NAME5)] == [(_LAW5, "tag"), (_LAW5, "tag-act")]
+
+
 def test_whole_links_gives_each_link_once_in_the_order_of_the_source():
     to8 = "/akn/it/act/legge/stato/1991-03-01/8/!main"
     t = "Vedi la l. 5/1990 e la legge 1 marzo 1991, n. 8."
