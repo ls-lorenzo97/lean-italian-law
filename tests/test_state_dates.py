@@ -8,6 +8,7 @@ import csv
 import datetime as dt
 import gzip
 import http.client
+import itertools
 import json
 import os
 import re
@@ -176,7 +177,7 @@ def test_only_a_fault_is_to_read(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(DT, "load_rows", lambda: rows)
     monkeypatch.setattr(sys, "argv", ["dates.py", "--list", "--on", D.isoformat()])
     DT.main()
-    assert capsys.readouterr().out.splitlines() == ["0 references read, 1 to read, D " + D.isoformat(), "fault"]
+    assert capsys.readouterr().out.splitlines() == ["0 references read, 1 to read (1 would ask pages), D " + D.isoformat(), "fault"]
 
 
 def test_every_committed_reading_replays():
@@ -460,7 +461,7 @@ def test_the_annexed_text_of_the_cited_article_in_the_key_is_not_taken_for_the_c
 
 ROW = {"key": "legge:2000-01-01;1~art3->legge:1990-01-01;9~art4", "tier": "fault", "result": "article-repealed",
        "citing": "legge:2000-01-01;1", "article": "Art. 3.", "comma": "", "target": "legge:1990-01-01;9",
-       "d": "[4, 0, 0, 0]", "target_comma": "", "context": ""}
+       "unplaced": "", "d": "[4, 0, 0, 0]", "target_comma": "", "context": ""}
 
 
 @pytest.mark.parametrize("column, part", [
@@ -474,13 +475,30 @@ def test_the_reference_takes_the_text_of_the_cited_article_from_the_findings(col
 
 
 def test_an_article_no_text_of_the_act_has_is_asked_at_the_acts_own_address():
-    # the tools found the article in none of the act's texts (article-missing), so no article of that number they
-    # know can answer in its place, and the act's own address is the only one that could show it. An act repealed
-    # in full is another matter: the tools stopped at the act and chose none of its texts
-    for nothing in (None, ""):
-        assert DT.references([dict(ROW, result="article-missing", target_part=nothing)])[0][1]["target_part"] == 0
-        assert DT.references([dict(ROW, result="act-repealed", target_part=nothing)])[0][1]["target_part"] is None
-    assert DT.references([dict(ROW, result="article-missing", target_part="2")])[0][1]["target_part"] == 2
+    # the tools found the article in none of the act's texts ("missing"), so no article of that number they know can
+    # answer in its place, and the act's own address is the only one that could show it. The result does not matter:
+    # an act repealed in full is asked as one that never had the article (#30)
+    for result, nothing in itertools.product(("article-missing", "act-repealed"), (None, "")):
+        def ref(**over):
+            return DT.references([dict(ROW, result=result, target_part=nothing, **over)])[0][1]
+        assert (ref(unplaced="missing")["target_part"], DT.unasked(ref(unplaced="missing"))) == (0, None)
+        for why in ("ambiguous", "annexed", "unknown", "no articles"):
+            assert (ref(unplaced=why)["target_part"], ref(unplaced=why)["unplaced"]) == (None, why)
+    assert DT.references([dict(ROW, result="article-missing", target_part="2", unplaced="")])[0][1]["target_part"] == 2
+
+
+def test_the_published_rows_say_why_their_article_is_in_no_text():
+    if not os.path.exists(DT.PUBLISHED):
+        pytest.skip("no findings")
+    want = {  # the decree and the regulation annexed to it have an art. 2
+            "legge:1997-12-27;453~art10~com9->regio.decreto:1933-02-06;391~art2": "ambiguous",
+            # "art. 83 del regolamento ... approvato con regio decreto-legge ... n. 405", which only the original text has
+            "legge:1957-07-30;673~artunico->regio.decreto.legge:1925-04-07;405~art83": "annexed",
+            # a law of one article that converted a decree-law: the article is most likely the decree's
+            "legge:1960-07-21;739~art16->legge:1928-07-05;1760~art9": "unknown",
+            # the law has six articles and nothing annexed
+            "decreto.legislativo:1948-01-05;38~art2->legge:1942-06-27;851~art197": "missing"}
+    assert {r["key"]: r["unplaced"] for r in DT.load_rows() if r["key"] in want} == want
 
 
 @pytest.mark.parametrize("run", [["--replay"], ["--replay", "--write"], ["--list"], ["--all"], ["--sample", "1"]])
@@ -489,13 +507,17 @@ def test_findings_that_do_not_say_the_text_of_the_cited_article_stop_every_run(t
     # that reason with no request, and --all would write it for every reference
     for name in ("DATES", "DATES_PAGES"):
         monkeypatch.setattr(F, name, str(tmp_path / os.path.basename(getattr(F, name))))
-    monkeypatch.setattr(DT, "load_rows", lambda: [dict(ROW, target_part="0"), ROW])
     monkeypatch.setattr(DT, "Site", None)
     monkeypatch.setattr(sys, "argv", ["dates.py", *run])
-    with pytest.raises(SystemExit, match="do not say in which text of the cited act the cited article stands") as e:
-        DT.main()
-    # the way out names the tools that make the findings again, the one that writes the published file too
-    assert all("tools/state/" + t in str(e.value) for t in ("refs.py", "findings.py", "gen_lean.py"))
+    # nor has one made before #30 the reason why an article is in no text
+    whole = dict(ROW, target_part="0")
+    for lacks in ("target_part", "unplaced"):
+        old = {k: v for k, v in whole.items() if k != lacks}
+        monkeypatch.setattr(DT, "load_rows", lambda old=old: [whole, old])
+        with pytest.raises(SystemExit, match="do not say in which text of the cited act the cited article stands") as e:
+            DT.main()
+        # the way out names the tools that make the findings again, the one that writes the published file too
+        assert all("tools/state/" + t in str(e.value) for t in ("refs.py", "findings.py", "gen_lean.py"))
     assert os.listdir(tmp_path) == []
 
 
@@ -518,12 +540,20 @@ def test_a_cited_article_the_tools_placed_in_no_text_is_not_asked_at_the_acts_ow
     # of the regulation annexed to it, and the decree's own address can answer with the wrong one
     monkeypatch.setattr(DT, "RAW", str(tmp_path))
     site = DT.Site(offline=True)  # offline with no page: any request would raise
-    got = DT.date_of(dict(REF, target_part=None), site, D)
-    assert got["undated"] == "cited article placed in no text of its act, not read" and site.log == []
-    assert not any(got[c] for c in ("text_from", "words_from", "target_ended", "timing_text", "timing_words"))
-    # the citing article in an annexed text is said first, as before
-    assert DT.date_of(dict(REF, citing_part=3, target_part=None), site, D)["undated"] == (
-        "citing article in an annexed text, not read")
+    for why, said in {"ambiguous": "cited article in more than one text of its act, not read",
+                      "annexed": "cited article in an annexed text of the original act, not read",
+                      "unknown": "cited article taken for one of a text the tools lack or could not read, not read",
+                      "no articles": "cited act of which the tools have no article, not read"}.items():
+        got = DT.date_of(dict(REF, target_part=None, unplaced=why), site, D)
+        assert got["undated"] == said and site.log == []
+        assert not any(got[c] for c in ("text_from", "words_from", "target_ended", "timing_text", "timing_words"))
+        # the citing article in an annexed text is said first, as before
+        assert DT.date_of(dict(REF, citing_part=3, target_part=None, unplaced=why), site, D)["undated"] == (
+            "citing article in an annexed text, not read")
+    # a reference that gives no reason, or one the reader does not know, is the caller's mistake
+    for ref in (dict(REF, target_part=None), dict(REF, target_part=None, unplaced=None), dict(REF, target_part=None, unplaced="x")):
+        with pytest.raises(ValueError, match="does not say why its cited article is in no text"):
+            DT.date_of(ref, site, D)
     # an article of the act's own text is asked at the act's own address, once the citing page is read
     _citing(site)
     with pytest.raises(DT.Refused, match=re.escape("offline and not kept: " + DT.BASE + TU + "~art4!vig=2026-12-10")):
@@ -610,7 +640,7 @@ def test_a_bare_run_reads_nothing(monkeypatch):
         DT.main()
 
 
-@pytest.mark.parametrize("run", [["--sample", "3"], ["--all"]])
+@pytest.mark.parametrize("run", [["--sample", "1"], ["--sample", "3"], ["--all"]])
 def test_a_new_reading_asks_a_page_only_for_an_article_of_the_acts_own_text(tmp_path, monkeypatch, capsys, run):
     # references() takes the text of the cited article from the findings (#25), so a new reading is made again:
     # an article in an annexed text and one placed in no text get their reason with no request, and for an
@@ -618,7 +648,7 @@ def test_a_new_reading_asks_a_page_only_for_an_article_of_the_acts_own_text(tmp_
     def row(n, part):
         return dict(ROW, key=f"legge:2000-01-01;{n}~art3->legge:1990-01-01;9" + ("~ann2" if part == "2" else "") + "~art4",
                     citing=f"legge:2000-01-01;{n}", target_part=part)
-    rows = [row(1, "2"), row(2, ""), row(3, "0")]
+    rows = [row(1, "2"), dict(row(2, ""), unplaced="unknown"), row(3, "0")]
     for name in ("DATES", "DATES_PAGES"):
         monkeypatch.setattr(F, name, str(tmp_path / os.path.basename(getattr(F, name))))
     monkeypatch.setattr(DT, "RAW", str(tmp_path / "raw"))
@@ -629,11 +659,30 @@ def test_a_new_reading_asks_a_page_only_for_an_article_of_the_acts_own_text(tmp_
         DT.main()
     assert str(e.value) == ("stopped after 0 requests: offline and not kept: " + DT.BASE
                             + "urn:nir:stato:legge:2000-01-01;3~art3!vig=2026-12-10")
-    assert capsys.readouterr().out.splitlines()[0] == "0 references read, 3 to read, D 2026-12-10"
+    assert capsys.readouterr().out.splitlines()[0] == "0 references read, 3 to read (1 would ask pages), D 2026-12-10"
     got = {r["key"]: (r["undated"], r["reads"]) for r in DT.load()["references"]}
-    assert got == {rows[0]["key"]: ("cited article in an annexed text, not read", []),
-                   rows[1]["key"]: ("cited article placed in no text of its act, not read", [])}
+    # a sample is drawn from the references that would ask pages, so that N of them are read: the others wait for
+    # --all, which writes their reason (#30)
+    assert got == ({} if run[0] == "--sample" else {
+        rows[0]["key"]: ("cited article in an annexed text, not read", []),
+        rows[1]["key"]: ("cited article taken for one of a text the tools lack or could not read, not read", [])})
     assert DT.load()["pages"] == []
+
+
+def test_a_sample_is_drawn_with_the_seed_from_the_references_that_would_ask_pages(tmp_path, monkeypatch, capsys):
+    for name in ("DATES", "DATES_PAGES"):
+        monkeypatch.setattr(F, name, str(tmp_path / name))
+    rows = [dict(ROW, key=f"{n:02}", target_part="0" if n % 2 else "2") for n in range(60)]
+    monkeypatch.setattr(DT, "load_rows", lambda: rows)
+
+    def draw(*more):
+        monkeypatch.setattr(sys, "argv", ["dates.py", "--list", "--sample", "8", "--on", D.isoformat(), *more])
+        DT.main()
+        head, *keys = capsys.readouterr().out.splitlines()
+        assert head == "0 references read, 60 to read (30 would ask pages), D " + D.isoformat()
+        assert len(keys) == 8 and keys == sorted(keys) and all(int(k) % 2 for k in keys)
+        return keys
+    assert draw() == draw() != draw("--seed", "1")
 
 
 def _kept(raw, url: str, body: bytes) -> None:
@@ -666,7 +715,7 @@ def test_a_reading_that_asked_no_page_is_read_when_its_reason_no_longer_holds(tm
     DT.save({"pages": [], "references": was})
     monkeypatch.setattr(sys, "argv", ["dates.py", "--list"])
     DT.main()
-    assert capsys.readouterr().out.splitlines() == ["2 references read, 1 to read, D 2026-12-10", freed["key"]]
+    assert capsys.readouterr().out.splitlines() == ["2 references read, 1 to read (1 would ask pages), D 2026-12-10", freed["key"]]
     # refused at its first page, it keeps the reading it had
     monkeypatch.setattr(sys, "argv", ["dates.py", "--all"])
     with pytest.raises(SystemExit, match="stopped after 0 requests: offline and not kept: .*2000-01-01;2~art3!vig=2026-12-10"):
@@ -682,7 +731,7 @@ def test_a_reading_that_asked_no_page_is_read_when_its_reason_no_longer_holds(tm
     capsys.readouterr()
     monkeypatch.setattr(sys, "argv", ["dates.py", "--list"])
     DT.main()
-    assert capsys.readouterr().out.splitlines() == ["2 references read, 0 to read, D 2026-12-10"]
+    assert capsys.readouterr().out.splitlines() == ["2 references read, 0 to read (0 would ask pages), D 2026-12-10"]
 
 
 def test_no_committed_reading_asked_the_acts_own_address_for_an_article_placed_elsewhere():
@@ -793,6 +842,11 @@ def test_the_numbers_line_counts_the_readings_of_other_rows_apart(monkeypatch):
                                             "(data/state-dates.jsonl): 0 asked Normattiva's article pages, and 0 of "
                                             "them have the day the cited provision ended. 2 readings are in no row of "
                                             "the findings.")
+    # the reasons why an article is in no text, of the faults that take dates (#30)
+    none = [dict(base, key="f", unplaced="unknown"), dict(base, key="g", unplaced="missing"), dict(base, key="h", unplaced="unknown"),
+            dict(base, key="i", unplaced="missing", tier="expired")]
+    assert report.dates_read(rows + none).endswith(" 3 of the 5 name an article the tools placed in no text of its act: 2 "
+                                                   "`unknown`, 1 `missing` (see \"Dates\").")
     monkeypatch.setattr(F, "load_dates", lambda: {})
     assert report.dates_read(rows) == ""
     monkeypatch.setattr(F, "load_dates", lambda: {"a": {"target_ended": None, "asked": 1}})
@@ -818,7 +872,7 @@ def test_a_reading_of_a_reference_reported_apart_that_asked_no_page_is_made_agai
     monkeypatch.setattr(DT, "load_rows", lambda: rows)
     monkeypatch.setattr(sys, "argv", ["dates.py", "--list"])
     DT.main()
-    assert capsys.readouterr().out.splitlines() == ["2 references read, 1 to read, D " + D.isoformat(), "read"]
+    assert capsys.readouterr().out.splitlines() == ["2 references read, 1 to read (1 would ask pages), D " + D.isoformat(), "read"]
 
 
 def test_the_page_says_how_many_references_the_day_of_the_repeal_times_and_which_the_note_got_wrong():

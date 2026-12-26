@@ -86,7 +86,7 @@ Of the 8,141 cured references, 6,080 are covered by the plain words of their red
 
 12 of the confirmed references sit in a spent or expired provision and are reported apart, not as faults.
 
-Dates (tools/state/dates.py): 331 of the 15,028 faults whose target names an article have a reading (data/state-dates.jsonl): 254 asked Normattiva's article pages, and 223 of them have the day the cited provision ended; 77 asked no page, and say why. 29 more readings are of references reported apart.
+Dates (tools/state/dates.py): 331 of the 15,028 faults whose target names an article have a reading (data/state-dates.jsonl): 254 asked Normattiva's article pages, and 223 of them have the day the cited provision ended; 77 asked no page, and say why. 29 more readings are of references reported apart. 291 of the 15,028 name an article the tools placed in no text of its act: 108 `unknown`, 96 `annexed`, 45 `ambiguous`, 42 `missing` (see "Dates").
 
 2,035 references are timed by the day a reading says the cited text ended, not by the date of the act today's note names: every reference to a provision takes the day a reading of one of them gives. 49 of them have no timing all the same: their words were put in by a later act, or the text has no note of a repeal. In 160 that day comes before the note's date: an earlier repeal, or one with effect from an earlier day. 4 of these were born broken, which the note's date does not show: the text was gone when the citing act was made.
 
@@ -374,33 +374,38 @@ for a fault that has none.
 
 A row carries no date at all when the cited words are not found on the citing page (the page is not
 shown to be the citing text), when either article stands in an annexed text (the reader does not yet
-build Normattiva's address of one), when the cited article is one of an act repealed in full that
-the tools placed in no text of it, and when a cited comma stands in a version that numbers no comma
+build Normattiva's address of one), when the tools placed the cited article in no text of its act for
+a reason other than that no text has it, and when a cited comma stands in a version that numbers no comma
 (the end of that version is the article's, and the comma may have gone before it).
 
 A page is asked only at an act's own address. The key says in which text the citing article stands,
 the findings say it of the cited one (`target_part`, #14), and `references()` takes it from them
-(#25). Where the tools placed the cited article in no text there are two cases. The row *cites an
-article the act never had*: no text of the act has the article, the act's own address is the only
-one that could show it, and is asked. Or the row cites an act repealed in full, where the tools stop
-at the act and do not judge the article: the article is not read. The findings do not say why no
-text was chosen there, and there are three reasons (`choose_part` in `tools/state/refs.py`):
+(#25). Where the tools placed the cited article in no text of its act, the `unplaced` column says why
+(#30), by the word `place()` in `tools/state/refs.py` gives it:
 
-- The article stands in more than one text of the act. "Art. 2 del regolamento approvato con regio
-  decreto 6 febbraio 1933, n. 391": the decree has an art. 2 and the regulation annexed to it has
-  one, and the act's own address can answer with the one that is not cited.
-- The tools take the article for one of a text they could not read: an annex they could not split,
-  an article whose number they could not read, or a text the act approves of which the model has no
-  article. Where Normattiva keeps that text is not known.
-- No text of the act has the article, as with an article the act never had. These would be asked at
-  the act's own address if the findings told the three apart.
+- `missing`: no text of the act has the article. The act's own address is the only one that could show
+  it, and is asked. It is so of every row that *cites an article the act never had*, and of some that
+  cite an act repealed in full, where the tools stop at the act and do not judge the article. For words
+  that name the citing act itself ("presente regolamento") the text meant is the one they stand in.
+- `ambiguous`: the article stands in more than one text of the act, and is not read. "Art. 2 del
+  regolamento approvato con regio decreto 6 febbraio 1933, n. 391": the decree has an art. 2 and the
+  regulation annexed to it has one, and the act's own address can answer with the one that is not cited.
+- `annexed`: the article stands in a text annexed to the original of the act, and is not read. The stub
+  that Normattiva serves of a repealed act often lacks its annexes; the export of the acts repealed in
+  full has them (`legge:1957-07-30;673~artunico->regio.decreto.legge:1925-04-07;405~art83`: the
+  personnel regulation that r.d.l. 405/1925 approved). The tools do not say which annex it is.
+- `unknown`: the tools take the article for one of a text they do not have, and it is not read: one of
+  an annex they could not split, one whose number they could not read, or one beyond the last article
+  of an act that has three or fewer. Such an act may approve a text that the source does not serve, or
+  be the law that converted a decree-law ("Conversione in legge ..."), and then the article is most
+  likely the decree's, where the tools do not look for it.
+- `no articles`: the tools read no article of the act, and the article is not read. No row of state law
+  has it today.
 
-They do not, so none is asked. When #25 was made the findings had 266 such rows, and the tools'
-choice made again on the model gave 43 of the first kind, 193 of the second and 30 of the third. All
-193 were of a text the act approves: the act's own text has at most three articles, the cited number
-is beyond the last of them, and the model has no article of any other text of the act. A reading
-that asked no page says why, and `--sample` and `--all` make it again once a page would be asked for
-it.
+The numbers at the top of this page say how many faults have each. A reading that asked no page says
+why, and is made again once a page would be asked for it. `--list` and the runs say how many of the
+references to read would ask pages. `--sample N` draws from these only, so that N references are read
+on Normattiva; `--all` writes the reason of the others too.
 
 Before #25 the reader asked the act's own address whatever the text. Of the 331 readings of rows
 that were faults then, 29 had been made that way: 21 of an article in an annexed text and 8 of one in
@@ -512,14 +517,17 @@ annexed to it. It is the text the tools found the article in (`choose_part` in
   other annexed text that has it, and not in the act's own articles. Where two annexed texts of an
   act have one name, the words of the second are taken to stand in the first.
 - Where the tools stop at the status of the act (it is repealed or lapsed as a whole, or listed as
-  repealed) the article is not judged, but it is placed by the first rule.
+  repealed) the article is not judged, but it is placed by the first rule. The annexed texts are those
+  of the stub Normattiva serves. An article that only an annex of the original text has is placed in
+  none, and nor is one that such an annex has too where the act itself has three articles or fewer.
 
 The column is empty where the tools placed the article in no text: a missing article; an act the
 index holds no text of; and, for an act they stop at, an article no text of the act has (the text a
-decree approves may not be held), one they do not choose a text for, and one of an annex they could
-not split into articles or whose number they could not read. It is empty too where the reference
-names an act and no article. The key writes an article placed in no text as it writes the act's
-own: the column tells the two apart.
+decree approves may not be held), one they do not choose a text for, one of an annex of the original
+text, and one of an annex they could not split into articles or whose number they could not read. The
+`unplaced` column says which of these it is (see "Dates"). Both columns are empty where the reference
+names an act and no article. The key writes an article placed in no text as it writes the act's own:
+the columns tell the two apart.
 
 `#N` is written where the comma names the same provision more than once, and says which time the row
 is, in the order of the words. Every reference the tools read as naming that provision counts,

@@ -16,8 +16,8 @@
                                                         and --write keeps it as it is.
                                                         With nothing changed the files stay as they were,
                                                         byte for byte.
-  python3 -I tools/state/dates.py --sample 300          read a sample of the references to read
-                                                        (seed 20261213 unless --seed)
+  python3 -I tools/state/dates.py --sample 300          read a sample of the references to read that
+                                                        would ask pages (seed 20261213 unless --seed)
   python3 -I tools/state/dates.py --all                 read every reference to read
   python3 -I tools/state/dates.py --list                only list the references to read
 
@@ -33,18 +33,16 @@ published file needs none, since findings.py reads the committed readings.
 A page is asked only at an act's own address. The findings say in which text of the cited act the cited
 article stands (target_part, #14; the key says it of the citing one), and references() takes it from them
 (#25). An article in an annexed text is not read: Normattiva addresses an annexed text as "<act>:N~artA",
-and that the model's ~annN is its :N is not shown. Where the tools placed the cited article in no text,
-two cases. The result is article-missing: no text of the act has the article, the act's own address is the
-only one that could show it, and is asked. Any other result (today only act-repealed, where the tools stop
-at the act and do not judge the article): the article is not read. The findings do not say why no text
-was chosen there (choose_part in refs.py). The article stands in several texts of the act, and the act's
-own address can answer with one that is not cited; or the tools take it for an article of a text they
-could not read or the model lacks, and where Normattiva keeps that text is not known; or no text has the
-article, as with article-missing. The last would be asked if the findings told the three apart: they do
-not, so none is.
-A reading that asked no page says why (unasked), and --sample and --all make it again once a page would be
-asked for it.
-A findings file that has no target_part (made before #14) stops every run.
+and that the model's ~annN is its :N is not shown. Where the tools placed the cited article in no text the
+findings say why (unplaced, #30; place() in refs.py). "missing": no text of the act has the article, the act's
+own address is the only one that could show it, and is asked. For the other reasons it is not read.
+"ambiguous": it stands in several texts of the act, and the act's own address can answer with one that is not
+cited. "annexed": it stands in a text annexed to the original of the act. "unknown": the tools take it for an article of a text they could not read or the model lacks, and where
+Normattiva keeps that text is not known. "no articles": the model has no article of the act.
+A reading that asked no page says why (unasked), and is made again once a page would be asked for it.
+--list and the runs say how many of the references to read would ask pages; --sample draws from these only,
+and --all also writes the reason of the others.
+A findings file that has no target_part (made before #14) or no unplaced (before #30) stops every run.
 
 timing (findings.py) compares the citing act's date with the date of the repealing act. That is the
 day the citing act was made and the day the repealing act was signed; neither is the day a text took
@@ -118,7 +116,11 @@ _COMMA_NOTE = r"COMMA\s+(?:ABROGATO|SOPPRESSO)(?:" + _CAPS + r"*?N\.\s*\d+|" + _
 TIMING = {"ended_after_source": "broken later", "ended_before_source": "born broken",
           "ended_on_source_date": "same day", "printed_after_source": "not printed on that day"}
 UNLOCATED = "the cited comma can't be told apart: the cited page numbers no comma"
-NO_TEXT = "cited article placed in no text of its act, not read"
+NO_TEXT = {  # why the tools placed the cited article in no text of its act (unplaced in the findings, #30)
+    "ambiguous": "cited article in more than one text of its act, not read",
+    "annexed": "cited article in an annexed text of the original act, not read",
+    "unknown": "cited article taken for one of a text the tools lack or could not read, not read",
+    "no articles": "cited act of which the tools have no article, not read"}
 
 
 class Refused(Exception):
@@ -352,17 +354,20 @@ def walk_back(src, urn, article, start, holds):
 def unasked(ref: dict):
     """Why no page is asked for a reference, or None where its pages are asked. Normattiva addresses an annexed
     text as "<act>:N~artA"; that our ~annN is its :N is not shown, and the act's own address serves another
-    article. An article the tools placed in no text (target_part None, see references) may stand in more than
-    one: r.d. 391/1933 has an art. 2 and the regulation annexed to it has one, "art. 2 del regolamento approvato
-    con regio decreto ..." is the regulation's, and the decree's own address is not shown to answer with it. A
-    reference says both texts. One that lacks either is the caller's mistake, and says which (ValueError)."""
+    article. An article the tools placed in no text (target_part None, see references) has its reason (NO_TEXT).
+    It may stand in more than one: r.d. 391/1933 has an art. 2 and the regulation annexed to it has one, "art. 2 del
+    regolamento approvato con regio decreto ..." is the regulation's, and the decree's own address is not shown to
+    answer with it. A reference says both texts, or why it lacks the cited one. One that does not is the caller's
+    mistake, and says which (ValueError)."""
     try:
         citing, cited = ref["citing_part"], ref["target_part"]
     except KeyError as e:
         raise ValueError(f"the reference does not say its {e.args[0]}") from None
     if citing or cited:
         return ("citing" if citing else "cited") + " article in an annexed text, not read"
-    return NO_TEXT if cited is None else None
+    if cited is None and ref.get("unplaced") not in NO_TEXT:
+        raise ValueError(f"the reference does not say why its cited article is in no text: {ref.get('unplaced')!r}")
+    return NO_TEXT[ref["unplaced"]] if cited is None else None
 
 
 def date_of(ref: dict, src, D: dt.date) -> dict:
@@ -497,22 +502,20 @@ def references(rows: list) -> list:
     whatever its tier: pages are asked for the faults only (findings.dated), and main sees to it. The text of
     the citing article is in the key; the text of the cited one is the finding's target_part: a number in the
     model, its text in the published file ("0" is the act's own articles there, "" no text). Where the tools
-    placed the article in no text: 0 if the result is article-missing (no text of the act has the article, and
-    the act's own address is the only one that could show it), None for any other result (today act-repealed
-    only: the findings do not say whether the article is in several texts, in one the tools could not read or
-    the model lacks, or in none)."""
+    placed the article in no text it is 0 if no text of the act has the article ("missing"), since the act's own
+    address is the only one that could show it, and None otherwise, with the reason in unplaced."""
     out = []
     for r in filter(findings.datable, rows):
         d, tc = findings._list(r["d"]), findings._list(r.get("target_comma"))
         part = re.search(r"~ann(\d+)", r["key"].partition("->")[0])
-        target_part = r.get("target_part")
+        target_part, unplaced = r.get("target_part"), r.get("unplaced") or None
         if target_part in (None, ""):
-            target_part = 0 if r["result"] == "article-missing" else None
+            target_part = 0 if unplaced == "missing" else None
         out.append((r["key"], {"citing_urn": "urn:nir:stato:" + r["citing"], "citing_article": findings._article(r["article"]),
                         "target_urn": "urn:nir:stato:" + r["target"], "target_article": findings._designation(d),
                         "comma": findings._comma(tc), "words": words_of(r.get("context") or "", str(d[0])),
                         "citing_part": int(part.group(1)) if part else None,
-                        "target_part": None if target_part is None else int(target_part)}))
+                        "target_part": None if target_part is None else int(target_part), "unplaced": unplaced}))
     return out
 
 
@@ -635,10 +638,11 @@ def main() -> None:
     ap.add_argument("--write", action="store_true", help="with --replay: write the readings decided again")
     a = ap.parse_args()
     doc, rows = load(), load_rows()
-    if any("target_part" not in r for r in rows):
-        sys.exit("the findings do not say in which text of the cited act the cited article stands (target_part, #14): "
-                 "they were made before it, and every cited article would be taken for one placed in no text; make "
-                 "them again (tools/state/refs.py, tools/state/findings.py, tools/state/gen_lean.py)")
+    if any(c not in r for r in rows for c in ("target_part", "unplaced")):
+        sys.exit("the findings do not say in which text of the cited act the cited article stands (target_part, #14), or "
+                 "why it is in none (unplaced, #30): they were made before it, and an article would be taken for one "
+                 "placed in no text; make them again (tools/state/refs.py, tools/state/findings.py, "
+                 "tools/state/gen_lean.py)")
     refs = references(rows)
     dated_now, any_row = {k for k, _ in refs}, {r["key"] for r in rows}
     orphans = [r["key"] for r in doc["references"] if r["key"] not in any_row]
@@ -673,10 +677,11 @@ def main() -> None:
     # a reading that asked no page says why none was asked: once the reason no longer holds it is made again
     todo = [x for x in refs if (x[0] in faults if x[0] not in have else
                                 not have[x[0]]["reads"] and unasked(x[1]) is None)]
+    asks = [x for x in todo if unasked(x[1]) is None]
+    print(len(have), "references read,", len(todo), f"to read ({len(asks)} would ask pages), D", D)
     if a.sample:
-        order = {k: i for i, (k, _) in enumerate(todo)}
-        todo = sorted(random.Random(a.seed).sample(todo, min(a.sample, len(todo))), key=lambda x: order[x[0]])
-    print(len(have), "references read,", len(todo), "to read, D", D)
+        order = {k: i for i, (k, _) in enumerate(asks)}
+        todo = sorted(random.Random(a.seed).sample(asks, min(a.sample, len(asks))), key=lambda x: order[x[0]])
     if a.list:
         for k, _ in todo:
             print(k)

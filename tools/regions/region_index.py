@@ -194,7 +194,7 @@ def build() -> dict:
 def load() -> dict:
     with open(INDEX, "rb") as f:
         ix = pickle.load(f)
-    ix["acts"] = {k: stix.Act._make(a) for k, a in ix["acts"].items()}
+    ix["acts"] = {k: stix.Act(*a) for k, a in ix["acts"].items()}
     return ix
 
 

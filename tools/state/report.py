@@ -8,6 +8,7 @@ tests/test_state.py checks it matches this output, so the page cannot drift
 from the files it describes. A second block, between <!-- sample --> and
 <!-- /sample -->, gives the sample of results/state/sample.json (tools/state/sample.py).
 """
+import collections
 import csv
 import json
 import os
@@ -132,8 +133,8 @@ def cured_readings(rows: list, cures: dict) -> str:
 
 def dates_read(rows: list) -> str:
     """How many of the references tools/state/dates.py dates have a reading, how many of the readings asked a
-    page (one of an article in an annexed text, or placed in no text, asks none), how many have a date, and how
-    many readings are of rows that are no fault now."""
+    page (dates.unasked says which ask none), how many have a date, how many readings are of rows that are no fault
+    now, and how many of the references name an article in no text of its act, by the reason (unplaced, #30)."""
     keys = [r["key"] for r in rows if F.dated(r)]
     got = F.load_dates()
     read = [got[k] for k in keys if k in got]
@@ -144,6 +145,7 @@ def dates_read(rows: list) -> str:
     kept = len(got) - len(read) - apart - lost
     asked = sum(1 for d in read if d["asked"])
     none = len(read) - asked
+    why = collections.Counter(r["unplaced"] for r in rows if r.get("unplaced") and F.dated(r))
     return (f"Dates (tools/state/dates.py): {fmt(len(read))} of the {fmt(len(keys))} faults whose target names an "
             f"article have a reading (data/state-dates.jsonl): {fmt(asked)} asked Normattiva's article pages, and "
             f"{fmt(sum(1 for d in read if d['target_ended']))} of them have the day the cited provision ended"
@@ -152,7 +154,10 @@ def dates_read(rows: list) -> str:
                f"apart." if apart else "")
             + (f" {fmt(kept)} more reading, of a row that takes no dates now, stays in the file." if kept == 1 else
                f" {fmt(kept)} more readings, of rows that take no dates now, stay in the file." if kept else "")
-            + (f" {fmt(lost)} reading{' is' if lost == 1 else 's are'} in no row of the findings." if lost else ""))
+            + (f" {fmt(lost)} reading{' is' if lost == 1 else 's are'} in no row of the findings." if lost else "")
+            + (f" {fmt(sum(why.values()))} of the {fmt(len(keys))} name an article the tools placed in no text of its "
+               f"act: " + ", ".join(f"{fmt(n)} `{w}`" for w, n in sorted(why.items(), key=lambda x: (-x[1], x[0])))
+               + " (see \"Dates\")." if why else ""))
 
 
 def timed_by_day(rows: list) -> str:
