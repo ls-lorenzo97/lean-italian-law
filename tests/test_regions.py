@@ -941,6 +941,46 @@ def test_an_article_of_trento_that_repeals_is_not_a_repealed_one():
     assert comma("Comma 2 abrogato dall'art. 4 della l.p. 3 aprile 1997, n. 7.") == (True, False)
 
 
+def test_what_a_note_of_trento_says_was_repealed():
+    # l.p. 7/1979, art. 81 bis: "Articolo aggiunto dall'art. 19 ... e abrogato dall'art. 39 ..." was read as in force (#62)
+    from regions import trento
+    whole = ["Articolo aggiunto dall'art. 19 della l.p. 30 dicembre 2014, n. 14 e abrogato dall'art. 39 della l.p. 9 dicembre 2015, n. 18.",
+             "Allegato abrogato dall'art. 28 della l.p. 29 dicembre 2017, n. 17.", "Tabella abrogata dall’art. 13 della legge provinciale sulle fonti rinnovabili 2022.",
+             "Articolo aggiunto dall'art. 48 della l.p. 28 marzo 2009, n. 2 (che ha trascurato d'intestare l'articolo; qui s'è corretto) e abrogato dall'art. 84 della l.p. 1 luglio 2011, n. 9.",
+             "Articolo aggiunto dall'art. 2 della l.p. 26 settembre 2014, n. 8, così modificato dall'art. 4 della l.p. 30 dicembre 2015, n. 21, in base al quale è stato successivamente abrogato.",
+             "L'intestazione dell'articolo era stata modificata dall'art. 1 del d.p.p. 28 ottobre 2003, n. 35-156/Leg; successivamente l’articolo è stato abrogato dall’art. 51 della l.p. 4 agosto 2022, n. 10.",
+             "Tranne che per l'art. 5 questa legge è stata abrogata dall'art. 84 e allegato A, n. 58 della l.p. 27 dicembre 2010, n. 27.",
+             "Gli articoli da 1 a 3 e da 5 a 8 sono stati abrogati dall'art. 25, comma 1 della legge sulla promozione turistica provinciale 2020.",
+             "Articolo abrogato ora dall'art. 9 della l.p. 7 novembre 2005, n. 15.", "Quest'articolo è stato, successivamente, abrogato dall'art. 9 della l.p. 7 novembre 2005, n. 15."]
+    others = ["Articolo modificativo dell'art. 10 della l.p. 20 novembre 1987, n. 28, abrogato ora dall'art. 44 della l.p. 10 gennaio 1992, n. 2.",
+              "Il comma 1 modifica l'art. 3 della l.p. 18 giugno 1990, n. 16; il comma 2 è stato abrogato dall'art. 12 della l.p. 7 novembre 2005, n. 15.",
+              "Il comma 1 di quest'articolo è stato abrogato dall'art. 38 della l.p. 13 dicembre 1999, n. 6; il comma 2 modifica l'art. 39 della l.p. 15 marzo 1993, n. 8.",
+              "Articolo modificato dall’art. 25 della l.p. 13 marzo 2024, n. 3, che ne ha abrogato la lettera b) del comma 4.",
+              "Le lettere b) e c) del comma 1 di quest'articolo sono state abrogate dall'art. 2 della l.p. 23 novembre 2004, n. 9.",
+              "Il comma 4 modifica l'art. 8 bis della l.p. 9 aprile 1973, n. 13 (il testo è riportato in quest'ultimo articolo); gli altri commi sono stati abrogati dall'art. 8 della l.p. 15 maggio 2013, n. 9.",
+              "Il primo comma di quest'articolo è stato abrogato dall'art. 8 della l.p. 15 maggio 2013, n. 9.",
+              "ll comma 3 di quest'articolo è stato abrogato dall'art. 8 della l.p. 15 maggio 2013, n. 9.",
+              "I restanti commi di quest'articolo sono stati abrogati dall'art. 8 della l.p. 15 maggio 2013, n. 9.",
+              "Articolo già modificato dal d.p.p. 28 marzo 2014, n. 4-6/Leg - che ne aveva abrogato il comma 10 - e così sostituito dall'art. 3 del d.p.p. 1 agosto 2019, n. 5-19/Leg.",
+              "Articolo così sostituito dall'art. 2 della l.p. 26 settembre 2014, n. 8, abrogata dall'art. 9 della l.p. 7 novembre 2005, n. 15."]
+    for note in whole + others:
+        art = {"n": "Art. 36", "d": [36, 0, 0, 0], "h": "omissis", "c": [], "notes": [note]}
+        trento.settle(art)
+        assert (art.get("x", False), art.get("omissis", False)) == (note in whole, note in others), note
+    # d.p.p. 4-17/Leg of 2020, art. 1
+    art = {"n": "Art. 1", "d": [1, 0, 0, 0], "h": "Misure", "c": [{"n": "3.", "t": "omissis"}, {"n": "4.", "t": "omissis"}, {"n": "6.", "t": "Resta fermo."}],
+           "notes": ["Articolo così modificato dall'art. 18 della l.p. 23 aprile 2021, n. 6 (che ne ha abrogato i commi 4, 5 e 7 dal 3 maggio)."]}
+    trento.settle(art)
+    assert [(c.get("x", False), c.get("omissis", False)) for c in art["c"]] == [(False, True), (True, False), (False, False)]
+    # l.p. 9/2000, art. 26, comma 7 bis, and two commi a note does not name
+    for n, note, gone in [("7 bis.", "Il comma 7 bis è stato aggiunto dall'art. 47 della l.p. 27 dicembre 2011, n. 18 e abrogato dall'art. 13 della l.p. 22 luglio 2015, n. 13.", True),
+                          ("7.", "Il comma 7 bis è stato aggiunto dall'art. 47 della l.p. 27 dicembre 2011, n. 18 e abrogato dall'art. 13 della l.p. 22 luglio 2015, n. 13.", False),
+                          ("5.", "Articolo così modificato dall'art. 18 della l.p. 23 aprile 2021, n. 6 (che ne ha abrogato il comma 5 sexies).", False)]:
+        art = {"n": "Art. 26", "d": [26, 0, 0, 0], "h": "Sanzioni", "c": [{"n": "1.", "t": "Resta fermo."}, {"n": n, "t": "omissis"}], "notes": [note]}
+        trento.settle(art)
+        assert art["c"][1].get("x", False) == gone, (n, note)
+
+
 def test_the_repeal_of_a_long_note_is_not_the_effects_it_kept():
     # l.r. Liguria 28/1976: the note was cut from "abrogativi" on, and with it the law that repealed (#46)
     tail = " Si veda infine l'articolo 2 della legge regionale 1 luglio 2024, n. 9, fermi restando gli effetti abrogativi già prodotti in precedenza."
