@@ -8,6 +8,7 @@ tests/test_state.py checks it matches this output, so the page cannot drift
 from the files it describes. A second block, between <!-- sample --> and
 <!-- /sample -->, gives the sample of results/state/sample.json (tools/state/sample.py).
 """
+import collections
 import csv
 import json
 import os
@@ -132,23 +133,54 @@ def cured_readings(rows: list, cures: dict) -> str:
 
 def dates_read(rows: list) -> str:
     """How many of the references tools/state/dates.py dates have a reading, how many of the readings asked a
-    page (one of an article in an annexed text, or placed in no text, asks none), and how many have a date."""
+    page (dates.unasked says which ask none), how many have a date, how many readings are of rows that are no fault
+    now, and how many of the references name an article in no text of its act, by the reason (unplaced, #30)."""
     keys = [r["key"] for r in rows if F.dated(r)]
     got = F.load_dates()
     read = [got[k] for k in keys if k in got]
     if not got:
         return ""
     lost = len(set(got) - {r["key"] for r in rows})
-    kept = len(got) - len(read) - lost
+    apart = sum(1 for r in rows if r["key"] in got and r["tier"] != "fault" and F.datable(r))
+    kept = len(got) - len(read) - apart - lost
     asked = sum(1 for d in read if d["asked"])
     none = len(read) - asked
+    why = collections.Counter(r["unplaced"] for r in rows if r.get("unplaced") and F.dated(r))
     return (f"Dates (tools/state/dates.py): {fmt(len(read))} of the {fmt(len(keys))} faults whose target names an "
             f"article have a reading (data/state-dates.jsonl): {fmt(asked)} asked Normattiva's article pages, and "
             f"{fmt(sum(1 for d in read if d['target_ended']))} of them have the day the cited provision ended"
             + (f"; {fmt(none)} asked no page, and say{'s' * (none == 1)} why" if none else "") + "."
-            + (f" {fmt(kept)} more reading{'s' * (kept > 1)}, of rows not dated now, stay{'s' * (kept == 1)} in the "
-               f"file." if kept else "")
-            + (f" {fmt(lost)} reading{' is' if lost == 1 else 's are'} in no row of the findings." if lost else ""))
+            + (f" {fmt(apart)} more reading{' is of a reference' if apart == 1 else 's are of references'} reported "
+               f"apart." if apart else "")
+            + (f" {fmt(kept)} more reading, of a row that takes no dates now, stays in the file." if kept == 1 else
+               f" {fmt(kept)} more readings, of rows that take no dates now, stay in the file." if kept else "")
+            + (f" {fmt(lost)} reading{' is' if lost == 1 else 's are'} in no row of the findings." if lost else "")
+            + (f" {fmt(sum(why.values()))} of the {fmt(len(keys))} name an article the tools placed in no text of its "
+               f"act: " + ", ".join(f"{fmt(n)} `{w}`" for w, n in sorted(why.items(), key=lambda x: (-x[1], x[0])))
+               + " (see \"Dates\")." if why else ""))
+
+
+def timed_by_day(rows: list) -> str:
+    """How many references are timed by the day a reading says the cited text ended (findings.timing_of), in how
+    many that day comes before the date the note gives, and how many of these the note's date alone would not
+    show to be born broken (#9)."""
+    rs = [(r, r["citing"].split(":")[-1].split(";")[0]) for r in rows if r.get("target_ended")]
+    if not rs:
+        return ""
+    one = len(rs) == 1
+    none = sum(1 for r, _ in rs if not r["timing"])
+    before = [(r, d) for r, d in rs if r["repeal_date"] and r["target_ended"] < r["repeal_date"]]
+    born = sum(1 for r, d in before if r["target_ended"] <= d <= r["repeal_date"])
+    return (f"{fmt(len(rs))} reference{' is' if one else 's are'} timed by the day a reading says the cited text ended, "
+            f"not by the date of the act today's note names: every reference to a provision takes the day a reading of "
+            f"one of them gives."
+            + (f" {fmt(none)} of them {'has' if none == 1 else 'have'} no timing all the same: "
+               f"{'its' if none == 1 else 'their'} words were put in by a later act, or the text has no note of a "
+               f"repeal." if none else "")
+            + (f" In {fmt(len(before))} that day comes before the note's date: an earlier repeal, or one with effect "
+               f"from an earlier day." if before else "")
+            + (f" {fmt(born)} of these {'was' if born == 1 else 'were'} born broken, which the note's date does not "
+               f"show: the text was gone when the citing act was made." if born else ""))
 
 
 def cited_dates(rows: list, counts: dict) -> list:
@@ -256,8 +288,9 @@ def block() -> str:
         out.append("")
         out.extend(read_in_full(rows))
     if dates_read(rows):
-        out.append("")
-        out.append(dates_read(rows))
+        out += ["", dates_read(rows)]
+        if timed_by_day(rows):
+            out += ["", timed_by_day(rows)]
     out.append("")
     out.append("| Text fault | Occurrences | Acts |")
     out.append("|---|--:|--:|")

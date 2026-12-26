@@ -73,10 +73,10 @@ No `sorry`, no `native_decide`, core Lean only (`v4.36.0`). Axiom audit of all 4
 
 ## Results
 
-- **21,471** article references inside and between these 48 acts were checked.
+- **21,498** article references inside and between these 48 acts were checked.
 - **3** point to an article that does not exist (below).
 - **441** point to an article Normattiva shows as repealed or replaced. All are in [`results/faults.csv`](../results/faults.csv).
-- Not counted: **235** citations name a provision as it was, on purpose (69 of them a repealed article), and are set aside as *historical*: 101 in an amending comma, 45 in a source note after the rubric, 42 in a repealing comma, 17 citing an article the citing act itself repealed, 12 naming a past measure taken under the repealed article, 8 in a source note in the heading, 6 among the old references of a redirect clause, 3 keeping repealed rules on purpose for pending matters, 1 in quoted words. They are listed with their reason in [`results/historical.csv`](../results/historical.csv); the ones read one by one are in [`results/historical-readings.json`](../results/historical-readings.json).
+- Not counted: **239** citations name a provision as it was, on purpose (69 of them a repealed article), and are set aside as *historical*: 101 in an amending comma, 49 in a source note after the rubric, 42 in a repealing comma, 17 citing an article the citing act itself repealed, 12 naming a past measure taken under the repealed article, 8 in a source note in the heading, 6 among the old references of a redirect clause, 3 keeping repealed rules on purpose for pending matters, 1 in quoted words. They are listed with their reason in [`results/historical.csv`](../results/historical.csv); the ones read one by one are in [`results/historical-readings.json`](../results/historical-readings.json).
 - Numbering: 2 order breaks and 1 suffix gap across all acts (2,302 articles carry a suffix or sub-number; of the 1,326 that need a predecessor, all but 1 have one).
 - Source anomaly: c.c. art. 1159-bis is headed "Art. 1159." in its own text on Normattiva.
 - Source anomaly: c. nav. art. 116-bis is headed "Art. 116." in its own text on Normattiva.
@@ -298,7 +298,7 @@ Every check below was done by Claude, the AI model that built this project, not 
 - First release, faults: all 44 reported faults were re-read: **44 of 44 confirmed**, and all are still reported. See [`results/faults-sample-verdicts.json`](../results/faults-sample-verdicts.json).
 - Lists that go on after a comma list ("articoli 22, commi 3 e 4, e 22-bis"): reading them added 965 citations (751 checked), lost none and changed no target. A random sample of 100 of the newly checked ones (seed 20261209) was read: **100 of 100 correct** (95% lower bound 96.3%); every one added in the first release's acts was read too. All 11 references to repealed articles it added were read: **11 confirmed**. See [`results/list-fix-verdicts.json`](../results/list-fix-verdicts.json).
 - Faults were read against the same Normattiva text the pipeline parsed, so these checks confirm the citations and the parsing, not the repeals themselves.
-- Set aside, not checked: 4,522 citations of other acts and 3,307 unresolved ones (another act is named but not recognised, the wording is vague, or the citation sits in a provision that amends another act), listed in [`results/outside-corpus.csv`](../results/outside-corpus.csv).
+- Set aside, not checked: 4,527 citations of other acts and 3,325 unresolved ones (another act is named but not recognised, the wording is vague, or the citation sits in a provision that amends another act), listed in [`results/outside-corpus.csv`](../results/outside-corpus.csv).
 
 ## Citations of other laws
 
@@ -306,11 +306,11 @@ These are the citations that all 48 acts make of laws outside the *Codici* colle
 
 The codes also cite articles of 676 other state acts: laws, decree-laws, legislative decrees, presidential and royal decrees. Each act is identified from the words of the citation (type, date and number, or the decree a *testo unico* was enacted by), downloaded from Normattiva's open-data API as consolidated AKN text, and parsed into the same article model. When a decree only approves an annexed text (the TULPS, the legge fallimentare), its citations mean the annexed text. The cited acts form a second Lean corpus, `Cited.corpus`, checked by the same kernel functions, with the fault lists stated as theorems proved by `decide +kernel` ([`Cited/Refs.lean`](../Cited/Refs.lean)).
 
-- **2,536** citations of these acts were checked, against 33,172 articles.
+- **2,540** citations of these acts were checked, against 33,172 articles.
 - **0** name an article that does not exist in the cited act.
-- **141** name an article Normattiva shows as repealed.
-- **27** name the decree for an article of the text it annexes: imprecise wording, not a broken reference. The kernel proves both halves: absent from the decree's own articles, present in the annex.
-- Not checked here: 745 citations name an act of the *Codici* collection that the main extractor set aside (they are in [`results/outside-corpus.csv`](../results/outside-corpus.csv)), 846 citations name an act that is not a state law or decree (EU acts, treaties, regional laws, ministerial decrees) or an article that the cited act's file does not set out as an article (an article of a treaty the law ratifies, or of a decree-law that a law of one article converts), 2,669 name no act the resolver can identify, and 989 name a provision that is gone on purpose: they are in a comma that repeals or amends it, in quoted words, in a clause redirecting old references or in a source note, or the citing code itself repealed the article (a transitional reference to the regime it replaced). Each is listed with its reason in [`results/cited-set-aside.csv`](../results/cited-set-aside.csv). 12 acts could not be downloaded from Normattiva under the cited type and date (D.Lgs. 1199/1971, D.Lgs. 198/2006, D.Lgs. 68/2001, D.P.R. 115/2020, D.P.R. 171/2007, D.P.R. 360/1998, ...); their citations are in the same file, and what is wrong in them is proved below.
+- **142** name an article Normattiva shows as repealed.
+- **28** name the decree for an article of the text it annexes: imprecise wording, not a broken reference. The kernel proves both halves: absent from the decree's own articles, present in the annex.
+- Not checked here: 746 citations name an act of the *Codici* collection that the main extractor set aside (they are in [`results/outside-corpus.csv`](../results/outside-corpus.csv)), 838 citations name an act that is not a state law or decree (EU acts, treaties, regional laws, ministerial decrees) or an article that the cited act's file does not set out as an article (an article of a treaty the law ratifies, or of a decree-law that a law of one article converts), 2,677 name no act the resolver can identify, and 998 name a provision that is gone on purpose: they are in a comma that repeals or amends it, in quoted words, in a clause redirecting old references or in a source note, or the citing code itself repealed the article (a transitional reference to the regime it replaced). Each is listed with its reason in [`results/cited-set-aside.csv`](../results/cited-set-aside.csv). 12 acts could not be downloaded from Normattiva under the cited type and date (D.Lgs. 1199/1971, D.Lgs. 198/2006, D.Lgs. 68/2001, D.P.R. 115/2020, D.P.R. 171/2007, D.P.R. 360/1998, ...); their citations are in the same file, and what is wrong in them is proved below.
 
 14 acts that the codes cite are named by a type or a date that the act Normattiva holds under the same number and year does not have: the citation's details are wrong. Each held act was downloaded like the cited acts, and the kernel compares its identity, read from its URN, with the one the citation's words give ([`Cited/Details.lean`](../Cited/Details.lean), theorem `wrong`). The comparison rests on one assumption: the official collection numbers acts in a single series per year (laws, decree-laws, legislative decrees and regulations alike), so number and year name one act. It holds for each of these: Normattiva's search on the number and year finds exactly one act (theorem `oneActEach`, from the answers recorded in [`data/sources-held.json`](../data/sources-held.json)).
 
@@ -329,7 +329,7 @@ The codes also cite articles of 676 other state acts: laws, decree-laws, legisla
 - c.c.e. art. 44: L. 214/2023 dated 2023-12-31; the act under that number and year is the LEGGE 30 dicembre 2023, n. 214: wrong date.
 - c.p.i. art. 233: R.D. 929/1942 dated 1942-06-29; the act under that number and year is the REGIO DECRETO 21 giugno 1942, n. 929: wrong date.
 
-The 55 findings below carry a note from the reading; all 168 are in [`results/cited-faults.csv`](../results/cited-faults.csv).
+The 55 findings below carry a note from the reading; all 170 are in [`results/cited-faults.csv`](../results/cited-faults.csv).
 
 | id | Citing | Cites | Kind | What was found |
 |---:|---|---|---|---|
@@ -348,46 +348,46 @@ The 55 findings below carry a note from the reading; all 168 are in [`results/ci
 | C147 | c. post. art. 93 | D.P.R. 43/1973 art. 345 | repealed | The customs consolidated text was repealed by D.Lgs. 141/2024, whose art. 7 redirects references: the reference works through that clause, but the code's text was not updated. |
 | C156 | c.p.p. art. 33-bis | D.P.R. 43/1973 art. 291-quater | repealed | The customs consolidated text was repealed by D.Lgs. 141/2024, whose art. 7 redirects references: the reference works through that clause, but the code's text was not updated. |
 | C208 | c.p.p. art. 550 | D.P.R. 43/1973 art. 291-bis | repealed | The customs consolidated text was repealed by D.Lgs. 141/2024, whose art. 7 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C361 | c.d.s. art. 169 | D.P.R. 320/1954 art. 38 | in the annex | The Regolamento di polizia veterinaria was repealed by D.Lgs. 136/2022. Normattiva's file names each annexed article instead of numbering it, which hid these repeal stubs until the parser was fixed. |
-| C362 | c.d.s. art. 169 | D.P.R. 320/1954, Regolamento di polizia veterinaria art. 38 | repealed | The Regolamento di polizia veterinaria was repealed by D.Lgs. 136/2022. Normattiva's file names each annexed article instead of numbering it, which hid these repeal stubs until the parser was fixed. |
-| C392 | c.d.s. art. 214-ter | L. 575/1965 art. 2-undecies | repealed | Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C393 | c.d.s. art. 214-ter | D.P.R. 43/1973 art. 301-bis | repealed | The customs consolidated text was repealed by D.Lgs. 141/2024, whose art. 7 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C426 | reg. c.d.s. art. 364 | L. 579/1970 art. 2 | repealed | Transitional: the article keeps in force the ministerial decrees adopted under the repealed law. |
-| C427 | reg. c.d.s. art. 364 | L. 579/1970 art. 4 | repealed | Transitional: the article keeps in force the ministerial decrees adopted under the repealed law. |
-| C654 | c.b.c. art. 128 | L. 2006/1939 art. 22 | repealed | On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them. |
-| C655 | c.b.c. art. 128 | L. 1089/1939 art. 2 | repealed | On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them. |
-| C656 | c.b.c. art. 128 | L. 1089/1939 art. 3 | repealed | On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them. |
-| C657 | c.b.c. art. 128 | L. 1089/1939 art. 5 | repealed | On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them. |
-| C658 | c.b.c. art. 128 | L. 1089/1939 art. 21 | repealed | On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them. |
-| C659 | c.b.c. art. 128 | D.P.R. 1409/1963 art. 36 | repealed | On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them. |
-| C695 | c.p.i. art. 203 | D.Lgs. 115/1992 art. 6 | repealed | Repealed by D.Lgs. 206/2007, whose art. 60 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C964 | c.a.p. art. 110 | L. 575/1965 art. 10 | repealed | Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C965 | c.a.p. art. 112 | L. 575/1965 art. 10 | repealed | Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C974 | c.a.p. art. 158 | L. 575/1965 art. 10 | repealed | Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C1025 | D.Lgs. 152/2006 art. 8-bis | D.P.R. 90/2007 art. 10 | repealed | Repealed by D.Lgs. 28 settembre 2026, n. 197: a repeal of September 2026 that the code has not caught up with. |
-| C1095 | D.Lgs. 152/2006 art. 67 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C1096 | D.Lgs. 152/2006 art. 67 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C1097 | D.Lgs. 152/2006 art. 67 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C1100 | D.Lgs. 152/2006 art. 72 | L. 468/1978 art. 11 | repealed | Art. 11 of L. 468/1978 governed the legge finanziaria; L. 196/2009 art. 52 redirects references to the legge finanziaria, so the reference works only in part. |
-| C1158 | D.Lgs. 152/2006 art. 158-bis | L. 225/1992 art. 3 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C1162 | D.Lgs. 152/2006 art. 165 | D.Lgs. 31/2001 art. 19 | repealed | Repealed by D.Lgs. 18/2023, whose art. 25 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C1192 | D.Lgs. 152/2006 art. 191 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C1199 | D.Lgs. 152/2006 art. 195 | L. 468/1978 art. 11 | repealed | Art. 11 of L. 468/1978 governed the legge finanziaria; L. 196/2009 art. 52 redirects references to the legge finanziaria, so the reference works only in part. |
-| C1333 | c.o.m. art. 1 | L. 59/1997 art. 20 | repealed | Repealed by L. 10 novembre 2025, n. 167: the code's first article has not caught up with it. |
-| C1380 | c.o.m. art. 92 | L. 225/1992 art. 11 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C1407 | c.o.m. art. 137 | L. 225/1992 art. 11 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C1415 | c.o.m. art. 163 | D.L. 345/1991 art. 1 | repealed | Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C1614 | c.o.m. art. 981 | D.L. 345/1991 art. 3 | repealed | Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C1815 | c.o.m. art. 2003 | L. 121/1985 art. 4 | in the annex | The article is in the treaty that the law ratifies and annexes, not in the law. |
-| C1825 | c.o.m. art. 2003 | L. 436/1961 art. 5 | in the annex | The article is in the treaty that the law ratifies and annexes, not in the law. |
-| C1961 | c.p.a. art. 119 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C1979 | c.p.a. art. 133 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C1980 | c.p.a. art. 133 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C1988 | c.p.a. art. 135 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C1989 | c.p.a. art. 135 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C2008 | D.P.R. 207/2010 art. 64 | L. 1423/1956 art. 3 | repealed | Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C2009 | D.P.R. 207/2010 art. 64 | L. 575/1965 art. 10 | repealed | Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated. |
-| C2459 | D.Lgs. 36/2023 art. 94 | D.P.R. 43/1973 art. 291-quater | repealed | The customs consolidated text was repealed by D.Lgs. 141/2024, whose art. 7 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C363 | c.d.s. art. 169 | D.P.R. 320/1954 art. 38 | in the annex | The Regolamento di polizia veterinaria was repealed by D.Lgs. 136/2022. Normattiva's file names each annexed article instead of numbering it, which hid these repeal stubs until the parser was fixed. |
+| C364 | c.d.s. art. 169 | D.P.R. 320/1954, Regolamento di polizia veterinaria art. 38 | repealed | The Regolamento di polizia veterinaria was repealed by D.Lgs. 136/2022. Normattiva's file names each annexed article instead of numbering it, which hid these repeal stubs until the parser was fixed. |
+| C394 | c.d.s. art. 214-ter | L. 575/1965 art. 2-undecies | repealed | Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C395 | c.d.s. art. 214-ter | D.P.R. 43/1973 art. 301-bis | repealed | The customs consolidated text was repealed by D.Lgs. 141/2024, whose art. 7 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C428 | reg. c.d.s. art. 364 | L. 579/1970 art. 2 | repealed | Transitional: the article keeps in force the ministerial decrees adopted under the repealed law. |
+| C429 | reg. c.d.s. art. 364 | L. 579/1970 art. 4 | repealed | Transitional: the article keeps in force the ministerial decrees adopted under the repealed law. |
+| C656 | c.b.c. art. 128 | L. 2006/1939 art. 22 | repealed | On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them. |
+| C657 | c.b.c. art. 128 | L. 1089/1939 art. 2 | repealed | On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them. |
+| C658 | c.b.c. art. 128 | L. 1089/1939 art. 3 | repealed | On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them. |
+| C659 | c.b.c. art. 128 | L. 1089/1939 art. 5 | repealed | On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them. |
+| C660 | c.b.c. art. 128 | L. 1089/1939 art. 21 | repealed | On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them. |
+| C661 | c.b.c. art. 128 | D.P.R. 1409/1963 art. 36 | repealed | On purpose: the article keeps in force the declarations notified under the old heritage and archive laws, so it has to name them. |
+| C698 | c.p.i. art. 203 | D.Lgs. 115/1992 art. 6 | repealed | Repealed by D.Lgs. 206/2007, whose art. 60 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C967 | c.a.p. art. 110 | L. 575/1965 art. 10 | repealed | Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C968 | c.a.p. art. 112 | L. 575/1965 art. 10 | repealed | Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C977 | c.a.p. art. 158 | L. 575/1965 art. 10 | repealed | Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C1028 | D.Lgs. 152/2006 art. 8-bis | D.P.R. 90/2007 art. 10 | repealed | Repealed by D.Lgs. 28 settembre 2026, n. 197: a repeal of September 2026 that the code has not caught up with. |
+| C1098 | D.Lgs. 152/2006 art. 67 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C1099 | D.Lgs. 152/2006 art. 67 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C1100 | D.Lgs. 152/2006 art. 67 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C1103 | D.Lgs. 152/2006 art. 72 | L. 468/1978 art. 11 | repealed | Art. 11 of L. 468/1978 governed the legge finanziaria; L. 196/2009 art. 52 redirects references to the legge finanziaria, so the reference works only in part. |
+| C1161 | D.Lgs. 152/2006 art. 158-bis | L. 225/1992 art. 3 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C1165 | D.Lgs. 152/2006 art. 165 | D.Lgs. 31/2001 art. 19 | repealed | Repealed by D.Lgs. 18/2023, whose art. 25 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C1195 | D.Lgs. 152/2006 art. 191 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C1202 | D.Lgs. 152/2006 art. 195 | L. 468/1978 art. 11 | repealed | Art. 11 of L. 468/1978 governed the legge finanziaria; L. 196/2009 art. 52 redirects references to the legge finanziaria, so the reference works only in part. |
+| C1336 | c.o.m. art. 1 | L. 59/1997 art. 20 | repealed | Repealed by L. 10 novembre 2025, n. 167: the code's first article has not caught up with it. |
+| C1384 | c.o.m. art. 92 | L. 225/1992 art. 11 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C1411 | c.o.m. art. 137 | L. 225/1992 art. 11 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C1419 | c.o.m. art. 163 | D.L. 345/1991 art. 1 | repealed | Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C1618 | c.o.m. art. 981 | D.L. 345/1991 art. 3 | repealed | Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C1819 | c.o.m. art. 2003 | L. 121/1985 art. 4 | in the annex | The article is in the treaty that the law ratifies and annexes, not in the law. |
+| C1829 | c.o.m. art. 2003 | L. 436/1961 art. 5 | in the annex | The article is in the treaty that the law ratifies and annexes, not in the law. |
+| C1965 | c.p.a. art. 119 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C1983 | c.p.a. art. 133 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C1984 | c.p.a. art. 133 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C1992 | c.p.a. art. 135 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C1993 | c.p.a. art. 135 | L. 225/1992 art. 5 | repealed | Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C2012 | D.P.R. 207/2010 art. 64 | L. 1423/1956 art. 3 | repealed | Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C2013 | D.P.R. 207/2010 art. 64 | L. 575/1965 art. 10 | repealed | Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated. |
+| C2464 | D.Lgs. 36/2023 art. 94 | D.P.R. 43/1973 art. 291-quater | repealed | The customs consolidated text was repealed by D.Lgs. 141/2024, whose art. 7 redirects references: the reference works through that clause, but the code's text was not updated. |
 
 - D.Lgs. 4 marzo 2010, n. 28 has a general clause redirecting references to what it repealed (art. 23, comma 1).
 - L. 5 marzo 2024, n. 21 has no general clause redirecting references (art. 4).
@@ -415,13 +415,13 @@ Normattiva's own link disagrees with the words in 27 citations; the words were f
 
 Numbering of the cited acts, proved the same way as for the codes: 3 order breaks and 0 suffix gaps (D.P.R. 3/1957: 1; D.Lgs. 490/1999: 93; D.Lgs. 267/2000: 1). 7 article designations do not fit the four-part model (D.P.R. 633/1972 Art. 70-unvicies, D.P.R. 633/1972 Art. 70-duovicies, D.L. 5/2009 Art. 8-quiqnuies.1, D.Lgs. 58/1998 Art. 60-bis.4-bis, D.Lgs. 58/1998 Art. 79-bis-decies, D.Lgs. 58/1998 Art. 190.1-bis, L. 633/1941 Art. 171-octies-1) and are left out; no citation names them.
 
-Checked by Claude, not by a person: a random sample of 100 checked citations (seed 20261209) was read against the citing text and the cited article: **100 of 100 correct** (right act, right article; 95% lower bound 96.3%). All 168 findings were re-read against the downloaded text: **168 of 168 confirmed**. See [`results/cited-verdicts.json`](../results/cited-verdicts.json).
+Checked by Claude, not by a person: a random sample of 100 checked citations (seed 20261209) was read against the citing text and the cited article: **100 of 100 correct** (right act, right article; 95% lower bound 96.3%). All 170 findings were re-read against the downloaded text: **170 of 170 confirmed**. See [`results/cited-verdicts.json`](../results/cited-verdicts.json).
 
 The 25 most cited of the 713 texts (the 676 acts and their annexes); all are in [`results/cited-acts.csv`](../results/cited-acts.csv).
 
 | Act | Part | Articles | Repealed | Citations | Consolidated to |
 |---|---|---:|---:|---:|---|
-| L. 241/1990 |  | 51 | 1 | 118 | 2026-04-21 |
+| L. 241/1990 |  | 51 | 1 | 119 | 2026-04-21 |
 | D.Lgs. 165/2001 |  | 106 | 7 | 99 | 2026-10-07 |
 | L. 689/1981 |  | 159 | 9 | 96 | 2026-05-29 |
 | L. 400/1988 |  | 43 | 6 | 79 | 2021-04-30 |
@@ -438,7 +438,7 @@ The 25 most cited of the 713 texts (the 676 acts and their annexes); all are in 
 | L. 244/2007 |  | 3 | 0 | 25 | 2026-08-26 |
 | D.P.R. 380/2001 |  | 151 | 1 | 24 | 2026-03-01 |
 | L. 354/1975 |  | 137 | 7 | 24 | 2026-07-30 |
-| D.Lgs. 81/2008 |  | 321 | 6 | 21 | 2026-12-02 |
+| D.Lgs. 81/2008 |  | 321 | 6 | 22 | 2026-12-02 |
 | D.Lgs. 151/2001 |  | 95 | 4 | 19 | 2026-01-01 |
 | D.P.R. 633/1972 |  | 170 | 20 | 18 | 2026-08-12 |
 | L. 36/2001 |  | 17 | 0 | 18 | 2023-12-31 |

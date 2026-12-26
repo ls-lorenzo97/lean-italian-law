@@ -5,9 +5,10 @@
   python3 -I tools/state/dates.py --replay --write      the same, and write what changed into the readings:
                                                         a reference whose decision needs no new fact (a
                                                         rule of date_of changed, or a column the findings
-                                                        now publish) is decided again with no request; one
+                                                        now publish) is decided again with no request, and
+                                                        lists the addresses its decision asks now; one
                                                         that needs a page is listed, left as it was, exit 1.
-                                                        A reading whose row is not dated now (its tier
+                                                        A reading whose row takes no dates now (its result
                                                         changed: the row may come back) is passed over by
                                                         both and counted; --write keeps it and its pages.
                                                         A reading whose key no row of the findings has (the
@@ -15,13 +16,15 @@
                                                         and --write keeps it as it is.
                                                         With nothing changed the files stay as they were,
                                                         byte for byte.
-  python3 -I tools/state/dates.py --sample 300          read a sample of the references to read
-                                                        (seed 20261213 unless --seed)
+  python3 -I tools/state/dates.py --sample 300          read a sample of the references to read that
+                                                        would ask pages (seed 20261213 unless --seed)
   python3 -I tools/state/dates.py --all                 read every reference to read
   python3 -I tools/state/dates.py --list                only list the references to read
 
-A reference is to read when data/state-dates.jsonl has no reading of it, or has one that asked no page
-where a page would be asked now. A reference to read may ask no page: its reading is then the reason why.
+A reference is to read when it is a fault and data/state-dates.jsonl has no reading of it, or has one that
+asked no page where a page would be asked now. A reference to read may ask no page: its reading is then the
+reason why. A reading made while its reference was a fault is kept, decided again and joined when the
+reference is reported apart (another tier): the day the cited text ended is the same (#9).
 A reading whose reason for asking no page became another reason is decided again by --replay --write.
 
 With no option it refuses: reading every reference is tens of thousands of requests, and reproducing the
@@ -30,22 +33,21 @@ published file needs none, since findings.py reads the committed readings.
 A page is asked only at an act's own address. The findings say in which text of the cited act the cited
 article stands (target_part, #14; the key says it of the citing one), and references() takes it from them
 (#25). An article in an annexed text is not read: Normattiva addresses an annexed text as "<act>:N~artA",
-and that the model's ~annN is its :N is not shown. Where the tools placed the cited article in no text,
-two cases. The result is article-missing: no text of the act has the article, the act's own address is the
-only one that could show it, and is asked. Any other result (today only act-repealed, where the tools stop
-at the act and do not judge the article): the article is not read. The findings do not say why no text
-was chosen there (choose_part in refs.py). The article stands in several texts of the act, and the act's
-own address can answer with one that is not cited; or the tools take it for an article of a text they
-could not read or the model lacks, and where Normattiva keeps that text is not known; or no text has the
-article, as with article-missing. The last would be asked if the findings told the three apart: they do
-not, so none is.
-A reading that asked no page says why (unasked), and --sample and --all make it again once a page would be
-asked for it.
-A findings file that has no target_part (made before #14) stops every run.
+and that the model's ~annN is its :N is not shown. Where the tools placed the cited article in no text the
+findings say why (unplaced, #30; place() in refs.py). "missing": no text of the act has the article, the act's
+own address is the only one that could show it, and is asked. For the other reasons it is not read.
+"ambiguous": it stands in several texts of the act, and the act's own address can answer with one that is not
+cited. "annexed": it stands in a text annexed to the original of the act. "unknown": the tools take it for an article of a text they could not read or the model lacks, and where
+Normattiva keeps that text is not known. "no articles": the model has no article of the act.
+A reading that asked no page says why (unasked), and is made again once a page would be asked for it.
+--list and the runs say how many of the references to read would ask pages; --sample draws from these only,
+and --all also writes the reason of the others.
+A findings file that has no target_part (made before #14) or no unplaced (before #30) stops every run.
 
 timing (findings.py) compares the citing act's date with the date of the repealing act. That is the
 day the citing act was made and the day the repealing act was signed; neither is the day a text took
-effect, and the citing words may be younger than the act (a later act rewrote the comma). Normattiva
+effect, and the citing words may be younger than the act (a later act rewrote the comma). Where a reading
+here gives target_ended, timing takes that day in place of the repealing act's date (#9). Normattiva
 states both days on its article pages: each version of an article is "Testo in vigore dal ... al ...".
 For each fault whose target names an article, this script reads on those pages:
 
@@ -114,7 +116,11 @@ _COMMA_NOTE = r"COMMA\s+(?:ABROGATO|SOPPRESSO)(?:" + _CAPS + r"*?N\.\s*\d+|" + _
 TIMING = {"ended_after_source": "broken later", "ended_before_source": "born broken",
           "ended_on_source_date": "same day", "printed_after_source": "not printed on that day"}
 UNLOCATED = "the cited comma can't be told apart: the cited page numbers no comma"
-NO_TEXT = "cited article placed in no text of its act, not read"
+NO_TEXT = {  # why the tools placed the cited article in no text of its act (unplaced in the findings, #30)
+    "ambiguous": "cited article in more than one text of its act, not read",
+    "annexed": "cited article in an annexed text of the original act, not read",
+    "unknown": "cited article taken for one of a text the tools lack or could not read, not read",
+    "no articles": "cited act of which the tools have no article, not read"}
 
 
 class Refused(Exception):
@@ -287,6 +293,10 @@ class Site:
         return max(i for i, x in enumerate(self.log) if x["url"] == p["url"])
 
 
+class NotRead(Exception):
+    """The committed readings lack a page, or a fact of one, that the decision of a reference asks for."""
+
+
 class Readings:
     """The same pages from the committed readings: what each page stated, and what it gave this reference."""
 
@@ -295,11 +305,16 @@ class Readings:
         self.log = []
 
     def _fact(self, url, k):
-        return next(x[k] for x in reversed(self.reads) if x["url"] == url and k in x)
+        for x in reversed(self.reads):
+            if x["url"] == url and k in x:
+                return x[k]
+        raise NotRead(f"{k} of {url}")
 
     def read(self, urn, article, when, why):
         url = BASE + urn + "~art" + article + ("@originale" if when == "originale" else "!vig=" + when.isoformat())
         self.log.append({"url": url, "why": why})
+        if url not in self.pages:
+            raise NotRead(url)
         return self.pages[url]
 
     def comma(self, p, tc):
@@ -339,18 +354,20 @@ def walk_back(src, urn, article, start, holds):
 def unasked(ref: dict):
     """Why no page is asked for a reference, or None where its pages are asked. Normattiva addresses an annexed
     text as "<act>:N~artA"; that our ~annN is its :N is not shown, and the act's own address serves another
-    article. An article the tools placed in no text (target_part None, see references) may stand in more than
-    one: r.d. 391/1933 has an art. 2 and the regulation annexed to it has one, "art. 2 del regolamento approvato
-    con regio decreto ..." is the regulation's, and the decree's own address is not shown to answer with it. A
-    reference says both texts. One that lacks either is the caller's mistake: a ValueError, not the KeyError
-    replay and redecide take for a page the readings lack."""
+    article. An article the tools placed in no text (target_part None, see references) has its reason (NO_TEXT).
+    It may stand in more than one: r.d. 391/1933 has an art. 2 and the regulation annexed to it has one, "art. 2 del
+    regolamento approvato con regio decreto ..." is the regulation's, and the decree's own address is not shown to
+    answer with it. A reference says both texts, or why it lacks the cited one. One that does not is the caller's
+    mistake, and says which (ValueError)."""
     try:
         citing, cited = ref["citing_part"], ref["target_part"]
     except KeyError as e:
         raise ValueError(f"the reference does not say its {e.args[0]}") from None
     if citing or cited:
         return ("citing" if citing else "cited") + " article in an annexed text, not read"
-    return NO_TEXT if cited is None else None
+    if cited is None and ref.get("unplaced") not in NO_TEXT:
+        raise ValueError(f"the reference does not say why its cited article is in no text: {ref.get('unplaced')!r}")
+    return NO_TEXT[ref["unplaced"]] if cited is None else None
 
 
 def date_of(ref: dict, src, D: dt.date) -> dict:
@@ -481,25 +498,24 @@ def words_of(context: str, number: str) -> str:
 
 
 def references(rows: list) -> list:
-    """[(key, reference)] for every finding it dates (findings.dated), in the order of the findings. The text of
+    """[(key, reference)] for every finding that takes dates (findings.datable), in the order of the findings,
+    whatever its tier: pages are asked for the faults only (findings.dated), and main sees to it. The text of
     the citing article is in the key; the text of the cited one is the finding's target_part: a number in the
     model, its text in the published file ("0" is the act's own articles there, "" no text). Where the tools
-    placed the article in no text: 0 if the result is article-missing (no text of the act has the article, and
-    the act's own address is the only one that could show it), None for any other result (today act-repealed
-    only: the findings do not say whether the article is in several texts, in one the tools could not read or
-    the model lacks, or in none)."""
+    placed the article in no text it is 0 if no text of the act has the article ("missing"), since the act's own
+    address is the only one that could show it, and None otherwise, with the reason in unplaced."""
     out = []
-    for r in filter(findings.dated, rows):
+    for r in filter(findings.datable, rows):
         d, tc = findings._list(r["d"]), findings._list(r.get("target_comma"))
         part = re.search(r"~ann(\d+)", r["key"].partition("->")[0])
-        target_part = r.get("target_part")
+        target_part, unplaced = r.get("target_part"), r.get("unplaced") or None
         if target_part in (None, ""):
-            target_part = 0 if r["result"] == "article-missing" else None
+            target_part = 0 if unplaced == "missing" else None
         out.append((r["key"], {"citing_urn": "urn:nir:stato:" + r["citing"], "citing_article": findings._article(r["article"]),
                         "target_urn": "urn:nir:stato:" + r["target"], "target_article": findings._designation(d),
                         "comma": findings._comma(tc), "words": words_of(r.get("context") or "", str(d[0])),
                         "citing_part": int(part.group(1)) if part else None,
-                        "target_part": None if target_part is None else int(target_part)}))
+                        "target_part": None if target_part is None else int(target_part), "unplaced": unplaced}))
     return out
 
 
@@ -529,13 +545,36 @@ def save(doc: dict) -> None:
 PAGE_FIELDS = ("url", "asked", "status", "from", "to", "sha256", "read_on", "state", "heading", "marker")
 
 
+def asked(reads: list) -> list:
+    """The addresses a reading asked and why, in the order it asked them."""
+    return [(x["url"], x["why"]) for x in reads]
+
+
+def carried(reads: list, log: list) -> list:
+    """The reads of a reading for the addresses its decision asks now (log): each with the facts its address
+    gave. The decision finds a fact by its address, in the last entry that has it (Readings._fact), so an entry
+    takes the facts of every entry of the reading with its address, a later one over an earlier: whichever
+    entry had them, and for whatever reason the address was asked."""
+    out = []
+    for y in log:
+        x = {}
+        for z in reads:
+            if z["url"] == y["url"]:
+                x.update(z)
+        out.append(dict(x, url=y["url"], why=y["why"]))
+    return out
+
+
 def replay(doc: dict, refs: dict) -> list:
     """Every committed reference decided again from the committed readings: [(key, column, file, replay)]. The
     words searched are compared too, since the readings record what was found and not what words_of now gives.
-    A decision that asks an address or a fact the readings lack is reported as a 'page' not in the readings.
+    A decision that asks an address or a fact the readings lack (NotRead) is reported as a 'page' not in the
+    readings; any other error is a mistake in the decision and is not caught. The pages are common to the
+    readings, so the addresses are compared as well: a reading whose 'reads' are not the addresses its decision
+    asks now, each for the same reason and in that order, is reported at the first that differs (#26).
     The replay does not read a page again: read_page, comma_state and norm_words are not run, and a stored
     comma or words fact is given back whatever comma or words are asked now (the words asked are compared
-    above, the comma asked is not). A reading whose key refs lacks (its row is not dated now, or no row has its
+    above, the comma asked is not). A reading whose key refs lacks (its row takes no dates now, or no row has its
     key) is passed over; main counts the two apart."""
     pages = {p["url"]: dict(p, _text="", _html="") for p in doc["pages"]}
     bad = []
@@ -544,20 +583,26 @@ def replay(doc: dict, refs: dict) -> list:
             continue
         if r.get("words") != refs[r["key"]]["words"]:
             bad.append((r["key"], "words", r.get("words"), refs[r["key"]]["words"]))
+        src = Readings(pages, r["reads"])
         try:
-            got = date_of(refs[r["key"]], Readings(pages, r["reads"]), dt.date.fromisoformat(r["D"]))
-        except (KeyError, StopIteration):
+            got = date_of(refs[r["key"]], src, dt.date.fromisoformat(r["D"]))
+        except NotRead:
             bad.append((r["key"], "page", None, "not in the readings"))
             continue
         bad += [(r["key"], c, r.get(c), got[c]) for c in findings.DATE_COLUMNS + ("marker",) if r.get(c) != got[c]]
+        was, now = asked(r["reads"]), asked(src.log)
+        if was != now:
+            i = next((i for i, (a, b) in enumerate(zip(was, now)) if a != b), min(len(was), len(now)))
+            bad.append((r["key"], "reads", was[i] if i < len(was) else None, now[i] if i < len(now) else None))
     return bad
 
 
 def redecide(doc: dict, refs: dict) -> tuple:
     """The committed readings decided again from themselves, with no request: (readings, keys that need a
-    page). A reference stays as it was unless its decision changes; one whose words changed, or whose new
-    decision asks for a fact the readings lack, needs the pages and is left as it was. A reading whose key
-    refs lacks is kept as it is, with its pages."""
+    page). A reference stays as it was unless its decision changes, or the addresses it asks and why (it then
+    lists the ones asked now, each with the facts its address gave: carried); one whose words changed, or whose
+    new decision asks for a page or a fact the readings lack (NotRead), needs the pages and is left as it was.
+    A reading whose key refs lacks is kept as it is, with its pages."""
     pages = {p["url"]: dict(p, _text="", _html="") for p in doc["pages"]}
     out, need = [], []
     for r in doc["references"]:
@@ -567,17 +612,17 @@ def redecide(doc: dict, refs: dict) -> tuple:
         ref, src = refs[r["key"]], Readings(pages, r["reads"])
         try:
             got = date_of(ref, src, dt.date.fromisoformat(r["D"]))
-        except (KeyError, StopIteration):
+        except NotRead:
             got = None
         same_words = r.get("words") == ref["words"]
         if got is None or (not same_words and src.log):
             need.append(r["key"])
             out.append(r)
-        elif same_words and all(r.get(c) == got[c] for c in findings.DATE_COLUMNS + ("marker",)):
+        elif (same_words and all(r.get(c) == got[c] for c in findings.DATE_COLUMNS + ("marker",))
+              and asked(r["reads"]) == asked(src.log)):
             out.append(r)
         else:
-            reads = [next((x for x in r["reads"] if (x["url"], x["why"]) == (y["url"], y["why"])), y) for y in src.log]
-            out.append(dict(key=r["key"], D=r["D"], words=ref["words"], **got, reads=reads))
+            out.append(dict(key=r["key"], D=r["D"], words=ref["words"], **got, reads=carried(r["reads"], src.log)))
     used = {x["url"] for r in out for x in r["reads"]}
     return {"pages": [p for p in doc["pages"] if p["url"] in used], "references": out}, need
 
@@ -593,10 +638,11 @@ def main() -> None:
     ap.add_argument("--write", action="store_true", help="with --replay: write the readings decided again")
     a = ap.parse_args()
     doc, rows = load(), load_rows()
-    if any("target_part" not in r for r in rows):
-        sys.exit("the findings do not say in which text of the cited act the cited article stands (target_part, #14): "
-                 "they were made before it, and every cited article would be taken for one placed in no text; make "
-                 "them again (tools/state/refs.py, tools/state/findings.py, tools/state/gen_lean.py)")
+    if any(c not in r for r in rows for c in ("target_part", "unplaced")):
+        sys.exit("the findings do not say in which text of the cited act the cited article stands (target_part, #14), or "
+                 "why it is in none (unplaced, #30): they were made before it, and an article would be taken for one "
+                 "placed in no text; make them again (tools/state/refs.py, tools/state/findings.py, "
+                 "tools/state/gen_lean.py)")
     refs = references(rows)
     dated_now, any_row = {k for k, _ in refs}, {r["key"] for r in rows}
     orphans = [r["key"] for r in doc["references"] if r["key"] not in any_row]
@@ -627,12 +673,15 @@ def main() -> None:
     if was - {D}:
         sys.exit(f"data/state-dates.jsonl was read on D {', '.join(sorted(was))}, not {D}")
     have = {r["key"]: r for r in doc["references"]}
+    faults = {r["key"] for r in rows if findings.dated(r)}
     # a reading that asked no page says why none was asked: once the reason no longer holds it is made again
-    todo = [x for x in refs if x[0] not in have or (not have[x[0]]["reads"] and unasked(x[1]) is None)]
+    todo = [x for x in refs if (x[0] in faults if x[0] not in have else
+                                not have[x[0]]["reads"] and unasked(x[1]) is None)]
+    asks = [x for x in todo if unasked(x[1]) is None]
+    print(len(have), "references read,", len(todo), f"to read ({len(asks)} would ask pages), D", D)
     if a.sample:
-        order = {k: i for i, (k, _) in enumerate(todo)}
-        todo = sorted(random.Random(a.seed).sample(todo, min(a.sample, len(todo))), key=lambda x: order[x[0]])
-    print(len(have), "references read,", len(todo), "to read, D", D)
+        order = {k: i for i, (k, _) in enumerate(asks)}
+        todo = sorted(random.Random(a.seed).sample(asks, min(a.sample, len(asks))), key=lambda x: order[x[0]])
     if a.list:
         for k, _ in todo:
             print(k)
