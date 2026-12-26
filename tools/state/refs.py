@@ -1721,12 +1721,16 @@ _ABBR_ACT = re.compile(r"[\s.,]*(?:L|D\.?\s?L|D\.?\s?P\.?\s?R|R\.?\s?D|D\.?\s?Lg
 
 
 _BESIDE = re.compile(r"\b(?:(precedent[ei])|seguent[ei]|successiv[oaie])\s+$", re.I)
+_SOLE = re.compile(r"\s*art(?:icolo|\.)\s+unico", re.I)
 
 
 def said_own(ctx: Ctx, ref: dict) -> bool:
     """"ai precedenti articoli 1 e 2", "dal successivo art. 14": the articles are those of the act that speaks, whatever
-    other act the comma names. Not where the article stands on the other side of the one that speaks: "la tassa fissata
-    nel precedente articolo 3", in article 1 of r.d. 1222/1884, is article 3 of the regulation the decree changes."""
+    other act the comma names. Not where the article stands on the other side of the one that speaks ("nel precedente
+    articolo 3", in article 1), and not in a sole article, which has no other beside it: "la tassa fissata nel precedente
+    articolo 3", in the articolo unico of r.d. 1222/1884, is article 3 of the regulation the decree changes."""
+    if _SOLE.match(ctx.art.get("n") or ""):
+        return False
     m, here = _BESIDE.search(ref.get("_t") or "", 0, ref["span"][0]), tuple(ctx.art.get("d") or ())
     return bool(m) and (not here or not ref["d"] or ref["d"] == here or bool(m.group(1)) == (ref["d"] < here))
 

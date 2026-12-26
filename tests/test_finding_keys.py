@@ -542,7 +542,7 @@ def test_the_repealer_in_a_note_with_a_slip(monkeypatch):
     ("Il contributo della legge 1 gennaio 1990, n. 9, spetta anche per gli atti di cui ai precedenti articoli 2 e 3.", 1, 4),
     ("Il contributo della legge 1 gennaio 1990, n. 9, spetta nei casi previsti dal successivo art. 3.", 1, 1),
     ("Il contributo della legge 1 gennaio 1990, n. 9, spetta nei casi previsti dai seguenti articoli 2 e 3.", 1, 1),
-    # article 3 does not come before article 1: it is an article of the text the comma changes (r.d. 1222/1884)
+    # article 3 does not come before article 1: it is an article of the text the comma changes
     ("E' modificato il regolamento della legge 1 gennaio 1990, n. 9: la tassa fissata nel precedente articolo 3 e' raddoppiata.", 0, 1),
     # nothing says whose the article is
     ("Il contributo della legge 1 gennaio 1990, n. 9, spetta anche per gli atti di cui agli articoli 2 e 3.", 0, 1),
@@ -560,6 +560,18 @@ def test_an_article_beside_the_name_of_another_act_is_the_act_s_own_where_the_wo
     arts = [("Art. %d." % n, [("1.", text if n == art else "Il Ministro provvede.")]) for n in range(1, 5)]
     found = _process(tmp_path, monkeypatch, [_act(CITING, arts)], own)
     assert [f["key"] for f in found if f["result"] == "article-repealed"] == [f"{CITING}~art{art}~com1->{CITING}~art3"] * faults
+
+
+@pytest.mark.parametrize("d", [None, [1, 0, 0, 0]])  # state law gives a sole article no number, the regions 1
+@pytest.mark.parametrize("beside", ["precedente", "successivo"])
+def test_a_sole_article_has_no_other_article_of_its_act_beside_it(beside, d, tmp_path, monkeypatch, capsys):
+    # r.d. 1222/1884: the act has one article, which reports a change to article 4 of a regulation
+    text = f"E' modificato il regolamento della legge 1 gennaio 1990, n. 9: la tassa fissata nel {beside} articolo 3 e' raddoppiata."
+    act = _act(CITING, [("Articolo unico.", [("", text)])])
+    act["parts"][0]["articles"][0]["d"] = d
+    # an article 3 that is gone, so that the reference shows if it is read as the act's
+    found = _process(tmp_path, monkeypatch, [act], {CITING: _texts(CITING, 4, 0, gone={(0, 3)})})
+    assert not [f["key"] for f in found if f["target"] == CITING]
 
 
 @pytest.mark.parametrize("text, n", [("Sono esenti gli atti di cui all'articolo 3. PERIODO SOPPRESSO DAL D.L. 1 GENNAIO 1990, N. 9.", 1),
