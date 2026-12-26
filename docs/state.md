@@ -887,7 +887,7 @@ What the sample shows:
   one-off acts, one descriptive reference and one doubtful row. The 62 left (20 closed classes, 17
   deadlines, 15 one-off measures, 10 past years) are the ones the four rules, as written, do not
   catch. All 93 confirmed rows are still in the fault tier: about 12,000 references, 51.7% of the
-  23,199 it holds now.
+  23,201 it holds now.
 - **Many confirmed references are in rules overtaken in practice** (54 of 93): in force on paper, with
   no term in their words, but about bodies that no longer exist or procedures since replaced. They
   are broken references all the same, and weigh less than one in a rule applied every day.
