@@ -1192,11 +1192,33 @@ def choose_part(a, d, self_part):
 GONE = ("lapsed", "repealed", "repeal-listed")  # the statuses at which check() stops: the act is not in force
 
 
-def in_decree(a, ref: dict):
-    """The decree-law that a conversion law converted, where it has the article a reference names and the law does not:
-    "articolo 7 della legge 19 giugno 1940, n. 762", a law of one article."""
+_AS_FOLLOWS = re.compile(r"\b(?:testo\s+seguente|seguente\s+testo)\b", re.I)
+_PRINTED = re.compile(r"^[ \t(]*art(?:icolo)?[ \t]*\.?[ \t]*(\d+)", re.I | re.M)
+
+
+def prints(key: str, d) -> bool:
+    """The act prints a text of its own inside one of its articles, and the article d is one of that text: "Sono convertiti
+    in legge colle modificazioni risultanti dal testo seguente:", and the 43 articles of l. 1766/1927 follow. An article up
+    to the last heading is of the text, with a heading of its own or not: the source leaves out the one of article 35."""
+    rec = act_record(key)
+    text = "\n".join(t for _, _, t in rec["texts"]) if rec else ""
+    m = _AS_FOLLOWS.search(text)
+    return bool(m) and d[0] <= max(map(int, _PRINTED.findall(text, m.end())), default=0)
+
+
+def in_decree(key: str, ref: dict):
+    """The decree-law that the conversion law key converted, where it has the article a reference names and the law does
+    not: "articolo 7 della legge 19 giugno 1940, n. 762", a law of one article. Not where the decree is gone and the law,
+    in force, prints the article itself: the law says it, whatever became of the decree (#56). Nor where the law is
+    repealed and the decree is only listed as repealed: the repeal of the law is the surer of the two."""
+    a = IX["acts"][key]
     dl = converted(a)
-    return dl if dl and ref["d"] and choose_part(IX["acts"][dl], ref["d"], None)[0] is not None else None
+    if not dl or not ref["d"] or choose_part(IX["acts"][dl], ref["d"], None)[0] is None:
+        return None
+    gone = IX["acts"][dl].status
+    if a.status in GONE:
+        return dl if gone in GONE and (gone != "repeal-listed" or a.status == gone) else None
+    return None if gone in GONE and prints(key, ref["d"]) else dl
 
 
 def place(ref: dict, a) -> None:
@@ -1295,8 +1317,8 @@ def check(ref: dict, ctx: Ctx) -> tuple:
         return "outside", ""
     if key != ctx.key and a.status in GONE:
         place(ref, a)
-        dl = in_decree(a, ref) if ref.get("unplaced") in ("missing", "unknown") else None
-        if dl and IX["acts"][dl].status in GONE:
+        dl = in_decree(key, ref) if ref.get("unplaced") in ("missing", "unknown") else None
+        if dl:
             del ref["unplaced"]
             ref["target"], ref["via"], a = dl, key, IX["acts"][dl]  # law and decree are gone, and the article was the decree's (#56)
             place(ref, a)
@@ -1308,7 +1330,7 @@ def check(ref: dict, ctx: Ctx) -> tuple:
         return "unknown", "no articles"
     pi, why = choose_part(a, d, self_part)
     if pi is None and key != ctx.key:
-        dl = converted(a) if why == "missing" else in_decree(a, ref) if why == "unknown" else None
+        dl = converted(a) if why == "missing" else in_decree(key, ref) if why == "unknown" else None
         if dl:
             # "articolo 3 della legge 15 luglio 1994, n. 444": the article of the decree-law it converted
             ref["target"], ref["via"] = dl, key

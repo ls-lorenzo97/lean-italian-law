@@ -561,6 +561,33 @@ def test_an_article_beyond_the_last_of_a_short_conversion_law_is_the_decree_s(tm
     assert rows("g", "repealed", "repealed", 9) == [("act-repealed", law_key, None, "unknown")]
     # the law is repealed and the decree is not: the act named is gone all the same
     assert rows("h", "repealed", "live") == [("act-repealed", law_key, None, "unknown")]
+    # nor does a decree that is only listed as repealed make the repeal of the law less sure: l. 1511/1923 on r.d. 257/1923
+    assert rows("i", "repealed", "repeal-listed") == [("act-repealed", law_key, None, "unknown")]
+    assert rows("j", "repeal-listed", "repeal-listed") == [("act-repeal-listed", dl_key, 0, None)]
+
+
+def test_an_article_that_a_conversion_law_in_force_prints_is_not_the_decree_s(tmp_path, monkeypatch, capsys):
+    # l. 1766/1927 on the civic uses: "Sono convertiti in legge colle modificazioni risultanti dal testo seguente:", and its 43
+    # articles follow, in one comma. The index has one article, and the first of the three decrees is listed as repealed
+    law_key, dl_key = "legge:1927-06-16;1766", "regio.decreto.legge:1924-05-22;751"
+    law = ixm.Act("legge", "1927-06-16", "1766", "Conversione in legge del R. decreto 22 maggio 1924, n. 751, riguardante il riordinamento degli "
+                  "usi civici nel Regno", "live", "", [("", {(1, 0, 0, 0): LIVE}, 1, 0)])
+
+    def rows(name, printed, decree_status, n=12):
+        monkeypatch.setitem(R._TEXTS, law_key, {"file": None, "win": "", "texts": [("art_1", "", printed)]})
+        decree = _texts(dl_key, 30, 0, decree_status)._replace(kind="regio.decreto.legge")
+        found = _process(tmp_path / name, monkeypatch,
+                         [_act(CITING, [("Art. 1.", [("1.", f"Si applica l'articolo {n} della legge 16 giugno 1927, n. 1766.")])])],
+                         {law_key: law, dl_key: decree})
+        return [(f["result"], f["target"]) for f in found]
+    said = "Sono convertiti in legge colle modificazioni risultanti dal testo seguente:\n\nArt . 1.\n\nPer l'accertamento ...\n\nArt. 12.\n\nPer i terreni ..."
+    for status in ("repeal-listed", "repealed"):
+        assert rows("a" + status, said, status) == []
+        assert rows("b" + status, said, status, 11) == []  # the source leaves out the heading of article 35
+        assert rows("d" + status, said, status, 13) == [("act-" + status, dl_key)]  # an article the law does not print
+        # l. 119/1987 prints the articles of the decree as it amends them: they are the decree's
+        amends = "Il decreto-legge e' convertito in legge con le seguenti modificazioni:\n\nArt. 12.\n\nAl comma 1 ..."
+        assert rows("c" + status, amends, status) == [("act-" + status, dl_key)]
 
 
 def test_the_article_of_an_act_and_the_article_of_its_annexed_text_are_two_references(tmp_path, monkeypatch, capsys):

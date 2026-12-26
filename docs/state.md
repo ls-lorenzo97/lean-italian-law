@@ -594,7 +594,9 @@ annexed to it. It is the text the tools found the article in (`choose_part` in
 - Where the act is a law that converted a decree-law ("Conversione in legge del ...") and the article is
   not one of its own, it is the decree's: "articolo 7 della legge 19 giugno 1940, n. 762" is article 7 of
   r.d.l. 2/1940. The row then names the decree as the cited act. Where the law is repealed as a whole and
-  the decree is not, the row stays on the law.
+  the decree is not, or is only listed as repealed, the row stays on the law. It is not a finding where the
+  law is in force and prints the article itself, and the decree is gone: l. 1766/1927, on the civic uses, has
+  one article, which ends "dal testo seguente:", and the 43 articles of that text follow.
 - Where the words name no act ("articolo 5") or say "presente legge", "presente regolamento" and
   the like, it is the text the words stand in. "Presente legge" or "presente decreto" said in an
   annexed text is the act's own articles, unless the annexed text has the number and they have not.
