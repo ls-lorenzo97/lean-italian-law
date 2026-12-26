@@ -91,7 +91,7 @@ OLD_CPP = "regio.decreto:1930-10-19;1399"
 CPP_IN_FORCE = "1989-10-24"
 CPP_DELEGATED = "1974-04-03"  # l. 108/1974, the first to delegate it: since then "nuovo codice di procedura penale" is this one
 # before these days the name meant the code these replaced (c.c. and c.p.c. of 1865, c.p. of 1889, c.p.p. of
-# 1913), which Normattiva does not serve: the reference is set aside as unresolved
+# 1913), which the tools do not look for: the reference is set aside as unresolved
 EARLIER_CODE = {CC: "1942-04-21", CPC: "1942-04-21", CP: "1931-07-01", OLD_CPP: "1931-07-01"}
 # three codes with one short name, "codice dei contratti pubblici", and the day the second came into force
 CONTRACTS = {2006: "decreto.legislativo:2006-04-12;163", 2016: "decreto.legislativo:2016-04-18;50",
@@ -423,7 +423,7 @@ def cite_link(t: str, pos: int):
 _CODE_NAME = re.compile(r"\b(?:codice|testo\s+unico)\b", re.I)
 # the words with which the title of another act begins like that of one known by name: "testo unico della finanza
 # [locale]", "imposta di registro [e altri tributi indiretti]"
-_OTHER_TITLE = re.compile(r"\s*(?:stradale|locale|militare(?:\s+di\s+(?:pace|guerra)|\s+marittimo)?|economica\s+e\s+popolare|"
+_OTHER_TITLE = re.compile(r"\s*(?:stradale|locale|militare(?:\s+di\s+(?:pace|guerra)|\s+marittimo)?|per\s+(?:l['\u2019]\s*esercito|la\s+marina)|economica\s+e\s+popolare|"
                           r"popolare(?:\s+ed\s+economica|\s+e\s+(?:sovvenzionata|economica))?|e\s+(?:di\s+|gli\s+)?altri\s+tributi\s+indiretti)\b", re.I)
 _CONTRACTS_2006 = re.compile(r",?\s*(?:relativi\s+a|di)\s+lavori,?\s+servizi\s+e\s+forniture(?:\s+in\s+attuazione\s+delle\s+direttive\s+"
                              r"2004/17/CE\s+e\s+2004/18/CE)?", re.I)
@@ -435,7 +435,8 @@ _TITLE_OF = re.compile(r"[\s,]*(?:e\s+successiv[ei][^;:.()]{0,40},\s*)?(?:(?:rec
                        r"\(?\s*(?:nel|di)\s+seguito\s*:?\s*(?:(?:anche\s+)?(?:denominat|indicat|definit)[oa]\s*:?\s*)?(?:il\s+)?|\(\s*)"
                        r"(?:nuovo\s+)?[\"\u00ab\u201c]?\s*$", re.I)
 _A_CODE = re.compile(r"\bcodic[ei]\b|\btest[oi]\s+unic[oi]\b", re.I)
-_MEANS = re.compile(r"[\"\u00bb\u201d]?\s*(?::\s*(?:indica\s+)?(?:il\s+)?|\(\s*)", re.I)  # "«codice ...»: il decreto ..."
+# "«codice ...»: il decreto ...", "«codice ...»: il codice di cui al decreto ..."
+_MEANS = re.compile(r"[\"\u00bb\u201d]?\s*(?::\s*(?:indica\s+)?(?:il\s+)?(?:codice\s+di\s+cui\s+al\s+)?|\(\s*)", re.I)
 # "codice dei contratti pubblici ..., di cui agli articoli 4 e 17 del decreto legislativo 18 aprile 2016, n. 50"
 _ITS_ARTICLES = re.compile(r",?\s*di\s+cui\s+a(?:ll['\u2019]\s*articolo|gli\s+articoli)\s+\d[\d\s,a-z-]{0,40}?\s(?=del\s)", re.I)
 # the number of an article in a list, and the name after the list: "32, [36], da 59 a 65 e 106 del codice dei contratti pubblici"
@@ -768,8 +769,9 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
         if hit:
             for c in hit:
                 if h.startswith("=") and c["key"] == key:
-                    if key != UNRES:  # the link said another act: it confirms nothing, and its comma is not taken
+                    if key != UNRES:  # the link said another act: it confirms nothing, and its comma holds if its words say it
                         c["how"] = ("words>tag", f"{c['how'][0]} vs {info}")
+                        c["comma"] = c["comma"] or (comma_of(t[s:e]) if comma else None)
                 elif c["key"] == key:
                     c["how"] = ("tag+text", c["how"][0])
                     c["comma"] = c["comma"] or comma
@@ -863,19 +865,19 @@ def named_twice(t: str, links: list) -> list:
     name is one with the link on that act, before or after it in the same item: "[Codice dei contratti pubblici]: indica
     il [decreto legislativo 18 aprile 2016, n. 50], recante il [codice dei contratti pubblici]" (#42)."""
     out = list(links)
-    for link in links:
+    for link in [x for x in links if x[3].startswith("=")]:
+        pieces, s, e, h = link
+        full = next((x for x in out if not x[3].startswith("=") and href_act(x[3])[:2] == href_act(h)[:2]
+                     and _SAME_ITEM.fullmatch(t, min(e, x[2]), max(s, x[1]))), None)
+        if full:  # it stands where the act is named: what the words before the code's name say may be of another act
+            out[out.index(full)] = (pieces + full[0], *full[1:])
+            out.remove(link)
+    for link in list(out):
         pieces, s, e, h = link
         name = not re.search(r"\d", t[s:e])
         full = next((x for x in out if name and _FULL_NAME.fullmatch(t, e, max(e, x[1]))), None)
         if full and href_act(h)[:2] == href_act(full[3])[:2] != (OUTSIDE, ""):
             out[out.index(full)] = (pieces + full[0], s, full[2], full[3])
-            out.remove(link)
-    for link in [x for x in out if x[3].startswith("=")]:
-        pieces, s, e, h = link
-        full = next((x for x in out if not x[3].startswith("=") and href_act(x[3])[:2] == href_act(h)[:2]
-                     and _SAME_ITEM.fullmatch(t, min(e, x[2]), max(s, x[1]))), None)
-        if full:
-            out[out.index(full)] = (pieces + full[0], min(s, full[1]), max(e, full[2]), full[3])
             out.remove(link)
     return out
 

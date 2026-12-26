@@ -802,7 +802,7 @@ def test_a_code_named_before_it_existed_is_the_earlier_code():
 _CODES = {"c06": "decreto.legislativo:2006-04-12;163", "c16": "decreto.legislativo:2016-04-18;50",
           "c23": "decreto.legislativo:2023-03-31;36", "cpp": "decreto.del.presidente.della.repubblica:1988-09-22;447",
           "cpp30": "regio.decreto:1930-10-19;1399", "attuazione": "decreto.legislativo:1989-07-28;271",
-          "cc": "regio.decreto:1942-03-16;262", "nav": "regio.decreto:1942-03-30;327",
+          "cc": "regio.decreto:1942-03-16;262", "cp": "regio.decreto:1930-10-19;1398", "nav": "regio.decreto:1942-03-30;327",
           "strada": "decreto.legislativo:1992-04-30;285", "strada-reg": "decreto.del.presidente.della.repubblica:1992-12-16;495",
           "tuf": "decreto.legislativo:1998-02-24;58", "registro": "decreto.del.presidente.della.repubblica:1986-04-26;131",
           "registro25": "decreto.legislativo:2025-08-01;123", "dpr207": "decreto.del.presidente.della.repubblica:2010-10-05;207",
@@ -824,8 +824,9 @@ def _linked(text):
     return t, tags
 
 
-def _coded(text, day="2021-05-31"):
-    """The references of a comma of an act made on a day: [(the code or None, article, how)]."""
+def _coded(text, day="2021-05-31", show=lambda r, t: (r["d"] and r["d"][0], r["how"][0])):
+    """The references of a comma of an act made on a day: [(the code or None, article, how)]. show: what to say of a
+    reference after the code, from the reference and the text."""
     t, tags = _linked(text)
     old = R.IX
     acts = {k: R.ixm.Act(*re.split("[:;]", k), "Codice" if name != "riforma" else "Attuazione della legge", "live", "", [])
@@ -838,7 +839,7 @@ def _coded(text, day="2021-05-31"):
     try:
         ctx = R.Ctx({"key": "legge:%s;77" % day, "date": day}, 0, {}, set())
         names = {v: k for k, v in _CODES.items()}
-        return [(names.get(r["key"], r["key"]), r["d"] and r["d"][0], r["how"][0])
+        return [(names.get(r["key"], r["key"]), *show(r, t))
                 for r in R.extract(ctx, 0, t, R.coded_links(t, tags, ctx))]
     finally:
         R.IX = old
@@ -859,6 +860,35 @@ def _coded(text, day="2021-05-31"):
      "[c06|decreto legislativo 12 aprile 2006, n. 163]", ["c06", "c16"])])
 def test_a_code_and_the_act_that_says_which_one_it_is_are_one_reference(text, found):
     assert sorted(r[0] for r in _coded(text)) == found
+
+
+def test_a_code_and_its_act_stand_where_the_act_is_named():
+    # d.lgs. 112/2015, art. 1, c. 8: read from the name of the code, "abroga la direttiva" was said of the code
+    t = ("la direttiva 2014/25/UE, che abroga la direttiva 2004/17/CE, recepita dal [c06|codice dei contratti pubblici] di cui al "
+         "[c16|decreto legislativo 18 aprile 2016, n. 50].")
+    assert _coded(t, show=lambda r, t: (t[slice(*r["span"])],)) == [("c16", "decreto legislativo 18 aprile 2016, n. 50")]
+
+
+def test_the_comma_in_the_words_of_a_link_stays_where_the_link_goes_to_another_code():
+    # l. 689/1981, art. 13: the articles are of the code of 1930, and the words say the comma
+    t = "Si applicano le disposizioni del [cpp#art_333-com1|primo comma dell'articolo 333] del [cpp|codice di procedura penale]."
+    assert _coded(t, "1981-11-24", lambda r, t: (r["d"][0], r["comma"])) == [("cpp30", 333, (1, 1))]
+    # the words do not say the comma that the link gives: it is the other code's
+    t = "Si applicano le disposizioni dell'[cpp#art_333-com1|articolo 333 del codice di procedura penale]."
+    assert _coded(t, "1981-11-24", lambda r, t: (r["d"][0], r["comma"])) == [("cpp30", 333, None)]
+
+
+def test_a_definition_names_the_code_by_its_act():
+    # l. 193/2024, art. 1, c. 3
+    t = "\u00ab[c06|codice dei contratti pubblici]\u00bb: il codice di cui al [c23|decreto legislativo 31 marzo 2023, n. 36];"
+    assert [r[0] for r in _coded(t, "2024-12-16")] == ["c23"]
+
+
+def test_the_penal_code_of_the_army_is_not_the_penal_code():
+    # r.d.l. 879/1936, art. 8: "per l'esercito" goes on with the name, as "militare" does
+    assert _coded("dell'articolo 5 del [cp|codice penale] per l'esercito", "1936-05-04")[0][0] != "cp"
+    assert _coded("dell'articolo 5 del [cp|codice penale] per la marina", "1936-05-04")[0][0] != "cp"
+    assert _coded("dell'articolo 5 del [cp|codice penale] per la tutela", "1936-05-04")[0][0] == "cp"
 
 
 def test_the_act_named_after_a_code_says_which_code_it_is():
