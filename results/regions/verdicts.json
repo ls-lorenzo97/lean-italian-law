@@ -7,8 +7,8 @@
  ],
  "categories": {
   "cured:act-repealed": {
-   "population_rows": 3094,
-   "population_groups": 1110,
+   "population_rows": 3101,
+   "population_groups": 1116,
    "read": 20,
    "confirmed": 20,
    "wilson95_lower": 0.839,
@@ -363,8 +363,8 @@
    ]
   },
   "fault:act-repealed": {
-   "population_rows": 9308,
-   "population_groups": 5148,
+   "population_rows": 9309,
+   "population_groups": 5147,
    "read": 40,
    "confirmed": 40,
    "wilson95_lower": 0.912,
@@ -1613,8 +1613,8 @@
    ]
   },
   "own repeal:act-repealed": {
-   "population_rows": 969,
-   "population_groups": 791,
+   "population_rows": 968,
+   "population_groups": 790,
    "read": 20,
    "confirmed": 20,
    "wilson95_lower": 0.839,
@@ -2984,8 +2984,8 @@
    ]
   },
   "repeal in doubt:act-repealed": {
-   "population_rows": 126,
-   "population_groups": 55,
+   "population_rows": 119,
+   "population_groups": 49,
    "read": 20,
    "confirmed": 20,
    "wilson95_lower": 0.839,
@@ -3019,13 +3019,6 @@
      "note": "the repeal leaves Title II standing; the source's text of the law still carries article 59"
     },
     {
-     "key": "legge.regionale.trentino.alto.adige:1997-02-27;2|Art. 1|2.|legge.regionale.trentino.alto.adige:1993-03-05;4|[47, 0, 0, 0]||act-repealed",
-     "group": "legge.regionale.trentino.alto.adige:1993-03-05;4|[47, 0, 0, 0]|",
-     "id": "R012541",
-     "verdict": "confirmed",
-     "note": "the repeal leaves Title II standing; the source's text of the law still carries article 47"
-    },
-    {
      "key": "legge.regionale.piemonte:1990-04-23;37|Art. 33.|1.|legge.regionale.piemonte:1983-03-28;9|||act-repealed",
      "group": "legge.regionale.piemonte:1983-03-28;9||",
      "id": "R007338",
@@ -3052,13 +3045,6 @@
      "id": "R003129",
      "verdict": "confirmed",
      "note": "the repeal waits for a committee to be set up, which the note does not date"
-    },
-    {
-     "key": "legge.regionale.trentino.alto.adige:1997-02-27;2|Art. 1|1.|legge.regionale.trentino.alto.adige:1993-03-05;4|[45, 0, 0, 0]||act-repealed",
-     "group": "legge.regionale.trentino.alto.adige:1993-03-05;4|[45, 0, 0, 0]|",
-     "id": "R012537",
-     "verdict": "confirmed",
-     "note": "the repeal leaves Title II standing; the source's text of the law still carries articles 44 to 48"
     },
     {
      "key": "legge.regionale.lazio:1993-01-22;6|Art. 5|1.|legge.regionale.lazio:1977-11-08;43|[2, 0, 0, 0]||act-repealed",
@@ -3129,14 +3115,34 @@
      "id": "R014212",
      "verdict": "confirmed",
      "note": "repealed from the appointment of a director general, which the note does not date"
+    },
+    {
+     "key": "legge.regionale.trentino.alto.adige:1982-11-25;10|Art. 1||legge.regionale.trentino.alto.adige:1993-03-05;4|[39, 0, 0, 0]||act-repealed",
+     "group": "legge.regionale.trentino.alto.adige:1993-03-05;4|[39, 0, 0, 0]|",
+     "id": "R003065",
+     "verdict": "confirmed",
+     "note": "article 39 is one of the articles the note lists as left standing"
+    },
+    {
+     "key": "legge.regionale.puglia:1974-08-20;30|Art. 1||legge.regionale.puglia:1972-09-05;9|||act-repealed",
+     "group": "legge.regionale.puglia:1972-09-05;9||",
+     "id": "R000534",
+     "verdict": "confirmed",
+     "note": "the law lives again only to say which areas are mountain areas, its article 2"
     }
    ],
    "read_before": [
     {
-     "key": "legge.regionale.trentino.alto.adige:1982-11-25;10|Art. 1||legge.regionale.trentino.alto.adige:1993-03-05;4|[39, 0, 0, 0]||act-repealed",
-     "id": "R002853",
+     "key": "legge.regionale.trentino.alto.adige:1997-02-27;2|Art. 1|1.|legge.regionale.trentino.alto.adige:1993-03-05;4|[45, 0, 0, 0]||act-repealed",
+     "id": "R012537",
      "verdict": "confirmed",
-     "note": "article 39 is one of the articles the note lists as left standing"
+     "note": "the repeal leaves Title II standing; the source's text of the law still carries articles 44 to 48"
+    },
+    {
+     "key": "legge.regionale.trentino.alto.adige:1997-02-27;2|Art. 1|2.|legge.regionale.trentino.alto.adige:1993-03-05;4|[47, 0, 0, 0]||act-repealed",
+     "id": "R012541",
+     "verdict": "confirmed",
+     "note": "the repeal leaves Title II standing; the source's text of the law still carries article 47"
     }
    ]
   },
