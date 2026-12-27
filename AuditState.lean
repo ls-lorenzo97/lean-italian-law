@@ -28484,9 +28484,6 @@ import StateGen
 #print axioms StateGen.Targets.DPR203_2025_12_04.p0_wf
 #print axioms StateGen.Targets.DPR203_2025_12_04.missing_exact
 #print axioms StateGen.Targets.DPR203_2025_12_04.repealed_exact
-#print axioms StateGen.Targets.DPR205_2025_12_04.p0_wf
-#print axioms StateGen.Targets.DPR205_2025_12_04.missing_exact
-#print axioms StateGen.Targets.DPR205_2025_12_04.repealed_exact
 #print axioms StateGen.Targets.DPR12_2026_01_07.p0_wf
 #print axioms StateGen.Targets.DPR12_2026_01_07.t0_aligned
 #print axioms StateGen.Targets.DPR12_2026_01_07.p1_wf
