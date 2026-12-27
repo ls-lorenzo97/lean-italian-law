@@ -970,6 +970,7 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
             continue  # Normattiva tagged the wrong words
         if hit:
             for c in hit:
+                c.setdefault("links", set()).add(info.split("#")[0] if key == OUTSIDE else key)
                 if h.startswith("=") and c["key"] == key:
                     if key != UNRES:  # the link said another act: it confirms nothing, and its comma holds if its words say it
                         if c["how"][0] != "tag+text":
@@ -1025,20 +1026,24 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
 
 
 def link_ranges(refs: list) -> None:
-    """A range is of one act. Normattiva links its ends alone ("gli articoli da [87] a [97]"): the articles between them, and
-    an end without a link, take the act the links give. Where the law itself has the ends as well, and the links decide
-    nothing, the articles between them are in doubt as the ends are."""
+    """A range is of one act. Normattiva links its ends alone ("gli articoli da [87] a [97]"). Each end stands as its link
+    says. The articles between them, and an end without a link, are read as the linked ends where these say the same, and
+    are in doubt where they do not: the links give two acts, or the law itself has the article of one end (#36)."""
     ranges = {}
     for r in refs:
         ranges.setdefault(r["item"], []).append(r)  # the articles of a range stand on the same words
     for group in ranges.values():
-        linked = {r["key"]: r["how"] for r in group if r["how"][0] == "tag"} or {
-            r["key"]: r["how"] for r in group if r["how"][0] == "tag-conflict"}
-        if len(linked) == 1:
-            (key, how), = linked.items()
-            for r in group:
-                if r["how"][0] in ("bare", "tag-conflict") or r["key"] == UNRES and r["how"][0] in ("chain", "actish", "long"):
-                    r["key"], r["how"] = key, how
+        said = {(r["key"], *sorted(r["links"])): r["how"] for r in group if "links" in r}
+        if not said:
+            continue
+        ((key, *acts), how), *others = said.items()
+        if others or len(acts) > 1:
+            key, how = UNRES, ("tag-conflict", "the links of the two ends")
+        elif how[0] not in ("bare", "tag-conflict"):
+            how = ("tag", how[1])  # an end linked twice is "tag+text": the words confirm neither it nor the others
+        for r in group:
+            if "links" not in r and (r["how"][0] == "bare" or r["key"] == UNRES and r["how"][0] in ("chain", "actish", "long")):
+                r["key"], r["how"] = key, how
 
 
 def whole_links(t: str, tags: list) -> list:
