@@ -10,7 +10,7 @@ Il diritto italiano, scritto in Lean 4, perché un verificatore di dimostrazioni
 
 La Costituzione, i 48 atti della raccolta *Codici* di Normattiva, ogni atto statale presente su Normattiva dal 1861 e le leggi delle 20 Regioni e delle due Province autonome diventano dati strutturati: atti, articoli, commi e i rinvii tra di essi. Poi il kernel di Lean controlla i rinvii. Quando un rinvio indica un atto, un articolo o un comma abrogato o mai esistito, il fatto è enunciato come teorema e dimostrato.
 
-> **39.658 rinvii nel diritto italiano in vigore puntano a un testo abrogato o inesistente:** 26.052 nelle leggi dello Stato e 13.606 nelle leggi regionali. Ciascuno è verificato dal kernel di Lean, in 177.641 teoremi che non usano assiomi oltre a `propext`.
+> **39.658 rinvii nel diritto italiano in vigore puntano a un testo abrogato o inesistente:** 26.052 nelle leggi dello Stato e 13.606 nelle leggi regionali. Ciascuno è verificato dal kernel di Lean, in 177.638 teoremi che non usano assiomi oltre a `propext`.
 >
 > Non tutti sono errori da correggere. Un campione casuale di 200 rinvii statali è stato letto uno per uno da Claude (un'IA) sul testo vigente di Normattiva il 16 dicembre 2026. 93 erano rinvii rotti in una norma che ha ancora effetti giuridici, 92 dei quali ancora nel conteggio qui sopra: circa 11.900 dei 26.052 (10.100-13.600), cioè il 45,5% (intervallo al 95%: 38,8%-52,4%). I rinvii trovati dopo l'estrazione del campione sono in quel totale e non nella stima, che quindi è per difetto. Di questi, circa 5.000 stanno in norme applicate ancora oggi, gli altri in norme superate nei fatti. La maggior parte degli altri rinvii sta in una norma che ha esaurito i suoi effetti: un termine scaduto, un provvedimento una tantum, un insieme chiuso di casi passati. I rinvii regionali non sono stati campionati. [Come è stato letto il campione](docs/state.md#which-faults-are-errors-to-fix) (in inglese).
 
@@ -25,16 +25,16 @@ La Costituzione, i 48 atti della raccolta *Codici* di Normattiva, ogni atto stat
 |---|--:|--:|--:|
 | Atti indicizzati | 204.770 | 52.156 | 256.926 |
 | Atti in vigore il cui testo è controllato | 80.694 | 17.231 | 97.925 |
-| Rinvii giudicati | 553.649 | 351.847 | 905.496 |
+| Rinvii giudicati | 553.648 | 351.847 | 905.495 |
 | **Rinvii a testo abrogato o inesistente** | **26.052** | **13.606** | **39.658** |
 | Date impossibili, termini già scaduti, parole ripetute | 806 | 290 | 1.096 |
 | Citazioni di un atto con la data sbagliata | 3.800 | non controllate | 3.800 |
 | Citazioni di un atto che non esiste | 214 | non controllate | 214 |
 | Riportati a parte, non contati sopra | 16.485 | 15.430 | 31.915 |
 | di cui salvati da una clausola di rinvio | 7.900 | 3.953 | 11.853 |
-| Teoremi di Lean verificati dal kernel | 102.869 | 68.793 | 171.662 |
+| Teoremi di Lean verificati dal kernel | 102.866 | 68.793 | 171.659 |
 
-In più, i 48 codici sono letti a fondo, articolo per articolo e comma per comma, insieme alle 676 altre leggi che citano: altri 5.979 teoremi ([I codici, a fondo](#i-codici-a-fondo)). In tutto, 177.641 teoremi.
+In più, i 48 codici sono letti a fondo, articolo per articolo e comma per comma, insieme alle 676 altre leggi che citano: altri 5.979 teoremi ([I codici, a fondo](#i-codici-a-fondo)). In tutto, 177.638 teoremi.
 
 ## Alcuni risultati
 
