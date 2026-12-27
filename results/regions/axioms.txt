@@ -8354,10 +8354,6 @@
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento18_2005_09_29.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento18_2005_09_29.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento18_2005_09_29.commaRepealed_exact' depends on axioms: [propext]
-'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento21_2005_11_09.p0_wf' does not depend on any axioms
-'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento21_2005_11_09.p1_wf' does not depend on any axioms
-'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento21_2005_11_09.missing_exact' does not depend on any axioms
-'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento21_2005_11_09.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento23_2005_12_30.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento23_2005_12_30.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento23_2005_12_30.missing_exact' does not depend on any axioms
