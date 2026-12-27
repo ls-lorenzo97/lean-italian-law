@@ -26606,6 +26606,10 @@ import RegionGen
 #print axioms RegionGen.Targets.LeggeRegionaleLazio6_2022_03_29.p0_wf
 #print axioms RegionGen.Targets.LeggeRegionaleLazio6_2022_03_29.missing_exact
 #print axioms RegionGen.Targets.LeggeRegionaleLazio6_2022_03_29.repealed_exact
+#print axioms RegionGen.Targets.LeggeRegionaleLazio7_2022_03_29.p0_wf
+#print axioms RegionGen.Targets.LeggeRegionaleLazio7_2022_03_29.p1_wf
+#print axioms RegionGen.Targets.LeggeRegionaleLazio7_2022_03_29.missing_exact
+#print axioms RegionGen.Targets.LeggeRegionaleLazio7_2022_03_29.repealed_exact
 #print axioms RegionGen.Targets.LeggeRegionaleLazio8_2022_05_24.p0_wf
 #print axioms RegionGen.Targets.LeggeRegionaleLazio8_2022_05_24.t0_aligned
 #print axioms RegionGen.Targets.LeggeRegionaleLazio8_2022_05_24.p1_wf

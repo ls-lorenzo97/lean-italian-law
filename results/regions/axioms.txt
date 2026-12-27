@@ -26603,6 +26603,10 @@
 'RegionGen.Targets.LeggeRegionaleLazio6_2022_03_29.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleLazio6_2022_03_29.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleLazio6_2022_03_29.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.LeggeRegionaleLazio7_2022_03_29.p0_wf' does not depend on any axioms
+'RegionGen.Targets.LeggeRegionaleLazio7_2022_03_29.p1_wf' does not depend on any axioms
+'RegionGen.Targets.LeggeRegionaleLazio7_2022_03_29.missing_exact' does not depend on any axioms
+'RegionGen.Targets.LeggeRegionaleLazio7_2022_03_29.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleLazio8_2022_05_24.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleLazio8_2022_05_24.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleLazio8_2022_05_24.p1_wf' does not depend on any axioms
