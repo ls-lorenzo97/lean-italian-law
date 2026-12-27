@@ -430,7 +430,7 @@ What each source holds, counted on its laws (regulations and decrees are numbere
 | cites a comma the article does not have | regional law | 0 | 0 | 9 | 9 | 9 |
 | cites a comma the article does not have | state act | 0 | 0 | 11 | 11 | 9 |
 
-Judged references: 349,905 (286,877 to an article or comma that is there, 34,186 to a live act as a whole).
+Judged references: 349,909 (286,881 to an article or comma that is there, 34,185 to a live act as a whole).
 
 Reported apart, not in the headline:
 
@@ -439,7 +439,7 @@ Reported apart, not in the headline:
 | own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites an act repealed in full | 994 | 743 |
 | own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites a repealed article | 153 | 127 |
 | own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites a repealed comma | 16 | 9 |
-| status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites an act repealed in full | 2,092 | 1,635 |
+| status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites an act repealed in full | 2,093 | 1,635 |
 | status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites a repealed article | 1,258 | 1,037 |
 | status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites a repealed comma | 172 | 168 |
 | original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites an act repealed in full | 212 | 183 |

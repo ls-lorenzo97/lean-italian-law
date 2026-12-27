@@ -162,7 +162,7 @@
   }
  },
  "now": {
-  "fault_total": 24701,
+  "fault_total": 24700,
   "n": 200,
   "rows_in_tier": 167,
   "in_tier": {
@@ -185,9 +185,9 @@
     "estimate": 11989,
     "estimate_low": 10241,
     "estimate_high": 13772,
-    "of_tier": 0.4853649649811749,
-    "of_tier_low": 0.41459859924699405,
-    "of_tier_high": 0.5575482773976762
+    "of_tier": 0.48538461538461536,
+    "of_tier_low": 0.4146153846153846,
+    "of_tier_high": 0.5575708502024291
    },
    "confirmed, rule still applied": {
     "k": 39,
@@ -198,9 +198,9 @@
     "estimate": 5028,
     "estimate_low": 3766,
     "estimate_high": 6586,
-    "of_tier": 0.20355451196307842,
-    "of_tier_low": 0.1524634630176916,
-    "of_tier_high": 0.2666288814218048
+    "of_tier": 0.20356275303643726,
+    "of_tier_low": 0.15246963562753035,
+    "of_tier_high": 0.2666396761133603
    }
   },
   "confirmed_moved": 0,
