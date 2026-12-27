@@ -416,7 +416,7 @@ def main() -> None:
         if path.endswith((".findings.jsonl.gz", ".redirects.jsonl.gz")):
             continue
         for line in gzip.open(path, "rt", encoding="utf-8"):
-            citing, cpart, art_e, comma_e, target, tpart, d, comma, how, status = json.loads(line)
+            citing, cpart, art_e, comma_e, target, tpart, d, comma, how, status = json.loads(line)[:10]
             if status not in ACT_JUDGED or target not in acts:
                 continue
             judged[status] += 1
