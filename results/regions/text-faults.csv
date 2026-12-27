@@ -19,7 +19,7 @@ T000015,date,legge.regionale.sardegna:1993-04-20;15,0,Art. 2,,text,32 dicembre 1
 T000016,date,legge.regionale.toscana:2012-03-09;8,0,Art. 10,3.,text,36 gennaio 2004,,,,,"e tramite l’infrastruttura della rete telematica regionale e secondo gli standard definiti in base alla legge regionale 36 gennaio 2004, n. 1 (Promozione dell'amministrazione elettronica e della società dell'informa",
 T000017,date,legge.regionale.umbria:1991-04-17;5,0,ARTICOLO 2,1.,text,31 giugno 1991,,,,," e differito, da ultimo, al 31 marzo 1987 con l'articolo 2 della legge regionale 21 gennaio 1987, n. 6 , è prorogato al 31 giugno 1991 "".",
 T000018,date,regolamento.regionale.campania:2017-09-28;3,0,Art. 83,10.,text,31 novembre,,,,,"2. Le dichiarazioni di permanenza dei requisiti sono presentate alla Struttura Regionale Centrale dal primo novembre al 31 novembre di ogni anno, attestando la permanenza dei requisiti per l'iscrizione ovvero co",
-T000019,date,regolamento.regionale.campania:2022-06-20;4,0,Art. 83.,10.,text,31 novembre,,,,,"2. Le dichiarazioni di permanenza dei requisiti sono presentate alla Struttura Regionale Centrale dal primo novembre al 31 novembre di ogni anno, attestando la permanenza dei requisiti per l'iscrizione ovvero co",
+T000019,date,regolamento.regionale.campania:2022-06-20;4,0,Art. 64,10.,text,31 novembre,,,,,"2. Le dichiarazioni di permanenza dei requisiti sono presentate alla Struttura Regionale Centrale dal primo novembre al 31 novembre di ogni anno, attestando la permanenza dei requisiti per l'iscrizione ovvero co",
 T000020,date,regolamento.regionale.puglia:2016-02-11;2,0,Art. 8,,text,31.11.2005,,,,,"nerazione oraria, per un importo unitario massimo pari al valore delle prestazioni di cui all’art.14, comma 6, del CCNL 31.11.2005 primo biennio economico e di cui all’Accordo sulle prestazioni aggiuntive recep",
 T000021,deadline,legge.regionale.basilicata:1986-03-12;7,0,"Art. 3
 ",2.,text,28 febbraio 1986,,,,"[1986, 3, 12]",,"Al fondo si accede sulla base di un programma annuale di intervento da predisporre entro il 28 febbraio 1986 nel quadro di un piano pluriennale che dovrà raccordarsi agli interventi previsti per la difesa del suolo, il consolidamento degli abitati, le opere di civiltà nelle campagne, il verde pubblico nei centri abitati e la tutela del paesaggio con riferimento alle colture tipiche"
@@ -69,7 +69,7 @@ T000061,repeat,legge.regionale.lazio:1983-07-14;49,0,Art. 14,,text,,carattere, ,
 T000062,repeat,legge.regionale.lazio:1985-04-01;29,0,Art. 2,,text,,ad, ,ad,,L' ERSAL provvedera' ad ad acquisire le garanzie necessarie per assicurarsi il rimbors,
 T000063,repeat,legge.regionale.lazio:1987-07-11;40,0,Art. 16,1.,text,,in, ,in,,"i qualifica dirigenziale messo a disposizione dalla Regione in in posizione di distacco e, eventualmente, tramite comando, an",
 T000064,repeat,legge.regionale.lazio:1988-11-11;69,0,Art. 1,5.,text,,in, ,in,,ito mediante corrispondente riduzione del capitolo n. 31001 in in sede di impostazione dei relativi bilanci.,
-T000065,repeat,legge.regionale.lazio:1991-04-02;14,0,Art. 8,1.,text,,promozionale, ,promozionale,,"'estero.
+T000065,repeat,legge.regionale.lazio:1991-04-02;14,0,Art. 12,1.,text,,promozionale, ,promozionale,,"'estero.
 La Giunta regionale anche in rapporto al programma promozionale promozionale predisposto dal Ministero del commercio con l'estero, puo' ",
 T000066,repeat,legge.regionale.lazio:1995-05-02;17,0,Art. 34,6.,text,,prima, ,prima,,La caccia è consentita da un'ora prima prima del sorgere del sole fino al tramonto. La caccia di selezio,
 T000067,repeat,legge.regionale.lazio:1999-06-22;9,0,Art. 10,1.,text,,della, ,della,,"azione delle zone omogenee ai sensi dell’articolo 2, nonché della della promozione e del coordinamento delle iniziative delle comun",
@@ -259,7 +259,7 @@ T000223,repeat-group,legge.regionale.puglia:2016-06-20;13,0,Art. 1,35.,text,,di 
 T000224,repeat-group,legge.regionale.puglia:2017-12-12;57,0,Art. 1,1.,text,,della spesa, ,della spesa,,"resi oneri accessori e ritenuta d’acconto. Al finanziamento della spesa della spesa di cui alla presente lettera p), si provvede con la seguent",
 T000225,repeat-group,legge.regionale.puglia:2018-08-10;46,0,Art. 2,1.,text,,di cui, ,di cui,," Renato Grelle, euro 2.488,37. Al finanziamento della spesa di cui di cui alla presente lettera a), si provvede mediante imputazione ",
 T000226,repeat-group,legge.regionale.puglia:2019-08-09;38,0,Art. 1,1.,text,,di euro, ,di euro,,"me modificato dal d.lgs. 126/2014, dell’importo complessivo di euro di euro 12.629,05, di cui euro 9.587,35 per sorte capitale, euro 12",
-T000227,repeat-group,legge.regionale.puglia:2019-11-30;52,0,Art. 49,1.,text,,alla data, ,alla data,,"pondente al numero delle RMN “dedicate” installate e in uso alla data alla data di entrata in vigore della presente legge, presso le strutt",
+T000227,repeat-group,legge.regionale.puglia:2019-11-30;52,0,Art. 49,3.,text,,alla data, ,alla data,,"pondente al numero delle RMN “dedicate” installate e in uso alla data alla data di entrata in vigore della presente legge, presso le strutt",
 T000228,repeat-group,legge.regionale.puglia:2025-03-10;3,0,Art. 5,1.,text,,di cui, ,di cui,," seguente:
 “Art. 6 (Accertamento del reddito)
 1. Il reddito di cui di cui all’articolo 3, comma 1, lettera e) della presente legge, è",

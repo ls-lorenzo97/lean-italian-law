@@ -234,6 +234,7 @@ decreto.legge:1995-10-02;416,lapsed,"Disposizioni in materia di lavori socialmen
 decreto.legge:1996-01-19;26,lapsed,"Rifinanziamento degli interventi programmati in agricoltura di cui al decreto-legge 23 dicembre 1994, n. 727, convertito, con modificazioni, dalla legge 24 febbraio 1995, n. 46."
 decreto.legge:1996-01-24;30,lapsed,Misure urgenti per il rilancio economico ed occupazionale dei lavori pubblici e dell'edilizia privata.
 decreto.legge:1996-02-10;55,lapsed,Disposizioni urgenti in materia di ammissione di laureati in medicina e chirurgia alle scuole di specializzazione.
+decreto.legge:1996-08-08;437,live,"Disposizioni urgenti in materia di imposizione diretta ed indiretta, di funzionalita' dell'Amministrazione finanziaria, di gestioni fuori bilancio, di fondi previdenziali e di contenzioso tributario."
 decreto.legge:1996-10-01;510,live,"Disposizioni urgenti in materia di lavori socialmente utili, di interventi a sostegno del reddito e nel settore previdenziale."
 decreto.legge:1997-03-28;79,live,Misure urgenti per il riequilibrio della finanza pubblica
 decreto.legge:1997-05-19;130,repealed,"Disposizioni urgenti per prevenire e fronteggiare gli incendi boschivi sul territorio nazionale, nonche' interventi in materia di protezione civile, ambiente e agricoltura."
@@ -478,7 +479,6 @@ decreto.legislativo:2016-04-18;50,repealed,((Codice dei contratti pubblici)). (1
 decreto.legislativo:2016-08-19;175,live,Testo unico in materia di societa' a partecipazione pubblica. (16G00188)
 decreto.legislativo:2017-09-15;147,live,Disposizioni per l'introduzione di una misura nazionale di contrasto alla poverta'. (17G00161)
 decreto.legislativo:2019-12-27;158,live,"Norme di attuazione dello statuto speciale della Regione siciliana in materia di armonizzazione dei sistemi contabili, dei conti giudiziali e dei controlli. (19G00168)"
-decreto.legislativo:2021-02-28;40,live,"Attuazione dell'articolo 9 della legge 8 agosto 2019, n. 86, recante misure in materia di sicurezza nelle discipline sportive invernali. (21G00047)"
 decreto.legislativo:2021-11-08;199,live,"((Attuazione della direttiva (UE) 2018/2001 del Parlamento europeo e del Consiglio, dell'11 dicembre 2018, sulla promozione dell'uso dell'energia da fonti rinnovabili, come modificata dalla direttiva (UE) 2023/2413 del Parlamento europeo e del Consiglio, del 18 ottobre 2023, che modifica la direttiv"
 decreto.presidente.giunta.provinciale.provincia.trento:1952-11-11;4,repealed,"Regolamento per l'esecuzione della legge provinciale 16 settembre 1952, n. 1 sulle amministrazioni separate dei beni frazionali di uso civico"
 decreto.presidente.giunta.provinciale.provincia.trento:1960-12-10;12,live,"Regolamento per l'esecuzione della legge provinciale 28 ottobre 1960, n. 12 sull'ordinamento delle Regole di Spinale e Manez"
@@ -611,6 +611,7 @@ legge.provinciale.provincia.bolzano:2001-11-05;11,,"Riordino dell'Istituto zoopr
 legge.provinciale.provincia.bolzano:2001-11-28;17,,Leggi sui masi chiusi.
 legge.provinciale.provincia.bolzano:2002-02-20;3,,Disciplina delle agenzie di viaggio e turismo.
 legge.provinciale.provincia.bolzano:2002-05-21;7,,Disposizioni per favorire il superamento o l'eliminazione delle barriere architettoniche.
+legge.provinciale.provincia.bolzano:2003-01-20;3,,Norme per l'agricoltura biologica.
 legge.provinciale.provincia.bolzano:2004-10-19;7,,Disposizioni per la valorizzazione del servizio civile volontario in provincia Autonoma di Bolzano.
 legge.provinciale.provincia.bolzano:2010-02-04;3,,Difesa civica della Provincia autonoma di Bolzano.
 legge.provinciale.provincia.bolzano:2010-11-23;14,,Ordinamento delle aree sciabili attrezzate
@@ -1132,6 +1133,7 @@ legge.regionale.abruzzo:1999-04-27;22,,"Individuazione dei comuni a prevalente e
 legge.regionale.abruzzo:1999-06-01;36,,"Norme per la partecipazione della Regione Abruzzo alle iniziative indirizzate alla costituzione, inventariazione, conservazione e valorizzazione degli archivi storici degli enti locali e degli archivi di interesse storico dei privati"
 legge.regionale.abruzzo:1999-07-21;44,,Norme per il riordino degli enti di edilizia residenziale pubblica.
 legge.regionale.abruzzo:2004-01-13;45,,Norme per la tutela della salute e la salvaguardia dell'ambiente dall'inquinamento elettromagnetico.
+legge.regionale.abruzzo:2004-07-26;20,,"Modifiche ed integrazioni alla legge regionale 16 dicembre 1998, n. 146 concernente: «Disciplina del tributo speciale per il deposito in discarica dei rifiuti solidi»."
 legge.regionale.abruzzo:2004-08-05;23,,Norme sui servizi pubblici locali a rilevanza economica.
 legge.regionale.abruzzo:2004-12-23;50,,Macellazione per il consumo familiare di animali di allevamento delle varie specie.
 legge.regionale.abruzzo:2005-01-04;1,,Autorizzazione all'esercizio provvisorio del bilancio per l'esercizio finanziario 2005.
@@ -1141,11 +1143,13 @@ legge.regionale.abruzzo:2005-12-16;40,,Politiche regionali per il coordinamento 
 legge.regionale.abruzzo:2006-05-12;12,,"Attuazione del decreto legislativo 11 maggio 1999, n. 152 in materia di deflusso minimo vitale delle derivazioni d'acqua."
 legge.regionale.abruzzo:2006-06-16;17,,Disciplina del tributo speciale per il deposito in discarica dei rifiuti solidi.
 legge.regionale.abruzzo:2006-06-16;19,,Norme per l'attuazione degli interventi di dragaggio dei fiumi e dei canali nonche' per la realizzazione di impianti di stoccaggio e recupero di fanghi.
+legge.regionale.abruzzo:2006-08-09;27,,Disposizioni in materia ambientale.
 legge.regionale.abruzzo:2006-12-04;43,,"Disposizioni per disciplinare gli interventi e le competenze della Regione Abruzzo in relazione al grande evento dei XVI Giochi del Mediterraneo del 2009 di Pescara - Abruzzo, nonche' del Campionato Europeo di Basket Femminile dell'anno 2007."
 legge.regionale.abruzzo:2007-07-31;32,,"Norme regionali in materia di autorizzazione, accreditamento istituzionale e accordi contrattuali delle strutture sanitarie e socio-sanitarie pubbliche e private."
 legge.regionale.abruzzo:2007-11-21;37,,Riforma del sistema idrico integrato nella Regione Abruzzo.
 legge.regionale.abruzzo:2007-12-31;48,,Bilancio di previsione per l'esercizio finanziario 2008 - Bilancio pluriennale 2008 -2010.
 legge.regionale.abruzzo:2008-05-20;6,,"Disposizioni in materia di tutela delle piante di olivo adulte ai fini della loro classificazione, recupero e cessione. Disciplina concernente l'abbattimento e l'espianto di alberi di olivo."
+legge.regionale.abruzzo:2008-11-21;16,,Provvedimenti urgenti e indifferibili.
 legge.regionale.abruzzo:2008-11-24;17,,Norme regionali contenenti l'attuazione della parte terza del decreto legislativo n. 156/2006 e s.m.i. e disposizioni in materia di personale.
 legge.regionale.abruzzo:2009-08-19;16,,Intervento regionale a sostegno del settore edilizio.
 legge.regionale.abruzzo:2009-10-30;22,,Disposizioni sulla partecipazione della Regione Abruzzo ai processi normativi dell'Unione europea e sulle procedure d'esecuzione degli obblighi comunitari.
@@ -1165,10 +1169,12 @@ legge.regionale.abruzzo:2012-12-28;68,,"Disposizioni di adeguamento agli articol
 legge.regionale.abruzzo:2012-12-28;70,,Determinazione aliquote addizionale IRPEF per l'anno d'imposta 2012 e aliquote Imposta Regionale sulle attivita' produttive per il periodo d'imposta in corso al 31 dicembre 2012. Modifica all'art. 2 della legge regionale n. 54/2010 (Disposizioni in materia di aree sciabili attrezzate: disciplina dei
 legge.regionale.abruzzo:2013-01-10;2,,Disposizioni finanziarie per la redazione del bilancio annuale 2013 e pluriennale 2013 - 2015 della Regione Abruzzo (Legge Finanziaria Regionale 2013).
 legge.regionale.abruzzo:2013-04-02;9,,Norme per l'elezione del Consiglio regionale e del Presidente della Giunta regionale.
+legge.regionale.abruzzo:2013-08-09;23,,"Norme per l'esercizio, la tutela e la valorizzazione dell'apicoltura nella Regione Abruzzo ed altre disposizione normative."
 legge.regionale.abruzzo:2013-10-01;31,,"Legge organica in materia di procedimento amministrativo, sviluppo dell'amministrazione digitale e semplificazione del sistema amministrativo regionale e locale e modifiche alle LL.RR. 2/2013 e 20/2013."
 legge.regionale.abruzzo:2013-10-22;38,,"Disciplina transitoria delle grandi derivazioni ad uso idroelettrico ai sensi dell'articolo 12 del D.Lgs. 16 marzo 1999, n. 79 (Attuazione della direttiva 96/92CE recante norme comuni per il mercato interno dell'energia elettrica)."
 legge.regionale.abruzzo:2013-12-18;47,,"Norme sul controllo del randagismo, anagrafe canina e protezione degli animali da affezione."
 legge.regionale.abruzzo:2014-01-04;3,,"Legge organica in materia di tutela e valorizzazione delle foreste, dei pascoli e del patrimonio arboreo della regione Abruzzo."
+legge.regionale.abruzzo:2014-01-13;7,,Disposizioni finanziarie per la redazione del bilancio annuale 2014 e pluriennale 2014 - 2016 della Regione Abruzzo (Legge finanziaria regionale 2014).
 legge.regionale.abruzzo:2014-01-13;8,,Bilancio di previsione per l'esercizio finanziario 2014 - Bilancio pluriennale 2014 - 2016.
 legge.regionale.abruzzo:2014-03-12;10,,"Rendiconto generale per l'esercizio 2011. Conto finanziario, conto generale del patrimonio e nota illustrativa preliminare."
 legge.regionale.abruzzo:2014-04-17;20,,Disposizioni in materia di soccorso alpino e speleologico.
@@ -1189,7 +1195,6 @@ legge.regionale.abruzzo:2023-04-05;19,,Norme in materia di gestione dei corsi d'
 legge.regionale.abruzzo:2023-06-05;23,,"Definizione agevolata carichi affidati all'Agente della riscossione relativamente alla tassa automobilistica dovuta dai cittadini residenti nel c.d. «cratere», con riguardo alle annualita' di imposta 2009 e 2010 e ulteriori disposizioni urgenti."
 legge.regionale.abruzzo:2024-02-26;8,,Interventi di sostegno alle citta' murate e alle fortificazioni della Regione Abruzzo.
 legge.regionale.abruzzo:2025-03-25;8,,Misure urgenti per l'individuazione di aree e superfici idonee e non idonee all'installazione e promozione di impianti a fonti di energia rinnovabile e per la semplificazione dei procedimenti autorizzativi e modifica alla l.r. 46/2019.
-legge.regionale.abruzzo:2025-05-29;17,,"Modifiche alla legge regionale 8 marzo 2005, n. 24 (Testo Unico in materia di sistemi di trasporto a mezzo di impianti a fune, o ad essi assimilati, piste da sci ed infrastrutture accessorie) e ulteriori disposizioni."
 legge.regionale.abruzzo:2026-01-15;2,,Disposizioni finanziarie per la redazione del Bilancio di previsione finanziario 2026-2028 della Regione Abruzzo (Legge di stabilita' regionale 2026).
 legge.regionale.basilicata:1971-12-28;2,live,BILANCIO DI PREVISIONE DELLA REGIONE BASILICATA PER L'ESERCIZIO 1972
 legge.regionale.basilicata:1972-11-28;9,live,PROVVIDENZE A FAVORE DELLE IMPRESE AGRICOLE IN MATERIA DI CONCESSIONE DI CREDITO DI CONDUZIONE
@@ -2010,6 +2015,7 @@ legge.regionale.campania:1986-11-29;34,live,Norme per la revoca dei finanziament
 legge.regionale.campania:1986-11-29;37,live,Intervento regionale per la realizzazione di impianti idonei a depurare le acque di vegetazione dei frantoi oleari campani
 legge.regionale.campania:1986-12-23;44,repealed,"Finanziamenti regionali al Consorzio autonomo del Porto di Napoli in applicazione del Decreto Legge 11 gennaio 1974, n. 1, convertito in Legge 11 aprile 1974, n. 46"
 legge.regionale.campania:1987-01-02;3,repealed,Disciplina delle competenze in materia di interventi di mercato in agricoltura
+legge.regionale.campania:1987-01-26;9,repealed,Disciplina e coordinamento tariffario dei servizi di trasporto di competenza regionale
 legge.regionale.campania:1987-02-28;11,repealed,Norme per la tenuta degli Albi delle Imprese Artigiane e disciplina delle Commissioni Provinciali e Regionale per l'Artigianato
 legge.regionale.campania:1987-02-28;13,live,"Modifiche ed integrazioni alla Legge Regionale 4 maggio 1979, n. 27 ""Delega in materia di economia e bonifica montana e difesa del suolo"
 legge.regionale.campania:1987-02-28;15,live,"Formazione di centralinisti ciechi ai sensi della Legge 29 marzo 1985, n. 113"
@@ -2021,7 +2027,6 @@ legge.regionale.campania:1987-08-25;36,live,Norme per la programmazione sanitari
 legge.regionale.campania:1987-08-25;37,repealed,Riorganizzazione delle strutture turistiche pubbliche in Campania - Istituzione delle Aziende di promozione turistica
 legge.regionale.campania:1987-08-25;38,repealed,Delega alle Province di funzioni amministrative regionali - Istituzione della Consulta regionale per il turismo ed organizzazione delle funzioni regionali di promozione turistica
 legge.regionale.campania:1988-01-07;1,live,Interventi in materia di tossicodipendenze e di alcoolismo
-legge.regionale.campania:1988-03-25;6,live,"Proroga dei termini di cui agli articoli 22 e 23 della Legge regionale 15 marzo 1984, n. 15 concernente nuova normativa per la classificazione delle aziende ricettive alberghiere ed all'aria aperta"
 legge.regionale.campania:1988-04-14;8,live,"Legge regionale 8 marzo 1985, n. 13 - Integrazioni e modifiche delle norme concernenti il funzionamento di Commissioni, Collegi e Comitati"
 legge.regionale.campania:1988-06-27;15,live,Science Park e Parco Museo regionale della scienza - Costituzione del Comitato tecnico per l'elaborazione del progetto di fattibilità
 legge.regionale.campania:1988-08-12;17,live,"Disciplina delle competenze, della composizione e del funzionamento del Comitato Regionale contro l'Inquinamento Atmosferico della Campania (CRIAC) in attuazione dell'art. 101 del DPR 24 luglio 1977, n. 616"
@@ -2112,6 +2117,7 @@ legge.regionale.campania:1998-04-15;6,repealed,Nuovo ordinamento e disciplina de
 legge.regionale.campania:1998-04-27;7,live,"Modifica Legge Regionale 20 marzo 1982, n. 14, recante: ""Indirizzi programmatici e direttive fondamentali relative all'esercizio delle funzioni delegate in materia di urbanistica ai sensi dell'articolo 1, II comma della Legge Regionale 1 settembre 1981, n. 65"
 legge.regionale.campania:1998-06-16;9,live,Disposizioni di finanza regionale
 legge.regionale.campania:1998-07-29;10,live,Istituzione dell'Agenzia Regionale per la protezione ambientale della Campania
+legge.regionale.campania:1998-08-13;13,live,Sanzioni amministrative pecuniarie a carico dei viaggiatori per mancanza o per irregolarità di titolo di viaggio e relative norme di applicazione
 legge.regionale.campania:1998-08-13;16,repealed,Assetto dei consorzi per le aree di sviluppo industriale
 legge.regionale.campania:1998-11-04;17,live,Provvedimenti per la salvaguardia del territorio e per lo sviluppo socio-economico delle zone montane
 legge.regionale.campania:1999-05-12;3,repealed,Interventi a favore dei profughi del Kosovo
@@ -2223,7 +2229,6 @@ legge.regionale.campania:2011-12-06;20,live,Istituzione registro regionale di di
 legge.regionale.campania:2012-01-27;1,live,Disposizioni per la formazione del bilancio annuale 2012 e pluriennale 2012 – 2014 della regione Campania (legge finanziaria regionale 2012)
 legge.regionale.campania:2012-01-27;2,live,Bilancio di previsione della Regione Campania per l'anno 2012 e bilancio pluriennale per il triennio 2012 – 2014
 legge.regionale.campania:2012-03-30;5,repealed,"Norme in materia di agricoltura sociale e disciplina delle fattorie e degli orti sociali e modifiche alla legge regionale 7 marzo 1996, n. 11 (Modifiche ed integrazioni alla legge regionale 28 febbraio 1987, n. 13, concernente la delega in materia di economia, bonifica montana e difesa del suolo)"
-legge.regionale.campania:2012-07-06;15,live,"Misure per la semplificazione, il potenziamento e la modernizzazione del sistema integrato del welfare regionale e dei servizi per la non autosufficienza"
 legge.regionale.campania:2012-07-10;19,live,Istituzione del registro tumori di popolazione della Regione Campania
 legge.regionale.campania:2012-07-10;20,live,Testo unico dell'apprendistato della Regione Campania
 legge.regionale.campania:2012-07-27;24,live,"Campania Zero - Norme per una Campania equa, solidale e trasparente ed in materia di incompatibilità"
@@ -2926,7 +2931,6 @@ legge.regionale.friuli.venezia.giulia:2000-07-03;13,,Disposizioni collegate alla
 legge.regionale.friuli.venezia.giulia:2000-11-13;20,,"Norme urgenti per la semplificazione dei procedimenti amministrativi, per l'adeguamento delle leggi in materia forestale, nonche' per favorire la gestione dei boschi e le attivita' forestali."
 legge.regionale.friuli.venezia.giulia:2000-11-20;21,,"Disciplina per il contrassegno dei prodotti agricoli del Friuli-Venezia Giulia non modificati geneticamente, per la promozione dei prodotti agroalimentari tradizionali e per la realizzazione delle ""Strade del vino""."
 legge.regionale.friuli.venezia.giulia:2001-02-02;2,,Comparto unico del pubblico impiego della Regione e degli enti locali e organizzazione dell'agenzia regionale per la rappresentanza negoziale (AReRaN). Disposizioni concernenti il consigliere di parita'.
-legge.regionale.friuli.venezia.giulia:2001-02-12;3,,Disposizioni in materia di sportello unico per le attivita' produttive e semplificazione di procedimenti amministrativi e del corpo legislativo regionale.
 legge.regionale.friuli.venezia.giulia:2001-02-26;7,,"Modifiche alla legge regionale 19 novembre 1991, n. 52, recante: ""norme regionali in materia di pianificazione territoriale ed urbanistica"" e ulteriori disposizioni in materia urbanistica e ambientale."
 legge.regionale.friuli.venezia.giulia:2001-04-10;11,,"Norme in materia di comunicazione, di emittenza radiotelevisiva locale ed istituzione del comitato regionale per le comunicazioni (Co.Re.Com.)."
 legge.regionale.friuli.venezia.giulia:2001-04-24;13,,"Nuove disposizioni per le zone montane in attuazione della legge 31 gennaio 1994, n. 97."
@@ -2991,6 +2995,7 @@ legge.regionale.friuli.venezia.giulia:2015-06-05;14,,Disposizioni di attuazione 
 legge.regionale.friuli.venezia.giulia:2015-07-17;19,,Disposizioni di riordino e semplificazione in materia di attivita' produttive e di risorse agricole e forestali.
 legge.regionale.friuli.venezia.giulia:2015-08-06;20,,Assestamento del bilancio 2015 e del bilancio pluriennale per gli anni 2015-2017 ai sensi dell'articolo 34 della legge regionale 21/2007.
 legge.regionale.friuli.venezia.giulia:2015-09-25;23,,Norme regionali in materia di beni culturali.
+legge.regionale.friuli.venezia.giulia:2016-12-09;20,,"Soppressione delle Province del Friuli-Venezia Giulia e modifiche alle leggi regionali 11/1988, 18/2005, 7/2008, 9/2009, 5/2012, 26/2014, 13/2015, 18/2015 e 10/2016."
 legge.regionale.friuli.venezia.giulia:2016-12-29;24,,Legge collegata alla manovra di bilancio 2017-2019.
 legge.regionale.friuli.venezia.giulia:2016-12-29;25,,Legge di stabilita' 2017.
 legge.regionale.friuli.venezia.giulia:2017-04-21;9,,"Funzioni onorifiche delle soppresse Province e altre norme in materia di enti locali, Centrale unica di committenza regionale, personale del Comparto unico del pubblico impiego regionale e locale, trasporti e infrastrutture."
@@ -3003,13 +3008,17 @@ legge.regionale.friuli.venezia.giulia:2017-12-28;44,,Legge collegata alla manovr
 legge.regionale.friuli.venezia.giulia:2017-12-28;45,,Legge di stabilita' 2018.
 legge.regionale.friuli.venezia.giulia:2018-03-30;14,,Disposizioni urgenti in materia finanziaria e per esigenze indifferibili.
 legge.regionale.friuli.venezia.giulia:2018-08-09;20,,"Assestamento del bilancio per gli anni 2018-2020 ai sensi dell'articolo 6 della legge regionale 10 novembre 2015, n. 26."
+legge.regionale.friuli.venezia.giulia:2018-12-28;29,,Legge di stabilita' 2019.
+legge.regionale.friuli.venezia.giulia:2019-08-06;13,,"Assestamento del bilancio per gli anni 2019-2021 ai sensi dell'articolo 6 della legge regionale 10 novembre 2015, n. 26."
 legge.regionale.friuli.venezia.giulia:2019-12-12;22,,"Riorganizzazione dei livelli di assistenza, norme in materia di pianificazione e programmazione sanitaria e sociosanitaria e modifiche alla legge regionale 26/2015 e alla legge regionale 6/2006."
 legge.regionale.friuli.venezia.giulia:2019-12-27;24,,Legge di stabilita' 2020.
 legge.regionale.friuli.venezia.giulia:2020-11-06;21,,Disciplina dell'assegnazione delle concessioni di grandi derivazioni d'acqua a uso idroelettrico.
 legge.regionale.friuli.venezia.giulia:2021-02-22;3,,"Disposizioni per la modernizzazione, la crescita e lo sviluppo sostenibile verso una nuova economia del Friuli Venezia Giulia (SviluppoImpresa)."
 legge.regionale.friuli.venezia.giulia:2021-08-06;13,,"Assestamento del bilancio per gli anni 2021-2023 ai sensi dell'articolo 6 della legge regionale 10 novembre 2015, n. 26."
+legge.regionale.friuli.venezia.giulia:2021-12-29;24,,Legge di stabilita' 2022.
 legge.regionale.friuli.venezia.giulia:2022-11-07;15,,Misure finanziarie multisettoriali.
 legge.regionale.friuli.venezia.giulia:2023-02-17;4,,FVGreen - Disposizioni per lo sviluppo sostenibile e la transizione ecologica del Friuli-Venezia Giulia.
+legge.regionale.friuli.venezia.giulia:2024-05-10;3,,Disposizioni multisettoriali e di semplificazione.
 legge.regionale.friuli.venezia.giulia:2025-03-04;2,,Norme per l'installazione di impianti a fonti rinnovabili sul territorio regionale.
 legge.regionale.friuli.venezia.giulia:2025-06-03;7,,Disposizioni multisettoriali.
 legge.regionale.friuli.venezia.giulia:2025-08-06;12,,"Assestamento del bilancio per gli anni 2025-2027 ai sensi dell'articolo 6 della legge regionale 10 novembre 2015, n. 26."
@@ -3025,6 +3034,7 @@ legge.regionale.lazio:1973-08-23;34,repealed,"Delega agli Enti locali per la rea
 legge.regionale.lazio:1974-02-15;13,repealed,Costituzione della FI.LA.S. - S.p.A. (Finanziaria Laziale di Sviluppo) (1).
 legge.regionale.lazio:1974-02-18;15,repealed,Costituzione dell'Istituto regionale di studi e ricerche per la programmazione economica del Lazio (1).
 legge.regionale.lazio:1974-05-25;26,repealed,Interventi urgenti nel settore zootecnico
+legge.regionale.lazio:1974-07-02;30,repealed,Disciplina di salvaguardia per l'esecuzione di costruzioni ed opere lungo le coste marine e le rive dei laghi nonchŠ in alcuni territori della Regione
 legge.regionale.lazio:1974-07-19;32,repealed,Provvidenze per il potenziamento ed il miglioramento della ricettività alberghiera della Regione
 legge.regionale.lazio:1974-08-17;42,repealed,Acconto sul trattamento economico al personale dipendente cessato dal servizio per qualsiasi causa (1).
 legge.regionale.lazio:1974-09-02;43,repealed,Provvedimenti per la difesa e lo sviluppo del patrimonio forestale (1).
@@ -3045,6 +3055,7 @@ legge.regionale.lazio:1975-06-12;73,live,Norme per l'attuazione dei piani per l'
 legge.regionale.lazio:1975-06-18;74,live,Norme per la delega ai comprensori economico-urbanistici dell'esercizio di funzioni in materia urbanistica e per l'approvazione dei piani urbanistici d'esecuzione.
 legge.regionale.lazio:1976-02-02;7,live,"Modifiche alla legge regionale 17 agosto 1974, n. 42 concernente:""Acconto sul trattamento economico al personale dipendente cessato dal servizio per qualsiasi causa""."
 legge.regionale.lazio:1976-07-14;33,live,"Modifiche alle autorizzazioni di spesa per l'ammortamento di mutui, nonchŠ variazioni di bilancio per l'anno finanziario 1976."
+legge.regionale.lazio:1976-10-25;52,repealed,"Modifiche ed integrazioni della legge regionale 2 luglio 1974, n. 30. Disciplina di salvaguardia per l'esecuzione di costruzioni ed opere lungo le coste marine e le rive dei laghi nonchè in alcuni territori della Regione"
 legge.regionale.lazio:1976-11-03;53,live,"Attuazione del decreto-legge 24 febbraio 1975, n. 26, artt. 3 e 12, convertito in legge 23 aprile 1975, n. 125, recante disposizioni urgenti per il credito in agricoltura."
 legge.regionale.lazio:1976-12-07;59,repealed,"Norme per l'affidamento e la esecuzione delle opere di edilizia scolastica in attuazione dei programmi di cui alla legge 5 agosto 1975, n. 412."
 legge.regionale.lazio:1976-12-23;64,repealed,"Ulteriore finanziamento, modifiche e integrazioni della legge regionale 8 marzo 1975, n. 30 recante norme per lo sviluppo delle biblioteche di enti locali o di interesse locale e degli archivi storici ad essi affidati."
@@ -3135,6 +3146,7 @@ legge.regionale.lazio:1980-06-20;76,live,"Norme per la programmazione e organizz
 legge.regionale.lazio:1980-06-20;79,repealed,Interventi a favore di forme associative nell' artigianato (1).
 legge.regionale.lazio:1980-06-24;83,live,Istituzione della commissione tecnico - amministrativa interassessorile di consulenza alle unita' sanitarie locali ed alla consulta socio - sanitaria regionale.
 legge.regionale.lazio:1980-06-26;88,live,Norme in materia di opere e lavori pubblici (1).
+legge.regionale.lazio:1980-06-26;90,live,"Norme per la ricerca, coltivazione e utilizzazione delle acque minerali e termali nella Regione Lazio (1)."
 legge.regionale.lazio:1980-07-26;92,repealed,Norme per la promozione del turismo sociale nel Lazio
 legge.regionale.lazio:1981-01-17;3,repealed,Norme per il recepimento del secondo accordo relativo al personale delle regioni a statuto ordinario
 legge.regionale.lazio:1981-01-17;4,live,Assestamento del bilancio di previsione della Regione Lazio per l' anno finanziario 1980 (1).
@@ -3174,6 +3186,7 @@ legge.regionale.lazio:1983-03-30;21,live,Bilancio di previsione della Regione La
 legge.regionale.lazio:1983-05-07;32,live,Contributo finanziario della Regione Lazio alle spese di investimento occorrenti per la realizzazione di opere e di impianti relativi al collegamento pedonale sotterraneo tra la stazione delle ferrovie dello Stato di Roma - Ostiense e la stazione Piramide della linea << B >> della metropolitana.
 legge.regionale.lazio:1983-06-13;35,live,"Rettifiche e modifiche alla legge regionale 15 gennaio 1983, n. 2."
 legge.regionale.lazio:1983-06-23;41,live,Interventi straordinari regionali nel comune di Castel Gandolfo in materia di opere pubbliche e servizi igienici in occasione dell' Anno Santo 1983.
+legge.regionale.lazio:1983-06-23;44,repealed,"Modifiche alla legge regionale 3 dicembre 1982, n. 52, avente per oggetto: << Disposizioni concernenti le tariffe dei pubblici servizi di trasporto di interesse regionale >>."
 legge.regionale.lazio:1983-07-14;49,live,Organizzazione del servizio dipartimentale di salute mentale.
 legge.regionale.lazio:1983-07-23;50,live,Norme per l' istituzione dell' albo regionale degli operatori della formazione professionale.
 legge.regionale.lazio:1983-07-23;53,repealed,Autorizzazione alla Regione Lazio per la concessione di garanzie fidejussorie sussidiarie nei confronti delle obbligazioni assunte dalla FILAS (Finanziaria laziale di sviluppo) Spa per il mantenimento dell' occupazione di aziende in crisi
@@ -3322,9 +3335,11 @@ legge.regionale.lazio:1989-06-15;38,live,"Modifiche alla legge regionale 11 apri
 legge.regionale.lazio:1989-06-15;39,live,"Disposizioni finanziarie per la redazione del bilancio di previsione della Regione Lazio per l'esercizio finanziario 1989 (articolo 28 della legge regionale 11 aprile 1986, n. 17)."
 legge.regionale.lazio:1989-06-26;41,live,Istituzione del parco naturale dei Monti Lucretili.
 legge.regionale.lazio:1989-07-07;47,live,Costituzione di centri per la promozione delle pietre ornamentali del Lazio (1) (1a)
+legge.regionale.lazio:1989-07-17;43,repealed,Interventi per lo sviluppo e la valorizzazione delle attività della pesca e dell'acquicoltura nel Lazio
 legge.regionale.lazio:1989-07-17;44,live,Interventi a favore dello sviluppo della proprietà diretto- coltivatrice e della ricomposizione fondiaria.
 legge.regionale.lazio:1989-07-17;46,repealed,Interventi finanziari in occasione dei campionatimondiali di calcio del 1990.
 legge.regionale.lazio:1989-08-08;55,live,Istituzione del parco regionale urbano di Aguzzano.
+legge.regionale.lazio:1989-08-10;52,repealed,Nuove norme in materia di agevolazioni tariffarie sui servizi di pubblico trasporto di persone di concessione regionale.
 legge.regionale.lazio:1989-11-25;68,live,"Revisione delle strutture organizzative degli enti provinciali per il turismo, in rapporto a quanto dispone l'articolo 29 della legge n. 6 dell'11 gennaio 1985, della Regione Lazio, ai fini del conferimento della seconda dirigenza."
 legge.regionale.lazio:1989-11-25;69,repealed,"Ripianamento passività delle istituzioni pubbliche di assistenza e beneficenza estinte ai sensi della legge regionale 11 maggio 1984, n. 19"
 legge.regionale.lazio:1989-12-04;71,live,Norme sul funzionamento delle commissioni provinciali per la determinazione dei valori agricoli medi e delle indennità di espropriazione e di occupazione (1).
@@ -3468,6 +3483,7 @@ legge.regionale.lazio:1995-06-08;43,repealed,Istituzione del servizio di assiste
 legge.regionale.lazio:1995-09-13;48,live,"Riorganizzazione delle attività trasfusionali in attuazione della legge 4 maggio 1990, n. 107."
 legge.regionale.lazio:1995-12-04;57,live,"Assestamento del bilancio di previsione della Regione Lazio per l'anno finanziario 1995""."
 legge.regionale.lazio:1995-12-19;59,live,"Subdelega ai comuni di funzioni amministrative in materia di tutela ambientale e modifiche delle leggi regionali16 marzo 1982, n. 13 e 3 gennaio 1986, n. 1"
+legge.regionale.lazio:1996-01-10;4,live,Norme per la pubblicazione e diffusione del Bollettino Ufficiale della Regione Lazio (1) (1a)
 legge.regionale.lazio:1996-01-22;6,live,"Individuazione degli ambiti territoriali ottimali e organizzazione del servizio idrico integrato in attuazione della legge 5 gennaio 1994, n. 36 (1)."
 legge.regionale.lazio:1996-01-29;7,live,Autorizzazione all'esercizio provvisorio del bilancio per l'anno finanziario 1996 (1).
 legge.regionale.lazio:1996-03-18;10,live,"Determinazione della diaria a titolo di rimborso spese per i consiglieri regionali del Lazio e modifiche alle leggi regionali 5 aprile 1988, n. 19, 27 febbraio 1991, n. 10 e 2 maggio 1995, n. 19 (1)."
@@ -3485,6 +3501,7 @@ legge.regionale.lazio:1996-07-25;29,live,Disposizioni regionali per il sostegno 
 legge.regionale.lazio:1996-07-30;30,live,Disposizioni in materia di circoscrizioni comunali (1).
 legge.regionale.lazio:1996-07-30;32,repealed,Interventi regionali a sostegno dei premi letterari o storico- letterari
 legge.regionale.lazio:1996-08-12;34,live,Disciplina urbanistica per la costruzione delle serre
+legge.regionale.lazio:1996-08-12;35,repealed,Istituzione del Centro Audiovisivo della Regione Lazio (CARL)
 legge.regionale.lazio:1996-09-05;36,live,Riscossione e recupero delle somme dovute agli enti gestori di alloggi di edilizia residenziale pubblica.
 legge.regionale.lazio:1996-09-09;38,repealed,"Riordino, programmazione e gestione degli interventi e dei servizi socio-assistenziali nel Lazio"
 legge.regionale.lazio:1996-10-07;39,live,Disciplina Autorità dei bacini regionali (1).
@@ -3569,13 +3586,13 @@ legge.regionale.lazio:1999-12-22;40,live,"Programmazione integrata per la valori
 legge.regionale.lazio:2000-01-03;2,repealed,Recupero e riqualificazione dell'area delle saline di Tarquinia
 legge.regionale.lazio:2000-01-03;4,live,"Partecipazione della Regione Lazio alla costituzione della ""Fondazione archeologica laziale"""
 legge.regionale.lazio:2000-01-21;8,repealed,"Interventi per la tutela, lo sviluppo e la valorizzazione dell'allevamento bufalino nella Regione Lazio"
+legge.regionale.lazio:2000-01-27;10,repealed,Disciplina dell’esercizio delle attivita’ professionali delle agenzie di viaggi e turismo e di altri organismi operanti in materia
 legge.regionale.lazio:2000-02-09;11,live,Approvazione del rendiconto generale per l'esercizio finanziario 1998 della Regione Lazio.
 legge.regionale.lazio:2000-02-16;12,live,"Disposizioni finanziarie per la redazione del bilancio di previsione della Regione Lazio per l'esercizio finanziario 2000 (legge regionale 11 aprile 1986, n. 17)"
 legge.regionale.lazio:2000-02-16;14,live,Bilancio di previsione della Regione Lazio per l'esercizio finanziario 2000
 legge.regionale.lazio:2000-04-04;18,live,Regolarizzazione delle occupazioni di alloggi di edilizia residenziale pubblica destinata all'assistenza abitativa effettuate senza titolo o sulla base di apposito provvedimento comunale di utilizzazione di alloggi per assistenza alloggiativa in via provvisoria e/o temporanea.
 legge.regionale.lazio:2000-04-07;19,repealed,"Iniziative regionali per la cooperazione allo sviluppo, per la collaborazione e la solidarietà internazionale"
 legge.regionale.lazio:2000-09-04;26,live,Variazione al bilancio di previsione della Regione Lazio per l'esercizio finanziario 2000
-legge.regionale.lazio:2000-12-01;30,repealed,"Riconoscimento del diritto, per le piccole derivazioni, di utilizzare e derivare acque sotterranee divenute pubbliche ai sensi della legge 5 gennaio 1994, n. 36, e proroga della durata delle utenze relative alle piccole derivazioni."
 legge.regionale.lazio:2001-01-05;1,live,Norme per la valorizzazione e lo sviluppo del litorale del Lazio.
 legge.regionale.lazio:2001-01-12;2,live,Assestamento del bilancio di previsione della Regione Lazio per l’esercizio finanziario 2000
 legge.regionale.lazio:2001-01-12;3,live,Autorizzazione all’esercizio provvisorio del bilancio per l’anno finanziario 2001.
@@ -3606,6 +3623,7 @@ legge.regionale.lazio:2002-04-16;8,live,Legge finanziaria regionale per l’eser
 legge.regionale.lazio:2002-04-16;9,live,Bilancio di previsione della regione Lazio per l’esercizio finanziario 2002
 legge.regionale.lazio:2002-04-22;10,live,Interventi a sostegno della famiglia per l’accesso alle opportunita’ educative nella scuola dell’infanzia
 legge.regionale.lazio:2002-05-31;13,repealed,Contributi alle imprese artigiane per la formazione e l’assunzione di giovani
+legge.regionale.lazio:2002-07-11;16,repealed,"Disposizioni per prevenire e contrastare il fenomeno del ""mobbing"" nei luoghi di lavoro"
 legge.regionale.lazio:2002-07-11;18,live,Tutela del gioco infantile e disciplina delle ludoteche
 legge.regionale.lazio:2002-07-22;21,live,Misure eccezionali per la stabilizzazione occupazionale dei lavoratori socialmente utili e di altre categorie svantaggiate di lavoratori nell’ambito di politiche attive del lavoro
 legge.regionale.lazio:2002-07-26;25,live,"Norme per la conoscenza, il recupero e la valorizzazione della toponomastica regionale"
@@ -3639,6 +3657,7 @@ legge.regionale.lazio:2004-02-27;3,live,Bilancio di previsione per l'esercizio f
 legge.regionale.lazio:2004-04-29;6,live,Disposizioni in favore dei piccoli comuni del Lazio per le emergenze socio-assistenziali
 legge.regionale.lazio:2004-08-03;9,live,Istituzione dell'Azienda regionale per l'emergenza sanitaria ARES 118
 legge.regionale.lazio:2004-09-13;11,live,Assestamento del bilancio di previsione della Regione Lazio per l'anno finanziario 2004
+legge.regionale.lazio:2004-11-08;12,live,Disposizioni in materia di definizione di illeciti edilizi
 legge.regionale.lazio:2004-11-08;14,repealed,Iniziative per la valorizzazione dei siti regionali iscritti nella lista del patrimonio mondiale dell'umanità
 legge.regionale.lazio:2004-11-08;16,live,"Modifica del comma 1 dell'articolo 19 della legge regionale 10 maggio 1990, n. 42 (Norme in materia di opere concernenti linee ed impianti elettrici fino a 150 kv"
 legge.regionale.lazio:2004-12-06;17,live,"Disciplina organica in materia di cave e torbiere e modifiche alla legge regionale 6 agosto 1999, n. 14 (Organizzazione delle funzioni a livello regionale e locale per la realizzazione del decentramento amministrativo) e successive modifiche."
@@ -3647,6 +3666,7 @@ legge.regionale.lazio:2004-12-28;21,live,Disposizioni in materia di protezione d
 legge.regionale.lazio:2005-01-13;1,live,Norme in materia di polizia locale
 legge.regionale.lazio:2005-01-13;2,live,Disposizioni in materia di elezione del Presidente della Regione e del Consiglio regionale e in materia di ineleggibilità e incompatibilità dei componenti della Giunta e del Consiglio regionale
 legge.regionale.lazio:2005-01-14;5,live,"Disposizioni per favorire il riutilizzo e la fruizione sociale dei beni confiscati alla criminalità organizzata. Modifiche alla legge regionale 5 luglio 2001, n. 15 (Promozione di interventi volti a favorire un sistema integrato di sicurezza nell'ambito del territorio regionale)"
+legge.regionale.lazio:2005-01-27;6,live,"Modifiche alla legge regionale 3 gennaio 1986, n. 1 (Regime urbanistico dei terreni di uso civico e relative norme transitorie) e successive modifiche ed alla legge regionale 6 agosto 1999, n. 14 (Organizzazione delle funzioni a livello regionale e locale per la realizzazione del decentramento ammin"
 legge.regionale.lazio:2005-02-17;10,live,Bilancio di previsione della Regione Lazio per l'esercizio finanziario 2005
 legge.regionale.lazio:2005-02-17;8,live,Rendiconto generale della Regione Lazio per l'esercizio finanziario 2003
 legge.regionale.lazio:2005-02-17;9,live,Legge finanziaria regionale per l'esercizio 2005
@@ -3712,6 +3732,7 @@ legge.regionale.lazio:2011-07-29;8,repealed,"Disposizioni per favorire la qualit
 legge.regionale.lazio:2011-08-13;10,live,"Modifiche alla legge regionale 11 agosto 2009, n. 21 (Misure straordinarie per il settore edilizio ed interventi per l'edilizia residenziale sociale) e alle leggi regionali 2 luglio 1987, n. 36 (Norme in materia di attività urbanistico-edilizia e snellimento delle procedure), 26 giugno 1997, n. 22 ("
 legge.regionale.lazio:2011-08-13;11,live,Assestamento del bilancio annuale e pluriennale 2011-2013 della Regione Lazio
 legge.regionale.lazio:2011-08-13;12,live,Disposizioni collegate alla legge di assestamento del bilancio 2011-2013
+legge.regionale.lazio:2011-08-13;14,live,"Disciplina delle strutture turistiche ricettive all'aria aperta. Modifiche alla legge regionale 6 agosto 2007, n. 13 (Organizzazione del sistema turistico laziale. Modifiche alla legge regionale 6 agosto 1999, n. 14 ""Organizzazione delle funzioni a livello regionale e locale per la realizzazione del"
 legge.regionale.lazio:2011-08-13;15,live,Promozione della costituzione di una società per azioni a partecipazione regionale denominata Lazio Ambiente S.p.A.
 legge.regionale.lazio:2011-12-23;18,live,Rendiconto Generale della Regione Lazio per l'esercizio finanziario 2010
 legge.regionale.lazio:2011-12-23;19,live,"Legge finanziaria regionale per l'esercizio 2012 (art. 11, legge regionale 20 novembre 2001, n. 25)"
@@ -3727,15 +3748,17 @@ legge.regionale.lazio:2013-04-29;2,live,"Legge finanziaria regionale per l'eserc
 legge.regionale.lazio:2013-04-29;3,live,Bilancio di previsione della Regione Lazio per l'esercizio finanziario 2013 e Bilancio pluriennale 2013-2015
 legge.regionale.lazio:2013-06-28;4,live,"Disposizioni urgenti di adeguamento all'articolo 2 del decreto legge 10 ottobre 2012, n. 174, convertito, con modificazioni, dalla legge 7 dicembre 2012, n. 213, relativo alla riduzione dei costi della politica, nonchè misure in materia di razionalizzazione, controlli e trasparenza dell'organizzazio"
 legge.regionale.lazio:2013-08-05;5,live,Disposizioni per la prevenzione e il trattamento del gioco d'azzardo patologico (GAP)
+legge.regionale.lazio:2013-11-15;7,repealed,"Modifiche alla legge regionale 13 aprile 2012, n. 2 (Interventi regionali per lo sviluppo del cinema e dell'audiovisivo) e successive modifiche"
 legge.regionale.lazio:2013-12-30;13,live,Legge di stabilità regionale 2014
 legge.regionale.lazio:2013-12-30;14,live,Bilancio di previsione finanziario della Regione Lazio 2014-2016
 legge.regionale.lazio:2014-02-26;2,live,Sistema integrato regionale di protezione civile.(1a)
+legge.regionale.lazio:2014-04-04;5,live,"Tutela, governo e gestione pubblica delle acque"
+legge.regionale.lazio:2014-07-14;7,live,Misure finalizzate al miglioramento della funzionalità della Regione: Disposizioni di razionalizzazione e di semplificazione dell'ordinamento regionale nonchè interventi per lo sviluppo e la competitività dei territori e a sostegno delle famiglie
 legge.regionale.lazio:2014-12-29;15,live,Sistema cultura Lazio: Disposizioni in materia di spettacolo dal vivo e di promozione culturale
 legge.regionale.lazio:2015-03-16;4,live,"Interventi regionali per la conservazione, la gestione, il controllo della fauna selvatica, la prevenzione e l'indennizzo dei danni causati dalla stessa nonchè per una corretta regolamentazione dell'attività faunistico-venatoria. Soppressione dell'osservatorio faunistico-venatorio regionale"
 legge.regionale.lazio:2015-04-20;5,live,Disposizioni sul sistema educativo regionale di istruzione e formazione professionale
 legge.regionale.lazio:2015-06-12;7,live,Istituzione del registro tumori di popolazione della Regione Lazio
 legge.regionale.lazio:2015-11-03;14,live,Interventi regionali in favore dei soggetti interessati dal sovraindebitamento o vittime di usura o di estorsione
-legge.regionale.lazio:2015-11-16;15,live,Soppressione dell'Agenzia regionale per i parchi e dell'Agenzia regionale per la difesa del suolo. Disposizioni varie
 legge.regionale.lazio:2015-12-31;16,live,Rendiconto generale della Regione Lazio per l'esercizio finanziario 2014
 legge.regionale.lazio:2015-12-31;17,live,Legge di stabilità regionale 2016
 legge.regionale.lazio:2015-12-31;18,live,Bilancio di previsione finanziario della Regione Lazio 2016-2018
@@ -3761,45 +3784,39 @@ legge.regionale.lazio:2018-10-22;7,live,Disposizioni per la semplificazione e lo
 legge.regionale.lazio:2018-12-28;13,live,Legge di stabilità regionale 2019
 legge.regionale.lazio:2018-12-28;14,live,Bilancio di previsione finanziario della Regione Lazio 2019-2021
 legge.regionale.lazio:2019-02-22;2,live,Riordino delle istituzioni pubbliche di assistenza e beneficenza (IPAB) e disciplina delle aziende pubbliche di servizi alla persona (ASP)
+legge.regionale.lazio:2019-05-20;8,live,Disposizioni finanziarie di interesse regionale e misure correttive di leggi regionali varie
 legge.regionale.lazio:2019-05-29;9,live,Disposizioni in materia di rideterminazione degli assegni vitalizi
 legge.regionale.lazio:2019-06-26;10,live,Promozione dell’amministrazione condivisa dei beni comuni
 legge.regionale.lazio:2019-07-12;11,live,Disposizioni per la disciplina e la promozione dei biodistretti
 legge.regionale.lazio:2019-07-17;12,live,"Interventi regionali per la cooperazione internazionale allo sviluppo sostenibile, la promozione di una cultura di pace e la diffusione dei diritti umani"
 legge.regionale.lazio:2019-10-03;19,live,Disposizioni per promuovere le pratiche di compostaggio aerobico di rifiuti organici
 legge.regionale.lazio:2019-11-06;22,live,Testo unico del commercio
+legge.regionale.lazio:2019-12-27;28,live,Legge di stabilità regionale 2020
 legge.regionale.lazio:2019-12-27;29,live,Bilancio di previsione finanziario della Regione Lazio 2020-2022
 legge.regionale.lazio:2020-02-27;1,live,"Misure per lo sviluppo economico, l’attrattività degli investimenti e la semplificazione"
 legge.regionale.lazio:2020-07-02;5,live,Disposizioni in materia di cinema e audiovisivo
 legge.regionale.lazio:2020-08-05;7,live,Disposizioni relative al sistema integrato di educazione e istruzione per l’infanzia
-legge.regionale.lazio:2020-08-07;9,live,Tutela e valorizzazione dei piccoli comuni
 legge.regionale.lazio:2020-11-23;16,live,Disposizioni modificative di leggi regionali
 legge.regionale.lazio:2020-12-30;25,live,Legge di stabilità regionale 2021
-legge.regionale.lazio:2021-06-10;7,live,"Disposizioni per la promozione della parità retributiva tra i sessi, il sostegno dell’occupazione e dell’imprenditoria femminile di qualità nonché per la valorizzazione delle competenze delle donne. Modifiche alla legge regionale 19 marzo 2014, n. 4 di riordino delle disposizioni per contrastare la "
-legge.regionale.lazio:2021-07-14;11,live,Istituzione dei distretti logistico-ambientali
+legge.regionale.lazio:2021-08-11;14,live,Disposizioni collegate alla legge di stabilità regionale 2021 e modifiche di leggi regionali
 legge.regionale.lazio:2021-11-17;16,live,Disposizioni a tutela della promozione e della valorizzazione dell'invecchiamento attivo
+legge.regionale.lazio:2021-12-30;20,live,Legge di stabilità regionale 2022
 legge.regionale.lazio:2022-02-24;2,live,"Disposizioni per la promozione della formazione, dell'occupazione e dello sviluppo nei settori della Blue economy"
-legge.regionale.lazio:2022-03-29;7,live,Misure per la riduzione della pressione fiscale. Interventi di sostegno economico e sociale
 legge.regionale.lazio:2022-05-24;8,live,"Modifiche alla legge regionale 6 agosto 2007, n. 13 (Organizzazione del sistema turistico laziale. Modifiche alla legge regionale 6 agosto 1999, n. 14 “Organizzazione delle funzioni a livello regionale e locale per la realizzazione del decentramento amministrativo” e successive modifiche) e successi"
 legge.regionale.lazio:2022-06-17;10,live,Promozione delle politiche a favore dei diritti delle persone con disabilità
+legge.regionale.lazio:2022-07-25;14,repealed,Disciplina degli enti di governo d’ambito territoriale ottimale per la gestione integrata dei rifiuti urbani
 legge.regionale.lazio:2022-10-25;17,live,"Disposizioni per la salvaguardia, la valorizzazione e l'esercizio dell'apicoltura"
-legge.regionale.lazio:2022-10-27;18,live,Piano straordinario di interventi settoriali e intersettoriali per lo sviluppo economico e la valorizzazione territoriale dell’Etruria meridionale
 legge.regionale.lazio:2022-11-23;19,live,Disposizioni collegate alla legge di stabilità regionale 2022. Disposizioni varie
 legge.regionale.lazio:2023-10-27;14,live,Disciplina delle attività enoturistiche e oleoturistiche
-legge.regionale.lazio:2023-12-29;23,live,Legge di stabilità regionale 2024
 legge.regionale.lazio:2024-03-25;4,live,Variazioni al bilancio di previsione finanziario della Regione Lazio 2024-2026. Disposizioni varie
 legge.regionale.lazio:2024-06-05;9,live,"Riconoscimento della legittimità dei debiti fuori bilancio ai sensi dell’articolo 73, comma 1, lettera a), del decreto legislativo 23 giugno 2011, n. 118 (Disposizioni in materia di armonizzazione dei sistemi contabili e degli schemi di bilancio delle Regioni, degli enti locali e dei loro organismi,"
 legge.regionale.lazio:2024-08-07;17,live,Variazioni al bilancio di previsione finanziario della Regione Lazio 2024-2026. Disposizioni varie
-legge.regionale.lazio:2024-12-02;19,live,"Riconoscimento della legittimità dei debiti fuori bilancio ai sensi dell'articolo 73, comma 1, lett. a), del decreto legislativo 23 giugno 2011, n. 118 (Disposizioni in materia di armonizzazione dei sistemi contabili e degli schemi di bilancio delle Regioni, degli enti locali e dei loro organismi, a"
 legge.regionale.lazio:2024-12-30;22,live,Legge di stabilità regionale 2025
 legge.regionale.lazio:2025-07-30;12,live,Semplificazioni e misure incentivanti il governo del territorio
-legge.regionale.lazio:2025-12-09;19,live,"Riconoscimento della legittimità dei debiti fuori bilancio ai sensi dell’articolo 73, comma 1, lettera a), del decreto legislativo 23 giugno 2011, n. 118 (Disposizioni in materia di armonizzazione dei sistemi contabili e degli schemi di bilancio delle regioni, degli enti locali e dei loro organismi,"
 legge.regionale.lazio:2025-12-31;21,live,Bilancio di previsione finanziario della Regione Lazio 2026-2028
-legge.regionale.lazio:2026-05-27;10,live,Variazioni al bilancio di previsione della Regione Lazio 2026-2028. Disposizioni varie
-legge.regionale.lazio:2026-06-26;11,live,Disposizioni modificative di leggi regionali
 legge.regionale.lazio:2026-07-01;14,live,"Riconoscimento della legittimità dei debiti fuori bilancio ai sensi dell'articolo 73, comma 1, lettera e), del decreto legislativo 23 giugno 2011, n. 118 (Disposizioni in materia di armonizzazione dei sistemi contabili e degli schemi di bilancio delle regioni, degli enti locali e dei loro organismi,"
 legge.regionale.lazio:2026-07-13;16,live,Disciplina delle strutture e dei servizi socioassistenziali
 legge.regionale.lazio:2026-09-16;21,live,"Modifiche alla legge regionale 12 aprile 2019, n. 6 (Disposizioni in materia di equo compenso e di tutela delle prestazioni professionali)"
-legge.regionale.lazio:2026-09-30;22,live,Variazioni al bilancio di previsione della Regione Lazio 2026-2028. Disposizioni varie
 legge.regionale.liguria:1971-12-27;3,live,Tassa per l'occupazione di spazi ed aree pubbliche appartenenti alla Regione Liguria.
 legge.regionale.liguria:1972-02-19;2,repealed,Imposta regionale sulle concessioni statali dei beni del Demanio e del patrimonio indisponibile.
 legge.regionale.liguria:1972-05-24;8,repealed,Norme per l'esercizio delle funzioni amministrative attribuite alla Regione in materia di urbanistica.
@@ -5285,6 +5302,7 @@ legge.regionale.molise:2005-11-11;38,,Norme per l'agricoltura biologica.
 legge.regionale.molise:2005-11-11;41,,Nuova disciplina a favore della cooperazione.
 legge.regionale.molise:2005-11-21;42,,Adeguamento e riordino dei consorzi di bonifica.
 legge.regionale.molise:2005-12-16;51,,Disciplina dell'attivita' di trasporto di viaggiatori effettuato mediante noleggio di autobus con conducente.
+legge.regionale.molise:2006-04-12;3,,Legge finanziaria regionale 2006.
 legge.regionale.molise:2006-06-26;10,,"Modifiche alla legge regionale 3 agosto 1999, n. 27, recante: «Organizzazione delle politiche regionali del lavoro e del sistema regionale dei servizi per l'impiego» concernenti l'ampliamento dei compiti dell'Agenzia regionale Molise lavoro."
 legge.regionale.molise:2006-07-07;13,,"Disposizioni in materia di immobili di riforma fondiaria di cui agli articoli 9, 10 ed 11 della legge 30 aprile 1976, n. 386."
 legge.regionale.molise:2006-09-27;28,,Norme in materia di opere relative a linee ed impianti elettrici fini a 150.000 volt.
@@ -6356,7 +6374,6 @@ legge.regionale.puglia:2008-06-23;16,live,"Principi, indirizzi e linee di interv
 legge.regionale.puglia:2008-07-02;17,live,Rendiconto generale della Regione Puglia per l’esercizio finanziario 2007
 legge.regionale.puglia:2008-07-02;18,live,Assestamento e quarta variazione al bilancio di previsione per l'esercizio finanziario 2008
 legge.regionale.puglia:2008-10-21;31,live,Norme in materia di produzione di energia da fonti rinnovabili e per la riduzione di immissioni inquinanti e in materia ambientale(•)
-legge.regionale.puglia:2008-12-15;35,live,Disciplina igienico-sanitaria delle piscine a uso natatorio
 legge.regionale.puglia:2008-12-19;36,live,Norme per il conferimento delle funzioni e dei compiti amministrativi al sistema delle autonomie locali(•)
 legge.regionale.puglia:2008-12-19;37,live,Norme in materia di attività professionali turistiche(•)
 legge.regionale.puglia:2008-12-19;42,live,Disposizioni relative all'esercizio provvisorio del bilancio di previsione per l'anno finanziario 2009
@@ -6390,7 +6407,6 @@ legge.regionale.puglia:2012-12-12;40,live,Boschi didattici della Puglia
 legge.regionale.puglia:2012-12-14;44,live,Disciplina regionale in materia di valutazione ambientale strategica(•)
 legge.regionale.puglia:2012-12-28;45,live,Disposizioni per la formazione del bilancio di previsione 2013 e bilancio pluriennale 2013-2015 della Regione Puglia(•)
 legge.regionale.puglia:2013-02-05;4,live,"Testo unico delle disposizioni legislative in materia di demanio armentizio, beni della soppressa Opera nazionale combattenti e beni della soppressa Riforma fondiaria (•)"
-legge.regionale.puglia:2013-02-06;7,live,Norme urgenti in materia socio-assistenziale (•)
 legge.regionale.puglia:2013-06-25;16,live,Norma di interpretazione autentica in materia di efficacia dei provvedimenti di verifica di assoggettabilità a valutazione di impatto ambientale
 legge.regionale.puglia:2013-06-25;17,live,Disposizioni in materia di beni culturali
 legge.regionale.puglia:2013-07-19;18,live,"Semplificazioni in materia di rilascio di certificazioni di idoneità all’attività sportiva agonistica - Integrazioni alla legge regionale 9 agosto 2006, n. 26 (Interventi in materia sanitaria)"
@@ -7236,19 +7252,14 @@ legge.regionale.sardegna:2007-05-29;2,live,Disposizioni per la formazione del bi
 legge.regionale.sardegna:2007-05-29;3,live,Bilancio di previsione per l’anno 2007 e bilancio pluriennale per gli anni 2007-2010
 legge.regionale.sardegna:2007-08-07;5,live,"Procedure di aggiudicazione degli appalti pubblici di lavori, forniture e servizi, in attuazione della direttiva comunitaria n. 2004/18/CE del 31 marzo 2004 e disposizioni per la disciplina delle fasi del ciclo dell'appalto"
 legge.regionale.sardegna:2007-08-22;9,live,Norme in materia di polizia locale e politiche regionali per la sicurezza
-legge.regionale.sardegna:2007-10-29;11,live,"Modifica dell’articolo 21, comma 18, della legge regionale 29 maggio 2007, n. 2, sull’anticipazione del pagamento dei premi previsti dal Piano di sviluppo rurale per gli anni 2000/2006"
 legge.regionale.sardegna:2007-10-31;12,live,"Norme in materia di progettazione, costruzione, esercizio e vigilanza degli sbarramenti di ritenuta e dei relativi bacini di accumulo di competenza della Regione Sardegna"
 legge.regionale.sardegna:2008-01-24;1,live,Autorizzazione all'esercizio provvisorio del bilancio della Regione per l'anno 2008 e disposizioni per la chiusura dell'esercizio 2007
 legge.regionale.sardegna:2008-03-05;3,live,Disposizioni per la formazione del bilancio annuale e pluriennale della Regione (Legge finanziaria 2008)
 legge.regionale.sardegna:2008-03-05;4,live,Bilancio di previsione per l'anno finanziario 2008 e bilancio pluriennale per gli anni 2008 - 2011
 legge.regionale.sardegna:2008-05-23;6,live,Legge-quadro in materia di consorzi di bonifica
 legge.regionale.sardegna:2008-05-30;8,live,Interventi urgenti a favore dei familiari delle vittime degli incidenti sul lavoro in Sardegna e per la prevenzione degli infortuni sul lavoro
-legge.regionale.sardegna:2008-05-30;9,live,Bonifica e messa in sicurezza della Miniera di Genna Tres Montis nei Comuni di Silius e San Basilio
-legge.regionale.sardegna:2008-07-25;10,live,Riordino delle funzioni in materia di aree industriali
-legge.regionale.sardegna:2008-07-28;11,live,Istituzione del Comitato regionale per le comunicazioni (CORECOM) della Regione Autonoma della Sardegna
 legge.regionale.sardegna:2008-08-04;12,live,"Riordino dell'Istituto zooprofilattico sperimentale della Sardegna “Giuseppe Pegreffi”, ai sensi del decreto legislativo 30 giugno 1993, n. 270, e abrogazione della legge regionale 22 gennaio 1986, n. 15"
 legge.regionale.sardegna:2008-10-29;15,live,Interventi urgenti conseguenti agli eventi alluvionali e di dissesto idrogeologico del mese di ottobre 2008
-legge.regionale.sardegna:2008-12-24;17,live,Autorizzazione all'esercizio provvisorio del bilancio della Regione per l'anno 2009 e disposizioni varie
 legge.regionale.sardegna:2009-05-14;1,live,Disposizioni per la formazione del bilancio annuale e pluriennale della Regione (Legge finanziaria 2009)
 legge.regionale.sardegna:2009-05-14;2,live,Bilancio di previsione per l'anno 2009 e bilancio pluriennale per gli anni 2009-2012
 legge.regionale.sardegna:2009-08-07;3,live,Disposizioni urgenti nei settori economico e sociale
@@ -7282,12 +7293,10 @@ legge.regionale.sardegna:2013-04-29;10,live,Disposizioni urgenti in materia di l
 legge.regionale.sardegna:2013-05-23;12,live,Disposizioni per la formazione del bilancio annuale e pluriennale della Regione (legge finanziaria 2013)
 legge.regionale.sardegna:2013-05-23;13,live,Bilancio di previsione per l'anno 2013 e Bilancio pluriennale per gli anni 2013-2015
 legge.regionale.sardegna:2013-07-26;18,live,Interventi urgenti
-legge.regionale.sardegna:2013-08-02;19,live,"Norme urgenti in materia di usi civici, di pianificazione urbanistica, di beni paesaggistici e di impianti eolici"
 legge.regionale.sardegna:2013-11-05;31,live,Bilancio di previsione per l'anno 2013: incremento del fondo per la riassegnazione di somme perente
 legge.regionale.sardegna:2013-11-22;32,live,Contributi consiliari finalizzati a fronteggiare gli eventi alluvionali del novembre 2013
 legge.regionale.sardegna:2013-12-20;37,live,Disposizioni urgenti in materia di accesso al credito
 legge.regionale.sardegna:2013-12-20;38,live,"Norme in materia di servizi per il lavoro, disposizioni attuative della legge regionale 29 aprile 2013, n. 10 (Disposizioni urgenti in materia di lavoro e nel settore sociale), e interventi a favore degli operatori di tutela ambientale"
-legge.regionale.sardegna:2013-12-30;40,live,"Norme urgenti in materia di agricoltura, di previdenza integrativa del comparto regionale e disposizioni varie"
 legge.regionale.sardegna:2014-01-15;4,live,Istituzione dell'Agenzia regionale per la bonifica e l'esercizio delle attività residuali delle aree minerarie dismesse o in via di dismissione (ARBAM)
 legge.regionale.sardegna:2014-01-21;7,live,Disposizioni per la formazione del bilancio annuale e pluriennale della Regione (legge finanziaria 2014)
 legge.regionale.sardegna:2014-01-21;8,live,Bilancio di previsione per l'anno 2014 e bilancio pluriennale per gli anni 2014-2016
@@ -7333,7 +7342,6 @@ legge.regionale.sardegna:2018-08-02;34,live,Provvedimenti urgenti in materia di 
 legge.regionale.sardegna:2018-08-02;35,live,Azioni generali a sostegno delle cooperative di comunità
 legge.regionale.sardegna:2018-11-05;40,live,Disposizioni finanziarie e seconda variazione al bilancio 2018-2020
 legge.regionale.sardegna:2018-12-28;48,live,Legge di stabilità 2019
-legge.regionale.sardegna:2019-01-11;1,live,Legge di semplificazione 2018
 legge.regionale.sardegna:2019-01-11;2,live,Disposizioni in materia di disturbo da gioco d'azzardo
 legge.regionale.sardegna:2019-08-08;15,live,"Terza variazione di bilancio 2019-2021. Modifiche alla legge regionale n. 36 del 2013, alla legge regionale n. 8 del 2018, alla legge regionale n. 48 del 2018 e alla legge regionale n. 49 del 2018, disposizioni in materia di entrate tributarie e accantonamenti a carico della Regione, in materia di c"
 legge.regionale.sardegna:2019-12-06;20,live,Quarta variazione al bilancio 2019-2021 e disposizioni varie
@@ -7353,8 +7361,6 @@ legge.regionale.sardegna:2022-12-12;22,live,"Norme per il sostegno e il rilancio
 legge.regionale.sardegna:2023-02-21;1,live,Legge di stabilità 2023
 legge.regionale.sardegna:2023-10-05;8,live,"Assestamento del bilancio per l'esercizio finanziario 2023 e del bilancio pluriennale 2023/2025 alle disposizioni del decreto legislativo n. 118 del 2011, e successive modifiche ed integrazioni, e riconoscimento di debiti fuori bilancio"
 legge.regionale.sardegna:2023-10-23;9,live,"Disposizioni di carattere istituzionale, ordinamentale e finanziario su varie materie"
-legge.regionale.sardegna:2023-12-19;17,live,"Modifiche alla legge regionale n. 1 del 2023 (Legge di stabilità 2023), variazioni di bilancio, riconoscimento di debiti fuori bilancio e passività pregresse e disposizioni varie"
-legge.regionale.sardegna:2023-12-29;18,live,Legge di stabilità 2024
 legge.regionale.sardegna:2024-09-18;13,live,"Assestamento di bilancio 2024-2026 e variazioni di bilancio in base alle disposizioni di cui agli articoli 50 e 51 del decreto legislativo n. 118 del 2011, e successive modifiche ed integrazioni, e riconoscimento di debiti fuori bilancio"
 legge.regionale.sardegna:2024-11-21;18,live,"Variazioni di bilancio, riconoscimento di debiti fuori bilancio e passività pregresse e disposizioni varie"
 legge.regionale.sardegna:2024-12-05;20,live,Misure urgenti per l'individuazione di aree e superfici idonee e non idonee all'installazione e promozione di impianti a fonti di energia rinnovabile (FER) e per la semplificazione dei procedimenti autorizzativi
@@ -7363,7 +7369,6 @@ legge.regionale.sardegna:2025-05-08;12,live,Legge di stabilità regionale 2025
 legge.regionale.sardegna:2025-05-19;14,live,Disposizioni in materia di graduatorie
 legge.regionale.sardegna:2025-09-11;24,live,"Assestamento di bilancio 2025-2027 e variazioni di bilancio in base alle disposizioni di cui agli articoli 50 e 51 del decreto legislativo 23 giugno 2011, n. 118, e successive modifiche ed integrazioni, riconoscimento di debiti fuori bilancio e disposizioni varie"
 legge.regionale.sardegna:2025-09-18;26,live,Procedure e tempi per l'assistenza sanitaria regionale al suicidio medicalmente assistito ai sensi e per effetto della sentenza della Corte costituzionale n. 242 del 2019
-legge.regionale.sardegna:2026-02-06;1,live,Legge di stabilità regionale 2026
 legge.regionale.sardegna:2026-09-21;20,live,"Variazioni di bilancio, riconoscimento di debiti fuori bilancio e passività pregresse e disposizioni varie"
 legge.regionale.sardegna:2026-11-27;25,live,"Modifiche e integrazioni alla legge regionale 21 settembre 2026, n. 20 e ulteriori disposizioni"
 legge.regionale.sicilia:1947-12-29;15,,Impiego dei fondi del bilancio della Regione dell' esercizio finanziario 1947 - 1948 per la esecuzione di opere pubbliche.
@@ -9603,6 +9608,7 @@ legge:1942-06-27;851,repealed,"Modificazioni al testo unico della legge comunale
 legge:1942-08-17;1150,live,Legge urbanistica. (042U1150)
 legge:1947-06-09;530,repealed,"Modificazioni al testo unico della legge comunale e provinciale, approvato con regio decreto 3 marzo 1934, n. 383, e successive modificazioni."
 legge:1949-01-07;1,repealed,Provvedimenti in materia di imposta generale sull'entrata.
+legge:1949-04-23;165,repealed,Utilizzazione dei fondi E.R.P. mediante incremento degli interventi finanziari statali a favore di attivita' interessanti lo sviluppo agricolo e disposizioni normative per gli interventi stessi.
 legge:1949-04-29;264,live,Provvedimenti in materia di avviamento al lavoro e di assistenza dei lavoratori involontariamente disoccupati.
 legge:1949-06-25;353,repealed,"Proroga dei contratti agrari di affitto dei fondi rustici, mezzadria, colonia parziaria e compartecipazione, nonche' delle concessioni di terre incolte o mal coltivate."
 legge:1949-06-25;409,repealed,Norme per agevolare la ricostruzione delle abitazioni distrutte dagli eventi bellici e per l'attuazione dei piani di ricostruzione.
@@ -9688,6 +9694,7 @@ legge:1965-05-30;574,repealed,"Modificazioni ed integrazioni alla legge 3 agosto
 legge:1965-05-31;575,repealed,"((Disposizioni contro le organizzazioni criminali di tipo mafioso, anche straniere))."
 legge:1965-07-14;963,repealed,Disciplina della pesca marittima.
 legge:1965-11-04;1213,repealed,Nuovo ordinamento dei provvedimenti a favore della cinematografia.
+legge:1966-07-13;559,live,Nuovo ordinamento dell'Istituto Poligrafico dello Stato.
 legge:1966-07-13;615,repealed,Provvedimenti contro l'inquinamento atmosferico.
 legge:1966-10-31;942,repealed,Finanziamento del piano di sviluppo della scuola nel quinquennio dal 1966 al 1970.
 legge:1966-10-31;952,repealed,Completamento del trasferimento degli abitati di Gairo ed Osini (Nuoro) e di Balestrino (Savona).
@@ -9968,6 +9975,7 @@ legge:2000-11-24;340,live,Disposizioni per la delegificazione di norme e per la 
 legge:2000-12-07;383,live,Disciplina delle associazioni di promozione sociale.
 legge:2000-12-14;376,live,Disciplina della tutela sanitaria delle attivita' sportive e della lotta contro il doping.
 legge:2001-01-11;7,repealed,Legge quadro sul settore fieristico.
+legge:2001-02-22;36,live,"Legge quadro sulla protezione dalle esposizioni a campi elettrici, magnetici ed elettromagnetici."
 legge:2001-03-29;135,repealed,Riforma della legislazione nazionale del turismo.
 legge:2001-12-21;443,live,Delega al Governo in materia di infrastrutture ed insediamenti produttivi strategici ed altri interventi per il rilancio delle attivita' produttive.
 legge:2001-12-28;448,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 2002).
@@ -9986,6 +9994,7 @@ legge:2006-12-27;296,live,Disposizioni per la formazione del bilancio annuale e 
 legge:2007-08-03;123,live,Misure in tema di tutela della salute e della sicurezza sul lavoro e delega al Governo per il riassetto e la riforma della normativa in materia.
 legge:2007-12-24;244,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 2008)
 legge:2008-12-22;203,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 2009).
+legge:2009-05-05;42,live,"Delega al Governo in materia di federalismo fiscale, in attuazione dell'articolo 119 della Costituzione. (09G0053)"
 legge:2009-07-23;99,live,"Disposizioni per lo sviluppo e l'internazionalizzazione delle imprese, nonche' in materia di energia. (09G0111)"
 legge:2009-12-23;191,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 2010). (09G0205)
 legge:2010-12-13;220,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge di stabilita' 2011). (10G0238)
@@ -10262,6 +10271,7 @@ regolamento.regionale.friuli.venezia.giulia:2009-04-02;90,,"Regolamento per l'ac
 regolamento.regionale.friuli.venezia.giulia:2009-04-08;99,,"Legge regionale n. 27/2007, articolo 22. Regolamento recante modalita' e criteri per l'iscrizione nell'elenco regionale delle societa' di revisione per gli enti cooperativi e per la sua tenuta."
 regolamento.regionale.friuli.venezia.giulia:2009-05-29;140,,"Regolamento recante disposizioni per l'autorizzazione e la vigilanza delle attivita' dei Centri autorizzati di assistenza agricola (Caa), in attuazione del regolamento (CE) 885/2006 della Commissione, del 21 giugno 2006, recante modalita' di applicazione del regolamento (CE) n. 1290/2005 del Consigl"
 regolamento.regionale.friuli.venezia.giulia:2009-06-01;143,,Regolamento per l'acquisizione di servizi in economia da parte del servizio consulenza tecnica della Direzione centrale patrimonio e servizi generali.
+regolamento.regionale.friuli.venezia.giulia:2009-08-05;224,,"Regolamento di cui all'art. 12-bis della legge regionale n. 4/2005, concernente i criteri e le modalita' per la concessione delle garanzie del Fondo regionale di garanzia per le PMI, le tipologie di operazioni in relazione alle quali le stesse possono operare e l'ammontare dell'impegno massimo assum"
 regolamento.regionale.friuli.venezia.giulia:2009-08-11;229,,"Regolamento per l'acquisizione di beni e servizi in economia da parte della Direzione centrale pianificazione territoriale, autonomie locali e sicurezza."
 regolamento.regionale.friuli.venezia.giulia:2009-08-14;235,,"Regolamento per la concessione e l'erogazione di contributi per il sostegno alle imprese che stipulano contratti di solidarieta' difensivi e per l'integrazione della retribuzione dei lavoratori interessati dalla conseguente riduzione dell'orario di lavoro, ai sensi dell'art. 21 della legge regionale"
 regolamento.regionale.friuli.venezia.giulia:2009-08-14;237,,"Regolamento per la concessione di contributi a favore delle organizzazioni di volontariato, ai sensi dell'art. 8 della legge regionale 20 febbraio 1995, n. 12 come da ultimo modificata dalla legge regionale n. 17/2008."
@@ -10345,28 +10355,22 @@ regolamento.regionale.lazio:2006-06-28;4,,Disciplina del processo di partecipazi
 regolamento.regionale.lazio:2006-10-23;6,,"Disposizioni attuative dell'art. 113 della legge regionale 28 aprile 2006, n. 4 relativo agli interventi regionali per la valorizzazione e il potenziamento dei centri commerciali naturali. (0008R128)"
 regolamento.regionale.lazio:2007-06-01;5,,"Norme relative alla gestione del fondo per l'assistenza ai produttori esteri del settore audiovisivo sulle tematiche IVA di cui all'art. 62 della legge regionale 28 aprile 2006, n. 4."
 regolamento.regionale.lazio:2007-06-21;7,,"Regolamento di attuazione della legge regionale 10 agosto 2006, n. 9 (Disposizioni in materia di formazione nell'apprendistato)."
+regolamento.regionale.lazio:2007-10-25;12,,"Disciplina del procedimento di estinzione delle istituzioni pubbliche di assistenza e beneficenza ai sensi dell'art. 10 della legge regionale 6 agosto 2007, n. 15 (Assestamento del bilancio di previsione della Regione Lazio per l'esercizio finanziario 2007)."
 regolamento.regionale.lazio:2007-11-23;15,,"Regolamento regionale di attuazione ed integrazione della legge regionale 6 novembre 2006, n. 15 (Disposizioni urgenti in materia di organismi geneticamente modificati)."
 regolamento.regionale.lazio:2007-12-17;16,,"Regolamento regionale di attuazione ed integrazione dell'art. 60 della legge regionale 28 aprile 2006, n. 4 (Legge finanziaria regionale per l'esercizio 2006 - art. 11, legge regionale 20 novembre 2001, n. 25) e successive modifiche, relativo all'autorizzazione all'esercizio cinematografico."
-regolamento.regionale.lazio:2008-04-23;5,,Disciplina dell'Agenzia Regionale per la Difesa del Suolo ai sensi dell'art. 8 della legge regionale 1° febbraio 2008 (Norme generali relative alle agenzie regionali istituite al sensi dell'art. 54 dello Statuto. Disposizioni transitorie relative al riordino degli enti pubblici dipendenti).
-regolamento.regionale.lazio:2008-04-23;6,,"Disciplina dell'Agenzia regionale per i parchi ai sensi dell'art. 8 della legge regionale 1° febbraio 2008, n. 1 (Norme generali relative alle agenzie regionali istituite ai sensi dell'art. 54 dello Statuto. Disposizioni transitorie relative al riordino degli enti pubblici dipendenti)."
 regolamento.regionale.lazio:2008-05-14;7,,"Regolamento di attuazione ed integrazione della legge regionale 18 settembre 2007, n. 16 (Disposizioni dirette alla tutela del lavoro, al contrasto e all'emersione del lavoro non regolare)."
-regolamento.regionale.lazio:2008-07-21;11,,"Disciplina dell'Agenzia Regionale per lo Sport ai sensi dell'art. 8 della legge regionale 1° febbraio 2008, n. 1 (Norme generali relative alle agenzie regionali istituite ai sensi dell'art. 54 dello statuto. Disposizioni transitorie relative al riordino degli enti pubblici dipendenti)."
-regolamento.regionale.lazio:2008-08-22;13,,"Disciplina dell'agenzia regionale Lazio Lavoro ai sensi dell'articolo 8 della legge regionale 1° febbraio 2008, n. 1 (Norme generali relative alle agenzie regionali istituite ai sensi dell'articolo 54 dello statuto. Disposizioni transitorie relative al riordino degli enti pubblici dipendenti)."
 regolamento.regionale.lazio:2008-09-03;15,,"Disposizioni attuative e integrative della legge regionale 2 maggio 1995, n. 22 (Definitiva sistemazione delle fasce frangivento in Agro Pontino) e successive modifiche."
 regolamento.regionale.lazio:2008-10-24;16,,Disciplina delle strutture ricettive extralberghiere.
 regolamento.regionale.lazio:2008-10-24;17,,Disciplina delle strutture ricettive alberghiere.
 regolamento.regionale.lazio:2008-10-24;18,,Disciplina delle strutture ricettive all'aria aperta.
 regolamento.regionale.lazio:2008-10-24;19,,Disciplina delle Agenzie di viaggi e turismo. Elenco regionale delle agenzie sicure. Elenco regionale delle Associazioni e degli altri Enti senza scopo di lucro operanti a livello nazionale.
-regolamento.regionale.lazio:2008-10-30;20,,"Disciplina dell'Istituto Montecelio, Agenzia Regionale per la Comunicazione e la Formazione, ai sensi dell'art. 8, comma 6, lettera e), della legge regionale 1° febbraio 2008, n. 1 (norme generali relative alle agenzie regionali istituite ai sensi dell'art. 54 dello Statuto. Disposizioni transitorie"
 regolamento.regionale.lazio:2009-05-20;7,,Disciplina dell'alienazione e della gestione dei beni immobili di proprieta' dell'Agenzia Regionale per lo Sviluppo e Innovazione dell'Agricoltura del Lazio (ARSIAL).
 regolamento.regionale.lazio:2010-05-10;3,,"Disposizioni attuative della legge regionale 19 marzo 2008, n. 4 (Disposizioni per lo sviluppo sostenibile e la valorizzazione delle attivita' professionali della pesca e dell'acquacoltura) relative alla concessione di contributi per le attivita' di pesca e di acquacoltura in conformita' alla normat"
 regolamento.regionale.lazio:2011-06-16;5,,"Regolamento di organizzazione dell'Agenzia regionale del turismo""."
-regolamento.regionale.lazio:2011-12-16;12,,"Regolamento per l'organizzazione comune dei mercati agricoli limitatamente al settore ortofrutticolo, in attuazione del regolamento (CE) n. 361/2008 del Consiglio del 14 aprile 2008 (che modifica il regolamento CE n. 1234/2007 recante organizzazione comune di mercati agricoli e disposizioni specific"
 regolamento.regionale.lazio:2012-04-04;5,,"Regolamento regionale di attuazione e integrazione dell'art. 1, comma 102, lettera b), della legge regionale 13 agosto 2011, n. 12 (Disposizioni collegate alla legge di assestamento di bilancio 2011-2013) recante norme sui criteri, le modalita' e gli strumenti operativi per la gestione e la valorizz"
 regolamento.regionale.lazio:2012-04-23;6,,Sistema per la certificazione di sostenibilita' energetico-ambientale degli interventi di bioedilizia e per l'accreditamento dei soggetti abilitati al rilascio del certificato di sostenibilita' energetico-ambientale.
 regolamento.regionale.lazio:2012-06-20;12,,"Disposizioni attuative e integrative della legge regionale 29 luglio 2011, n. 8 (Disposizioni per favorire la qualita' e la semplificazione della normativa regionale in materia di micro, piccola e media impresa)."
 regolamento.regionale.lazio:2012-12-04;14,,"Regolamento di attuazione e integrazione dell'art. 8, commi 28 e 29 della legge regionale 18 luglio 2012, n. 11 (Assestamento del bilancio annuale e pluriennale 2012-2014 della Regione Lazio) disciplina dei cantieri lavoro."
-regolamento.regionale.lazio:2012-12-28;18,,"Determinazione dei criteri e modalita' per la definizione del canone calmierato per l'edilizia sociale ai sensi dell'articolo 3-ter della legge regionale 11 agosto 2009, n. 21 e successive modifiche."
 regolamento.regionale.lazio:2013-02-20;1,,"Disposizioni attuative e integrative dell'articolo 1, commi 134 e 135 della legge regionale 13 agosto 2011 n. 12 (Disposizioni collegate alla legge di Assestamento del Bilancio 2011-2013) in materia di semplificazione dei procedimenti relativi all'esercizio dell'attivita' agricola per le istanze pre"
 regolamento.regionale.lazio:2013-06-13;10,,"Regolamento di organizzazione dell'Agenzia regionale per i beni confiscati alle organizzazioni criminali nel Lazio (ABECOL), ai sensi dell'articolo 5 della L.R. 1/2008 e dell'art. 4 della L.R. 24/2009, recante disposizioni per favorire l'uso sociale dei beni immobili confiscati alla criminalita' org"
 regolamento.regionale.lazio:2013-12-03;17,,Agricoltura semplice. Riduzione di oneri amministrativi in materia di controlli e procedimenti amministrativi nel settore dell'agricoltura.
@@ -10378,7 +10382,6 @@ regolamento.regionale.lazio:2022-01-03;1,,"Nuova disciplina delle procedure per 
 regolamento.regionale.lazio:2022-01-04;2,,"Disciplina delle piccole utilizzazioni locali di calore geotermico, ai sensi della legge regionale 21 aprile 2016, n. 3 (Disciplina in materia di piccole utilizzazioni locali di calore geotermico) e successive modifiche."
 regolamento.regionale.lazio:2022-05-24;5,,"«Attuazione e integrazione della legge regionale 10 giugno 2021, n. 7, recante ""Disposizioni per la promozione della parita' retributiva tra i sessi, il sostegno dell'occupazione e dell'imprenditorialita' femminile di qualita' nonche' per la valorizzazione delle competenze delle donne. Modifiche all"
 regolamento.regionale.lazio:2025-07-28;16,,"Regolamento di attuazione dell'articolo 21, comma 6 lettere e) e f) della legge regionale 22 ottobre 2018 n. 7 (Disposizioni per la semplificazione e lo sviluppo regionale). Funzionamento del sistema informativo per il rilascio dell'attestato di prestazione energetica (APE) Lazio e individuazione de"
-regolamento.regionale.lazio:2025-11-21;21,,"Regolamento di attuazione e integrazione dell'articolo 13, commi da 77 a 84, della legge regionale 30 dicembre 2024, n. 22 (Legge di stabilita' regionale 2025), concernente la disciplina delle case funerarie e delle sale del commiato."
 regolamento.regionale.liguria:1975-05-28;4,live,"Regolamento di esecuzione previsto all'articolo 8 della legge regionale 29 novembre 1974, n. 40 ""Formazione della Carta tecnica regionale"""
 regolamento.regionale.liguria:1984-01-16;1,live,Regolamento di contabilità del Consiglio regionale.
 regolamento.regionale.liguria:1992-07-16;3,live,Regolamento sul servizio farmaceutico.
@@ -10626,7 +10629,6 @@ regolamento.regionale.puglia:2017-03-28;6,live,"Requisiti strutturali, tecnologi
 regolamento.regionale.puglia:2017-04-06;8,live,"Regolamento Regionale “ Requisiti strutturali, tecnologici e organizzativi per l’autorizzazione e l’accreditamento della Rete di assistenza per i Disturbi del Comportamento Alimentare. Fabbisogno ”. ( LR 28-5-2004, n.8 e ss. mm. ed ii. - art.3 - comma 1 - lett. a )."
 regolamento.regionale.puglia:2017-04-07;9,live,Compiti e funzioni dell’Ufficio del Garante regionale dei diritti delle persone con disabilità
 regolamento.regionale.puglia:2017-08-22;16,live,Regolamento sull’attività ispettiva sanitaria nella Regione Puglia
-regolamento.regionale.puglia:2017-08-24;15,live,“Regolamento per l’Alienazione di Beni Immobili Regionali”
 regolamento.regionale.puglia:2017-10-13;19,live,"Modifiche al Regolamento Regionale 30 giugno 2009, n. 10 - TAGLI BOSCHIVI"
 regolamento.regionale.puglia:2018-02-13;1,live,"REGOLAMENTO REGIONALE 26 febbraio 2015, n. 5. “L’attività pascoliva sul territorio della Regione Puglia sottoposto a vincolo idrogeologico ai sensi del Regio Decreto‐Legge n. 3267/1923 - Modifica ed integrazione."
 regolamento.regionale.puglia:2019-01-21;3,live,Disposizioni per la promozione e il sostegno pubblico al pluralismo e all’innovazione dell’informazione e della comunicazione regionale
@@ -10643,7 +10645,6 @@ regolamento.regionale.puglia:2021-05-10;5,live,Ambiti Territoriali di Caccia - A
 regolamento.regionale.puglia:2021-09-06;7,live,Istituzione del energetico regionale
 regolamento.regionale.puglia:2021-09-23;9,live,"Modifiche al Regolamento regionale per gli aiuti in esenzione (R.R. 30 settembre 2014, n.17 “Regolamento della Puglia per gli aiuti compatibili con il mercato interno ai sensi del TFUE” e successive modifiche e integrazioni)"
 regolamento.regionale.puglia:2022-07-27;7,live,Regolamento per il funzionamento della Commissione Tecnica per le valutazioni ambientali.
-regolamento.regionale.puglia:2022-08-16;9,live,"Fabbisogno prestazioni per il rilascio della verifica di compatibilità e per il rilascio dell’accreditamento istituzionale per strutture che erogano prestazioni di specialistica in regime ambulatoriale TC e RMN. Abrogazione dell’art. 1, comma 1, C., lett. c) del R.R. n. 3/2006."
 regolamento.regionale.puglia:2022-11-24;11,live,"Regolamento per la disciplina dell’armamento del personale appartenente al nucleo di vigilanza ambientale e al nucleo di vigilanza controllo tutela e rappresentanza, facenti capo alla sezione regionale di vigilanza."
 regolamento.regionale.puglia:2023-02-21;3,live,"Disciplina dell’Albo telematico dei docenti della Scuola regionale di Polizia locale” - Art. 22 della legge regionale 14 dicembre 2011, n. 37 (Ordinamento della polizia locale)."
 regolamento.regionale.puglia:2023-05-23;7,live,"“Definizione dei requisiti strutturali, tecnologici e organizzativi delle cure domiciliari necessari ai fini del rilascio dell’autorizzazione all’esercizio e dell’accreditamento istituzionale ai sensi dell’Accordo Stato - Regioni n. 151/CSR del 04 agosto 2021”"

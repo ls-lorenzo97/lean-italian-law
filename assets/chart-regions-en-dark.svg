@@ -1,50 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" width="1200" height="880" role="img" aria-label="References to repealed or absent text, by Region">
-<title>References to repealed or absent text, by Region</title><desc>In regional laws in force whose source gives the text in force: 13,394 in all</desc>
+<title>References to repealed or absent text, by Region</title><desc>In regional laws in force whose source gives the text in force: 13,532 in all</desc>
 <rect width="1200" height="880" fill="#0d1117"/>
 <text x="24.0" y="40.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#f0f6fc" text-anchor="start">References to repealed or absent text, by Region</text>
-<text x="24.0" y="70.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#9198a1" text-anchor="start">In regional laws in force whose source gives the text in force: 13,394 in all</text>
+<text x="24.0" y="70.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#9198a1" text-anchor="start">In regional laws in force whose source gives the text in force: 13,532 in all</text>
 <text x="254.0" y="124.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Sardegna</text>
 <path d="M270.00,108.00 H1076.00 Q1080.00,108.00 1080.00,112.00 V122.00 Q1080.00,126.00 1076.00,126.00 H270.00 Z" fill="#e76624"/>
-<text x="1088.0" y="124.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">1,450</text>
+<text x="1088.0" y="124.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">1,459</text>
 <text x="254.0" y="158.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Umbria</text>
-<path d="M270.00,142.00 H1057.01 Q1061.01,142.00 1061.01,146.00 V156.00 Q1061.01,160.00 1057.01,160.00 H270.00 Z" fill="#e76624"/>
-<text x="1069.0" y="158.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">1,416</text>
-<text x="254.0" y="192.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Puglia</text>
-<path d="M270.00,176.00 H968.74 Q972.74,176.00 972.74,180.00 V190.00 Q972.74,194.00 968.74,194.00 H270.00 Z" fill="#e76624"/>
-<text x="980.7" y="192.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">1,258</text>
-<text x="254.0" y="226.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Lazio</text>
-<path d="M270.00,210.00 H964.28 Q968.28,210.00 968.28,214.00 V224.00 Q968.28,228.00 964.28,228.00 H270.00 Z" fill="#e76624"/>
-<text x="976.3" y="226.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">1,250</text>
+<path d="M270.00,142.00 H1052.13 Q1056.13,142.00 1056.13,146.00 V156.00 Q1056.13,160.00 1052.13,160.00 H270.00 Z" fill="#e76624"/>
+<text x="1064.1" y="158.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">1,416</text>
+<text x="254.0" y="192.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Lazio</text>
+<path d="M270.00,176.00 H1018.26 Q1022.26,176.00 1022.26,180.00 V190.00 Q1022.26,194.00 1018.26,194.00 H270.00 Z" fill="#e76624"/>
+<text x="1030.3" y="192.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">1,355</text>
+<text x="254.0" y="226.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Puglia</text>
+<path d="M270.00,210.00 H964.97 Q968.97,210.00 968.97,214.00 V224.00 Q968.97,228.00 964.97,228.00 H270.00 Z" fill="#e76624"/>
+<text x="977.0" y="226.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">1,259</text>
 <text x="254.0" y="260.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Provincia di Trento</text>
-<path d="M270.00,244.00 H936.90 Q940.90,244.00 940.90,248.00 V258.00 Q940.90,262.00 936.90,262.00 H270.00 Z" fill="#e76624"/>
-<text x="948.9" y="260.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">1,201</text>
+<path d="M270.00,244.00 H932.76 Q936.76,244.00 936.76,248.00 V258.00 Q936.76,262.00 932.76,262.00 H270.00 Z" fill="#e76624"/>
+<text x="944.8" y="260.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">1,201</text>
 <text x="254.0" y="294.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Piemonte</text>
-<path d="M270.00,278.00 H936.34 Q940.34,278.00 940.34,282.00 V292.00 Q940.34,296.00 936.34,296.00 H270.00 Z" fill="#e76624"/>
-<text x="948.3" y="294.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">1,200</text>
+<path d="M270.00,278.00 H932.21 Q936.21,278.00 936.21,282.00 V292.00 Q936.21,296.00 932.21,296.00 H270.00 Z" fill="#e76624"/>
+<text x="944.2" y="294.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">1,200</text>
 <text x="254.0" y="328.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Liguria</text>
-<path d="M270.00,312.00 H888.30 Q892.30,312.00 892.30,316.00 V326.00 Q892.30,330.00 888.30,330.00 H270.00 Z" fill="#e76624"/>
-<text x="900.3" y="328.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">1,114</text>
+<path d="M270.00,312.00 H884.46 Q888.46,312.00 888.46,316.00 V326.00 Q888.46,330.00 884.46,330.00 H270.00 Z" fill="#e76624"/>
+<text x="896.5" y="328.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">1,114</text>
 <text x="254.0" y="362.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Marche</text>
-<path d="M270.00,346.00 H866.52 Q870.52,346.00 870.52,350.00 V360.00 Q870.52,364.00 866.52,364.00 H270.00 Z" fill="#e76624"/>
-<text x="878.5" y="362.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">1,075</text>
+<path d="M270.00,346.00 H862.81 Q866.81,346.00 866.81,350.00 V360.00 Q866.81,364.00 862.81,364.00 H270.00 Z" fill="#e76624"/>
+<text x="874.8" y="362.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">1,075</text>
 <text x="254.0" y="396.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Emilia-Romagna</text>
-<path d="M270.00,380.00 H797.25 Q801.25,380.00 801.25,384.00 V394.00 Q801.25,398.00 797.25,398.00 H270.00 Z" fill="#e76624"/>
-<text x="809.2" y="396.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">951</text>
+<path d="M270.00,380.00 H793.97 Q797.97,380.00 797.97,384.00 V394.00 Q797.97,398.00 793.97,398.00 H270.00 Z" fill="#e76624"/>
+<text x="806.0" y="396.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">951</text>
 <text x="254.0" y="430.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Toscana</text>
-<path d="M270.00,414.00 H755.91 Q759.91,414.00 759.91,418.00 V428.00 Q759.91,432.00 755.91,432.00 H270.00 Z" fill="#e76624"/>
-<text x="767.9" y="430.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">877</text>
+<path d="M270.00,414.00 H752.89 Q756.89,414.00 756.89,418.00 V428.00 Q756.89,432.00 752.89,432.00 H270.00 Z" fill="#e76624"/>
+<text x="764.9" y="430.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">877</text>
 <text x="254.0" y="464.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Campania</text>
-<path d="M270.00,448.00 H645.86 Q649.86,448.00 649.86,452.00 V462.00 Q649.86,466.00 645.86,466.00 H270.00 Z" fill="#e76624"/>
-<text x="657.9" y="464.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">680</text>
+<path d="M270.00,448.00 H654.62 Q658.62,448.00 658.62,452.00 V462.00 Q658.62,466.00 654.62,466.00 H270.00 Z" fill="#e76624"/>
+<text x="666.6" y="464.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">700</text>
 <text x="254.0" y="498.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Calabria</text>
-<path d="M270.00,482.00 H520.73 Q524.73,482.00 524.73,486.00 V496.00 Q524.73,500.00 520.73,500.00 H270.00 Z" fill="#e76624"/>
-<text x="532.7" y="498.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">456</text>
+<path d="M270.00,482.00 H520.83 Q524.83,482.00 524.83,486.00 V496.00 Q524.83,500.00 520.83,500.00 H270.00 Z" fill="#e76624"/>
+<text x="532.8" y="498.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">459</text>
 <text x="254.0" y="532.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Basilicata</text>
-<path d="M270.00,516.00 H434.14 Q438.14,516.00 438.14,520.00 V530.00 Q438.14,534.00 434.14,534.00 H270.00 Z" fill="#e76624"/>
-<text x="446.1" y="532.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">301</text>
+<path d="M270.00,516.00 H433.11 Q437.11,516.00 437.11,520.00 V530.00 Q437.11,534.00 433.11,534.00 H270.00 Z" fill="#e76624"/>
+<text x="445.1" y="532.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">301</text>
 <text x="254.0" y="566.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Trentino-Alto Adige</text>
-<path d="M270.00,550.00 H358.17 Q362.17,550.00 362.17,554.00 V564.00 Q362.17,568.00 358.17,568.00 H270.00 Z" fill="#e76624"/>
-<text x="370.2" y="566.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">165</text>
+<path d="M270.00,550.00 H357.60 Q361.60,550.00 361.60,554.00 V564.00 Q361.60,568.00 357.60,568.00 H270.00 Z" fill="#e76624"/>
+<text x="369.6" y="566.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start" style="font-variant-numeric: tabular-nums">165</text>
 <text x="254.0" y="600.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Abruzzo</text>
 <text x="272.0" y="600.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#9198a1" text-anchor="start" font-style="italic">original text only: reported apart</text>
 <text x="254.0" y="634.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Friuli-Venezia Giulia</text>
