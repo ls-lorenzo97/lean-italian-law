@@ -524,6 +524,9 @@ def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
     for ti, (s, e, h) in enumerate(tags):
         if w <= s <= w + 40 and _PREP_ONLY.match(t[w:s]):
             key, frag, info = href_act(h)
+            said = act_at(t, w, [], ctx, ci)
+            if said and said[0] == key and key not in (OUTSIDE, UNRES):
+                return key, ("tag+text", ti, said[1][0]), max(e, said[2])  # the words name the act the link names (#15)
             return key, ("tag", ti), e
     if ACT_HOOK is not None:
         r = ACT_HOOK(t, w, ctx, ci)
@@ -618,8 +621,12 @@ def qualifiers_end(window: str) -> int:
     return back.start() if back else q
 
 
+_ENDS_AND = re.compile(r"\b(?:nonch[eé]['\u2019]?|e|ed|o|ovvero|oppure)\s*$", re.I)
+_LETTER_E = re.compile(r"\blett(?:er[ae]|\.)\s*(?:[a-z]\s*,\s*)*[eo]\s*$", re.I)  # "articolo 6, lettera e della legge": a letter
+
+
 def target_after(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
-    """The act a citation ending at pos belongs to: (key, how, gap)."""
+    """The act a citation ending at pos belongs to: (key, how, gap, where the words that name the act stand)."""
     window = cite._window(t, pos)
     q = qualifiers_end(window)
     gap = window[:q]
@@ -627,29 +634,33 @@ def target_after(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
     if q < len(window):
         found = act_at(t, w, tags, ctx, ci)
         if found:
-            key, how, _ = found
+            key, how, end = found
             if _NOT_OF.match(t, w):
                 # "dell'art. 30, comma 2, nonche' alla legge 7 agosto 1990, n. 253", "dall'articolo 193-bis
                 # e dal decreto legislativo n. 197": an article belongs to an act after it only through
                 # "del", "della", ...; "alla", "dal", "nel" start a new item
-                return UNRES, ("chain", how), gap
+                return UNRES, ("chain", how), gap, None
             if re.search(r"\b(?:nonch[eé]['\u2019]?|e|ed|o|ovvero|oppure)\s+(?:al|alla|allo|ai|agli|alle|all['\u2019]|dal|dalla|dallo|dai|"
                          r"dagli|dalle|dall['\u2019]|nel|nella|nei|negli|nelle|nell['\u2019]|con|per|in)\s*$", gap, re.I):
                 # "dell'art. 30, comma 2, nonche' alla legge 7 agosto 1990, n. 253": a new item, the
                 # article belongs to the act before
-                return UNRES, ("chain", how), gap
+                return UNRES, ("chain", how), gap, None
+            if how[0] in ("text", "tag+text") and _ENDS_AND.search(gap) and not _LETTER_E.search(gap):
+                # "ai sensi del citato articolo 1 e della legge 22 ottobre 1971, n. 865": the law is a second
+                # thing cited, and the article is of the act before it. A link on the law is the law's own
+                return UNRES, ("chain", ("and", how[-1])), gap, None
             if re.search(r"\barticol[oi]\b|\bartt?\.", gap, re.I):
                 # "dell'articolo 3, comma 1, e dell'articolo 4 del decreto ...": the act may
                 # belong to the last article only
-                return UNRES, ("chain", how), gap
-            return key, how, gap
+                return UNRES, ("chain", how), gap, None
+            return key, how, gap, (w, end)
         if ACTISH.match(window, q):
-            return UNRES, ("actish", window[q:q + 60]), gap
+            return UNRES, ("actish", window[q:q + 60]), gap, None
         if _DATED.match(window, q):
-            return UNRES, ("actish", window[q:q + 60]), gap
+            return UNRES, ("actish", window[q:q + 60]), gap, None
     elif len(window) == 240:
-        return UNRES, ("long", ""), gap
-    return SELF, ("bare", ""), gap
+        return UNRES, ("long", ""), gap, None
+    return SELF, ("bare", ""), gap, None
 
 
 def comma_of(gap: str):
@@ -709,7 +720,7 @@ def lead_in(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
 def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
     """References in one comma's text: dicts with target key, desig, comma, how, span."""
     out = []
-    used_tags = set()
+    used_tags, whole = set(), named_twice(t, whole_links(t, tags))
     for m in cite._CITE.finditer(t):
         if m.group("from"):
             lo, hi = int(m.group("lo")), int(m.group("hi"))
@@ -727,12 +738,18 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
                 items.append((tuple(d), s0, s0 + len(n.group(0))))
         if not items:
             continue
-        key, how, gap = target_after(t, m.end(), tags, ctx, ci)
+        key, how, gap, act = target_after(t, m.end(), tags, ctx, ci)
         more = more_articles(t, m, gap, how[0] == "bare", items[-1][0])
         if how[0] == "tag":
             used_tags.add(how[1])
-        elif how[0] == "chain" and how[1][0] == "tag":
+        elif how[0] == "chain" and how[1][0] in ("tag", "tag+text"):
             used_tags.add(how[1][1])
+        elif act and key not in (SELF, UNRES, OUTSIDE):  # the words name the act: a link to it on them, in every piece and
+            for pieces, s, e, h in whole:                # copy of it, is this article's and not a second reference (#15)
+                if s < act[1] and act[0] < e and href_act(h)[0] == key:
+                    used_tags.update(pieces)
+            if how[0] == "tag+text":
+                how = ("tag+text", how[2])
         if key == SELF:
             if cite._ANAPHORA.search(t, max(0, m.start() - 20), m.start()) or _ANAPHORA_NEAR.search(t, max(0, m.start() - 50), m.start()):
                 key, how = UNRES, ("anaphora-before", "")
@@ -770,10 +787,11 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
             for c in hit:
                 if h.startswith("=") and c["key"] == key:
                     if key != UNRES:  # the link said another act: it confirms nothing, and its comma holds if its words say it
-                        c["how"] = ("words>tag", f"{c['how'][0]} vs {info}")
+                        if c["how"][0] != "tag+text":
+                            c["how"] = ("words>tag", f"{c['how'][0]} vs {info}")
                         c["comma"] = c["comma"] or (comma_of(t[s:e]) if comma else None)
                 elif c["key"] == key:
-                    c["how"] = ("tag+text", c["how"][0])
+                    c["how"] = c["how"] if c["how"][0] == "tag+text" else ("tag+text", c["how"][0])
                     c["comma"] = c["comma"] or comma
                 elif c["how"][0] in ("bare",) and c["key"] == SELF:
                     if key != ctx.key:
@@ -791,7 +809,7 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
                     pass  # an annex, a treaty, a vague act: the link does not decide
                 elif c["key"] == SELF and key == ctx.key:
                     c["how"] = ("tag+text", c["how"][0])
-                elif c["how"][0] in ("text", "tag", "named"):
+                elif c["how"][0] in ("text", "tag", "tag+text", "named"):
                     # the words name the act right after the number; a link that runs over
                     # other words ("legge ..., n. 77, all'articolo 78") does not override them
                     c["how"] = ("words>tag", f"{c['how'][0]} vs {info}")
@@ -804,10 +822,9 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
         # the link's own comma is trusted only if its words say it
         out.append({"key": key, "d": d, "comma": comma_of(t[s:e]) if comma else None, "how": ("tag", info),
                     "span": (s, e), "item": (s, e)})
-    # whole-act references (no article): links and named acts not used above. A link is left out as
-    # used when an article took its act from every piece of it: a piece left over, or a second copy
-    # of the link, still names the act, as it did when the pieces were read one by one
-    for pieces, s, e, h in named_twice(t, whole_links(t, tags)):
+    # whole-act references (no article): links and named acts not used above. Where an article took its act from a link
+    # alone, whose words do not name it, a piece left over or a second copy of the link still names the act
+    for pieces, s, e, h in whole:
         if used_tags.issuperset(pieces):
             continue
         key, frag, info = href_act(h)

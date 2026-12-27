@@ -7,8 +7,8 @@
  ],
  "categories": {
   "cured:act-repealed": {
-   "population_rows": 6973,
-   "population_groups": 1866,
+   "population_rows": 6271,
+   "population_groups": 1886,
    "read": 20,
    "confirmed": 16,
    "wilson95_lower": 0.584,
@@ -16,140 +16,140 @@
     {
      "key": "legge:2006-02-20;96|Art. 5.|2.|decreto.legislativo:1997-05-26;155|[9, 0, 0, 0]||act-repealed",
      "group": "decreto.legislativo:1997-05-26;155|[9, 0, 0, 0]|",
-     "id": "S036862",
+     "id": "S036233",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:1992-03-06;249|Art. 5.|4.|legge:1990-06-08;142|[63, 0, 0, 0]|[5, 1]|act-repealed",
      "group": "legge:1990-06-08;142|[63, 0, 0, 0]|[5, 1]",
-     "id": "S027861",
+     "id": "S027185",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto:1997-02-24;73|Art. 4.|1.|legge:1965-05-31;575|[2, 11, 0, 0]||act-repealed",
      "group": "legge:1965-05-31;575|[2, 11, 0, 0]|",
-     "id": "S030934",
+     "id": "S030258",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2020-07-16;76|Art. 4-bis.|2.|decreto.legislativo:2016-04-18;50|[108, 0, 0, 0]||act-repealed",
      "group": "decreto.legislativo:2016-04-18;50|[108, 0, 0, 0]|",
-     "id": "S040945",
+     "id": "S040190",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1988-10-21;455|Art. 1.|3.|decreto.del.presidente.della.repubblica:1987-09-29;454|[24, 0, 0, 0]||act-repealed",
      "group": "decreto.del.presidente.della.repubblica:1987-09-29;454|[24, 0, 0, 0]|",
-     "id": "S026030",
+     "id": "S025342",
      "verdict": "confirmed",
      "note": "the citing law is later than the repeal; the clause's words do not leave later references out"
     },
     {
      "key": "legge:2021-12-30;234|Art. 1.|425-bis.|decreto.legislativo:2016-04-18;50|[106, 0, 0, 0]|[1, 1]|act-repealed",
      "group": "decreto.legislativo:2016-04-18;50|[106, 0, 0, 0]|[1, 1]",
-     "id": "S041275",
+     "id": "S040501",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1991-12-30;428|Art. 2.|1.|decreto.del.presidente.della.repubblica:1955-04-27;547|[40, 0, 0, 0]||act-repealed",
      "group": "decreto.del.presidente.della.repubblica:1955-04-27;547|[40, 0, 0, 0]|",
-     "id": "S027606",
+     "id": "S026932",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1959-12-15;1089|Art. 1.||legge:1958-02-27;295|||act-repealed",
      "group": "legge:1958-02-27;295||",
-     "id": "S011192",
+     "id": "S011029",
      "verdict": "uncertain",
      "note": "the military code redirects only the provisions it reproduces (article 2115); not checked for this one"
     },
     {
      "key": "decreto:1998-09-29;382|Art. 2.|2.|decreto.legislativo:1994-09-19;626|[8, 0, 0, 0]||act-repealed",
      "group": "decreto.legislativo:1994-09-19;626|[8, 0, 0, 0]|",
-     "id": "S032208",
+     "id": "S031541",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:1997-05-26;173|Art. 29.|1.|decreto.legislativo:1995-03-17;174|[10, 0, 0, 0]|[5, 1]|act-repealed",
      "group": "decreto.legislativo:1995-03-17;174|[10, 0, 0, 0]|[5, 1]",
-     "id": "S031070",
+     "id": "S030398",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2022-05-17;61|Art. 2.|1.|decreto.legislativo:2016-04-18;50|[144, 0, 0, 0]|[1, 1]|act-repealed",
      "group": "decreto.legislativo:2016-04-18;50|[144, 0, 0, 0]|[1, 1]",
-     "id": "S041392",
+     "id": "S040606",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:1996-11-25;624|Art. 51.|1.|decreto.del.presidente.della.repubblica:1955-04-27;547|[14, 0, 0, 0]||act-repealed",
      "group": "decreto.del.presidente.della.repubblica:1955-04-27;547|[14, 0, 0, 0]|",
-     "id": "S030646",
+     "id": "S029965",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2012-06-22;83|Art. 60.|5.|decreto.legislativo:1998-03-31;123|[7, 0, 0, 0]|[1, 1]|act-repealed",
      "group": "decreto.legislativo:1998-03-31;123|[7, 0, 0, 0]|[1, 1]",
-     "id": "S039026",
+     "id": "S038355",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1978-04-27;143|Art. 142.||legge:1977-02-16;38|[2, 0, 0, 0]||act-repealed",
      "group": "legge:1977-02-16;38|[2, 0, 0, 0]|",
-     "id": "S021944",
+     "id": "S021313",
      "verdict": "uncertain",
      "note": "the military code redirects only the provisions it reproduces (article 2115); not checked for this one"
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1960-07-28;1097|Art. 2||decreto.legislativo.luogotenenziale:1945-11-09;788|||act-repealed",
      "group": "decreto.legislativo.luogotenenziale:1945-11-09;788||",
-     "id": "S011829",
+     "id": "S011576",
      "verdict": "confirmed",
      "note": "the citing text is a collective agreement a 1960 decree made binding"
     },
     {
      "key": "decreto.legge:1991-05-03;142|Art. 2.|2.|legge:1989-05-18;183|[9, 0, 0, 0]|[5, 1]|act-repealed",
      "group": "legge:1989-05-18;183|[9, 0, 0, 0]|[5, 1]",
-     "id": "S027228",
+     "id": "S026549",
      "verdict": "uncertain",
      "note": "the clause's sentence opens with one decree-law of 2000: it can be read as limited to that decree's references"
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1967-06-30;1523|Art. 310||regio.decreto:1934-03-03;383|[55, 0, 0, 0]||act-repealed",
      "group": "regio.decreto:1934-03-03;383|[55, 0, 0, 0]|",
-     "id": "S016617",
+     "id": "S016122",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2000-11-21;353|Art. 6.|1.|decreto.legislativo:1993-02-03;29|[12, 0, 0, 0]||act-repealed",
      "group": "decreto.legislativo:1993-02-03;29|[12, 0, 0, 0]|",
-     "id": "S033793",
+     "id": "S033150",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2016-12-29;243|Art. 2.|8.|decreto.legislativo:2016-04-18;50|[134, 0, 0, 0]|[2, 1]|act-repealed",
      "group": "decreto.legislativo:2016-04-18;50|[134, 0, 0, 0]|[2, 1]",
-     "id": "S040159",
+     "id": "S039457",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1951-05-04;307|Art. 5.||decreto.legislativo.luogotenenziale:1945-01-30;41|[12, 0, 0, 0]|[1, 1]|act-repealed",
      "group": "decreto.legislativo.luogotenenziale:1945-01-30;41|[12, 0, 0, 0]|[1, 1]",
-     "id": "S006825",
+     "id": "S006836",
      "verdict": "uncertain",
      "note": "the military code redirects only the provisions it reproduces (article 2115); not checked for this one"
     }
@@ -170,149 +170,149 @@
    ]
   },
   "cured:article-repealed": {
-   "population_rows": 1212,
-   "population_groups": 544,
+   "population_rows": 1235,
+   "population_groups": 552,
    "read": 20,
-   "confirmed": 15,
-   "wilson95_lower": 0.531,
+   "confirmed": 16,
+   "wilson95_lower": 0.584,
    "rows": [
     {
      "key": "decreto.legislativo:1990-03-30;76|Art. 76||decreto.legge:1982-12-30;953|[17, 0, 0, 0]||article-repealed",
      "group": "decreto.legge:1982-12-30;953|[17, 0, 0, 0]|",
-     "id": "S026593",
+     "id": "S025907",
      "verdict": "confirmed",
      "note": "the citing words themselves say that article 5 took the place of article 17"
     },
     {
      "key": "decreto.legge:1993-11-15;453|Art. 2.|4.|regio.decreto:1934-07-12;1214|[74, 0, 0, 0]||article-repealed",
      "group": "regio.decreto:1934-07-12;1214|[74, 0, 0, 0]|",
-     "id": "S028813",
+     "id": "S028118",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2001-10-18;383|Art. 1.|5.|decreto.del.presidente.della.repubblica:1986-12-22;917|[62, 0, 0, 0]|[2, 1]|article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1986-12-22;917|[62, 0, 0, 0]|[2, 1]",
-     "id": "S034587",
+     "id": "S033947",
      "verdict": "confirmed",
      "note": "the 2001 law cites the numbering before 2004: its article 62 is article 60 today, and the renumbering clause of 2003 covers it"
     },
     {
      "key": "decreto.legislativo:1997-11-21;461|Art. 6.|10.|decreto.del.presidente.della.repubblica:1973-09-29;600|[8, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1973-09-29;600|[8, 0, 0, 0]|",
-     "id": "S031425",
+     "id": "S030753",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:1997-09-15;342|Art. 18.|4.|decreto.legislativo:1995-02-25;77|[90, 2, 0, 0]||article-repealed",
      "group": "decreto.legislativo:1995-02-25;77|[90, 2, 0, 0]|",
-     "id": "S031329",
+     "id": "S030656",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto:1994-09-09;616|Art. 1.|1.|legge:1994-01-25;86|[8, 0, 0, 0]||article-repealed",
      "group": "legge:1994-01-25;86|[8, 0, 0, 0]|",
-     "id": "S029509",
+     "id": "S028813",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:2006-04-03;152|Art. 202.|1.|decreto.legislativo:2000-08-18;267|[113, 0, 0, 0]|[7, 1]|article-repealed",
      "group": "decreto.legislativo:2000-08-18;267|[113, 0, 0, 0]|[7, 1]",
-     "id": "S036944",
+     "id": "S036315",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1984-03-20;34|Art. 4.||legge:1980-07-11;312|[138, 0, 0, 0]||article-repealed",
      "group": "legge:1980-07-11;312|[138, 0, 0, 0]|",
-     "id": "S024147",
+     "id": "S023515",
      "verdict": "uncertain",
      "note": "the military code redirects only the provisions it reproduces (article 2115); not checked for this one"
     },
     {
      "key": "decreto.legge:1980-05-07;153|Art. 2.||decreto.legge:1978-11-10;702|[4, 0, 0, 0]||article-repealed",
      "group": "decreto.legge:1978-11-10;702|[4, 0, 0, 0]|",
-     "id": "S022659",
+     "id": "S022032",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1982-10-25;796|Art. 1.||legge:1975-05-20;164|[4, 0, 0, 0]|[1, 1]|article-repealed",
      "group": "legge:1975-05-20;164|[4, 0, 0, 0]|[1, 1]",
-     "id": "S023837",
+     "id": "S023205",
      "verdict": "confirmed",
      "note": "article 46, comma 5, of d.lgs. 148/2015 carries every reference to a provision it repeals"
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1956-03-20;321|Art. 11.||decreto.del.presidente.della.repubblica:1956-03-19;303|[31, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1956-03-19;303|[31, 0, 0, 0]|",
-     "id": "S009542",
+     "id": "S009480",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:2004-02-06;76|Art. 10.|3.|legge:1961-05-13;469|[70, 0, 0, 0]|[3, 1]|article-repealed",
+     "group": "legge:1961-05-13;469|[70, 0, 0, 0]|[3, 1]",
+     "id": "S035313",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1994-11-22;643|Art. 1.|1.|legge:1991-07-23;223|[1, 0, 0, 0]|[9, 1]|article-repealed",
      "group": "legge:1991-07-23;223|[1, 0, 0, 0]|[9, 1]",
-     "id": "S029598",
+     "id": "S028905",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto:2016-12-07;262|Art. 4.|3.|decreto.legislativo:2003-06-30;196|[22, 0, 0, 0]||article-repealed",
      "group": "decreto.legislativo:2003-06-30;196|[22, 0, 0, 0]|",
-     "id": "S040115",
+     "id": "S039415",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto:2006-02-03;141|Art. 8.|3.|decreto.legislativo:2003-06-30;196|[36, 0, 0, 0]||article-repealed",
      "group": "decreto.legislativo:2003-06-30;196|[36, 0, 0, 0]|",
-     "id": "S036795",
+     "id": "S036166",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1976-04-29;177|Art. 19.||decreto.del.presidente.della.repubblica:1973-12-29;1092|[57, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1973-12-29;1092|[57, 0, 0, 0]|",
-     "id": "S021123",
+     "id": "S020484",
      "verdict": "uncertain",
      "note": "the military code redirects only the provisions it reproduces (article 2115); not checked for this one"
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1956-03-20;321|Art. 18.||decreto.del.presidente.della.repubblica:1956-03-19;303|[40, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1956-03-19;303|[40, 0, 0, 0]|",
-     "id": "S009543",
+     "id": "S009481",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2005-05-27;87|Art. 1.|6-bis.|decreto.legislativo:1992-12-30;539|[8, 0, 0, 0]|[3, 1]|article-repealed",
      "group": "decreto.legislativo:1992-12-30;539|[8, 0, 0, 0]|[3, 1]",
-     "id": "S036388",
+     "id": "S035755",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:1995-05-12;199|Art. 71.|2.|legge:1976-05-05;187|[20, 0, 0, 0]|[2, 1]|article-repealed",
      "group": "legge:1976-05-05;187|[20, 0, 0, 0]|[2, 1]",
-     "id": "S029889",
+     "id": "S029200",
      "verdict": "uncertain",
      "note": "the military code redirects only the provisions it reproduces (article 2115); not checked for this one"
     },
     {
      "key": "decreto.legge:2003-06-24;147|Art. 14-bis.|1.|legge:1997-03-28;85|[7, 0, 0, 0]||article-repealed",
      "group": "legge:1997-03-28;85|[7, 0, 0, 0]|",
-     "id": "S035516",
-     "verdict": "uncertain",
-     "note": "the military code redirects only the provisions it reproduces (article 2115); not checked for this one"
-    },
-    {
-     "key": "legge:2000-03-31;78|Art. 8.|1.|legge:2000-03-31;78|[1, 0, 0, 0]||article-repealed",
-     "group": "legge:2000-03-31;78|[1, 0, 0, 0]|",
-     "id": "S033402",
+     "id": "S034882",
      "verdict": "uncertain",
      "note": "the military code redirects only the provisions it reproduces (article 2115); not checked for this one"
     }
@@ -329,12 +329,18 @@
      "id": "S023940",
      "verdict": "confirmed",
      "note": ""
+    },
+    {
+     "key": "legge:2000-03-31;78|Art. 8.|1.|legge:2000-03-31;78|[1, 0, 0, 0]||article-repealed",
+     "id": "S033402",
+     "verdict": "uncertain",
+     "note": "the military code redirects only the provisions it reproduces (article 2115); not checked for this one"
     }
    ]
   },
   "fault:act-repealed": {
-   "population_rows": 17764,
-   "population_groups": 8406,
+   "population_rows": 17580,
+   "population_groups": 8446,
    "read": 40,
    "confirmed": 37,
    "wilson95_lower": 0.801,
@@ -342,105 +348,105 @@
     {
      "key": "legge:1948-12-29;1482|Art. 6.||decreto.legislativo.del.capo.provvisorio.dello.stato:1946-10-13;244|[6, 0, 0, 0]||act-repealed",
      "group": "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-10-13;244|[6, 0, 0, 0]|",
-     "id": "S005775",
+     "id": "S005794",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1950-07-28;690|Art. 1.||decreto.legislativo.del.capo.provvisorio.dello.stato:1947-06-30;783|||act-repealed",
      "group": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-06-30;783||",
-     "id": "S006487",
+     "id": "S006498",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1963-03-05;246|Art. 1.||legge:1954-10-20;1044|||act-repealed",
      "group": "legge:1954-10-20;1044||",
-     "id": "S013830",
+     "id": "S013441",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1993-12-24;537|Art. 11.|34.|decreto:1991-02-12;183|||act-repealed",
      "group": "decreto:1991-02-12;183||",
-     "id": "S028899",
+     "id": "S028204",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1953-12-27;968|Art. 3.||regio.decreto:1941-06-14;964|[2, 0, 0, 0]||act-repealed",
      "group": "regio.decreto:1941-06-14;964|[2, 0, 0, 0]|",
-     "id": "S008640",
+     "id": "S008617",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto:1992-08-04;425|Art. 1.|1.|regio.decreto:1934-09-20;2011|[60, 0, 0, 0]||act-repealed",
      "group": "regio.decreto:1934-09-20;2011|[60, 0, 0, 0]|",
-     "id": "S027990",
+     "id": "S027312",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto:1998-05-07;195|Art. 1.|1.|legge:1986-07-11;390|[1, 0, 0, 0]|[1, 1]|act-repealed",
      "group": "legge:1986-07-11;390|[1, 0, 0, 0]|[1, 1]",
-     "id": "S031971",
+     "id": "S031304",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1992-02-05;91|Art. 3-bis.|1.|regio.decreto:1865-06-25;2358|[9, 0, 0, 0]||act-repealed",
      "group": "regio.decreto:1865-06-25;2358|[9, 0, 0, 0]|",
-     "id": "S027771",
+     "id": "S027096",
      "verdict": "false positive",
      "note": "a deliberate reference to the civil code of 1865: the article of 2025 derogates from its rules on citizenship for those born under it"
     },
     {
      "key": "legge:1967-07-27;658|Art. 5.||regio.decreto:1922-07-06;1447|[31, 0, 0, 0]||act-repealed",
      "group": "regio.decreto:1922-07-06;1447|[31, 0, 0, 0]|",
-     "id": "S016674",
+     "id": "S016176",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1979-08-09;462|Art. 1.||decreto.del.capo.provvisorio.dello.stato:1947-04-11;346|||act-repealed",
      "group": "decreto.del.capo.provvisorio.dello.stato:1947-04-11;346||",
-     "id": "S022439",
+     "id": "S021812",
      "verdict": "false positive",
      "note": "a recital ('Vitto il decreto ...', a typo for 'Visto') inside the article"
     },
     {
      "key": "decreto.legge:1975-08-13;376|Art. 7-bis.||decreto.legislativo.luogotenenziale:1945-04-05;141|[12, 0, 0, 0]||act-repealed",
      "group": "decreto.legislativo.luogotenenziale:1945-04-05;141|[12, 0, 0, 0]|",
-     "id": "S020863",
+     "id": "S020222",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:2007-04-04;70|Art. 3.|1.|decreto.legislativo:2006-04-29;217|[9, 0, 0, 0]||act-repealed",
      "group": "decreto.legislativo:2006-04-29;217|[9, 0, 0, 0]|",
-     "id": "S037194",
+     "id": "S036564",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1950-02-23;102|Art. 1.||decreto.legislativo.luogotenenziale:1945-06-14;349|[2, 0, 0, 0]||act-repealed",
      "group": "decreto.legislativo.luogotenenziale:1945-06-14;349|[2, 0, 0, 0]|",
-     "id": "S006315",
+     "id": "S006329",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "regio.decreto:1927-10-27;2145|Art. 2.||regio.decreto:1926-09-03;1660|||act-repealed",
      "group": "regio.decreto:1926-09-03;1660||",
-     "id": "S002287",
+     "id": "S002296",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1991-02-14;46|Art. 1.|2.|legge:1989-05-16;184|[2, 0, 0, 0]|[2, 1]|act-repealed",
      "group": "legge:1989-05-16;184|[2, 0, 0, 0]|[2, 1]",
-     "id": "S027164",
+     "id": "S026483",
      "verdict": "confirmed",
      "note": ""
     },
@@ -454,168 +460,168 @@
     {
      "key": "decreto.legge:1970-10-16;723|Art. 14-septies.||legge:1955-04-09;279|[2, 0, 0, 0]||act-repealed",
      "group": "legge:1955-04-09;279|[2, 0, 0, 0]|",
-     "id": "S018173",
+     "id": "S017612",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2018-01-11;6|Art. 10.|2.|decreto:2014-12-18;204|||act-repealed",
      "group": "decreto:2014-12-18;204||",
-     "id": "S040473",
+     "id": "S039756",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1999-04-27;158|Art. 10.|1.|decreto.legislativo:1997-02-05;22|[49, 0, 0, 0]|[13, 1]|act-repealed",
      "group": "decreto.legislativo:1997-02-05;22|[49, 0, 0, 0]|[13, 1]",
-     "id": "S032608",
+     "id": "S031946",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto:2015-04-02;53|Art. 1.|1.|decreto:2006-12-14;310|||act-repealed",
      "group": "decreto:2006-12-14;310||",
-     "id": "S039674",
+     "id": "S038989",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1895-08-08;486|Art. 34.||legge:1894-07-22;339|[10, 0, 0, 0]||act-repealed",
      "group": "legge:1894-07-22;339|[10, 0, 0, 0]|",
-     "id": "S000218",
+     "id": "S000217",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1953-03-21;250|Articolo unico.||legge:1936-05-25;1016|||act-repealed",
      "group": "legge:1936-05-25;1016||",
-     "id": "S008363",
+     "id": "S008344",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "regio.decreto.legge:1938-03-03;680|Art. 49||regio.decreto.legge:1934-04-19;746|||act-repealed",
      "group": "regio.decreto.legge:1934-04-19;746||",
-     "id": "S003567",
+     "id": "S003581",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1975-06-06;197|Art. 12.||legge:1970-02-11;34|[70, 0, 0, 0]||act-repealed",
      "group": "legge:1970-02-11;34|[70, 0, 0, 0]|",
-     "id": "S020728",
+     "id": "S020090",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1975-05-22;480|Art. 6.||decreto.legge:1974-12-14;657|||act-repealed",
      "group": "decreto.legge:1974-12-14;657||",
-     "id": "S020672",
+     "id": "S020033",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1980-05-07;153|Art. 26.||decreto.del.presidente.della.repubblica:1972-10-26;639|[54, 0, 0, 0]||act-repealed",
      "group": "decreto.del.presidente.della.repubblica:1972-10-26;639|[54, 0, 0, 0]|",
-     "id": "S022665",
+     "id": "S022039",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1980-01-26;16|Art. 3.||legge:1971-03-25;212|||act-repealed",
      "group": "legge:1971-03-25;212||",
-     "id": "S022509",
+     "id": "S021882",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto:1990-08-14;294|Art. 1.|1.|legge:1971-06-11;426|||act-repealed",
      "group": "legge:1971-06-11;426||",
-     "id": "S026822",
+     "id": "S026147",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "regio.decreto:1919-09-28;1924|Articolo unico.||legge:1916-07-16;947|||act-repealed",
      "group": "legge:1916-07-16;947||",
-     "id": "S001735",
+     "id": "S001744",
      "verdict": "confirmed",
      "note": "the regulation still in force implements a law repealed in full"
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1968-03-11;460|Art. 1.||legge:1966-07-25;585|[6, 0, 0, 0]||act-repealed",
      "group": "legge:1966-07-25;585|[6, 0, 0, 0]|",
-     "id": "S017119",
+     "id": "S016612",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1990-12-15;395|Art. 5.|1.|decreto.del.presidente.della.repubblica:1976-04-29;431|||act-repealed",
      "group": "decreto.del.presidente.della.repubblica:1976-04-29;431||",
-     "id": "S026990",
+     "id": "S026307",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1957-03-18;266|Art. 37.||decreto.del.presidente.della.repubblica:1956-10-23;1202|||act-repealed",
      "group": "decreto.del.presidente.della.repubblica:1956-10-23;1202||",
-     "id": "S010118",
+     "id": "S010033",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1964-05-23;655|Art. 15||decreto.del.presidente.della.repubblica:1959-01-17;2|[18, 0, 0, 0]||act-repealed",
      "group": "decreto.del.presidente.della.repubblica:1959-01-17;2|[18, 0, 0, 0]|",
-     "id": "S014746",
+     "id": "S014352",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1949-08-01;483|Art. 4.||decreto.legislativo.luogotenenziale:1946-04-12;174|||act-repealed",
      "group": "decreto.legislativo.luogotenenziale:1946-04-12;174||",
-     "id": "S006101",
+     "id": "S006121",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1973-10-01;580|Art. 5.||legge:1967-02-24;62|[22, 0, 0, 0]|[2, 1]|act-repealed",
      "group": "legge:1967-02-24;62|[22, 0, 0, 0]|[2, 1]",
-     "id": "S019925",
+     "id": "S019270",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1995-04-21;120|Art. 11.|1.|legge:1984-05-02;116|||act-repealed",
      "group": "legge:1984-05-02;116||",
-     "id": "S029864",
+     "id": "S029175",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1968-03-11;460|Art. 1.||legge:1966-07-25;585|||act-repealed",
      "group": "legge:1966-07-25;585||",
-     "id": "S017120",
+     "id": "S016613",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1963-10-11;1471|Art. 27.||legge:1963-02-14;60|||act-repealed",
      "group": "legge:1963-02-14;60||",
-     "id": "S014282",
+     "id": "S013891",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1987-09-07;370|Art. 2.|3.|decreto.del.presidente.della.repubblica:1965-02-12;162|[34, 0, 0, 0]||act-repealed",
      "group": "decreto.del.presidente.della.repubblica:1965-02-12;162|[34, 0, 0, 0]|",
-     "id": "S025432",
+     "id": "S024785",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:2006-05-03;252|Art. 26.|2.|decreto.legislativo:2004-01-22;28|||act-repealed",
      "group": "decreto.legislativo:2004-01-22;28||",
-     "id": "S037030",
+     "id": "S036399",
      "verdict": "confirmed",
      "note": ""
     }
@@ -648,8 +654,8 @@
    ]
   },
   "fault:article-repealed": {
-   "population_rows": 5152,
-   "population_groups": 2756,
+   "population_rows": 5243,
+   "population_groups": 2796,
    "read": 40,
    "confirmed": 40,
    "wilson95_lower": 0.912,
@@ -657,280 +663,280 @@
     {
      "key": "legge:1986-04-26;193|Art. 29.||legge:1983-05-17;217|[13, 0, 0, 0]||article-repealed",
      "group": "legge:1983-05-17;217|[13, 0, 0, 0]|",
-     "id": "S024839",
+     "id": "S024216",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2012-10-18;179|Art. 16.|9.|decreto.del.presidente.della.repubblica:1988-09-22;447|[150, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1988-09-22;447|[150, 0, 0, 0]|",
-     "id": "S039127",
+     "id": "S038452",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1974-01-11;1|Art. 11.||regio.decreto:1942-03-30;327|[1279, 0, 0, 0]||article-repealed",
      "group": "regio.decreto:1942-03-30;327|[1279, 0, 0, 0]|",
-     "id": "S020149",
+     "id": "S019493",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto:2007-09-25;185|Art. 1.|2.|decreto.legislativo:2005-07-25;151|[3, 0, 0, 0]|[1, 1]|article-repealed",
      "group": "decreto.legislativo:2005-07-25;151|[3, 0, 0, 0]|[1, 1]",
-     "id": "S037301",
+     "id": "S036670",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1966-10-27;910|Art. 55.||regio.decreto:1942-03-16;262|[1632, 0, 0, 0]||article-repealed",
      "group": "regio.decreto:1942-03-16;262|[1632, 0, 0, 0]|",
-     "id": "S016127",
+     "id": "S015658",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1952-08-16;4450|Art. 6||regio.decreto:1923-12-30;2960|[1, 0, 0, 0]|[2, 1]|article-repealed",
      "group": "regio.decreto:1923-12-30;2960|[1, 0, 0, 0]|[2, 1]",
-     "id": "S007551",
+     "id": "S007547",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1963-01-26;91|Art. 6.||legge:1963-01-26;91|[4, 0, 0, 0]||article-repealed",
      "group": "legge:1963-01-26;91|[4, 0, 0, 0]|",
-     "id": "S013706",
+     "id": "S013321",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1983-05-13;197|Art. 2.||legge:1983-05-13;197|[4, 0, 0, 0]||article-repealed",
      "group": "legge:1983-05-13;197|[4, 0, 0, 0]|",
-     "id": "S023981",
+     "id": "S023346",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1976-11-12;751|Art. 1.||decreto.legge:1974-07-06;259|[4, 0, 0, 0]|[2, 1]|article-repealed",
      "group": "decreto.legge:1974-07-06;259|[4, 0, 0, 0]|[2, 1]",
-     "id": "S021264",
+     "id": "S020621",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1981-08-10;521|Art. 10||decreto.del.presidente.della.repubblica:1973-03-29;156|[185, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1973-03-29;156|[185, 0, 0, 0]|",
-     "id": "S023283",
+     "id": "S022649",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1960-07-19;1816|Art. 34||decreto.del.presidente.della.repubblica:1952-06-05;656|[42, 0, 0, 0]|[2, 1]|article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1952-06-05;656|[42, 0, 0, 0]|[2, 1]",
-     "id": "S011712",
+     "id": "S011460",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.ministeriale:1996-12-21;700|Art. 6.|4.|decreto.del.presidente.della.repubblica:1992-03-27;287|[38, 0, 0, 0]|[5, 1]|article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1992-03-27;287|[38, 0, 0, 0]|[5, 1]",
-     "id": "S030684",
+     "id": "S030007",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1988-05-24;236|Art. 9.|1.|decreto.del.presidente.della.repubblica:1988-05-24;236|[7, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1988-05-24;236|[7, 0, 0, 0]|",
-     "id": "S025811",
+     "id": "S025130",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-10-25;263|Art. 18.||decreto.legislativo.luogotenenziale:1945-11-21;722|[6, 0, 0, 0]||article-repealed",
      "group": "decreto.legislativo.luogotenenziale:1945-11-21;722|[6, 0, 0, 0]|",
-     "id": "S004539",
+     "id": "S004568",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.del.consiglio.dei.ministri:2010-12-23;277|Art. 15.|4.|decreto.legislativo:2006-04-11;198|[9, 0, 0, 0]||article-repealed",
      "group": "decreto.legislativo:2006-04-11;198|[9, 0, 0, 0]|",
-     "id": "S038588",
+     "id": "S037929",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1967-01-05;18|Art. 275.||decreto.del.presidente.della.repubblica:1967-01-05;18|[146, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1967-01-05;18|[146, 0, 0, 0]|",
-     "id": "S016251",
+     "id": "S015778",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1967-07-27;658|Art. 70.||decreto.del.presidente.della.repubblica:1957-04-26;818|[21, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1957-04-26;818|[21, 0, 0, 0]|",
-     "id": "S016683",
+     "id": "S016184",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1990-10-31;310|Art. 3.|1.|decreto.legge:1986-07-01;318|[1, 2, 0, 0]||article-repealed",
      "group": "decreto.legge:1986-07-01;318|[1, 2, 0, 0]|",
-     "id": "S026916",
+     "id": "S026238",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2013-12-27;147|Art. 1.|138.|decreto.legge:2011-12-06;201|[1, 0, 0, 0]||article-repealed",
      "group": "decreto.legge:2011-12-06;201|[1, 0, 0, 0]|",
-     "id": "S039365",
+     "id": "S038686",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1982-09-30;688|Art. 20.||decreto.legge:1982-09-30;688|[17, 0, 0, 0]||article-repealed",
      "group": "decreto.legge:1982-09-30;688|[17, 0, 0, 0]|",
-     "id": "S023803",
+     "id": "S023170",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1990-04-12;75|Art. 3.|1.|legge:1985-02-28;47|[20, 0, 0, 0]|[1, 1]|article-repealed",
      "group": "legge:1985-02-28;47|[20, 0, 0, 0]|[1, 1]",
-     "id": "S026624",
+     "id": "S025942",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1966-07-25;616|Art. 14.||legge:1963-02-03;112|[10, 0, 0, 0]||article-repealed",
      "group": "legge:1963-02-03;112|[10, 0, 0, 0]|",
-     "id": "S016016",
+     "id": "S015553",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:2010-08-13;141|Art. 10.|1.|decreto.legislativo:2010-01-27;11|[37, 0, 0, 0]||article-repealed",
      "group": "decreto.legislativo:2010-01-27;11|[37, 0, 0, 0]|",
-     "id": "S038468",
+     "id": "S037813",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:2000-06-10;198|Art. 18.|4.|regio.decreto.legislativo:1946-05-31;511|[31, 0, 0, 0]|[2, 1]|article-repealed",
      "group": "regio.decreto.legislativo:1946-05-31;511|[31, 0, 0, 0]|[2, 1]",
-     "id": "S033508",
+     "id": "S032860",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2008-11-10;180|Art. 1.|8-bis.|decreto.legislativo:1992-12-30;503|[16, 0, 0, 0]|[1, 1]|article-repealed",
      "group": "decreto.legislativo:1992-12-30;503|[16, 0, 0, 0]|[1, 1]",
-     "id": "S037765",
+     "id": "S037130",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1991-12-30;412|Art. 8.|1.|legge:1983-03-29;93|[4, 0, 0, 0]||article-repealed",
      "group": "legge:1983-03-29;93|[4, 0, 0, 0]|",
-     "id": "S027548",
+     "id": "S026870",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1974-08-14;378|Art. 2.||legge:1971-02-11;50|[20, 0, 0, 0]||article-repealed",
      "group": "legge:1971-02-11;50|[20, 0, 0, 0]|",
-     "id": "S020441",
+     "id": "S019804",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1990-04-11;73|Art. 2.|2.|decreto.legge:1982-07-10;429|[2, 0, 0, 0]|[2, 1]|article-repealed",
      "group": "decreto.legge:1982-07-10;429|[2, 0, 0, 0]|[2, 1]",
-     "id": "S026605",
+     "id": "S025919",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1990-08-07;245|Art. 7.|1.|legge:1990-08-07;245|[2, 0, 0, 0]||article-repealed",
      "group": "legge:1990-08-07;245|[2, 0, 0, 0]|",
-     "id": "S026800",
+     "id": "S026125",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1996-02-06;52|Art. 52.|1.|decreto.legislativo:1992-12-04;476|[2, 0, 0, 0]|[1, 1]|article-repealed",
      "group": "decreto.legislativo:1992-12-04;476|[2, 0, 0, 0]|[1, 1]",
-     "id": "S030288",
+     "id": "S029603",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1989-01-09;13|Art. 11.|3.|legge:1989-01-09;13|[8, 0, 0, 0]||article-repealed",
      "group": "legge:1989-01-09;13|[8, 0, 0, 0]|",
-     "id": "S026122",
+     "id": "S025435",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1981-08-10;521|Art. 1||legge:1975-04-14;103|[2, 0, 0, 0]||article-repealed",
      "group": "legge:1975-04-14;103|[2, 0, 0, 0]|",
-     "id": "S023277",
+     "id": "S022643",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1994-04-18;484|Art. 16.|2.|legge:1986-07-08;349|[6, 0, 0, 0]|[4, 1]|article-repealed",
      "group": "legge:1986-07-08;349|[6, 0, 0, 0]|[4, 1]",
-     "id": "S029311",
+     "id": "S028613",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1952-01-08;6|Art. 30.||legge:1952-01-08;6|[19, 0, 0, 0]||article-repealed",
      "group": "legge:1952-01-08;6|[19, 0, 0, 0]|",
-     "id": "S007112",
+     "id": "S007117",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2000-05-26;147|Art. 9.|1.|decreto.legislativo:1994-04-16;297|[639, 0, 0, 0]||article-repealed",
      "group": "decreto.legislativo:1994-04-16;297|[639, 0, 0, 0]|",
-     "id": "S033477",
+     "id": "S032829",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo.luogotenenziale:1946-04-09;426|Art. 8.||decreto.legislativo.luogotenenziale:1944-11-23;369|[38, 0, 0, 0]||article-repealed",
      "group": "decreto.legislativo.luogotenenziale:1944-11-23;369|[38, 0, 0, 0]|",
-     "id": "S004355",
+     "id": "S004379",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1997-10-02;506|Art. 8.|3.|decreto.legislativo:1993-11-15;507|[17, 0, 0, 0]||article-repealed",
      "group": "decreto.legislativo:1993-11-15;507|[17, 0, 0, 0]|",
-     "id": "S031355",
+     "id": "S030682",
      "verdict": "confirmed",
      "note": "the regulation of the 1996 census of industry; the reference is dead all the same"
     },
     {
      "key": "decreto.luogotenenziale:1919-04-24;733|Art. 7.||decreto.luogotenenziale:1919-04-24;733|[1, 0, 0, 0]||article-repealed",
      "group": "decreto.luogotenenziale:1919-04-24;733|[1, 0, 0, 0]|",
-     "id": "S001651",
+     "id": "S001660",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto:2016-10-25;245|Art. 6.|2.|decreto.del.presidente.della.repubblica:2007-05-14;90|[9, 0, 0, 0]|[6, 1]|article-repealed",
      "group": "decreto.del.presidente.della.repubblica:2007-05-14;90|[9, 0, 0, 0]|[6, 1]",
-     "id": "S040089",
+     "id": "S039390",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1968-03-18;313|Art. 60.||legge:1968-03-18;313|[61, 0, 0, 0]||article-repealed",
      "group": "legge:1968-03-18;313|[61, 0, 0, 0]|",
-     "id": "S017228",
+     "id": "S016720",
      "verdict": "confirmed",
      "note": "the allowance of article 60 was itself suppressed from 1979 (update note 13), but the article stands in the text in force and names the repealed article 61"
     }
@@ -969,8 +975,8 @@
    ]
   },
   "fault:comma-repealed": {
-   "population_rows": 920,
-   "population_groups": 489,
+   "population_rows": 945,
+   "population_groups": 498,
    "read": 40,
    "confirmed": 40,
    "wilson95_lower": 0.912,
@@ -978,285 +984,297 @@
     {
      "key": "decreto.legislativo:1995-03-17;194|Art. 13.|4.|decreto.legislativo:1995-03-17;194|[5, 0, 0, 0]|[2, 1]|comma-repealed",
      "group": "decreto.legislativo:1995-03-17;194|[5, 0, 0, 0]|[2, 1]",
-     "id": "S029816",
+     "id": "S029127",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2002-12-27;289|Art. 60.|3.|legge:2001-03-05;57|[14, 0, 0, 0]|[3, 1]|comma-repealed",
      "group": "legge:2001-03-05;57|[14, 0, 0, 0]|[3, 1]",
-     "id": "S035228",
+     "id": "S034595",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:2001-06-05;328|Art. 53.|4.|decreto.del.presidente.della.repubblica:2001-06-05;328|[51, 0, 0, 0]|[2, 1]|comma-repealed",
      "group": "decreto.del.presidente.della.repubblica:2001-06-05;328|[51, 0, 0, 0]|[2, 1]",
-     "id": "S034441",
+     "id": "S033803",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1995-03-29;97|Art. 5.|1.|decreto.legge:1993-04-23;118|[3, 0, 0, 0]|[2, 2]|comma-repealed",
      "group": "decreto.legge:1993-04-23;118|[3, 0, 0, 0]|[2, 2]",
-     "id": "S029846",
+     "id": "S029157",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:1992-12-14;507|Art. 7-bis.|3.|decreto.legislativo:1992-12-14;507|[5, 0, 0, 0]|[1, 1]|comma-repealed",
      "group": "decreto.legislativo:1992-12-14;507|[5, 0, 0, 0]|[1, 1]",
-     "id": "S028183",
+     "id": "S027492",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2013-04-08;35|Art. 10-quater.|1.|decreto.legge:2011-12-06;201|[13, 0, 0, 0]|[1, 1]|comma-repealed",
      "group": "decreto.legge:2011-12-06;201|[13, 0, 0, 0]|[1, 1]",
-     "id": "S039229",
+     "id": "S038553",
      "verdict": "confirmed",
      "note": "the 2019 IMU law redirects the references of one other decree only (article 1, comma 782)"
     },
     {
      "key": "decreto.legge:2005-03-14;35|Art. 6.|7.|legge:2003-12-24;350|[4, 0, 0, 0]|[100, 1]|comma-repealed",
      "group": "legge:2003-12-24;350|[4, 0, 0, 0]|[100, 1]",
-     "id": "S036326",
+     "id": "S035695",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2001-04-04;154|Art. 7.|1.|legge:1999-12-23;488|[9, 0, 0, 0]|[8, 1]|comma-repealed",
      "group": "legge:1999-12-23;488|[9, 0, 0, 0]|[8, 1]",
-     "id": "S034321",
+     "id": "S033685",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:2010-08-13;141|Art. 10.|4.|decreto.legislativo:1998-02-24;58|[1, 0, 0, 0]|[4, 1]|comma-repealed",
      "group": "decreto.legislativo:1998-02-24;58|[1, 0, 0, 0]|[4, 1]",
-     "id": "S038469",
+     "id": "S037814",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:2006-04-03;152|Art. 298.|1.|decreto.legislativo:2006-04-03;152|[290, 0, 0, 0]|[3, 1]|comma-repealed",
      "group": "decreto.legislativo:2006-04-03;152|[290, 0, 0, 0]|[3, 1]",
-     "id": "S036977",
+     "id": "S036346",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1988-09-22;447|Art. 556.|2.|decreto.del.presidente.della.repubblica:1988-09-22;447|[555, 0, 0, 0]|[2, 1]|comma-repealed",
      "group": "decreto.del.presidente.della.repubblica:1988-09-22;447|[555, 0, 0, 0]|[2, 1]",
-     "id": "S025999",
+     "id": "S025311",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:1998-10-20;368|Art. 3.|2.|decreto.legge:1996-10-23;545|[1, 0, 0, 0]|[67, 1]|comma-repealed",
      "group": "decreto.legge:1996-10-23;545|[1, 0, 0, 0]|[67, 1]",
-     "id": "S032235",
+     "id": "S031568",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
+     "key": "decreto.del.presidente.della.repubblica:1996-07-31;471|Art. 13||legge:1990-11-19;341|[9, 0, 0, 0]|[2, 1]|comma-repealed",
+     "group": "legge:1990-11-19;341|[9, 0, 0, 0]|[2, 1]",
+     "id": "S029768",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2021-05-06;59|Art. 1.|6.|legge:1990-10-10;287|[8, 0, 0, 0]|[2, 4]|comma-repealed",
      "group": "legge:1990-10-10;287|[8, 0, 0, 0]|[2, 4]",
-     "id": "S041097",
+     "id": "S040338",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2021-04-01;46|Art. 3.|1.|legge:2016-12-11;232|[1, 0, 0, 0]|[353, 1]|comma-repealed",
      "group": "legge:2016-12-11;232|[1, 0, 0, 0]|[353, 1]",
-     "id": "S041075",
+     "id": "S040317",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1997-03-28;85|Art. 6.|2.|decreto.del.presidente.della.repubblica:1996-05-10;360|[4, 0, 0, 0]|[7, 1]|comma-repealed",
      "group": "decreto.del.presidente.della.repubblica:1996-05-10;360|[4, 0, 0, 0]|[7, 1]",
-     "id": "S031022",
+     "id": "S030349",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2001-12-28;448|Art. 29.|6.|legge:1997-05-15;127|[17, 0, 0, 0]|[19, 1]|comma-repealed",
      "group": "legge:1997-05-15;127|[17, 0, 0, 0]|[19, 1]",
-     "id": "S034656",
+     "id": "S034018",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2014-06-24;90|Art. 24-quater.|1.|decreto.legislativo:2005-03-07;82|[52, 0, 0, 0]|[1, 1]|comma-repealed",
      "group": "decreto.legislativo:2005-03-07;82|[52, 0, 0, 0]|[1, 1]",
-     "id": "S039484",
+     "id": "S038807",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:2000-06-10;198|Art. 10.|1.|legge:1998-06-16;191|[2, 0, 0, 0]|[11, 1]|comma-repealed",
      "group": "legge:1998-06-16;191|[2, 0, 0, 0]|[11, 1]",
-     "id": "S033505",
+     "id": "S032857",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:1998-03-31;112|Art. 120.|1.|legge:1996-12-23;662|[1, 0, 0, 0]|[42, 1]|comma-repealed",
      "group": "legge:1996-12-23;662|[1, 0, 0, 0]|[42, 1]",
-     "id": "S031851",
+     "id": "S031183",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2008-11-10;180|Art. 1.|1.|decreto.legge:2007-09-07;147|[3, 0, 0, 0]|[1, 1]|comma-repealed",
      "group": "decreto.legge:2007-09-07;147|[3, 0, 0, 0]|[1, 1]",
-     "id": "S037764",
+     "id": "S037129",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:2015-08-18;142|Art. 6.|6.|decreto.legislativo:2008-01-28;25|[28, 2, 0, 0]|[1, 1]|comma-repealed",
      "group": "decreto.legislativo:2008-01-28;25|[28, 2, 0, 0]|[1, 1]",
-     "id": "S039760",
+     "id": "S039073",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2014-06-24;91|Art. 30-bis.|4.|decreto.legge:2013-06-21;69|[4, 0, 0, 0]|[5, 1]|comma-repealed",
      "group": "decreto.legge:2013-06-21;69|[4, 0, 0, 0]|[5, 1]",
-     "id": "S039499",
+     "id": "S038822",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto:1993-02-17;142|Art. 4.|4.|legge:1991-07-23;223|[5, 0, 0, 0]|[4, 1]|comma-repealed",
      "group": "legge:1991-07-23;223|[5, 0, 0, 0]|[4, 1]",
-     "id": "S028493",
+     "id": "S027801",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2000-11-21;342|Art. 33.|1.|decreto.legge:1992-09-19;384|[6, 0, 0, 0]|[2, 1]|comma-repealed",
      "group": "decreto.legge:1992-09-19;384|[6, 0, 0, 0]|[2, 1]",
-     "id": "S033775",
+     "id": "S033132",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2009-02-10;5|Art. 7-ter.|14.|legge:2000-03-08;53|[6, 0, 0, 0]|[4, 1]|comma-repealed",
      "group": "legge:2000-03-08;53|[6, 0, 0, 0]|[4, 1]",
-     "id": "S037873",
+     "id": "S037234",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2013-09-12;104|Art. 22.|2.|decreto.del.presidente.della.repubblica:2010-02-01;76|[6, 0, 0, 0]|[4, 1]|comma-repealed",
      "group": "decreto.del.presidente.della.repubblica:2010-02-01;76|[6, 0, 0, 0]|[4, 1]",
-     "id": "S039311",
+     "id": "S038632",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:2014-03-04;45|Art. 6.|15.|legge:2005-12-23;266|[1, 0, 0, 0]|[493, 1]|comma-repealed",
      "group": "legge:2005-12-23;266|[1, 0, 0, 0]|[493, 1]",
-     "id": "S039441",
+     "id": "S038761",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2024-06-29;89|Art. 10.|12.|legge:2006-12-27;296|[1, 0, 0, 0]|[932, 1]|comma-repealed",
      "group": "legge:2006-12-27;296|[1, 0, 0, 0]|[932, 1]",
-     "id": "S041667",
+     "id": "S040854",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto:2022-06-28;146|Art. 11.|1.|legge:2005-11-04;230|[1, 0, 0, 0]|[14, 1]|comma-repealed",
      "group": "legge:2005-11-04;230|[1, 0, 0, 0]|[14, 1]",
-     "id": "S041442",
+     "id": "S040649",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2022-11-18;176|Art. 14-quinquies.|3.|legge:2019-12-27;160|[1, 0, 0, 0]|[44, 1]|comma-repealed",
      "group": "legge:2019-12-27;160|[1, 0, 0, 0]|[44, 1]",
-     "id": "S041476",
+     "id": "S040682",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1994-11-22;643|Art. 10.|2.|legge:1993-12-24;537|[3, 0, 0, 0]|[6, 1]|comma-repealed",
      "group": "legge:1993-12-24;537|[3, 0, 0, 0]|[6, 1]",
-     "id": "S029599",
+     "id": "S028906",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2019-12-30;162|Art. 5.|5-quater.|decreto.legge:2019-01-28;4|[12, 0, 0, 0]|[12, 1]|comma-repealed",
      "group": "decreto.legge:2019-01-28;4|[12, 0, 0, 0]|[12, 1]",
-     "id": "S040752",
+     "id": "S040009",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.del.consiglio.dei.ministri:2000-10-04;377|Art. 3.|1.|legge:1998-12-23;448|[41, 0, 0, 0]|[1, 1]|comma-repealed",
      "group": "legge:1998-12-23;448|[41, 0, 0, 0]|[1, 1]",
-     "id": "S033678",
+     "id": "S033034",
      "verdict": "confirmed",
      "note": ""
     },
     {
-     "key": "decreto.legge:2011-12-29;216|Art. 4-bis.||legge:1999-06-03;157|[1, 0, 0, 0]|[2, 1]|comma-repealed",
+     "key": "decreto.legge:2005-06-30;115|Art. 14-undecies.|1.|legge:1999-06-03;157|[1, 0, 0, 0]|[2, 1]|comma-repealed",
      "group": "legge:1999-06-03;157|[1, 0, 0, 0]|[2, 1]",
-     "id": "S038904",
+     "id": "S035783",
      "verdict": "confirmed",
-     "note": ""
+     "note": "a term of 2005 for the refunds of that year's regional elections; the reference is dead all the same"
     },
     {
      "key": "decreto.del.presidente.della.repubblica:2001-03-26;181|Art. 2.|1.|legge:1996-12-23;662|[2, 0, 0, 0]|[56, 1]|comma-repealed",
      "group": "legge:1996-12-23;662|[2, 0, 0, 0]|[56, 1]",
-     "id": "S034242",
+     "id": "S033606",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:2003-04-02;104|Art. 8.|4.|decreto.del.presidente.della.repubblica:2003-04-02;104|[7, 0, 0, 0]|[1, 1]|comma-repealed",
      "group": "decreto.del.presidente.della.repubblica:2003-04-02;104|[7, 0, 0, 0]|[1, 1]",
-     "id": "S035420",
+     "id": "S034786",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.del.consiglio.dei.ministri:2024-03-15;57|Art. 14.|2.|decreto.legislativo:2005-03-07;82|[40, 0, 0, 0]|[3, 1]|comma-repealed",
      "group": "decreto.legislativo:2005-03-07;82|[40, 0, 0, 0]|[3, 1]",
-     "id": "S041651",
+     "id": "S040838",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2001-09-25;350|Art. 20.|3.|decreto.legge:1991-05-03;143|[5, 0, 0, 0]|[10, 1]|comma-repealed",
      "group": "decreto.legge:1991-05-03;143|[5, 0, 0, 0]|[10, 1]",
-     "id": "S034571",
+     "id": "S033932",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2010-07-06;102|Art. 3.|10.|decreto.legge:2008-06-25;112|[60, 0, 0, 0]|[15, 1]|comma-repealed",
      "group": "decreto.legge:2008-06-25;112|[60, 0, 0, 0]|[15, 1]",
-     "id": "S038440",
-     "verdict": "confirmed",
-     "note": ""
-    },
-    {
-     "key": "decreto.legislativo:1994-04-16;297|Art. 478.|2.|decreto.legislativo:1994-04-16;297|[131, 0, 0, 0]|[5, 1]|comma-repealed",
-     "group": "decreto.legislativo:1994-04-16;297|[131, 0, 0, 0]|[5, 1]",
-     "id": "S029221",
+     "id": "S037788",
      "verdict": "confirmed",
      "note": ""
     }
    ],
    "read_before": [
+    {
+     "key": "decreto.legge:2011-12-29;216|Art. 4-bis.||legge:1999-06-03;157|[1, 0, 0, 0]|[2, 1]|comma-repealed",
+     "id": "S038904",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
+     "key": "decreto.legislativo:1994-04-16;297|Art. 478.|2.|decreto.legislativo:1994-04-16;297|[131, 0, 0, 0]|[5, 1]|comma-repealed",
+     "id": "S029221",
+     "verdict": "confirmed",
+     "note": ""
+    },
     {
      "key": "legge:1999-07-28;266|Art. 4.|1.|legge:1990-12-22;401|[17, 0, 0, 0]|[1, 1]|comma-repealed",
      "id": "S032503",
@@ -1272,8 +1290,8 @@
    ]
   },
   "lapsed:act-lapsed": {
-   "population_rows": 166,
-   "population_groups": 128,
+   "population_rows": 171,
+   "population_groups": 132,
    "read": 30,
    "confirmed": 6,
    "wilson95_lower": 0.095,
@@ -1281,210 +1299,210 @@
     {
      "key": "decreto.del.presidente.della.repubblica:1986-04-26;131|Art. 1|1.|decreto.legge:1992-11-24;455|[1, 0, 0, 0]|[2, 1]|act-lapsed",
      "group": "decreto.legge:1992-11-24;455|[1, 0, 0, 0]|[2, 1]",
-     "id": "S024833",
+     "id": "S024210",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     },
     {
      "key": "decreto.legge:1996-10-01;510|Art. 9-bis.|10.|decreto.legge:1996-10-01;511|[1, 0, 0, 0]|[13, 1]|act-lapsed",
      "group": "decreto.legge:1996-10-01;511|[1, 0, 0, 0]|[13, 1]",
-     "id": "S030551",
+     "id": "S029868",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     },
     {
      "key": "decreto.legge:1991-03-29;108|Art. 5.|2.|decreto.legge:1989-01-11;5|[5, 0, 0, 0]|[1, 1]|act-lapsed",
      "group": "decreto.legge:1989-01-11;5|[5, 0, 0, 0]|[1, 1]",
-     "id": "S027216",
+     "id": "S026537",
      "verdict": "uncertain",
      "note": "applies a rule of a lapsed decree to workers who qualified while it was in force: continuity of its saved effects or a dangling reference"
     },
     {
      "key": "decreto.legge:1992-12-19;487|Art. 5.|10.|decreto.legge:1992-11-19;440|[20, 0, 0, 0]||act-lapsed",
      "group": "decreto.legge:1992-11-19;440|[20, 0, 0, 0]|",
-     "id": "S028194",
+     "id": "S027503",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     },
     {
      "key": "decreto.legge:1987-08-31;359|Art. 4.|2.|decreto.legge:1987-05-02;167|[4, 0, 0, 0]||act-lapsed",
      "group": "decreto.legge:1987-05-02;167|[4, 0, 0, 0]|",
-     "id": "S025409",
+     "id": "S024762",
      "verdict": "false positive",
      "note": "the list of the reiterated decrees that granted the contributions, ending with the present one"
     },
     {
      "key": "decreto.legge:1973-09-21;564|Art. 27.||decreto.legge:1973-05-10;240|[28, 0, 0, 0]|[1, 1]|act-lapsed",
      "group": "decreto.legge:1973-05-10;240|[28, 0, 0, 0]|[1, 1]",
-     "id": "S019734",
+     "id": "S019084",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     },
     {
      "key": "decreto.legge:2001-05-03;157|Art. 1-bis.|1.|decreto.legge:1996-09-28;505|[1, 0, 0, 0]||act-lapsed",
      "group": "decreto.legge:1996-09-28;505|[1, 0, 0, 0]|",
-     "id": "S034357",
+     "id": "S033719",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     },
     {
      "key": "decreto.legge:1993-01-23;16|Art. 2.|3.|decreto.legge:1992-04-27;269|[3, 0, 0, 0]|[5, 1]|act-lapsed",
      "group": "decreto.legge:1992-04-27;269|[3, 0, 0, 0]|[5, 1]",
-     "id": "S028441",
+     "id": "S027750",
      "verdict": "confirmed",
      "note": "applies a rule of a decree-law that had lapsed months before"
     },
     {
      "key": "decreto.legge:1995-01-31;26|Art. 9.|1.|decreto.legge:1994-12-27;719|[1, 0, 0, 0]|[11, 1]|act-lapsed",
      "group": "decreto.legge:1994-12-27;719|[1, 0, 0, 0]|[11, 1]",
-     "id": "S029753",
+     "id": "S029062",
      "verdict": "uncertain",
      "note": "extends a term set by the lapsed predecessor in the chain of reiterated decrees"
     },
     {
      "key": "decreto:1987-07-27;331|Art. 1.||decreto.legge:1987-07-21;296|||act-lapsed",
      "group": "decreto.legge:1987-07-21;296||",
-     "id": "S025310",
+     "id": "S024690",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     },
     {
      "key": "legge:1991-12-30;413|Art. 16.|1.|decreto.legge:1990-05-22;120|||act-lapsed",
      "group": "decreto.legge:1990-05-22;120||",
-     "id": "S027551",
+     "id": "S026873",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     },
     {
      "key": "decreto.legislativo:1992-12-30;504|Art. 18.|5.|decreto.legge:1992-11-24;455|[2, 0, 0, 0]|[1, 1]|act-lapsed",
      "group": "decreto.legge:1992-11-24;455|[2, 0, 0, 0]|[1, 1]",
-     "id": "S028338",
+     "id": "S027646",
      "verdict": "confirmed",
      "note": "keeps in force a rule of a decree-law that lapsed weeks later"
     },
     {
      "key": "decreto.legge:1996-09-20;486|Art. 1.|2.|decreto.legge:1996-09-24;499|||act-lapsed",
      "group": "decreto.legge:1996-09-24;499||",
-     "id": "S030518",
+     "id": "S029835",
      "verdict": "confirmed",
      "note": "names the early retirement of a decree-law that lapsed as a scheme still in force"
     },
     {
      "key": "legge:2000-12-23;388|Art. 53.|13.|decreto.legge:1996-09-20;492|||act-lapsed",
      "group": "decreto.legge:1996-09-20;492||",
-     "id": "S033946",
+     "id": "S033303",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     },
     {
      "key": "decreto.legge:1991-03-29;108|Art. 5.|2.|decreto.legge:1989-01-11;5|||act-lapsed",
      "group": "decreto.legge:1989-01-11;5||",
-     "id": "S027217",
+     "id": "S026538",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     },
     {
      "key": "decreto.legge:1988-08-06;323|Art. 1.|2.|decreto.legge:1988-07-30;303|||act-lapsed",
      "group": "decreto.legge:1988-07-30;303||",
-     "id": "S025952",
+     "id": "S025268",
      "verdict": "confirmed",
      "note": "the cost is covered by the revenue of a decree-law that lapsed"
     },
     {
      "key": "legge:1996-12-23;662|Art. 1.|231.|decreto.legge:1995-04-07;105|[4, 0, 0, 0]|[8, 1]|act-lapsed",
      "group": "decreto.legge:1995-04-07;105|[4, 0, 0, 0]|[8, 1]",
-     "id": "S030707",
+     "id": "S030029",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     },
     {
      "key": "decreto.legge:1996-09-06;467|Art. 2.|5.|decreto.legge:1996-06-03;301|[5, 0, 0, 0]|[1, 1]|act-lapsed",
      "group": "decreto.legge:1996-06-03;301|[5, 0, 0, 0]|[1, 1]",
-     "id": "S030490",
+     "id": "S029807",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1986-04-11;100|Art. 1.|1.|decreto.legge:1986-03-13;63|||act-lapsed",
      "group": "decreto.legge:1986-03-13;63||",
-     "id": "S024823",
+     "id": "S024200",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     },
     {
      "key": "decreto.legge:1991-03-29;108|Art. 4.|9.|decreto.legge:1990-12-04;364|[8, 0, 0, 0]|[1, 1]|act-lapsed",
      "group": "decreto.legge:1990-12-04;364|[8, 0, 0, 0]|[1, 1]",
-     "id": "S027214",
+     "id": "S026535",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1981-02-28;38|Art. 7.||decreto.legge:1980-12-30;901|[7, 0, 0, 0]||act-lapsed",
      "group": "decreto.legge:1980-12-30;901|[7, 0, 0, 0]|",
-     "id": "S022997",
+     "id": "S022364",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     },
     {
      "key": "decreto.legge:1992-10-22;415|Art. 1.|14.|decreto.legge:1991-04-22;134|[10, 0, 0, 0]||act-lapsed",
      "group": "decreto.legge:1991-04-22;134|[10, 0, 0, 0]|",
-     "id": "S028077",
+     "id": "S027397",
      "verdict": "uncertain",
      "note": "extends a rule to a sum a lapsed decree provided, for the purposes that decree set"
     },
     {
      "key": "decreto.legge:1981-02-28;38|Art. 6.||decreto.legge:1980-12-30;901|[6, 0, 0, 0]|[1, 1]|act-lapsed",
      "group": "decreto.legge:1980-12-30;901|[6, 0, 0, 0]|[1, 1]",
-     "id": "S022994",
+     "id": "S022361",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     },
     {
      "key": "decreto:1995-09-07;528|Art. 1.|1.|decreto.legge:1995-07-13;288|[3, 0, 0, 0]|[2, 1]|act-lapsed",
      "group": "decreto.legge:1995-07-13;288|[3, 0, 0, 0]|[2, 1]",
-     "id": "S030039",
+     "id": "S029350",
      "verdict": "confirmed",
      "note": "the ministerial decree implements a provision of a decree-law that lapsed"
     },
     {
      "key": "decreto.legge:1987-08-31;359|Art. 4.|2.|decreto.legge:1987-06-30;256|[4, 0, 0, 0]||act-lapsed",
      "group": "decreto.legge:1987-06-30;256|[4, 0, 0, 0]|",
-     "id": "S025410",
+     "id": "S024763",
      "verdict": "false positive",
      "note": "the list of the reiterated decrees that granted the contributions, ending with the present one"
     },
     {
      "key": "decreto.legge:1994-01-14;26|Art. 15.|1.|decreto.legge:1993-12-04;495|[1, 0, 0, 0]|[5, 1]|act-lapsed",
      "group": "decreto.legge:1993-12-04;495|[1, 0, 0, 0]|[5, 1]",
-     "id": "S029004",
+     "id": "S028310",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     },
     {
      "key": "decreto.legge:1991-01-12;6|Art. 8.|1.|decreto.legge:1990-11-22;338|[3, 0, 0, 0]|[6, 1]|act-lapsed",
      "group": "decreto.legge:1990-11-22;338|[3, 0, 0, 0]|[6, 1]",
-     "id": "S027111",
+     "id": "S026431",
      "verdict": "uncertain",
      "note": "extends a term set by the lapsed predecessor in the chain of reiterated decrees"
     },
     {
      "key": "decreto.legge:1979-12-15;629|Art. 7.||decreto.legge:1979-10-17;505|[8, 0, 0, 0]||act-lapsed",
      "group": "decreto.legge:1979-10-17;505|[8, 0, 0, 0]|",
-     "id": "S022466",
+     "id": "S021838",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     },
     {
      "key": "decreto.legge:1987-08-31;359|Art. 3.|7.|decreto.legge:1987-06-30;256|||act-lapsed",
      "group": "decreto.legge:1987-06-30;256||",
-     "id": "S025406",
+     "id": "S024759",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     },
     {
      "key": "decreto.legge:1982-01-23;9|Art. 15.||decreto.legge:1981-11-20;663|[12, 0, 0, 0]||act-lapsed",
      "group": "decreto.legge:1981-11-20;663|[12, 0, 0, 0]|",
-     "id": "S023481",
+     "id": "S022845",
      "verdict": "false positive",
      "note": "a deliberate reference to what was done under the lapsed decree (its effects, costs or acts)"
     }
@@ -1505,149 +1523,149 @@
    ]
   },
   "probable:act-repeal-listed": {
-   "population_rows": 1687,
-   "population_groups": 568,
+   "population_rows": 1710,
+   "population_groups": 578,
    "read": 20,
    "confirmed": 18,
    "wilson95_lower": 0.699,
    "rows": [
     {
+     "key": "decreto.legislativo:1999-02-26;46|Art. 19.|1.|decreto.del.presidente.della.repubblica:1973-09-29;602|[34, 0, 0, 0]||act-repeal-listed",
+     "group": "decreto.del.presidente.della.repubblica:1973-09-29;602|[34, 0, 0, 0]|",
+     "id": "S031811",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
      "key": "decreto.legislativo:1997-12-18;472|Art. 19.|6.|decreto.legislativo:1992-12-31;546|[68, 0, 0, 0]|[2, 1]|act-repeal-listed",
      "group": "decreto.legislativo:1992-12-31;546|[68, 0, 0, 0]|[2, 1]",
-     "id": "S031538",
+     "id": "S030867",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2013-06-21;69|Art. 49-quater.|2-bis.|decreto.legislativo:2012-09-28;178|[8, 0, 0, 0]|[2, 1]|act-repeal-listed",
      "group": "decreto.legislativo:2012-09-28;178|[8, 0, 0, 0]|[2, 1]",
-     "id": "S039270",
+     "id": "S038592",
      "verdict": "uncertain",
      "note": "Normattiva lists d.lgs. 178/2012 as repealed in full; no act held here says it repeals it, and the decree reads as in force"
     },
     {
      "key": "decreto.del.presidente.della.repubblica:2002-05-30;115|Art. 227-ter.|2.|decreto.legislativo:1999-02-26;46|[32, 0, 0, 0]|[1, 1]|act-repeal-listed",
      "group": "decreto.legislativo:1999-02-26;46|[32, 0, 0, 0]|[1, 1]",
-     "id": "S034895",
+     "id": "S034259",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.ministeriale:1994-06-13;495|Art. 4.|1-bis.|decreto.legislativo:1999-10-29;490|[26, 0, 0, 0]||act-repeal-listed",
      "group": "decreto.legislativo:1999-10-29;490|[26, 0, 0, 0]|",
-     "id": "S029435",
+     "id": "S028739",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto:2013-12-23;163|Art. 14.|5.|decreto.legislativo:1992-12-31;546|[25, 0, 0, 0]||act-repeal-listed",
      "group": "decreto.legislativo:1992-12-31;546|[25, 0, 0, 0]|",
-     "id": "S039347",
+     "id": "S038668",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1986-12-22;917|Art. 89.|3.|decreto.legislativo:1997-12-18;471|[8, 0, 0, 0]|[3, 3]|act-repeal-listed",
      "group": "decreto.legislativo:1997-12-18;471|[8, 0, 0, 0]|[3, 3]",
-     "id": "S025094",
+     "id": "S024478",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1970-12-28;1079|Art. 23.||legge:1954-07-31;599|[24, 0, 0, 0]||act-repeal-listed",
      "group": "legge:1954-07-31;599|[24, 0, 0, 0]|",
-     "id": "S018316",
+     "id": "S017755",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2022-08-31;130|Art. 5.|2.|decreto.legislativo:1992-12-31;546|[62, 0, 0, 0]||act-repeal-listed",
      "group": "decreto.legislativo:1992-12-31;546|[62, 0, 0, 0]|",
-     "id": "S041462",
+     "id": "S040668",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1994-09-28;592|Art. 4.|1.|decreto.del.presidente.della.repubblica:1972-10-26;636|[20, 2, 0, 0]|[4, 1]|act-repeal-listed",
      "group": "decreto.del.presidente.della.repubblica:1972-10-26;636|[20, 2, 0, 0]|[4, 1]",
-     "id": "S029557",
+     "id": "S028862",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:2000-08-18;267|Art. 63.|1.|decreto.del.presidente.della.repubblica:1973-09-29;602|[46, 0, 0, 0]||act-repeal-listed",
      "group": "decreto.del.presidente.della.repubblica:1973-09-29;602|[46, 0, 0, 0]|",
-     "id": "S033605",
+     "id": "S032959",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2010-12-29;225|Art. 2.|1-sexies.|legge:2010-06-04;96|[40, 0, 0, 0]|[4, 1]|act-repeal-listed",
      "group": "legge:2010-06-04;96|[40, 0, 0, 0]|[4, 1]",
-     "id": "S038594",
+     "id": "S037935",
      "verdict": "confirmed",
      "note": ""
     },
     {
-     "key": "decreto.legge:2002-12-24;282|Art. 1.|2.|decreto.legislativo:1999-02-26;46|[17, 0, 0, 0]|[1, 1]|act-repeal-listed",
+     "key": "decreto.del.presidente.della.repubblica:2002-05-30;115|Art. 223.|1.|decreto.legislativo:1999-02-26;46|[17, 0, 0, 0]|[1, 1]|act-repeal-listed",
      "group": "decreto.legislativo:1999-02-26;46|[17, 0, 0, 0]|[1, 1]",
-     "id": "S035189",
+     "id": "S034198",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1961-02-07;59|Art. 26.||legge:1958-02-12;126|[18, 0, 0, 0]||act-repeal-listed",
      "group": "legge:1958-02-12;126|[18, 0, 0, 0]|",
-     "id": "S012286",
+     "id": "S012028",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1990-06-28;167|Art. 5-quater.|5.|decreto.legislativo:1992-12-31;546|[10, 0, 0, 0]|[1, 1]|act-repeal-listed",
      "group": "decreto.legislativo:1992-12-31;546|[10, 0, 0, 0]|[1, 1]",
-     "id": "S026693",
+     "id": "S026016",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1973-09-29;600|Art. 68.||decreto.del.presidente.della.repubblica:1973-09-29;602|[12, 0, 0, 0]|[6, 1]|act-repeal-listed",
      "group": "decreto.del.presidente.della.repubblica:1973-09-29;602|[12, 0, 0, 0]|[6, 1]",
-     "id": "S019825",
+     "id": "S019169",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2005-12-23;266|Art. 1.|345-sexies.|decreto.legislativo:1997-12-18;471|[1, 0, 0, 0]|[2, 1]|act-repeal-listed",
      "group": "decreto.legislativo:1997-12-18;471|[1, 0, 0, 0]|[2, 1]",
-     "id": "S036627",
+     "id": "S035995",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
+     "key": "decreto:2013-12-23;163|Art. 1.|1.|decreto.legislativo:1992-12-31;546|[22, 0, 0, 0]|[1, 1]|act-repeal-listed",
+     "group": "decreto.legislativo:1992-12-31;546|[22, 0, 0, 0]|[1, 1]",
+     "id": "S038661",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:2012-03-29;49|Art. 3.|1.|decreto.legislativo:2012-01-27;18|||act-repeal-listed",
      "group": "decreto.legislativo:2012-01-27;18||",
-     "id": "S038967",
+     "id": "S038296",
      "verdict": "uncertain",
      "note": "Normattiva lists d.lgs. 18/2012 as repealed in full; no act held here says it repeals it, and the decree reads as in force"
     },
     {
      "key": "decreto.ministeriale:1994-06-13;495|Art. 4.|1-bis.|decreto.legislativo:1999-10-29;490|[22, 0, 0, 0]||act-repeal-listed",
      "group": "decreto.legislativo:1999-10-29;490|[22, 0, 0, 0]|",
-     "id": "S029431",
-     "verdict": "confirmed",
-     "note": ""
-    },
-    {
-     "key": "decreto.ministeriale:1994-06-13;495|Art. 4.|1-bis.|decreto.legislativo:1999-10-29;490|[157, 0, 0, 0]||act-repeal-listed",
-     "group": "decreto.legislativo:1999-10-29;490|[157, 0, 0, 0]|",
-     "id": "S029458",
-     "verdict": "confirmed",
-     "note": ""
-    },
-    {
-     "key": "decreto.legge:2006-01-10;4|Art. 6.|3-bis.|legge:1990-10-15;295|[1, 0, 0, 0]|[7, 1]|act-repeal-listed",
-     "group": "legge:1990-10-15;295|[1, 0, 0, 0]|[7, 1]",
-     "id": "S036752",
+     "id": "S028735",
      "verdict": "confirmed",
      "note": ""
     }
@@ -1672,6 +1690,18 @@
      "note": ""
     },
     {
+     "key": "decreto.legge:2002-12-24;282|Art. 1.|2.|decreto.legislativo:1999-02-26;46|[17, 0, 0, 0]|[1, 1]|act-repeal-listed",
+     "id": "S035189",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
+     "key": "decreto.legge:2006-01-10;4|Art. 6.|3-bis.|legge:1990-10-15;295|[1, 0, 0, 0]|[7, 1]|act-repeal-listed",
+     "id": "S036752",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
      "key": "decreto.legislativo:1948-05-07;464|Art. 7.||regio.decreto.legge:1939-02-28;334|[25, 0, 0, 0]||act-repeal-listed",
      "id": "S005569",
      "verdict": "confirmed",
@@ -1680,6 +1710,12 @@
     {
      "key": "decreto.legislativo:2012-06-28;104|Art. 9.|1.|decreto.legislativo:2006-04-12;163|[22, 0, 0, 0]||act-repeal-listed",
      "id": "S039018",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
+     "key": "decreto.ministeriale:1994-06-13;495|Art. 4.|1-bis.|decreto.legislativo:1999-10-29;490|[157, 0, 0, 0]||act-repeal-listed",
+     "id": "S029458",
      "verdict": "confirmed",
      "note": ""
     },
@@ -3020,8 +3056,8 @@
    ]
   },
   "spent:act-repealed": {
-   "population_rows": 2570,
-   "population_groups": 639,
+   "population_rows": 2553,
+   "population_groups": 641,
    "read": 40,
    "confirmed": 36,
    "wilson95_lower": 0.769,
@@ -3029,21 +3065,21 @@
     {
      "key": "legge:1975-06-06;172|Art. 5.||legge:1959-07-30;623|[5, 0, 0, 0]||act-repealed",
      "group": "legge:1959-07-30;623|[5, 0, 0, 0]|",
-     "id": "S020721",
+     "id": "S020083",
      "verdict": "uncertain",
      "note": "the spending is for 1975 and the years after it names, but the comma also sets the committee that grants the contributions, with no year"
     },
     {
      "key": "legge:1955-10-31;969|Art. 9.||legge:1954-07-15;543|||act-repealed",
      "group": "legge:1954-07-15;543||",
-     "id": "S009404",
+     "id": "S009343",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1988-03-11;67|Art. 30.|1.|decreto.legge:1986-02-12;24|||act-repealed",
      "group": "decreto.legge:1986-02-12;24||",
-     "id": "S025731",
+     "id": "S025049",
      "verdict": "confirmed",
      "note": ""
     },
@@ -3057,260 +3093,268 @@
     {
      "key": "legge:1978-12-23;844|Art. 3.||legge:1978-01-09;8|||act-repealed",
      "group": "legge:1978-01-09;8||",
-     "id": "S022231",
+     "id": "S021600",
      "verdict": "confirmed",
      "note": ""
     },
     {
-     "key": "legge:1963-10-31;1415|Art. 6.||regio.decreto.legislativo:1946-05-17;498|[12, 0, 0, 0]|[2, 1]|act-repealed",
+     "key": "legge:1964-06-28;444|Art. 51.||regio.decreto.legislativo:1946-05-17;498|[12, 0, 0, 0]|[2, 1]|act-repealed",
      "group": "regio.decreto.legislativo:1946-05-17;498|[12, 0, 0, 0]|[2, 1]",
-     "id": "S014438",
+     "id": "S014409",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1978-04-27;143|Art. 144.||decreto.legislativo.del.capo.provvisorio.dello.stato:1947-09-05;1220|||act-repealed",
      "group": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-09-05;1220||",
-     "id": "S021948",
+     "id": "S021317",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2013-04-26;43|Art. 7.|6-ter.|decreto.legislativo:2001-09-06;368|||act-repealed",
      "group": "decreto.legislativo:2001-09-06;368||",
-     "id": "S039248",
+     "id": "S038572",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1965-03-08;143|Art. 6.||legge:1964-10-21;1013|||act-repealed",
      "group": "legge:1964-10-21;1013||",
-     "id": "S015267",
+     "id": "S014846",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1950-04-26;276|Art. 2.||decreto.legislativo:1948-04-17;774|||act-repealed",
      "group": "decreto.legislativo:1948-04-17;774||",
-     "id": "S006380",
+     "id": "S006391",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1988-03-11;67|Art. 19.|16.|decreto.legge:1987-07-31;318|[1, 0, 0, 0]||act-repealed",
      "group": "decreto.legge:1987-07-31;318|[1, 0, 0, 0]|",
-     "id": "S025723",
+     "id": "S025041",
      "verdict": "uncertain",
      "note": "the cover is for 1988, but the extension of the benefits to pharmacies names no year"
     },
     {
      "key": "legge:1971-04-30;206|Art. 17.||legge:1957-11-29;1155|[1, 0, 0, 0]||act-repealed",
      "group": "legge:1957-11-29;1155|[1, 0, 0, 0]|",
-     "id": "S018463",
+     "id": "S017904",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1953-03-27;177|Art. 1.||legge:1952-07-02;703|[2, 0, 0, 0]||act-repealed",
      "group": "legge:1952-07-02;703|[2, 0, 0, 0]|",
-     "id": "S008376",
+     "id": "S008357",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1975-11-26;633|Art. 2.||legge:1968-03-01;258|[1, 0, 0, 0]||act-repealed",
      "group": "legge:1968-03-01;258|[1, 0, 0, 0]|",
-     "id": "S020898",
+     "id": "S020257",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1994-09-23;547|Art. 8-bis.|1.|legge:1986-03-01;64|[7, 0, 0, 0]||act-repealed",
      "group": "legge:1986-03-01;64|[7, 0, 0, 0]|",
-     "id": "S029547",
+     "id": "S028851",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1988-12-24;542|Art. 10.|3.|legge:1970-02-19;76|||act-repealed",
      "group": "legge:1970-02-19;76||",
-     "id": "S026073",
+     "id": "S025384",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1972-01-14;3|Art. 21.||regio.decreto:1923-12-31;3126|||act-repealed",
      "group": "regio.decreto:1923-12-31;3126||",
-     "id": "S018795",
+     "id": "S018226",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "regio.decreto:1913-01-02;453|Art. 173||legge:1911-07-28;842|[2, 0, 0, 0]||act-repealed",
      "group": "legge:1911-07-28;842|[2, 0, 0, 0]|",
-     "id": "S000727",
+     "id": "S000729",
      "verdict": "false positive",
      "note": "a rule on how the budgets of the municipalities hit by the 1908 earthquake are approved: no sum is authorised or covered, and the span of years it names is not closed by a date"
     },
     {
      "key": "legge:1950-11-21;1016|Art. 1.||decreto.legislativo.del.capo.provvisorio.dello.stato:1947-12-31;1642|||act-repealed",
      "group": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-12-31;1642||",
-     "id": "S006578",
+     "id": "S006590",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "regio.decreto:1938-04-28;1165|Art. 71||legge:1936-04-20;756|||act-repealed",
      "group": "legge:1936-04-20;756||",
-     "id": "S003622",
+     "id": "S003636",
      "verdict": "confirmed",
      "note": "the cover of the State's contribution on loans for houses built by 1938, with the sums that the laws of 1919-1937 it lists had authorised: those loans are long repaid"
     },
     {
      "key": "decreto.legge:1966-11-18;976|Art. 66.||legge:1958-02-17;59|[4, 0, 0, 0]|[3, 1]|act-repealed",
      "group": "legge:1958-02-17;59|[4, 0, 0, 0]|[3, 1]",
-     "id": "S016184",
+     "id": "S015711",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1984-10-11;662|Art. 5.||legge:1971-03-31;144|||act-repealed",
      "group": "legge:1971-03-31;144||",
-     "id": "S024262",
+     "id": "S023632",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1967-05-03;245|Art. 3.||legge:1949-07-12;460|||act-repealed",
      "group": "legge:1949-07-12;460||",
-     "id": "S016400",
+     "id": "S015926",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1980-05-07;153|Art. 29.||decreto.del.presidente.della.repubblica:1979-06-19;421|[21, 0, 0, 0]||act-repealed",
      "group": "decreto.del.presidente.della.repubblica:1979-06-19;421|[21, 0, 0, 0]|",
-     "id": "S022667",
+     "id": "S022041",
      "verdict": "confirmed",
      "note": "not a sum: a one-off duty, due by 30 September 1981, to check the residues of 1980 and earlier years, in the decree-law on local finance for 1980"
     },
     {
      "key": "legge:1981-04-23;164|Art. 46.||legge:1940-10-26;1543|||act-repealed",
      "group": "legge:1940-10-26;1543||",
-     "id": "S023113",
+     "id": "S022481",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1991-08-08;267|Art. 1.|1.|legge:1982-02-17;41|[1, 0, 0, 0]||act-repealed",
      "group": "legge:1982-02-17;41|[1, 0, 0, 0]|",
-     "id": "S027373",
+     "id": "S026696",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1959-06-03;412|Art. 16.||legge:1951-06-05;376|||act-repealed",
      "group": "legge:1951-06-05;376||",
-     "id": "S010856",
+     "id": "S010740",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1962-12-23;1844|Art. 7.||legge:1957-07-29;634|||act-repealed",
      "group": "legge:1957-07-29;634||",
-     "id": "S013605",
+     "id": "S013219",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1988-12-24;542|Art. 10.|3.|decreto.legislativo.del.capo.provvisorio.dello.stato:1947-12-06;1501|||act-repealed",
      "group": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-12-06;1501||",
-     "id": "S026071",
+     "id": "S025382",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1962-06-12;903|Art. 2.||regio.decreto.legge:1937-11-30;2145|||act-repealed",
      "group": "regio.decreto.legge:1937-11-30;2145||",
-     "id": "S013166",
+     "id": "S012820",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1981-03-30;119|Art. 18.||decreto.legge:1973-07-24;428|[4, 0, 0, 0]||act-repealed",
      "group": "decreto.legge:1973-07-24;428|[4, 0, 0, 0]|",
-     "id": "S023024",
+     "id": "S022393",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1953-10-31;804|Art. 2.||decreto.legislativo.del.capo.provvisorio.dello.stato:1947-02-14;27|[8, 0, 0, 0]||act-repealed",
      "group": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-02-14;27|[8, 0, 0, 0]|",
-     "id": "S008533",
+     "id": "S008510",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1984-06-29;277|Art. 2.|3.|decreto.legge:1981-02-14;24|[6, 4, 0, 0]||act-repealed",
      "group": "decreto.legge:1981-02-14;24|[6, 4, 0, 0]|",
-     "id": "S024201",
+     "id": "S023569",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1991-03-29;103|Art. 11.|1.|decreto.legislativo.del.capo.provvisorio.dello.stato:1947-07-29;804|[5, 0, 0, 0]||act-repealed",
      "group": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-07-29;804|[5, 0, 0, 0]|",
-     "id": "S027190",
+     "id": "S026511",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1956-06-28;716|Art. 2.||legge:1954-04-10;189|[2, 0, 0, 0]||act-repealed",
      "group": "legge:1954-04-10;189|[2, 0, 0, 0]|",
-     "id": "S009791",
+     "id": "S009720",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1975-04-26;132|Art. 60.||legge:1970-07-17;569|||act-repealed",
      "group": "legge:1970-07-17;569||",
-     "id": "S020597",
+     "id": "S019961",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1982-08-07;526|Art. 33.||regio.decreto.legge:1929-05-27;1285|[19, 0, 0, 0]||act-repealed",
      "group": "regio.decreto.legge:1929-05-27;1285|[19, 0, 0, 0]|",
-     "id": "S023719",
+     "id": "S023083",
      "verdict": "uncertain",
      "note": "the money is for 1982, but the reference is in a sentence on giving the census data to the provinces, which names no year"
     },
     {
      "key": "legge:1996-12-23;664|Art. 14.|2.|regio.decreto:1933-10-05;1577|||act-repealed",
      "group": "regio.decreto:1933-10-05;1577||",
-     "id": "S030792",
+     "id": "S030115",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1956-06-28;596|Art. 7.||decreto.legislativo.del.capo.provvisorio.dello.stato:1947-10-29;1216|||act-repealed",
      "group": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-10-29;1216||",
-     "id": "S009770",
+     "id": "S009699",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1951-10-31;1117|Art. 2.||legge:1950-05-12;230|[15, 0, 0, 0]||act-repealed",
      "group": "legge:1950-05-12;230|[15, 0, 0, 0]|",
-     "id": "S007017",
+     "id": "S007023",
+     "verdict": "confirmed",
+     "note": ""
+    }
+   ],
+   "read_before": [
+    {
+     "key": "legge:1963-10-31;1415|Art. 6.||regio.decreto.legislativo:1946-05-17;498|[12, 0, 0, 0]|[2, 1]|act-repealed",
+     "id": "S014438",
      "verdict": "confirmed",
      "note": ""
     }
    ]
   },
   "spent:article-repealed": {
-   "population_rows": 855,
-   "population_groups": 138,
+   "population_rows": 858,
+   "population_groups": 140,
    "read": 40,
    "confirmed": 34,
    "wilson95_lower": 0.709,
@@ -3318,280 +3362,280 @@
     {
      "key": "legge:1983-04-26;130|Art. 19.||legge:1977-08-12;675|[3, 0, 0, 0]||article-repealed",
      "group": "legge:1977-08-12;675|[3, 0, 0, 0]|",
-     "id": "S023939",
+     "id": "S023304",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1977-12-09;903|Art. 17.||legge:1977-12-09;903|[11, 0, 0, 0]||article-repealed",
      "group": "legge:1977-12-09;903|[11, 0, 0, 0]|",
-     "id": "S021747",
+     "id": "S021117",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1991-12-31;420|Art. 8.|3.|decreto.legge:1988-09-09;397|[1, 0, 0, 0]|[4, 1]|article-repealed",
      "group": "decreto.legge:1988-09-09;397|[1, 0, 0, 0]|[4, 1]",
-     "id": "S027666",
+     "id": "S026994",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1976-12-23;874|Art. 198.||decreto.del.presidente.della.repubblica:1975-12-03;805|[22, 0, 0, 0]|[1, 1]|article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1975-12-03;805|[22, 0, 0, 0]|[1, 1]",
-     "id": "S021347",
+     "id": "S020704",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1968-12-18;1233|Art. 33.||regio.decreto:1924-05-23;827|[285, 0, 0, 0]||article-repealed",
      "group": "regio.decreto:1924-05-23;827|[285, 0, 0, 0]|",
-     "id": "S017515",
+     "id": "S016979",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2007-12-24;244|Art. 2.|205.|legge:2001-03-16;88|[3, 0, 0, 0]||article-repealed",
      "group": "legge:2001-03-16;88|[3, 0, 0, 0]|",
-     "id": "S037437",
+     "id": "S036805",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2003-04-14;73|Art. 1.|1.|legge:1998-12-23;448|[65, 0, 0, 0]||article-repealed",
      "group": "legge:1998-12-23;448|[65, 0, 0, 0]|",
-     "id": "S035459",
+     "id": "S034825",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1970-10-26;745|Art. 46.||legge:1970-05-25;364|[24, 0, 0, 0]||article-repealed",
      "group": "legge:1970-05-25;364|[24, 0, 0, 0]|",
-     "id": "S018206",
+     "id": "S017644",
      "verdict": "uncertain",
      "note": "the cover is for years gone by, but the reference is in a rule on drawing credit certificates by lot, which names no year"
     },
     {
      "key": "decreto.legge:1994-09-23;547|Art. 1.|1.|legge:1991-10-05;317|[6, 0, 0, 0]||article-repealed",
      "group": "legge:1991-10-05;317|[6, 0, 0, 0]|",
-     "id": "S029526",
+     "id": "S028830",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1966-08-09;977|Art. 1.||legge:1961-07-28;830|[20, 0, 0, 0]||article-repealed",
      "group": "legge:1961-07-28;830|[20, 0, 0, 0]|",
-     "id": "S016063",
+     "id": "S015596",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1978-12-21;843|Art. 48.||legge:1971-12-03;1102|[5, 0, 0, 0]||article-repealed",
      "group": "legge:1971-12-03;1102|[5, 0, 0, 0]|",
-     "id": "S022196",
+     "id": "S021567",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1988-12-24;542|Art. 2.|5.|legge:1981-08-05;416|[29, 0, 0, 0]||article-repealed",
      "group": "legge:1981-08-05;416|[29, 0, 0, 0]|",
-     "id": "S026099",
+     "id": "S025413",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1990-12-15;396|Art. 10.|5.|legge:1990-12-15;396|[9, 0, 0, 0]|[3, 1]|article-repealed",
      "group": "legge:1990-12-15;396|[9, 0, 0, 0]|[3, 1]",
-     "id": "S026992",
+     "id": "S026309",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1989-02-01;47|Art. 1.|1.|legge:1982-05-29;308|[14, 0, 0, 0]||article-repealed",
      "group": "legge:1982-05-29;308|[14, 0, 0, 0]|",
-     "id": "S026136",
+     "id": "S025449",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1963-10-31;1419|Art. 5.||legge:1961-12-21;1336|[16, 0, 0, 0]||article-repealed",
      "group": "legge:1961-12-21;1336|[16, 0, 0, 0]|",
-     "id": "S014453",
+     "id": "S014061",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2014-06-24;90|Art. 12.|1-bis.|legge:1991-08-11;266|[4, 0, 0, 0]||article-repealed",
      "group": "legge:1991-08-11;266|[4, 0, 0, 0]|",
-     "id": "S039482",
+     "id": "S038805",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1977-06-23;373|Art. 8.||legge:1974-12-20;684|[1, 0, 0, 0]||article-repealed",
      "group": "legge:1974-12-20;684|[1, 0, 0, 0]|",
-     "id": "S021527",
+     "id": "S020893",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1999-07-12;237|Art. 14.|2.|legge:1999-07-12;237|[11, 0, 0, 0]||article-repealed",
      "group": "legge:1999-07-12;237|[11, 0, 0, 0]|",
-     "id": "S032808",
+     "id": "S032146",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1997-12-30;457|Art. 13.|1.|decreto.legge:1997-12-30;457|[11, 0, 0, 0]||article-repealed",
      "group": "decreto.legge:1997-12-30;457|[11, 0, 0, 0]|",
-     "id": "S031688",
+     "id": "S031018",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1978-06-24;299|Art. 9-bis.||decreto.legge:1978-06-24;299|[4, 3, 0, 0]||article-repealed",
      "group": "decreto.legge:1978-06-24;299|[4, 3, 0, 0]|",
-     "id": "S022055",
+     "id": "S021426",
      "verdict": "uncertain",
      "note": "the sum is for 1979-1981, but the last sentence extends the article to other municipalities and names no year"
     },
     {
      "key": "decreto.legge:1993-05-20;149|Art. 4.|1.|decreto.legge:1987-01-26;9|[3, 8, 0, 0]||article-repealed",
      "group": "decreto.legge:1987-01-26;9|[3, 8, 0, 0]|",
-     "id": "S028587",
+     "id": "S027898",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1971-10-22;865|Art. 45.||legge:1971-10-22;865|[23, 0, 0, 0]||article-repealed",
      "group": "legge:1971-10-22;865|[23, 0, 0, 0]|",
-     "id": "S018643",
+     "id": "S018078",
      "verdict": "uncertain",
      "note": "the fund is financed for 1971-1973, but the reference is in a rule on sending the loan requests by 1 October of each year, which names no year"
     },
     {
      "key": "legge:1969-12-24;986|Art. 32.||regio.decreto:1923-11-18;2440|[49, 0, 0, 0]|[4, 1]|article-repealed",
      "group": "regio.decreto:1923-11-18;2440|[49, 0, 0, 0]|[4, 1]",
-     "id": "S017850",
+     "id": "S017296",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1989-12-28;415|Art. 8.|2.|decreto.legge:1989-03-02;66|[25, 0, 0, 0]||article-repealed",
      "group": "decreto.legge:1989-03-02;66|[25, 0, 0, 0]|",
-     "id": "S026495",
+     "id": "S025808",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1991-10-16;321|Art. 13.|1.|legge:1980-07-11;312|[6, 0, 0, 0]|[2, 1]|article-repealed",
      "group": "legge:1980-07-11;312|[6, 0, 0, 0]|[2, 1]",
-     "id": "S027454",
+     "id": "S026775",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2003-01-13;2|Art. 1.|2.|legge:2000-12-23;388|[13, 0, 0, 0]|[5, 1]|article-repealed",
      "group": "legge:2000-12-23;388|[13, 0, 0, 0]|[5, 1]",
-     "id": "S035316",
+     "id": "S034682",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1970-12-01;935|Art. 1.||legge:1953-02-10;62|[44, 0, 0, 0]||article-repealed",
      "group": "legge:1953-02-10;62|[44, 0, 0, 0]|",
-     "id": "S018248",
+     "id": "S017684",
      "verdict": "confirmed",
      "note": "a decree that draws on the reserve fund for 1970; the reference is in its preamble, which the source gives as running text"
     },
     {
      "key": "legge:1999-12-23;489|Art. 2.|19.|legge:1994-01-05;36|[18, 0, 0, 0]|[3, 1]|article-repealed",
      "group": "legge:1994-01-05;36|[18, 0, 0, 0]|[3, 1]",
-     "id": "S033258",
+     "id": "S032613",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1994-08-27;515|Art. 3.|3.|decreto.legge:1993-01-18;8|[21, 0, 0, 0]||article-repealed",
      "group": "decreto.legge:1993-01-18;8|[21, 0, 0, 0]|",
-     "id": "S029501",
+     "id": "S028805",
      "verdict": "confirmed",
      "note": "the contributions could be claimed until 31 March 1995 only"
     },
     {
      "key": "legge:1983-04-26;130|Art. 18.||legge:1977-08-12;675|[4, 0, 0, 0]||article-repealed",
      "group": "legge:1977-08-12;675|[4, 0, 0, 0]|",
-     "id": "S023937",
+     "id": "S023302",
      "verdict": "uncertain",
      "note": "the spending runs to 1997, but the reference is in a rule on how interest contributions may be granted, which names no year"
     },
     {
      "key": "decreto.legge:1976-08-10;542|Art. 11.||legge:1973-08-07;519|[57, 0, 0, 0]||article-repealed",
      "group": "legge:1973-08-07;519|[57, 0, 0, 0]|",
-     "id": "S021226",
+     "id": "S020583",
      "verdict": "uncertain",
      "note": "the appropriation is for 1976 and the section is set up as temporary, but the exemption for its staff, where the reference is, names no year"
     },
     {
+     "key": "legge:1991-12-31;415|Art. 2.|11.|legge:1983-03-29;93|[15, 0, 0, 0]||article-repealed",
+     "group": "legge:1983-03-29;93|[15, 0, 0, 0]|",
+     "id": "S026945",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
      "key": "decreto.legge:2003-11-14;314|Art. 5.|3.|decreto.legge:2003-11-14;314|[2, 0, 0, 0]||article-repealed",
      "group": "decreto.legge:2003-11-14;314|[2, 0, 0, 0]|",
-     "id": "S035721",
+     "id": "S035087",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2005-12-23;267|Art. 2.|20.|regio.decreto:1923-11-18;2440|[36, 0, 0, 0]||article-repealed",
      "group": "regio.decreto:1923-11-18;2440|[36, 0, 0, 0]|",
-     "id": "S036685",
+     "id": "S036053",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1974-02-28;47|Art. 5.||legge:1963-02-09;82|[27, 0, 0, 0]||article-repealed",
      "group": "legge:1963-02-09;82|[27, 0, 0, 0]|",
-     "id": "S020267",
+     "id": "S019611",
      "verdict": "uncertain",
      "note": "the cover is on the 1974 budget, but the rule on asking for the refund of the duties, where the reference is, names no year"
     },
     {
      "key": "legge:1990-07-30;221|Art. 6.|1.|legge:1982-10-06;752|[9, 0, 0, 0]||article-repealed",
      "group": "legge:1982-10-06;752|[9, 0, 0, 0]|",
-     "id": "S026731",
+     "id": "S026054",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1953-10-16;799|Art. 6.||regio.decreto:1923-11-18;2440|[11, 0, 0, 0]||article-repealed",
      "group": "regio.decreto:1923-11-18;2440|[11, 0, 0, 0]|",
-     "id": "S008517",
+     "id": "S008495",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1994-09-23;547|Art. 1.|1.|legge:1991-10-05;317|[7, 0, 0, 0]||article-repealed",
      "group": "legge:1991-10-05;317|[7, 0, 0, 0]|",
-     "id": "S029527",
+     "id": "S028831",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1973-12-22;926|Art. 3.||legge:1971-12-03;1102|[15, 0, 0, 0]|[2, 1]|article-repealed",
      "group": "legge:1971-12-03;1102|[15, 0, 0, 0]|[2, 1]",
-     "id": "S020052",
+     "id": "S019394",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1975-12-22;702|Art. 15.||decreto.legislativo.luogotenenziale:1945-03-01;82|[18, 0, 0, 0]||article-repealed",
      "group": "decreto.legislativo.luogotenenziale:1945-03-01;82|[18, 0, 0, 0]|",
-     "id": "S020997",
-     "verdict": "confirmed",
-     "note": ""
-    },
-    {
-     "key": "legge:1996-12-23;664|Art. 3.|21.|legge:1994-01-05;36|[18, 0, 0, 0]||article-repealed",
-     "group": "legge:1994-01-05;36|[18, 0, 0, 0]|",
-     "id": "S030811",
+     "id": "S020358",
      "verdict": "confirmed",
      "note": ""
     }
@@ -3614,12 +3658,18 @@
      "id": "S021962",
      "verdict": "confirmed",
      "note": ""
+    },
+    {
+     "key": "legge:1996-12-23;664|Art. 3.|21.|legge:1994-01-05;36|[18, 0, 0, 0]||article-repealed",
+     "id": "S030811",
+     "verdict": "confirmed",
+     "note": ""
     }
    ]
   },
   "spent:comma-repealed": {
-   "population_rows": 39,
-   "population_groups": 31,
+   "population_rows": 41,
+   "population_groups": 33,
    "read": 20,
    "confirmed": 14,
    "wilson95_lower": 0.481,
@@ -3627,140 +3677,140 @@
     {
      "key": "decreto.legge:2019-03-29;27|Art. 10-bis.|2.|decreto.legge:2019-01-28;4|[12, 0, 0, 0]|[6, 1]|comma-repealed",
      "group": "decreto.legge:2019-01-28;4|[12, 0, 0, 0]|[6, 1]",
-     "id": "S040599",
+     "id": "S039872",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2000-12-23;388|Art. 145.|43.|decreto.legislativo:1998-03-31;143|[8, 0, 0, 0]|[2, 1]|comma-repealed",
      "group": "decreto.legislativo:1998-03-31;143|[8, 0, 0, 0]|[2, 1]",
-     "id": "S033921",
+     "id": "S033278",
      "verdict": "confirmed",
      "note": "not a sum authorised but the revenue of 2001 assigned to a spending chapter: for that financial year only"
     },
     {
      "key": "legge:1999-05-11;140|Art. 6.|7.|legge:1995-12-28;549|[2, 0, 0, 0]|[42, 1]|comma-repealed",
      "group": "legge:1995-12-28;549|[2, 0, 0, 0]|[42, 1]",
-     "id": "S032656",
+     "id": "S031994",
      "verdict": "uncertain",
      "note": "only one of the costs is for 1999; the rule that the costs of the laws listed are charged to a section of the fund names no year"
     },
     {
      "key": "legge:2009-12-31;196|Art. 40.|2.|legge:2009-12-31;196|[21, 0, 0, 0]|[6, 1]|comma-repealed",
      "group": "legge:2009-12-31;196|[21, 0, 0, 0]|[6, 1]",
-     "id": "S038150",
+     "id": "S037499",
      "verdict": "false positive",
      "note": "criteria of a delegation to the Government on the structure of the budget: not an authorisation or cover of spending (the delegation is long exercised, and the decree made under it suppressed the comma cited)"
     },
     {
      "key": "decreto.legge:2021-03-22;41|Art. 33.|2.|legge:2019-12-27;160|[1, 0, 0, 0]|[240, 1]|comma-repealed",
      "group": "legge:2019-12-27;160|[1, 0, 0, 0]|[240, 1]",
-     "id": "S041065",
+     "id": "S040308",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2020-12-30;178|Art. 1.|229.|decreto.legislativo:2015-08-05;127|[4, 0, 0, 0]|[3, 2]|comma-repealed",
      "group": "decreto.legislativo:2015-08-05;127|[4, 0, 0, 0]|[3, 2]",
-     "id": "S041007",
+     "id": "S040251",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2005-03-14;35|Art. 11-ter.|2.|decreto.legislativo:1997-12-15;446|[11, 0, 0, 0]|[4, 5]|comma-repealed",
      "group": "decreto.legislativo:1997-12-15;446|[11, 0, 0, 0]|[4, 5]",
-     "id": "S036315",
+     "id": "S035684",
      "verdict": "uncertain",
      "note": "the cover is for 2005-2008, but the reference is in a sentence that adds measures to the list of the Fondo per le aree sottoutilizzate, with no year"
     },
     {
      "key": "decreto.legge:2019-12-30;162|Art. 28.|3.|decreto.legge:2014-09-12;133|[30, 0, 0, 0]|[1, 1]|comma-repealed",
      "group": "decreto.legge:2014-09-12;133|[30, 0, 0, 0]|[1, 1]",
-     "id": "S040750",
+     "id": "S040007",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2006-12-28;300|Art. 6.|8-quinquies.|decreto.legge:2005-03-14;35|[11, 0, 0, 0]|[3, 1]|comma-repealed",
      "group": "decreto.legge:2005-03-14;35|[11, 0, 0, 0]|[3, 1]",
-     "id": "S037137",
+     "id": "S036507",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2021-03-22;41|Art. 34-ter.|5.|legge:2018-12-30;145|[1, 0, 0, 0]|[456, 1]|comma-repealed",
      "group": "legge:2018-12-30;145|[1, 0, 0, 0]|[456, 1]",
-     "id": "S041066",
+     "id": "S040309",
      "verdict": "uncertain",
      "note": "the increase of the fund is for 2021, but the cover of the article's costs on that fund names no year"
     },
     {
      "key": "legge:1991-12-06;394|Art. 38.|3.|legge:1991-12-06;394|[3, 0, 0, 0]|[9, 1]|comma-repealed",
      "group": "legge:1991-12-06;394|[3, 0, 0, 0]|[9, 1]",
-     "id": "S027508",
+     "id": "S026829",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2009-02-10;5|Art. 8-septies.|2.|legge:2006-12-27;296|[1, 0, 0, 0]|[848, 1]|comma-repealed",
      "group": "legge:2006-12-27;296|[1, 0, 0, 0]|[848, 1]",
-     "id": "S037879",
+     "id": "S037242",
      "verdict": "uncertain",
      "note": "a faculty to use a guarantee fund until a decree that the text does not date; the sums come after"
     },
     {
      "key": "decreto.legge:2004-07-12;168|Art. 1.|2.|decreto.legge:1992-10-22;415|[1, 0, 0, 0]|[2, 1]|comma-repealed",
      "group": "decreto.legge:1992-10-22;415|[1, 0, 0, 0]|[2, 1]",
-     "id": "S036064",
+     "id": "S035436",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2023-06-01;61|Art. 7.|11.|decreto.legge:2019-01-28;4|[12, 0, 0, 0]|[1, 1]|comma-repealed",
      "group": "decreto.legge:2019-01-28;4|[12, 0, 0, 0]|[1, 1]",
-     "id": "S041594",
+     "id": "S040784",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2007-10-01;159|Art. 10.|3.|legge:2005-12-23;266|[1, 0, 0, 0]|[454, 1]|comma-repealed",
      "group": "legge:2005-12-23;266|[1, 0, 0, 0]|[454, 1]",
-     "id": "S037325",
+     "id": "S036694",
      "verdict": "confirmed",
      "note": "not a sum but a time limit, on pain of forfeiture, for the papers of the contributions of 2007 and earlier years: nothing in it lasts"
     },
     {
      "key": "legge:2001-12-28;449|Art. 2.|5.|decreto.legislativo:1998-03-31;143|[6, 0, 0, 0]|[2, 1]|comma-repealed",
      "group": "decreto.legislativo:1998-03-31;143|[6, 0, 0, 0]|[2, 1]",
-     "id": "S034722",
+     "id": "S034085",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2022-12-29;197|Art. 1.|708.|decreto.legislativo:2020-06-09;47|[23, 0, 0, 0]|[8, 2]|comma-repealed",
      "group": "decreto.legislativo:2020-06-09;47|[23, 0, 0, 0]|[8, 2]",
-     "id": "S041530",
+     "id": "S040731",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2004-12-30;311|Art. 1.|230.|legge:2003-12-24;350|[4, 0, 0, 0]|[61, 1]|comma-repealed",
      "group": "legge:2003-12-24;350|[4, 0, 0, 0]|[61, 1]",
-     "id": "S036175",
+     "id": "S035547",
      "verdict": "uncertain",
      "note": "the spending is for 2005, but the reference is in the rule on what the fund's resources are for, which names no year"
     },
     {
      "key": "decreto.legge:1992-12-04;471|Art. 11.|2.|legge:1991-10-29;358|[12, 0, 0, 0]|[6, 1]|comma-repealed",
      "group": "legge:1991-10-29;358|[12, 0, 0, 0]|[6, 1]",
-     "id": "S028146",
+     "id": "S027466",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2015-12-28;208|Art. 1.|227.|decreto.legge:2014-06-24;90|[3, 0, 0, 0]|[2, 1]|comma-repealed",
      "group": "decreto.legge:2014-06-24;90|[3, 0, 0, 0]|[2, 1]",
-     "id": "S039811",
+     "id": "S039125",
      "verdict": "confirmed",
      "note": ""
     }
@@ -3776,128 +3826,135 @@
     {
      "key": "legge:2007-12-24;244|Art. 2.|554.|decreto.legislativo:2006-04-04;216|||act-repealed",
      "group": "decreto.legislativo:2006-04-04;216||",
-     "id": "S037464",
+     "id": "S036827",
      "verdict": "confirmed",
      "note": ""
     }
    ]
   },
   "repeal in doubt:article-repealed": {
-   "population_rows": 29,
-   "population_groups": 16,
-   "read": 16,
-   "confirmed": 16,
-   "wilson95_lower": 0.806,
+   "population_rows": 30,
+   "population_groups": 17,
+   "read": 17,
+   "confirmed": 17,
+   "wilson95_lower": 0.816,
    "rows": [
     {
      "key": "legge:1967-08-14;800|Art. 51.||legge:1967-08-14;800|[9, 0, 0, 0]||article-repealed",
      "group": "legge:1967-08-14;800|[9, 0, 0, 0]|",
-     "id": "S016786",
+     "id": "S016283",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1973-11-27;811|Art. 4.||legge:1967-08-14;800|[24, 0, 0, 0]||article-repealed",
      "group": "legge:1967-08-14;800|[24, 0, 0, 0]|",
-     "id": "S020031",
+     "id": "S019374",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:2010-11-26;216|Art. 8.|1.|legge:2009-05-05;42|[23, 0, 0, 0]|[6, 1]|article-repealed",
      "group": "legge:2009-05-05;42|[23, 0, 0, 0]|[6, 1]",
-     "id": "S038555",
+     "id": "S037899",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.del.consiglio.dei.ministri:1994-05-06;565|Art. 10|3.|legge:1984-07-13;312|[3, 0, 0, 0]|[1, 1]|article-repealed",
      "group": "legge:1984-07-13;312|[3, 0, 0, 0]|[1, 1]",
-     "id": "S029372",
+     "id": "S028673",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1973-11-27;811|Art. 8.||legge:1967-08-14;800|[17, 0, 0, 0]||article-repealed",
      "group": "legge:1967-08-14;800|[17, 0, 0, 0]|",
-     "id": "S020033",
+     "id": "S019376",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto:2004-09-14;267|Art. 1.|1.|decreto.legislativo:2000-08-18;267|[23, 0, 0, 0]||article-repealed",
      "group": "decreto.legislativo:2000-08-18;267|[23, 0, 0, 0]|",
-     "id": "S036112",
+     "id": "S035485",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:2001-05-22;276|Art. 11.|4.|decreto.legislativo:2000-08-18;267|[22, 0, 0, 0]||article-repealed",
      "group": "decreto.legislativo:2000-08-18;267|[22, 0, 0, 0]|",
-     "id": "S034394",
+     "id": "S033756",
      "verdict": "confirmed",
      "note": ""
     },
     {
+     "key": "decreto.del.presidente.della.repubblica:2011-05-19;117|Art. 6.|1.|decreto.legge:1987-09-11;374|[2, 0, 0, 0]||article-repealed",
+     "group": "decreto.legge:1987-09-11;374|[2, 0, 0, 0]|",
+     "id": "S038011",
+     "verdict": "confirmed",
+     "note": "the note reports the judgment that struck down the repealing decree"
+    },
+    {
      "key": "decreto.legge:2010-12-29;225|Art. 2.|9-ter.|legge:2009-05-05;42|[23, 0, 0, 0]||article-repealed",
      "group": "legge:2009-05-05;42|[23, 0, 0, 0]|",
-     "id": "S038607",
+     "id": "S037948",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1992-12-23;498|Art. 9.|9.|legge:1967-08-14;800|[20, 0, 0, 0]||article-repealed",
      "group": "legge:1967-08-14;800|[20, 0, 0, 0]|",
-     "id": "S028228",
+     "id": "S027536",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1983-02-28;55|Art. 20.||decreto.del.presidente.della.repubblica:1973-09-29;601|[6, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1973-09-29;601|[6, 0, 0, 0]|",
-     "id": "S023899",
+     "id": "S023267",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:2000-08-18;267|Articolo 81|1.|decreto.legislativo:2000-08-18;267|[22, 0, 0, 0]|[1, 1]|article-repealed",
      "group": "decreto.legislativo:2000-08-18;267|[22, 0, 0, 0]|[1, 1]",
-     "id": "S033606",
+     "id": "S032960",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.del.consiglio.dei.ministri:1994-05-06;565|Art. 65|4.|decreto.legge:1987-09-11;374|[2, 0, 0, 0]|[3, 1]|article-repealed",
      "group": "decreto.legge:1987-09-11;374|[2, 0, 0, 0]|[3, 1]",
-     "id": "S029373",
+     "id": "S028674",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2008-06-25;112|Art. 77-bis.|32.|decreto.legge:2008-05-27;93|[1, 0, 0, 0]|[4, 1]|article-repealed",
      "group": "decreto.legge:2008-05-27;93|[1, 0, 0, 0]|[4, 1]",
-     "id": "S037732",
+     "id": "S037094",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:1996-06-29;367|Art. 22.|2-decies.|legge:1967-08-14;800|[25, 0, 0, 0]||article-repealed",
      "group": "legge:1967-08-14;800|[25, 0, 0, 0]|",
-     "id": "S030394",
+     "id": "S029709",
      "verdict": "confirmed",
      "note": "the note reports the judgment that struck down the repealing decree; the comma names the article for the staff plans approved under it"
     },
     {
      "key": "decreto.del.presidente.del.consiglio.dei.ministri:1997-10-28;405|Art. 4.|4.|legge:1988-08-23;400|[37, 0, 0, 0]||article-repealed",
      "group": "legge:1988-08-23;400|[37, 0, 0, 0]|",
-     "id": "S031384",
+     "id": "S030712",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2009-05-05;42|Art. 12.|1.|decreto.legge:2008-05-27;93|[1, 0, 0, 0]||article-repealed",
      "group": "decreto.legge:2008-05-27;93|[1, 0, 0, 0]|",
-     "id": "S037912",
+     "id": "S037276",
      "verdict": "confirmed",
      "note": ""
     }
@@ -3913,43 +3970,43 @@
     {
      "key": "decreto.del.presidente.del.consiglio.dei.ministri:1990-02-13;110|Art. 5.|7.|legge:1988-08-23;400|[31, 0, 0, 0]|[3, 1]|comma-repealed",
      "group": "legge:1988-08-23;400|[31, 0, 0, 0]|[3, 1]",
-     "id": "S026535",
+     "id": "S025848",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1989-07-19;366|Art. 9.|7.|legge:1988-08-23;400|[31, 0, 0, 0]|[2, 1]|comma-repealed",
      "group": "legge:1988-08-23;400|[31, 0, 0, 0]|[2, 1]",
-     "id": "S026333",
+     "id": "S025649",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1994-01-25;144|Art. 7.|1.|legge:1988-08-23;400|[29, 0, 0, 0]|[3, 1]|comma-repealed",
      "group": "legge:1988-08-23;400|[29, 0, 0, 0]|[3, 1]",
-     "id": "S029032",
+     "id": "S028337",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2001-12-28;448|Art. 76.|1.|legge:2000-12-23;388|[33, 0, 0, 0]|[3, 1]|comma-repealed",
      "group": "legge:2000-12-23;388|[33, 0, 0, 0]|[3, 1]",
-     "id": "S034676",
+     "id": "S034038",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1993-01-18;9|Art. 6.|5.|legge:1987-11-19;476|[4, 0, 0, 0]|[3, 1]|comma-repealed",
      "group": "legge:1987-11-19;476|[4, 0, 0, 0]|[3, 1]",
-     "id": "S028428",
+     "id": "S027737",
      "verdict": "confirmed",
      "note": ""
     }
    ]
   },
   "expired:act-repealed": {
-   "population_rows": 2760,
-   "population_groups": 586,
+   "population_rows": 2752,
+   "population_groups": 583,
    "read": 40,
    "confirmed": 39,
    "wilson95_lower": 0.871,
@@ -3957,285 +4014,291 @@
     {
      "key": "decreto.legislativo:1948-05-07;1057|Art. 10.||decreto.legislativo.del.capo.provvisorio.dello.stato:1946-09-13;241|[4, 0, 0, 0]||act-repealed",
      "group": "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-09-13;241|[4, 0, 0, 0]|",
-     "id": "S005513",
+     "id": "S005529",
      "verdict": "confirmed",
      "note": "a month from the publication of the decree of 1948 to ask for the shares back"
     },
     {
      "key": "regio.decreto:1930-05-15;861|Art. 1.||regio.decreto:1926-07-01;1130|||act-repealed",
      "group": "regio.decreto:1926-07-01;1130||",
-     "id": "S002866",
+     "id": "S002874",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1962-12-29;1745|Art. 19.||decreto.del.presidente.della.repubblica:1953-06-25;492|||act-repealed",
      "group": "decreto.del.presidente.della.repubblica:1953-06-25;492||",
-     "id": "S013657",
+     "id": "S013271",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-10-31;485|Art. 2.||regio.decreto:1928-01-22;110|||act-repealed",
      "group": "regio.decreto:1928-01-22;110||",
-     "id": "S004549",
+     "id": "S004578",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:2000-02-28;81|Art. 8.|1.|decreto.legislativo:1997-12-23;469|[4, 0, 0, 0]|[1, 1]|act-repealed",
      "group": "decreto.legislativo:1997-12-23;469|[4, 0, 0, 0]|[1, 1]",
-     "id": "S033360",
+     "id": "S032713",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1977-08-08;556|Art. 15.||legge:1970-07-03;483|[3, 0, 0, 0]||act-repealed",
      "group": "legge:1970-07-03;483|[3, 0, 0, 0]|",
-     "id": "S021621",
+     "id": "S020991",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1964-07-29;654|Art. 4.||decreto.del.presidente.della.repubblica:1961-12-21;1339|||act-repealed",
      "group": "decreto.del.presidente.della.repubblica:1961-12-21;1339||",
-     "id": "S014860",
+     "id": "S014465",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo.luogotenenziale:1946-02-22;106|Art. 2.||regio.decreto:1929-03-25;562|||act-repealed",
      "group": "regio.decreto:1929-03-25;562||",
-     "id": "S004303",
+     "id": "S004325",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1952-05-17;608|Art. 1.||regio.decreto:1942-06-27;962|[1, 0, 0, 0]||act-repealed",
      "group": "regio.decreto:1942-06-27;962|[1, 0, 0, 0]|",
-     "id": "S007307",
+     "id": "S007311",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1965-03-18;653|Art. 1.||legge:1964-06-27;452|[3, 0, 0, 0]||act-repealed",
      "group": "legge:1964-06-27;452|[3, 0, 0, 0]|",
-     "id": "S015354",
+     "id": "S014933",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo.luogotenenziale:1945-12-22;863|Art. 2.||regio.decreto:1928-04-15;952|||act-repealed",
      "group": "regio.decreto:1928-04-15;952||",
-     "id": "S004275",
+     "id": "S004297",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo.luogotenenziale:1945-08-10;506|Art. 1.||decreto.legislativo.luogotenenziale:1944-10-05;249|[1, 0, 0, 0]||act-repealed",
      "group": "decreto.legislativo.luogotenenziale:1944-10-05;249|[1, 0, 0, 0]|",
-     "id": "S004233",
+     "id": "S004255",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1987-05-18;269|Art. 92.|1.|legge:1982-03-04;65|[13, 0, 0, 0]||act-repealed",
      "group": "legge:1982-03-04;65|[13, 0, 0, 0]|",
-     "id": "S025265",
+     "id": "S024646",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-11-11;406|Art. 2.||regio.decreto:1928-03-29;803|||act-repealed",
      "group": "regio.decreto:1928-03-29;803||",
-     "id": "S004553",
+     "id": "S004582",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.luogotenenziale:1916-02-13;321|Art. 67||legge:1914-07-16;679|[50, 0, 0, 0]||act-repealed",
      "group": "legge:1914-07-16;679|[50, 0, 0, 0]|",
-     "id": "S001087",
+     "id": "S001090",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1994-04-18;420|Art. 8.|1.|decreto.ministeriale:1993-03-26;329|||act-repealed",
      "group": "decreto.ministeriale:1993-03-26;329||",
-     "id": "S029293",
+     "id": "S028595",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1987-05-18;269|Art. 104.|1.|decreto.del.presidente.della.repubblica:1981-03-06;141|||act-repealed",
      "group": "decreto.del.presidente.della.repubblica:1981-03-06;141||",
-     "id": "S025257",
+     "id": "S024638",
      "verdict": "uncertain",
      "note": "the act carries a staff agreement for 1985-87, but this comma grants a flight allowance from 31 December 1987 with no end"
     },
     {
      "key": "legge:1967-05-03;310|Art. 4.||legge:1963-02-09;78|||act-repealed",
      "group": "legge:1963-02-09;78||",
-     "id": "S016405",
+     "id": "S015931",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1984-03-15;52|Art. 2||legge:1982-03-04;65|[4, 0, 0, 0]||act-repealed",
      "group": "legge:1982-03-04;65|[4, 0, 0, 0]|",
-     "id": "S024140",
+     "id": "S023507",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1984-01-21;4|Art. 2.|1.|decreto.legge:1982-03-24;91|[2, 0, 0, 0]||act-repealed",
      "group": "decreto.legge:1982-03-24;91|[2, 0, 0, 0]|",
-     "id": "S024129",
+     "id": "S023496",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1952-05-14;488|Art. 4.||legge:1950-10-21;841|[8, 0, 0, 0]||act-repealed",
      "group": "legge:1950-10-21;841|[8, 0, 0, 0]|",
-     "id": "S007295",
+     "id": "S007299",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1989-04-03;126|Art. 1.|2.|legge:1934-02-05;305|[9, 0, 0, 0]||act-repealed",
      "group": "legge:1934-02-05;305|[9, 0, 0, 0]|",
-     "id": "S026244",
+     "id": "S025559",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1990-12-15;395|Art. 26.|1.|legge:1968-04-02;408|[2, 0, 0, 0]||act-repealed",
      "group": "legge:1968-04-02;408|[2, 0, 0, 0]|",
-     "id": "S026988",
-     "verdict": "confirmed",
-     "note": ""
-    },
-    {
-     "key": "decreto.legge:1987-01-26;8|Art. 6.|14-quinquies.|decreto.del.presidente.della.repubblica:1979-12-18;696|||act-repealed",
-     "group": "decreto.del.presidente.della.repubblica:1979-12-18;696||",
-     "id": "S025154",
+     "id": "S026305",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1955-12-14;1296|Art. 1.||regio.decreto.legislativo:1946-05-30;538|||act-repealed",
      "group": "regio.decreto.legislativo:1946-05-30;538||",
-     "id": "S009440",
+     "id": "S009379",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:1948-04-09;445|Articolo unico.||decreto.legislativo.del.capo.provvisorio.dello.stato:1947-11-12;1590|||act-repealed",
      "group": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-11-12;1590||",
-     "id": "S005327",
+     "id": "S005347",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1996-02-06;52|Art. 13.|1.|regio.decreto:1925-01-11;356|||act-repealed",
      "group": "regio.decreto:1925-01-11;356||",
-     "id": "S030266",
+     "id": "S029579",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1994-02-22;146|Art. 40.|1.|legge:1989-03-09;86|[9, 0, 0, 0]||act-repealed",
      "group": "legge:1989-03-09;86|[9, 0, 0, 0]|",
-     "id": "S029126",
+     "id": "S028428",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2008-02-25;34|Art. 14.||decreto.legislativo:2005-08-19;214|||act-repealed",
      "group": "decreto.legislativo:2005-08-19;214||",
-     "id": "S037592",
+     "id": "S036953",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "regio.decreto.legislativo:1946-05-17;549|Art. 2.||regio.decreto:1928-01-29;185|||act-repealed",
      "group": "regio.decreto:1928-01-29;185||",
-     "id": "S004385",
+     "id": "S004409",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1994-01-28;84|Art. 21.|1.|legge:1960-10-23;1369|[1, 0, 0, 0]||act-repealed",
      "group": "legge:1960-10-23;1369|[1, 0, 0, 0]|",
-     "id": "S029066",
+     "id": "S028368",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo.presidenziale:1946-06-26;18|Art. 1.||decreto.legislativo.luogotenenziale:1946-02-01;89|[1, 0, 0, 0]||act-repealed",
      "group": "decreto.legislativo.luogotenenziale:1946-02-01;89|[1, 0, 0, 0]|",
-     "id": "S004434",
+     "id": "S004458",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo.luogotenenziale:1946-02-01;61|Art. 2.||regio.decreto:1928-05-31;1515|||act-repealed",
      "group": "regio.decreto:1928-05-31;1515||",
-     "id": "S004296",
+     "id": "S004318",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:1948-04-16;788|Art. 2.||decreto.legislativo.del.capo.provvisorio.dello.stato:1947-09-08;921|||act-repealed",
      "group": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-09-08;921||",
-     "id": "S005412",
+     "id": "S005432",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1974-05-02;115|Art. 24.||legge:1963-02-14;60|||act-repealed",
      "group": "legge:1963-02-14;60||",
-     "id": "S020333",
+     "id": "S019683",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2003-10-31;306|Art. 12.|1.|legge:1996-12-31;675|||act-repealed",
      "group": "legge:1996-12-31;675||",
-     "id": "S035709",
+     "id": "S035074",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-11-11;451|Art. 2.||regio.decreto:1928-02-09;228|||act-repealed",
      "group": "regio.decreto:1928-02-09;228||",
-     "id": "S004557",
+     "id": "S004586",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:1948-04-08;274|Art. 5.||regio.decreto.legge:1937-01-11;3|||act-repealed",
      "group": "regio.decreto.legge:1937-01-11;3||",
-     "id": "S005308",
+     "id": "S005328",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-02-01;72|Articolo unico.||legge:1937-06-07;913|[8, 0, 0, 0]||act-repealed",
      "group": "legge:1937-06-07;913|[8, 0, 0, 0]|",
-     "id": "S004644",
+     "id": "S004672",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:1948-03-20;1096|Art. 1.||regio.decreto.legge:1936-02-24;455|[6, 0, 0, 0]||act-repealed",
      "group": "regio.decreto.legge:1936-02-24;455|[6, 0, 0, 0]|",
-     "id": "S005184",
+     "id": "S005206",
      "verdict": "confirmed",
      "note": "termine di 180 giorni dal 1948 per la documentazione dei premi all'esportazione serica 1936-1945, a pena di decadenza: scaduto"
+    },
+    {
+     "key": "decreto.legislativo:1948-04-16;509|Art. 1.||decreto.legislativo.luogotenenziale:1946-05-08;354|[5, 0, 0, 0]||act-repealed",
+     "group": "decreto.legislativo.luogotenenziale:1946-05-08;354|[5, 0, 0, 0]|",
+     "id": "S005422",
+     "verdict": "confirmed",
+     "note": ""
     }
    ],
    "read_before": [
+    {
+     "key": "decreto.legge:1987-01-26;8|Art. 6.|14-quinquies.|decreto.del.presidente.della.repubblica:1979-12-18;696|||act-repealed",
+     "id": "S025154",
+     "verdict": "confirmed",
+     "note": ""
+    },
     {
      "key": "decreto.legge:2013-06-28;76|Art. 2.|2.|decreto.legislativo:2011-09-14;167|[4, 0, 0, 0]||act-repealed",
      "id": "S038858",
@@ -4269,291 +4332,291 @@
    ]
   },
   "expired:article-repealed": {
-   "population_rows": 196,
-   "population_groups": 142,
+   "population_rows": 199,
+   "population_groups": 144,
    "read": 40,
-   "confirmed": 36,
-   "wilson95_lower": 0.769,
+   "confirmed": 37,
+   "wilson95_lower": 0.801,
    "rows": [
+    {
+     "key": "decreto.legge:2021-08-06;111|Art. 6.|1.|decreto.legge:2021-04-22;52|[9, 3, 0, 0]||article-repealed",
+     "group": "decreto.legge:2021-04-22;52|[9, 3, 0, 0]|",
+     "id": "S040414",
+     "verdict": "confirmed",
+     "note": ""
+    },
     {
      "key": "legge:1984-06-15;246|Art. 6.||legge:1982-10-06;752|[9, 0, 0, 0]||article-repealed",
      "group": "legge:1982-10-06;752|[9, 0, 0, 0]|",
-     "id": "S024194",
+     "id": "S023562",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1978-08-05;457|Art. 57.||legge:1978-08-05;457|[15, 0, 0, 0]||article-repealed",
      "group": "legge:1978-08-05;457|[15, 0, 0, 0]|",
-     "id": "S022124",
+     "id": "S021496",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1993-10-05;398|Art. 14.|3.|legge:1865-03-20;2248|[337, 0, 0, 0]|[2, 1]|article-repealed",
      "group": "legge:1865-03-20;2248|[337, 0, 0, 0]|[2, 1]",
-     "id": "S028780",
+     "id": "S028084",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1987-05-18;269|Art. 49.|2.|decreto.legge:1981-06-06;283|[2, 0, 0, 0]||article-repealed",
      "group": "decreto.legge:1981-06-06;283|[2, 0, 0, 0]|",
-     "id": "S025262",
+     "id": "S024643",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
+     "key": "legge:1981-03-23;93|Art. 7.||legge:1971-12-03;1102|[4, 0, 0, 0]||article-repealed",
+     "group": "legge:1971-12-03;1102|[4, 0, 0, 0]|",
+     "id": "S022379",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1954-03-27;231|Art. 25||regio.decreto:1942-03-16;262|[2408, 0, 0, 0]||article-repealed",
      "group": "regio.decreto:1942-03-16;262|[2408, 0, 0, 0]|",
-     "id": "S008705",
+     "id": "S008681",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1987-02-06;16|Art. 17.|2.|regio.decreto:1923-11-18;2440|[36, 0, 0, 0]||article-repealed",
      "group": "regio.decreto:1923-11-18;2440|[36, 0, 0, 0]|",
-     "id": "S025162",
+     "id": "S024545",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1996-10-23;551|Art. 1.|2.|legge:1990-12-15;396|[2, 0, 0, 0]|[1, 1]|article-repealed",
      "group": "legge:1990-12-15;396|[2, 0, 0, 0]|[1, 1]",
-     "id": "S030594",
+     "id": "S029911",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1952-06-05;656|Art. 101||decreto.del.presidente.della.repubblica:1952-06-05;656|[14, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1952-06-05;656|[14, 0, 0, 0]|",
-     "id": "S007349",
+     "id": "S007352",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1993-12-30;557|Art. 9.|9.|legge:1977-01-28;10|[11, 0, 0, 0]||article-repealed",
      "group": "legge:1977-01-28;10|[11, 0, 0, 0]|",
-     "id": "S028989",
+     "id": "S028297",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2005-01-31;7|Art. 4.|2.|decreto.legge:1996-10-01;510|[1, 0, 0, 0]||article-repealed",
      "group": "decreto.legge:1996-10-01;510|[1, 0, 0, 0]|",
-     "id": "S036270",
+     "id": "S035640",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1974-12-20;684|Art. 6.||legge:1974-12-20;684|[1, 0, 0, 0]||article-repealed",
      "group": "legge:1974-12-20;684|[1, 0, 0, 0]|",
-     "id": "S020466",
+     "id": "S019829",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1993-08-30;331|Art. 62-bis.|1.|decreto.legge:1989-03-02;69|[11, 0, 0, 0]||article-repealed",
      "group": "decreto.legge:1989-03-02;69|[11, 0, 0, 0]|",
-     "id": "S028743",
+     "id": "S028047",
      "verdict": "uncertain",
      "note": "the term to draw up the sector studies ran out in 1995, but the studies stayed the basis of assessment for years after"
     },
     {
      "key": "legge:1980-12-22;882|Art. 9.||decreto.del.presidente.della.repubblica:1972-10-26;633|[44, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1972-10-26;633|[44, 0, 0, 0]|",
-     "id": "S022925",
+     "id": "S022294",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1986-02-01;13|Art. 15.|3.|legge:1983-03-29;93|[12, 0, 0, 0]||article-repealed",
      "group": "legge:1983-03-29;93|[12, 0, 0, 0]|",
-     "id": "S024664",
+     "id": "S024039",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2003-12-24;354|Art. 2.|1.|regio.decreto:1941-01-30;12|[42, 5, 0, 0]||article-repealed",
      "group": "regio.decreto:1941-01-30;12|[42, 5, 0, 0]|",
-     "id": "S035756",
+     "id": "S035122",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:2000-10-10;333|Art. 13.|1.|legge:1987-02-28;56|[25, 0, 0, 0]||article-repealed",
      "group": "legge:1987-02-28;56|[25, 0, 0, 0]|",
-     "id": "S033701",
+     "id": "S033058",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1982-08-12;569|Art. 6.||legge:1981-04-01;121|[52, 0, 0, 0]||article-repealed",
      "group": "legge:1981-04-01;121|[52, 0, 0, 0]|",
-     "id": "S023749",
+     "id": "S023115",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1987-05-18;269|Art. 66.|1.|decreto.del.presidente.della.repubblica:1973-03-29;156|[100, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1973-03-29;156|[100, 0, 0, 0]|",
-     "id": "S025264",
+     "id": "S024645",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1980-04-24;146|Art. 32.||decreto.del.presidente.della.repubblica:1978-12-23;915|[74, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1978-12-23;915|[74, 0, 0, 0]|",
-     "id": "S022584",
+     "id": "S021957",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1967-01-05;18|Art. 212.||decreto.del.presidente.della.repubblica:1967-01-05;18|[60, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1967-01-05;18|[60, 0, 0, 0]|",
-     "id": "S016229",
+     "id": "S015756",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1987-05-18;269|Art. 1||legge:1983-03-29;93|[11, 0, 0, 0]|[5, 1]|article-repealed",
      "group": "legge:1983-03-29;93|[11, 0, 0, 0]|[5, 1]",
-     "id": "S025256",
+     "id": "S024637",
      "verdict": "uncertain",
      "note": "the code on strikes annexed to the staff agreement for 1985-1987: the agreement has run its course, but the sentence, on the limits of the right to strike, names no term of its own"
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1986-02-01;13|Art. 21.|1.|legge:1983-03-29;93|[11, 0, 0, 0]|[4, 1]|article-repealed",
      "group": "legge:1983-03-29;93|[11, 0, 0, 0]|[4, 1]",
-     "id": "S024667",
+     "id": "S024042",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1997-05-19;129|Art. 3.|2.|legge:1991-07-23;223|[7, 0, 0, 0]|[7, 1]|article-repealed",
      "group": "legge:1991-07-23;223|[7, 0, 0, 0]|[7, 1]",
-     "id": "S031063",
+     "id": "S030391",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1979-03-31;94|Art. 8.||decreto.del.presidente.della.repubblica:1972-10-26;633|[58, 0, 0, 0]|[4, 1]|article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1972-10-26;633|[58, 0, 0, 0]|[4, 1]",
-     "id": "S022363",
+     "id": "S021733",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1967-01-05;18|Art. 212.||decreto.del.presidente.della.repubblica:1967-01-05;18|[61, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1967-01-05;18|[61, 0, 0, 0]|",
-     "id": "S016230",
+     "id": "S015757",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto:1993-02-17;142|Art. 2.|4.|legge:1991-07-23;223|[7, 0, 0, 0]|[2, 1]|article-repealed",
      "group": "legge:1991-07-23;223|[7, 0, 0, 0]|[2, 1]",
-     "id": "S028487",
+     "id": "S027795",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1986-10-28;730|Art. 8.|8.|legge:1981-05-14;219|[21, 0, 0, 0]||article-repealed",
      "group": "legge:1981-05-14;219|[21, 0, 0, 0]|",
-     "id": "S024976",
+     "id": "S024348",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1992-07-11;333|Art. 8.|5.|decreto.del.presidente.della.repubblica:1973-09-29;600|[49, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1973-09-29;600|[49, 0, 0, 0]|",
-     "id": "S027985",
+     "id": "S027307",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1999-11-24;468|Art. 24.|1.|legge:1991-11-21;374|[9, 0, 0, 0]||article-repealed",
      "group": "legge:1991-11-21;374|[9, 0, 0, 0]|",
-     "id": "S033149",
+     "id": "S032501",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2000-12-23;388|Art. 53.|18.|decreto.legislativo:1993-11-15;507|[25, 0, 0, 0]||article-repealed",
      "group": "decreto.legislativo:1993-11-15;507|[25, 0, 0, 0]|",
-     "id": "S033948",
+     "id": "S033305",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2015-12-28;208|Art. 1.|610.|legge:1991-11-21;374|[7, 0, 0, 0]|[1, 1]|article-repealed",
      "group": "legge:1991-11-21;374|[7, 0, 0, 0]|[1, 1]",
-     "id": "S039836",
+     "id": "S039148",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2000-12-23;388|Art. 53.|18.|decreto.legislativo:1993-11-15;507|[52, 0, 0, 0]||article-repealed",
      "group": "decreto.legislativo:1993-11-15;507|[52, 0, 0, 0]|",
-     "id": "S033949",
+     "id": "S033306",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2006-12-28;300|Art. 6.|5.|legge:2005-03-31;56|[1, 0, 0, 0]|[10, 1]|article-repealed",
      "group": "legge:2005-03-31;56|[1, 0, 0, 0]|[10, 1]",
-     "id": "S037136",
+     "id": "S036506",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:2001-03-19;69|Art. 47.|2.|decreto.legislativo:2001-03-19;69|[7, 0, 0, 0]|[8, 1]|article-repealed",
      "group": "decreto.legislativo:2001-03-19;69|[7, 0, 0, 0]|[8, 1]",
-     "id": "S034196",
+     "id": "S033557",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1990-08-06;223|Art. 34.|1.|decreto.del.presidente.della.repubblica:1957-01-10;3|[380, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1957-01-10;3|[380, 0, 0, 0]|",
-     "id": "S026788",
+     "id": "S026114",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1952-06-05;656|Art. 101||decreto.del.presidente.della.repubblica:1952-06-05;656|[45, 0, 0, 0]||article-repealed",
      "group": "decreto.del.presidente.della.repubblica:1952-06-05;656|[45, 0, 0, 0]|",
-     "id": "S007350",
+     "id": "S007353",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1984-06-15;246|Art. 6.||legge:1982-10-06;752|[15, 0, 0, 0]||article-repealed",
      "group": "legge:1982-10-06;752|[15, 0, 0, 0]|",
-     "id": "S024195",
+     "id": "S023563",
      "verdict": "confirmed",
      "note": "prima applicazione: contributi per le spese sostenute fino al 31 dicembre 1983, nel limite di 90 miliardi; la data delimita le spese, non è un termine, ma la norma è esaurita"
     },
     {
      "key": "decreto.legge:1986-02-06;20|Art. 1.|3.|legge:1977-08-12;675|[4, 0, 0, 0]|[1, 1]|article-repealed",
      "group": "legge:1977-08-12;675|[4, 0, 0, 0]|[1, 1]",
-     "id": "S024673",
+     "id": "S024048",
      "verdict": "false positive",
      "note": "the date marks the loans granted by 20 December 1985, a class, not the end of the rule"
-    },
-    {
-     "key": "decreto.legge:2013-04-08;35|Art. 3.|4.|legge:1970-05-16;281|[10, 0, 0, 0]|[2, 1]|article-repealed",
-     "group": "legge:1970-05-16;281|[10, 0, 0, 0]|[2, 1]",
-     "id": "S039231",
-     "verdict": "confirmed",
-     "note": "istanze di anticipazione di liquidità da trasmettere entro il 31 maggio e il 15 dicembre 2013: termini scaduti"
-    },
-    {
-     "key": "decreto:1988-07-11;350|Art. 4.|2.|legge:1966-07-13;559|[18, 0, 0, 0]||article-repealed",
-     "group": "legge:1966-07-13;559|[18, 0, 0, 0]|",
-     "id": "S025870",
-     "verdict": "false positive",
-     "note": "il termine di sessanta giorni riguarda la stipula delle convenzioni; l'intervento dell'Istituto ai prezzi fissati dalla commissione dell'art. 18 resta regolato dalla norma"
     }
    ],
    "read_before": [
@@ -4580,6 +4643,18 @@
      "id": "S031365",
      "verdict": "confirmed",
      "note": ""
+    },
+    {
+     "key": "decreto.legge:2013-04-08;35|Art. 3.|4.|legge:1970-05-16;281|[10, 0, 0, 0]|[2, 1]|article-repealed",
+     "id": "S039231",
+     "verdict": "confirmed",
+     "note": "istanze di anticipazione di liquidità da trasmettere entro il 31 maggio e il 15 dicembre 2013: termini scaduti"
+    },
+    {
+     "key": "decreto:1988-07-11;350|Art. 4.|2.|legge:1966-07-13;559|[18, 0, 0, 0]||article-repealed",
+     "id": "S025870",
+     "verdict": "false positive",
+     "note": "il termine di sessanta giorni riguarda la stipula delle convenzioni; l'intervento dell'Istituto ai prezzi fissati dalla commissione dell'art. 18 resta regolato dalla norma"
     },
     {
      "key": "decreto:1990-03-06;182|Art. 1.|1.|legge:1982-10-06;752|[15, 0, 0, 0]||article-repealed",
@@ -4626,170 +4701,177 @@
    ]
   },
   "expired:comma-repealed": {
-   "population_rows": 24,
-   "population_groups": 23,
-   "read": 23,
+   "population_rows": 25,
+   "population_groups": 24,
+   "read": 24,
    "confirmed": 22,
-   "wilson95_lower": 0.79,
+   "wilson95_lower": 0.742,
    "rows": [
     {
      "key": "legge:2007-12-24;247|Art. 1.|84.|decreto.legge:2005-03-14;35|[13, 0, 0, 0]|[10, 1]|comma-repealed",
      "group": "decreto.legge:2005-03-14;35|[13, 0, 0, 0]|[10, 1]",
-     "id": "S037530",
+     "id": "S036892",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2009-12-23;191|Art. 2.|134.|legge:1991-07-23;223|[25, 0, 0, 0]|[9, 1]|comma-repealed",
      "group": "legge:1991-07-23;223|[25, 0, 0, 0]|[9, 1]",
-     "id": "S038054",
+     "id": "S037410",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:1997-11-21;461|Art. 15.|6.|decreto.legge:1983-09-30;512|[11, 2, 0, 0]|[3, 1]|comma-repealed",
      "group": "decreto.legge:1983-09-30;512|[11, 2, 0, 0]|[3, 1]",
-     "id": "S031421",
+     "id": "S030749",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2009-12-30;195|Art. 15.|1.|decreto.legge:2008-06-25;112|[72, 0, 0, 0]|[1, 1]|comma-repealed",
      "group": "decreto.legge:2008-06-25;112|[72, 0, 0, 0]|[1, 1]",
-     "id": "S038130",
+     "id": "S037481",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1995-06-28;250|Art. 1.|22.|decreto.legge:1987-12-29;534|[7, 0, 0, 0]|[4, 1]|comma-repealed",
      "group": "decreto.legge:1987-12-29;534|[7, 0, 0, 0]|[4, 1]",
-     "id": "S029942",
+     "id": "S029253",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2020-05-19;34|Art. 253.|4.|decreto.legge:2020-05-19;34|[247, 0, 0, 0]|[3, 1]|comma-repealed",
      "group": "decreto.legge:2020-05-19;34|[247, 0, 0, 0]|[3, 1]",
-     "id": "S040898",
+     "id": "S040143",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2012-06-22;83|Art. 67-ter.|5.|decreto.legge:2013-08-31;101|[4, 0, 0, 0]|[4, 1]|comma-repealed",
      "group": "decreto.legge:2013-08-31;101|[4, 0, 0, 0]|[4, 1]",
-     "id": "S039034",
+     "id": "S038362",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2018-07-12;87|Art. 12-bis.|1.|decreto.legge:2013-12-23;145|[12, 0, 0, 0]|[7, 2]|comma-repealed",
      "group": "decreto.legge:2013-12-23;145|[12, 0, 0, 0]|[7, 2]",
-     "id": "S040500",
+     "id": "S039783",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1999-07-28;266|Art. 4.|1.|legge:1990-12-22;401|[17, 0, 0, 0]|[1, 1]|comma-repealed",
      "group": "legge:1990-12-22;401|[17, 0, 0, 0]|[1, 1]",
-     "id": "S032870",
+     "id": "S032208",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1996-07-01;347|Art. 4.|2.|legge:1993-12-24;537|[3, 0, 0, 0]|[23, 1]|comma-repealed",
      "group": "legge:1993-12-24;537|[3, 0, 0, 0]|[23, 1]",
-     "id": "S030403",
+     "id": "S029718",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2005-01-31;7|Art. 1.|1.|legge:2004-12-30;311|[1, 0, 0, 0]|[105, 1]|comma-repealed",
      "group": "legge:2004-12-30;311|[1, 0, 0, 0]|[105, 1]",
-     "id": "S036263",
+     "id": "S035634",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2015-06-19;78|Art. 8.|13-bis.|decreto.legge:2011-12-06;201|[13, 0, 0, 0]|[5, 1]|comma-repealed",
      "group": "decreto.legge:2011-12-06;201|[13, 0, 0, 0]|[5, 1]",
-     "id": "S039709",
+     "id": "S039024",
      "verdict": "confirmed",
      "note": ""
     },
     {
+     "key": "decreto.legge:2012-06-06;74|Art. 8.|3.|decreto.legge:2011-12-06;201|[13, 0, 0, 0]|[11, 1]|comma-repealed",
+     "group": "decreto.legge:2011-12-06;201|[13, 0, 0, 0]|[11, 1]",
+     "id": "S038329",
+     "verdict": "uncertain",
+     "note": "the terms are in other sentences of the comma; the one with the reference, on the State's share of a tax for one municipality, names no year"
+    },
+    {
      "key": "legge:2007-12-24;247|Art. 1.|84.|decreto.legge:2005-03-14;35|[13, 0, 0, 0]|[7, 1]|comma-repealed",
      "group": "decreto.legge:2005-03-14;35|[13, 0, 0, 0]|[7, 1]",
-     "id": "S037529",
+     "id": "S036891",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.del.presidente.della.repubblica:1988-05-24;203|Art. 16.|1.|legge:1986-07-08;349|[2, 0, 0, 0]|[2, 1]|comma-repealed",
      "group": "legge:1986-07-08;349|[2, 0, 0, 0]|[2, 1]",
-     "id": "S025802",
+     "id": "S025121",
      "verdict": "uncertain",
      "note": "the term to set the fuel characteristics ran out in 1988, but the characteristics so set are a standing rule"
     },
     {
      "key": "legge:2015-07-09;114|Art. 6.|1.|decreto.legislativo:2014-12-15;188|[1, 0, 0, 0]|[5, 1]|comma-repealed",
      "group": "decreto.legislativo:2014-12-15;188|[1, 0, 0, 0]|[5, 1]",
-     "id": "S039725",
+     "id": "S039038",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2000-12-23;388|Art. 153.|4.|legge:1990-08-07;250|[3, 0, 0, 0]|[10, 1]|comma-repealed",
      "group": "legge:1990-08-07;250|[3, 0, 0, 0]|[10, 1]",
-     "id": "S033927",
+     "id": "S033284",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2022-12-29;198|Art. 10.|8.|decreto.legge:2012-06-22;83|[27, 0, 0, 0]|[8, 2]|comma-repealed",
      "group": "decreto.legge:2012-06-22;83|[27, 0, 0, 0]|[8, 2]",
-     "id": "S041481",
+     "id": "S040687",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:1995-03-29;96|Art. 4.|1.|legge:1991-12-06;394|[35, 0, 0, 0]|[4, 1]|comma-repealed",
      "group": "legge:1991-12-06;394|[35, 0, 0, 0]|[4, 1]",
-     "id": "S029834",
+     "id": "S029145",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:1997-12-27;449|Art. 60.|1.|legge:1996-12-23;662|[1, 0, 0, 0]|[249, 1]|comma-repealed",
      "group": "legge:1996-12-23;662|[1, 0, 0, 0]|[249, 1]",
-     "id": "S031624",
+     "id": "S030953",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legislativo:2003-12-29;387|Art. 20.|8.|decreto.legislativo:1999-03-16;79|[11, 0, 0, 0]|[5, 1]|comma-repealed",
      "group": "decreto.legislativo:1999-03-16;79|[11, 0, 0, 0]|[5, 1]",
-     "id": "S035878",
+     "id": "S035241",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2021-12-30;234|Art. 1.|82.|decreto.legge:2019-01-28;4|[6, 0, 0, 0]|[1, 1]|comma-repealed",
      "group": "decreto.legge:2019-01-28;4|[6, 0, 0, 0]|[1, 1]",
-     "id": "S041290",
+     "id": "S040514",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "decreto.legge:2023-09-19;124|Art. 8.|6.|decreto.legislativo:2023-03-31;36|[140, 0, 0, 0]|[8, 1]|comma-repealed",
      "group": "decreto.legislativo:2023-03-31;36|[140, 0, 0, 0]|[8, 1]",
-     "id": "S041606",
+     "id": "S040796",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge:2002-08-01;166|Art. 5.|4.|legge:2001-12-21;443|[1, 0, 0, 0]|[1, 1]|comma-repealed",
      "group": "legge:2001-12-21;443|[1, 0, 0, 0]|[1, 1]",
-     "id": "S035077",
+     "id": "S034442",
      "verdict": "confirmed",
      "note": ""
     }
@@ -8148,10 +8230,10 @@
   "tier": "expired",
   "n": 30,
   "seed": "heldout-20261216-r2",
-  "population_rows": 2986,
+  "population_rows": 2982,
   "population_groups": 755,
-  "eligible_rows": 711,
-  "eligible_groups": 577,
+  "eligible_rows": 704,
+  "eligible_groups": 574,
   "read": 30,
   "confirmed": 30,
   "wilson95_lower": 0.886,
@@ -8159,212 +8241,212 @@
    {
     "key": "decreto.legislativo.luogotenenziale:1946-01-24;37|Art. 2.||regio.decreto:1928-03-29;686|||act-repealed",
     "group": "regio.decreto:1928-03-29;686||",
-    "id": "S004293",
+    "id": "S004315",
     "verdict": "confirmed",
     "note": "ricostituzione del comune nel 1945-47: il limite riguarda il primo organico del comune ricostituito; il caso è chiuso"
    },
    {
     "key": "decreto.legislativo.luogotenenziale:1946-02-22;109|Art. 2.||regio.decreto:1928-03-29;805|||act-repealed",
     "group": "regio.decreto:1928-03-29;805||",
-    "id": "S004305",
+    "id": "S004327",
     "verdict": "confirmed",
     "note": "ricostituzione del comune nel 1945-47: il limite riguarda il primo organico del comune ricostituito; il caso è chiuso"
    },
    {
     "key": "legge:1950-08-10;806|Art. 1.||regio.decreto:1941-09-14;1059|||act-repealed",
     "group": "regio.decreto:1941-09-14;1059||",
-    "id": "S006531",
+    "id": "S006541",
     "verdict": "confirmed",
     "note": "nomina entro un mese dal 1950 dei vincitori dei concorsi del 1948 per i perseguitati: compito una tantum, termine scaduto"
    },
    {
     "key": "legge:1962-03-28;233|Art. 3.||legge:1955-07-01;638|[26, 0, 0, 0]|[1, 1]|act-repealed",
     "group": "legge:1955-07-01;638|[26, 0, 0, 0]|[1, 1]",
-    "id": "S013066",
+    "id": "S012723",
     "verdict": "confirmed",
     "note": "contributo aggiuntivo dal 1° gennaio 1961 al 31 dicembre 1966: scaduto"
    },
    {
     "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-12-13;538|Art. 2.||regio.decreto:1928-06-28;1702|||act-repealed",
     "group": "regio.decreto:1928-06-28;1702||",
-    "id": "S004590",
+    "id": "S004619",
     "verdict": "confirmed",
     "note": "ricostituzione del comune nel 1945-47: il limite riguarda il primo organico del comune ricostituito; il caso è chiuso"
    },
    {
     "key": "legge:1960-10-21;1368|Articolo unico.||regio.decreto.legge:1938-12-08;2073|||act-repealed",
     "group": "regio.decreto.legge:1938-12-08;2073||",
-    "id": "S012153",
+    "id": "S011896",
     "verdict": "confirmed",
     "note": "tassa portuale di Venezia prorogata fino al 31 dicembre 1984: scaduta"
    },
    {
     "key": "decreto.legge:1996-09-20;489|Art. 1.|3.|legge:1993-12-04;491|||act-repealed",
     "group": "legge:1993-12-04;491||",
-    "id": "S030524",
+    "id": "S029841",
     "verdict": "confirmed",
     "note": "assegnazione delle somme per il 1996 entro sessanta giorni: compito una tantum, termine scaduto"
    },
    {
     "key": "decreto.legge:2020-03-17;18|Art. 26.|1.|decreto.legge:2020-02-23;6|[1, 0, 0, 0]|[2, 1]|article-repealed",
     "group": "decreto.legge:2020-02-23;6|[1, 0, 0, 0]|[2, 1]",
-    "id": "S040784",
+    "id": "S040039",
     "verdict": "confirmed",
     "note": "quarantena equiparata a malattia fino al 31 dicembre 2021: scaduta"
    },
    {
     "key": "legge:1971-10-26;1099|Art. 11.||legge:1950-12-28;1055|[2, 0, 0, 0]||act-repealed",
     "group": "legge:1950-12-28;1055|[2, 0, 0, 0]|",
-    "id": "S018668",
+    "id": "S018102",
     "verdict": "confirmed",
     "note": "diploma di massaggiatore a domanda entro il termine perentorio di tre mesi dal 1971: scaduto"
    },
    {
     "key": "decreto.legislativo:1948-03-25;329|Art. 1.||decreto.legislativo.del.capo.provvisorio.dello.stato:1946-10-09;276|||act-repealed",
     "group": "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-10-09;276||",
-    "id": "S005261",
+    "id": "S005281",
     "verdict": "confirmed",
     "note": "domande tempestive se presentate non oltre il 31 dicembre 1948: scaduto"
    },
    {
     "key": "decreto.legge:2005-01-31;7|Art. 4.|2.|decreto.legislativo:1997-12-01;468|[10, 0, 0, 0]||act-repealed",
     "group": "decreto.legislativo:1997-12-01;468|[10, 0, 0, 0]|",
-    "id": "S036269",
+    "id": "S035639",
     "verdict": "confirmed",
     "note": "convenzioni prorogate non oltre il 31 dicembre 2005: scadute"
    },
    {
     "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-03-27;296|Art. 2.||regio.decreto:1928-06-28;1719|||act-repealed",
     "group": "regio.decreto:1928-06-28;1719||",
-    "id": "S004669",
+    "id": "S004697",
     "verdict": "confirmed",
     "note": "ricostituzione del comune nel 1945-47: il limite riguarda il primo organico del comune ricostituito; il caso è chiuso"
    },
    {
     "key": "legge:1950-06-09;393|Articolo unico.||decreto.legislativo.luogotenenziale:1946-03-23;214|||act-repealed",
     "group": "decreto.legislativo.luogotenenziale:1946-03-23;214||",
-    "id": "S006442",
+    "id": "S006454",
     "verdict": "confirmed",
     "note": "diritto di contingenza efficace dal 1° gennaio 1950 al 1° gennaio 1955: scaduto"
    },
    {
     "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-11-22;504|Art. 2.||regio.decreto:1928-04-09;867|||act-repealed",
     "group": "regio.decreto:1928-04-09;867||",
-    "id": "S004567",
+    "id": "S004596",
     "verdict": "confirmed",
     "note": "ricostituzione del comune nel 1945-47: il limite riguarda il primo organico del comune ricostituito; il caso è chiuso"
    },
    {
     "key": "decreto.legislativo.luogotenenziale:1946-03-29;193|Art. 2.||regio.decreto:1928-01-15;77|||act-repealed",
     "group": "regio.decreto:1928-01-15;77||",
-    "id": "S004329",
+    "id": "S004353",
     "verdict": "confirmed",
     "note": "ricostituzione del comune nel 1945-47: il limite riguarda il primo organico del comune ricostituito; il caso è chiuso"
    },
    {
     "key": "legge:1948-11-06;1473|Art. 1.||decreto.legislativo.del.capo.provvisorio.dello.stato:1947-10-12;1487|||act-repealed",
     "group": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-10-12;1487||",
-    "id": "S005728",
+    "id": "S005746",
     "verdict": "confirmed",
     "note": "efficacia del d.lgs. 1487/1947 prorogata fino al 30 giugno 1949: scaduta"
    },
    {
     "key": "decreto.legge:1993-10-09;408|Art. 3.|1.|legge:1976-05-10;319|[10, 0, 0, 0]||act-repealed",
     "group": "legge:1976-05-10;319|[10, 0, 0, 0]|",
-    "id": "S028789",
+    "id": "S028093",
     "verdict": "confirmed",
     "note": "domanda di autorizzazione allo scarico termico entro sessanta giorni dal 1993: facoltà a termine, scaduta"
    },
    {
     "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-10-31;444|Art. 1.||regio.decreto:1932-07-28;1097|||act-repealed",
     "group": "regio.decreto:1932-07-28;1097||",
-    "id": "S004547",
+    "id": "S004576",
     "verdict": "confirmed",
     "note": "i comuni di Arta e Zuglio sono ricostituiti nel 1946: la ricostituzione è avvenuta, il caso è chiuso"
    },
    {
     "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-01-21;71|Art. 2.||regio.decreto:1929-03-28;611|||act-repealed",
     "group": "regio.decreto:1929-03-28;611||",
-    "id": "S004623",
+    "id": "S004652",
     "verdict": "confirmed",
     "note": "ricostituzione del comune nel 1945-47: il limite riguarda il primo organico del comune ricostituito; il caso è chiuso"
    },
    {
     "key": "decreto.legislativo:1948-01-23;77|Art. 1.||decreto.legislativo.luogotenenziale:1945-08-21;523|||act-repealed",
     "group": "decreto.legislativo.luogotenenziale:1945-08-21;523||",
-    "id": "S005033",
+    "id": "S005056",
     "verdict": "confirmed",
     "note": "integrazione salariale per i licenziati tra il 1° gennaio e il 31 maggio 1948: la data indica una classe, non un termine, ma la classe è chiusa e il trattamento era a termine"
    },
    {
     "key": "decreto.del.presidente.della.repubblica:1967-01-05;18|Art. 212.||decreto.del.presidente.della.repubblica:1967-01-05;18|[7, 0, 0, 0]||article-repealed",
     "group": "decreto.del.presidente.della.repubblica:1967-01-05;18|[7, 0, 0, 0]|",
-    "id": "S016223",
+    "id": "S015750",
     "verdict": "confirmed",
     "note": "organizzazione del Ministero con decreti entro il 31 dicembre 1968: compito una tantum, termine scaduto"
    },
    {
+    "key": "decreto.legislativo:1948-03-07;342|Articolo unico.||decreto.legislativo.del.capo.provvisorio.dello.stato:1947-07-17;902|[1, 0, 0, 0]||act-repealed",
+    "group": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-07-17;902|[1, 0, 0, 0]|",
+    "id": "S005169",
+    "verdict": "confirmed",
+    "note": "disposizioni applicabili fino al 30 giugno 1948: scadute"
+   },
+   {
     "key": "legge:1949-07-01;437|Articolo unico.||regio.decreto.legge:1941-11-14;1231|||act-repealed",
     "group": "regio.decreto.legge:1941-11-14;1231||",
-    "id": "S006046",
+    "id": "S006065",
     "verdict": "confirmed",
     "note": "termini prorogati fino al 30 giugno 1949: scaduti"
    },
    {
     "key": "legge:1952-11-30;1844|Art. 14.||legge:1951-06-05;376|[18, 0, 0, 0]||act-repealed",
     "group": "legge:1951-06-05;376|[18, 0, 0, 0]|",
-    "id": "S007749",
+    "id": "S007744",
     "verdict": "confirmed",
     "note": "facoltà conservata per chi presenta domanda entro tre mesi dal 1952: scaduta"
    },
    {
     "key": "decreto.del.presidente.della.repubblica:1966-01-25;85|Art. 1.||decreto.del.presidente.della.repubblica:1964-12-29;1504|||act-repealed",
     "group": "decreto.del.presidente.della.repubblica:1964-12-29;1504||",
-    "id": "S015834",
+    "id": "S015369",
     "verdict": "confirmed",
     "note": "esclusione prorogata fino al 31 dicembre 1966: scaduta"
    },
    {
     "key": "legge:1955-03-31;175|Art. 1.||legge:1949-12-29;959|||act-repealed",
     "group": "legge:1949-12-29;959||",
-    "id": "S009153",
+    "id": "S009094",
     "verdict": "confirmed",
     "note": "provvidenze per il teatro non oltre il 31 dicembre 1955: scadute"
    },
    {
     "key": "decreto.legge:2020-10-28;137|Art. 17-bis.|2.|decreto.legge:2004-05-28;136|[7, 0, 0, 0]|[2, 1]|article-repealed",
     "group": "decreto.legge:2004-05-28;136|[7, 0, 0, 0]|[2, 1]",
-    "id": "S040987",
+    "id": "S040231",
     "verdict": "confirmed",
     "note": "domande entro il 7 dicembre 2020: termine scaduto"
    },
    {
     "key": "decreto.legislativo:1948-05-06;1146|Art. 1.||regio.decreto.legge:1938-02-10;528|||act-repealed",
     "group": "regio.decreto.legge:1938-02-10;528||",
-    "id": "S005503",
+    "id": "S005520",
     "verdict": "confirmed",
     "note": "riammissione a domanda entro tre mesi dal 1948: scaduta"
    },
    {
     "key": "decreto.del.presidente.della.repubblica:1954-01-12;128|Art. 1.||legge:1953-04-11;328|||act-repealed",
     "group": "legge:1953-04-11;328||",
-    "id": "S008651",
+    "id": "S008628",
     "verdict": "confirmed",
     "note": "ricostruzione della carriera su domanda entro sessanta giorni dal 1954: termine scaduto"
    },
    {
     "key": "decreto.legislativo.luogotenenziale:1945-12-22;867|Art. 2.||regio.decreto:1928-04-15;978|||act-repealed",
     "group": "regio.decreto:1928-04-15;978||",
-    "id": "S004279",
+    "id": "S004301",
     "verdict": "confirmed",
     "note": "ricostituzione del comune nel 1945-47: il limite riguarda il primo organico del comune ricostituito; il caso è chiuso"
-   },
-   {
-    "key": "decreto.legge:1996-06-20;323|Art. 4.|1.|legge:1968-01-04;15|[2, 0, 0, 0]||act-repealed",
-    "group": "legge:1968-01-04;15|[2, 0, 0, 0]|",
-    "id": "S030388",
-    "verdict": "confirmed",
-    "note": "autocertificazione da presentare entro il 30 novembre 1996: adempimento una tantum, scaduto"
    }
   ],
   "excluded_groups": [
@@ -8388,7 +8470,6 @@
    "decreto.del.presidente.della.repubblica:1976-11-09;902|[5, 0, 0, 0]|",
    "decreto.del.presidente.della.repubblica:1978-04-27;384||",
    "decreto.del.presidente.della.repubblica:1978-12-23;915|[74, 0, 0, 0]|",
-   "decreto.del.presidente.della.repubblica:1979-12-18;696||",
    "decreto.del.presidente.della.repubblica:1981-03-06;141||",
    "decreto.legge:1955-09-16;836|[11, 0, 0, 0]|",
    "decreto.legge:1970-02-03;7|[7, 0, 0, 0]|",
@@ -8401,6 +8482,7 @@
    "decreto.legge:2005-03-14;35|[13, 0, 0, 0]|[10, 1]",
    "decreto.legge:2005-03-14;35|[13, 0, 0, 0]|[7, 1]",
    "decreto.legge:2008-06-25;112|[72, 0, 0, 0]|[1, 1]",
+   "decreto.legge:2011-12-06;201|[13, 0, 0, 0]|[11, 1]",
    "decreto.legge:2011-12-06;201|[13, 0, 0, 0]|[5, 1]",
    "decreto.legge:2012-06-22;83|[27, 0, 0, 0]|[8, 2]",
    "decreto.legge:2013-08-31;101|[4, 0, 0, 0]|[4, 1]",
@@ -8408,6 +8490,7 @@
    "decreto.legge:2019-01-28;4|[6, 0, 0, 0]|[1, 1]",
    "decreto.legge:2019-01-28;4|[7, 0, 0, 0]|[3, 1]",
    "decreto.legge:2020-05-19;34|[247, 0, 0, 0]|[3, 1]",
+   "decreto.legge:2021-04-22;52|[9, 3, 0, 0]|",
    "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-09-13;241|[4, 0, 0, 0]|",
    "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-06-30;783||",
    "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-09-08;921||",
@@ -8416,6 +8499,7 @@
    "decreto.legislativo.luogotenenziale:1945-01-18;48||",
    "decreto.legislativo.luogotenenziale:1945-01-21;49|[1, 0, 0, 0]|",
    "decreto.legislativo.luogotenenziale:1946-02-01;89|[1, 0, 0, 0]|",
+   "decreto.legislativo.luogotenenziale:1946-05-08;354|[5, 0, 0, 0]|",
    "decreto.legislativo:1993-11-15;507|[25, 0, 0, 0]|",
    "decreto.legislativo:1993-11-15;507|[52, 0, 0, 0]|",
    "decreto.legislativo:1995-03-17;157||",
@@ -8447,7 +8531,6 @@
    "legge:1950-03-22;144||",
    "legge:1950-05-12;230|[5, 0, 0, 0]|",
    "legge:1950-10-21;841|[8, 0, 0, 0]|",
-   "legge:1952-05-17;619||",
    "legge:1953-04-09;310||",
    "legge:1956-03-28;168||",
    "legge:1959-07-30;623|[5, 0, 0, 0]|",
@@ -8457,11 +8540,13 @@
    "legge:1963-02-15;354||",
    "legge:1964-06-27;452|[3, 0, 0, 0]|",
    "legge:1966-07-13;559|[18, 0, 0, 0]|",
+   "legge:1968-01-04;15|[2, 0, 0, 0]|",
    "legge:1968-01-04;15||",
    "legge:1968-04-02;408|[2, 0, 0, 0]|",
    "legge:1970-05-16;281|[10, 0, 0, 0]|[2, 1]",
    "legge:1970-07-03;483|[2, 0, 0, 0]|",
    "legge:1970-07-03;483|[3, 0, 0, 0]|",
+   "legge:1971-12-03;1102|[4, 0, 0, 0]|",
    "legge:1974-12-20;684|[1, 0, 0, 0]|",
    "legge:1975-03-11;72|[2, 0, 0, 0]|",
    "legge:1977-01-28;10|[11, 0, 0, 0]|",
@@ -8661,6 +8746,12 @@
     "id": "S029498",
     "verdict": "confirmed",
     "note": ""
+   },
+   {
+    "key": "decreto.legge:1996-06-20;323|Art. 4.|1.|legge:1968-01-04;15|[2, 0, 0, 0]||act-repealed",
+    "id": "S030388",
+    "verdict": "confirmed",
+    "note": "autocertificazione da presentare entro il 30 novembre 1996: adempimento una tantum, scaduto"
    },
    {
     "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-01-21;70|Art. 2.||regio.decreto:1928-09-13;2272|||act-repealed",
