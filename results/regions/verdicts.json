@@ -37,7 +37,7 @@
     {
      "key": "legge.regionale.sardegna:2018-03-13;8|Art. 19|4.|decreto.legislativo:2016-04-18;50|[106, 0, 0, 0]|[1, 1]|act-repealed",
      "group": "decreto.legislativo:2016-04-18;50|[106, 0, 0, 0]|[1, 1]",
-     "id": "R027641",
+     "id": "R027640",
      "verdict": "confirmed",
      "note": ""
     },
@@ -100,7 +100,7 @@
     {
      "key": "legge.regionale.liguria:2020-06-01;10|Art. 3|1.|legge:1981-04-23;154|[1, 0, 0, 0]||act-repealed",
      "group": "legge:1981-04-23;154|[1, 0, 0, 0]|",
-     "id": "R028159",
+     "id": "R028157",
      "verdict": "confirmed",
      "note": ""
     },
@@ -128,14 +128,14 @@
     {
      "key": "legge.regionale.piemonte:2020-02-14;2|Art. 1.|1.|decreto.legislativo:2016-04-18;50|[180, 0, 0, 0]||act-repealed",
      "group": "decreto.legislativo:2016-04-18;50|[180, 0, 0, 0]|",
-     "id": "R028116",
+     "id": "R028114",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge.regionale.sardegna:2018-03-13;8|Art. 19|5.|decreto.legislativo:2016-04-18;50|[35, 0, 0, 0]|[9, 1]|act-repealed",
      "group": "decreto.legislativo:2016-04-18;50|[35, 0, 0, 0]|[9, 1]",
-     "id": "R027637",
+     "id": "R027636",
      "verdict": "confirmed",
      "note": ""
     },
@@ -363,7 +363,7 @@
    ]
   },
   "fault:act-repealed": {
-   "population_rows": 9309,
+   "population_rows": 9308,
    "population_groups": 5148,
    "read": 40,
    "confirmed": 40,
@@ -463,7 +463,7 @@
     {
      "key": "legge.regionale.sardegna:2021-12-28;20|Art. 3|2.|legge.regionale.sardegna:1989-01-17;3|[7, 0, 0, 0]|[4, 1]|act-repealed",
      "group": "legge.regionale.sardegna:1989-01-17;3|[7, 0, 0, 0]|[4, 1]",
-     "id": "R028420",
+     "id": "R028421",
      "verdict": "confirmed",
      "note": ""
     },
@@ -554,7 +554,7 @@
     {
      "key": "regolamento.regionale.umbria:2018-09-13;8|Art. 28|1.|legge.regionale.umbria:2017-07-10;8|[43, 0, 0, 0]|[7, 1]|act-repealed",
      "group": "legge.regionale.umbria:2017-07-10;8|[43, 0, 0, 0]|[7, 1]",
-     "id": "R027782",
+     "id": "R027781",
      "verdict": "confirmed",
      "note": "a regulation implementing a law repealed in 2024; the source still gives the regulation in force"
     },
@@ -596,7 +596,7 @@
     {
      "key": "legge.regionale.puglia:2018-06-19;26|Art. 4|3.|legge.regionale.puglia:2013-08-05;24|[14, 0, 0, 0]||act-repealed",
      "group": "legge.regionale.puglia:2013-08-05;24|[14, 0, 0, 0]|",
-     "id": "R027712",
+     "id": "R027711",
      "verdict": "confirmed",
      "note": ""
     },
@@ -720,8 +720,8 @@
    ]
   },
   "fault:article-repealed": {
-   "population_rows": 3374,
-   "population_groups": 1728,
+   "population_rows": 3375,
+   "population_groups": 1729,
    "read": 40,
    "confirmed": 38,
    "wilson95_lower": 0.835,
@@ -1041,8 +1041,8 @@
    ]
   },
   "fault:comma-repealed": {
-   "population_rows": 408,
-   "population_groups": 271,
+   "population_rows": 411,
+   "population_groups": 273,
    "read": 40,
    "confirmed": 40,
    "wilson95_lower": 0.912,
@@ -1113,14 +1113,14 @@
     {
      "key": "legge.regionale.piemonte:2020-03-31;7|Art. 13.|1.|legge.regionale.piemonte:2002-06-21;16|[5, 0, 0, 0]|[2, 1]|comma-repealed",
      "group": "legge.regionale.piemonte:2002-06-21;16|[5, 0, 0, 0]|[2, 1]",
-     "id": "R028133",
+     "id": "R028131",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge.regionale.marche:2021-12-02;34|Art. 10|1.|legge.regionale.marche:2017-02-07;3|[16, 0, 0, 0]|[4, 1]|comma-repealed",
      "group": "legge.regionale.marche:2017-02-07;3|[16, 0, 0, 0]|[4, 1]",
-     "id": "R028405",
+     "id": "R028406",
      "verdict": "confirmed",
      "note": ""
     },
@@ -1162,7 +1162,7 @@
     {
      "key": "legge.provinciale.provincia.trento:2019-02-12;1|Art. 9|4.|legge.provinciale.provincia.trento:1990-07-19;23|[36, 3, 1, 0]|[2, 3]|comma-repealed",
      "group": "legge.provinciale.provincia.trento:1990-07-19;23|[36, 3, 1, 0]|[2, 3]",
-     "id": "R027938",
+     "id": "R027936",
      "verdict": "confirmed",
      "note": "the citing comma suspends a duty until 1 January 2020, so its rule is spent"
     },
@@ -1454,7 +1454,7 @@
     {
      "key": "legge.regionale.umbria:2017-01-17;1|Art. 11|7.|decreto.legge:2016-11-11;205|[1, 0, 0, 0]|[1, 1]|act-lapsed",
      "group": "decreto.legge:2016-11-11;205|[1, 0, 0, 0]|[1, 1]",
-     "id": "R027241",
+     "id": "R027242",
      "verdict": "confirmed",
      "note": ""
     },
@@ -1517,7 +1517,7 @@
     {
      "key": "legge.regionale.emilia.romagna:2017-08-01;19|Art. 16|1.|decreto.legge:2015-11-22;183|||act-lapsed",
      "group": "decreto.legge:2015-11-22;183||",
-     "id": "R027372",
+     "id": "R027373",
      "verdict": "false positive",
      "note": "a historical mention that identifies the banks the decree resolved, whose effects l. 208/2015 saved; not a rule applying it"
     },
@@ -1620,9 +1620,9 @@
    "wilson95_lower": 0.839,
    "rows": [
     {
-     "key": "legge.regionale.lazio:2012-07-18;11|Art. 9|28.|legge.regionale.lazio:1985-01-02;2|||act-repealed",
+     "key": "legge.regionale.lazio:2012-07-18;11|Art. 8|28.|legge.regionale.lazio:1985-01-02;2|||act-repealed",
      "group": "legge.regionale.lazio:1985-01-02;2||",
-     "id": "R024911",
+     "id": "R024912",
      "verdict": "confirmed",
      "note": ""
     },
@@ -1706,7 +1706,7 @@
     {
      "key": "legge.regionale.liguria:2019-05-29;12|Art. 20.|1.|legge.regionale.liguria:2018-11-29;21|[4, 0, 0, 0]||act-repealed",
      "group": "legge.regionale.liguria:2018-11-29;21|[4, 0, 0, 0]|",
-     "id": "R027989",
+     "id": "R027987",
      "verdict": "confirmed",
      "note": ""
     },
@@ -1720,7 +1720,7 @@
     {
      "key": "legge.regionale.toscana:2017-04-05;17|Art. 12|1.|legge.regionale.toscana:2004-04-05;21|||act-repealed",
      "group": "legge.regionale.toscana:2004-04-05;21||",
-     "id": "R027277",
+     "id": "R027278",
      "verdict": "confirmed",
      "note": ""
     },
@@ -1748,14 +1748,14 @@
     {
      "key": "legge.regionale.sardegna:2017-07-28;16|Art. 18|5 bis.|legge.regionale.sardegna:1986-06-20;35|[2, 0, 0, 0]||act-repealed",
      "group": "legge.regionale.sardegna:1986-06-20;35|[2, 0, 0, 0]|",
-     "id": "R027370",
+     "id": "R027371",
      "verdict": "confirmed",
      "note": ""
     },
     {
-     "key": "legge.regionale.lazio:2012-07-18;11|Art. 9|27.|legge.regionale.lazio:1985-01-02;2|[3, 0, 0, 0]|[1, 1]|act-repealed",
+     "key": "legge.regionale.lazio:2012-07-18;11|Art. 8|27.|legge.regionale.lazio:1985-01-02;2|[3, 0, 0, 0]|[1, 1]|act-repealed",
      "group": "legge.regionale.lazio:1985-01-02;2|[3, 0, 0, 0]|[1, 1]",
-     "id": "R024910",
+     "id": "R024911",
      "verdict": "confirmed",
      "note": ""
     }
@@ -1764,6 +1764,18 @@
     {
      "key": "legge.regionale.lazio:1996-06-14;21|Art. 32|1.|legge.regionale.lazio:1982-06-01;23|[5, 0, 0, 0]||act-repealed",
      "id": "R010829",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
+     "key": "legge.regionale.lazio:2012-07-18;11|Art. 9|27.|legge.regionale.lazio:1985-01-02;2|[3, 0, 0, 0]|[1, 1]|act-repealed",
+     "id": "R024910",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
+     "key": "legge.regionale.lazio:2012-07-18;11|Art. 9|28.|legge.regionale.lazio:1985-01-02;2|||act-repealed",
+     "id": "R024911",
      "verdict": "confirmed",
      "note": ""
     },
@@ -1813,7 +1825,7 @@
     {
      "key": "legge.regionale.trentino.alto.adige:2024-07-24;2|Art. 3|2.|legge.regionale.trentino.alto.adige:1993-02-28;3|[8, 2, 0, 0]||article-repealed",
      "group": "legge.regionale.trentino.alto.adige:1993-02-28;3|[8, 2, 0, 0]|",
-     "id": "R028714",
+     "id": "R028716",
      "verdict": "confirmed",
      "note": ""
     },
@@ -1834,7 +1846,7 @@
     {
      "key": "legge.regionale.lazio:2026-07-13;16|Art. 18|1.|legge.regionale.lazio:2016-08-10;11|[32, 0, 0, 0]||article-repealed",
      "group": "legge.regionale.lazio:2016-08-10;11|[32, 0, 0, 0]|",
-     "id": "R028842",
+     "id": "R028843",
      "verdict": "confirmed",
      "note": ""
     },
@@ -1890,21 +1902,21 @@
     {
      "key": "legge.regionale.toscana:2020-07-24;69|Art. 10 bis|1.|legge.regionale.toscana:2011-03-09;9|[6, 0, 0, 0]|[3, 1]|article-repealed",
      "group": "legge.regionale.toscana:2011-03-09;9|[6, 0, 0, 0]|[3, 1]",
-     "id": "R028199",
+     "id": "R028198",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge.regionale.piemonte:2018-10-04;16|Art. 16.|3.|legge.regionale.piemonte:2009-07-14;20|[14, 0, 0, 0]||article-repealed",
      "group": "legge.regionale.piemonte:2009-07-14;20|[14, 0, 0, 0]|",
-     "id": "R027823",
+     "id": "R027822",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge.regionale.lazio:2022-05-24;8|Art. 45|3.|legge.regionale.lazio:2007-08-06;13|[12, 0, 0, 0]|[2, 1]|article-repealed",
      "group": "legge.regionale.lazio:2007-08-06;13|[12, 0, 0, 0]|[2, 1]",
-     "id": "R028473",
+     "id": "R028472",
      "verdict": "confirmed",
      "note": ""
     },
@@ -2021,7 +2033,7 @@
     {
      "key": "regolamento.regionale.campania:2018-11-12;11|Art. 4|2.|decreto.legislativo:2010-06-25;124|[7, 0, 0, 0]||act-repeal-listed",
      "group": "decreto.legislativo:2010-06-25;124|[7, 0, 0, 0]|",
-     "id": "R027856",
+     "id": "R027854",
      "verdict": "confirmed",
      "note": ""
     },
@@ -2098,14 +2110,14 @@
     {
      "key": "legge.regionale.campania:2026-07-30;6|Art. 6|2.|decreto.legislativo:1999-04-13;112|[17, 0, 0, 0]||act-repeal-listed",
      "group": "decreto.legislativo:1999-04-13;112|[17, 0, 0, 0]|",
-     "id": "R028845",
+     "id": "R028846",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge.regionale.toscana:2026-07-29;15|Art. 7|2.|legge:2025-09-23;132|||act-repeal-listed",
      "group": "legge:2025-09-23;132||",
-     "id": "R028843",
+     "id": "R028844",
      "verdict": "uncertain",
      "note": "Normattiva lists l. 132/2025 as repealed in full; no act held here says it repeals it, and the law reads as in force"
     }
@@ -3842,8 +3854,8 @@
    ]
   },
   "spent:comma-repealed": {
-   "population_rows": 49,
-   "population_groups": 24,
+   "population_rows": 52,
+   "population_groups": 25,
    "read": 20,
    "confirmed": 16,
    "wilson95_lower": 0.584,
@@ -3859,6 +3871,13 @@
      "key": "legge.regionale.sardegna:2023-02-21;1|Art. 9|8.|legge.regionale.sardegna:2016-12-05;32|[2, 0, 0, 0]|[2, 1]|comma-repealed",
      "group": "legge.regionale.sardegna:2016-12-05;32|[2, 0, 0, 0]|[2, 1]",
      "id": "R028564",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
+     "key": "legge.regionale.lazio:2022-11-23;19|Art. 9|32.|legge.regionale.lazio:2019-12-27;28|[3, 0, 0, 0]|[3, 1]|comma-repealed",
+     "group": "legge.regionale.lazio:2019-12-27;28|[3, 0, 0, 0]|[3, 1]",
+     "id": "R028524",
      "verdict": "confirmed",
      "note": ""
     },
@@ -3956,7 +3975,7 @@
     {
      "key": "legge.regionale.sardegna:2017-04-13;5|Art. 7|1.|legge:2015-12-28;208|[1, 0, 0, 0]|[236, 1]|comma-repealed",
      "group": "legge:2015-12-28;208|[1, 0, 0, 0]|[236, 1]",
-     "id": "R027290",
+     "id": "R027291",
      "verdict": "uncertain",
      "note": "it lasts until a collective agreement is signed, which the text does not date; the comma cited is named for the 2015 figure it reduced"
     },
@@ -3977,14 +3996,7 @@
     {
      "key": "legge.regionale.marche:2026-10-08;14|Art. 14|1.|decreto.legge:2024-07-04;92|[8, 0, 0, 0]|[6, 2]|comma-repealed",
      "group": "decreto.legge:2024-07-04;92|[8, 0, 0, 0]|[6, 2]",
-     "id": "R028860",
-     "verdict": "confirmed",
-     "note": ""
-    },
-    {
-     "key": "legge.regionale.sardegna:2019-01-11;2|Art. 18|1.|legge:2015-12-28;208|[1, 0, 0, 0]|[946, 1]|comma-repealed",
-     "group": "legge:2015-12-28;208|[1, 0, 0, 0]|[946, 1]",
-     "id": "R027918",
+     "id": "R028861",
      "verdict": "confirmed",
      "note": ""
     }
@@ -4005,6 +4017,12 @@
     {
      "key": "legge.regionale.sardegna:2007-05-29;2|Art. 24|6.|decreto.legge:2005-03-14;35|[11, 0, 0, 0]|[14, 1]|comma-repealed",
      "id": "R021448",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
+     "key": "legge.regionale.sardegna:2019-01-11;2|Art. 18|1.|legge:2015-12-28;208|[1, 0, 0, 0]|[946, 1]|comma-repealed",
+     "id": "R027918",
      "verdict": "confirmed",
      "note": ""
     },

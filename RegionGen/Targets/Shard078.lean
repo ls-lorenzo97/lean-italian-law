@@ -133,16 +133,16 @@ def parts : Corpus := (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2)))
 def tables : CommaTables := (.node 1 (.leaf t0) (.node 1 (.leaf (.nil : CommaTable)) (.leaf (.nil : CommaTable))))
 
 /-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨28859, 0, ⟨2, 0, 0, 0⟩, 1⟩]
+def refs : List Ref := [⟨28860, 0, ⟨2, 0, 0, 0⟩, 1⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
 theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (1). -/
-def commaRefs : List CommaRef := [⟨28859, 0, 1, ⟨2, 0, 0, 0⟩, ⟨4, 0⟩, false⟩]
+def commaRefs : List CommaRef := [⟨28860, 0, 1, ⟨2, 0, 0, 0⟩, ⟨4, 0⟩, false⟩]
 
-theorem commaMissing_exact : missingComma parts tables commaRefs = [28859] := by decide +kernel
+theorem commaMissing_exact : missingComma parts tables commaRefs = [28860] := by decide +kernel
 
 theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
 
@@ -656,11 +656,11 @@ def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (10). -/
 def refs : List Ref := [⟨8410, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨5834, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨3607, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨3608, 0, ⟨99, 0, 0, 0⟩, 98⟩, ⟨2519, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨6466, 0, ⟨10, 0, 0, 0⟩, 9⟩,
-  ⟨7095, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨7687, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨2265, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨27669, 0, ⟨5, 0, 0, 0⟩, 4⟩]
+  ⟨7095, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨7687, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨2265, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨27668, 0, ⟨5, 0, 0, 0⟩, 4⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [8410, 5834, 3607, 3608, 2519, 6466, 7095, 7687, 2265, 27669] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [8410, 5834, 3607, 3608, 2519, 6466, 7095, 7687, 2265, 27668] := by decide +kernel
 
 end RegionGen.Targets.RDL375_1936_03_12
 
@@ -2008,7 +2008,7 @@ def refs_1 : List Ref := [⟨0, 1, ⟨515, 0, 0, 0⟩, 643⟩, ⟨0, 1, ⟨517, 
   ⟨0, 1, ⟨215, 0, 0, 0⟩, 236⟩, ⟨23, 1, ⟨522, 0, 0, 0⟩, 677⟩, ⟨24, 1, ⟨526, 0, 0, 0⟩, 681⟩, ⟨0, 1, ⟨626, 0, 0, 0⟩, 862⟩, ⟨0, 1, ⟨326, 0, 0, 0⟩, 389⟩, ⟨0, 1, ⟨314, 0, 0, 0⟩, 364⟩,
   ⟨0, 1, ⟨318, 0, 0, 0⟩, 372⟩, ⟨0, 1, ⟨319, 3, 0, 0⟩, 375⟩, ⟨0, 1, ⟨321, 0, 0, 0⟩, 378⟩, ⟨14087, 1, ⟨323, 0, 0, 0⟩, 384⟩, ⟨0, 1, ⟨326, 0, 0, 0⟩, 389⟩, ⟨0, 1, ⟨416, 2, 0, 0⟩, 503⟩,
   ⟨0, 1, ⟨644, 0, 0, 0⟩, 895⟩, ⟨0, 1, ⟨359, 0, 0, 0⟩, 429⟩, ⟨0, 1, ⟨481, 0, 0, 0⟩, 598⟩, ⟨0, 1, ⟨178, 0, 0, 0⟩, 198⟩, ⟨0, 1, ⟨367, 0, 0, 0⟩, 437⟩, ⟨0, 1, ⟨36, 0, 0, 0⟩, 42⟩,
-  ⟨0, 1, ⟨515, 0, 0, 0⟩, 643⟩, ⟨28273, 1, ⟨516, 0, 0, 0⟩, 644⟩, ⟨0, 1, ⟨179, 0, 0, 0⟩, 199⟩, ⟨0, 1, ⟨583, 5, 0, 0⟩, 755⟩, ⟨0, 1, ⟨583, 5, 0, 0⟩, 755⟩, ⟨0, 1, ⟨609, 10, 0, 0⟩, 823⟩,
+  ⟨0, 1, ⟨515, 0, 0, 0⟩, 643⟩, ⟨28274, 1, ⟨516, 0, 0, 0⟩, 644⟩, ⟨0, 1, ⟨179, 0, 0, 0⟩, 199⟩, ⟨0, 1, ⟨583, 5, 0, 0⟩, 755⟩, ⟨0, 1, ⟨583, 5, 0, 0⟩, 755⟩, ⟨0, 1, ⟨609, 10, 0, 0⟩, 823⟩,
   ⟨0, 1, ⟨635, 0, 0, 0⟩, 874⟩, ⟨0, 1, ⟨442, 0, 0, 0⟩, 539⟩, ⟨0, 1, ⟨444, 0, 0, 0⟩, 541⟩, ⟨0, 1, ⟨513, 0, 0, 0⟩, 640⟩, ⟨0, 1, ⟨513, 2, 0, 0⟩, 641⟩, ⟨0, 1, ⟨515, 0, 0, 0⟩, 643⟩,
   ⟨0, 1, ⟨517, 0, 0, 0⟩, 645⟩, ⟨0, 1, ⟨28, 0, 0, 0⟩, 29⟩, ⟨0, 1, ⟨29, 0, 0, 0⟩, 30⟩, ⟨0, 1, ⟨442, 0, 0, 0⟩, 539⟩, ⟨0, 1, ⟨444, 0, 0, 0⟩, 541⟩, ⟨0, 1, ⟨513, 0, 0, 0⟩, 640⟩,
   ⟨0, 1, ⟨513, 2, 0, 0⟩, 641⟩, ⟨0, 1, ⟨515, 0, 0, 0⟩, 643⟩, ⟨0, 1, ⟨517, 0, 0, 0⟩, 645⟩, ⟨0, 1, ⟨629, 0, 0, 0⟩, 866⟩, ⟨0, 1, ⟨640, 0, 0, 0⟩, 887⟩, ⟨0, 1, ⟨644, 0, 0, 0⟩, 895⟩,
@@ -2043,7 +2043,7 @@ def refs : List Ref := refs_0 ++ refs_1
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
 theorem repealed_exact : toRepealed parts refs = [5867, 5868, 20925, 8349, 14815, 6427, 6428, 6429, 25305, 25306, 7028, 7029,
-  20241, 20242, 22449, 6424, 18835, 20835, 23, 24, 14087, 28273, 5753, 26445] := by decide +kernel
+  20241, 20242, 22449, 6424, 18835, 20835, 23, 24, 14087, 28274, 5753, 26445] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (20). -/
 def commaRefs : List CommaRef := [⟨0, 1, 110, ⟨99, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 1, 110, ⟨99, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 1, 110, ⟨99, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 1, 110, ⟨99, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 1, 183, ⟨166, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 1, 364, ⟨314, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
