@@ -437,7 +437,7 @@ What each source holds, counted on its laws (regulations and decrees are numbere
 | cites a comma the article does not have | regional law | 0 | 0 | 9 | 9 | 9 |
 | cites a comma the article does not have | state act | 0 | 0 | 11 | 11 | 9 |
 
-Judged references: 349,900 (286,881 to an article or comma that is there, 34,180 to a live act as a whole).
+Judged references: 349,911 (286,906 to an article or comma that is there, 34,180 to a live act as a whole).
 
 Reported apart, not in the headline:
 
@@ -464,7 +464,7 @@ Reported apart, not in the headline:
 | lapsed: a decree-law that lapsed unconverted | cites a decree-law that lapsed unconverted | 45 | 43 |
 | probable: Normattiva lists the state act as repealed but serves it as in force | cites an act Normattiva lists as repealed but still serves as in force | 413 | 341 |
 | unconfirmed: the article or comma is absent, but a reading did not confirm the reference is wrong (data/region-reviews.json) | cites an article the act never had | 126 | 109 |
-| unconfirmed: the article or comma is absent, but a reading did not confirm the reference is wrong (data/region-reviews.json) | cites a comma the article does not have | 500 | 463 |
+| unconfirmed: the article or comma is absent, but a reading did not confirm the reference is wrong (data/region-reviews.json) | cites a comma the article does not have | 486 | 450 |
 
 | Text fault | Occurrences | Laws |
 |---|--:|--:|

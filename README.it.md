@@ -25,12 +25,12 @@ La Costituzione, i 48 atti della raccolta *Codici* di Normattiva, ogni atto stat
 |---|--:|--:|--:|
 | Atti indicizzati | 204.770 | 52.156 | 256.926 |
 | Atti in vigore il cui testo è controllato | 80.694 | 17.231 | 97.925 |
-| Rinvii giudicati | 551.505 | 349.900 | 901.405 |
+| Rinvii giudicati | 551.505 | 349.911 | 901.416 |
 | **Rinvii a testo abrogato o inesistente** | **24.857** | **13.394** | **38.251** |
 | Date impossibili, termini già scaduti, parole ripetute | 806 | 290 | 1.096 |
 | Citazioni di un atto con la data sbagliata | 3.622 | non controllate | 3.622 |
 | Citazioni di un atto che non esiste | 195 | non controllate | 195 |
-| Riportati a parte, non contati sopra | 16.437 | 15.445 | 31.882 |
+| Riportati a parte, non contati sopra | 16.437 | 15.431 | 31.868 |
 | di cui salvati da una clausola di rinvio | 7.902 | 3.923 | 11.825 |
 | Teoremi di Lean verificati dal kernel | 102.819 | 68.613 | 171.432 |
 
@@ -104,22 +104,22 @@ Normattiva non pubblica leggi regionali: le leggi di ogni Regione vengono dalla 
 | Molise | 853 | 0 | 0 | 0 | 373 |
 | Piemonte | 2.982 | 1.282 | 1.200 | 24 | 392 |
 | Provincia di Bolzano | 1.519 | 0 | 0 | 0 | 110 |
-| Provincia di Trento | 2.731 | 752 | 1.201 | 15 | 402 |
+| Provincia di Trento | 2.731 | 752 | 1.201 | 15 | 389 |
 | Puglia | 2.729 | 2.023 | 1.258 | 50 | 668 |
 | Sardegna | 2.629 | 2.011 | 1.450 | 19 | 1.340 |
 | Sicilia | 3.141 | 0 | 0 | 0 | 1.772 |
-| Toscana | 3.838 | 1.318 | 877 | 46 | 350 |
+| Toscana | 3.838 | 1.318 | 877 | 46 | 349 |
 | Trentino-Alto Adige | 1.231 | 769 | 165 | 3 | 255 |
 | Umbria | 2.289 | 1.401 | 1.416 | 19 | 1.419 |
 | Valle d'Aosta | 1.664 | 0 | 0 | 0 | 407 |
 | Veneto | 1.676 | 0 | 0 | 0 | 194 |
-| **totale** | **52.156** | **17.231** | **13.394** | **290** | **15.445** |
+| **totale** | **52.156** | **17.231** | **13.394** | **290** | **15.431** |
 
 Per Abruzzo, Friuli-Venezia Giulia, Molise, Provincia di Bolzano, Sicilia, Valle d'Aosta, Veneto la fonte dà solo il testo originario di ogni legge, senza dire se è ancora in vigore: le loro leggi sono lette e ciò che citano è conservato, ma riportato a parte come "stato non indicato", mai nel totale. La fonte della Lombardia è un catalogo dei titoli senza testo. Una legge di una di queste Regioni conta comunque come destinazione dei rinvii di altre leggi quando se ne conosce lo stato.
 
 Lacune delle fonti (`results/regions/coverage.csv`): Abruzzo dal 1987, nessuna legge negli anni 2000-2003 e 2017-2019; Friuli-Venezia Giulia dal 1987; Lombardia senza testo degli articoli; Molise 1987-2013; Provincia di Bolzano dal 1988, nessuna legge negli anni 1991-1998; Valle d'Aosta nessuna legge negli anni 1974-1986; Veneto dal 1987.
 
-I 15.445 rinvii riportati a parte, per motivo:
+I 15.431 rinvii riportati a parte, per motivo:
 
 | Motivo | Rinvii |
 |---|--:|
@@ -131,8 +131,8 @@ I 15.445 rinvii riportati a parte, per motivo:
 | abrogazione incerta: la nota della fonte mostra la legge citata abrogata solo in parte, o sotto condizione | 138 |
 | decaduti: il decreto-legge citato è decaduto senza conversione | 45 |
 | probabili: Normattiva indica l'atto statale come abrogato ma lo serve come vigente | 413 |
-| non confermati: l'articolo o il comma manca, ma la lettura non ha confermato che il rinvio sia sbagliato | 626 |
-| **totale** | **15.445** |
+| non confermati: l'articolo o il comma manca, ma la lettura non ha confermato che il rinvio sia sbagliato | 612 |
+| **totale** | **15.431** |
 
 Fonti, licenze, metodo e campioni: [`docs/regions.md`](docs/regions.md) (in inglese).
 
@@ -188,9 +188,9 @@ Questi campioni misurano la lettura: che le parole indichino quella disposizione
 | [`results/state/text-faults.csv`](results/state/text-faults.csv) | date, termini, parole e gruppi di parole ripetuti nelle leggi dello Stato | 806 |
 | [`results/state/cited-dates.csv`](results/state/cited-dates.csv) | le citazioni di un atto con la data sbagliata o di un atto che non esiste nelle leggi dello Stato, e quelle messe da parte | 7.579 |
 | [`results/state/acts.csv`](results/state/acts.csv) | ogni atto indicato da un risultato statale, con il suo stato e il titolo | 17.016 |
-| [`results/regions/findings.csv`](results/regions/findings.csv) | ogni risultato regionale giudicato | 28.839 |
+| [`results/regions/findings.csv`](results/regions/findings.csv) | ogni risultato regionale giudicato | 28.825 |
 | [`results/regions/text-faults.csv`](results/regions/text-faults.csv) | date, termini, parole e gruppi di parole ripetuti nelle leggi regionali | 290 |
-| [`results/regions/acts.csv`](results/regions/acts.csv) | ogni atto indicato da un risultato regionale, con il suo stato e il titolo | 10.776 |
+| [`results/regions/acts.csv`](results/regions/acts.csv) | ogni atto indicato da un risultato regionale, con il suo stato e il titolo | 10.774 |
 | [`results/faults.csv`](results/faults.csv) | i codici: rinvii ad articoli inesistenti o abrogati | 448 |
 | [`results/checks/comma-faults.csv`](results/checks/comma-faults.csv) | i codici: rinvii a commi inesistenti o abrogati | 42 |
 | [`results/cited-faults.csv`](results/cited-faults.csv) | le citazioni di altre leggi nei codici che falliscono | 170 |
