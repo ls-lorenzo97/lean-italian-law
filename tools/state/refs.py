@@ -90,23 +90,74 @@ CPP = "decreto.del.presidente.della.repubblica:1988-09-22;447"
 OLD_CPP = "regio.decreto:1930-10-19;1399"
 CPP_IN_FORCE = "1989-10-24"
 CPP_DELEGATED = "1974-04-03"  # l. 108/1974, the first to delegate it: since then "nuovo codice di procedura penale" is this one
-# before these days the name meant the code these replaced (c.c. and c.p.c. of 1865, c.p. of 1889, c.p.p. of
-# 1913), which the tools do not look for: the reference is set aside as unresolved
-EARLIER_CODE = {CC: "1942-04-21", CPC: "1942-04-21", CP: "1931-07-01", OLD_CPP: "1931-07-01"}
+# the days these codes were approved. In an act made before, the name means the code they replaced (c.c. and c.p.c. of
+# 1865, c.p. of 1889, c.p.p. of 1913), which the tools do not look for: the reference is set aside as unresolved. An act
+# made since names the new code, also before it came into force (r.d. 267/1942, r.d. 773/1931)
+APPROVED = {CC: "1942-03-16", CPC: "1940-10-28", CP: "1930-10-19", OLD_CPP: "1930-10-19"}
+KEPT_CODES = (CC, CPC, CP)  # their texts are kept up to date, and name the codes of today
+# but for the articles that were not adapted to the code of criminal procedure of 1988: "uno dei segreti previsti negli articoli 351 e
+# 352", "la causa di sospensione di cui all'art. 3", "la vendita coattiva ... nelle forme di cui all'articolo 625"
+NOT_ADAPTED = {CPC: ((118, 0, 0, 0), (227, 0, 0, 0), (297, 0, 0, 0)), CP: ((501, 2, 0, 0),)}
+# an act made after the approval of a code that still means the one before: "nei casi previsti dall'art. 314 del Codice penale, ...
+# causando accidenti nella marcia dei treni" (art. 45)
+STILL_BEFORE = {("regio.decreto:1931-01-08;148", CP)}
+LAST_ARTICLE = {CC: 2147, CP: 498}  # of the codes of 1865 and 1889
 # three codes with one short name, "codice dei contratti pubblici", and the day the second came into force
 CONTRACTS = {2006: "decreto.legislativo:2006-04-12;163", 2016: "decreto.legislativo:2016-04-18;50",
              2023: "decreto.legislativo:2023-03-31;36"}
 CONTRACTS_SHARED = "2016-04-19"
 
 
-def dated_code(key: str, ctx) -> str:
-    """The code a name meant on the day the citing act was made."""
+# "codice penale abrogato", "codice civile del 1865": the code before, or the year of the code itself
+_FORMER = re.compile(r"\s+(?:abrogato\b(?!\s+(?:da|con|ai\s+sensi|a\s+norma|per))|(?:del\s+(?:\d{1,2}\s+[a-z]+\s+)?|\d{1,2}\s+[a-z]+\s+)(1[89]\d\d)\b)", re.I)
+# "articoli 2817, n. 4, del", "articoli da 2850 a 2854 del", "articolo 407, comma 2, lettera a), del", "articolo 667, quarto comma, del"
+_ITS_NUMBERS = re.compile(rf"\bart(?:icol[oi]|t?\.)\s+((?:(?:{'|'.join(LATIN)}|comm[ai]|nn|numer[oi]|lett|letter[ae]|da|del|della|[a-z]|"
+                          r"(?:prim|second|terz|quart|quint|sest|settim|ottav|non|decim|ultim)[oi])\b|\d+(?!\d)|[\s.,)-])+)$", re.I)
+
+
+def only_now(key: str, t: str, s: int) -> bool:
+    """The article that the words before t[s:] give the code is one that the code before it did not have."""
+    m = _ITS_NUMBERS.search(t, max(0, s - 120), s)
+    return bool(m) and (any(int(n) > LAST_ARTICLE.get(key, 9999) for n in re.findall(r"\d+", m[1]))
+                        or bool(re.search(rf"\d[\s-]*(?:{'|'.join(LATIN)})\b", m[1], re.I)))
+
+
+def dated_code(key: str, ctx, t: str = "", s: int = 0, e: int = 0) -> str:
+    """The code that the name t[s:e] meant on the day the citing act was made."""
     day = ctx.act.get("date") or "9999"
+    former = _FORMER.match(t, e) if e else None
+    if former and (key in APPROVED or key == CPP) and former[1] != key.split(":")[1][:4]:
+        return OLD_CPP if key == CPP and (former[1] == "1930" or not former[1] and day >= "1988-09-22") else UNRES
+    if ctx.key in KEPT_CODES:
+        return OLD_CPP if key == CPP and tuple(ctx.art.get("d") or ()) in NOT_ADAPTED.get(ctx.key, ()) else key
     if key == CPP and day < CPP_IN_FORCE:
         key = OLD_CPP  # before 24 October 1989 "codice di procedura penale" is the 1930 code
-    if key in EARLIER_CODE and day < EARLIER_CODE[key]:
+    if (ctx.key, key) in STILL_BEFORE:
+        return UNRES
+    if key in APPROVED and day < APPROVED[key] and not put_in_later(ctx, t, s, APPROVED[key]) and not only_now(key, t, s):
         return UNRES
     return key
+
+
+def put_in_later(ctx, t: str, s: int, since: str) -> bool:
+    """t[s:] was put into an older act since a day. Its article was: the number has a suffix and no earlier act amended
+    it. Or the words were: they stand in "((...))", Normattiva's mark of what the last act to amend an article put in, or
+    take up an article that does ("((dell'articolo 847)) del Codice civile")."""
+    amended = IX.get("amended", {}).get(ctx.key) if IX else None
+    if not amended:
+        return False
+    annex, d = ixm.plain(IX["acts"][ctx.key].parts[ctx.part][0]) if ctx.part else "", tuple(ctx.art.get("d") or ())
+    first, last = amended.get((annex, d), ("", ""))
+    if first >= since and any(d[1:]):
+        return True
+    within = t in ctx.within
+    t = ctx.marked.get(t, t)
+    end = re.search(r"\)\)\s*(?:del(?:l[oa])?\s+|dell['\u2019]\s*)?$", t[:s])
+    s = end.start() if end else s
+    opened, closed = t.rfind("((", 0, s), t.rfind("))", 0, s)
+    return last >= since and (opened > closed or within and closed < 0)
+
+
 G = f"(?:{cite.GEN})?"
 NAMED = [(re.compile(p, re.I), k) for p, k in [
     (rf"{G}codice\s+civile\b|c\.\s?c\.(?!\w)|cod\.\s?civ\.", CC),
@@ -321,6 +372,24 @@ class Ctx:
         self.mod_dests = mod_dests  # acts this article amends (activeModifications)
         self.treaty = bool(_TREATY.search(act.get("title") or ""))
         self.texts = None  # the article's commi, cleaned, once read
+        self.marked = {}  # each of them -> the same with Normattiva's "((...))", which clean blanks
+        self.within = set()  # those that begin inside a mark
+
+    def clean(self, raws: list) -> list:
+        """The article's commi, cleaned."""
+        texts = [clean(t) for t in raws]
+        self.marked = dict(zip(texts, raws))
+        # a mark can hold several commi, with "((" and "))" in commi of their own (l. 633/1941, art. 158)
+        held = None  # the commi since a mark that is open
+        for t, raw in zip(texts, raws):
+            marks = re.findall(r"\(\(|\)\)", raw)
+            if held is not None:
+                held.append(t)
+                if marks and marks[0] == "))":
+                    self.within.update(held)
+            if marks:
+                held = [] if marks[-1] == "((" else None
+        return texts
 
 
 def kind_of_noun(noun: str):
@@ -506,15 +575,15 @@ def coded_links(t: str, tags: list, ctx) -> list:
             elif name is None and key == CONTRACTS[2006]:
                 name = _LIST_OF_CONTRACTS.match(t, e)
                 new = coded_act(t, name.start(1), name.end(), key, ctx) if name else key
-            if new == key == CPP and (ctx.act.get("date") or "") < CPP_IN_FORCE:
-                # before 24 October 1989 "codice di procedura penale" is the 1930 code, unless the words name an act
-                # of 1988 or later with it, or say "nuovo" since the law that delegated the code of 1988
+            if new == key and (key in APPROVED or key == CPP):
+                # the code of the day, unless the words name an act with it (for "codice di procedura penale" one of 1988
+                # or later), or say "nuovo" since the law that delegated the code of 1988
                 link = name and _LINK.match(t, e)
                 act = link and _ACT.match(t, link.end()) or name and titled(t, name.start())
                 aid = act and _from_match(act)
-                to_come = name and (ctx.act.get("date") or "") >= CPP_DELEGATED and re.search(r"\bnuovo\s+$", t[:name.start()], re.I)
-                if not (to_come or act and str(aid.date or aid.year) >= "1988"):
-                    new = OLD_CPP
+                to_come = key == CPP and name and (ctx.act.get("date") or "") >= CPP_DELEGATED and re.search(r"\bnuovo\s+$", t[:name.start()], re.I)
+                if not (to_come or act and (key != CPP or str(aid.date or aid.year) >= "1988")):
+                    new = dated_code(key, ctx, t, name.start() if name else s, e if name else 0)
             if new != key:
                 h = f"={new}|{frag}|{info}"
         out.append([s, e, h])
@@ -550,7 +619,7 @@ def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
                 return link
             if kdn is None or other:  # "testo unico della finanza locale" is not the one of finance
                 return UNRES, ("named", am.group(0)), am.end()
-            key = dated_code(f"{kdn[0]}:{kdn[1]};{kdn[2]}", ctx)
+            key = dated_code(f"{kdn[0]}:{kdn[1]};{kdn[2]}", ctx, t, w, am.end())
             if key == UNRES:
                 return UNRES, ("earlier code", am.group(0)), am.end()  # a 1914 "Codice di procedura civile": 1865's
             if key == OLD_CPP:
@@ -576,10 +645,10 @@ def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
                 return COST(), ("named", "Cost."), am.end()
             if key == SELF:
                 return SELF, ("named", am.group(0)), am.end()
-            link = cite_link(t, am.end()) if key in EARLIER_CODE or key == CPP else None
+            link = cite_link(t, am.end()) if key in APPROVED or key == CPP else None
             if link:
                 return link  # "codice civile approvato con regio decreto 25 giugno 1865, n. 2358"
-            key = dated_code(key, ctx)
+            key = dated_code(key, ctx, t, w, am.end())
             if key == UNRES:
                 return UNRES, ("earlier code", am.group(0)), am.end()  # a 1914 "Codice di procedura civile": 1865's
             return key, ("named", am.group(0)), am.end()
@@ -1814,7 +1883,7 @@ def process(job) -> tuple:
                     anum = re.sub(r"^art_", "", art.get("e") or "").split("__")[0].replace("-", "")
                     ctx = Ctx(act, ipart, art, mods.get(anum, set()))
                     commi = [c for c in art["c"] if not c.get("note") and not c.get("x")]
-                    texts = [clean(c["t"]) for c in commi]
+                    texts = ctx.clean([c["t"] for c in commi])
                     carried = carried_quotes(texts)
                     ctx.texts = texts
                     links = [coded_links(texts[ci], c["r"], ctx) for ci, c in enumerate(commi)]
