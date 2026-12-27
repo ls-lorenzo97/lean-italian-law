@@ -2,7 +2,7 @@
  "acts": 676,
  "lean_acts": 713,
  "articles": 33172,
- "checked_refs": 2613,
+ "checked_refs": 2614,
  "approval_decrees": [
   {
    "act": "D.P.R. 180/1950",
@@ -80,18 +80,19 @@
  "dangling": 0,
  "annexOnly": 28,
  "toRepealed": 142,
- "cited_refs": 2585,
+ "cited_refs": 2586,
  "set_aside": {
   "code": 748,
-  "set_aside": 840,
+  "set_aside": 835,
   "unresolved": 2651,
-  "historical": 1027,
-  "not_found": 16
+  "historical": 1029,
+  "not_found": 18
  },
  "not_fetched": [
   "D.Lgs. 1199/1971",
   "D.Lgs. 198/2006",
   "D.Lgs. 68/2001",
+  "D.Lgs.C.P.S. 1577/1947",
   "D.P.R. 115/2020",
   "D.P.R. 171/2007",
   "D.P.R. 360/1998",
@@ -100,7 +101,8 @@
   "L. 241/1990",
   "L. 244/2012",
   "L. 78/1983",
-  "R.D. 929/1942"
+  "R.D. 929/1942",
+  "R.D.L. 337/1936"
  ],
  "wrong_details": [
   {

@@ -301,6 +301,7 @@ decreto.legislativo.luogotenenziale:1945-04-22;142,repealed,Istituzione di Corti
 decreto.legislativo.luogotenenziale:1945-06-07;386,repealed,Nuovi provvedimenti in materia di imposta generale sull'entrata. (045U0386)
 decreto.legislativo.luogotenenziale:1946-03-26;141,repealed,Norme per lo svolgimento dei concorsi.
 decreto.legislativo.luogotenenziale:1946-04-26;597,repealed,"Norme per l'applicazione del decreto legislativo Luogotenenziale 19 ottobre 1944, n. 279, relativo all concessione delle terre incolte ai contadini."
+decreto.legislativo.presidenziale:1946-06-27;19,live,Nuove norme per la concessione dei compensi per il lavoro straordinario e del premio di presenza ai dipendenti statali.
 decreto.legislativo:1948-05-03;799,repealed,Nuovi provvedimenti in materia d'imposta generale sull'entrata.
 decreto.legislativo:1948-05-06;654,repealed,Norme per l'esercizio nella Regione siciliana delle funzioni spettanti al Consiglio di Stato.
 decreto.legislativo:1948-05-07;1127,repealed,"Costituzione di ruoli speciali transitori per gli insegnanti degli istituti e scuole di Istruzione media, classica, scientifica, magistrale, tecnica, artistica, di avviamento professionale ed elementare."
@@ -342,6 +343,7 @@ decreto.legislativo:1993-04-21;124,repealed,"Disciplina delle forme pensionistic
 decreto.legislativo:1993-09-01;385,live,Testo unico delle leggi in materia bancaria e creditizia.
 decreto.legislativo:1993-11-15;507,live,"Revisione ed armonizzazione dell'imposta comunale sulla pubblicita' e del diritto sulle pubbliche affissioni, della tassa per l'occupazione di spazi ed aree pubbliche dei comuni e delle province nonche' della tassa per lo smaltimento dei rifiuti solidi urbani a norma dell'art. 4 della legge 23 ottob"
 decreto.legislativo:1993-12-07;517,live,"Modificazioni al decreto legislativo 30 dicembre 1992, n. 502, recante riordino della disciplina in materia sanitaria, a norma dell'articolo 1 della legge 23 ottobre 1992, n. 421."
+decreto.legislativo:1993-12-20;533,live,Testo unico delle leggi recanti norme per l'elezione del Senato della Repubblica.
 decreto.legislativo:1994-04-16;297,live,"Approvazione del testo unico delle disposizioni legislative vigenti in materia di istruzione, relative alle scuole di ogni ordine e grado."
 decreto.legislativo:1994-04-18;286,repealed,Attuazione delle direttive 91/497/CEE e 91/498/CEE concernenti problemi sanitari in materia di produzione ed emissione sul mercato di carni fresche.
 decreto.legislativo:1994-04-22;320,live,Norme di attuazione dello statuto speciale della regione Valle d'Aosta.
@@ -1188,6 +1190,7 @@ legge.regionale.abruzzo:2016-01-12;2,,"Modifiche alla L.R. 10 agosto 2010, n. 40
 legge.regionale.abruzzo:2016-01-19;6,,Bilancio di previsione pluriennale 2016-2018.
 legge.regionale.abruzzo:2016-08-23;27,,"Disposizioni in materia di Protezione Civile, iniziative a supporto del risanamento dell'ATER di Chieti, norme per l'efficientamento logistico delle societa' in house providing e degli enti e agenzie di cui agli articoli 55 e 56 dello Statuto e disposizioni inerenti il Fondo Sociale Europeo."
 legge.regionale.abruzzo:2016-08-30;30,,"Adeguamento dell'ordinamento regionale agli obblighi derivanti dall'appartenenza dell'Italia all'Unione Europea. Disposizioni per l'adeguamento della legge regionale 10 novembre 2014, n. 39 in materia di procedure d'infrazione e aiuti di Stato, per l'attuazione della direttiva 2014/64/UE, della dire"
+legge.regionale.abruzzo:2021-04-23;8,,Esternalizzazione del servizio gestione degli archivi dei Geni Civili regionali e ulteriori disposizioni.
 legge.regionale.abruzzo:2021-11-03;21,,Disposizioni per fronteggiare l'aumento dei prezzi dei materiali nei contratti pubblici regionali.
 legge.regionale.abruzzo:2021-12-07;37,,Interventi per la prevenzione e il trattamento delle dipendenze patologiche ed altre disposizioni.
 legge.regionale.abruzzo:2022-07-14;12,,Istituzione del Registro Tumori della Regione Abruzzo.
@@ -1685,6 +1688,7 @@ legge.regionale.calabria:2004-02-23;5,live,Norme per l’individuazione dei prod
 legge.regionale.calabria:2004-03-19;11,live,Piano Regionale per la Salute 2004/2006.
 legge.regionale.calabria:2004-08-11;18,live,"Provvedimento generale recante norme di tipo ordinamentale e finanziario (collegato alla manovra di assestamento di bilancio per l’anno 2004 ai sensi dell’art. 3, comma 4, della legge regionale 4 febbraio 2002, n. 8)"
 legge.regionale.calabria:2004-11-12;28,live,Garante per l’infanzia e l’adolescenza.
+legge.regionale.calabria:2005-02-07;1,live,Norme per l’elezione del Presidente della Giunta regionale e del Consiglio regionale
 legge.regionale.calabria:2005-02-16;2,live,Disposizioni in materia sanitaria.
 legge.regionale.calabria:2005-03-02;8,live,"Provvedimento generale recante norme di tipo ordinamentale e finanziario (collegato alla manovra di finanza regionale per l'anno 2005, art. 3, comma 4, della legge regionale n.8/2002."
 legge.regionale.calabria:2005-08-17;13,live,"Provvedimento generale, recante norme di tipo ordinamentale e finanziario (collegato alla manovra di assestamento di bilancio per l’anno 2005 ai sensi dell’art. 3, comma 4, della legge regionale 4 febbraio 2002, n. 8)"
@@ -3462,6 +3466,7 @@ legge.regionale.lazio:1994-11-24;62,repealed,Norme di organizzazione per gli imp
 legge.regionale.lazio:1994-12-06;65,repealed,"Modifica della legge regionale 25 maggio 1989, n. 27, concernente: ""Costituzione dell'istituto per la grafica, la comunicazione visiva e le attività ad esse connesse"""
 legge.regionale.lazio:1995-01-10;1,live,Autorizzazione all'esercizio provvisorio del bilancio per l'anno finanziario 1995.
 legge.regionale.lazio:1995-01-10;2,live,Istituzione dell'agenzia regionale per lo sviluppo e l'innovazione dell'agricoltura del Lazio (ARSIAL) (1) (1a)
+legge.regionale.lazio:1995-02-10;4,live,"Testo unico con modificazioni ed integrazioni delle disposizioni concernenti la FI.LA.S. S.p.a. (Finanziaria Laziale di Sviluppo)""(2) (2a)"
 legge.regionale.lazio:1995-03-20;7,live,"Determinazione dell'aliquota dell'addizionale regionale all'imposta di consumo sul gas metano e, per le utenze esenti, dell'imposta sostitutiva dell'addizionale."
 legge.regionale.lazio:1995-03-20;9,live,"Legge regionale 2 maggio 1980, n. 30, e successive modificazioni ed integrazioni. Variazione tariffa."
 legge.regionale.lazio:1995-05-02;17,live,Norme per la tutela della fauna selvatica e la gestione programmata dell'esercizio venatorio.
@@ -5296,6 +5301,7 @@ legge.regionale.molise:2004-10-20;23,,Realizzazione e gestione delle aree natura
 legge.regionale.molise:2004-12-03;31,,"Norme in materia di promozione, riconoscimento e sviluppo delle associazioni di promozione sociale."
 legge.regionale.molise:2004-12-31;38,,Istituzione dell'imposta regionale sulla benzina per autotrazione a decorrere dal 1° gennaio 2005.
 legge.regionale.molise:2005-03-04;7,,Nuove norme per la protezione dei cani e per l'istituzione dell'anagrafe canina.
+legge.regionale.molise:2005-04-01;10,,Interventi a favore della cooperazione agricola ed agroalimentare nella Regione Molise.
 legge.regionale.molise:2005-05-27;24,,"Nuova disciplina della raccolta, della coltivazione e della commercializzazione dei tartufi."
 legge.regionale.molise:2005-05-27;26,,Interventi della Regione per la tutela e la valorizzazione del «Cavallo Pentro».
 legge.regionale.molise:2005-11-11;38,,Norme per l'agricoltura biologica.
@@ -6431,6 +6437,7 @@ legge.regionale.puglia:2015-04-15;16,live,"Misure per l’applicazione nell’an
 legge.regionale.puglia:2015-04-16;24,live,Codice del commercio
 legge.regionale.puglia:2015-04-16;25,live,"Misure di prevenzione, solidarietà e incentivazione finalizzate al contrasto e all’emersione della criminalità organizzata e comune nelle forme dell’usura e dell’estorsione(•)"
 legge.regionale.puglia:2015-08-12;27,live,"Anticipazione di liquidità di cui all’articolo 8 del decreto-legge 19 giugno 2015, n. 78. Variazione al bilancio di previsione per l’esercizio finanziario 2015 e bilancio pluriennale 2015-2017"
+legge.regionale.puglia:2015-12-14;35,live,Assestamento e variazione al bilancio di previsione per l’esercizio finanziario 2015 e pluriennale 2015-2017 della Regione Puglia
 legge.regionale.puglia:2016-02-15;1,live,Disposizioni per la formazione del bilancio di previsione 2016 e bilancio pluriennale 2016 – 2018 della Regione Puglia (Legge di stabilità regionale 2016)Disposizioni per la formazione del bilancio di previsione 2016 e bilancio pluriennale 2016 – 2018 della Regione Puglia (Legge di stabilità regiona
 legge.regionale.puglia:2016-03-15;3,live,Reddito di dignità regionale e politiche per l’inclusione sociale attiva
 legge.regionale.puglia:2016-05-30;10,live,"Riconoscimento di debiti fuori bilancio ai sensi dell’articolo 73, comma1, lettera a) ed e), del decreto legislativo 23 giugno 2011, n. 118, come modificato dal decreto legislativo 10 agosto 2014, n. 126, e modifiche all’articolo 53 della legge regionale 15 febbraio 2016, n. 1(Disposizioni per la fo"
@@ -7383,6 +7390,7 @@ legge.regionale.sicilia:1950-03-20;29,,Provvedimenti per lo sviluppo delle indus
 legge.regionale.sicilia:1950-08-01;66,,Provvedimenti in materia di concessione di terre incolte e contro l' intermediazione parassitaria e gli abusi nella conduzione agraria.
 legge.regionale.sicilia:1950-12-01;83,,"Applicazione della legge 30 luglio 1950, n. 575, agli Enti locali della Regione siciliana."
 legge.regionale.sicilia:1950-12-27;104,,Riforma agraria in Sicilia.
+legge.regionale.sicilia:1951-01-10;4,,« Stati di previsione dell' entrata e della spesa della Regione siciliana per l' anno finanziario dal 1 luglio 1950 al 30 giugno 1951 ».
 legge.regionale.sicilia:1951-01-16;5,,Utilizzazione del fondo di lire trenta miliardi stanziatonello stato di previsione della spesa del bilancio della Regione siciliana per l' anno 1949 - 50 ai sensi dell' art. 38 dello Statuto regionale.
 legge.regionale.sicilia:1951-03-20;29,,Elezione dei deputati all' Assemblea regionale siciliana
 legge.regionale.sicilia:1951-03-20;30,,Istituzione di ruoli speciali transitori per gli insegnanti elementari della Regione siciliana.
@@ -7405,9 +7413,11 @@ legge.regionale.sicilia:1954-06-25;13,,Approvazione del piano di risanamento del
 legge.regionale.sicilia:1954-07-28;24,,Provvidenze in favore delle imprese zolfifere siciliane.
 legge.regionale.sicilia:1954-08-02;29,,Norme integrative per l' assegnazione dei terreni conferiti in applicazione della legge sulla riforma agraria.
 legge.regionale.sicilia:1954-08-02;32,,Norme per l' acceleramento dell' esecuzione e dei pagamenti delle opere pubbliche di competenza della Regione nonche' degli Enti locali.
+legge.regionale.sicilia:1954-11-09;38,,Stati di previsione dell' entrata e della spesa della Regione siciliana per l' anno finanziario dal 1 luglio 1954 al 30 giugno 1955.
 legge.regionale.sicilia:1954-12-27;50,,Istituzione di una Cassa Regionale per il Credito alle imprese artigiane.
 legge.regionale.sicilia:1955-02-12;14,,"Modifiche alla legge regionale 6 aprile 1951, n. 35 recante provvidenze per l' incremento dello sport."
 legge.regionale.sicilia:1955-05-06;40,,Istituzione di un ruolo di insegnanti elementari in soprannumero.
+legge.regionale.sicilia:1955-11-09;42,,Stati di previsione dell' entrata e della spesa della Regione Siciliana per l' anno finanziario dal 1 luglio 1955 al 30 giugno 1956.
 legge.regionale.sicilia:1956-01-14;1,,Variazioni di bilancio per l' anno finanziario 1955 - 1956. Primo provvedimento.
 legge.regionale.sicilia:1956-02-17;10,,"Provvedimenti per assicurare la continuita' della esecuzione delle opere pubbliche regionali durante il periodo invernale e modifiche alla legge 2 agosto 1954, n. 32."
 legge.regionale.sicilia:1956-05-19;33,,Autorizzazione di spesa di lire venticinque miliardi per la costruzione di alloggi a tipo popolare.
@@ -7437,6 +7447,7 @@ legge.regionale.sicilia:1960-12-30;54,,Provvedimenti in favore degli ospedali de
 legge.regionale.sicilia:1961-12-28;29,,Proroga del termine di salvaguardia dei piani regolatori comunali delle citta' di Palermo e Catania.
 legge.regionale.sicilia:1962-07-09;19,,"Modifiche ed aggiunte alla legge 1 aprile 1955, n. 21, concernente l' ordinamento dei Patronati scolastici nella Regione siciliana."
 legge.regionale.sicilia:1962-11-15;24,,Intervento finanziario della Regione per la costruzione dell' aeroporto civile di Palermo.
+legge.regionale.sicilia:1963-01-08;1,,Stati di previsione dell' entrata e della spesa della Regione Siciliana per l' anno finanziario dal 1 luglio 1962 al 30 giugno 1963.
 legge.regionale.sicilia:1963-01-11;8,,Conferma in carica degli agenti della riscossione per il decennio 1964 - 1973.
 legge.regionale.sicilia:1963-02-07;12,,Istituzione dell' Istituto regionale per il credito alle cooperative.
 legge.regionale.sicilia:1964-06-04;12,,Provvidenze in favore delle zone viticole colpite da peronospera.
@@ -10443,6 +10454,7 @@ regolamento.regionale.marche:2021-03-17;1,live,"Disposizioni in materia di ittit
 regolamento.regionale.marche:2022-06-07;3,live,"Disciplina dell’attività di commercio su aree pubbliche, in attuazione dell’art.16 della L.R. 22/2021"
 regolamento.regionale.molise:2001-05-23;1,,Disciplina per l'accesso al ruolo unico regionale e per l'assunzione a tempo determinato.
 regolamento.regionale.molise:2003-10-17;3,,Disciplina delle selezioni e delle altre procedure di assunzione presso l'amministrazione regionale.
+regolamento.regionale.molise:2005-01-07;1,,Regolamento per la determinazione dei termini entro i quali adottare i provvedimenti di competenza della Regione in materia di demanio marittimo a finalita' turistico-ricreative.
 regolamento.regionale.molise:2005-01-07;3,,"Regolamento regionale per la direzione, la pubblicazione e la diffusione del Bollettino ufficiale della Regione Molise."
 regolamento.regionale.molise:2006-03-21;1,,Regolamento recante norme per il mantenimento degli animali da compagnia e per la realizzazione e la gestione delle strutture di ricovero per cani.
 regolamento.regionale.molise:2006-10-23;4,,"Regolamento per il trattamento dei dati sensibili e giudiziari di competenza della Regione, dell'Azienda sanitaria Regione Molise (A.S.Re.M), degli enti e delle agenzie regionali, degli enti vigilati dalla Regione Molise - decreto legislativo 30 giugno 2003, n. 196, articoli 20 e 21."
