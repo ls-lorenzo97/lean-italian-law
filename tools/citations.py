@@ -32,9 +32,10 @@ for each citing comma, cited provision and outcome:
 An act is its URN without "urn:nir:stato:" ("legge:1988-08-23;400"), with "~ann1" after it for the first text
 annexed to it. Articles and commi are written as in the key of a finding (tools/state/refkey.py), so that a row and
 a finding on the same reference can be put side by side. A reference set aside (its act is not known, or its words
-and its link disagree) is no row. Neither is a bare article number that the tools count as the act's own and that stands in
-words written into another act ("il divieto dell'articolo 89", which l. 151/1975 writes into the Codice civile), in a comma
-that amends or repeals another act ("alla legge n. 175 ...: a) all'articolo 1"), or in the heading of the article: how many there are is in docs/citations.md.
+and its link disagree) is no row. Neither is a bare article number that the tools count as the act's own and that stands
+in words written into another act ("il divieto dell'articolo 89", which l. 151/1975 writes into the Codice civile), in a
+comma that amends or repeals another act ("alla legge n. 175 ...: a) all'articolo 1"), or in the heading of the article:
+docs/citations.md says how many there are.
 
 The tables must count the references the Lean proofs count (results/state/counts.json, results/regions/counts.json,
 "judged:..."), or nothing is written. tools/who_cites.py answers from them. The rows of the sample were read against
