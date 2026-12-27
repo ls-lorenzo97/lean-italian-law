@@ -56,7 +56,7 @@ Corpus: 204,770 acts (80,694 live, 121,984 repealed in full, 1,735 decree-laws l
 | cites a comma the article does not have | 0 | 0 | 143 | 143 | 137 | 104 |
 | **all faults** | **435** | **22,301** | **2,121** | **24,857** | **18,481** | **11,912** |
 
-The faults sit in 7,874 live acts. Judged references: 551,505 (428,829 to an article that is there, and to its comma where the article's commi are numbered without doubt, 81,382 to a live act as a whole).
+The faults sit in 7,874 live acts. Judged references: 551,528 (428,951 to an article that is there, and to its comma where the article's commi are numbered without doubt, 81,417 to a live act as a whole).
 
 568 of the faults cite a text whose repeal was enacted before the citing act. Read in the text in force on the citing act's date (data/state-vigenza.json), 434 were already out of force (born broken), 115 were still in force (the repeal took effect later: broken later) and 19 are left without a timing.
 
@@ -64,7 +64,7 @@ Reported apart, not in the headline:
 
 | Tier | Result | References | Citing provisions |
 |---|---|--:|--:|
-| cured: the dead text is cited, but a clause of the law redirects the reference | cites an act repealed in full | 6,533 | 5,077 |
+| cured: the dead text is cited, but a clause of the law redirects the reference | cites an act repealed in full | 6,399 | 4,973 |
 | cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed article | 1,256 | 996 |
 | cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed comma | 78 | 76 |
 | cured: the dead text is cited, but a clause of the law redirects the reference | cites a comma the article does not have | 35 | 34 |
@@ -85,7 +85,7 @@ Reported apart, not in the headline:
 | probable: Normattiva's own data disagree with themselves | cites an act Normattiva lists as repealed but still serves as in force | 1,736 | 1,184 |
 | unconfirmed: the article or comma is absent from Normattiva's text, but a reading did not confirm the reference is wrong (data/state-reviews.json) | cites a comma the article does not have | 80 | 71 |
 
-Of the 7,902 cured references, 5,717 are covered by the plain words of their redirect clause; for 2,185 the clause sets a condition, or can be read more narrowly, and that was not checked reference by reference (data/state-cures.json).
+Of the 7,768 cured references, 5,583 are covered by the plain words of their redirect clause; for 2,185 the clause sets a condition, or can be read more narrowly, and that was not checked reference by reference (data/state-cures.json).
 
 | Read in full | References read | Confirmed | Not confirmed |
 |---|--:|--:|--:|
@@ -125,7 +125,7 @@ Of the wrong dates, 1,024 name another type than the act held there, too. For 38
 | text:repeat-group | 234 / 229 | 229 | 224 | 0.950 |
 | citedate:date | 3,533 / 2,520 | 60 | 59 | 0.911 |
 | citedate:no act | 194 / 177 | 177 | 176 | 0.969 |
-| cured:act-repealed | 6,342 / 1,906 | 20 | 16 | 0.584 |
+| cured:act-repealed | 6,212 / 1,849 | 20 | 16 | 0.584 |
 | cured:article-repealed | 1,238 / 554 | 20 | 16 | 0.584 |
 | expired:act-repealed | 2,752 / 583 | 40 | 39 | 0.871 |
 | expired:article-repealed | 199 / 144 | 40 | 37 | 0.801 |

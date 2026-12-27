@@ -25,13 +25,13 @@ The Constitution, the 48 acts of Normattiva's *Codici* collection, every state a
 |---|--:|--:|--:|
 | Acts indexed | 204,770 | 52,156 | 256,926 |
 | Acts in force whose text is checked for faults | 80,694 | 17,231 | 97,925 |
-| References judged | 551,505 | 349,911 | 901,416 |
+| References judged | 551,528 | 349,911 | 901,439 |
 | **References to repealed or absent text** | **24,857** | **13,394** | **38,251** |
 | Impossible dates, past deadlines, words written twice | 806 | 290 | 1,096 |
 | Citations of an act by a wrong date | 3,622 | not checked | 3,622 |
 | Citations of an act that does not exist | 195 | not checked | 195 |
-| Reported apart, not counted above | 16,437 | 15,431 | 31,868 |
-| of which saved by a redirect clause | 7,902 | 3,923 | 11,825 |
+| Reported apart, not counted above | 16,303 | 15,424 | 31,727 |
+| of which saved by a redirect clause | 7,768 | 3,916 | 11,684 |
 | Lean theorems checked by the kernel | 102,819 | 68,613 | 171,432 |
 
 On top of these, the 48 codes are read in depth, article by article and comma by comma, with the 676 other laws they cite: 5,979 more theorems ([The codes, in depth](#the-codes-in-depth)). In all, 177,411 theorems.
@@ -78,7 +78,7 @@ Every act in Normattiva's open data: 204,770 acts from 1861 to 2026, 80,694 of t
 | cites a comma the article does not have | 0 | 0 | 143 | 143 |
 | **all** | **435** | **22,301** | **2,121** | **24,857** |
 
-Also found: 61 impossible dates ("31 febbraio"), 61 deadlines already past on the day they were published, 440 words and 244 groups of words written twice ("su un su un"), 3,622 citations that name an act by a date it does not have ("legge 9 agosto 1990, n. 241": act 241 of 1990 is the law of 7 August), and 195 of an act that does not exist ("legge 26 giugno 1990, n. 1651": the acts of 1990 end at number 461). Reported apart, not counted above: 7,902 references whose dead text a redirect clause of the law points elsewhere, 3,503 that sit in a budget entry or a spending rule for years gone by, 2,996 in a rule that has run its course by its own words (an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for past years), 49 to a provision whose repeal the source itself leaves open, references to decree-laws that lapsed unconverted, and acts Normattiva lists as repealed but still serves as in force. Method, tiers, samples and timings: [`docs/state.md`](docs/state.md).
+Also found: 61 impossible dates ("31 febbraio"), 61 deadlines already past on the day they were published, 440 words and 244 groups of words written twice ("su un su un"), 3,622 citations that name an act by a date it does not have ("legge 9 agosto 1990, n. 241": act 241 of 1990 is the law of 7 August), and 195 of an act that does not exist ("legge 26 giugno 1990, n. 1651": the acts of 1990 end at number 461). Reported apart, not counted above: 7,768 references whose dead text a redirect clause of the law points elsewhere, 3,503 that sit in a budget entry or a spending rule for years gone by, 2,996 in a rule that has run its course by its own words (an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for past years), 49 to a provision whose repeal the source itself leaves open, references to decree-laws that lapsed unconverted, and acts Normattiva lists as repealed but still serves as in force. Method, tiers, samples and timings: [`docs/state.md`](docs/state.md).
 
 ## Regional law
 
@@ -97,14 +97,14 @@ Normattiva publishes no regional law, so each Region's laws come from its own As
 | Campania | 2,026 | 1,195 | 680 | 25 | 456 |
 | Emilia-Romagna | 1,969 | 696 | 951 | 11 | 643 |
 | Friuli-Venezia Giulia | 3,916 | 0 | 0 | 0 | 1,036 |
-| Lazio | 2,841 | 1,570 | 1,250 | 22 | 1,136 |
-| Liguria | 2,211 | 1,257 | 1,114 | 7 | 722 |
+| Lazio | 2,841 | 1,570 | 1,250 | 22 | 1,135 |
+| Liguria | 2,211 | 1,257 | 1,114 | 7 | 718 |
 | Lombardia | 2,772 | 0 | 0 | 0 | 0 |
 | Marche | 2,326 | 1,327 | 1,075 | 11 | 2,286 |
 | Molise | 853 | 0 | 0 | 0 | 373 |
-| Piemonte | 2,982 | 1,282 | 1,200 | 24 | 392 |
+| Piemonte | 2,982 | 1,282 | 1,200 | 24 | 391 |
 | Provincia di Bolzano | 1,519 | 0 | 0 | 0 | 110 |
-| Provincia di Trento | 2,731 | 752 | 1,201 | 15 | 389 |
+| Provincia di Trento | 2,731 | 752 | 1,201 | 15 | 388 |
 | Puglia | 2,729 | 2,023 | 1,258 | 50 | 668 |
 | Sardegna | 2,629 | 2,011 | 1,450 | 19 | 1,340 |
 | Sicilia | 3,141 | 0 | 0 | 0 | 1,772 |
@@ -113,26 +113,26 @@ Normattiva publishes no regional law, so each Region's laws come from its own As
 | Umbria | 2,289 | 1,401 | 1,416 | 19 | 1,419 |
 | Valle d'Aosta | 1,664 | 0 | 0 | 0 | 407 |
 | Veneto | 1,676 | 0 | 0 | 0 | 194 |
-| **all** | **52,156** | **17,231** | **13,394** | **290** | **15,431** |
+| **all** | **52,156** | **17,231** | **13,394** | **290** | **15,424** |
 
 For Abruzzo, Friuli-Venezia Giulia, Molise, Provincia di Bolzano, Sicilia, Valle d'Aosta, Veneto the source gives only the original text of each law, with no word on whether it is still in force: their laws are read and what they cite is kept, but reported apart as "status not given", never in the headline. Lombardia's source is a catalogue of titles with no text. A law of any of these Regions still counts as the target of other laws' references where its status is known.
 
 Gaps in the sources (`results/regions/coverage.csv`): Abruzzo from 1987, no laws in 2000-2003 and 2017-2019; Friuli-Venezia Giulia from 1987; Lombardia without article text; Molise 1987-2013; Provincia di Bolzano from 1988, no laws in 1991-1998; Valle d'Aosta no laws in 1974-1986; Veneto from 1987.
 
-The 15,431 references reported apart, by reason:
+The 15,424 references reported apart, by reason:
 
 | Reason | References |
 |---|--:|
 | own repeal: the citing law itself repealed what it names, as a transitional or saving rule | 1,163 |
 | status not given: the citing law's source does not say whether it is still in force | 3,522 |
 | original text: the citing law is in force, but its source gives only its original text | 259 |
-| cured: a clause of the law redirects the reference | 3,923 |
+| cured: a clause of the law redirects the reference | 3,916 |
 | spent: a figure of a budget law for a year gone by, or a spending rule for years gone by | 5,356 |
 | repeal in doubt: the source's note shows the cited law repealed only in part, or on a condition | 138 |
 | lapsed: the cited decree-law lapsed unconverted | 45 |
 | probable: Normattiva lists the state act as repealed but serves it as in force | 413 |
 | unconfirmed: the article or comma is absent, but a reading did not confirm the reference is wrong | 612 |
-| **all** | **15,431** |
+| **all** | **15,424** |
 
 Sources, licences, method and samples: [`docs/regions.md`](docs/regions.md).
 
@@ -184,13 +184,13 @@ These samples measure the reading: that the words name that provision and that i
 
 | File | Holds | Rows |
 |---|---|--:|
-| [`results/state/findings.csv`](results/state/findings.csv) | every judged state finding: faults and the tiers reported apart, with the citing words | 41,294 |
+| [`results/state/findings.csv`](results/state/findings.csv) | every judged state finding: faults and the tiers reported apart, with the citing words | 41,160 |
 | [`results/state/text-faults.csv`](results/state/text-faults.csv) | dates, deadlines, repeated words and groups of words in state law | 806 |
 | [`results/state/cited-dates.csv`](results/state/cited-dates.csv) | state law's citations of an act by a wrong date or of an act that does not exist, and those set aside | 7,579 |
-| [`results/state/acts.csv`](results/state/acts.csv) | every act a state finding names, with its status and title | 17,016 |
-| [`results/regions/findings.csv`](results/regions/findings.csv) | every judged regional finding | 28,825 |
+| [`results/state/acts.csv`](results/state/acts.csv) | every act a state finding names, with its status and title | 17,012 |
+| [`results/regions/findings.csv`](results/regions/findings.csv) | every judged regional finding | 28,818 |
 | [`results/regions/text-faults.csv`](results/regions/text-faults.csv) | dates, deadlines, repeated words and groups of words in regional law | 290 |
-| [`results/regions/acts.csv`](results/regions/acts.csv) | every act a regional finding names, with its status and title | 10,774 |
+| [`results/regions/acts.csv`](results/regions/acts.csv) | every act a regional finding names, with its status and title | 10,773 |
 | [`results/faults.csv`](results/faults.csv) | the codes: references to absent or repealed articles | 448 |
 | [`results/checks/comma-faults.csv`](results/checks/comma-faults.csv) | the codes: references to absent or repealed commi | 42 |
 | [`results/cited-faults.csv`](results/cited-faults.csv) | the codes' citations of other laws that fail | 170 |
