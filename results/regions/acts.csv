@@ -856,6 +856,7 @@ legge.provinciale.provincia.trento:1991-11-05;23,live,Norme transitorie per l'es
 legge.provinciale.provincia.trento:1991-12-09;24,live,Norme per la protezione della fauna selvatica e per l'esercizio della caccia
 legge.provinciale.provincia.trento:1992-01-07;1,repealed,"Interventi della Provincia autonoma di Trento per favorire, in collaborazione con il Consiglio nazionale delle ricerche, la ricerca scientifica nei settori di competenza della provincia medesima"
 legge.provinciale.provincia.trento:1992-01-10;2,live,Organizzazione degli interventi della Provincia in materia di protezione civile
+legge.provinciale.provincia.trento:1992-01-13;3,live,Norme per la nomina a guardia dei sottufficiali e guardie forestali della Provincia autonoma di Trento e altre disposizioni in materia di personale forestale
 legge.provinciale.provincia.trento:1992-01-24;5,live,"Norme di recepimento dell'accordo sindacale provinciale di data 27 ottobre 1990 concernente il personale della Provincia autonoma di Trento per il triennio 1988-1990. Modifiche alla legge provinciale 29 aprile 1983, n. 12 ed altre disposizioni in materia di personale della scuola dell'infanzia e dei"
 legge.provinciale.provincia.trento:1992-02-13;8,repealed,Valorizzazione e riconoscimento del volontariato
 legge.provinciale.provincia.trento:1992-02-14;10,live,"Modifiche alla legge provinciale 30 luglio 1987, n. 12, concernente programmazione e sviluppo delle attività culturali in Trentino, alla legge provinciale 3 gennaio 1983, n. 2 relativamente alle opere d'arte negli edifici pubblici nonché alla legge provinciale 18 novembre 1988, n. 37 sul Centro serv"
@@ -1521,6 +1522,7 @@ legge.regionale.basilicata:2015-08-13;30,live,SISTEMA INTEGRATO PER L’APPRENDI
 legge.regionale.basilicata:2015-11-07;50,live,“DISPOSIZIONI URGENTI INERENTI MISURE DI SALVAGUARDIA AMBIENTALE IN MATERIA DI CONCESSIONE ACQUA PUBBLICA AD USO IDROELETTRICO”
 legge.regionale.basilicata:2015-12-30;54,live,RECEPIMENTO DEI CRITERI PER IL CORRETTO INSERIMENTO NEL PAESAGGIO E SUL TERRITORIO DEGLI IMPIANTI DA FONTI DI ENERGIA RINNOVABILI AI SENSI DEL D.M. 10.09.2010”
 legge.regionale.basilicata:2015-12-30;55,live,"“DISPOSIZIONI IN MATERIA DI CONTRATTI DI LAVORO, DI ORIENTAMENTO, FORMAZIONE ED IN MATERIA DI SCADENZE NORMATIVE”"
+legge.regionale.basilicata:2016-01-08;1,live,ISTITUZIONE DELL’ENTE DI GOVERNO PER I RIFIUTI E LE RISORSE IDRICHE DELLA BASILICATA (E.G.R.I.B.)
 legge.regionale.basilicata:2016-02-09;4,live,“BILANCIO DI PREVISIONE PLURIENNALE PER IL TRIENNIO 2016-2018”.
 legge.regionale.basilicata:2016-08-02;16,live,"“ISTITUZIONE DEL NIDO FAMILIARE CON ""TAGESMUTTER - MAMMA DI GIORNO”"
 legge.regionale.basilicata:2016-08-05;18,live,"“NORME IN MATERIA DI AUTORIZZAZIONE ALLA COSTRUZIONE ED ESERCIZIO DI LINEE ED IMPIANTI ELETTRICI CON TENSIONE NON SUPERIORE A 150.000 VOLT, NON FACENTI PARTE DELLA RETE DI TRASMISSIONE NAZIONALE, E DELLE LINEE E DEGLI IMPIANTI INDISPENSABILI PER LA CONNESSIONE DI IMPIANTI PER LA PRODUZIONE DI ENERGI"
@@ -1676,6 +1678,7 @@ legge.regionale.calabria:2001-02-19;5,repealed,"Norme in materia di politiche de
 legge.regionale.calabria:2001-03-26;7,repealed,Disposizioni per la formazione del bilancio annuale 2001 e pluriennale 2001/2003 della Regione Calabria (Legge Finanziaria).
 legge.regionale.calabria:2001-09-04;19,live,"Norme sul procedimento amministrativo, la pubblicità degli atti ed il diritto di accesso."
 legge.regionale.calabria:2001-11-26;29,live,Norme per l’esercizio della pesca degli osteitti e per la protezione e l’incremento della fauna nelle acque interne della Regione Calabria.
+legge.regionale.calabria:2001-11-26;30,live,Normativa per la regolamentazione della raccolta e commercializzazione dei funghi epigei ed ipogei freschi e conservati.
 legge.regionale.calabria:2001-11-26;32,live,Norme per la promozione e lo sviluppo del diritto al lavoro delle persone con disabilità.
 legge.regionale.calabria:2001-12-10;34,live,Norme per l’attuazione del diritto allo studio universitario in Calabria.
 legge.regionale.calabria:2001-12-24;38,repealed,"Nuovo regime giuridico dei Consorzi per le aree, i nuclei e le zone di sviluppo industriale."
@@ -1729,6 +1732,7 @@ legge.regionale.calabria:2008-08-14;29,live,Norme per orientare e sostenere il c
 legge.regionale.calabria:2008-10-16;31,repealed,Interventi regionali in materia di sostegno alle vittime della criminalità e in materia di usura
 legge.regionale.calabria:2008-12-29;42,live,Misure in materia di energia elettrica da fonti energetiche rinnovabili.
 legge.regionale.calabria:2009-01-15;1,live,Ulteriori disposizioni in materia sanitaria.
+legge.regionale.calabria:2009-03-31;9,live,"Modifiche e integrazioni alla legge regionale 26 novembre 2001, n. 30"
 legge.regionale.calabria:2009-04-30;11,live,Riordino del disavanzo di esercizio per l'anno 2008 ed accordo con lo Stato per il rientro dai disavanzi del servizio sanitario regionale.
 legge.regionale.calabria:2009-04-30;15,live,Norme per l’esercizio delle attività di pescaturismo e ittiturismo.
 legge.regionale.calabria:2009-06-12;18,live,"Accoglienza dei richiedenti Asilo, dei rifugiati e sviluppo sociale, economico e culturale delle Comunità locali."
@@ -3236,10 +3240,12 @@ legge.regionale.lazio:1984-09-17;60,repealed,"Norme sull' associazionismo dei pr
 legge.regionale.lazio:1984-11-02;69,live,"Interpretazione dell' articolo 5 della legge regionale 3 novembre 1977, n. 42 e dell' articolo 1 della legge regionale 12 aprile 1979, n. 29."
 legge.regionale.lazio:1984-11-29;72,live,Interventi regionali per l' adeguamento del sistema portuale laziale
 legge.regionale.lazio:1985-01-02;2,repealed,Costituzione di un fondo speciale regionale a favore delle imprese del Lazio che versano in particolare stato di crisi
+legge.regionale.lazio:1985-01-05;4,live,Prime norme per l' esercizio delle funzioni regionali in materia di prevenzione del rischio sismico. Snellimento delle procedure
 legge.regionale.lazio:1985-01-11;6,repealed,"Modifiche dell' ordinamento e del trattamento economico del personale. Approvazione, ai sensi dell' articolo 10, ultimo comma, della legge 29 marzo 1983, n. 93 << Legge quadro sul pubblico impiego >> della disciplina contenuta nell'accordo relativo ai dipendenti delle Regioni e degli enti pubblici n"
 legge.regionale.lazio:1985-02-08;12,live,Nuove norme per la realizzazione degli interventi relativi alla costruzione di impianti destinati al ricovero ed alla manutenzione del parco automobilistico dell' azienda consortile trasporti laziali( ACoTraL)
 legge.regionale.lazio:1985-02-19;16,live,"Norme per la formazione e la gestione del programma regionale per l' energia e norme applicative della legge nazionale 29 maggio 1982, n. 308, concernente:<< Norme sul contenimento dei consumi energetici, lo svilupppo delle fonti rinnovabili di energia e l' esercizio di centrali elettriche alimentat"
 legge.regionale.lazio:1985-02-22;19,repealed,"Provvidenze ed agevolazioni per favorire lo sviluppo della cooperazione tra lavoratori lincenziati, in disoccupazione speciale ed in cassa integrazione guadagni ovvero dipendenti da aziende in procedura concorsuale."
+legge.regionale.lazio:1985-03-23;27,live,"Subdelega alle province delle funzioni amministrative concernenti l' attivita' dei comitati provinciali prezzi delegate dallo Stato alla Regione ai sensi dell' articolo 52, primo comma, lettera c), del decreto del Presidente della Repubblica 24 luglio 1977, n. 616. (1) (1a)"
 legge.regionale.lazio:1985-03-29;28,live,Rendiconto generale per l' esercizio finanziario 1983 della Regione Lazio
 legge.regionale.lazio:1985-04-01;29,live,Interventi straordinari a sostegno e sviluppo delle attivita' concernenti il settore bieticolo - saccarifero della Regione Lazio (1) (1a)
 legge.regionale.lazio:1985-04-04;30,live,Bilancio di previsione della Regione Lazio per l' anno finanziario 1985
@@ -6051,6 +6057,7 @@ legge.regionale.puglia:1983-11-25;17,live,"Integrazione alla legge regionale 23 
 legge.regionale.puglia:1983-11-28;20,repealed,Interventi per il potenziamento dei servizi socio - assistenziali delle Istituzioni pubbliche di assistenza e beneficenza ( II.PP.A.B.) - Norme per la salvaguardia del patrimonio e modalita' per l' estinzione ».(•)
 legge.regionale.puglia:1983-12-13;22,live,Trattamento di previdenza del personale regionale.
 legge.regionale.puglia:1983-12-19;24,live,Tutela ed uso delle risorse idriche e risanamento delle acque in Puglia.(•)
+legge.regionale.puglia:1983-12-22;25,live,"Costituzione dell' Istituto finanziario regionale pugliese - FINPUGLIA SPA - per la promozione, sviluppo e assistenza socio - economica."
 legge.regionale.puglia:1984-01-07;2,live,Variazioni al bilancio di previsione per l' esercizio finanziario 1983.
 legge.regionale.puglia:1984-01-25;8,repealed,"Interpretazione autentica art. 4 legge regionale 17 giugno 1983, n. 9.(•)"
 legge.regionale.puglia:1984-02-27;10,repealed,"Norme per la disciplina dell' attivita' venatoria, la tutela e programmazione delle risorse faunistico - ambientali.(•)"
@@ -6306,6 +6313,7 @@ legge.regionale.puglia:2001-12-19;37,live,Esercizio provvisorio del bilancio di 
 legge.regionale.puglia:2002-02-11;1,live,"Norme di prima applicazione dell'art. 5 della l. 29.3.2001, n. 135 riguardanti il riordino del sistema turistico pugliese."
 legge.regionale.puglia:2002-03-08;5,live,Norme transitorie per la tutela dall'inquinamento elettromagnetico prodotto da sistemi di telecomunicazioni e radiotelevisivi operanti nell'intervallo di frequenza fra Ohz e 300 Ghz.(•)
 legge.regionale.puglia:2002-05-21;7,live,Bilancio di previsione per l'esercizio finanziario 2002 e bilancio pluriennale 2002 - 2004(••)
+legge.regionale.puglia:2002-06-25;11,live,"Concorso regionale ai maggiori oneri del C.C.N.L. 27.11.2000, degli autoferrotramvieri relativamente al biennio 2000 - 2001 e norme in materia di titoli di viaggio."
 legge.regionale.puglia:2002-07-12;13,live,Individuazione degli ambiti territoriali e disciplina per la gestione associata dei servizi socio - assistenziali.
 legge.regionale.puglia:2002-08-07;15,live,Riforma della formazione professionale(•)
 legge.regionale.puglia:2002-08-08;17,live,Rendiconto generale della Regione Puglia per l'esercizio finanziario 2001.
@@ -10629,6 +10637,8 @@ regolamento.regionale.puglia:2011-09-16;22,live,"Reg. reg. n. 6/2005 “Attuazio
 regolamento.regionale.puglia:2011-11-02;23,live,Regolamento per l’uso dei beni immobili regionali
 regolamento.regionale.puglia:2011-11-15;25,live,"Regolamento per la disciplina delle procedure di acquisto in economia della Regione Puglia, ai sensi dell’art. 125 del D.Lgs. n. 163/2006."
 regolamento.regionale.puglia:2011-11-17;24,live,"Modello assistenziale riabilitativo e di presa in carico dei soggetti in Stato Vegetativo e Stato di Minima Coscienza - Fabbisogno territoriale e requisiti strutturali, tecnologici ed organizzativi per l'autorizzazione ed accreditamento delle strutture di riabilitazione extraospedaliera_Centro Risve"
+regolamento.regionale.puglia:2012-01-31;2,live,Regolamento per la concessione di aiuti di importanza minore (de minimis) alle PMI e abrogazione dei Regolamenti Regionali n. 24 del 21 novembre 2008 e n. 8 del 27 aprile 2011.(•) (•)
+regolamento.regionale.puglia:2012-03-22;6,live,Regolamento attuativo dell’attività ricettiva di albergo diffuso di cui alla l.r. n.17/2011
 regolamento.regionale.puglia:2012-10-17;25,live,Regolamento Regionale per la ricollocazione e la mobilità del personale delle aziende sanitarie appartenente al comparto a seguito di processi di ristrutturazione
 regolamento.regionale.puglia:2013-05-03;10,live,"Regolamento Organo di Governo ATO (ex art. 10, l.r. puglia n. 24 del 20 agosto 2012) (•)"
 regolamento.regionale.puglia:2013-05-03;9,live,Istituzione dell’Albo Regionale delle Imprese Boschive
