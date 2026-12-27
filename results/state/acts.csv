@@ -4365,6 +4365,7 @@ decreto.del.presidente.della.repubblica:1984-07-30;1204,live,Modificazioni allo 
 decreto.del.presidente.della.repubblica:1984-08-13;523,live,"Approvazione ed esecuzione delle convenzioni per la concessione dei servizi di telecomunicazioni ad uso pubblico alle societa' SIP, Italcable e Telespazio."
 decreto.del.presidente.della.repubblica:1984-09-07;765,live,Incorporazione del Monte di credito su pegno di Biella nella Cassa di risparmio di Biella.
 decreto.del.presidente.della.repubblica:1984-10-16;882,live,Esecuzione dell'accordo collettivo nazionale per la disciplina dei rapporti con i medici di medicina generale.
+decreto.del.presidente.della.repubblica:1984-10-16;884,live,Esecuzione dell'accordo collettivo nazionale per la disciplina dei rapporti con i medici specialisti ambulatoriali.
 decreto.del.presidente.della.repubblica:1984-10-16;885,live,Esecuzione dell'accordo collettivo nazionale per la disciplina dei rapporti con i medici addetti ai servizi di guardia medica.
 decreto.del.presidente.della.repubblica:1984-10-23;1205,live,"Scioglimento d'ufficio del Consorzio tra cooperative di produzione e lavoro del Polesine, in Rovigo."
 decreto.del.presidente.della.repubblica:1984-10-24;966,live,"Modificazioni allo statuto dell'Istituto italiano di antropologia, in Roma."
@@ -4459,6 +4460,8 @@ decreto.del.presidente.della.repubblica:1987-05-18;269,live,"Norme risultanti da
 decreto.del.presidente.della.repubblica:1987-05-20;270,live,"Norme risultanti dalla disciplina prevista dall'accordo sindacale, per il triennio 1985-1987, relativa al comparto del personale dipendente del Servizio sanitario nazionale."
 decreto.del.presidente.della.repubblica:1987-05-28;278,repealed,"Fusione dell'Istituto per le ricerche e le informazioni di mercato e per la valorizzazione della produzione agricola e dell'istituto di tecnica e di propaganda agraria nell'Istituto per studi, ricerche e informazioni sul mercato agricolo."
 decreto.del.presidente.della.repubblica:1987-06-08;289,live,"Accordo collettivo nazionale per la regolamentazione dei rapporti con i medici di medicina generale, ai sensi dell'art. 48 della legge 23 dicembre 1978, n. 833."
+decreto.del.presidente.della.repubblica:1987-06-08;290,live,"Accordo collettivo nazionale per la regolamentazione dei rapporti con in medici specialisti pediatri di libera scelta, ai sensi dell'art. 48 della legge 23 dicembre 1978, n. 833."
+decreto.del.presidente.della.repubblica:1987-06-08;291,live,"Accordo collettivo nazionale per la regolamentazione dei rapporti con i medici specialisti ambulatoriali, ai sensi dell'articolo 48 della legge 23 dicembre 1978, n. 833."
 decreto.del.presidente.della.repubblica:1987-06-08;292,live,"Accordo collettivo nazionale per la disciplina dei rapporti libero-professionali con i medici addetti ai servizi di guardia medica, ai sensi dell'articolo 48 della legge 23 dicembre 1978, n. 833."
 decreto.del.presidente.della.repubblica:1987-06-19;306,live,Regolamento per l'organizzazione del Ministero dell'ambiente.
 decreto.del.presidente.della.repubblica:1987-06-25;606,live,"Approvazione dello statuto dell'Istituto regionale di ricerca, sperimentazione ed aggiornamento educativi della Calabria."
@@ -4590,10 +4593,12 @@ decreto.del.presidente.della.repubblica:1990-08-04;419,repealed,Regolamento per 
 decreto.del.presidente.della.repubblica:1990-09-10;285,live,Approvazione del regolamento di polizia mortuaria.
 decreto.del.presidente.della.repubblica:1990-09-28;314,live,"Accordo collettivo nazionale per la regolamentazione dei rapporti con i medici di medicina generale, ai sensi dell'art. 48 della legge 23 dicembre 1978, n. 833."
 decreto.del.presidente.della.repubblica:1990-09-28;315,live,"Accordo collettivo nazionale per la regolamentazione dei rapporti con i medici specialisti pediatri di libera scelta, ai sensi dell'art. 48 della legge 23 dicembre 1978, n. 833."
+decreto.del.presidente.della.repubblica:1990-09-28;316,live,"Accordo collettivo nazionale per la regolamentazione dei rapporti con i medici specialisti ambulatoriali, ai sensi dell'art. 48 della legge 23 dicembre 1978, n. 833."
 decreto.del.presidente.della.repubblica:1990-10-09;309,live,"Testo unico delle leggi in materia di disciplina degli stupefacenti e sostanze psicotrope, prevenzione, cura e riabilitazione dei relativi stati di tossicodipendenza."
 decreto.del.presidente.della.repubblica:1990-10-12;317,live,Regolamento per il coordinamento delle disposizioni vigenti in tema di concessione di provvidenze a favore dei notai e delle loro famiglie da parte della Cassa nazionale del notariato con la nuova disciplina legislativa e con le successive disposizioni emanate.
 decreto.del.presidente.della.repubblica:1990-11-28;384,live,"Regolamento per il recepimento delle norme risultanti dalla disciplina prevista dall'accordo del 6 aprile 1990 concernente il personale del comparto del Servizio sanitario nazionale, di cui all'art. 6 del decreto del Presidente della Repubblica 5 marzo 1986, n. 68."
 decreto.del.presidente.della.repubblica:1991-01-24;85,live,"Regolamento concernente la riorganizzazione ed il potenziamento dei Servizi tecnici nazionali geologico, idrografico e mareografico, sismico e dighe nell'ambito della Presidenza del Consiglio dei Ministri, ai sensi dell'art. 9 della legge 18 maggio 1989, n. 183."
+decreto.del.presidente.della.repubblica:1991-01-25;41,live,"Accordo collettivo nazionale per la regolamentazione dei rapporti con i medici addetti al servizio di guardia medica ed emergenza territoriale, ai sensi dell'art. 48 della legge 23 dicembre 1978, n. 833."
 decreto.del.presidente.della.repubblica:1991-01-28;39,live,Regolamento dei servizi di protezione e sicurezza della Presidenza della Repubblica.
 decreto.del.presidente.della.repubblica:1991-02-12;171,live,"Recepimento delle norme risultanti dalla disciplina prevista dall'accordo per il triennio 1988-1990 concernente il personale delle istituzioni e degli enti di ricerca e sperimentazione di cui all'art. 9 della legge 9 maggio 1989, n. 168."
 decreto.del.presidente.della.repubblica:1991-02-27;132,live,Regolamento sui requisiti psico-attitudinali di cui devono essere in possesso gli appartenenti ai ruoli del Corpo forestale dello Stato che espletano funzioni di polizia ed i candidati ai concorsi per l'accesso ai ruoli del personale del Corpo forestale dello Stato che espleta funzioni di polizia.
@@ -4607,7 +4612,10 @@ decreto.del.presidente.della.repubblica:1991-11-08;435,live,Approvazione del reg
 decreto.del.presidente.della.repubblica:1991-12-06;447,live,"Regolamento di attuazione della legge 5 marzo 1990, n. 46, in materia di sicurezza degli impianti."
 decreto.del.presidente.della.repubblica:1992-01-20;23,live,Concessione di amnistia per reati tributari.
 decreto.del.presidente.della.repubblica:1992-01-31;256,live,"Regolamento per l'adeguamento del limite di importo dei rilievi contabili ai fini delle rettificazioni, del limite per la disciplina delle eccedenze di cassa e del limite di validita' dei documenti di riconoscimento per la riscossione di titoli di bancoposta; restituzione e pagamento di vaglia ai mi"
+decreto.del.presidente.della.repubblica:1992-02-14;218,live,"Regolamento per il recepimento delle norme risultanti dall'accordo collettivo nazionale per la disciplina dei rapporti con i medici addetti alle attivita' della medicina dei servizi, sottoscritto in data 31 gennaio 1991 e perfezionato in data 9 gennaio 1992."
 decreto.del.presidente.della.repubblica:1992-03-01;228,repealed,"Regolamento di attuazione delle direttive CEE 70/524, 73/103, 75/296, 84/587, 87/153, 91/248 e 91/249, relative agli additivi nell'alimentazione per animali."
+decreto.del.presidente.della.repubblica:1992-03-13;261,live,"Regolamento per il recepimento delle norme risultanti dall'accordo collettivo nazionale per la disciplina dei rapporti con gli psicologi ambulatoriali, sottoscritto il 10 luglio 1991 e perfezionato il 28 gennaio 1992."
+decreto.del.presidente.della.repubblica:1992-03-13;262,live,"Regolamento per il recepimento delle norme risultanti dall'accordo collettivo nazionale per la disciplina dei rapporti con i biologi ambulatoriali, sottoscritto il 17 maggio 1991 e perfezionato il 9 gennaio 1992."
 decreto.del.presidente.della.repubblica:1992-03-13;318,live,"Modificazioni ed integrazioni al regolamento per l'applicazione della legge 30 gennaio 1968, n. 46, sulla disciplina dei titoli e dei marchi di identificazione dei metalli preziosi, approvato con decreto del Presidente della Repubblica 30 dicembre 1970, n. 1496."
 decreto.del.presidente.della.repubblica:1992-03-27;255,live,"Regolamento di attuazione della legge 6 agosto 1990, n. 223, sulla disciplina del sistema radiotelevisivo pubblico e privato."
 decreto.del.presidente.della.repubblica:1992-03-27;287,live,Regolamento degli uffici e del personale del Ministero delle finanze.
@@ -4656,6 +4664,7 @@ decreto.del.presidente.della.repubblica:1994-04-18;485,live,Regolamento recante 
 decreto.del.presidente.della.repubblica:1994-04-18;526,repealed,"Regolamento recante norme per disciplinare la valutazione dell'impatto ambientale relativa alla prospezione, ricerca e coltivazione di idrocarburi liquidi e gassosi."
 decreto.del.presidente.della.repubblica:1994-04-18;573,repealed,Regolamento recante norme per la semplificazione dei procedimenti di aggiudicazione di pubbliche forniture di valore inferiore alla soglia di rilievo comunitario.
 decreto.del.presidente.della.repubblica:1994-04-19;575,live,Regolamento recante la disciplina dei procedimenti per il rilascio e la duplicazione della patente di guida di veicoli.
+decreto.del.presidente.della.repubblica:1994-04-20;348,repealed,Regolamento recante disciplina del procedimento di riconocimento di denominazione d'origine dei vini.
 decreto.del.presidente.della.repubblica:1994-04-20;350,live,Regolamento recante semplificazione della tenuta del libro di paga e di matricola.
 decreto.del.presidente.della.repubblica:1994-04-20;367,live,Regolamento recante semplificazione e accelerazione delle procedure di spesa e contabili.
 decreto.del.presidente.della.repubblica:1994-04-20;373,live,Regolamento recante definizione delle funzioni dei Comitati interministeriali soppressi e per il riordino della relativa disciplina.
@@ -4709,6 +4718,7 @@ decreto.del.presidente.della.repubblica:1996-07-22;484,live,"Accordo collettivo 
 decreto.del.presidente.della.repubblica:1996-07-22;685,live,Regolamento recante modificazioni allo statuto dell'Istituto nazionale di archeologia e storia dell'arte.
 decreto.del.presidente.della.repubblica:1996-07-24;459,repealed,"Regolamento per l'attuazione delle direttive 89/392/CEE, 91/368/CEE, 93/44/CEE e 93/68/CEE concernenti il riavvicinamento delle legislazioni degli Stati membri relative alle macchine."
 decreto.del.presidente.della.repubblica:1996-07-24;503,live,"Regolamento recante norme per l'eliminazione delle barriere architettoniche negli edifici, spazi e servizi pubblici."
+decreto.del.presidente.della.repubblica:1996-07-29;500,live,"Accordo collettivo nazionale per la disciplina dei rapporti con i medici specialisti ambulatoriali, sottoscritto il 2 febbraio 1996."
 decreto.del.presidente.della.repubblica:1996-07-31;470,live,Regolamento concernente l'ordinamento didattico della scuola di specializzazione per la formazione degli insegnanti della scuola secondaria.
 decreto.del.presidente.della.repubblica:1996-07-31;471,live,Regolamento concernente l'ordinamento didattico del corso di laurea in scienze della formazione primaria.
 decreto.del.presidente.della.repubblica:1996-07-31;526,repealed,Regolamento recante norme per il funzionamento della Scuola centrale tributaria.
@@ -4787,6 +4797,7 @@ decreto.del.presidente.della.repubblica:1998-10-20;428,repealed,Regolamento reca
 decreto.del.presidente.della.repubblica:1998-10-20;447,repealed,"Regolamento recante norme di semplificazione dei procedimenti di autorizzazione per la realizzazione, l'ampliamento, la ristrutturazione e la riconversione di impianti produttivi, per l'esecuzione di opere interne ai fabbricati, nonche' per la determinazione delle aree destinate agli insediamenti pr"
 decreto.del.presidente.della.repubblica:1998-11-09;439,live,"Regolamento recante norme di semplificazione dei procedimenti di approvazione e di rilascio di pareri, da parte dei Ministeri vigilanti, in ordine alle delibere adottate dagli organi collegiali degli enti pubblici non economici in materia di approvazione dei bilanci e di programmazione dell'impiego "
 decreto.del.presidente.della.repubblica:1998-11-18;459,live,"Regolamento recante norme di esecuzione dell'articolo 11 della legge 26 ottobre 1995, n. 447, in materia di inquinamento acustico derivante da traffico ferroviario."
+decreto.del.presidente.della.repubblica:1998-11-19;458,live,"Regolamento recante norme per l'esecuzione dell'accordo collettivo nazionale per la disciplina dei rapporti con i biologi, i chimici e gli psicologi ambulatoriali."
 decreto.del.presidente.della.repubblica:1998-11-30;442,live,Regolamento recante norme per l'amministrazione e la contabilita' della commissione di garanzia per l'attuazione della legge sullo sciopero e nei servizi pubblici essenziali.
 decreto.del.presidente.della.repubblica:1998-11-30;453,live,"Regolamento recante ulteriori norme sull'organizzazione ed il funzionamento del nucleo tecnico di valutazione e verifica degli investimenti pubblici presso il Ministero del tesoro, del bilancio e della programmazione economica, a norma dell'art. 7, comma 3, della legge 3 aprile 1997, n. 94."
 decreto.del.presidente.della.repubblica:1998-11-30;497,repealed,Regolamento recante norme di attuazione delle direttive 92/117/CEE e 97/22/CE relative alle misure di protezione dalle zoonosi specifiche e alla lotta contro agenti zoonotici specifici negli animali e nei prodotti di origine animale.
@@ -5126,7 +5137,6 @@ decreto.legge:1948-10-06;1199,repealed,Modificazioni alla imposta sul consumo de
 decreto.legge:1948-10-06;1200,live,Modificazioni al regime fiscale degli alcoli e del benzolo.
 decreto.legge:1948-12-14;1419,repealed,Modificazioni al regime fiscale dello zucchero e degli altri prodotti zuccherini.
 decreto.legge:1949-09-19;632,repealed,Modifiche alle norme riguardanti la negoziazione di valute estere.
-decreto.legge:1949-10-11;707,repealed,Provvedimenti per agevolare la distillazione del vino e aggiornamento di alcune disposizioni in materia di imposte di fabbricazione.
 decreto.legge:1950-03-11;50,live,"Modificazioni al regime fiscale degli oli minerali, dei surrogati dei caffe', dello zucchero e degli altri prodotti zuccherini e degli oli di semi, alle imposte di consumo sul caffe' e sul cacao ed ai dazi doganali sulle droghe."
 decreto.legge:1950-04-18;142,repealed,Modificazioni al regime fiscale degli spiriti per agevolare la distillazione del vino e alle disposizioni relative alla minuta vendita degli estratti ed essenze per la preparazione di liquori.
 decreto.legge:1951-01-08;1,repealed,Richiesta di dati sulla giacenza di alcune merci e sul potenziale produttivo di alcuni settori industriali.
@@ -8450,6 +8460,7 @@ decreto:1987-05-08;329,live,Modalita' per la concessione e l'erogazione di finan
 decreto:1987-05-20;307,live,"Determinazione del numero delle imprese soggette al controllo sistematico delle operazioni di finanziamento del Fondo europeo agricolo di orientamento e di garanzia, nonche' dei criteri per il coordinamento e l'espletamento del controllo stesso."
 decreto:1987-06-05;250,live,"Integrazione dell'art. 87 del decreto del Presidente della Repubblica 2 ottobre 1968, n. 1639, che ha approvato il regolamento di esecuzione della legge 14 luglio 1965, n. 963, sulla disciplina della pesca marittima."
 decreto:1987-06-12;236,live,"Norme di applicazione della legge 6 marzo 1987, n. 78, concernente l'estensione alle filiali all'estero di banche italiane dei benefici previsti dagli articoli 16 e 24 della legge 24 maggio 1977, n. 227, e successive modificazioni, in materia di assicurazione e finanziamento di crediti all'esportazi"
+decreto:1987-06-15;265,live,Divieto di pesca del pesce azzurro destinato alla produzione di farina di pesce.
 decreto:1987-06-25;334,live,Autorizzazione all'espletamento della fase sperimentale del servizio pubblico di posta elettronica.
 decreto:1987-07-17;305,live,"Criteri e modalita' per la riscossione da parte delle camere di commercio, industria, artigianato e agricoltura del diritto annuale di cui all'art. 34 del decreto-legge 22 dicembre 1981, n. 786, convertito nella legge 26 febbraio 1982, n. 51, e successive modificazioni."
 decreto:1987-07-21;323,live,"Modalita' di attuazione dell'art. 3 del decreto-legge 9 dicembre 1986, n. 832, convertito, con modificazioni, dalla legge 6 febbraio 1987, n. 15, e successive modificazioni, concernente misure urgenti in materia di contratti di locazione di immobili adibiti ad uso diverso da quello di abitazione."
@@ -8650,6 +8661,7 @@ decreto:1994-05-10;415,live,"Regolamento per la disciplina delle categorie di do
 decreto:1994-06-10;776,live,Regolamento contenente norme ed integrazione della disciplina dei procedimenti di riconoscimento ed iscrizione all'albo degli architetti.
 decreto:1994-08-04;569,live,"Regolamento recante norme per la determinazione delle modalita' di esecuzione della pena accessoria della prestazione di attivita' non retribuita a favore della collettivita' conseguente a condanne per motivi razziali, etnici, nazionali o religiosi o per delitti di genocidio."
 decreto:1994-08-22;582,live,Regolamento recante le modalita' per l'accertamento e la certificazione di morte.
+decreto:1994-09-07;604,live,"Regolamento recante norme per la disciplina delle categorie di documenti sottratti al diritto di accesso ai documenti amministrativi, in attuazione dell'art. 24, comma 4, della legge 7 agosto 1990, n. 241, recante nuove norme in materia di procedimento amministrativo e di diritto di accesso ai docum"
 decreto:1994-09-09;616,live,Regolamento recante modalita' di iscrizione e di tenuta dell'elenco dei periti dei fondi comuni di investimento immobiliare di tipo chiuso.
 decreto:1994-09-21;605,live,Regolamento recante norme per l'istituzione nel Ministero degli affari esteri di un servizio di controllo interno.
 decreto:1994-10-04;771,live,Regolamento recante modalita' per l'elezione dei rappresentanti delle universita' e degli studenti nella Consulta nazionale per il diritto agli studi universitari e per il funzionamento della Consulta stessa.
@@ -8941,6 +8953,7 @@ decreto:2001-01-25;104,live,"Regolamento recante le modalita' e i termini per l'
 decreto:2001-02-01;44,repealed,"Regolamento concernente le ""Istruzioni generali sulla gestione amministrativo-contabile delle istituzioni scolastiche""."
 decreto:2001-02-06;110,live,Regolamento recante norme per l'applicazione al Corpo forestale dello Stato delle disposizioni in materia di sicurezza e salute dei lavoratori nel luogo di lavoro.
 decreto:2001-03-09;124,live,"Regolamento concernente le modalita' di istituzione del Fondo di garanzia sulle operazioni di credito relative al programma ""P.C. per gli studenti""."
+decreto:2001-03-14;292,live,"Regolamento per la disciplina delle categorie di documenti sottratti al diritto di accesso, in attuazione dell'articolo 24, comma 4, della legge n. 241/1990."
 decreto:2001-03-27;153,live,"Regolamento recante disposizioni per il controllo della fabbricazione, trasformazione, circolazione e deposito dell'alcole etilico e delle bevande alcoliche, sottoposti al regime delle accise, nonche' per l'effettuazione della vigilanza fiscale sugli alcoli metilico, propilico ed isopropilico e sull"
 decreto:2001-03-30;400,live,"Regolamento recante i criteri e le modalita' per il finanziamento delle societa' finanziarie per lo sviluppo delle imprese operanti nel commercio, nel turismo e nei servizi."
 decreto:2001-04-06;236,live,"Regolamento recante norme per l'accesso al ruolo direttivo, ordinario e speciale, del Corpo di polizia penitenziaria."
@@ -9058,6 +9071,7 @@ decreto:2006-11-17;304,live,"Regolamento di cui all'articolo 11 del decreto legi
 decreto:2006-12-07;305,live,"Regolamento recante identificazione dei dati sensibili e giudiziari trattati e delle relative operazioni effettuate dal Ministero della pubblica istruzione, in attuazione degli articoli 20 e 21 del decreto legislativo 30 giugno 2003, n. 196, recante «Codice in materia di protezione dei dati personal"
 decreto:2006-12-12;306,live,"Regolamento recante: «Disciplina del trattamento dei dati sensibili e giudiziari da parte del Ministero della giustizia, adottato ai sensi degli articoli 20 e 21 del decreto legislativo 30 giugno 2003, n. 196 (""Codice in materia di protezione dei dati personali"")»."
 decreto:2006-12-14;310,repealed,"Regolamento di attuazione dell'articolo 7-bis della legge 30 aprile 1999, n. 130, in materia di obbligazioni bancarie garantite."
+decreto:2007-02-22;31,live,"Regolamento concernente modalita' di gestione e funzionamento del fondo per il soddisfacimento dei debiti dei partiti e movimenti politici, in attuazione dell'articolo 6-bis della legge 3 giugno 1999, n. 157."
 decreto:2007-02-28;54,live,"Regolamento ai sensi dell'articolo 20, comma 2, e 21, comma 2, del decreto legislativo 30 giugno 2003, n. 196, recante «Codice in materia di protezione dei dati personali»."
 decreto:2007-03-12;59,live,"Regolamento recante: Disciplina del trattamento per i dati sensibili e giudiziari in attuazione degli articoli 20 e 21 del decreto legislativo 30 giugno 2003, n. 196."
 decreto:2007-04-18;82,live,"Regolamento recante aggiornamento del decreto ministeriale 21 marzo 1973, concernente la disciplina igienica degli imballaggi, recipienti, utensili destinati a venire in contatto con le sostanze alimentari o con sostanze d'uso personale. Recepimento della direttiva 2005/79/CE."
@@ -9066,6 +9080,7 @@ decreto:2007-05-16;100,live,"Trattamento di dati sensibili e giudiziari nell'amb
 decreto:2007-05-22;105,live,"Regolamento per il trattamento dei dati sensibili e giudiziari in attuazione degli articoli 20 e 21 del decreto legislativo 30 giugno 2003, n. 196."
 decreto:2007-07-12;155,live,"Regolamento attuativo dell'articolo 70, comma 9, del decreto legislativo 19 settembre 1994, n. 626. Registri e cartelle sanitarie dei lavoratori esposti durante il lavoro ad agenti cancerogeni."
 decreto:2007-08-03;168,live,"Regolamento recante identificazione dei dati sensibili e giudiziari trattati e delle relative operazioni effettuate dal Ministero del lavoro e della previdenza sociale, in attuazione degli articoli 20 e 21 del decreto legislativo 30 giugno 2003, n. 196."
+decreto:2007-08-28;173,live,"Regolamento recante l'individuazione dei tipi di dati sensibili e giudiziari e di operazioni eseguibili ai sensi dell'articolo 20, comma 2, e dell'articolo 21, comma 2, del decreto legislativo 30 giugno 2003, n. 196, recante codice in materia di protezione dei dati personali."
 decreto:2007-09-25;185,live,"Istituzione e modalita' di funzionamento del registro nazionale dei soggetti obbligati al finanziamento dei sistemi di gestione dei rifiuti di apparecchiature elettriche ed elettroniche (RAEE), costituzione e funzionamento di un centro di coordinamento per l'ottimizzazione delle attivita' di compete"
 decreto:2007-10-12;237,live,"Regolamento concernente le modalita' di svolgimento dei concorsi per la promozione alla qualifica di capo reparto del Corpo nazionale dei vigili del fuoco, ai sensi dell'articolo 16 del decreto legislativo 13 ottobre 2005, n. 217."
 decreto:2007-10-26;238,live,Regolamento recante norme per la sicurezza antincendio negli eliporti ed elisuperfici.
@@ -9226,6 +9241,7 @@ decreto:2021-10-04;204,live,"Regolamento recante norme per la ripartizione dell'
 decreto:2022-02-17;27,live,"Regolamento in materia di disciplina dell'elenco pubblico delle organizzazioni e associazioni di cui agli articoli 840-bis del codice di procedura civile e 196-ter delle disposizioni per l'attuazione del codice di procedura civile, come introdotti dalla legge 12 aprile 2019, n. 31, recante disposizi"
 decreto:2022-03-03;75,live,"Regolamento recante disposizioni sul funzionamento dell'albo dei soggetti incaricati dall'autorita' giudiziaria delle funzioni di gestione e di controllo nelle procedure di cui all'articolo 356 del decreto legislativo 12 gennaio 2019, n. 14, recante codice della crisi d'impresa e dell'insolvenza. (2"
 decreto:2022-03-11;55,live,"Regolamento recante disposizioni in materia di comunicazione, accesso e consultazione dei dati e delle informazioni relativi alla titolarita' effettiva di imprese dotate di personalita' giuridica, di persone giuridiche private, di trust produttivi di effetti giuridici rilevanti ai fini fiscali e di "
+decreto:2022-03-15;64,live,"Regolamento recante: «Accordo collettivo nazionale per la disciplina dei rapporti tra il Ministero della salute, i medici ambulatoriali, specialisti e generici, e le altre professionalita' sanitarie (biologi, chimici, psicologi) operanti negli ambulatori direttamente gestiti dal Ministero della salu"
 decreto:2022-03-22;47,live,"Regolamento recante modalita' di svolgimento del concorso pubblico e del concorso interno per l'accesso alla qualifica di ispettore sanitario del Corpo nazionale dei vigili del fuoco, ai sensi dell'articolo 114 del decreto legislativo 13 ottobre 2005, n. 217. (22G00056)"
 decreto:2022-03-22;48,live,"Regolamento recante modalita' di svolgimento del concorso pubblico per l'accesso alla qualifica di vice direttore tecnico-scientifico del Corpo nazionale dei vigili del fuoco, ai sensi dell'articolo 173 del decreto legislativo 13 ottobre 2005, n. 217. (22G00057)"
 decreto:2022-03-29;49,live,"Regolamento recante modalita' di svolgimento del concorso pubblico e del concorso interno per l'accesso alla qualifica di ispettore tecnico-scientifico del Corpo nazionale dei vigili del fuoco, ai sensi dell'articolo 102 del decreto legislativo 13 ottobre 2005, n. 217. (22G00058)"
@@ -13288,6 +13304,7 @@ legge:1984-06-04;194,live,Interventi a sostegno dell'agricoltura.
 legge:1984-06-05;208,live,Organizzazione e finanziamento del semestre di presidenza italiana della CEE.
 legge:1984-06-12;222,live,Revisione della disciplina della invalidita' pensionabile.
 legge:1984-06-12;228,live,Trattamenti speciali di disoccupazione in favore dei lavoratori frontalieri italiani in Svizzera rimasti disoccupati a seguito della cessazione del rapporto di lavoro.
+legge:1984-06-15;240,live,"Norme previdenziali e assistenziali per le imprese cooperative e loro dipendenti che trasformano, manipolano e commercializzano prodotti agricoli e zootecnici."
 legge:1984-06-15;245,live,Elaborazione del piano generale dei trasporti.
 legge:1984-06-15;246,live,"Integrazioni e modifiche al decreto del Presidente della Repubblica 9 aprile 1959, n. 128, contenente norme di polizia delle miniere e delle cave, nonche' alla legge 6 ottobre 1982, n. 752, concernente l'attuazione della politica mineraria."
 legge:1984-07-04;388,live,Rendiconto generale dell'amministrazione dello Stato per l'esercizio finanziario 1980.
@@ -13411,6 +13428,7 @@ legge:1986-01-29;23,live,Norme sul personale tecnico ed amministrativo delle Uni
 legge:1986-01-29;25,live,"Modificazioni alla legge 22 dicembre 1957, n. 1293, sulla organizzazione dei servizi di distribuzione e vendita dei generi di monopolio, nonche' disposizioni in materia di procedure contabili."
 legge:1986-02-10;33,live,Norme per il funzionamento della corte d'appello di Salerno.
 legge:1986-02-17;39,live,"Modifiche ed integrazioni della legge 8 agosto 1977, n. 572, e del decreto del Presidente della Repubblica 11 gennaio 1980, n. 76, ai fini dell'attuazione delle direttive n. 79/694/CEE e n. 82/890/CEE."
+legge:1986-02-26;38,repealed,Disposizioni in materia di indennita' di contingenza.
 legge:1986-02-28;41,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 1986).
 legge:1986-02-28;42,live,Bilancio di previsione dello Stato per l'anno finanziario 1986 e bilancio pluriennale per il triennio 1986-88.
 legge:1986-02-28;45,live,"Conversione in legge, con modificazioni, del decreto-legge 30 dicembre 1985, n. 787, concernente fiscalizzazione degli oneri sociali, sgravi contributivi nel Mezzogiorno e interventi a favore di settori economici."
@@ -13775,6 +13793,7 @@ legge:1992-01-23;32,live,"Disposizioni in ordine alla ricostruzione nei territor
 legge:1992-01-23;34,repealed,Proroga e rifinanziamento di disposizioni di legge concernenti la ricostruzione dei territori del Friuli colpiti dal terremoto del 1976.
 legge:1992-01-31;138,live,Disposizioni urgenti per assicurare la funzionalita' del Comitato olimpico nazionale italiano (CONI).
 legge:1992-01-31;59,live,Nuove norme in materia di societa' cooperative.
+legge:1992-01-31;64,repealed,Norme sugli organi del servizio della leva militare.
 legge:1992-02-05;104,live,"Legge-quadro per l'assistenza, l'integrazione sociale e i diritti delle persone handicappate."
 legge:1992-02-05;122,live,Disposizioni in materia di sicurezza della circolazione stradale e disciplina dell'attivita' di autoriparazione.
 legge:1992-02-05;139,live,Interventi per la salvaguardia di Venezia e della sua laguna.
@@ -14804,7 +14823,6 @@ regio.decreto.legge:1932-04-02;372,repealed,"Norme eccezionali per l'anticipato 
 regio.decreto.legge:1932-04-25;574,repealed,Approvazione della convenzione aggiuntiva 15 febbraio 1932 per la parziale modifica dei patti di concessione del tronco di allacciamento del comune di Castiglione di Sicilia alla ferrovia Circumetnea. (032U0574)
 regio.decreto.legge:1932-05-02;527,repealed,"Nuove merci ammesse, all'importazione ed esportazione temporanea. (032U0527)"
 regio.decreto.legge:1932-05-09;813,repealed,Disposizioni sulla circolazione dei motoscafi e delle imbarcazioni a motore. (032U0813)
-regio.decreto.legge:1932-05-19;533,repealed,Esonero dall'imposta sulla energia elettrica consumata a bordo delle navi. (032U0533)
 regio.decreto.legge:1932-06-18;862,live,"Approvazione della convenzione con la Societa' di navigazione «Lloyd Triestino» (Flotte riunite Lloyd Triestino, Marittima Italiana e Sitmar) per l'esercizio di linee di navigazione per l'Egitto, il Mediterraneo Orientale, il Mar Nero, le Indie e l'Estremo Oriente. (032U0862)"
 regio.decreto.legge:1932-06-30;815,repealed,Modifiche di alcune disposizioni inerenti alle Borse valori ed agli agenti di cambio. (032U0815)
 regio.decreto.legge:1932-08-25;1130,repealed,Esecuzione delle Convenzioni stipulate a Ginevra il 7 giugno 1930 fra l'Italia ed altri Stati per l'unificazione del diritto cambiario. (032U1130)
@@ -16688,6 +16706,7 @@ regio.decreto:1935-03-18;496,repealed,Modifiche all'ordinamento del Regio Corpo 
 regio.decreto:1935-04-04;497,live,"Modificazioni alle piante organiche dei personali: amministrativo, alienistico, di educazione e sorveglianza, tecnico industriale ed agricolo, e del personale aggregato, degli Istituti di prevenzione e di pena. (035U0497)"
 regio.decreto:1935-04-11;575,repealed,Norme relative alle Biblioteche pubbliche governative e alle Regie soprintendenze bibliografiche. (035U0575)
 regio.decreto:1935-05-09;1149,live,Norme per la pubblicita' sui fondi a lato delle linee ferroviarie esercitate dallo Stato e visibile da esse. (035U1149)
+regio.decreto:1935-06-20;1068,repealed,Attribuzione alla Societa' nazionale per la storia del Risorgimento Italiano del titolo di «Regio istituto per la storia del Risorgimento italiano». (035U1068)
 regio.decreto:1935-06-20;1241,repealed,"Passaggio nei ruoli ordinari del personale proveniente dalla cessata Amministrazione austro-ungarica e da quella fiumana, inscritto negli appositi elenchi separati. (035U1241)"
 regio.decreto:1935-08-09;2105,repealed,Erezione in ente morale della «Fondazione Domus Pascoli» con sede in S. Mauro Pascoli. (035U2105)
 regio.decreto:1935-08-17;1765,live,Disposizioni per l'assicurazione obbligatoria degli infortuni sul lavoro e delle malattie professionali. (035U1765)
@@ -16775,6 +16794,7 @@ regio.decreto:1938-03-31;491,repealed,"Approvazione del regolamento per l'esecuz
 regio.decreto:1938-03-31;523,repealed,Riconoscimento giuridico dell'Istituto fascista autonomo per le case popolari della provincia di Sondrio ed approvazione del relativo statuto. (038U0523)
 regio.decreto:1938-03-31;575,repealed,Riconoscimento giuridico dell'Istituto fascista autonomo per le case popolari della provincia di Caltanissetta ed approvazione del relativo statuto. (038U0575)
 regio.decreto:1938-04-04;417,live,Regolamento per il personale dell'Amministrazione civile dell'interno. (038U0417)
+regio.decreto:1938-04-11;354,repealed,"Erezione in ente morale della Fondazione «Guglielmo Marconi», con sede in Bologna, ed approvazione del relativo statuto organico. (038U0354)"
 regio.decreto:1938-04-15;1350,live,Emendamenti al regolamento per la navigazione aerea. (038U1350)
 regio.decreto:1938-04-28;1165,live,Approvazione del testo unico delle disposizioni sull'edilizia popolare ed economica. (038U1165)
 regio.decreto:1938-06-03;850,repealed,"Abrogazione e sostituzione dell'art. 4 del R. decreto 12 dicembre 1929, n. 2289, relativo alle indennita' di trasferimento per gli ufficiali della Regia marina, i militari del C.R.E.M. e loro famiglie. (038U0850)"

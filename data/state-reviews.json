@@ -5120,6 +5120,63 @@
    "verdict": "false positive",
    "note": "comma 1-bis is there, inserted by the conversion law",
    "context": "Con la medesima sentenza di condanna di cui al comma 1 il giudice puo' disporre, altresi', la pena accessoria di cui all'articolo 1, comma 1-bis, lettera a), del decreto-legge 26 aprile 1993, n. 122, "
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2003-12-30;397",
+   "article": "Art. 32.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "no entro 30 giorni dalla richiesta, autorizza l'esercizio dei mercati quando: a) la societa' di gestione dimostra di possedere i requisiti previsti dall'articolo 61, commi 2, 3, 4, e 5, del decreto legislativo n. 58/1998; b) il regolamento "
+  },
+  {
+   "citing": "decreto:2005-04-28;129",
+   "article": "Art. 4.",
+   "comma": "5.",
+   "target": "decreto.del.presidente.della.repubblica:1994-05-09;487",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "a di scadenza dei termini previsti nel relativo bando. A parita' di merito e di titoli, la preferenza e' determinata in base a quanto disposto dal comma 5 dell'articolo 5 del decreto del Presidente della Repubblica n. 487 del 1994."
+  },
+  {
+   "citing": "decreto.legislativo:2017-04-13;66",
+   "article": "Art. 18.",
+   "comma": "2.",
+   "target": "legge:1992-02-05;104",
+   "d": [
+    4,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10, written again by d.lgs. 62/2024, art. 9 (Normattiva's Akoma Ntoso export)",
+   "context": "i al citato articolo 10, comma 5, del decreto-legge n. 78 del 2010, come modificato dal comma 1, si applicano anche alle commissioni di cui al comma 1-bis dell'articolo 4 della legge n. 104 del 1992, introdotto dal presente decreto."
   }
  ]
 }
