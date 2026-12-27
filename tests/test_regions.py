@@ -790,12 +790,49 @@ def test_the_repealing_act_and_its_date(reg, note, date):
     ("Abrogata con l.r. 11 ottobre 2022, n, 35, art. 7.", "2022-10-11", "35"),
     # the act before the verb: l.r. Puglia 29/1990
     ("L'art. 13, della L.R. 12 dicembre 2000, n. 26, ha abrogato la presente legge, con eccezione dell'art. 15. L'art. 15 \u00e8 da "
-     "intendersi abrogato dall' art. 14 della L.R. 11 dicembre 2000, n. 23.", "2000-12-12", "26")])
+     "intendersi abrogato dall' art. 14 della L.R. 11 dicembre 2000, n. 23.", "2000-12-12", "26"),
+    # an apostrophe for the accent: l.r. Marche 13/1985
+    ("Abrogata dall'art. 19, l.r. 17 giugno 2013, n. 13. La presente legge era gia' stata abrogata dall'art. 14, l.r. 9 maggio 1997, "
+     "n. 30; in seguito, pero', la Corte costituzionale ha dichiarato l'illegittimita' costituzionale dell'art. 14, l.r. 30/1997.",
+     "2013-06-17", "13"),
+    # the repeal of one comma, told after the article's: l.r. Puglia 17/1990, art. 8
+    ("Articolo abrogato dal settimo comma, lett. d), dell'art. 2, l.r. 5 agosto 1993, n. 13. Il secondo comma era stato precedentemente "
+     "abrogato, con decorrenza 1\u00b0 luglio 1993, dall'art. 29, l.r. 19 giugno 1993, n. 9.", "1993-08-05", "13"),
+    # l.p. Trento 62/1978, l.r. Lazio 9/1974
+    ("Legge abrogata dall'art. 99 della l.p. 6 giugno 1983, n. 16, eccetto l'art. 28, successivamente abrogato dall'art. 157 della l.p. "
+     "5 settembre 1991, n. 22.", "1983-06-06", "16"),
+    ("abrogata dall'art. 19 della legge regionale 27 settembre 1978, n. 65, a sua volta abrogata dall'art. 43 della legge regionale 7 "
+     "settembre 1987, n. 51, anche quest'ultima abrogata dall'art. 33 della legge regionale 19 febbraio 1998, n. 7.", "1978-09-27", "65"),
+    # of two repeals of the whole law the first one counts: l.r. Liguria 29/1985
+    ("Abrogata dalla legge regionale 4 settembre 1997, n. 36 salvo norma transitoria e successivamente abrogata, salvo norma transitoria, "
+     "dalla legge regionale 2 aprile 2015, n. 11.", "1997-09-04", "36")])
 def test_the_repealing_act_with_other_words_before_it(reg, monkeypatch, note, date, act):
     day = {"2003-03-15": "2002-02-18", "2010-12-24": "2009-08-05"}.get(date, date)
     key = f"legge.regionale.toscana:{day};{act}"
-    monkeypatch.setitem(RR.REG["dn"], ("toscana", day, act), key)
+    # every act the note names is one the model has: the note alone tells which of them repealed
+    named = [m.groups() for m in RF._REG_LAW.finditer(note)] + [(*m.groups()[1:], m.group(1)) for m in RF._REG_NUM_DATE.finditer(note)]
+    for one, number in {(RF.common.date_it(*g[:3]), g[3]) for g in named} | {(day, act)}:
+        monkeypatch.setitem(RR.REG["dn"], ("toscana", one, number), f"legge.regionale.toscana:{one};{number}")
     assert RF.repealer(note)[:2] == (key, date)
+
+
+@pytest.mark.parametrize("note, date, act", [
+    # l.r. Campania 17/1991 and Basilicata 5/1979: the words between the repeal and the act are not what the index cuts off
+    ("Avvertenze: la presente legge, pubblicata nel Bollettino Ufficiale della Regione n. 47 del 18 novembre 1991, \u00e8 stata abrogata per "
+     "effetto dall'articolo 60, comma 1, lettera a), della Legge Regionale 23 ottobre 2007, n. 11: \"Legge per la dignit\u00e0 e la "
+     "cittadinanza sociale\" che ha disposto l'abrogazione della citata Legge Regionale 18 ottobre 1989, n. 21. Testo abrogato PDF",
+     "2007-10-23", "11"),
+    ("la presente legge \u00e8 stata abrogata, unitamente alle sue successive modificazioni, dall'art. 6, L.R. 4 gennaio 2002, n. 7, e "
+     "successivamente dall'art. 20, L.R. 29 ottobre 2002, n. 38 il quale ha in pari tempo abrogato la suddetta L.R. n. 7/2002.",
+     "2002-01-04", "7"),
+    # l.r. Marche 10/1996: "che ha abrogato" is of the repealing act
+    ("Abrogata implicitamente dall'art. 28, l.r. 4 giugno 1996, n. 18, che ha abrogato, dalla data di costituzione del coordinamento "
+     "regionale e dei coordinamenti provinciali di cui agli artt. 2 e 4 della predetta l.r. 18/1996, la l.r. 12 maggio 1982, n. 18.",
+     "1996-06-04", "18")])
+def test_the_part_of_a_note_the_index_keeps_has_the_repealing_act(reg, monkeypatch, note, date, act):
+    for one, number in (("2007-10-23", "11"), ("2002-01-04", "7"), ("2002-10-29", "38"), ("1996-06-04", "18"), ("1982-05-12", "18")):
+        monkeypatch.setitem(RR.REG["dn"], ("toscana", one, number), f"legge.regionale.toscana:{one};{number}")
+    assert RF.repealer(RI.repeal_part(note)[:160])[:2] == (f"legge.regionale.toscana:{date};{act}", date)
 
 
 def test_the_citing_law_that_repealed_with_another_is_one_of_the_two(reg, monkeypatch):
@@ -809,6 +846,15 @@ def test_the_citing_law_that_repealed_with_another_is_one_of_the_two(reg, monkey
                    "dal primo comma dell'art. 8, l.r. 22 agosto 1989, n. 12."}
     assert RF.F.repealer(f["detail"])[0] == "legge.regionale.puglia:1988-02-11;6" and RF.own_clause(f)
     assert not RF.own_clause(dict(f, detail="La presente legge \u00e8 stata abrogata dall'art. 18, l.r. 11 febbraio 1988, n. 6."))
+    # l.r. Liguria 11/2015, art. 82, repeals l.r. 29/1985, which l.r. 36/1997 had repealed: the row is on the repeal itself
+    citing = "legge.regionale.liguria:2015-04-02;11"
+    for day, number in (("1997-09-04", "36"), ("2015-04-02", "11")):
+        monkeypatch.setitem(RR.REG["dn"], ("liguria", day, number), f"legge.regionale.liguria:{day};{number}")
+    f = {"citing": citing, "target": "legge.regionale.liguria:1985-05-02;29", "d": None, "art_e": "art82", "comma_e": "art82-cla1",
+         "detail": "Abrogata dalla legge regionale 4 settembre 1997, n. 36 salvo norma transitoria e successivamente abrogata, salvo norma "
+                   "transitoria, dalla legge regionale 2 aprile 2015, n. 11."}
+    assert RF.F.repealer(f["detail"])[0] == "legge.regionale.liguria:1997-09-04;36" and RF.own_clause(f)
+    assert not RF.own_clause(dict(f, citing="legge.regionale.liguria:2016-01-01;1"))
 
 
 @pytest.mark.parametrize("note", [
@@ -817,8 +863,12 @@ def test_the_citing_law_that_repealed_with_another_is_one_of_the_two(reg, monkey
     "politiche sociali n. 561 del 26 ottobre 2021 che ha reso operativo, ai sensi dell'art. 53 del d.lgs. 117/2017, il Registro unico "
     "nazionale del Terzo settore, vedi l.r. 22 luglio 2020, n. 65, art. 21.",
     "Legge da ritenersi implicitamente abrogata. L\u2019art. 5 del titolo II della l.r. 18/74, al quale la presente legge fa riferimento, "
-    "\u00e8 stato abrogato dalla l.r. 7/97, art. 34"])
+    "\u00e8 stato abrogato dalla l.r. 7/97, art. 34",
+    # r.r. Puglia 2/2001: the act named first is the one that was repealed
+    "Il presente regolamento risulta implicitamente abrogato per effetto dell\u2019abrogazione della l.r. 4 agosto 1999, n. 24 disposta dal "
+    "comma 5 dell\u2019art. 28 della l.r. 11/2003, \u201cNuova disciplina del commercio\u201d"])
 def test_a_note_that_names_another_act_gives_no_repealing_act(reg, monkeypatch, note):
+    monkeypatch.setitem(RR.REG["dn"], ("puglia", "1999-08-04", "24"), "legge.regionale.puglia:1999-08-04;24")
     monkeypatch.setitem(RR.REG["yn"], ("puglia", "1997", "7"), ["legge.regionale.puglia:1997-02-04;7"])
     monkeypatch.setattr(RF.F.refs, "IX", {"acts": {"legge.regionale.puglia:1997-02-04;7": types.SimpleNamespace(date="1997-02-04"),
                                                    "decreto.legislativo:2017-07-03;117": types.SimpleNamespace(date="2017-07-03")},
@@ -1130,7 +1180,9 @@ def test_the_repeal_of_a_long_note_is_not_the_effects_it_kept():
     assert RI.repeal_part(once + tail) == once + tail
     twice = "Abrogata, salvo norma transitoria, dalla legge regionale 4 settembre 1997, n. 36 e successivamente "
     again = "abrogata, salvo norma transitoria, dalla legge regionale 2 aprile 2015, n. 11."
-    assert RI.repeal_part(twice + again + tail)[30:] == again + tail  # from the last repeal, with thirty characters before it
+    assert RI.repeal_part(twice + again + tail) == twice + again + tail  # a law goes once: the second repeal hides no first (#66)
+    reworded = "Articolo prima sostituito con l.r. 6 agosto 2001, n. 38, art. 2, poi modificato con l.r. 3 marzo 2010, n. 28, art. 5, ed ora "
+    assert RI.repeal_part(reworded + again + tail)[30:] == again + tail  # from the repeal, with thirty characters before it
 
 
 def test_the_first_numbered_item_of_a_list_is_of_the_act_the_list_hangs_on(monkeypatch):

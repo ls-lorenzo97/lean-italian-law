@@ -73,18 +73,10 @@ _REG_SHORT = re.compile(r"\bl\.\s?r\.\s*(?:n\.\s*)?(\d+)\s*/\s*(\d{4}|\d{2})\b",
 # regionale 2 del 2001"
 _REG_NUM_DEL = re.compile(r"\b(legge|regolamento)\s+regionale\s+(?:n\.\s*)?(\d+)\s+del\s+(\d{4})\b", re.I)
 _REPEAL = re.compile(r"abroga[tz]\w*\s*(?:,\s*)?(?:(?:l['’]\s*)?articolo\s+|(?:il\s+)?comma\s+)?"
-                     r"(?:(?:sia\s+)?(?:dal{2,3}|ai\s+sensi\s+dell|per\s+effetto\s+d[ae]ll)['’]|(?:con|da|dal|dalla|dallo|dai|dagli|ai\s+sensi\s+d\w*)(?=\W|l\.))"
+                     r"(?:(?:sia\s+)?(?:dal{2,3}|ai\s+sensi\s+dell|per\s+effetto\s+d[ae]ll)['’](?!\s*abrogazione)|(?:con|da|dal|dalla|dallo|dai|dagli|ai\s+sensi\s+d\w*)(?=\W|l\.))"
                      # Trento's slip: "Articolo abrogato dell'art. 119 e allegato A, lettera j) della l.p. 7 agosto 2006, n. 5"
                      r"|\babrogat[oaie]\s+dell['’]\s*art"
                      r"|\babrogat[oaie]\s+per\s+il\s+combinato\s+disposto\s+d", re.I)  # "degli artt. 35 e 36, l.r. 30 novembre 2023, n. 19"
-# words between the repeal and the act: "abrogata, unitamente alle sue successive modifiche ed integrazioni, dall'art. 72"; "abrogata a
-# decorrere dalla data del 1 ottobre 2002 per il personale ..., ai sensi dell'articolo 43" (#66)
-_BETWEEN = (r"abrogat[oaie]\s*(?:\([^)]{1,80}\)|,?\s*(?:unitamente|insieme|salvo|a\s+decorrere|a\s+far\s+(?:data|tempo)|con\s+(?:effetto|decorrenza)|"
-            r"a\s+partire|dalla\s+data|dal(?:l['’]|\s+)\d|in\s+modo\s+indiretto|(?:im|es)plicitamente|totalmente)\b(?:(?!\.\s+(?!in\s+base)[A-Z]|\bin\s+base\s+al?\s)[^;]){0,260}?),?\s*(?<!\bprevisto\s)(?:")
-_ART = r"(?=(?:artt?\.|articol|(?:\w+\s+)?comma|allegat|numer|lett|l\.|legge|combinato))"
-_AFTER_WORDS = [re.compile(_BETWEEN + by + ")" + _ART, re.I) for by in (
-    r"(?:dall|ai\s+sensi\s+dell|per\s+effetto\s+dell|in\s+base\s+alle\s+disposizioni\s+dell)['’]\s*|(?:dal|dalla|dallo|dai|dagli|ai\s+sensi\s+del(?:la)?|per\s+(?:il|effetto\s+del))\s+",
-    r"di\s+cui\s+all['’]\s*")]
 # "abrogata parzialmente dall'art. 1 ... della L.R. 17 marzo 2000, n. 17 e integralmente dall'art. 2 della L.R. 14 maggio 2013";
 # "Abrogata implicitamente dall'art. 8, l.r. 24 ottobre 1978, n. 19, che ha abrogato la l.r. 11/1975 ed esplicitamente dall'art. 1, l.r. ..."
 _WHOLLY = re.compile(r"\bed?\s+(?:in\s+seguito\s+)?(?:integral|total|intera|esplicita)mente\s+da(?:ll['’]|l\s+|lla\s+)", re.I)
@@ -137,7 +129,7 @@ def repealer(note: str):
         return named_after(note, start, said.start() - start)
     # "prima inserito con ...; ed ora abrogato con ...": the last repeal, and the words after it that lead to the act; of two ways
     # from one repeal the one that gets there first ("dalla data di entrata in vigore del regolamento di cui all'articolo 7 ...")
-    leads = sorted((m for p in (*_AFTER_WORDS, _REPEAL, _WHOLLY) for m in p.finditer(words)), key=lambda m: (-m.start(), m.re is _REPEAL, m.end()))
+    leads = sorted((m for p in (*region_index.AFTER_WORDS, _REPEAL, _WHOLLY) for m in p.finditer(words)), key=lambda m: (-m.start(), m.re is _REPEAL, m.end()))
     acts = [(named_after(note, m.end(), 60), m) for m in leads]
     # a repeal that leads nowhere leaves the one before it: "Abrogata dall'art. 28, l.r. 2 aprile 2012, n. 5. ... la presente legge è
     # abrogata a decorrere dal 1° gennaio 2013"
@@ -289,11 +281,18 @@ def own_clauses() -> set:
 # "abrogata sia dall'art. 18, l.r. 11 febbraio 1988, n. 6 ... che dal primo comma dell'art. 8, l.r. 22 agosto 1989, n. 12": the row names the
 # first, and the citing law may be the second (l.r. Puglia 12/1989, art. 9, on l.r. 39/1979)
 _BY_TWO = re.compile(r"abrogat\w+\s+sia\s+da", re.I)
+# "Abrogata dalla legge regionale 4 settembre 1997, n. 36 ... e successivamente abrogata, salvo norma transitoria, dalla legge regionale 2 aprile
+# 2015, n. 11" (l.r. Liguria 29/1985): the first act is the one the row names, and the second may be the citing law
+_AGAIN = re.compile(r"\be,?\s+successivamente,?\s+(?:abrogat\w+|(?=da))", re.I)
 
 
 def own_clause(f: dict) -> bool:
     """A repeal whose note names no act, while another comma of the citing law repeals the same
-    provision: the citing law did the repealing (E-R 2016/15, art. 14, and its transitional art. 13)."""
+    provision: the citing law did the repealing (E-R 2016/15, art. 14, and its transitional art. 13).
+    So it did where the note tells of a second repeal, by the citing law."""
+    again = _AGAIN.search(f["detail"])
+    if again and (named_after(f["detail"], again.end(), 120) or (None,))[0] == f["citing"]:
+        return True
     if F.repealer(f["detail"])[0] is not None and not _BY_TWO.search(f["detail"]):
         return False
     d = tuple(f["d"]) if f["d"] else None
