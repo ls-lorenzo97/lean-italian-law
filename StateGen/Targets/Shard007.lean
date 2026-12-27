@@ -9282,11 +9282,11 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (3). -/
-def refs : List Ref := [⟨15600, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨19881, 0, ⟨1, 0, 0, 0⟩, 0⟩]
+def refs : List Ref := [⟨15601, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨19880, 0, ⟨1, 0, 0, 0⟩, 0⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [15600, 19881] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [15601, 19880] := by decide +kernel
 
 end StateGen.Targets.DPR71_1962_01_25
 
