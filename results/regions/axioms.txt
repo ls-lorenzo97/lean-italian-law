@@ -8490,6 +8490,9 @@
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento42_2008_10_01.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento42_2008_10_01.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento42_2008_10_01.commaRepealed_exact' depends on axioms: [propext]
+'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento46_2008_10_20.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento46_2008_10_20.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento46_2008_10_20.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento47_2008_10_20.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento47_2008_10_20.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento47_2008_10_20.p1_wf' does not depend on any axioms
@@ -8854,6 +8857,9 @@
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento17_2013_08_14.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento17_2013_08_14.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento17_2013_08_14.commaRepealed_exact' depends on axioms: [propext]
+'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento21_2013_09_06.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento21_2013_09_06.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento21_2013_09_06.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento22_2013_09_20.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento22_2013_09_20.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento22_2013_09_20.p1_wf' does not depend on any axioms
@@ -8979,6 +8985,12 @@
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento5_2016_05_09.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento5_2016_05_09.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento5_2016_05_09.commaRepealed_exact' depends on axioms: [propext]
+'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento8_2016_06_01.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento8_2016_06_01.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento8_2016_06_01.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento10_2016_06_27.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento10_2016_06_27.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento10_2016_06_27.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento13_2016_07_29.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento13_2016_07_29.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento13_2016_07_29.p1_wf' does not depend on any axioms
@@ -10937,6 +10949,10 @@
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento11_2011_08_01.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento11_2011_08_01.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento11_2011_08_01.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.LeggeProvincialeProvinciaTrento12_2011_08_01.p0_wf' does not depend on any axioms
+'RegionGen.Targets.LeggeProvincialeProvinciaTrento12_2011_08_01.p1_wf' does not depend on any axioms
+'RegionGen.Targets.LeggeProvincialeProvinciaTrento12_2011_08_01.missing_exact' does not depend on any axioms
+'RegionGen.Targets.LeggeProvincialeProvinciaTrento12_2011_08_01.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento13_2011_10_06.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento13_2011_10_06.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento13_2011_10_06.missing_exact' does not depend on any axioms
@@ -11269,8 +11285,11 @@
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento12_2017_09_22.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento12_2017_09_22.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento13_2017_10_13.p0_wf' does not depend on any axioms
+'RegionGen.Targets.LeggeProvincialeProvinciaTrento13_2017_10_13.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento13_2017_10_13.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento13_2017_10_13.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.LeggeProvincialeProvinciaTrento13_2017_10_13.commaMissing_exact' depends on axioms: [propext]
+'RegionGen.Targets.LeggeProvincialeProvinciaTrento13_2017_10_13.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento14_2017_11_16.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento14_2017_11_16.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento14_2017_11_16.repealed_exact' does not depend on any axioms
@@ -11462,6 +11481,9 @@
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento6_2022_06_16.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento6_2022_06_16.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento6_2022_06_16.commaRepealed_exact' depends on axioms: [propext]
+'RegionGen.Targets.LeggeProvincialeProvinciaTrento7_2022_07_06.p0_wf' does not depend on any axioms
+'RegionGen.Targets.LeggeProvincialeProvinciaTrento7_2022_07_06.missing_exact' does not depend on any axioms
+'RegionGen.Targets.LeggeProvincialeProvinciaTrento7_2022_07_06.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento10_2022_08_04.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento10_2022_08_04.p1_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeProvincialeProvinciaTrento10_2022_08_04.p2_wf' does not depend on any axioms

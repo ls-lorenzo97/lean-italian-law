@@ -1226,22 +1226,22 @@ def parts : Corpus := (.node 7 (.node 3 (.node 1 (.leaf p0) (.node 1 (.leaf p1) 
 def tables : CommaTables := (.node 7 (.node 3 (.node 1 (.leaf t0) (.node 1 (.leaf (.nil : CommaTable)) (.leaf (.nil : CommaTable)))) (.node 2 (.node 1 (.leaf (.nil : CommaTable)) (.leaf (.nil : CommaTable))) (.node 1 (.leaf (.nil : CommaTable)) (.leaf (.nil : CommaTable))))) (.node 4 (.node 2 (.node 1 (.leaf (.nil : CommaTable)) (.leaf (.nil : CommaTable))) (.node 1 (.leaf (.nil : CommaTable)) (.leaf (.nil : CommaTable)))) (.node 2 (.node 1 (.leaf (.nil : CommaTable)) (.leaf (.nil : CommaTable))) (.node 1 (.leaf (.nil : CommaTable)) (.leaf (.nil : CommaTable))))))
 
 /-- Every judged citation of an article of this act (57). -/
-def refs : List Ref := [⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨25734, 0, ⟨300, 0, 0, 0⟩, 299⟩, ⟨25829, 0, ⟨120, 0, 0, 0⟩, 119⟩, ⟨25830, 0, ⟨271, 0, 0, 0⟩, 270⟩,
-  ⟨26476, 0, ⟨175, 0, 0, 0⟩, 174⟩, ⟨26477, 0, ⟨176, 0, 0, 0⟩, 175⟩, ⟨26780, 0, ⟨175, 0, 0, 0⟩, 174⟩, ⟨26781, 0, ⟨176, 0, 0, 0⟩, 175⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩,
-  ⟨0, 0, ⟨33, 0, 0, 0⟩, 32⟩, ⟨25664, 0, ⟨44, 0, 0, 0⟩, 43⟩, ⟨0, 0, ⟨90, 0, 0, 0⟩, 89⟩, ⟨24516, 0, ⟨252, 0, 0, 0⟩, 251⟩, ⟨24517, 0, ⟨272, 0, 0, 0⟩, 271⟩, ⟨24518, 0, ⟨273, 0, 0, 0⟩, 272⟩,
-  ⟨24519, 0, ⟨274, 0, 0, 0⟩, 273⟩, ⟨24534, 0, ⟨328, 0, 0, 0⟩, 327⟩, ⟨0, 0, ⟨87, 0, 0, 0⟩, 86⟩, ⟨0, 0, ⟨248, 0, 0, 0⟩, 247⟩, ⟨25265, 0, ⟨272, 0, 0, 0⟩, 271⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 15⟩,
-  ⟨24120, 0, ⟨262, 0, 0, 0⟩, 261⟩, ⟨0, 0, ⟨90, 0, 0, 0⟩, 89⟩, ⟨24597, 0, ⟨110, 0, 0, 0⟩, 109⟩, ⟨24606, 0, ⟨110, 0, 0, 0⟩, 109⟩, ⟨24619, 0, ⟨267, 0, 0, 0⟩, 266⟩, ⟨24622, 0, ⟨262, 0, 0, 0⟩, 261⟩,
+def refs : List Ref := [⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨25726, 0, ⟨300, 0, 0, 0⟩, 299⟩, ⟨25821, 0, ⟨120, 0, 0, 0⟩, 119⟩, ⟨25822, 0, ⟨271, 0, 0, 0⟩, 270⟩,
+  ⟨26468, 0, ⟨175, 0, 0, 0⟩, 174⟩, ⟨26469, 0, ⟨176, 0, 0, 0⟩, 175⟩, ⟨26772, 0, ⟨175, 0, 0, 0⟩, 174⟩, ⟨26773, 0, ⟨176, 0, 0, 0⟩, 175⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩,
+  ⟨0, 0, ⟨33, 0, 0, 0⟩, 32⟩, ⟨25656, 0, ⟨44, 0, 0, 0⟩, 43⟩, ⟨0, 0, ⟨90, 0, 0, 0⟩, 89⟩, ⟨24509, 0, ⟨252, 0, 0, 0⟩, 251⟩, ⟨24510, 0, ⟨272, 0, 0, 0⟩, 271⟩, ⟨24511, 0, ⟨273, 0, 0, 0⟩, 272⟩,
+  ⟨24512, 0, ⟨274, 0, 0, 0⟩, 273⟩, ⟨24527, 0, ⟨328, 0, 0, 0⟩, 327⟩, ⟨0, 0, ⟨87, 0, 0, 0⟩, 86⟩, ⟨0, 0, ⟨248, 0, 0, 0⟩, 247⟩, ⟨25257, 0, ⟨272, 0, 0, 0⟩, 271⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 15⟩,
+  ⟨24113, 0, ⟨262, 0, 0, 0⟩, 261⟩, ⟨0, 0, ⟨90, 0, 0, 0⟩, 89⟩, ⟨24590, 0, ⟨110, 0, 0, 0⟩, 109⟩, ⟨24599, 0, ⟨110, 0, 0, 0⟩, 109⟩, ⟨24612, 0, ⟨267, 0, 0, 0⟩, 266⟩, ⟨24615, 0, ⟨262, 0, 0, 0⟩, 261⟩,
   ⟨0, 0, ⟨16, 0, 0, 0⟩, 15⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨20, 0, 0, 0⟩, 19⟩, ⟨0, 0, ⟨21, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨22, 0, 0, 0⟩, 21⟩,
-  ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩, ⟨24627, 0, ⟨117, 0, 0, 0⟩, 116⟩, ⟨24628, 0, ⟨118, 0, 0, 0⟩, 117⟩, ⟨24629, 0, ⟨119, 0, 0, 0⟩, 118⟩, ⟨24630, 0, ⟨120, 0, 0, 0⟩, 119⟩, ⟨24631, 0, ⟨121, 0, 0, 0⟩, 120⟩,
-  ⟨24632, 0, ⟨122, 0, 0, 0⟩, 121⟩, ⟨24636, 0, ⟨257, 0, 0, 0⟩, 256⟩, ⟨24637, 0, ⟨257, 0, 0, 0⟩, 256⟩, ⟨24638, 0, ⟨267, 0, 0, 0⟩, 266⟩, ⟨24641, 0, ⟨267, 0, 0, 0⟩, 266⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩,
-  ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨42, 0, 0, 0⟩, 41⟩, ⟨24642, 0, ⟨120, 0, 0, 0⟩, 119⟩, ⟨24759, 0, ⟨311, 0, 0, 0⟩, 310⟩, ⟨24760, 0, ⟨311, 0, 0, 0⟩, 310⟩, ⟨26668, 0, ⟨4, 0, 0, 0⟩, 3⟩,
-  ⟨26669, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨215, 0, 0, 0⟩, 214⟩, ⟨26061, 0, ⟨176, 0, 0, 0⟩, 175⟩]
+  ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩, ⟨24620, 0, ⟨117, 0, 0, 0⟩, 116⟩, ⟨24621, 0, ⟨118, 0, 0, 0⟩, 117⟩, ⟨24622, 0, ⟨119, 0, 0, 0⟩, 118⟩, ⟨24623, 0, ⟨120, 0, 0, 0⟩, 119⟩, ⟨24624, 0, ⟨121, 0, 0, 0⟩, 120⟩,
+  ⟨24625, 0, ⟨122, 0, 0, 0⟩, 121⟩, ⟨24629, 0, ⟨257, 0, 0, 0⟩, 256⟩, ⟨24630, 0, ⟨257, 0, 0, 0⟩, 256⟩, ⟨24631, 0, ⟨267, 0, 0, 0⟩, 266⟩, ⟨24634, 0, ⟨267, 0, 0, 0⟩, 266⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩,
+  ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨42, 0, 0, 0⟩, 41⟩, ⟨24635, 0, ⟨120, 0, 0, 0⟩, 119⟩, ⟨24752, 0, ⟨311, 0, 0, 0⟩, 310⟩, ⟨24753, 0, ⟨311, 0, 0, 0⟩, 310⟩, ⟨26660, 0, ⟨4, 0, 0, 0⟩, 3⟩,
+  ⟨26661, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨215, 0, 0, 0⟩, 214⟩, ⟨26053, 0, ⟨176, 0, 0, 0⟩, 175⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [25734, 25829, 25830, 26476, 26477, 26780, 26781, 25664, 24516, 24517, 24518, 24519,
-  24534, 25265, 24120, 24597, 24606, 24619, 24622, 24627, 24628, 24629, 24630, 24631,
-  24632, 24636, 24637, 24638, 24641, 24642, 24759, 24760, 26668, 26669, 26061] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [25726, 25821, 25822, 26468, 26469, 26772, 26773, 25656, 24509, 24510, 24511, 24512,
+  24527, 25257, 24113, 24590, 24599, 24612, 24615, 24620, 24621, 24622, 24623, 24624,
+  24625, 24629, 24630, 24631, 24634, 24635, 24752, 24753, 26660, 26661, 26053] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (5). -/
 def commaRefs : List CommaRef := [⟨0, 0, 14, ⟨15, 0, 0, 0⟩, ⟨6, 0⟩, false⟩, ⟨0, 0, 14, ⟨15, 0, 0, 0⟩, ⟨9, 0⟩, false⟩, ⟨0, 0, 32, ⟨33, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 41, ⟨42, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 89, ⟨90, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
@@ -2329,11 +2329,11 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (3). -/
-def refs : List Ref := [⟨12082, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨3377, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨3378, 0, ⟨5, 0, 0, 0⟩, 4⟩]
+def refs : List Ref := [⟨12080, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨3377, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨3378, 0, ⟨5, 0, 0, 0⟩, 4⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [12082, 3377, 3378] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [12080, 3377, 3378] := by decide +kernel
 
 end RegionGen.Targets.DL7_1970_02_03
 
@@ -3232,12 +3232,12 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (10). -/
-def refs : List Ref := [⟨14743, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨15382, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨15383, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨10714, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨15081, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨15082, 0, ⟨10, 0, 0, 0⟩, 10⟩,
-  ⟨18335, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨16641, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨14409, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨14410, 0, ⟨10, 0, 0, 0⟩, 10⟩]
+def refs : List Ref := [⟨14740, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨15379, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨15380, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨10712, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨15078, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨15079, 0, ⟨10, 0, 0, 0⟩, 10⟩,
+  ⟨18332, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨16638, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨14406, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨14407, 0, ⟨10, 0, 0, 0⟩, 10⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [14743, 15382, 15383, 10714, 15081, 15082, 18335, 16641, 14409, 14410] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [14740, 15379, 15380, 10712, 15078, 15079, 18332, 16638, 14406, 14407] := by decide +kernel
 
 end RegionGen.Targets.DL251_1981_05_28
 
@@ -3554,11 +3554,11 @@ theorem p5_wf : p5.wf = true := by decide +kernel
 def parts : Corpus := (.node 3 (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2))) (.node 1 (.leaf p3) (.node 1 (.leaf p4) (.leaf p5))))
 
 /-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨10993, 0, ⟨8, 0, 0, 0⟩, 9⟩]
+def refs : List Ref := [⟨10991, 0, ⟨8, 0, 0, 0⟩, 9⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [10993] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [10991] := by decide +kernel
 
 end RegionGen.Targets.DL697_1982_10_01
 
@@ -3670,12 +3670,12 @@ def tables : CommaTables := (.leaf t0)
 def refs : List Ref := [⟨0, 0, ⟨9, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 38⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨27, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩,
   ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 46⟩, ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩, ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩, ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩, ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩,
   ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩, ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩, ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩, ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩, ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩, ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩,
-  ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩, ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩, ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 24⟩, ⟨16680, 0, ⟨35, 2, 0, 0⟩, 51⟩,
-  ⟨6902, 0, ⟨3, 2, 0, 0⟩, 8⟩, ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩]
+  ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩, ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩, ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 24⟩, ⟨16677, 0, ⟨35, 2, 0, 0⟩, 51⟩,
+  ⟨6901, 0, ⟨3, 2, 0, 0⟩, 8⟩, ⟨0, 0, ⟨1, 4, 0, 0⟩, 3⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [16680, 6902] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [16677, 6901] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (4). -/
 def commaRefs : List CommaRef := [⟨0, 0, 3, ⟨1, 4, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 20, ⟨11, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 24, ⟨13, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 46, ⟨31, 0, 0, 0⟩, ⟨5, 0⟩, false⟩]
@@ -3772,12 +3772,12 @@ def tables : CommaTables := (.node 1 (.leaf t0) (.leaf (.nil : CommaTable)))
 
 /-- Every judged citation of an article of this act (13). -/
 def refs : List Ref := [⟨0, 0, ⟨21, 0, 0, 0⟩, 21⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨21, 0, 0, 0⟩, 21⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩,
-  ⟨0, 0, ⟨11, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨9520, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨17, 0, 0, 0⟩, 17⟩,
+  ⟨0, 0, ⟨11, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨9518, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨17, 0, 0, 0⟩, 17⟩,
   ⟨0, 0, ⟨15, 0, 0, 0⟩, 15⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [9520] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [9518] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (3). -/
 def commaRefs : List CommaRef := [⟨0, 0, 11, ⟨11, 0, 0, 0⟩, ⟨10, 0⟩, false⟩, ⟨0, 0, 11, ⟨11, 0, 0, 0⟩, ⟨10, 0⟩, false⟩, ⟨0, 0, 11, ⟨11, 0, 0, 0⟩, ⟨10, 0⟩, false⟩]
@@ -3851,12 +3851,12 @@ def parts : Corpus := (.leaf p0)
 def tables : CommaTables := (.leaf t0)
 
 /-- Every judged citation of an article of this act (10). -/
-def refs : List Ref := [⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨550, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨10827, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩,
+def refs : List Ref := [⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨550, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨10825, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩,
   ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [550, 10827] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [550, 10825] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (5). -/
 def commaRefs : List CommaRef := [⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨11, 0⟩, false⟩, ⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨11, 0⟩, false⟩]
@@ -3958,11 +3958,11 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (5). -/
-def refs : List Ref := [⟨8489, 0, ⟨1, 2, 0, 0⟩, 1⟩, ⟨4861, 0, ⟨1, 2, 0, 0⟩, 1⟩, ⟨15659, 0, ⟨1, 2, 0, 0⟩, 1⟩, ⟨5758, 0, ⟨1, 2, 0, 0⟩, 1⟩, ⟨6208, 0, ⟨1, 2, 0, 0⟩, 1⟩]
+def refs : List Ref := [⟨8488, 0, ⟨1, 2, 0, 0⟩, 1⟩, ⟨4861, 0, ⟨1, 2, 0, 0⟩, 1⟩, ⟨15656, 0, ⟨1, 2, 0, 0⟩, 1⟩, ⟨5758, 0, ⟨1, 2, 0, 0⟩, 1⟩, ⟨6208, 0, ⟨1, 2, 0, 0⟩, 1⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [8489, 4861, 15659, 5758, 6208] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [8488, 4861, 15656, 5758, 6208] := by decide +kernel
 
 end RegionGen.Targets.DL312_1985_06_27
 
@@ -4248,11 +4248,11 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨15277, 0, ⟨4, 0, 0, 0⟩, 4⟩]
+def refs : List Ref := [⟨15274, 0, ⟨4, 0, 0, 0⟩, 4⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [15277] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [15274] := by decide +kernel
 
 end RegionGen.Targets.DL832_1986_12_09
 
@@ -4378,12 +4378,12 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (9). -/
-def refs : List Ref := [⟨11936, 0, ⟨10, 0, 0, 0⟩, 15⟩, ⟨8377, 0, ⟨4, 0, 0, 0⟩, 8⟩, ⟨11216, 0, ⟨3, 2, 0, 0⟩, 7⟩, ⟨10401, 0, ⟨3, 2, 0, 0⟩, 7⟩, ⟨10402, 0, ⟨3, 2, 0, 0⟩, 7⟩, ⟨10403, 0, ⟨3, 2, 0, 0⟩, 7⟩,
-  ⟨10404, 0, ⟨3, 2, 0, 0⟩, 7⟩, ⟨11302, 0, ⟨3, 2, 0, 0⟩, 7⟩, ⟨11303, 0, ⟨3, 2, 0, 0⟩, 7⟩]
+def refs : List Ref := [⟨11934, 0, ⟨10, 0, 0, 0⟩, 15⟩, ⟨8376, 0, ⟨4, 0, 0, 0⟩, 8⟩, ⟨11214, 0, ⟨3, 2, 0, 0⟩, 7⟩, ⟨10399, 0, ⟨3, 2, 0, 0⟩, 7⟩, ⟨10400, 0, ⟨3, 2, 0, 0⟩, 7⟩, ⟨10401, 0, ⟨3, 2, 0, 0⟩, 7⟩,
+  ⟨10402, 0, ⟨3, 2, 0, 0⟩, 7⟩, ⟨11300, 0, ⟨3, 2, 0, 0⟩, 7⟩, ⟨11301, 0, ⟨3, 2, 0, 0⟩, 7⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [11936, 8377, 11216, 10401, 10402, 10403, 10404, 11302, 11303] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [11934, 8376, 11214, 10399, 10400, 10401, 10402, 11300, 11301] := by decide +kernel
 
 end RegionGen.Targets.DL361_1987_08_31
 
@@ -4833,12 +4833,12 @@ theorem p2_wf : p2.wf = true := by decide +kernel
 def parts : Corpus := (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2)))
 
 /-- Every judged citation of an article of this act (11). -/
-def refs : List Ref := [⟨7057, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨10061, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨8369, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨8371, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨8537, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨9054, 0, ⟨2, 0, 0, 0⟩, 1⟩,
-  ⟨9055, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨9149, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨9150, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨9151, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨9152, 0, ⟨3, 0, 0, 0⟩, 2⟩]
+def refs : List Ref := [⟨7056, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨10059, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨8368, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨8370, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨8536, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨9052, 0, ⟨2, 0, 0, 0⟩, 1⟩,
+  ⟨9053, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨9147, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨9148, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨9149, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨9150, 0, ⟨3, 0, 0, 0⟩, 2⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [7057, 10061, 8369, 8371, 8537, 9054, 9055, 9149, 9150, 9151, 9152] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [7056, 10059, 8368, 8370, 8536, 9052, 9053, 9147, 9148, 9149, 9150] := by decide +kernel
 
 end RegionGen.Targets.DL397_1988_09_09
 
@@ -4876,11 +4876,11 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (6). -/
-def refs : List Ref := [⟨24677, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨16026, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨16027, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨16037, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24409, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24410, 0, ⟨6, 0, 0, 0⟩, 5⟩]
+def refs : List Ref := [⟨24670, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨16023, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨16024, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨16034, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24402, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24403, 0, ⟨6, 0, 0, 0⟩, 5⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [24677, 16026, 16027, 16037, 24409, 24410] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [24670, 16023, 16024, 16034, 24402, 24403] := by decide +kernel
 
 end RegionGen.Targets.DL511_1988_11_28
 
@@ -4905,18 +4905,18 @@ def parts : Corpus := (.leaf p0)
 def tables : CommaTables := (.leaf t0)
 
 /-- Every judged citation of an article of this act (3). -/
-def refs : List Ref := [⟨0, 0, ⟨3, 0, 0, 0⟩, 3⟩, ⟨7095, 0, ⟨4, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨2, 2, 0, 0⟩, 2⟩]
+def refs : List Ref := [⟨0, 0, ⟨3, 0, 0, 0⟩, 3⟩, ⟨7094, 0, ⟨4, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨2, 2, 0, 0⟩, 2⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
 theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (2). -/
-def commaRefs : List CommaRef := [⟨0, 0, 2, ⟨2, 2, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨7095, 0, 4, ⟨4, 0, 0, 0⟩, ⟨11, 0⟩, false⟩]
+def commaRefs : List CommaRef := [⟨0, 0, 2, ⟨2, 2, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨7094, 0, 4, ⟨4, 0, 0, 0⟩, ⟨11, 0⟩, false⟩]
 
 theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
 
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [7095] := by decide +kernel
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [7094] := by decide +kernel
 
 end RegionGen.Targets.DL65_1989_03_02
 
@@ -4950,12 +4950,12 @@ def tables : CommaTables := (.node 1 (.leaf t0) (.leaf (.nil : CommaTable)))
 /-- Every judged citation of an article of this act (20). -/
 def refs : List Ref := [⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨22, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 28⟩, ⟨0, 0, ⟨22, 0, 0, 0⟩, 25⟩,
   ⟨0, 0, ⟨22, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨22, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨22, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨22, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨22, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨22, 0, 0, 0⟩, 25⟩,
-  ⟨0, 0, ⟨22, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨22, 0, 0, 0⟩, 25⟩, ⟨8029, 0, ⟨25, 0, 0, 0⟩, 29⟩, ⟨8030, 0, ⟨25, 0, 0, 0⟩, 29⟩, ⟨8033, 0, ⟨25, 0, 0, 0⟩, 29⟩,
-  ⟨9696, 0, ⟨25, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨22, 0, 0, 0⟩, 25⟩]
+  ⟨0, 0, ⟨22, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨22, 0, 0, 0⟩, 25⟩, ⟨8028, 0, ⟨25, 0, 0, 0⟩, 29⟩, ⟨8029, 0, ⟨25, 0, 0, 0⟩, 29⟩, ⟨8032, 0, ⟨25, 0, 0, 0⟩, 29⟩,
+  ⟨9694, 0, ⟨25, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨22, 0, 0, 0⟩, 25⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [8029, 8030, 8033, 9696] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [8028, 8029, 8032, 9694] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (10). -/
 def commaRefs : List CommaRef := [⟨0, 0, 17, ⟨14, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 25, ⟨22, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 25, ⟨22, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 25, ⟨22, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 25, ⟨22, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 25, ⟨22, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
@@ -5175,19 +5175,19 @@ def parts : Corpus := (.leaf p0)
 def tables : CommaTables := (.leaf t0)
 
 /-- Every judged citation of an article of this act (9). -/
-def refs : List Ref := [⟨10582, 0, ⟨25, 0, 0, 0⟩, 32⟩, ⟨0, 0, ⟨14, 3, 0, 0⟩, 16⟩, ⟨8829, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 26⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 26⟩,
+def refs : List Ref := [⟨10580, 0, ⟨25, 0, 0, 0⟩, 32⟩, ⟨0, 0, ⟨14, 3, 0, 0⟩, 16⟩, ⟨8827, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 26⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 26⟩,
   ⟨0, 0, ⟨19, 0, 0, 0⟩, 26⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 26⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 26⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [10582] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [10580] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (3). -/
-def commaRefs : List CommaRef := [⟨8829, 0, 13, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 25, ⟨18, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 26, ⟨19, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
+def commaRefs : List CommaRef := [⟨8827, 0, 13, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 25, ⟨18, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 26, ⟨19, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
 
 theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
 
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [8829] := by decide +kernel
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [8827] := by decide +kernel
 
 end RegionGen.Targets.DL415_1989_12_28
 
@@ -5212,18 +5212,18 @@ def parts : Corpus := (.leaf p0)
 def tables : CommaTables := (.leaf t0)
 
 /-- Every judged citation of an article of this act (4). -/
-def refs : List Ref := [⟨19170, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨7549, 0, ⟨9, 0, 0, 0⟩, 15⟩, ⟨11000, 0, ⟨10, 0, 0, 0⟩, 16⟩, ⟨7268, 0, ⟨2, 0, 0, 0⟩, 7⟩]
+def refs : List Ref := [⟨19167, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨7548, 0, ⟨9, 0, 0, 0⟩, 15⟩, ⟨10998, 0, ⟨10, 0, 0, 0⟩, 16⟩, ⟨7267, 0, ⟨2, 0, 0, 0⟩, 7⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [7549, 11000, 7268] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [7548, 10998, 7267] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (1). -/
-def commaRefs : List CommaRef := [⟨19170, 0, 0, ⟨1, 0, 0, 0⟩, ⟨5, 0⟩, false⟩]
+def commaRefs : List CommaRef := [⟨19167, 0, 0, ⟨1, 0, 0, 0⟩, ⟨5, 0⟩, false⟩]
 
 theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
 
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [19170] := by decide +kernel
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [19167] := by decide +kernel
 
 end RegionGen.Targets.DL416_1989_12_30
 
@@ -5284,16 +5284,16 @@ def parts : Corpus := (.leaf p0)
 def tables : CommaTables := (.leaf t0)
 
 /-- Every judged citation of an article of this act (2). -/
-def refs : List Ref := [⟨13111, 0, ⟨4, 0, 0, 0⟩, 5⟩, ⟨13292, 0, ⟨4, 0, 0, 0⟩, 5⟩]
+def refs : List Ref := [⟨13109, 0, ⟨4, 0, 0, 0⟩, 5⟩, ⟨13290, 0, ⟨4, 0, 0, 0⟩, 5⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
 theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (2). -/
-def commaRefs : List CommaRef := [⟨13111, 0, 5, ⟨4, 0, 0, 0⟩, ⟨6, 0⟩, false⟩, ⟨13292, 0, 5, ⟨4, 0, 0, 0⟩, ⟨6, 0⟩, false⟩]
+def commaRefs : List CommaRef := [⟨13109, 0, 5, ⟨4, 0, 0, 0⟩, ⟨6, 0⟩, false⟩, ⟨13290, 0, 5, ⟨4, 0, 0, 0⟩, ⟨6, 0⟩, false⟩]
 
-theorem commaMissing_exact : missingComma parts tables commaRefs = [13111, 13292] := by decide +kernel
+theorem commaMissing_exact : missingComma parts tables commaRefs = [13109, 13290] := by decide +kernel
 
 theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
 
@@ -5589,12 +5589,12 @@ def parts : Corpus := (.leaf p0)
 def tables : CommaTables := (.leaf t0)
 
 /-- Every judged citation of an article of this act (11). -/
-def refs : List Ref := [⟨18120, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨27915, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨27921, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨27911, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 19⟩,
-  ⟨0, 0, ⟨14, 0, 0, 0⟩, 14⟩, ⟨27906, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 19⟩, ⟨0, 0, ⟨20, 0, 0, 0⟩, 22⟩]
+def refs : List Ref := [⟨18117, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨27907, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨27913, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨27903, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 19⟩,
+  ⟨0, 0, ⟨14, 0, 0, 0⟩, 14⟩, ⟨27898, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 19⟩, ⟨0, 0, ⟨20, 0, 0, 0⟩, 22⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [18120, 27915, 27921, 27911, 27906] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [18117, 27907, 27913, 27903, 27898] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (2). -/
 def commaRefs : List CommaRef := [⟨0, 0, 14, ⟨14, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 22, ⟨20, 0, 0, 0⟩, ⟨3, 0⟩, false⟩]
@@ -5625,11 +5625,11 @@ theorem p1_wf : p1.wf = true := by decide +kernel
 def parts : Corpus := (.node 1 (.leaf p0) (.leaf p1))
 
 /-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨12232, 0, ⟨6, 0, 0, 0⟩, 7⟩]
+def refs : List Ref := [⟨12230, 0, ⟨6, 0, 0, 0⟩, 7⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [12232] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [12230] := by decide +kernel
 
 end RegionGen.Targets.DL369_1991_11_22
 
@@ -5646,11 +5646,11 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (2). -/
-def refs : List Ref := [⟨9825, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨10453, 0, ⟨5, 0, 0, 0⟩, 4⟩]
+def refs : List Ref := [⟨9823, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨10451, 0, ⟨5, 0, 0, 0⟩, 4⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [9825, 10453] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [9823, 10451] := by decide +kernel
 
 end RegionGen.Targets.DL419_1991_12_31
 

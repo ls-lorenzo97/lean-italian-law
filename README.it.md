@@ -10,7 +10,7 @@ Il diritto italiano, scritto in Lean 4, perché un verificatore di dimostrazioni
 
 La Costituzione, i 48 atti della raccolta *Codici* di Normattiva, ogni atto statale presente su Normattiva dal 1861 e le leggi delle 20 Regioni e delle due Province autonome diventano dati strutturati: atti, articoli, commi e i rinvii tra di essi. Poi il kernel di Lean controlla i rinvii. Quando un rinvio indica un atto, un articolo o un comma abrogato o mai esistito, il fatto è enunciato come teorema e dimostrato.
 
-> **38.099 rinvii nel diritto italiano in vigore puntano a un testo abrogato o inesistente:** 24.696 nelle leggi dello Stato e 13.403 nelle leggi regionali. Ciascuno è verificato dal kernel di Lean, in 177.347 teoremi che non usano assiomi oltre a `propext`.
+> **38.091 rinvii nel diritto italiano in vigore puntano a un testo abrogato o inesistente:** 24.696 nelle leggi dello Stato e 13.395 nelle leggi regionali. Ciascuno è verificato dal kernel di Lean, in 177.369 teoremi che non usano assiomi oltre a `propext`.
 >
 > Non tutti sono errori da correggere. Un campione casuale di 200 rinvii statali è stato letto uno per uno da Claude (un'IA) sul testo vigente di Normattiva il 16 dicembre 2026. 93 erano rinvii rotti in una norma che ha ancora effetti giuridici, tutti ancora nel conteggio qui sopra: circa 12.000 dei 24.696 (10.200-13.800), cioè il 48,5% (intervallo al 95%: 41,5%-55,8%). I rinvii trovati dopo l'estrazione del campione sono in quel totale e non nella stima, che quindi è per difetto. Di questi, circa 5.000 stanno in norme applicate ancora oggi, gli altri in norme superate nei fatti. La maggior parte degli altri rinvii sta in una norma che ha esaurito i suoi effetti: un termine scaduto, un provvedimento una tantum, un insieme chiuso di casi passati. I rinvii regionali non sono stati campionati. [Come è stato letto il campione](docs/state.md#which-faults-are-errors-to-fix) (in inglese).
 
@@ -25,16 +25,16 @@ La Costituzione, i 48 atti della raccolta *Codici* di Normattiva, ogni atto stat
 |---|--:|--:|--:|
 | Atti indicizzati | 204.770 | 52.156 | 256.926 |
 | Atti in vigore il cui testo è controllato | 80.694 | 17.231 | 97.925 |
-| Rinvii giudicati | 546.918 | 349.758 | 896.676 |
-| **Rinvii a testo abrogato o inesistente** | **24.696** | **13.403** | **38.099** |
+| Rinvii giudicati | 546.918 | 349.840 | 896.758 |
+| **Rinvii a testo abrogato o inesistente** | **24.696** | **13.395** | **38.091** |
 | Date impossibili, termini già scaduti, parole ripetute | 806 | 290 | 1.096 |
 | Citazioni di un atto con la data sbagliata | 3.622 | non controllate | 3.622 |
 | Citazioni di un atto che non esiste | 195 | non controllate | 195 |
 | Riportati a parte, non contati sopra | 16.347 | 15.443 | 31.790 |
 | di cui salvati da una clausola di rinvio | 7.837 | 3.922 | 11.759 |
-| Teoremi di Lean verificati dal kernel | 102.777 | 68.591 | 171.368 |
+| Teoremi di Lean verificati dal kernel | 102.777 | 68.613 | 171.390 |
 
-In più, i 48 codici sono letti a fondo, articolo per articolo e comma per comma, insieme alle 676 altre leggi che citano: altri 5.979 teoremi ([I codici, a fondo](#i-codici-a-fondo)). In tutto, 177.347 teoremi.
+In più, i 48 codici sono letti a fondo, articolo per articolo e comma per comma, insieme alle 676 altre leggi che citano: altri 5.979 teoremi ([I codici, a fondo](#i-codici-a-fondo)). In tutto, 177.369 teoremi.
 
 ## Alcuni risultati
 
@@ -104,7 +104,7 @@ Normattiva non pubblica leggi regionali: le leggi di ogni Regione vengono dalla 
 | Molise | 853 | 0 | 0 | 0 | 373 |
 | Piemonte | 2.982 | 1.282 | 1.199 | 24 | 392 |
 | Provincia di Bolzano | 1.519 | 0 | 0 | 0 | 110 |
-| Provincia di Trento | 2.731 | 752 | 1.209 | 15 | 402 |
+| Provincia di Trento | 2.731 | 752 | 1.201 | 15 | 402 |
 | Puglia | 2.729 | 2.023 | 1.258 | 50 | 668 |
 | Sardegna | 2.629 | 2.011 | 1.450 | 19 | 1.340 |
 | Sicilia | 3.141 | 0 | 0 | 0 | 1.772 |
@@ -113,7 +113,7 @@ Normattiva non pubblica leggi regionali: le leggi di ogni Regione vengono dalla 
 | Umbria | 2.289 | 1.401 | 1.417 | 19 | 1.419 |
 | Valle d'Aosta | 1.664 | 0 | 0 | 0 | 407 |
 | Veneto | 1.676 | 0 | 0 | 0 | 194 |
-| **totale** | **52.156** | **17.231** | **13.403** | **290** | **15.443** |
+| **totale** | **52.156** | **17.231** | **13.395** | **290** | **15.443** |
 
 Per Abruzzo, Friuli-Venezia Giulia, Molise, Provincia di Bolzano, Sicilia, Valle d'Aosta, Veneto la fonte dà solo il testo originario di ogni legge, senza dire se è ancora in vigore: le loro leggi sono lette e ciò che citano è conservato, ma riportato a parte come "stato non indicato", mai nel totale. La fonte della Lombardia è un catalogo dei titoli senza testo. Una legge di una di queste Regioni conta comunque come destinazione dei rinvii di altre leggi quando se ne conosce lo stato.
 
@@ -188,9 +188,9 @@ Questi campioni misurano la lettura: che le parole indichino quella disposizione
 | [`results/state/text-faults.csv`](results/state/text-faults.csv) | date, termini, parole e gruppi di parole ripetuti nelle leggi dello Stato | 806 |
 | [`results/state/cited-dates.csv`](results/state/cited-dates.csv) | le citazioni di un atto con la data sbagliata o di un atto che non esiste nelle leggi dello Stato, e quelle messe da parte | 7.579 |
 | [`results/state/acts.csv`](results/state/acts.csv) | ogni atto indicato da un risultato statale, con il suo stato e il titolo | 16.997 |
-| [`results/regions/findings.csv`](results/regions/findings.csv) | ogni risultato regionale giudicato | 28.846 |
+| [`results/regions/findings.csv`](results/regions/findings.csv) | ogni risultato regionale giudicato | 28.838 |
 | [`results/regions/text-faults.csv`](results/regions/text-faults.csv) | date, termini, parole e gruppi di parole ripetuti nelle leggi regionali | 290 |
-| [`results/regions/acts.csv`](results/regions/acts.csv) | ogni atto indicato da un risultato regionale, con il suo stato e il titolo | 10.780 |
+| [`results/regions/acts.csv`](results/regions/acts.csv) | ogni atto indicato da un risultato regionale, con il suo stato e il titolo | 10.779 |
 | [`results/faults.csv`](results/faults.csv) | i codici: rinvii ad articoli inesistenti o abrogati | 448 |
 | [`results/checks/comma-faults.csv`](results/checks/comma-faults.csv) | i codici: rinvii a commi inesistenti o abrogati | 42 |
 | [`results/cited-faults.csv`](results/cited-faults.csv) | le citazioni di altre leggi nei codici che falliscono | 170 |
