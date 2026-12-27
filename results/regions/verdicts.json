@@ -363,8 +363,8 @@
    ]
   },
   "fault:act-repealed": {
-   "population_rows": 9313,
-   "population_groups": 5149,
+   "population_rows": 9300,
+   "population_groups": 5141,
    "read": 40,
    "confirmed": 40,
    "wilson95_lower": 0.912,
@@ -720,8 +720,8 @@
    ]
   },
   "fault:article-repealed": {
-   "population_rows": 3462,
-   "population_groups": 1778,
+   "population_rows": 3461,
+   "population_groups": 1777,
    "read": 40,
    "confirmed": 38,
    "wilson95_lower": 0.835,
@@ -1631,8 +1631,8 @@
    ]
   },
   "own repeal:act-repealed": {
-   "population_rows": 968,
-   "population_groups": 790,
+   "population_rows": 980,
+   "population_groups": 801,
    "read": 20,
    "confirmed": 20,
    "wilson95_lower": 0.839,
@@ -1643,6 +1643,13 @@
      "id": "R025053",
      "verdict": "confirmed",
      "note": ""
+    },
+    {
+     "key": "legge.regionale.marche:2005-12-16;35|Art. 1|1.|legge.regionale.marche:1998-11-09;38|[8, 0, 0, 0]||act-repealed",
+     "group": "legge.regionale.marche:1998-11-09;38|[8, 0, 0, 0]|",
+     "id": "R020656",
+     "verdict": "confirmed",
+     "note": "Art. 1 names the agency set up by art. 8 of l.r. 38/1998 among the bodies it does away with; the note of l.r. 38/1998 says art. 9 of this same law repealed it from 1 January 2006."
     },
     {
      "key": "legge.regionale.puglia:2002-02-11;1|Art. 15|1.|legge.regionale.puglia:1996-10-23;23|[26, 0, 0, 0]|[2, 1]|act-repealed",
@@ -1769,19 +1776,18 @@
      "id": "R027529",
      "verdict": "confirmed",
      "note": ""
-    },
-    {
-     "key": "legge.regionale.lazio:2012-07-18;11|Art. 8|27.|legge.regionale.lazio:1985-01-02;2|[3, 0, 0, 0]|[1, 1]|act-repealed",
-     "group": "legge.regionale.lazio:1985-01-02;2|[3, 0, 0, 0]|[1, 1]",
-     "id": "R025052",
-     "verdict": "confirmed",
-     "note": ""
     }
    ],
    "read_before": [
     {
      "key": "legge.regionale.lazio:1996-06-14;21|Art. 32|1.|legge.regionale.lazio:1982-06-01;23|[5, 0, 0, 0]||act-repealed",
      "id": "R010829",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
+     "key": "legge.regionale.lazio:2012-07-18;11|Art. 8|27.|legge.regionale.lazio:1985-01-02;2|[3, 0, 0, 0]|[1, 1]|act-repealed",
+     "id": "R025052",
      "verdict": "confirmed",
      "note": ""
     },
@@ -1806,8 +1812,8 @@
    ]
   },
   "own repeal:article-repealed": {
-   "population_rows": 161,
-   "population_groups": 137,
+   "population_rows": 162,
+   "population_groups": 138,
    "read": 20,
    "confirmed": 20,
    "wilson95_lower": 0.839,
@@ -3224,8 +3230,8 @@
    ]
   },
   "spent:act-repealed": {
-   "population_rows": 3698,
-   "population_groups": 1231,
+   "population_rows": 3697,
+   "population_groups": 1230,
    "read": 40,
    "confirmed": 38,
    "wilson95_lower": 0.835,
