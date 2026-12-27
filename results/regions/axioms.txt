@@ -47629,9 +47629,6 @@
 'RegionGen.Targets.LeggeRegionaleToscana35_1982_05_10.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana35_1982_05_10.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana35_1982_05_10.commaRepealed_exact' depends on axioms: [propext]
-'RegionGen.Targets.LeggeRegionaleToscana80_1982_11_08.p0_wf' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana80_1982_11_08.missing_exact' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana80_1982_11_08.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana96_1982_12_31.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana96_1982_12_31.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana96_1982_12_31.repealed_exact' does not depend on any axioms
@@ -47740,6 +47737,9 @@
 'RegionGen.Targets.LeggeRegionaleToscana51_1991_09_09.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana51_1991_09_09.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana51_1991_09_09.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.LeggeRegionaleToscana42_1992_09_02.p0_wf' does not depend on any axioms
+'RegionGen.Targets.LeggeRegionaleToscana42_1992_09_02.missing_exact' does not depend on any axioms
+'RegionGen.Targets.LeggeRegionaleToscana42_1992_09_02.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana58_1992_12_21.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana58_1992_12_21.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana58_1992_12_21.missing_exact' does not depend on any axioms
@@ -47761,9 +47761,6 @@
 'RegionGen.Targets.LeggeRegionaleToscana28_1993_04_26.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana28_1993_04_26.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana28_1993_04_26.commaRepealed_exact' depends on axioms: [propext]
-'RegionGen.Targets.LeggeRegionaleToscana40_1993_06_23.p0_wf' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana40_1993_06_23.missing_exact' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana40_1993_06_23.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana54_1993_08_11.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana54_1993_08_11.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana54_1993_08_11.missing_exact' does not depend on any axioms
@@ -48009,11 +48006,8 @@
 'RegionGen.Targets.LeggeRegionaleToscana78_1998_11_03.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana78_1998_11_03.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana79_1998_11_03.p0_wf' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana79_1998_11_03.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana79_1998_11_03.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana79_1998_11_03.repealed_exact' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana79_1998_11_03.commaMissing_exact' depends on axioms: [propext]
-'RegionGen.Targets.LeggeRegionaleToscana79_1998_11_03.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana85_1998_11_26.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana85_1998_11_26.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana85_1998_11_26.missing_exact' does not depend on any axioms
@@ -48080,12 +48074,6 @@
 'RegionGen.Targets.LeggeRegionaleToscana36_1999_07_10.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana36_1999_07_10.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana36_1999_07_10.commaRepealed_exact' depends on axioms: [propext]
-'RegionGen.Targets.LeggeRegionaleToscana41_1999_07_22.p0_wf' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana41_1999_07_22.t0_aligned' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana41_1999_07_22.missing_exact' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana41_1999_07_22.repealed_exact' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana41_1999_07_22.commaMissing_exact' depends on axioms: [propext]
-'RegionGen.Targets.LeggeRegionaleToscana41_1999_07_22.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana51_1999_08_11.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana51_1999_08_11.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana51_1999_08_11.missing_exact' does not depend on any axioms
@@ -48217,9 +48205,6 @@
 'RegionGen.Targets.LeggeRegionaleToscana57_2001_11_19.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana57_2001_11_19.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana57_2001_11_19.repealed_exact' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana65_2001_12_21.p0_wf' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana65_2001_12_21.missing_exact' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana65_2001_12_21.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana2_2002_01_02.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana2_2002_01_02.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana2_2002_01_02.repealed_exact' does not depend on any axioms
@@ -48232,9 +48217,6 @@
 'RegionGen.Targets.LeggeRegionaleToscana9_2002_03_07.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana9_2002_03_07.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana9_2002_03_07.commaRepealed_exact' depends on axioms: [propext]
-'RegionGen.Targets.LeggeRegionaleToscana12_2002_04_02.p0_wf' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana12_2002_04_02.missing_exact' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana12_2002_04_02.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana15_2002_05_10.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana15_2002_05_10.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana15_2002_05_10.repealed_exact' does not depend on any axioms
@@ -48332,11 +48314,8 @@
 'RegionGen.Targets.LeggeRegionaleToscana56_2003_12_04.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana56_2003_12_04.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana58_2003_12_19.p0_wf' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana58_2003_12_19.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana58_2003_12_19.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana58_2003_12_19.repealed_exact' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana58_2003_12_19.commaMissing_exact' depends on axioms: [propext]
-'RegionGen.Targets.LeggeRegionaleToscana58_2003_12_19.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana64_2003_12_23.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana64_2003_12_23.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana64_2003_12_23.repealed_exact' does not depend on any axioms
@@ -48389,11 +48368,8 @@
 'RegionGen.Targets.LeggeRegionaleToscana38_2004_07_27.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana38_2004_07_27.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana39_2004_07_27.p0_wf' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana39_2004_07_27.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana39_2004_07_27.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana39_2004_07_27.repealed_exact' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana39_2004_07_27.commaMissing_exact' depends on axioms: [propext]
-'RegionGen.Targets.LeggeRegionaleToscana39_2004_07_27.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana43_2004_08_03.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana43_2004_08_03.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana43_2004_08_03.missing_exact' does not depend on any axioms
@@ -49222,11 +49198,8 @@
 'RegionGen.Targets.LeggeRegionaleToscana26_2010_03_01.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana26_2010_03_01.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana28_2010_03_03.p0_wf' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana28_2010_03_03.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana28_2010_03_03.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana28_2010_03_03.repealed_exact' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana28_2010_03_03.commaMissing_exact' depends on axioms: [propext]
-'RegionGen.Targets.LeggeRegionaleToscana28_2010_03_03.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana47_2010_08_05.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana47_2010_08_05.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana47_2010_08_05.repealed_exact' does not depend on any axioms
@@ -49258,20 +49231,14 @@
 'RegionGen.Targets.LeggeRegionaleToscana58_2010_11_17.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana58_2010_11_17.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana64_2010_12_29.p0_wf' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana64_2010_12_29.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana64_2010_12_29.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana64_2010_12_29.repealed_exact' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana64_2010_12_29.commaMissing_exact' depends on axioms: [propext]
-'RegionGen.Targets.LeggeRegionaleToscana64_2010_12_29.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana65_2010_12_29.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana65_2010_12_29.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana65_2010_12_29.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana65_2010_12_29.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana65_2010_12_29.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana65_2010_12_29.commaRepealed_exact' depends on axioms: [propext]
-'RegionGen.Targets.LeggeRegionaleToscana70_2010_12_30.p0_wf' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana70_2010_12_30.missing_exact' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana70_2010_12_30.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana4_2011_02_10.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana4_2011_02_10.missing_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana4_2011_02_10.repealed_exact' does not depend on any axioms
@@ -50132,12 +50099,6 @@
 'RegionGen.Targets.LeggeRegionaleToscana20_2016_03_01.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana20_2016_03_01.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana20_2016_03_01.commaRepealed_exact' depends on axioms: [propext]
-'RegionGen.Targets.LeggeRegionaleToscana21_2016_03_01.p0_wf' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana21_2016_03_01.t0_aligned' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana21_2016_03_01.missing_exact' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana21_2016_03_01.repealed_exact' does not depend on any axioms
-'RegionGen.Targets.LeggeRegionaleToscana21_2016_03_01.commaMissing_exact' depends on axioms: [propext]
-'RegionGen.Targets.LeggeRegionaleToscana21_2016_03_01.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.LeggeRegionaleToscana22_2016_03_04.p0_wf' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana22_2016_03_04.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.LeggeRegionaleToscana22_2016_03_04.missing_exact' does not depend on any axioms

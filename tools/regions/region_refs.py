@@ -369,6 +369,8 @@ _REG_NOVELLA = re.compile(
     r"\b(?:viene|vengono)\s+(?:rispettivamente\s+)?(?:sostituit|soppress|aggiunt|inserit)[aeio]\b"
     r"|\b(?:e['\u2019]|è|sono|viene|vengono)\s+(?:cos[iì]\s+)?integrat[aeio]\s+(?:con\s+l['\u2019]\s*aggiunta|da[il]?\s+seguent|come\s+segue)"
     r"|\b(?:sono|e['\u2019]|è|vengono|viene)\s+eliminat[aeio]\s+(?:le\s+parole|la\s+parola)"
+    # "le parole: “1° dicembre 2012” sono, in entrambi i casi, sostituite dalle seguenti", "sono, rispettivamente, sostituite dalle date"
+    r"|\b(?:e['\u2019]|è|sono)\s*,\s*(?:in\s+entrambi\s+i\s+casi|rispettivamente)\s*,\s*sostituit[aeio]\b"
     # "L'art. 36 della legge regionale 22 maggio 1985, n. 37 è così sostituito:" (Puglia also drops the
     # accent: "e così sostituito:")
     r"|\b(?:e['\u2019]|è|sono|viene|vengono)\s+cos[iì]\s+(?:sostituit|modificat|integrat)[aeio]\b"
