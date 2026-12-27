@@ -1,5 +1,5 @@
 """Text checks on every live regional law: impossible dates, deadlines already passed when the law
-was made, repeated words.
+was made, repeated words and repeated groups of words.
 
   python3 -I tools/regions/region_texts.py
 

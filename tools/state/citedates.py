@@ -20,6 +20,12 @@ index of every state act:
               The official collection numbers acts in one series per year, laws,
               decree-laws, legislative decrees and regulations alike, so number
               and year name one act; constitutional laws have their own series
+  no act      the act named does not exist: the index holds no act under that number and
+              year, and either the year is one in which no act of that type was numbered
+              ("legge 7 aprile 1038, n. 473", "legge 28 dicembre 2041, n. 448"), or the
+              index holds the year's series and the number is beyond its last ("legge 26
+              giugno 1990, n. 1651": the last of 1990 is 461), in a year before the
+              last of the index, which is not over. The second fault
   type        an act has that date and number, of another type: set aside, as
               the types Normattiva gives the acts of the Kingdom and the names
               drafters gave them disagree too often to be read as faults
@@ -29,8 +35,13 @@ index of every state act:
   split number  the digits of the number run on past those read ("n. 1.350",
               "n. 24-10", "n. 1 18"): the number read is not the one written
               (set aside, whatever the lookup found)
-  none        the index holds no act under that number and year (set aside: an
-              act Normattiva does not hold, or a wrong number)
+  none        the index holds no act under that number and year, and that does not show
+              that there is none (set aside): an act of the States before 1861 ("legge 13
+              novembre 1859, n. 3725"), a number Normattiva's exports lack ("decreto del
+              Presidente della Repubblica 30 giugno 2000, n. 230"), a year held in part,
+              a decree of the Italian Social Republic, a royal decree in a list of numbered
+              decrees of a minister, whose number is the ministry's ("col regio decreto 7
+              agosto 1921, n. 7451, col decreto Ministeriale 7 marzo 1922, n. 1937")
   several     it holds more than one (set aside)
   own series  a decree of the President of the Council, under a number the
               index gives an act of another type: the Presidency numbers its
@@ -41,15 +52,18 @@ index of every state act:
               supplementary series ("parte supplementare"), which the index
               holds only in those years (set aside)
 
-A fault also says, where it can, which act the citation seems to mean: the
+A wrong date also says, where it can, which act the citation seems to mean: the
 one act of the cited type made on the cited date under another number
 ("number: ..."), or the one with the cited number and day in a year at most
-ten years off ("year: ..."). That is a hint, not part of the proof.
+ten years off ("year: ..."). For an act that does not exist, the hint is the one act
+of the cited type and date whose number is one digit away, or the one with the cited
+number and day in a year one digit away or at most ten years off. A hint is not part of
+the proof.
 
 Writes data/model/state/citedates/<window>.jsonl.gz, one row per citation that
 is not ok, with its key (as a finding's, tools/state/refkey.py, the act as the
 words give it in place of the target), and summary.json with the counts.
-tools/state/gen_lean.py states the faults as kernel theorems (StateGen/Dates).
+tools/state/gen_lean.py states the faults as kernel theorems (StateGen/Dates, StateGen/NoAct).
 """
 import argparse
 import glob
@@ -90,6 +104,13 @@ LEAN_FAMILY = {"regioDecretoLegge": "decretoLegge", "decretoLeggeLuogotenenziale
                "decretoLegislativoCps": "decretoLegislativo", "decretoLuogotenenziale": "regioDecreto"}
 
 TWO_SERIES_AT = 10  # numbers held by two acts or more in one year, from which the year had two series
+# How far beyond the last number held in a year a cited number must be, for each number of the
+# year the index lacks, to be beyond the year's own last (ItLaw.Checks.Unheld.lack)
+PER_MISSING = 10
+# The first year in which an act of the type can have been numbered (ItLaw.Checks.Kind.since): the
+# first bulletins that number laws and decrees are Napoleonic; a decree-law, or a decree with the force
+# of law, supposes a parliament (the Statuto of 1848); the first President of the Republic took office in 1948
+SINCE, SINCE_FORCE_OF_LAW, SINCE_PRESIDENT = 1800, 1848, 1948
 HINT_YEARS = 10  # how far from the cited year a hint for a wrong year looks
 
 IX = None
@@ -97,6 +118,8 @@ SLOTS = {}  # (series, year, number) -> [key]
 TWO_SERIES = set()  # years
 BY_DATE = {}  # (family, date) -> [key]
 BY_NUMBER = {}  # (family, number, month-day) -> [key]
+HIGHEST = {}  # year -> (the last number of the ordinary series held, how many numbers below it are not)
+LAST_YEAR = 0  # the last year with an act
 
 
 def lean_kind(kind: str) -> str:
@@ -114,7 +137,7 @@ def series(kind: str) -> str:
 
 def setup(ix: dict) -> None:
     """The lookups below, from an index (tools/state/index.py)."""
-    global IX, SLOTS, TWO_SERIES, BY_DATE, BY_NUMBER
+    global IX, SLOTS, TWO_SERIES, BY_DATE, BY_NUMBER, HIGHEST, LAST_YEAR
     IX = ix
     slots, by_date, by_number = defaultdict(list), defaultdict(list), defaultdict(list)
     for k, a in ix["acts"].items():
@@ -129,6 +152,12 @@ def setup(ix: dict) -> None:
             held_twice[y] += 1
     SLOTS, BY_DATE, BY_NUMBER = dict(slots), dict(by_date), dict(by_number)
     TWO_SERIES = {y for y, n in held_twice.items() if n >= TWO_SERIES_AT}
+    numbers = defaultdict(set)
+    for s, y, n in slots:
+        if s == "ord" and int(n):
+            numbers[int(y)].add(int(n))
+    HIGHEST = {y: (max(ns), max(ns) - len(ns)) for y, ns in numbers.items()}
+    LAST_YEAR = max(numbers, default=0)
 
 
 def mismatch(cited: str, held: str) -> list:
@@ -152,6 +181,49 @@ def likely(aid) -> str:
     return "; ".join(out)
 
 
+def one_digit_away(a: str, b: str) -> bool:
+    """One digit written wrong, left out or put in: "1990" and "1090", "165" and "1651"."""
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) == 1
+    a, b = sorted((a, b), key=len)
+    return len(b) == len(a) + 1 and any(b[:i] + b[i + 1:] == a for i in range(len(b)))
+
+
+def likely_instead(aid) -> str:
+    """The act a citation of no act seems to mean: one of the cited type and date with a number one
+    digit away, or one with the cited number and day in a year one digit away or at most HINT_YEARS off."""
+    out = []
+    same_day = [k for k in BY_DATE.get((family(aid.kind), aid.date), []) if one_digit_away(k.split(";")[-1], str(aid.number))]
+    if len(same_day) == 1:
+        out.append("number: " + same_day[0])
+    near = [k for k in BY_NUMBER.get((family(aid.kind), str(aid.number), aid.date[5:]), [])
+            if one_digit_away(k.split(":")[1][:4], f"{aid.year:04d}") or abs(int(k.split(":")[1][:4]) - aid.year) <= HINT_YEARS]
+    if len(near) == 1:
+        out.append("year: " + near[0])
+    return "; ".join(out)
+
+
+# the Italian Social Republic, from its proclamation to its end, kept a collection of its own: "decreto
+# legislativo 14 settembre 1944, n. 563, del Governo della sedicente Repubblica sociale italiana"
+RSI_FROM, RSI_TO = "1943-09-23", "1945-04-25"
+RSI_KINDS = {"decreto.legislativo", "decreto.legge", "legge"}
+
+
+def since(kind: str) -> int:
+    """Mirror of ItLaw.Checks.Kind.since."""
+    if lean_kind(kind) == "dpr":
+        return SINCE_PRESIDENT
+    return SINCE_FORCE_OF_LAW if family(kind) in ("decretoLegge", "decretoLegislativo") else SINCE
+
+
+def lack(kind: str, year: int, number: int, highest: int, missing: int, last_year: int) -> list:
+    """Mirror of ItLaw.Checks.Unheld.lack: why no act has this number and year."""
+    if year < since(kind) or year > last_year:
+        return ["year"]
+    # the last year of the index is not over, and its last number is not known
+    return ["number"] if year < last_year and highest and number > highest + PER_MISSING * missing else []
+
+
 # the Presidency of the Council numbers its internal decrees in a series of its own
 # ("decreto del Presidente del Consiglio dei ministri 6 novembre 2015, n. 5")
 OWN_SERIES = {"decreto.del.presidente.del.consiglio.dei.ministri"}
@@ -162,7 +234,8 @@ def judge(aid) -> dict:
     many acts are held there, what differs, and a hint."""
     cited = aid.key
     slot = SLOTS.get((series(aid.kind), str(aid.year), str(aid.number)), [])
-    row = {"result": "ok", "cited": cited, "held": "", "hits": len(slot), "mismatch": [], "likely": ""}
+    row = {"result": "ok", "cited": cited, "held": "", "hits": len(slot), "mismatch": [], "likely": "",
+           "highest": 0, "missing": 0}
     if cited in IX["acts"]:
         return row
     same = IX["by_dn"].get((aid.date, str(aid.number)), [])
@@ -173,7 +246,12 @@ def judge(aid) -> dict:
     if str(aid.year) in TWO_SERIES:
         return dict(row, result="two series")
     if not slot:
-        return dict(row, result="none")
+        if series(aid.kind) == "ord" and aid.kind not in OWN_SERIES:
+            row["highest"], row["missing"] = HIGHEST.get(aid.year, (0, 0))
+        why = lack(aid.kind, aid.year, int(aid.number), row["highest"], row["missing"], LAST_YEAR)
+        if not why or (aid.kind in RSI_KINDS and RSI_FROM <= aid.date <= RSI_TO):
+            return dict(row, result="none")
+        return dict(row, result="no act", mismatch=why, likely=likely_instead(aid))
     if len(slot) > 1:
         return dict(row, result="several")
     if aid.kind in OWN_SERIES and family(IX["acts"][slot[0]].kind) != family(aid.kind):
@@ -200,6 +278,11 @@ _OLD_WORDS = re.compile(r"[^\"“”«»]{0,300}?(?<=\S)[\"”»]\s*,?\s*(?:ovun
 # those read, so the number read is not the number written
 _RUN_ON = re.compile(r"[.,\-/]?\d| \d")
 _SUPPLEMENTARY = re.compile(r"\s*\([^()]{0,40}?parte\s+supplementare", re.I)
+
+
+# "col regio decreto 7 agosto 1921, n. 7451, col decreto Ministeriale 7 marzo 1922, n. 1937": the decrees
+# of one list, numbered in the register of the ministry that made them and not in the collection
+_MINISTRY = re.compile(r"\bdecret[oi]\s+ministerial[ei]\s+\d{1,2}\s*[°º]?\s+[a-z]+\s+\d{4},?\s+n\.?\s*\d", re.I)
 
 
 def prepare(t: str) -> str:
@@ -236,7 +319,10 @@ def judge_text(raw: str) -> list:
             row["result"] = "split number"
         elif row["result"] != "ok" and _SUPPLEMENTARY.match(t, m.end()):
             row["result"] = "two series"
-        row.update(surface=surface, span=[s, m.end()], context=t[max(0, s - 160):m.end() + 100])
+        context, kind = t[max(0, s - 160):m.end() + 100], row["cited"].split(":")[0]
+        if row["mismatch"] == ["number"] and family(kind) in ("regioDecreto", "dpr") and _MINISTRY.search(context):
+            row.update(result="none", mismatch=[], likely="")
+        row.update(surface=surface, span=[s, m.end()], context=context)
         out.append(row)
     return out
 
@@ -302,7 +388,8 @@ def main() -> None:
                 total[k] = total.get(k, 0) + v
     if not a.only:
         with open(os.path.join(OUT, "summary.json"), "w") as f:
-            json.dump({"counts": dict(sorted(total.items())), "two_series": sorted(TWO_SERIES)}, f, indent=1)
+            json.dump({"counts": dict(sorted(total.items())), "two_series": sorted(TWO_SERIES),
+                       "last_year": LAST_YEAR}, f, indent=1)
             f.write("\n")
     for k in sorted(total):
         print("  %-12s %8d" % (k, total[k]))

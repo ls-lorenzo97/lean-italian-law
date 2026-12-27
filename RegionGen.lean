@@ -164,3 +164,4 @@ import RegionGen.ActRefs.Shard076
 import RegionGen.Text.Shard000
 import RegionGen.Text.Shard001
 import RegionGen.Text.Shard002
+import RegionGen.Text.Shard003

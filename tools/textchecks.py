@@ -1,4 +1,4 @@
-"""Text-level checks: dates, deadlines and repeated words.
+"""Text-level checks: dates, deadlines, repeated words and repeated groups of words.
 
 Each finder returns every candidate it sees, with the exact text it read; the
 Lean kernel then decides which candidates are faults, with the definitions in
@@ -19,6 +19,12 @@ lists (the build passes only if Python and the kernel agree).
              fault: only spaces in between, a word of two letters or more,
              and not an Italian reduplication ("via via") or a repeated
              fraction ordinal ("il terzo terzo")
+  groups     the same group of words twice, separated by spaces only ("su un su un"):
+             two words or more, or one with an apostrophe ("l'ufficio l'ufficio"),
+             which the check of single words does not read
+             fault: not a phrase that repeats a word on purpose ("a mano a mano",
+             "di volta in volta in ..."), and no word that takes a capital the
+             second time ("di porto di Porto Torres")
 """
 import re
 
@@ -219,4 +225,114 @@ def find_repeats(text: str) -> list:
             out.append({"w1": m.group(1), "sep": m.group(2), "w2": m.group(3),
                         "span": [m.start(), m.end()], "text": text[max(0, m.start() - 60):m.end() + 60]})
         pos = m.start(3)  # the second word can start the next pair
+    return out
+
+
+# --- repeated groups of words --------------------------------------------------
+
+# a run of words with only spaces between them; a hyphen, a slash, or a point before a digit joins what
+# it touches to the word next to it, and such a word is in no group ("98-bis", "3.1", "3,5", "e/o")
+_RUN = re.compile(r"(?<![\w'’\-/])(?<!\d[.,])[\w'’]+(?:[ \t\xa0]+[\w'’]+)+")
+_GROUP_WORD = re.compile(r"[\w'’]+")
+_LETTERS = re.compile(r"[^\W\d_]{2}|[^\W\d_]['’]")
+_SIZE = re.compile(r"\d+\w*")
+_JOINED_AFTER = re.compile(r"[\-/]|[.,]\d")
+GROUP_MAX = 60  # words in a group
+# the noun of a phrase that repeats it on purpose: "a mano a mano", "di volta in volta", "caso per caso"
+DISTRIBUTIVE = {"mano", "poco", "uno", "una", "due", "tre", "quattro", "cinque", "sei", "dieci", "grado", "goccia",
+                "corpo", "faccia", "volta", "anno", "anni", "mese", "mesi", "giorno", "giorni", "ora", "caso", "tempo",
+                "tanto", "cento", "ponte", "ruolo"}
+TO = {"a", "ad"}
+LINKS = {"a", "ad", "in", "per"}
+# who can have one of his own kind: "Obbligazione del fideiussore del fideiussore" (Codice civile, art. 1948)
+CHAINED = {"fideiussore"}
+# a thing that is not what it is called: "i tessuti non tessuti non possono" (nonwovens)
+NEGATED = {"tessuti", "tessuto"}
+
+
+def _has_apostrophe(w: str) -> bool:
+    return "'" in w or "’" in w
+
+
+def group_words(s: str) -> list:
+    """Mirror of ItLaw.Checks.wordsOf: the words between the spaces."""
+    out, w = [], ""
+    for c in s:
+        if c in SPACES:
+            if w:
+                out.append(w)
+            w = ""
+        else:
+            w += c
+    return out + [w] if w else out
+
+
+def distributive(ws: list) -> bool:
+    """Mirror of ItLaw.Checks.distributive, over lower-case words: "a mano (a mano)", "volta in (volta in)",
+    "tre mesi in (tre mesi in)", "in 5 (in 5)", "del fideiussore (del fideiussore)", "tessuti non (tessuti non)"."""
+    if len(ws) == 2:
+        return ((ws[0] in TO and ws[1] in DISTRIBUTIVE) or (ws[0] in DISTRIBUTIVE and ws[1] in LINKS)
+                or (ws[0] in LINKS and all("0" <= c <= "9" for c in ws[1]))
+                or (ws[0] == "del" and ws[1] in CHAINED) or (ws[0] in NEGATED and ws[1] == "non"))
+    return len(ws) == 3 and ws[1] in DISTRIBUTIVE and ws[2] in LINKS
+
+
+def group_is_fault(w1: str, sep: str, w2: str) -> bool:
+    """Mirror of ItLaw.Checks.Repeat.groupFault."""
+    a, b = group_words(w1), group_words(w2)
+    low = [lower_word(w) for w in a]
+    return (low == [lower_word(w) for w in b] and (len(a) >= 2 or any(_has_apostrophe(w) for w in a))
+            and sep != "" and all(c in SPACES for c in sep)
+            and not any(is_upper(y[0]) and not is_upper(x[0]) for x, y in zip(a, b))
+            and not distributive(low))
+
+
+# a list whose next item starts with the words of the last one: "in chimica o in chimica industriale"
+_JOIN = {"e", "ed", "o", "od", "né", "ne'", "sia", "ovvero", "oppure", "nonché", "nonche'"}
+_SMALL = set("il lo la i gli le l' un uno una un' di a da in con su per tra fra del dello della dell' dei degli delle al allo "
+             "alla all' ai agli alle dal dallo dalla dall' dai dagli dalle nel nello nella nell' nei negli nelle sul sullo "
+             "sulla sull' sui sugli sulle non che si loro suo sua suoi sue".split()) | _JOIN
+_BEEN = {"stato", "stata", "stati", "state"}  # after "sia", which is a verb there
+
+
+def growing_list(group: str) -> bool:
+    """A group with a conjunction and a word that carries meaning ("sia stato" has none: "sia" is a verb
+    there). Written twice it can be right, as the item
+    of a list and the start of the next one: "o in chimica o in chimica industriale", "dell'industria e del
+    commercio e del commercio con l'estero". With small words alone ("e la e la") there is no item."""
+    ws = [lower_word(w) for w in group_words(group)]
+    joins = any(w in _JOIN and not (w == "sia" and after in _BEEN) for w, after in zip(ws, ws[1:] + [""]))
+    return joins and any(w not in _SMALL for w in ws)
+
+
+def find_groups(text: str) -> list:
+    """Every group of words written twice in a row, with only spaces between: the shortest group at each place."""
+    out = []
+    for run in _RUN.finditer(text.replace("_", "|")):  # a rule of a table ("Titolo I _ Titolo I")
+        low = run.group(0).lower().split()
+        if len(set(low)) == len(low):
+            continue
+        ws = [(m.group(0), m.start(), m.end()) for m in _GROUP_WORD.finditer(text, run.start(), run.end())]
+        if _JOINED_AFTER.match(text, run.end()):
+            ws.pop()
+        low = [lower_word(w[0]) for w in ws]
+        places, end = {}, 0  # word -> its places so far
+        found = []
+        for j, w in enumerate(low):
+            for i in reversed(places.get(w, ())):
+                k = j - i
+                if k > GROUP_MAX:
+                    break
+                if (low[i:j] == low[j:j + k] and (len(set(low[i:j])) > 1 if k > 1 else _has_apostrophe(w))
+                        and any(_LETTERS.search(x) and not _SIZE.fullmatch(x) for x in low[i:j])):
+                    found.append((i, k))
+                    break
+            places.setdefault(w, []).append(j)
+        for i, k in found:
+            if i < end:
+                continue  # inside, or the tail of, the group before it
+            end = i + 2 * k
+            s, e = ws[i][1], ws[i + 2 * k - 1][2]
+            out.append({"w1": text[s:ws[i + k - 1][2]], "sep": text[ws[i + k - 1][2]:ws[i + k][1]],
+                        "w2": text[ws[i + k][1]:e], "span": [s, e], "text": text[max(0, s - 60):e + 60]})
     return out

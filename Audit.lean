@@ -409,11 +409,16 @@ import ItLaw
 #print axioms Gen.Refs.Turismo.toRepealed0
 #print axioms Gen.Refs.Turismo.unresolved0
 #print axioms ItLaw.Checks.adjectiveVerbs_spell
+#print axioms ItLaw.Checks.chained_spell
+#print axioms ItLaw.Checks.distributives_spell
 #print axioms ItLaw.Checks.fractions_spell
+#print axioms ItLaw.Checks.linkWords_spell
 #print axioms ItLaw.Checks.missingComma_append
 #print axioms ItLaw.Checks.monthNames_spell
+#print axioms ItLaw.Checks.negated_spell
 #print axioms ItLaw.Checks.reduplications_spell
 #print axioms ItLaw.Checks.toRepealedComma_append
+#print axioms ItLaw.Checks.toWords_spell
 #print axioms ItLaw.Legittima.disponibile_ge_quarter
 #print axioms ItLaw.Legittima.kids_exclude_ascendants
 #print axioms ItLaw.Legittima.nobody_all_free

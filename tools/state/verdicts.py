@@ -7,7 +7,8 @@ the verdicts file.
   python3 -I tools/state/verdicts.py check                    recount results/state/verdicts.json
 
 A category is a tier and a result ("fault:act-repealed"), a text check
-("text:repeat") or the date of a cited act ("citedate:date"). The sample is
+("text:repeat"), the date of a cited act ("citedate:date") or a cited act that
+does not exist ("citedate:no act"). The sample is
 drawn from the published rows of that category (results/state/findings.csv,
 text-faults.csv, cited-dates.csv) whose citing act is dated in the scope the
 verdicts file names.
@@ -19,7 +20,8 @@ same sentence repeated in a series of decrees (the 1963-65 ENEL transfer
 decrees all cite the same article) is one group, so it is read once and
 weighs once. The sample is the n groups with the smallest SHA-256 of seed,
 category and group key, and in each group the row with the smallest SHA-256
-of seed, category and row key. Small categories are read in full. Keys do
+of seed, category and row key. Small categories are read in full, and so are
+the groups of words written twice and the acts that do not exist. Keys do
 not depend on the running ids, so a verdict stays attached to its citation
 when the corpus grows. A row read in an earlier round that a change of the rules took out of the
 sample stays in the file, under "read_before", with the verdict it got.
@@ -60,7 +62,8 @@ SIZES = {"fault:act-repealed": 40, "fault:article-repealed": 40, "fault:comma-re
          "expired:act-repealed": 40, "expired:article-repealed": 40, "expired:comma-repealed": 40,
          "repeal in doubt:act-repealed": 20, "repeal in doubt:article-repealed": 20,
          "repeal in doubt:comma-repealed": 20,
-         "text:date": 60, "text:deadline": 80, "text:repeat": 60, "citedate:date": 60}
+         "text:date": 60, "text:deadline": 80, "text:repeat": 60, "text:repeat-group": 1000,
+         "citedate:date": 60, "citedate:no act": 1000}
 SCOPE = ("1861-01-01", "2026-12-31")
 HELD_OUT = {"tier": "expired", "n": 30, "seed": "heldout-20261216-r2"}
 TUNING = os.path.join(ROOT, "data", "state-expired-tuning.json")  # the readings the expired tier's rules were tuned on
@@ -85,7 +88,12 @@ METHOD = (
     "confirmed when its words, read in their comma, are the citing act's own and name the act by a type, date and "
     "number that no act has: the act meant, found from the subject of the citation, has another date or another "
     "number than the words give, and the act Normattiva holds under that number and year is another act or the "
-    "same act with another date. The results that count only once "
+    "same act with another date. A citation of an act that does not exist is confirmed when its words, read in "
+    "their comma, are the citing act's own, give that type, date and number, and are not of an act of another "
+    "State or of a State before 1861; each was also looked up on Normattiva's website in December 2026, which "
+    "holds none of them. A group of words written twice is confirmed when the sentence, read in its "
+    "comma, needs the group once; a false positive when the second is a word of its own (the next cell of a "
+    "table, the name of a rank). The results that count only once "
     "read (a missing article, a missing comma) "
     "have no sample: every such reference is in data/state-reviews.json with its reading. 'uncertain' counts as "
     "not confirmed. wilson95_lower is the Wilson score lower bound (95%) of the confirmed share.")
@@ -121,8 +129,8 @@ def published() -> dict:
     if os.path.exists(path):
         with open(path, newline="") as f:
             for r in csv.DictReader(f):
-                if r["result"] == "date" and SCOPE[0] <= act_date(r["act"]) <= SCOPE[1]:
-                    out.setdefault("citedate:date", {}).setdefault(key_of(r), r)
+                if r["result"] in ("date", "no act") and SCOPE[0] <= act_date(r["act"]) <= SCOPE[1]:
+                    out.setdefault(f"citedate:{r['result']}", {}).setdefault(key_of(r), r)
     return out
 
 

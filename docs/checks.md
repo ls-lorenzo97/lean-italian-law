@@ -21,6 +21,10 @@ Pipeline: `fetch.py → akn.py → cite.py → generate.py → gen_checks.py →
 | Expired deadline | `expiredAtPublication` | a valid date with a year, introduced by "entro (il)", "non oltre il" in a clause that imposes something (deve, provvede, è adottato ...), falls before the act's own date |
 | Repeated word | `Repeat.fault` | the same word twice (case folded, at least two letters), separated only by spaces, and not a reduplication (via via, piano piano, passo passo, così così, quasi quasi, appena appena, poco poco, bene bene, pian pian) or a fraction (terzo, quarti ...), and not a lower-case word followed by a capital |
 
+Groups of words written twice ("su un su un"; `repeatedGroups`, in the same file) and citations of an act
+that does not exist (`noSuchAct` in `ItLaw/Checks/Identity.lean`) are checked on every state act, the codes
+included: [`state.md`](state.md).
+
 The month names and exception lists are code points in Lean; theorems `monthNames_spell`,
 `reduplications_spell` and `fractions_spell` show they spell the intended words (Char lists, no axioms).
 

@@ -68199,3 +68199,4 @@ import RegionGen
 #print axioms RegionGen.Text.Shard000.dates_faults
 #print axioms RegionGen.Text.Shard001.deadlines_faults
 #print axioms RegionGen.Text.Shard002.repeats_faults
+#print axioms RegionGen.Text.Shard003.repeatGroups_faults

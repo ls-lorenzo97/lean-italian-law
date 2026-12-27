@@ -68196,3 +68196,4 @@
 'RegionGen.Text.Shard000.dates_faults' does not depend on any axioms
 'RegionGen.Text.Shard001.deadlines_faults' does not depend on any axioms
 'RegionGen.Text.Shard002.repeats_faults' does not depend on any axioms
+'RegionGen.Text.Shard003.repeatGroups_faults' depends on axioms: [propext]

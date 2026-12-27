@@ -41,14 +41,14 @@ KIND_NAME = {
            "article-missing": "cites an article the act never had", "comma-repealed": "cites a repealed comma",
            "comma-missing": "cites a comma the article does not have",
            "date": "impossible date", "deadline": "deadline already past on the day it was published",
-           "repeat": "word written twice",
-           "citedate": "cites an act by a date that is not the act's"},
+           "repeat": "word written twice", "repeat-group": "group of words written twice",
+           "citedate": "cites an act by a date that is not the act's", "noact": "cites an act that does not exist"},
     "it": {"act-repealed": "rinvia a un atto abrogato per intero", "article-repealed": "rinvia a un articolo abrogato",
            "article-missing": "rinvia a un articolo che l'atto non ha mai avuto",
            "comma-repealed": "rinvia a un comma abrogato", "comma-missing": "rinvia a un comma che l'articolo non ha",
            "date": "data impossibile", "deadline": "termine già scaduto il giorno della pubblicazione",
-           "repeat": "parola scritta due volte",
-           "citedate": "cita un atto con una data che non è la sua"},
+           "repeat": "parola scritta due volte", "repeat-group": "gruppo di parole scritto due volte",
+           "citedate": "cita un atto con una data che non è la sua", "noact": "cita un atto che non esiste"},
 }
 
 
@@ -248,6 +248,7 @@ def derived(D):
     X["faults"] = len(sf) + len(rf)
     X["state_text"], X["reg_text"] = len(D["st"]), len(D["rt"])
     X["state_citedate"] = sum(1 for r in D["sd"] if r["result"] == "date")
+    X["state_noact"] = sum(1 for r in D["sd"] if r["result"] == "no act")
     X["state_judged"], X["reg_judged"] = sc.get("judged:all", 0), rc.get("judged:all", 0)
     X["state_acts"], X["reg_acts"] = sc.get("corpus:all", 0), rc.get("corpus:all", 0)
     X["state_live"], X["reg_read"] = sc.get("corpus:live", 0), rc.get("corpus:checked", 0)
@@ -382,6 +383,8 @@ def page(D, X, lang):
          "Date impossibili, termini già scaduti, parole ripetute", X["state_text"], X["reg_text"]),
         ("Citations of an act by a wrong date" if E else "Citazioni di un atto con la data sbagliata",
          X["state_citedate"], None),
+        ("Citations of an act that does not exist" if E else "Citazioni di un atto che non esiste",
+         X["state_noact"], None),
         ("Reported apart, not counted above" if E else "Riportati a parte, non contati sopra",
          X["state_apart"], X["reg_apart"]),
         ("of which saved by a redirect clause" if E else "di cui salvati da una clausola di rinvio",
@@ -473,9 +476,11 @@ def page(D, X, lang):
     tb, ab = X["state_text_by"], X["state_apart_by"]
     if E:
         L.append(f"Also found: {N(tb['date'])} impossible dates (\"31 febbraio\"), {N(tb['deadline'])} deadlines "
-                 f"already past on the day they were published, {N(tb['repeat'])} words written twice, and "
-                 f"{N(X['state_citedate'])} citations that name an act by a date it does not have (\"legge 9 agosto "
-                 "1990, n. 241\": act 241 of 1990 is the law of 7 August). Reported apart, "
+                 f"already past on the day they were published, {N(tb['repeat'])} words and {N(tb['repeat-group'])} groups "
+                 f"of words written twice (\"su un su un\"), {N(X['state_citedate'])} citations that name an act by a "
+                 "date it does not have (\"legge 9 agosto 1990, n. 241\": act 241 of 1990 is the law of 7 August), and "
+                 f"{N(X['state_noact'])} of an act that does not exist (\"legge 26 giugno 1990, n. 1651\": the acts of "
+                 "1990 end at number 461). Reported apart, "
                  f"not counted above: {N(X['state_cured'])} references whose dead text a redirect clause of the law "
                  f"points elsewhere, {N(ab['spent'])} that sit in a budget entry or a spending rule for years gone "
                  f"by, {N(ab['expired'])} in a rule that has run its course by its own words (an act about one case, "
@@ -487,9 +492,11 @@ def page(D, X, lang):
                  "[`docs/state.md`](docs/state.md).\n")
     else:
         L.append(f"Trovati anche: {N(tb['date'])} date impossibili (\"31 febbraio\"), {N(tb['deadline'])} termini già "
-                 f"scaduti il giorno della pubblicazione, {N(tb['repeat'])} parole scritte due volte e "
-                 f"{N(X['state_citedate'])} citazioni che indicano un atto con una data che non è la sua (\"legge 9 "
-                 "agosto 1990, n. 241\": l'atto 241 del 1990 è la legge del 7 agosto). Riportati a "
+                 f"scaduti il giorno della pubblicazione, {N(tb['repeat'])} parole e {N(tb['repeat-group'])} gruppi di "
+                 f"parole scritti due volte (\"su un su un\"), {N(X['state_citedate'])} citazioni che indicano un atto "
+                 "con una data che non è la sua (\"legge 9 agosto 1990, n. 241\": l'atto 241 del 1990 è la legge del 7 "
+                 f"agosto) e {N(X['state_noact'])} di un atto che non esiste (\"legge 26 giugno 1990, n. 1651\": gli "
+                 "atti del 1990 finiscono al numero 461). Riportati a "
                  f"parte, non contati sopra: {N(X['state_cured'])} rinvii il cui testo morto è reindirizzato da una "
                  f"clausola di rinvio della legge, {N(ab['spent'])} che stanno in una voce di bilancio o in una norma "
                  f"di spesa per anni ormai passati, {N(ab['expired'])} in una norma giunta al termine per le sue "
@@ -643,8 +650,8 @@ def page(D, X, lang):
                  "Prima di fare affidamento su un singolo risultato, fatene controllare un campione da un giurista.\n")
         L.append("| Risultato | Leggi dello Stato: confermati | Leggi regionali: confermati |\n|---|--:|--:|")
     for cat in ("fault:act-repealed", "fault:article-repealed", "fault:comma-repealed", "text:date", "text:deadline",
-                "text:repeat", "citedate:date"):
-        kd = "citedate" if cat.startswith("citedate:") else cat.split(":")[1]
+                "text:repeat", "text:repeat-group", "citedate:date", "citedate:no act"):
+        kd = {"citedate:date": "citedate", "citedate:no act": "noact"}.get(cat) or cat.split(":")[1]
         reg = sample_line(D["rv"].get(cat), lang) or ("not checked" if E else "non controllate")
         L.append(f"| {K[kd]} | {sample_line(D['sv'].get(cat), lang)} | {reg} |")
     sw_ = D["sample"]["now"]
@@ -685,15 +692,16 @@ def page(D, X, lang):
     files = [
         ("results/state/findings.csv", "every judged state finding: faults and the tiers reported apart, with the "
          "citing words", "ogni risultato statale giudicato: errori e livelli riportati a parte, con le parole che citano"),
-        ("results/state/text-faults.csv", "dates, deadlines and repeated words in state law",
-         "date, termini e parole ripetute nelle leggi dello Stato"),
-        ("results/state/cited-dates.csv", "state law's citations of an act by a wrong date, and those set aside",
-         "le citazioni di un atto con la data sbagliata nelle leggi dello Stato, e quelle messe da parte"),
+        ("results/state/text-faults.csv", "dates, deadlines, repeated words and groups of words in state law",
+         "date, termini, parole e gruppi di parole ripetuti nelle leggi dello Stato"),
+        ("results/state/cited-dates.csv", "state law's citations of an act by a wrong date or of an act that does not exist, "
+         "and those set aside", "le citazioni di un atto con la data sbagliata o di un atto che non esiste nelle leggi "
+         "dello Stato, e quelle messe da parte"),
         ("results/state/acts.csv", "every act a state finding names, with its status and title",
          "ogni atto indicato da un risultato statale, con il suo stato e il titolo"),
         ("results/regions/findings.csv", "every judged regional finding", "ogni risultato regionale giudicato"),
-        ("results/regions/text-faults.csv", "dates, deadlines and repeated words in regional law",
-         "date, termini e parole ripetute nelle leggi regionali"),
+        ("results/regions/text-faults.csv", "dates, deadlines, repeated words and groups of words in regional law",
+         "date, termini, parole e gruppi di parole ripetuti nelle leggi regionali"),
         ("results/regions/acts.csv", "every act a regional finding names, with its status and title",
          "ogni atto indicato da un risultato regionale, con il suo stato e il titolo"),
         ("results/faults.csv", "the codes: references to absent or repealed articles",
