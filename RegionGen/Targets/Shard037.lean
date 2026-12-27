@@ -3,6 +3,482 @@ import ItLaw.Checks.Split
 
 open ItLaw ItLaw.Checks
 
+namespace RegionGen.Targets.LeggeRegionaleLiguria17_2000_03_17
+
+def p0c0 : Act := (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩)))
+
+/-- Part 0: 4 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+/-- legge.regionale.liguria:2000-03-17;17: 1 part(s), in the regional source's order. -/
+def parts : Corpus := (.leaf p0)
+
+/-- Every judged citation of an article of this act (1). -/
+def refs : List Ref := [⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+end RegionGen.Targets.LeggeRegionaleLiguria17_2000_03_17
+
+namespace RegionGen.Targets.LeggeRegionaleLiguria18_2000_03_17
+
+def p0c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩))))
+
+/-- Part 0: 6 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+def t0c0 : CommaTable := (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false)]⟩))) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false, []⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false, []⟩))))
+
+def t0 : CommaTable := t0c0
+
+theorem t0_aligned : t0.toList.map CommaRow.d = p0.toList.map Article.d := by decide +kernel
+
+/-- legge.regionale.liguria:2000-03-17;18: 1 part(s), in the regional source's order. -/
+def parts : Corpus := (.leaf p0)
+
+def tables : CommaTables := (.leaf t0)
+
+/-- Every judged citation of an article of this act (4). -/
+def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+/-- Every judged citation of a comma of this act (2). -/
+def commaRefs : List CommaRef := [⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
+
+theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
+
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
+
+end RegionGen.Targets.LeggeRegionaleLiguria18_2000_03_17
+
+namespace RegionGen.Targets.LeggeRegionaleLiguria19_2000_03_17
+
+def p0c0 : Act := (.node 13 (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨12, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨13, 0, 0, 0⟩, false⟩))))) (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨15, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨16, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨18, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨19, 0, 0, 0⟩, false⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨20, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨21, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨22, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨23, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨24, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨25, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨26, 0, 0, 0⟩, false⟩))))))
+
+/-- Part 0: 26 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+def t0c0 : CommaTable := (.node 13 (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨4, 2⟩, false), (⟨4, 3⟩, false)]⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false)]⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨11, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨12, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.leaf ⟨⟨13, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩))))) (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨15, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨16, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨18, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨19, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨20, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨21, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨22, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨23, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨24, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨25, 0, 0, 0⟩, false, []⟩) (.leaf ⟨⟨26, 0, 0, 0⟩, false, []⟩))))))
+
+def t0 : CommaTable := t0c0
+
+theorem t0_aligned : t0.toList.map CommaRow.d = p0.toList.map Article.d := by decide +kernel
+
+/-- legge.regionale.liguria:2000-03-17;19: 1 part(s), in the regional source's order. -/
+def parts : Corpus := (.leaf p0)
+
+def tables : CommaTables := (.leaf t0)
+
+/-- Every judged citation of an article of this act (19). -/
+def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩,
+  ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 15⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 11⟩,
+  ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩,
+  ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+/-- Every judged citation of a comma of this act (2). -/
+def commaRefs : List CommaRef := [⟨0, 0, 3, ⟨4, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 5, ⟨6, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
+
+theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
+
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
+
+end RegionGen.Targets.LeggeRegionaleLiguria19_2000_03_17
+
+namespace RegionGen.Targets.LeggeRegionaleLiguria21_2000_03_22
+
+def p0c0 : Act := (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)))))
+
+/-- Part 0: 10 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+def t0c0 : CommaTable := (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, true), (⟨3, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false, []⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, true), (⟨3, 0⟩, true), (⟨4, 0⟩, true), (⟨5, 0⟩, true)]⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false, []⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false, []⟩)))))
+
+def t0 : CommaTable := t0c0
+
+theorem t0_aligned : t0.toList.map CommaRow.d = p0.toList.map Article.d := by decide +kernel
+
+/-- legge.regionale.liguria:2000-03-22;21: 1 part(s), in the regional source's order. -/
+def parts : Corpus := (.leaf p0)
+
+def tables : CommaTables := (.leaf t0)
+
+/-- Every judged citation of an article of this act (12). -/
+def refs : List Ref := [⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+/-- Every judged citation of a comma of this act (7). -/
+def commaRefs : List CommaRef := [⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 3, ⟨4, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 5, ⟨6, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
+  ⟨0, 0, 6, ⟨7, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
+
+theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
+
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
+
+end RegionGen.Targets.LeggeRegionaleLiguria21_2000_03_22
+
+namespace RegionGen.Targets.LeggeRegionaleLiguria23_2000_03_22
+
+def p0c0 : Act := (.node 13 (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨12, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨13, 0, 0, 0⟩, false⟩))))) (.node 7 (.node 3 (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨15, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨16, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨18, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨19, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨20, 0, 0, 0⟩, false⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨21, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨22, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨23, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨24, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨25, 0, 0, 0⟩, true⟩)) (.node 1 (.leaf ⟨⟨26, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨27, 0, 0, 0⟩, false⟩))))))
+
+/-- Part 0: 27 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+def t0c0 : CommaTable := (.node 13 (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false)]⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false), (⟨8, 0⟩, false)]⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false)]⟩) (.leaf ⟨⟨11, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨12, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false), (⟨8, 0⟩, false), (⟨9, 0⟩, false), (⟨10, 0⟩, false)]⟩) (.leaf ⟨⟨13, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false)]⟩))))) (.node 7 (.node 3 (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨15, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.leaf ⟨⟨16, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.leaf ⟨⟨18, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨19, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨20, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨21, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨22, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false), (⟨9, 0⟩, false)]⟩) (.leaf ⟨⟨23, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨24, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false)]⟩) (.leaf ⟨⟨25, 0, 0, 0⟩, true, [(⟨1, 0⟩, true)]⟩)) (.node 1 (.leaf ⟨⟨26, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨27, 0, 0, 0⟩, false, []⟩))))))
+
+def t0 : CommaTable := t0c0
+
+theorem t0_aligned : t0.toList.map CommaRow.d = p0.toList.map Article.d := by decide +kernel
+
+/-- legge.regionale.liguria:2000-03-22;23: 1 part(s), in the regional source's order. -/
+def parts : Corpus := (.leaf p0)
+
+def tables : CommaTables := (.leaf t0)
+
+/-- Every judged citation of an article of this act (47). -/
+def refs : List Ref := [⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨23, 0, 0, 0⟩, 22⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 11⟩,
+  ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩,
+  ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨20, 0, 0, 0⟩, 19⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 12⟩,
+  ⟨0, 0, ⟨27, 0, 0, 0⟩, 26⟩, ⟨0, 0, ⟨27, 0, 0, 0⟩, 26⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 15⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 11⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+/-- Every judged citation of a comma of this act (6). -/
+def commaRefs : List CommaRef := [⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 5, ⟨6, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 11, ⟨12, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 11, ⟨12, 0, 0, 0⟩, ⟨8, 0⟩, false⟩, ⟨0, 0, 11, ⟨12, 0, 0, 0⟩, ⟨8, 0⟩, false⟩, ⟨0, 0, 23, ⟨24, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
+
+theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
+
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
+
+end RegionGen.Targets.LeggeRegionaleLiguria23_2000_03_22
+
+namespace RegionGen.Targets.LeggeRegionaleLiguria26_2000_03_24
+
+def p0c0 : Act := (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))))
+
+/-- Part 0: 5 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+/-- legge.regionale.liguria:2000-03-24;26: 1 part(s), in the regional source's order. -/
+def parts : Corpus := (.leaf p0)
+
+/-- Every judged citation of an article of this act (3). -/
+def refs : List Ref := [⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+end RegionGen.Targets.LeggeRegionaleLiguria26_2000_03_24
+
+namespace RegionGen.Targets.LeggeRegionaleLiguria29_2000_03_27
+
+def p0c0 : Act := (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩)))))
+
+/-- Part 0: 11 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+/-- legge.regionale.liguria:2000-03-27;29: 1 part(s), in the regional source's order. -/
+def parts : Corpus := (.leaf p0)
+
+/-- Every judged citation of an article of this act (1). -/
+def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+end RegionGen.Targets.LeggeRegionaleLiguria29_2000_03_27
+
+namespace RegionGen.Targets.LeggeRegionaleLiguria31_2000_03_27
+
+def p0c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))))
+
+/-- Part 0: 8 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+def t0c0 : CommaTable := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false)]⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false)]⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false, []⟩))))
+
+def t0 : CommaTable := t0c0
+
+theorem t0_aligned : t0.toList.map CommaRow.d = p0.toList.map Article.d := by decide +kernel
+
+def p1c0 : Act := .nil
+
+/-- Part 1 (Allegato): 0 articles. -/
+def p1 : Act := p1c0
+
+theorem p1_wf : p1.wf = true := by decide +kernel
+
+/-- legge.regionale.liguria:2000-03-27;31: 2 part(s), in the regional source's order. -/
+def parts : Corpus := (.node 1 (.leaf p0) (.leaf p1))
+
+def tables : CommaTables := (.node 1 (.leaf t0) (.leaf (.nil : CommaTable)))
+
+/-- Every judged citation of an article of this act (6). -/
+def refs : List Ref := [⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+/-- Every judged citation of a comma of this act (1). -/
+def commaRefs : List CommaRef := [⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
+
+theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
+
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
+
+end RegionGen.Targets.LeggeRegionaleLiguria31_2000_03_27
+
+namespace RegionGen.Targets.LeggeRegionaleLiguria35_2000_04_06
+
+def p0c0 : Act := (.node 11 (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩))))) (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨12, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨13, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨14, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨15, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨16, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨17, 0, 0, 0⟩, false⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨18, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨19, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨20, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨21, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨22, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨23, 0, 0, 0⟩, false⟩))))))
+
+/-- Part 0: 23 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+/-- legge.regionale.liguria:2000-04-06;35: 1 part(s), in the regional source's order. -/
+def parts : Corpus := (.leaf p0)
+
+/-- Every judged citation of an article of this act (1). -/
+def refs : List Ref := [⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+end RegionGen.Targets.LeggeRegionaleLiguria35_2000_04_06
+
+namespace RegionGen.Targets.LeggeRegionaleLiguria36_2000_08_04
+
+def p0c0 : Act := (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))))
+
+/-- Part 0: 5 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+/-- legge.regionale.liguria:2000-08-04;36: 1 part(s), in the regional source's order. -/
+def parts : Corpus := (.leaf p0)
+
+/-- Every judged citation of an article of this act (5). -/
+def refs : List Ref := [⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+end RegionGen.Targets.LeggeRegionaleLiguria36_2000_08_04
+
+namespace RegionGen.Targets.LeggeRegionaleLiguria38_2000_10_02
+
+def p0c0 : Act := (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨12, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨13, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨15, 0, 0, 0⟩, false⟩)))))
+
+/-- Part 0: 10 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+/-- legge.regionale.liguria:2000-10-02;38: 1 part(s), in the regional source's order. -/
+def parts : Corpus := (.leaf p0)
+
+/-- Every judged citation of an article of this act (1). -/
+def refs : List Ref := [⟨0, 0, ⟨9, 0, 0, 0⟩, 3⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+end RegionGen.Targets.LeggeRegionaleLiguria38_2000_10_02
+
+namespace RegionGen.Targets.LeggeRegionaleLiguria42_2000_12_04
+
+def p0c0 : Act := (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩)))
+
+/-- Part 0: 4 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+/-- legge.regionale.liguria:2000-12-04;42: 1 part(s), in the regional source's order. -/
+def parts : Corpus := (.leaf p0)
+
+/-- Every judged citation of an article of this act (1). -/
+def refs : List Ref := [⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+end RegionGen.Targets.LeggeRegionaleLiguria42_2000_12_04
+
+namespace RegionGen.Targets.LeggeRegionaleLiguria3_2001_01_19
+
+def p0c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩))))
+
+/-- Part 0: 7 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+def t0c0 : CommaTable := (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false), (⟨8, 0⟩, false)]⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false, []⟩))))
+
+def t0 : CommaTable := t0c0
+
+theorem t0_aligned : t0.toList.map CommaRow.d = p0.toList.map Article.d := by decide +kernel
+
+/-- legge.regionale.liguria:2001-01-19;3: 1 part(s), in the regional source's order. -/
+def parts : Corpus := (.leaf p0)
+
+def tables : CommaTables := (.leaf t0)
+
+/-- Every judged citation of an article of this act (4). -/
+def refs : List Ref := [⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+/-- Every judged citation of a comma of this act (4). -/
+def commaRefs : List CommaRef := [⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 3, ⟨4, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 3, ⟨4, 0, 0, 0⟩, ⟨3, 0⟩, false⟩]
+
+theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
+
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
+
+end RegionGen.Targets.LeggeRegionaleLiguria3_2001_01_19
+
+namespace RegionGen.Targets.LeggeRegionaleLiguria9_2001_04_02
+
+def p0c0 : Act := (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩)))
+
+/-- Part 0: 3 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+/-- legge.regionale.liguria:2001-04-02;9: 1 part(s), in the regional source's order. -/
+def parts : Corpus := (.leaf p0)
+
+/-- Every judged citation of an article of this act (2). -/
+def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+end RegionGen.Targets.LeggeRegionaleLiguria9_2001_04_02
+
+namespace RegionGen.Targets.LeggeRegionaleLiguria13_2001_05_21
+
+def p0c0 : Act := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩)))))
+
+/-- Part 0: 9 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+def t0c0 : CommaTable := (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false), (⟨8, 0⟩, false)]⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)))))
+
+def t0 : CommaTable := t0c0
+
+theorem t0_aligned : t0.toList.map CommaRow.d = p0.toList.map Article.d := by decide +kernel
+
+/-- legge.regionale.liguria:2001-05-21;13: 1 part(s), in the regional source's order. -/
+def parts : Corpus := (.leaf p0)
+
+def tables : CommaTables := (.leaf t0)
+
+/-- Every judged citation of an article of this act (5). -/
+def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+/-- Every judged citation of a comma of this act (1). -/
+def commaRefs : List CommaRef := [⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
+
+theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
+
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
+
+end RegionGen.Targets.LeggeRegionaleLiguria13_2001_05_21
+
+namespace RegionGen.Targets.LeggeRegionaleLiguria14_2001_05_21
+
+def p0c0 : Act := (.node 66 (.node 33 (.node 16 (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨12, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨13, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨14, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨15, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨16, 0, 0, 0⟩, false⟩))))) (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨18, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨19, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨20, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨21, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨22, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨23, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨24, 0, 0, 0⟩, false⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨25, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨26, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨27, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨28, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨29, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨30, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨31, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨32, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨33, 0, 0, 0⟩, false⟩))))))) (.node 16 (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨34, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨35, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨36, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨37, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨38, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨39, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨40, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨41, 0, 0, 0⟩, false⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨42, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨43, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨44, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨45, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨46, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨47, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨48, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨49, 0, 0, 0⟩, false⟩))))) (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨50, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨51, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨52, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨53, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨54, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨55, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨56, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨57, 0, 0, 0⟩, false⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨58, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨59, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨60, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨61, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨62, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨63, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨64, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨65, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨66, 0, 0, 0⟩, false⟩)))))))) (.node 33 (.node 16 (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨67, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨68, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨69, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨70, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨71, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨72, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨73, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨74, 0, 0, 0⟩, false⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨75, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨76, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨77, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨78, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨79, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨80, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨81, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨82, 0, 0, 0⟩, false⟩))))) (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨83, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨84, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨85, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨86, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨87, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨88, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨89, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨90, 0, 0, 0⟩, false⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨91, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨92, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨93, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨94, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨95, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨96, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨97, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨98, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨99, 0, 0, 0⟩, false⟩))))))) (.node 17 (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨100, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨101, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨102, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨103, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨104, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨105, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨106, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨107, 0, 0, 0⟩, false⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨108, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨109, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨110, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨111, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨112, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨113, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨114, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨115, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨116, 0, 0, 0⟩, false⟩)))))) (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨117, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨118, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨119, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨120, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨121, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨122, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨123, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨124, 0, 0, 0⟩, false⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨125, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨126, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨127, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨128, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨129, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨130, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨131, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨132, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨133, 0, 0, 0⟩, false⟩)))))))))
+
+/-- Part 0: 133 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+def t0c0 : CommaTable := (.node 66 (.node 33 (.node 16 (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨11, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨12, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨13, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨14, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨15, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨16, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))))) (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨18, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨19, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨20, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨21, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨22, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨23, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨24, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨25, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨26, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨27, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨28, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨29, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨30, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨31, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨32, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨33, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))))))) (.node 16 (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨34, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨35, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨36, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨37, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨38, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨39, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨40, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨41, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨42, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨43, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨44, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨45, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨46, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨47, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨48, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨49, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))))) (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨50, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨51, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨52, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨53, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨54, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨55, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨56, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨57, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨58, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨59, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨60, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨61, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨62, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨63, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨64, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨65, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨66, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)))))))) (.node 33 (.node 16 (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨67, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨68, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨69, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨70, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨71, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨72, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨73, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨74, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨75, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨76, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨77, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨78, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨79, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨80, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨81, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨82, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))))) (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨83, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨84, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨85, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨86, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨87, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨88, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨89, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨90, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨91, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨92, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨93, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨94, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨95, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨96, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨97, 0, 0, 0⟩, false, []⟩) (.node 1 (.leaf ⟨⟨98, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨99, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))))))) (.node 17 (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨100, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨101, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨102, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨103, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨104, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨105, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨106, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨107, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨108, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨109, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨110, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨111, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨112, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨113, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨114, 0, 0, 0⟩, false, []⟩) (.node 1 (.leaf ⟨⟨115, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨116, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩)))))) (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨117, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨118, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨119, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨120, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨121, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨122, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨123, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨124, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨125, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨126, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨127, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨128, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨129, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨130, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨131, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨132, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨133, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)))))))))
+
+def t0 : CommaTable := t0c0
+
+theorem t0_aligned : t0.toList.map CommaRow.d = p0.toList.map Article.d := by decide +kernel
+
+/-- legge.regionale.liguria:2001-05-21;14: 1 part(s), in the regional source's order. -/
+def parts : Corpus := (.leaf p0)
+
+def tables : CommaTables := (.leaf t0)
+
+/-- Every judged citation of an article of this act (9). -/
+def refs : List Ref := [⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨0, 0, ⟨118, 0, 0, 0⟩, 117⟩, ⟨0, 0, ⟨120, 0, 0, 0⟩, 119⟩, ⟨0, 0, ⟨121, 0, 0, 0⟩, 120⟩,
+  ⟨0, 0, ⟨122, 0, 0, 0⟩, 121⟩, ⟨0, 0, ⟨122, 0, 0, 0⟩, 121⟩, ⟨0, 0, ⟨122, 0, 0, 0⟩, 121⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+/-- Every judged citation of a comma of this act (1). -/
+def commaRefs : List CommaRef := [⟨0, 0, 121, ⟨122, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
+
+theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
+
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
+
+end RegionGen.Targets.LeggeRegionaleLiguria14_2001_05_21
+
 namespace RegionGen.Targets.LeggeRegionaleLiguria22_2001_07_24
 
 def p0c0 : Act := (.node 9 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, true⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, true⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))) (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨12, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨13, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨14, 0, 0, 0⟩, true⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨15, 0, 0, 0⟩, true⟩) (.leaf ⟨⟨16, 0, 0, 0⟩, true⟩)) (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨18, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨19, 0, 0, 0⟩, false⟩))))))
@@ -138,16 +614,16 @@ def parts : Corpus := (.leaf p0)
 def tables : CommaTables := (.leaf t0)
 
 /-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨17278, 0, ⟨6, 0, 0, 0⟩, 5⟩]
+def refs : List Ref := [⟨17275, 0, ⟨6, 0, 0, 0⟩, 5⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
 theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (1). -/
-def commaRefs : List CommaRef := [⟨17278, 0, 5, ⟨6, 0, 0, 0⟩, ⟨16, 0⟩, false⟩]
+def commaRefs : List CommaRef := [⟨17275, 0, 5, ⟨6, 0, 0, 0⟩, ⟨16, 0⟩, false⟩]
 
-theorem commaMissing_exact : missingComma parts tables commaRefs = [17278] := by decide +kernel
+theorem commaMissing_exact : missingComma parts tables commaRefs = [17275] := by decide +kernel
 
 theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
 
@@ -370,11 +846,11 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨17469, 0, ⟨2, 0, 0, 0⟩, 1⟩]
+def refs : List Ref := [⟨17466, 0, ⟨2, 0, 0, 0⟩, 1⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [17469] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [17466] := by decide +kernel
 
 end RegionGen.Targets.LeggeRegionaleLiguria44_2001_12_07
 
@@ -952,13 +1428,13 @@ def parts : Corpus := (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2)))
 def tables : CommaTables := (.node 1 (.leaf t0) (.node 1 (.leaf (.nil : CommaTable)) (.leaf (.nil : CommaTable))))
 
 /-- Every judged citation of an article of this act (15). -/
-def refs : List Ref := [⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨24667, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24668, 0, ⟨6, 0, 0, 0⟩, 5⟩,
-  ⟨25527, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨25995, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24714, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24715, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24716, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24717, 0, ⟨6, 0, 0, 0⟩, 5⟩,
-  ⟨24718, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24719, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24720, 0, ⟨6, 0, 0, 0⟩, 5⟩]
+def refs : List Ref := [⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨24660, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24661, 0, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨25519, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨25987, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24707, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24708, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24709, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24710, 0, ⟨6, 0, 0, 0⟩, 5⟩,
+  ⟨24711, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24712, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨24713, 0, ⟨6, 0, 0, 0⟩, 5⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [24667, 24668, 25527, 25995, 24714, 24715, 24716, 24717, 24718, 24719, 24720] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [24660, 24661, 25519, 25987, 24707, 24708, 24709, 24710, 24711, 24712, 24713] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (1). -/
 def commaRefs : List CommaRef := [⟨0, 0, 14, ⟨15, 0, 0, 0⟩, ⟨3, 0⟩, false⟩]
@@ -1175,11 +1651,11 @@ theorem p2_wf : p2.wf = true := by decide +kernel
 def parts : Corpus := (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2)))
 
 /-- Every judged citation of an article of this act (2). -/
-def refs : List Ref := [⟨19199, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨20, 0, 0, 0⟩, 19⟩]
+def refs : List Ref := [⟨19196, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨20, 0, 0, 0⟩, 19⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [19199] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [19196] := by decide +kernel
 
 end RegionGen.Targets.LeggeRegionaleLiguria7_2004_04_02
 
@@ -1610,7 +2086,7 @@ def parts : Corpus := (.leaf p0)
 def tables : CommaTables := (.leaf t0)
 
 /-- Every judged citation of an article of this act (15). -/
-def refs : List Ref := [⟨0, 0, ⟨13, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 14⟩, ⟨19721, 0, ⟨2, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 10⟩,
+def refs : List Ref := [⟨0, 0, ⟨13, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 14⟩, ⟨19718, 0, ⟨2, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 10⟩,
   ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 12⟩,
   ⟨0, 0, ⟨12, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 17⟩]
 
@@ -1619,9 +2095,9 @@ theorem missing_exact : dangling parts refs = [] := by decide +kernel
 theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (4). -/
-def commaRefs : List CommaRef := [⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨19721, 0, 2, ⟨2, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 10, ⟨9, 0, 0, 0⟩, ⟨2, 0⟩, false⟩]
+def commaRefs : List CommaRef := [⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨19718, 0, 2, ⟨2, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 10, ⟨9, 0, 0, 0⟩, ⟨2, 0⟩, false⟩]
 
-theorem commaMissing_exact : missingComma parts tables commaRefs = [19721] := by decide +kernel
+theorem commaMissing_exact : missingComma parts tables commaRefs = [19718] := by decide +kernel
 
 theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
 
@@ -1640,11 +2116,11 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (2). -/
-def refs : List Ref := [⟨19851, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩]
+def refs : List Ref := [⟨19848, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [19851] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [19848] := by decide +kernel
 
 end RegionGen.Targets.LeggeRegionaleLiguria1_2005_01_20
 
@@ -1934,7 +2410,7 @@ def tables : CommaTables := (.node 1 (.leaf t0) (.node 1 (.leaf (.nil : CommaTab
 def refs : List Ref := [⟨0, 0, ⟨21, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨21, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨21, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨21, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨21, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩,
   ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩,
   ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩,
-  ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨24262, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨23, 0, 0, 0⟩, 22⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨21, 0, 0, 0⟩, 20⟩,
+  ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨24255, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨23, 0, 0, 0⟩, 22⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨21, 0, 0, 0⟩, 20⟩,
   ⟨0, 0, ⟨22, 0, 0, 0⟩, 21⟩, ⟨0, 0, ⟨23, 0, 0, 0⟩, 22⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩,
   ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩,
   ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩,
@@ -1942,7 +2418,7 @@ def refs : List Ref := [⟨0, 0, ⟨21, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨21, 0, 0,
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [24262] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [24255] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (9). -/
 def commaRefs : List CommaRef := [⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 13, ⟨14, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 13, ⟨14, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 22, ⟨23, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 24, ⟨25, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 24, ⟨25, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
@@ -2158,12 +2634,12 @@ def refs : List Ref := [⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨25, 0, 0, 0
   ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨43, 0, 0, 0⟩, 42⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩,
   ⟨0, 0, ⟨20, 0, 0, 0⟩, 19⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 32⟩, ⟨0, 0, ⟨47, 0, 0, 0⟩, 46⟩, ⟨0, 0, ⟨59, 0, 0, 0⟩, 58⟩, ⟨0, 0, ⟨59, 0, 0, 0⟩, 58⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩,
   ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨61, 0, 0, 0⟩, 60⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨29, 0, 0, 0⟩, 28⟩,
-  ⟨0, 0, ⟨59, 0, 0, 0⟩, 58⟩, ⟨0, 0, ⟨59, 0, 0, 0⟩, 58⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨21274, 0, ⟨52, 0, 0, 0⟩, 51⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 29⟩,
+  ⟨0, 0, ⟨59, 0, 0, 0⟩, 58⟩, ⟨0, 0, ⟨59, 0, 0, 0⟩, 58⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨21271, 0, ⟨52, 0, 0, 0⟩, 51⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 29⟩,
   ⟨0, 0, ⟨41, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨53, 0, 0, 0⟩, 52⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 32⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨53, 0, 0, 0⟩, 52⟩,
   ⟨0, 0, ⟨48, 0, 0, 0⟩, 47⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨35, 0, 0, 0⟩, 34⟩, ⟨0, 0, ⟨40, 0, 0, 0⟩, 39⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩,
-  ⟨0, 0, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨22925, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩,
+  ⟨0, 0, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨22918, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩,
   ⟨0, 0, ⟨51, 0, 0, 0⟩, 50⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨44, 0, 0, 0⟩, 43⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩,
-  ⟨25037, 0, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨48, 0, 0, 0⟩, 47⟩, ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨26, 0, 0, 0⟩, 25⟩,
+  ⟨25029, 0, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨48, 0, 0, 0⟩, 47⟩, ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨26, 0, 0, 0⟩, 25⟩,
   ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩,
   ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩,
   ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩,
@@ -2175,7 +2651,7 @@ def refs : List Ref := [⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨25, 0, 0, 0
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [21274, 22925, 25037] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [21271, 22918, 25029] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (44). -/
 def commaRefs : List CommaRef := [⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨4, 0⟩, false⟩,
@@ -2594,7 +3070,7 @@ def tables : CommaTables := (.leaf t0)
 def refs : List Ref := [⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨17, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩,
   ⟨0, 0, ⟨15, 0, 0, 0⟩, 15⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 10⟩,
   ⟨0, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨32, 0, 0, 0⟩, 37⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨20, 0, 0, 0⟩, 21⟩, ⟨0, 0, ⟨21, 0, 0, 0⟩, 22⟩,
-  ⟨0, 0, ⟨21, 0, 0, 0⟩, 22⟩, ⟨0, 0, ⟨35, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 26⟩, ⟨25386, 0, ⟨8, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 10⟩,
+  ⟨0, 0, ⟨21, 0, 0, 0⟩, 22⟩, ⟨0, 0, ⟨35, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 26⟩, ⟨25378, 0, ⟨8, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 10⟩,
   ⟨0, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 10⟩,
   ⟨0, 0, ⟨24, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 26⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 32⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 10⟩,
   ⟨0, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨26, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 31⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 32⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩,
@@ -2605,12 +3081,12 @@ theorem missing_exact : dangling parts refs = [] := by decide +kernel
 theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (20). -/
-def commaRefs : List CommaRef := [⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 6, ⟨7, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨25386, 0, 8, ⟨8, 0, 0, 0⟩, ⟨6, 0⟩, false⟩,
+def commaRefs : List CommaRef := [⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 6, ⟨7, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨25378, 0, 8, ⟨8, 0, 0, 0⟩, ⟨6, 0⟩, false⟩,
   ⟨0, 0, 10, ⟨10, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 10, ⟨10, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 10, ⟨10, 0, 0, 0⟩, ⟨1, 2⟩, false⟩, ⟨0, 0, 10, ⟨10, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 10, ⟨10, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 10, ⟨10, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
   ⟨0, 0, 10, ⟨10, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 21, ⟨20, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 22, ⟨21, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 25, ⟨24, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 26, ⟨25, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 27, ⟨26, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
   ⟨0, 0, 31, ⟨30, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 40, ⟨35, 0, 0, 0⟩, ⟨3, 0⟩, false⟩]
 
-theorem commaMissing_exact : missingComma parts tables commaRefs = [25386] := by decide +kernel
+theorem commaMissing_exact : missingComma parts tables commaRefs = [25378] := by decide +kernel
 
 theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
 
@@ -2798,9 +3274,9 @@ def refs : List Ref := [⟨0, 0, ⟨33, 0, 0, 0⟩, 51⟩, ⟨0, 0, ⟨34, 0, 0,
   ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 32⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 51⟩, ⟨0, 0, ⟨39, 0, 0, 0⟩, 57⟩,
   ⟨0, 0, ⟨39, 0, 0, 0⟩, 57⟩, ⟨0, 0, ⟨76, 0, 0, 0⟩, 102⟩, ⟨0, 0, ⟨77, 0, 0, 0⟩, 103⟩, ⟨0, 0, ⟨49, 0, 0, 0⟩, 77⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨20, 0, 0, 0⟩, 28⟩,
   ⟨0, 0, ⟨12, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨43, 2, 0, 0⟩, 67⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩,
-  ⟨0, 0, ⟨9, 2, 0, 0⟩, 9⟩, ⟨0, 0, ⟨9, 2, 0, 0⟩, 9⟩, ⟨21514, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨23, 0, 0, 0⟩, 31⟩, ⟨0, 0, ⟨23, 0, 0, 0⟩, 31⟩, ⟨0, 0, ⟨39, 0, 0, 0⟩, 57⟩,
-  ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨28, 0, 0, 0⟩, 40⟩, ⟨23983, 0, ⟨41, 0, 0, 0⟩, 60⟩, ⟨0, 0, ⟨28, 3, 0, 0⟩, 42⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 14⟩,
-  ⟨24926, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 19⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨23, 0, 0, 0⟩, 31⟩,
+  ⟨0, 0, ⟨9, 2, 0, 0⟩, 9⟩, ⟨0, 0, ⟨9, 2, 0, 0⟩, 9⟩, ⟨21511, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨23, 0, 0, 0⟩, 31⟩, ⟨0, 0, ⟨23, 0, 0, 0⟩, 31⟩, ⟨0, 0, ⟨39, 0, 0, 0⟩, 57⟩,
+  ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨28, 0, 0, 0⟩, 40⟩, ⟨23976, 0, ⟨41, 0, 0, 0⟩, 60⟩, ⟨0, 0, ⟨28, 3, 0, 0⟩, 42⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 14⟩,
+  ⟨24919, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 19⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨23, 0, 0, 0⟩, 31⟩,
   ⟨0, 0, ⟨23, 0, 0, 0⟩, 31⟩, ⟨0, 0, ⟨28, 5, 0, 0⟩, 44⟩, ⟨0, 0, ⟨34, 0, 0, 0⟩, 52⟩, ⟨0, 0, ⟨41, 0, 0, 0⟩, 60⟩, ⟨0, 0, ⟨42, 0, 0, 0⟩, 61⟩, ⟨0, 0, ⟨44, 0, 0, 0⟩, 68⟩,
   ⟨0, 0, ⟨44, 0, 0, 0⟩, 68⟩, ⟨0, 0, ⟨48, 0, 0, 0⟩, 76⟩, ⟨0, 0, ⟨48, 0, 0, 0⟩, 76⟩, ⟨0, 0, ⟨48, 0, 0, 0⟩, 76⟩, ⟨0, 0, ⟨48, 0, 0, 0⟩, 76⟩, ⟨0, 0, ⟨77, 0, 0, 0⟩, 103⟩,
   ⟨0, 0, ⟨81, 0, 0, 0⟩, 107⟩, ⟨0, 0, ⟨81, 0, 0, 0⟩, 107⟩, ⟨0, 0, ⟨90, 0, 0, 0⟩, 116⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 51⟩, ⟨0, 0, ⟨34, 0, 0, 0⟩, 52⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩,
@@ -2835,7 +3311,7 @@ theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
 /-- Every judged citation of a comma of this act (110). -/
 def commaRefs_0 : List CommaRef := [⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
   ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 6, ⟨7, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 7, ⟨8, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
-  ⟨0, 0, 7, ⟨8, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 7, ⟨8, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 8, ⟨9, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 8, ⟨9, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨21514, 0, 8, ⟨9, 0, 0, 0⟩, ⟨6, 0⟩, false⟩, ⟨24926, 0, 8, ⟨9, 0, 0, 0⟩, ⟨6, 0⟩, false⟩,
+  ⟨0, 0, 7, ⟨8, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 7, ⟨8, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 8, ⟨9, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 8, ⟨9, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨21511, 0, 8, ⟨9, 0, 0, 0⟩, ⟨6, 0⟩, false⟩, ⟨24919, 0, 8, ⟨9, 0, 0, 0⟩, ⟨6, 0⟩, false⟩,
   ⟨0, 0, 9, ⟨9, 2, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 9, ⟨9, 2, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 14, ⟨13, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 17, ⟨14, 3, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 19, ⟨15, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 24, ⟨17, 4, 0, 0⟩, ⟨2, 0⟩, false⟩,
   ⟨0, 0, 24, ⟨17, 4, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 24, ⟨17, 4, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 27, ⟨19, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 27, ⟨19, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 27, ⟨19, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 27, ⟨19, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
   ⟨0, 0, 27, ⟨19, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 27, ⟨19, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 27, ⟨19, 0, 0, 0⟩, ⟨6, 0⟩, false⟩, ⟨0, 0, 29, ⟨21, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 29, ⟨21, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 30, ⟨22, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
@@ -2844,7 +3320,7 @@ def commaRefs_0 : List CommaRef := [⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, fa
   ⟨0, 0, 36, ⟨26, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 36, ⟨26, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 40, ⟨28, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 41, ⟨28, 2, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 42, ⟨28, 3, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 44, ⟨28, 5, 0, 0⟩, ⟨1, 0⟩, false⟩,
   ⟨0, 0, 51, ⟨33, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 52, ⟨34, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 52, ⟨34, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 52, ⟨34, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 52, ⟨34, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 54, ⟨36, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
   ⟨0, 0, 55, ⟨37, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 56, ⟨38, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 57, ⟨39, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 57, ⟨39, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 57, ⟨39, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 60, ⟨41, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
-  ⟨0, 0, 60, ⟨41, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨23983, 0, 60, ⟨41, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 61, ⟨42, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 62, ⟨42, 2, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 62, ⟨42, 2, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 62, ⟨42, 2, 0, 0⟩, ⟨2, 0⟩, false⟩,
+  ⟨0, 0, 60, ⟨41, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨23976, 0, 60, ⟨41, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 61, ⟨42, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 62, ⟨42, 2, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 62, ⟨42, 2, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 62, ⟨42, 2, 0, 0⟩, ⟨2, 0⟩, false⟩,
   ⟨0, 0, 62, ⟨42, 2, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 62, ⟨42, 2, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 62, ⟨42, 2, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 62, ⟨42, 2, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 62, ⟨42, 2, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 62, ⟨42, 2, 0, 0⟩, ⟨2, 0⟩, false⟩,
   ⟨0, 0, 62, ⟨42, 2, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 62, ⟨42, 2, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 62, ⟨42, 2, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 63, ⟨42, 3, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 63, ⟨42, 3, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 63, ⟨42, 3, 0, 0⟩, ⟨3, 0⟩, false⟩,
   ⟨0, 0, 63, ⟨42, 3, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 63, ⟨42, 3, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 64, ⟨42, 4, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 64, ⟨42, 4, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 66, ⟨43, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 67, ⟨43, 2, 0, 0⟩, ⟨1, 0⟩, false⟩,
@@ -2854,18 +3330,18 @@ def commaRefs_1 : List CommaRef := [⟨0, 0, 76, ⟨48, 0, 0, 0⟩, ⟨4, 0⟩, 
   ⟨0, 0, 104, ⟨78, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 107, ⟨81, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 107, ⟨81, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 116, ⟨90, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
 def commaRefs : List CommaRef := commaRefs_0 ++ commaRefs_1
 
-theorem commaMissing_0 : missingComma parts tables commaRefs_0 = [21514, 24926] := by decide +kernel
+theorem commaMissing_0 : missingComma parts tables commaRefs_0 = [21511, 24919] := by decide +kernel
 
 theorem commaMissing_1 : missingComma parts tables commaRefs_1 = [] := by decide +kernel
 
-theorem commaMissing_exact : missingComma parts tables commaRefs = [21514, 24926] := by
+theorem commaMissing_exact : missingComma parts tables commaRefs = [21511, 24919] := by
   rw [commaRefs, missingComma_append, commaMissing_0, commaMissing_1] <;> decide +kernel
 
-theorem commaRepealed_0 : toRepealedComma parts tables commaRefs_0 = [23983] := by decide +kernel
+theorem commaRepealed_0 : toRepealedComma parts tables commaRefs_0 = [23976] := by decide +kernel
 
 theorem commaRepealed_1 : toRepealedComma parts tables commaRefs_1 = [] := by decide +kernel
 
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [23983] := by
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [23976] := by
   rw [commaRefs, toRepealedComma_append, commaRepealed_0, commaRepealed_1] <;> decide +kernel
 
 end RegionGen.Targets.LeggeRegionaleLiguria41_2006_12_07
@@ -2892,7 +3368,7 @@ def tables : CommaTables := (.leaf t0)
 
 /-- Every judged citation of an article of this act (69). -/
 def refs : List Ref := [⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩,
-  ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨21139, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩,
+  ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨21136, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩,
   ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩,
   ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩,
   ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩,
@@ -2906,7 +3382,7 @@ def refs : List Ref := [⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨0, 0, ⟨11, 0, 0, 
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [21139] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [21136] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (33). -/
 def commaRefs : List CommaRef := [⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨3, 0⟩, false⟩,
@@ -3379,12 +3855,12 @@ def parts : Corpus := (.leaf p0)
 def tables : CommaTables := (.leaf t0)
 
 /-- Every judged citation of an article of this act (9). -/
-def refs : List Ref := [⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨21385, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩,
-  ⟨22765, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨28211, 0, ⟨7, 0, 0, 0⟩, 6⟩]
+def refs : List Ref := [⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨21382, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩,
+  ⟨22758, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨28203, 0, ⟨7, 0, 0, 0⟩, 6⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [21385, 22765, 28211] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [21382, 22758, 28203] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (3). -/
 def commaRefs : List CommaRef := [⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 8, ⟨9, 0, 0, 0⟩, ⟨2, 0⟩, false⟩]
@@ -3521,14 +3997,14 @@ def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨3, 0, 0, 0�
   ⟨0, 0, ⟨23, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 15⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨20, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 16⟩,
   ⟨0, 0, ⟨30, 0, 0, 0⟩, 34⟩, ⟨0, 0, ⟨29, 0, 0, 0⟩, 33⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨6, 2, 0, 0⟩, 6⟩, ⟨0, 0, ⟨29, 0, 0, 0⟩, 33⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩,
   ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 9⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 9⟩,
-  ⟨0, 0, ⟨8, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨29, 0, 0, 0⟩, 33⟩, ⟨0, 0, ⟨25, 2, 0, 0⟩, 26⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨21453, 0, ⟨10, 0, 0, 0⟩, 10⟩,
+  ⟨0, 0, ⟨8, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨29, 0, 0, 0⟩, 33⟩, ⟨0, 0, ⟨25, 2, 0, 0⟩, 26⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨21450, 0, ⟨10, 0, 0, 0⟩, 10⟩,
   ⟨0, 0, ⟨33, 2, 0, 0⟩, 41⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨30, 2, 0, 0⟩, 35⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 8⟩,
   ⟨0, 0, ⟨8, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨26, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨27, 0, 0, 0⟩, 28⟩, ⟨0, 0, ⟨28, 0, 0, 0⟩, 29⟩,
   ⟨0, 0, ⟨28, 2, 0, 0⟩, 30⟩, ⟨0, 0, ⟨28, 4, 0, 0⟩, 32⟩, ⟨0, 0, ⟨29, 0, 0, 0⟩, 33⟩, ⟨0, 0, ⟨30, 2, 0, 0⟩, 35⟩, ⟨0, 0, ⟨30, 2, 0, 0⟩, 35⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 36⟩,
   ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨29, 0, 0, 0⟩, 33⟩,
   ⟨0, 0, ⟨36, 0, 0, 0⟩, 44⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨29, 0, 0, 0⟩, 33⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨32, 0, 0, 0⟩, 37⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩,
   ⟨0, 0, ⟨29, 0, 0, 0⟩, 33⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨35, 0, 0, 0⟩, 43⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩,
-  ⟨0, 0, ⟨29, 0, 0, 0⟩, 33⟩, ⟨0, 0, ⟨28, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 34⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 36⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨21775, 0, ⟨31, 0, 0, 0⟩, 36⟩,
+  ⟨0, 0, ⟨29, 0, 0, 0⟩, 33⟩, ⟨0, 0, ⟨28, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 34⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 36⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨21768, 0, ⟨31, 0, 0, 0⟩, 36⟩,
   ⟨0, 0, ⟨15, 0, 0, 0⟩, 15⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨20, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 19⟩, ⟨0, 0, ⟨20, 0, 0, 0⟩, 20⟩,
   ⟨0, 0, ⟨18, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨29, 0, 0, 0⟩, 33⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 34⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 34⟩, ⟨0, 0, ⟨30, 2, 0, 0⟩, 35⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 34⟩,
   ⟨0, 0, ⟨30, 2, 0, 0⟩, 35⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨25, 2, 0, 0⟩, 26⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 40⟩,
@@ -3537,7 +4013,7 @@ def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨3, 0, 0, 0�
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [21453] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [21450] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (57). -/
 def commaRefs : List CommaRef := [⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
@@ -3545,7 +4021,7 @@ def commaRefs : List CommaRef := [⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, fals
   ⟨0, 0, 7, ⟨7, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 8, ⟨8, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 8, ⟨8, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 9, ⟨9, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 15, ⟨15, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 16, ⟨16, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
   ⟨0, 0, 16, ⟨16, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 18, ⟨18, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 20, ⟨20, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 26, ⟨25, 2, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 26, ⟨25, 2, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 33, ⟨29, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
   ⟨0, 0, 34, ⟨30, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 34, ⟨30, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 34, ⟨30, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 34, ⟨30, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 35, ⟨30, 2, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 35, ⟨30, 2, 0, 0⟩, ⟨4, 0⟩, false⟩,
-  ⟨0, 0, 35, ⟨30, 2, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 36, ⟨31, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨21775, 0, 36, ⟨31, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨10, 0⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨10, 0⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨10, 0⟩, false⟩,
+  ⟨0, 0, 35, ⟨30, 2, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 36, ⟨31, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨21768, 0, 36, ⟨31, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨10, 0⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨10, 0⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨10, 0⟩, false⟩,
   ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨10, 0⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨11, 0⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨15, 2⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨15, 3⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨15, 4⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨15, 4⟩, false⟩,
   ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨15, 4⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨15, 4⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨15, 4⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨15, 4⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨15, 4⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨15, 4⟩, false⟩,
   ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨15, 4⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨15, 4⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨15, 4⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨15, 4⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨15, 4⟩, false⟩, ⟨0, 0, 40, ⟨33, 0, 0, 0⟩, ⟨15, 5⟩, false⟩,
@@ -3553,7 +4029,7 @@ def commaRefs : List CommaRef := [⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, fals
 
 theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
 
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [21775] := by decide +kernel
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [21768] := by decide +kernel
 
 end RegionGen.Targets.LeggeRegionaleLiguria22_2007_05_29
 
@@ -3951,9 +4427,9 @@ def refs : List Ref := [⟨0, 0, ⟨9, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨10, 2, 0, 
   ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨2, 2, 0, 0⟩, 2⟩, ⟨0, 0, ⟨2, 3, 0, 0⟩, 3⟩, ⟨0, 0, ⟨2, 4, 0, 0⟩, 4⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩,
   ⟨0, 0, ⟨2, 2, 0, 0⟩, 2⟩, ⟨0, 0, ⟨2, 3, 0, 0⟩, 3⟩, ⟨0, 0, ⟨2, 4, 0, 0⟩, 4⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 23⟩,
   ⟨0, 0, ⟨11, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨10, 5, 0, 0⟩, 16⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨10, 5, 0, 0⟩, 16⟩,
-  ⟨21804, 0, ⟨11, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨2, 2, 0, 0⟩, 2⟩, ⟨0, 0, ⟨2, 3, 0, 0⟩, 3⟩, ⟨0, 0, ⟨2, 4, 0, 0⟩, 4⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 5⟩,
+  ⟨21797, 0, ⟨11, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨2, 2, 0, 0⟩, 2⟩, ⟨0, 0, ⟨2, 3, 0, 0⟩, 3⟩, ⟨0, 0, ⟨2, 4, 0, 0⟩, 4⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 5⟩,
   ⟨0, 0, ⟨14, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 20⟩,
-  ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨24045, 0, ⟨18, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 9⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 18⟩,
+  ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨24038, 0, ⟨18, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 9⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 18⟩,
   ⟨0, 0, ⟨11, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨21, 0, 0, 0⟩, 30⟩,
   ⟨0, 0, ⟨12, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 12⟩,
   ⟨0, 0, ⟨3, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨11, 2, 0, 0⟩, 19⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 20⟩,
@@ -3961,19 +4437,19 @@ def refs : List Ref := [⟨0, 0, ⟨9, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨10, 2, 0, 
   ⟨0, 0, ⟨4, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨11, 2, 0, 0⟩, 19⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 20⟩,
   ⟨0, 0, ⟨12, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨17, 0, 0, 0⟩, 26⟩,
   ⟨0, 0, ⟨12, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨12, 2, 0, 0⟩, 21⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 6⟩,
-  ⟨0, 0, ⟨5, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 6⟩, ⟨22523, 0, ⟨4, 0, 0, 0⟩, 6⟩,
+  ⟨0, 0, ⟨5, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 6⟩, ⟨22516, 0, ⟨4, 0, 0, 0⟩, 6⟩,
   ⟨0, 0, ⟨21, 0, 0, 0⟩, 30⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 24⟩,
   ⟨0, 0, ⟨4, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨21, 0, 0, 0⟩, 30⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [24045] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [24038] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (46). -/
 def commaRefs : List CommaRef := [⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 5, ⟨3, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 5, ⟨3, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 5, ⟨3, 0, 0, 0⟩, ⟨3, 2⟩, false⟩, ⟨0, 0, 6, ⟨4, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
-  ⟨0, 0, 6, ⟨4, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨22523, 0, 6, ⟨4, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 6, ⟨4, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 6, ⟨4, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 6, ⟨4, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 7, ⟨5, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
+  ⟨0, 0, 6, ⟨4, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨22516, 0, 6, ⟨4, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 6, ⟨4, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 6, ⟨4, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 6, ⟨4, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 7, ⟨5, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
   ⟨0, 0, 7, ⟨5, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 7, ⟨5, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 7, ⟨5, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 9, ⟨7, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 11, ⟨9, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 11, ⟨9, 0, 0, 0⟩, ⟨7, 0⟩, false⟩,
-  ⟨0, 0, 12, ⟨10, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 16, ⟨10, 5, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨21804, 0, 18, ⟨11, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 18, ⟨11, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 18, ⟨11, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 18, ⟨11, 0, 0, 0⟩, ⟨6, 0⟩, false⟩,
+  ⟨0, 0, 12, ⟨10, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 16, ⟨10, 5, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨21797, 0, 18, ⟨11, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 18, ⟨11, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 18, ⟨11, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 18, ⟨11, 0, 0, 0⟩, ⟨6, 0⟩, false⟩,
   ⟨0, 0, 18, ⟨11, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 19, ⟨11, 2, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 19, ⟨11, 2, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 20, ⟨12, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 20, ⟨12, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 20, ⟨12, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
   ⟨0, 0, 20, ⟨12, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 20, ⟨12, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 20, ⟨12, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 20, ⟨12, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 20, ⟨12, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 20, ⟨12, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
   ⟨0, 0, 20, ⟨12, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 20, ⟨12, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 23, ⟨14, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 23, ⟨14, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 23, ⟨14, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 25, ⟨16, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
@@ -3981,7 +4457,7 @@ def commaRefs : List CommaRef := [⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨4, 0⟩, fals
 
 theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
 
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [22523, 21804] := by decide +kernel
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [22516, 21797] := by decide +kernel
 
 end RegionGen.Targets.LeggeRegionaleLiguria37_2007_11_21
 
@@ -4307,12 +4783,12 @@ def refs : List Ref := [⟨0, 0, ⟨26, 0, 0, 0⟩, 26⟩, ⟨0, 0, ⟨2, 0, 0, 
   ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩,
   ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨0, 0, ⟨20, 0, 0, 0⟩, 19⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩,
   ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨0, 0, ⟨20, 0, 0, 0⟩, 19⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 12⟩,
-  ⟨0, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨24710, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨24711, 0, ⟨21, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩,
-  ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨24712, 0, ⟨21, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩,
+  ⟨0, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨24703, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨24704, 0, ⟨21, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩,
+  ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨24705, 0, ⟨21, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩,
   ⟨0, 0, ⟨16, 0, 0, 0⟩, 15⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 15⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 15⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩,
   ⟨0, 0, ⟨20, 0, 0, 0⟩, 19⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨27, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨27, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨27, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩,
   ⟨0, 0, ⟨20, 0, 0, 0⟩, 19⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨27, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨27, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨27, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩,
-  ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨24713, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨35, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩,
+  ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨24706, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨35, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩,
   ⟨0, 0, ⟨24, 2, 0, 0⟩, 24⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
@@ -4323,17 +4799,17 @@ theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
 def commaRefs : List CommaRef := [⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 3, ⟨4, 0, 0, 0⟩, ⟨4, 0⟩, false⟩,
   ⟨0, 0, 5, ⟨6, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 8, ⟨9, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 9, ⟨10, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 9, ⟨10, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 9, ⟨10, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 9, ⟨10, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
   ⟨0, 0, 9, ⟨10, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 9, ⟨10, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 10, ⟨11, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 12, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 12, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 12, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
-  ⟨0, 0, 12, ⟨13, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨24710, 0, 12, ⟨13, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨24713, 0, 12, ⟨13, 0, 0, 0⟩, ⟨8, 0⟩, false⟩, ⟨0, 0, 13, ⟨14, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 13, ⟨14, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 13, ⟨14, 0, 0, 0⟩, ⟨3, 0⟩, false⟩,
+  ⟨0, 0, 12, ⟨13, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨24703, 0, 12, ⟨13, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨24706, 0, 12, ⟨13, 0, 0, 0⟩, ⟨8, 0⟩, false⟩, ⟨0, 0, 13, ⟨14, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 13, ⟨14, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 13, ⟨14, 0, 0, 0⟩, ⟨3, 0⟩, false⟩,
   ⟨0, 0, 13, ⟨14, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 13, ⟨14, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 14, ⟨15, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 15, ⟨16, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 15, ⟨16, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 15, ⟨16, 0, 0, 0⟩, ⟨3, 0⟩, false⟩,
-  ⟨0, 0, 16, ⟨17, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 16, ⟨17, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 17, ⟨18, 0, 0, 0⟩, ⟨1, 2⟩, false⟩, ⟨0, 0, 19, ⟨20, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 19, ⟨20, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨24711, 0, 20, ⟨21, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
-  ⟨24712, 0, 20, ⟨21, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 23, ⟨24, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 23, ⟨24, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 23, ⟨24, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 26, ⟨26, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 26, ⟨26, 0, 0, 0⟩, ⟨4, 0⟩, false⟩,
+  ⟨0, 0, 16, ⟨17, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 16, ⟨17, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 17, ⟨18, 0, 0, 0⟩, ⟨1, 2⟩, false⟩, ⟨0, 0, 19, ⟨20, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 19, ⟨20, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨24704, 0, 20, ⟨21, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
+  ⟨24705, 0, 20, ⟨21, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 23, ⟨24, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 23, ⟨24, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 23, ⟨24, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 26, ⟨26, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 26, ⟨26, 0, 0, 0⟩, ⟨4, 0⟩, false⟩,
   ⟨0, 0, 26, ⟨26, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 27, ⟨27, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 27, ⟨27, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 27, ⟨27, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 27, ⟨27, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 27, ⟨27, 0, 0, 0⟩, ⟨3, 0⟩, false⟩,
   ⟨0, 0, 30, ⟨30, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 30, ⟨30, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 30, ⟨30, 0, 0, 0⟩, ⟨2, 2⟩, false⟩, ⟨0, 0, 31, ⟨31, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 33, ⟨33, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 33, ⟨33, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
   ⟨0, 0, 33, ⟨33, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 35, ⟨35, 0, 0, 0⟩, ⟨9, 0⟩, false⟩, ⟨0, 0, 36, ⟨36, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
 
-theorem commaMissing_exact : missingComma parts tables commaRefs = [24710, 24713] := by decide +kernel
+theorem commaMissing_exact : missingComma parts tables commaRefs = [24703, 24706] := by decide +kernel
 
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [24711, 24712] := by decide +kernel
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [24704, 24705] := by decide +kernel
 
 end RegionGen.Targets.LeggeRegionaleLiguria5_2008_03_11
 
@@ -4569,11 +5045,11 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (2). -/
-def refs : List Ref := [⟨23437, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩]
+def refs : List Ref := [⟨23430, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [23437] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [23430] := by decide +kernel
 
 end RegionGen.Targets.LeggeRegionaleLiguria14_2008_06_06
 
@@ -4654,25 +5130,25 @@ def parts : Corpus := (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2)))
 def tables : CommaTables := (.node 1 (.leaf t0) (.node 1 (.leaf (.nil : CommaTable)) (.leaf (.nil : CommaTable))))
 
 /-- Every judged citation of an article of this act (225). -/
-def refs : List Ref := [⟨13176, 0, ⟨45, 0, 0, 0⟩, 51⟩, ⟨13178, 0, ⟨34, 0, 0, 0⟩, 38⟩, ⟨17212, 0, ⟨24, 0, 0, 0⟩, 28⟩, ⟨17213, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩,
+def refs : List Ref := [⟨13174, 0, ⟨45, 0, 0, 0⟩, 51⟩, ⟨13176, 0, ⟨34, 0, 0, 0⟩, 38⟩, ⟨17209, 0, ⟨24, 0, 0, 0⟩, 28⟩, ⟨17210, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩,
   ⟨0, 0, ⟨70, 0, 0, 0⟩, 80⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨38, 0, 0, 0⟩, 42⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 21⟩, ⟨0, 0, ⟨38, 0, 0, 0⟩, 42⟩,
   ⟨0, 0, ⟨19, 0, 0, 0⟩, 21⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨38, 0, 0, 0⟩, 42⟩, ⟨0, 0, ⟨40, 0, 0, 0⟩, 46⟩, ⟨0, 0, ⟨44, 0, 0, 0⟩, 50⟩, ⟨0, 0, ⟨52, 0, 0, 0⟩, 59⟩,
   ⟨0, 0, ⟨53, 0, 0, 0⟩, 60⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨22, 0, 0, 0⟩, 26⟩, ⟨0, 0, ⟨22, 0, 0, 0⟩, 26⟩, ⟨0, 0, ⟨22, 0, 0, 0⟩, 26⟩, ⟨0, 0, ⟨48, 0, 0, 0⟩, 54⟩,
   ⟨0, 0, ⟨40, 0, 0, 0⟩, 46⟩, ⟨0, 0, ⟨44, 0, 0, 0⟩, 50⟩, ⟨0, 0, ⟨40, 0, 0, 0⟩, 46⟩, ⟨0, 0, ⟨40, 0, 0, 0⟩, 46⟩, ⟨0, 0, ⟨52, 0, 0, 0⟩, 59⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩,
-  ⟨23263, 0, ⟨67, 0, 0, 0⟩, 76⟩, ⟨23264, 0, ⟨67, 0, 0, 0⟩, 76⟩, ⟨23265, 0, ⟨67, 0, 0, 0⟩, 76⟩, ⟨24236, 0, ⟨27, 0, 0, 0⟩, 31⟩, ⟨24416, 0, ⟨32, 0, 0, 0⟩, 36⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 37⟩,
-  ⟨24708, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨38, 0, 0, 0⟩, 42⟩, ⟨0, 0, ⟨39, 0, 0, 0⟩, 43⟩, ⟨0, 0, ⟨39, 2, 0, 0⟩, 44⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩,
+  ⟨23256, 0, ⟨67, 0, 0, 0⟩, 76⟩, ⟨23257, 0, ⟨67, 0, 0, 0⟩, 76⟩, ⟨23258, 0, ⟨67, 0, 0, 0⟩, 76⟩, ⟨24229, 0, ⟨27, 0, 0, 0⟩, 31⟩, ⟨24409, 0, ⟨32, 0, 0, 0⟩, 36⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 37⟩,
+  ⟨24701, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨38, 0, 0, 0⟩, 42⟩, ⟨0, 0, ⟨39, 0, 0, 0⟩, 43⟩, ⟨0, 0, ⟨39, 2, 0, 0⟩, 44⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩,
   ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨28, 0, 0, 0⟩, 32⟩, ⟨0, 0, ⟨28, 0, 0, 0⟩, 32⟩, ⟨0, 0, ⟨29, 0, 0, 0⟩, 33⟩, ⟨0, 0, ⟨29, 0, 0, 0⟩, 33⟩,
   ⟨0, 0, ⟨31, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 35⟩,
   ⟨0, 0, ⟨31, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨35, 0, 0, 0⟩, 39⟩,
   ⟨0, 0, ⟨35, 0, 0, 0⟩, 39⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨43, 0, 0, 0⟩, 49⟩, ⟨0, 0, ⟨43, 0, 0, 0⟩, 49⟩,
-  ⟨0, 0, ⟨43, 0, 0, 0⟩, 49⟩, ⟨0, 0, ⟨43, 0, 0, 0⟩, 49⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨43, 0, 0, 0⟩, 49⟩, ⟨25180, 0, ⟨49, 0, 0, 0⟩, 56⟩,
-  ⟨25181, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨70, 0, 0, 0⟩, 80⟩, ⟨0, 0, ⟨70, 0, 0, 0⟩, 80⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨43, 0, 0, 0⟩, 49⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩,
+  ⟨0, 0, ⟨43, 0, 0, 0⟩, 49⟩, ⟨0, 0, ⟨43, 0, 0, 0⟩, 49⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨43, 0, 0, 0⟩, 49⟩, ⟨25172, 0, ⟨49, 0, 0, 0⟩, 56⟩,
+  ⟨25173, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨70, 0, 0, 0⟩, 80⟩, ⟨0, 0, ⟨70, 0, 0, 0⟩, 80⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨43, 0, 0, 0⟩, 49⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩,
   ⟨0, 0, ⟨43, 0, 0, 0⟩, 49⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩,
-  ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨25682, 0, ⟨23, 0, 0, 0⟩, 27⟩,
-  ⟨25683, 0, ⟨24, 0, 0, 0⟩, 28⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨25763, 0, ⟨26, 0, 0, 0⟩, 30⟩, ⟨25764, 0, ⟨21, 2, 0, 0⟩, 24⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨25751, 0, ⟨26, 0, 0, 0⟩, 30⟩,
-  ⟨25752, 0, ⟨21, 2, 0, 0⟩, 24⟩, ⟨0, 0, ⟨52, 0, 0, 0⟩, 59⟩, ⟨0, 0, ⟨53, 0, 0, 0⟩, 60⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 37⟩, ⟨25993, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 20⟩,
-  ⟨0, 0, ⟨78, 0, 0, 0⟩, 88⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨78, 0, 0, 0⟩, 88⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨26076, 0, ⟨38, 0, 0, 0⟩, 42⟩,
-  ⟨26290, 0, ⟨18, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 21⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨38, 0, 0, 0⟩, 42⟩,
+  ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨25674, 0, ⟨23, 0, 0, 0⟩, 27⟩,
+  ⟨25675, 0, ⟨24, 0, 0, 0⟩, 28⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨25755, 0, ⟨26, 0, 0, 0⟩, 30⟩, ⟨25756, 0, ⟨21, 2, 0, 0⟩, 24⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨25743, 0, ⟨26, 0, 0, 0⟩, 30⟩,
+  ⟨25744, 0, ⟨21, 2, 0, 0⟩, 24⟩, ⟨0, 0, ⟨52, 0, 0, 0⟩, 59⟩, ⟨0, 0, ⟨53, 0, 0, 0⟩, 60⟩, ⟨0, 0, ⟨33, 0, 0, 0⟩, 37⟩, ⟨25985, 0, ⟨10, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 20⟩,
+  ⟨0, 0, ⟨78, 0, 0, 0⟩, 88⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨78, 0, 0, 0⟩, 88⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨26068, 0, ⟨38, 0, 0, 0⟩, 42⟩,
+  ⟨26282, 0, ⟨18, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 21⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨31, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨38, 0, 0, 0⟩, 42⟩,
   ⟨0, 0, ⟨39, 0, 0, 0⟩, 43⟩, ⟨0, 0, ⟨46, 0, 0, 0⟩, 52⟩, ⟨0, 0, ⟨54, 0, 0, 0⟩, 61⟩, ⟨0, 0, ⟨54, 0, 0, 0⟩, 61⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 16⟩,
   ⟨0, 0, ⟨14, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩,
   ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨43, 0, 0, 0⟩, 49⟩, ⟨0, 0, ⟨43, 0, 0, 0⟩, 49⟩, ⟨0, 0, ⟨43, 0, 0, 0⟩, 49⟩, ⟨0, 0, ⟨46, 0, 0, 0⟩, 52⟩,
@@ -4695,15 +5171,15 @@ def refs : List Ref := [⟨13176, 0, ⟨45, 0, 0, 0⟩, 51⟩, ⟨13178, 0, ⟨3
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [13176, 13178, 17212, 17213, 24236, 24416, 24708, 25181, 25682, 25683, 25763, 25764,
-  25751, 25752, 25993] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [13174, 13176, 17209, 17210, 24229, 24409, 24701, 25173, 25674, 25675, 25755, 25756,
+  25743, 25744, 25985] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (128). -/
 def commaRefs_0 : List CommaRef := [⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 3, ⟨4, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 5, ⟨5, 2, 0, 0⟩, ⟨1, 0⟩, false⟩,
   ⟨0, 0, 5, ⟨5, 2, 0, 0⟩, ⟨1, 2⟩, false⟩, ⟨0, 0, 13, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 13, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 13, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 13, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 13, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
   ⟨0, 0, 13, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 13, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 13, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 13, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 13, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 13, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
   ⟨0, 0, 13, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 13, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 13, ⟨13, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 16, ⟨14, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 16, ⟨14, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 19, ⟨17, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
-  ⟨0, 0, 19, ⟨17, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 19, ⟨17, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 20, ⟨18, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 20, ⟨18, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 20, ⟨18, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨26290, 0, 20, ⟨18, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
+  ⟨0, 0, 19, ⟨17, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 19, ⟨17, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 20, ⟨18, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 20, ⟨18, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 20, ⟨18, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨26282, 0, 20, ⟨18, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
   ⟨0, 0, 21, ⟨19, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 21, ⟨19, 0, 0, 0⟩, ⟨6, 0⟩, false⟩, ⟨0, 0, 21, ⟨19, 0, 0, 0⟩, ⟨8, 0⟩, false⟩, ⟨0, 0, 26, ⟨22, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 26, ⟨22, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 29, ⟨25, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
   ⟨0, 0, 29, ⟨25, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 32, ⟨28, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 32, ⟨28, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 32, ⟨28, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 32, ⟨28, 0, 0, 0⟩, ⟨9, 0⟩, false⟩, ⟨0, 0, 33, ⟨29, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
   ⟨0, 0, 33, ⟨29, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 35, ⟨31, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 35, ⟨31, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 35, ⟨31, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 35, ⟨31, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 35, ⟨31, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
@@ -4713,28 +5189,28 @@ def commaRefs_0 : List CommaRef := [⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨1, 0⟩, fa
   ⟨0, 0, 41, ⟨37, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 41, ⟨37, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 41, ⟨37, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 41, ⟨37, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 41, ⟨37, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 41, ⟨37, 0, 0, 0⟩, ⟨4, 0⟩, false⟩,
   ⟨0, 0, 41, ⟨37, 0, 0, 0⟩, ⟨8, 0⟩, false⟩, ⟨0, 0, 41, ⟨37, 0, 0, 0⟩, ⟨8, 0⟩, false⟩, ⟨0, 0, 41, ⟨37, 0, 0, 0⟩, ⟨8, 2⟩, false⟩, ⟨0, 0, 41, ⟨37, 0, 0, 0⟩, ⟨8, 2⟩, false⟩, ⟨0, 0, 41, ⟨37, 0, 0, 0⟩, ⟨9, 0⟩, false⟩, ⟨0, 0, 42, ⟨38, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
   ⟨0, 0, 42, ⟨38, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 42, ⟨38, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 42, ⟨38, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 42, ⟨38, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 42, ⟨38, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 42, ⟨38, 0, 0, 0⟩, ⟨5, 0⟩, false⟩,
-  ⟨26076, 0, 42, ⟨38, 0, 0, 0⟩, ⟨6, 2⟩, false⟩, ⟨0, 0, 43, ⟨39, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 43, ⟨39, 0, 0, 0⟩, ⟨2, 2⟩, false⟩, ⟨0, 0, 43, ⟨39, 0, 0, 0⟩, ⟨2, 2⟩, false⟩, ⟨0, 0, 43, ⟨39, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 46, ⟨40, 0, 0, 0⟩, ⟨5, 0⟩, false⟩,
+  ⟨26068, 0, 42, ⟨38, 0, 0, 0⟩, ⟨6, 2⟩, false⟩, ⟨0, 0, 43, ⟨39, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 43, ⟨39, 0, 0, 0⟩, ⟨2, 2⟩, false⟩, ⟨0, 0, 43, ⟨39, 0, 0, 0⟩, ⟨2, 2⟩, false⟩, ⟨0, 0, 43, ⟨39, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 46, ⟨40, 0, 0, 0⟩, ⟨5, 0⟩, false⟩,
   ⟨0, 0, 46, ⟨40, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 46, ⟨40, 0, 0, 0⟩, ⟨6, 0⟩, false⟩, ⟨0, 0, 49, ⟨43, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 49, ⟨43, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 49, ⟨43, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 49, ⟨43, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
   ⟨0, 0, 49, ⟨43, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 49, ⟨43, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 49, ⟨43, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 49, ⟨43, 0, 0, 0⟩, ⟨5, 0⟩, false⟩]
 def commaRefs_1 : List CommaRef := [⟨0, 0, 49, ⟨43, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 49, ⟨43, 0, 0, 0⟩, ⟨8, 0⟩, false⟩, ⟨0, 0, 50, ⟨44, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 50, ⟨44, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 50, ⟨44, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 50, ⟨44, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
   ⟨0, 0, 50, ⟨44, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 50, ⟨44, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 50, ⟨44, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 52, ⟨46, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 52, ⟨46, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 53, ⟨47, 0, 0, 0⟩, ⟨3, 0⟩, false⟩,
-  ⟨25180, 0, 56, ⟨49, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 59, ⟨52, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 59, ⟨52, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 59, ⟨52, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 59, ⟨52, 0, 0, 0⟩, ⟨9, 0⟩, false⟩, ⟨0, 0, 60, ⟨53, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
-  ⟨0, 0, 60, ⟨53, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 60, ⟨53, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 60, ⟨53, 0, 0, 0⟩, ⟨6, 0⟩, false⟩, ⟨23263, 0, 76, ⟨67, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨23264, 0, 76, ⟨67, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨23265, 0, 76, ⟨67, 0, 0, 0⟩, ⟨5, 0⟩, false⟩,
+  ⟨25172, 0, 56, ⟨49, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 59, ⟨52, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 59, ⟨52, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 59, ⟨52, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 59, ⟨52, 0, 0, 0⟩, ⟨9, 0⟩, false⟩, ⟨0, 0, 60, ⟨53, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
+  ⟨0, 0, 60, ⟨53, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 60, ⟨53, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 60, ⟨53, 0, 0, 0⟩, ⟨6, 0⟩, false⟩, ⟨23256, 0, 76, ⟨67, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨23257, 0, 76, ⟨67, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨23258, 0, 76, ⟨67, 0, 0, 0⟩, ⟨5, 0⟩, false⟩,
   ⟨0, 0, 82, ⟨72, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 82, ⟨72, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 83, ⟨73, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 88, ⟨78, 0, 0, 0⟩, ⟨3, 0⟩, false⟩]
 def commaRefs : List CommaRef := commaRefs_0 ++ commaRefs_1
 
-theorem commaMissing_0 : missingComma parts tables commaRefs_0 = [26290, 26076] := by decide +kernel
+theorem commaMissing_0 : missingComma parts tables commaRefs_0 = [26282, 26068] := by decide +kernel
 
-theorem commaMissing_1 : missingComma parts tables commaRefs_1 = [23263, 23264, 23265] := by decide +kernel
+theorem commaMissing_1 : missingComma parts tables commaRefs_1 = [23256, 23257, 23258] := by decide +kernel
 
-theorem commaMissing_exact : missingComma parts tables commaRefs = [26290, 26076, 23263, 23264, 23265] := by
+theorem commaMissing_exact : missingComma parts tables commaRefs = [26282, 26068, 23256, 23257, 23258] := by
   rw [commaRefs, missingComma_append, commaMissing_0, commaMissing_1] <;> decide +kernel
 
 theorem commaRepealed_0 : toRepealedComma parts tables commaRefs_0 = [] := by decide +kernel
 
-theorem commaRepealed_1 : toRepealedComma parts tables commaRefs_1 = [25180] := by decide +kernel
+theorem commaRepealed_1 : toRepealedComma parts tables commaRefs_1 = [25172] := by decide +kernel
 
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [25180] := by
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [25172] := by
   rw [commaRefs, toRepealedComma_append, commaRepealed_0, commaRepealed_1] <;> decide +kernel
 
 end RegionGen.Targets.LeggeRegionaleLiguria16_2008_06_06
@@ -4819,353 +5295,3 @@ theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by deci
 theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
 
 end RegionGen.Targets.LeggeRegionaleLiguria26_2008_08_01
-
-namespace RegionGen.Targets.LeggeRegionaleLiguria30_2008_08_01
-
-def p0c0 : Act := (.node 38 (.node 19 (.node 9 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, true⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))))) (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨12, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨13, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨14, 0, 0, 0⟩, false⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨15, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨16, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨18, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨19, 0, 0, 0⟩, false⟩)))))) (.node 9 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨20, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨21, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨22, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨23, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨24, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨25, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨26, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨27, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨28, 0, 0, 0⟩, false⟩))))) (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨29, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨30, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨31, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨32, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨33, 0, 0, 0⟩, false⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨34, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨35, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨36, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨37, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨38, 0, 0, 0⟩, false⟩))))))) (.node 19 (.node 9 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨39, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨40, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨41, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨42, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨43, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨44, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨45, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨46, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨47, 0, 0, 0⟩, false⟩))))) (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨48, 0, 0, 0⟩, true⟩) (.leaf ⟨⟨49, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨49, 2, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨50, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨51, 0, 0, 0⟩, false⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨52, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨53, 0, 0, 0⟩, true⟩)) (.node 1 (.leaf ⟨⟨54, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨55, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨56, 0, 0, 0⟩, false⟩)))))) (.node 10 (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨57, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨58, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨59, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨60, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨61, 0, 0, 0⟩, false⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨62, 0, 0, 0⟩, true⟩) (.leaf ⟨⟨63, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨64, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨65, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨66, 0, 0, 0⟩, true⟩))))) (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨67, 0, 0, 0⟩, true⟩) (.leaf ⟨⟨68, 0, 0, 0⟩, true⟩)) (.node 1 (.leaf ⟨⟨69, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨70, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨71, 0, 0, 0⟩, false⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨72, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨73, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨74, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨75, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨76, 0, 0, 0⟩, false⟩))))))))
-
-/-- Part 0: 77 articles. -/
-def p0 : Act := p0c0
-
-theorem p0_wf : p0.wf = true := by decide +kernel
-
-def t0c0 : CommaTable := (.node 38 (.node 19 (.node 9 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false)]⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false, []⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, true), (⟨4, 2⟩, false)]⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩))))) (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨11, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨12, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨13, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨14, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨15, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨16, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨18, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false)]⟩) (.leaf ⟨⟨19, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false), (⟨8, 0⟩, false), (⟨9, 0⟩, false)]⟩)))))) (.node 9 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨20, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.leaf ⟨⟨21, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨22, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨23, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨24, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false), (⟨8, 0⟩, false)]⟩) (.leaf ⟨⟨25, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨26, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨27, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨28, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩))))) (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨29, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false)]⟩) (.leaf ⟨⟨30, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨31, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨32, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨33, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨34, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.leaf ⟨⟨35, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨1, 2⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false), (⟨8, 0⟩, false), (⟨9, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨36, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false), (⟨8, 0⟩, false), (⟨9, 0⟩, false), (⟨10, 0⟩, false), (⟨11, 0⟩, false), (⟨12, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨37, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false), (⟨8, 0⟩, false), (⟨9, 0⟩, false), (⟨10, 0⟩, false), (⟨11, 0⟩, false), (⟨12, 0⟩, false), (⟨13, 0⟩, false)]⟩) (.leaf ⟨⟨38, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩))))))) (.node 19 (.node 9 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨39, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨40, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨41, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨42, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨43, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.leaf ⟨⟨44, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨45, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨46, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.leaf ⟨⟨47, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false)]⟩))))) (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨48, 0, 0, 0⟩, false, []⟩) (.leaf ⟨⟨49, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false), (⟨7, 2⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨49, 2, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨4, 2⟩, false), (⟨5, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨50, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨51, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false)]⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨52, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false)]⟩) (.leaf ⟨⟨53, 0, 0, 0⟩, false, []⟩)) (.node 1 (.leaf ⟨⟨54, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨55, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨3, 2⟩, false), (⟨4, 0⟩, false)]⟩) (.leaf ⟨⟨56, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)))))) (.node 10 (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨57, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨58, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨59, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨60, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, true), (⟨4, 0⟩, false)]⟩) (.leaf ⟨⟨61, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨62, 0, 0, 0⟩, false, []⟩) (.leaf ⟨⟨63, 0, 0, 0⟩, false, []⟩)) (.node 1 (.leaf ⟨⟨64, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨65, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false)]⟩) (.leaf ⟨⟨66, 0, 0, 0⟩, true, [(⟨1, 0⟩, true)]⟩))))) (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨67, 0, 0, 0⟩, true, [(⟨1, 0⟩, true)]⟩) (.leaf ⟨⟨68, 0, 0, 0⟩, true, [(⟨1, 0⟩, true)]⟩)) (.node 1 (.leaf ⟨⟨69, 0, 0, 0⟩, false, []⟩) (.node 1 (.leaf ⟨⟨70, 0, 0, 0⟩, false, []⟩) (.leaf ⟨⟨71, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨72, 0, 0, 0⟩, false, []⟩) (.leaf ⟨⟨73, 0, 0, 0⟩, false, []⟩)) (.node 1 (.leaf ⟨⟨74, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨75, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨76, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩))))))))
-
-def t0 : CommaTable := t0c0
-
-theorem t0_aligned : t0.toList.map CommaRow.d = p0.toList.map Article.d := by decide +kernel
-
-/-- legge.regionale.liguria:2008-08-01;30: 1 part(s), in the regional source's order. -/
-def parts : Corpus := (.leaf p0)
-
-def tables : CommaTables := (.leaf t0)
-
-/-- Every judged citation of an article of this act (163). -/
-def refs : List Ref := [⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨52, 0, 0, 0⟩, 52⟩,
-  ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨39, 0, 0, 0⟩, 38⟩,
-  ⟨0, 0, ⟨45, 0, 0, 0⟩, 44⟩, ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩,
-  ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨52, 0, 0, 0⟩, 52⟩, ⟨0, 0, ⟨34, 0, 0, 0⟩, 33⟩, ⟨0, 0, ⟨35, 0, 0, 0⟩, 34⟩, ⟨0, 0, ⟨36, 0, 0, 0⟩, 35⟩,
-  ⟨0, 0, ⟨37, 0, 0, 0⟩, 36⟩, ⟨0, 0, ⟨39, 0, 0, 0⟩, 38⟩, ⟨0, 0, ⟨40, 0, 0, 0⟩, 39⟩, ⟨0, 0, ⟨41, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨42, 0, 0, 0⟩, 41⟩, ⟨0, 0, ⟨43, 0, 0, 0⟩, 42⟩,
-  ⟨0, 0, ⟨44, 0, 0, 0⟩, 43⟩, ⟨0, 0, ⟨45, 0, 0, 0⟩, 44⟩, ⟨0, 0, ⟨46, 0, 0, 0⟩, 45⟩, ⟨0, 0, ⟨47, 0, 0, 0⟩, 46⟩, ⟨0, 0, ⟨49, 0, 0, 0⟩, 48⟩, ⟨0, 0, ⟨50, 0, 0, 0⟩, 50⟩,
-  ⟨0, 0, ⟨51, 0, 0, 0⟩, 51⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨28, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨39, 0, 0, 0⟩, 38⟩, ⟨0, 0, ⟨52, 0, 0, 0⟩, 52⟩, ⟨0, 0, ⟨35, 0, 0, 0⟩, 34⟩,
-  ⟨0, 0, ⟨50, 0, 0, 0⟩, 50⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨35, 0, 0, 0⟩, 34⟩, ⟨0, 0, ⟨36, 0, 0, 0⟩, 35⟩, ⟨0, 0, ⟨47, 0, 0, 0⟩, 46⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩,
-  ⟨0, 0, ⟨34, 0, 0, 0⟩, 33⟩, ⟨0, 0, ⟨47, 0, 0, 0⟩, 46⟩, ⟨0, 0, ⟨45, 0, 0, 0⟩, 44⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨40, 0, 0, 0⟩, 39⟩, ⟨0, 0, ⟨41, 0, 0, 0⟩, 40⟩,
-  ⟨0, 0, ⟨43, 0, 0, 0⟩, 42⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨40, 0, 0, 0⟩, 39⟩, ⟨0, 0, ⟨41, 0, 0, 0⟩, 40⟩, ⟨0, 0, ⟨49, 0, 0, 0⟩, 48⟩, ⟨0, 0, ⟨36, 0, 0, 0⟩, 35⟩,
-  ⟨0, 0, ⟨46, 0, 0, 0⟩, 45⟩, ⟨0, 0, ⟨49, 0, 0, 0⟩, 48⟩, ⟨0, 0, ⟨49, 2, 0, 0⟩, 49⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨27, 0, 0, 0⟩, 26⟩,
-  ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩,
-  ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨52, 0, 0, 0⟩, 52⟩,
-  ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨52, 0, 0, 0⟩, 52⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨52, 0, 0, 0⟩, 52⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩,
-  ⟨0, 0, ⟨52, 0, 0, 0⟩, 52⟩, ⟨0, 0, ⟨51, 0, 0, 0⟩, 51⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨20, 0, 0, 0⟩, 19⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 15⟩,
-  ⟨0, 0, ⟨35, 0, 0, 0⟩, 34⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨35, 0, 0, 0⟩, 34⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩,
-  ⟨0, 0, ⟨49, 0, 0, 0⟩, 48⟩, ⟨0, 0, ⟨52, 0, 0, 0⟩, 52⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 36⟩, ⟨0, 0, ⟨54, 0, 0, 0⟩, 54⟩, ⟨0, 0, ⟨55, 0, 0, 0⟩, 55⟩, ⟨0, 0, ⟨60, 0, 0, 0⟩, 60⟩,
-  ⟨0, 0, ⟨60, 0, 0, 0⟩, 60⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨60, 0, 0, 0⟩, 60⟩, ⟨0, 0, ⟨54, 0, 0, 0⟩, 54⟩, ⟨0, 0, ⟨57, 0, 0, 0⟩, 57⟩, ⟨0, 0, ⟨60, 0, 0, 0⟩, 60⟩,
-  ⟨0, 0, ⟨59, 0, 0, 0⟩, 59⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨28, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨29, 0, 0, 0⟩, 28⟩, ⟨0, 0, ⟨28, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨27, 0, 0, 0⟩, 26⟩,
-  ⟨0, 0, ⟨64, 0, 0, 0⟩, 64⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨43, 0, 0, 0⟩, 42⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩,
-  ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨60, 0, 0, 0⟩, 60⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨51, 0, 0, 0⟩, 51⟩,
-  ⟨0, 0, ⟨49, 0, 0, 0⟩, 48⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 15⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 15⟩,
-  ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨21, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨35, 0, 0, 0⟩, 34⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 36⟩,
-  ⟨0, 0, ⟨38, 0, 0, 0⟩, 37⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩,
-  ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨28, 0, 0, 0⟩, 27⟩, ⟨0, 0, ⟨43, 0, 0, 0⟩, 42⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩,
-  ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 15⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 15⟩,
-  ⟨0, 0, ⟨17, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨49, 0, 0, 0⟩, 48⟩, ⟨0, 0, ⟨35, 0, 0, 0⟩, 34⟩, ⟨0, 0, ⟨37, 0, 0, 0⟩, 36⟩,
-  ⟨0, 0, ⟨16, 0, 0, 0⟩, 15⟩]
-
-theorem missing_exact : dangling parts refs = [] := by decide +kernel
-
-theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
-
-/-- Every judged citation of a comma of this act (37). -/
-def commaRefs : List CommaRef := [⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 3, ⟨4, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 5, ⟨6, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 5, ⟨6, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 7, ⟨8, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 10, ⟨11, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
-  ⟨0, 0, 13, ⟨14, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 14, ⟨15, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 14, ⟨15, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 14, ⟨15, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 14, ⟨15, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 15, ⟨16, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
-  ⟨0, 0, 15, ⟨16, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 15, ⟨16, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 15, ⟨16, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 16, ⟨17, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 16, ⟨17, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 17, ⟨18, 0, 0, 0⟩, ⟨7, 0⟩, false⟩,
-  ⟨0, 0, 17, ⟨18, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 18, ⟨19, 0, 0, 0⟩, ⟨8, 0⟩, false⟩, ⟨0, 0, 18, ⟨19, 0, 0, 0⟩, ⟨8, 0⟩, false⟩, ⟨0, 0, 20, ⟨21, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 23, ⟨24, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 23, ⟨24, 0, 0, 0⟩, ⟨5, 0⟩, false⟩,
-  ⟨0, 0, 23, ⟨24, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 27, ⟨28, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 29, ⟨30, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 34, ⟨35, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 36, ⟨37, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 37, ⟨38, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
-  ⟨0, 0, 45, ⟨46, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 48, ⟨49, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 48, ⟨49, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 48, ⟨49, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 48, ⟨49, 0, 0, 0⟩, ⟨7, 0⟩, false⟩, ⟨0, 0, 60, ⟨60, 0, 0, 0⟩, ⟨4, 0⟩, false⟩,
-  ⟨0, 0, 64, ⟨64, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
-
-theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
-
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
-
-end RegionGen.Targets.LeggeRegionaleLiguria30_2008_08_01
-
-namespace RegionGen.Targets.LeggeRegionaleLiguria31_2008_08_01
-
-def p0c0 : Act := (.node 16 (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨11, 2, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨12, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨13, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨15, 0, 0, 0⟩, false⟩))))) (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨16, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨17, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨18, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨19, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨20, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨21, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨22, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨23, 0, 0, 0⟩, false⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨24, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨25, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨26, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨27, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨28, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨29, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨30, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨31, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨32, 0, 0, 0⟩, false⟩)))))))
-
-/-- Part 0: 33 articles. -/
-def p0 : Act := p0c0
-
-theorem p0_wf : p0.wf = true := by decide +kernel
-
-def t0c0 : CommaTable := (.node 16 (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨1, 2⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false)]⟩) (.leaf ⟨⟨4, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false)]⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨8, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨11, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.leaf ⟨⟨11, 2, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨12, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨13, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨2, 2⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.leaf ⟨⟨15, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))))) (.node 8 (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨16, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, true)]⟩) (.leaf ⟨⟨17, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨18, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨19, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨20, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨21, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨22, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨23, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩)))) (.node 4 (.node 2 (.node 1 (.leaf ⟨⟨24, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨25, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨26, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨27, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨28, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.leaf ⟨⟨29, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨30, 0, 0, 0⟩, false, []⟩) (.node 1 (.leaf ⟨⟨31, 0, 0, 0⟩, false, []⟩) (.leaf ⟨⟨32, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)))))))
-
-def t0 : CommaTable := t0c0
-
-theorem t0_aligned : t0.toList.map CommaRow.d = p0.toList.map Article.d := by decide +kernel
-
-/-- legge.regionale.liguria:2008-08-01;31: 1 part(s), in the regional source's order. -/
-def parts : Corpus := (.leaf p0)
-
-def tables : CommaTables := (.leaf t0)
-
-/-- Every judged citation of an article of this act (59). -/
-def refs : List Ref := [⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 24⟩,
-  ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩,
-  ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨11, 2, 0, 0⟩, 11⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨23, 0, 0, 0⟩, 23⟩,
-  ⟨0, 0, ⟨14, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩,
-  ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 14⟩,
-  ⟨0, 0, ⟨28, 0, 0, 0⟩, 28⟩, ⟨0, 0, ⟨24, 0, 0, 0⟩, 24⟩, ⟨0, 0, ⟨25, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩,
-  ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨17, 0, 0, 0⟩, 17⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩,
-  ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 18⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩,
-  ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩, ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩,
-  ⟨0, 0, ⟨13, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨16, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 19⟩]
-
-theorem missing_exact : dangling parts refs = [] := by decide +kernel
-
-theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
-
-/-- Every judged citation of a comma of this act (31). -/
-def commaRefs : List CommaRef := [⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 2, ⟨3, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 3, ⟨4, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 3, ⟨4, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
-  ⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 4, ⟨5, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 5, ⟨6, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 5, ⟨6, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
-  ⟨0, 0, 5, ⟨6, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 5, ⟨6, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 7, ⟨8, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 7, ⟨8, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 8, ⟨9, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 9, ⟨10, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
-  ⟨0, 0, 10, ⟨11, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 10, ⟨11, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 10, ⟨11, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 11, ⟨11, 2, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 12, ⟨12, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 13, ⟨13, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
-  ⟨0, 0, 14, ⟨14, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 14, ⟨14, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 17, ⟨17, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 18, ⟨18, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 18, ⟨18, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨0, 0, 19, ⟨19, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
-  ⟨0, 0, 23, ⟨23, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
-
-theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
-
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
-
-end RegionGen.Targets.LeggeRegionaleLiguria31_2008_08_01
-
-namespace RegionGen.Targets.LeggeRegionaleLiguria34_2008_10_07
-
-def p0c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩))))
-
-/-- Part 0: 7 articles. -/
-def p0 : Act := p0c0
-
-theorem p0_wf : p0.wf = true := by decide +kernel
-
-def t0c0 : CommaTable := (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false, []⟩))))
-
-def t0 : CommaTable := t0c0
-
-theorem t0_aligned : t0.toList.map CommaRow.d = p0.toList.map Article.d := by decide +kernel
-
-/-- legge.regionale.liguria:2008-10-07;34: 1 part(s), in the regional source's order. -/
-def parts : Corpus := (.leaf p0)
-
-def tables : CommaTables := (.leaf t0)
-
-/-- Every judged citation of an article of this act (5). -/
-def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩]
-
-theorem missing_exact : dangling parts refs = [] := by decide +kernel
-
-theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
-
-/-- Every judged citation of a comma of this act (1). -/
-def commaRefs : List CommaRef := [⟨0, 0, 3, ⟨4, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
-
-theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
-
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
-
-end RegionGen.Targets.LeggeRegionaleLiguria34_2008_10_07
-
-namespace RegionGen.Targets.LeggeRegionaleLiguria42_2008_11_24
-
-def p0c0 : Act := (.node 7 (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨12, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨13, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨14, 0, 0, 0⟩, false⟩)))))
-
-/-- Part 0: 14 articles. -/
-def p0 : Act := p0c0
-
-theorem p0_wf : p0.wf = true := by decide +kernel
-
-/-- legge.regionale.liguria:2008-11-24;42: 1 part(s), in the regional source's order. -/
-def parts : Corpus := (.leaf p0)
-
-/-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩]
-
-theorem missing_exact : dangling parts refs = [] := by decide +kernel
-
-theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
-
-end RegionGen.Targets.LeggeRegionaleLiguria42_2008_11_24
-
-namespace RegionGen.Targets.LeggeRegionaleLiguria43_2008_12_24
-
-def p0c0 : Act := (.node 12 (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, true⟩) (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨12, 0, 0, 0⟩, false⟩))))) (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨13, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨15, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨15, 2, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨15, 3, 0, 0⟩, false⟩) (.leaf ⟨⟨15, 4, 0, 0⟩, false⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨15, 5, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨15, 6, 0, 0⟩, false⟩) (.leaf ⟨⟨16, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨18, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨19, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨20, 0, 0, 0⟩, false⟩))))))
-
-/-- Part 0: 25 articles. -/
-def p0 : Act := p0c0
-
-theorem p0_wf : p0.wf = true := by decide +kernel
-
-def t0c0 : CommaTable := (.node 12 (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false, []⟩))) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false, []⟩) (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false)]⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨1, 2⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨11, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.leaf ⟨⟨12, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩))))) (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨13, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨15, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩))) (.node 1 (.leaf ⟨⟨15, 2, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨15, 3, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.leaf ⟨⟨15, 4, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨15, 5, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨15, 6, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨16, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, false, []⟩) (.leaf ⟨⟨18, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨19, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨20, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))))))
-
-def t0 : CommaTable := t0c0
-
-theorem t0_aligned : t0.toList.map CommaRow.d = p0.toList.map Article.d := by decide +kernel
-
-def p1c0 : Act := .nil
-
-/-- Part 1 (Tabella “A” (Articolo 18)): 0 articles. -/
-def p1 : Act := p1c0
-
-theorem p1_wf : p1.wf = true := by decide +kernel
-
-def p2c0 : Act := .nil
-
-/-- Part 2 (Tabella “B” (Articolo 18)): 0 articles. -/
-def p2 : Act := p2c0
-
-theorem p2_wf : p2.wf = true := by decide +kernel
-
-/-- legge.regionale.liguria:2008-12-24;43: 3 part(s), in the regional source's order. -/
-def parts : Corpus := (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2)))
-
-def tables : CommaTables := (.node 1 (.leaf t0) (.node 1 (.leaf (.nil : CommaTable)) (.leaf (.nil : CommaTable))))
-
-/-- Every judged citation of an article of this act (8). -/
-def refs : List Ref := [⟨0, 0, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨15, 2, 0, 0⟩, 15⟩,
-  ⟨0, 0, ⟨17, 0, 0, 0⟩, 21⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩]
-
-theorem missing_exact : dangling parts refs = [] := by decide +kernel
-
-theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
-
-/-- Every judged citation of a comma of this act (7). -/
-def commaRefs : List CommaRef := [⟨0, 0, 5, ⟨6, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨0, 0, 5, ⟨6, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨0, 0, 6, ⟨7, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 6, ⟨7, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 7, ⟨8, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 11, ⟨12, 0, 0, 0⟩, ⟨2, 0⟩, false⟩,
-  ⟨0, 0, 15, ⟨15, 2, 0, 0⟩, ⟨2, 0⟩, false⟩]
-
-theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
-
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
-
-end RegionGen.Targets.LeggeRegionaleLiguria43_2008_12_24
-
-namespace RegionGen.Targets.LeggeRegionaleLiguria44_2008_12_24
-
-def p0c0 : Act := (.node 12 (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, true⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨12, 0, 0, 0⟩, false⟩))))) (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨13, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨15, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨16, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨18, 0, 0, 0⟩, false⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨19, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨20, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨21, 0, 0, 0⟩, false⟩))) (.node 2 (.node 1 (.leaf ⟨⟨22, 0, 0, 0⟩, true⟩) (.leaf ⟨⟨23, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨24, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨25, 0, 0, 0⟩, false⟩))))))
-
-/-- Part 0: 25 articles. -/
-def p0 : Act := p0c0
-
-theorem p0_wf : p0.wf = true := by decide +kernel
-
-def t0c0 : CommaTable := (.node 12 (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false, []⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩))) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨2, 2⟩, false)]⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false, []⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, true, [(⟨1, 0⟩, true), (⟨2, 0⟩, false)]⟩))) (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false), (⟨8, 0⟩, false), (⟨9, 0⟩, false), (⟨10, 0⟩, false), (⟨11, 0⟩, false), (⟨12, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨11, 0, 0, 0⟩, false, []⟩) (.leaf ⟨⟨12, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, true), (⟨7, 0⟩, false), (⟨8, 0⟩, false)]⟩))))) (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨13, 0, 0, 0⟩, false, []⟩) (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, false, []⟩) (.leaf ⟨⟨15, 0, 0, 0⟩, false, []⟩))) (.node 1 (.leaf ⟨⟨16, 0, 0, 0⟩, false, []⟩) (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, false, []⟩) (.leaf ⟨⟨18, 0, 0, 0⟩, false, []⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨19, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨20, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨21, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 2 (.node 1 (.leaf ⟨⟨22, 0, 0, 0⟩, false, []⟩) (.leaf ⟨⟨23, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩)) (.node 1 (.leaf ⟨⟨24, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨25, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))))))
-
-def t0 : CommaTable := t0c0
-
-theorem t0_aligned : t0.toList.map CommaRow.d = p0.toList.map Article.d := by decide +kernel
-
-/-- legge.regionale.liguria:2008-12-24;44: 1 part(s), in the regional source's order. -/
-def parts : Corpus := (.leaf p0)
-
-def tables : CommaTables := (.leaf t0)
-
-/-- Every judged citation of an article of this act (12). -/
-def refs : List Ref := [⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 12⟩,
-  ⟨0, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨21, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 0, ⟨6, 0, 0, 0⟩, 5⟩]
-
-theorem missing_exact : dangling parts refs = [] := by decide +kernel
-
-theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
-
-/-- Every judged citation of a comma of this act (4). -/
-def commaRefs : List CommaRef := [⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 5, ⟨6, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 0, 12, ⟨13, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
-
-theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
-
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
-
-end RegionGen.Targets.LeggeRegionaleLiguria44_2008_12_24
-
-namespace RegionGen.Targets.LeggeRegionaleLiguria1_2009_02_16
-
-def p0c0 : Act := (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 2, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))))
-
-/-- Part 0: 6 articles. -/
-def p0 : Act := p0c0
-
-theorem p0_wf : p0.wf = true := by decide +kernel
-
-def t0c0 : CommaTable := (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨1, 2⟩, false)]⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false)]⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩))) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨4, 2, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false, []⟩))))
-
-def t0 : CommaTable := t0c0
-
-theorem t0_aligned : t0.toList.map CommaRow.d = p0.toList.map Article.d := by decide +kernel
-
-def p1c0 : Act := .nil
-
-/-- Part 1 (Allegato A): 0 articles. -/
-def p1 : Act := p1c0
-
-theorem p1_wf : p1.wf = true := by decide +kernel
-
-/-- legge.regionale.liguria:2009-02-16;1: 2 part(s), in the regional source's order. -/
-def parts : Corpus := (.node 1 (.leaf p0) (.leaf p1))
-
-def tables : CommaTables := (.node 1 (.leaf t0) (.leaf (.nil : CommaTable)))
-
-/-- Every judged citation of an article of this act (7). -/
-def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩,
-  ⟨0, 0, ⟨4, 2, 0, 0⟩, 4⟩]
-
-theorem missing_exact : dangling parts refs = [] := by decide +kernel
-
-theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
-
-/-- Every judged citation of a comma of this act (3). -/
-def commaRefs : List CommaRef := [⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 0, ⟨1, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 4, ⟨4, 2, 0, 0⟩, ⟨3, 0⟩, false⟩]
-
-theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
-
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
-
-end RegionGen.Targets.LeggeRegionaleLiguria1_2009_02_16
-
-namespace RegionGen.Targets.LeggeRegionaleLiguria5_2009_03_06
-
-def p0c0 : Act := (.node 12 (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨11, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨12, 0, 0, 0⟩, false⟩))))) (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨13, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨15, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨16, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨18, 0, 0, 0⟩, false⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨19, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨20, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨21, 0, 0, 0⟩, false⟩))) (.node 1 (.leaf ⟨⟨22, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨23, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨24, 0, 0, 0⟩, false⟩))))))
-
-/-- Part 0: 24 articles. -/
-def p0 : Act := p0c0
-
-theorem p0_wf : p0.wf = true := by decide +kernel
-
-def t0c0 : CommaTable := (.node 12 (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨2, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨3, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨5, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false)]⟩) (.leaf ⟨⟨6, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨7, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨9, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false)]⟩))) (.node 1 (.leaf ⟨⟨10, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨11, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.leaf ⟨⟨12, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩))))) (.node 6 (.node 3 (.node 1 (.leaf ⟨⟨13, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨14, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false), (⟨8, 0⟩, false), (⟨9, 0⟩, false)]⟩) (.leaf ⟨⟨15, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false)]⟩))) (.node 1 (.leaf ⟨⟨16, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨17, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false)]⟩) (.leaf ⟨⟨18, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩)))) (.node 3 (.node 1 (.leaf ⟨⟨19, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨20, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩) (.leaf ⟨⟨21, 0, 0, 0⟩, true, [(⟨1, 0⟩, false)]⟩))) (.node 1 (.leaf ⟨⟨22, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false), (⟨3, 0⟩, false), (⟨4, 0⟩, false), (⟨5, 0⟩, false), (⟨6, 0⟩, false), (⟨7, 0⟩, false), (⟨8, 0⟩, false), (⟨9, 0⟩, false), (⟨10, 0⟩, false)]⟩) (.node 1 (.leaf ⟨⟨23, 0, 0, 0⟩, false, []⟩) (.leaf ⟨⟨24, 0, 0, 0⟩, true, [(⟨1, 0⟩, false), (⟨2, 0⟩, false)]⟩))))))
-
-def t0 : CommaTable := t0c0
-
-theorem t0_aligned : t0.toList.map CommaRow.d = p0.toList.map Article.d := by decide +kernel
-
-/-- legge.regionale.liguria:2009-03-06;5: 1 part(s), in the regional source's order. -/
-def parts : Corpus := (.leaf p0)
-
-def tables : CommaTables := (.leaf t0)
-
-/-- Every judged citation of an article of this act (25). -/
-def refs : List Ref := [⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩,
-  ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩,
-  ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩,
-  ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩,
-  ⟨0, 0, ⟨10, 0, 0, 0⟩, 9⟩]
-
-theorem missing_exact : dangling parts refs = [] := by decide +kernel
-
-theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
-
-/-- Every judged citation of a comma of this act (7). -/
-def commaRefs : List CommaRef := [⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 1, ⟨2, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 7, ⟨8, 0, 0, 0⟩, ⟨1, 0⟩, false⟩,
-  ⟨0, 0, 7, ⟨8, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
-
-theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
-
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [] := by decide +kernel
-
-end RegionGen.Targets.LeggeRegionaleLiguria5_2009_03_06
