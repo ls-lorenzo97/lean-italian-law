@@ -102,6 +102,7 @@ decreto.del.presidente.del.consiglio.dei.ministri:1990-02-13;113,live,Regolament
 decreto.del.presidente.del.consiglio.dei.ministri:1990-04-30;150,live,Regolamento concernente l'organizzazione del Dipartimento per il coordinamento delle politiche comunitarie nell'ambito della Presidenza del Consiglio dei Ministri.
 decreto.del.presidente.del.consiglio.dei.ministri:1990-08-06;282,live,"Regolamento per l'individuazione delle aree scientifico-disciplinari di cui all'art. 11 della legge 9 maggio 1989, n. 168, nonche' per le modalita' di elezione, l'organizzazione ed il funzionamento del Consiglio nazionale della scienza e della tecnologia."
 decreto.del.presidente.del.consiglio.dei.ministri:1990-10-16;297,live,"Regolamento di esecuzione della legge 2 maggio 1990, n. 103, recante indizione e finanziamento del quarto censimento generale dell'agricoltura."
+decreto.del.presidente.del.consiglio.dei.ministri:1991-05-10;191,live,Regolamento disciplinante i criteri per la mobilita' d'ufficio dei dipendenti in esubero degli enti locali dissestati.
 decreto.del.presidente.del.consiglio.dei.ministri:1991-05-11;187,live,"Regolamento per il controllo delle composizioni azionarie dei soggetti aggiudicatari di opere pubbliche e per il divieto delle intestazioni fiduciarie, previsto dall'art. 17, comma 3, della legge 19 marzo 1990, n. 55, sulla prevenzione della delinquenza di tipo mafioso."
 decreto.del.presidente.del.consiglio.dei.ministri:1991-06-07;308,live,"Regolamento concernente la disciplina per il trasporto ferroviario dei rifiuti speciali, tossici e nocivi, classificati dal decreto del Presidente della Repubblica 10 settembre 1982, n. 915."
 decreto.del.presidente.del.consiglio.dei.ministri:1992-06-04;366,live,"Regolamento di organizzazione e di funzionamento della segreteria della Conferenza permanente per i rapporti tra lo Stato, le regioni e le province autonome di Trento e di Bolzano."
@@ -5117,6 +5118,7 @@ decreto.legge.luogotenenziale:1917-10-07;1748,repealed,Relativo alla istituzione
 decreto.legge.luogotenenziale:1918-02-14;386,repealed,Concernente provvedimenti per la conservazione delle navi a vela e dei galleggianti da traffico dell'Adriatico e Jonio. (018U0386)
 decreto.legge.luogotenenziale:1918-03-10;448,repealed,"Che dichiara di pubblica utilita' le opere per l'ampliamento e sistemazione del porto di Napoli, e ne approva e rende esecutoria la relativa convenzione in data 8 febbraio 1918. (018U0448)"
 decreto.legge.luogotenenziale:1918-04-14;519,repealed,Che reca provvedimenti per l'istruzione media e normale ed istituisce altresi' una speciale Commissione per l'esame delle domande e dei titoli degl'insegnanti che aspirano ad essere trasferiti in sedi di primaria importanza. (018U0519)
+decreto.legge.luogotenenziale:1918-05-09;1382,repealed,Che stabilisce norme per la produzione ed il commercio del seme bachi da seta. (018U1382)
 decreto.legge.luogotenenziale:1918-06-30;1019,repealed,"Che apporta modificazioni ed aggiunte al decreto-legge Luogotenenziale 4 ottobre 1917, n. 1679, recante provvedimenti per opere pubbliche a favore delle provincie di Aquila, Avellino, Benevento, Campobasso, Chieti e Teramo. (018U1019)"
 decreto.legge.luogotenenziale:1918-07-14;1142,repealed,"Che abroga e sostituisce il decreto Luogotenenziale 4 ottobre 1917, n. 1604, recante provvedimenti per il credito agli enti agrari del Lazio. (018U1142)"
 decreto.legge.luogotenenziale:1918-08-08;1256,repealed,"Che autorizza il Governo a concedere la esecuzione di opere di bonifica a Societa' o a imprenditori singoli, stabilendone le relative modalita'. (018U1256)"
@@ -5300,6 +5302,7 @@ decreto.legge:1974-04-08;95,live,Disposizioni relative al mercato mobiliare ed a
 decreto.legge:1974-04-11;99,live,Provvedimenti urgenti sulla giustizia penale.
 decreto.legge:1974-04-30;113,repealed,"Gestione dei servizi di radiodiffusione circolare, di televisione circolare, di telediffusione su filo e di radiofotografia circolare."
 decreto.legge:1974-05-02;115,live,Norme per accelerare i programmi di edilizia residenziale.
+decreto.legge:1974-06-19;236,repealed,Provvedimenti urgenti sulla proroga dei contratti di locazione e di sublocazione degli immobili urbani.
 decreto.legge:1974-06-19;237,live,"Proroga delle disposizioni contenute nel decreto-legge 18 dicembre 1972, n. 788, convertito, con modificazioni, nella legge 15 febbraio 1973, n. 9."
 decreto.legge:1974-07-06;251,live,"Modificazioni al regime fiscale di alcuni prodotti petroliferi e imposizione di un prelievo tributario ""una tantum"" sui veicoli a motore, autoscafi ed aeromobili."
 decreto.legge:1974-07-06;258,live,"Istituzione di una imposta di fabbricazione e corrispondente sovrimposta di confine sulle armi da sparo, sulle munizioni e sugli esplosivi."
@@ -5522,6 +5525,7 @@ decreto.legge:1986-06-05;233,live,((Norme urgenti sulla liquidazione coatta ammi
 decreto.legge:1986-06-18;282,live,Misure urgenti in materia di prevenzione e repressione delle sofisticazioni alimentari.
 decreto.legge:1986-06-30;309,live,Proroga di termini e provvedimenti in materia di calamita' nonche' finanziamento dell'esperimento pilota di avviamento al lavoro nelle regioni Campania e Basilicata.
 decreto.legge:1986-07-01;318,live,Provvedimenti urgenti per la finanza locale.
+decreto.legge:1986-07-02;319,repealed,Misure urgenti per far fronte alla crisi di mercato ((nel settore agricolo)) conseguente all'incidente alla centrale elettronucleare di Chernobyl.
 decreto.legge:1986-07-03;328,repealed,Proroga della fiscalizzazione degli oneri sociali e degli sgravi contributivi nel Mezzogiorno.
 decreto.legge:1986-07-12;346,repealed,"Proroga dell'abbuono temporaneo di imposta sugli spettacoli cinematografici istituito dalla legge 13 luglio 1984, n. 313."
 decreto.legge:1986-09-19;556,live,"Modifiche al regime delle sanzioni dalle imposte sul reddito degli interessi e altri proventi delle obbligazioni e dei titoli di cui all'articolo 31 del decreto del Presidente della Repubblica 29 settembre 1973, n. 601."
@@ -5899,6 +5903,7 @@ decreto.legge:1998-04-08;78,live,Interventi urgenti in materia occupazionale.
 decreto.legge:1998-06-11;180,live,Misure urgenti per la prevenzione del rischio idrogeologico ed a favore delle zone colpite da disastri franosi nella regione Campania.
 decreto.legge:1999-01-22;5,live,"Disposizioni urgenti in materia di elezioni delle rappresentanze unitarie del personale e di valutazione della rappresentativita' delle organizzazioni e confederazioni sindacali nel comparto ""scuola""."
 decreto.legge:1999-01-25;7,live,Disposizioni urgenti per la partecipazione dell'Italia agli interventi del Fondo monetario internazionale per fronteggiare gravi crisi finanziarie dei Paesi aderenti.
+decreto.legge:1999-01-30;15,live,Disposizioni urgenti per lo sviluppo equilibrato dell'emittenza televisiva e per evitare la costituzione o il mantenimento di posizioni dominanti nel settore radiotelevisivo.
 decreto.legge:1999-03-01;43,repealed,Disposizioni urgenti per il settore lattierocaseario.
 decreto.legge:1999-04-21;110,live,"Autorizzazione all'invio in Albania ed in Macedonia di contingenti italiani nell'ambito della missione NATO per compiti umanitari e di protezione militare, nonche' rifinanziamento del programma italiano di aiuti all'Albania e di assistenza ai profughi."
 decreto.legge:1999-05-13;132,live,Interventi urgenti in materia di protezione civile.
@@ -7676,6 +7681,7 @@ decreto.legislativo:2000-09-08;332,live,Attuazione della direttiva 98/79/CE rela
 decreto.legislativo:2000-10-05;297,live,"Norme in materia di riordino dell'Arma dei carabinieri, a norma dell'articolo 1 della legge 31 marzo 2000, n. 78."
 decreto.legislativo:2000-10-05;298,repealed,"Riordino del reclutamento, dello stato giuridico e dell'avanzamento degli ufficiali dell'Arma dei carabinieri, a norma dell'articolo 1 della legge 31 marzo 2000, n. 78."
 decreto.legislativo:2000-10-05;334,live,"Riordino dei ruoli del personale direttivo e dirigente della Polizia di Stato, a norma dell'articolo 5, comma 1, della legge 31 marzo 2000, n. 78."
+decreto.legislativo:2000-11-15;373,live,Attuazione della direttiva 98/84/CE sulla tutela dei servizi ad accesso condizionato e dei servizi di accesso condizionato.
 decreto.legislativo:2000-11-23;427,live,"Modifiche ed integrazioni alla legge 21 giugno 1986, n. 317, concernenti la procedura di informazione nel settore delle norme e regolamentazioni tecniche e delle regole relative ai servizi della societa' dell'informazione, in attuazione delle direttive 98/34/CE e 98/48/CE."
 decreto.legislativo:2000-12-22;395,live,"Attuazione della direttiva del Consiglio dell'Unione europea n. 98/76/CE del 1o ottobre 1998, modificativa della direttiva n. 96/26/CE del 29 aprile 1996 riguardante l'accesso alla professione di trasportatore su strada di merci e di viaggiatori, nonche' il riconoscimento reciproco di diplomi, certi"
 decreto.legislativo:2000-12-28;443,live,Disposizioni legislative in materia di documentazione amministrativa.(Testo B).
@@ -8481,6 +8487,7 @@ decreto.presidenziale:1946-06-28;84,live,Trattamento di quiescenza del personale
 decreto:1987-02-16;141,live,"Approvazione del nuovo regolamento del Fondo di previdenza a favore dei medici specialisti convenzionati esterni, adottato con deliberazione 29 novembre 1985 dal comitato direttivo dell'Ente nazionale di previdenza ed assistenza medici."
 decreto:1987-03-03;133,live,Assoggettamento alla disciplina dei presidi medico-chirurgici dei kit per la rilevazione di anticorpi anti HIV.
 decreto:1987-03-04;145,live,Norme concernenti l'armamento degli appartenenti alla polizia municipale ai quali e' conferita la qualita' di agente di pubblica sicurezza.
+decreto:1987-03-16;104,live,Ripartizione della materia prima tra le industrie di trasformazione ai sensi dell'art. 1 del regolamento CEE n. 1320/85 nella campagna di trasformazione del pomodoro da industria 1987-88 e disposizioni sulla contrattazione.
 decreto:1987-03-16;192,live,"Applicazione del decreto del Presidente della Repubblica 12 agosto 1975, n. 974, contenente norme per la protezione delle nuove varieta' vegetali, ad altri generi e specie botanici."
 decreto:1987-03-17;229,live,"Disposizioni applicative del regolamento CEE n. 2358/71 del Consiglio del 26 ottobre 1971, relativo all'organizzazione comune dei mercati nel settore delle sementi, per la campagna di commercializzazione 1987-88."
 decreto:1987-03-31;486,live,"Condizioni e procedure per la concessione delle agevolazioni di cui all'art. 70 del testo unico delle leggi sul Mezzogiorno, approvato con decreto del Presidente della Repubblica 6 marzo 1978, n. 218, e successive modificazioni ed integrazioni."
@@ -8713,6 +8720,7 @@ decreto:1995-05-11;588,live,Regolamento di disciplina dei termini e delle modali
 decreto:1995-05-15;283,live,Regolamento recante aggiornamento del decreto ministeriale 31 marzo 1965 concernente la disciplina degli additivi alimentari consentiti nella preparazione e per la conservazione delle sostanze alimentari e del decreto ministeriale 22 dicembre 1967 concernente la disciplina dell'impiego e approvazion
 decreto:1995-05-17;322,live,Regolamento recante norme per l'impiego dei prodotti petroliferi in usi diversi dalla carburazione e dalla combustione e per l'esercizio della vigilanza fiscale sugli oli minerali non soggetti ad accisa.
 decreto:1995-05-22;431,live,"Regolamento recante norme attuative della legge 4 gennaio 1968, n. 15, con particolare riferimento all'art. 3 e ad altre disposizioni in materia di dichiarazioni sostitutive."
+decreto:1995-06-01;366,live,Regolamento recante modalita' e termini tecnici delle operazioni di collaudo per il riaccertamento della potenza effettiva dei motori per imbarcazioni da diporto.
 decreto:1995-06-13;297,live,Regolamento concernente i criteri e le modalita' di esecuzione dell'attivita' ispettiva dei servizi ispettivi centrale e compartimentali del Dipartimento del territorio.
 decreto:1995-06-19;422,live,"Regolamento recante norme di attuazione dell'art. 20 della legge 29 dicembre 1993, n. 580, concernente i criteri e le modalita' per l'iscrizione nell'elenco dei segretari generali di camere di commercio."
 decreto:1995-07-21;467,live,"Regolamento recante norme per l'estensione della tutela brevettuale di cui al decreto del Presidente della Repubblica 12 agosto 1975, n. 974, a nuovi generi e specie botanici."
@@ -9754,7 +9762,6 @@ legge:1922-12-03;1601,repealed,Concernente: Delegazione di pieni poteri al Gover
 legge:1922-12-28;1682,repealed,Sulla cedibilita' degli stipendi e delle mercedi degli impiegati e salariati dipendenti dallo Stato. (022U1682)
 legge:1923-02-18;396,repealed,Recante provvedimenti per la repressione dell'abusivo commercio di sostanze velenose aventi azione stupefacente. (023U0396)
 legge:1923-06-24;1395,live,Tutela del titolo e dell'esercizio professionale degli ingegneri e degli architetti. (023U1395)
-legge:1923-06-28;1512,repealed,"Conversione in legge, con modificazioni, del decreto Luogotenenziale 9 maggio 1918, n. 1382, che stabilisce le norme per la produzione ed il commercio del seme-bachi da seta. (023U1512)"
 legge:1923-07-12;1511,repealed,"Conversione in legge, con modificazioni, del R. decreto 11 gennaio 1923, n. 257, riguardante la costituzione del Parco nazionale d'Abruzzo. (023U1511)"
 legge:1925-06-08;969,repealed,Organizzazione della Nazione per la guerra. (025U0969)
 legge:1925-06-11;998,live,"Conversione in legge del R. decreto-legge 15 luglio 1923, n. 1717, per la riforma delle vigenti disposizioni sulla affrancazione dei canoni, censi ed altre prestazioni perpetue. (025U0998)"
@@ -9920,7 +9927,6 @@ legge:1934-04-26;653,live,Tutela del lavoro delle donne e dei fanciulli. (034U06
 legge:1934-06-07;899,repealed,Avanzamento degli ufficiali del Regio esercito. (034U0899)
 legge:1934-06-21;1093,repealed,"Modificazioni al testo unico delle leggi sullo stato dei sottufficiali del Regio esercito, approvato con R. decreto 15 settembre 1932, n. 1514, e istituzione di un ruolo di impiegati d'ordine del gruppo C per l'Amministrazione centrale della guerra. (034U1093)"
 legge:1935-01-10;112,repealed,Istituzione del libretto del lavoro. (035U0112)
-legge:1935-01-10;8,repealed,"Conversione in legge, con modificazioni, del R. decreto-legge 15 gennaio 1934, n. 56, che disciplina i rapporti di condominio sulle case. (035U0008)"
 legge:1935-04-04;454,repealed,Attribuzione al Ministero dei lavori pubblici dei servizi dipendenti dai terremoti del 28 dicembre 1908 e successivi fino al 1920. (035U0454)
 legge:1935-04-24;740,live,Costituzione del «Parco nazionale dello Stelvio». (035U0740)
 legge:1935-04-29;603,repealed,Stato di previsione della spesa del Ministero dei lavori pubblici per l'esercizio finanziario dal 1° luglio 1935 al 30 giugno 1936. (035U0603)
@@ -9937,7 +9943,6 @@ legge:1936-02-24;343,repealed,"Conversione in legge del R. decreto-legge 23 sett
 legge:1936-04-20;756,repealed,Stato di previsione della spesa del Ministero dei lavori pubblici per l'esercizio finanziario dal 1° luglio 1936 al 30 giugno 1937. (036U0756)
 legge:1936-05-25;1016,repealed,Agevolazioni tributarie per la esecuzione del piano regolatore di risanamento dei quartieri centrali e della localita' Vanzo di Padova. (036U1016)
 legge:1936-06-04;1570,repealed,"Conversione in legge del R. decreto-legge 8 febbraio 1936-XIV, n. 438, contenente norme per la disciplina degli Enti lirici e delle stagioni liriche gestite dai Comuni e dagli Enti autonomi. (036U1570)"
-legge:1936-06-08;1231,repealed,"Conversione in legge, con modificazioni, del R. decreto-legge 24 ottobre 1935-XIII, n. 1887, concernente interpretazioni e modificazioni alle leggi sulle imposte dirette, e del R. decreto-legge 13 gennaio 1936-XIV, n. 120, concernente modificazioni ed aggiunte ad alcuni articoli del R. decreto-legge"
 legge:1936-07-24;1692,repealed,"Conversione in legge, con modificazioni, del R. decreto-legge 2 gennaio 1936-XIV, n. 274, contenente norme per la vendita e la locazione degli immobili adibiti ad uso alberghiero. (036U1692)"
 legge:1936-12-26;2174,repealed,Esposizione Universale ed Internazionale indetta in Roma per l'anno 1941-XX. (036U2174)
 legge:1937-01-04;121,repealed,"Conversione in legge del R. decreto-legge 24 settembre 1936-XIV, n. 1719, recante aumento di competenze al personale statale e degli altri Enti pubblici. (037U0121)"
@@ -9998,6 +10003,7 @@ legge:1939-09-28;1822,repealed,"Disciplina degli autoservizi di linea (autolinee
 legge:1939-11-16;1823,live,Istituzione di Uffici di statistica nel Comuni con popolazione di 100.000 o piu' abitanti. (039U1823)
 legge:1939-11-23;1815,repealed,Disciplina giuridica degli studi di assistenza e di consulenza. (039U1815)
 legge:1939-11-23;1838,repealed,Concessione di un contributo straordinario per gli impianti idroelettrici da costruire in Sicilia ed in Sardegna. (039U1838)
+legge:1939-11-23;1966,live,Disciplina delle societa' fiduciarie e di revisione. (039U1966)
 legge:1939-11-27;1780,repealed,Trasformazione dell'Ente di rinascita agraria per le Tre Venezie in «Ente nazionale per le Tre Venezie». (039U1780)
 legge:1939-11-30;1873,repealed,Convenzione col Reale Automobile Circolo d'Italia per la riscossione della tassa di circolazione sugli autoveicoli (039U1873)
 legge:1939-11-30;1886,repealed,Istituzione dell'Albo nazionale degli appaltatori delle imposte di consumo. (039U1886)
@@ -12195,7 +12201,6 @@ legge:1966-08-06;636,repealed,Norme relative alle contingenti esigenze della mon
 legge:1966-08-06;637,repealed,"Ripianamento dei bilanci comunali e provinciali deficitari per gli esercizi 1966, 1967 e 1968."
 legge:1966-08-06;645,live,"Istituzione, in Cagliari, di un Laboratorio chimico compartimentale delle dogane e imposte indirette, e di una sezione saggi presso la dogana internazionale di Chiasso."
 legge:1966-08-06;652,repealed,Autorizzazione della spesa di lire 880 milioni per lo studio dei provvedimenti a difesa della citta' di Venezia ed a salvaguardia dei suoi caratteri ambientali e monumentali.
-legge:1966-09-28;749,repealed,"Conversione in legge, con modificazioni, del decreto-legge 30 luglio 1966, n. 590, recante provvedimenti a favore della citta' di Agrigento in conseguenza del movimento franoso verificatosi il 19 luglio 1966."
 legge:1966-10-04;840,live,Proroga del termine previsto dall'articolo 199 del testo unico sugli infortuni sul lavoro e disposizioni sulla tenuta dei libri paga e matricola per il settore dell'artigianato.
 legge:1966-10-04;841,live,"Cancellazione dall'elenco delle opere idrauliche di seconda categoria di un tratto di argine a destra del fiume Reno, in comune di Castelmaggiore (Bologna)."
 legge:1966-10-04;874,live,Approvazione ed esecuzione degli Scambi di Note italo-jugoslavi effettuati in Belgrado il 28 febbraio ed il 16 maggio 1964 per la proroga dell'Accordo per la pesca del 20 novembre 1958.
@@ -14983,6 +14988,7 @@ regio.decreto.legge:1933-12-13;1706,repealed,"Provvedimenti a favore delle famig
 regio.decreto.legge:1933-12-14;1773,live,Accertamento dell'idoneita' fisica della gente di mare di 1ª categoria. (033U1773)
 regio.decreto.legge:1934-01-11;38,repealed,"Variazioni allo stato di previsione dell'entrata ed a quelli della spesa di diversi Ministeri, nonche' ai bilanci di talune Aziende autonome, per l'esercizio finanziario 1933-34, ed altri indifferibili provvedimenti. (034U0038)"
 regio.decreto.legge:1934-01-15;151,repealed,Nuove norme sugli stupefacenti. (034U0151)
+regio.decreto.legge:1934-01-15;56,repealed,Disciplina dei rapporti di condominio sulle case. (034U0056)
 regio.decreto.legge:1934-01-29;454,repealed,"Norme per il disciplinamento delle mostre, fiere ed esposizioni. (034U0454)"
 regio.decreto.legge:1934-02-26;425,repealed,Misura degli assegni e delle relative percentuali di aumento al personale in servizio nei Regi uffici diplomatici e consolari all'estero. (034U0425)
 regio.decreto.legge:1934-03-03;291,repealed,Conferimento della personalita' giuridica all'Istituto Cotoniero Italiano e determinazione dei suoi compiti e degli organi e dei mezzi occorrenti per il suo funzionamento. (034U0291)
@@ -15041,6 +15047,7 @@ regio.decreto.legge:1935-09-26;1946,repealed,Riordinamento dei Consorzi provinci
 regio.decreto.legge:1935-10-04;1827,live,Perfezionamento e coordinamento legislativo della previdenza sociale. (035U1827)
 regio.decreto.legge:1935-10-04;1902,repealed,Modifiche ed integrazioni alle vigenti norme sulle indennita' al personale militare della Regia aeronautica. (035U1902)
 regio.decreto.legge:1935-10-04;1961,live,Modificazioni alle disposizioni sul reclutamento degli ufficiali e dei sottufficiali della Regia guardia di finanza. (035U1961)
+regio.decreto.legge:1935-10-24;1887,repealed,Interpretazioni e modifiche alle leggi sulle imposte dirette. (035U1887)
 regio.decreto.legge:1935-11-14;2199,repealed,Istituzione di grandi unita' della Milizia volontaria per la sicurezza nazionale ed equiparazione del servizio prestato dalle Camicie Nere nei reparti mobilitati per le esigenze delle Colonie dell'Africa Orientale al servizio prestato nel Regio esercito. (035U2199)
 regio.decreto.legge:1935-11-25;2223,repealed,"Norme interpretative e limitative alla legge 20 giugno 1935-XIII, n. 1349, che disciplina i servizi di trasporto di merci mediante autoveicoli, nonche' al R. decreto-legge 26 settembre 1935-XIII, n. 1749, concernente disposizioni in materia di tasse sugli affari. (035U2223)"
 regio.decreto.legge:1935-11-28;2397,repealed,Istituzione di un corpo di ufficiali in congedo della giustizia militare. (035U2397)

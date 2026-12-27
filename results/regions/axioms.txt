@@ -2265,6 +2265,9 @@
 'RegionGen.Targets.DL153_1980_05_07.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL153_1980_05_07.missing_exact' does not depend on any axioms
 'RegionGen.Targets.DL153_1980_05_07.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.DL285_1980_07_01.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DL285_1980_07_01.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DL285_1980_07_01.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DL693_1980_10_31.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL693_1980_10_31.missing_exact' does not depend on any axioms
 'RegionGen.Targets.DL693_1980_10_31.repealed_exact' does not depend on any axioms
@@ -2439,6 +2442,9 @@
 'RegionGen.Targets.DL832_1986_12_09.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL832_1986_12_09.missing_exact' does not depend on any axioms
 'RegionGen.Targets.DL832_1986_12_09.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.DL833_1986_12_09.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DL833_1986_12_09.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DL833_1986_12_09.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DL8_1987_01_26.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL8_1987_01_26.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.DL8_1987_01_26.missing_exact' does not depend on any axioms
@@ -2488,8 +2494,11 @@
 'RegionGen.Targets.DL443_1987_10_30.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.DL443_1987_10_30.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.DL474_1987_11_20.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DL474_1987_11_20.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.DL474_1987_11_20.missing_exact' does not depend on any axioms
 'RegionGen.Targets.DL474_1987_11_20.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.DL474_1987_11_20.commaMissing_exact' depends on axioms: [propext]
+'RegionGen.Targets.DL474_1987_11_20.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.DL534_1987_12_29.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL534_1987_12_29.missing_exact' does not depend on any axioms
 'RegionGen.Targets.DL534_1987_12_29.repealed_exact' does not depend on any axioms
@@ -2640,6 +2649,9 @@
 'RegionGen.Targets.DL108_1991_03_29.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL108_1991_03_29.missing_exact' does not depend on any axioms
 'RegionGen.Targets.DL108_1991_03_29.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.DL143_1991_05_03.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DL143_1991_05_03.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DL143_1991_05_03.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DL151_1991_05_13.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL151_1991_05_13.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.DL151_1991_05_13.missing_exact' does not depend on any axioms
@@ -2681,6 +2693,13 @@
 'RegionGen.Targets.DL393_1992_09_29.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL393_1992_09_29.missing_exact' does not depend on any axioms
 'RegionGen.Targets.DL393_1992_09_29.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.DL433_1992_11_14.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DL433_1992_11_14.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DL433_1992_11_14.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.DL2_1993_01_12.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DL2_1993_01_12.p1_wf' does not depend on any axioms
+'RegionGen.Targets.DL2_1993_01_12.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DL2_1993_01_12.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DL8_1993_01_18.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL8_1993_01_18.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.DL8_1993_01_18.missing_exact' does not depend on any axioms
@@ -2814,9 +2833,18 @@
 'RegionGen.Targets.DL516_1994_08_29.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DL516_1994_08_29.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.DL516_1994_08_29.commaRepealed_exact' depends on axioms: [propext]
+'RegionGen.Targets.DL547_1994_09_23.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DL547_1994_09_23.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DL547_1994_09_23.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DL564_1994_09_30.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL564_1994_09_30.missing_exact' does not depend on any axioms
 'RegionGen.Targets.DL564_1994_09_30.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.DL691_1994_12_19.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DL691_1994_12_19.t0_aligned' does not depend on any axioms
+'RegionGen.Targets.DL691_1994_12_19.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DL691_1994_12_19.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.DL691_1994_12_19.commaMissing_exact' depends on axioms: [propext]
+'RegionGen.Targets.DL691_1994_12_19.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.DL727_1994_12_23.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL727_1994_12_23.missing_exact' does not depend on any axioms
 'RegionGen.Targets.DL727_1994_12_23.repealed_exact' does not depend on any axioms
@@ -2874,6 +2902,12 @@
 'RegionGen.Targets.DL251_1995_06_28.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL251_1995_06_28.missing_exact' does not depend on any axioms
 'RegionGen.Targets.DL251_1995_06_28.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.DL364_1995_08_28.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DL364_1995_08_28.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DL364_1995_08_28.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.DL390_1995_09_20.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DL390_1995_09_20.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DL390_1995_09_20.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DL415_1995_10_02.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL415_1995_10_02.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.DL415_1995_10_02.missing_exact' does not depend on any axioms
@@ -2922,6 +2956,9 @@
 'RegionGen.Targets.DL517_1996_10_04.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL517_1996_10_04.missing_exact' does not depend on any axioms
 'RegionGen.Targets.DL517_1996_10_04.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.DL535_1996_10_21.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DL535_1996_10_21.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DL535_1996_10_21.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DL536_1996_10_21.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL536_1996_10_21.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.DL536_1996_10_21.missing_exact' does not depend on any axioms
@@ -2999,7 +3036,11 @@
 'RegionGen.Targets.DL6_1998_01_30.p1_wf' does not depend on any axioms
 'RegionGen.Targets.DL6_1998_01_30.missing_exact' does not depend on any axioms
 'RegionGen.Targets.DL6_1998_01_30.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.DL6_1998_01_30.commaMissing_0' depends on axioms: [propext]
+'RegionGen.Targets.DL6_1998_01_30.commaMissing_1' depends on axioms: [propext]
 'RegionGen.Targets.DL6_1998_01_30.commaMissing_exact' depends on axioms: [propext]
+'RegionGen.Targets.DL6_1998_01_30.commaRepealed_0' depends on axioms: [propext]
+'RegionGen.Targets.DL6_1998_01_30.commaRepealed_1' depends on axioms: [propext]
 'RegionGen.Targets.DL6_1998_01_30.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.DL23_1998_02_17.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL23_1998_02_17.missing_exact' does not depend on any axioms
@@ -3249,6 +3290,10 @@
 'RegionGen.Targets.DL144_2005_07_27.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DL144_2005_07_27.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.DL144_2005_07_27.commaRepealed_exact' depends on axioms: [propext]
+'RegionGen.Targets.DL182_2005_09_09.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DL182_2005_09_09.p1_wf' does not depend on any axioms
+'RegionGen.Targets.DL182_2005_09_09.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DL182_2005_09_09.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DL203_2005_09_30.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL203_2005_09_30.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.DL203_2005_09_30.p1_wf' does not depend on any axioms
@@ -3260,8 +3305,11 @@
 'RegionGen.Targets.DL250_2005_12_05.missing_exact' does not depend on any axioms
 'RegionGen.Targets.DL250_2005_12_05.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DL273_2005_12_30.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DL273_2005_12_30.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.DL273_2005_12_30.missing_exact' does not depend on any axioms
 'RegionGen.Targets.DL273_2005_12_30.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.DL273_2005_12_30.commaMissing_exact' depends on axioms: [propext]
+'RegionGen.Targets.DL273_2005_12_30.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.DL1_2006_01_03.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL1_2006_01_03.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.DL1_2006_01_03.missing_exact' does not depend on any axioms
@@ -3382,6 +3430,9 @@
 'RegionGen.Targets.DL158_2008_10_20.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL158_2008_10_20.missing_exact' does not depend on any axioms
 'RegionGen.Targets.DL158_2008_10_20.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.DL171_2008_11_03.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DL171_2008_11_03.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DL171_2008_11_03.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DL172_2008_11_06.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL172_2008_11_06.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.DL172_2008_11_06.missing_exact' does not depend on any axioms
@@ -3951,6 +4002,12 @@
 'RegionGen.Targets.DL87_2018_07_12.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DL87_2018_07_12.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.DL87_2018_07_12.commaRepealed_exact' depends on axioms: [propext]
+'RegionGen.Targets.DL91_2018_07_25.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DL91_2018_07_25.t0_aligned' does not depend on any axioms
+'RegionGen.Targets.DL91_2018_07_25.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DL91_2018_07_25.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.DL91_2018_07_25.commaMissing_exact' depends on axioms: [propext]
+'RegionGen.Targets.DL91_2018_07_25.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.DL109_2018_09_28.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL109_2018_09_28.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.DL109_2018_09_28.missing_exact' does not depend on any axioms
@@ -4220,6 +4277,13 @@
 'RegionGen.Targets.DL152_2021_11_06.repealed_exact' does not depend on any axioms
 'RegionGen.Targets.DL152_2021_11_06.commaMissing_exact' depends on axioms: [propext]
 'RegionGen.Targets.DL152_2021_11_06.commaRepealed_exact' depends on axioms: [propext]
+'RegionGen.Targets.DL221_2021_12_24.p0_wf' does not depend on any axioms
+'RegionGen.Targets.DL221_2021_12_24.t0_aligned' does not depend on any axioms
+'RegionGen.Targets.DL221_2021_12_24.p1_wf' does not depend on any axioms
+'RegionGen.Targets.DL221_2021_12_24.missing_exact' does not depend on any axioms
+'RegionGen.Targets.DL221_2021_12_24.repealed_exact' does not depend on any axioms
+'RegionGen.Targets.DL221_2021_12_24.commaMissing_exact' depends on axioms: [propext]
+'RegionGen.Targets.DL221_2021_12_24.commaRepealed_exact' depends on axioms: [propext]
 'RegionGen.Targets.DL228_2021_12_30.p0_wf' does not depend on any axioms
 'RegionGen.Targets.DL228_2021_12_30.t0_aligned' does not depend on any axioms
 'RegionGen.Targets.DL228_2021_12_30.p1_wf' does not depend on any axioms
