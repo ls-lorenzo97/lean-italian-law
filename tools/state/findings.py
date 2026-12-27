@@ -94,7 +94,6 @@ sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import index as ixm  # noqa: E402
 import refs  # noqa: E402
-from actref import _ACT, _from_match  # noqa: E402
 from desig import show_comma  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -382,47 +381,19 @@ def timing_of(res: str, citing_date: str, rdate, confirmed: bool, inserted: bool
     return ""
 
 
-_BY = re.compile(r"\b(?:DAL|DALLA|DALL['’]|DAGLI|DALLO)\s*", re.I)
 _LAPSE_DAYS = 60  # a decree-law not converted within 60 days of publication lapses (Cost. art. 77)
-
-
-_MONTHS = {m: i + 1 for i, m in enumerate(
-    "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split())}
-_DATE_N = re.compile(r"(\d{1,2})[°º]?\s+(%s)\s+(\d{4})\s*,?\s*n\.\s*(\d+)" % "|".join(_MONTHS), re.I)
-_CONFIRMED = re.compile(r"\bHA\s+CONFERMATO\s+L['\u2019]\s*ABROGAZIONE", re.I)
 
 
 REPEALER_HOOK = None  # tools/regions/region_findings.py: the notes of the regional sources
 
 
 def repealer(note: str):
-    """(key or None, date or None, confirmed) for the act a stub note names: "ARTICOLO ABROGATO DAL
-    D.LGS. 31 LUGLIO 2020, N. 101", or "IL D.LGS. 24 MARZO 2025, N. 33 HA CONFERMATO L'ABROGAZIONE"
-    (confirmed: the repeal itself may be older)."""
+    """(key or None, date or None, confirmed) for the act a stub note names (refs.repealing_act)."""
     if REPEALER_HOOK is not None:
         r = REPEALER_HOOK(note)
         if r is not None:
             return r
-    note = refs.note_text(note)
-    confirmed = bool(_CONFIRMED.search(note))
-    m = _BY.search(note)
-    start = m.end() if m and not confirmed else 0
-    a = _ACT.search(note, start)
-    if a and a.start() - start < 40:
-        aid = _from_match(a)
-        k = refs.resolve_key(aid.kind, aid.date, aid.year, aid.number)
-        if k:
-            return k, refs.IX["acts"][k].date, confirmed
-        if aid.date:
-            return None, aid.date, confirmed
-    if not m and not confirmed:
-        return None, None, False
-    dn = _DATE_N.search(note, start)  # "DAL D. M. 30 APRILE 1999, N. 224", "DAL DECRETO 21 DICEMBRE 2010, N. 258"
-    if not dn or dn.start() - start > 40:
-        return None, None, confirmed
-    date = "%s-%02d-%02d" % (dn.group(3), _MONTHS[dn.group(2).lower()], int(dn.group(1)))
-    ks = refs.IX["by_dn"].get((date, dn.group(4)), [])
-    return (ks[0] if len(ks) == 1 else None), date, confirmed
+    return refs.repealing_act(note)
 
 
 def add_days(date: str, n: int) -> str:

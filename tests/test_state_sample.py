@@ -205,7 +205,10 @@ def test_the_state_page_counts_the_rows_set_apart_and_the_rows_gone_each_on_its_
     # two rows went to the expired tier and two are no longer findings: four of the six left the fault tier
     assert "have taken 2 of the 6 rows out of the fault tier: 1 confirmed (obsolete), 1 false positive (spent); 1 of them confirmed." in text
     assert "2 more rows are no longer among the findings, as the tools no longer report them: 1 confirmed, 1 false positive (misread)." in text
-    assert "(33.3% of the sample, against" in text and "the share among the 2 rows left" in text
+    assert "(33.3% of the sample)" in text and "the share among the 2 rows left" in text
+    # the size of the tier now does not say how much of the population left it, as rows have come in too: those
+    # could not be drawn, so they are in the total and not in the estimate
+    assert "of the tier)" not in text and "Rows that entered the tier after the draw could not be drawn" in text
     one = " ".join(report.now_block(_now({1: "fault", 2: "expired", 3: "expired", 5: "fault", 6: "fault"})))
     assert "have taken 2 of the 6 rows out" in one
     assert "1 more row is no longer among the findings, as the tools no longer report it: 1 false positive (misread)." in one

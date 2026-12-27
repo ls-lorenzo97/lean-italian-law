@@ -170,7 +170,7 @@ index,act,status,note
 168,decreto.del.presidente.della.repubblica:1972-10-26;650,live,
 169,decreto.del.presidente.della.repubblica:1972-12-30;1035,live,
 170,decreto.del.presidente.della.repubblica:1972-12-30;1036,repealed,"PROVVEDIMENTO ABROGATO DAL D.P.R. 8 GIUGNO 2001, N. 327"
-171,decreto.del.presidente.della.repubblica:1973-01-23;43,repeal-listed,classe 3
+171,decreto.del.presidente.della.repubblica:1973-01-23;43,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 26 SETTEMBRE 2024, N. 141 PROVVEDIMENTO ABROGATO DAL D.LGS. 26 SETTEMBRE 2024, N. 141"
 172,decreto.del.presidente.della.repubblica:1973-02-01;49,live,
 173,decreto.del.presidente.della.repubblica:1973-04-16;537,live,
 174,decreto.del.presidente.della.repubblica:1973-09-29;597,live,
@@ -408,7 +408,7 @@ index,act,status,note
 406,decreto.del.presidente.della.repubblica:1999-12-21;551,live,
 407,decreto.del.presidente.della.repubblica:1999-12-21;554,repealed,"PROVVEDIMENTO ABROGATO DAL D.P.R. 5 OTTOBRE 2010, N. 207"
 408,decreto.del.presidente.della.repubblica:1999-12-30;536,live,
-409,decreto.del.presidente.della.repubblica:2000-01-25;34,repeal-listed,classe 3
+409,decreto.del.presidente.della.repubblica:2000-01-25;34,repealed,"PROVVEDIMENTO ABROGATO DAL D.P.R. 5 OTTOBRE 2010, N. 207"
 410,decreto.del.presidente.della.repubblica:2000-02-10;361,live,
 411,decreto.del.presidente.della.repubblica:2000-04-07;118,live,
 412,decreto.del.presidente.della.repubblica:2000-04-07;121,live,
@@ -584,7 +584,7 @@ index,act,status,note
 582,decreto.legge:1981-11-26;678,live,
 583,decreto.legge:1981-12-22;786,live,
 584,decreto.legge:1981-12-22;791,live,
-585,decreto.legge:1981-12-30;801,repeal-listed,classe 3
+585,decreto.legge:1981-12-30;801,repealed,"IL D.L. 25 GIUGNO 2008, N. 112, CONVERTITO CON MODIFICAZIONI DALLA L. 6 AGOSTO 2008, N. 133, HA CONFERMATO L'ABROGAZIONE DEL PRESENTE PROVVEDIMENTO"
 586,decreto.legge:1982-01-23;9,live,
 587,decreto.legge:1982-01-25;16,live,
 588,decreto.legge:1982-02-27;57,live,
@@ -600,7 +600,7 @@ index,act,status,note
 598,decreto.legge:1983-09-12;463,live,
 599,decreto.legge:1983-10-18;568,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 25 GIUGNO 2008, N.112, CONVERTITO, CON MODIFICAZIONI, DALLA L. 6 AGOSTO 2008, N. 133 ."
 600,decreto.legge:1984-02-28;19,live,
-601,decreto.legge:1984-05-26;159,repeal-listed,classe 3
+601,decreto.legge:1984-05-26;159,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 9 FEBBRAIO 2012, N. 5, CONVERTITO CON MODIFICAZIONI DALLA L. 4 APRILE 2012, N. 35"
 602,decreto.legge:1984-08-29;528,live,
 603,decreto.legge:1984-10-30;726,live,
 604,decreto.legge:1985-01-11;2,live,
@@ -729,7 +729,7 @@ index,act,status,note
 727,decreto.legge:1995-01-31;26,live,
 728,decreto.legge:1995-02-08;32,live,
 729,decreto.legge:1995-02-23;41,live,
-730,decreto.legge:1995-03-17;79,repeal-listed,classe 3
+730,decreto.legge:1995-03-17;79,repealed,"IL D. LGS. 3 APRILE 2006, N. 152, HA CONFERMATO L' ABROGAZIONE DELL'INTERO PROVVEDIMENTO"
 731,decreto.legge:1995-03-29;96,live,
 732,decreto.legge:1995-03-29;97,live,
 733,decreto.legge:1995-04-01;98,live,
@@ -763,8 +763,8 @@ index,act,status,note
 761,decreto.legge:1996-12-31;669,live,
 762,decreto.legge:1997-03-25;67,live,
 763,decreto.legge:1997-03-28;79,live,
-764,decreto.legge:1997-05-19;130,repeal-listed,classe 3
-765,decreto.legge:1997-10-27;364,repeal-listed,classe 3
+764,decreto.legge:1997-05-19;130,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 9 FEBBRAIO 2012, N. 5, CONVERTITO CON MODIFICAZIONI DALLA L. 4 APRILE 2012, N. 35"
+765,decreto.legge:1997-10-27;364,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 9 FEBBRAIO 2012, N. 5, CONVERTITO CON MODIFICAZIONI DALLA L. 4 APRILE 2012, N. 35"
 766,decreto.legge:1997-12-01;411,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 28 MARZO 2003, N. 49, CONVERTITO CON MODIFICAZIONI DALLA L. 30 MAGGIO 2003, N. 119"
 767,decreto.legge:1997-12-30;457,live,
 768,decreto.legge:1998-01-20;4,live,
@@ -1083,7 +1083,7 @@ index,act,status,note
 1081,decreto.legislativo:1991-08-08;258,live,
 1082,decreto.legislativo:1991-11-23;391,live,
 1083,decreto.legislativo:1991-11-23;392,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 23 MAGGIO 2011, N. 79"
-1084,decreto.legislativo:1991-12-19;406,repeal-listed,classe 3
+1084,decreto.legislativo:1991-12-19;406,repealed,"IL D.L. 25 GIUGNO 2008, N. 112, CONVERTITO, CON MODIFICAZIONI, DALLA L. 6 AGOSTO 2008, N. 133 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE PROVVEDIMENTO"
 1085,decreto.legislativo:1992-01-15;48,repealed,"IL D.L. 25 GIUGNO 2008, N. 112, CONVERTITO CON MODIFICAZIONI DALLA L. 6 AGOSTO 2008, N. 133 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE PROVVEDIMENTO"
 1086,decreto.legislativo:1992-01-23;31,live,
 1087,decreto.legislativo:1992-01-25;105,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 8 OTTOBRE 2011, N. 176"
@@ -1141,7 +1141,7 @@ index,act,status,note
 1139,decreto.legislativo:1994-06-30;479,live,
 1140,decreto.legislativo:1994-07-13;480,live,
 1141,decreto.legislativo:1994-08-08;490,live,
-1142,decreto.legislativo:1994-09-19;626,repeal-listed,classe 3
+1142,decreto.legislativo:1994-09-19;626,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 9 APRILE 2008, N. 81"
 1143,decreto.legislativo:1994-12-19;758,live,
 1144,decreto.legislativo:1995-02-25;77,live,
 1145,decreto.legislativo:1995-03-17;111,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 6 SETTEMBRE 2005, N. 206"
@@ -1317,7 +1317,7 @@ index,act,status,note
 1315,decreto.legislativo:2002-04-05;77,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 6 MARZO 2017, N. 40"
 1316,decreto.legislativo:2002-04-23;110,live,
 1317,decreto.legislativo:2002-08-02;220,live,
-1318,decreto.legislativo:2002-08-20;190,repeal-listed,classe 3
+1318,decreto.legislativo:2002-08-20;190,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 12 APRILE 2006, N. 163"
 1319,decreto.legislativo:2002-09-04;198,live,
 1320,decreto.legislativo:2002-09-20;229,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 9 NOVEMBRE 2007, N. 206"
 1321,decreto.legislativo:2002-10-09;231,live,
@@ -1409,7 +1409,7 @@ index,act,status,note
 1407,decreto.legislativo:2006-04-06;193,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 7 DICEMBRE 2023, N. 218"
 1408,decreto.legislativo:2006-04-10;195,live,
 1409,decreto.legislativo:2006-04-11;198,live,
-1410,decreto.legislativo:2006-04-12;163,repeal-listed,classe 3
+1410,decreto.legislativo:2006-04-12;163,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 18 APRILE 2016, N. 50"
 1411,decreto.legislativo:2006-04-12;170,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 23 GIUGNO 2011, N. 118, COME MODIFICATO DAL D.LGS. 10 AGOSTO 2014, N. 126"
 1412,decreto.legislativo:2006-04-24;219,live,
 1413,decreto.legislativo:2006-04-29;217,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 29 APRILE 2010, N. 75"
@@ -11784,7 +11784,7 @@ L'entrata in vigore dell'articolo 63 è stata differita inizialmente dall'artico
 11460,legge.regionale.umbria:2026-05-18;8,live,
 11461,legge:1865-03-20;2248,live,
 11462,legge:1865-06-25;2359,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 25 GIUGNO 2008, N. 112, CONVERTITO CON MODIFICAZIONI DALLA L. 6 AGOSTO 2008, N. 133"
-11463,legge:1886-03-01;3682,repeal-listed,classe 3
+11463,legge:1886-03-01;3682,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 22 DICEMBRE 2008, N. 200, CONVERTITO CON MODIFICAZIONI DALLA L. 18 FEBBRAIO 2009, N. 9"
 11464,legge:1886-04-15;3818,live,
 11465,legge:1890-07-17;6972,live,
 11466,legge:1904-06-30;293,live,
@@ -11820,7 +11820,7 @@ L'entrata in vigore dell'articolo 63 è stata differita inizialmente dall'artico
 11496,legge:1938-04-07;475,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 25 GIUGNO 2008, N. 112, CONVERTITO CON MODIFICAZIONI DALLA L. 6 AGOSTO 2008, N. 133"
 11497,legge:1938-04-11;498,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 25 GIUGNO 2008, N. 112, CONVERTITO CON MODIFICAZIONI DALLA L. 6 AGOSTO 2008, N. 133"
 11498,legge:1938-04-11;612,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 25 GIUGNO 2008, N. 112, CONVERTITO CON MODIFICAZIONI DALLA L. 6 AGOSTO 2008, N. 133"
-11499,legge:1939-06-01;1089,repeal-listed,classe 3
+11499,legge:1939-06-01;1089,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 22 DICEMBRE 2008, N. 200, CONVERTITO CON MODIFICAZIONI DALLA L. 18 FEBBRAIO 2009, N. 9"
 11500,legge:1939-06-16;1111,live,
 11501,legge:1939-06-16;942,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 25 GIUGNO 2008, N. 112, CONVERTITO CON MODIFICAZIONI DALLA L. 6 AGOSTO 2008, N. 133"
 11502,legge:1939-06-22;1239,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 21 GIUGNO 2013, N. 69, CONVERTITO CON MODIFICAZIONI DALLA L. 9 AGOSTO 2013, N. 98"
@@ -12407,7 +12407,7 @@ L'entrata in vigore dell'articolo 63 è stata differita inizialmente dall'artico
 12083,legge:1981-08-05;503,live,
 12084,legge:1981-09-23;533,live,
 12085,legge:1981-10-06;568,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 25 GIUGNO 2008, N.112, CONVERTITO, CON MODIFICAZIONI, DALLA L. 6 AGOSTO 2008, N. 133"
-12086,legge:1981-10-15;590,repeal-listed,classe 3
+12086,legge:1981-10-15;590,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 29 MARZO 2004, N. 102"
 12087,legge:1981-11-14;648,repealed,"PROVVEDIMENTO ABROGATO DALLA L. 11 OTTOBRE 1990, N. 292"
 12088,legge:1981-11-18;659,live,
 12089,legge:1981-11-24;689,live,
@@ -12748,7 +12748,7 @@ L'entrata in vigore dell'articolo 63 è stata differita inizialmente dall'artico
 12424,legge:1994-01-28;84,live,
 12425,legge:1994-01-28;85,live,
 12426,legge:1994-01-31;97,live,
-12427,legge:1994-02-11;109,repeal-listed,classe 3
+12427,legge:1994-02-11;109,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 12 APRILE 2006, N. 163"
 12428,legge:1994-02-14;124,live,
 12429,legge:1994-02-22;146,live,
 12430,legge:1994-03-08;203,live,
