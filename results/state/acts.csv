@@ -7799,12 +7799,14 @@ decreto.legislativo:2006-04-05;160,live,"Nuova disciplina dell'accesso in magist
 decreto.legislativo:2006-04-05;190,live,"Disciplina sanzionatoria per le violazioni del regolamento (CE) n. 178/2002 che stabilisce i principi e i requisiti generali della legislazione alimentare, istituisce l'Autorita' europea per la sicurezza alimentare e fissa procedure nel settore della sicurezza alimentare."
 decreto.legislativo:2006-04-06;164,live,"Riordino della disciplina del reclutamento dei professori universitari, a norma dell'articolo 1, comma 5 della legge 4 novembre 2005, n. 230."
 decreto.legislativo:2006-04-06;193,repealed,Attuazione della direttiva 2004/28/CE recante codice comunitario dei medicinali veterinari.
+decreto.legislativo:2006-04-10;195,live,Attuazione della direttiva 2003/10/CE relativa all'esposizione dei lavoratori ai rischi derivanti dagli agenti fisici (rumore).
 decreto.legislativo:2006-04-11;198,live,"Codice delle pari opportunita' tra uomo e donna, a norma dell'articolo 6 della legge 28 novembre 2005, n. 246."
 decreto.legislativo:2006-04-12;163,repealed,"Codice dei contratti pubblici relativi a lavori, servizi e forniture in attuazione delle direttive 2004/17/CE e 2004/18/CE."
 decreto.legislativo:2006-04-12;168,live,Norme di attuazione dello Statuto speciale della regione Trentino-Alto Adige in materia di controlli igienico-sanitari sulle merci all'importazione ed assistenza sanitaria negli istituti penitenziari.
 decreto.legislativo:2006-04-24;219,live,Attuazione della direttiva 2001/83/CE (e successive direttive di modifica) relativa ad un codice comunitario concernente i medicinali per uso umano ((...)).
 decreto.legislativo:2006-04-29;217,repealed,Revisione della disciplina in materia di fertilizzanti.
 decreto.legislativo:2006-07-25;240,live,"Individuazione delle competenze dei magistrati capi e dei dirigenti amministrativi degli uffici giudiziari nonche' decentramento su base regionale di talune competenze del Ministero della giustizia, a norma degli articoli 1, comma 1, lettera a), e 2, comma 1, lettere s) e t) e 12, della legge 25 lug"
+decreto.legislativo:2006-07-25;257,live,Attuazione della direttiva 2003/18/CE relativa alla protezione dei lavoratori dai rischi derivanti dall'esposizione all'amianto durante il lavoro.
 decreto.legislativo:2006-10-05;264,live,Attuazione della direttiva 2004/54/CE in materia di sicurezza per le gallerie della rete stradale transeuropea.
 decreto.legislativo:2006-12-15;307,live,"Riassetto normativo in materia di gestione amministrativa e contabile degli Uffici all'estero del Ministero degli affari esteri, a norma dell'articolo 4 della legge 28 novembre 2005, n. 246."
 decreto.legislativo:2007-01-08;3,live,Attuazione della direttiva 2003/109/CE relativa allo status di cittadini di Paesi terzi soggiornanti di lungo periodo.
@@ -11125,6 +11127,7 @@ legge:1956-12-19;1442,live,"Modificazioni alla legge 18 ottobre 1951, n. 1128, s
 legge:1956-12-19;1447,live,"Modifiche alla legge 1 gennaio 1886, n. 3620, relativa all'esecuzione della Convenzione internazionale per la protezione dei cavi telegrafici sottomarini, conclusa a Parigi il 14 marzo 1884."
 legge:1956-12-22;1589,repealed,Istituzione del Ministero delle partecipazioni statali.
 legge:1956-12-23;1417,live,Ordinamento delle carriere e statuto del personale dell'Amministrazione autonoma dei monopoli di Stato.
+legge:1956-12-23;1526,live,Difesa della genuinita' del burro.
 legge:1956-12-27;1413,repealed,Revisione delle tasse di concessione governativa in materia di abbonamenti alle trasmissioni televisive.
 legge:1956-12-27;1423,repealed,Misure di prevenzione nei confronti delle persone pericolose per la sicurezza e per la pubblica moralita'.
 legge:1956-12-27;1444,live,Disposizioni per l'aumento degli organici della magistratura e delle cancellerie e segreterie giudiziarie e per la istituzione del ruolo del personale di dattilografia negli uffici giudiziari.
@@ -14473,6 +14476,7 @@ legge:2025-05-15;76,live,"Disposizioni per la partecipazione dei lavoratori alla
 legge:2025-06-13;91,live,Delega al Governo per il recepimento delle direttive europee e l'attuazione di altri atti dell'Unione europea - Legge di delegazione europea 2024. (25G00097)
 legge:2025-09-23;132,repeal-listed,Disposizioni e deleghe al Governo in materia di intelligenza artificiale. (25G00143)
 legge:2025-11-10;167,live,"Misure per la semplificazione normativa e il miglioramento della qualita' della normazione e deleghe al Governo per la semplificazione, il riordino e il riassetto in determinate materie. (25G00174)"
+legge:2025-12-02;182,live,Disposizioni per la semplificazione e la digitalizzazione dei procedimenti in materia di attivita' economiche e di servizi a favore dei cittadini e delle imprese. (25G00190)
 legge:2025-12-30;199,live,Bilancio di previsione dello Stato per l'anno finanziario 2026 e bilancio pluriennale per il triennio 2026-2028. (25G00212)
 legge:2026-01-26;14,live,"Modifiche al decreto legislativo 24 giugno 2003, n. 209, e altre disposizioni in materia di cancellazione dai pubblici registri dei veicoli fuori uso sottoposti a fermo amministrativo. (26G00026)"
 legge:2026-03-11;34,live,Legge annuale sulle piccole e medie imprese. (26G00050)

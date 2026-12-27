@@ -7,10 +7,10 @@ open ItLaw ItLaw.Checks Gen GenChecks
 
 namespace GenChecks.CommaRefs.Cpost
 
-def refs0 : List CommaRef := [⟨1879, 13, 10, ⟨11, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨1880, 13, 10, ⟨11, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨1881, 13, 10, ⟨11, 0, 0, 0⟩, ⟨3, 0⟩, false⟩,
-  ⟨1882, 13, 10, ⟨11, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨1883, 13, 10, ⟨11, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨1884, 13, 10, ⟨11, 0, 0, 0⟩, ⟨6, 0⟩, false⟩,
-  ⟨1885, 13, 175, ⟨176, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨1886, 13, 247, ⟨247, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨1887, 13, 343, ⟨343, 0, 0, 0⟩, ⟨4, 0⟩, false⟩,
-  ⟨1888, 13, 343, ⟨343, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨1889, 13, 347, ⟨347, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
+def refs0 : List CommaRef := [⟨1880, 13, 10, ⟨11, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨1881, 13, 10, ⟨11, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨1882, 13, 10, ⟨11, 0, 0, 0⟩, ⟨3, 0⟩, false⟩,
+  ⟨1883, 13, 10, ⟨11, 0, 0, 0⟩, ⟨4, 0⟩, false⟩, ⟨1884, 13, 10, ⟨11, 0, 0, 0⟩, ⟨5, 0⟩, false⟩, ⟨1885, 13, 10, ⟨11, 0, 0, 0⟩, ⟨6, 0⟩, false⟩,
+  ⟨1886, 13, 175, ⟨176, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨1887, 13, 247, ⟨247, 0, 0, 0⟩, ⟨3, 0⟩, false⟩, ⟨1888, 13, 343, ⟨343, 0, 0, 0⟩, ⟨4, 0⟩, false⟩,
+  ⟨1889, 13, 343, ⟨343, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨1890, 13, 347, ⟨347, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]
 
 /-- These references name a comma their article does not have. -/
 theorem missing0 : missingComma corpus tables refs0 = [] := by decide +kernel
@@ -19,6 +19,6 @@ theorem missing0 : missingComma corpus tables refs0 = [] := by decide +kernel
 theorem repealed0 : toRepealedComma corpus tables refs0 = [] := by decide +kernel
 
 /-- The check does not judge these: repealed article or comma count not trusted. -/
-theorem notLanded0 : notLanded corpus tables refs0 = [1889] := by decide +kernel
+theorem notLanded0 : notLanded corpus tables refs0 = [1890] := by decide +kernel
 
 end GenChecks.CommaRefs.Cpost
