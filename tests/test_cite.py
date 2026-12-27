@@ -650,3 +650,9 @@ def test_the_ordinal_of_a_comma_is_not_an_article():
 
 def test_an_article_written_with_a_slash_before_bis_is_the_bis():
     assert [tuple(c["article"])[:2] for c in extract("gli articoli 36 e 36/bis del presente codice", "cc")] == [(36, 0), (36, 2)]
+
+
+def test_comma_01_is_not_given_as_comma_1():
+    for words, comma in (("comma 1", 1), ("comma 10", 10), ("comma 01", None), ("commi 01 e 2", None), ("01 comma", None)):
+        assert [(tuple(c["article"])[0], c["comma"]) for c in extract(f"di cui all'articolo 135, {words}, del codice penale",
+                                                                      "cc")] == [(135, comma)], words

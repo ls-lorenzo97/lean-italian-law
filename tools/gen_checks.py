@@ -26,7 +26,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate as G  # noqa: E402
 from commi import amends_other_text, comma_table, extract_comma_refs, predates_target, subsidiary_act, table_certain  # noqa: E402
-from desig import RANK_NAME, show  # noqa: E402
+from desig import show, show_comma  # noqa: E402
 from textchecks import MONTHS, blank_old_words, date_valid, find_dates, find_deadlines, find_repeats, lower_word  # noqa: E402
 
 ROOT = G.ROOT
@@ -336,7 +336,7 @@ def main(argv: list) -> None:
             t = acts[r["target"]]
             rows.append([r["id"], kind[r["id"]], "proved", r["kind"], "yes" if r["ranged"] else "no", r["citing_act"],
                          r["citing_label"], r["citing_urn"], t["ctx"], show(r["d"]),
-                         str(r["c"][0]) + (f"-{RANK_NAME.get(r['c'][1], r['c'][1])}" if r["c"][1] else ""),
+                         show_comma(r["c"]),
                          len(tables[r["target"]][r["pos"]][2]), " ".join(r["text"].split())])
     write_csv(os.path.join(RESULTS, "comma-faults.csv"),
               ["id", "kind", "basis", "reference", "via_range", "citing_act", "citing_article", "citing_urn",

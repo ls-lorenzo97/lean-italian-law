@@ -20,8 +20,9 @@ and writes data/model/state/index.pkl:
   by_kyn[(kind, year, number)]    -> [key, ...]
 
 A designation is a tuple (num, latin rank, dot, slash), as tools/desig.py
-reads it; comma designations are (num, latin rank). Articles whose number
-cannot be read are left out of the designation map but counted in order.
+reads it; comma designations are (num, latin rank), and comma 01 is (0, 1)
+(desig.parse_comma). Articles whose number cannot be read are left out of the
+designation map but counted in order.
 """
 import glob
 import gzip
@@ -35,14 +36,14 @@ from typing import NamedTuple
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from desig import LATIN, parse_desig  # noqa: E402
+from desig import COMMA_NUM, parse_comma, parse_desig  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 MODEL = os.path.join(ROOT, "data", "model", "state")
 INDEX = os.path.join(MODEL, "index.pkl")
 
 LAPSED = re.compile(r"DECRETO\s+DECADUTO|DECRETO-LEGGE\s+DECADUTO|NON\s+CONVERTITO|DECADUT[OA]\s+PER\s+MANCATA\s+CONVERSIONE", re.I)
-_COMMA = re.compile(r"^\(*\s*(\d+)(?:[\s\-]*([a-z]+))?\s*\.", re.I)
+_COMMA = re.compile(rf"^\(*\s*({COMMA_NUM})(?:[\s\-]*([a-z]+))?\s*\.", re.I)
 
 
 class Act(NamedTuple):
@@ -76,19 +77,15 @@ def loose_designations(parts: list) -> frozenset:
 
 
 def comma_desig(c: dict):
-    """(num, rank) of a comma from its printed number "2-bis." or its eId "...__para_2-bis"."""
+    """(num, rank) of a comma from its printed number "2-bis." or its eId "...__para_2-bis", None for one the
+    pair cannot hold (desig.parse_comma)."""
     m = _COMMA.match(c.get("n") or "") or (None if c.get("n") else _COMMA.match(c.get("t") or ""))
     if not m:
         m2 = re.search(r"__para_(\d+)(?:-([a-z]+))?$", c.get("e") or "")
         if not m2:
             return None
-        num, lat = m2.groups()
-    else:
-        num, lat = m.groups()
-    rank = LATIN.get((lat or "").lower(), 1) if lat else 1
-    if lat and (lat or "").lower() not in LATIN:
-        return None
-    return (int(num), rank)
+        m = m2
+    return parse_comma(*m.groups())
 
 
 def article_map(articles: list) -> dict:

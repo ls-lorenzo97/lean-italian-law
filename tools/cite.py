@@ -197,16 +197,20 @@ _COMMA_WORDS = re.compile(rf"\b({_ORD})(?:{_AND}(?:{_ORD}))*\s+comm[ai]\b|\bcomm
 _COMMA_SIGNS = re.compile(rf"\b(?:(\d+){_SIGN}(?:{_AND}{_ORDINAL})*\s*{_COMMA_WORD}|(?={_PLAIN})(\d+))", re.I)
 
 
+def _plain(num: str):
+    return None if num.startswith("0") else int(num)
+
+
 def _comma(gap: str):
     """The comma the qualifiers name. Of several ("commi 2 e 3", "secondo e terzo comma", "2° e 3° comma") it is
-    the first, however they are written (#27)."""
+    the first, however they are written (#27). None for comma 01: a number alone cannot tell it from comma 1."""
     m = re.search(r"\b(?:comma|commi)\s+(\d+)", gap, re.I)
     if m:
-        return int(m.group(1))
+        return _plain(m.group(1))
     m = _COMMA_WORDS.search(gap)
     s = _COMMA_SIGNS.search(gap)
     if s and (not m or s.start() < m.start()):
-        return int(s.group(1) or s.group(2))
+        return _plain(s.group(1) or s.group(2))
     if m:
         return ORD[(m.group(1) or m.group(2)).lower()]
     return None
@@ -354,7 +358,7 @@ def note_spans(text: str) -> list:
 # della legge ...") to these words, in one sentence or list item: the old articles are gone by
 # design, the new provision named after the words is a live reference. "Le facolta' previste
 # dall'articolo 1389 ... si intendono riferite al Ministro" adapts a rule; it redirects nothing.
-_FIRST_COMMA = re.compile(r"^\s*1\.\s", re.M)
+_FIRST_COMMA = re.compile(r"^\s*0?1\.\s", re.M)
 _REDIRECT = re.compile(r"(?:\bsi\s+|\bs['\u2019]\s*)intend(?:e|ono)\s+(?:\w+\s+){0,2}?(?:riferit|fatt|effettuat|operat)[oaie]\b"
                        r"|\bintendersi\s+(?:\w+\s+){0,2}?(?:riferit|fatt|effettuat|operat)[oaie]\b", re.I)
 _CLAUSE_END = re.compile(r"[;:\n]|\.\s+(?=[A-Z])")

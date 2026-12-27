@@ -226,6 +226,13 @@ def test_veneto_plain_text_layout():
     assert (a2["h"], a2["c"][0]["t"]) == ("Rubrica due", "Unico comma.")
 
 
+def test_veneto_comma_01_and_comma_1_are_two_commi():
+    d = veneto.parse_page(VENETO_2004.replace("1. Unico comma.", "01. Inserito.<br>1. Primo.<br>2. Secondo."))
+    assert [c["n"] for c in d["articles"][1]["c"]] == ["01.", "1.", "2."]
+    d = veneto.parse_page(VENETO_2004.replace("1. Unico comma.", "1. Primo.<br>02. Inserito.<br>2. Secondo."))
+    assert [c["n"] for c in d["articles"][1]["c"]] == ["1.", "02.", "2."]
+
+
 def test_veneto_list_layout():
     d = veneto.parse_page(VENETO_2006)
     a1, a2 = d["articles"]

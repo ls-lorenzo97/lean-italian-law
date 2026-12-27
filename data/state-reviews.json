@@ -1,5 +1,5 @@
 {
- "about": "Every reference to an article the cited act never had, and every reference to a comma the cited article does not have, read one by one. tools/state/findings.py counts such a reference as a fault only when it is here as confirmed; any other, read or not, is reported apart as unconfirmed. article-missing: read against Normattiva's text in force and, where in doubt, its original text (format O). comma-missing: read against the article as Normattiva serves it in force on the day of the reading, both its page and its Akoma Ntoso export, and against the citing words. A missing comma is confirmed when neither rendering of the article has it and the words name that article of that act; it is a false positive when the comma is in the text (the source runs commi together, prints them after a table or a quoted amendment, or the article is an amendment whose inserted text carries the comma) or when the number belongs to another text; uncertain when the source does not let it be settled, or when the comma is not in the export and the page was not read (the note says so).",
+ "about": "Every reference to an article the cited act never had, and every reference to a comma the cited article does not have, read one by one. tools/state/findings.py counts such a reference as a fault only when it is here as confirmed; any other, read or not, is reported apart as unconfirmed. article-missing: read against Normattiva's text in force and, where in doubt, its original text (format O). comma-missing: read against the article as Normattiva serves it in force on the day of the reading, both its page and its Akoma Ntoso export, and against the citing words. A missing comma is confirmed when neither rendering of the article has it and the words name that article of that act, or when the comma, or its whole article, is repealed and the model holds no stub of it to say so (the reference is wrong, though the comma once existed; the note says so); it is a false positive when the comma is in the text (the source runs commi together, prints them after a table or a quoted amendment, or the article is an amendment whose inserted text carries the comma) or when the number belongs to another text; uncertain when the source does not let it be settled, or when the comma is not in the export and the page was not read (the note says so).",
  "judged_by": "Claude (AI), not a person",
  "read_on": "2026-12-10",
  "article-missing": [
@@ -1931,6 +1931,25 @@
    "verdict": "confirmed",
    "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
    "context": "o privato fino ad un importo massimo di lire 1.000.000 mensili per un periodo non superiore a trentasei mesi. Al rimborso di cui al presente comma si applica l'articolo 48, comma 5, del testo unico de"
+  },
+  {
+   "citing": "decreto.legislativo:2001-03-30;165",
+   "article": "Articolo 33",
+   "comma": "5.",
+   "target": "decreto.legge:2011-08-13;138",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    29,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "comma 29 is repealed (d.l. 90/2014), as Normattiva's page read on 2026-12-22 says too; the Akoma Ntoso export of 2026-12-10 prints its stub inside comma 27, so the reference is reported as a missing comma",
+   "context": "solidarieta', ovvero presso altre amministrazioni, previo accordo con le stesse, comprese nell'ambito della regione tenuto anche conto di quanto previsto dall'articolo 1, comma 29, del decreto-legge 13 agosto 2011, n. 138, convertito, con modificazioni, dalla legge 14 settembre 2011, n. 148, nonche' del comma 6."
   },
   {
    "citing": "decreto.del.presidente.della.repubblica:2001-04-04;235",

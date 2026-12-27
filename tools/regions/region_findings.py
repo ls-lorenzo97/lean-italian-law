@@ -55,6 +55,7 @@ import apart  # noqa: E402  (tools/state/apart.py)
 import findings as F  # noqa: E402  (tools/state/findings.py)
 import spent  # noqa: E402
 from actref import _ACT, _from_match  # noqa: E402
+from desig import parse_comma  # noqa: E402
 
 REVIEWS = os.path.join(common.ROOT, "data", "region-reviews.json")
 CURES = os.path.join(common.ROOT, "data", "region-cures.json")
@@ -402,9 +403,9 @@ def state_narrow(t: str, target: str, d, comma):
             one = None
             for m in _ONE_COMMA.finditer(t):
                 if m.group(1) and int(m.group(3)) == d[0]:
-                    one = (int(m.group(1)), F.refs.comma_rank(m.group(2)))
+                    one = parse_comma(m.group(1), m.group(2))
                 elif m.group(4) and int(m.group(4)) == d[0]:
-                    one = (int(m.group(5)), F.refs.comma_rank(m.group(6)))
+                    one = parse_comma(m.group(5), m.group(6))
                 if one:
                     break
         if one:

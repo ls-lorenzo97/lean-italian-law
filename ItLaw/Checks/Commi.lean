@@ -20,7 +20,9 @@ namespace ItLaw.Checks
 
 open ItLaw
 
-/-- A comma designation: number and latin rank (2-bis is ⟨2, 2⟩). -/
+/-- A comma designation: number and latin rank (2-bis is ⟨2, 2⟩). A comma 01, 02, ... that an
+amendment put before comma 1 is ⟨0, 1⟩, ⟨0, 2⟩, ...: under the number 0 the second place is the
+number printed after the zero, not a rank. -/
 structure CommaD where
   n : Nat
   suf : Nat := 0
@@ -95,5 +97,22 @@ private def toyRefs : List CommaRef :=
 example : missingComma toyActs toyTables toyRefs = [1] := by decide +kernel
 example : toRepealedComma toyActs toyTables toyRefs = [2] := by decide +kernel
 example : notLanded toyActs toyTables toyRefs = [4, 5, 6] := by decide +kernel
+
+/-- Article 1 has a repealed comma 01 before its comma 1; article 2 a comma 01 before a repealed comma 1. -/
+private def zeroTables : CommaTables :=
+  Tree.ofList [Tree.ofList
+    [⟨{ num := 1 }, true, [(⟨0, 1⟩, true), (⟨1, 0⟩, false)]⟩,
+     ⟨{ num := 2 }, true, [(⟨0, 1⟩, false), (⟨1, 0⟩, true)]⟩,
+     ⟨{ num := 3 }, true, []⟩]]
+
+private def zeroRefs : List CommaRef :=
+  [ ⟨0, 0, 0, { num := 1 }, ⟨0, 1⟩, false⟩,   -- art. 1, comma 01: repealed
+    ⟨1, 0, 0, { num := 1 }, ⟨1, 0⟩, false⟩,   -- art. 1, comma 1: fine
+    ⟨2, 0, 1, { num := 2 }, ⟨0, 1⟩, false⟩,   -- art. 2, comma 01: fine
+    ⟨3, 0, 1, { num := 2 }, ⟨1, 0⟩, false⟩,   -- art. 2, comma 1: repealed
+    ⟨4, 0, 0, { num := 1 }, ⟨0, 2⟩, false⟩ ]  -- art. 1, comma 02: missing
+
+example : toRepealedComma toyActs zeroTables zeroRefs = [0, 3] := by decide +kernel
+example : missingComma toyActs zeroTables zeroRefs = [4] := by decide +kernel
 
 end ItLaw.Checks

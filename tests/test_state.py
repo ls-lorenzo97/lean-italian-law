@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools", "state"))
 import desig as DG  # noqa: E402
 import findings as F  # noqa: E402
 import gen_lean as G  # noqa: E402
+import index as X  # noqa: E402
 import parse as P  # noqa: E402
 import refkey as K  # noqa: E402
 import refs as R  # noqa: E402
@@ -709,6 +710,22 @@ def test_merged_commi_split_outside_replacement_text():
     assert split("1.", "f-bis) ai delitti del codice penale. (77) 2. I dirigenti adottano i provvedimenti.") == ["1.", "2."]
 
 
+def test_comma_1_run_into_comma_01_is_split_off():
+    import parse as P
+    split = lambda n, t: [(c["n"], c["t"]) for c in P.split_merged([{"n": n, "e": "x", "t": t, "r": []}])]
+    # d.l. 162/2019 art. 34-bis, d.l. 77/2021 art. 66 ("1." inside "02.")
+    assert split("01.", "Il termine e' prorogato.\n1. Il comma 2 e' abrogato.\n2. Altro.") == [
+        ("01.", "Il termine e' prorogato."), ("1.", "Il comma 2 e' abrogato."), ("2.", "Altro.")]
+    assert split("02.", "Testo.\n((1. Altro testo.))") == [("02.", "Testo."), ("1.", "Altro testo.))")]
+    assert split("0.1.", "Testo.\n1. Altro.") == [("0.1.", "Testo."), ("1.", "Altro.")]
+    assert split("", "01. Testo.\n02. Altro.\n1. Terzo.") == [("01.", "Testo."), ("02.", "Altro."), ("1.", "Terzo.")]
+    # a comma 02 before comma 2, and the numbers of a quoted text, which stay in their comma
+    assert [n for n, _ in split("1.", "Testo.\n02. Altro.\n2. Terzo.\n3. Quarto.")] == ["1.", "02.", "2.", "3."]
+    assert [n for n, _ in split("01.", "E' sostituito dal seguente: \"Art. 2. - 1. Uno.\n2. Due.\".\n1. Altro.")] == [
+        "01.", "1."]
+    assert [n for n, _ in split("2.", "Testo:\n01. voce;\n1. altra voce.")] == ["2."]
+
+
 def test_the_gazettes_notes_are_not_text():
     import parse as P
     out = P.split_notes([{"n": "3.", "e": "", "t": "Il decreto entra in vigore.\nAVVERTENZA:\nIl testo delle note "
@@ -1298,6 +1315,88 @@ def test_identifiers_are_unique_per_act():
 def test_comma_designations_map_to_the_kernel_encoding():
     assert G.comma_d((2, 1)) == "⟨2, 0⟩"   # plain comma 2
     assert G.comma_d((2, 2)) == "⟨2, 2⟩"   # 2-bis
+    assert G.comma_d((0, 1)) == "⟨0, 1⟩"   # comma 01, which is not ⟨1, 0⟩ (#11)
+    assert G.comma_d((0, 2)) == "⟨0, 2⟩"   # comma 02
+
+
+# --- comma 01, put before comma 1 by an amendment (#11) ---
+
+def _commi_of(*commi):
+    """The commi of an article as the index holds them. commi: (label, text), a repeal stub where the text says so."""
+    art = {"e": "art_5", "n": "Art. 5.", "d": [5, 0, 0, 0],
+           "c": [{"e": "", "n": n, "t": t, "x": t.startswith("COMMA ABROGATO")} for n, t in commi]}
+    return X.article_map([art])[(5, 0, 0, 0)][1]
+
+
+def test_comma_01_is_not_comma_1_in_the_index():
+    assert X.comma_desig({"n": "1.", "t": "1. Testo."}) == (1, 1)
+    assert X.comma_desig({"n": "01.", "t": "01. Testo."}) == (0, 1)
+    assert X.comma_desig({"n": "02.", "t": "02. Testo."}) == (0, 2)
+    assert X.comma_desig({"n": "", "t": "((0.1. Per l'anno 1991 l'ammontare"}) == (0, 1)  # d.l. 310/1990 art. 5
+    assert X.comma_desig({"n": "", "t": "Testo.", "e": "art_5__para_01"}) == (0, 1)
+    assert X.comma_desig({"n": "10.", "t": "10. Testo."}) == (10, 1)
+    # a label the pair cannot hold is not read as another comma
+    assert X.comma_desig({"n": "01-bis.", "t": "01-bis. Testo."}) is None
+    assert X.comma_desig({"n": "001.", "t": "001. Testo."}) is None
+
+
+def test_the_status_of_comma_01_does_not_stand_for_comma_1():
+    gone = "COMMA ABROGATO DALLA L. 1 GENNAIO 2010, N. 1"
+    assert _commi_of(("01.", gone), ("1.", "Testo.")) == {(0, 1): True, (1, 1): False}
+    assert _commi_of(("01.", "Testo."), ("1.", gone)) == {(0, 1): False, (1, 1): True}
+    # both live: two numbers, not one number used twice (the mark (0, 0)), so the article's commi are judged
+    both = _commi_of(("01.", "Testo."), ("1.", "Testo."), ("2.", "Testo."))
+    assert both == {(0, 1): False, (1, 1): False, (2, 1): False}
+    assert R.trusted(both) and G.certain(both) and R.gapless(both)
+    assert not R.trusted(_commi_of(("1.", "Testo."), ("1.", "Altro testo.")))
+
+
+def test_commi_numbered_with_a_zero_leave_no_gap_and_hide_none():
+    assert R.gapless({(0, 1): False, (0, 2): False, (1, 1): False, (2, 1): False})
+    assert R.gapless({(1, 1): False, (0, 2): False, (2, 1): False})  # a comma 02 put before comma 2
+    # "1.", "02.": the source writes comma 2 so (Sardegna, l.r. 28/1995 art. 42), or 02, ..., 05 are commi of a
+    # quoted text that hides the comma 2 after them (Friuli-Venezia Giulia, l.r. 34/1997 art. 64)
+    assert not R.gapless({(1, 1): False, (0, 2): False})
+    assert not R.gapless({(1, 1): False, **{(0, n): False for n in range(2, 6)}})
+    assert not R.gapless({(0, 1): False, (1, 1): False, (3, 1): False})
+    assert not R.gapless({(0, 1): False, (1, 1): False, (1, 3): False})
+    assert not R.trusted({(0, 1): False})  # no comma 1: the numbering does not start
+
+
+def test_a_reference_to_comma_01_is_not_one_to_comma_1():
+    assert R.comma_of(", comma 1") == (1, 1) and R.comma_of(", comma 01") == (0, 1)
+    assert R.comma_of(", comma 02, lettera a)") == (0, 2)
+    assert R.comma_of(", commi 01 e 1") == (0, 1) and R.comma_of(", commi 1 e 01") == (1, 1)
+    assert R.comma_of(", comma 0.1.") == (0, 1) and R.comma_of(", commi 0.1 e 1") == (0, 1)
+    assert R.comma_of(", comma 10") == (10, 1) and R.comma_of(", comma 1-bis") == (1, 2)
+    # a comma the pair cannot hold is left unread, not read as another one; the article is still checked
+    assert R.comma_of(", comma 01-bis") is None and R.comma_of(", comma 0.1-bis") is None
+    assert R.comma_of(", comma 0") is None and R.comma_of(", comma 0.3.2") is None
+    assert R.frag_target("art_161-com01") == ((161, 0, 0, 0), (0, 1))
+    assert R.frag_target("art_161-com1") == ((161, 0, 0, 0), (1, 1))
+    assert R.frag_target("art_43-com01bis") == ((43, 0, 0, 0), None)
+
+
+def test_a_repealed_comma_01_is_reported_and_comma_1_beside_it_is_not():
+    commi = _commi_of(("01.", "COMMA ABROGATO DALLA L. 1 GENNAIO 2010, N. 1"), ("1.", "Testo."), ("2.", "Testo."))
+    old = R.IX
+    key = "legge:2000-02-02;7"
+    act = X.Act("legge", "2000-02-02", "7", "", "live", "", [("", {(5, 0, 0, 0): (False, commi, "", {}),
+                                                                 (6, 0, 0, 0): (False, {}, "", {})}, 2, 0)])
+    R.IX = {"acts": {key: act}, "by_dn": {}, "by_kyn": {}}
+    try:
+        def judged(t):
+            ctx = R.Ctx({"key": key, "date": "2000-02-02", "title": "", "parts": []}, 0, {"e": "art_6", "c": []}, set())
+            return [R.check({**r, "_t": t}, ctx)[0] for r in R.extract(ctx, 0, t, [])]
+        assert judged("a norma dell'articolo 5, comma 01, della presente legge.") == ["comma-repealed"]
+        assert judged("a norma dell'articolo 5, comma 1, della presente legge.") == ["ok"]
+        assert judged("a norma dell'articolo 5, comma 02, della presente legge.") == ["comma-missing"]
+    finally:
+        R.IX = old
+
+
+def test_the_dates_are_asked_of_comma_01():
+    assert F._comma([0, 1]) == "01" and F._comma([1, 1]) == "1" and F._comma([25, 2]) == "25-bis"
 
 
 def _of_list(xs):

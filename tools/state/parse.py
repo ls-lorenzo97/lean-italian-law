@@ -60,7 +60,7 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from copies import commi_once  # noqa: E402
-from desig import label_of_num, parse_desig  # noqa: E402
+from desig import COMMA_NUM, comma_place, label_of_num, next_comma, parse_desig  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 RAW = os.path.join(ROOT, "data", "raw", "state")
@@ -255,7 +255,7 @@ def split_notes(commi: list) -> list:
 
 # "\n17. ", "\n((3-bis. ", "\n((6)). ", "\n((6.Il bilancio" and "\n2 Le parti" (no dot: only the next number, then a capital)
 _NUMHEAD = re.compile(r"\n[ \t]*(?:\(\([ \t]*)?(\d+)(?:[ \t\-]*([a-z]+))?(?:\)\))?(?:\.[ \t]+(?=\S)|\.(?=[A-Z][a-z']|\(\()|(?P<nodot>[ \t]+(?=[A-Z])))")
-_CNUM = re.compile(r"^\(*\s*(\d+)")
+_CNUM = re.compile(rf"^\(*\s*({COMMA_NUM})")
 _AFTER_MARKER = re.compile(r"(?:(?<=[.;] \(\d\))|(?<=[.;] \(\d\d\))|(?<=[.;] \(\d\d\d\))) (?=\d+\.[ \t]+[A-Z])")
 
 
@@ -315,24 +315,25 @@ def split_merged(commi: list) -> list:
         if c.get("note") or not m0:
             out.append(c)
             continue
-        lat0 = re.match(r"\(*\s*\d+[ \t\-]*([a-z]+)", c.get("n") or "")
+        lat0 = re.match(rf"\(*\s*{COMMA_NUM}[ \t\-]*([a-z]+)", c.get("n") or "")
         # "... del codice penale. (77) 2. I dirigenti ...": the next comma after an update marker,
         # on the same line; a newline in place of the space keeps every offset
         t = _AFTER_MARKER.sub("\n", c["t"])
-        cur, start = (int(m0.group(1)), _rank(lat0.group(1) if lat0 else "")), 0
+        cur, start = comma_place(m0.group(1), _rank(lat0.group(1) if lat0 else "")), 0
         pieces = []
         for m in _NUMHEAD.finditer(t):
-            n = (int(m.group(1)), _rank(m.group(2) or ""))
+            n = comma_place(m.group(1), _rank(m.group(2) or ""))
             if n[1] is None:
                 continue
             before = t[start:m.start()]
             curly = inside_quote(t, start, m.start()) or inside_replacement(before, n[0])
-            nxt = n[0] == cur[0] + 1 and n[1] == 1 or n[0] == cur[0] and n[1] == cur[1] + 1
+            nxt = next_comma(cur, n)
             if m.group("nodot") is not None and not nxt:
                 continue
             capital = re.match(r"[ \t]*(?:\(\()?[A-Z]", t[m.end():m.end() + 4])
             near = n[0] <= cur[0] + 3 or capital and n[0] <= cur[0] + 12  # commi gone without a stub
-            if not (cur < n and near) or curly or (before.count('"') % 2 and not nxt):
+            later = nxt if cur[2] or n[2] else cur < n and near  # 1 is after 01, and 02 before 2 is after 1
+            if not later or curly or (before.count('"') % 2 and not nxt):
                 continue
             pieces.append((start, m.start(), None))
             start = m.start() + 1

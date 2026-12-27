@@ -1,4 +1,4 @@
-from desig import numbering_faults, parse_desig
+from desig import comma_place, next_comma, numbering_faults, parse_comma, parse_desig, show_comma
 
 
 def test_plain_number():
@@ -104,3 +104,36 @@ def test_latin_spelling_variants():
     from desig import parse_desig
     assert parse_desig("29-quattuordecies") == parse_desig("29-quaterdecies")
     assert parse_desig("5-septemdecies") == parse_desig("5-septiesdecies")
+
+
+def test_a_comma_with_a_zero_before_its_number():
+    # an amendment puts comma 01 before comma 1, or 02 before 2 (#11)
+    for plain in (0, 1):  # a comma with no Latin word has rank 0 in the codes, 1 in the state and regional tools
+        assert parse_comma("1", None, plain) == (1, plain)
+        assert parse_comma("10", None, plain) == (10, plain)
+        assert parse_comma("01", None, plain) == (0, 1)
+        assert parse_comma("02", None, plain) == (0, 2)
+        assert parse_comma("0.1", None, plain) == (0, 1)  # as some sources write it
+        assert parse_comma("25", "bis", plain) == (25, 2)
+        # what the pair cannot hold is no other comma
+        assert parse_comma("01", "bis", plain) is None
+        for num in ("0", "00", "001"):
+            assert parse_comma(num, None, plain) is None
+        for num, lat in (("1", None), ("10", None), ("01", None), ("09", None), ("25", "bis"), ("3", "vicies")):
+            assert show_comma(parse_comma(num, lat, plain)) == num + (f"-{lat}" if lat else "")
+    assert parse_comma("3", "") == (3, 1)
+    assert parse_comma("3", "primo") is None
+
+
+def test_the_comma_that_comes_next_when_01_is_not_1():
+    def nxt(a, b):
+        return next_comma(comma_place(*a), comma_place(*b))
+    assert comma_place("3", 1) == (3, 1, False) and comma_place("01", 1) == comma_place("0.1", 1) == (1, 1, True)
+    assert comma_place("10", 2) == (10, 2, False)
+    for a, b in ((("1", 1), ("2", 1)), (("1", 1), ("1", 2)), (("1", 2), ("2", 1)),  # as before
+                 (("01", 1), ("02", 1)), (("01", 1), ("01", 2)), (("01", 1), ("1", 1)), (("02", 1), ("1", 1)),
+                 (("1", 1), ("02", 1)), (("1", 2), ("02", 1)), (("02", 1), ("2", 1)), (("02", 1), ("3", 1))):
+        assert nxt(a, b), (a, b)
+    for a, b in ((("1", 1), ("1", 1)), (("2", 1), ("1", 1)), (("1", 1), ("01", 1)), (("2", 1), ("02", 1)),
+                 (("01", 1), ("3", 1)), (("01", 1), ("1", 2)), (("01", 1), ("03", 1))):
+        assert not nxt(a, b), (a, b)
