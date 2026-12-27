@@ -453,14 +453,14 @@ What each source holds, counted on its laws (regulations and decrees are numbere
 
 | Fault | Target | Born broken | Broken later | Timing unknown | Total | Dead provisions |
 |---|---|--:|--:|--:|--:|--:|
-| cites an act repealed in full | regional law | 0 | 5,657 | 1,086 | 6,743 | 3,824 |
-| cites an act repealed in full | state act | 0 | 2,333 | 547 | 2,880 | 1,323 |
-| cites a repealed article | regional law | 0 | 1,406 | 526 | 1,932 | 1,149 |
-| cites a repealed article | state act | 0 | 1,224 | 282 | 1,506 | 578 |
+| cites an act repealed in full | regional law | 0 | 5,624 | 1,119 | 6,743 | 3,824 |
+| cites an act repealed in full | state act | 0 | 2,319 | 561 | 2,880 | 1,323 |
+| cites a repealed article | regional law | 0 | 1,402 | 530 | 1,932 | 1,149 |
+| cites a repealed article | state act | 0 | 1,217 | 289 | 1,506 | 578 |
 | cites an article the act never had | regional law | 0 | 0 | 2 | 2 | 2 |
 | cites an article the act never had | state act | 0 | 0 | 2 | 2 | 2 |
-| cites a repealed comma | regional law | 0 | 99 | 87 | 186 | 144 |
-| cites a repealed comma | state act | 0 | 192 | 54 | 246 | 129 |
+| cites a repealed comma | regional law | 0 | 97 | 89 | 186 | 144 |
+| cites a repealed comma | state act | 0 | 190 | 56 | 246 | 129 |
 | cites a comma the article does not have | regional law | 0 | 0 | 9 | 9 | 9 |
 | cites a comma the article does not have | state act | 0 | 0 | 11 | 11 | 9 |
 

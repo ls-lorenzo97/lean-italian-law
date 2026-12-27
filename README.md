@@ -52,7 +52,7 @@ Each row is a kernel theorem and was read against Normattiva's text; the full li
 
 ## Where the references to dead text come from
 
-Most references broke after they were written: 22,300 of the 24,860 in state law named a text that was in force when the citing act was made and was repealed later, and no one updated the reference. Only 435 were broken on the day they were written. The year 2008 alone, with the great simplification repeals, left 8,762 references behind in state and regional law. The repealing acts that left the most:
+Most references broke after they were written: 22,030 of the 24,860 in state law named a text that was in force when the citing act was made and was repealed later, and no one updated the reference. Only 435 were broken on the day they were written. The year 2008 alone, with the great simplification repeals, left 8,762 references behind in state and regional law. The repealing acts that left the most:
 
 | Repealing act | References still pointing to what it repealed |
 |---|--:|
@@ -71,12 +71,12 @@ Every act in Normattiva's open data: 204,770 acts from 1861 to 2026, 80,694 of t
 
 | Kind | Already dead when written | Broke later | Timing unknown | Total |
 |---|--:|--:|--:|--:|
-| cites an act repealed in full | 235 | 16,611 | 1,454 | 18,300 |
-| cites a repealed article | 162 | 4,775 | 476 | 5,413 |
+| cites an act repealed in full | 235 | 16,456 | 1,609 | 18,300 |
+| cites a repealed article | 162 | 4,688 | 563 | 5,413 |
 | cites an article the act never had | 0 | 0 | 22 | 22 |
-| cites a repealed comma | 38 | 914 | 30 | 982 |
+| cites a repealed comma | 38 | 886 | 58 | 982 |
 | cites a comma the article does not have | 0 | 0 | 143 | 143 |
-| **all** | **435** | **22,300** | **2,125** | **24,860** |
+| **all** | **435** | **22,030** | **2,395** | **24,860** |
 
 Also found: 61 impossible dates ("31 febbraio"), 61 deadlines already past on the day they were published, 440 words and 244 groups of words written twice ("su un su un"), 3,622 citations that name an act by a date it does not have ("legge 9 agosto 1990, n. 241": act 241 of 1990 is the law of 7 August), and 195 of an act that does not exist ("legge 26 giugno 1990, n. 1651": the acts of 1990 end at number 461). Reported apart, not counted above: 7,765 references whose dead text a redirect clause of the law points elsewhere, 3,503 that sit in a budget entry or a spending rule for years gone by, 2,996 in a rule that has run its course by its own words (an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for past years), 49 to a provision whose repeal the source itself leaves open, references to decree-laws that lapsed unconverted, and acts Normattiva lists as repealed but still serves as in force. Method, tiers, samples and timings: [`docs/state.md`](docs/state.md).
 
