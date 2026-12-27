@@ -539,7 +539,7 @@ def test_a_comma_read_in_the_decree_a_law_converted_is_placed_in_the_decree(tmp_
 
 # --- findings.py carries the key, and the generator publishes it ---
 
-def _run(tmp_path, records) -> list:
+def _run(tmp_path, records, reviews=None, cures=None) -> list:
     refs_dir, model = tmp_path / "refs", tmp_path / "model"
     refs_dir.mkdir()
     model.mkdir()
@@ -547,9 +547,30 @@ def _run(tmp_path, records) -> list:
         for r in records:
             o.write(json.dumps(r) + "\n")
     ix = {"acts": {"decreto:2010-09-10;249": types.SimpleNamespace(date="2010-09-10", title="")}}
-    F.run(ix, str(refs_dir), str(model), {}, "S", cure_readings=F.load_cures(path=""))
+    F.run(ix, str(refs_dir), str(model), reviews or {}, "S", cure_readings=cures or F.load_cures(path=""))
     with gzip.open(model / "findings.jsonl.gz", "rt", encoding="utf-8") as f:
         return [json.loads(line) for line in f]
+
+
+def test_a_redirect_clause_cures_a_confirmed_absent_comma_and_no_other(tmp_path, capsys):
+    absent = dict(result="comma-missing", detail="")
+    rows = [_finding(key="k1", **absent), _finding(key="k2", article="Art. 16.", **absent), _finding(key="k3", citing="legge:2010-01-01;1", **absent)]
+    reviews = {F.review_key(r): "confirmed" for r in (rows[0], rows[2])}
+    cures = F.load_cures(path="")
+    clause = ["legge:2012-01-01;1", "art_1"]
+    cures["added"][rows[0]["target"]].append(clause)
+    cures["clauses"][(rows[0]["target"], *clause)].append({"covers": "all", "citing": [rows[0]["citing"]]})
+    got = {r["key"]: (r["tier"], r["cured_by"]) for r in _run(tmp_path, rows, reviews, cures)}
+    assert got == {"k1": ("cured", clause), "k2": ("unconfirmed", None), "k3": ("fault", None)}
+
+
+def test_a_redirect_clause_cures_a_confirmed_absent_article(tmp_path, capsys):
+    row = _finding(key="k1", result="article-missing", detail="")
+    cures = F.load_cures(path="")
+    clause = ["legge:2012-01-01;1", "art_1"]
+    cures["added"][row["target"]].append(clause)
+    cures["clauses"][(row["target"], *clause)].append({"covers": "all"})
+    assert [r["tier"] for r in _run(tmp_path, [row], {F.review_key(row): "confirmed"}, cures)] == ["cured"]
 
 
 def test_a_reference_set_aside_as_historical_is_no_row_and_the_others_keep_their_keys(tmp_path, capsys):

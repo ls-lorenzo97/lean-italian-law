@@ -53,10 +53,10 @@ Corpus: 204,770 acts (80,694 live, 121,984 repealed in full, 1,735 decree-laws l
 | cites a repealed article | 162 | 4,667 | 463 | 5,292 | 4,294 | 2,756 |
 | cites an article the act never had | 0 | 0 | 21 | 21 | 20 | 21 |
 | cites a repealed comma | 38 | 874 | 25 | 937 | 893 | 489 |
-| cites a comma the article does not have | 0 | 0 | 170 | 170 | 163 | 122 |
-| **all faults** | **443** | **22,262** | **2,073** | **24,778** | **18,210** | **11,794** |
+| cites a comma the article does not have | 0 | 0 | 138 | 138 | 132 | 102 |
+| **all faults** | **443** | **22,262** | **2,041** | **24,746** | **18,184** | **11,774** |
 
-The faults sit in 7,796 live acts. Judged references: 557,031 (424,341 to an article that is there, and to its comma where the article's commi are numbered without doubt, 90,903 to a live act as a whole).
+The faults sit in 7,790 live acts. Judged references: 557,031 (424,341 to an article that is there, and to its comma where the article's commi are numbered without doubt, 90,903 to a live act as a whole).
 
 564 of the faults cite a text whose repeal was enacted before the citing act. Read in the text in force on the citing act's date (data/state-vigenza.json), 442 were already out of force (born broken), 118 were still in force (the repeal took effect later: broken later) and 4 are left without a timing.
 
@@ -67,6 +67,7 @@ Reported apart, not in the headline:
 | cured: the dead text is cited, but a clause of the law redirects the reference | cites an act repealed in full | 7,167 | 4,926 |
 | cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed article | 1,230 | 984 |
 | cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed comma | 73 | 72 |
+| cured: the dead text is cited, but a clause of the law redirects the reference | cites a comma the article does not have | 35 | 34 |
 | spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites an act repealed in full | 2,643 | 1,576 |
 | spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites a repealed article | 858 | 770 |
 | spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites an article the act never had | 2 | 2 |
@@ -76,7 +77,7 @@ Reported apart, not in the headline:
 | expired: the sentence that holds the reference has run its course by its own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by | cites a repealed article | 199 | 173 |
 | expired: the sentence that holds the reference has run its course by its own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by | cites an article the act never had | 5 | 5 |
 | expired: the sentence that holds the reference has run its course by its own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by | cites a repealed comma | 25 | 23 |
-| expired: the sentence that holds the reference has run its course by its own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by | cites a comma the article does not have | 4 | 4 |
+| expired: the sentence that holds the reference has run its course by its own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by | cites a comma the article does not have | 1 | 1 |
 | repeal in doubt: Normattiva marks the cited provision as repealed, but its own note leaves part of it in force, starts the repeal from an event it does not date, or says the repealing provision was struck down (data/state-repeal-reviews.json) | cites an act repealed in full | 5 | 5 |
 | repeal in doubt: Normattiva marks the cited provision as repealed, but its own note leaves part of it in force, starts the repeal from an event it does not date, or says the repealing provision was struck down (data/state-repeal-reviews.json) | cites a repealed article | 29 | 28 |
 | repeal in doubt: Normattiva marks the cited provision as repealed, but its own note leaves part of it in force, starts the repeal from an event it does not date, or says the repealing provision was struck down (data/state-repeal-reviews.json) | cites a repealed comma | 10 | 9 |
@@ -84,16 +85,16 @@ Reported apart, not in the headline:
 | probable: Normattiva's own data disagree with themselves | cites an act Normattiva lists as repealed but still serves as in force | 1,707 | 1,169 |
 | unconfirmed: the article or comma is absent from Normattiva's text, but a reading did not confirm the reference is wrong (data/state-reviews.json) | cites a comma the article does not have | 80 | 71 |
 
-Of the 8,470 cured references, 6,395 are covered by the plain words of their redirect clause; for 2,075 the clause sets a condition, or can be read more narrowly, and that was not checked reference by reference (data/state-cures.json).
+Of the 8,505 cured references, 6,403 are covered by the plain words of their redirect clause; for 2,102 the clause sets a condition, or can be read more narrowly, and that was not checked reference by reference (data/state-cures.json).
 
 | Read in full | References read | Confirmed | Not confirmed |
 |---|--:|--:|--:|
 | cites an article the act never had | 28 | 28 | 0 |
 | cites a comma the article does not have | 255 | 175 | 80 |
 
-12 of the confirmed references sit in a spent or expired provision and are reported apart, not as faults.
+Of the confirmed references 9 sit in a spent or expired provision and 35 are redirected by a clause of the law: they are reported apart, not as faults.
 
-Dates (tools/state/dates.py): 331 of the 15,697 faults whose target names an article have a reading (data/state-dates.jsonl): 254 asked Normattiva's article pages, and 223 of them have the day the cited provision ended; 77 asked no page, and say why. 29 more readings are of references reported apart. 296 of the 15,697 name an article the tools placed in no text of its act: 113 `unknown`, 96 `annexed`, 45 `ambiguous`, 42 `missing` (see "Dates").
+Dates (tools/state/dates.py): 331 of the 15,665 faults whose target names an article have a reading (data/state-dates.jsonl): 254 asked Normattiva's article pages, and 223 of them have the day the cited provision ended; 77 asked no page, and say why. 29 more readings are of references reported apart. 296 of the 15,665 name an article the tools placed in no text of its act: 113 `unknown`, 96 `annexed`, 45 `ambiguous`, 42 `missing` (see "Dates").
 
 2,035 references are timed by the day a reading says the cited text ended, not by the date of the act today's note names: every reference to a provision takes the day a reading of one of them gives. 49 of them have no timing all the same: their words were put in by a later act, or the text has no note of a repeal. In 160 that day comes before the note's date: an earlier repeal, or one with effect from an earlier day. 4 of these were born broken, which the note's date does not show: the text was gone when the citing act was made.
 
@@ -137,7 +138,7 @@ Of the wrong dates, 1,024 name another type than the act held there, too. For 38
 | spent:act-repealed | 2,570 / 639 | 40 | 36 | 0.769 |
 | spent:article-repealed | 855 / 138 | 40 | 34 | 0.709 |
 | spent:comma-repealed | 39 / 31 | 20 | 14 | 0.481 |
-| expired, held out (the groups none of whose rows was read before) | 714 / 579 | 30 | 30 | 0.886 |
+| expired, held out (the groups none of whose rows was read before) | 711 / 577 | 30 | 30 | 0.886 |
 
 Read in an earlier round and no longer in a sample, as a change of the rules took the row out of the tier or out of the sample (kept in results/state/verdicts.json under "read_before"): citedate:date 1 (1 confirmed); cured:act-repealed 2 (1 confirmed, 1 uncertain); cured:article-repealed 2 (2 confirmed); expired:act-repealed 5 (5 confirmed); expired:article-repealed 11 (11 confirmed); expired:comma-repealed 8 (3 confirmed, 2 false positives, 3 uncertain); fault:act-repealed 4 (4 confirmed); fault:article-repealed 5 (5 confirmed); fault:comma-repealed 2 (2 confirmed); lapsed:act-lapsed 2 (1 confirmed, 1 false positive); probable:act-repeal-listed 6 (6 confirmed); spent:article-repealed 3 (3 confirmed); text:deadline 1 (1 confirmed); text:repeat 4 (4 confirmed). Read in an earlier held-out round of the expired tier, drawn again with a new seed: 30 (29 confirmed, 1 uncertain).
 
@@ -171,8 +172,9 @@ repeal), so the reference may still be good. *Unconfirmed*: the cited article or
 from Normattiva's text of the act. An absent provision is as often a feature of that text as a slip
 in the law, so these two results are read in full, not sampled: every such reference is in
 [`data/state-reviews.json`](../data/state-reviews.json) with its reading, and only the confirmed
-ones count as faults. A reference no one has read yet stays unconfirmed. An absent article was
-checked, where in doubt, against the act's original text (Normattiva's format O). An absent comma
+ones count as faults, unless a clause redirects them. A reference no one has read yet stays
+unconfirmed. An absent article was checked, where in doubt, against the act's original text
+(Normattiva's format O). An absent comma
 was read against the page Normattiva serves for the article and against the citing words. The
 references the reading did not confirm are of a few kinds: two commi that Normattiva prints as one,
 or a comma printed after a table or after a quoted amendment (article 46 of decreto-legge 24 aprile
@@ -289,6 +291,16 @@ contracts code and its regulation); or nothing, when the act is named as the pla
 references and not as what they point to ("i riferimenti al regolamento CEE n. 543/69 contenuti
 negli articoli 124 e 127 del testo unico"). A reference is cured by the first clause whose words
 cover it, and is a fault when every clause that names its target was read and none covers it.
+
+The same holds for a provision that is absent rather than repealed, once a reading has confirmed
+that the act does not have it (`data/state-reviews.json`). A renumbered act is the usual case:
+d.lgs. 12 dicembre 2003, n. 344 gave the income tax code new numbers and redirects the references to
+the old ones, so d.lgs. 507/1993, which cites "art. 67, comma 2" of the code for the rates of
+depreciation, still points to a rule, today in article 102. Until December 2026 the clauses were
+asked only about repealed provisions (#38); asked about the confirmed absent ones too, they cover 35
+references, 27 of them to that code, 32 of which had been counted as faults. Two references are read
+by themselves: a comma of 2015 in d.lgs. 471/1997, an act older than the clause, cites the new
+numbers, and a decree-law of 1993 cites a comma that was replaced before the clause.
 
 The file also holds the clauses the extractor cannot list because they name no act. A repealing act
 often redirects "il rinvio alle disposizioni abrogate" as a whole; such a clause applies to the
@@ -832,11 +844,11 @@ Sample: 200 of the 25,783 references of the fault tier at commit 2105361, seed 2
 
 The rows are shared among the results in proportion to their size, rounded. Weighting each result by its own size instead gives 11,940 confirmed, 4,966 of them in a rule still applied (the 25 that cite an article the act never had drew no row and are left out).
 
-Since the draw, rules that set more rows apart (the expired tier) have taken 32 of the 200 rows out of the fault tier: 27 false positive (spent), 3 false positive (enacting formula), 1 doubtful (spent?), 1 false positive (descriptive); none of them confirmed. 1 more row is no longer among the findings, as the tools no longer report it: 1 false positive (misread). Those rules were written from the readings of this sample, so the rows they took out are not independent of it (16.0% of the sample), and the share among the 167 rows left would flatter the result. The count is therefore estimated over the 25,783 the sample was drawn from, from the confirmed rows still in the fault tier, and set against the 24,778 references the tier holds now. Rows that entered the tier after the draw could not be drawn: they are in that total and not in the estimate, so the count and the share are on the low side.
+Since the draw, rules that set more rows apart (the expired tier) have taken 32 of the 200 rows out of the fault tier: 27 false positive (spent), 3 false positive (enacting formula), 1 doubtful (spent?), 1 false positive (descriptive); none of them confirmed. 1 more row is no longer among the findings, as the tools no longer report it: 1 false positive (misread). Those rules were written from the readings of this sample, so the rows they took out are not independent of it (16.0% of the sample), and the share among the 167 rows left would flatter the result. The count is therefore estimated over the 25,783 the sample was drawn from, from the confirmed rows still in the fault tier, and set against the 24,746 references the tier holds now. Rows that entered the tier after the draw could not be drawn: they are in that total and not in the estimate, so the count and the share are on the low side.
 
-| Fault tier now | Rows | Implied (95% interval) | Share of the 24,778 |
+| Fault tier now | Rows | Implied (95% interval) | Share of the 24,746 |
 |---|--:|--:|--:|
-| **confirmed** | 93 | 11,989 (10,241-13,772) | 48.4% (41.3%-55.6%) |
+| **confirmed** | 93 | 11,989 (10,241-13,772) | 48.4% (41.4%-55.7%) |
 | of which in a rule still applied | 39 | 5,028 (3,766-6,586) | 20.3% (15.2%-26.6%) |
 
 Weighting each result by its own size gives 11,940 confirmed, 4,966 of them in a rule still applied (the 25 that cite an article the act never had drew no row and are left out).
@@ -898,7 +910,7 @@ What the sample shows:
   one-off acts, one descriptive reference and one doubtful row. The 62 left (20 closed classes, 17
   deadlines, 15 one-off measures, 10 past years) are the ones the four rules, as written, do not
   catch. All 93 confirmed rows are still in the fault tier: about 12,000 references, 48.4% of the
-  24,778 it holds now.
+  24,746 it holds now.
 - **Many confirmed references are in rules overtaken in practice** (54 of 93): in force on paper, with
   no term in their words, but about bodies that no longer exist or procedures since replaced. They
   are broken references all the same, and weigh less than one in a rule applied every day.

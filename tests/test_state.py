@@ -311,7 +311,7 @@ def test_every_published_missing_comma_follows_from_its_reading():
         rows = [r for r in csv.DictReader(f) if r["result"] == "comma-missing"]
     wrong, apart = [], []
     for r in rows:
-        want = F.tier_of("comma-missing", None, reviews.get(F.review_key(
+        want = F.tier_of("comma-missing", json.loads(r["cured_by"] or "null"), reviews.get(F.review_key(
             dict(r, d=json.loads(r["d"]), target_comma=json.loads(r["target_comma"]))), "not read"))
         if want == "fault" and r["tier"] in ("spent", "expired"):  # confirmed, but in a provision that is over
             apart.append(r["id"])
@@ -439,6 +439,51 @@ def test_a_clause_for_whatever_its_act_repealed_cures_without_naming_the_target(
     assert F.tier_of("act-repealed", F.cure_of(dict(old, repealer=code), [], c)[0], None) == "cured"
 
 
+def test_a_clause_is_asked_for_a_confirmed_absent_comma_too():
+    # d.lgs. 344/2003 art. 2 c. 4 redirects the references to the income tax code under its old numbers, whether
+    # today's article of that number is repealed or has no such comma (#38)
+    clause = ["decreto.legislativo:2003-12-12;344", "art_2"]
+    for res in ("comma-missing", "article-missing"):
+        assert F.tier_of(res, clause, "confirmed") == "cured"
+        assert F.tier_of(res, None, "confirmed") == "fault"
+        for review in ("not read", "false positive", "uncertain"):
+            assert F.tier_of(res, clause, review) == "unconfirmed"
+    absent = dict(_REF, citing="decreto.legge:2002-09-24;209", target="decreto.del.presidente.della.repubblica:1986-12-22;917",
+                  d=[61, 0, 0, 0], target_comma=[3, 1], detail="", repealer=None)
+    assert F.cure_of(absent, [], F.load_cures()) == (clause, "uncertain")
+    assert F.cure_of(dict(absent, citing="legge:2014-12-23;190"), [], F.load_cures()) == (None, "not covered")
+    # d.l. 331/1993, art. 62 c. 22: comma 6 of article 48 was replaced in 1997, and the clause of 2003 speaks of the
+    # provisions in force on 1 January 2004
+    old = dict(absent, citing="decreto.legge:1993-08-30;331", article="Art. 62.", comma="22.", d=[48, 0, 0, 0], target_comma=[6, 1])
+    assert F.cure_of(old, [], F.load_cures()) == (None, "not covered")
+    # d.lgs. 471/1997, art. 8 c. 3-quater, a comma of 2015: the new numbers
+    new = dict(absent, citing="decreto.legislativo:1997-12-18;471", article="Art. 8.", comma="3-quater.", d=[167, 0, 0, 0], target_comma=[8, 4])
+    assert F.cure_of(new, [], F.load_cures()) == (None, "not covered")
+
+
+def test_the_clause_on_articles_14_to_14_quinquies_covers_each_of_them():
+    # d.lgs. 127/2016 art. 8 c. 1. The extractor lists it for article 14 alone, the first of the range (#38)
+    clause = ["decreto.legislativo:2016-06-30;127", "art_8"]
+    ref = dict(_REF, citing="decreto.legge:2007-10-01;159", target="legge:1990-08-07;241", d=[14, 3, 0, 0], target_comma=[9, 1],
+               detail="", repealer=None)
+    assert F.cure_of(ref, [], F.load_cures()) == (clause, "covered")
+    assert F.cure_of(dict(ref, d=[15, 0, 0, 0]), [], F.load_cures())[0] != clause
+    assert F.cure_of(dict(ref, citing="legge:2016-12-11;232"), [], F.load_cures())[0] != clause  # after it: the new text
+
+
+def test_the_words_a_repeal_note_must_hold_are_a_list(tmp_path):
+    # a remark written in that field was looked up letter by letter in the note of the repeal: it held for any
+    # note and never for a reference that has none (#38)
+    clause = {"target": _CPP, "clause": ["legge:2020-01-01;1", "art_1"], "covers": "all"}
+    c = _cures(tmp_path, [dict(clause, note=["212"])])
+    assert F.clause_reading(c, _REF, clause["clause"]) == "covered"
+    assert F.clause_reading(c, dict(_REF, detail=""), clause["clause"]) == "not covered"
+    with pytest.raises(ValueError, match="note"):
+        _cures(tmp_path, [dict(clause, note="read as general")])
+    with pytest.raises(ValueError, match="note"):
+        _cures(tmp_path, [], general=[{"repealed_by": _CPP, "clause": clause["clause"], "covers": "all", "note": "read as general"}])
+
+
 def _published(result_filter=None):
     path = os.path.join(RESULTS, "findings.csv")
     if not os.path.exists(path):
@@ -452,7 +497,7 @@ def _published(result_filter=None):
 def test_every_published_cure_follows_from_the_reading_of_its_clause():
     cures = F.load_cures()
     wrong, unread = [], []
-    for r in _published(("act-repealed", "article-repealed", "comma-repealed")):
+    for r in _published(("act-repealed", "article-repealed", "comma-repealed", "article-missing", "comma-missing")):
         if r["tier"] == "cured":
             clause = json.loads(r["cured_by"])
             reading = F.clause_reading(cures, r, clause)
@@ -2158,12 +2203,17 @@ def test_a_confirmed_reading_stays_confirmed_when_its_provision_is_spent():
     # moves the reference out of the faults, not out of the confirmed readings
     import report
     rows = [{"tier": "fault", "result": "article-missing"}, {"tier": "spent", "result": "article-missing"},
-            {"tier": "expired", "result": "article-missing"}, {"tier": "unconfirmed", "result": "article-missing"}]
+            {"tier": "expired", "result": "article-missing"}, {"tier": "unconfirmed", "result": "article-missing"},
+            {"tier": "cured", "result": "article-missing"}]
     lines = report.read_in_full(rows)
     assert lines[0] == "| Read in full | References read | Confirmed | Not confirmed |"
-    assert "| cites an article the act never had | 4 | 3 | 1 |" in lines
-    assert lines[-1] == ("2 of the confirmed references sit in a spent or expired provision and are reported apart, "
-                         "not as faults.")
+    assert "| cites an article the act never had | 5 | 4 | 1 |" in lines
+    assert lines[-1] == ("Of the confirmed references 2 sit in a spent or expired provision and 1 is redirected by a clause of "
+                         "the law: they are reported apart, not as faults.")
+    assert report.read_in_full(rows[:2])[-1] == ("Of the confirmed references 1 sits in a spent or expired provision: it is "
+                                                 "reported apart, not as a fault.")
+    assert report.read_in_full([rows[0], rows[4], rows[4]])[-1] == (
+        "Of the confirmed references 2 are redirected by a clause of the law: they are reported apart, not as faults.")
     plain = report.read_in_full([{"tier": "fault", "result": "article-missing"}])
     assert plain[-1] == "| cites an article the act never had | 1 | 1 | 0 |"  # no sentence when none is spent
 

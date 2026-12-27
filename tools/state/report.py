@@ -49,20 +49,23 @@ def fmt(n: int) -> str:
 def read_in_full(rows: list) -> list:
     """The table of the results that are read one by one: how many the reading confirmed.
     Their fault tier holds only confirmed references, so no sample is drawn from it. A confirmed
-    reference in a spent or expired provision is reported apart (tools/state/apart.py): the sentence says
-    how many."""
-    out, apart = [], 0
+    reference in a spent or expired provision (tools/state/apart.py), or that a clause redirects, is
+    reported apart: the sentence says how many."""
+    out, over, cured = [], 0, 0
     for res in READ:
         rs = [r for r in rows if r["result"] == res]
         if rs:
             ok = sum(1 for r in rs if r["tier"] != "unconfirmed")
-            apart += sum(1 for r in rs if r["tier"] not in ("fault", "unconfirmed"))
+            over += sum(1 for r in rs if r["tier"] not in ("fault", "unconfirmed", "cured"))
+            cured += sum(1 for r in rs if r["tier"] == "cured")
             out.append(f"| {RESULT_NAMES[res]} | {fmt(len(rs))} | {fmt(ok)} | {fmt(len(rs) - ok)} |")
     if out:
         out = ["| Read in full | References read | Confirmed | Not confirmed |", "|---|--:|--:|--:|"] + out
-    if apart:
-        out += ["", f"{fmt(apart)} of the confirmed references sit in a spent or expired provision and are reported "
-                    f"apart, not as faults."]
+    said = [f"{fmt(over)} {'sits' if over == 1 else 'sit'} in a spent or expired provision"] if over else []
+    said += [f"{fmt(cured)} {'is' if cured == 1 else 'are'} redirected by a clause of the law"] if cured else []
+    if said:
+        out += ["", f"Of the confirmed references {' and '.join(said)}: " + (
+            "it is reported apart, not as a fault." if over + cured == 1 else "they are reported apart, not as faults.")]
     return out
 
 
