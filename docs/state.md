@@ -56,7 +56,7 @@ Corpus: 204,770 acts (80,694 live, 121,984 repealed in full, 1,735 decree-laws l
 | cites a comma the article does not have | 0 | 0 | 170 | 170 | 163 | 122 |
 | **all faults** | **443** | **22,262** | **2,073** | **24,778** | **18,210** | **11,794** |
 
-The faults sit in 7,796 live acts. Judged references: 556,747 (424,057 to an article that is there, and to its comma where the article's commi are numbered without doubt, 90,903 to a live act as a whole).
+The faults sit in 7,796 live acts. Judged references: 557,031 (424,341 to an article that is there, and to its comma where the article's commi are numbered without doubt, 90,903 to a live act as a whole).
 
 564 of the faults cite a text whose repeal was enacted before the citing act. Read in the text in force on the citing act's date (data/state-vigenza.json), 442 were already out of force (born broken), 118 were still in force (the repeal took effect later: broken later) and 4 are left without a timing.
 
@@ -575,8 +575,9 @@ annexed to it. It is the text the tools found the article in (`choose_part` in
   the like, it is the text the words stand in. "Presente legge" or "presente decreto" said in an
   annexed text is the act's own articles, unless the annexed text has the number and they have not.
   Otherwise an article that the annexed text the words stand in does not have is read in the one
-  other annexed text that has it, and not in the act's own articles. Where two annexed texts of an
-  act have one name, the words of the second are taken to stand in the first.
+  other annexed text that has it, and not in the act's own articles. Two annexed texts of an act may
+  have one name ("Convenzione"): the words of each are taken to stand in that one, by its place among
+  the texts of the act.
 - Where the tools stop at the status of the act (it is repealed or lapsed as a whole, or listed as
   repealed) the article is not judged, but it is placed by the first rule. The annexed texts are those
   of the stub Normattiva serves. An article that only an annex of the original text has is placed in

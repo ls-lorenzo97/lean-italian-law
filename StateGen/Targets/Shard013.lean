@@ -7575,8 +7575,8 @@ theorem p7_wf : p7.wf = true := by decide +kernel
 /-- decreto.del.presidente.della.repubblica:1977-08-02;1020: 8 part(s), in Normattiva's order. -/
 def parts : Corpus := (.node 4 (.node 2 (.node 1 (.leaf p0) (.leaf p1)) (.node 1 (.leaf p2) (.leaf p3))) (.node 2 (.node 1 (.leaf p4) (.leaf p5)) (.node 1 (.leaf p6) (.leaf p7))))
 
-/-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨0, 4, ⟨2, 0, 0, 0⟩, 1⟩]
+/-- Every judged citation of an article of this act (4). -/
+def refs : List Ref := [⟨0, 4, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 5, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 5, ⟨3, 0, 0, 0⟩, 2⟩, ⟨0, 5, ⟨3, 0, 0, 0⟩, 2⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
