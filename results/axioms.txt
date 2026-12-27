@@ -267,14 +267,17 @@
 'Gen.Refs.Com.dangling1' does not depend on any axioms
 'Gen.Refs.Com.dangling2' does not depend on any axioms
 'Gen.Refs.Com.dangling3' does not depend on any axioms
+'Gen.Refs.Com.dangling4' does not depend on any axioms
 'Gen.Refs.Com.toRepealed0' does not depend on any axioms
 'Gen.Refs.Com.toRepealed1' does not depend on any axioms
 'Gen.Refs.Com.toRepealed2' does not depend on any axioms
 'Gen.Refs.Com.toRepealed3' does not depend on any axioms
+'Gen.Refs.Com.toRepealed4' does not depend on any axioms
 'Gen.Refs.Com.unresolved0' does not depend on any axioms
 'Gen.Refs.Com.unresolved1' does not depend on any axioms
 'Gen.Refs.Com.unresolved2' does not depend on any axioms
 'Gen.Refs.Com.unresolved3' does not depend on any axioms
+'Gen.Refs.Com.unresolved4' does not depend on any axioms
 'Gen.Refs.Consumo.dangling0' does not depend on any axioms
 'Gen.Refs.Consumo.toRepealed0' does not depend on any axioms
 'Gen.Refs.Consumo.unresolved0' does not depend on any axioms

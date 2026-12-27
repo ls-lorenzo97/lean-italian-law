@@ -6,8 +6,8 @@ open ItLaw
 
 namespace Gen.Refs.Dacpm
 
-def refs0 : List Ref := [⟨3905, 8, ⟨2, 0, 0, 0⟩, 1⟩, ⟨3906, 8, ⟨2, 0, 0, 0⟩, 1⟩, ⟨3907, 8, ⟨7, 0, 0, 0⟩, 6⟩, ⟨3908, 4, ⟨148, 0, 0, 0⟩, 162⟩,
-  ⟨3909, 4, ⟨175, 0, 0, 0⟩, 195⟩, ⟨3910, 8, ⟨49, 0, 0, 0⟩, 48⟩]
+def refs0 : List Ref := [⟨3952, 8, ⟨2, 0, 0, 0⟩, 1⟩, ⟨3953, 8, ⟨2, 0, 0, 0⟩, 1⟩, ⟨3954, 8, ⟨7, 0, 0, 0⟩, 6⟩, ⟨3955, 4, ⟨148, 0, 0, 0⟩, 162⟩,
+  ⟨3956, 4, ⟨175, 0, 0, 0⟩, 195⟩, ⟨3957, 8, ⟨49, 0, 0, 0⟩, 48⟩]
 
 /-- Every reference in this shard either sits at its claimed position or is listed here. -/
 theorem unresolved0 : unresolved corpus refs0 = [] := by decide +kernel

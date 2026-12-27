@@ -7,7 +7,7 @@ open ItLaw ItLaw.Checks Gen GenChecks
 
 namespace GenChecks.CommaRefs.Cpatrans
 
-def refs0 : List CommaRef := [⟨13570, 35, 0, ⟨1, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨13571, 33, 83, ⟨82, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨13572, 33, 102, ⟨101, 0, 0, 0⟩, ⟨2, 0⟩, false⟩]
+def refs0 : List CommaRef := [⟨13677, 35, 0, ⟨1, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨13678, 33, 83, ⟨82, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨13679, 33, 102, ⟨101, 0, 0, 0⟩, ⟨2, 0⟩, false⟩]
 
 /-- These references name a comma their article does not have. -/
 theorem missing0 : missingComma corpus tables refs0 = [] := by decide +kernel

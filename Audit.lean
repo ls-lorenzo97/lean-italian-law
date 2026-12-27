@@ -271,14 +271,17 @@ import ItLaw
 #print axioms Gen.Refs.Com.dangling1
 #print axioms Gen.Refs.Com.dangling2
 #print axioms Gen.Refs.Com.dangling3
+#print axioms Gen.Refs.Com.dangling4
 #print axioms Gen.Refs.Com.toRepealed0
 #print axioms Gen.Refs.Com.toRepealed1
 #print axioms Gen.Refs.Com.toRepealed2
 #print axioms Gen.Refs.Com.toRepealed3
+#print axioms Gen.Refs.Com.toRepealed4
 #print axioms Gen.Refs.Com.unresolved0
 #print axioms Gen.Refs.Com.unresolved1
 #print axioms Gen.Refs.Com.unresolved2
 #print axioms Gen.Refs.Com.unresolved3
+#print axioms Gen.Refs.Com.unresolved4
 #print axioms Gen.Refs.Consumo.dangling0
 #print axioms Gen.Refs.Consumo.toRepealed0
 #print axioms Gen.Refs.Consumo.unresolved0

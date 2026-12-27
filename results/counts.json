@@ -198,10 +198,10 @@
   }
  },
  "citations": {
-  "internal": 17392,
-  "corpus": 4106,
-  "outsideCorpus": 4527,
-  "unresolved": 3325,
+  "internal": 17627,
+  "corpus": 4162,
+  "outsideCorpus": 4608,
+  "unresolved": 3302,
   "historical": 239
  },
  "historical": {
@@ -216,9 +216,9 @@
   "source note in the heading": 8
  },
  "historical_of_repealed": 69,
- "checked_refs": 21498,
+ "checked_refs": 21789,
  "dangling": 3,
- "toRepealed": 441,
+ "toRepealed": 445,
  "numbering": {
   "cost": {
    "order_breaks": 0,

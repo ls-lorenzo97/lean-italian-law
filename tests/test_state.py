@@ -2371,3 +2371,217 @@ def test_the_state_page_says_what_was_read_in_earlier_rounds():
         "(1 confirmed, 2 false positives, 1 uncertain). Read in an earlier held-out round of the expired tier, drawn "
         "again with a new seed: 30 (29 confirmed, 1 uncertain).")
     assert report.read_before({"categories": {"fault:act-repealed": {}}}) == ""
+
+
+def _named(t):
+    """As _articles, with the act: [(article, comma, act)], "" for the law itself."""
+    old = R.IX
+    R.IX = {"acts": dict.fromkeys(["decreto.legislativo:2010-03-26;59", "legge:2021-12-30;234", "legge:1975-08-06;427"]),
+            "by_dn": {}, "by_kyn": {}}
+    try:
+        ctx = R.Ctx({"key": "legge:2000-02-02;7", "date": "2000-02-02"}, 0, {}, set())
+        return [(DG.show(tuple(r["d"])), r["comma"] and r["comma"][0], "" if r["key"] == R.SELF else r["key"])
+                for r in R.extract(ctx, 0, t, [])]
+    finally:
+        R.IX = old
+
+
+def test_the_act_is_read_after_a_range_of_commi():
+    # l.r. Piemonte 3/2015 art. 2: art. 71 was read as one of the regional law (#36)
+    dlgs, legge = "decreto.legislativo:2010-03-26;59", "legge:2021-12-30;234"
+    assert _named("dell'articolo 71, commi da 1 a 5 del decreto legislativo 26 marzo 2010, n. 59") == [("71", 1, dlgs)]
+    assert _named("dell'articolo 1, commi dal 687 al 689, della legge 30 dicembre 2021, n. 234") == [("1", 687, legge)]
+    assert _named("dell'articolo 1, comma da 682 a 686 e comma 722, della legge 30 dicembre 2021, n. 234") == [("1", 682, legge)]
+    for said, comma in (("commi da 2 a 2-quater e 2-septies", 2), ("commi da 8-sexies a 8-terdecies", 8), ("commi 1, da 3 a 5 e 7", 1),
+                        ("commi dal primo al terzo", 1), ("commi da sesto a undicesimo", 6), ("i commi dal quarto all'ultimo", 4),
+                        ("dal secondo al quarto comma", 2), ("dal 2° al 4° comma", 2), ("dal comma 2 al comma 4", 2),
+                        ("comma 1, lettere da a) ad f)", 1), ("comma 1, lettere da c-bis) a c-quinquies)", 1), ("comma 1, lettere da A a D", 1),
+                        ("comma 2, lettere dalla a) alla f)", 2), ("comma 4, dalla lettera a) alla lettera g)", 4),
+                        ("comma 2, lettera a), numeri da 1) a 6)", 2), ("comma 1, punti da 2 a 6", 1), ("comma 2, periodi dal secondo al quarto", 2)):
+        assert _named(f"dell'articolo 5, {said}, del decreto legislativo 26 marzo 2010, n. 59") == [("5", comma, dlgs)], said
+
+
+def test_a_list_goes_on_after_a_range_of_commi():
+    dlgs = "decreto.legislativo:2010-03-26;59"
+    assert _named("degli articoli 71, commi da 1 a 5, 72, comma 2, e 73 del decreto legislativo 26 marzo 2010, n. 59") == [
+        ("71", 1, dlgs), ("72", 2, dlgs), ("73", None, dlgs)]
+    assert _named("degli articoli 30, comma 1, lettere da a) a l), 31 e 32, comma 1, lettera a), del decreto legislativo 26 marzo 2010, n. 59") == [
+        ("30", 1, dlgs), ("31", None, dlgs), ("32", 1, dlgs)]
+    # the numbers after a range are commi as they are after "commi 1, 5"
+    assert _named("dell'articolo 71, commi da 1 a 5, 8 e 9, del decreto legislativo 26 marzo 2010, n. 59") == [("71", 1, dlgs)]
+
+
+def test_a_range_of_articles_in_a_list_is_of_the_act_the_list_names():
+    legge = "legge:1975-08-06;427"
+    assert _named("dagli articoli 1, 2, e da 4 a 6 della legge 6 agosto 1975, n. 427") == [
+        ("1", None, legge), ("2", None, legge), ("4", None, legge), ("5", None, legge), ("6", None, legge)]
+    assert _named("dagli articoli 14, dal 16 al 18 della legge 6 agosto 1975, n. 427") == [
+        ("14", None, legge), ("16", None, legge), ("17", None, legge), ("18", None, legge)]
+    assert _named("dagli articoli da 1 a 2, da 5 a 6, 8 della legge 6 agosto 1975, n. 427") == [
+        (n, None, legge) for n in ("1", "2", "5", "6", "8")]
+    assert _named("dagli articoli 18, commi 3 e 3-bis, da 20 a 21 della legge 6 agosto 1975, n. 427") == [
+        ("18", 3, legge), ("20", None, legge), ("21", None, legge)]
+
+
+def test_what_is_no_range_of_the_article_stops_the_reader_as_before():
+    # sums, years and what is to be done are not commi, nor articles
+    for t in ("dell'articolo 17, comma 1, da 25 a 75 euro", "dell'articolo 17, da corrispondersi al fondo", "dell'articolo 17 da 3 a 5 anni",
+              "degli articoli 16 e 17, da 25 a 75 euro", "dell'articolo 17, comma 1, da destinare al fondo"):
+        got = _named(t)
+        assert got[-1][0] == "17" and all(act == "" for _, _, act in got) and len(got) == t.count("16") + 1, t
+
+
+def test_a_list_before_running_words_is_read_when_a_conjunction_joins_them():
+    # d.lgs. 113/2022 art. 1: "35-duodecies e la relativa disciplina di attuazione" (#36)
+    said = [("34", None, ""), ("35", 2, ""), ("35-bis", None, ""), ("36", 1, "")]
+    for after in ("si applicano", "e la relativa disciplina", "nonche' le norme di attuazione", "o altre norme", "e, in quanto compatibile, il regolamento"):
+        got = _named(f"gli articoli 34, 35, commi 2 e 3, 35-bis e 36, comma 1, {after}")
+        assert [g[0] for g in got] == [g[0] for g in said] and got[2:] == said[2:], after
+    # a number just before the running words is not an article, with or without the conjunction
+    for t in ("l'articolo 17, comma 1, e 25 e la quota", "gli articoli 16 e 17, comma 1, e 25 e la quota"):
+        assert _named(t)[-1][0] == "17", t
+
+
+def _judged(t, gone=(), gone_commi=(), commi=6, status="live"):
+    """The references of t to l. 427/1975, a law of 40 articles with six commi each, judged: [(article, comma, result)]. gone:
+    its repealed articles; gone_commi: the repealed commi of each article."""
+    law = "legge:1975-08-06;427"
+    ds = [(n, r, 0, 0) for n in range(1, 41) for r in ((0, 2) if n in (3, 9) else (0,))]
+    arts = {d: (d[:2] in gone, {(c, 1): c in gone_commi for c in range(1, commi + 1)}, "", {}) for d in ds}
+    old = R.IX, R._TEXTS
+    R.IX = {"acts": {law: R.ixm.Act("legge", "1975-08-06", "427", "", status, "", [("", arts, len(arts), 0)])}, "by_dn": {}, "by_kyn": {}}
+    R._TEXTS = {law: ""}
+    try:
+        ctx = R.Ctx({"key": "legge:2000-02-02;7", "date": "2000-02-02", "parts": []}, 0, {}, set())
+        refs = R.extract(ctx, 0, t, [])
+        for r in refs:
+            r["ci"], r["_t"] = 0, t
+            r["_res"], r["_detail"] = R.check(r, ctx)
+        R.judge_ranges(refs, t)
+        return [(DG.show(tuple(r["d"])), r["comma"] and r["comma"][0], r["_res"]) for r in refs]
+    finally:
+        R.IX, R._TEXTS = old
+
+
+def test_a_range_of_commi_holds_while_one_of_them_is_in_force():
+    # d.l. 87/2018 art. 9: "commi da 1 a 5" was judged by the first comma alone (#36)
+    law = "della legge 6 agosto 1975, n. 427"
+    for said in ("commi da 2 a 5", "commi dal 2 al 5", "commi da 2 fino a 5", "commi da 2 sino al 5", "dal secondo al quinto comma", "commi dal secondo al quinto",
+                 "dal 2° al 5° comma", "dal comma 2 al comma 5", "commi dall'2 al 5"):
+        t = f"dell'articolo 7, {said}, {law}"
+        assert _judged(t, gone_commi=(2, 3)) == [("7", 2, "ok-range")], said
+        assert _judged(t, gone_commi=(2, 3, 4, 5)) == [("7", 2, "comma-repealed")], said
+        assert _judged(t, gone_commi=(3, 4)) == [("7", 2, "ok")], said
+    # the comma that holds stands outside the range, or the range is not one of commi
+    assert _judged(f"dell'articolo 7, commi da 2 a 4, {law}", gone_commi=(2, 3, 4)) == [("7", 2, "comma-repealed")]
+    assert _judged(f"dell'articolo 7, comma 2, lettere da a) a d), {law}", gone_commi=(2,)) == [("7", 2, "comma-repealed")]
+    for said in ("commi 2 e da 4 a 6", "comma 2 e commi da 4 a 6"):
+        assert _judged(f"dell'articolo 7, {said}, {law}", gone_commi=(2,)) == [("7", 2, "comma-repealed")], said
+    # the whole article is gone, and with it every comma
+    assert _judged(f"dell'articolo 7, commi da 2 a 5, {law}", gone=((7, 0),)) == [("7", 2, "article-repealed")]
+    # a comma the article does not have, and none of the others
+    assert _judged(f"dell'articolo 7, commi da 7 a 9, {law}") == [("7", 7, "comma-missing")]
+    assert _judged(f"dell'articolo 7, commi da 5 a 9, {law}", gone_commi=(5,)) == [("7", 5, "ok-range")]
+    # comma 01 stands before comma 1 (#11), and a range can begin with it
+    assert R.commi_of("commi da 01 a 3") == {"comma": (0, 1), "comma_to": (3, 1)}
+
+
+def test_a_range_of_articles_holds_while_one_of_them_is_in_force():
+    law = "della legge 6 agosto 1975, n. 427"
+    for said in ("articoli da 5 a 7", "articoli dal 5 al 7", "articoli dal 5 fino al 7", "articoli dall'5 al 7"):
+        assert _judged(f"degli {said} {law}", gone=((5, 0), (6, 0))) == [("5", None, "ok-range"), ("6", None, "ok-range"), ("7", None, "ok")], said
+        assert [r for *_, r in _judged(f"degli {said} {law}", gone=((5, 0), (6, 0), (7, 0)))] == ["article-repealed"] * 3, said
+    # as an item of a list, however it begins ("dal", "da")
+    for said in ("12, da 20 a 21", "12, dal 20 al 21", "12, comma 1, e dal 20 al 21"):
+        got = _judged(f"degli articoli {said} {law}", gone=((12, 0), (20, 0)))
+        assert [r for *_, r in got] == ["article-repealed", "ok-range", "ok"], said
+
+
+def test_a_range_is_read_with_its_two_ends_and_the_numbers_between_them():
+    law = "della legge 6 agosto 1975, n. 427"
+    assert [d for d, _, _ in _judged(f"degli articoli da 3-bis a 6 {law}")] == ["3-bis", "4", "5", "6"]
+    assert [d for d, _, _ in _judged(f"degli articoli 1, 2 e da 7 a 9-bis {law}")] == ["1", "2", "7", "8", "9", "9-bis"]
+    # which others stand between them the act says: here art. 9-bis, in force
+    gone = tuple((n, 0) for n in (8, 9, 10))
+    assert [r for *_, r in _judged(f"degli articoli da 8 a 10 {law}", gone=gone)] == ["ok-range"] * 3
+    assert [r for *_, r in _judged(f"degli articoli da 8 a 10 {law}", gone=gone + ((9, 2),))] == ["article-repealed"] * 3
+    assert [r for *_, r in _judged(f"degli articoli da 8 a 9 {law}", gone=gone)] == ["article-repealed"] * 2
+    assert [r for *_, r in _judged(f"degli articoli da 8 a 10 {law}", status="lapsed")] == ["act-lapsed"] * 3
+    # with more than 50 numbers between them, the ends alone
+    assert R.cite.range_articles("2", "60") == [(2, 0, 0, 0), (60, 0, 0, 0)] and len(R.cite.range_articles("2", "52")) == 51
+    assert R.cite.range_articles("7", "7") == R.cite.range_articles("9", "7") == R.cite.range_articles("0", "7") == []
+
+
+def test_the_articles_between_the_ends_of_a_range_are_of_the_act_the_links_give_the_ends():
+    def read(t, own=(), linked=(0, -1), more=()):
+        """The act of each article of the range in t, a law with the articles own. The numbers of the range whose places are in
+        linked, and the words in more, are links to l. 5/1990."""
+        numbers = list(re.finditer(r"\d+", t))
+        tags = [[m.start(), m.end(), f"{_TO_LAW5}#art_{m.group()}"] for m in (numbers[i] for i in linked)]
+        tags += [[t.index(w), t.index(w) + len(w), h] for w, h in more]
+        arts = {(n, 0, 0, 0): (False, {}, "", {}) for n in own}
+        old = R.IX
+        R.IX = {"acts": {_LAW5: None, "legge:1991-03-01;8": None, "legge:2000-02-02;7": R.ixm.Act("legge", "2000-02-02", "7", "", "live", "", [("", arts, len(arts), 0)])},
+                "by_dn": {}, "by_kyn": {}}
+        try:
+            ctx = R.Ctx({"key": "legge:2000-02-02;7", "date": "2000-02-02"}, 0, {}, set())
+            return [(r["d"][0], r["key"], r["how"][0]) for r in R.extract(ctx, 0, t, tags) if r["d"]]
+        finally:
+            R.IX = old
+    whole = [(n, _LAW5, "tag") for n in (87, 88, 89, 90)]
+    # r.d. 1736/1933 in d.lgs. 73/2022: the act stands before the articles, and Normattiva links the ends alone (#36)
+    assert read("gli articoli da 87 a 90 sono abrogati") == whole
+    # words that name an act without its number ("del decreto del Ministro della giustizia 27 marzo 2000, n. 264")
+    assert read("gli articoli da 87 a 90 del decreto del Ministro della giustizia") == whole
+    assert read("gli articoli da 87 a 90 e l'articolo 95 della convenzione")[:4] == whole
+    # words too long to follow to the act
+    assert read(f"gli articoli da 87 a 90, commi {', '.join(map(str, range(1, 90)))}, della convenzione", linked=(0, 1)) == whole
+    # the range alone, not the article before it, which this law has
+    assert read("l'articolo 5 si applica; gli articoli da 87 a 90 sono abrogati", own=(5,), linked=(1, 2)) == [(5, R.SELF, "bare")] + whole
+    # one link is enough, and one article that this law does not have
+    assert read("gli articoli da 87 a 90 sono abrogati", linked=(0,)) == read("gli articoli da 87 a 90 sono abrogati", linked=(1,)) == whole
+    assert read("gli articoli da 87 a 90 sono abrogati", own=(87, 88, 89)) == whole
+    # this law has both ends: the links and the bare numbers disagree on the whole range
+    doubt = [(n, R.UNRES, "tag-conflict") for n in (87, 88, 89, 90)]
+    assert read("gli articoli da 87 a 90 sono abrogati", own=(87, 88, 89, 90)) == doubt
+    # no link, no change; and what the words say stands
+    assert read("gli articoli da 87 a 90 sono abrogati", linked=()) == [(n, R.SELF, "bare") for n in (87, 88, 89, 90)]
+    assert {k for _, k, _ in read("gli articoli da 87 a 90 della legge 1 marzo 1991, n. 8", linked=(0, 1))} == {"legge:1991-03-01;8"}
+    # two ends linked to two acts say nothing of the articles between them
+    two = read("gli articoli da 87 a 90 sono abrogati", linked=(0,), more=[("90", "/akn/it/act/legge/stato/1991-03-01/8/!main#art_90")])
+    assert two == [(87, _LAW5, "tag"), (88, R.SELF, "bare"), (89, R.SELF, "bare"), (90, "legge:1991-03-01;8", "tag")]
+
+
+def test_the_article_after_a_range_of_commi_is_an_article_where_the_words_announce_more():
+    dlgs = "decreto.legislativo:2010-03-26;59"
+    law = "del decreto legislativo 26 marzo 2010, n. 59"
+    # "articoli" and one read so far: the number the conjunction adds is the next (#36)
+    for said in ("71, commi da 1 a 5, e 72", "71, commi da 1 a 5 e 72", "71, commi dal 2 al 5, nonché 72"):
+        assert [(a, act) for a, _, act in _named(f"degli articoli {said} {law}")] == [("71", dlgs), ("72", dlgs)], said
+    assert [a for a, *_ in _named(f"degli articoli 2, commi da 9 a 9-quater, e 2-bis {law}")] == ["2", "2-bis"]
+    # not after "articolo", nor where more than one was read, nor below the article
+    for said in ("dell'articolo 71, commi da 1 a 5, e 72", "degli articoli 70, 71, commi da 1 a 5, e 72", "degli articoli 71, commi da 1 a 5, e 7",
+                 "degli articoli 71, commi da 1 a 5, 72"):
+        assert "72" not in [a for a, *_ in _named(f"{said} {law}")] and "7" not in [a for a, *_ in _named(f"{said} {law}")], said
+    # the number that ends a list of commi is a comma, after a range as after any other
+    for said in ("71, commi da 1 a 5, 7 e 72", "71, commi da 1 a 5 e 80° comma"):
+        assert [a for a, *_ in _named(f"degli articoli {said} {law}")] == ["71"], said
+    assert [a for a, *_ in _named(f"degli articoli 71, commi da 1 a 5, e 72, commi da 2 a 4 e 75 {law}")] == ["71", "72"]
+
+
+def test_a_range_goes_up_from_the_article_before_it():
+    law = "del decreto legislativo 26 marzo 2010, n. 59"
+    read = lambda said: [(a, c) for a, c, _ in _named(f"{said} {law}")]
+    # below the article, or after "articolo", or with nothing that joins it to the list, it is no range of articles
+    assert read("degli articoli 12, comma 3, da 4 a 6") == [("12", 3)]
+    assert read("dell'articolo 12, comma 3, da 20 a 22") == [("12", 3)]
+    assert read("degli articoli 12, comma 3, lettera a) da 20 a 22") == [("12", 3)]
+    # the list goes on above its last article
+    assert read("degli articoli 2, da 4 a 6, 5 e 9") == [("2", None), ("4", None), ("5", None), ("6", None)]
+    assert read("degli articoli da 1 a 2, 20 e 21") == read("degli articoli dal 1° al 2, 20 e 21") == [(n, None) for n in ("1", "2", "20", "21")]
+    # the comma after a range is not one of each of its articles
+    assert read("degli articoli 2, da 4 a 5, comma 2, e 9, comma 3") == [("2", None), ("4", None), ("5", None), ("9", 3)]
+    # a range that a conjunction adds to a list of commi closes it, and the next number is an article
+    assert read("degli articoli 71, commi 1, 2 e da 4 a 6, 72, comma 3") == [("71", 1), ("72", 3)]
+    assert read("degli articoli 71, commi 1, 2 e da 4 a 6, 72") == [("71", 1), ("72", None)]
+    assert read("degli articoli 5, 7 commi dal primo al terzo") == [("5", None), ("7", None)]

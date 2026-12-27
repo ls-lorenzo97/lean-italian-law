@@ -182,8 +182,8 @@ _HREF = re.compile(r"^/akn/it/act/([^/]*)/([^/]*)/([^/]*)/([^/!#]*)/?(?:!main)?(
 _FRAG = re.compile(r"^art_(\d+)([a-z]*)(?:\.(\d+))?(?:-com(\d+)([a-z]*))?")
 # "comma 3-bis", "comma 3 bis", "comma 3/bis" (#27)
 _COMMA_LATIN = r"(?:(?:[\s\-]*|\s*/\s*)(" + "|".join(sorted(LATIN, key=len, reverse=True)) + r")\b)?"
-_COMMA_TXT = re.compile(r"\b(?:al\s+|il\s+|del\s+)?comma\s+(" + COMMA_NUM + ")" + _COMMA_LATIN, re.I)
-_COMMI_TXT = re.compile(r"\bcommi\s+(" + COMMA_NUM + ")" + _COMMA_LATIN, re.I)
+_COMMA_TXT = re.compile(r"\b(?:al\s+|il\s+|del\s+)?comma\s+" + cite._FROM_COMMA + "(" + COMMA_NUM + ")" + _COMMA_LATIN, re.I)
+_COMMI_TXT = re.compile(r"\bcommi\s+" + cite._FROM_COMMA + "(" + COMMA_NUM + ")" + _COMMA_LATIN, re.I)
 
 
 def latin_rank(s: str) -> int:
@@ -679,6 +679,32 @@ def comma_of(gap: str):
     return (c, 1) if c and c > 0 else None
 
 
+def comma_end(gap: str, comma):
+    """The last comma of the range the comma of a citation begins: (5, 1) in "commi da 1 a 5" and "dal primo al
+    quinto comma"; None where it begins none (#36)."""
+    for r in cite._RANGE_RE.finditer(gap):
+        if comma and (re.search(r"\bcomm[ai]\s+$", gap[:r.start()], re.I) or re.search(r"\bcomma\b", r.group(0), re.I)
+                      or re.match(r"\s*comm[ai]\b", gap[r.end():], re.I)):
+            low, high = (_said_comma(r.group(x)) for x in ("low", "high"))
+            return high if low == comma else None
+    return None
+
+
+def commi_of(gap: str) -> dict:
+    """The comma the qualifiers name, and where they name a range of commi its last one."""
+    comma = comma_of(gap)
+    end = comma_end(gap, comma)
+    return {"comma": comma, "comma_to": end} if end else {"comma": comma}
+
+
+def _said_comma(words: str):
+    """(number, rank) of "3", "3-bis", "3°" or "terzo"."""
+    m = re.fullmatch(r"(\d+)(?:\s*[°ºª]|" + _COMMA_LATIN + ")", words.strip(), re.I)
+    if m:
+        return parse_comma(*m.groups())
+    return (cite.ORD.get(words.lower()) or -1, 1)
+
+
 def more_articles(t: str, m, gap: str, bare: bool, last) -> list:
     """The articles a list goes on with after the commi of one: "artt. 29, secondo e terzo comma, e 30", "articoli
     22, commi 3 e 4, e 22-bis, comma 1, della legge" (#27). [(designation, start, end)] in gap, as
@@ -688,12 +714,14 @@ def more_articles(t: str, m, gap: str, bare: bool, last) -> list:
     qualifiers stop at running words and no act follows (bare), a lone number before them is not taken ("comma 2,
     e 25 per cento"), unless the words say "articoli" and one article was read so far: the list they announce
     must go on."""
-    if m.group("from") or not cite._gap_ok(gap):
+    said = cite._less_conj(gap)
+    if not cite._gap_ok(said):
         return []
-    many = bool(re.match(r"articoli|artt", m.group(0), re.I))
-    one = len(cite._ONE.findall(m.group("list"))) == 1
+    many = cite.says_articles(m)
+    one = not m.group("from") and len(cite._ONE.findall(m.group("list"))) == 1
     running = bare and len(gap) < len(cite._window(t, m.end()))
-    return cite._more_articles(gap, cut=running and not (many and one), prev=last, one=one and not many)
+    return cite._more_articles(said, cut=running and not (many and one), prev=last, one=one and not many,
+                               ranged=bool(m.group("from")), many=many and one)
 
 
 def lead_in(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
@@ -723,10 +751,7 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
     used_tags, whole = set(), named_twice(t, whole_links(t, tags))
     for m in cite._CITE.finditer(t):
         if m.group("from"):
-            lo, hi = int(m.group("lo")), int(m.group("hi"))
-            if not (0 < lo < hi and hi - lo <= 50):
-                continue
-            items = [((n, 0, 0, 0), m.start("from"), m.end("from")) for n in range(lo, hi + 1)]
+            items = [(d, m.start("from"), m.end("from")) for d in cite.range_articles(m.group("lo"), m.group("hi"))]
         else:
             items = []
             for n in cite._ONE.finditer(m.group("list")):
@@ -763,14 +788,13 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
                 li = lead_in(t, m.start(), tags, ctx, ci)
                 if li:
                     key, how = li
-        comma = comma_of(gap[:more[0][1]] if more else gap)
         for d, s0, e0 in items:
-            out.append({"key": key, "d": d, "comma": comma if len(items) == 1 else None, "how": how,
-                        "span": (m.start(), m.end()), "item": (s0, e0)})
+            out.append({"key": key, "d": d, **(commi_of(gap[:more[0][1]] if more else gap) if len(items) == 1 else {"comma": None}),
+                        "how": how, "span": (m.start(), m.end()), "item": (s0, e0)})
         # the articles the list goes on with, each with the comma of its own qualifiers
         for (d, s0, e0), nxt in zip(more, [x[1] for x in more[1:]] + [len(gap)]):
-            out.append({"key": key, "d": tuple(d), "comma": comma_of(gap[e0:nxt]), "how": how,
-                        "span": (m.start(), m.end()), "item": (m.end() + s0, m.end() + e0)})
+            out.append({"key": key, "d": tuple(d), **({"comma": None} if cite._is_range(gap, s0) else commi_of(gap[e0:nxt])),
+                        "how": how, "span": (m.start(), m.end()), "item": (m.end() + s0, m.end() + e0)})
     # Normattiva's links: confirm, contradict or add
     for ti, (s, e, h) in enumerate(tags):
         key, frag, info = href_act(h)
@@ -822,6 +846,7 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
         # the link's own comma is trusted only if its words say it
         out.append({"key": key, "d": d, "comma": comma_of(t[s:e]) if comma else None, "how": ("tag", info),
                     "span": (s, e), "item": (s, e)})
+    link_ranges(out)
     # whole-act references (no article): links and named acts not used above. Where an article took its act from a link
     # alone, whose words do not name it, a piece left over or a second copy of the link still names the act
     for pieces, s, e, h in whole:
@@ -836,6 +861,23 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
             continue  # "decreto-legge n. 9, convertito, con modificazioni, dalla legge n. 119": the decree is meant
         out.append({"key": key, "d": None, "comma": None, "how": ("tag-act", info), "span": (s, e), "item": (s, e)})
     return out
+
+
+def link_ranges(refs: list) -> None:
+    """A range is of one act. Normattiva links its ends alone ("gli articoli da [87] a [97]"): the articles between them, and
+    an end without a link, take the act the links give. Where the law itself has the ends as well, and the links decide
+    nothing, the articles between them are in doubt as the ends are."""
+    ranges = {}
+    for r in refs:
+        ranges.setdefault(r["item"], []).append(r)  # the articles of a range stand on the same words
+    for group in ranges.values():
+        linked = {r["key"]: r["how"] for r in group if r["how"][0] == "tag"} or {
+            r["key"]: r["how"] for r in group if r["how"][0] == "tag-conflict"}
+        if len(linked) == 1:
+            (key, how), = linked.items()
+            for r in group:
+                if r["how"][0] in ("bare", "tag-conflict") or r["key"] == UNRES and r["how"][0] in ("chain", "actish", "long"):
+                    r["key"], r["how"] = key, how
 
 
 def whole_links(t: str, tags: list) -> list:
@@ -1022,6 +1064,29 @@ def _WRONG_KIND(ctx: Ctx, how: str) -> bool:
                 and kind.startswith("legge"))
 
 
+def judge_ranges(refs: list, t: str) -> None:
+    """"articoli da 3 a 20": while one article of the range is in force the citation holds, though others are gone."""
+    ranges = {}
+    for r in refs:
+        if cite._is_range(t, r["item"][0]):
+            ranges.setdefault((r["item"], r.get("target")), []).append(r)
+    for group in ranges.values():
+        if not all(g["_res"] in FAULTS for g in group) or range_holds(group):
+            for g in group:
+                if g["_res"] in FAULTS:
+                    g["_res"], g["_detail"] = "ok-range", "within a range"
+
+
+def range_holds(refs: list) -> bool:
+    """Whether an article that a range spans and its words do not name is in force: 9-bis in "articoli da 8 a 10". The
+    refs are the articles it names, all of them faults."""
+    if any(r["_res"] not in ("article-repealed", "article-missing") for r in refs):
+        return False  # the act is gone, or lapsed, and its articles with it
+    low, high = min(r["d"] for r in refs), max(r["d"] for r in refs)
+    pi = next((r["part"] for r in refs if r.get("part") is not None), 0)
+    return any(low < d < high and not x[0] for d, x in IX["acts"][refs[0]["target"]].parts[pi][1].items())
+
+
 def check(ref: dict, ctx: Ctx) -> tuple:
     """(result, detail): ok, or a fault category, or why it was not checked."""
     key = ref["key"]
@@ -1105,7 +1170,9 @@ def check(ref: dict, ctx: Ctx) -> tuple:
             if why:
                 return "unresolved", why  # "art. 63 del R. decreto 8 maggio 1924, numero 843": that decree's
         return "article-repealed", cnotes.get(ref.get("comma"), note)  # its commi may have ended by several acts
-    c = ref.get("comma")
+    c, to = ref.get("comma"), ref.get("comma_to")
+    if to and any(c <= x <= to and not gone for x, gone in commi.items()) and commi.get(c, True):
+        return "ok-range", "within a range"  # "commi da 1 a 5": the first is gone, and some of the others hold
     if c and commi:
         if c not in commi:
             dl = converted(a) if key != ctx.key and not ref.get("via") else None
@@ -1759,15 +1826,7 @@ def process(job) -> tuple:
                             if res in FAULTS | PROBABLE:
                                 res, detail = veto(r, t, res, detail)
                             r["_res"], r["_detail"] = res, detail
-                        ranges = {}
-                        for r in refs:
-                            if re.match(r"\s*da\s+\d", t[r["item"][0]:r["item"][1]], re.I):
-                                ranges.setdefault((r["item"], r.get("target")), []).append(r)
-                        for group in ranges.values():
-                            if len(group) > 1 and not all(g["_res"] in FAULTS for g in group):
-                                for g in group:  # "articoli da 3 a 20": the range holds, though some articles in it are gone
-                                    if g["_res"] in FAULTS:
-                                        g["_res"], g["_detail"] = "ok-range", "within a range"
+                        judge_ranges(refs, t)
                         for r in sorted(refs, key=lambda r: r["item"][0]):  # as the words stand: a tag is read after them
                             if r.get("target"):
                                 r["_at"] = len(named)
