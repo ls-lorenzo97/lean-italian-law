@@ -158,6 +158,12 @@ Two prints that differ by a word are two versions, and the page does not say whi
 both stay. So does an article of an annex that equals one of the law, and an equal comma that is not
 right after its copy, which can stand in another list of the same article.
 
+Toscana also keeps a repealed article as its number and the word "Abrogato.", with the note of the
+repeal on the article, on one of its commi, or nowhere. The article is marked repealed when each of
+its commi says only that, whatever the note; the note kept is the one of the latest repeal. One
+heading may stand for several articles ("Art. 37- Art. 61", "Articoli abrogati."): each of those
+numbers is marked repealed.
+
 ## How a reference is read
 
 The reading is the state one (tools/state/refs.py: the same historical, elliptical and quotation
