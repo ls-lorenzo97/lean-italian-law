@@ -1125,14 +1125,23 @@ def own_has(ctx: Ctx, d) -> bool:
     return bool(part and d in part[1])
 
 
+# "4) NUMERO ABROGATO DALLA L. COSTITUZIONALE 26 GENNAIO 2026, N. 1": what Normattiva prints for words that are gone
+_STUB = re.compile(r"\b(?:COMMA|COMMI|NUMERO|LETTERA|PERIODO|ALINEA|CAPOVERSO|PUNTO|ARTICOLO)\s+(?:\S+\s+)?(?:ABROGAT|SOPPRESS)[OAIE]\b[^a-z]*")
+
+
 def record_mentions(ctx: Ctx, ci: int, t: str, tags: list) -> None:
+    stubs = [m.span() for m in _STUB.finditer(t)]  # the act that repealed a number of the comma is not one the comma cites
     for s, e, h in tags:
+        if any(a <= s and e <= b for a, b in stubs):
+            continue
         key, frag, info = href_act(h)
         # a code's name does not say "regio decreto": the 1930 code is named by its number or not at all. A name left
         # unresolved keeps the kind of its link, and "medesimo decreto legislativo" after it stays unresolved
         kind = info if key == UNRES or not h.startswith("=") else "" if key == OLD_CPP else key
         ctx.mentions.append((ci, s, key, kind.split(":")[0] if ":" in kind else ""))
     for m in _ACT.finditer(t):
+        if any(a <= m.start() and m.end() <= b for a, b in stubs):
+            continue
         aid = _from_match(m)
         key = resolve_key(aid.kind, aid.date, aid.year, aid.number) or OUTSIDE
         ctx.mentions.append((ci, m.start(), key, aid.kind))
@@ -1711,10 +1720,27 @@ _ACT_LATER = re.compile(r"\b(?:d|a|da|ne)(?:el|ella|ello|ei|egli|elle|ell['\u201
 _ABBR_ACT = re.compile(r"[\s.,]*(?:L|D\.?\s?L|D\.?\s?P\.?\s?R|R\.?\s?D|D\.?\s?Lgs|D\.?\s?M|R\.?\s?D\.?\s?L)\.?\s*n\.\s*\d+\s*/\s*\d{2,4}")
 
 
+_BESIDE = re.compile(r"\b(?:(precedent[ei])|seguent[ei]|successiv[oaie])\s+$", re.I)
+_SOLE = re.compile(r"\s*art(?:icolo|\.)\s+unico", re.I)
+
+
+def said_own(ctx: Ctx, ref: dict) -> bool:
+    """"ai precedenti articoli 1 e 2", "dal successivo art. 14": the articles are those of the act that speaks, whatever
+    other act the comma names. Not where the article stands on the other side of the one that speaks ("nel precedente
+    articolo 3", in article 1), and not in a sole article, which has no other beside it: "la tassa fissata nel precedente
+    articolo 3", in the articolo unico of r.d. 1222/1884, is article 3 of the regulation the decree changes."""
+    if _SOLE.match(ctx.art.get("n") or ""):
+        return False
+    m, here = _BESIDE.search(ref.get("_t") or "", 0, ref["span"][0]), tuple(ctx.art.get("d") or ())
+    return bool(m) and (not here or not ref["d"] or ref["d"] == here or bool(m.group(1)) == (ref["d"] < here))
+
+
 def other_act_before(ctx: Ctx, ref: dict) -> bool:
     """Another act is named in the same comma before a bare number: the number may be its own."""
     ci, at = ref.get("ci"), ref["item"][0]
     if ci is None:
+        return False
+    if said_own(ctx, ref):
         return False
     t = ref.get("_t") or ""
     end = ref["span"][1]
@@ -1727,6 +1753,8 @@ def other_act_before(ctx: Ctx, ref: dict) -> bool:
     if _FOREIGN.search(t, 0, at):
         return True
     lo = max((m.end() for m in re.finditer(r"[;:]|\.\s+[A-Z]", t[:at])), default=0)
+    if re.search(r"\bcodice\s+di\s+commercio\b", t[lo:at], re.I):
+        return True  # the code of 1882, which has no registry entry: "prescrizioni del Codice di commercio, ... dagli articoli 146"
     if re.search(r"\b(?:legge|decreto|d\.\s?m\.|regolamento|circolare)\b[^;:]{0,40}?\d{1,2}[°º]?\s+(?:gennaio|febbraio|marzo|aprile|"
                  r"maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\s+\d{4}", t[lo:at], re.I):
         return True  # "del decreto ministeriale 21 marzo 1973 ..., ed in particolare gli articoli 6 e 7"
@@ -2061,7 +2089,7 @@ def process(job) -> tuple:
                                                   t[max(0, s0 - 200):s1 + 300]], ensure_ascii=False) + "\n")
                         for r in refs:
                             res, detail = check(r, ctx)
-                            if res in FAULTS and r["how"][0] == "bare" and other_has(ctx, r):
+                            if res in FAULTS and r["how"][0] == "bare" and not said_own(ctx, r) and other_has(ctx, r):
                                 res, detail = "unresolved", "elliptical"
                             if res in FAULTS | PROBABLE:
                                 res, detail = veto(r, t, res, detail)

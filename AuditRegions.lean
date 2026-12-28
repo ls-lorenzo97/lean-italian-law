@@ -9976,6 +9976,9 @@ import RegionGen
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento2_1992_01_10.p0_wf
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento2_1992_01_10.missing_exact
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento2_1992_01_10.repealed_exact
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento3_1992_01_13.p0_wf
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento3_1992_01_13.missing_exact
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento3_1992_01_13.repealed_exact
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento5_1992_01_24.p0_wf
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento5_1992_01_24.p1_wf
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento5_1992_01_24.missing_exact
@@ -40657,6 +40660,9 @@ import RegionGen
 #print axioms RegionGen.Targets.LeggeRegionalePuglia7_2002_05_21.repealed_exact
 #print axioms RegionGen.Targets.LeggeRegionalePuglia7_2002_05_21.commaMissing_exact
 #print axioms RegionGen.Targets.LeggeRegionalePuglia7_2002_05_21.commaRepealed_exact
+#print axioms RegionGen.Targets.LeggeRegionalePuglia11_2002_06_25.p0_wf
+#print axioms RegionGen.Targets.LeggeRegionalePuglia11_2002_06_25.missing_exact
+#print axioms RegionGen.Targets.LeggeRegionalePuglia11_2002_06_25.repealed_exact
 #print axioms RegionGen.Targets.LeggeRegionalePuglia13_2002_07_12.p0_wf
 #print axioms RegionGen.Targets.LeggeRegionalePuglia13_2002_07_12.t0_aligned
 #print axioms RegionGen.Targets.LeggeRegionalePuglia13_2002_07_12.missing_exact
@@ -44872,8 +44878,11 @@ import RegionGen
 #print axioms RegionGen.Targets.LeggeRegionaleSardegna36_1987_09_14.missing_exact
 #print axioms RegionGen.Targets.LeggeRegionaleSardegna36_1987_09_14.repealed_exact
 #print axioms RegionGen.Targets.LeggeRegionaleSardegna37_1987_09_14.p0_wf
+#print axioms RegionGen.Targets.LeggeRegionaleSardegna37_1987_09_14.t0_aligned
 #print axioms RegionGen.Targets.LeggeRegionaleSardegna37_1987_09_14.missing_exact
 #print axioms RegionGen.Targets.LeggeRegionaleSardegna37_1987_09_14.repealed_exact
+#print axioms RegionGen.Targets.LeggeRegionaleSardegna37_1987_09_14.commaMissing_exact
+#print axioms RegionGen.Targets.LeggeRegionaleSardegna37_1987_09_14.commaRepealed_exact
 #print axioms RegionGen.Targets.LeggeRegionaleSardegna41_1987_09_14.p0_wf
 #print axioms RegionGen.Targets.LeggeRegionaleSardegna41_1987_09_14.missing_exact
 #print axioms RegionGen.Targets.LeggeRegionaleSardegna41_1987_09_14.repealed_exact
@@ -67057,6 +67066,9 @@ import RegionGen
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia26_2011_12_12.p5_wf
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia26_2011_12_12.missing_exact
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia26_2011_12_12.repealed_exact
+#print axioms RegionGen.Targets.RegolamentoRegionalePuglia2_2012_01_31.p0_wf
+#print axioms RegionGen.Targets.RegolamentoRegionalePuglia2_2012_01_31.missing_exact
+#print axioms RegionGen.Targets.RegolamentoRegionalePuglia2_2012_01_31.repealed_exact
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia4_2012_02_20.p0_wf
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia4_2012_02_20.t0_aligned
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia4_2012_02_20.missing_exact
@@ -67067,9 +67079,12 @@ import RegionGen
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia5_2012_02_20.missing_exact
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia5_2012_02_20.repealed_exact
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia6_2012_03_22.p0_wf
+#print axioms RegionGen.Targets.RegolamentoRegionalePuglia6_2012_03_22.t0_aligned
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia6_2012_03_22.p1_wf
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia6_2012_03_22.missing_exact
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia6_2012_03_22.repealed_exact
+#print axioms RegionGen.Targets.RegolamentoRegionalePuglia6_2012_03_22.commaMissing_exact
+#print axioms RegionGen.Targets.RegolamentoRegionalePuglia6_2012_03_22.commaRepealed_exact
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia8_2012_04_18.p0_wf
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia8_2012_04_18.t0_aligned
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia8_2012_04_18.p1_wf

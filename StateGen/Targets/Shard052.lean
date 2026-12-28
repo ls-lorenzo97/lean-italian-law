@@ -2635,11 +2635,11 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨1654, 0, ⟨2, 0, 0, 0⟩, 1⟩]
+def refs : List Ref := [⟨1663, 0, ⟨2, 0, 0, 0⟩, 1⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [1654] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [1663] := by decide +kernel
 
 end StateGen.Targets.DLgt36_1918_01_18
 
@@ -2677,12 +2677,12 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (10). -/
-def refs : List Ref := [⟨1658, 0, ⟨3, 0, 0, 0⟩, 3⟩, ⟨1659, 0, ⟨5, 0, 0, 0⟩, 5⟩, ⟨1660, 0, ⟨7, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨32, 0, 0, 0⟩, 33⟩, ⟨1661, 0, ⟨16, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨31, 2, 0, 0⟩, 32⟩,
-  ⟨1662, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 30⟩, ⟨0, 0, ⟨39, 2, 0, 0⟩, 41⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 19⟩]
+def refs : List Ref := [⟨1667, 0, ⟨3, 0, 0, 0⟩, 3⟩, ⟨1668, 0, ⟨5, 0, 0, 0⟩, 5⟩, ⟨1669, 0, ⟨7, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨32, 0, 0, 0⟩, 33⟩, ⟨1670, 0, ⟨16, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨31, 2, 0, 0⟩, 32⟩,
+  ⟨1671, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 30⟩, ⟨0, 0, ⟨39, 2, 0, 0⟩, 41⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 19⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [1658, 1659, 1660, 1661, 1662] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [1667, 1668, 1669, 1670, 1671] := by decide +kernel
 
 end StateGen.Targets.DLgt218_1918_02_11
 
@@ -3059,12 +3059,12 @@ def refs : List Ref := [⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 1, ⟨7, 0, 0, 
   ⟨0, 1, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 1, ⟨29, 0, 0, 0⟩, 28⟩, ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 1, ⟨17, 0, 0, 0⟩, 16⟩, ⟨0, 1, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 1, ⟨22, 0, 0, 0⟩, 21⟩,
   ⟨0, 1, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 1, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 1, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 1, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩,
   ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 1, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩,
-  ⟨0, 1, ⟨28, 0, 0, 0⟩, 27⟩, ⟨0, 1, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 1, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩, ⟨1802, 1, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 1, ⟨23, 0, 0, 0⟩, 22⟩,
+  ⟨0, 1, ⟨28, 0, 0, 0⟩, 27⟩, ⟨0, 1, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 1, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩, ⟨1811, 1, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 1, ⟨23, 0, 0, 0⟩, 22⟩,
   ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [1802] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [1811] := by decide +kernel
 
 end StateGen.Targets.DLgt426_1919_03_27
 
@@ -3109,11 +3109,11 @@ theorem p1_wf : p1.wf = true := by decide +kernel
 def parts : Corpus := (.node 1 (.leaf p0) (.leaf p1))
 
 /-- Every judged citation of an article of this act (5). -/
-def refs : List Ref := [⟨1810, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨1811, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨1812, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨1813, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨1814, 0, ⟨5, 0, 0, 0⟩, 4⟩]
+def refs : List Ref := [⟨1819, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨1820, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨1821, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨1822, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨1823, 0, ⟨5, 0, 0, 0⟩, 4⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [1810, 1811, 1812, 1813, 1814] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [1819, 1820, 1821, 1822, 1823] := by decide +kernel
 
 end StateGen.Targets.DLgt733_1919_04_24
 
@@ -9354,11 +9354,11 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (2). -/
-def refs : List Ref := [⟨26006, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩]
+def refs : List Ref := [⟨26141, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [26006] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [26141] := by decide +kernel
 
 end StateGen.Targets.D432_1987_09_25
 

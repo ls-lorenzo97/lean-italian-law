@@ -14156,6 +14156,9 @@ import StateGen
 #print axioms StateGen.Targets.DPR1207_1964_08_14.repealed_exact
 #print axioms StateGen.Targets.DPR1207_1964_08_14.commaMissing_exact
 #print axioms StateGen.Targets.DPR1207_1964_08_14.commaRepealed_exact
+#print axioms StateGen.Targets.DPR807_1964_08_18.p0_wf
+#print axioms StateGen.Targets.DPR807_1964_08_18.missing_exact
+#print axioms StateGen.Targets.DPR807_1964_08_18.repealed_exact
 #print axioms StateGen.Targets.DPR921_1964_08_18.p0_wf
 #print axioms StateGen.Targets.DPR921_1964_08_18.p1_wf
 #print axioms StateGen.Targets.DPR921_1964_08_18.p2_wf
@@ -56927,8 +56930,11 @@ import StateGen
 #print axioms StateGen.Targets.D161_2021_09_29.commaMissing_exact
 #print axioms StateGen.Targets.D161_2021_09_29.commaRepealed_exact
 #print axioms StateGen.Targets.D232_2021_09_29.p0_wf
+#print axioms StateGen.Targets.D232_2021_09_29.t0_aligned
 #print axioms StateGen.Targets.D232_2021_09_29.missing_exact
 #print axioms StateGen.Targets.D232_2021_09_29.repealed_exact
+#print axioms StateGen.Targets.D232_2021_09_29.commaMissing_exact
+#print axioms StateGen.Targets.D232_2021_09_29.commaRepealed_exact
 #print axioms StateGen.Targets.D241_2021_10_01.p0_wf
 #print axioms StateGen.Targets.D241_2021_10_01.t0_aligned
 #print axioms StateGen.Targets.D241_2021_10_01.p1_wf

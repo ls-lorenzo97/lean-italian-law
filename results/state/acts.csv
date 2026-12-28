@@ -2946,6 +2946,7 @@ decreto.del.presidente.della.repubblica:1964-07-29;653,live,Modificazioni al reg
 decreto.del.presidente.della.repubblica:1964-07-29;654,live,Modificazioni del regime daziario per alcuni prodotti.
 decreto.del.presidente.della.repubblica:1964-08-13;1212,live,Modificazioni allo statuto dell'Universita' degli studi di Padova.
 decreto.del.presidente.della.repubblica:1964-08-18;1016,live,Modificazioni allo statuto dell'Universita' degli studi di Padova.
+decreto.del.presidente.della.repubblica:1964-08-18;807,live,"Regolamento di esecuzione della legge 23 ottobre 1961, n. 1165, concernente indennita' speciale di 1° lingua ai magistrati, ai dipendenti civili dello Stato, compresi quelli delle Amministrazioni con ordinamento autonomo, ed agli appartenenti alle forze armate ed ai Corpi organizzati militarmente in"
 decreto.del.presidente.della.repubblica:1964-08-18;921,live,Istituzione della libera Universita' degli studi dell'Aquila.
 decreto.del.presidente.della.repubblica:1964-09-17;741,repealed,"Determinazione dell'aliquota dell'imposta unica sull'energia elettrica prodotta, dovuta dall'Ente Nazionale per l'Energia Elettrica per il periodo fino al 31 dicembre 1964, e modalita' per la ripartizione dell'imposta fra gli enti interessati."
 decreto.del.presidente.della.repubblica:1964-09-24;1447,live,Istituzione di un posto di professore di ruolo convenzionato da destinare all'insegnamento della Psichiatria presso la Facolta' di medicina e chirurgia dell'Universita' di Ferrara.
@@ -7037,6 +7038,7 @@ decreto.legislativo.luogotenenziale:1946-05-08;471,live,"Organizzazione e funzio
 decreto.legislativo.presidenziale:1946-06-19;1,live,Nuove formule per l'emanazione dei decreti ed altre disposizioni conseguenti alla mutata forma istituzionale dello Stato.
 decreto.legislativo.presidenziale:1946-06-21;5,live,Autorizzazione al Tesoro dello Stato a concedere alla Banca d'Italia anticipazioni fino alla somma di un miliardo di lire.
 decreto.legislativo.presidenziale:1946-06-22;30,live,Assegnazione di cinque miliardi per l'esecuzione di opere pubbliche di bonifica.
+decreto.legislativo.presidenziale:1946-06-22;33,live,Incoraggiamenti per il ripristino delle opere di miglioramento fondiario distrutte o danneggiate da eventi bellici.
 decreto.legislativo.presidenziale:1946-06-22;44,live,"Prezzi di alcuni cereali del raccolto 1946, e premi per l'anticipata trebbiatura."
 decreto.legislativo.presidenziale:1946-06-22;45,live,Concessione di agevolazioni fiscali dirette a favorire lo sviluppo del naviglio peschereccio.
 decreto.legislativo.presidenziale:1946-06-24;10,live,"Condono di sanzioni disciplinari, amministrative e di polizia."
@@ -9515,6 +9517,7 @@ legge:1902-12-28;566,repealed,"Che modifica l'articolo 3 di quella in data 8 feb
 legge:1903-03-29;103,repealed,Sull'assunzione diretta dei pubblici servizi da parte dei Comuni. (003U0103)
 legge:1903-05-24;197,repealed,Sul concordato preventivo nei fallimenti. (003U0197)
 legge:1903-07-08;311,repealed,"Approvazione delle spese per riparare le opere di conto nazionale, per sussidiare le Provincie, i Comuni e i Consorzi danneggiati dalle alluvioni e frane del 1900, 1° semestre 1901 e 2° semestre 1902 e per provvedere alla sistemazione dei torrenti che attraversano l'abitato di Modica (003U0311)"
+legge:1903-07-08;312,live,Sussidio dello Stato ai Comuni che nel termine indicato costruiranno strade di accesso alle stazioni ferroviarie o all'approdo dei piroscafi; (003U0312)
 legge:1903-07-08;320,repealed,Abolizione del dazio consumo sugli agrumi e loro derivati. (003U0320)
 legge:1903-07-08;321,repealed,Aumento dell'assegno annuo a favore del pio istituto di Santo Spirito ed ospedali riuniti di Roma. (003U0321)
 legge:1903-12-27;502,repealed,Riflettente provvedimenti per la sistemazione dell'Amministrazione provinciale di Napoli. (003U0502)
@@ -10488,6 +10491,7 @@ legge:1950-12-09;1159,live,"Ratifica, con modificazioni, del decreto legislativo
 legge:1950-12-12;1105,live,Proroga del termine stabilito per i versamenti al Fondo per la indennita' agli impiegati e per l'adeguamento dei contratti di assicurazione e capitalizzazione.
 legge:1950-12-14;1097,repealed,"Disposizioni relative alle pensioni ex regime austro-ungarico e fiumano, ed alle pensioni provvisorie concesse dallo Stato italiano in sostituzione di pensioni jugoslave."
 legge:1950-12-16;1022,live,Rinnovo delle convenzioni con gli Istituti di credito incaricati della distribuzione dei valori bollati ai rivenditori secondari.
+legge:1950-12-21;1018,live,Modificazioni al testo unico delle leggi sul Consiglio di Stato.
 legge:1950-12-24;1165,live,"Norme per disciplinare la fabbricazione, distribuzione e vendita delle targhe di riconoscimento per i veicoli a trazione animale."
 legge:1950-12-28;1023,live,"Corresponsione della gratifica natalizia ai lavoratori addetti alla vigilanza, custodia e pulizia degli immobili urbani."
 legge:1950-12-28;1055,repealed,Tutela sanitaria delle attivita' sportive.
@@ -11352,6 +11356,7 @@ legge:1958-02-27;173,live,"Parziali modifiche delle leggi 4 marzo 1952, n. 137 e
 legge:1958-02-27;295,repealed,"Modifiche alla legge 12 novembre 1955, n. 1137, sull'avanzamento degli ufficiali dell'Esercito, della Marina e dell'Aeronautica e alla legge 29 marzo 1956, n. 288, sullo stato giuridico e l'avanzamento degli ufficiali del Corpo delle guardie di pubblica sicurezza."
 legge:1958-02-27;64,repealed,"Modifiche alla legge 6 febbraio 1948, n. 29, ""Norme per la elezione del Senato della Repubblica""."
 legge:1958-03-01;142,live,"Norme per il conglobamento totale del trattamento economico al personale gia' appartenente alle Amministrazioni municipali dell'Africa italiana ed iscritto in appositi quadri speciali, ai sensi dell'art. 5 del decreto del Presidente della Repubblica 30 novembre 1954, n. 1451."
+legge:1958-03-04;131,live,Trasferimento nei ruoli organici dell'Amministrazione dei lavori pubblici del personale fuori ruolo presso gli organi decentrati.
 legge:1958-03-04;168,repealed,"Modifiche alla legge 9 maggio 1940, n. 371, concernente la concessione di un assegno speciale agli ufficiali dell'Esercito che lasciano il servizio permanente."
 legge:1958-03-04;171,live,Concessione a taluni Comuni di un contributo statale per il pagamento delle spese di spedalita' conseguenti ad eventi bellici.
 legge:1958-03-04;174,live,Modificazione delle norme sul finanziamento degli organi turistici periferici e sul credito alberghiero.

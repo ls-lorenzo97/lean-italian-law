@@ -292,6 +292,22 @@
    "context": " All'atto della predisposizione del manifesto annuale degli studi, la facolta' determina, con apposita delibera, quanto espressamente previsto dal comma 2 dell'"
   },
   {
+   "citing": "decreto.del.presidente.della.repubblica:1968-12-11;1693",
+   "part": 1,
+   "article": "Art. 28-bis",
+   "comma": "",
+   "target": "decreto.del.presidente.della.repubblica:1968-12-11;1693",
+   "d": [
+    26,
+    2,
+    0,
+    0
+   ],
+   "verdict": "uncertain",
+   "note": "the statute has no article 26-bis as Normattiva prints it; d.P.R. 680/1974 moved the numbers after article 19 on, and the articles meant may be the two on assistants, printed as 25 and 25-bis",
+   "context": ", e al decreto del Presidente della Repubblica 11 luglio 1980, n. 382.\nValgono inoltre per i ricercatori, in quanto applicabili, le disposizioni dei precedenti articoli 26 e 26-bis.\nIn ogni caso ad essi spetta un trattamento giuridico, economico, pensionistico ed assicurativo e di carriera non inferiore a quello previsto per i ricercatori, delle universita' statali provvisti de"
+  },
+  {
    "citing": "decreto.del.presidente.della.repubblica:1979-12-20;761",
    "part": 0,
    "article": "Art. 69.",
@@ -4797,6 +4813,25 @@
    "verdict": "false positive",
    "note": "'decreto-legge perimetro' is D.L. 105/2019 by the citing act's own definition, not D.L. 179/2012; its article 1 has a comma 2-bis",
    "context": "mo periodo e' valutata ai fini dell'applicazione delle sanzioni previste dall'articolo 1, commi 10 e 14, del decreto-legge perimetro, per i soggetti di cui all'articolo 1, comma 2-bis, del medesimo de"
+  },
+  {
+   "citing": "decreto:2021-09-29;232",
+   "article": "Art. 2.",
+   "comma": "2.",
+   "target": "decreto:2021-09-29;232",
+   "d": [
+    8,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the comma is in article 8 of d.m. 193/2008, \"the decree\" named just before, whose comma 4 is on checking the requirements of its article 7; article 8 of this decree has one comma",
+   "context": "Fermo restando il rispetto dei requisiti organizzativi fissati dall'articolo 7 del decreto, come accertati ai sensi del successivo articolo 8, comma 4, l'assegnazione agli Istituti di patronato del punteggio di cui al comma 1 e' subordinata a condizione che gli interventi:\n\n\n\n\n\na)   siano definiti positivamente;\n\n\n\n\n\n\nb)   siano prestati a"
   },
   {
    "citing": "decreto.legge:2021-11-06;152",

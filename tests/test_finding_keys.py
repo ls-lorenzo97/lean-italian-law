@@ -222,7 +222,7 @@ def _act(key: str, articles: list) -> dict:
     arts = []
     for i, (label, commi) in enumerate(articles):
         e = "art_%d" % (i + 1)
-        arts.append({"e": e, "n": label, "c": [{"e": "%s__para_%s" % (e, n.strip(".")) if n else "", "n": n, "t": t, "r": []}
+        arts.append({"e": e, "n": label, "d": [i + 1, 0, 0, 0], "c": [{"e": "%s__para_%s" % (e, n.strip(".")) if n else "", "n": n, "t": t, "r": []}
                                                for n, t in commi]})
     return {"key": key, "title": "Disposizioni varie", "date": key.split(":")[1][:10], "mods": [],
             "parts": [{"name": "", "articles": arts}]}
@@ -535,6 +535,54 @@ def test_the_repealer_in_a_note_with_a_slip(monkeypatch):
     note = "PROVVEDIMENTO ABROGATO DA L D.L. 25 GIUGNO 2008, N. 112, CONVERTITO, CON MODIFICAZIONI, DALLA L. 6 AGOSTO 2008, N 133"
     assert R.repealed_by(note) == {dl}
     assert F.repealer(note) == (dl, "2008-06-25", False)
+
+
+@pytest.mark.parametrize("text, faults, art", [
+    # l. 9/1990 is named in the sentence too, but the words say that the article is the act's own
+    ("Il contributo della legge 1 gennaio 1990, n. 9, spetta anche per gli atti di cui ai precedenti articoli 2 e 3.", 1, 4),
+    ("Il contributo della legge 1 gennaio 1990, n. 9, spetta nei casi previsti dal successivo art. 3.", 1, 1),
+    ("Il contributo della legge 1 gennaio 1990, n. 9, spetta nei casi previsti dai seguenti articoli 2 e 3.", 1, 1),
+    # article 3 does not come before article 1: it is an article of the text the comma changes
+    ("E' modificato il regolamento della legge 1 gennaio 1990, n. 9: la tassa fissata nel precedente articolo 3 e' raddoppiata.", 0, 1),
+    # nothing says whose the article is
+    ("Il contributo della legge 1 gennaio 1990, n. 9, spetta anche per gli atti di cui agli articoli 2 e 3.", 0, 1),
+    # an act that Normattiva names in the note on a number that is gone is not one the comma cites
+    ("Sono esenti: 1) NUMERO ABROGATO DALLA L. 1 GENNAIO 1990, N. 9; 2) gli atti di cui all'articolo 3.", 1, 1),
+    # the code of commerce of 1882 is another text too: r.d. 204/1910, art. 124
+    ("LETTERA ABROGATA DALLA L. 2 FEBBRAIO 1995, N. 3; f) di accertare l'osservanza delle prescrizioni del Codice di commercio, "
+     "particolarmente di quelle recate dagli articoli 3 e 4;", 0, 1),
+    ("3) non osservino le disposizioni del Codice di commercio; 4) ricusino di presentare i libri ai funzionari di cui agli articoli 2 e 3;", 1, 1),
+    # and the words after the note are the comma's
+    ("1) NUMERO ABROGATO DALLA L. 2 FEBBRAIO 1995, N. 3; 2) L. 1 gennaio 1990, n. 9, per gli atti di cui all'articolo 3.", 0, 1),
+    ("1) NUMERO ABROGATO DALLA L. 2 FEBBRAIO 1995, N. 3; 2) ai sensi della legge 1 gennaio 1990, n. 9, gli atti di cui all'articolo 3.", 0, 1)])
+def test_an_article_beside_the_name_of_another_act_is_the_act_s_own_where_the_words_say_so(text, faults, art, tmp_path, monkeypatch, capsys):
+    own = {CITING: _texts(CITING, 4, 0, gone={(0, 3)})}
+    arts = [("Art. %d." % n, [("1.", text if n == art else "Il Ministro provvede.")]) for n in range(1, 5)]
+    found = _process(tmp_path, monkeypatch, [_act(CITING, arts)], own)
+    assert [f["key"] for f in found if f["result"] == "article-repealed"] == [f"{CITING}~art{art}~com1->{CITING}~art3"] * faults
+
+
+@pytest.mark.parametrize("d", [None, [1, 0, 0, 0]])  # state law gives a sole article no number, the regions 1
+@pytest.mark.parametrize("beside", ["precedente", "successivo"])
+def test_a_sole_article_has_no_other_article_of_its_act_beside_it(beside, d, tmp_path, monkeypatch, capsys):
+    # r.d. 1222/1884: the act has one article, which reports a change to article 4 of a regulation
+    text = f"E' modificato il regolamento della legge 1 gennaio 1990, n. 9: la tassa fissata nel {beside} articolo 3 e' raddoppiata."
+    act = _act(CITING, [("Articolo unico.", [("", text)])])
+    act["parts"][0]["articles"][0]["d"] = d
+    # an article 3 that is gone, so that the reference shows if it is read as the act's
+    found = _process(tmp_path, monkeypatch, [act], {CITING: _texts(CITING, 4, 0, gone={(0, 3)})})
+    assert not [f["key"] for f in found if f["target"] == CITING]
+
+
+@pytest.mark.parametrize("text, n", [("Sono esenti gli atti di cui all'articolo 3. PERIODO SOPPRESSO DAL D.L. 1 GENNAIO 1990, N. 9.", 1),
+                                     ("Sono esenti gli atti di cui all'articolo 3. Resta ferma la L. 1 GENNAIO 1990, N. 9.", 0)])
+def test_a_link_in_the_note_on_words_that_are_gone_is_not_an_act_the_comma_cites(text, n, tmp_path, monkeypatch, capsys):
+    # d.P.R. 633/1972 art. 74-bis: "PERIODO SOPPRESSO DAL D.P.R. 14 OTTOBRE 1999, N. 542", with a link on the act
+    act = _act(CITING, [("Art. 1.", [("1.", text)])])
+    s = text.index("L. 1 GENNAIO")
+    act["parts"][0]["articles"][0]["c"][0]["r"] = [[s, len(text) - 1, "/akn/it/act/legge/stato/1990-01-01/9/!main"]]
+    found = _process(tmp_path, monkeypatch, [act], {CITING: _texts(CITING, 4, 0, gone={(0, 3)})})
+    assert [f["key"] for f in found if f["result"] == "article-repealed"] == [f"{CITING}~art1~com1->{CITING}~art3"] * n
 
 
 def test_an_article_beyond_the_last_of_a_short_conversion_law_is_the_decree_s(tmp_path, monkeypatch, capsys):
