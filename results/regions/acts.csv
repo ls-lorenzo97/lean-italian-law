@@ -160,6 +160,7 @@ decreto.legge:1976-08-10;544,repealed,"Proroga dei termini di cui agli articoli 
 decreto.legge:1976-12-23;857,repealed,Modifica della disciplina dell'assicurazione obbligatoria della responsabilita' civile derivante dalla circolazione dei veicoli a motore e dei natanti.
 decreto.legge:1977-02-01;12,live,Norme per l'applicazione dell'indennita' di contingenza.
 decreto.legge:1978-05-26;225,repealed,Misure urgenti in favore delle zone della Calabria e della Sicilia colpite dagli eventi sismici del marzo e dell'aprile 1978.
+decreto.legge:1978-06-24;300,repealed,"Provvidenze per le zone terremotate del Friuli-Venezia Giulia e proroga della gestione stralcio prevista dall'art. 2, ultimo comma, del decreto-legge 18 settembre 1976, n. 648, convertito, con modificazioni, nella legge 30 ottobre 1976, n. 730."
 decreto.legge:1978-11-10;702,live,Disposizioni in materia di finanza locale.
 decreto.legge:1979-05-29;163,lapsed,Nuovo assetto retributivo-funzionale del personale civile e militare dello Stato.
 decreto.legge:1979-12-30;663,live,"Finanziamento del Servizio sanitario nazionale nonche' proroga dei contratti stipulati dalle pubbliche amministrazioni in base alla legge 1 giugno 1977, n. 285, sulla occupazione giovanile."
@@ -186,6 +187,7 @@ decreto.legge:1987-06-01;212,lapsed,Norme urgenti in materia di agevolazioni del
 decreto.legge:1987-07-31;318,repealed,Norme urgenti in materia di agevolazioni della produzione industriale delle piccole e medie imprese e di rifinanziamento degli interventi di politica mineraria.
 decreto.legge:1987-08-04;325,repealed,Disciplina temporanea dei corsi per l'accesso ai ruoli della Polizia di Stato e provvedimenti urgenti a favore del Corpo nazionale dei vigili del fuoco.
 decreto.legge:1987-08-31;361,live,Disposizioni urgenti in materia di smaltimento dei rifiuti.
+decreto.legge:1987-09-21;387,live,"Copertura finanziaria del decreto del Presidente della Repubblica 10 aprile 1987, n. 150, di attuazione dell'accordo contrattuale triennale relativo al personale della Polizia di Stato ed estensione agli altri Corpi di polizia."
 decreto.legge:1988-02-02;22,repealed,"Modifiche ed integrazioni al decreto-legge 3 gennaio 1987, n. 2, convertito, con modificazioni, dalla legge 6 marzo 1987, n. 65, concernente misure urgenti per la costruzione o l'ammodernamento di impianti sportivi, per la realizzazione o completamento di strutture sportive di base e per l'utilizzaz"
 decreto.legge:1988-09-09;397,live,Disposizioni urgenti in materia di smaltimento dei rifiuti industriali.
 decreto.legge:1988-11-04;465,repealed,"Misure urgenti e straordinarie per la realizzazione di strutture turistiche, ricettive e tecnologiche."
@@ -199,6 +201,7 @@ decreto.legge:1990-09-15;262,repealed,Misure urgenti per il finanziamento del sa
 decreto.legge:1990-12-06;367,repealed,Misure urgenti a favore delle aziende agricole e zootecniche danneggiate dalla eccezionale siccita' verificatasi nell'annata agraria 1989-1990.
 decreto.legge:1991-02-06;35,repealed,Norme sulla gestione transitoria delle unita' sanitarie locali.
 decreto.legge:1991-03-05;65,lapsed,"Provvedimenti in favore delle popolazioni delle province di Siracusa, Catania e Ragusa colpite dal terremoto nel dicembre 1990 ed altre disposizioni in favore delle zone colpite da eccezionali avversita' atmosferiche dal giugno 1990 al gennaio 1991."
+decreto.legge:1991-05-03;143,live,Provvedimenti urgenti per limitare l'uso del contante e dei titoli al portatore nelle transazioni e prevenire l'utilizzazione del sistema finanziario a scopo di riciclaggio.
 decreto.legge:1991-05-13;152,live,Provvedimenti urgenti in tema di lotta alla criminalita' organizzata e di trasparenza e buon andamento dell'attivita' amministrativa.
 decreto.legge:1991-11-22;369,live,"Provvidenze straordinarie per le province di Trieste, Gorizia ed alcuni comuni della provincia di Udine colpiti dagli effetti della crisi politico-istituzionale jugoslava."
 decreto.legge:1991-12-31;419,live,Istituzione del Fondo di sostegno per le vittime di richieste estorsive.
@@ -220,12 +223,15 @@ decreto.legge:1993-09-27;382,repealed,Misure urgenti a sostegno delle vittime di
 decreto.legge:1993-10-05;398,live,Disposizioni per l'accelerazione degli investimenti ((ed il sostegno dell'occupazione)) e per la semplificazione dei procedimenti in materia edilizia.
 decreto.legge:1994-03-18;184,lapsed,Interventi urgenti a sostegno dell'economia.
 decreto.legge:1994-04-29;257,lapsed,Disposizioni urgenti in materia di differimento di termini previsti da disposizioni legislative.
+decreto.legge:1994-05-16;290,repealed,"Proroga dei termini in materia di avanzamento degli ufficiali e di ferma volontaria dei sergenti, nonche' norme per la corresponsione di emolumenti a talune categorie di Forze di polizia."
 decreto.legge:1994-05-16;299,live,Disposizioni urgenti in materia di occupazione e di fiscalizzazione degli oneri sociali.
 decreto.legge:1994-05-31;332,live,Norme per l'accelerazione delle procedure di dismissione di partecipazioni dello Stato e degli enti pubblici in societa' per azioni.
 decreto.legge:1994-09-30;564,live,Disposizioni urgenti in materia fiscale.
 decreto.legge:1994-10-28;601,lapsed,Disposizioni urgenti in materia di differimento di termini previsti da disposizioni legislative.
+decreto.legge:1994-12-19;691,live,Misure urgenti per la ricostruzione e la ripresa delle attivita' produttive nelle zone colpite dalle eccezionali avversita' atmosferiche e dagli eventi alluvionali nella prima decade del mese di novembre 1994.
 decreto.legge:1994-12-23;727,live,Norme per l'avvio degli interventi programmati in agricoltura e per il rientro della produzione lattiera nella quota comunitaria.
 decreto.legge:1995-03-17;79,repealed,Modifiche alla disciplina degli scarichi delle pubbliche fognature e degli insediamenti civili che non recapitano in pubbliche fognature.
+decreto.legge:1995-04-03;101,repealed,Norme urgenti in materia di lavori pubblici.
 decreto.legge:1995-05-12;163,live,Misure urgenti per la semplificazione dei procedimenti amministrativi e per il miglioramento dell'efficienza delle pubbliche amministrazioni.
 decreto.legge:1995-08-03;320,lapsed,Norme in materia di istituti e personale appartenenti al Servizio sanitario nazionale.
 decreto.legge:1995-08-28;362,lapsed,Disposizioni urgenti in materia di assistenza farmaceutica e di sanita'.
@@ -237,6 +243,7 @@ decreto.legge:1996-02-10;55,lapsed,Disposizioni urgenti in materia di ammissione
 decreto.legge:1996-08-08;437,live,"Disposizioni urgenti in materia di imposizione diretta ed indiretta, di funzionalita' dell'Amministrazione finanziaria, di gestioni fuori bilancio, di fondi previdenziali e di contenzioso tributario."
 decreto.legge:1996-10-01;510,live,"Disposizioni urgenti in materia di lavori socialmente utili, di interventi a sostegno del reddito e nel settore previdenziale."
 decreto.legge:1997-03-28;79,live,Misure urgenti per il riequilibrio della finanza pubblica
+decreto.legge:1997-05-01;115,repealed,Disposizioni urgenti per il recepimento della direttiva 96/2/CE sulle comunicazioni mobili e personali.
 decreto.legge:1997-05-19;130,repealed,"Disposizioni urgenti per prevenire e fronteggiare gli incendi boschivi sul territorio nazionale, nonche' interventi in materia di protezione civile, ambiente e agricoltura."
 decreto.legge:1997-10-27;364,repealed,Interventi urgenti a favore delle zone colpite da ripetuti eventi sismici nelle regioni Marche e Umbria.
 decreto.legge:1997-12-01;411,repealed,Misure urgenti per gli accertamenti in materia di produzione lattiera.
@@ -245,6 +252,7 @@ decreto.legge:1999-01-30;15,live,Disposizioni urgenti per lo sviluppo equilibrat
 decreto.legge:1999-03-01;43,repealed,Disposizioni urgenti per il settore lattierocaseario.
 decreto.legge:2000-02-04;8,repealed,Disposizioni urgenti per la ripartizione dell'aumento comunitario del quantitativo globale di latte e per la regolazione provvisoria del settore lattiero-caseario.
 decreto.legge:2000-10-12;279,live,"((Interventi urgenti per le aree a rischio idrogeologico molto elevato e in materia di protezione civile, nonche' a favore di zone colpite da calamita' naturali))."
+decreto.legge:2001-09-07;343,live,Disposizioni urgenti per assicurare il coordinamento operativo delle strutture preposte alle attivita' di protezione civile ((e per migliorare le strutture logistiche nel settore della difesa civile)).
 decreto.legge:2001-09-18;347,live,Interventi urgenti in materia di spesa sanitaria.
 decreto.legge:2001-09-25;351,live,Disposizioni urgenti in materia di privatizzazione e valorizzazione del patrimonio immobiliare pubblico e di sviluppo dei fondi comuni di investimento immobiliare.
 decreto.legge:2004-05-28;136,live,Disposizioni urgenti per garantire la funzionalita' di taluni settori della pubblica amministrazione.
@@ -253,6 +261,7 @@ decreto.legge:2005-03-14;35,live,"Disposizioni urgenti nell'ambito del Piano di 
 decreto.legge:2005-09-30;203,live,Misure di contrasto all'evasione fiscale e disposizioni urgenti in materia tributaria e finanziaria.
 decreto.legge:2006-07-04;223,live,"Disposizioni urgenti per il rilancio economico e sociale, per il contenimento e la razionalizzazione della spesa pubblica, nonche' interventi in materia di entrate e di contrasto all'evasione fiscale."
 decreto.legge:2007-01-31;7,live,"Misure urgenti per la tutela dei consumatori, la promozione della concorrenza, lo sviluppo di attivita' economiche ((, la nascita di nuove imprese, la valorizzazione dell'istruzione tecnico-professionale e la rottamazione di autoveicoli))."
+decreto.legge:2007-12-31;248,live,Proroga di termini previsti da disposizioni legislative e disposizioni urgenti in materia finanziaria.
 decreto.legge:2008-05-27;93,live,Disposizioni urgenti per salvaguardare il potere di acquisto delle famiglie.
 decreto.legge:2008-06-25;112,live,"Disposizioni urgenti per lo sviluppo economico, la semplificazione, la competitivita', la stabilizzazione della finanza pubblica e la perequazione Tributaria."
 decreto.legge:2008-11-29;185,live,"Misure urgenti per il sostegno a famiglie, lavoro, occupazione e impresa e per ridisegnare in funzione anti-crisi il quadro strategico nazionale."
@@ -261,6 +270,7 @@ decreto.legge:2010-05-31;78,live,Misure urgenti in materia di stabilizzazione fi
 decreto.legge:2010-07-08;105,live,Misure urgenti in materia di energia. (10G0129)
 decreto.legge:2010-12-29;225,live,Proroga di termini previsti da disposizioni legislative e di interventi urgenti in materia tributaria e di sostegno alle imprese e alle famiglie. (10G0251)
 decreto.legge:2011-07-06;98,live,Disposizioni urgenti per la stabilizzazione finanziaria. (11G0146)
+decreto.legge:2011-08-13;138,live,Ulteriori misure urgenti per la stabilizzazione finanziaria e per lo sviluppo. (11G0185)
 decreto.legge:2011-12-06;201,live,"Disposizioni urgenti per la crescita, l'equita' e il consolidamento dei conti pubblici. (11G0247)"
 decreto.legge:2012-01-24;1,live,"Disposizioni urgenti per la concorrenza, lo sviluppo delle infrastrutture e la competitivita'. (12G0009)"
 decreto.legge:2012-02-09;5,live,Disposizioni urgenti in materia di semplificazione e di sviluppo. (12G0019)
@@ -268,6 +278,7 @@ decreto.legge:2012-03-02;16,live,"Disposizioni urgenti in materia di semplificaz
 decreto.legge:2012-06-22;83,live,Misure urgenti per la crescita del Paese. (12G0109)
 decreto.legge:2012-07-06;95,live,Disposizioni urgenti per la revisione della spesa pubblica con invarianza dei servizi ai cittadini ((nonche' misure di rafforzamento patrimoniale delle imprese del settore bancario)). (12G0117)
 decreto.legge:2012-09-13;158,live,Disposizioni urgenti per promuovere lo sviluppo del Paese mediante un piu' alto livello di tutela della salute. (12G0180)
+decreto.legge:2012-10-18;179,live,Ulteriori misure urgenti per la crescita del Paese. (12G0201)
 decreto.legge:2013-04-08;35,live,"Disposizioni urgenti per il pagamento dei debiti scaduti della pubblica amministrazione, per il riequilibrio finanziario degli enti territoriali, nonche' in materia di versamento di tributi degli enti locali. (13G00077)"
 decreto.legge:2013-06-21;69,live,Disposizioni urgenti per il rilancio dell'economia. (13G00116)
 decreto.legge:2013-08-31;101,live,Disposizioni urgenti per il perseguimento di obiettivi di razionalizzazione nelle pubbliche amministrazioni. (13G00144)
@@ -1422,6 +1433,7 @@ legge.regionale.basilicata:2000-02-02;8,live,"MODIFICHE ED INTEGRAZIONI ALLA L.R
 legge.regionale.basilicata:2000-02-28;12,live,Disciplina e norme di contenimento della spesa di bilancio per l'esercizio 2000
 legge.regionale.basilicata:2000-02-28;13,live,Bilancio di previsione per l'esercizio finanziario 2000
 legge.regionale.basilicata:2000-03-27;20,live,"ISTITUZIONE, ORGANIZZAZIONE E FUNZIONAMENTO DEL COMITATO REGIONALE PER LE COMUNICAZIONI - CO.RE.COM."
+legge.regionale.basilicata:2000-03-27;26,live,INTERVENTI A FAVORE DI FORME COLLETTIVE DI GARANZIA NEL SETTORE AGRICOLO
 legge.regionale.basilicata:2000-04-05;28,live,NORME IN MATERIA DI AUTORIZZAZIONE DELLE STRUTTURE SANITARIE PUBBLICHE E PRIVATE (1) (2)
 legge.regionale.basilicata:2000-04-05;32,live,NUOVE NORME PER L'EFFETTUAZIONE DELLE NOMINE DI COMPETENZA REGIONALE
 legge.regionale.basilicata:2000-04-14;47,live,"RECEPIMENTO DEL TRASFERIMENTO ALLE REGIONI, OPERATO CON L' ART. 24 DELLA LEGGE 8 MAGGIO 1998, N. 146, DELLE FUNZIONI NORMATIVE RELATIVE AI BENI IMMOBILI DI RIFORMA FONDIARIA DI CUI AGLI ARTICOLI 9, 10 E 11 DELLA LEGGE N. 386/1976 [1]"
@@ -1670,6 +1682,7 @@ legge.regionale.calabria:2001-12-24;38,repealed,"Nuovo regime giuridico dei Cons
 legge.regionale.calabria:2002-04-16;19,live,"Norme per la tutela, governo ed uso del territorio - Legge Urbanistica della Calabria."
 legge.regionale.calabria:2002-08-07;31,live,Misure organizzative di razionalizzazione e di contenimento della spesa per il personale.
 legge.regionale.calabria:2002-08-12;34,live,Riordino delle funzioni amministrative regionali e locali.
+legge.regionale.calabria:2002-10-10;39,live,Disposizioni di carattere generale.
 legge.regionale.calabria:2002-11-13;42,live,Interpretazione autentica dell’articolo 37 bis della legge regionale n. 14/1999.
 legge.regionale.calabria:2002-11-22;48,live,Disposizioni per la variazione al bilancio annuale 2002 e pluriennale 2002/2004 della Regione Calabria (Legge finanziaria).
 legge.regionale.calabria:2002-12-27;51,repealed,Autorizzazione all'esercizio provvisorio del bilancio di previsione per l'anno finanziario 2003
@@ -5269,6 +5282,7 @@ legge.regionale.molise:1999-06-11;17,,Disciplina del procedimento per l'accordo 
 legge.regionale.molise:1999-08-03;26,,Interventi di sostegno agli operatori della pesca
 legge.regionale.molise:1999-08-03;27,,Organizzazione delle politiche regionali del lavoro e del sistema regionale dei servizi per l'impiego
 legge.regionale.molise:1999-09-02;29,,"Provvedimenti per la salvaguardia, lo sviluppo, la tutela e la valorizzazione dei territori montani."
+legge.regionale.molise:1999-09-22;30,,Disciplina delle procedure espropriative per i consorzi di sviluppo industriale.
 legge.regionale.molise:1999-09-27;33,,"Disciplina regionale del commercio in attuazione del decreto legislativo 31 marzo 1998, n. 114, recante: ""Riforma della disciplina relativa al settore del commercio, a norma dell'art. 4, comma 4 della legge 18 marzo 1997, n. 59""."
 legge.regionale.molise:1999-09-29;34,,"Norme sulla ripartizione delle funzioni e dei compiti amministrativi tra la Regione e gli enti locali, in attuazione dell'art. 3 della legge 8 giugno 1990, n. 142, della legge 15 marzo 1997, n. 59 e del decreto legislativo 31 marzo 1998, n. 112."
 legge.regionale.molise:1999-12-13;38,,Istituzione dell'agenzia regionale per la protezione ambientale del Molise (ARPAM).
@@ -7292,6 +7306,7 @@ legge.regionale.sardegna:2012-02-01;3,live,Bollettino ufficiale digitale della R
 legge.regionale.sardegna:2012-02-22;4,live,Norme in materia di enti locali e sulla dispersione ed affidamento delle ceneri funerarie
 legge.regionale.sardegna:2012-03-15;6,live,Disposizioni per la formazione del bilancio annuale e pluriennale della Regione (legge finanziaria 2012)
 legge.regionale.sardegna:2012-03-15;7,live,Bilancio di previsione per l'anno 2012 e bilancio pluriennale per gli anni 2012-2014. Stato di previsione dell’entrata
+legge.regionale.sardegna:2012-05-25;11,live,Norme sul riordino generale delle autonomie locali e modifiche alla legge regionale n. 10 del 2011
 legge.regionale.sardegna:2012-06-13;12,live,"Disposizioni urgenti e integrazioni alla legge regionale 4 agosto 2011, n. 16 (Norme in materia di organizzazione e personale), relativa ai contratti di collaborazioni coordinate e continuative e ulteriori misure di contenimento della spesa pubblica"
 legge.regionale.sardegna:2012-09-13;17,live,"Finanziamento agli enti locali per il funzionamento dei Centri servizi per il lavoro (CSL), dei Centri servizi inserimento lavorativo (CESIL) e delle Agenzie di sviluppo locale e disposizioni varie"
 legge.regionale.sardegna:2012-10-12;20,live,Norme di interpretazione autentica in materia di beni paesaggistici
@@ -8968,6 +8983,7 @@ legge.regionale.umbria:1990-01-17;2,live,Autorizzazione all'esercizio provvisori
 legge.regionale.umbria:1990-01-25;4,live,Norme in materia di bonifica. Nuova disciplina dei Consorzi di bonifica.
 legge.regionale.umbria:1990-03-12;5,repealed,Testo unico dell'artigianato
 legge.regionale.umbria:1990-03-27;7,repealed,"Fondazione ""Umbria Jazz""."
+legge.regionale.umbria:1990-03-27;8,live,Contributi in conto capitale per l'accesso alle operazioni di credito con provvista estera per la qualificazione dell'offerta turistica.
 legge.regionale.umbria:1990-03-27;9,repealed,Piano socio sanitario regionale per il triennio 1989-91.
 legge.regionale.umbria:1990-04-06;16,live,Rendiconto generale dell'Amministrazione della Regione dell'Umbria per l'esercizio finanziario 1988.
 legge.regionale.umbria:1990-04-06;17,live,Bilancio di previsione per l'esercizio finanziario 1990 e annesso bilancio pluriennale 1990/ 1992.
@@ -9399,6 +9415,7 @@ legge.regionale.valle.d.aosta:1989-02-17;13,,Riorganizzazione degli interventi r
 legge.regionale.valle.d.aosta:1989-06-14;30,,Interventi della Regione per l'attuazione del diritto allo studio nell'ambito universitario.
 legge.regionale.valle.d.aosta:1989-06-14;34,,"Destinazione dei fondi assegnati dallo Stato ai sensi della legge 17 maggio 1983, n. 217 - Legge quadro per il turismo."
 legge.regionale.valle.d.aosta:1989-07-31;47,,Norme in materia di polizia locale e istituzione dell'ufficio regionale di polizia locale.
+legge.regionale.valle.d.aosta:1989-08-08;51,,Gestione economico-finanziaria del collegamento Aosta-Pila.
 legge.regionale.valle.d.aosta:1989-08-08;61,,"Trasferimenti finanziari della Regione ai comuni della Valle d'Aosta a garanzia di un adeguato livello di spesa corrente pro capite, per l'esercizio delle funzioni di loro competenza."
 legge.regionale.valle.d.aosta:1989-08-09;63,,Normativa in materia di contrattazione collettiva.
 legge.regionale.valle.d.aosta:1989-10-19;67,,Coltivazione di cave e torbiere e relativa Polizia Mineraria.
@@ -9761,7 +9778,6 @@ legge:1972-12-15;772,repealed,Norme per il riconoscimento della obiezione di cos
 legge:1973-02-02;14,repealed,Norme sui procedimenti di gara negli appalti di opere pubbliche mediante licitazione privata.
 legge:1973-02-15;25,repealed,"Ulteriore proroga della delega al Governo ad apportare modificazioni alla tariffa dei dazi doganali di importazione, prevista dall'articolo 3 della legge 1 febbraio 1965, n. 13."
 legge:1973-03-23;36,repealed,"Conversione in legge, con modificazioni ed integrazioni, del decreto-legge 22 gennaio 1973, n. 2, recante provvidenze a favore delle popolazioni dei comuni della Sicilia e della Calabria colpiti dalle alluvioni del dicembre 1972 e del gennaio 1973."
-legge:1973-05-17;205,repealed,"Conversione in legge, con modificazioni, del decreto-legge 16 marzo 1973, n. 31, recante provvidenze a favore delle popolazioni dei comuni delle Marche, dell'Umbria, dell'Abruzzo e del Lazio colpiti dal terremoto nel novembre-dicembre 1972 nonche' norme per accelerare l'opera di ricostruzione di Tus"
 legge:1973-05-22;269,repealed,Disciplina della produzione e del commercio di sementi e piante da rimboschimento.
 legge:1973-08-07;512,repealed,Norme per il finanziamento dell'attivita' agricola.
 legge:1973-12-06;853,repealed,Autonomia contabile e funzionale dei consigli regionali delle regioni a statuto ordinario.
@@ -9814,7 +9830,6 @@ legge:1978-02-23;40,repealed,"Conversione in legge, con modificazioni, del decre
 legge:1978-05-16;196,live,Norme di attuazione dello statuto speciale della Valle d'Aosta.
 legge:1978-05-24;228,repealed,Ulteriore proroga della durata delle utenze di acqua pubblica aventi ad oggetto piccole derivazioni.
 legge:1978-08-02;439,repealed,"Norme di attuazione della direttiva (CEE) n. 74/577, relativa allo stordimento degli animali prima della macellazione."
-legge:1978-08-04;465,repealed,"Conversione in legge, con modificazioni, del decreto-legge 24 giugno 1978, n. 300, concernente provvidenze per le zone terremotate del Friuli-Venezia Giulia e proroga della gestione stralcio prevista dall'articolo 2, ultimo comma, del decreto-legge 18 settembre 1976, n. 648, convertito, con modifica"
 legge:1978-08-05;457,live,Norme per l'edilizia residenziale.
 legge:1978-08-05;468,repealed,Riforma di alcune norme di contabilita' generale dello Stato in materia di bilancio.
 legge:1978-12-21;843,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria).
@@ -9907,12 +9922,10 @@ legge:1990-08-07;241,live,Nuove norme in materia di procedimento amministrativo 
 legge:1990-10-11;292,repealed,Ordinamento dell'Ente nazionale italiano per il turismo.
 legge:1990-10-15;295,repeal-listed,"Modifiche ed integrazioni all'articolo 3 del decreto-legge 30 maggio 1988, n. 173, convertito, con modificazioni, dalla legge 26 luglio 1988, n. 291, e successive modificazioni, in materia di revisione delle categorie delle minorazioni e malattie invalidanti."
 legge:1990-10-20;302,live,Norme a favore delle vittime del terrorismo e della criminalita' organizzata.
-legge:1990-11-19;334,repealed,"Conversione in legge, con modificazioni, del decreto-legge 15 settembre 1990, n. 262, recante misure urgenti per il finanziamento del saldo della maggiore spesa sanitaria relativa agli anni 1987 e 1988 e disposizioni per il finanziamento della maggiore spesa sanitaria relativa all'anno 1990."
 legge:1990-12-15;396,live,"Interventi per Roma, capitale della Repubblica."
 legge:1991-01-09;10,live,"Norme per l'attuazione del Piano energetico nazionale in materia di uso razionale dell'energia, di risparmio energetico e di sviluppo delle fonti rinnovabili di energia."
 legge:1991-01-09;9,live,"Norme per l'attuazione del nuovo Piano energetico nazionale: aspetti istituzionali, centrali idroelettriche ed elettrodotti, idrocarburi e geotermia, autoproduzione e disposizioni fiscali."
 legge:1991-01-15;30,repealed,Disciplina della riproduzione animale.
-legge:1991-01-30;31,repealed,"Conversione in legge, con modificazioni, del decreto-legge 6 dicembre 1990, n. 367, recante misure urgenti a favore delle aziende agricole e zootecniche danneggiate dalla eccezionale siccita' verificatasi nell'annata agraria 1989-1990."
 legge:1991-03-28;112,repealed,Norme in materia di commercio su aree pubbliche.
 legge:1991-04-04;111,repealed,"Conversione in legge, con modificazioni, del decreto-legge 6 febbraio 1991, n. 35, recante norme sulla gestione transitoria delle unita' sanitarie locali."
 legge:1991-04-10;125,live,Azioni positive per la realizzazione della parita' uomo-donna nel lavoro.
@@ -9949,7 +9962,6 @@ legge:1994-01-28;84,live,Riordino della legislazione in materia portuale.
 legge:1994-01-31;97,live,Nuove disposizioni per le zone montane.
 legge:1994-02-11;109,repealed,Legge quadro in materia di lavori pubblici.
 legge:1994-02-22;146,live,Disposizioni per l'adempimento di obblighi derivanti dall'appartenenza dell'Italia alle Comunita' europee - Legge comunitaria 1993.
-legge:1994-07-15;443,repealed,"Conversione in legge, con modificazioni, del decreto-legge 16 maggio 1994, n. 290, recante proroga dei termini in materia di avanzamento degli ufficiali e di ferma volontaria dei sergenti, nonche' norme per la corresponsione di emolumenti a talune categorie di Forze di polizia."
 legge:1994-12-23;724,live,Misure di razionalizzazione della finanza pubblica.
 legge:1995-05-17;172,repealed,"Conversione in legge, con modificazioni, del decreto-legge 17 marzo 1995, n. 79, recante modifiche alla disciplina degli scarichi delle pubbliche fognature e degli insediamenti civili che non recapitano in pubbliche fognature."
 legge:1995-06-02;216,repealed,"Conversione in legge, con modificazioni, del decreto-legge 3 aprile 1995, n. 101, recante norme urgenti in materia di lavori pubblici."
@@ -9964,7 +9976,6 @@ legge:1997-03-15;59,live,"Delega al Governo per il conferimento di funzioni e co
 legge:1997-03-25;68,repealed,Riforma dell'Istituto nazionale per il commercio estero
 legge:1997-05-15;127,live,Misure urgenti per lo snellimento dell'attivita' amministrativa e dei procedimenti di decisione e di controllo.
 legge:1997-06-24;196,live,Norme in materia di promozione dell'occupazione.
-legge:1997-07-01;189,repealed,"Conversione in legge, con modificazioni, del decreto-legge 1 maggio 1997, n. 115, recante disposizioni urgenti per il recepimento della direttiva 96/2/CE sulle comunicazioni mobili e personali."
 legge:1997-07-16;228,repealed,"Conversione in legge, con modificazioni, del decreto-legge 19 maggio 1997, n. 130, recante disposizioni urgenti per prevenire e fronteggiare gli incendi boschivi sul territorio nazionale, nonche' interventi in materia di protezione civile, ambiente e agricoltura."
 legge:1997-07-31;249,live,Istituzione dell'Autorita' per le garanzie nelle comunicazioni e norme sui sistemi delle telecomunicazioni e radiotelevisivo.
 legge:1997-08-07;266,live,Interventi urgenti per l'economia.
@@ -10198,8 +10209,10 @@ regolamento.regionale.friuli.venezia.giulia:1996-07-08;245,,Regolamento di esecu
 regolamento.regionale.friuli.venezia.giulia:1996-10-25;389,,Regolamento regionale di attuazione del decreto ministeriale 172/94 sulla riproduzione animale
 regolamento.regionale.friuli.venezia.giulia:1996-11-04;397,,"Regolamento regionale per l'esecuzione della legge regionale n. 25 del 22 luglio 1996 avente per oggetto ""Disciplina dell'agriturismo"". Approvazione"
 regolamento.regionale.friuli.venezia.giulia:1997-05-09;155,,"Legge regionale n. 7/1988, articolo 90-bis. Approvazione del Regolamento per l'espressione dei pareri di congruita' e di conformita' sull'acquisizione di beni e servizi da parte della Direzione regionale delle foreste"
+regolamento.regionale.friuli.venezia.giulia:1997-05-14;163,,"Revoca D.P.G.R. n. 0272/Pres. del 26 luglio 1996. Approvazione nuovo regolamento per l'applicazione di aiuti a favore delle imprese artigiane, in adeguamento alla normativa comunitaria in materia di aiuti alle piccole e medie imprese"
 regolamento.regionale.friuli.venezia.giulia:1997-11-07;374,,"Legge regionale 19/1997, articolo 1, commi 4 e 5. Approvazione regolamento criteri per la concessione dei contributi perequativi"
 regolamento.regionale.friuli.venezia.giulia:1998-01-02;1,,"Legge regionale n. 23/1997, art. 1, comma 10. Regolamento per la semplificazione ed accelerazione dei procedimenti amministrativi in materia di smaltimento dei rifiuti. Approvazione"
+regolamento.regionale.friuli.venezia.giulia:1998-06-23;233,,"Approvazione nuovo Regolamento per l'applicazione di aiuti a favore delle imprese commerciali e turistiche, in adeguamento alla normativa comunitaria in materia di aiuti alle piccole e medie imprese"
 regolamento.regionale.friuli.venezia.giulia:1999-05-07;146,,"Regolamento recante la disciplina dei corsi professionali per l'idoneita' all'esercizio della vendita del settore merceologico alimentare, requisiti del preposto e verifica requisiti dell'attivita' all'ingrosso di cui alla legge regionale 19 aprile 1999, n. 8, art. 5, commi 5, 6 e 9"
 regolamento.regionale.friuli.venezia.giulia:1999-05-07;148,,"Regolamento di esecuzione della legge regionale n. 8/1999, art. 25 e art. 28 recante la disciplina per la determinazione degli orari degli esercizi commerciali e di somministrazione"
 regolamento.regionale.friuli.venezia.giulia:1999-11-30;373,,"Legge regionale n. 23/1999, art. 9. Regolamento relativo al riconoscimento delle tartufaie coltivate e controllate. Approvazione."

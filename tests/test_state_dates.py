@@ -494,8 +494,8 @@ def test_the_published_rows_say_why_their_article_is_in_no_text():
             "legge:1997-12-27;453~art10~com9->regio.decreto:1933-02-06;391~art2": "ambiguous",
             # "art. 83 del regolamento ... approvato con regio decreto-legge ... n. 405", which only the original text has
             "legge:1957-07-30;673~artunico->regio.decreto.legge:1925-04-07;405~art83": "annexed",
-            # a law of one article that converted a decree-law: the article is most likely the decree's
-            "legge:1960-07-21;739~art16->legge:1928-07-05;1760~art9": "unknown",
+            # a repealed decree-law of which the source serves the first article alone
+            "legge:1941-04-22;633~art54->regio.decreto.legge:1936-02-03;654~art2": "unknown",
             # the law has six articles and nothing annexed
             "decreto.legislativo:1948-01-05;38~art2->legge:1942-06-27;851~art197": "missing"}
     assert {r["key"]: r["unplaced"] for r in DT.load_rows() if r["key"] in want} == want
