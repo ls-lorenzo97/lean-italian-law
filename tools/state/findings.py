@@ -55,9 +55,10 @@ refs.py (not historical) gets:
                            made and stopped being so afterwards, and no one
                            updated the reference
            ""              unknown: no repealing act in the note, a missing
-                           article or comma, citing words inside "((...))"
-                           that a later act inserted (they may be born
-                           broken), or a repeal older than the citing act
+                           article or comma, citing words that a later act
+                           inserted, inside "((...))" or on an act younger
+                           than the citing one (they may be born broken),
+                           or a repeal older than the citing act
                            whose text of that date has not been read
            Where a reading of this or of another reference to the same
            provision gives the day the provision ended (target_ended,
@@ -382,7 +383,8 @@ def timing_of(res: str, citing_date: str, rdate, confirmed: bool, inserted: bool
         return ""
     if not confirmed and not inserted:
         # a confirmed repeal may be older than the act that confirms it; words inside
-        # "((...))" were put there by a later act, whose date we do not know here
+        # "((...))", or that cite an act younger than the citing one, were put there by a
+        # later act, whose date we do not know here
         return "broken later"
     return ""
 
@@ -462,7 +464,10 @@ def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, wor
             elif res == "act-lapsed" and ta:
                 rdate = add_days(ta.date, _LAPSE_DAYS)
             # words a later act may have written (state: "((...))"; regional sources: notes that date the comma)
-            later_words = bool(f.get("inserted")) or bool(words_date is not None and rdate and words_date(f) >= rdate)
+            written = words_date(f) if words_date is not None else citing_date
+            later_words = bool(f.get("inserted")) or bool(words_date is not None and rdate and written >= rdate)
+            # ... or wrote for certain: they cite an act younger than every day the source gives them (#55)
+            later_words = later_words or bool(ta and written and ta.date > written)
             timing = timing_of(res, citing_date, rdate, confirmed, later_words,
                                readings.get(vigenza_key(target, d, f.get("target_comma"), citing_date)),
                                ended_of(f, dates or {}, days))

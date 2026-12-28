@@ -49,12 +49,12 @@ Corpus: 204,770 acts (80,694 live, 121,984 repealed in full, 1,735 decree-laws l
 
 | Fault | Born broken | Broken later | Timing unknown | Total | Citing provisions | Dead provisions |
 |---|--:|--:|--:|--:|--:|--:|
-| cites an act repealed in full | 235 | 16,611 | 1,454 | 18,300 | 13,481 | 8,465 |
-| cites a repealed article | 162 | 4,775 | 476 | 5,413 | 4,366 | 2,819 |
+| cites an act repealed in full | 235 | 16,456 | 1,609 | 18,300 | 13,481 | 8,465 |
+| cites a repealed article | 162 | 4,688 | 563 | 5,413 | 4,366 | 2,819 |
 | cites an article the act never had | 0 | 0 | 22 | 22 | 21 | 22 |
-| cites a repealed comma | 38 | 914 | 30 | 982 | 935 | 505 |
+| cites a repealed comma | 38 | 886 | 58 | 982 | 935 | 505 |
 | cites a comma the article does not have | 0 | 0 | 143 | 143 | 137 | 104 |
-| **all faults** | **435** | **22,300** | **2,125** | **24,860** | **18,482** | **11,915** |
+| **all faults** | **435** | **22,030** | **2,395** | **24,860** | **18,482** | **11,915** |
 
 The faults sit in 7,874 live acts. Judged references: 551,528 (428,951 to an article that is there, and to its comma where the article's commi are numbered without doubt, 81,417 to a live act as a whole).
 
@@ -96,7 +96,7 @@ Of the confirmed references 9 sit in a spent or expired provision and 35 are red
 
 Dates (tools/state/dates.py): 331 of the 16,065 faults whose target names an article have a reading (data/state-dates.jsonl): 254 asked Normattiva's article pages, and 223 of them have the day the cited provision ended; 77 asked no page, and say why. 29 more readings are of references reported apart. 305 of the 16,065 name an article the tools placed in no text of its act: 115 `unknown`, 98 `annexed`, 46 `ambiguous`, 46 `missing` (see "Dates").
 
-2,042 references are timed by the day a reading says the cited text ended, not by the date of the act today's note names: every reference to a provision takes the day a reading of one of them gives. 51 of them have no timing all the same: their words were put in by a later act, or the text has no note of a repeal. In 161 that day comes before the note's date: an earlier repeal, or one with effect from an earlier day. 4 of these were born broken, which the note's date does not show: the text was gone when the citing act was made.
+2,042 references are timed by the day a reading says the cited text ended, not by the date of the act today's note names: every reference to a provision takes the day a reading of one of them gives. 64 of them have no timing all the same: their words were put in by a later act, or the text has no note of a repeal. In 161 that day comes before the note's date: an earlier repeal, or one with effect from an earlier day. 4 of these were born broken, which the note's date does not show: the text was gone when the citing act was made.
 
 | Text fault | Occurrences | Acts |
 |---|--:|--:|
@@ -372,8 +372,10 @@ and commi that are absent rather than repealed (the text does not say when they 
 they ever were there; and where a reading says they went after the citing act, they may have come
 after it too: art. 26 of l. 23 agosto 1988, n. 400 cites a comma that Normattiva shows from 2000 to
 2003); repeals dated before the citing act that the text of that date does not decide (the article
-number is not in it, or two articles share it); and citing words inside Normattiva's amendment
-brackets "((...))", put there by a later act whose date the stub does not give. The last rule keeps
+number is not in it, or two articles share it); and citing words that a later act put in, whose date
+the stub does not give: those inside Normattiva's amendment brackets "((...))", and those that cite an
+act younger than the citing one, which cannot be the original words unless the tools took one act for
+another (#55). The last rule keeps
 "broken later" honest: a 1990 law whose comma was rewritten in 2015 to cite an act repealed in 2010
 is not counted as broken later. A reading of the day the cited text ended does not change that rule,
 and `timing_words` dates such words (see "Dates"); only a text gone before the citing act itself
