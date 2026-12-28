@@ -150,6 +150,29 @@ def test_unnumbered_paragraphs_are_one_comma_each():
     assert [x["t"] for x in c] == ["La Regione promuove.", "La Giunta provvede."]
 
 
+def test_a_heading_on_more_lines():
+    # l.r. Lazio 24/2001, art. 26; l.r. Friuli-Venezia Giulia 9/1999, art. 43; l.r. Lazio 2/2003, art. 63; l.r. Valle d'Aosta 31/2005 (#51)
+    _, arts = C.articles_from_blocks(B(
+        "Art. 1", "(Modifiche all’articolo 13 della legge regionale 1° luglio 1996,", "n. 25, recante “Norme sulla dirigenza”)", "1. Primo.",
+        "Art. 2 Modifica all'art. 5 della legge regionale n. 22/1992", "in materia di elezione nelle commissioni provinciali del", "1992", "1. Primo.",
+        "Art. 3 (2e)", "(Fondo finanziario)", "1. Primo.",
+        "Art. 4", "Restauro conservativo della Tour de Saint-Anselme", "in comune di Gressan", "1. Primo."))
+    assert [(a["h"], [c["n"] for c in a["c"]]) for a in arts] == [
+        ("Modifiche all’articolo 13 della legge regionale 1° luglio 1996, n. 25, recante “Norme sulla dirigenza”", ["1."]),
+        ("Modifica all'art. 5 della legge regionale n. 22/1992 in materia di elezione nelle commissioni provinciali del 1992", ["1."]),
+        ("(2e) (Fondo finanziario)", ["1."]), ("Restauro conservativo della Tour de Saint-Anselme in comune di Gressan", ["1."])]
+    # not the heading: a rule without number, a list, the head of a part (l.r. Molise 24/1988, art. 27), text with no comma 1 after it,
+    # the head of the next article (l.r. Lazio 10/2001, art. 254)
+    for own in (["La legge regionale 2/1990 è abrogata.", "Restano salvi gli effetti.", "1. Primo."],
+                ["Le residenze devono avere", "i requisiti del decreto.", "1. Primo."], ["E’ revocato il beneficio.", "1. Primo."],
+                ["Sono esclusi i beni di cui", "ai seguenti punti:", "1. Primo."], ["Contributi ai comuni", "della montagna"],
+                ["Art. 1", "(Leggi di spesa)", "1. Primo."], ["(Modifiche alla l.r. 43/1989", "sulla pesca)", "255", "(Capitoli di spesa)", "1. Primo."],
+                ["A) Visite mediche di controllo.", "1. Primo."], ["A - Fascia protetta", "1. Primo."], ["1 Requisiti strutturali", "1. Primo."],
+                ["a) primo punto", "1. Primo."]):
+        _, arts = C.articles_from_blocks(B("Art. 3 Oggetto", *own))
+        assert arts[0]["h"] == "Oggetto" and arts[0]["c"][0]["t"].startswith(own[0])
+
+
 def test_articles_headings_formula_and_repeal_stub():
     pre, arts = C.articles_from_blocks(B(
         "IL CONSIGLIO REGIONALE ha approvato", "Art. 1", "(Finalità)", "1. La Regione tutela.",
@@ -363,6 +386,19 @@ def test_puglia_notes_and_text_inside_the_heading():
     assert a["h"] == "Risanamento delle acque"
     assert [c["t"] for c in a["c"]] == ["Per la realizzazione dei lavori si spende.", "Altro comma."]
     assert a["c"][0]["notes"] == ["Parole sostituite dalla l.r. 5/93, art. 1."]
+
+
+def test_puglia_heading_on_more_lines():
+    # l.r. Puglia 42/2008, art. 12 (#51); a decision printed under the heading is a note, not the heading
+    def first(heading, *more):
+        i, k = PUGLIA_NOTES.index("<p class='titoloArt'>"), PUGLIA_NOTES.index("<div class='contenitorenote'><span class='nota'>(2)")
+        text = "".join(f"<p>{t}</p>" for t in (*more, "1. Primo."))
+        a = puglia.parse_act(f"{PUGLIA_NOTES[:i]}<p class='titoloArt'>{heading}</p>{text}{PUGLIA_NOTES[k:]}".encode())["parts"][0]["articles"][0]
+        return a["h"], len(a["c"])
+    assert first("(Modifica all’articolo 33", "della legge regionale 26 aprile 1995, n. 27)") == (
+        "Modifica all’articolo 33 della legge regionale 26 aprile 1995, n. 27", 1)
+    assert first("Aree tratturali", "(giurisprudenza)", "Corte Costituzionale", "Sent. n. 388 del 14-10-2005") == ("Aree tratturali", 2)
+    assert first("Procedure di verifica", "(•)") == ("Procedure di verifica", 2)
 
 
 def test_index_before_the_text_is_skipped():

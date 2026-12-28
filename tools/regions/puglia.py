@@ -218,6 +218,9 @@ def parse_act(raw: bytes) -> dict:
         h = C.art_head(desc)
         if h:
             label, rest = h
+            more = C.heading_lines(heading, blocks)
+            heading = " ".join([heading, *(b["t"].strip() for b in blocks[:more])]).strip()
+            blocks = blocks[more:]
             hm = _PMARK.findall(heading)
             heading = _PMARK.sub("", heading).strip()
             if re.match(r"^\(.*\)\.?$", heading) and heading.count("(") == 1:
