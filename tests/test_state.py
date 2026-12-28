@@ -924,8 +924,10 @@ def _coded(text, day="2021-05-31", show=lambda r, t: (r["d"] and r["d"][0], r["h
     text."""
     t, tags = _linked(text)
     old = R.IX
-    acts = {k: R.ixm.Act(*re.split("[:;]", k), "Codice" if name != "riforma" else "Attuazione della legge", "live", "", [])
-            for name, k in _CODES.items()}
+    arts = {"cpp": [(n, 0, 0, 0) for n in range(1, 747)] + [(51, 0, 0, 0), (282, 3, 0, 0), (371, 2, 0, 0)],
+            "cpp30": [(n, 0, 0, 0) for n in range(1, 676)] + [(165, 3, 0, 0), (304, 2, 0, 0)]}
+    acts = {k: R.ixm.Act(*re.split("[:;]", k), "Codice" if name != "riforma" else "Attuazione della legge", "live", "",
+                         [("", dict.fromkeys(arts.get(name, ())), 0, 0)]) for name, k in _CODES.items()}
     kyn = {}
     for k in acts:
         kind, date, number = re.split("[:;]", k)
@@ -1155,6 +1157,40 @@ def test_an_article_that_only_the_present_code_has_is_of_the_present_code():
     assert not R.only_now(R.CC, t, t.index("codice"))
     # r.d. 148/1931, art. 45: "accidenti nella marcia dei treni" is art. 314 of the code of 1889, which the act still means
     assert _coded("nei casi previsti dall'[cp#art_314|art. 314 del Codice penale]", "1931-01-08", key="regio.decreto:1931-01-08;148")[0][0] == R.UNRES
+
+
+def test_an_act_older_than_the_code_of_criminal_procedure_of_1988_can_name_it():
+    # d.P.R. 448/1988, on trials of minors, was made with the code and d.lgs. 271/1989 carries it out (#50)
+    t = "Fermo quanto disposto dall'[cpp#art_97|articolo 97 del codice di procedura penale]"
+    for key, code in (*((k, "cpp") for k in sorted(R.WITH_CPP)), ("legge:1989-07-03;257", "cpp30")):
+        for words in (t, "l'articolo 97 del codice di procedura penale"):
+            assert [r[:2] for r in _coded(words, key.split(":")[1][:10], key=key)] == [(code, 97)], (key, words)
+    # l. 354/1975, art. 4-bis, 18-bis, 47 and 69-bis, l. 689/1981, art. 56-ter, l. 121/1981, art. 7: an article, or a comma with a number,
+    # that one of the two codes only has
+    for words, want in (("articolo 51, comma 3-bis, del", ("cpp", 51)), ("articolo 371-bis del", ("cpp", 371)), ("articolo 678 del", ("cpp", 678)),
+                        ("articoli 666 e 678 del", ("cpp", 678)), ("articolo 667, comma 4, del", ("cpp", 667)), ("articolo 666 del", ("cpp30", 666)),
+                        ("articolo 667, quarto comma, del", ("cpp30", 667)), ("articolo 165-ter del", ("cpp30", 165)),
+                        ("articolo 165-ter, comma 1, del", ("cpp30", 165)), ("articolo 407, comma 2, lettera a), del", ("cpp", 407)),
+                        ("articoli 304, 304-bis e 390 del", ("cpp30", 390))):
+        assert _coded(f"ai sensi dell'{words} codice di procedura penale", "1975-07-26")[-1][:2] == want, words
+    # the other names of the code in the same article (l. 354/1975, art. 47-ter)
+    t = "a norma dell'articolo 284 del codice di procedura penale. Per i reati di cui all'articolo 51, comma 3-bis, del codice di procedura penale"
+    assert [r[:2] for r in _coded(t, "1975-07-26")] == [("cpp", 284), ("cpp", 51)]
+    # an article put in since, or words that the last act put in since (l. 689/1981, art. 103); not an article that the code of 1930 only had
+    t = "l'articolo 660 del codice di procedura penale"
+    for words, article, days, code in ((t, [103, 4, 0, 0], ("2022-10-10", "2022-10-10"), "cpp"), (f"(({t}))", [103, 0, 0, 0], ("1986-10-10", "2022-10-10"), "cpp"),
+                                       (t, [103, 0, 0, 0], ("1986-10-10", "2022-10-10"), "cpp30"), (f"(({t}))", [103, 0, 0, 0], ("1986-10-10", "1986-10-10"), "cpp30"),
+                                       (f"(({t}))".replace("660", "304-bis"), [103, 0, 0, 0], ("1986-10-10", "2022-10-10"), "cpp30")):
+        assert _coded(words, "1981-11-24", amended=days, article=article)[0][0] == code, (words, article, days)
+    # d.l. 629/1982, art. 1-quinquies, put in in November 1988, when the code of 1930 was in force
+    t = "al segreto di cui all'articolo 307 del codice di procedura penale"
+    assert _coded(t, "1982-09-06", amended=("1988-11-15", "1992-10-29"), article=[1, 5, 0, 0])[0][0] == "cpp30"
+    # and the articles read by hand, as l. 742/1969, art. 2, on the taking of evidence before the trial
+    t = "atti previsti dall'articolo 360 del codice di procedura penale"
+    for key, arts in R.FOR_CPP.items():
+        assert {_coded(t, key.split(":")[1][:10], key=key, article=list(d))[0][0] for d in arts} == {"cpp"}, key
+        assert _coded(t, key.split(":")[1][:10], key=key, article=[999, 0, 0, 0])[0][0] == "cpp30", key
+    assert sum(map(len, R.FOR_CPP.values())) == 26 and len(R.FOR_CPP) == 15  # the figures of docs/state.md
 
 
 def test_a_code_named_as_the_old_one_is_the_old_one():

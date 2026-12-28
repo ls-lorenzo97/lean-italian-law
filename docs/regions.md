@@ -437,7 +437,7 @@ What each source holds, counted on its laws (regulations and decrees are numbere
 | cites a comma the article does not have | regional law | 0 | 0 | 9 | 9 | 9 |
 | cites a comma the article does not have | state act | 0 | 0 | 11 | 11 | 9 |
 
-Judged references: 349,911 (286,906 to an article or comma that is there, 34,180 to a live act as a whole).
+Judged references: 349,911 (286,913 to an article or comma that is there, 34,180 to a live act as a whole).
 
 Reported apart, not in the headline:
 
@@ -453,7 +453,7 @@ Reported apart, not in the headline:
 | original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites a repealed article | 38 | 36 |
 | original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites an article the act never had | 1 | 1 |
 | original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites a repealed comma | 8 | 8 |
-| cured: a clause of the law redirects the reference | cites an act repealed in full | 3,165 | 2,532 |
+| cured: a clause of the law redirects the reference | cites an act repealed in full | 3,158 | 2,528 |
 | cured: a clause of the law redirects the reference | cites a repealed article | 717 | 588 |
 | cured: a clause of the law redirects the reference | cites a repealed comma | 41 | 40 |
 | spent: the citing provision is a figure of a budget law for a year gone by, or a spending rule for named years gone by | cites an act repealed in full | 3,794 | 2,967 |
@@ -475,7 +475,7 @@ Reported apart, not in the headline:
 
 | Sample | Population (distinct references / groups) | Read | Confirmed | Wilson 95% lower bound |
 |---|--:|--:|--:|--:|
-| cured:act-repealed | 3,095 / 1,115 | 20 | 20 | 0.839 |
+| cured:act-repealed | 3,088 / 1,109 | 20 | 20 | 0.839 |
 | cured:article-repealed | 688 / 221 | 20 | 20 | 0.839 |
 | fault:act-repealed | 9,229 / 5,112 | 40 | 40 | 0.912 |
 | fault:article-repealed | 3,340 / 1,708 | 40 | 38 | 0.835 |

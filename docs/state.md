@@ -56,7 +56,7 @@ Corpus: 204,770 acts (80,694 live, 121,984 repealed in full, 1,735 decree-laws l
 | cites a comma the article does not have | 0 | 0 | 143 | 143 | 137 | 104 |
 | **all faults** | **435** | **22,301** | **2,121** | **24,857** | **18,481** | **11,912** |
 
-The faults sit in 7,874 live acts. Judged references: 551,505 (428,829 to an article that is there, and to its comma where the article's commi are numbered without doubt, 81,382 to a live act as a whole).
+The faults sit in 7,874 live acts. Judged references: 551,528 (428,951 to an article that is there, and to its comma where the article's commi are numbered without doubt, 81,417 to a live act as a whole).
 
 568 of the faults cite a text whose repeal was enacted before the citing act. Read in the text in force on the citing act's date (data/state-vigenza.json), 434 were already out of force (born broken), 115 were still in force (the repeal took effect later: broken later) and 19 are left without a timing.
 
@@ -64,7 +64,7 @@ Reported apart, not in the headline:
 
 | Tier | Result | References | Citing provisions |
 |---|---|--:|--:|
-| cured: the dead text is cited, but a clause of the law redirects the reference | cites an act repealed in full | 6,533 | 5,077 |
+| cured: the dead text is cited, but a clause of the law redirects the reference | cites an act repealed in full | 6,399 | 4,973 |
 | cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed article | 1,256 | 996 |
 | cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed comma | 78 | 76 |
 | cured: the dead text is cited, but a clause of the law redirects the reference | cites a comma the article does not have | 35 | 34 |
@@ -85,7 +85,7 @@ Reported apart, not in the headline:
 | probable: Normattiva's own data disagree with themselves | cites an act Normattiva lists as repealed but still serves as in force | 1,736 | 1,184 |
 | unconfirmed: the article or comma is absent from Normattiva's text, but a reading did not confirm the reference is wrong (data/state-reviews.json) | cites a comma the article does not have | 80 | 71 |
 
-Of the 7,902 cured references, 5,717 are covered by the plain words of their redirect clause; for 2,185 the clause sets a condition, or can be read more narrowly, and that was not checked reference by reference (data/state-cures.json).
+Of the 7,768 cured references, 5,583 are covered by the plain words of their redirect clause; for 2,185 the clause sets a condition, or can be read more narrowly, and that was not checked reference by reference (data/state-cures.json).
 
 | Read in full | References read | Confirmed | Not confirmed |
 |---|--:|--:|--:|
@@ -125,7 +125,7 @@ Of the wrong dates, 1,024 name another type than the act held there, too. For 38
 | text:repeat-group | 234 / 229 | 229 | 224 | 0.950 |
 | citedate:date | 3,533 / 2,520 | 60 | 59 | 0.911 |
 | citedate:no act | 194 / 177 | 177 | 176 | 0.969 |
-| cured:act-repealed | 6,342 / 1,906 | 20 | 16 | 0.584 |
+| cured:act-repealed | 6,212 / 1,849 | 20 | 16 | 0.584 |
 | cured:article-repealed | 1,238 / 554 | 20 | 16 | 0.584 |
 | expired:act-repealed | 2,752 / 583 | 40 | 39 | 0.871 |
 | expired:article-repealed | 199 / 144 | 40 | 37 | 0.801 |
@@ -774,12 +774,20 @@ and no earlier act amended it) names the new code. In the others Normattiva mark
 what the last act to amend them put in, so the words in the mark name the new code when that act is
 later than it. Without a mark, an article that the older code did not have (after 2147 of the civil
 code of 1865, after 498 of the penal code of 1889, or with a suffix as "473-bis") is of the new one.
-For "codice di procedura penale" this is not done yet between the codes of 1930 and 1988: words put
-in since 1989 in an older act are read as the 1930 code. "Nuovo codice di procedura penale" is the
-one of 1988 since the law that delegated it (l. 108/1974). "Codice penale abrogato" and "codice
-civile del 1865" are the older code in an act of any date. Normattiva links the name of a code to
-one act wherever it stands, "codice dei contratti pubblici" to D.Lgs. 163/2006, so the words around
-the name decide: the act named right after it ("di cui al decreto legislativo 31 marzo 2023, n. 36",
+The same holds between the codes of criminal procedure of 1930 and 1988, from the day the second
+came into force: words put into an older act before 24 October 1989 mean the first, those put in
+later the second, and so does an article that the second alone has ("371-bis"), or a comma with a
+number, which the commas of the first do not have. The other names of the code in that article go
+with it. An article that only the first had ("304-bis") stays with it. D.P.R. 448 and 449/1988, made
+with the code of 1988, and its three decrees of implementation (D.Lgs. 271, 272 and 273/1989) name
+that code whatever their day. In 26 articles of fifteen older acts, four of them regional laws,
+nothing but the meaning says that they were written anew for it, as in L. 742/1969, art. 2, on
+evidence taken before the trial: the articles that cite the code of 1930 and were amended since 1988
+were read one by one, and `refs.py` lists the 26. "Nuovo codice di procedura penale" is the one of
+1988 since the law that delegated it (l. 108/1974). "Codice penale abrogato" and "codice civile del
+1865" are the older code in an act of any date. Normattiva links the name of a code to one act
+wherever it stands, "codice dei contratti pubblici" to D.Lgs. 163/2006, so the words around the name
+decide: the act named right after it ("di cui al decreto legislativo 31 marzo 2023, n. 36",
 "approvato con ..."), or the one whose title it is ("n. 50, recante il codice dei contratti
 pubblici"). An act that carries the code out does not count ("norme di attuazione del codice di
 procedura penale, di cui al decreto legislativo 28 luglio 1989, n. 271"), nor one whose title names
