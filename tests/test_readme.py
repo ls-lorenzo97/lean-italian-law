@@ -29,6 +29,10 @@ def test_the_citation_names_the_author_of_the_licence():
         section = text.split(start)[1]
         assert f"> {author}, *{readme.CITE['title']}*, " in section, page
         assert f"author = {{{family}, {given}}}" in section, page
+        for licence in ("[MIT](LICENSE)", "[CC BY 4.0](LICENSE-DATA)"):
+            assert f"{licence}, © 2026 {author}: " in section, (page, licence)
+    with open(os.path.join(ROOT, "LICENSE-DATA")) as f:
+        assert f.readline() == "Attribution 4.0 International\n"
     with open(os.path.join(ROOT, "CITATION.cff")) as f:
         cff = f.read()
     for line in (f'  - family-names: "{family}"', f'    given-names: "{given}"', f'title: "{readme.CITE["title"]}"',

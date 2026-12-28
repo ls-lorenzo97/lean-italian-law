@@ -33,4 +33,4 @@ Say which commands you ran and what they showed, and what you did not check. Wor
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE), and a contribution is offered under the same terms. Texts and data taken from the sources keep the sources' terms: see "Sources and licence" in the [README](README.md).
+The code is under the [MIT licence](LICENSE), the findings and reports (`results/` and `docs/`) are under [CC BY 4.0](LICENSE-DATA), and a contribution is offered under the same terms. Texts and data taken from the sources keep the sources' terms: see "Sources and licence" in the [README](README.md).

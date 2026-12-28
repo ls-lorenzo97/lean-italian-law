@@ -240,4 +240,8 @@ Lean 4.36.0, core only, no dependencies. The state build takes about 21 minutes 
 
 The "Cite this repository" button on GitHub gives the same citation, from [`CITATION.cff`](CITATION.cff). The numbers change as the sources are read again: with a number, give the commit or the day you read it. A text taken from a source also needs the source's own credit, above.
 
-**Code licence:** [MIT](LICENSE), © 2026 Lorenzo Schiavone: every copy of the code, or of a substantial part of it, must keep this notice and the licence text. The texts and data taken from the sources keep the sources' terms, above.
+**Licence of the code:** [MIT](LICENSE), © 2026 Lorenzo Schiavone: every copy of the code, or of a substantial part of it, must keep this notice and the licence text.
+
+**Licence of the findings and reports** (everything in `results/` and `docs/`): [CC BY 4.0](LICENSE-DATA), © 2026 Lorenzo Schiavone: you may republish and adapt them, for any purpose, if you credit Lorenzo Schiavone with the citation above, link to the licence and say what you changed.
+
+Neither licence covers the texts and data taken from the sources, even where a finding quotes them: they keep the sources' terms, above.

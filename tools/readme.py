@@ -815,7 +815,10 @@ def page(D, X, lang):
                  "[`CITATION.cff`](CITATION.cff). The numbers change as the sources are read again: with a number, give "
                  "the commit or the day you read it. A text taken from a source also needs the source's own credit, "
                  "above.\n")
-        L.append(f"**Code licence:** {LICENCE['en']}\n")
+        L.append(f"**Licence of the code:** {LICENCE['en']}\n")
+        L.append(f"**Licence of the findings and reports** (everything in `results/` and `docs/`): {LICENCE_DATA['en']}\n")
+        L.append("Neither licence covers the texts and data taken from the sources, even where a finding quotes them: they "
+                 "keep the sources' terms, above.\n")
     else:
         L.append(f"**Leggi dello Stato.** {D['attribution']} **Leggi regionali.** La fonte di ogni Regione, con le sue "
                  "condizioni, è elencata in [`docs/regions.md`](docs/regions.md#sources) e in "
@@ -835,6 +838,10 @@ def page(D, X, lang):
                  "indicato il commit o il giorno in cui è stato letto. Per un testo preso da una fonte serve anche la "
                  "citazione della fonte, indicata sopra.\n")
         L.append(f"**Licenza del codice:** {LICENCE['it']}\n")
+        L.append("**Licenza dei risultati e dei rapporti** (tutto ciò che è in `results/` e in `docs/`): "
+                 f"{LICENCE_DATA['it']}\n")
+        L.append("Nessuna delle due licenze riguarda i testi e i dati presi dalle fonti, anche dove un risultato li "
+                 "riporta: restano sotto i termini delle fonti, indicati sopra.\n")
     return "\n".join(L)
 
 
@@ -885,11 +892,15 @@ CITE = {"given": "Lorenzo", "family": "Schiavone", "title": "Italian law in Lean
         "url": "https://github.com/ls-lorenzo97/lean-italian-law"}
 
 LICENCE = {"en": f"[MIT](LICENSE), © 2026 {CITE['given']} {CITE['family']}: every copy of the code, or of a substantial "
-                 "part of it, must keep this notice and the licence text. The texts and data taken from the sources "
-                 "keep the sources' terms, above.",
+                 "part of it, must keep this notice and the licence text.",
            "it": f"[MIT](LICENSE), © 2026 {CITE['given']} {CITE['family']}: ogni copia del codice, o di una sua parte "
-                 "sostanziale, deve conservare questa nota e il testo della licenza. I testi e i dati presi dalle "
-                 "fonti restano sotto i termini delle fonti, indicati sopra."}
+                 "sostanziale, deve conservare questa nota e il testo della licenza."}
+LICENCE_DATA = {"en": f"[CC BY 4.0](LICENSE-DATA), © 2026 {CITE['given']} {CITE['family']}: you may republish and adapt "
+                      f"them, for any purpose, if you credit {CITE['given']} {CITE['family']} with the citation above, link "
+                      "to the licence and say what you changed.",
+                "it": f"[CC BY 4.0](LICENSE-DATA), © 2026 {CITE['given']} {CITE['family']}: si possono ripubblicare e "
+                      f"adattare, per qualsiasi scopo, a condizione di citare {CITE['given']} {CITE['family']} come "
+                      "indicato sopra, mettere il link alla licenza e dire che cosa è stato cambiato."}
 
 
 def cite_line():
@@ -915,7 +926,6 @@ authors:
 date-released: "{CITE['released']}"
 url: "{CITE['url']}"
 repository-code: "{CITE['url']}"
-license: MIT
 """
 
 

@@ -240,4 +240,8 @@ Lean 4.36.0, solo il nucleo, nessuna dipendenza. La compilazione delle leggi del
 
 Il pulsante "Cite this repository" di GitHub dà la stessa citazione, presa da [`CITATION.cff`](CITATION.cff). I numeri cambiano quando le fonti sono rilette: accanto a un numero va indicato il commit o il giorno in cui è stato letto. Per un testo preso da una fonte serve anche la citazione della fonte, indicata sopra.
 
-**Licenza del codice:** [MIT](LICENSE), © 2026 Lorenzo Schiavone: ogni copia del codice, o di una sua parte sostanziale, deve conservare questa nota e il testo della licenza. I testi e i dati presi dalle fonti restano sotto i termini delle fonti, indicati sopra.
+**Licenza del codice:** [MIT](LICENSE), © 2026 Lorenzo Schiavone: ogni copia del codice, o di una sua parte sostanziale, deve conservare questa nota e il testo della licenza.
+
+**Licenza dei risultati e dei rapporti** (tutto ciò che è in `results/` e in `docs/`): [CC BY 4.0](LICENSE-DATA), © 2026 Lorenzo Schiavone: si possono ripubblicare e adattare, per qualsiasi scopo, a condizione di citare Lorenzo Schiavone come indicato sopra, mettere il link alla licenza e dire che cosa è stato cambiato.
+
+Nessuna delle due licenze riguarda i testi e i dati presi dalle fonti, anche dove un risultato li riporta: restano sotto i termini delle fonti, indicati sopra.
