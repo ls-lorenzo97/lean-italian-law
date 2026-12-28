@@ -5589,12 +5589,12 @@ def parts : Corpus := (.leaf p0)
 def tables : CommaTables := (.leaf t0)
 
 /-- Every judged citation of an article of this act (11). -/
-def refs : List Ref := [⟨18167, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨27996, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨28002, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨27992, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 19⟩,
-  ⟨0, 0, ⟨14, 0, 0, 0⟩, 14⟩, ⟨27987, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 19⟩, ⟨0, 0, ⟨20, 0, 0, 0⟩, 22⟩]
+def refs : List Ref := [⟨18167, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨27994, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨28000, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨27990, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 19⟩,
+  ⟨0, 0, ⟨14, 0, 0, 0⟩, 14⟩, ⟨27985, 0, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨18, 0, 0, 0⟩, 19⟩, ⟨0, 0, ⟨20, 0, 0, 0⟩, 22⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [18167, 27996, 28002, 27992, 27987] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [18167, 27994, 28000, 27990, 27985] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (2). -/
 def commaRefs : List CommaRef := [⟨0, 0, 14, ⟨14, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 22, ⟨20, 0, 0, 0⟩, ⟨3, 0⟩, false⟩]

@@ -373,7 +373,7 @@ def _comma_heads(blocks: list) -> dict:
     """The blocks of an article that start a comma: {index: the match of its number}."""
     heads, numbers, plain = [COMMA_HEAD.match(b["t"]) for b in blocks], [], {0}
     for m in heads:
-        n, rank, zero = comma_place(m.group(1), LATIN.get(re.sub(r"[\s\-]", "", m.group(2).lower()), 1) if m.group(2) else 0) if m else (0, 0, False)
+        n, rank, zero = _comma_number(m) if m else (0, 0, False)
         before = max(x for x in plain if x < n) if zero else 0
         if zero:  # 02 stands after the last comma of 1, 2, ... before it, and after 01: where 2 has come it is no comma (#11)
             numbers.append((before, 100 * n + rank) if n <= before + 15 else None)
@@ -385,11 +385,58 @@ def _comma_heads(blocks: list) -> dict:
     return {i: heads[i] for i in own}
 
 
+_NUMBER_ALONE = re.compile(rf"^\s*\d{{1,3}}(?:[\s\-]*(?:{_LAT}))?\s*\.\s*$", re.I)
+
+
+def _comma_number(m) -> tuple:
+    return comma_place(m.group(1), LATIN.get(re.sub(r"[\s\-]", "", m.group(2).lower()), 1) if m.group(2) else 0)
+
+
+def _number_of_block(b: dict):
+    m = COMMA_HEAD.match(b["t"]) or _NUMBER_ALONE.match(b["t"]) and COMMA_HEAD.match(b["t"] + " ")
+    *n, zero = _comma_number(m) if m else (None, True)
+    return None if zero else tuple(n)  # "01" is not 1 (#11)
+
+
+def _comes_after(n: tuple, seen: set) -> bool:
+    """"3." where one of the numbers is 2 or "2 bis", "2 ter." where one is "2 bis"."""
+    return any(x[0] == n[0] - 1 for x in seen) if not n[1] else (n[0], n[1] - 1) in seen or n[1] == 2 and (n[0], 0) in seen
+
+
+def _join_numbers(blocks: list) -> list:
+    """The blocks with a comma number alone on its line ("2.") put before the text it numbers; one
+    that the next number follows, or nothing, is an empty comma. It is a comma's where the number
+    before it is there, so the cell of a table is one only by chance, and where no clause that adds
+    commi comes just before it ("sono aggiunti i seguenti:", "5 bis.")."""
+    out, seen, label = [], {(0, 0)}, ""
+    for b, after in zip(blocks, blocks[1:] + [None]):
+        n = None if label else _number_of_block(b)
+        if label:
+            b = {**b, "t": label + b["t"], "r": [[s + len(label), e + len(label), h] for s, e, h in b["r"]]}
+            label = ""
+        elif n and _NUMBER_ALONE.match(b["t"]):
+            text = after and re.match(r"\s*[A-ZÀ-Ý«\"“\[(]", after["t"])
+            empty = not after or _comes_after(_number_of_block(after) or (0, 0), {n})
+            if not (text or empty) or not _comes_after(n, seen) or out and re.search(r"seguent[ei]\W*$", out[-1]["t"]):
+                n = None
+            elif text:
+                seen.add(n)
+                label = b["t"].strip() + " "
+                continue
+            else:
+                b = {**b, "t": b["t"].strip() + " "}
+        if n:
+            seen.add(n)
+        out.append(b)
+    return out
+
+
 def split_commi(blocks: list) -> list:
     """Commi of an article from its body blocks. A block that opens with the next comma number
     ("2.", "2 bis.") starts a comma; other blocks (lettere, continuation) join the current one.
     An article whose blocks carry no numbers keeps one comma per block (older laws).
     Numbers inside an open quotation (« ... ») belong to quoted text and do not split."""
+    blocks = _join_numbers(blocks)
     numbered = any(COMMA_HEAD.match(b["t"]) for b in blocks)
     commi = []
     if not numbered:
@@ -673,6 +720,19 @@ def _index_like(blocks, heads, upto) -> bool:
     return lines <= 6 * len(heads)
 
 
+_INDEX = re.compile(r"^\W*(?:s\s*o\s*m\s*m\s*a\s*r\s*i\s*o|i\s*n\s*d\s*i\s*c\s*e)\W*$", re.I)
+
+
+def _skip_index(blocks: list, numbers: list) -> list:
+    """numbers without those of an index: the heads after a line "Sommario" or "Indice", up to the
+    first of them again, with no numbered comma among them."""
+    i = next((i for i, n in enumerate(numbers) if n), 0)
+    j = next((j for j in range(i + 1, len(numbers)) if numbers[j] == numbers[i]), 0)
+    if not j or not any(_INDEX.match(b["t"]) for b in blocks[:i]) or any(COMMA_HEAD.match(b["t"]) for b in blocks[i:j]):
+        return numbers
+    return [None] * j + numbers[j:]
+
+
 def _cut_structure(body: list) -> tuple:
     """Split off the headings of the next Capo/Titolo/Sezione that close an article's body:
     (body, heading blocks)."""
@@ -791,7 +851,7 @@ def heading_lines(heading: str, body: list) -> int:
     last ("(Modifiche all'articolo 13", "della l.r. 25/1996)"), or are short, with no list and none
     of the words of a rule ("La l.r. 2/1990 è abrogata."). None, where the number and the heading of
     the next article are among them ("255", "(Capitoli)")."""
-    n = next((i for i, b in enumerate(body) if COMMA_HEAD.match(b["t"])), 0)
+    n = next((i for i, b in enumerate(body) if _number_of_block(b)), 0)
     text = " ".join(b["t"].strip() for b in body[:n])
     if not n or not re.match(r"^\s*\[?\s*1\s*\.", body[n]["t"]) or OMISSIS.match(text) or NOTE_ITEM.match(text) \
             or not re.match(r"(?!\W*giurisprudenza).*[^\W\d_]{2}", text, re.I) or any(ART_HEAD.match(b["t"]) for b in body[:n]) \
@@ -813,7 +873,7 @@ def articles_from_blocks(blocks: list, heading_cls=(), cut_formula=True) -> tupl
     a quoted text with no opening mark, where the number that follows the last head's comes later
     and before its own next."""
     heads = []
-    numbers = [_number_of_head(b, heading_cls) for b in blocks]
+    numbers = _skip_index(blocks, [_number_of_head(b, heading_cls) for b in blocks])
     prev = first = held = quoted = None
     quote, i = 0, -1
     while i + 1 < len(blocks) or held and (held[1] or quote > 0):

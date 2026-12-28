@@ -5026,9 +5026,9 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨28373, 0, ⟨10, 0, 0, 0⟩, 0⟩]
+def refs : List Ref := [⟨28374, 0, ⟨10, 0, 0, 0⟩, 0⟩]
 
-theorem missing_exact : dangling parts refs = [28373] := by decide +kernel
+theorem missing_exact : dangling parts refs = [28374] := by decide +kernel
 
 theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
 
