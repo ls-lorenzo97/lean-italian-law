@@ -2519,8 +2519,11 @@ import RegionGen
 #print axioms RegionGen.Targets.DL69_1988_03_13.commaMissing_exact
 #print axioms RegionGen.Targets.DL69_1988_03_13.commaRepealed_exact
 #print axioms RegionGen.Targets.DL86_1988_03_21.p0_wf
+#print axioms RegionGen.Targets.DL86_1988_03_21.t0_aligned
 #print axioms RegionGen.Targets.DL86_1988_03_21.missing_exact
 #print axioms RegionGen.Targets.DL86_1988_03_21.repealed_exact
+#print axioms RegionGen.Targets.DL86_1988_03_21.commaMissing_exact
+#print axioms RegionGen.Targets.DL86_1988_03_21.commaRepealed_exact
 #print axioms RegionGen.Targets.DL140_1988_05_03.p0_wf
 #print axioms RegionGen.Targets.DL140_1988_05_03.missing_exact
 #print axioms RegionGen.Targets.DL140_1988_05_03.repealed_exact
@@ -4620,6 +4623,9 @@ import RegionGen
 #print axioms RegionGen.Targets.DLgsLgt75_1945_02_08.p0_wf
 #print axioms RegionGen.Targets.DLgsLgt75_1945_02_08.missing_exact
 #print axioms RegionGen.Targets.DLgsLgt75_1945_02_08.repealed_exact
+#print axioms RegionGen.Targets.DLgsLgt320_1945_06_07.p0_wf
+#print axioms RegionGen.Targets.DLgsLgt320_1945_06_07.missing_exact
+#print axioms RegionGen.Targets.DLgsLgt320_1945_06_07.repealed_exact
 #print axioms RegionGen.Targets.DLgsLgt475_1945_07_27.p0_wf
 #print axioms RegionGen.Targets.DLgsLgt475_1945_07_27.missing_exact
 #print axioms RegionGen.Targets.DLgsLgt475_1945_07_27.repealed_exact
@@ -4633,6 +4639,9 @@ import RegionGen
 #print axioms RegionGen.Targets.DLgsLgt100_1946_02_18.p0_wf
 #print axioms RegionGen.Targets.DLgsLgt100_1946_02_18.missing_exact
 #print axioms RegionGen.Targets.DLgsLgt100_1946_02_18.repealed_exact
+#print axioms RegionGen.Targets.DecretoLegislativoPresidenziale40_1946_06_22.p0_wf
+#print axioms RegionGen.Targets.DecretoLegislativoPresidenziale40_1946_06_22.missing_exact
+#print axioms RegionGen.Targets.DecretoLegislativoPresidenziale40_1946_06_22.repealed_exact
 #print axioms RegionGen.Targets.DecretoLegislativoPresidenziale19_1946_06_27.p0_wf
 #print axioms RegionGen.Targets.DecretoLegislativoPresidenziale19_1946_06_27.p1_wf
 #print axioms RegionGen.Targets.DecretoLegislativoPresidenziale19_1946_06_27.missing_exact
@@ -4879,6 +4888,13 @@ import RegionGen
 #print axioms RegionGen.Targets.DLgs592_1993_12_16.p0_wf
 #print axioms RegionGen.Targets.DLgs592_1993_12_16.missing_exact
 #print axioms RegionGen.Targets.DLgs592_1993_12_16.repealed_exact
+#print axioms RegionGen.Targets.DLgs533_1993_12_20.p0_wf
+#print axioms RegionGen.Targets.DLgs533_1993_12_20.t0_aligned
+#print axioms RegionGen.Targets.DLgs533_1993_12_20.p1_wf
+#print axioms RegionGen.Targets.DLgs533_1993_12_20.missing_exact
+#print axioms RegionGen.Targets.DLgs533_1993_12_20.repealed_exact
+#print axioms RegionGen.Targets.DLgs533_1993_12_20.commaMissing_exact
+#print axioms RegionGen.Targets.DLgs533_1993_12_20.commaRepealed_exact
 #print axioms RegionGen.Targets.DLgs546_1993_12_23.p0_wf
 #print axioms RegionGen.Targets.DLgs546_1993_12_23.missing_exact
 #print axioms RegionGen.Targets.DLgs546_1993_12_23.repealed_exact
@@ -63737,6 +63753,9 @@ import RegionGen
 #print axioms RegionGen.Targets.RDL3267_1923_12_30.repealed_exact
 #print axioms RegionGen.Targets.RDL3267_1923_12_30.commaMissing_exact
 #print axioms RegionGen.Targets.RDL3267_1923_12_30.commaRepealed_exact
+#print axioms RegionGen.Targets.RDL46_1926_01_10.p0_wf
+#print axioms RegionGen.Targets.RDL46_1926_01_10.missing_exact
+#print axioms RegionGen.Targets.RDL46_1926_01_10.repealed_exact
 #print axioms RegionGen.Targets.RDL1331_1926_07_09.p0_wf
 #print axioms RegionGen.Targets.RDL1331_1926_07_09.missing_exact
 #print axioms RegionGen.Targets.RDL1331_1926_07_09.repealed_exact

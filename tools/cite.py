@@ -247,7 +247,7 @@ _ACTISH = re.compile(
     r"(?:(?:del|dello|della|delle|dei|degli|di|al|allo|alla|alle|ai|agli|dal|dallo|dalla|dalle|dai|"
     r"dagli|nel|nello|nella|nelle|nei|negli)\s+|(?:dell|all|dall|nell)['\u2019]\s*)?"
     r"(?:citat|medesim|stess|predett|suddett|richiamat|dett[oaie]\s|abrogat|ordinament|codic|legg[ei]\b|decret|regi[oa]?\b|regolament|"
-    r"testo\s+unico|statut|trattat|convenzion|direttiv|d\.\s?lgs|d\.\s?l\.|d\.\s?p\.\s?r|r\.\s?d\.|"
+    r"testo\s+unico|statut|trattat|convenzion|direttiv|d\.\s?lgs|d\.\s?l\.|d\.\s?p\.\s?r|r\.\s?d(?:\.|ecret)|"
     r"t\.\s?u\.|cod\.|(?-i:[A-Z]{3,})\b)", re.I)
 
 

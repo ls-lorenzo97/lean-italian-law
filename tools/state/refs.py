@@ -448,7 +448,7 @@ def kind_of_noun(noun: str):
     if n.startswith("legge"):
         return ("legge",)
     if re.match(r"decreto[\s\-]+legge|d\.\s?l\.", n):
-        return ("decreto.legge",)
+        return ("decreto.legge", "regio.decreto.legge", "decreto.legge.luogotenenziale")  # "R. decreto-legge ... Lo stesso decreto-legge"
     if re.match(r"decreto legislativo|d\.\s?lgs", n):
         return ("decreto.legislativo",)
     if re.match(r"d\.\s?p\.\s?r", n):
@@ -501,7 +501,7 @@ def anaphora(ctx: Ctx, ci: int, pos: int, noun: str, number=None):
             continue  # "decreto legislativo n. 502, come modificato dal decreto legislativo n. 229": not the subject
         if number is not None:
             if key not in (OUTSIDE, UNRES) and key.endswith(";" + number) and (
-                    not kinds or kinds == ("decreto",) and (kind or "").startswith("decreto") or (kind or "") in kinds):
+                    not kinds or kinds == ("decreto",) and "decreto" in (kind or "") or (kind or "") in kinds):
                 return key
             continue
         if (kind or "") in kinds:
@@ -727,6 +727,9 @@ def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
         for lk in _LINK.finditer(t, w + nm.end(), min(len(t), w + 220)):
             between = t[w:lk.start()]
             if re.search(r";|:|,\s*(?:e|ed|o|nonch[eé]'?)\s|\b(?:che|sono|non|si)\b|\be['’]\s|\b[eè]\s+(?:stat|previst)"
+                         # nor does a new article start in it: "Art. 204 testo unico - Art. 20 norme approvate con ...", but
+                         # "del regolamento in esecuzione dell'articolo 2 della legge n. 406, approvato con ..."
+                         r"|(?:[^\w\s'\u2019]|\b(?:ed?|o)\s+(?:\w+\s+|\w+['\u2019])?)\s*\bart(?:icol[oi]\b|t?\.)"
                          # the name ends where a clause or a new item starts: "del regolamento, al fine
                          # della corresponsione ...", "del testo unico e delle profumerie alcoliche"
                          r"|,\s*(?:al|ai|alla|per|ove|qualora|in\s+caso|secondo|salv[oaie]|fatt[oaie]\s+salv|ferm[oaie]|anche|purch[eé])\b"
@@ -1573,7 +1576,7 @@ def note_text(note: str) -> str:
     return _MONTH_COMMA.sub(r"\1 \2", note or "")
 
 
-_BY = re.compile(r"\b(?:DAL|DALLA|DALL['\u2019]|DAGLI|DALLO)\s*", re.I)
+_BY = re.compile(r"\b(?:DAL|DALLA|DALL['\u2019]|DAGLI|DALLO|DA\s+L(?=\s))\s*", re.I)  # "ABROGATO DA L D.L. 25 GIUGNO 2008, N. 112"
 _MONTH_NO = {m: i + 1 for i, m in enumerate(
     "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split())}
 _DATE_N = re.compile(r"(\d{1,2})[°º]?\s+(%s)\s+(\d{4})\s*,?\s*n\.\s*(\d+)" % "|".join(_MONTH_NO), re.I)

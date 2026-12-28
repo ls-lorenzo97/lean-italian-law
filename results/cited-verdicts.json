@@ -1500,7 +1500,7 @@
     "note": ""
    },
    {
-    "id": 1675,
+    "id": 1676,
     "kind": "toRepealed",
     "citing": "com 1486",
     "cites": "L. 154/1981 art. 2",
@@ -1510,7 +1510,7 @@
     "note": ""
    },
    {
-    "id": 1699,
+    "id": 1700,
     "kind": "toRepealed",
     "citing": "com 1506",
     "cites": "D.P.R. 194/2001 art. 9",
@@ -1520,7 +1520,7 @@
     "note": ""
    },
    {
-    "id": 1788,
+    "id": 1789,
     "kind": "toRepealed",
     "citing": "com 1861",
     "cites": "D.P.R. 1092/1973 art. 124",
@@ -1530,7 +1530,7 @@
     "note": ""
    },
    {
-    "id": 1844,
+    "id": 1845,
     "kind": "annexOnly",
     "citing": "com 2003",
     "cites": "L. 121/1985 art. 4",
@@ -1540,7 +1540,7 @@
     "note": "The article is in the treaty that the law ratifies and annexes, not in the law."
    },
    {
-    "id": 1854,
+    "id": 1855,
     "kind": "annexOnly",
     "citing": "com 2003",
     "cites": "L. 436/1961 art. 5",
@@ -1550,7 +1550,7 @@
     "note": "The article is in the treaty that the law ratifies and annexes, not in the law."
    },
    {
-    "id": 1898,
+    "id": 1899,
     "kind": "toRepealed",
     "citing": "com 2160",
     "cites": "L. 121/1981 art. 43-ter",
@@ -1560,7 +1560,7 @@
     "note": ""
    },
    {
-    "id": 1960,
+    "id": 1961,
     "kind": "toRepealed",
     "citing": "com 2212-quinquies",
     "cites": "D.Lgs. 214/2005 art. 34",
@@ -1570,7 +1570,7 @@
     "note": ""
    },
    {
-    "id": 1961,
+    "id": 1962,
     "kind": "toRepealed",
     "citing": "com 2212-sexies",
     "cites": "D.Lgs. 214/2005 art. 34-bis",
@@ -1580,7 +1580,7 @@
     "note": ""
    },
    {
-    "id": 1963,
+    "id": 1964,
     "kind": "toRepealed",
     "citing": "com 2214",
     "cites": "L. 121/1981 art. 43-ter",
@@ -1590,7 +1590,7 @@
     "note": ""
    },
    {
-    "id": 1965,
+    "id": 1966,
     "kind": "toRepealed",
     "citing": "com 2226",
     "cites": "L. 192/1976 art. 1",
@@ -1600,7 +1600,7 @@
     "note": ""
    },
    {
-    "id": 2009,
+    "id": 2010,
     "kind": "toRepealed",
     "citing": "cpa 119",
     "cites": "L. 225/1992 art. 5",
@@ -1610,7 +1610,7 @@
     "note": "Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated."
    },
    {
-    "id": 2026,
+    "id": 2027,
     "kind": "toRepealed",
     "citing": "cpa 133",
     "cites": "D.Lgs. 188/2003 art. 37",
@@ -1618,16 +1618,6 @@
     "verdict": "confirmed",
     "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 15 LUGLIO 2015, N. 112\".",
     "note": ""
-   },
-   {
-    "id": 2027,
-    "kind": "toRepealed",
-    "citing": "cpa 133",
-    "cites": "L. 225/1992 art. 5",
-    "cited_urn": "urn:nir:stato:legge:1992-02-24;225",
-    "verdict": "confirmed",
-    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1\".",
-    "note": "Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated."
    },
    {
     "id": 2028,
@@ -1640,9 +1630,9 @@
     "note": "Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated."
    },
    {
-    "id": 2036,
+    "id": 2029,
     "kind": "toRepealed",
-    "citing": "cpa 135",
+    "citing": "cpa 133",
     "cites": "L. 225/1992 art. 5",
     "cited_urn": "urn:nir:stato:legge:1992-02-24;225",
     "verdict": "confirmed",
@@ -1660,7 +1650,17 @@
     "note": "Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated."
    },
    {
-    "id": 2050,
+    "id": 2038,
+    "kind": "toRepealed",
+    "citing": "cpa 135",
+    "cites": "L. 225/1992 art. 5",
+    "cited_urn": "urn:nir:stato:legge:1992-02-24;225",
+    "verdict": "confirmed",
+    "reading": "The cited article in the downloaded act is a repeal stub: \"PROVVEDIMENTO ABROGATO DAL D.LGS. 2 GENNAIO 2018, N. 1\".",
+    "note": "Repealed by the Codice della protezione civile (D.Lgs. 1/2018), whose art. 47 redirects references: the reference works through that clause, but the code's text was not updated."
+   },
+   {
+    "id": 2051,
     "kind": "toRepealed",
     "citing": "regcontratti 10",
     "cites": "L. 20/1994 art. 2",
@@ -1670,7 +1670,7 @@
     "note": ""
    },
    {
-    "id": 2056,
+    "id": 2057,
     "kind": "toRepealed",
     "citing": "regcontratti 64",
     "cites": "L. 1423/1956 art. 3",
@@ -1680,7 +1680,7 @@
     "note": "Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated."
    },
    {
-    "id": 2057,
+    "id": 2058,
     "kind": "toRepealed",
     "citing": "regcontratti 64",
     "cites": "L. 575/1965 art. 10",
@@ -1690,7 +1690,7 @@
     "note": "Repealed by the Codice antimafia (D.Lgs. 159/2011), whose art. 116 redirects references: the reference works through that clause, but the code's text was not updated."
    },
    {
-    "id": 2156,
+    "id": 2157,
     "kind": "toRepealed",
     "citing": "antimafia 84",
     "cites": "D.L. 152/1991 art. 7",
@@ -1700,7 +1700,7 @@
     "note": ""
    },
    {
-    "id": 2191,
+    "id": 2192,
     "kind": "toRepealed",
     "citing": "antimafia 113-bis",
     "cites": "D.P.R. 235/2011 art. 13",
@@ -1710,7 +1710,7 @@
     "note": ""
    },
    {
-    "id": 2275,
+    "id": 2276,
     "kind": "toRepealed",
     "citing": "cts 77",
     "cites": "D.L. 201/2011 art. 1",
@@ -1720,7 +1720,7 @@
     "note": ""
    },
    {
-    "id": 2509,
+    "id": 2510,
     "kind": "toRepealed",
     "citing": "contratti23 94",
     "cites": "D.P.R. 43/1973 art. 291-quater",
@@ -1730,7 +1730,7 @@
     "note": "The customs consolidated text was repealed by D.Lgs. 141/2024, whose art. 7 redirects references: the reference works through that clause, but the code's text was not updated."
    },
    {
-    "id": 2598,
+    "id": 2599,
     "kind": "toRepealed",
     "citing": "incentivi 17",
     "cites": "D.P.R. 43/1988 art. 67",
@@ -2301,7 +2301,7 @@
     "note": ""
    },
    {
-    "id": 1665,
+    "id": 1666,
     "citing": "com 1476-ter",
     "cites": "D.Lgs. 195/1995 art. 4",
     "result": "ok",
@@ -2309,7 +2309,7 @@
     "note": ""
    },
    {
-    "id": 1733,
+    "id": 1734,
     "citing": "com 1805",
     "cites": "L. 78/1983 art. 2",
     "result": "ok",
@@ -2317,7 +2317,7 @@
     "note": ""
    },
    {
-    "id": 1759,
+    "id": 1760,
     "citing": "com 1830",
     "cites": "D.P.R. 616/1977 art. 24",
     "result": "ok",
@@ -2325,7 +2325,7 @@
     "note": ""
    },
    {
-    "id": 1774,
+    "id": 1775,
     "citing": "com 1850",
     "cites": "L. 78/1983 art. 3",
     "result": "ok",
@@ -2333,7 +2333,7 @@
     "note": ""
    },
    {
-    "id": 1779,
+    "id": 1780,
     "citing": "com 1853",
     "cites": "L. 78/1983 art. 6",
     "result": "ok",
@@ -2341,7 +2341,7 @@
     "note": ""
    },
    {
-    "id": 1804,
+    "id": 1805,
     "citing": "com 1869",
     "cites": "L. 78/1983 art. 6",
     "result": "ok",
@@ -2349,7 +2349,7 @@
     "note": ""
    },
    {
-    "id": 1835,
+    "id": 1836,
     "citing": "com 1954",
     "cites": "D.P.R. 313/2002 art. 21",
     "result": "ok",
@@ -2357,7 +2357,7 @@
     "note": ""
    },
    {
-    "id": 1872,
+    "id": 1873,
     "citing": "com 2123",
     "cites": "D.P.R. 90/2010 art. 228",
     "result": "ok",
@@ -2365,7 +2365,7 @@
     "note": ""
    },
    {
-    "id": 1950,
+    "id": 1951,
     "citing": "com 2209-quater",
     "cites": "L. 121/1981 art. 16",
     "result": "ok",
@@ -2373,7 +2373,7 @@
     "note": ""
    },
    {
-    "id": 1984,
+    "id": 1985,
     "citing": "com 2259-ter",
     "cites": "D.Lgs. 165/2001 art. 1",
     "result": "ok",
@@ -2381,7 +2381,7 @@
     "note": ""
    },
    {
-    "id": 2099,
+    "id": 2100,
     "citing": "antimafia 40",
     "cites": "R.D. 267/1942 [Disciplina del fallimento e delle procedure concorsuali] art. 47",
     "result": "ok",
@@ -2389,7 +2389,7 @@
     "note": "R.D. 267/1942 approves the annexed legge fallimentare; the citation means the annexed text."
    },
    {
-    "id": 2124,
+    "id": 2125,
     "citing": "antimafia 51-bis",
     "cites": "L. 580/1993 art. 8",
     "result": "ok",
@@ -2397,7 +2397,7 @@
     "note": "'della citata legge n. 580 del 1993'."
    },
    {
-    "id": 2139,
+    "id": 2140,
     "citing": "antimafia 72",
     "cites": "L. 110/1975 art. 1",
     "result": "ok",
@@ -2405,7 +2405,7 @@
     "note": ""
    },
    {
-    "id": 2145,
+    "id": 2146,
     "citing": "antimafia 79",
     "cites": "D.P.R. 600/1973 art. 32",
     "result": "ok",
@@ -2413,7 +2413,7 @@
     "note": ""
    },
    {
-    "id": 2211,
+    "id": 2212,
     "citing": "cgc 6",
     "cites": "D.L. 179/2012 art. 20-bis",
     "result": "ok",
@@ -2421,7 +2421,7 @@
     "note": ""
    },
    {
-    "id": 2285,
+    "id": 2286,
     "citing": "cts 80",
     "cites": "D.P.R. 917/1986 art. 88",
     "result": "ok",
@@ -2429,7 +2429,7 @@
     "note": ""
    },
    {
-    "id": 2289,
+    "id": 2290,
     "citing": "cts 80",
     "cites": "D.L. 331/1993 art. 62-bis",
     "result": "ok",
@@ -2437,7 +2437,7 @@
     "note": ""
    },
    {
-    "id": 2325,
+    "id": 2326,
     "citing": "cts 86",
     "cites": "L. 549/1995 art. 3",
     "result": "ok",
@@ -2445,7 +2445,7 @@
     "note": ""
    },
    {
-    "id": 2349,
+    "id": 2350,
     "citing": "cts 89",
     "cites": "D.P.R. 917/1986 art. 100",
     "result": "ok",
@@ -2453,7 +2453,7 @@
     "note": ""
    },
    {
-    "id": 2381,
+    "id": 2382,
     "citing": "protciv 22",
     "cites": "D.L. 8/2017 art. 18-bis",
     "result": "ok",
@@ -2461,7 +2461,7 @@
     "note": ""
    },
    {
-    "id": 2382,
+    "id": 2383,
     "citing": "protciv 24",
     "cites": "L. 20/1994 art. 3",
     "result": "ok",
@@ -2469,7 +2469,7 @@
     "note": ""
    },
    {
-    "id": 2384,
+    "id": 2385,
     "citing": "protciv 24",
     "cites": "L. 979/1982 art. 11",
     "result": "ok",
@@ -2477,7 +2477,7 @@
     "note": ""
    },
    {
-    "id": 2428,
+    "id": 2429,
     "citing": "cci 53",
     "cites": "D.P.R. 115/2002 art. 147",
     "result": "ok",
@@ -2485,7 +2485,7 @@
     "note": ""
    },
    {
-    "id": 2432,
+    "id": 2433,
     "citing": "cci 65",
     "cites": "D.Lgs. 141/2010 art. 30-ter",
     "result": "ok",
@@ -2493,7 +2493,7 @@
     "note": ""
    },
    {
-    "id": 2437,
+    "id": 2438,
     "citing": "cci 97",
     "cites": "L. 124/2017 art. 1",
     "result": "ok",
@@ -2501,7 +2501,7 @@
     "note": ""
    },
    {
-    "id": 2453,
+    "id": 2454,
     "citing": "cci 191",
     "cites": "D.L. 145/2013 art. 11",
     "result": "ok",
@@ -2509,7 +2509,7 @@
     "note": ""
    },
    {
-    "id": 2474,
+    "id": 2475,
     "citing": "contratti23 13",
     "cites": "L. 1150/1942 art. 28",
     "result": "ok",
@@ -2517,7 +2517,7 @@
     "note": ""
    },
    {
-    "id": 2484,
+    "id": 2485,
     "citing": "contratti23 38",
     "cites": "L. 241/1990 art. 14",
     "result": "ok",
@@ -2525,7 +2525,7 @@
     "note": ""
    },
    {
-    "id": 2500,
+    "id": 2501,
     "citing": "contratti23 62",
     "cites": "D.Lgs. 267/2000 art. 30",
     "result": "ok",
@@ -2533,7 +2533,7 @@
     "note": ""
    },
    {
-    "id": 2581,
+    "id": 2582,
     "citing": "incentivi 4",
     "cites": "D.L. 243/2016 art. 7-bis",
     "result": "ok",
@@ -2541,7 +2541,7 @@
     "note": ""
    },
    {
-    "id": 2592,
+    "id": 2593,
     "citing": "incentivi 11",
     "cites": "D.L. 13/2023 art. 5",
     "result": "ok",

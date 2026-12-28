@@ -33,7 +33,7 @@ index of every state act:
               repeal quote each act's title: the words are the old act's (set
               aside, whatever the lookup found)
   split number  the digits of the number run on past those read ("n. 1.350",
-              "n. 24-10", "n. 1 18"): the number read is not the one written
+              "n. 24-10", "n. 1 18", "n. 2l5"): the number read is not the one written
               (set aside, whatever the lookup found)
   none        the index holds no act under that number and year, and that does not show
               that there is none (set aside): an act of the States before 1861 ("legge 13
@@ -43,9 +43,10 @@ index of every state act:
               decrees of a minister, whose number is the ministry's ("col regio decreto 7
               agosto 1921, n. 7451, col decreto Ministeriale 7 marzo 1922, n. 1937")
   several     it holds more than one (set aside)
-  own series  a decree of the President of the Council, under a number the
-              index gives an act of another type: the Presidency numbers its
-              internal decrees in a series of its own (set aside)
+  own series  a decree of the President of the Council, or a "decreto
+              presidenziale", under a number the index gives an act of another
+              type: the Presidency numbers its internal decrees in a series of
+              its own, and so does any other president (set aside)
   two series  the year is one in which the index holds two acts under many
               numbers (TWO_SERIES): the collection had a second series then, so
               a number and year do not name one act; or the citation names the
@@ -90,7 +91,7 @@ MODEL = os.path.join(ROOT, "data", "model", "state")
 OUT = os.path.join(MODEL, "citedates")
 
 # The constructors of ItLaw.Checks.Kind (ItLaw/Checks/Identity.lean) and their families: the
-# types a citation names, and .other for any type the index holds that no citation names.
+# types a citation names most, and .other for every other type.
 LEAN_KIND = {"legge": "legge", "legge.costituzionale": "leggeCostituzionale", "decreto.legge": "decretoLegge",
              "decreto.legislativo": "decretoLegislativo", "decreto.del.presidente.della.repubblica": "dpr",
              "decreto.del.presidente.del.consiglio.dei.ministri": "dpcm", "regio.decreto": "regioDecreto",
@@ -98,7 +99,9 @@ LEAN_KIND = {"legge": "legge", "legge.costituzionale": "leggeCostituzionale", "d
              "decreto.legislativo.luogotenenziale": "decretoLegislativoLuogotenenziale",
              "decreto.legge.luogotenenziale": "decretoLeggeLuogotenenziale",
              "decreto.luogotenenziale": "decretoLuogotenenziale",
-             "decreto.legislativo.del.capo.provvisorio.dello.stato": "decretoLegislativoCps"}
+             "decreto.legislativo.del.capo.provvisorio.dello.stato": "decretoLegislativoCps",
+             # two older names of the same types
+             "decreto.presidenziale": "dpr", "decreto.reale": "regioDecreto"}
 LEAN_FAMILY = {"regioDecretoLegge": "decretoLegge", "decretoLeggeLuogotenenziale": "decretoLegge",
                "regioDecretoLegislativo": "decretoLegislativo", "decretoLegislativoLuogotenenziale": "decretoLegislativo",
                "decretoLegislativoCps": "decretoLegislativo", "decretoLuogotenenziale": "regioDecreto"}
@@ -225,8 +228,8 @@ def lack(kind: str, year: int, number: int, highest: int, missing: int, last_yea
 
 
 # the Presidency of the Council numbers its internal decrees in a series of its own
-# ("decreto del Presidente del Consiglio dei ministri 6 novembre 2015, n. 5")
-OWN_SERIES = {"decreto.del.presidente.del.consiglio.dei.ministri"}
+# ("decreto del Presidente del Consiglio dei ministri 6 novembre 2015, n. 5"); a "decreto presidenziale" can be of any president
+OWN_SERIES = {"decreto.del.presidente.del.consiglio.dei.ministri", "decreto.presidenziale"}
 
 
 def judge(aid) -> dict:
@@ -275,8 +278,8 @@ _OLD_WORDS = re.compile(r"[^\"“”«»]{0,300}?(?<=\S)[\"”»]\s*,?\s*(?:ovun
 # "regio decreto 4 aprile 1889, n. 3240 (serie 3ª, parte supplementare)": the series the
 # collection kept apart until 1910, which the index holds only for some years
 # "n. 1.350", "n. 24-10", "n. 1 18", "n. 870/1178": the digits of the number run on past
-# those read, so the number read is not the number written
-_RUN_ON = re.compile(r"[.,\-/]?\d| \d")
+# those read, so the number read is not the number written. So does "n. 2l5", with a letter for a digit
+_RUN_ON = re.compile(r"[.,\-/]?\d| \d|[lLiIoO](?:\d|\b)")
 _SUPPLEMENTARY = re.compile(r"\s*\([^()]{0,40}?parte\s+supplementare", re.I)
 
 
