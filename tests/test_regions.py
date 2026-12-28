@@ -578,6 +578,111 @@ def test_the_part_of_a_long_note_that_names_the_repealer():
     assert "legge regionale 5 dicembre 2005, n. 21" in RI.repeal_part(note)
 
 
+TAA = "Articolo abrogato dall\u2019art. 337, comma 1, della l.r. 3 maggio 2018, n. 2."
+
+
+@pytest.mark.parametrize("notes, said", [
+    (["Articolo abrogato dall\u2019art. 22, comma 1, lettera a), l.r. 24 dicembre 2025, n. 51."], None),
+    (["Articoli 23, 24 e 25 abrogati dall\u2019art. 38, comma 1 della L.R. 29 dicembre 2010, n. 34."], None),
+    (["Abrogazione da: Articolo 43 Comma 2 legge Regione Umbria 22 dicembre 2008, n. 22"], None),
+    (["La l.r. 31/2012, art.10 ha abrogato la presente legge fatta salva l\u2019applicazione della stessa"], None),
+    (["Il comma 1 dell'art. 1 della l.r. 14/2000 ha abrogato la presente legge"], None),
+    (["Legge, gi\u00e0 modificata dalla l.r. 22/94, art. 43, comma 1, lett. b), \u00e8 stata poi abrogata dalla l.r. 23/96, art. 32, comma 1"], None),
+    # each statement is on its own: the law, one letter of the article
+    (["Legge abrogata dalla l.r. 29/2018, art. 19, comma 1, lett.a). Lettera abrogata dalla l.r. 9/2000, art. 49, comma 2."],
+     "Legge abrogata dalla l.r. 29/2018, art. 19, comma 1, lett.a)."),
+    (["Articolo abrogato dalla l.r. 13/2001, art. 27 Comma abrogato dal primo comma dell'art. 4, l.r. 4 febbraio 1994, n. 4."],
+     "Articolo abrogato dalla l.r. 13/2001, art. 27"),
+    # the article went before its law
+    (["Legge abrogata dalla l.r. 13/99, art. 37 Articolo abrogato dal primo comma dell'art. 15, l.r. 8 gennaio 1992, n. 3."],
+     "Articolo abrogato dal primo comma dell'art. 15, l.r. 8 gennaio 1992, n. 3."),
+    # gone once, it cannot go again: l.r. Calabria 18/1985, art. 37; l.r. Sardegna 21/1984, art. 9
+    (["Articolo abrogato dall'art. 30, comma 1, l.r. 19 febbraio 2001, n. 5. Successivamente \u00e8 stato abrogato "
+      "dall\u2019art. 22, comma 1, lettera a), l.r. 24 dicembre 2025, n. 51."],
+     "Articolo abrogato dall'art. 30, comma 1, l.r. 19 febbraio 2001, n. 5."),
+    (["Articolo abrogato dall'art. 11, L.R. 6 novembre 1992, n. 20. Peraltro la presente legge \u00e8 stata poi interamente abrogata "
+      "dall'art. 47, comma 1, L.R. 23 maggio 2008, n. 6, ad esclusione dell'art. 13, abrogato dal comma 2 del medesimo articolo."],
+     "Articolo abrogato dall'art. 11, L.R. 6 novembre 1992, n. 20."),
+    (["Articolo sostituito dall'art. 4, l.r. 4/1995. Successivamente, il presente provvedimento \u00e8 stato abrogato "
+      "dall\u2019art. 75, L.R. 4 febbraio 2016, n. 2."], None),
+    # the repeal of another law, the one that repealed this
+    (["Legge abrogata dall'art. 11, legge regionale 2 agosto 2005, n. 12. La legge n. 12 del 2005 \u00e8 stata poi abrogata "
+      "dall\u2019art. 75, comma 1, lettera h), legge regionale 4 febbraio 2016, n. 2."],
+     "Legge abrogata dall'art. 11, legge regionale 2 agosto 2005, n. 12."),
+    (["Articolo sostituito dalla l.r. 5/85, art. 1. La l.r. 5/85 \u00e8 stata successivamente abrogata dalla l.r. 29/2003, art. 7"], ""),
+    # articles 49 and 50, which the source leaves out after 48
+    ([TAA, "Articoli abrogati dall\u2019art. 3, comma 5, della l.r. 2/1997."], TAA),
+    # nothing on the repeal of the article
+    (["articolo cos\u00ec sostituito dall'art. 3, L.R. 27 luglio 1977, n. 28;"], ""),
+    (["Articolo introdotto dall\u2019art. 54, comma 1, della l.r. 22 dicembre 2004, n. 7."], ""),
+    (["per l'interpretazione autentica di quanto disposto dal presente articolo, vedi l'art. 34, L.R. 5 febbraio 2010, n. 18;"], ""),
+    (["Comma abrogato dall'art. 3, comma 1, legge regionale 13 dicembre 1988, n. 44, a decorrere dal 29 dicembre 1988."], ""),
+    (["Comma modificato dall'art. 12, legge regionale 20 dicembre 1962, n. 26, La norma citata ha soppresso le parole finali"], ""),
+    (["Il secondo periodo del presente comma \u00e8 stato abrogato, dall'art. 9, comma 18, legge regionale 5 marzo 2008, n. 3."], ""),
+    (["la lett. d) del presente articolo era stata gi\u00e0 abrogata dall'art. 9, L.R. 27 febbraio 1998, n. 9;"], ""),
+    (["Articolo sostituito dall\u2019art. 14, l.r. 27 dicembre 2012, n. 69. Successivamente detto art. 14 \u00e8 stato abrogato "
+      "dall\u2019art. 1, comma 1, l.r. 21 marzo 2013, n. 8"], "")])
+def test_in_a_repealed_law_an_article_keeps_only_a_note_that_says_it_was_repealed(notes, said):
+    # the articles of a law repealed in full are all gone, and the notes on them speak of other things too: a rewording, one
+    # comma, an interpretation. The act named there did not repeal the article (#54)
+    art = _art(1, ["1.", "2."], x=True, notes=notes)
+    for c, n in zip(art["c"], ("Comma abrogato dalla l.r. 13/2001, art. 27", "Comma abrogato dal primo comma dell'art. 4, l.r. 4 febbraio 1994, n. 4.")):
+        c.update(x=True, notes=[n])  # the lines on its commi say no more on the article
+    note = lambda status, art: RI.act_of(_act([art], status=status)).parts[0][1][(1, 0, 0, 0)][2]  # noqa: E731
+    assert note("repealed", art) == (notes[0] if said is None else said)[:160]
+    assert note("live", _art(1, ["1."], x=True, notes=notes)) == RI.repeal_part(" ".join(notes))[:160]
+
+
+def test_in_a_repealed_law_the_article_has_a_repeal_the_source_does_not_mark():
+    # l.r. Calabria 25/1980, art. 16; l.r. Sardegna 11/1983, art. 60, where the note is on the comma (#54)
+    said = "Articolo abrogato dall\u2019art. 38 della L.R. 7 luglio 1988, n. 15."
+    on_comma = _art(60, ["1."])
+    on_comma["c"][0]["notes"] = [said]
+    arts = RI.act_of(_act([_art(16, [], notes=[said]), on_comma, _art(61, ["1."], notes=["Agenzia soppressa ai sensi dell'articolo 2, l.r. 14 luglio 2014, n. 7"]),
+                           _art(62, ["1."], notes=[said[9:].capitalize()]),
+                           _art(16, ["1."])], status="repealed")).parts[0][1]  # and an article 16 of the statute after the law
+    assert [arts[(n, 0, 0, 0)][2] for n in (16, 60, 61, 62)] == [said, said, "", said[9:].capitalize()]
+    assert RI.act_of(_act([_art(16, ["1."], notes=[said])])).parts[0][1][(16, 0, 0, 0)][2] == ""  # in a law in force the marks count
+
+
+def test_a_note_on_the_law_gives_way_to_the_note_of_the_law_itself():
+    # l.r. Puglia 32/1977 went in 1988, and an annex of 1998 repealed it again; the notes on its articles know the second repeal only (#54)
+    law = {**_act([_art(3, ["1."], x=True, notes=["Legge abrogata dalla l.r. 28/98, allegato B"])], status="repealed"),
+           "status_note": "La presente legge \u00e8 stata abrogata dal primo comma dell'art. 23, L.R. 11 marzo 1988, n. 11 e, successivamente, dalla l.r. 28/98"}
+    assert RI.act_of(law).parts[0][1][(3, 0, 0, 0)][2] == ""
+    assert RI.act_of({**law, "status_note": "Legge abrogata"}).parts[0][1][(3, 0, 0, 0)][2] == "Legge abrogata dalla l.r. 28/98, allegato B"
+
+
+def test_the_note_of_a_repealed_law_leaves_out_the_repeal_of_the_law_that_repealed_it():
+    # l.r. Sardegna 28/1983 (#54)
+    first = "Legge abrogata dall'art. 14, comma 1, legge regionale 24 febbraio 1994, n. 7."
+    law = {**_act([_art(1, ["1."])], status="repealed"), "status_note": first + " La citata legge n. 7 del 1994 \u00e8 stata poi abrogata "
+           "dall'art. 18, comma 1, legge regionale 28 luglio 2008, n. 11, a decorrere dal 22 agosto 2008."}
+    assert RI.act_of(law).note == first
+
+
+@pytest.mark.parametrize("own, counts", [
+    ("Il presente articolo \u00e8 stato abrogato dall\u2019art. 14, comma 1, lett. a), numero 1), l.r. 29 marzo 2024, n. 16.", True),
+    ("Legge abrogata dalla l.r. n. 7/2023, art. 27", True),
+    ("Regolamento abrogato dal R.R. 5/2021, art.15, comma 7", True),
+    ("Articolo abrogato dall'art. 9, legge regionale 27 agosto 1992, n. 17.", True),
+    ("La l.r. 31/2012, art.10 ha abrogato la presente legge", False),  # the note of the law is read as well
+    ("Abrogato.", False)])
+def test_the_note_on_an_article_counts_where_it_names_an_act_as_the_regions_do(own, counts, monkeypatch):
+    # l.r. Calabria 38/2001, art. 12: the note of the law is cut before the name of the act (#54)
+    for name in ("HREF_HOOK", "ACT_HOOK", "lead_in", "other_has", "historical", "TAG_COMMA_HOOK", "NAMES_ACT_HOOK", "comma_of", "check", "clean", "CITING", "IX"):
+        monkeypatch.setattr(RR.R, name, getattr(RR.R, name))
+    monkeypatch.setattr(RR, "REG", RR.REG)
+    monkeypatch.setattr(RR.stix, "load", lambda: {"acts": {}})
+    monkeypatch.setattr(RR.region_index, "load", lambda: {"acts": {}, "src": {}})
+    monkeypatch.setattr(RR.common, "models", lambda: [])
+    RR.setup()  # what the runs of the regions set
+    monkeypatch.setattr(RR.R, "IX", {"acts": {}, "by_dn": {}, "by_kyn": {}, "src": {}})
+    law = RI.stix.Act("legge.regionale", "2001-12-24", "38", "", "repealed", "Legge abrogata dall\u2019art. 14, comma 1, lett. a",
+                      [("", {(12, 0, 0, 0): (True, {}, own, {})}, 1, 0)])
+    assert RR.R.gone_note({"part": 0, "d": (12, 0, 0, 0)}, law) == (own if counts else law.note)
+
+
 # --- the repealing notes ---
 
 @pytest.mark.parametrize("note, date", [
@@ -741,7 +846,7 @@ def test_the_state_modules_are_untouched_by_the_regional_imports():
     import refs
     import verdicts
     assert gen_lean.LIB == "StateGen" and verdicts.RESULTS.endswith(os.path.join("results", "state"))
-    assert refs.HREF_HOOK is None and refs.ACT_HOOK is None and refs.TAG_COMMA_HOOK is None
+    assert refs.HREF_HOOK is None and refs.ACT_HOOK is None and refs.TAG_COMMA_HOOK is None and refs.NAMES_ACT_HOOK is None
     assert refs.CITING == ("live", "repeal-listed")
 
 

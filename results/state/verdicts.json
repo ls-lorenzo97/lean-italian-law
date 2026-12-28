@@ -7,8 +7,8 @@
  ],
  "categories": {
   "cured:act-repealed": {
-   "population_rows": 6212,
-   "population_groups": 1849,
+   "population_rows": 6209,
+   "population_groups": 1846,
    "read": 20,
    "confirmed": 16,
    "wilson95_lower": 0.584,
@@ -339,8 +339,8 @@
    ]
   },
   "fault:act-repealed": {
-   "population_rows": 17696,
-   "population_groups": 8462,
+   "population_rows": 17699,
+   "population_groups": 8465,
    "read": 40,
    "confirmed": 37,
    "wilson95_lower": 0.801,

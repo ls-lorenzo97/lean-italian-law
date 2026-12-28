@@ -69,6 +69,66 @@ def repeal_part(note: str) -> str:
     return note
 
 
+# the notes of the regions hold several statements, on the law, the article and its parts: "Legge abrogata dalla l.r. 13/99,
+# art. 37 Comma abrogato dal terzo comma dell'art. 1, l.r. 22 dicembre 1997, n. 22"
+_PART = (r"(?:comm[ai]|letter[ae]|lett\.|parol[ae]|punt[oi]|numer[oi]|period[oi]|rubrica|aline[ae]|trattin[oi]|capovers[oi]|fras[ei])")
+_THE = r"(?:(?:il|lo|la|i|gli|le)\s+|l['’]\s*)?"
+# "La legge n. 12 del 2005 è stata poi abrogata dall'art. 75 ...": the law that repealed this one, repealed in its turn
+_OTHER = r"la\s+(?:citata\s+|suddetta\s+)?(?:legge|l\.\s*r\.)(?:\s+regionale)?\s+(?:n\.\s*)?\d"
+_STATEMENT = re.compile(r"(?:(?<=[.;])\s+|\s+(?-i:(?=[A-Z])))(?=" + _THE + r"(?:(?!legge|articol)[a-zà]+\s+)?(?:" + _PART +
+                        r"|articol[oi]|legge|provvedimento|regolamento|titolo|capo)\b(?:\s+[^\s,;]+){0,5}?\s+"
+                        r"(?:abrogat|soppress|modificat|sostituit|aggiunt|inserit|introdott)|" + _OTHER + r"[^.;]{0,40}?\sabrogat)", re.I)
+_OF_PART = re.compile(r"\W*" + _THE + r"(?:[a-zà]+\s+)?" + _PART + r"(?!\w)", re.I)
+_OF_WHOLE = re.compile(r"\babrogazione\s+de(?:l\s+presente\s+articolo|lla\s+presente\s+legge)"
+                       r"|\babrogato\s+(?:il\s+presente\s+articolo|la\s+presente\s+legge)", re.I)
+# "La norma citata ha soppresso le parole finali"; "detto art. 14 è stato abrogato ...", of the law that changed the article
+_NOT_IT = re.compile(r"\bha\s+soppresso\s+(?:le\s+parole|il\s+(?:comma|periodo))"
+                     r"|\bdett[oa]\s+(?:art\.|articolo|legge)(?:\s+[^\s,;]+){1,6}\s+abrogat\w+", re.I)
+_LAW = re.compile(r"\W*" + _OTHER + r"*(?:\s*/\s*|\s+del\s+)(?:\d\d)?\d\d\b", re.I)
+# "Articolo abrogato dall'art. 30 ... Successivamente è stato abrogato dall'art. 22 ...": an article goes once
+_GONE = re.compile(r"\W*(?:il\s+presente\s+)?articolo\s+(?:è\s+stato\s+)?(?:(?:già|prima|dapprima)\s+)?(?:abrogat|soppress)", re.I)
+_SUBJECT = re.compile(r"\W*(?:(?:il|la)\s+presente\s+)?(?:articolo|legge|provvedimento|abrogat[oa])\b", re.I)
+_AFTER = re.compile(r"(?<=[.;])\s+(?:successivamente|peraltro|pertanto|l['’]\s*inter[oa]|la\s+presente\s+legge)\b.*", re.I)
+# "Legge già abrogata dall'art. 18 della l.r. 6/88, è stata richiamata in vigore dalla l.r. 10/93" (l.r. Puglia 22/1979)
+_BACK = re.compile(r"\brichiamat\w+\s+in\s+vigore|\brivive\b", re.I)
+# "è stata abrogata dal primo comma dell'art. 23, L.R. 11 marzo 1988, n. 11 e, successivamente, dall'allegato B ..."
+_TWICE = re.compile(r"\babrogata\b(?:(?!abrogat)[^;]){0,120}?\be,?\s+successivamente,?\s+da", re.I)
+
+
+def statements(note: str) -> list:
+    return _STATEMENT.split(re.sub(r"\s+", " ", note))
+
+
+def of_another_law(statement: str, number: str, year: str) -> bool:
+    """Whether a statement is on a law it names by number and year, and that is not the law of the note."""
+    m = _LAW.match(statement)
+    return bool(m) and re.findall(r"\d+", m.group(0)) not in ([number, year], [number, year[2:]])
+
+
+def repeals_the_article(statement: str, number: str = "", year: str = "") -> bool:
+    """Whether a statement of a note says that the article it is on, or its law, was repealed."""
+    if _OF_WHOLE.search(statement):
+        return True
+    if _OF_PART.match(statement) or _BACK.search(statement) or of_another_law(statement, number, year):
+        return False
+    return bool(re.search(r"abrogat(?!iv)|abrogazione|soppress", _NOT_IT.sub("", statement), re.I))
+
+
+def article_repeal(x: dict, law: str, number: str, year: str) -> str:
+    """What the notes on an article of a law repealed in full say of its repeal, or "". All the articles of such a law
+    are gone, so a note may as well say that one was reworded or lost a comma (#54). A statement on the article counts
+    before one on the law, on whichever comma the source puts it. Where the source does not mark the article as repealed,
+    only a statement whose subject is the article or the law is read ("Agenzia soppressa ..."). One on the law gives way
+    where the law's own note tells of two repeals: the articles of l.r. Puglia 32/1977 have the second. "Articoli abrogati
+    dall'art. 3, comma 5, della l.r. 2/1997", in the notes of article 48 of l.r. Trentino-Alto Adige 4/1993, is on the
+    articles the source leaves out after it."""
+    notes = [x["note"]] if x.get("note") else x.get("notes") or []
+    said = [s for n in notes for s in statements(n) if repeals_the_article(s, number, year) and (x.get("x") or _SUBJECT.match(s))]
+    own = ([s for s in said if re.match(r"\W*(?:il\s+presente\s+)?articolo\b", s, re.I)]
+           or [n for c in x["c"] for n in c.get("notes") or [] if _GONE.match(n)][:1])
+    return " ".join([_AFTER.sub("", re.sub(r"\s+", " ", s)) if _GONE.match(s) else s for s in own] or ([] if _TWICE.search(law) else said))
+
+
 # "Art. 29" alone on a line of a comma, outside quotation marks, for an article the law does not have
 # after its last one: the source ran the next article into the comma before it (Lazio, Campania)
 _HEADING = re.compile(r"(?:^|\n)\s*(?:Art\.?|ARTICOLO|Articolo)\s*(\d+)\.?\s*(?=\n|$)")
@@ -89,12 +149,19 @@ def merged_heading(arts: list, nums: set) -> bool:
 
 
 def act_of(a: dict):
+    law = a.get("status_note") or ""
+    number, year = str(a["number"]), a["date"][:4]
+    if a["status"] == "repealed" and any(of_another_law(s, number, year) for s in statements(law)):
+        law = " ".join(s for s in statements(law) if repeals_the_article(s, number, year)) or law
+    law = repeal_part(law)
     parts = []
     for p in a["parts"]:
         arts = []
         for x in p["articles"]:
-            if x.get("x"):
-                x = {**x, "note": repeal_part(x.get("note") or " ".join(x.get("notes") or []))}
+            if a["status"] == "repealed":  # all its articles are gone, marked or not
+                x = {**x, "note": repeal_part(article_repeal(x, law, number, year))}
+            elif x.get("x"):
+                x = {**x, "note": repeal_part(x["note"] if x.get("note") else " ".join(x.get("notes") or []))}
             # a repealed comma's note names the act that repealed it ("Abrogato." / "Comma abrogato
             # con l.r. ..."): the index keeps the note, not the stub
             x = {**x, "c": [{**c, "t": repeal_part(" ".join(c["notes"]))} if c.get("x") and c.get("notes") else c
@@ -106,6 +173,12 @@ def act_of(a: dict):
                       for c in x["c"]]
             arts.append({**x, "d": common.desig_of(x)})
         am = stix.article_map(arts)
+        if a["status"] == "repealed":  # over the lines on its commi, which the map takes for the last step of a repeal
+            said = {}
+            for x in arts:  # of two articles with one number, the one with a note
+                if x.get("d") and (x["note"] or tuple(x["d"]) not in said):
+                    said[tuple(x["d"])] = x["note"][:160]
+            am = {d: (gone, commi, said.get(d, note), cnotes) for d, (gone, commi, note, cnotes) in am.items()}
         for lo, hi, note in p.get("gone", []):
             note = repeal_part(note)
             # the articles of a title repealed in full (tools/regions/toscana.py): every plain number
@@ -131,7 +204,7 @@ def act_of(a: dict):
         # articles added since are not in it and repealed ones not marked, so a reference to an article of it is "unknown"; the law is checked as a whole
         parts = []
     return stix.Act(kind_of(a["key"]), a["date"], a["number"], a.get("title", ""), a["status"],
-                    repeal_part(a.get("status_note") or ""), parts)
+                    law, parts)
 
 
 def merged(a: dict, b: dict):

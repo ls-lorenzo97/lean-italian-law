@@ -576,6 +576,18 @@ def comma_of(gap: str):
     return STATE_COMMA_OF(gap)
 
 
+_NAMES_ACT = re.compile(r"\b(?:l\.?\s*[rp]\b|(?:legge|regolamento|decreto)\s+(?:regionale|provinciale)\b|r(?:eg)?\.\s*r(?:eg)?\b|"
+                        r"d\.\s*p\.\s*(?:g\.\s*)?[prg]\b)[^;]{0,40}?\d", re.I)
+
+
+def names_act(note: str) -> bool:
+    """Whether a note names the act that repealed as the regional sources do, after the words of the repeal: "abrogata dalla
+    l.r. 28/98", "abrogato dall'art. 14, comma 1, lett. a), numero 1), l.r. 29 marzo 2024, n. 16". Which act it is,
+    region_findings.repealer says."""
+    said = list(re.finditer(r"abrogat|abrogazione|soppress", note, re.I))
+    return bool(said and _NAMES_ACT.search(note, said[-1].end()))
+
+
 def setup() -> None:
     global REG
     ix = stix.load()
@@ -586,6 +598,7 @@ def setup() -> None:
     R.HREF_HOOK, R.ACT_HOOK = href_hook, act_hook
     R.lead_in, R.other_has, R.historical = lead_in, other_has, historical
     R.TAG_COMMA_HOOK = tag_comma
+    R.NAMES_ACT_HOOK = names_act
     R.comma_of = comma_of
     R.check, R.clean = check, clean
     # a law whose status the source does not give (an original text) is read too: its findings are
