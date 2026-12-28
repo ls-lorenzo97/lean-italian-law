@@ -62,6 +62,13 @@ Demetra marks a comma or an article inserted later ("1 bis", "Art. 10 ter") by i
 only, without the anchor the others carry: each such number starts a comma or an article of its
 own, instead of running into the one before it.
 
+Trento and Toscana, and at times other Regions, write apart the second suffix of an article put in
+between two others: "Art. 36 ter 1" stands between "36 ter" and "36 quater", "Art. 1 bis 1.10"
+after "1 bis 1". Such a number is read as "36 ter.1", in the headings and in the words that cite an
+article, which are written so in Friuli Venezia Giulia too. Left alone are the number of a comma
+("comma 4 bis 1", "art. 5 bis, 1° comma"), a list that lost a comma ("artt. 40, 41 bis 49") and the
+number of the first comma after a heading ("Art. 68-bis 1. Il servizio ...").
+
 Lazio gives two long laws over two pages each ("(artt. 1-90)" and "(artt. 91-209)"): the two pages
 are one law, with the articles of both. When two pages share a key but differ in status or title,
 the repealed one is kept (Lazio 1982/60: the same law, one page with the note of its repeal).
@@ -430,7 +437,7 @@ What each source holds, counted on its laws (regulations and decrees are numbere
 | cites a comma the article does not have | regional law | 0 | 0 | 9 | 9 | 9 |
 | cites a comma the article does not have | state act | 0 | 0 | 11 | 11 | 9 |
 
-Judged references: 349,900 (286,881 to an article or comma that is there, 34,180 to a live act as a whole).
+Judged references: 349,911 (286,906 to an article or comma that is there, 34,180 to a live act as a whole).
 
 Reported apart, not in the headline:
 
@@ -457,7 +464,7 @@ Reported apart, not in the headline:
 | lapsed: a decree-law that lapsed unconverted | cites a decree-law that lapsed unconverted | 45 | 43 |
 | probable: Normattiva lists the state act as repealed but serves it as in force | cites an act Normattiva lists as repealed but still serves as in force | 413 | 341 |
 | unconfirmed: the article or comma is absent, but a reading did not confirm the reference is wrong (data/region-reviews.json) | cites an article the act never had | 126 | 109 |
-| unconfirmed: the article or comma is absent, but a reading did not confirm the reference is wrong (data/region-reviews.json) | cites a comma the article does not have | 500 | 463 |
+| unconfirmed: the article or comma is absent, but a reading did not confirm the reference is wrong (data/region-reviews.json) | cites a comma the article does not have | 486 | 450 |
 
 | Text fault | Occurrences | Laws |
 |---|--:|--:|

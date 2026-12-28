@@ -97,12 +97,12 @@
  "judged:act-lapsed": 45,
  "judged:act-repeal-listed": 413,
  "judged:act-repealed": 19925,
- "judged:all": 349900,
+ "judged:all": 349911,
  "judged:article-missing": 131,
  "judged:article-repealed": 7102,
- "judged:comma-missing": 520,
+ "judged:comma-missing": 506,
  "judged:comma-repealed": 703,
- "judged:ok": 286881,
+ "judged:ok": 286906,
  "judged:ok-act": 34180,
  "lapsed:act-lapsed": 45,
  "original text:act-repealed": 212,
@@ -134,7 +134,7 @@
  "tier:repeal in doubt": 138,
  "tier:spent": 5356,
  "tier:status not given": 3522,
- "tier:unconfirmed": 626,
+ "tier:unconfirmed": 612,
  "unconfirmed:article-missing": 126,
- "unconfirmed:comma-missing": 500
+ "unconfirmed:comma-missing": 486
 }
