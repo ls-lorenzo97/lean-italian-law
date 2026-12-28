@@ -44,6 +44,107 @@ def test_numbers_inside_a_quotation_do_not_split():
     assert "Nuovo testo" in c[0]["t"]
 
 
+def test_a_quotation_never_closed_does_not_hide_what_follows():
+    # l.r. Lazio 13/2018, art. 4, comma 6: "“4. Agli oneri ... “Altri fondi” ... accantonamenti”." has a mark too few, and
+    # articles 5 to 22 were in that comma (#39)
+    act = B("Art. 4", "(Spese)", "5. Quinto.", "6. Il comma 4 è sostituito dal seguente:", "“4. Agli oneri si provvede: “Altri fondi”.",
+            "8. Un numero della legge modificata.", "7. Dopo il comma 2 è aggiunto il seguente:", "“2 bis. La Regione concede.", "3. Quoted.”.",
+            "8. Ottavo.", "8 bis. Inserito.", "Art. 9", "Art. 5", "(Entrata in vigore)", "1. L'articolo 2 è sostituito: «Art. 2", "Art. 6", "2. Citato.»",
+            "2. Secondo.", "Art. 5 bis", "1. Primo.", "Art. 7", "1. Primo.")
+    _, arts = C.articles_from_blocks(act)
+    assert [a["n"] for a in arts] == ["Art. 4", "Art. 5", "Art. 5 bis", "Art. 7"]
+    assert [[c["n"] for c in a["c"]] for a in arts] == [["5.", "6.", "7.", "8.", "8 bis."], ["1.", "2."], ["1."], ["1."]]
+    assert arts[0]["c"][1]["t"].endswith("“Altri fondi”.\n8. Un numero della legge modificata.") and arts[0]["c"][-1]["t"] == "Inserito.\nArt. 9"
+    # two quotations never closed, one after the other, and one at the end of the text
+    _, arts = C.articles_from_blocks(B("Art. 1", "1. «Uno.", "Art. 2", "1. «Due.", "2. «Tre.", "Art. 3", "1. Fine «così."))
+    assert [[c["t"] for c in a["c"]] for a in arts] == [["«Uno."], ["«Due.", "«Tre."], ["Fine «così."]]
+
+
+def test_a_number_missing_outside_the_quotations_is_looked_for_in_them():
+    # l.p. Bolzano reg. 50/2001: articles 8 to 25 were in the quotation that article 7 leaves open, because a closing
+    # mark too many in article 25 closed it (#39)
+    _, arts = C.articles_from_blocks(B("Art. 1", "1. È sostituito: «1. Ai fini", "2. Secondo.", "3. Terzo.", "4. Quarto».", "Art. 2",
+                                       "1. È inserito: «Art. 9", "Art. 10", "1. Citato.»", "Art. 3", "1. «Aperta.", "Art. 4", "1. Primo.»", "Art. 5",
+                                       "1. Primo.", "6. Sesto."))
+    assert [(a["n"], [c["n"] for c in a["c"]]) for a in arts] == [
+        ("Art. 1", ["1."]), ("Art. 2", ["1."]), ("Art. 3", ["1."]), ("Art. 4", ["1."]), ("Art. 5", ["1.", "6."])]
+    c = C.split_commi(B("1. Dopo il comma 1: «2. Ai fini", "2. Secondo.", "3. Terzo».", "4. Quarto.", "5. Dopo il 5: «5 bis. X", "6. Y.»"))
+    assert [x["n"] for x in c] == ["1.", "2.", "3.", "4.", "5."]
+
+
+def test_the_hidden_numbers_that_fill_a_gap_are_the_laws():
+    # l.r. Lazio 16/2022: article 10 quotes an article 10 and does not close it; a mark too many in article 23 (#39)
+    def law(hidden, after):
+        return [x for n in (1, *hidden) for x in (f"Art. {n}", "1. È sostituito: «Art. 1" if n == 1 else "1. Testo.")] + ["2. Chiusa.»"] + [
+            x for n in after for x in (f"Art. {n}", "1. Testo.")]
+    for hidden, after, own in (((2, 3, 4), (5, 6), [1, 2, 3, 4, 5, 6]), ((2, 3, 4), (2, 3), [1, 2, 3]), ((2,), (3, 4), [1, 3, 4])):
+        _, arts = C.articles_from_blocks(B(*law(hidden, after)))
+        assert [a["d"][0] for a in arts] == own
+    # not so for commi: l.r. Calabria 11/2015, art. 7, quotes seven commi and goes on with its own "8."
+    commi = C.split_commi(B("1. È sostituito: «1. Citato.", "2. Citato.", "3. Citato.", "4. Citato.»", "5. Il presente articolo."))
+    assert [c["n"] for c in commi] == ["1.", "5."]
+
+
+def test_a_head_with_a_space_before_its_dot():
+    # printed as the source has it; l.r. Lazio 2/2003, "Art . 64": articles 64 to 100 were in article 63 (#39)
+    _, arts = C.articles_from_blocks(B("Art. 1", "1. Primo.", "Art . 2", "1. È sostituito: «1. Aperta.", "Art .3.", "1. Terzo."))
+    assert [(a["n"], a["d"][0], len(a["c"])) for a in arts] == [("Art. 1", 1, 1), ("Art . 2", 2, 1), ("Art .3.", 3, 1)]
+
+
+def test_a_quoted_article_without_its_opening_mark_is_not_a_head():
+    # l.r. Lazio 22/2009, art. 2: "Dopo l'articolo 26 è inserito il seguente:", "Art. 26 bis" with no opening mark, and
+    # articles 3 to 8 come after it (#39)
+    act = B("Art. 1", "1. Primo.", "Art. 2", "1. Dopo l'articolo 26 è inserito:", "Art. 26 bis", "1. Citato.”.", "Art. 3", "1. Primo.",
+            "Art. 5", "1. Il 4 manca nella fonte.", "Art. 6", "1. Primo.", "Allegato", "Art. 4", "1. Dell'allegato.")
+    _, arts = C.articles_from_blocks(act)
+    assert [a["n"] for a in arts] == ["Art. 1", "Art. 2", "Art. 3", "Art. 5", "Art. 6"]
+    assert "Art. 26 bis" in arts[1]["c"][0]["t"]
+
+
+def test_the_commi_of_a_quoted_article_are_not_the_laws():
+    # the review of #39: 123 amending articles had taken the commi of the text they quote, that opens with an article or a part
+    def commi(*lines):
+        return [c["n"] for c in C.split_commi(B(*lines))]
+    clause = "1. Dopo l'art. 15 sono inseriti i seguenti:"
+    # closed where it should be: l.r. Valle d'Aosta 8/2010, art. 14, and l.r. Abruzzo 1/2013, art. 3 ("1 . Gli enti")
+    for head in ("«Capo IV-bis - Contrassegno - Art. 15-bis (Istituzione). - 1. È istituito.", "«Titolo II", "«Art. 15-bis (Riassetto). - 1. La Regione.",
+                 "«Articolo 15 bis", "«15-bis (Riassetto). - 1. La Regione.", "«7-bis - 1. La Regione."):
+        assert commi(clause, head, "2. La Giunta.", "Art. 15-ter (Uso). - 1 . Il rilascio.", "2. La Giunta.", "3. La revoca.».") == ["1."], head
+        assert commi(clause, head, "2. La Giunta.", "3. La revoca.».", "2. L'art. 16 è abrogato.") == ["1.", "2."], head
+    # a quotation closed, then one never closed: l.r. Puglia 20/2016, art. 8
+    assert commi("1. Dopo l’articolo 10 è inserito:", "“Art. 10 bis", "1. L’Agenzia.", "2. Il direttore.”", "“Art. 10 ter", "2. Il Comitato.", "3. Partecipano.") == ["1."]
+    # never closed, and the commi go on from the quoted ones: l.r. Abruzzo 9/2010, art. 2
+    clause = "1. L'art. 3 è sostituito dal seguente:"
+    assert commi(clause, "«Art. 3 (Autorizzazione). - 1. La raccolta.", "2. Il tesserino.", "3. La provincia.") == ["1."]
+    # one mark opens it and the last comma has the mark that closes it, with others in between: reg. Friuli-Venezia Giulia 71/2021, art. 3
+    assert commi(clause, "«4-bis (Fondo «economale). - 1. Per la gestione.", "2. Il fondo.", "3. Il fondo si estingue.».") == ["1."]
+    assert commi(clause, "«Art. 20-bis (Assunzione «di personale). - 1. La Provincia.", "2. Le aspiranti.», 3. Il decreto.") == ["1."]
+    # the formula of the act follows the mark: d.P.P. Bolzano 2/2006, art. 1
+    assert commi(clause, "«Art. 20-bis (Assunzione «di personale)", "2. Le aspiranti.", "3. Le prove.».", "Il presente decreto sarà pubblicato.") == ["1."]
+    # a quoted term that ends a comma closes nothing: l.r. Molise 19/2011, art. 3
+    assert commi("1. Dopo l'art. 16 sono aggiunti i seguenti:", "«Art. 16-bis (Classi). - 1. L'Albo ha due classi, «classe A» e «classe B».", "2. Per la «classe A».",
+                 "«Art. 16-ter (Requisiti). - 1. Le imprese.", "2. In allegato.».") == ["1."]
+    # the head of the quoted article is before the mark: l.r. Puglia 14/2006, art. 6
+    assert commi("1. L’articolo 6 è sostituito dal seguente:", "Art. 6 (Autorizzazione)", "“1. La vendita.", "2. La vendita presso gli esercizi.", "3. I controlli.") == ["1."]
+    # no "seguente" and no colon: d.P.P. Bolzano 45/2011, art. 5
+    assert commi("1. L'articolo 13 e' cosi' sostituito «Art. 13. Alberghi", "1. Gli alberghi.", "2. Gli ostelli.") == ["1."]
+
+
+def test_the_commi_of_the_law_after_a_quoted_article():
+    def commi(*lines):
+        return [c["n"] for c in C.split_commi(B(*lines))]
+    # a mark too few and a comma that amends a text itself: l.p. Bolzano 8/2019, art. 33
+    assert commi("1. L'art. 12 è così sostituito:", "«Art. 12 (Formazione). - 1. «maestro artigiano è un titolo.", "2. La Provincia.", "3. I corsi.».",
+                 "2. Dopo l'art. 19-bis è inserito il seguente:", "«Art. 19-ter. - 1. Presso la Camera.", "2. I compiti.».",
+                 "3. Al comma 14 sono aggiunte le parole: «d'opera.».", "4. Alla copertura si provvede.") == ["1.", "2.", "3.", "4."]
+    # the law's commi 4 and 5 after a quoted article of five: l.r. Friuli-Venezia Giulia 17/2006, art. 2
+    assert commi("1. Il comma 1 è abrogato.", "2. Gli oneri.", "3. L'Art. 17 è sostituito dal seguente:", "«Art. 17 (Servizio). - 1. Al fine.", "2. I contributi.",
+                 "3. Le spese.", "4. Le comunità.", "5. Le priorità:", "a) insegnanti.", "4. In via transitoria.", "5. Gli oneri «restano.»") == ["1.", "2.", "3.", "4.", "5."]
+    # no text is amended, and a mark too many: l.r. Puglia 35/2008, art. 5
+    assert commi("1. Le piscine:", "a) “categoria A”.", "2. Le piscine si distinguono nei seguenti gruppi:“", "a) “gruppo A1”.", "3. Le piscine.",
+                 "4. Si intende.") == ["1.", "2.", "3.", "4."]
+
+
 def test_unnumbered_paragraphs_are_one_comma_each():
     c = C.split_commi(B("La Regione promuove.", "La Giunta provvede."))
     assert [x["t"] for x in c] == ["La Regione promuove.", "La Giunta provvede."]

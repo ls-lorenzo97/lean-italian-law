@@ -328,7 +328,7 @@ def join_blocks(blocks: list):
 _LAT = "|".join(sorted(LATIN, key=len, reverse=True))
 # "Art. 1", "Art. 16 bis", "Articolo 3-ter.", "ART. 2 -", "Art.1", "Articolo unico"
 ART_HEAD = re.compile(
-    rf"^\s*(?:\[\s*)?(?:Art(?:icolo|\.|\s)|ART(?:ICOLO|\.|\s))\s*(\d+(?:[\s\-]*(?:{_LAT})\b)?(?:\.\d+)?|unico|UNICO)"
+    rf"^\s*(?:\[\s*)?(?:Art(?:icolo|\s*\.|\s))\s*(\d+(?:[\s\-]*(?:{_LAT})\b)?(?:\.\d+)?|unico|UNICO)"
     r"\s*[\.\-–—:]?\s*", re.I)
 COMMA_HEAD = re.compile(rf"^\s*(?:\[\s*)?(\d+)(?:[\s\-]*({_LAT}))?\s*\.(?:\s+|(?=[A-Z«\"“(]))", re.I)
 
@@ -369,6 +369,22 @@ def is_repeal_stub(text: str) -> bool:
     return bool(REPEAL.match(t))
 
 
+def _comma_heads(blocks: list) -> dict:
+    """The blocks of an article that start a comma: {index: the match of its number}."""
+    heads, numbers, plain = [COMMA_HEAD.match(b["t"]) for b in blocks], [], {0}
+    for m in heads:
+        n, rank, zero = comma_place(m.group(1), LATIN.get(re.sub(r"[\s\-]", "", m.group(2).lower()), 1) if m.group(2) else 0) if m else (0, 0, False)
+        before = max(x for x in plain if x < n) if zero else 0
+        if zero:  # 02 stands after the last comma of 1, 2, ... before it, and after 01: where 2 has come it is no comma (#11)
+            numbers.append((before, 100 * n + rank) if n <= before + 15 else None)
+        else:
+            numbers.append((n, rank) if m else None)
+            plain.add(n)
+    own = common.own_numbers(numbers, [b["t"] for b in blocks], lambda a, b, c: a + b > 0,
+                           lambda last, n: last < n and n[0] <= last[0] + 15)
+    return {i: heads[i] for i in own}
+
+
 def split_commi(blocks: list) -> list:
     """Commi of an article from its body blocks. A block that opens with the next comma number
     ("2.", "2 bis.") starts a comma; other blocks (lettere, continuation) join the current one.
@@ -380,36 +396,23 @@ def split_commi(blocks: list) -> list:
         for b in blocks:
             commi.append({"n": "", "e": "", "t": b["t"], "r": [list(x) for x in b["r"]]})
     else:
-        cur = None
-        last = {False: (0, 0), True: (0, 0)}  # the last comma of 1, 2, ... and of 01, 02, ...
-        quote = 0
-        for b in blocks:
-            t, r = b["t"], b["r"]
-            m = COMMA_HEAD.match(t)
-            ok = False
-            if m and quote <= 0:
-                rank = LATIN.get(re.sub(r"[\s\-]", "", (m.group(2) or "").lower()), 1) if m.group(2) else 1
-                n, rank, zero = comma_place(m.group(1), rank)
-                at = last[False][0]  # 02 stands before 2: it comes when 2 has not come yet
-                ok = (n, rank) > last[zero] and n <= at + 15 and not (zero and n <= at)
-            if ok:
+        heads, cur = _comma_heads(blocks), None
+        for i, b in enumerate(blocks):
+            t, r, m = b["t"], b["r"], heads.get(i)
+            if m:
                 label = t[:m.end()].strip().lstrip("[ ")
                 shift = m.end()
                 lb = "[" if t.lstrip().startswith("[") else ""  # "[2. ...]": repealed, kept bracketed
                 cur = {"n": label, "e": "", "t": lb + t[shift:],
                        "r": [[a - shift + len(lb), e - shift + len(lb), h] for a, e, h in r if a >= shift]}
                 commi.append(cur)
-                last[zero] = (n, rank)
-                quote = _quote_balance(cur["t"])
             elif cur is None:
                 cur = {"n": "", "e": "", "t": t, "r": [list(x) for x in r]}
                 commi.append(cur)
-                quote = _quote_balance(t)
             else:
                 off = len(cur["t"]) + 1
                 cur["t"] += "\n" + t
                 cur["r"].extend([[a + off, e + off, h] for a, e, h in r])
-                quote += _quote_balance(t)
     commi = split_inline(commi)
     seen = {}
     for i, c in enumerate(commi):
@@ -756,35 +759,68 @@ def _inline_notes(head: str, body: list) -> tuple:
     return keep, notes, orphans
 
 
+def _number_of_head(b: dict, heading_cls) -> tuple:
+    """The number of the article that a block is the head of, None for another block."""
+    h = art_head(b["t"])
+    if not h:
+        return None
+    label, rest = h
+    short = len(rest) <= 3 or re.match(r"^[\(\[«“\"].*[\)\]»”\"]\.?$", rest) \
+        or (len(rest) < 300 and not re.search(r"[.;:]\s*$", rest) and not COMMA_HEAD.match(rest)) \
+        or b["cls"] in heading_cls
+    return (0, 0, 0, 0) if label.lower() == "unico" else short and desig_of(label) and tuple(desig_of(label)) or None
+
+
+def _fills_gap(hidden: list, last: int, following: int) -> bool:
+    """Among the hidden numbers are the three or more that lack between the last one and the following."""
+    n = last
+    for d in hidden:
+        n += bool(d) and d[0] == n + 1
+    return n - last >= 3 and following == n + 1
+
+
 def articles_from_blocks(blocks: list, heading_cls=(), cut_formula=True) -> tuple:
     """Split a law's blocks into (preamble blocks, articles). An article head is a block that
     is only "Art. N" (with, at most, its heading in brackets or after a dash), whose number
     comes after the previous head's; the heading is the rest of that block or the next block
-    when bracketed or marked with one of heading_cls."""
+    when bracketed or marked with one of heading_cls. A head in an open quotation is of the quoted
+    text, or of the law where common.own_numbers says it of a comma, or where with those that follow
+    it fills a gap of three or more in the heads outside. A head that skips numbers is of
+    a quoted text with no opening mark, where the number that follows the last head's comes later
+    and before its own next."""
     heads = []
-    prev = first = None
-    quote = 0
-    for i, b in enumerate(blocks):
-        h = art_head(b["t"]) if quote <= 0 else None
-        if h:
-            label, rest = h
-            d = (0, 0, 0, 0) if label.lower() == "unico" else (desig_of(label) and tuple(desig_of(label)))
-            short = len(rest) <= 3 or re.match(r"^[\(\[«“\"].*[\)\]»”\"]\.?$", rest) \
-                or (len(rest) < 300 and not re.search(r"[.;:]\s*$", rest) and not COMMA_HEAD.match(rest)) \
-                or b["cls"] in heading_cls
-            if d is not None and short and heads and d <= prev and (d == first or len(heads) >= 3) \
-                    and _index_like(blocks, heads, i):
-                heads = []  # the heads so far were an index ("Indice": one line per article)
-                prev = None
-            if d is not None and short and (prev is None or d > prev):
+    numbers = [_number_of_head(b, heading_cls) for b in blocks]
+    prev = first = held = quoted = None
+    quote, i = 0, -1
+    while i + 1 < len(blocks) or held and (held[1] or quote > 0):
+        i += 1
+        d, following = numbers[i] if i < len(blocks) else None, prev and (prev[0] + 1, 0, 0, 0)
+        if i == len(blocks) or d and quote <= 0 and held and (
+                held[1] and d > numbers[held[0]] or _fills_gap(numbers[held[0]:i], prev[0], d[0])):
+            i, quote, held = held[0] - 1, 0, None
+            continue
+        b = blocks[i]
+        if d and quote > 0:
+            other = prev and quoted not in (0, prev[0])
+            if d == following or other and prev < d < following:
+                held = (i, other) if not held or other and not held[1] else held
+            quoted = d[0]
+        elif d:
+            if heads and d <= prev and (d == first or len(heads) >= 3) and _index_like(blocks, heads, i):
+                heads, prev, held = [], None, None  # the heads so far were an index ("Indice": one line per article)
+            if prev is None or d > prev:
+                after = prev and d > following and [n for n in numbers[i + 1:] if n in (following, (d[0] + 1, 0, 0, 0))]
+                if after and after[0] == following:
+                    continue
                 if not heads:
                     first = d
-                heads.append((i, label, rest))
-                prev = d
-                quote = 0
+                heads.append((i, *art_head(b["t"])))
+                prev, quote, held = d, 0, None
                 continue
-        if heads and not h:  # quotations matter inside articles only (a title, an index line may leave one open)
-            quote += _quote_balance(b["t"])
+        if heads and (quote > 0 or not art_head(b["t"])):  # quotations matter inside articles only
+            quote += _quote_balance(b["t"])                # (a title, an index line may leave one open)
+            starts = common.quoted_number(b["t"], common.QUOTED_HEAD) if quote > 0 else None
+            quoted = quoted if starts is None and quote > 0 else starts
     if not heads:
         return blocks, []
     pre = blocks[:heads[0][0]]

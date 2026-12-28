@@ -273,7 +273,8 @@ def group_commi(paras, art_id):
     # older laws do not number their commi: then each <paragraph> is one, except
     # points ("a)", dashes) and text inside an open quotation
     numbered = any(sc.COMMA_HEAD.match(p[0]) for p in paras if p[0])
-    for t, refs, pid, gone, notes in paras:
+    heads = sc.comma_heads([p[0] for p in paras])
+    for i, (t, refs, pid, gone, notes) in enumerate(paras):
         if t and out and not numbered and not sc.POINT.match(t) and not sc.quote_open(out[-1]["t"]):
             out.append({"n": "", "e": pid or "", "t": t, "r": refs, "_gone": [gone], "notes": list(notes)})
             continue
@@ -281,11 +282,7 @@ def group_commi(paras, art_id):
             if notes and out:
                 out[-1]["notes"] += notes
             continue
-        m = sc.COMMA_HEAD.match(t)
-        if m and t[m.end(1):m.end()].strip().startswith(")") and out and not out[-1]["n"].endswith(")"):
-            m = None
-        if m and out and sc.quote_open(out[-1]["t"]):
-            m = None  # a comma quoted inside an amending provision
+        m = heads.get(i)
         if m:
             cut = m.end()
             num = re.sub(r"\s+", " ", m.group(1)).strip()

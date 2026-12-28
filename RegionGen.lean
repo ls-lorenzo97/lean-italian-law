@@ -162,6 +162,7 @@ import RegionGen.ActRefs.Shard073
 import RegionGen.ActRefs.Shard074
 import RegionGen.ActRefs.Shard075
 import RegionGen.ActRefs.Shard076
+import RegionGen.ActRefs.Shard077
 import RegionGen.Text.Shard000
 import RegionGen.Text.Shard001
 import RegionGen.Text.Shard002
