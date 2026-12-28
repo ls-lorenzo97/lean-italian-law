@@ -1,10 +1,11 @@
-"""Write the front page, in English (README.md) and in Italian (README.it.md), with its pictures.
+"""Write the front page, in English (README.md) and in Italian (README.it.md), with its pictures, and
+CITATION.cff, which GitHub reads for its "Cite this repository" button.
 
 Every number comes from a file under results/ or data/. The full reports are docs/codes.md
 (tools/codes_doc.py), docs/state.md (tools/state/report.py) and docs/regions.md
 (tools/regions/region_report.py); this page only gathers their headline numbers.
 
-  python3 -I tools/readme.py          write README.md, README.it.md, REPRODUCE.md, assets/
+  python3 -I tools/readme.py          write README.md, README.it.md, REPRODUCE.md, CITATION.cff, assets/
   python3 -I tools/readme.py --check  exit 1 if any of them differs from what would be written
 """
 import collections
@@ -806,6 +807,14 @@ def page(D, X, lang):
                  "[lean-us-law](https://github.com/lexifina/lean-us-law) (US federal and state law) and Richardson Dackam's "
                  "[lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (Canadian federal law). "
                  "The code and the data here are independent work, written from scratch for Italian sources.\n")
+        L.append("**How to cite.** If you use the code, the data or the findings, in an article, a paper, a product or "
+                 "another repository, please cite:\n")
+        L.append(f"> {cite_line()}\n")
+        L.append(f"```bibtex\n{bibtex()}\n```\n")
+        L.append("The \"Cite this repository\" button on GitHub gives the same citation, from "
+                 "[`CITATION.cff`](CITATION.cff). The numbers change as the sources are read again: with a number, give "
+                 "the commit or the day you read it. A text taken from a source also needs the source's own credit, "
+                 "above.\n")
         L.append(f"**Code licence:** {LICENCE['en']}\n")
     else:
         L.append(f"**Leggi dello Stato.** {D['attribution']} **Leggi regionali.** La fonte di ogni Regione, con le sue "
@@ -817,6 +826,14 @@ def page(D, X, lang):
                  "[lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) di Richardson Dackam "
                  "(diritto federale canadese). Il codice e i dati sono un lavoro indipendente, scritto da zero per le "
                  "fonti italiane.\n")
+        L.append("**Come citare.** Chi usa il codice, i dati o i risultati, in un articolo, in uno studio, in un prodotto o "
+                 "in un altro repository, è pregato di citare:\n")
+        L.append(f"> {cite_line()}\n")
+        L.append(f"```bibtex\n{bibtex()}\n```\n")
+        L.append("Il pulsante \"Cite this repository\" di GitHub dà la stessa citazione, presa da "
+                 "[`CITATION.cff`](CITATION.cff). I numeri cambiano quando le fonti sono rilette: accanto a un numero va "
+                 "indicato il commit o il giorno in cui è stato letto. Per un testo preso da una fonte serve anche la "
+                 "citazione della fonte, indicata sopra.\n")
         L.append(f"**Licenza del codice:** {LICENCE['it']}\n")
     return "\n".join(L)
 
@@ -862,9 +879,44 @@ NUM = {"en": ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eigh
        "it": ["Nessuna", "Una", "Due", "Tre", "Quattro", "Cinque", "Sei", "Sette", "Otto", "Nove", "Dieci"]}
 FIRST = 1970  # the years chart starts here; the few repeals before it are counted in its subtitle
 
-LICENCE = {"en": "[MIT](LICENSE). The texts and data taken from the sources keep the sources' terms, above.",
-           "it": "[MIT](LICENSE). I testi e i dati presi dalle fonti restano sotto i termini delle fonti, indicati "
-                 "sopra."}
+# who made this, and how to cite it: the front page and CITATION.cff both take it from here
+CITE = {"given": "Lorenzo", "family": "Schiavone", "title": "Italian law in Lean",
+        "released": "2026-12-11",  # the day the repository was made public
+        "url": "https://github.com/ls-lorenzo97/lean-italian-law"}
+
+LICENCE = {"en": f"[MIT](LICENSE), © 2026 {CITE['given']} {CITE['family']}: every copy of the code, or of a substantial "
+                 "part of it, must keep this notice and the licence text. The texts and data taken from the sources "
+                 "keep the sources' terms, above.",
+           "it": f"[MIT](LICENSE), © 2026 {CITE['given']} {CITE['family']}: ogni copia del codice, o di una sua parte "
+                 "sostanziale, deve conservare questa nota e il testo della licenza. I testi e i dati presi dalle "
+                 "fonti restano sotto i termini delle fonti, indicati sopra."}
+
+
+def cite_line():
+    return f"{CITE['given']} {CITE['family']}, *{CITE['title']}*, {CITE['released'][:4]}, {CITE['url']}"
+
+
+def bibtex():
+    return f"""@software{{schiavone_italian_law_in_lean,
+  author = {{{CITE['family']}, {CITE['given']}}},
+  title  = {{{CITE['title']}}},
+  year   = {{{CITE['released'][:4]}}},
+  url    = {{{CITE['url']}}}
+}}"""
+
+
+def citation_cff():
+    return f"""cff-version: 1.2.0
+message: "If you use this code, its data or its findings, please cite it as below."
+title: "{CITE['title']}"
+authors:
+  - family-names: "{CITE['family']}"
+    given-names: "{CITE['given']}"
+date-released: "{CITE['released']}"
+url: "{CITE['url']}"
+repository-code: "{CITE['url']}"
+license: MIT
+"""
 
 
 def reproduce():
@@ -986,7 +1038,8 @@ def pictures(D, X):
 def outputs():
     D = load()
     X = derived(D)
-    files = {"README.md": page(D, X, "en"), "README.it.md": page(D, X, "it"), "REPRODUCE.md": reproduce()}
+    files = {"README.md": page(D, X, "en"), "README.it.md": page(D, X, "it"), "REPRODUCE.md": reproduce(),
+             "CITATION.cff": citation_cff()}
     files.update(pictures(D, X))
     return files
 

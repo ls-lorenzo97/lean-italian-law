@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code, its data or its findings, please cite it as below."
+title: "Italian law in Lean"
+authors:
+  - family-names: "Schiavone"
+    given-names: "Lorenzo"
+date-released: "2026-12-11"
+url: "https://github.com/ls-lorenzo97/lean-italian-law"
+repository-code: "https://github.com/ls-lorenzo97/lean-italian-law"
+license: MIT
