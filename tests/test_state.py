@@ -830,6 +830,14 @@ def test_the_gazettes_notes_are_not_text():
         ("Il decreto e", False), ("AVVERTENZA:\n", True), ("Note all'art", True)]
 
 
+def _own(texts, numbers=None):
+    """What the commi of an article say outside quotation marks, with # for the words in them. The commi are 1., 2. ... if not told."""
+    texts, out = [R.clean(t) for t in texts], []
+    for t, quoted, carried in zip(texts, *R.quotations(texts, numbers or ["%d." % (i + 1) for i in range(len(texts))])):
+        out.append(re.sub("\0+", "#", "".join("\0" if any(a <= i < b for a, b in quoted + carried) else ch for i, ch in enumerate(t))))
+    return out
+
+
 def test_items_under_a_lead_in_and_quoted_replacements_are_not_rules():
     commi = [{"n": "1."}, {"n": ""}, {"n": ""}, {"n": "2."}]
     texts = ["Sono abrogati:", "a) l'articolo 5 della legge 3 marzo 1980, n. 50;",
@@ -840,10 +848,134 @@ def test_items_under_a_lead_in_and_quoted_replacements_are_not_rules():
     texts = ["L'articolo 9 e' sostituito dal seguente: \"Art. 9. - 1. Il fondo e' ripartito.",
              "2. Si applica l'articolo 3, comma 7.", "3. Il decreto e' adottato entro sei mesi.\".",
              "Le spese sono a carico dello Stato."]
-    assert R.replaced_block(texts) == {1, 2}
-    assert R.replaced_block(["L'articolo 9 e' sostituito dal seguente: \"Art. 9. - 1. Il fondo.\".", "2. Altro."]) == set()
+    assert _own(texts, ["1.", "", "", "2."]) == ["L'articolo 9 e' sostituito dal seguente: #", "#", "#.", texts[3]]
+    assert _own(["L'articolo 9 e' sostituito dal seguente: \"Art. 9. - 1. Il fondo.\".", "2. Altro."])[1] == "2. Altro."
     t = "le parole \"((articolo 21))\" sono sostituite"
     assert R.inserted("al comma 1 ((dopo l'articolo 4 della legge n. 50", 20) and not R.inserted(t, 3)
+
+
+def test_a_quotation_that_closes_where_its_comma_ends_is_closed():
+    # l.r. Lazio 2/2003, art. 38, and d.l. 96/2025, art. 5: all the commi after it were read as quoted
+    lead, rule = "Dopo l’articolo 40 della l.r. 53/1998 è inserito il seguente:\n", "I termini di cui all’articolo 8, comma 2, lettera a)"
+    assert _own([lead + '"omissis"', rule]) == [lead + "#", rule]
+    lead = "per l'organizzazione e lo svolgimento dei XIV Giochi paralimpici invernali "
+    assert _own([lead + "«Milano - Cortina 2026»", rule], ["", "1."]) == [lead + "#", rule]
+
+
+def test_a_quotation_goes_on_after_the_quotations_in_it():
+    # l. 146/1994, art. 44: commi 4 and 5 of the new article 14 were read as the law's own
+    lead = "L'articolo 14 della legge 4 luglio 1967, n. 580, e' sostituito dal seguente:\n"
+    assert _own([lead + '"ART. 14. - 1. E\' denominato "pane" il prodotto ottenuto dalla cottura di una pasta.',
+                 'Il prodotto di cui al comma 1 reca la denominazione "pane" completata dalla menzione "parzialmente cotto" o altra.',
+                 'Nel caso di prodotto surgelato, l\'etichetta riporta la menzione "surgelato".',
+                 "Il pane e' messo in vendita in comparti separati.",
+                 "Si applicano le norme stabilite dall'articolo 17 del decreto legislativo 27 gennaio 1992, n. 109\"."]) == [
+        lead + "#", "#", "#", "#", "#."]
+    # l. 296/2006, art. 1 c. 238: one comma
+    t = ('Il comma 59 e\' sostituito dal seguente: "59. Per gli autoveicoli immatricolati come "euro 0" o "euro 1" e\' autorizzata la spesa '
+         'di 50 milioni". Resta fermo quanto previsto dall\'articolo 1.')
+    assert _own([t]) == ["Il comma 59 e' sostituito dal seguente: #. Resta fermo quanto previsto dall'articolo 1."]
+
+
+def test_a_quotation_whose_closing_mark_is_lost_ends_before_a_comma_that_cannot_be_in_it():
+    # d.l. 262/2006, art. 2: comma 90 does not follow the 5 in the quotation
+    lead, rule = "il comma 5 e' sostituito dal seguente:\n", "Dall'attuazione dei commi da 82 a 89 non devono derivare nuovi oneri."
+    texts = [lead + '"5. Il concessionario comunica al concedente le variazioni.\nb) i commi 1, 2 e 6 sono abrogati.', rule]
+    assert _own(texts, ["89.", "90."]) == [lead + "#", rule]
+    assert _own(texts, ["89.", "6."]) == _own(texts, ["89.", "5-bis."]) == [lead + "#", "#"]
+    # l. 296/2006, art. 1: the mark that closes comma 314 stands by itself
+    lead, rule = "il comma 2 e' sostituito dal seguente:\n", "All'articolo 10-ter della legge 23 marzo 1983, n. 77, sono apportate modificazioni."
+    assert _own([lead + "\"2. La lettera e-bis) e' sostituita dalla seguente:\n'e-bis) i contributi versati ai fondi' \".", rule],
+                ["314.", "315."]) == [lead + "#.", rule]
+    # d.l. 133/2014, art. 40, and d.l. 331/1993, art. 36: no comma in the quotation has a number, and the next is the act's own
+    texts = ['le parole "«((, ripartiti)) tra le Regioni" sono ((soppresse))', "il limite di cui all'articolo 3, comma 17, e' incrementato."]
+    assert _own(texts, ["3.", "4."]) == ["le parole # sono   soppresse  ", texts[1]]
+    lead, rule = "i numeri 24) e 25) sono sostituiti dai seguenti:\n", "Nella tabella A, parte seconda, e' aggiunto il seguente numero."
+    assert _own([lead + '"24) beni, escluse le materie prime;\n25) case', rule], ["2.", "2-bis."]) == [lead + "#", rule]
+
+
+def test_a_quotation_that_never_closes_holds_the_commi_that_can_be_in_it():
+    # d.m. 174/2008, art. 2: the article is one comma, and article 9-bis of the other decree is not closed
+    lead = "L'articolo 9-bis e' sostituito dal seguente:\n"
+    assert _own([lead + "«1. I materiali ed oggetti di cui all'articolo 9 non devono cedere i loro costituenti.",
+                 "Il limite di cui al comma 1 e' pari a 10 mg.", "I limiti di cui al comma 2 si applicano anche alle sostanze."]) == [
+        lead + "#", "#", "#"]
+    # d.P.R. 385/1970, art. 1: a mark lost among others in the same comma
+    t = ("il \"Piccolo ospedale civico Domenico Filomusi di Tocco Casauria, e' stato classificato \"Infermeria\", ai sensi del regio decreto 30 "
+         "settembre 1938, n. 1631;\nVisto l'articolo 5")
+    assert _own([t, "Altro."], ["", ""]) == ["il #, ai sensi del regio decreto 30 settembre 1938, n. 1631;\nVisto l'articolo 5", "Altro."]
+
+
+def test_a_mark_with_a_space_on_both_sides_opens_or_closes():
+    # l.r. Lazio 77/1979, art. 3: the name of a budget chapter
+    texts = ["capitolo n. 317560 \" Contributi in capitale, della legge 2 maggio 1976, n. 183 \" L. 650.000.000.",
+             "Al suindicato capitolo sara' attribuita una dotazione di L. 325.000.000;"]
+    assert _own(texts, ["", ""]) == ["capitolo n. 317560 # L. 650.000.000.", texts[1]]
+    # reg. Umbria 4/2022, art. 2, and d.l. 515/1994, art. 2
+    t = ('le parole: "e la comunicazione di cui all\'articolo 6 " sono sostitute dalle seguenti: ", la comunicazione di cui all\'articolo 6 e '
+         'la dichiarazione". ", la comunicazione di cui all\'articolo 6 e la dichiarazione".')
+    assert _own([t]) == ["le parole: # sono sostitute dalle seguenti: #. #."]
+    t = 'e\' cosi sostituito:\n" 14. Gli enti locali applicano le disposizioni di cui ai commi da 47 a 52.".'
+    assert _own([t]) == ["e' cosi sostituito:\n#."]
+    # d.l. 96/1995, art. 3 c. 3: other blanks between the colon and the mark
+    t = 'dopo il comma 2 sono inseriti i seguenti:   \n" 2-bis. Il diritto di prelazione non puo\' essere esercitato nei casi di cui al comma 1.".'
+    assert _own([t]) == ["dopo il comma 2 sono inseriti i seguenti:   \n#."]
+
+
+def test_ditto_marks_are_not_quotation_marks():
+    # l. 416/1991, art. 13, and l. 409/1989, art. 13
+    texts = ["e' fissato come segue:\na) militari specializzati:\n1) Esercito . . . . . n. 21.000 2) Marina . . . . . \" 3.000 3) Aeronautica "
+             ". . . . . \" 34.311", "Il numero massimo di cui all'articolo 15 e' stabilito come segue:\na) Esercito n. 110\nb) Marina \" 150."]
+    assert _own(texts) == texts
+    # l.r. Lazio 12/2007, a table: with no other mark after it in its paragraph, 441 paragraphs were read as quoted
+    texts = ['FORMAZIONE DELL\'OBBLIGO FORMATIVO (L.R. 23/92, ART. 25, COMMA ", LETT. D)', "INTERVENTI DI CUI ALL'ARTICOLO 5 DELLA L.R. 6/1992"]
+    assert _own(texts, ["", ""]) == texts
+
+
+def test_a_mark_opens_or_closes_by_its_place_and_not_by_its_kind():
+    # l.r. Sardegna 3/2008, for l.r. 20/2005, and l.r. 44/1977, art. 3
+    t = ("le parole “provinciale di cui all’articolo 8\" sono sostituite dalle seguenti: ”regionale di cui all’articolo 11\";\nc) nel comma 1 "
+         "dell’articolo 35")
+    assert _own([t]) == ["le parole # sono sostituite dalle seguenti: #;\nc) nel comma 1 dell’articolo 35"]
+    t = "a favore del capitolo 11170 “Fondo a disposizione del Presidente“.\nLa presente legge sarà pubblicata nel Bollettino Ufficiale."
+    assert _own([t]) == ["a favore del capitolo 11170 #.\nLa presente legge sarà pubblicata nel Bollettino Ufficiale."]
+    # l. 296/2006, art. 1 c. 1293: after an apostrophe, inside a quotation
+    lead = "L'articolo 1, comma 556, e' sostituito dal seguente:\n"
+    t = lead + ("\"556. E' istituito l'\"Osservatorio per il disagio giovanile legato alle dipendenze\". Con decreto del Ministro ne e' "
+                "disciplinata la composizione, ai sensi dell'articolo 5\".")
+    assert _own([t]) == [lead + "#."]
+    # l.r. Toscana 43/2006, art. 1: with no space before it
+    t = 'Modifiche alla legge regionale 17 marzo 2000, n. 26"Riordino della legislazione regionale in materia di personale").'
+    assert _own([t]) == ["Modifiche alla legge regionale 17 marzo 2000, n. 26#)."]
+
+
+def test_a_quotation_may_close_with_another_kind_of_mark():
+    # l.r. Lazio 14/2021, art. 3 c. 5
+    texts = ['della missione 05 “Tutela e valorizzazione, titolo 1 “Spese correnti", della voce di spesa denominata; "Spese relative '
+             'all’Associazione musicale AULOS", la cui autorizzazione è prevista dall’articolo 22, comma 86.', "I commi 84, 85 e 86 sono abrogati."]
+    assert _own(texts, ["5.", "6."]) == [
+        "della missione 05 #, della voce di spesa denominata; #, la cui autorizzazione è prevista dall’articolo 22, comma 86.", texts[1]]
+
+
+def test_the_number_of_a_quoted_article_is_not_a_comma_of_the_act():
+    # l.r. Friuli-Venezia Giulia 34/1997, art. 67: "Art. 2." is broken after its first word
+    lead, rule = "L'articolo 2 della legge regionale 13 maggio 1988, n. 29, e' sostituito dal seguente:\n", "All'articolo 5 le parole sono soppresse."
+    assert _own([lead + '"Art.', "Funzioni paesaggistiche del Comitato\n1. Le funzioni sono esercitate dal Comitato.",
+                 'La sezione prima e\' integrata dal Sindaco del Comune.".\n2. All\'articolo 3 e\' aggiunto un comma.', rule],
+                ["1.", "2.", "2.", "3."]) == [lead + "#", "#", "#.\n2. All'articolo 3 e' aggiunto un comma.", rule]
+    # l. 229/2003, art. 22: the number after the heading, and those of the commi after it
+    lead = "L'articolo 35 della legge 24 novembre 2000, n. 340, e' sostituito dal seguente:\n"
+    assert _own([lead + '"ART. 35. (Controversie in materia di masi chiusi). 1. In tutte le controversie si osservano le norme.',
+                 "Chi intende proporre una domanda esperisce il tentativo di conciliazione.", 'Gli atti sono esenti dal contributo unificato".',
+                 "All'onere derivante dall'articolo 35 si provvede con lo stanziamento."], ["1.", "2.", "3.", "2."]) == [
+        lead + "#", "#", "#.", "All'onere derivante dall'articolo 35 si provvede con lo stanziamento."]
+
+
+def test_a_reference_after_a_closed_quotation_is_judged(tmp_path, monkeypatch):
+    # with the code of 1930 for the act that is repealed
+    refs, _ = _written(tmp_path, monkeypatch, ['Dopo l\'articolo 40 e\' inserito il seguente:\n"omissis"', "Resta fermo il [cpp|codice di "
+                                               "procedura penale]; si applica l'articolo 9."], "1980-05-05")
+    assert (2, "cpp30", None, None, "tag-act", "act-repealed") in refs
 
 
 def test_saving_clauses_around_a_lapsed_decree_are_deliberate():
