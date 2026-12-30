@@ -11,6 +11,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for d in ("tools", os.path.join("tools", "regions"), os.path.join("tools", "state")):
     sys.path.insert(0, os.path.join(ROOT, d))
 
+import cs_common  # noqa: E402
+import dates  # noqa: E402
 import parse as P  # noqa: E402
 import signs  # noqa: E402
 
@@ -22,6 +24,10 @@ import signs  # noqa: E402
     ("dell'art. 8\x9b, punto 2.", "dell'art. 8\u00b0, punto 2."),
     ("temperatura di 37-39 \x9bC", "temperatura di 37-39 \u00b0C"),
     ("avra' effetto dal 1\x8c gennaio 1995", "avra' effetto dal 1\u00b0 gennaio 1995"),
+    ("le Commissioni tributarie di I\x8c grado", "le Commissioni tributarie di I\u00b0 grado"),
+    # read as windows-1252 by the source: l.r. Basilicata 11/1995, art. 10; the mark in its own use: l.r. Friuli-Venezia Giulia 14/2021
+    ("della legge 1\u203a settembre 1989, n. 13", "della legge 1\u00b0 settembre 1989, n. 13"),
+    ("dalle seguenti: \u00abgli EDR\u203a\u203a", "dalle seguenti: \u00abgli EDR\u203a\u203a"),
     # the signs of windows-1252: d.m. 213/2011; d.P.R. 90/2010; l. 19/2010; d.lgs. 17/2010; d.lgs. 11/2010; l. 302/2003
     ("Ai sensi dell\x92art. 115, comma 1 bis del codice", "Ai sensi dell\u2019art. 115, comma 1 bis del codice"),
     ("dei profili \x93farista\x94 e", "dei profili \u201cfarista\u201d e"),
@@ -67,3 +73,14 @@ n. 64.</p></content></paragraph></article></body></act></akomaNtoso>"""
     with gzip.open(out, "rt", encoding="utf-8") as f:
         [act] = [json.loads(x) for x in f]
     assert "della legge 1\u00b0 marzo 1986" in act["parts"][0]["articles"][0]["c"][0]["t"]
+
+
+def test_the_words_of_the_model_are_found_in_a_page_that_sends_the_other_code():
+    page = "della legge 1\x9b marzo 1986, n. 64, dell\x92articolo 7"
+    assert dates.norm_words("della legge 1\u00b0 marzo 1986, n. 64, dell\u2019articolo 7") in dates.norm_words(page)
+
+
+def test_a_block_of_a_page_has_the_same_signs_and_keeps_its_links():
+    sent = "dell\x92art. 7  della legge 1\x9b marzo 1986, n. 64"
+    assert cs_common._norm(sent, [[5, 11, "#art7"], [19, len(sent), "#l64"]]) == (
+        "dell\u2019art. 7 della legge 1\u00b0 marzo 1986, n. 64", [[5, 11, "#art7"], [18, len(sent) - 1, "#l64"]])

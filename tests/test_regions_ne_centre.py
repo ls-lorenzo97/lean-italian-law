@@ -72,6 +72,13 @@ def test_umbria_files_are_read_in_the_encoding_they_declare(declared, raw, read)
     assert root.text == read
 
 
+@pytest.mark.parametrize("declared, raw", [("UTF-8", b"comunit\xe0 montana"), ("windows-1252", b"\x9d"), ("iso-8859-99", b"")])
+def test_an_umbria_file_that_is_not_in_the_encoding_it_declares_is_one_that_cannot_be_read(declared, raw):
+    # convert() lists such a file among the problems and goes on with the others
+    with pytest.raises(umbria.ET.ParseError):
+        umbria.parse_bytes(b'<?xml version="1.0" encoding="%s"?>\n<NIR>%s</NIR>' % (declared.encode(), raw))
+
+
 # --- Marche: HTML pages of the Consiglio regionale ------------------------------------------
 
 def test_marche_text_notes_and_repealed_article():

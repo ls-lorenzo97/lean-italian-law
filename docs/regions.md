@@ -182,7 +182,8 @@ right after its copy, which can stand in another list of the same article.
 
 Signs that came in another code than the text's are put right as the model is written (tools/signs.py): the "°"
 of "legge 1° marzo 1986, n. 64" in 321 laws and regulations, all read from the Gazzetta Ufficiale, and the marks of
-windows-1252 ("dell’art. 115") in 40, of which 31 of Umbria. Umbria's files are read in the encoding that each of
+windows-1252 ("dell’art. 115") in 40, of which 31 of Umbria. In 11 laws of Basilicata of 1989-1995 the "°" comes as
+"›" ("4› comma del precedente art. 17", l.r. 6/1990). Umbria's files are read in the encoding that each of
 them declares: iso-8859-15, windows-1252 in 142 and UTF-8 in 12. 34 files that declare iso-8859-15 have some letters
 in UTF-8 ("piÃ¹ elevata", l.r. 26/1979), and these are read as what they are.
 

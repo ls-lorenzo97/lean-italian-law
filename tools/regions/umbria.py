@@ -159,7 +159,10 @@ def decoded(data: bytes) -> str:
 
 def parse_bytes(data: bytes):
     """NIR files name HTML entities their DTD defines; ElementTree reads no DTD."""
-    text = decoded(data)
+    try:
+        text = decoded(data)
+    except (UnicodeDecodeError, LookupError) as e:
+        raise ET.ParseError(f"not in the encoding that the file declares: {e}") from e
     text = re.sub(r"<!DOCTYPE[^>]*>", "", text, count=1)
     text = re.sub(r"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)(\w+);",
                   lambda m: html.unescape(m.group(0)) if html.unescape(m.group(0)) != m.group(0)

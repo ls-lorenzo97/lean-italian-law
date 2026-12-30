@@ -283,6 +283,7 @@ def clean(text: str) -> str:
 
 def _norm(text: str, refs: list):
     """Collapse whitespace to single spaces, trim, and move the ref spans with the text."""
+    text = put_right(text)
     if any(ord(ch) < 0x20 and ch not in "\n\t\r" or 0x80 <= ord(ch) < 0xa0 for ch in text):
         # rare: clean, and drop the spans rather than misplace them
         text, refs = clean(text), []

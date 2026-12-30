@@ -12,9 +12,9 @@ transitional rule of the act that did the repealing).
 anyone should change them is another question: the citing rule may have spent its effect (a
 deadline gone by, a one-off measure, a closed set of past cases). Where the words of the rule say so,
 the reference is reported apart as *expired* (see "Expired provisions"). A sample read against the
-text in force puts the errors to fix at about 12,000 references, 48.4% of what is left in the fault
-tier (95% interval 41.3%-55.6%): see "Which faults are errors to fix". Both figures are on the low
-side, as about 2,000 references entered the tier after the sample was drawn.
+text in force puts the errors to fix at about 12,000 references, a little less than half of what is
+left in the fault tier: see "Which faults are errors to fix" for the count and its interval. The
+count is on the low side: references that entered the tier after the sample was drawn are not in it.
 
 **Born broken** means the cited text was already out of force on the date of the citing act: the
 words named dead text the day they were written. **Broken later** means the cited text was in force
@@ -980,8 +980,8 @@ What the sample shows:
   the 89 rows in a spent rule, 27 are now in the expired tier, with three enacting formulas of
   one-off acts, one descriptive reference and one doubtful row. The 62 left (20 closed classes, 17
   deadlines, 15 one-off measures, 10 past years) are the ones the four rules, as written, do not
-  catch. All 93 confirmed rows are still in the fault tier: about 12,000 references, 48.4% of the
-  26,231 it holds now.
+  catch. Of the 93 confirmed rows, 92 are still in the fault tier (the table above gives the count and
+  the share); one is no longer among the findings.
 - **Many confirmed references are in rules overtaken in practice** (54 of 93): in force on paper, with
   no term in their words, but about bodies that no longer exist or procedures since replaced. They
   are broken references all the same, and weigh less than one in a rule applied every day.
