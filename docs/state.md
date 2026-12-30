@@ -994,6 +994,13 @@ this way.
 - Only judged references are checked. Unresolved references, references inside deliberate clauses
   (set aside as "historical"), and references inside a range of which another article or comma is
   there ("articoli da 3 a 20", "commi da 1 a 5") are not faults here, so the counts are lower bounds.
+- A reference in quotation marks is set aside too, because the quoted words are mostly another act's. Which
+  words are quoted is read from the marks, and the sources lose some of them, print one kind for another and
+  use them for "the same as above" in tables. A mark opens or closes a quotation by what stands before and
+  after it. A quotation goes on to the mark that closes it, past those inside it, and ends before a comma whose
+  number cannot be in the quoted text (`quotations` in tools/state/refs.py). Where a mark was lost, references of
+  the act itself can still be set aside: up to the next mark that can close the quotation or, when none does,
+  through the commi whose numbers can follow, if need be to the end of the article.
 - The consolidated text is Normattiva's. An article Normattiva lost, or a repeal it recorded wrongly,
   is reported as it shows; that is what the "probable" tier and the absent-provision rows' read rate
   are for.

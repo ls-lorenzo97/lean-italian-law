@@ -384,47 +384,176 @@ _AMENDER_LAST = re.compile(r"(?:modificat|introdott|inserit|sostituit|aggiunt|in
 _GONE_LEAD = re.compile(r"\b(?:soppress|abolit|abrogat|cessat)[oaie]\b", re.I)
 
 
-# the amending formulas the regional texts add to the state ones: "La tabella A/1 ... viene sostituita
-# dalla seguente", "l'art. 2 della legge regionale n. 42 ... è integrato con l'aggiunta del seguente
-# comma", "sono eliminate le parole da ... a ..."
-_REG_NOVELLA = re.compile(
-    r"\b(?:viene|vengono)\s+(?:rispettivamente\s+)?(?:sostituit|soppress|aggiunt|inserit)[aeio]\b"
-    r"|\b(?:e['\u2019]|è|sono|viene|vengono)\s+(?:cos[iì]\s+)?integrat[aeio]\s+(?:con\s+l['\u2019]\s*aggiunta|da[il]?\s+seguent|come\s+segue)"
-    r"|\b(?:sono|e['\u2019]|è|vengono|viene)\s+eliminat[aeio]\s+(?:le\s+parole|la\s+parola)"
-    # "le parole: “1° dicembre 2012” sono, in entrambi i casi, sostituite dalle seguenti", "sono, rispettivamente, sostituite dalle date"
-    r"|\b(?:e['\u2019]|è|sono)\s*,\s*(?:in\s+entrambi\s+i\s+casi|rispettivamente)\s*,\s*sostituit[aeio]\b"
-    # "L'art. 36 della legge regionale 22 maggio 1985, n. 37 è così sostituito:" (Puglia also drops the
-    # accent: "e così sostituito:")
-    r"|\b(?:e['\u2019]|è|sono|viene|vengono)\s+cos[iì]\s+(?:sostituit|modificat|integrat)[aeio]\b"
-    r"|\be\s+cos[iì]\s+(?:sostituit|modificat|integrat)[aeio]\s*:"
+# --- the amending formulas the regional texts add to the state ones ---
+# a piece of a law's text: what an amendment adds, replaces or takes away, and where it does so. "Si aggiungono i seguenti parametri
+# della tabella A", "va inserita la seguente annotazione" and "le domande vengono inserite in graduatoria" amend nothing
+_PIECE = (r"(?:(?:parol[ae]|comm[ai]|articol[oi]|letter[ae]|numer[oi]|punt[oi]|period[oi]|capovers[oi]|aline[ae]|fras[ei]|espression[ei]"
+          r"|dizion[ei]|dicitur[ae]|locuzion[ei]|incis[oi]|trattin[oi]|lineett[ae]|paragraf[oi]|disposizion[ei]|definizion[ei]|test[oi])\b"
+          r"|(?:artt?|lett)\.)")
+# each number is read whole: a long run of them must not be tried in every way it can be cut
+_NTH = r"(?:(?:altr|nuov|stess|ulterior|ultim|prim|second|terz|quart|quint|due|tre)\w*\s+(?:e\s+)?|\d+(?!\d)\s*(?:[°ºª]\s*)?)*"
+_MARK = "\"«“‘'\u2019<"  # what opens a quotation
+_FOLLOWING = rf"(?:il|la|i|le)\s+seguent[ei]\b(?=\s*(?:[:;,{_MARK}]|$)|\s+{_NTH}{_PIECE})"
+_A_PIECE = rf"(?:(?:il|la|i|le|gli|lo|una?)\s+|(?:l|un)['\u2019]\s*){_NTH}(?:{_PIECE}|(?:allegat[oi]|tabell[ae]|elenc(?:o|hi)|cifr[ae]|dat[ae])\b)"
+# the words of one sentence: the dot of "art. 38 della L.R. 9 gennaio 1995, n. 2" does not end it, a dot before a capital does
+_WORDS = r"(?:[^.;:]|\.(?!\s+(?-i:[A-ZÈ])))"
+# words of a law in quotation marks: "le parole: «di trasferimento»", "la parola "Assemblea"", "l'espressione “...”"
+_QUOTED = rf"(?:le\s+(?:seguenti\s+)?parole|la\s+parola|l['\u2019]\s*espressione)\s*(?:\.\.\.|:)?\s*[{_MARK}]"
+_IS = r"\b(?:e['\u2019]|è|\u00e9|sono|viene|vengono)\s+"
+_COME = r"\b(?:viene|vengono)\s+(?:(?:integralmente|interamente|rispettivamente)\s+)?"
+# "vengono aggiunti, dopo il terzo comma, i seguenti ..."
+_WHERE = rf"(?:,{_WORDS}{{0,80}}?,\s*)?"
+_BY = (rf"(?:(?:da(?:l|lla|i|lle|gli)?|con(?:\s+(?:il|la|i|le|gli))?)\s+|(?:dall|con\s+l)['\u2019]\s*)"
+       rf"(?:seguent[ei]\b|present[ei]\b|anness[oaie]\b|{_NTH}(?:{_PIECE}|(?:allegat[oi]|tabell[ae]|cifr[ae]|dat[ae]|legg[ei])\b)"
+       rf"|(?:[^\s.;:]+\s+){{0,3}}[{_MARK}])")
+# where an amendment works, at the head of a sentence: "Nell'allegato A della legge ...", "Al terzo comma dellart. 24", "Dopo l'art. 6"
+_PLACE = (r"(?:^|[.;:\[\]]\s|\d\)\s)\W{0,10}(?:(?:al(?:lo|la|le)?|agli|ai|nel(?:lo|la|le)?|negli|nei|dopo\s+(?:il|i|la|le|gli))\s+"
+          rf"|(?:all|nell)['\u2019]?\s*){_NTH}(?:art(?:icol[oi]\b|t?\.)|(?:punto|n\.)\s*\d"
+          r"|(?:comm[ai]|letter[ae]|rigo|allegat[oi]|tabell[ae]|legg[ei]|regolamento)\b)")
+# a provision named as the subject: a bare article, since a preposition would be one word with it ("dell'articolo", "dalla legge");
+# or what a law grants, which ends with it
+_ORDINAL = r"(?:(?:altr|corrispondent|precedent|relativ|seguent|prim|second|terz|quart|quint|ultim)[oaei]\s*(?:,\s*|e\s+)?)*"
+_PROVISION = (r"(?<!\bcon\s)\b(?:l['\u2019]\s*art(?:icolo\b|\.)|gli\s+art(?:icoli\b|t?\.)|la\s+l\.\s?r\."
+              rf"|(?:il|i|la|le)\s+{_ORDINAL}(?:regio\s+)?(?:legg[ei]|comm[ai]|regolament[oi]|decret[oi]|disposizion[ei]|norm[ae]|disciplin[ae]"
+              r"|titolo\s+[IVX]+|disposto\s+di\s+cui|esenzioni)\b)")
+_NO_MORE = r"pi(?:ù|u['\u2019]?)"
+_ENDS = (r"(?:\bcessa(?:no)?\s+(?:di\s+(?:avere\s+(?:effetto|efficacia|applicazione)|trovare\s+applicazione|produrre\s+effett[oi]|applicarsi"
+         r"|essere\s+applicat[aeio])|la\s+(?:sua|loro|propria)\s+efficacia)\b"
+         rf"|\bnon\s+(?:si\s+applica(?:no)?\s+{_NO_MORE}|(?:è|sono)\s+{_NO_MORE}\s+applicabil[ei]|trova(?:no)?\s+{_NO_MORE}\s+applicazione))")
+# and what may stand between: ", per quanto attiene gli esercizi alberghieri: a) gli articoli", "nel territorio provinciale le norme"
+_MEANWHILE = (rf"(?:\s*,{_WORDS}{{0,160}}?(?=[,:])|\s+(?:nel|nella|in|sul)\s{_WORDS}{{0,160}}?)?"
+              r"(?:,|\s*:\s*\w\))?\s+(?:tutt[ei]\s+)?")
+_THIS = r"\bpresent[ei]\s+(?:legge|regolamento|testo\s+unico|articol[oi]|norm[ae]|disposizion[ei])\b"
+_REG_NOVELLA = re.compile("|".join([
+    # "La tabella A/1 allegata alla legge regionale 17 maggio 1980, n. 45, viene sostituita dalla seguente", "vengono aggiunte le
+    # parole", "All'ultimo comma dell'art. 5 viene aggiunto: <<"; not "il presidente viene sostituito dal vicepresidente"
+    r"\b(?:viene|vengono)\s+(?:rispettivamente\s+)?soppress[aeio]\b",
+    rf"{_COME}sostituit[aeio]\s+(?:o\s+aggiunt[aeio]\s+|integralmente\s+)?"
+    rf"(?:{_BY}|(?:(?:da|con)\s+)?{_A_PIECE}|(?:da|con)\s*:|come\s+segue\b|secondo\s+l[ae]\s+seguent[ei]\b)",
+    rf"{_COME}(?:aggiunt|inserit)[aeio]\s*(?::|{_WHERE}(?:{_FOLLOWING}|{_A_PIECE}|quanto\s+segue\b|[\"«“<]))",
+    # the place, and then what is put there: "Nell'allegato A della legge ... viene aggiunto ... il seguente ufficio"
+    rf"{_PLACE}{_WORDS}{{0,400}}?{_COME}(?:sostituit|aggiunt|inserit)[aeio]\b",
+    # the place and the words of the law in quotation marks, whatever is done with them: "sono stralciate", "deve intendersi", "sono sostuite"
+    rf"{_PLACE}{_WORDS}{{0,240}}?\b{_QUOTED}", rf"\bdopo\s+{_QUOTED}[^;]{{0,200}}?{_COME}(?:aggiunt|inserit)[aeio]\b",
+    r"\b(?:viene|vengono)\s+modificat[aeio]\s+(?:ed?\s+integrat[aeio]\s+)?dalla\s+presente\s+legge\b",
+    # "l'art. 2 della legge regionale n. 42 ... è integrato con l'aggiunta del seguente comma", "è stato sostituito con il seguente";
+    # not "è integrata con i seguenti dati"
+    rf"{_IS}(?:cos[iì]\s+)?integrat[aeio]\s+(?:con\s+l['\u2019]\s*(?:aggiunta|istituzione)|da[il]?\s+seguent|come\s+segue|nei\s+seguenti\s+termini)",
+    rf"{_IS}(?:stat[aeio]\s+)?(?:sostituit|modificat|integrat)[aeio]\s+con\s+(?:il|la|i|le)\s+seguent[ei]\b"
+    r"(?!\s+(?:informazion|component|dat[io]\b))",
+    # "è introdotto il seguente", "sono introdotti, dopo il secondo comma, i seguenti"; "Nella legge regionale 9 marzo 1988, n. 9, sono
+    # introdotte le seguenti modifiche", not the changes of a budget; "è premesso il seguente comma"
+    rf"{_IS}(?:introdott[aeio]\s*{_WHERE}(?!le\s+seguenti\s+disposizioni\b)|premess[aeio]\s+){_FOLLOWING}",
+    rf"{_PLACE}{_WORDS}{{0,300}}?\b(?:introdott|apportat)[ae]\s+l[ae]\s+seguent[ei]\s+"
+    r"(?:modific|integrazion|variazion)",
+    # "sono eliminate le parole da ... a ...", "è eliminata la frase", "vengono eliminate le abrogazioni dei commi 5 e 6"
+    rf"{_IS}eliminat[aeio]\s+(?:{_FOLLOWING}|(?:il|la|i|le)\s+(?:{_PIECE}|(?:riferiment[oi]|abrogazion[ei])\b)"
+    rf"|l['\u2019]\s*(?:{_PIECE}|abrogazione\b))",
+    # "sono, rispettivamente sostituiti"
+    r"\b(?:e['\u2019]|è|sono)\s*,\s*rispettivamente\s*,?\s*sostituit[aeio]\b",
+    # "è così sostituito:" (Puglia also drops the accent: "e così sostituito:"), "è ulteriormente così modificato", "e' cosi' integrato",
+    # "sono così aggiornati e modificati", "sarà così sostituita"
+    rf"(?:{_IS}|\b(?:va|vanno|risulta|risultano|sar(?:à|a['\u2019]|anno))\s+)(?:(?:ulteriormente|rispettivamente)\s+)?cos[iì]['\u2019]?\s+"
+    r"(?:(?:interamente|ulteriormente|come\s+di\s+seguito|aggiornat[aeio]\s+e)\s+)?(?:sostituit|modificat|integrat|riformulat)[aeio]\b",
+    r"\be\s+cos[iì]\s+(?:sostituit|modificat|integrat)[aeio]\s*:",
+    r"\bsono\s+(?:conseguentemente|stat[ei])\s+modificat[ei]\s*:",
+    # "L art. 14 della legge regionale 20 gennaio 1975, n. 6 e sostituito dal seguente:", "e aggiunto il seguente comma", "e aggiunto:"
+    r"\be\s+(?:sostituit[aeio]|(?:modificat|integrat)[oa])\s+da(?:l|lla|i|lle)\s+seguent[ei]\b",
+    r",\s*sostituit[aeio]\s+da(?:l|lla|i|lle)\s+seguent[ei]\s*:",
+    # "L'appendice E ... è stata aggiornata ... ed integralmente sostituita: essa cambia denominazione in ..."
+    r"\bed\s+integralmente\s+sostituit[aeio]\s*:",
+    rf"\be\s+(?:aggiunt|inserit)[oa]\s*(?::|(?:,{_WORDS}{{0,80}}?,\s*)?\b(?:il|la)\s+seguente\b)",
     # the accent the wrong way round (Piemonte, Veneto): "Dopo l'articolo 34 della l.r. 9/2004, é inserito il seguente"
-    r"|\b\u00e9\s+(?:cos[iì]\s+)?(?:inserit|sostituit|aggiunt|soppress|modificat|integrat)[aeio]\b"
-    # the imperative of Calabria and Emilia-Romagna: "dopo le parole «...» aggiungere le parole", "eliminare
-    # le parole ... e sostituirle con"
-    r"|\b(?:eliminare|sopprimere|aggiungere|inserire|sostituire)\s+(?:le\s+parole|la\s+parola|il\s+seguente|la\s+seguente|"
-    r"i\s+seguenti|le\s+seguenti|il\s+periodo)"
-    # a comma that ends another's effect: "il comma 5 dell'articolo 28 bis della l.r. 33/2013 ... cessa di avere
-    # effetto", "cessano di applicarsi le disposizioni di cui alla legge ..."
-    r"|\bcessa(?:no)?\s+di\s+(?:avere\s+(?:effetto|efficacia)|produrre\s+effett|applicarsi)\b"
+    r"\b\u00e9\s+(?:inserit|sostituit|aggiunt|soppress|modificat|integrat)[aeio]\b",
+    # the imperative of Calabria and Emilia-Romagna: "dopo le parole «...» aggiungere le parole", "eliminare le parole ... e
+    # sostituirle con", "sostituire il comma 8 con il seguente"; not "sono tenuti ad inserire la seguente clausola"
+    r"(?<!\bper\s)(?<!\bad\s)(?<!\bdi\s)\b(?:(?:eliminare|sopprimere|aggiungere|inserire|sostituire)"
+    r"(?:\s*:|\s+(?:(?:il|la|i|le)\s+seguent[ei]|le\s+parole|la\s+parola|la\s+frase|il\s+periodo)\b|\s+(?:dopo\s+)?[\"«“<])"
+    r"|sostituire\s+(?:il\s+|la\s+|i\s+|le\s+|l['\u2019]\s*)(?:[^\s.;:]+\s+){1,8}?con(?:\s*:|\s+(?:il|la|i|le)\s+seguent[ei]\b)"
+    rf"|aggiungere\s+{_WORDS}{{0,80}}?:\s*[\"«“<])",
+    # "dopo la parola ... vanno aggiunte le seguenti parole", "si aggiunge la parola", "si aggiunge: "12) fiume Sarno""
+    rf"\b(?:va|vanno)\s+(?:aggiunt|inserit|sostituit)[aeio]\s+(?:{_FOLLOWING}|(?:le\s+parole|la\s+parola)\b)",
+    rf"\bsi\s+(?:aggiung|sostituisc)(?:e|ono)\s*(?::\s*[\"«“<]|{_WHERE}{_FOLLOWING}|(?:le\s+parole|la\s+parola|il\s+comma\s+seguente)\b"
+    r"|(?:[^\s.;:]+\s+){1,8}?con\s+(?:il|la|i|le)\s+seguent[ei]\b)",
+    # "sostituisce l'allegato "B" alla legge regionale 17 agosto 1984, n. 41"; "L'art. 10 della presente legge sostituisce il decreto ...",
+    # "le disposizioni della presente legge: a) sostituiscono le seguenti norme statali"
+    rf"\bsostituisc(?:e|ono)\s+(?:l['\u2019]\s*allegato|la\s+tabella|gli\s+allegati|le\s+tabelle)\s+{_WORDS}{{0,80}}?\ball[ae]\s+legg[ei]\b",
+    rf"{_THIS}\s*(?::\s*\w\)\s*)?(?:\w+\s+e\s+)?sostituisc(?:e|ono)\s*(?:,{_WORDS}{{0,60}}?,\s*)?{_PROVISION}",
+    rf"\bsostituisce\s+inoltre\s+{_PROVISION}",
+    # "La presente legge modifica e integra gli articoli 10 e 11", "Il presente articolo parzialmente modifica gli artt. 1 e 2"; not "dalla
+    # presente legge, che modifica ...". "Le nuove strutture ... modificano ed integrano l'allegato A, della legge ..."
+    rf"{_THIS}\s+(?:\w+mente\s+)?modifica(?:no)?\s+(?:ed?\s+integra(?:no)?\s+)?{_PROVISION}",
+    r"\bmodificano\s+ed\s+integrano\s+l['\u2019]\s*allegato\b",
+    # "La presente legge abroga: a) ...", "Con la presente legge si abrogano ...", "stabiliscono la data di abrogazione delle seguenti ..."
+    rf"{_THIS}\s+(?:si\s+|sostituisce\s+ed?\s+)?abroga(?:no)?\b",
+    r"\bdata\s+di\s+abrogazione\s+delle\s+seguenti\s+disposizioni\b",
+    # misprints: "n. 41sono aggiunte le seguenti parole", "n.3 aggiunta la seguente frase", "è sostituto dal seguente"
+    r"\d(?:sono\s+aggiunt[aeio]\b|\s+aggiunt[aeio]\s+(?:il|la|i|le)\s+seguent[ei]\b)",
+    r"\b(?:(?:e['\u2019]|è|sono)\s+sostitut[aeio]|sono\s+sostituire)\s+da(?:l|lla|i|lle)\s+seguent",
+    # "sono in fine aggiunte", "sono infine aggiunte", "è nel solo testo tedesco sostituita"
+    rf"{_IS}(?:in\s?fine|nel\s+(?:solo\s+)?testo\s+(?:tedesco|italiano)),?\s+(?:sostituit|aggiunt|inserit|soppress|modificat)[aeio]\b",
+    # a comma that ends another's effect: "cessano di applicarsi le disposizioni di cui alla legge ...", "cessa di essere applicata la legge
+    # ...", "il comma 5 dell'articolo 28 bis della l.r. 33/2013 ... cessa di avere effetto", "L'art. 38 della L.R. 9 gennaio 1995, n.2, cessa
+    # la sua efficacia", "non si applicano più in Piemonte le disposizioni di cui al R.D. ..."; not "La convenzione stipulata ai sensi
+    # dell'articolo 5 ... cessa la propria efficacia", "non si applicano più le trattenute di cui agli articoli 2 e 8"
+    rf"\bcessa(?:no)?(?:\s*,{_WORDS}{{0,80}}?,)?\s+(?:l['\u2019]\s*applicazione|gli\s+effetti)\s+del(?:l['\u2019]\s*|(?:la|le)?\s+)"
+    r"(?:legg[ei]|norm[ae]|disposizion[ei]|articolo|comma)\b",
+    rf"{_PROVISION}{_WORDS}{{0,240}}?{_ENDS}", rf"{_ENDS}{_MEANWHILE}{_PROVISION}",
+    # "a decorrere dalla data di entrata in vigore della presente legge non si applicano nel territorio regionale le disposizioni della l. ...";
+    # not "Nel primo triennio dall'entrata in vigore ...", "Agli appostamenti fissi già costituiti alla data di entrata in vigore ..."
+    r"(?:\ba\s+decorrere\s+|(?:^|\.\s)\W{0,10})dal(?:la\s+data\s+di\s+|l['\u2019]\s*)entrata\s+in\s+vigore\s+della\s+presente\s+legge"
+    rf"\s+non\s+si\s+applica(?:no)?\s+(?:nel\s+territorio\s+regionale\s+)?{_PROVISION}",
     # an authentic interpretation speaks of the law as it stood: "si interpreta nel senso di applicazione
     # dell'articolo 125 ... del d.lgs. 163/2006 ... e dell'articolo 36 ... del d.lgs. 50/2016"
-    r"|\bsi\s+interpreta(?:no)?\s+nel\s+senso\b", re.I)
+    r"\bsi\s+interpreta(?:no)?\s+nel\s+senso\b"]), re.I)
+# "Si applica l'articolo 33 del decreto legislativo 163/2006 ... È conseguentemente abrogato l'articolo 2 della legge ...": a rule, and a
+# sentence that repeals
+_REPEALS_TOO = re.compile(rf"{_IS}(?:altres[iì]|conseguentemente|espressamente|inoltre|pertanto)\s+abrogat[aeio]\b", re.I)
+# "Modifica dell'art. 4 della legge regionale 1° agosto 1973, n. 17 ... .": the source leaves out what the article does (Sardegna, Lazio)
+# or gives the heading as the first comma (Sicilia); "Integrazione legge regionale 49/77"; not "Proroga dei termini ... di cui
+# all'articolo 10", "Variazioni al bilancio"
+_CHANGE = r"(?:modific(?:a|he|azion[ei])|integrazion[ei]|sostituzion[ei]|abrogazion[ei])"
+_HEADING = re.compile(rf"\W*(?:ulteriori\s+)?{_CHANGE}(?:\s+ed?\s+{_CHANGE})?\s+"
+                      rf"(?:(?:(?:a|di|al(?:la|le)?|ai|agli|del(?:la)?|degli)\s+|(?:all|dell)['\u2019]\s*){_NTH})?"
+                      r"(?:art(?:icol[oi]\b|t?\.)|(?:comm[ai]|legg[ei]|decret[oi]|regolament[oi])\b|l\.\s?r\.)", re.I)
+# the dots of "D.P. Reg. 20 agosto 1960" and "D. Lgs. 3 aprile 2006" end no sentence; that of "tabella A. È abrogato" does
+_SENTENCE = re.compile(r"\S(?:[^.]|(?<=\b[A-Z])\.(?=\s+[A-Z][a-z]{0,3}\.)|\.(?!\s+[A-ZÈ]))*\.?")
+
+
+def amending_spans(t: str) -> list:
+    """Where a comma amends, repeals or ends another act: all of it, or the one sentence that repeals after a rule, or the
+    heading of an amending article."""
+    if _REG_NOVELLA.search(t):
+        return [(0, len(t))]
+    return [m.span() for i, m in enumerate(_SENTENCE.finditer(t)) if _REPEALS_TOO.search(m[0]) or i == 0 and _HEADING.match(m[0])]
 
 
 # "Sono o restano abrogate le disposizioni provinciali indicate nell'allegato A della presente legge",
 # "Nell'ordinamento della Provincia ... non trovano più applicazione ... le leggi regionali indicate
 # nell'allegato B" (Trento 1998/15 and the regulations of 2008, 2013 and 2023 that repeal on purpose
-# what was already gone): the annex is the list the act repeals, row by row, not citing text
-_LIST_ANNEX = re.compile(r"\b(?:indicat|elencat|riportat|contenut|individuat|inclus)[oaie]\s+(?:nell['’]\s*|negli\s+|nei\s+)"
-                         r"allegat[oi]\s+((?:[A-Z]|\d{1,2})\b(?:\s*(?:,|e)\s*(?:[A-Z]|\d{1,2})\b)*)"
-                         r"(?!\s*(?:del|della|dello|al|alla)\s+(?!presente|questo|questa)\w)", re.I)
-_LIST_VERB = re.compile(r"\babrogat[oaie]\b|\bnon\s+(?:trova(?:no)?|ha(?:nno)?)\s+pi[uù]\s+applicazion|"
-                        r"\bnon\s+pi[uù]\s+applicat[oaie]\b|\bcessa(?:no)?\s+di\s+(?:avere\s+efficacia|applicarsi)\b", re.I)
+# what was already gone), "sono soppressi gli organi collegiali elencati nell'allegata tabella B" (Trento
+# 1995/1): the annex is the list of what the act repeals or suppresses, row by row, not citing text
+_ANNEX_NAME = r"(?:[A-Z](?:/\d+)?|\d{1,2})\b"
+_LIST_ANNEX = re.compile(r"(?<!\bnon\s)(?<!\bnon\sespressamente\s)(?<!\bquell[ei]\s)"  # "ad eccezione di quelle indicate nell'allegato A"
+                         r"\b(?:indicat|elencat|riportat|contenut|individuat|inclus)[oaie]\s+"
+                         r"(?:nell['’]\s*|ne(?:gli|i|lla)\s+)(?:allegat[ae]\s+)?(?:"
+                         # the only annex of the act: "nell'allegato elenco", "nell'allegato alla presente deliberazione"
+                         r"allegato\s+(?:elenco|alla\s+presente|a\s+questa)\b"
+                         rf"|(allegat|tabell)[oaie]\s+({_ANNEX_NAME}(?:\s*(?:,|e)\s*{_ANNEX_NAME})*)"
+                         rf"(?!/|\s*(?:,|e)\s*{_ANNEX_NAME})"  # all the names
+                         # not another act's: "nell'allegato B della legge regionale 5/2000", "nella tabella H' allegata alla legge ..."
+                         r"(?!['’)\s]*(?:allegat[oaie]\s+)?"
+                         r"(?:(?:del|della|dello|al|alla)\s+(?!presente|questo|questa)|(?:dell|all)['’]\s*)\w))", re.I)
+# "le disposizioni abrogate da questa legge" say nothing of an annex
+_LIST_VERB = re.compile(r"(?<!\bnon\s)\b(?:sono|restano|rimangono)\s+(?:\w+\s+)?(?:abrogat|soppress)[oaie]\b"
+                        r"|\bnon\s+(?:trova(?:no)?|ha(?:nno)?)\s+pi[uù]\s+applicazion|\bnon\s+pi[uù]\s+applicat[oaie]\b"
+                        r"|\bcessa(?:no)?\s+di\s+(?:avere\s+efficacia|applicarsi)\b", re.I)
 _LISTED_ANNEXES = {}
 
 
 def listed_annexes(act: dict) -> set:
-    """The names of the annexes the act's articles say it repeals ("allegato a"), lowercased."""
+    """The names of the annexes the act's articles say it repeals or suppresses ("allegato a", "tabella b"; "allegato" where
+    the words give no letter), lowercased."""
     key = act["key"]
     if key not in _LISTED_ANNEXES:
         out = set()
@@ -433,11 +562,24 @@ def listed_annexes(act: dict) -> set:
                 continue
             for a in p.get("articles", []):
                 for c in a.get("c", []):
-                    for s in re.split(r"(?<=[.;])\s+", c.get("t") or ""):
-                        if not _LIST_VERB.search(s):
-                            continue
-                        for m in _LIST_ANNEX.finditer(s):
-                            out.update("allegato " + g.lower() for g in re.split(r"\s*(?:,|\be\b)\s*", m.group(1)) if g)
+                    t = c.get("t") or ""
+                    if not _LIST_ANNEX.search(t):
+                        continue
+                    for i, j in cite.quoted_spans(t):  # "le parole: “nei casi indicati nell’Allegato A” sono soppresse"
+                        t = t[:i] + " " * (j - i) + t[j:]
+                    for s in re.split(r"(?<=\.)\s+", t):
+                        # a verb before the colon holds for each letter: "Sono abrogate: a) ...; b) ..."
+                        lead, colon, _ = s.partition(":")
+                        every = colon and _LIST_VERB.search(lead.rpartition(";")[2])
+                        for item in [s] if every else re.split(r"(?<=;)\s+", s):
+                            if not _LIST_VERB.search(item):
+                                continue
+                            for m in _LIST_ANNEX.finditer(item):
+                                if not m[1]:
+                                    out.add("allegato")
+                                    continue
+                                kind = "allegato " if m[1].lower() == "allegat" else "tabella "
+                                out.update(kind + g.lower() for g in re.split(r"\s*(?:,|\be\b)\s*", m[2]) if g)
         _LISTED_ANNEXES.clear()  # one act at a time
         _LISTED_ANNEXES[key] = out
     return _LISTED_ANNEXES[key]
@@ -447,11 +589,16 @@ def in_listed_annex(ctx) -> bool:
     names = listed_annexes(ctx.act)
     if not names:
         return False
-    for p in ctx.act.get("parts", []):
-        if any(a is ctx.art for a in p.get("articles", [])):
-            name = re.sub(r"\s+", " ", (p.get("name") or "").strip().lower())
-            return any(name == n or name.startswith(n + " ") or name.startswith(n + ".") or name.startswith(n + " -")
-                       for n in names)
+    annexes = [(p, a) for p in ctx.act.get("parts", []) if re.match(r"\s*(?:allegat|tabell)", p.get("name") or "", re.I)
+               for a in p.get("articles", [])]
+    for p, a in annexes:
+        if a is ctx.art:
+            name = p["name"].strip()
+            if name == "Allegati":  # Marche prints them in one part, each under its own heading
+                name = ctx.art["c"][0]["t"]
+            name = re.sub(r"\s+", " ", name.strip().lower())
+            return ("allegato" in names and len(annexes) == 1
+                    or any(name == n or name.startswith((n + " ", n + ".")) for n in names - {"allegato"}))
     return False
 
 
@@ -480,8 +627,8 @@ def redirect_spans(t: str) -> list:
 
 def historical(ref: dict, t: str, spans: dict, ctx):
     if "regional amending comma" not in spans:
-        spans["regional amending comma"] = [(0, len(t))] if _REG_NOVELLA.search(t) else []
         spans["repeal list annex"] = [(0, len(t))] if in_listed_annex(ctx) else []
+        spans["regional amending comma"] = amending_spans(t)
         spans["regional redirect clause"] = [ab for ab in redirect_spans(t) if ab not in cite.redirect_spans(t)]
     why = _STATE_HISTORICAL(ref, t, spans, ctx)
     if why is None and in_title(t, ref["item"][0]):

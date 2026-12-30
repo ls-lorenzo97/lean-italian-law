@@ -971,6 +971,18 @@ def test_the_number_of_a_quoted_article_is_not_a_comma_of_the_act():
         lead + "#", "#", "#.", "All'onere derivante dall'articolo 35 si provvede con lo stanziamento."]
 
 
+@pytest.mark.parametrize("t, amending", [
+    ("Al regolamento approvato con regio decreto 10 febbraio 1927, n. 443, sono apportate le modifiche di cui agli articoli seguenti.", True),
+    ("Alla legge 28 agosto 1942, n. 1799, sono apportate le modificazioni indicate negli articoli seguenti.", True),
+    ("Alla legge 10 maggio 1990, n. 42, sono apportate le modifiche previste ai commi 2, 2 bis e 3.", True),
+    ("Alla legge 17 agosto 1984, n. 41 , sono apportate le modifiche e le integrazioni di cui all'allegato alla presente legge.", True),
+    ("Al decreto 4 ottobre 1947, n. 1182, sono apportate le modificazioni di qui ai successivi articoli della presente legge.", True),
+    ("alla scheda di Stato, prevista dal decreto 10 marzo 1946, n. 74, siano apportate le modificazioni eventualmente necessarie.", False),
+])
+def test_a_comma_that_says_where_its_amendments_are_amends(t, amending):
+    assert bool(R._NOVELLA2.search(t)) == amending
+
+
 def test_a_reference_after_a_closed_quotation_is_judged(tmp_path, monkeypatch):
     # with the code of 1930 for the act that is repealed
     refs, _ = _written(tmp_path, monkeypatch, ['Dopo l\'articolo 40 e\' inserito il seguente:\n"omissis"', "Resta fermo il [cpp|codice di "

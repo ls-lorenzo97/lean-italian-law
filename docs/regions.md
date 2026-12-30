@@ -142,10 +142,11 @@ its state repeal for a while. The checks read the state act as Normattiva gives 
 
 Known limits of the reading, found by the independent re-check and left as they are:
 
-- The heading of an amending article ("Modifiche all'art. 30 della L.R. n. 28 del 1995") is read
-  as citing text when the source gives it as a comma, so it can count as a reference. Lines
-  between "Art. N" and comma 1 are read as the heading when they are all in brackets, or when they
-  are short, with no list and none of the words of a rule in them (heading_lines in
+- The heading of an article is read as citing text when the source gives it as a comma, so it can
+  count as a reference ("Proroga dei termini di impegnabilità dei fondi di cui ... all'articolo 10
+  della legge regionale 22 aprile 1987, n. 24", Sardegna); the heading of an amendment is set aside.
+  Lines between "Art. N" and comma 1 are read as the heading when they are all in brackets, or when
+  they are short, with no list and none of the words of a rule in them (heading_lines in
   tools/regions/cs_common.py); in an article whose commi have no numbers nothing tells them apart.
 - A Friuli-Venezia Giulia regulation that writes "legge n. 7/2000" for the regional law is
   resolved to the state law of that number (15 references, all in the unconfirmed tier).
@@ -227,13 +228,61 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
 - Puglia's links to a law, a statutory law or a regulation (`azione.asp?K=1998LV28`, `...LS...`,
   `...RV...`), Sardegna's (`leggiregionali.regione.sardegna.it/legge/12/2010/articolo/25%20bis`),
   and a regional regulation or statute linked by URN, which is outside the corpus;
-- the amending formulas of regional drafters, besides the state ones: "viene sostituito", "e'
-  integrato con l'aggiunta", "sono eliminate le parole", "e' cosi' sostituito", "é inserito" (the
-  accent the wrong way round), the imperative of the old drafting manuals ("sopprimere le parole",
-  "aggiungere il seguente"): the words they act on are the amended act's, and so are the
-  references in them. So are those of a comma that ends another's effect ("cessa di avere
-  effetto", "cessano di applicarsi") and of an authentic interpretation ("si interpreta nel
-  senso"), which speaks of the law as it stood;
+- the amending formulas of regional drafters, besides the state ones. The words they act on are the
+  amended act's, and so are the references in them:
+  - what is done to a piece of a law's text (an article, a comma, a letter, words, a table), or to
+    words in quotation marks: "viene sostituito dal seguente", "vengono aggiunti, dopo il terzo comma,
+    i seguenti commi", "è introdotto il seguente", "è premesso il seguente comma", "e' integrato con
+    l'aggiunta", "viene integrato nei seguenti termini", "è integrato con le seguenti coppie di
+    capitoli", "vanno aggiunte le seguenti parole", "si aggiunge la parola", "sono infine aggiunte",
+    "sono eliminate le parole", "vengono eliminate le abrogazioni", "e' cosi' sostituito", "è così
+    riformulato", "sono così aggiornati e modificati";
+  - what is done at a place that the sentence opens with: "Nell'allegato A della legge ... viene
+    aggiunto", "Alla legge regionale 18 luglio 2008, n. 24 sono introdotte le seguenti modifiche"; and
+    whatever is done there to words of the law in quotation marks: "Al comma 2-bis dell'art. 28 della
+    L.R. n. 2 del 1995, l'espressione “...” è eliminata", "la parola «di trasferimento» deve intendersi
+    «di trasferta»";
+  - the imperative of the old drafting manuals: "sopprimere le parole", "aggiungere il seguente",
+    "aggiungere:", "inserire «", "sostituire il comma 8 con il seguente";
+  - an act that takes the place of another, changes it or repeals it: "la presente legge abroga e
+    sostituisce la legge", "le disposizioni della presente legge: a) sostituiscono le seguenti norme
+    statali", "La presente legge modifica e integra gli articoli 10 e 11", "La presente legge abroga: a)";
+  - the same words misprinted: "é inserito" (the accent the wrong way round), "e sostituito dal
+    seguente" (the accent lost), "è sostituto dal seguente", "sono sostituire dalle seguenti";
+  - a comma that ends a provision's effect: "la legge ... cessa di avere efficacia", "cessa di avere
+    effetto il comma", "cessano di applicarsi", "cessa l'applicazione dell'articolo", "L'art. 38 della
+    L.R. 9 gennaio 1995, n.2, cessa la sua efficacia", "non si applicano più in Piemonte le disposizioni
+    di cui al R.D. 24 maggio 1925, n. 1102", "a decorrere dalla data di entrata in vigore della presente
+    legge non si applicano nel territorio regionale le disposizioni della l. 16 giugno 1939, n. 1111"; and
+    the exemptions a law grants, which end with it ("Cessano di avere applicazione le esenzioni e le
+    agevolazioni tributarie di cui alla legge 22 maggio 1913, n. 468");
+  - the heading of an amending article, where the source leaves out what the article does ("Modifica
+    dell'art. 4 della legge regionale 1° agosto 1973, n. 17 ... .", Sardegna; Lazio too) or gives the
+    heading as the first comma (Sicilia). The heading goes to the first full stop: what follows it in the
+    comma is judged by its own words;
+  - an authentic interpretation that says "si interpreta nel senso", which speaks of the law as it stood.
+    Other ways of saying it ("va interpretato nel senso", "deve intendersi nel senso") are not
+    recognised, and the references are judged.
+
+  Such a comma is set aside whole, as one that repeals with the state's words ("sono abrogati", "è
+  altresì abrogato") is. Where a comma gives a rule and then repeals with another adverb ("Si applica
+  l'articolo 33 del decreto legislativo 12 aprile 2006, n. 163 ... È conseguentemente abrogato l'articolo
+  2 della L.R. 3 luglio 2015, n. 18"), only the sentence that repeals is.
+
+  These verbs amend nothing where they are said of other things, and those references are judged:
+  people and offices ("il presidente viene sostituito dal vicepresidente", a committee "integrato con i
+  seguenti componenti"), a list, a register or a form ("le domande vengono inserite in graduatoria", "va
+  inserita la seguente annotazione", "si aggiungono i seguenti parametri della tabella A"), a budget
+  ("nel bilancio ... sono introdotte le seguenti variazioni"), a licence, a contract, a time limit or a
+  measure of the administration that ends ("tale dichiarazione cessa di avere efficacia"), an aim ("per
+  eliminare: a) le trasformazioni") and a duty ("sono tenuti ad inserire la seguente clausola"). A tax, a
+  prohibition or an aid scheme that ends is not read as the end of the provision that set it. Judged too
+  are the references of a comma that changes an amount or a term of the provision it names ("il termine
+  di trenta giorni di cui al quarto comma del medesimo articolo è elevato a sessanta giorni") or departs
+  from it ("A modifica di quanto previsto dall'articolo 5 della legge regionale 5 aprile 1994, n. 7, la
+  Regione può autorizzare ..."). The state's own formulas have no such limit: a comma with "è soppresso",
+  "sono inseriti" or, in the plural, "cessano di avere efficacia" is set aside whatever is suppressed,
+  inserted or ends; so is one with "viene soppresso";
 - a title in lower case in brackets after an act's number ("d.m. 4 agosto 1988 n. 375 (norme di
   esecuzione della legge 11 giugno 1971 n. 426 ...)"), as a capitalised one;
 - a correspondence table that a source runs into the last comma of a law (tens of thousands of
@@ -259,9 +308,12 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
   "4 bis" as "4 bis 1" is not comma 4 bis (its comma is left unread, the article is checked);
 - an annex that the act's articles say it repeals ("Sono o restano abrogate le disposizioni
   provinciali indicate nell'allegato A della presente legge", "... incluse nell'allegato A", "non trovano più applicazione ... le
-  leggi regionali indicate nell'allegato B"): the laws of simplification list, row by row, what
-  they repeal, often acts already gone, with each act's title; the rows are the list, not citing
-  text;
+  leggi regionali indicate nell'allegato B"), and a table of the bodies it suppresses ("sono soppressi gli
+  organi collegiali elencati nell'allegata tabella B"), not one of what stays: the laws of simplification
+  list, row by row, what they repeal, often acts already gone, with each act's title; the rows are the
+  list, not citing text. The only annex of an act needs no letter ("Le leggi riportate nell'allegato
+  elenco sono espressamente abrogate"). Marche prints all the annexes of a law in one part: there an annex
+  has the name its text opens with ("Allegato A Elenco delle disposizioni abrogate dalla presente legge");
 - a link's comma gives way to the words: when the linked words, or the few just before them, name
   commas and none is the link's, only the article is checked ("Alla lettera c bis) del comma 2
   dell'articolo 21 octies", linked to comma 2 bis). Words that name no comma leave the link's

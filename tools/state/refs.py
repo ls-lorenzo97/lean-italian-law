@@ -1786,7 +1786,10 @@ _NOVELLA2 = re.compile(
     r"\b(?:sono|e['\u2019]|è)\s+(?:rispettivamente\s+)?(?:sostituit|inserit|aggiunt|soppress|modificat|istituit)[aeio]\s+(?:il|la|i|le|gli)\s+seguent[ei]\b"
     r"|\b(?:sono|e['\u2019]|è)\s+(?:rispettivamente\s+)?(?:sostituit|inserit|aggiunt|soppress|modificat|rinumerat)[aeio]\b"
     r"|\b(?:le\s+parole|la\s+parola|le\s+espressioni|il\s+periodo|i\s+periodi)\s*:?\s*[«\"\u201c].{0,400}?[»\"\u201d]\s*(?:sono|e['\u2019]|è)\s+"
-    r"(?:sostituit|soppress)|\bdopo\s+(?:il|la|l['\u2019])\s*(?:comma|articolo|lettera|periodo|parola|numero)\b.{0,80}?\b(?:e['\u2019]|è|sono)\s+(?:inserit|aggiunt)",
+    r"(?:sostituit|soppress)|\bdopo\s+(?:il|la|l['\u2019])\s*(?:comma|articolo|lettera|periodo|parola|numero)\b.{0,80}?\b(?:e['\u2019]|è|sono)\s+(?:inserit|aggiunt)"
+    # "Al regolamento ... n. 443, sono apportate le modifiche di cui agli articoli seguenti"
+    r"|\bsono\s+apportat[ei]\s+le\s+(?:modific(?:he|azioni)|integrazioni)\s+(?:ed?\s+(?:le\s+)?integrazioni\s+)?(?:correttive\s+)?"
+    r"(?:di\s+[cq]ui|indicate|previste)\b",
     re.I | re.S)
 
 

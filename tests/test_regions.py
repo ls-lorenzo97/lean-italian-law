@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+import time
 import types
 
 import pytest
@@ -373,13 +374,348 @@ def test_a_link_to_an_article_of_the_act_itself():
     ("L'articolo 3 della l.r. 2/2010 si interpreta nel senso di applicazione dell'articolo 125 del d.lgs. 163/2006", True),
     ("Nella lettera c) del comma 1 dell'articolo 61 della l.r. 68/2011 le parole: “ 1° dicembre 2012” sono, in entrambi i casi, sostituite dalle seguenti:", True),
     ("Alla legge regionale 28 agosto 2001, n. 18 le date \"1 luglio 2000\" e \"29 febbraio 2000\" sono, rispettivamente, sostituite dalle date", True),
+    ("Al comma 2 dell'articolo 8 della legge regionale 10 aprile 1995, n. 28 , dopo la parola \" approvazione \", vanno aggiunte le seguenti parole:", True),
+    ("Al secondo comma dell'articolo 7 della l.r. 16/1983 dopo la parola \"pubblicazione\" si aggiunge la parola \"telematica\".", True),
+    ("All'articolo 5, ultimo capoverso, si sostituiscono le parole “La cartella clinica” con le parole", True),
+    ("Il 2° comma dell'art. 5 della L.R. 3 settembre 1981, n. 42 , viene integrato nei seguenti termini:", True),
+    ("All'articolo 2 della legge regionale 3 settembre 2002, n.20, alla fine del comma 1 aggiungere:", True),
+    ("Alla lettera a) del comma 3 dell'art. 3 della L.R. 10 dicembre 1997, n. 41sono aggiunte le seguenti parole:", True),
+    ("Il comma 12 dell'articolo 27 della L.R. 20/2000 è sostituto dal seguente:", True),
+    ("All'articolo 20 della legge regionale n. 21/2002 sostituire il comma 8 con il seguente:", True),
+    ("La legge regionale 11 aprile 1985, n. 36, alla tabella \"B\", sostituire la denominazione del 4^ Ufficio caccia con: Servizio tecnico", True),
+    ("Il comma 7 dell'art. 16 della L.R. 2 febbraio 2001, n.6, è così riformulato:", True),
+    ("L'articolo 9, comma 4 è cosi interamente sostituito \"Il capo di Gabinetto", True),
+    ("La lettera e) dell'articolo 10 della legge regionale 16 marzo 1973, n. 7 e' cosi' integrato:", True),
+    ("L'articolo 27 della legge regionale 1 luglio 1981, n. 34, come integrato dalla l.r. 26/1982, è ulteriormente così modificato:", True),
+    ("Il 2° comma dell art. 2 della LR 11 maggio 1990, n. 30, viene così come di seguito sostituito:", True),
+    ("L' articolo 26 della legge regionale 7/1996 è integrato con le seguenti coppie di capitoli:", True),
+    ("L'art. 1 della L. R. 11 marzo 1974, n. 19 è stato sostituito con il seguente:", True),
+    ("La legge regionale 3 marzo 1973, n. 6, viene modificata ed integrata dalla presente legge.", True),
+    ("Al comma 3 dell'articolo 9 della Legge Regionale 18 marzo 2000 n. 7 vengono eliminate le abrogazioni dei commi 5 e 6", True),
+    ("L art. 14 della legge regionale 20 gennaio 1975, n. 6 e sostituito dal seguente:", True),
+    ("Dopo il comma 2 dell art. 33 della legge regionale 26 aprile 1995, n. 27, e aggiunto il seguente comma:", True),
+    ("L'art. 38 della L.R. 9 gennaio 1995, n.2, cessa la sua efficacia.]", True),
     ("In caso di assenza ne fa le veci il membro piu' anziano il quale e', a sua volta, sostituito dal rispettivo membro supplente.", False),
+    ("Il limite fissato con la L.R. 27 gennaio 1981, n. 5 a cui vanno aggiunti i benefici previsti dalla presente legge.", False),
+    ("Gli incarichi di sostituto del dirigente di cui alla legge provinciale 29 aprile 1983, n. 12 sono prorogati.", False),
     ("La Giunta può sostituire il commissario di cui all'articolo 3 della legge regionale n. 5 del 1990.", False),
     ("La commissione di cui all'articolo 5 della legge regionale n. 3 del 1990 è integrata da due esperti.", False),
     ("Gli interventi previsti dalla legge regionale n. 20 del 1979 vengono finanziati con lire 860.000.000.", False),
+    # what is added or replaced is not the text of a law
+    ("Ai criteri di scelta indicati nell'art. 8 della presente legge, si aggiungono i seguenti altri:", False),
+    ("Al coordinatore di cui all'articolo 5 si aggiunge il seguente personale:", False),
+    ("Nel patentino previsto dalla legge regionale n. 9 del 1983 va inserita la seguente annotazione:", False),
+    ("L'ente provvede in via sostitutiva, con costo a carico del concessionario, per eliminare: a) le trasformazioni", False),
+    ("I soggetti di cui alla legge regionale n. 28 del 2006 sono tenuti altresì ad inserire la seguente clausola:", False),
+    ("Ogni cinque anni la relazione di cui al comma 2 è integrata con le seguenti informazioni:", False),
+    ("Per gli impianti indicati all'art. 2, comma 1, la domanda è integrata con i seguenti dati: a) ubicazione dell'impianto", False),
+    ("Al valore del terreno è sottratto il plusvalore di cui all'art. 19 della legge, e aggiunti i seguenti costi:", False),
+    ("La convenzione stipulata ai sensi dell'articolo 5 della legge provinciale n. 10 del 1980 cessa la propria efficacia", False),
+    # wordings read on the texts of the regions, one law each (Lazio, Sardegna, Puglia, Campania, Calabria, Toscana, Marche, Trento ...)
+    ("All'articolo 2, comma 1 della legge regionale 15 ottobre 1991, n. 64, è eliminata la frase \"per una quota", True),
+    ("Nell'articolo 30 della legge regionale 19 maggio 1981, n. 17, è eliminata l'espressione «da presentarsi", True),
+    ("Al comma 2 dell'articolo 16 della legge regionale n. 42 del 1995 sono eliminate le seguenti parole:", True),
+    ("Al comma 4 dell'articolo 3 della legge regionale n. 11 del 1983 è eliminato il riferimento alla lettera c).", True),
+    ("All'articolo 6 della legge regionale n. 11 del 1983 sono eliminati i commi 2 e 3.", True),
+    ("Al comma 1 dell'articolo 9 della legge regionale n. 11 del 1983 è eliminata la lettera b).", True),
+    ("Dopo l'articolo 7 della legge regionale n. 45 del 1980, e' introdotto il seguente:", True),
+    ("Nell'articolo 29 della legge regionale 5 maggio 1983, n. 11, sono introdotti, dopo il secondo comma, i seguenti:", True),
+    ("Alla legge regionale 18 luglio 2008, n. 24 sono introdotte le seguenti modifiche:", True),
+    ("Al terzultimo rigo dell ultimo comma dell art. 31 della legge regionale 12 maggio 1980, n. 42 è introdotta la seguente variazione:", True),
+    ("All'articolo 5, comma 1, lettera a), della legge regionale 1° settembre 1993, n. 33, si aggiunge: \"12) fiume Sarno\".", True),
+    ("All'art. 1 della legge regionale 29 dicembre 1978, n. 61, si aggiunge il comma seguente:", True),
+    ("Allart. 9, si sostituisce il secondo capoverso con il seguente:", True),
+    ("Al terzo comma dellart. 24 della legge regionale 22 maggio 1985, n. 37, e aggiunto: ... nonchè", True),
+    ("All art. 2 della legge regionale 25 gennaio 1977, n. 2, e aggiunta, dopo la lettera t) del comma 1, la seguente lettera u):", True),
+    ("Dopo l art. 3 della legge regionale 25 gennaio 1977, n. 2, e inserito il seguente:", True),
+    ("L art. 3 della legge regionale 25 gennaio 1977, n. 2, e modificato dal seguente:", True),
+    ("Al comma 12, articolo 6, della legge regionale 11 agosto 2010, n. 21, sostituire la frase «dalla scadenza", True),
+    ("Alla lettera a), comma 1, articolo 5 della legge regionale n. 33, aggiungere all'elenco delle aree protette: \"13) diecimare\".", True),
+    ("Le parole \"presentando un nuovo progetto\" sono sostituire dalle seguenti:", True),
+    ("Il quarto e il sesto comma dell'articolo 42 della legge regionale 23 marzo 1979, n. 19, sono, rispettivamente sostituiti dai seguenti:", True),
+    ("All'articolo 4, come sostituito dall'articolo 5 della legge regionale 9 gennaio 1996, n.3 aggiunta la seguente frase:", True),
+    ("Alla fine della lettera a) del comma 2sono aggiunte le parole:", True),
+    ("Al comma 2 dell'articolo 10 della l.r. 70/2004 sono in fine aggiunte le seguenti parole:", True),
+    ("L'articolo 24 della legge regionale n. 4 del 1984, sostituito dal seguente:", True),
+    ("La rubrica dell'articolo 33 della legge regionale 21 ottobre 1963, n. 29 è nel solo testo tedesco sostituita dalla seguente:", True),
+    ("Sono conseguentemente modificati: a) l'elenco contenuto nel comma 4 dell'articolo 30 della legge regionale n. 4;", True),
+    ("I limiti di importo stabiliti dall'articolo 20 della legge regionale 6 settembre 1976, n. 45, sono così aggiornati e modificati:", True),
+    ("Il cap. 3110 istituito con legge regionale 26 gennaio 1974, n. 7 e la cui denominazione, dal 1981, sarà così sostituita:", True),
+    ("Il comma 2 dell'articolo 3 della legge regionale 26 gennaio 1974, n. 7 va così modificato:", True),
+    ("Il comma 2 dell'articolo 3 della legge regionale 26 gennaio 1974, n. 7 risulta così sostituito:", True),
+    ("Il comma 2 dell'articolo 3 della legge regionale 26 gennaio 1974, n. 7 è così ulteriormente modificato:", True),
+    ("L'allegato n. 2 alla presente legge sostituisce l'allegato \"B\" alla legge regionale 17 agosto 1984, n. 41", True),
+    ("Al personale spetta il trattamento di cui all'allegata tabella B), che sostituisce la tabella B) di identica denominazione, allegata - in forza dell'art. 32 - "
+     "alla legge regionale 15 giugno 1979, n. 26.", True),
+    ("Le disposizioni della presente legge: a) sostituiscono le seguenti norme statali: 1) gli articoli 13 e 14 della legge 17 agosto 1942, n. 1150", True),
+    ("L'art. 10 della presente legge sostituisce il decreto legislativo luogotenenziale 27 luglio 1945, n. 475", True),
+    ("Le disposizioni di cui alla presente legge sostituiscono, per quanto non compatibili, le disposizioni: a) del regio decreto legge", True),
+    ("La presente legge abroga e sostituisce la precedente legge regionale 26 giugno 1980, n. 92.", True),
+    ("All'articolo 12, comma 1 della l.r. 70/2004 sono infine aggiunte le seguenti parole:", True),
+    ("Al primo comma dell'articolo 8 della legge regionale 15 gennaio 1983, n. 2, sostituire dopo << INADEL >> la", True),
+    ("Al comma 3 dell'art. 16 della legge regionale n. 45/2004, dopo le parole «Commissione competente» inserire «e nel rispetto", True),
+    ("Alla tabella dell'articolo 12 della legge regionale n. 13/96 sopprimere \"16 ed oltre\" e", True),
+    ("Gli ambiti di competenza indicati nell'allegato \"A\" della legge regionale 4 luglio 1991, n. 11 sono stati modificati: Area generale", True),
+    ("L'appendice E della legge provinciale 9 novembre 1987, n. 26, è stata aggiornata ed integralmente sostituita: essa cambia denominazione", True),
+    ("Sostituisce inoltre la legge regionale 21/8/1977, n.46 la cui validità resta limitata agli interventi in essa previsti", True),
+    ("La presente legge sostituisce, limitatamente all'ambito delle competenze regionali, le relative norme contenute nel D.L. 12/4/1948", True),
+    ("La presente legge modifica e integra gli articoli 10 e 11 della L.R. n. 54/1980.", True),
+    ("Il presente regolamento modifica il Regolamento per la concessione di contributi ai presidi previsti dall'art. 18 della legge regionale "
+     "25 settembre 1996, n. 41", True),
+    ("Il presente articolo parzialmente modifica gli artt. 1 e 2 della legge regionale 14 maggio 1975, n. 29", True),
+    ("Le nuove strutture ospedaliere indicate nel comma 1 modificano ed integrano l'allegato A, della legge regionale 12 dicembre 1997, n. 61", True),
+    ("Al comma 7 dell'articolo 3 della l.r. 13/2005 sono premesse le seguenti parole:", True),
+    ("Al comma 1 dell'articolo 21 della legge regionale 13 settembre 1999, n. 20 è premesso il seguente comma:", True),
+    ("Al regolamento emanato con decreto del Presidente della giunta provinciale 4 dicembre 1996, n. 47 sono apportate le seguenti "
+     "integrazioni:", True),
+    # the place and the words of the law in quotation marks, whatever is done with them, and whatever the misprint
+    ("Al comma 3 dell'articolo 39 della l.r. 33/1987, da ultimo modificata dalla l.r. 12/1999 e successive modifiche, le parole: <>.", True),
+    ("Al comma 2-bis dell'art. 28 della L.R. n. 2 del 1995, l'espressione “e le squadre di caccia al cinghiale,” è eliminata.", True),
+    ("1) Al comma 1 dell'articolo 3 del regolamento, emanato con decreto del 29 agosto 1989, n. 21, le parole \"iscritto al servizio\" sono "
+     "cancellate.", True),
+    ("È ratificato il decreto legislativo presidenziale 13 giugno 1949, n. 18, con le seguenti modificazioni: - sopprimere l' articolo 2; "
+     "- all' articolo 1 aggiungere dopo le parole « di un contributo annuo » le altre", True),
+    ("È emanato il testo unico, integrato in adunanza 14 gennaio 1975, col testo seguente, da aggiungere all'art. 8, dopo il quarto comma: \"", True),
+    ("All'articolo 11 della legge regionale 3 agosto 1982 n. 49 la parola «di trasferimento» deve intendersi «di trasferta».", True),
+    ("Al comma 2, lettera h, dell'articolo 10 le parole: “tutte le spese non capitalizzate”, sono sostuite con le seguenti:", True),
+    ("All'allegato A, Titolo «Segretariato Generale»: dopo le parole: «Elenco delle strutture» viene inserita la seguente struttura:", True),
+    ("Alla fine del primo comma dell'art. 17 dopo le parole... \"Amministrazioni pubbliche, si sopprime il punto e viene aggiunto… e della scuola\"",
+     True),
+    # a comma that ends another's effect, whatever the verb
+    ("La legge provinciale 12 settembre 1967, n. 7 e l'articolo 1 della legge provinciale 16 agosto 1977, n. 16 cessano di avere applicazione", True),
+    ("A decorrere dall'entrata in vigore della presente legge cessa di essere applicata la legge provinciale 6 novembre 1978, n. 44", True),
+    ("A decorrere dal medesimo esercizio cessano di trovare applicazione l'articolo 22 della legge provinciale 12 settembre 1994, n. 4", True),
+    ("Dalla data di entrata in vigore della presente legge cessa l'applicazione delle norme contenute negli articoli 185 e 186 della legge", True),
+    ("A decorrere dal 1° novembre 2009 cessa l'applicazione del comma 8 dell'articolo 3 della legge regionale 31 dicembre 2007, n. 40", True),
+    ("Con l'entrata in vigore del presente regolamento cessano gli effetti della legge regionale 3 marzo 1995, n. 7.", True),
+    ("Dal 1° gennaio 2019, l'art. 2, comma 13 della legge regionale n. 27/2014, cessa di avere efficacia.", True),
+    ("Con l'entrata in vigore della presente legge il decreto legislativo presidenziale 31 ottobre 1951, n. 31 cessa di avere efficacia.", True),
+    ("Con l'entrata in vigore della presente legge cessano di avere efficacia tutte le altre norme incompatibili", True),
+    ("Dalla stessa data cessa di produrre effetti il secondo comma dell'articolo 5 della legge regionale n. 3 del 1990.", True),
+    ("Gli articoli 4 e 5 della legge regionale 9 gennaio 1995, n. 2, cessano la loro efficacia.", True),
+    ("Fatto salvo quanto previsto dall'articolo 29 cessano di applicarsi, per quanto attiene gli esercizi alberghieri e di affittacamere: "
+     "a) gli articoli 31 e 75 della legge provinciale 22 dicembre 1983, n. 46", True),
+    ("Dalla data di entrata in vigore della presente legge cessano di avere applicazione nel territorio provinciale, in particolare: "
+     "a) gli articoli 86, 87 e 93 del testo unico delle leggi di pubblica sicurezza", True),
+    ("Dalla data di entrata in vigore del presente regolamento cessano di trovare applicazione sul territorio provinciale: "
+     "a) il regio decreto 14 agosto 1920, n. 1285", True),
+    ("Il primo, secondo e terzo comma dell'art. 5 della legge regionale 9 gennaio 1995, n. 2 cessano di applicarsi", True),
+    # what the old law grants ends with it: the pharmacies of 1980 (Piemonte, Umbria, Emilia-Romagna, Lazio)
+    ("Cessano di avere applicazione le esenzioni e le agevolazioni tributarie di cui alla legge 22 maggio 1913, n. 468", True),
+    ("A decorrere dalla data di entrata in vigore della presente legge non si applicano più in Piemonte le disposizioni di cui al "
+     "R.D. 24 maggio 1925, n. 1102", True),
+    ("Dalla stessa data non si applicano piu' nella regione Valle d'Aosta le disposizioni della legge 16 giugno 1939, n. 1111", True),
+    ("A decorrere dall'entrata in vigore di quest'articolo non è più applicabile in provincia di Trento l'articolo 10 del decreto-legge "
+     "28 maggio 1981, n. 251", True),
+    ("Dalla data di entrata in vigore del regolamento non trova più applicazione la legge regionale 14 luglio 1988, n. 34", True),
+    ("L'articolo 4, comma 7, e l'articolo 50, commi 1, 2, 3 della l.r. 26/2009 non sono più applicabili.", True),
+    ("Dalla data di entrata in vigore del presente articolo cessano di applicarsi il titolo II del regio decreto 11 dicembre 1933, n. 1775", True),
+    ("Con la stessa data cessa di avere applicazione il disposto di cui al n. 3 del secondo comma dell'articolo 60 del D.P.R. 30 giugno 1972", True),
+    ("Cessano di avere applicazione sul territorio regionale, se non richiamate dalla stessa legge ovvero se in contrasto con le norme da essa "
+     "recate, tutte le disposizioni regolamentari e legislative contenute nel d.p.r. 327/2001", True),
+    ("Cessa, nei confronti del personale interessato, l'applicazione dell'articolo 1 della legge regionale 21 marzo 1982, n. 4", True),
+    ("La L.R. 17 luglio 1996, n. 52, cessa di avere efficacia alla data del 30 giugno 1997.", True),
+    ("Dalla data di entrata in vigore della presente legge cessa di applicarsi la disciplina prevista per le guide turistiche dall'articolo 123, "
+     "primo e terzo comma del regio decreto 18 giugno 1931, n. 773", True),
+    ("La presente legge abroga: a) la legge regionale 6 aprile 1987, n. 7", True),
+    ("La presente norma abroga l'Art. 11 della L.R. 42/98 e la L.R. dell'11.06.1997 n. 28", True),
+    ("Le disposizioni della presente legge abrogano: a) gli articoli 10 e 11 della legge regionale 28 febbraio 1983, n. 6", True),
+    ("Le disposizioni del presente testo unico abrogano le seguenti leggi e disposizioni regionali:", True),
+    ("Con la presente legge si abrogano gli articoli 4 e 20 della legge regionale 13 agosto 1993, n. 17", True),
+    ("Il presente regolamento sostituisce ed abroga quello approvato con decreto del Presidente della Regione 31 maggio 2002, n. 160", True),
+    ("I regolamenti di esecuzione stabiliscono la data di abrogazione delle seguenti disposizioni: a) la legge provinciale 31 ottobre 1983, "
+     "n. 35", True),
+    # "viene sostituito", "vengono inseriti": of a piece of a law's text
+    ("Al 3° comma dell'art. 9 viene aggiunto il seguente testo: \" Gli elenchi", True),
+    ("All' ultimo comma dell' art. 5 viene aggiunto: << Tale contributo sarà corrisposto", True),
+    ("Allo stesso articolo 5 vengono aggiunti, dopo il terzo comma, i seguenti commi:", True),
+    ("Le parole: \" Per le istanze già presentate \" vengono sostituite da un comma aggiuntivo che recita:", True),
+    ("Articolo del T.U. che viene sostituito o aggiunto con la presente legge e comma che prevede la spesa", True),
+    ("L'art. 1 della legge regionale 14 dicembre 1950, n. 68, viene sostituito dalla presente legge.", True),
+    ("Nell'allegato A. della legge provinciale 21 maggio 1981, n. 11, viene aggiunto con decorrenza dal 1987 il seguente ufficio:", True),
+    ("Nellart. 1 della legge regionale 14 aprile 1975, n. 34, ai comuni della 5ª zona omogenea viene aggiunto il comune di Gioia del Colle.", True),
+    ("Gli allegati di cui all'articolo 7 della legge regionale n. 9 del 2021 vengono sostituiti secondo la seguente indicazione:", True),
+    ("Viene soppresso il secondo comma dell'articolo 3 della legge regionale 5 maggio 1983, n. 11.", True),
+    ("Nel primo e quarto comma dell'art. 28 della Legge regionale numero 42 del 2 agosto 1982, il termine «acquisito» viene sostituito", True),
+    ("La denominazione di cui all'art. 6 della legge regionale n. 4 del 1999, viene sostituita con quella di \"Alto Crotonese\"", True),
+    ("Il terzo punto dell'art. 14 del Regolamento regionale n. 7/2012 viene sostituito integralmente dal seguente:", True),
+    ("La tabella \"C\" allegata alla legge regionale 19 ottobre 1984, n. 49, viene sostituita dalla nuova tabella \"C\"", True),
+    ("L'appendice C della legge provinciale 9 novembre 1987, n. 26 viene sostituita con un elenco aggiornato", True),
+    ("Al punto 14 Cultura tedesca dell'allegato A della legge provinciale viene aggiunta la competenza «integrazione».", True),
+    ("2001, n. 0292/Pres. dopo il comma 1. viene aggiunto il seguente com«2. Agli effetti dell'erogazione della sovvenzione", True),
+    ("4) alla lettera u) la parola: \"Elettrodi\", e sostituita da: \"Elettrodotti\";", True),
+    ("Al punto f), la parola \"il\" viene sostituita da: \"l'obbligo del\".", True),
+    ("Nell'allegato 1 del regolamento regionale 10 agosto 2017, n. 14 (Regolamento per la disciplina delle strutture ausiliarie), nella sezione "
+     "che riguarda il Dipartimento della Presidenza della Giunta regionale e le strutture che ne dipendono, dopo la Segreteria tecnica "
+     "dell'agenda digitale e la struttura del responsabile della prevenzione, viene inserita la Segreteria", True),
+    ("Allo stesso n. 3 sopracitato vengono aggiunti, dopo il terzo comma, i seguenti altri: «", True),
+    ("Ai sensi dell'articolo 2 della legge regionale 20 gennaio 1982, n. 10, il capitolo 1752 viene inserito nell'elenco n. 1 allegato ai bilanci.", False),
+    ("La Regione realizza il sistema informativo, nel quale vengono inserite le informazioni di cui all'articolo 14 della legge n. 157 del 1992.", False),
+    ("Le domande non conformi alle disposizioni della legge regionale 23 marzo 1984, n. 19 non vengono inserite in graduatoria.", False),
+    ("Una copia del verbale viene inserita nel libretto di immatricolazione ai sensi degli articoli 5 e 6 della legge.", False),
+    ("In caso di assenza il presidente viene sostituito dal vicepresidente nominato ai sensi dell'articolo 4 della legge.", False),
+    ("I consiglieri di cui all'articolo 5 vengono sostituiti con le stesse modalità con le quali sono stati nominati.", False),
+    ("Ai criteri dell'articolo 5 vengono aggiunti 3 punti per ciascun figlio.", False),
+    ("Il comitato di cui all'articolo 3 della legge regionale n. 5 del 1990 è integrato con i seguenti componenti:", False),
+    ("Sono eliminati i seguenti cespiti dell'inventario di cui alla legge regionale n. 5 del 1990:", False),
+    ("Nel bilancio della Regione per l'anno finanziario 1988 sono introdotte le seguenti variazioni:", False),
+    ("Ai sensi dell'articolo 30 della legge regionale n. 11 del 1983 nel bilancio sono introdotte le seguenti variazioni:", False),
+    ("Nell'elenco n. 3 allegato al bilancio per l'anno 1975, sono introdotte le seguenti modificazioni:", False),
+    ("Alla legge regionale 29 dicembre 2014, n. 5 (Bilancio di previsione 2015-2017) sono introdotte le seguenti modifiche:", True),
+    ("Nella tabella B allegata alla legge regionale 13 novembre 1998, n. 31, sono introdotte le seguenti variazioni in aumento:", True),
+    ("Nel bilancio per il 1981, approvato con legge regionale n. 33, alla parte spesa, sono introdotte le seguenti variazioni:", False),
+    ("Nello stato di previsione della spesa, tabella B, sono introdotte le seguenti variazioni:", False),
+    ("Per le finalità di cui alla legge regionale 10 dicembre 1973, n. 39, sono introdotte le seguenti variazioni:", False),
+    ("La Giunta decide di inserire le seguenti clausole nella convenzione di cui alla legge regionale n. 5 del 1990", False),
+    # what ends is an act of the administration, a contract, a time limit
+    ("L'approvazione è dichiarazione di pubblica utilità; tale dichiarazione cessa di avere efficacia se le opere di cui alla legge", False),
+    ("Si osservano le norme sullo stato giuridico del personale. La sospensione del servizio, disposta ai sensi del primo comma, "
+     "cessa di avere efficacia qualora entro il termine di 180 giorni", False),
+    ("Dalla medesima data cessano di avere effetto i contratti di consulenza attivati dalle Federazioni di cui alla legge", False),
+    ("Gli atti di affidamento adottati ai sensi dell'articolo 5 della legge cessano di produrre effetti.", False),
+    ("Il paragrafo 9 e l'allegato 8 del piano sanitario cessano di produrre effetti, nel rispetto dell'art. 25 della L.R. 2 gennaio 1995, n. 1", False),
+    ("Dal momento dell'affidamento cessano gli effetti del vincolo posto ai sensi dell'art. 7 della legge.", False),
+    ("Alla scadenza delle concessioni i provvedimenti di inclusione coattiva disposti ai sensi dell'art. 44 del R.D. 1016/1939 cessano di avere "
+     "applicazione", False),
+    ("L'imposta regionale sulla benzina istituita con l'art. 3 della legge regionale 10 gennaio 2011, n. 1, cessa di avere effetto", False),
+    ("Le linee guida di cui all'articolo 5 cessano di avere applicazione a partire dall'entrata in vigore del decreto", False),
+    ("Dalla data di entrata in vigore del regolamento di cui all'articolo 15 cessano di trovare applicazione le seguenti deliberazioni:", False),
+    ("Ai Consiglieri in carica non si applicano più le trattenute di cui agli articoli 2 e 8 della l.r. 24/2001.", False),
+    ("Il regolamento (UE) n. 1305/2013, che abroga il regolamento (CE) n. 1698/2005 del Consiglio, disciplina il sostegno", False),
+    # the application ends with the act that says so (Liguria 1992/13 and 1994/23, Piemonte 1977/56)
+    ("Fatto salvo quando disposto dal comma 1 a decorrere dalla data di entrata in vigore della presente legge non si applicano nel territorio "
+     "regionale le disposizioni della l. 16 giugno 1939, n. 1111 «Disciplina degli affittacamere»", True),
+    ("Dalla data di entrata in vigore della presente legge non si applica l' articolo 4 della legge 1° giugno 1971, n 291 .", True),
+    # for a time only (Lazio 2005/7), or for some
+    ("Nelle more degli adempimenti previsti dal comma 1 bis, e comunque, non oltre sei mesi dalla data di entrata in vigore della presente legge, "
+     "non si applicano le disposizioni di cui agli articoli 5, commi 1 e 1 bis, 5 bis e 5 ter della l.r. 58/1993", False),
+    ("Agli appostamenti fissi già costituiti alla data di entrata in vigore della presente legge non si applica la norma di cui all'art. 12", False),
+    ("Agli appostamenti fissi costituiti all'entrata in vigore della presente legge non si applica la norma di cui l'art. 9, comma 3", False),
+    ("Nel primo triennio dall'entrata in vigore della presente legge non si applica il comma 5 dell'art. 10", False),
+    # a table of a law (Marche 1981/11)
+    ("la tabella \"A\" allegata alla legge regionale 6.6.1980, n. 50, istituita per effetto dell'articolo 4 della legge stessa, è integrata con "
+     "l'istituzione di una unità organizzativa pluridisciplinare", True),
+    ("Fino alla data di abrogazione dell'articolo 10 del decreto legislativo 4 dicembre 1997, n. 460 l'esenzione si applica", False),
+    # it names no act, and what follows is a rule in force (Toscana 20/1988)
+    ("Con l'entrata in vigore della presente legge cessa di avere applicazione ogni altra disposizione legislativa regionale. Gli enti cooperativi "
+     "disciplinati dal decreto legislativo 7 maggio 1948, n. 1235, sono comunque beneficiari delle provvidenze", False),
+    # what replaces is a licence, a badge, an office
+    ("Le licenze di pesca rilasciate ai sensi della presente legge sostituiscono ad ogni effetto le licenze già rilasciate ai sensi della legge 17 febbraio 1982, n. 41", False),
+    ("La Consulta di cui al presente articolo sostituisce a tutti gli effetti la Conferenza permanente di cui alla legge", False),
+    ("Il contrassegno previsto dal presente articolo sostituisce eventuali contrassegni di cui alla legge regionale n. 3 del 1990", False),
+    ("Il direttore è nominato ai sensi dell'articolo 6 della presente legge che sostituisce l'articolo 16 della legge regionale 5 febbraio 2010, n. 8", False),
+    ("I piani approvati ai sensi dell'articolo 5 della legge regionale n. 3 del 1990 sono stati modificati dalla Giunta.", False),
+    ("Sono infine indicate le spese dipendenti dagli interventi di cui alla legge regionale n. 3 del 1990", False),
+    ("Il rapporto di lavoro è disciplinato, nel rispetto degli artt. 2, 3 e 10 della legge 29 marzo 1983, n. 93, dalla presente legge, che "
+     "modifica e integra le leggi regionali 9 agosto 1973, n. 33 e 15 giugno 1979, n. 26", False),
+    ("Il presente regolamento integra i precedenti regolamenti, dettando disposizioni sulle agevolazioni previste dalla legge 16 luglio 1997, "
+     "n. 228", False),
+    # a note printed in the text of a rule in force (the regulations of Calabria)
+    ("La Commissione valuta le domande. L'art. 2 del Regolamento regionale n. 19 del 30 dicembre 2022 ha inserito la parola “al” dopo le parole "
+     "“comma 2, lett. d)”", False),
+    ("Al rendiconto generale di cui all'articolo 5 è premessa una relazione illustrativa dei dati consuntivi", False),
+    ("Per lo sviluppo dei piccoli comuni sono introdotte le seguenti disposizioni: a) ai fini delle misure di cui all'articolo 13", False),
 ])
 def test_regional_amending_formulas(t, amending):
     assert bool(RR._REG_NOVELLA.search(t)) == amending
+
+
+@pytest.mark.parametrize("what", [
+    "le seguenti parole", "il seguente comma", "i seguenti articoli", "la seguente lettera", "i seguenti numeri", "il seguente punto",
+    "i seguenti periodi", "il seguente capoverso", "il seguente alinea", "la seguente frase", "la seguente espressione", "la seguente dizione",
+    "la seguente dicitura", "la seguente locuzione", "il seguente inciso", "il seguente trattino", "la seguente lineetta", "il seguente paragrafo",
+    "le seguenti disposizioni", "la seguente definizione", "il seguente testo", "il seguente art.", "la seguente lett.", "il seguente secondo comma",
+    "i seguenti due commi", "i seguenti ulteriori articoli", "le seguenti:", "il seguente «", "la seguente \""])
+def test_what_an_amendment_adds_is_a_piece_of_a_laws_text(what):
+    for verb in ("si aggiunge", "vengono aggiunti", "va inserito"):
+        assert RR._REG_NOVELLA.search(f"Alla fine dell'articolo 5 della legge {verb} {what}")
+
+
+@pytest.mark.parametrize("what", ["i seguenti parametri", "la seguente annotazione", "la seguente clausola", "il seguente personale",
+                                  "i seguenti dati", "i seguenti altri:", "i seguenti costi"])
+def test_what_is_added_to_a_list_or_a_form_amends_nothing(what):
+    for verb in ("si aggiunge", "vengono aggiunti", "va inserito"):
+        assert not RR._REG_NOVELLA.search(f"Al modulo di cui all'articolo 5 della legge {verb} {what}")
+
+
+@pytest.mark.parametrize("run", ["1" * 4000, "1 " * 2000, "12  " * 1000, "3° " * 1000, "primo e " * 500])
+def test_a_long_run_of_numbers_is_read_in_a_moment(run):
+    start = time.monotonic()
+    assert not RR._REG_NOVELLA.search("Al " + run)
+    assert time.monotonic() - start < 2
+
+
+def test_a_long_run_of_dots_is_read_in_a_moment():
+    start = time.monotonic()
+    assert not RR._REG_NOVELLA.search(". " * 40000)
+    assert time.monotonic() - start < 2
+
+
+@pytest.mark.parametrize("how", ["conseguentemente", "pertanto", "altresì", "inoltre", "espressamente"])
+def test_a_sentence_that_repeals_is_set_aside_and_the_rule_before_it_is_not(how):
+    rule = "Si applica l'articolo 33 del decreto legislativo 12 aprile 2006, n. 163. "
+    repeal = f"È {how} abrogato, dal 1° gennaio, l'articolo 2 della L.R. 3 luglio 2015, n. 18."
+    assert RR.amending_spans(rule) == []
+    assert RR.amending_spans(rule + repeal) == [(len(rule), len(rule + repeal))]
+    assert RR.amending_spans(rule + repeal + " " + rule) == [(len(rule), len(rule + repeal))]
+
+
+def test_the_dot_of_an_abbreviation_ends_no_sentence():
+    # Sicilia 1993/26
+    t = "Gli articoli 5, 6 e 7 del testo unico approvato con D.P. Reg. 20 agosto 1960, n. 3, sono espressamente abrogati."
+    assert RR.amending_spans(t) == [(0, len(t))]
+    # Basilicata 2023/3
+    t = ("Modifiche alla legge regionale 16 novembre 2018, n. 35 (Norme di attuazione della parte IV del D. Lgs. 3 aprile 2006, n. 152 in materia di "
+         "gestione dei rifiuti)")
+    assert RR.amending_spans(t) == [(0, len(t))]
+    for rule in ("Il termine è quello di cui al comma 5. ", "Il contributo è quello di cui all'articolo 5, tabella A. "):
+        assert RR.amending_spans(rule + "È altresì abrogato l'articolo 2.") == [(len(rule), len(rule) + 32)]
+
+
+@pytest.mark.parametrize("t", [
+    "Modifica dell'art. 4 della legge regionale 1° agosto 1973, n. 17 ... .",  # the source leaves out what follows (Sardegna 1983/31)
+    "Integrazioni all'art. 8 della L.R. n. 16 del 1982. ... .",
+    "Modifiche all'articolo 57 della L.R. n. 5 del 1995, in materia di competenze del collegio dei revisori. [ ... ] .",
+    "(Modifiche all’articolo 27 della legge regionale 27 aprile 1993, n. 21, istitutivo dell’Agenzia regionale per",  # Lazio 2006/4
+    "Modificazione dell' art. 26 della legge 16 giugno 1939, n. 942.",  # the first comma is the heading (Sicilia 1950/28)
+    "Modifiche al secondo comma dell'articolo 7 della legge n. 109 del 1994",
+    "Modifiche ed integrazioni alla legge regionale 18 marzo 1964, n. 8.",
+    "Modifica del comma 14 dell'articolo 5 della legge regionale 12 maggio 2020, n. 9",  # Sicilia 2021/9
+    "Modifica degli articoli 11 e 12 della legge regionale 8 luglio 1977, n. 47 sulla contabilità regionale.",  # Sicilia 1993/15
+    "Modifiche agli articoli 8 e 9 della legge regionale 12 luglio 2011, n. 12",  # Sicilia 2017/1
+    "Modifiche ai commi da 30 a 35 dell'articolo 14 della legge regionale 25 maggio 2022, n. 13",  # Sicilia 2022/16
+    "Ulteriori modifiche alla legge regionale 25 maggio 2022, n. 13",
+    "Modifiche alle leggi regionali 20 dicembre 1975, n. 79 e 5 dicembre 1977, n. 95",  # Sicilia 2000/19
+    "Sostituzione dell'art. 7 della L.R. n. 40 del 1993.",  # Sardegna 1998/9
+    "Abrogazione della L.R. n. 22 del 1989.",  # Sardegna 1996/9
+    "Abrogazioni al Regolamento regionale 4 agosto 2008. n. 3, s.m.i.",  # Calabria 2010/10
+    # without the preposition (Sardegna 1984/26, Campania 1982/42 and 1987/28, regulation 2009/18 of Calabria)
+    "Modifica articolo 30 legge regionale n. 17 del 1981 - Contributi ai Comuni per redazione strumenti urbanistici.",
+    "Integrazione legge regionale 49/77",
+    "Integrazione articolo 7 Legge regionale 3 gennaio 1985, n. 2",
+    "ABROGAZIONE REGOLAMENTO N. 7 DEL 28/06/2012 s. m.i.",
+])
+def test_the_heading_of_an_amending_article_cites_what_it_amends(t):
+    assert RR.amending_spans(t) == [(0, len(t))]
+
+
+def test_what_follows_the_heading_of_an_amending_article_is_judged():
+    # Sicilia 1997/20
+    heading = "Modifica dell'articolo 1 della legge regionale n. 76 del 1995 1."
+    assert RR.amending_spans(heading + " Il numero di cinquanta unità di cui all'articolo 1, comma 3, della legge regionale 30 ottobre 1995, n. 76, è "
+                             "incrementato di 10 unità") == [(0, len(heading))]
+
+
+@pytest.mark.parametrize("t", [
+    "Proroga dei termini di impegnabilità dei fondi di cui all'articolo 10 della legge regionale 22 aprile 1987, n. 24.",  # Sardegna 1994/36
+    "Modificazione della presunta giacenza di cassa all'inizio dell'esercizio 1984 L'ammontare presunto della giacenza di cassa, iscritto ai sensi "
+    "dell'articolo 41 della legge regionale 30 aprile 1980, n. 25",  # Marche 1984/41
+    "Modificazioni della legislazione regionale ai sensi dell’articolo 13-ter della legge regionale di contabilità",  # Trentino-Alto Adige 2016/7
+    "Variazioni al bilancio della Regione di cui alla legge regionale 5 gennaio 1996, n. 3",
+    "Integrazione Commissione ispezioni nelle farmacie",  # Sicilia 1995/38
+])
+def test_a_heading_that_names_no_law_it_changes_is_judged(t):
+    assert RR.amending_spans(t) == []
 
 
 def test_a_redirect_clause_that_covers_one_act_only(reg):
@@ -935,12 +1271,91 @@ def test_an_annex_the_act_repeals_is_a_list_not_citing_text():
     assert RR.in_listed_annex(ctx)
     ctx.art = a["parts"][2]["articles"][0]
     assert not RR.in_listed_annex(ctx)  # an annex the articles do not repeal
+    # Marche prints its annexes in one part, each under its own heading
+    b = {"key": "one part", "parts": [a["parts"][0], {"name": "Allegati", "articles": [
+        {"c": [{"t": "Allegato A Elenco delle disposizioni abrogate dalla presente legge"}, {"t": "l.r. 13 aprile 1973, n. 7"}]},
+        {"c": [{"t": "Allegato E Tabella dei contributi"}]}]}]}
+    assert [RR.in_listed_annex(types.SimpleNamespace(act=b, art=x)) for x in b["parts"][1]["articles"]] == [True, False]
     a = act("Nell'ordinamento della Provincia non trovano più applicazione le leggi regionali indicate nell'allegato B della presente legge.", "Allegato B")
     assert RR.listed_annexes(a) == {"allegato b"}
     assert RR.listed_annexes(act("Sono o restano abrogate le disposizioni provinciali incluse nell'allegato A.")) == {"allegato a"}
     # another act's annex, or an annex named without a repeal, is not the act's list
     assert not RR.listed_annexes(act("Sono abrogati i commi indicati nell'allegato B della legge regionale 5/2000."))
     assert not RR.listed_annexes(act("I contributi sono concessi ai soggetti indicati nell'allegato A della presente legge."))
+    assert not RR.listed_annexes(act("In particolare: a) sono abrogati gli articoli 3 e 4; b) i contributi sono concessi ai soggetti indicati nell'allegato A."))
+    # what stands before the colon holds for each letter (Trento 2006/5)
+    assert RR.listed_annexes(act("Sono o restano abrogate le disposizioni di legge provinciale: a) elencate nell'allegato A, a decorrere dalla data di entrata in "
+                                 "vigore di questa legge; b) elencate nell'allegato B, a decorrere dalla data individuata dai regolamenti previsti da questa "
+                                 "legge; c) le ulteriori disposizioni incompatibili con quanto previsto da questa legge, individuate con regolamento.")
+                             ) == {"allegato a", "allegato b"}
+    assert not RR.listed_annexes(act("È abrogato l'articolo 3; sono ammessi: a) i comuni; b) i soggetti indicati nell'allegato A."))
+
+
+def test_a_title_in_the_list_of_what_an_act_repeals_is_named_by_the_list():
+    # Campania 2012/29: the titles of the laws it repeals, some of which amended others
+    t = "Modifica alla L.R. 20 marzo 1982, n. 13."
+    a = {"key": "titles", "parts": [{"name": "", "articles": [{"c": [{"t": "Sono o restano abrogate le leggi regionali riportate nell'allegato A."}]}]},
+                                    {"name": "ALLEGATO A", "articles": [{"c": [{"t": t}]}]}]}
+    ctx = types.SimpleNamespace(act=a, art=a["parts"][1]["articles"][0], mod_dests=set(), key=a["key"])
+    assert RR.historical({"item": (14, 39), "span": (14, 39)}, t, {}, ctx) == "repeal list annex"
+
+
+def test_a_table_of_the_bodies_an_act_suppresses_is_a_list_too():
+    def act(sentence, *annexes):
+        return {"key": sentence, "parts": [{"name": "", "articles": [{"c": [{"t": sentence}]}]}]
+                + [{"name": n, "articles": [{"c": [{"t": "a) Commissione di cui all'articolo 22 della legge provinciale 19 luglio 1990, n. 23;"}]}]}
+                   for n in annexes]}
+
+    def listed(a):
+        return [p["name"] for p in a["parts"][1:] for x in p["articles"] if RR.in_listed_annex(types.SimpleNamespace(act=a, art=x))]
+    # Trento 1995/1 and 1996/1
+    assert listed(act("Al fine di contribuire allo snellimento delle procedure ed al contenimento delle spese correnti sono soppressi gli organi "
+                      "collegiali elencati nell'allegata tabella B.", "Tabella A", "Tabella B (art. 50, comma 1)", "Tabella C")) == ["Tabella B (art. 50, comma 1)"]
+    # the bodies the table does not name are suppressed (regulation 2004/11 of the Marche), or the fees (Lazio 2013/2)
+    assert not listed(act("Gli organismi collegiali regionali non compresi nella tabella A di cui all’articolo 2 sono soppressi.", "Tabella A"))
+    assert not listed(act("Gli organismi collegiali regionali non indicati nella tabella A sono soppressi.", "Tabella A"))
+    assert not listed(act("Le TCR di cui all’articolo 3 della l. 281/1970 non espressamente indicate nella tabella A allegata alla presente legge sono "
+                          "soppresse.", "Tabella A"))
+    # Piemonte 1978/63
+    assert not listed(act("Sono soppressi gli stanziamenti in termini di competenza dei capitoli elencati nell'allegato A/1 della presente legge.", "Allegato A"))
+
+
+@pytest.mark.parametrize("t", [
+    # the table gives the act's own articles their money (Trento 2010/16, 2010/17 and 2011/9)
+    "Per i fini degli articoli indicati nella tabella A le relative spese sono poste a carico degli stanziamenti e delle autorizzazioni di spesa "
+    "disposte per i fini delle disposizioni abrogate da questa legge.",
+    # words taken out of another law (Liguria 2020/1)
+    "Al comma 1 dell'articolo 5 della l.r. 32/2012 e successive modificazioni e integrazioni le parole: “nei casi indicati nell’Allegato A” sono soppresse.",
+    # an entry of another act's tables (regulation 1999/185 of Friuli-Venezia Giulia)
+    "E' soppressa la voce \"tintura di iodio\" contenuta nelle tabelle B e C di cui all'art. 5 del regolamento.",
+    # a table of another law (Sicilia 2009/6)
+    "Sono abrogate tutte le norme autorizzative di spesa relativi agli interventi riportati nella tabella H' allegata alla legge regionale 6 febbraio 2008, n. 1.",
+    # other forms of the same
+    "Sono abrogate le disposizioni indicate negli allegati A e B della legge regionale 5/2000.",
+    "Sono abrogate le disposizioni indicate nell'allegato A/1 della legge regionale 5/2000.",
+    "Sono abrogate le disposizioni indicate nell'allegato A dell'articolo 5 della legge regionale 5/2000.",
+    # the annex names what stays
+    "Non sono abrogate le leggi indicate nell'allegato A.",
+    "Sono abrogate tutte le leggi regionali di finanziamento, ad eccezione di quelle indicate nell'allegato A.",
+    "Sono soppressi gli organi collegiali diversi da quelli elencati nella tabella A.",
+])
+def test_an_annex_named_beside_a_repeal_is_no_list(t):
+    assert not RR.listed_annexes({"key": t, "parts": [{"name": "", "articles": [{"c": [{"t": t}]}]}]})
+
+
+@pytest.mark.parametrize("name, words", [
+    ("Allegato", "Le leggi riportate nell'allegato elenco sono espressamente abrogate e raccolte in un unico volume."),  # Campania 2005/21
+    ("Allegati", "Sono o restano abrogate le disposizioni normative indicate nell'allegato alla presente deliberazione."),  # Marche 2001/10
+    ("Allegato", "Sono o restano abrogate le disposizioni indicate nell'allegato a questa legge."),
+])
+def test_the_only_annex_of_an_act_needs_no_letter(name, words):
+    main = {"name": "", "articles": [{"c": [{"t": words}]}]}
+    rows = {"c": [{"t": "1972 Legge regionale 30 novembre 1972, n. 9: Norme per l'esercizio delle funzioni amministrative"}]}
+    a = {"key": "one annex", "parts": [main, {"name": name, "articles": [rows]}]}
+    assert RR.in_listed_annex(types.SimpleNamespace(act=a, art=rows))
+    # of two annexes the words do not say which
+    b = {"key": "two annexes", "parts": a["parts"] + [{"name": "Allegato B", "articles": [{"c": [{"t": "Contributi"}]}]}]}
+    assert not RR.in_listed_annex(types.SimpleNamespace(act=b, art=rows))
 
 
 def test_sardegna_brackets_and_notes_say_what_is_repealed():
@@ -1050,6 +1465,14 @@ def test_a_provinces_legge_regionale_is_a_law_of_trentino_alto_adige(monkeypatch
     ctx = types.SimpleNamespace(key="legge.provinciale.provincia.trento:1983-04-29;12")
     assert RR.act_hook("legge regionale 26 aprile 1972, n. 10, con esclusione", 0, ctx, 0)[0] == taa
     assert RR.act_hook("legge provinciale 12 agosto 1972, n. 10, con esclusione", 0, ctx, 0)[0] == own
+
+
+def test_the_same_regional_law_is_the_last_one_named():
+    law = "legge.regionale.toscana:1999-01-01;3"
+    named = types.SimpleNamespace(key="legge.regionale.toscana:2004-12-06;17",
+                                  mentions=[(0, 10, law, "legge.regionale"), (0, 40, "legge:1990-08-07;241", "legge")])
+    assert RR.act_hook("della medesima legge regionale.", 0, named, 1)[0] == law
+    assert RR.act_hook("della medesima legge regionale.", 0, types.SimpleNamespace(key=named.key, mentions=[]), 1)[0] == RR.R.UNRES
 
 
 def test_an_article_with_two_suffixes_written_apart_has_its_number():
