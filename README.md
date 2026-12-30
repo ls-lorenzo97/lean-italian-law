@@ -10,7 +10,7 @@ Italian law, written in Lean 4, so that a proof checker can check what the law s
 
 The Constitution, the 48 acts of Normattiva's *Codici* collection, every state act on Normattiva since 1861 and the laws of the 20 Regions and the two autonomous Provinces are turned into structured data: acts, articles, commi and the references between them. Then the Lean kernel checks the references. Where a reference names an act, an article or a comma that is repealed or was never there, this is stated as a theorem and proved.
 
-> **39,667 references in Italian law in force point to text that is repealed or absent:** 26,231 in state law and 13,436 in regional law. Each one is checked by the Lean kernel, in 177,638 theorems that use no axiom beyond `propext`.
+> **39,667 references in Italian law in force point to text that is repealed or absent:** 26,231 in state law and 13,436 in regional law. Each one is checked by the Lean kernel, in 177,672 theorems that use no axiom beyond `propext`.
 >
 > Not every one is an error to fix. A random sample of 200 of the state references was read one by one by Claude (an AI) against Normattiva's text in force on 16 December 2026. 93 were broken references in a rule that still has legal effect, 92 of them still in the count above: about 11,900 of the 26,231 (10,100-13,600), or 45.2% (95% interval 38.6%-52.0%). References found after the sample was drawn are in that total and not in the estimate, which is on the low side. About 5,000 of them are in rules still applied today, the others in rules overtaken in practice. Most of the rest sit in a rule that has spent its effect: a deadline gone by, a one-off measure, a closed set of past cases. The regional references have not been sampled. [How the sample was read](docs/state.md#which-faults-are-errors-to-fix).
 
@@ -32,9 +32,9 @@ The Constitution, the 48 acts of Normattiva's *Codici* collection, every state a
 | Citations of an act that does not exist | 215 | not checked | 215 |
 | Reported apart, not counted above | 16,695 | 15,320 | 32,015 |
 | of which saved by a redirect clause | 8,006 | 3,967 | 11,973 |
-| Lean theorems checked by the kernel | 102,875 | 68,784 | 171,659 |
+| Lean theorems checked by the kernel | 102,899 | 68,794 | 171,693 |
 
-On top of these, the 48 codes are read in depth, article by article and comma by comma, with the 676 other laws they cite: 5,979 more theorems ([The codes, in depth](#the-codes-in-depth)). In all, 177,638 theorems.
+On top of these, the 48 codes are read in depth, article by article and comma by comma, with the 676 other laws they cite: 5,979 more theorems ([The codes, in depth](#the-codes-in-depth)). In all, 177,672 theorems.
 
 ## Some of the findings
 
