@@ -7,6 +7,7 @@ region_refs.setup(), which the tests do not call, and it sets the names and path
 generator and of the verdicts on copies of those modules (tools/regions/common.private)."""
 import csv
 import glob
+import gzip
 import json
 import os
 import re
@@ -900,6 +901,24 @@ def test_a_soft_hyphen_inside_a_word_is_not_a_break():
     assert not [r for r in textchecks.find_repeats(t) if textchecks.repeat_is_fault(r["w1"], r["sep"], r["w2"])]
 
 
+def test_words_in_square_brackets_hold_no_slip(tmp_path, monkeypatch):
+    """L.r. Campania 4/2011: words that a source strikes are not in force. The words after them keep their places."""
+    import texts
+    for name in ("IX", "done_by", "species", "listed", "strip_brackets", "commi_read"):  # what setup() replaces
+        monkeypatch.setattr(texts, name, getattr(texts, name, None), raising=False)
+    key, slip = "legge.regionale.campania:2011-03-15;4", "\u00c8 istituito un fondo a valere sull'UPB 6.23.54 per le per le attivit\u00e0 del Dipartimento"
+    monkeypatch.setattr(RR, "setup", lambda: None)
+    monkeypatch.setattr(RR.R, "IX", {"acts": {key: types.SimpleNamespace(status="live")}}, raising=False)
+    commi = [{"n": n, "e": n, "t": t} for n, t in (("1.", f"[{slip}]."), ("2.", f"[Entro il 30 febbraio 2010.] {slip}."), ("3.", slip), ("4.", "a"))]
+    act = {"key": key, "date": "2011-03-15", "parts": [{"name": "", "articles": [{"n": "Art. 3", "e": "art3", "c": commi}]}]}
+    with gzip.open(tmp_path / "campania.jsonl.gz", "wt", encoding="utf-8") as f:
+        f.write(json.dumps(act) + "\n")
+    RT.setup()
+    texts.process((str(tmp_path / "campania.jsonl.gz"), str(tmp_path / "out.gz")))
+    with gzip.open(tmp_path / "out.gz", "rt", encoding="utf-8") as f:
+        assert [(r["kind"], r["comma"]) for r in map(json.loads, f)] == [("repeat-group", "2."), ("repeat-group", "3.")]
+
+
 def test_a_law_whose_source_ran_an_article_into_a_comma_is_not_complete():
     arts = [{"n": "Art. 28", "c": [{"n": "", "t": "Le schede ...\nArt. 29\n1. Entro 40 giorni ..."}]}]
     assert RI.merged_heading(arts, {28})
@@ -981,6 +1000,41 @@ def test_in_a_repealed_law_the_article_has_a_repeal_the_source_does_not_mark():
     assert RI.act_of(_act([_art(16, ["1."], notes=[said])])).parts[0][1][(16, 0, 0, 0)][2] == ""  # in a law in force the marks count
 
 
+@pytest.mark.parametrize("text, said", [
+    # l.r. Lazio 9/2005, art. 68; l.r. Lazio 11/1987, art. 1; l.r. Lazio 4/2006, art. 187
+    ("[Il comma 2 dell\u2019articolo 2 della l.r. 34/2003 \u00e8 abrogato.", ""),
+    ("L' articolo 2 della legge regionale 1 aprile 1985, n. 29, e' abrogato e sostituito dal seguente:", ""),
+    ("[\u00c8 istituito presso l\u2019Ufficio di presidenza il comitato.", ""),
+    ("(Articolo abrogato dall'art. 5 della l.r. 12/2004)", None), ("Articoli abrogati.", None), ("(Abrogato)", None)])
+def test_the_text_that_a_source_strikes_is_no_note_on_its_repeal(text, said):
+    # where the source says nothing of the repeal, the note that the converters give a repealed article is its own text
+    art = _art(68, ["1.", "2."], x=True, note=text)
+    art["c"][0].update(x=True, t=text)
+    for status in ("live", "repealed"):
+        assert RI.act_of(_act([art], status=status)).parts[0][1][(68, 0, 0, 0)][2] == (text if said is None else said)
+    # and a repealed comma of an article that stands, which mostly has no other word
+    art = _art(68, ["1.", "2."])
+    art["c"][0].update(x=True, t=text)
+    assert RI.act_of(_act([art])).parts[0][1][(68, 0, 0, 0)][3] == {(1, 1): text.strip("()") if said is None else said}
+    art["c"][0]["notes"] = ["Comma abrogato dalla l.r. 13/2001, art. 27"]
+    assert RI.act_of(_act([art])).parts[0][1][(68, 0, 0, 0)][3] == {(1, 1): "Comma abrogato dalla l.r. 13/2001, art. 27"}
+
+
+def test_a_note_on_several_articles_says_of_each_its_own_repeal():
+    # l.r. Marche 25/1980, with one note on the law and on each of its articles
+    last, first = "Articoli abrogati dall'art. 74, l.r. 11 dicembre 2001, n. 31.", (
+        "Gli artt. 6, 7, 8, 9, 10, 11, 12, 13, 14 e 15 erano gi\u00e0 stati abrogati dall'art. 19, l.r. 5 settembre 1992, n. 46.")
+    law = {**_act([_art(n, ["1."], x=True, note=f"{last} {first}") for n in (5, 6, 15, 22)], status="repealed"), "status_note": f"{last} {first}"}
+    said = RI.act_of(law)
+    assert said.note == last
+    assert [said.parts[0][1][(n, 0, 0, 0)][2] for n in (5, 6, 15, 22)] == [last, first, first, last]
+    # l.p. Trento 13/1997, in force, has the like on art. 1; a number may have a suffix
+    last, first = "Articolo abrogato dall\u2019art. 37 della l.p. 16 giugno 2022, n. 6.", (
+        "Gli articoli 2, 2 bis, 4, 5, 6, 7, 8 bis e 9 di questa sezione erano stati abrogati dall'art. 151, comma 2 della legge urbanistica provinciale 2008")
+    arts = RI.act_of(_act([_art(n, ["1."], x=True, notes=[f"{last} {first}"]) for n in (1, "2 bis", 3)])).parts[0][1]
+    assert [arts[d][2] for d in ((1, 0, 0, 0), (2, 2, 0, 0), (3, 0, 0, 0))] == [last, first, last]
+
+
 def test_a_note_on_the_law_gives_way_to_the_note_of_the_law_itself():
     # l.r. Puglia 32/1977 went in 1988, and an annex of 1998 repealed it again; the notes on its articles know the second repeal only (#54)
     law = {**_act([_art(3, ["1."], x=True, notes=["Legge abrogata dalla l.r. 28/98, allegato B"])], status="repealed"),
@@ -1018,6 +1072,17 @@ def test_a_repealed_law_whose_note_is_on_a_comma_names_no_repealing_act():
     assert "3 marzo 2010, n. 5" in RI.act_of(law).note
 
 
+def set_up(monkeypatch):
+    """What the runs of the regions set in the tools of the state laws, without a model."""
+    for name in ("HREF_HOOK", "ACT_HOOK", "lead_in", "other_has", "historical", "TAG_COMMA_HOOK", "NAMES_ACT_HOOK", "comma_of", "check", "clean", "extract", "CITING", "IX"):
+        monkeypatch.setattr(RR.R, name, getattr(RR.R, name))
+    monkeypatch.setattr(RR, "REG", RR.REG)
+    monkeypatch.setattr(RR.stix, "load", lambda: {"acts": {}})
+    monkeypatch.setattr(RR.region_index, "load", lambda: {"acts": {}, "src": {}})
+    monkeypatch.setattr(RR.common, "models", lambda: [])
+    RR.setup()
+
+
 @pytest.mark.parametrize("own, counts", [
     ("Il presente articolo \u00e8 stato abrogato dall\u2019art. 14, comma 1, lett. a), numero 1), l.r. 29 marzo 2024, n. 16.", True),
     ("Legge abrogata dalla l.r. n. 7/2023, art. 27", True),
@@ -1027,13 +1092,7 @@ def test_a_repealed_law_whose_note_is_on_a_comma_names_no_repealing_act():
     ("Abrogato.", False)])
 def test_the_note_on_an_article_counts_where_it_names_an_act_as_the_regions_do(own, counts, monkeypatch):
     # l.r. Calabria 38/2001, art. 12: the note of the law is cut before the name of the act (#54)
-    for name in ("HREF_HOOK", "ACT_HOOK", "lead_in", "other_has", "historical", "TAG_COMMA_HOOK", "NAMES_ACT_HOOK", "comma_of", "check", "clean", "CITING", "IX"):
-        monkeypatch.setattr(RR.R, name, getattr(RR.R, name))
-    monkeypatch.setattr(RR, "REG", RR.REG)
-    monkeypatch.setattr(RR.stix, "load", lambda: {"acts": {}})
-    monkeypatch.setattr(RR.region_index, "load", lambda: {"acts": {}, "src": {}})
-    monkeypatch.setattr(RR.common, "models", lambda: [])
-    RR.setup()  # what the runs of the regions set
+    set_up(monkeypatch)
     monkeypatch.setattr(RR.R, "IX", {"acts": {}, "by_dn": {}, "by_kyn": {}, "src": {}})
     law = RI.stix.Act("legge.regionale", "2001-12-24", "38", "", "repealed", "Legge abrogata dall\u2019art. 14, comma 1, lett. a",
                       [("", {(12, 0, 0, 0): (True, {}, own, {})}, 1, 0)])
@@ -1113,8 +1172,6 @@ def test_the_repealing_act_and_its_date(reg, note, date):
     ("Abrogata dalll'art. 19, l.r. 28 dicembre 2023, n. 25.", "2023-12-28", "25"),
     ("La presente legge \u00e8 stata abrogata sia dall'art. 18, l.r. 11 febbraio 1988, n. 6 (a decorrere dal 1\u00b0 gennaio 1988) che dal "
      "primo comma dell'art. 8, l.r. 22 agosto 1989, n. 12.", "1988-02-11", "6"),
-    ("Il presente regolamento \u00e8 stato abrogato dall'art. 8, Reg. 15 marzo 2007, n. 7. Vedi l'art.11 della l.r. 11 maggio 2001, n. 13",
-     "2007-03-15", "7"),
     # a day that is not in the calendar is passed over
     ("Abrogata, a decorrere dal 31 giugno 2011, dall'art. 3, l.r. 3 marzo 2010, n. 5.", "2010-03-03", "5"),
     # but the exception named first is no other repeal: l.r. Liguria 16/1978
@@ -1213,6 +1270,22 @@ def test_a_note_that_names_another_act_gives_no_repealing_act(reg, monkeypatch, 
     assert (RF.repealer(note) or (None,))[0] is None
 
 
+@pytest.mark.parametrize("note, key, later", [
+    # r.r. Puglia 5/2020, art. 10, and l.r. Puglia 1/2002, art. 14
+    ("Comma abrogato dal R.R. 17/2020, la quale a sua volta \u00e8 stato abrogato dal R.R. 6/2021 art.5,comma 1",
+     "regolamento.regionale.puglia:2020-09-21;17", "regolamento.regionale.puglia:2021-07-02;6"),
+    ("\u00e8 stata abrogata dalla l.r. 67/2018, art. 113, comma 1. L'art. 113 della l.r. 67/2018 \u00e8 stato, a sua volta , abrogato dalla "
+     "l.r. 52/2019, art. 25.", "legge.regionale.puglia:2018-12-28;67", "legge.regionale.puglia:2019-11-30;52")])
+def test_the_repeal_of_the_act_that_repealed_is_another_repeal(reg, monkeypatch, note, key, later):
+    acts = [re.match(r"(\w+)\.regionale\.puglia:([\d-]+);(\d+)", k).groups() for k in (key, later)]
+    monkeypatch.setattr(RR, "REG", {"acts": dict.fromkeys((key, later)), "dn": {("puglia", day, n): k for k, (_, day, n) in zip((key, later), acts)},
+                                    "yn": {("puglia", day[:4], n): [k] for k, (_, day, n) in zip((key, later), acts)}})
+    monkeypatch.setattr(RF.F.refs, "IX", {"acts": {k: types.SimpleNamespace(date=day) for k, (_, day, _n) in zip((key, later), acts)}}, raising=False)
+    monkeypatch.setattr(RF, "_REGULATIONS", {})
+    monkeypatch.setattr(RF, "NOTE_REGION", {note: "puglia"})
+    assert RF.repealer(note)[:2] == (key, acts[0][1])
+
+
 def test_a_law_of_another_region_does_not_repeal(reg, monkeypatch):
     # l.r. Umbria 58/1979, "legge Regione Umbria 18 febbraio 2010, n. 4": of that day and number the model has a law of the Abruzzo (#66)
     note = "Abrogazione da: Articolo 2 Comma 1 legge Regione Umbria 18 febbraio 2010, n. 4"
@@ -1240,6 +1313,78 @@ def test_the_repealer_by_number_and_year_and_the_nearest_named(reg, monkeypatch)
                "l.r. 23 novembre 2011, n. 22, le disposizioni")
     monkeypatch.setattr(RF, "NOTE_REGION", {piemonte: "puglia", nearest: "puglia"})
     assert RF.repealer(piemonte)[0] == k and RF.repealer(nearest)[0] == k
+
+@pytest.mark.parametrize("note, key, date", [
+    # "soppresso" for "abrogato": Basilicata 11/1997, Toscana 38/2004, Trentino-Alto Adige 1/2005, Puglia 22/2006
+    ("Articolo soppresso dall'art. 13, comma 2, L.R. 14 luglio 2006, n. 11;", "legge.regionale.basilicata:2006-07-14;11", ""),
+    ("Comma soppresso con l.r. 3 giugno 2008, n. 33, art. 32.", "legge.regionale.toscana:2008-06-03;33", ""),
+    ("Articolo introdotto dall\u2019art. 4, comma 12 della l.r. 23 maggio 2008, n. 3, modificato dall\u2019art. 1, comma 1 della l.r. 11 dicembre "
+     "2009, n. 9 (legge finanziaria) e, successivamente, soppresso dall\u2019art. 2, comma 5 della l.r. 14 dicembre 2011, n. 8.",
+     "legge.regionale.trentino.alto.adige:2011-12-14;8", ""),
+    ("Articolo soppresso dalla l.r. 39/2006, art. 15", "legge.regionale.puglia:2006-12-28;39", ""),
+    # slips and rarer words: Lazio 84/1990, Basilicata 7/2003, Puglia 37/1974, Basilicata 13/1974, Toscana 59/1974, Calabria 18/1996
+    ("Articolo abrogato dall'art. 27, comma 1, della legge regionale 1^ luglio 1996, n. 25.", "legge.regionale.lazio:1996-07-01;25", ""),
+    ("e successivamente abrogato dall\u2019art. 38, comma 2, L.R 15 dicembre 2021, n. 59;", "legge.regionale.basilicata:2021-12-15;59", ""),
+    ("Legge abrogata dalla l.r 65/79, art. 16", "legge.regionale.puglia:1979-10-23;65", ""),
+    ("Legge abrogata dall'articolo 28 della L.R. n. 27 dell\u2019 11 agosto 2015.", "legge.regionale.basilicata:2015-08-11;27", ""),
+    ("[Abrogata con l.r. n. 41 del 1994, art. 19]", "legge.regionale.toscana:1994-05-30;41", ""),
+    ("articolo abrogato tacitamente dall\u2019art. 12 della L.R. 30 gennaio 2001, n. 4", "legge.regionale.calabria:2001-01-30;4", ""),
+    # Sardegna 11/1988, Calabria 10/1998; Toscana 45/1997, with the day it took effect
+    ("Articolo abrogato per effetto della lettera d) del comma 1 dell'art. 40, L.R. 8 agosto 2006, n. 13, a decorrere dalla data di entrata "
+     "in vigore della legge finanziaria regionale per l'anno 2007", "legge.regionale.sardegna:2006-08-08;13", ""),
+    ("Comma precedentemente abrogato per effetto del comma 15 dell'art. 3, l.r. 21 agosto 2006, n. 7", "legge.regionale.calabria:2006-08-21;7", ""),
+    ("Articolo abrogato, a decorrere dal 1\u00b0 gennaio 2026, con l.r. 8 agosto 2025, n. 45 , art. 26.", "legge.regionale.toscana:2025-08-08;45",
+     "2026-01-01"),
+    # a date without a blank beside its month: Puglia 45/1975, Sardegna 10/1993, Toscana 48/1993, Trentino-Alto Adige 22/2015
+    ("Art. abrogato dalla l.r. 11gennaio 1994, n. 3 , art. 7", "legge.regionale.puglia:1994-01-11;3", ""),
+    ("Legge abrogata dall'art. 24, comma 1, legge regionale 29 gennaio1994, n. 2.", "legge.regionale.sardegna:1994-01-29;2", ""),
+    ("Abrogata con R. 1dicembre 1998, n. 89, art. 18", "legge.regionale.toscana:1998-12-01;89", ""),
+    ("Articolo abrogato dall\u2019art. 337, comma 1, della l.r. 3 maggio2018, n. 2.", "legge.regionale.trentino.alto.adige:2018-05-03;2", ""),
+    # a date in figures: Basilicata 39/1981, 29/1988
+    ("legge totalmente abrogata dall'articolo 3 della L.R. n. 16 del 7-09-1992, unitamente alla L.R. 14 agosto 1984, n. 24.",
+     "legge.regionale.basilicata:1992-09-07;16", ""),
+    ("legge totalmente abrogata dall\u2019art. 30 della L.R. 30.7.1996, n. 34;", "legge.regionale.basilicata:1996-07-30;34", ""),
+    # but not the law that made what was repealed with it: Basilicata 51/1981
+    ("legge totalmente abrogata, unitamente allo Statuto approvato con L.R. 23 gennaio 1975, n. 16, dall\u2019art. 39, L.R. 17 febbraio 1993, n. 9.",
+     "legge.regionale.basilicata:1993-02-17;9", ""),
+    # a regulation: Campania r.r. 4/2010, Umbria 23/1999, Liguria r.r. 5/2007, Marche r.r. 8/2003, Puglia r.r. 1/1988, 14/2005, 2/2006,
+    # 5/2021, 10/2011, 9/2012, 3/2015, 1/2002
+    ("Articolo abrogato dall'articolo 22, comma 1 del regolamento regionale 27 luglio 2020, n. 9.", "regolamento.regionale.campania:2020-07-27;9", ""),
+    ("Abrogazione da: Articolo 10 Comma 1 regolamento Regione Umbria 31 marzo 2021, n. 3", "regolamento.regionale.umbria:2021-03-31;3", ""),
+    ("Abrogato dall' art. 50 del R.R. 30 gennaio 2009, n. 2 .", "regolamento.regionale.liguria:2009-01-30;2", ""),
+    ("Abrogato dall'art. 13, r.r. 28 febbraio 2005, n. 1.", "regolamento.regionale.marche:2005-02-28;1", ""),
+    ("Il presente provvedimento \u00e8 stato abrogato dall\u2019art. 13, comma 2, Reg. reg. 12 dicembre 2011, n. 26, decorsi sessanta giorni",
+     "regolamento.regionale.puglia:2011-12-12;26", ""),
+    ("Il presente regolamento \u00e8 stato abrogato dall'art. 17, Reg. 18 dicembre 2007, n. 28.", "regolamento.regionale.puglia:2007-12-18;28", ""),
+    ("Il presente regolamento \u00e8 stato abrogato dall'art. 8, Reg. 15 marzo 2007, n. 7. Vedi l'art.11 della l.r. 11 maggio 2001, n. 13",
+     "regolamento.regionale.puglia:2007-03-15;7", ""),
+    ("Regolamento abrogato dal Reg.Reg. 11/2019, art 41, comma 1.", "regolamento.regionale.puglia:2019-03-28;11", ""),
+    ("Articolo soppresso dall'art. 1 del RR 5/2025", "regolamento.regionale.puglia:2025-07-21;5", ""),
+    ("Regolamento abrogato dal R.R. n.7/2018, art. 19.", "regolamento.regionale.puglia:2018-06-22;7", ""),
+    ("Il presente regolamento \u00e8 stato abrogato dal regolamento regionale n. 15/2014, art. 16.", "regolamento.regionale.puglia:2014-08-01;15", ""),
+    ("Regolamento abrogato dall'art.14, comma 1, del R.R. 7/2024.", "regolamento.regionale.puglia:2024-09-06;7", ""),
+    ("e nuovamente abrogato dal regolamento regionale n. 19 del 13 ottobre 2017", "regolamento.regionale.puglia:2017-10-13;19", "")])
+def test_the_ways_to_write_the_repealing_act(reg, monkeypatch, note, key, date):
+    region, day, number = re.match(r"\w+\.regionale\.([^:]+):([\d-]+);(\d+)", key).groups()
+    # a law and a regulation of the same day and number: the words tell which
+    law, regulation = (f"{kind}.regionale.{region}:{day};{number}" for kind in ("legge", "regolamento"))
+    monkeypatch.setattr(RR, "REG", {"acts": {law: None, regulation: None}, "dn": {(region, day, number): law}, "yn": {(region, day[:4], number): [law]}})
+    monkeypatch.setattr(RF.F.refs, "IX", {"acts": {k: types.SimpleNamespace(date=day) for k in (law, regulation)}}, raising=False)
+    monkeypatch.setattr(RF, "_REGULATIONS", {})
+    monkeypatch.setattr(RF, "NOTE_REGION", {note: region})
+    assert RF.repealer(note)[:2] == (key, date or day)
+    # the index keeps a part of a long note, and that part leads to the same act
+    assert re.search("abroga|soppress", RI.repeal_part("x" * 150 + ". " + note)[:60], re.I)
+
+
+def test_a_regulation_that_is_not_in_the_index_gives_its_day(reg, monkeypatch):
+    note = "Regolamento abrogato dall'art. 66 del R.R. 29 giugno 1999, n. 1."
+    law, other = "legge.regionale.liguria:1999-06-29;1", "regolamento.regionale.liguria:1999-02-11;1"
+    monkeypatch.setattr(RR, "REG", {"acts": {law: None, other: None}, "dn": {("liguria", "1999-06-29", "1"): law}, "yn": {("liguria", "1999", "1"): [law]}})
+    monkeypatch.setattr(RF, "_REGULATIONS", {})
+    monkeypatch.setattr(RF, "NOTE_REGION", {note: "liguria"})
+    assert RF.repealer(note) == (None, "1999-06-29", False)
+
 
 def test_trento_repealers_by_decree_by_name_and_with_the_slip(reg, monkeypatch):
     import types
@@ -1511,6 +1656,25 @@ def test_the_regional_reading_finds_an_article_with_two_suffixes(monkeypatch):
     ctx = RR.R.Ctx({"key": "legge.provinciale.provincia.trento:2006-06-16;3", "date": "2006-06-16"}, 0, {}, set())
     refs = RR.R.extract(ctx, 0, t, [[s, len(raw), f"={key}||"]])
     assert [(r["key"], tuple(r["d"]), r["comma"]) for r in refs] == [(key, (36, 3, 1, 0), (2, 1))] and len(t) == len(raw)
+
+
+@pytest.mark.parametrize("status, articles", [("live", [22, 7]), ("", [22, 12, 7])])
+def test_words_in_square_brackets_cite_nothing_in_a_law_kept_up_to_date(monkeypatch, status, articles):
+    # l.r. Puglia 40/2012, art. 10; a bulletin gives a text as it was made, and strikes nothing
+    key = "legge.regionale.puglia:2012-12-12;40"
+    monkeypatch.setattr(RR.R, "IX", {"acts": {key: None}, "by_dn": {}, "by_kyn": {}})
+    text = "con le risorse di cui all'articolo 22 [o dai proventi di cui all'articolo 12.] e di quelle di cui all'articolo 7"
+    ctx = RR.R.Ctx({"key": key, "date": "2012-12-12", "status": status}, 0, {"n": "Art. 10", "h": "", "c": [{"n": "3.", "t": text}]}, set())
+    assert [r["d"][0] for r in RR.extract(ctx, 0, RR.clean(text), [])] == articles
+
+
+def test_the_runs_of_the_regions_leave_out_the_words_in_square_brackets(monkeypatch):
+    set_up(monkeypatch)
+    monkeypatch.setattr(RR.R, "IX", {"acts": {}, "by_dn": {}, "by_kyn": {}, "src": {}})
+    text = "con le risorse di cui all'articolo 22 [o dai proventi di cui all'articolo 12.] e di quelle di cui all'articolo 7"
+    act = {"key": "legge.regionale.puglia:2012-12-12;40", "date": "2012-12-12", "status": "live"}
+    ctx = RR.R.Ctx(act, 0, {"n": "Art. 10", "h": "", "c": [{"n": "3.", "t": text}]}, set())
+    assert [r["d"][0] for r in RR.R.extract(ctx, 0, RR.R.clean(text), [])] == [22, 7]
 
 
 def test_a_trento_comma_4_bis_1_is_not_comma_4_bis():

@@ -166,8 +166,8 @@ MONTHS = {m: i + 1 for i, m in enumerate(
 
 
 def date_it(day: str, month: str, year: str) -> str | None:
-    """"3", "gennaio", "1980" -> "1980-01-03"; None if the month is not a month."""
-    m = MONTHS.get(month.lower())
+    """"3", "gennaio", "1980" -> "1980-01-03"; None if the month is not a month. In figures it may keep its signs: "7", "-09-", "1992"."""
+    m = MONTHS.get(month.lower()) or int(re.sub(r"\D", "", month) or 0)
     if not m:
         return None
     try:

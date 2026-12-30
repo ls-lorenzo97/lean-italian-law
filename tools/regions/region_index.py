@@ -30,8 +30,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "state"))
 import common  # noqa: E402
 import index as stix  # noqa: E402  (tools/state/index.py)
 import cite  # noqa: E402  (tools/cite.py)
+import own_notes  # noqa: E402
 
 INDEX = os.path.join(common.MODEL, "index.pkl")
+REPEAL_REVIEWS = os.path.join(common.ROOT, "data", "region-repeal-reviews.json")
 
 
 def region_of(key: str) -> str:
@@ -76,8 +78,9 @@ _ASIDE = re.compile(
     r"|\be\s+successivamente\s+abrogat[oa]\b"
     # of the law that repealed this one: "dalla legge regionale 9 agosto 1991, n. 35, a sua volta abrogata dall'articolo 30 ..." (l.r.
     # Lazio 25/1986), "1° luglio 1996, n. 25, successivamente abrogata dall'articolo 43 ..." (l.r. Lazio 48/1978), "anche quest'ultima
-    # abrogata dall'art. 33 ..." (l.r. Lazio 9/1974)
-    r"|\ba\s+sua\s+volta\s+(?:[a-z]+\s+)?abrogat\w+|(?<=\d),\s+(?:successivamente|anche\s+quest['\u2019]ultima)\s+abrogata\b"
+    # abrogata dall'art. 33 ..." (l.r. Lazio 9/1974), "la quale a sua volta è stato abrogato ..." (r.r. Puglia 5/2020, art. 10)
+    r"|\ba\s+sua\s+volta\s*,?\s+(?:(?:\u00e8\s+)?[a-z]+\s+)?abrogat\w+"
+    r"|(?<=\d),\s+(?:successivamente|anche\s+quest['\u2019]ultima)\s+abrogata\b"
     # of one article: "L'art. 15 è da intendersi abrogato dall'art. 14 ..." (l.r. Puglia 29/1990)
     r"|(?<=[.;]\s)l['\u2019]\s*(?:art\.|articolo)\s*\d+(?:\s+(?:bis|ter|quater))?\s+(?:del\s[^;]{0,120}?)?(?:\u00e8|era)\s[^.;]{0,40}?abrogat\w+", re.I)
 
@@ -85,15 +88,20 @@ _ASIDE = re.compile(
 # words between the repeal and the act: "abrogata, unitamente alle sue successive modifiche ed integrazioni, dall'art. 72"; "abrogata a
 # decorrere dalla data del 1 ottobre 2002 per il personale ..., ai sensi dell'articolo 43" (#66)
 _BETWEEN = (r"abrogat[oaie]\s*(?:\([^)]{1,80}\)|,?\s*(?:unitamente|insieme|salvo|a\s+decorrere|a\s+far\s+(?:data|tempo)|con\s+(?:effetto|decorrenza)|"
-            r"a\s+partire|dalla\s+data|dal(?:l['’]|\s+)\d|in\s+modo\s+indiretto|(?:im|es)plicitamente|totalmente)\b(?:(?!\.\s+(?!in\s+base)[A-Z]|\bin\s+base\s+al?\s)[^;]){0,260}?),?\s*(?<!\bprevisto\s)(?:")
+            r"a\s+partire|dalla\s+data|dal(?:l['’]|\s+)\d|in\s+modo\s+indiretto|(?:im|es)plicitamente|tacitamente|totalmente)\b(?:(?!\.\s+(?!in\s+base)[A-Z]|\bin\s+base\s+al?\s)[^;]){0,260}?),?\s*(?<!\bprevisto\s)(?:")
 _ART = r"(?=(?:artt?\.|articol|(?:\w+\s+)?comma|allegat|numer|lett|l\.|legge|combinato))"
 AFTER_WORDS = [re.compile(_BETWEEN + by + ")" + _ART, re.I) for by in (
     r"(?:dall|ai\s+sensi\s+dell|per\s+effetto\s+dell|in\s+base\s+alle\s+disposizioni\s+dell)['’]\s*|(?:dal|dalla|dallo|dai|dagli|ai\s+sensi\s+del(?:la)?|per\s+(?:il|effetto\s+del))\s+",
     r"di\s+cui\s+all['’]\s*")]
+# "Articolo abrogato, a decorrere dal 1° gennaio 2026, con l.r. 8 agosto 2025, n. 45" (Toscana)
+AFTER_WORDS.append(re.compile(r"abrogat[oaie]\s*,?\s*a\s+decorrere\s+dal[^;.,]{0,40},\s*con\s+(?=l\.)", re.I))
 
 
 def on_the_repeal(note: str) -> str:
-    """A note with the words on another repeal blanked out, at the same length (#66)."""
+    """A note with the words on another repeal blanked out, at the same length (#66). Where it has no other word for the repeal,
+    "Articolo soppresso dall'art. 13, comma 2, L.R. 14 luglio 2006, n. 11" (l.r. Basilicata 11/1997) is read as "abrogato"."""
+    if not re.search(r"abroga", note, re.I):
+        note = re.sub(r"\bsoppress(?=[oaie]\b)", " abrogat", note, flags=re.I)
     first = re.search(r"\babrogat", note, re.I)
     # only after the repeal itself: "Ad esclusione dell'articolo 18, i restanti articoli sono stati abrogati, ... dalla l.r. 36/1997"
     return _ASIDE.sub(lambda m: "_" * len(m.group(0)) if m.start() > first.start() else m.group(0), note)
@@ -112,7 +120,7 @@ def repeal_part(note: str) -> str:
     t = on_the_repeal(note or "")
     # nor "l.r. 4 giugno 1996, n. 18, che ha abrogato, dalla data di costituzione del coordinamento ..., la l.r. 12 maggio 1982, n. 18"
     hits = (sorted((m for p in (_REPEALED_BY, *AFTER_WORDS) for m in p.finditer(t)), key=lambda m: m.start())
-            or list(re.finditer(r"abrogat(?!iv)", t, re.I)))  # not "fermi restando gli effetti abrogativi"
+            or list(re.finditer(r"abrogat(?!iv)|\babrogazione\s+da:", t, re.I)))  # not "fermi restando gli effetti abrogativi"
     if len(note or "") > 150 and hits:
         return note[max(0, hits[-1].start() - 30):]
     return note
@@ -198,8 +206,35 @@ def merged_heading(arts: list, nums: set) -> bool:
     return False
 
 
+# what a source writes in the place of a repealed text: "Abrogato.", "(Articolo abrogato dalla l.r. 12/2004)", "(Omissis)"
+_IN_ITS_PLACE = re.compile(r"\W*(?:(?:(?:articol[oi]|art\.|comm[ai])\s+)?(?:abrogat|soppress)[oaie]\b|omissis\b|$)", re.I)
+
+
+def in_its_place(text: str) -> str:
+    """The text of a repealed article or comma where it speaks of the repeal, and "" for the provision's own words, which a
+    source keeps struck through or in brackets: "[Il comma 2 dell'articolo 2 della l.r. 34/2003 è abrogato." (l.r. Lazio 9/2005,
+    art. 68) does not say who repealed that article."""
+    return text if _IN_ITS_PLACE.match(text) else ""
+
+
+# "Articoli abrogati dall'art. 74, l.r. 11 dicembre 2001, n. 31. Gli artt. 6, 7, 8, 9, 10, 11, 12, 13, 14 e 15 erano già stati abrogati
+# dall'art. 19, l.r. 5 settembre 1992, n. 46.", on l.r. Marche 25/1980 and on each of its articles
+_SOME_BEFORE = re.compile(r"(?:^|(?<=[.;]\s))gli\s+(?:artt\.|articoli)\s+(\d[\d\s,ebistrqua]{0,120}?)\s+(?:di\s+quest[ao]\s+\w+\s+)?"
+                          r"erano\s+(?:già\s+)?stati\s+abrogati\b", re.I)
+
+
+def its_own(note: str, d=None) -> str:
+    """What a note on several articles says of the one with the number d, or of the law: without the earlier repeal of some of
+    them, or that repeal alone where d is one."""
+    m = _SOME_BEFORE.search(note)
+    if not m:
+        return note
+    some = {tuple(common.desig("Art. " + n.strip())) for n in re.split(r",|\be\b", m.group(1))}
+    return note[m.start():] if d and tuple(d) in some else note[:m.start()].strip()
+
+
 def act_of(a: dict):
-    law = a.get("status_note") or ""
+    law = its_own(a.get("status_note") or "")
     number, year = str(a["number"]), a["date"][:4]
     if a["status"] == "repealed" and any(of_another_law(s, number, year) for s in statements(law)):
         law = " ".join(s for s in statements(law) if repeals_the_article(s, number, year)) or law
@@ -211,6 +246,10 @@ def act_of(a: dict):
     for p in a["parts"]:
         arts = []
         for x in p["articles"]:
+            if x.get("note") and x["c"] and (x["c"][0].get("t") or "").startswith(x["note"]):
+                x = {**x, "note": in_its_place(x["note"])}  # the converters give a repealed article without a note its own text
+            d = common.desig_of(x)
+            x = {**x, "note": its_own(x.get("note") or "", d), "notes": [its_own(n, d) for n in x.get("notes") or []]}
             if a["status"] == "repealed":  # all its articles are gone, marked or not
                 x = {**x, "note": repeal_part(article_repeal(x, law, number, year))}
             elif x.get("x"):
@@ -224,8 +263,8 @@ def act_of(a: dict):
             # "5 ter)": a comma number with a bracket for the dot
             x["c"] = [{**c, "n": re.sub(r"\)\s*$", ".", c["n"])} if re.match(r"^\d+(?:\s*[a-z]+)?\s*\)\s*$", c.get("n") or "") else c
                       for c in x["c"]]
-            arts.append({**x, "d": common.desig_of(x)})
-        am = stix.article_map(arts)
+            arts.append({**x, "d": d})
+        am = stix.article_map(arts, lambda c: c["t"] if c.get("notes") else in_its_place(c.get("t") or ""))
         if a["status"] == "repealed":  # over the lines on its commi, which the map takes for the last step of a repeal
             said = {}
             for x in arts:  # of two articles with one number, the one with a note
@@ -368,26 +407,40 @@ def sardegna_repeals(a: dict) -> dict:
     return {**a, "parts": parts}
 
 
-def normalise() -> None:
-    """Rewrite the Sardegna file as its brackets and notes say (idempotent)."""
-    path = os.path.join(common.MODEL, "sardegna.jsonl.gz")
-    if not os.path.exists(path):
-        return
-    n = 0
-    with gzip.open(path, "rt", encoding="utf-8") as f, gzip.open(path + ".tmp", "wt", encoding="utf-8") as o:
-        for line in f:
-            if not line.strip():
-                continue
-            a = json.loads(line)
-            b = sardegna_repeals(a)
-            n += b != a
-            o.write(json.dumps(b, ensure_ascii=False) + "\n")
-    os.replace(path + ".tmp", path)
-    print("sardegna:", n, "laws read again from their brackets and notes")
+def repeal_reviews() -> tuple:
+    """What a reading of the repealing acts found (data/region-repeal-reviews.json): the laws that were repealed, {key: note},
+    also where the repeal leaves some articles or waits for an event, with "" for a law that stands whatever its note says; and
+    the articles that were repealed while their source keeps the text, {key: {(number, suffix): note}}."""
+    with open(REPEAL_REVIEWS, encoding="utf-8") as f:
+        doc = json.load(f)
+    articles = defaultdict(dict)
+    for r in doc["articles"]:
+        articles[r["target"]][tuple(r["article"])] = r["note"]
+    whole = {r["target"]: r["note"] for kind in ("whole", "partial", "conditional") for r in doc[kind]}
+    return {**whole, **{r["target"]: "" for r in doc["stands"]}}, dict(articles)
+
+
+def normalise(whole: dict, articles: dict) -> None:
+    """Rewrite the model file of each Region as the brackets and the notes of its source say (idempotent)."""
+    for path in common.models():
+        region, changed = os.path.basename(path)[:-len(".jsonl.gz")], {}
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            for i, line in enumerate(f):
+                if line.strip():
+                    a = json.loads(line)
+                    b = own_notes.read(sardegna_repeals(a) if region == "sardegna" else a, whole, articles.get(a["key"]))
+                    b = own_notes.struck(b) if region == "basilicata" else b
+                    if b != a:
+                        changed[i] = json.dumps(b, ensure_ascii=False) + "\n"
+        if changed:
+            with gzip.open(path, "rt", encoding="utf-8") as f, gzip.open(path + ".tmp", "wt", encoding="utf-8") as o:
+                o.writelines(changed.get(i, line) for i, line in enumerate(f))
+            os.replace(path + ".tmp", path)
+            print(f"{region}: {len(changed)} laws read again from their notes")
 
 
 def main() -> None:
-    normalise()
+    normalise(*repeal_reviews())
     ix = build()
     with open(INDEX + ".tmp", "wb") as f:
         pickle.dump({**ix, "acts": {k: tuple(a) for k, a in ix["acts"].items()}}, f, protocol=pickle.HIGHEST_PROTOCOL)

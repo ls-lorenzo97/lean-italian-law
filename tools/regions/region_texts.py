@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "state"))
 import common  # noqa: E402
+import own_notes  # noqa: E402
 import region_refs  # noqa: E402
 import texts as T  # noqa: E402  (tools/state/texts.py)
 import textchecks  # noqa: E402  (tools/textchecks.py)
@@ -113,10 +114,23 @@ def strip_brackets(t: str) -> str:
     return STATE_STRIP(t.replace("\u00ad", ""))
 
 
+STATE_COMMI = T.commi_read
+
+
+def commi_read(art: dict) -> list:
+    """The commi in force, with a sign in the place of each letter that the source strikes with square brackets (own_notes.py)."""
+    out = []
+    for (c, words), places in zip(STATE_COMMI(art), own_notes.struck_words(art)):
+        for start, end in places:
+            words = words[:start] + own_notes.STRUCK * (end - start) + words[end:]
+        out.append((c, words))
+    return out
+
+
 def setup() -> None:
     region_refs.setup()
     T.IX = region_refs.R.IX
-    T.done_by, T.species, T.listed, T.strip_brackets = done_by, species, listed, strip_brackets
+    T.done_by, T.species, T.listed, T.strip_brackets, T.commi_read = done_by, species, listed, strip_brackets, commi_read
 
 
 def main() -> None:

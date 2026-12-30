@@ -63,24 +63,35 @@ REPEAL_REVIEWS = os.path.join(common.ROOT, "data", "region-repeal-reviews.json")
 # A missing article or comma counts as a fault only once read and confirmed: a regional source may
 # drop a repealed provision instead of keeping a stub, and the reading tells the two apart.
 GATED = ("article-missing", "comma-missing")
-_MONTHS = "|".join(common.MONTHS)
-_DATE = re.compile(rf"(\d{{1,2}})[°º]?\s+({_MONTHS})\s+(\d{{4}})", re.I)
-_REG_LAW = re.compile(rf"(?:(?:l\.\s?)?r\.|\breg\.|legge\s+regionale|legge\s+(?:della\s+)?regione\s+[^\d,;]{{2,30}}?|l\.\s?p\.|legge\s+provinciale)\s*(\d{{1,2}})[°º]?\s+({_MONTHS})\s+(\d{{4}})\s*,?\s*n[.,]?\s*(\d+)", re.I)
+_MONTHS = "|".join(common.MONTHS) + r"|[./-]\s*\d{1,2}\s*[./-]"  # "L.R. n. 16 del 7-09-1992", "L.R. 30.7.1996, n. 34" (Basilicata)
+# a source may leave out the blank beside the month: "l.r. 11gennaio 1994, n. 3" (Puglia), "l.r. 3 maggio2018, n. 2" (Trentino-Alto Adige)
+_DATE = re.compile(rf"(\d{{1,2}})[°º]?\s*({_MONTHS})\s*(\d{{4}})", re.I)
+_REG_LAW = re.compile(rf"(?:(?:l\.\s?)?r\.|\bl\.\s?r\b|\breg\.|legge\s+regionale|legge\s+(?:della\s+)?regione\s+[^\d,;]{{2,30}}?|l\.\s?p\.|legge\s+provinciale)"
+                      rf"\s*(\d{{1,2}})[°º^]?\s*({_MONTHS})\s*(\d{{4}})\s*,?\s*n[.,]?\s*(\d+)", re.I)
 # "l.r. n. 16 del 17 settembre 2020" (Calabria)
-_REG_NUM_DATE = re.compile(rf"(?:l\.\s?r\.|legge\s+regionale)\s*n\.\s*(\d+)\s+del\s+(\d{{1,2}})[°º]?\s+({_MONTHS})\s+(\d{{4}})", re.I)
-_REG_SHORT = re.compile(r"\bl\.\s?r\.\s*(?:n\.\s*)?(\d+)\s*/\s*(\d{4}|\d{2})\b", re.I)
+_REG_NUM_DATE = re.compile(rf"(?:l\.\s?r\.|legge\s+regionale)\s*n\.\s*(\d+)\s+del(?:l['’])?\s*(\d{{1,2}})[°º]?\s*({_MONTHS})\s*(\d{{4}})", re.I)
+_REG_SHORT = re.compile(r"\bl\.\s?r\.?\s*(?:n\.\s*)?(\d+)\s*/\s*(\d{4}|\d{2})\b", re.I)
 # "abrogata dal comma 1 dell'articolo 2 della legge regionale 13 del 2005" (Piemonte), "del regolamento
-# regionale 2 del 2001"
-_REG_NUM_DEL = re.compile(r"\b(legge|regolamento)\s+regionale\s+(?:n\.\s*)?(\d+)\s+del\s+(\d{4})\b", re.I)
+# regionale 2 del 2001", "con l.r. n. 41 del 1994" (Toscana)
+_REG_NUM_DEL = re.compile(r"\b(legge\s+regionale|l\.\s?r\.|regolamento\s+regionale)\s*(?:n\.\s*)?(\d+)\s+del\s+(\d{4})\b", re.I)
+# a regulation: "del regolamento regionale 27 luglio 2020, n. 9" (Campania), "regolamento Regione Umbria 31 marzo 2021, n. 3", "r.r.
+# 28 febbraio 2005, n. 1" (Marche), "Reg. reg. 12 dicembre 2011, n. 26", "Reg. 18 dicembre 2007, n. 28", "RR 5/2025", "regolamento
+# regionale n. 19 del 13 ottobre 2017" (Puglia)
+_RR = r"(?:\br\.\s?r\.|\brr\b|\breg\.(?:\s?reg\.)?|\bregolamento\s+(?:regionale|(?:della\s+)?regione\s+[^\d,;]{2,30}?))\s*"
+_RR_DATE = re.compile(rf"{_RR}(?P<d>\d{{1,2}})[°º^]?\s*(?P<m>{_MONTHS})\s*(?P<y>\d{{4}})\s*,?\s*n[.,]?\s*(?P<n>\d+)"
+                      rf"|{_RR}n\.\s*(?P<n2>\d+)\s+del(?:l['’])?\s*(?P<d2>\d{{1,2}})[°º]?\s*(?P<m2>{_MONTHS})\s*(?P<y2>\d{{4}})", re.I)
+_RR_SHORT = re.compile(rf"{_RR}(?:n\.\s*)?(\d+)\s*/\s*(\d{{4}}|\d{{2}})\b", re.I)
 _REPEAL = re.compile(r"abroga[tz]\w*\s*(?:,\s*)?(?:(?:l['’]\s*)?articolo\s+|(?:il\s+)?comma\s+)?"
-                     r"(?:(?:sia\s+)?(?:dal{2,3}|ai\s+sensi\s+dell|per\s+effetto\s+d[ae]ll)['’](?!\s*abrogazione)|(?:con|da|dal|dalla|dallo|dai|dagli|ai\s+sensi\s+d\w*)(?=\W|l\.))"
+                     r"(?:(?:sia\s+)?(?:dal{2,3}|ai\s+sensi\s+dell|per\s+effetto\s+d[ae]ll)['’](?!\s*abrogazione)|(?:con|da|dal|dalla|dallo|dai|dagli|ai\s+sensi\s+d\w*)(?=\W|l\.)"
+                     # "Articolo abrogato per effetto della lettera d) del comma 1 dell'art. 40, L.R. 8 agosto 2006, n. 13" (Sardegna)
+                     r"|per\s+effetto\s+del(?:la\s+lettera|\s+comma)\b)"
                      # Trento's slip: "Articolo abrogato dell'art. 119 e allegato A, lettera j) della l.p. 7 agosto 2006, n. 5"
                      r"|\babrogat[oaie]\s+dell['’]\s*art"
                      r"|\babrogat[oaie]\s+per\s+il\s+combinato\s+disposto\s+d", re.I)  # "degli artt. 35 e 36, l.r. 30 novembre 2023, n. 19"
 # "abrogata parzialmente dall'art. 1 ... della L.R. 17 marzo 2000, n. 17 e integralmente dall'art. 2 della L.R. 14 maggio 2013";
 # "Abrogata implicitamente dall'art. 8, l.r. 24 ottobre 1978, n. 19, che ha abrogato la l.r. 11/1975 ed esplicitamente dall'art. 1, l.r. ..."
 _WHOLLY = re.compile(r"\bed?\s+(?:in\s+seguito\s+)?(?:integral|total|intera|esplicita)mente\s+da(?:ll['’]|l\s+|lla\s+)", re.I)
-_DAY = re.compile(rf"\b(\d{{1,2}})[°º]?\s+({_MONTHS})\s+(\d{{4}})", re.I)
+_DAY = re.compile(rf"\b(\d{{1,2}})[°º]?\s*({_MONTHS})\s*(\d{{4}})", re.I)
 _HAS_REPEALED = re.compile(r"\bha\s+abrogato\s+(?:la\s+presente\s+legge|il\s+presente\s+(?:articolo|regolamento))\b", re.I)
 # Trento's decrees of the President: "abrogati dall'art. 39 del d.p.p. 1 ottobre 2008, n. 42-149/Leg",
 # "dal d.p.g.p. 26 gennaio 1987, n. 1-41/Legisl."
@@ -158,9 +169,14 @@ def named_after(note: str, start: int, near: int):
     tn = _TN_DECREE.search(note, start)
     tl = _TN_NAMED.search(note, start)
     nd = _REG_NUM_DATE.search(note, start)
-    found = sorted((x.start(), i, x) for i, x, room in ((0, m, near), (0, nd, near), (1, y, near), (2, z, near + 50), (3, a, near), (4, tn, near), (5, tl, near))
-                   if x and x.start() - start < room)
+    rd = _RR_DATE.search(note, start)
+    rs = _RR_SHORT.search(note, start)
+    found = sorted((x.start(), i, x) for i, x, room in ((-1, rd, near), (0, m, near), (0, nd, near), (1, y, near), (1, rs, near), (2, z, near + 50),
+                                                        (3, a, near), (4, tn, near), (5, tl, near)) if x and x.start() - start < room)
     for _, i, x in found:
+        if i == -1:  # a regulation, before "reg." or the second "r." of its words is taken for a law's
+            date = common.date_it(x["d"] or x["d2"], x["m"] or x["m2"], x["y"] or x["y2"])
+            return regulation_key(NOTE_REGION.get(note), date, x["n"] or x["n2"]), date, False
         if i == 0:
             day, month, year, number = x.groups() if x.re is _REG_LAW else (*x.groups()[1:], x.group(1))
             date = common.date_it(day, month, year)
@@ -172,15 +188,15 @@ def named_after(note: str, start: int, near: int):
         if i == 1 and note in NOTE_REGION:
             # "Legge abrogata dalla l.r. 28/98, allegato B" (Puglia): the year and number, in the note's own Region
             year = x.group(2) if len(x.group(2)) == 4 else ("19" if int(x.group(2)) > 30 else "20") + x.group(2)
-            k = region_refs.regional_key(NOTE_REGION[note], None, year, x.group(1))
+            k = regulation_key(NOTE_REGION[note], year, x.group(1)) if x.re is _RR_SHORT else region_refs.regional_key(NOTE_REGION[note], None, year, x.group(1))
             if k:
                 return k, F.refs.IX["acts"][k].date, False
         if i == 2 and note in NOTE_REGION:
             region = NOTE_REGION[note]
-            if x.group(1).lower() == "legge":
-                k = region_refs.regional_key(region, None, x.group(3), x.group(2))
-            else:
+            if x.group(1).lower().startswith("regolamento"):
                 k = regulation_key(region, x.group(3), x.group(2))
+            else:
+                k = region_refs.regional_key(region, None, x.group(3), x.group(2))
             if k:
                 return k, F.refs.IX["acts"][k].date, False
         if i == 4:
@@ -206,14 +222,14 @@ NOTE_REGION = {}  # a note -> the Region of the acts that carry it, when only on
 _REGULATIONS = {}
 
 
-def regulation_key(region: str, year: str, number: str):
-    """A regional regulation by its year and number, when one has them."""
+def regulation_key(region: str, when: str, number: str):
+    """A regional regulation by its number and its year, or its whole date, when one has them."""
     if not _REGULATIONS:
         for k in region_refs.REG["acts"]:
             m = re.match(r"regolamento\.regionale\.([^:]+):(\d{4})[^;]*;(\d+)$", k)
             if m:
                 _REGULATIONS.setdefault(m.groups(), []).append(k)
-    ks = _REGULATIONS.get((region, year, str(number)), [])
+    ks = [k for k in _REGULATIONS.get((region, when[:4], str(number)), []) if f":{when}" in k]
     return ks[0] if len(ks) == 1 else None
 
 

@@ -32,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "state"))
 import common  # noqa: E402
+import own_notes  # noqa: E402
 import region_index  # noqa: E402
 import refs as R  # noqa: E402  (tools/state/refs.py)
 import index as stix  # noqa: E402  (tools/state/index.py)
@@ -694,6 +695,20 @@ def clean(t: str) -> str:
 
 
 STATE_CLEAN = R.clean
+
+
+def extract(ctx, ci: int, t: str, tags: list) -> list:
+    """The references of a comma but for those in words that the source strikes: one that keeps its texts up to date leaves what was
+    repealed or annulled in its place, in square brackets. A bulletin gives a text as it was made, and strikes nothing."""
+    refs = STATE_EXTRACT(ctx, ci, t, tags)
+    if ctx.act.get("status") != "live":
+        return refs
+    if not hasattr(ctx, "struck"):
+        ctx.struck = own_notes.struck_words(ctx.art)
+    return [r for r in refs if not any(start <= r["item"][0] < end for start, end in ctx.struck[ci])]
+
+
+STATE_EXTRACT = R.extract
 _KNOWN = ("live", "repealed", "lapsed", "repeal-listed")
 
 
@@ -747,7 +762,7 @@ def setup() -> None:
     R.TAG_COMMA_HOOK = tag_comma
     R.NAMES_ACT_HOOK = names_act
     R.comma_of = comma_of
-    R.check, R.clean = check, clean
+    R.check, R.clean, R.extract = check, clean, extract
     # a law whose status the source does not give (an original text) is read too: its findings are
     # kept apart by tools/regions/region_findings.py ("status not given")
     R.CITING = ("live", "repeal-listed", "")

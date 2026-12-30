@@ -83,7 +83,6 @@ import RegionGen.Targets.Shard080
 import RegionGen.Targets.Shard081
 import RegionGen.Targets.Shard082
 import RegionGen.Targets.Shard083
-import RegionGen.Targets.Shard084
 import RegionGen.Statuses
 import RegionGen.ActRefs.Shard000
 import RegionGen.ActRefs.Shard001
@@ -161,8 +160,6 @@ import RegionGen.ActRefs.Shard072
 import RegionGen.ActRefs.Shard073
 import RegionGen.ActRefs.Shard074
 import RegionGen.ActRefs.Shard075
-import RegionGen.ActRefs.Shard076
-import RegionGen.ActRefs.Shard077
 import RegionGen.Text.Shard000
 import RegionGen.Text.Shard001
 import RegionGen.Text.Shard002
