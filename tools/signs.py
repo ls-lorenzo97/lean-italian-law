@@ -1,9 +1,9 @@
 """Signs that a source sends in another code.
 
 Normattiva and the Gazzetta Ufficiale send a few signs of some texts in the code of another machine, and they arrive as control
-characters: the "°" of "legge 1° marzo 1986, n. 64" in acts of 1988-1997, and the marks of windows-1252 ("dell’art. 115",
-"“farista”", "articolo 114–terdecies") in some of 2003-2012. A reader that expects the sign misses the reference. Every
-converter puts them right as it writes the model (tools/state/parse.py, write_model of the Regions).
+characters: the "°" of "legge 1° marzo 1986, n. 64" in acts that are mostly of 1987-1997, and the marks of windows-1252
+("dell’art. 115", "“farista”", "articolo 114–terdecies") in a few, mostly of 2002-2012. A reader that expects the sign misses
+the reference. Every converter puts them right as it writes the model (tools/state/parse.py, write_model of the Regions).
 
 put_right(text)   the text with these signs put right, one for one: the places of the links in it still hold
 

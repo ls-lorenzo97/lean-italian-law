@@ -2566,6 +2566,10 @@ import RegionGen
 #print axioms RegionGen.Targets.DL77_1989_03_04.p0_wf
 #print axioms RegionGen.Targets.DL77_1989_03_04.missing_exact
 #print axioms RegionGen.Targets.DL77_1989_03_04.repealed_exact
+#print axioms RegionGen.Targets.DL120_1989_04_01.p0_wf
+#print axioms RegionGen.Targets.DL120_1989_04_01.p1_wf
+#print axioms RegionGen.Targets.DL120_1989_04_01.missing_exact
+#print axioms RegionGen.Targets.DL120_1989_04_01.repealed_exact
 #print axioms RegionGen.Targets.DL227_1989_06_13.p0_wf
 #print axioms RegionGen.Targets.DL227_1989_06_13.missing_exact
 #print axioms RegionGen.Targets.DL227_1989_06_13.repealed_exact
@@ -60055,6 +60059,12 @@ import RegionGen
 #print axioms RegionGen.Targets.L291_1988_07_26.repealed_exact
 #print axioms RegionGen.Targets.L291_1988_07_26.commaMissing_exact
 #print axioms RegionGen.Targets.L291_1988_07_26.commaRepealed_exact
+#print axioms RegionGen.Targets.L340_1988_08_01.p0_wf
+#print axioms RegionGen.Targets.L340_1988_08_01.t0_aligned
+#print axioms RegionGen.Targets.L340_1988_08_01.missing_exact
+#print axioms RegionGen.Targets.L340_1988_08_01.repealed_exact
+#print axioms RegionGen.Targets.L340_1988_08_01.commaMissing_exact
+#print axioms RegionGen.Targets.L340_1988_08_01.commaRepealed_exact
 #print axioms RegionGen.Targets.L327_1988_08_03.p0_wf
 #print axioms RegionGen.Targets.L327_1988_08_03.missing_exact
 #print axioms RegionGen.Targets.L327_1988_08_03.repealed_exact
