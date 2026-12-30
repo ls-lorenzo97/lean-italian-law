@@ -13,7 +13,6 @@ decreto.del.presidente.della.repubblica:1955-03-19;520,live,Riorganizzazione cen
 decreto.del.presidente.della.repubblica:1955-04-27;547,repealed,Norme per la prevenzione degli infortuni sul lavoro.
 decreto.del.presidente.della.repubblica:1955-06-10;854,repealed,Decentramento dei servizi dell'Alto Commissariato per l'igiene e la sanita' pubblica.
 decreto.del.presidente.della.repubblica:1955-06-10;987,repealed,Decentramento di servizi del Ministero dell'agricoltura e delle foreste.
-decreto.del.presidente.della.repubblica:1955-06-28;630,repealed,Decentramento dei servizi del Commissariato per il turismo.
 decreto.del.presidente.della.repubblica:1956-01-07;164,repealed,Norme per la prevenzione degli infortuni sul lavoro nelle costruzioni.
 decreto.del.presidente.della.repubblica:1956-01-11;16,repealed,Ordinamento delle carriere degli impiegati civili dello Stato.
 decreto.del.presidente.della.repubblica:1956-01-11;17,repealed,Statuto degli impiegati civili dello Stato.
@@ -607,6 +606,7 @@ decreto.presidente.provincia.provincia.trento:2026-11-09;64,live,"Regolamento di
 legge.costituzionale:1948-02-26;5,live,Statuto speciale per il Trentino-Alto Adige.
 legge.costituzionale:1963-01-31;1,live,Statuto speciale della Regione Friuli-Venezia Giulia.
 legge.provinciale.provincia.bolzano:1988-08-10;29,,Concessione di contributi per il miglioramento qualitativo di esercizi affittacamere.
+legge.provinciale.provincia.bolzano:1988-10-27;41,,Riorganizzazione dei servizi di tutela dell'ambiente e del lavoro.
 legge.provinciale.provincia.bolzano:1988-11-16;47,,Modifiche di leggi provinciali in materia di edilizia abitativa agevolata.
 legge.provinciale.provincia.bolzano:1988-11-17;48,,Norme per l'esercizio delle funzioni in materia di distribuzione dei farmaci e vigilanza sulle farmacie.
 legge.provinciale.provincia.bolzano:1988-12-05;53,,"Autorizzazione di maggiori spese a carico dell'esercizio finanziario 1988 per interventi di emergenza nelle zone colpite dalle calamita' naturali o avversita' atmosferiche dell'estate 1988, nonche' per l'attivita' di pronto intervento con eliambulanze."
@@ -653,7 +653,6 @@ legge.provinciale.provincia.trento:1962-05-02;7,repealed,Trattamento di missione
 legge.provinciale.provincia.trento:1962-08-29;11,repealed,Istituzione dell'Istituto trentino di cultura
 legge.provinciale.provincia.trento:1962-08-29;9,repealed,"Modifica della legge provinciale 9 agosto 1957, n. 4 concernente il trattamento di quiescenza dei medici condotti, loro vedove e loro orfani, già iscritti al fondo pensioni medici comunali della Venezia Tridentina istituito con legge tirolese 27 dicembre 1909, B.L.P. n. 4, ex 1910"
 legge.provinciale.provincia.trento:1963-08-23;8,repealed,Ordinamento degli uffici e statuto del personale della Provincia di Trento
-legge.provinciale.provincia.trento:1963-09-09;10,repealed,Assicurazione contro gli infortuni a favore degli alunni delle scuole pre-elementari e dell'obbligo scolastico della provincia di Trento
 legge.provinciale.provincia.trento:1964-03-02;2,repealed,Ordinamento urbanistico della provincia di Trento
 legge.provinciale.provincia.trento:1964-11-27;14,repealed,Istituzione del Museo tridentino di scienze naturali
 legge.provinciale.provincia.trento:1966-01-19;5,repealed,"Miglioramenti a favore del personale provinciale pensionato a carico dei fondi provinciali e dei medici condotti, loro vedove e orfani, iscritti al fondo pensioni medici comunali della Venezia Tridentina istituito con legge tirolese 27 dicembre 1909, B.L.P. n. 4, ex 1910"
@@ -731,7 +730,6 @@ legge.provinciale.provincia.trento:1980-05-26;13,repealed,Nuovo assetto retribut
 legge.provinciale.provincia.trento:1980-05-29;14,repealed,Provvedimenti per il risparmio energetico e l'utilizzazione delle fonti alternative di energia
 legge.provinciale.provincia.trento:1980-07-22;22,repealed,Ordinamento delle guide alpine nella provincia autonoma di Trento
 legge.provinciale.provincia.trento:1980-08-18;25,repealed,Disciplina della programmazione di sviluppo
-legge.provinciale.provincia.trento:1980-08-18;26,repealed,"Modifiche alla legge provinciale 6 novembre 1978, n. 44, concernente norme per la tutela ed il ricupero degli insediamenti storici"
 legge.provinciale.provincia.trento:1980-09-01;30,repealed,Norme concernenti l'esercizio di funzioni già svolte da enti pubblici a carattere nazionale operanti in materia assistenziale
 legge.provinciale.provincia.trento:1980-12-06;33,repealed,Disciplina del servizio sanitario provinciale
 legge.provinciale.provincia.trento:1980-12-15;35,live,Determinazione delle quote aggiunte di famiglia e disposizioni varie in materia di personale
@@ -741,7 +739,6 @@ legge.provinciale.provincia.trento:1981-04-13;5,repealed,Corresponsione di accon
 legge.provinciale.provincia.trento:1981-04-13;6,repealed,Istituzione del servizio statistica della Provincia di Trento
 legge.provinciale.provincia.trento:1981-07-20;10,live,Nuove norme in materia di comprensori nella provincia di Trento
 legge.provinciale.provincia.trento:1981-07-27;12,repealed,"Norme per il superamento di situazioni emarginanti sopportate da persone con difficoltà psichiche, fisiche e sensoriali"
-legge.provinciale.provincia.trento:1981-08-14;15,repealed,Disposizioni in materia di nomine di organismi collegiali
 legge.provinciale.provincia.trento:1981-08-18;16,repealed,Disposizioni in materia di catalogazione del patrimonio bibliografico del Trentino ed istituzione del catalogo bibliografico trentino
 legge.provinciale.provincia.trento:1981-08-31;17,repealed,Interventi organici in materia di agricoltura
 legge.provinciale.provincia.trento:1981-11-16;23,repealed,"Disciplina degli esercizi alberghieri, degli esercizi di affittacamere e dell'ospitalità turistica familiare"
@@ -790,7 +787,6 @@ legge.provinciale.provincia.trento:1986-09-01;27,live,"Disposizioni concernenti 
 legge.provinciale.provincia.trento:1986-11-04;29,repealed,Interventi a favore dell'edilizia scolastica
 legge.provinciale.provincia.trento:1986-12-16;33,repealed,"Interventi a favore delle aziende forestali pubbliche e norme integrative della legge provinciale 23 novembre 1978, n. 48 e della legge provinciale 31 ottobre 1977, n. 30"
 legge.provinciale.provincia.trento:1987-01-20;3,live,Disposizioni per la formazione del bilancio annuale e pluriennale della Provincia autonoma di Trento (legge finanziaria)
-legge.provinciale.provincia.trento:1987-01-26;6,repealed,Provvedimenti urgenti in materia di edilizia abitativa
 legge.provinciale.provincia.trento:1987-04-21;7,live,Disciplina delle linee funiviarie in servizio pubblico e delle piste da sci
 legge.provinciale.provincia.trento:1987-05-18;9,repealed,Norme concernenti l'utilizzo di sacchetti e contenitori in genere da usare in commercio
 legge.provinciale.provincia.trento:1987-06-08;10,live,Norme concernenti inquadramenti nel ruolo unico provinciale e disposizioni in materia di personale
@@ -810,7 +806,6 @@ legge.provinciale.provincia.trento:1988-01-04;2,repealed,Norme di recepimento de
 legge.provinciale.provincia.trento:1988-01-19;4,live,Disposizioni per la formazione del bilancio annuale e pluriennale della Provincia autonoma di Trento (legge finanziaria)
 legge.provinciale.provincia.trento:1988-03-17;10,live,Sostegno alla cooperazione per lo sviluppo
 legge.provinciale.provincia.trento:1988-05-06;18,repealed,Ordinamento dei parchi naturali
-legge.provinciale.provincia.trento:1988-05-06;19,repealed,"Modifica dell'art. 5 della legge provinciale 10 agosto 1978, n. 30 come modificato dall'art. 1 della legge provinciale 23 giugno 1986, n. 15 concernente servizi di mensa"
 legge.provinciale.provincia.trento:1988-07-06;21,live,Proroga della durata di utenze d'acqua pubblica per piccole derivazioni
 legge.provinciale.provincia.trento:1988-07-25;22,live,Modifica al testo unico delle leggi provinciali concernenti la tutela dell'ambiente dagli inquinamenti
 legge.provinciale.provincia.trento:1988-07-25;23,repealed,Norme concernenti aspettative e permessi degli impiegati provinciali e degli enti pubblici eletti consiglieri regionali e amministratori locali ed altre disposizioni relative al personale e all'organizzazione degli uffici
@@ -881,7 +876,6 @@ legge.provinciale.provincia.trento:1993-09-10;27,live,Norme in materia di insegn
 legge.provinciale.provincia.trento:1993-11-02;28,repealed,Norme in materia di polizia locale
 legge.provinciale.provincia.trento:1993-11-02;29,live,Attuazione della delega in materia di Università degli studi di Trento e disposizioni in materia di alta formazione musicale e artistica
 legge.provinciale.provincia.trento:1993-11-08;31,live,Disciplina dei percorsi per la circolazione fuoristrada dei veicoli a motore
-legge.provinciale.provincia.trento:1993-11-08;33,repealed,"Ulteriori modificazioni alla legge provinciale 22 gennaio 1973, n. 4 concernente ""Norme di integrazione alle provvidenze statali per i ciechi civili"" ed altre disposizioni in materia socio-assistenziale"
 legge.provinciale.provincia.trento:1993-11-15;36,live,Norme in materia di finanza locale
 legge.provinciale.provincia.trento:1993-11-29;37,live,Istituzione registro provinciale donatori di midollo osseo e interventi aggiuntivi di assistenza sanitaria
 legge.provinciale.provincia.trento:1993-12-10;39,repealed,Disposizioni per la formazione del bilancio annuale 1994 e pluriennale 1994-1996 della Provincia autonoma di Trento (legge finanziaria)
@@ -935,7 +929,6 @@ legge.provinciale.provincia.trento:2001-03-22;3,live,Misure collegate con la man
 legge.provinciale.provincia.trento:2001-12-19;10,live,"Disciplina dell'agricoltura sociale, delle strade del vino, delle strade dei sapori, delle strade del vino e dei sapori, delle strade dei fiori, del pescaturismo e dell'ittiturismo"
 legge.provinciale.provincia.trento:2001-12-31;11,live,Disposizioni per la formazione del bilancio annuale 2002 e pluriennale 2002-2004 della Provincia autonoma di Trento (legge finanziaria)
 legge.provinciale.provincia.trento:2002-02-19;1,live,Misure collegate con la manovra di finanza pubblica per l'anno 2002
-legge.provinciale.provincia.trento:2002-02-19;3,repealed,"Interventi a sostegno degli allievi frequentanti scuole ad indirizzo pedagogico - metodologico steineriano associate alla Federazione delle scuole Rudolf Steiner in Italia. Modifica alla legge provinciale 9 novembre 1990, n. 29 (Norme in materia di autonomia delle scuole, organi collegiali e diritto"
 legge.provinciale.provincia.trento:2002-03-12;4,live,Nuovo ordinamento dei servizi educativi per la prima infanzia
 legge.provinciale.provincia.trento:2002-03-13;5,repealed,Disciplina dell'amministrazione dei beni di uso civico
 legge.provinciale.provincia.trento:2002-05-15;7,live,Disciplina degli esercizi alberghieri ed extra-alberghieri e promozione della qualità della ricettività turistica
@@ -959,7 +952,6 @@ legge.provinciale.provincia.trento:2004-12-22;13,live,Disposizioni in materia di
 legge.provinciale.provincia.trento:2005-02-10;1,live,Disposizioni per la formazione del bilancio annuale 2005 e pluriennale 2005-2007 della Provincia autonoma di Trento (legge finanziaria)
 legge.provinciale.provincia.trento:2005-03-11;3,live,"Disposizioni in materia di agricoltura, di foreste, di commercio, di turismo, di industria e di energia"
 legge.provinciale.provincia.trento:2005-03-15;4,live,Azioni ed interventi di solidarietà internazionale della Provincia autonoma di Trento
-legge.provinciale.provincia.trento:2005-03-15;5,live,Disposizioni urgenti in materia di istruzione e formazione
 legge.provinciale.provincia.trento:2005-06-14;6,live,Nuova disciplina dell'amministrazione dei beni di uso civico
 legge.provinciale.provincia.trento:2005-06-27;8,live,Promozione di un sistema integrato di sicurezza e disciplina della polizia locale
 legge.provinciale.provincia.trento:2005-07-28;12,repealed,"Partecipazione delle istituzioni locali e delle professioni sanitarie per la realizzazione delle politiche per la salute e modificazioni della legge provinciale 1 aprile 1993, n. 10 (Nuova disciplina del servizio sanitario provinciale)"
@@ -1391,7 +1383,6 @@ legge.regionale.basilicata:1996-09-02;43,live,DISCIPLINA NELLA RICERCA E COLTIVA
 legge.regionale.basilicata:1996-09-09;45,live,Assestamento del bilancio di previsione per l’ esercizio 1996
 legge.regionale.basilicata:1996-09-09;48,live,Piante organiche del personale del consiglio e della giunta regionale
 legge.regionale.basilicata:1996-11-11;56,live,"Interpretazione autentica del comma 4, dell'art. 4, della l.r. 29.8.1985, n. 32"
-legge.regionale.basilicata:1996-12-02;58,live,"Modifiche alla l.r. 25 gennaio 1993, n. 5 relativa a: nuova disciplina degli interventi per lo sviluppo della ricettivita' turistica e dei servizi complementari connessi"
 legge.regionale.basilicata:1996-12-02;59,live,Norme per la tutela sanitaria delle attività sportive
 legge.regionale.basilicata:1996-12-23;63,live,"""Istituzione del servizio idrico integrato. Delimitazione<br />dell'unico ambito ottimale e disciplina delle forme e dei modi di cooperazione<br /> fra gli Enti Locali"""
 legge.regionale.basilicata:1997-01-21;6,live,DISCIPLINA DEI CENTRI DI ATTIVITA' MOTORIE
@@ -1478,7 +1469,6 @@ legge.regionale.basilicata:2005-01-27;5,live,DISPOSIZIONI PER LA FORMAZIONE DEL 
 legge.regionale.basilicata:2005-03-01;22,live,"""DISCIPLINA DEGLI ORGANI AMMINISTRATIVI E DI TUTELA DELL'ARTIGIANATO DELLA REGIONE BASILICATA"""
 legge.regionale.basilicata:2006-02-02;1,live,DISPOSIZIONI PER LA FORMAZIONE DEL BILANCIO DI PREVISIONE ANNUALE E PLURIENNALE DELLA REGIONE BASILICATA - LEGGE FINANZIARIA 2006
 legge.regionale.basilicata:2006-06-20;9,live,MODIFICA ALLA LEGGE REGIONALE N. 22/1998 E ALLA LEGGE REGIONALE N. 9/2004 SUL TRASPORTO PUBBLICO LOCALE ED AVVIO DELLE PROCEDURE DI GARA
-legge.regionale.basilicata:2006-07-14;11,live,RIFORMA E RIORDINO DEGLI ENTI ED ORGANISMI SUBREGIONALI
 legge.regionale.basilicata:2006-08-04;18,live,ASSESTAMENTO DEL BILANCIO DI PREVISIONE PER L'ESERCIZIO FINANZIARIO 2006 E DEL BILANCIO PLURIENNALE PER IL TRIENNIO 2006/2008
 legge.regionale.basilicata:2006-11-13;28,live,DISCIPLINA DEGLI ASPETTI FORMATIVI DEL CONTRATTO DI APPRENDISTATO
 legge.regionale.basilicata:2007-01-30;1,live,Disposizioni per la formazione del Bilancio di Previsione Annuale e Pluriennale della Regione Basilicata – Legge Finanziaria 2007
@@ -1539,7 +1529,6 @@ legge.regionale.basilicata:2018-11-16;35,live,"NORME DI ATTUAZIONE DELLA PARTE I
 legge.regionale.basilicata:2018-11-16;37,live,MISURE STRAORDINARIE PER CONTRASTARE L’EMERGENZA CINGHIALI IN BASILICATA
 legge.regionale.basilicata:2018-11-30;46,live,DISPOSIZIONI IN MATERIA DI RANDAGISMO E TUTELA DEGLI ANIMALI DA COMPAGNIA O DI AFFEZIONE
 legge.regionale.basilicata:2018-12-05;52,live,TERZA VARIAZIONE AL BILANCIO DI PREVISIONE PLURIENNALE 2018-2020
-legge.regionale.basilicata:2019-03-13;4,live,ULTERIORI DISPOSIZIONI URGENTI IN VARI SETTORI D’INTERVENTO DELLA REGIONE BASILICATA
 legge.regionale.basilicata:2021-03-03;7,live,SCIOGLIMENTO DEL CONSORZIO INDUSTRIALE DELLA PROVINCIA DI POTENZA E COSTITUZIONE DELLA SOCIETÀ AREE PRODUTTIVE INDUSTRIALI BASILICATA S.P.A.
 legge.regionale.basilicata:2021-07-26;29,live,"DISCIPLINA DELLE MODALITÀ E DELLE PROCEDURE DI ASSEGNAZIONE DELLE CONCESSIONI DI GRANDI DERIVAZIONI IDROELETTRICHE IN BASILICATA E DETERMINAZIONE DEL CANONE IN ATTUAZIONE DELL’ARTICOLO 12 DEL DECRETO LEGISLATIVO 16 MARZO 1999, N. 79 (ATTUAZIONE DELLA DIRETTIVA 96/92/CE RECANTE NORME COMUNI PER IL ME"
 legge.regionale.basilicata:2021-12-13;58,live,DISPOSIZIONI IN MATERIA SANITARIA
@@ -1728,7 +1717,6 @@ legge.regionale.calabria:2008-04-21;9,live,"Istituzione del Parco Marino Regiona
 legge.regionale.calabria:2008-06-13;15,live,"Provvedimento Generale di tipo ordinamentale e finanziario (collegato alla manovra di finanza regionale per l’anno 2008 ai sensi dell’art. 3, comma 4, della legge regionale 4 febbraio 2002, n. 8."
 legge.regionale.calabria:2008-07-18;24,live,"Norme in materia di autorizzazione, accreditamento, accordi contrattuali e controlli delle strutture sanitarie e socio-sanitarie pubbliche e private."
 legge.regionale.calabria:2008-08-08;25,live,Costituzione Società per azioni in house «Portanova».
-legge.regionale.calabria:2008-08-14;29,live,Norme per orientare e sostenere il consumo dei prodotti agricoli regionali.
 legge.regionale.calabria:2008-10-16;31,repealed,Interventi regionali in materia di sostegno alle vittime della criminalità e in materia di usura
 legge.regionale.calabria:2008-12-29;42,live,Misure in materia di energia elettrica da fonti energetiche rinnovabili.
 legge.regionale.calabria:2009-01-15;1,live,Ulteriori disposizioni in materia sanitaria.
@@ -1751,7 +1739,6 @@ legge.regionale.calabria:2010-08-11;21,repealed,Misure straordinarie a sostegno 
 legge.regionale.calabria:2010-08-11;22,live,Misure di razionalizzazione e riordino della spesa pubblica regionale.
 legge.regionale.calabria:2010-08-11;23,live,"Assestamento del bilancio di previsione della Regione Calabria per l'esercizio finanziario 2010 e del bilancio pluriennale 2010-2012 a norma dell'articolo 22 della legge regionale 4 febbraio 2002, n. 8."
 legge.regionale.calabria:2010-09-24;24,repealed,"Norme per la pubblicità della situazione patrimoniale dei Consiglieri regionali, degli Assessori non Consiglieri, dei Sottosegretari e dei soggetti indicati nell’articolo 15 della legge 5 luglio 1982, n. 441."
-legge.regionale.calabria:2010-10-29;25,live,"Modifica alla legge regionale 11 agosto 2010, n. 21 «Misure straordinarie a sostegno dell'attività edilizia finalizzata al miglioramento della qualità del patrimonio edilizio residenziale»."
 legge.regionale.calabria:2010-12-29;34,live,"Provvedimento generale recante norme di tipo ordinamentale e procedurale (collegato alla manovra di finanza regionale per l'anno 2011). Articolo 3, comma 4, della legge regionale n. 8/2002."
 legge.regionale.calabria:2011-03-07;7,live,Istituzione dell'Agenzia regionale per i beni confiscati alle organizzazioni criminali in Calabria.
 legge.regionale.calabria:2011-04-06;12,live,"Modifiche ed integrazioni alla legge regionale 29 dicembre 2010, n. 34."
@@ -1789,7 +1776,6 @@ legge.regionale.calabria:2015-12-31;40,live,"Modifiche ed integrazioni alla legg
 legge.regionale.calabria:2016-02-12;5,live,Modifiche alle leggi regionali n. 10/2000 e n. 66/2012 e gestione transitoria degli acquedotti rurali.
 legge.regionale.calabria:2016-11-08;31,live,"Norme per l’utilizzo dei lavoratori socialmente utili, di pubblica utilità ed ex articolo 7 D.lgs. n. 469/1997 nel bacino regionale calabrese."
 legge.regionale.calabria:2016-12-27;41,live,Istituzione della Riserva naturale regionale delle Valli Cupe
-legge.regionale.calabria:2016-12-27;43,live,Provvedimento generale recante norme di tipo ordinamentale e procedurale (Collegato alla manovra di finanza regionale per l’anno 2017).
 legge.regionale.calabria:2016-12-27;44,live,Legge di stabilità regionale 2017.
 legge.regionale.calabria:2017-02-01;1,live,Potenziamento dei servizi di emergenza nelle aree montane.
 legge.regionale.calabria:2017-11-07;42,live,Differimento dei termini di conclusione delle procedure di liquidazione di enti pubblici previsti da disposizioni di leggi regionali.
@@ -1802,7 +1788,6 @@ legge.regionale.calabria:2018-10-02;37,live,"Modifiche alla legge regionale 31 d
 legge.regionale.calabria:2018-12-21;46,live,"Riconoscimento della legittimità dei debiti fuori bilancio del Consiglio regionale della Calabria ai sensi dell’articolo 73, comma 1, lettera e), del decreto legislativo 23 giugno 2011, n. 118, come modificato e integrato dal decreto legislativo 10 agosto 2014, n. 126."
 legge.regionale.calabria:2018-12-21;47,live,Provvedimento generale recante norme di tipo ordinamentale e procedurale (Collegato alla manovra di finanza regionale per l’anno 2019).
 legge.regionale.calabria:2018-12-21;48,live,Legge di stabilità regionale 2019.
-legge.regionale.calabria:2018-12-28;50,live,"Interventi di modifica alla legge regionale 11 agosto 2010, n. 21 (Misure straordinarie a sostegno dell’attività edilizia finalizzata al miglioramento della qualità del patrimonio edilizio residenziale)."
 legge.regionale.calabria:2019-05-31;13,live,"Rideterminazione della misura degli assegni vitalizi diretti, indiretti e di reversibilità e adeguamento al d.l. n. 174/2012."
 legge.regionale.calabria:2019-08-05;33,live,"Riconoscimento della legittimità dei debiti fuori bilancio di cui alla lettera a), comma 1, dell’articolo 73 del decreto legislativo 23 giugno 2011, n. 118."
 legge.regionale.calabria:2019-11-25;47,live,"Modifiche alla legge regionale 16 maggio 2013, n. 24 e principi generali per la costituzione dell’Agenzia regionale Sviluppo Aree Industriali."
@@ -1817,7 +1802,6 @@ legge.regionale.calabria:2022-12-01;42,live,Riordino del sistema dei controlli i
 legge.regionale.calabria:2022-12-16;46,live,Istituzione del Parco marino regionale Secca di Amendolara.
 legge.regionale.calabria:2022-12-16;47,live,Istituzione della Riserva naturale Foce del fiume Mesima.
 legge.regionale.calabria:2022-12-23;50,live,Legge di stabilità regionale 2023.
-legge.regionale.calabria:2023-02-24;7,live,"Modifiche alla legge regionale 23 luglio 2003, n. 11 (Disposizioni per la bonifica e la tutela del territorio rurale. Ordinamento dei Consorzi di Bonifica)."
 legge.regionale.calabria:2023-04-18;15,live,Istituzione della Riserva naturale regionale del Vergari.
 legge.regionale.calabria:2023-05-24;22,live,Norme in materia di aree protette e sistema regionale della biodiversità.
 legge.regionale.calabria:2023-05-26;24,live,"Interventi normativi sulle leggi regionali n. 19/1986, n. 28/1986, n. 7/1996, n. 19/2002, n. 15/2006, n. 22/2010, n. 45/2012, n. 2/2013, n. 24/2013, n. 30/2016, n. 9/2018, n. 5/2021, n. 8/2023, n. 9/2023 e disposizioni normative."
@@ -1832,104 +1816,57 @@ legge.regionale.campania:1972-03-24;4,repealed,Disciplina della funzione di cont
 legge.regionale.campania:1972-08-05;5,live,"Determinazione delle indennità spettanti ai Consiglieri regionali della Campania, ai componenti della Giunta e degli uffici consiliari in relazione alle funzioni esercitate, in attuazione dell'art. 20, numero 21, dello Statuto Regionale"
 legge.regionale.campania:1972-08-05;6,live,Funzionamento dei gruppi consiliari
 legge.regionale.campania:1973-10-31;17,repealed,Contributo della Regione per opere di edilizia scolastica
-legge.regionale.campania:1973-11-16;19,repealed,"Provvidenze per costruzione, ampliamento, arredamento e rinnovo di arredamento degli esercizi alberghieri e degli impianti turistici complementari della Regione Campania"
-legge.regionale.campania:1973-11-16;20,repealed,Concessione di contributo a fondo perduto alle imprese artigiane della Campania
 legge.regionale.campania:1973-11-19;22,repealed,Provvidenze a favore delle Cooperative Artigiane di Garanzia
 legge.regionale.campania:1973-11-19;23,repealed,"Finanziamenti regionali per la costruzione, ampliamento e completamento di impianti per lo smaltimento dei rifiuti solidi urbani"
-legge.regionale.campania:1974-01-02;1,repealed,Concessione di prestiti di conduzione a tasso agevolato in agricoltura
 legge.regionale.campania:1974-01-14;3,repealed,Istituzione delle Comunità Montane in Campania
 legge.regionale.campania:1974-01-19;7,live,"Trattamento assistenziale, previdenziale e di quiescenza del personale dipendente dalla Regione"
 legge.regionale.campania:1974-03-16;11,repealed,Prima normativa sullo stato giuridico e sul trattamento economico del personale dipendente dalla Regione Campania
 legge.regionale.campania:1974-07-15;25,repealed,Modifiche alla legge regionale n. 5 del 5 agosto 1972 - Indennità spettanti ai Consiglieri regionali della Campania
-legge.regionale.campania:1974-07-22;27,repealed,Interventi regionali nel settore della bonifica integrale
-legge.regionale.campania:1974-07-22;28,repealed,Piano regionale di riforestazione e di bonifica montana
-legge.regionale.campania:1974-07-22;29,repealed,Interventi a favore dell'ortoflorifrutticoltura
-legge.regionale.campania:1974-07-22;30,repealed,Piano regionale di sviluppo delle infrastrutture rurali
-legge.regionale.campania:1974-07-22;31,repealed,Prestiti a tasso agevolato per lo sviluppo della meccanizzazione in agricoltura
 legge.regionale.campania:1974-08-09;35,live,Sovvenzioni a favore delle Associazioni professionali dei coltivatori diretti e dei loro istituti di patronato
 legge.regionale.campania:1974-08-20;42,repealed,Finanziamento del programma di interventi per la balneazione 1974.
-legge.regionale.campania:1974-08-20;44,repealed,Interventi a favore delle aziende agricole colpite da calamità naturali
-legge.regionale.campania:1974-09-04;46,repealed,Concessione di prestiti di conduzione a tasso agevolato in agricoltura
-legge.regionale.campania:1974-11-09;60,repealed,Interventi a favore della cooperazione agricola
-legge.regionale.campania:1974-11-09;63,repealed,Istituzione di botteghe scuola nel territorio della Regione Campania
-legge.regionale.campania:1974-11-09;64,repealed,Istituzione del titolo di maestro artigiano e dell'albo dei maestri artigiani della Campania
-legge.regionale.campania:1975-01-10;1,repealed,Concessione di contributi per favorire la razionalizzazione del settore distributivo e lo sviluppo dell'associazionismo economico tra medi e piccoli operatori commerciali
 legge.regionale.campania:1975-01-13;2,repealed,Norme per l'attuazione del diritto allo studio
 legge.regionale.campania:1975-04-01;13,repealed,Disciplina dei mercati all'ingrosso
-legge.regionale.campania:1975-04-28;19,repealed,"Modifiche alla legge regionale 16 novembre 1973, n.20. Concessione di contributo a fondo perduto alle imprese artigiane della Campania"
-legge.regionale.campania:1975-05-06;26,repealed,Norme da osservare nei comuni sforniti di strumenti urbanistici
-legge.regionale.campania:1975-05-14;27,repealed,Contributo per l'anno 1974 al Consorzio Autonomo del Porto di Napoli
 legge.regionale.campania:1975-05-14;29,repealed,Norme sull'ordinamento amministrativo della Regione
 legge.regionale.campania:1975-05-16;30,repealed,Piano di interventi regionali di emergenza per l'anno finanziario 1975
 legge.regionale.campania:1975-05-26;39,live,Concessione di finanziamenti a totale carico della Regione agli Istituti autonomi case popolari della Campania e ai Comuni per l'eliminazione dei danni causati dall'evento calamitoso del 30 e 31 dicembre 1974 agli edifici di edilizia residenziale pubblica in proprietà o in gestione agli IACP della r
-legge.regionale.campania:1975-06-05;46,repealed,Concessione di prestiti di conduzione a tasso agevolato in agricoltura
-legge.regionale.campania:1975-06-05;47,repealed,Concessione di contributi per l'elaborazione dei piani di sviluppo e di adeguamento della rete di vendita
-legge.regionale.campania:1975-06-05;48,repealed,Contributi finanziari e controlli amministrativi nel settore della bonifica
 legge.regionale.campania:1975-06-05;51,live,Provvidenze a favore delle associazioni professionali degli artigiani e dei loro istituti di patronato
-legge.regionale.campania:1975-06-05;52,repealed,"Modifiche e rifinanziamento della legge regionale n. 19 del 16 novembre 1973: provvidenze per costruzione, ampliamento, arredamento e rinnovo di arredamento degli esercizi alberghieri e degli impianti turistici complementari della Regione Campania"
-legge.regionale.campania:1975-06-05;54,repealed,"Integrazione e modifiche alla legge regionale 22 luglio 1974, n. 29: Provvedimenti a favore della bieticoltura"
-legge.regionale.campania:1975-06-05;55,repealed,"Modifiche alla legge regionale 9 novembre 1974, n. 60: ""interventi a favore della cooperazione agricola"
 legge.regionale.campania:1975-06-05;56,repealed,"Modificazioni ed integrazioni alla Legge regionale 28 maggio 1974, n. 20: interventi regionali per manifestazioni e per agevolare ed incrementare la costruzione, l'ampliamento ed il miglioramento di impianti ed attrezzature sportive"
 legge.regionale.campania:1975-06-05;57,live,Interventi regionali per la difesa e conservazione del patrimonio boschivo dagli incendi
 legge.regionale.campania:1975-06-05;60,live,"Asili - nido - Piani 1974 e 1975 - Modifica degli artt. 4, 5 e 23 della legge regionale 4 settembre 1974, n. 48"
 legge.regionale.campania:1975-06-07;70,live,"Norme generali sulla delega delle funzioni amministrative regionali alle Province, ai Comuni e agli altri Enti locali"
-legge.regionale.campania:1976-03-31;8,repealed,"Contributo per l'anno 1975, al Consorzio Autonomo del Porto di Napoli"
 legge.regionale.campania:1976-05-03;10,repealed,"Modifica dell'art. 2 della Legge regionale 20 agosto 1974, n. 42, concernente: decorrenza del prestito quinquennale per il finanziamento del programma di balneazione 1974"
 legge.regionale.campania:1976-05-29;12,repealed,"Modifiche alla Legge regionale 31 ottobre 1973, n. 17, concernente contributi della Regione Campania per opere di edilizia scolastica"
-legge.regionale.campania:1976-09-01;17,repealed,"Modifiche alla legge regionale 9 novembre 1974, n. 64. Istituzione del titolo di maestro artigiano e dell'albo dei maestri artigiani della Campania"
 legge.regionale.campania:1976-09-01;18,repealed,"Rifinanziamento della Legge regionale 26 maggio 1975, n. 40, della Legge regionale 26 maggio 1975, n. 41 e della Legge regionale 5 giugno 1975, n. 59"
-legge.regionale.campania:1976-11-19;28,repealed,"Modifiche alla legge regionale 16 novembre 1973, n. 20. Concessione di contributo a fondo perduto alle imprese artigiane della Campania"
 legge.regionale.campania:1977-01-25;10,live,Normativa per l'affidamento e l'esecuzione delle opere di edilizia scolastica
-legge.regionale.campania:1977-03-04;15,repealed,Concessione di prestiti di conduzione a tasso agevolato in agricoltura
-legge.regionale.campania:1977-03-18;20,repealed,"Determinazione dello standard merceologico minimo del latte, delle percentuali di maggiorazione del prezzo base e norme tecniche di valutazione e controllo, ai finì dell'applicazione della legge 8 luglio 1975, n. 306"
-legge.regionale.campania:1977-07-26;38,repealed,Programma di pronto intervento nel settore della bonifica montana e della riforestazione per l'anno 1977
 legge.regionale.campania:1977-07-30;40,repealed,Normativa per l'esercizio delle funzioni in materia di formazione professionale
 legge.regionale.campania:1977-08-08;42,live,Integrazione delle provvidenze economiche a favore degli affetti dal morbo di Hansen
 legge.regionale.campania:1977-08-25;45,repealed,"Norme provvisorie per l'attuazione delle direttive del Consiglio della C.E.E. nn. 159, 160, 161 del 17 aprile 1972 e n. 268 del 28 aprile 1975, recepite con legge 9 maggio 1975, n. 153 e legge 10 maggio 1976, n. 352"
-legge.regionale.campania:1977-08-25;46,repealed,Agevolazioni per consentire l'accesso al credito alle imprese artigiane ed interventi regionali a favore di nuovi insediamenti artigiani
-legge.regionale.campania:1977-08-30;47,repealed,"Modifiche ed integrazioni alle leggi regionali 22 luglio 1974, n. 29 e 8 novembre 1974, n. 55"
-legge.regionale.campania:1977-08-30;49,repealed,Interventi a favore della cooperazione agricola
-legge.regionale.campania:1977-08-30;55,repealed,Concessione di prestiti di conduzione a tasso agevolato in agricoltura
-legge.regionale.campania:1977-11-11;60,repealed,"Provvidenze regionali per agevolare il credito di esercizio alle imprese artigiane singole, associate e consorziate della Campania"
 legge.regionale.campania:1977-11-19;62,repealed,"Istituzione di corsi di aggiornamento per riconversione delle attività formative destinate al personale docente e non docente occupato in attività di formazione professionale alla data di entrata in vigore della Legge regionale 30 luglio 1977, n. 40"
 legge.regionale.campania:1977-11-19;63,repealed,Secondo programma di valorizzazione dei beni culturali della Regione Campania 1977 - 1979.
 legge.regionale.campania:1977-12-28;70,live,"Modifica dell'art. 2 della legge regionale 20 agosto 1974, n. 42, concernente: decorrenza del prestito quinquennale per il finanziamento del programma di balneazione 1974"
-legge.regionale.campania:1978-01-04;2,repealed,"Modifiche ed integrazioni alle leggi regionali 30 agosto 1977, n.49 e 30 agosto 1977, n. 55 concernenti rispettivamente: Interventi a favore della cooperazione agricola e Concessione di prestiti di conduzione a tasso agevolato in agricoltura"
 legge.regionale.campania:1978-01-04;4,live,"Stipulazione dei mutui autorizzati con le leggi regionali 19 novembre 1973, n. 23, 16 maggio 1975, n. 30 e 1 settembre 1976, n. 18"
 legge.regionale.campania:1978-02-20;8,repealed,"Ente regionale di sviluppo agricolo in Campania. Adeguamento alla normativa della legge 30 aprile 1976, n. 386"
-legge.regionale.campania:1978-06-20;16,repealed,Interventi a favore del Consorzio Autonomo del Porto di Napoli
 legge.regionale.campania:1978-06-28;19,repealed,"Integrazioni e modifiche alla Legge regionale 3 aprile 1974, n. 14, modificata con Legge regionale 17 gennaio 1975, n. 3, nonché alle Leggi regionali 26 maggio 1975, n. 40 e 1° settembre 1976, n. 18 in materia di trasporti pubblici in concessione"
 legge.regionale.campania:1978-07-27;20,repealed,Ordinamento contabile della Regione Campania
-legge.regionale.campania:1978-08-30;26,repealed,Contributo al Comune di Castellammare di Stabia per interventi urgenti di ricostruzione delle sorgenti termali Stabiane ricadenti nell'ambito della concessione mineraria
 legge.regionale.campania:1978-08-30;27,live,"Modifica dell'articolo 2 della legge regionale 20 agosto 1974, n. 42, concernente: decorrenza del prestito quinquennale per il finanziamento del programma di balneazione 1974"
-legge.regionale.campania:1978-08-30;33,repealed,Programma di pronto intervento nel settore della bonifica montana e della riforestazione per l'anno 1978
 legge.regionale.campania:1978-08-30;36,live,"Norme amministrative e finanziarie per il sostegno e l'acceleramento dell'esecuzione di interventi, volti alla ricostruzione e alla rinascita dei Comuni dell'Irpinia e del Sannio colpiti dal sisma del mese di agosto del 1962, in attuazione della legge 5 ottobre 1962, n. 1431 e successive modifiche e"
 legge.regionale.campania:1978-08-30;37,repealed,"Interventi per il sostegno dell'agricoltura nelle zone di montagna e svantaggiate, in applicazione della legge 10 maggio 1976, n. 352"
 legge.regionale.campania:1978-10-16;40,repealed,Istituzione e funzionamento del Consorzio regionale farmaceutico ospedaliero
 legge.regionale.campania:1978-10-16;42,repealed,"Norme sulla soppressione dei Patronati scolastici e relativi Consorzi provinciali della Regione Campania ed attribuzione dei relativi servizi, beni e personale ai Comuni a norma dell'art. 45 del D.P.R. 24 luglio 1977, n. 616."
 legge.regionale.campania:1978-10-31;51,repealed,"Normativa regionale per la programmazione, il finanziamento e la esecuzione di lavori pubblici e di opere di pubblico interesse, snellimento delle procedure amministrative, deleghe e attribuzioni agli Enti locali"
-legge.regionale.campania:1978-11-28;53,repealed,"Modifiche alla legge regionale 19 novembre 1976, n. 28, recante modifiche alla legge regionale 16 novembre 1973, n. 20: Concessione di contributo a fondo perduto alle imprese artigiane della Campania"
-legge.regionale.campania:1978-11-28;54,repealed,"Modifiche ed integrazioni alla legge 25 agosto 1977, n. 46: Agevolazioni per consentire l'accesso al credito alle imprese artigiane ed interventi regionali a favore di nuovi insediamenti artigiani"
 legge.regionale.campania:1978-12-29;61,repealed,"Istituzione di un fondo di solidarietà a favore delle famiglie di cittadini campani appartenenti alle Forze dell'Ordine, deceduti nell' assolvimento delle proprie funzioni, a seguito di atti di terrorismo"
 legge.regionale.campania:1978-12-29;62,repealed,"Incentivazione ai Comuni, ai loro Consorzi ed alle Comunità Montane, per la formazione degli strumenti urbanistici"
-legge.regionale.campania:1979-01-30;10,repealed,Integrazione alla legge regionale: Provvedimenti urgenti per il sostegno alla patata primaticcia
-legge.regionale.campania:1979-01-30;9,repealed,Provvedimenti urgenti per il sostegno della produzione di patata primaticcia
 legge.regionale.campania:1979-02-07;11,live,Istituzione dei Centri dei Servizi Culturali e Sociali della Regione Campania
 legge.regionale.campania:1979-02-07;14,repealed,"Interventi regionali nel quinquennio 1976-80 in materia di industria alberghiera ed impianti turistici complementari, ai sensi della legge 2 maggio 1976, n. 183"
 legge.regionale.campania:1979-05-04;24,repealed,"Modifiche ed integrazioni alla Legge regionale 31 agosto 1973, n. 16 recante norme sulla previdenza dei consiglieri della Regione Campania"
 legge.regionale.campania:1979-05-04;27,repealed,Delega in materia di economia e bonifica montana e difesa del suolo
 legge.regionale.campania:1979-05-29;30,live,Formazione del personale tecnico - parasanitario
-legge.regionale.campania:1979-06-12;32,live,"Modifiche ed integrazioni alla legge regionale 29 dicembre 1978, n. 61 concernente: "" Istituzione di un fondo di solidarietà a favore delle famiglie di cittadini campani appartenenti alle forze dell'ordine, deceduti nell'assolvimento delle proprie funzioni, a seguito di atti di terrorismo"
-legge.regionale.campania:1979-11-21;38,repealed,Incentivi creditizi a favore dell'associazionismo agricolo
-legge.regionale.campania:1979-11-21;39,repealed,Interventi in agricoltura
 legge.regionale.campania:1979-12-12;42,repealed,"Interventi regionali per la costruzione, l'ampliamento, il miglioramento, il completamento e l'acquisto di impianti e attrezzature sportive per la promozione e la diffusione della pratica sportiva"
 legge.regionale.campania:1980-02-01;5,repealed,Contributo all'A.R.O.C. per le spese di convenzionamento con il consorzio croci riunite napoletane per l'espletamento del servizio di pronto soccorso sanitario stradale e trasporto degli infermi
 legge.regionale.campania:1980-03-07;16,repealed,"Attuazione della legge ""Quadrifoglio"" per l'esercizio 1978"
 legge.regionale.campania:1980-04-10;20,live,Disciplina delle tasse sulle concessioni regionali
 legge.regionale.campania:1980-04-24;24,live,"Articolo 14 legge 24 dicembre 1979, n. 650 - Designazione autorità competente a rilasciare l'autorizzazione agli scarichi nelle acque del mare"
-legge.regionale.campania:1980-05-10;32,repealed,Finanziamenti regionali al Consorzio Autonomo del Porto di Napoli
 legge.regionale.campania:1980-05-29;43,live,Norme per la messa a disposizione delle Comunità Montane di personale regionale
-legge.regionale.campania:1980-05-29;44,repealed,"Rifinanziamento e modifiche della legge regionale 5 giugno 1975, n. 52"
 legge.regionale.campania:1980-05-29;45,live,"Istituzione Parco Naturale ""Diecimare"" nel Comune di Cava dei Tirreni in provincia di Salerno"
 legge.regionale.campania:1980-05-29;47,repealed,Acconto sul trattamento di quiescenza e previdenza del personale regionale
 legge.regionale.campania:1980-05-29;54,live,"Delega e sub delega di funzioni regionali ai Comuni, alle Comunità Montane e alle Province e disciplina di provvedimenti legislativi ed amministrativi regionali concernenti le funzioni delegate e sub delegate"
@@ -1939,7 +1876,6 @@ legge.regionale.campania:1980-11-11;68,live,"Integrazione della legge regionale 
 legge.regionale.campania:1980-11-22;71,live,Organizzazione e disciplina del Servizio trasporto infermi e pronto soccorso stradale nella Regione
 legge.regionale.campania:1980-12-03;74,repealed,Norme per la disciplina dell'esercizio venatorio e la protezione della fauna in Campania
 legge.regionale.campania:1980-12-27;79,live,"Normativa regionale per l'attuazione degli interventi della legge 3 aprile 1980, n. 116, per i Comuni colpiti dal sisma dell'agosto 1962"
-legge.regionale.campania:1981-02-04;5,repealed,Interventi urgenti per il sostegno della produzione della patata nell'annata 1980
 legge.regionale.campania:1981-02-06;7,live,Finanziamento straordinario ai Comuni per opere di urbanizzazione ed acquisizione aree
 legge.regionale.campania:1981-02-21;8,live,"Acquisto di prefabbricati destinati a locali per servizi di utilità pubblica e sociale, attività produttive e commerciali, case sparse o rurali"
 legge.regionale.campania:1981-03-17;11,live,Norme in materia di usi civici
@@ -1949,56 +1885,39 @@ legge.regionale.campania:1981-03-17;15,live,Omogeneizzazione del trattamento di 
 legge.regionale.campania:1981-03-17;16,live,Mutui agevolati per la ripresa edilizia nelle zone colpite dal sisma del 23 novembre 1980
 legge.regionale.campania:1981-03-17;18,live,"Integrazioni delle leggi regionali 19 gennaio 1974, n. 7; 9 agosto 1974, n. 37; 28 aprile 1975, n. 22 e 29 maggio 1980, n. 47 concernenti ""trattamento assistenziale, previdenziale e di quiescenza del personale dipendente della Regione Campania"
 legge.regionale.campania:1981-03-17;21,live,Interventi urgenti a sostegno dell'artigianato nelle zone colpite dagli eventi sismici del novembre 1980
-legge.regionale.campania:1981-04-30;28,repealed,"Interventi urgenti nel settore dei mercati all'ingrosso a seguito del sisma del 23 novembre 1980: integrazioni fondo regionale legge regionale 1 aprile 1975, n. 13"
 legge.regionale.campania:1981-04-30;29,repealed,Interventi in favore degli anziani
 legge.regionale.campania:1981-05-04;31,live,"Provvedimenti finanziari per la costruzione, per l'ammodernamento e per la manutenzione straordinaria degli impianti a fune"
 legge.regionale.campania:1981-05-04;34,repealed,Concessione di contributi per favorire la razionalizzazione del settore distributivo e lo sviluppo dell'associazionismo economico tra medi e piccoli operatori commerciali - Delega ai comuni
 legge.regionale.campania:1981-05-04;35,repealed,"Norme per la pianificazione commerciale regionale e concessione di contributi ai comuni per la redazione e la revisione dei piani di sviluppo e di adeguamento della rete di vendita al dettaglio fisso, con le integrazioni per il commercio ambulante e dei piani per i pubblici esercizi"
 legge.regionale.campania:1981-07-07;42,repealed,"Proroga fino al 31 dicembre 1981 della validità delle disposizioni contenute nella legge regionale n.14 del 7 febbraio 1979 concernente: Interventi regionali nel quinquennio 1976-80, in materia di industria alberghiera ed impianti turistici complementari ai sensi della legge 2 maggio 1976, n.183"
-legge.regionale.campania:1981-08-03;52,repealed,Interventi della regione Campania per la tutela e l'incremento dell'apicoltura
-legge.regionale.campania:1981-08-03;53,repealed,Provvedimenti urgenti per il sostegno della produzione delle ciliege
 legge.regionale.campania:1981-08-03;55,live,"Disciplina degli interventi conseguenti a calamità naturali o avversità atmosferiche di carattere eccezionale di cui alla legge 25 maggio 1970, n. 364"
 legge.regionale.campania:1981-08-28;59,live,Normativa di indirizzi per la elaborazione dei piani previsti dalla legge regionale n. 79 del 27 dicembre 1980
-legge.regionale.campania:1981-08-28;60,repealed,Interventi a favore della produzione di tabacchi subtropicali
 legge.regionale.campania:1981-08-28;63,live,Istituzione del Comitato regionale per la vitivinicoltura
 legge.regionale.campania:1981-09-01;65,live,"Disposizioni per l'attuazione della legge regionale 29 maggio 1980, n. 54"
 legge.regionale.campania:1982-01-25;8,repealed,Indennità di presenza ai membri esterni delle Commissioni giudicatrici d'esame per i concorsi banditi dalla Regione Campania
 legge.regionale.campania:1982-02-23;10,live,"Indirizzi programmatici e direttive fondamentali per l'esercizio delle deleghe e sub - deleghe ai sensi dell' art. 1 della legge regionale 1 settembre 1981, n. 65: ""Tutela dei beni ambientali"
 legge.regionale.campania:1982-03-20;14,live,"Indirizzi programmatici e direttive fondamentali relative all' esercizio delle funzioni delegate in materia di urbanistica, ai sensi dell'art. 1 - II comma - della legge regionale 1° settembre 1981, n. 65"
-legge.regionale.campania:1982-03-20;15,repealed,Concorso sugli interessi dovuti per la proroga delle cambiali agrarie rilasciate per prestiti di conduzione contratti nell'annata agraria 1980-1981
 legge.regionale.campania:1982-03-20;17,live,Norme transitorie per le attività urbanistico - edilizie nei Comuni della Regione
-legge.regionale.campania:1982-04-22;23,repealed,"Concorso regionale negli interessi sui prestiti quinquennali a favore delle aziende agricole coltivatori diretti, mezzadri, nonché altri operatori agricoli che abbiano beneficiato dei termini dei pagamenti delle cambiali agrarie per l'annata 1980/81 ai sensi dell'ordinanza del commissario straordina"
 legge.regionale.campania:1982-04-22;25,repealed,"Interventi a favore degli anziani - Modifiche alla legge regionale 30 aprile 1981, n. 29"
-legge.regionale.campania:1982-05-27;29,repealed,"Norme concernenti le Associazioni dei produttori agricoli nella Regione e le relative Unioni in attuazione della legge 20 ottobre 1978, n. 674, sull'associazionismo dei produttori agricoli"
-legge.regionale.campania:1982-08-02;35,repealed,Indirizzi e direttive fondamentali per l'esercizio delle funzioni delegate agli enti locali in materia di botteghe scuola
 legge.regionale.campania:1982-08-02;38,live,"Indirizzi e direttive fondamentali per l'esercizio delle funzioni delegate agli enti locali in materia di commercio ai sensi degli articoli 17 e 18 della legge regionale 29 maggio 1980, n. 54 integrata con legge regionale 1 settembre 1981, n. 65"
-legge.regionale.campania:1982-08-02;40,repealed,"Modificazioni alla legge regionale 30 agosto 1978, n. 37"
 legge.regionale.campania:1982-08-02;42,live,Provvedimenti per l'attuazione del programma agricolo regionale
 legge.regionale.campania:1982-08-03;46,repealed,"Direttive ed indirizzi per l'esercizio delle funzioni amministrative delegate e sub-delegate dalla Regione Campania con Legge 1° settembre 1981, n. 65, in materia di sport"
 legge.regionale.campania:1982-08-03;48,live,Interventi della Regione a favore delle istituzioni di assistenza nei Comuni terremotati
 legge.regionale.campania:1982-08-03;49,repealed,"Modifiche ed integrazioni della Legge regionale 31 ottobre 1978, n. 51 - ulteriori termini per la applicazione dell'art. 22 - norme in materia di accelerazione delle procedure per l'esecuzione di opere pubbliche"
-legge.regionale.campania:1982-08-03;51,repealed,"Modifiche alle leggi regionali 27 ottobre 1978, n. 48 e 3 dicembre 1980, n. 74 recanti norme per l'esercizio dell'attività venatoria"
 legge.regionale.campania:1982-08-30;54,live,Assicurazione contro gli infortuni dei consiglieri regionali
 legge.regionale.campania:1982-09-02;59,live,"Interpretazione autentica, con precisazioni, degli articoli 47, 48, 49 e 52 della legge regionale 31 ottobre 1978, n. 51"
-legge.regionale.campania:1982-11-30;64,repealed,Integrazione di limite di impegno per concorso regionale su operazione di credito agrario di miglioramento
 legge.regionale.campania:1983-01-06;6,repealed,"Disciplina del servizio trasporto degli infermi, degli infortunati e di pronto soccorso"
-legge.regionale.campania:1983-01-07;7,repealed,Attuazione del programma del Fondo europeo di sviluppo regionale fuori quota (stralcio 1981) Regolamento C.E.E. n. 2615/80
 legge.regionale.campania:1983-01-07;9,live,Norme per l'esercizio delle funzioni regionali in materia di difesa del territorio dal rischio sismico
 legge.regionale.campania:1983-01-18;15,live,Individuazione delle aree occorrenti alla realizzazione dei programmi di Edilizia Residenziale
-legge.regionale.campania:1983-01-25;16,repealed,Interventi regionali in materia di servizi di trasporto pubblico locale per viaggiatori
 legge.regionale.campania:1983-02-28;18,live,Attività formative per la professione di Ostetrica
 legge.regionale.campania:1983-06-03;21,live,"Modalità di concessione ed erogazione dei contributi alle imprese danneggiate dal terremoto, di cui all'articolo 22 della legge 14 maggio 1981, n. 219 e successive modifiche ed integrazioni"
 legge.regionale.campania:1983-07-02;23,live,"Istituzione del Consorzio Interregionale per la formazione dei divulgatori agricoli, Abruzzo - Campania - Molise (CIFDA - ACM)"
 legge.regionale.campania:1983-08-23;25,live,Attribuzioni ed esercizio delle Funzioni Amministrative in Materia Veterinaria e riordino dei Servizi Veterinari nell'ambito delle Unità Sanitarie Locali della Regione Campania
 legge.regionale.campania:1983-08-29;26,repealed,Il contributo della Regione Campania a favore dell'Istituto italiano per gli studi filosofici di Napoli
-legge.regionale.campania:1983-08-31;30,repealed,"""Norme per la realizzazione di interventi in materia di bonifica montana e riforestazione"""
 legge.regionale.campania:1983-11-23;33,repealed,"Norme per l'inquadramento nel ruolo del personale della Giunta regionale del personale proveniente dallo Stato e dagli Enti mutualistici e dagli Enti disciolti di cui al D.P.R. n. 616 del 1977, alla L. n. 641 del 1978, alla L. n. 386 del 1974, alla L. n. 833 del 1978"
 legge.regionale.campania:1983-11-25;34,live,"Modifiche alla legge regionale 17 marzo 1981, n. 16 per la concessione dei contributi ai cittadini dei Comuni colpiti dal sisma del 1980 per la costruzione, l'acquisto, il restauro di alloggi"
 legge.regionale.campania:1984-01-19;3,live,Disciplina delle tasse sulle concessioni regionali
-legge.regionale.campania:1984-01-23;5,repealed,"Interventi a favore degli anziani - Modifica della legge regionale 22 aprile 1982, n. 25"
 legge.regionale.campania:1984-03-15;11,live,"Norme per la prevenzione, cura e riabilitazione degli handicaps e per l'inserimento nella vita sociale"
-legge.regionale.campania:1984-03-15;12,repealed,Interventi urgenti e provvidenze a sostegno dell'artigianato e del commercio a seguito del fenomeno del bradisismo a Pozzuoli
-legge.regionale.campania:1984-03-15;13,repealed,"""Modifiche ed integrazioni alla Legge regionale 25 gennaio 1983, n. 16"
 legge.regionale.campania:1984-03-15;15,live,Nuova normativa per la classificazione delle aziende ricettive alberghiere ed all'aria aperta
 legge.regionale.campania:1984-03-29;18,live,Contributo a favore della Stazione Zoologica di Napoli
 legge.regionale.campania:1984-07-09;32,repealed,Istituzione del ruolo speciale della Giunta regionale ad esaurimento del personale della formazione professionale
@@ -2013,64 +1932,50 @@ legge.regionale.campania:1985-01-21;9,repealed,Norme per l'esercizio delle funzi
 legge.regionale.campania:1985-03-08;13,live,Riordino delle funzioni in materia di igiene e sanità pubblica e di vigilanza sulle farmacie
 legge.regionale.campania:1985-03-08;14,live,Disciplina dell'insegnamento dello sci in Campania
 legge.regionale.campania:1985-03-08;18,repealed,Istituzioni dei Centri pilota
-legge.regionale.campania:1985-03-08;19,repealed,"Contributi regionali per il risparmio energetico e l'incentivazione delle energie alternative nell'edilizia ed in agricoltura, industria ed artigianato"
 legge.regionale.campania:1985-04-11;23,repealed,Norme in materia di bonifica integrale
 legge.regionale.campania:1985-04-26;30,repealed,Nuova normativa del diritto allo studio
 legge.regionale.campania:1985-05-06;36,repealed,Scioglimento del Consorzio farmaceutico regionale ospedaliero e provvedimenti conseguenti
 legge.regionale.campania:1985-05-06;38,live,"Sanatoria delle opere abusive - Determinazione dei contributi dovuti ai sensi dell'art. 37 della legge 28 febbraio 1985, n. 47"
-legge.regionale.campania:1985-05-06;40,repealed,"Integrazione dell'articolo 5 della Legge regionale 5 maggio 1979, n. 27: «Delega in materia di economia e bonifica montana e difesa del suolo»"
-legge.regionale.campania:1985-05-06;46,repealed,Interventi a favore degli anziani
 legge.regionale.campania:1985-05-06;47,live,Riordino delle materie trasferite ai sensi della legge 382 del 22 luglio 1975 nel settore dei servizi sociali. Norme di attuazione e organizzazione di spesa
 legge.regionale.campania:1985-05-06;49,repealed,"Interventi in favore di Enti, Istituti, Centri pubblici di ricerca, Dipartimenti universitari, Fondazioni ed Associazioni Culturali di rilevante interesse regionale"
 legge.regionale.campania:1985-05-06;50,live,Contributo della Regione per opere di edilizia scolastica
 legge.regionale.campania:1985-12-13;54,live,Coltivazione di cave e torbiere
-legge.regionale.campania:1985-12-13;55,repealed,"Modifica ed integrazione della Legge regionale 6 maggio 1985, n. 46, concernente: interventi a favore degli anziani"
 legge.regionale.campania:1985-12-28;57,live,"Norme per il trasferimento ai Comuni dei beni e del personale dei centri di educazione permanente, ai sensi dell'art. 47 del DPR 24 luglio 1977, n. 616"
 legge.regionale.campania:1986-03-16;10,repealed,Osservatorio regionale del mercato del lavoro
 legge.regionale.campania:1986-03-16;11,live,Norme per la disciplina delle attività professionali turistiche
 legge.regionale.campania:1986-05-23;14,live,Trasferimento delle Comunità socio - assistenziali Case di Riposo ex ONPI ai Comuni di Cava dei Tirreni e di Torre del Greco
 legge.regionale.campania:1986-06-12;17,live,Norme sull'indennità di fine mandato dei consiglieri regionali della Campania
 legge.regionale.campania:1986-08-13;22,live,Iniziative culturali per i giovani attraverso scambi con Paesi esteri
-legge.regionale.campania:1986-11-29;32,repealed,"Variazione alla Legge regionale 6 maggio 1985, n. 46 e successive modificazioni: «Interventi a favore degli anziani"
 legge.regionale.campania:1986-11-29;34,live,Norme per la revoca dei finanziamenti regionali non attivati nei termini di legge
 legge.regionale.campania:1986-11-29;37,live,Intervento regionale per la realizzazione di impianti idonei a depurare le acque di vegetazione dei frantoi oleari campani
-legge.regionale.campania:1986-12-23;44,repealed,"Finanziamenti regionali al Consorzio autonomo del Porto di Napoli in applicazione del Decreto Legge 11 gennaio 1974, n. 1, convertito in Legge 11 aprile 1974, n. 46"
-legge.regionale.campania:1987-01-02;3,repealed,Disciplina delle competenze in materia di interventi di mercato in agricoltura
 legge.regionale.campania:1987-01-26;9,repealed,Disciplina e coordinamento tariffario dei servizi di trasporto di competenza regionale
 legge.regionale.campania:1987-02-28;11,repealed,Norme per la tenuta degli Albi delle Imprese Artigiane e disciplina delle Commissioni Provinciali e Regionale per l'Artigianato
 legge.regionale.campania:1987-02-28;13,live,"Modifiche ed integrazioni alla Legge Regionale 4 maggio 1979, n. 27 ""Delega in materia di economia e bonifica montana e difesa del suolo"
 legge.regionale.campania:1987-02-28;15,live,"Formazione di centralinisti ciechi ai sensi della Legge 29 marzo 1985, n. 113"
 legge.regionale.campania:1987-04-03;22,live,Criteri per la mobilità del personale di cui all'articolo 1 della Legge regionale n. 32 del 9 luglio 1984
-legge.regionale.campania:1987-04-03;23,repealed,"Utilizzazione e adeguamento delle procedure e delle provvidenze della Legge regionale 28 agosto 1984, n. 40, ai fini del sostegno al ripristino delle attività turistiche danneggiate dalle recenti calamità naturali"
 legge.regionale.campania:1987-05-04;28,live,Provvidenze per lo sviluppo e la promozione dell'artigianato
 legge.regionale.campania:1987-06-26;32,repealed,Contributo della Regione Campania allo Istituto Suor Orsola Benincasa di Napoli
 legge.regionale.campania:1987-08-25;36,live,Norme per la programmazione sanitaria e per il Piano Sanitario Regionale
 legge.regionale.campania:1987-08-25;37,repealed,Riorganizzazione delle strutture turistiche pubbliche in Campania - Istituzione delle Aziende di promozione turistica
-legge.regionale.campania:1987-08-25;38,repealed,Delega alle Province di funzioni amministrative regionali - Istituzione della Consulta regionale per il turismo ed organizzazione delle funzioni regionali di promozione turistica
 legge.regionale.campania:1988-01-07;1,live,Interventi in materia di tossicodipendenze e di alcoolismo
 legge.regionale.campania:1988-04-14;8,live,"Legge regionale 8 marzo 1985, n. 13 - Integrazioni e modifiche delle norme concernenti il funzionamento di Commissioni, Collegi e Comitati"
 legge.regionale.campania:1988-06-27;15,live,Science Park e Parco Museo regionale della scienza - Costituzione del Comitato tecnico per l'elaborazione del progetto di fattibilità
 legge.regionale.campania:1988-08-12;17,live,"Disciplina delle competenze, della composizione e del funzionamento del Comitato Regionale contro l'Inquinamento Atmosferico della Campania (CRIAC) in attuazione dell'art. 101 del DPR 24 luglio 1977, n. 616"
 legge.regionale.campania:1989-08-25;11,live,Finanziamento dell'attività del Comitato Regionale per il Servizio radiotelevisivo
 legge.regionale.campania:1989-08-25;15,repealed,Nuovo ordinamento amministrativo del Consiglio regionale
-legge.regionale.campania:1989-08-25;18,repealed,"Modifiche ed integrazione della L.R. 2 agosto 1982, n. 42, concernente: provvedimenti per l'attuazione del programma agricolo regionale"
 legge.regionale.campania:1989-10-18;21,repealed,Interventi a favore degli anziani
 legge.regionale.campania:1989-11-16;23,repealed,Stato giuridico e trattamento economico del personale per il triennio 1985-1987
 legge.regionale.campania:1990-02-06;4,live,"Istituzione del ruolo speciale ad esaurimento del personale di cui all'articolo 12 della Legge 28 ottobre 1986, n. 730 e successive modificazioni ed integrazioni"
 legge.regionale.campania:1990-04-03;11,live,Determinazione della Pianta Organica del personale del Consiglio Regionale
 legge.regionale.campania:1990-04-27;24,live,"Modifiche ed integrazioni alla Legge regionale 3 giugno 1983, n. 21 recante: ""Norme per le modalità di concessione ed erogazione dei contributi alle imprese danneggiate dal terremoto di cui all'articolo 22 della Legge 14 maggio 1981, n. 219 e successive modifiche ed integrazioni – Applicazione Legge"
-legge.regionale.campania:1990-04-27;29,repealed,Adeguamento della normativa per i servizi di sviluppo agricolo regionali
-legge.regionale.campania:1990-04-27;31,repealed,"Integrazione della L.R. 2 agosto 1982, n. 42, recante: - Provvedimenti per l'attuazione del programma agricolo regionale. Iniziative a sostegno delle attività di vinificazione diretta in aree di produzione di vini D.O.C."
 legge.regionale.campania:1991-07-04;11,repealed,Ordinamento amministrativo della Giunta regionale
 legge.regionale.campania:1991-11-04;15,live,Provvidenze a favore degli hanseniani e dei familiari a carico
 legge.regionale.campania:1991-11-04;17,repealed,"Modifiche dell'art. 13 della L.R. 18 ottobre 1989, n. 21, recante Interventi a favore degli anziani"
 legge.regionale.campania:1991-11-06;19,live,Norme per il funzionamento del Comitato Regionale per il Servizio Radiotelevisivo
-legge.regionale.campania:1991-11-13;20,live,Modifica alla L.R. 4 luglio 1991 n. 11 recante: Ordinamento Amministrativo della Giunta Regionale
 legge.regionale.campania:1992-03-31;2,repealed,Proroga dell'esercizio provvisorio del bilancio di previsione della Regione Campania per l'anno finanziario 1992 - secondo provvedimento
 legge.regionale.campania:1992-06-16;3,repealed,Bilancio di previsione della Regione Campania per l'anno finanziario 1992 e bilancio pluriennale 1992-1994
 legge.regionale.campania:1992-07-02;4,live,"Norme per l'applicazione dell'art. 15 del DPR n. 915 del 10 settembre 1982 relative alla demolizione dei veicoli a motore, rimorchi e simili"
 legge.regionale.campania:1992-12-18;11,live,Monitoraggio degli interventi regionali
-legge.regionale.campania:1992-12-21;12,repealed,Intervento straordinario a favore dei sopravvissuti e degli eredi legittimi delle vittime campane nel naufragio della Moby Prince
 legge.regionale.campania:1992-12-30;15,repealed,Variazioni al bilancio di previsione della Regione Campania per l'anno finanziario 1992 - secondo provvedimento
 legge.regionale.campania:1993-02-02;4,live,"Disciplina transitoria del rinnovo degli organi amministrativi di competenza della regione Campania e norme per la prima costituzione del Comitato di Controllo di cui all'articolo 42 della Legge 8 giugno 1990, n. 142"
 legge.regionale.campania:1993-02-08;9,repealed,Norme per la valorizzazione del volontariato e regolamentazione dei rapporti con la regione e gli enti locali
@@ -2081,11 +1986,7 @@ legge.regionale.campania:1993-04-05;17,live,Interventi a favore delle imprese ar
 legge.regionale.campania:1993-04-05;18,live,Interventi per la tutela e la valorizzazione delle lavorazioni artigiane artistiche tradizionali
 legge.regionale.campania:1993-06-07;20,repealed,Bilancio di previsione della Regione Campania per l'anno finanziario 1993 e bilancio pluriennale 1993-1995
 legge.regionale.campania:1993-06-14;21,repealed,"NUOVA DISCIPLINA DELLE FUNZIONI DI CONTROLLO SUGLI ATTI DEGLI ENTI LOCALI, DI CUI AGLI ART. 41 E SEGUENTI DELLA LEGGE 8 GIUGNO 1990, N. 142, RECANTE:«ORDINAMENTO DELLE AUTONOMIE LOCALI"
-legge.regionale.campania:1993-07-14;23,repealed,SCIOGLIMENTO DEL CONSORZIO FITOSANITARIO OBBLIGATORIO DI NAPOLI E CASERTA FILIPPO SILVESTRI
-legge.regionale.campania:1993-08-12;24,repealed,"DISCIPLINA, PROMOZIONE E VALORIZZAZIONE DELL'AGRICOLTURA BIOLOGICA IN CAMPANIA"
-legge.regionale.campania:1993-08-12;25,repealed,"Intervento straordinario a favore dei sopravvissuti e degli eredi legittimi delle vittime del crollo dell'edificio di via De Meis, 375 - Ponticelli - Napoli"
 legge.regionale.campania:1993-08-12;26,repealed,Promozione ed incentivazione del servizio informagiovani
-legge.regionale.campania:1993-08-12;27,repealed,"INTERVENTI DIRETTI ALLA SALVAGUARDIA, AL SOSTEGNO ED ALL'INCREMENTO DELLA COLTURA DEI LIMONI"
 legge.regionale.campania:1993-08-31;28,repealed,Interventi a sostegno di nuove iniziative imprenditoriali e produttive in favore dell'occupazione
 legge.regionale.campania:1993-09-01;33,repealed,Istituzione di parchi e riserve naturali in Campania
 legge.regionale.campania:1993-09-08;34,repealed,NORME E PROCEDURE PER L'ATTUAZIONE DEL PIANO REGIONALE DEI TRASPORTI
@@ -2095,26 +1996,20 @@ legge.regionale.campania:1993-12-07;41,repealed,"ASSETTO NORMATIVO DEGLI ENTI TU
 legge.regionale.campania:1994-01-11;2,live,Istituzione del sistema integrato regionale per la emergenza sanitaria
 legge.regionale.campania:1994-01-26;5,live,"Modifica dell'art. 24 della Legge Regionale 15 marzo 1984, n. 11 e successive modifiche concernente: Norme per la prevenzione, cura e riabilitazione degli handicap e per l'inserimento nella vita sociale. Proroga dei termini di applicazione"
 legge.regionale.campania:1994-02-07;8,live,"Norme in materia di difesa del suolo – Attuazione della Legge 18 Maggio 1989, n. 183 e successive modificazioni ed integrazioni"
-legge.regionale.campania:1994-06-13;19,repealed,Contributi al Consorzio autonomo del Porto di Napoli
 legge.regionale.campania:1994-06-13;23,repealed,"Contributo della Regione Campania a favore del centro di ricerca ""Guido Dorso"" di Avellino"
 legge.regionale.campania:1994-06-23;24,live,Attuazione del programma regionale d'intervento per la reindustrializzazione delle aree di crisi Stabiese - Torrese e di Airola. Contributo una tantum agli Enti Locali ed alle Comunità Montane per la costituzione dei soggetti di gestione per l'attuazione del programma di cui alla Legge 19 luglio 199
 legge.regionale.campania:1994-06-23;25,live,Disciplina della formazione del podologo
 legge.regionale.campania:1994-06-29;27,repealed,Piano regionale di razionalizzazione per la rete di distribuzione dei carburanti
-legge.regionale.campania:1994-07-05;28,repealed,Interventi regionali per lo sviluppo dei sistemi di qualità nelle imprese minori
-legge.regionale.campania:1994-09-01;30,repealed,Intervento straordinario a favore degli eredi legittimi delle vittime campane della nave mercantile Lucina
 legge.regionale.campania:1994-11-03;32,live,"Decreto legislativo 30.12.1992, n. 502 e successive modifiche ed integrazioni, riordino del Servizio sanitario regionale"
 legge.regionale.campania:1994-11-03;33,repealed,Interventi a sostegno dei diritti degli immigrati stranieri in Campania provenienti da paesi extra comunitari
 legge.regionale.campania:1994-11-25;39,live,"Integrazione alla legge regionale 15 marzo 1984, n. 11 concernente: - Norme per la prevenzione, cura e riabilitazione degli handicap e per l'inserimento nella vita sociale – ed al relativo regolamento di attuazione"
 legge.regionale.campania:1994-12-31;41,repealed,Promozione della ricerca scientifica in Campania
-legge.regionale.campania:1995-01-13;1,repealed,"Interpretazione autentica dell'articolo 1 della Legge Regionale 3 aprile 1987, n. 23, concernente l'utilizzazione e l'adeguamento delle procedure e delle provvidenze di cui alla Legge Regionale 28 agosto 1984, n. 40, ai fini del sostegno delle attività turistiche danneggiate dalle recenti calamità n"
 legge.regionale.campania:1995-03-06;5,repealed,Bilancio di previsione della regione Campania per l'anno finanziario 1995 e bilancio pluriennale 1995- 1997
 legge.regionale.campania:1995-03-24;8,live,Norme per la realizzazione di impianti terricoli funzionali allo sviluppo delle attività agricole
 legge.regionale.campania:1995-04-04;10,repealed,"Disciplina delle funzioni attribuite alla Regione Campania dalla legge 28 marzo 1991, n. 112, concernente le norme in materia di commercio su aree pubbliche"
-legge.regionale.campania:1995-04-06;14,live,"Modifiche ed integrazioni dell'art. 11 della Legge Regionale 3 gennaio 1985, n. 7, modificato dalla Legge Regionale 28 dicembre 1989, n. 27 concernente la riorganizzazione dell'intervento regionale in materia di sperimentazione, informazione e consulenza in agricoltura, nonché modifica dell'art. 72 "
 legge.regionale.campania:1995-11-18;24,live,"Norme in materia di tutela e valorizzazione dei beni ambientali, paesistici e culturali"
 legge.regionale.campania:1995-12-27;25,repealed,Variazione al bilancio di previsione della Regione Campania per l'anno finanziario 1995 e al bilancio pluriennale 1995/1997. Primo provvedimento
 legge.regionale.campania:1996-02-19;3,live,"Programmi integrati di riqualificazione urbanistica, edilizia ed ambientale in attuazione della legge 17 febbraio 1992, n. 179"
-legge.regionale.campania:1996-02-29;4,repealed,CONTRIBUTO STRAORDINARIO A FAVORE DEGLI EREDI LEGITTIMI DELLE VITTIME DECEDUTE NELL'ESPLOSIONE AVVENUTA IL 23 GENNAIO 1996 IN VIA COMUNALE LIMITONE DI ARZANO - NAPOLI - E DEI CITTADINI TITOLARI DI ATTIVITÀ PRODUTTIVE ALLOCATE NEGLI STABILI CHE HANNO SUBITO CROLLI TOTALI O PARZIALI.
 legge.regionale.campania:1996-04-10;8,repealed,Norme per la protezione della fauna selvatica e disciplina dell'attività venatoria in Campania
 legge.regionale.campania:1996-04-29;9,live,Bilancio di Previsione della Regione Campania per l'anno Finanziario 1996 e Bilancio pluriennale 1996 - 1998
 legge.regionale.campania:1996-05-07;11,live,"Modifiche ed integrazioni alla Legge Regionale 28 febbraio 1987, n. 13, concernente la delega in materia di economia, bonifica montana e difesa del suolo"
@@ -2126,12 +2021,9 @@ legge.regionale.campania:1996-08-14;19,live,Norme in materia di utilizzo delle r
 legge.regionale.campania:1996-09-02;23,repealed,"Integrazioni e modifiche alla legge regionale 31 agosto 1993, n. 28, concernente gli interventi a sostegno di nuove iniziative imprenditoriali e produttive in favore dell'occupazione"
 legge.regionale.campania:1996-11-18;25,repealed,Istituzione dell'Agenzia regionale sanitaria
 legge.regionale.campania:1996-12-23;27,repealed,Variazione al bilancio di previsione della Regione Campania per l'anno finanziario 1996 e al bilancio pluriennale 1996/1998. Secondo provvedimento
-legge.regionale.campania:1997-02-12;7,repealed,Contributo straordinario a favore degli eredi legittimi delle vittime decedute a seguito delle calamità naturali del 12 dicembre 1996 e del 10 gennaio 1997 e per i primi interventi di protezione civile a sostegno delle amministrazioni locali
-legge.regionale.campania:1997-03-14;9,repealed,Interventi urgenti in agricoltura
 legge.regionale.campania:1997-04-21;13,live,"Modifiche alla legge regionale 3 novembre 1994, n. 32 recante: ""Decreto legislativo 30 dicembre 1992, n. 502 e successive modifiche ed integrazioni, riordino del servizio sanitario regionale"". - Allegati ""A"" e ""C"""
 legge.regionale.campania:1997-05-21;14,repealed,Direttive per l'attuazione del servizio idrico integrato ai sensi della legge 5 gennaio 1994 n. 36
 legge.regionale.campania:1997-06-03;15,live,Bilancio di previsione della Regione Campania per l'anno finanziario 1997 e bilancio pluriennale 1997- 1999
-legge.regionale.campania:1997-07-02;16,repealed,"Sospensione temporanea del rilascio dei nulla – osta regionali previsti dagli articoli 26 e 27 della Legge 11 giugno 1971, n. 426 - funzionamento delle Commissioni regionali del commercio"
 legge.regionale.campania:1997-08-14;19,live,Nuova Disciplina per la fissazione dei canoni di locazione degli alloggi di edilizia residenziale pubblica
 legge.regionale.campania:1998-02-26;2,repealed,Piano regionale ospedaliero per il triennio 1997 - 1999
 legge.regionale.campania:1998-04-15;6,repealed,Nuovo ordinamento e disciplina delle Comunità Montane
@@ -2141,13 +2033,9 @@ legge.regionale.campania:1998-07-29;10,live,Istituzione dell'Agenzia Regionale p
 legge.regionale.campania:1998-08-13;13,live,Sanzioni amministrative pecuniarie a carico dei viaggiatori per mancanza o per irregolarità di titolo di viaggio e relative norme di applicazione
 legge.regionale.campania:1998-08-13;16,repealed,Assetto dei consorzi per le aree di sviluppo industriale
 legge.regionale.campania:1998-11-04;17,live,Provvedimenti per la salvaguardia del territorio e per lo sviluppo socio-economico delle zone montane
-legge.regionale.campania:1999-05-12;3,repealed,Interventi a favore dei profughi del Kosovo
 legge.regionale.campania:1999-08-05;5,live,Disposizioni di finanza regionale
-legge.regionale.campania:2000-01-21;2,repealed,Contributo straordinario a favore degli eredi legittimi delle vittime decedute a seguito degli eventi alluvionali e franosi del 15 e 16 dicembre 1999 nei comuni di Cervinara e S. Martino Valle Caudina
-legge.regionale.campania:2000-02-23;6,repealed,Interventi in favore degli operatori turistici ed economici che hanno subito danni a seguito delle mareggiate verificatesi nei giorni 28 e 29 dicembre 1999
 legge.regionale.campania:2000-03-28;7,repealed,Disposizioni finanziarie e tariffarie regionali in materia di trasporti
 legge.regionale.campania:2000-03-28;8,live,Potenziamento dei servizi di sviluppo agricolo regionali e contestuale revoca delle funzioni assegnate alle associazioni regionali per l'informazione e la consulenza in agricoltura.
-legge.regionale.campania:2000-04-05;9,repealed,"Contributo annuale al teatro municipale ""Giuseppe Verdi"" di Salerno e al teatro stabile di prosa ""Bellini"" di Napoli"
 legge.regionale.campania:2000-11-28;15,live,Norme per il recupero abitativo di sottotetti esistenti
 legge.regionale.campania:2000-11-28;16,live,Sottoposizione a vincolo di destinazione delle strutture ricettive-turistiche
 legge.regionale.campania:2000-12-06;18,live,Disposizioni di Finanza Regionale
@@ -2171,7 +2059,6 @@ legge.regionale.campania:2003-02-25;4,repealed,Nuove norme in materia di bonific
 legge.regionale.campania:2003-03-03;5,repealed,Proroga dell'autorizzazione all'esercizio provvisorio del bilancio di previsione della regione Campania per l'anno finanziario 2003
 legge.regionale.campania:2003-03-14;7,live,Disciplina organica degli interventi regionali di promozione culturale
 legge.regionale.campania:2003-04-22;8,live,"Realizzazione, organizzazione, funzionamento delle Residenze Sanitarie Assistenziali Pubbliche e Private - RR.SS.AA."
-legge.regionale.campania:2003-05-06;9,repealed,Sostegno del comparto zootecnico regionale
 legge.regionale.campania:2003-06-13;12,live,Norme in materia di polizia amministrativa regionale e locale e politiche di sicurezza
 legge.regionale.campania:2003-08-05;15,live,Disposizioni per la formazione del Bilancio annuale e pluriennale della Regione Campania - Legge Finanziaria 2003-
 legge.regionale.campania:2003-10-07;17,repealed,Istituzione del sistema parchi urbani di interesse regionale
@@ -2190,7 +2077,6 @@ legge.regionale.campania:2005-02-23;11,repealed,Istituzione di centri e case di 
 legge.regionale.campania:2005-02-23;14,repealed,Rendiconto generale della regione Campania per l'esercizio finanziario 2003
 legge.regionale.campania:2005-08-11;15,live,Disposizioni per la formazione del bilancio annuale e pluriennale della regione Campania - Legge finanziaria regionale 2005
 legge.regionale.campania:2005-08-11;16,repealed,Bilancio di previsione della regione Campania per l'anno finanziario 2005 e bilancio pluriennale per il triennio 2005-2007
-legge.regionale.campania:2005-12-05;21,live,Riordino normativo ed abrogazione espressa di leggi tacitamente abrogate o prive di efficacia
 legge.regionale.campania:2005-12-16;22,repealed,Variazione al bilancio di previsione per l'anno finanziario 2005
 legge.regionale.campania:2005-12-29;24,live,Disposizioni per la formazione del bilancio annuale e pluriennale della regione Campania - Legge finanziaria 2006 -
 legge.regionale.campania:2005-12-29;25,repealed,Bilancio di previsione della regione Campania per l'anno finanziario 2006 e bilancio pluriennale per il triennio 2006-2008
@@ -2265,6 +2151,7 @@ legge.regionale.campania:2013-02-28;3,live,Proroga dell'autorizzazione all'eserc
 legge.regionale.campania:2013-03-28;4,live,Proroga dell'autorizzazione all'esercizio provvisorio del Bilancio di Previsione della Regione Campania per l'anno Finanziario 2013
 legge.regionale.campania:2013-05-06;5,live,Disposizioni per la formazione del bilancio annuale 2013 e pluriennale 2013 – 2015 della regione campania (legge finanziaria regionale 2013
 legge.regionale.campania:2013-05-06;6,live,Bilancio di previsione della regione campania per l'anno finanziario 2013 e bilancio pluriennale per il triennio 2013-2015
+legge.regionale.campania:2013-07-30;8,repealed,Norme per la qualificazione e l'ammodernamento del sistema distributivo dei carburanti
 legge.regionale.campania:2013-08-09;11,live,Disposizioni in materia di sicurezza nei luoghi di lavoro e qualità del lavoro
 legge.regionale.campania:2013-09-13;14,live,Disposizioni in materia di trasparenza amministrativa e di valorizzazione dei dati di titolarità regionale
 legge.regionale.campania:2013-11-23;17,live,"Norme per l'esercizio della pesca, la tutela, la protezione e l'incremento della fauna ittica in tutte le acque interne della Regione Campania."
@@ -2314,7 +2201,6 @@ legge.regionale.campania:2020-06-24;15,live,Legge a sostegno delle buone pratich
 legge.regionale.campania:2020-08-07;37,live,"Norme contro la violenza e le discriminazioni determinate dall'orientamento sessuale o dall'identità di genere e modifiche alla legge regionale 16 febbraio 1977, n. 14 (Istituzione della Consulta regionale femminile)"
 legge.regionale.campania:2021-06-29;5,live,Misure per l'efficientamento dell'azione amministrativa e l'attuazione degli obiettivi fissati dal DEFR 2021 - 2023 - Collegato alla stabilità regionale per il 2021
 legge.regionale.campania:2021-07-20;16,live,Disposizioni per il riconoscimento dei Circoli nautici della Campania
-legge.regionale.campania:2021-12-28;31,live,Disposizioni per la formazione del bilancio di previsione finanziario per il triennio 2022-2024 della Regione Campania - Legge di stabilità regionale per il 2022.
 legge.regionale.campania:2022-03-15;6,live,Disposizioni in materia di tutela del lavoro da committenza digitale
 legge.regionale.campania:2022-08-10;13,live,"Disposizioni in materia di semplificazione edilizia, di rigenerazione urbana e per la riqualificazione del patrimonio edilizio esistente"
 legge.regionale.campania:2022-10-21;14,live,Disposizioni in materia di rafforzamento ed efficientamento della capacità amministrativa della Regione Campania
@@ -2341,7 +2227,6 @@ legge.regionale.emilia.romagna:1974-03-06;12,repealed,NORME PER IL PIANO REGIONA
 legge.regionale.emilia.romagna:1974-07-06;26,repealed,"PROVVIDENZE PER LO SVILUPPO DELLA PROPRIETÀ COLTIVATRICE DIRETTA, SINGOLA E COOPERATIVA"
 legge.regionale.emilia.romagna:1974-07-06;27,live,INTERVENTI DELLA REGIONE IN MATERIA DI OPERE IDRAULICHE NEI CORSI D'ACQUA DELL'EMILIA-ROMAGNA
 legge.regionale.emilia.romagna:1974-07-10;28,repealed,INTERVENTI PER IL FINANZIAMENTO DI OPERE ACQUEDOTTISTICHE NEL TERRITORIO REGIONALE
-legge.regionale.emilia.romagna:1974-08-26;43,repealed,INTERVENTI URGENTI PER LA RISTRUTTURAZIONE E LA RIQUALIFICAZIONE DEL SISTEMA PORTUALE DELL'EMILIA-ROMAGNA
 legge.regionale.emilia.romagna:1975-01-24;5,repealed,PROVVEDIMENTI STRAORDINARI PER LA REALIZZAZIONE DI OPERE PUBBLICHE DI INTERESSE REGIONALE
 legge.regionale.emilia.romagna:1975-01-24;6,live,"INTERVENTI PER LA FORESTAZIONE NEL TERRITORIO REGIONALE, CON PARTICOLARE RIFERIMENTO AL TERRITORIO MONTANO"
 legge.regionale.emilia.romagna:1975-03-14;16,repealed,INTERVENTI A FAVORE DI ENTI LOCALI TERRITORIALI PER LA REALIZZAZIONE DI OPERE DIRETTAMENTE COLLEGATE ALL'ESERCIZIO DELLE ATTIVITA' TURISTICHE E PER LA REALIZZAZIONE O IL MIGLIORAMENTO DI ATTREZZATURE RICETTIVE PER IL TURISMO SOCIALE E A FAVORE DI OPERATORI PRIVATI PER LA COSTRUZIONE E L'ADEGUAMENTO 
@@ -2785,7 +2670,6 @@ legge.regionale.emilia.romagna:2015-11-23;21,live,ISTITUZIONE DEL COMUNE DI MONT
 legge.regionale.emilia.romagna:2015-12-29;22,live,DISPOSIZIONI COLLEGATE ALLA LEGGE REGIONALE DI STABILITÀ PER IL 2016
 legge.regionale.emilia.romagna:2015-12-29;23,live,DISPOSIZIONI PER LA FORMAZIONE DEL BILANCIO DI PREVISIONE 2016-2018 (LEGGE DI STABILITÀ REGIONALE 2016)
 legge.regionale.emilia.romagna:2015-12-29;25,live,"NORME DI SEMPLIFICAZIONE DELLA DISCIPLINA REGIONALE IN MATERIA DI DEMANIO MARITTIMO. MODIFICHE ED INTEGRAZIONI ALLA LEGGE REGIONALE 31 MAGGIO 2002, N. 9"
-legge.regionale.emilia.romagna:2016-03-03;2,live,NORME REGIONALI IN MATERIA DI ORGANIZZAZIONE DEGLI ESERCIZI FARMACEUTICI E DI PRENOTAZIONI DI PRESTAZIONI SPECIALISTICHE AMBULATORIALI
 legge.regionale.emilia.romagna:2016-03-25;4,live,"ORDINAMENTO TURISTICO REGIONALE - SISTEMA ORGANIZZATIVO E POLITICHE DI SOSTEGNO ALLA VALORIZZAZIONE E PROMO-COMMERCIALIZZAZIONE TURISTICA. ABROGAZIONE DELLA LEGGE REGIONALE 4 MARZO 1998, N. 7 (ORGANIZZAZIONE TURISTICA REGIONALE - INTERVENTI PER LA PROMOZIONE E LA COMMERCIALIZZAZIONE TURISTICA)"
 legge.regionale.emilia.romagna:2016-03-25;5,live,"NORME PER LA PROMOZIONE E IL SOSTEGNO DELLE PRO LOCO. ABROGAZIONE DELLA LEGGE REGIONALE 2 SETTEMBRE 1981, N. 27 (ISTITUZIONE DELL'ALBO REGIONALE DELLE ASSOCIAZIONI ""PRO-LOCO"")"
 legge.regionale.emilia.romagna:2016-05-09;7,live,DISPOSIZIONI COLLEGATE ALLA PRIMA VARIAZIONE GENERALE AL BILANCIO DI PREVISIONE DELLA REGIONE EMILIA-ROMAGNA 2016-2018
@@ -3040,6 +2924,7 @@ legge.regionale.friuli.venezia.giulia:2021-12-29;24,,Legge di stabilita' 2022.
 legge.regionale.friuli.venezia.giulia:2022-11-07;15,,Misure finanziarie multisettoriali.
 legge.regionale.friuli.venezia.giulia:2023-02-17;4,,FVGreen - Disposizioni per lo sviluppo sostenibile e la transizione ecologica del Friuli-Venezia Giulia.
 legge.regionale.friuli.venezia.giulia:2024-05-10;3,,Disposizioni multisettoriali e di semplificazione.
+legge.regionale.friuli.venezia.giulia:2024-12-30;13,,Legge di stabilita' 2025.
 legge.regionale.friuli.venezia.giulia:2025-03-04;2,,Norme per l'installazione di impianti a fonti rinnovabili sul territorio regionale.
 legge.regionale.friuli.venezia.giulia:2025-06-03;7,,Disposizioni multisettoriali.
 legge.regionale.friuli.venezia.giulia:2025-08-06;12,,"Assestamento del bilancio per gli anni 2025-2027 ai sensi dell'articolo 6 della legge regionale 10 novembre 2015, n. 26."
@@ -3151,7 +3036,6 @@ legge.regionale.lazio:1980-05-02;28,live,Norme concernenti l' abusivismo edilizi
 legge.regionale.lazio:1980-05-02;30,repealed,Disciplina delle tasse sulle concessioni regionali
 legge.regionale.lazio:1980-05-20;37,repealed,Interventi nel settore dell' olivicoltura
 legge.regionale.lazio:1980-06-02;44,live,Contributi per la formazione e lo sviluppo delle forme di associazionismo nel commercio al dettaglio.
-legge.regionale.lazio:1980-06-02;45,repealed,"Nuova disciplina dell' orario, dei turni e delle ferie delle farmacie del Lazio"
 legge.regionale.lazio:1980-06-02;47,repealed,Attuazione nella Regione Lazio dell' articolo 14 della legge n. 984 del 1977: << Interventi nel settore della vitivinicoltura >>
 legge.regionale.lazio:1980-06-02;48,live,Variazione al bilancio regionale di previsione per l' anno 1980 (1).
 legge.regionale.lazio:1980-06-06;51,live,"Modificazioni ed integrazioni della legge regionale 3 novembre 1977, n. 42, concernente la determinazione dell' indennita' e rimborsi spese dei consiglieri regionali del Lazio (1)."
@@ -3220,7 +3104,6 @@ legge.regionale.lazio:1983-11-19;71,repealed,Prima disciplina regionale in mater
 legge.regionale.lazio:1983-11-28;72,live,Variazione di bilancio 1983.
 legge.regionale.lazio:1983-12-02;73,live,"Norme di organizzazione per l' esercizio delle funzioni delegate alla Regione in ordine alle persone giuridiche private, ai sensi degli articoli 14 e 15 del decreto del Presidente della Repubblica 24 luglio 1977, n. 616."
 legge.regionale.lazio:1984-01-13;2,live,Istituzione del parco suburbano dei Castelli romani.
-legge.regionale.lazio:1984-01-21;4,live,Norme in materia di bonifica e di consorzi di bonifica.
 legge.regionale.lazio:1984-02-01;10,live,Recupero e miglioramento del territorio agricolo: integrazione regionale sui finanziamenti dei programmi di infrastrutture rurali approvati dalla Comunita' Economica Europea in attuazione del regolamento comunitario n. 1760 del 25 luglio 1978.
 legge.regionale.lazio:1984-02-01;9,live,Istituzione della consulta regionale per il turismo.
 legge.regionale.lazio:1984-05-11;17,repealed,"Modifiche alla legge regionale 6 settembre 1979, n. 69,concernente: << Modificazioni ed integrazioni della leggeregionale 12 febbraio 1975, n. 28: Interventi per la zootecnia >>"
@@ -3356,7 +3239,6 @@ legge.regionale.lazio:1989-06-15;38,live,"Modifiche alla legge regionale 11 apri
 legge.regionale.lazio:1989-06-15;39,live,"Disposizioni finanziarie per la redazione del bilancio di previsione della Regione Lazio per l'esercizio finanziario 1989 (articolo 28 della legge regionale 11 aprile 1986, n. 17)."
 legge.regionale.lazio:1989-06-26;41,live,Istituzione del parco naturale dei Monti Lucretili.
 legge.regionale.lazio:1989-07-07;47,live,Costituzione di centri per la promozione delle pietre ornamentali del Lazio (1) (1a)
-legge.regionale.lazio:1989-07-17;43,repealed,Interventi per lo sviluppo e la valorizzazione delle attività della pesca e dell'acquicoltura nel Lazio
 legge.regionale.lazio:1989-07-17;44,live,Interventi a favore dello sviluppo della proprietà diretto- coltivatrice e della ricomposizione fondiaria.
 legge.regionale.lazio:1989-07-17;46,repealed,Interventi finanziari in occasione dei campionatimondiali di calcio del 1990.
 legge.regionale.lazio:1989-08-08;55,live,Istituzione del parco regionale urbano di Aguzzano.
@@ -3441,7 +3323,6 @@ legge.regionale.lazio:1992-12-31;58,live,"Disposizioni per contribuire al conten
 legge.regionale.lazio:1993-01-18;1,live,Autorizzazione all'esercizio provvisorio del bilancio per l'anno finanziario 1993.
 legge.regionale.lazio:1993-01-22;6,live,Istituzione della sezione agricoltura del Comitato tecnico consultivo regionale.
 legge.regionale.lazio:1993-02-01;11,live,"Norme in materia di indennità per danno ambientale, ai sensi dell'art. 15 della legge 29 giugno 1939, n. 1497."
-legge.regionale.lazio:1993-02-08;14,live,"Modificazioni ed integrazioni alla legge regionale 2 giugno 1980, n. 45, concernente: ""Nuova disciplina dell'orario, dei turni e delle ferie delle farmacie del Lazio""."
 legge.regionale.lazio:1993-04-16;18,live,"Norme di attuazione del decreto del Ministro della sanità 1^ febbraio 1991 e modificazione dell'articolo 58 della legge regionale 31 dicembre 1987, n. 64."
 legge.regionale.lazio:1993-04-26;20,live,Nomina di un commissario per lo svolgimento dei compiti istituzionali dell'Istituto regionale di studi e ricerche per la programmazione economica e territoriale del Lazio - IRSPEL.
 legge.regionale.lazio:1993-04-27;21,live,"Disposizioni finanziarie per la redazione del bilancio di previsione della Regione Lazio per l'esercizio finanziario 1993 (articolo 28 della legge regionale 11 aprile 1986, n. 17)"
@@ -3476,7 +3357,6 @@ legge.regionale.lazio:1994-09-12;38,live,"Definizione delle situazioni determina
 legge.regionale.lazio:1994-09-12;44,live,"Norme per l'accantonamento e l'utilizzazione delle quote finanziarie sugli incassi realizzati per tagli nei boschi appartenenti ai comuni ed altri enti. Modificazioni ed integrazioni alla legge regionale 22 gennaio 1993, n. 6, concernente: ""Istituzione della sezione agricoltura del comitato tecnico "
 legge.regionale.lazio:1994-09-12;45,live,Istituzione della riserva naturale parziale Selva del Lamone.
 legge.regionale.lazio:1994-09-19;48,repealed,Proroga straordinaria di interventi urgenti nella provincia di Roma per la tutela e lo sviluppo dell'area compresa tra l'autostrada del Sole e il lago di Bracciano complementare a quella della media Valle del Tevere
-legge.regionale.lazio:1994-10-07;50,live,"Nuove norme in materia di bonifica e consorzi di bonifica. Modificazioni ed integrazioni alla legge regionale 21 gennaio 1984, n. 4."
 legge.regionale.lazio:1994-10-31;51,repealed,Norme per l'attuazione del diritto agli studi universitari
 legge.regionale.lazio:1994-10-31;52,live,Interventi a favore della cooperazione agricola e delle aziende agricole per il consolidamento delle passività onerose.
 legge.regionale.lazio:1994-10-31;53,live,"Istituzione in provincia di Latina, della sezione interprovinciale Latina-Frosinone dell'Istituto zooprofilattico sperimentale delle Regioni Lazio e Toscana."
@@ -3700,7 +3580,6 @@ legge.regionale.lazio:2006-04-28;4,live,"Legge finanziaria regionale per l'eserc
 legge.regionale.lazio:2006-04-28;5,live,Bilancio di previsione della Regione Lazio per l'esercizio finanziario 2006
 legge.regionale.lazio:2006-08-10;9,repealed,Disposizioni in materia di formazione nell'apprendistato
 legge.regionale.lazio:2006-09-18;10,live,Assestamento del bilancio di previsione della Regione Lazio per l'anno finanziario 2006
-legge.regionale.lazio:2006-10-20;11,live,"Modifiche alla legge regionale 28 ottobre 2002, n. 37 (Promozione della costituzione di una società per azioni per la progettazione, easecuzione, manutenzione e gestione a tariffa o a pedaggio della rete autostradale e di infrastrutture di viabilità a pedaggio nel Lazio). Disposizioni transitorie"
 legge.regionale.lazio:2006-10-23;13,live,"Istituzione e disciplina del Consiglio regionale dell'economia e del lavoro. Abrogazione dell'articolo 22 della legge regionale 6 agosto 1999, n. 14 e successive modifiche"
 legge.regionale.lazio:2006-11-02;14,live,Norme in materia di diversificazione delle attività agricole
 legge.regionale.lazio:2006-11-23;19,repealed,"Disposizioni per la valorizzazione culturale, turistica e ambientale della via francigena e degli altri itineranei culturali regionali riconosciuti da parte del Consiglio d'Europa"
@@ -3711,6 +3590,7 @@ legge.regionale.lazio:2006-12-28;27,live,"Legge finanziaria regionale per l' ese
 legge.regionale.lazio:2006-12-28;28,live,Bilancio di previsione della Regione Lazio per l' esercizio finanziario 2007
 legge.regionale.lazio:2007-04-04;5,live,Disposizioni relative alla Società Lazio Service S.p.A.
 legge.regionale.lazio:2007-07-10;10,live,"Disciplina generale in materia di artigianato. Modifiche alla legge regionale 6 agosto 1999, n. 14 ""Organizzazione delle funzioni a livello regionale e locale per la realizzazione del decentramento amministrativo"" e successive modifiche ed a leggi regionali concernenti l'artigianato (1) (1a)"
+legge.regionale.lazio:2007-07-26;12,live,Legge di variazione di bilancio in materia di spesa sanitaria
 legge.regionale.lazio:2007-08-06;13,live,"Organizzazione del sistema turistico laziale. Modifiche alla legge regionale 6 agosto 1999, n. 14 (Organizzazione delle funzioni a livello regionale e locale per la realizzazione del decentramento amministrativo) e successive modifiche"
 legge.regionale.lazio:2007-08-06;15,live,Assestamento e variazione del bilancio di previsione della Regione Lazio per l'anno finanziario 2007
 legge.regionale.lazio:2007-09-18;16,live,"Disposizioni dirette alla tutela del lavoro, al contrasto e all'emersione del lavoro non regolare"
@@ -3797,6 +3677,7 @@ legge.regionale.lazio:2017-04-11;3,live,Riconoscimento e valorizzazione degli ec
 legge.regionale.lazio:2017-06-20;6,live,Disposizioni per la semplificazione normativa e procedimentale. Abrogazione espressa di leggi regionali
 legge.regionale.lazio:2017-07-18;7,live,Disposizioni per la rigenerazione urbana e per il recupero edilizio
 legge.regionale.lazio:2017-08-14;9,live,"Misure integrative, correttive e di coordinamento in materia di finanza pubblica regionale. Disposizioni varie"
+legge.regionale.lazio:2017-12-28;11,live,Disposizioni per favorire la mobilità nuova
 legge.regionale.lazio:2017-12-29;14,live,Autorizzazione all’esercizio provvisorio del bilancio per l’esercizio finanziario 2018
 legge.regionale.lazio:2018-06-04;3,live,Legge di Stabilità regionale 2018
 legge.regionale.lazio:2018-06-04;4,live,Bilancio di previsione finanziario della Regione Lazio 2018-2020
@@ -3852,7 +3733,6 @@ legge.regionale.liguria:1973-05-21;15,repealed,Disciplina delle Comunità montan
 legge.regionale.liguria:1973-07-05;21,repealed,Norme per l'esercizio delle funzioni amministrative attribuite alla Regione in materia di turismo e industria alberghiera.
 legge.regionale.liguria:1973-07-24;26,repealed,Interventi per lo sviluppo dell'artigianato.
 legge.regionale.liguria:1973-12-28;48,live,Costituzione della società finanziaria ligure per lo sviluppo economico - FI.L.S.E. S.p.A.
-legge.regionale.liguria:1974-02-06;7,repealed,Norme per la formazione e la revisione degli strumenti urbanistici e per la concessione ai Comuni dei relativi contributi.
 legge.regionale.liguria:1974-06-06;17,repealed,Istituzione dell'Ufficio del Difensore civico.
 legge.regionale.liguria:1974-09-09;35,repealed,Tutela della salute dei lavoratori negli ambienti e luoghi di lavoro.
 legge.regionale.liguria:1974-09-09;37,live,"Norme in materia di viabilità, acquedotti e lavori pubblici di interesse regionale."
@@ -3883,7 +3763,6 @@ legge.regionale.liguria:1978-07-14;40,live,Norme in materia di manifestazioni fi
 legge.regionale.liguria:1978-08-16;46,live,Miglioramento delle provvidenze economiche degli affetti del morbo di Hansen.
 legge.regionale.liguria:1978-12-20;60,repealed,Individuazione degli ambiti territoriali e gestione dei servizi sociali e sanitari.
 legge.regionale.liguria:1978-12-20;61,live,Norme in materia di biblioteche di enti locali o di interesse locale.
-legge.regionale.liguria:1979-01-31;6,repealed,Snellimento delle procedure di formazione dei piani delle zone da destinare all'edilizia economica e popolare e dei piani particolareggiati.
 legge.regionale.liguria:1979-04-10;12,repealed,Norme sulla disciplina della coltivazione di cave e torbiere.
 legge.regionale.liguria:1979-06-18;21,repealed,"Organizzazione e funzionamento dell'Istituto zooprofilattico sperimentale del Piemonte, Liguria e Valle d'Aosta."
 legge.regionale.liguria:1979-06-27;22,live,"Integrazione e modifiche alla legge regionale 9 settembre 1974, n. 37 , per l'accelerazione e lo snellimento delle procedure in materia di opere pubbliche."
@@ -3924,7 +3803,6 @@ legge.regionale.liguria:1982-06-02;32,live,"Delega delle funzioni amministrative
 legge.regionale.liguria:1982-07-08;34,repealed,Soppressione dei Consorzi di bonifica montana e degli uffici raggruppati.
 legge.regionale.liguria:1982-08-11;35,repealed,Tariffe minime dei trasporti pubblici locali.
 legge.regionale.liguria:1982-11-19;43,live,Istituzione del parco fluviale della Magra.
-legge.regionale.liguria:1982-11-19;44,repealed,"Modifiche ed integrazioni alla legge 20 giugno 1935, n. 1251 , concernente norme per la tutela del territorio del Monte di Portofino ed alla legge regionale 18 marzo 1980, n. 15 , in materia di bellezze naturali."
 legge.regionale.liguria:1982-12-02;45,live,"Norme per l'applicazione delle sanzioni amministrative pecuniarie di competenza della Regione o di enti da essa individuati, delegati o subdelegati."
 legge.regionale.liguria:1982-12-02;46,repealed,Interventi regionali in materia di credito agrario agevolato.
 legge.regionale.liguria:1982-12-02;47,repealed,Norme per la prima attuazione dell'anagrafe dell'utenza di edilizia residenziale.
@@ -3972,7 +3850,6 @@ legge.regionale.liguria:1985-04-22;23,repealed,Promozione ed incentivazione degl
 legge.regionale.liguria:1985-04-26;25,live,"Disposizioni di attuazione dell' art. 37 della legge 28 febbraio 1985, n. 47 recante norme in materia di corresponsione del contributo di concessione in sanatoria."
 legge.regionale.liguria:1985-04-26;26,repealed,"Norme per il recupero dei valori tradizionali del paesaggio rurale ed urbano, mediante l'impiego dell'ardesia negli interventi edilizi."
 legge.regionale.liguria:1985-04-26;27,live,Tutela dei diritti delle persone che usufruiscono delle strutture sanitarie.
-legge.regionale.liguria:1985-05-02;29,repealed,"Disposizioni di prima attuazione della legge 28 febbraio 1985, n. 47 recante all'articolo 24 disposizioni in materia di procedimenti urbanistici."
 legge.regionale.liguria:1985-05-08;41,live,Norme per la salvaguardia e l'incremento dell'attività agricola nel territorio delle Cinque Terre.
 legge.regionale.liguria:1986-05-06;8,live,"Norme di attuazione della legge 15 gennaio 1986, n. 4 ; modificazioni ed integrazioni alla legge regionale 5 dicembre 1979, n. 45 , istitutiva delle Unità Sanitarie Locali."
 legge.regionale.liguria:1986-07-21;14,repealed,"Interventi della Regione finalizzati ai processi di sviluppo della base produttiva e dei livelli occupazionali, per favorire il riequilibrio e la crescita delle attività artigianali, della distribuzione commerciale e della piccola e media impresa attraverso l'apprestamento e la riattivazione di aree"
@@ -4009,7 +3886,6 @@ legge.regionale.liguria:1988-08-04;39,live,Organizzazione dei Servizi di Salute 
 legge.regionale.liguria:1988-09-07;48,repealed,"Approvazione dei progetti dei nuovi impianti di trattamento e di stoccaggio dei rifiuti urbani, speciali nonché tossici e nocivi. Ulteriori effetti in relazione alle leggi regionali 18 febbraio 1988 n. 7 e 16 aprile 1984 n. 22."
 legge.regionale.liguria:1988-09-07;50,live,Organizzazione turistica regionale.
 legge.regionale.liguria:1988-09-07;51,live,Norme per la salvaguardia e l'incremento della attività agricola nelle aree definite di interesse naturalistico-ambientale.
-legge.regionale.liguria:1988-09-12;53,repealed,"Modifiche alla legge regionale 26 aprile 1985, n. 26 ""Norme per il recupero dei valori tradizionali del paesaggio rurale ed urbano mediante l'impiego dell'ardesia negli interventi edilizi""."
 legge.regionale.liguria:1988-11-08;55,repealed,Norme per l'utilizzo temporaneo di lavoratori in cantieri scuola e di lavoro.
 legge.regionale.liguria:1988-11-08;56,repealed,Assunzione a tempo indeterminato di giovani al termine di un contratto di apprendistato o di formazione e lavoro.
 legge.regionale.liguria:1988-11-08;58,repealed,Intervento a favore di imprese cooperative per l'occupazione dei giovani ed altri soggetti in condizioni svantaggiate.
@@ -4039,7 +3915,6 @@ legge.regionale.liguria:1990-03-08;12,repealed,Disciplina della polizia municipa
 legge.regionale.liguria:1990-03-29;13,repealed,Disciplina dei servizi di sviluppo agricolo.
 legge.regionale.liguria:1990-04-03;14,repealed,Norme per la tutela del patrimonio speleologico e delle aree carsiche e per lo sviluppo della speleologia.
 legge.regionale.liguria:1990-04-09;15,live,Disposizioni sullo stato giuridico ed economico dei dipendenti regionali conseguenti alla definizione dell'accordo nazionale di lavoro per il triennio 1988/1990.
-legge.regionale.liguria:1990-04-20;23,repealed,Dotazione organica della 2ª qualifica funzionale dirigenziale degli Istituti Autonomi Case Popolari e criteri di inquadramento.
 legge.regionale.liguria:1990-04-27;25,live,"Norme sanitarie e di protezione sulla detenzione, l'allevamento ed il commercio di animali esotici."
 legge.regionale.liguria:1990-05-02;30,live,Disciplina del servizio volontario di vigilanza ecologica.
 legge.regionale.liguria:1990-05-02;32,live,"Modificazioni e integrazioni alla L.R. 6 giugno 1989, n. 14 concernente i prezzi concordati per strutture ricettive turistiche (B.U. 24 luglio 1991, n. 9)."
@@ -4090,7 +3965,6 @@ legge.regionale.liguria:1993-03-30;13,repealed,Norme per l'attuazione dell'anagr
 legge.regionale.liguria:1993-05-10;20,live,Ridefinizione degli ambiti territoriali delle Unità Sanitarie Locali.
 legge.regionale.liguria:1993-06-01;23,live,Norme di attuazione per la promozione e lo sviluppo della cooperazione sociale.
 legge.regionale.liguria:1993-06-01;24,live,Soppressione dei pareri da parte delle commissioni consiliari sugli atti amministrativi dell'esecutivo regionale.
-legge.regionale.liguria:1993-06-01;25,repealed,Disciplina urbanistica relativa agli interventi di recupero del patrimonio edilizio esistente.
 legge.regionale.liguria:1993-06-11;27,repealed,Nuove norme in materia di emigrazione ed istituzione della Consulta regionale per l'emigrazione.
 legge.regionale.liguria:1993-06-14;28,repealed,Incentivi regionali per favorire lo sviluppo delle imprese artigiane della Liguria.
 legge.regionale.liguria:1993-07-15;33,live,Accelerazione di procedure e completamento della delega alle province in materia espropriativa.
@@ -4114,7 +3988,6 @@ legge.regionale.liguria:1994-03-24;16,repealed,Nuove norme in materia di randagi
 legge.regionale.liguria:1994-04-05;17,repealed,Ordinamento della professione di maestro di sci.
 legge.regionale.liguria:1994-04-05;18,live,Norme sulle procedure di programmazione.
 legge.regionale.liguria:1994-04-12;19,live,"Norme per la prevenzione, riabilitazione ed integrazione sociale delle persone con disabilità."
-legge.regionale.liguria:1994-05-05;23,live,Requisiti tecnici ed igienico sanitari delle strutture ricettive alberghiere.
 legge.regionale.liguria:1994-05-05;24,repealed,Sistema di emergenza sanitaria.
 legge.regionale.liguria:1994-05-17;25,repealed,Norme per la valorizzazione del tempo libero.
 legge.regionale.liguria:1994-06-20;26,repealed,Norme sulla dirigenza e sull'ordinamento degli uffici regionali.
@@ -4124,12 +3997,10 @@ legge.regionale.liguria:1994-07-05;33,live,Obbligo per il comune di porre a dimo
 legge.regionale.liguria:1994-07-05;34,repealed,Incentivi per la ristrutturazione della rete distributiva.
 legge.regionale.liguria:1994-07-07;35,repealed,Nuove norme in materia di inquinamento atmosferico e rete di rilevamento della qualità dell'aria.
 legge.regionale.liguria:1994-07-22;36,repealed,"Provvedimenti urgenti per la gestione degli interventi regionali a favore dello sviluppo economico e dell'occupazione e interpretazione dell' articolo 24 della legge regionale 8 settembre 1993, n. 45 in materia di consulenze."
-legge.regionale.liguria:1994-07-22;37,repealed,"Interpretazione autentica dell' articolo 45 della legge regionale 3 marzo 1994, n. 10 ""Norme per l'edilizia residenziale pubblica""."
 legge.regionale.liguria:1994-07-25;40,repealed,"Trasporto di persone mediante autoservizi pubblici non di linea in attuazione della legge 15 gennaio 1992, n. 21 ."
 legge.regionale.liguria:1994-08-08;42,repealed,Disciplina delle unità sanitarie locali e delle aziende ospedaliere del servizio sanitario regionale in attuazione dei decreti legislativi n. 502 del 30 dicembre 1992 e n. 517 del 7 dicembre 1993.
 legge.regionale.liguria:1994-08-09;43,live,"Norme di attuazione della legge 5 ottobre 1991, n. 317 ed interventi per il sostegno delle piccole e medie imprese."
 legge.regionale.liguria:1994-09-13;50,live,"Modifiche alla legge regionale 24 marzo 1983, n. 9 : ""Composizione, competenze e funzionamento del Comitato Tecnico Urbanistico"" come modificata con legge regionale 16 dicembre 1986, n. 34 ."
-legge.regionale.liguria:1994-09-13;51,repealed,"Modifiche alla legge regionale 21 agosto 1991, n. 20 : ""Riordino delle competenze per l'esercizio delle funzioni amministrative in materia di bellezze naturali."""
 legge.regionale.liguria:1994-09-13;52,repealed,"Delega alle province delle funzioni regionali di rilascio delle autorizzazioni di massima di cui all' articolo 7 della legge regionale 8 luglio 1987, n. 24 nonché di approvazione dei regolamenti edilizi."
 legge.regionale.liguria:1994-09-13;53,live,"Modifiche alla legge regionale 10 novembre 1992, n. 30 : ""Interventi ammissibili nei comuni sprovvisti di Strumento Urbanistico Generale o dotati di Strumento Urbanistico Generale soggetto a revisione""."
 legge.regionale.liguria:1994-09-14;54,repealed,Ulteriori interventi a sostegno del Teatro Comunale dell'Opera quale istituzione culturale di interesse regionale.
@@ -4210,7 +4081,6 @@ legge.regionale.liguria:1998-07-13;23,live,Disposizioni comuni in materia di con
 legge.regionale.liguria:1998-07-13;24,repealed,Disciplina dei mercati all'ingrosso.
 legge.regionale.liguria:1998-08-20;27,repealed,Disciplina dei servizi per l'impiego e della loro integrazione con le politiche formative e del lavoro.
 legge.regionale.liguria:1998-08-20;28,live,"Interventi per la cooperazione allo sviluppo, la solidarietà internazionale e la pace."
-legge.regionale.liguria:1998-09-09;29,repealed,Modifiche alla Legge Regionale 21 agosto 1991 n. 20 (riordino delle competenze per l'esercizio delle funzioni amministrative in materia di bellezze naturali.
 legge.regionale.liguria:1998-09-09;30,repealed,Riordino e programmazione dei servizi sociali della Regione e modifiche alla Legge Regionale 8 agosto 1994 n. 42 in materia di organizzazione e funzionamento delle Unità Sanitarie Locali.
 legge.regionale.liguria:1998-09-09;31,repealed,Norme in materia di trasporto pubblico locale.
 legge.regionale.liguria:1998-10-30;32,repealed,Interventi strutturali a favore della cooperazione agricola.
@@ -4281,7 +4151,6 @@ legge.regionale.liguria:2003-05-09;13,live,Disposizioni per la formazione del bi
 legge.regionale.liguria:2003-05-09;14,live,Bilancio di previsione della Regione Liguria per l'anno finanziario 2003.
 legge.regionale.liguria:2003-06-30;20,live,Ulteriori modificazioni alla legge regionale 16 febbraio 1987 n. 3 recante norme sul trattamento economico dei consiglieri regionali.
 legge.regionale.liguria:2003-07-10;21,repealed,Interventi per la promozione e lo sviluppo della cooperazione.
-legge.regionale.liguria:2004-01-22;1,repealed,Interpretazione autentica del comma 4 dell' articolo 7 della legge regionale 21 agosto 1991 n. 20 (riordino delle competenze per l'esercizio delle funzioni amministrative in materia di bellezze naturali)
 legge.regionale.liguria:2004-03-29;5,live,"Disposizioni regionali in attuazione del decreto legge 30 settembre 2003 n. 269 (disposizioni urgenti per favorire lo sviluppo e la correzione dell'andamento dei conti pubblici), come convertito dalla legge 24 novembre 2003 n. 326 e modificato dalla legge 24 dicembre 2003 n. 350 (disposizioni per la"
 legge.regionale.liguria:2004-04-02;7,live,Disposizioni per la formazione del bilancio annuale e pluriennale della Regione Liguria (Legge finanziaria 2004)
 legge.regionale.liguria:2004-06-29;10,live,Norme per l'assegnazione e la gestione del patrimonio di edilizia residenziale pubblica e modifiche alla legge regionale 12 marzo 1998 n. 9 (Nuovo ordinamento degli enti operanti nel settore dell'edilizia pubblica e riordino delle attività di servizio all'edilizia residenziale ed ai lavori pubblici)
@@ -4349,7 +4218,6 @@ legge.regionale.liguria:2008-12-24;43,live,Disposizioni per la formazione del bi
 legge.regionale.liguria:2008-12-24;44,live,Disposizioni collegate alla legge finanziaria 2009
 legge.regionale.liguria:2009-03-06;5,live,"Norme per la prevenzione dei danni e dei rischi derivanti dalla presenza di amianto, per le bonifiche e per lo smaltimento"
 legge.regionale.liguria:2009-04-09;6,live,Promozione delle politiche per i minori e i giovani.
-legge.regionale.liguria:2009-05-11;16,live,Disposizioni urgenti di adeguamento della normativa regionale
 legge.regionale.liguria:2009-05-11;18,live,"Sistema educativo regionale di istruzione, formazione e orientamento"
 legge.regionale.liguria:2009-06-05;22,repealed,"Attuazione degli articoli 159, comma 1, 148 e 146, comma 6, del decreto legislativo 22 gennaio 2004, n. 42 (Codice dei beni culturali e del paesaggio) e successive modifiche e integrazioni"
 legge.regionale.liguria:2009-06-05;23,live,"Disciplina dell'attività di acconciatore in attuazione della legge 17 agosto 2005, n. 174"
@@ -4428,7 +4296,6 @@ legge.regionale.liguria:2014-11-15;33,live,DISCIPLINA DELLE AZIENDE PUBBLICHE DI
 legge.regionale.liguria:2014-12-19;40,live,DISPOSIZIONI PER LA FORMAZIONE DEL BILANCIO ANNUALE E PLURIENNALE DELLA REGIONE LIGURIA (LEGGE FINANZIARIA 2015)
 legge.regionale.liguria:2014-12-29;41,live,DISPOSIZIONI COLLEGATE ALLA LEGGE FINANZIARIA 2015
 legge.regionale.liguria:2014-12-29;42,live,BILANCIO DI PREVISIONE DELLA REGIONE LIGURIA PER GLI ANNI FINANZIARI 2015-2017
-legge.regionale.liguria:2015-04-02;11,live,"MODIFICHE ALLA LEGGE REGIONALE 4 SETTEMBRE 1997, N. 36 (LEGGE URBANISTICA REGIONALE)"
 legge.regionale.liguria:2015-04-07;12,live,DISPOSIZIONI DI ADEGUAMENTO DELLA NORMATIVA REGIONALE
 legge.regionale.liguria:2015-04-10;15,live,"DISPOSIZIONI DI RIORDINO DELLE FUNZIONI CONFERITE ALLE PROVINCE IN ATTUAZIONE DELLA LEGGE 7 APRILE 2014, N. 56 (DISPOSIZIONI SULLE CITTÀ METROPOLITANE, SULLE PROVINCE, SULLE UNIONI E FUSIONI DI COMUNI)"
 legge.regionale.liguria:2015-11-12;19,live,ASSESTAMENTO AL BILANCIO DI PREVISIONE DELLA REGIONE LIGURIA PER GLI ANNI FINANZIARI 2015–2017
@@ -4502,7 +4369,6 @@ legge.regionale.marche:1975-03-17;13,repealed,Interventi per il potenziamento e 
 legge.regionale.marche:1975-03-20;17,live,Provvedimenti per agevolare la realizzazione di opere pubbliche e la fornitura di servizi di competenza e di interesse degli Enti locali.
 legge.regionale.marche:1975-03-21;19,repealed,"Rifinanziamento della legge regionale 14 gennaio 1974, n. 1 concernente provvedimenti per favorire il miglioramento e la ricostruzione delle abitazioni dei coltivatori diretti."
 legge.regionale.marche:1975-05-02;26,live,Approvazione del bilancio di previsione per l'anno 1975.
-legge.regionale.marche:1975-05-12;30,repealed,Disciplina dell'assistenza ospedaliera e istituzione del ruolo regionale di assistenza.
 legge.regionale.marche:1975-05-12;31,repealed,Provvedimenti per l'agricoltura.
 legge.regionale.marche:1975-05-19;35,live,Provvedimenti per agevolare l'attività di pianificazione urbanistica degli Enti locali.
 legge.regionale.marche:1975-05-21;40,repealed,Costituzione consorzi tra gli Enti locali per il potenziamento dei servizi sociali e di prevenzione.
@@ -4804,7 +4670,6 @@ legge.regionale.marche:1992-02-19;14,live,Autorizzazione all'esercizio provvisor
 legge.regionale.marche:1992-04-27;17,live,"Formazione e sviluppo della proprietà coltivatrice ulteriore rifinanziamento della L.R. 29 dicembre 1984, n. 42."
 legge.regionale.marche:1992-04-28;18,live,Contributi a favore dei pescatori costretti al fermo dell'attività di pesca in conseguenza dei danni provocati dalle mucillagini e dalle avverse condizioni ambientali del mare.
 legge.regionale.marche:1992-06-02;19,repealed,Interventi per il potenziamento e lo sviluppo dell'artigianato marchigiano.
-legge.regionale.marche:1992-06-02;20,repealed,"Interventi per la predisposizione da parte dei Comuni dei piani regolatori degli orari in applicazione del comma 3 dell'articolo 36 della legge 8 giugno 1990, n. 142."
 legge.regionale.marche:1992-06-02;21,live,Nuove norme per la promozione di attività di educazione permanente.
 legge.regionale.marche:1992-06-02;22,repealed,Norme per la promozione e il sostegno della famiglia e della persona.
 legge.regionale.marche:1992-06-02;23,repealed,Diritti della partoriente e del bambino ospedalizzato.
@@ -4813,7 +4678,6 @@ legge.regionale.marche:1992-06-16;25,live,"Rifinanziamento della L.R. 1 agosto 1
 legge.regionale.marche:1992-07-08;26,repealed,"Interventi regionali a favore delle piccole e medie imprese e delle aziende artigiane per lo sviluppo dei sistemi di qualità, per l'agevolazione all'accesso ai servizi di qualificazione e certificazione dei prodotti e per interventi di riorganizzazione."
 legge.regionale.marche:1992-07-19;29,live,Disciplina del servizio volontario di Vigilanza Ecologica.
 legge.regionale.marche:1992-07-21;31,repealed,Nuove norme sulle tariffe dei servizi di autotrasporto pubblico regionale e locale.
-legge.regionale.marche:1992-07-21;32,repealed,"Modificazioni alla Legge Regionale ""Nuove norme sulle tariffe dei servizi di autotrasporto pubblico regionale e locale"" approvata dal consiglio regionale nella seduta del 16 giugno 1992, n. 76."
 legge.regionale.marche:1992-07-30;33,live,Approvazione del Bilancio di Previsione per l'anno 1992 e adozione del Bilancio Pluriennale per il triennio 1992/1994.
 legge.regionale.marche:1992-08-05;34,live,"Norme in materia urbanistica, paesaggistica e di assetto del territorio."
 legge.regionale.marche:1992-08-19;35,live,"Modifica alla legge regionale approvata dal Consiglio regionale nella seduta del 23 giugno 1992, n. 82 concernente: ""Approvazione del bilancio di previsione per l'anno 1992 e adozione del bilancio pluriennale per il triennio 1992/1994""."
@@ -4832,7 +4696,6 @@ legge.regionale.marche:1993-01-25;6,repealed,Lotta alle neoplasie nella Regione 
 legge.regionale.marche:1993-01-27;7,repealed,"Norme per il riconoscimento e l'erogazione di contributi a enti, istituti, fondazioni e associazioni culturali di rilevante interesse regionale."
 legge.regionale.marche:1993-03-08;12,live,Autorizzazione all'esercizio provvisorio del bilancio per l'anno 1993.
 legge.regionale.marche:1993-05-11;15,live,Bilancio di previsione per l'anno 1993 e adozione del bilancio pluriennale per il triennio 1993/1995.
-legge.regionale.marche:1993-06-28;17,repealed,Interventi conseguenti all'esondazione del fiume Tronto verificatasi nell'aprile 1992.
 legge.regionale.marche:1993-08-31;21,repealed,Attuazione del programma operativo plurifondo FESR - FSE per le zone industriali in declino della Provincia di Pesaro-Urbino regolamento CEE 2052/88 obiettivo 2 - anni 1992/1993.
 legge.regionale.marche:1993-12-17;31,repealed,Provvedimenti per l'edilizia agevolata convenzionata.
 legge.regionale.marche:1993-12-27;35,repealed,Finanziamento dell'attività inerente l'assistenza tecnica effettuata dalla Finanziaria Regionale Marche SPA.
@@ -4992,7 +4855,6 @@ legge.regionale.marche:2000-04-03;24,repealed,Norme per favorire l'occupazione d
 legge.regionale.marche:2000-12-28;30,live,Assestamento del bilancio 2000.
 legge.regionale.marche:2001-01-12;1,live,Autorizzazione all'esercizio provvisorio del bilancio per l'anno 2001.
 legge.regionale.marche:2001-03-27;8,live,"Istituzione, organizzazione e funzionamento del Comitato regionale per le Comunicazioni (CORECOM)."
-legge.regionale.marche:2001-04-18;10,live,Semplificazione del sistema normativo regionale mediante abrogazione di disposizioni normative.
 legge.regionale.marche:2001-05-07;11,live,Provvedimento generale di rifinanziamento e modifica di leggi regionali per la formazione del Bilancio annuale e pluriennale della Regione (Legge Finanziaria 2001).
 legge.regionale.marche:2001-05-07;12,live,Approvazione del Bilancio di previsione per l'anno 2001 ed adozione del Bilancio pluriennale per il triennio 2001/2003.
 legge.regionale.marche:2001-07-25;17,repealed,Norme per la raccolta e la commercializzazione dei funghi epigei spontanei e conservati.
@@ -5024,6 +4886,7 @@ legge.regionale.marche:2003-06-03;11,live,Norme per l'incremento e la tutela del
 legge.regionale.marche:2003-06-03;12,live,Tutela delle risorse genetiche animali e vegetali del territorio marchigiano.
 legge.regionale.marche:2003-06-20;13,repealed,Riorganizzazione del Servizio Sanitario Regionale.
 legge.regionale.marche:2003-06-30;14,live,Riorganizzazione della struttura amministrativa del Consiglio Regionale.
+legge.regionale.marche:2003-07-28;17,live,Norme in materia di ordinamento del bollettino ufficiale della regione e di diritto all'informazione sugli atti amministrativi.
 legge.regionale.marche:2003-10-28;19,live,Assestamento del bilancio 2003.
 legge.regionale.marche:2003-10-28;20,live,Partecipazioni societarie della Regione
 legge.regionale.marche:2003-12-10;21,live,Trasformazione in costruzioni a carattere permanente degli alloggi prefabbricati temporanei installati a seguito degli eventi sismici iniziati il 26 settembre 1997
@@ -5406,13 +5269,11 @@ legge.regionale.piemonte:1980-01-21;3,repealed,Disciplina degli organi istituzio
 legge.regionale.piemonte:1980-02-25;8,live,Disciplina delle attività di formazione professionale
 legge.regionale.piemonte:1980-02-25;9,repealed,Interventi per il riequilibrio regionale del sistema industriale
 legge.regionale.piemonte:1980-03-06;11,repealed,Provvedimenti a favore della realizzazione di infrastrutture per il trattamento delle merci e per l'interscambio fra sistemi di trasporto
-legge.regionale.piemonte:1980-03-06;13,live,Disciplina delle tasse sulle concessioni regionali.
 legge.regionale.piemonte:1980-04-22;27,repealed,"Norme regionali per l'attuazione del regolamento del Consiglio delle Comunita' Economiche Europee del 19-6-1978, n. 1360 e della legge 20-10-1978, n. 674, riguardanti le Associazioni dei produttori agricoli e le relative Unioni"
 legge.regionale.piemonte:1980-04-22;28,live,Concessione di contributi annui agli Istituti Storici della Resistenza in Piemonte e all'Archivio Nazionale Cinematografico della Resistenza in Torino.
 legge.regionale.piemonte:1980-05-12;37,repealed,"Le Enoteche Regionali, le Botteghe del vino o Cantine comunali, i Musei etnografico-enologici, le Strade del vino"
 legge.regionale.piemonte:1980-05-13;39,repealed,Repressione delle frodi: sistema di rilevazione e controllo della produzione e del commercio dei prodotti vinicoli
 legge.regionale.piemonte:1980-05-16;44,repealed,"Modificazioni ed integrazioni alle leggi regionali 12-5-1975, n. 27 e 23-1-1979, n. 4 - Albo professionale degli imprenditori agricoli"
-legge.regionale.piemonte:1980-05-20;50,live,"Modifiche ed integrazioni alla legge regionale 5 dicembre 1977, n. 56 . Tutela ed uso del suolo."
 legge.regionale.piemonte:1980-05-20;52,repealed,Istituzione dei ruoli nominativi regionali del personale del servizio sanitario nazionale e disciplina per l'iscrizione nei ruoli medesimi del personale da destinare alle Unita' Sanitarie Locali
 legge.regionale.piemonte:1980-05-22;56,live,Interventi per allestimenti di aree attrezzate per il tempo libero.
 legge.regionale.piemonte:1980-05-22;60,repealed,Organizzazione e funzionamento della Unita' Sanitaria Locale
@@ -5531,7 +5392,6 @@ legge.regionale.piemonte:1991-03-19;10,repealed,Norme in materia di riconoscimen
 legge.regionale.piemonte:1991-05-14;21,live,Norme per l'esercizio delle funzioni in materia farmaceutica.
 legge.regionale.piemonte:1991-09-03;43,live,"Nuova disciplina dell'Istituto di Ricerche Economico e Sociali del Piemonte - I.R.E.S.. Abrogazione legge regionale 18 febbraio 1985, n. 12"
 legge.regionale.piemonte:1991-09-03;51,live,Partecipazione della Regione Piemonte all'Agenzia per l'Innovazione S.p.A..
-legge.regionale.piemonte:1991-12-27;70,live,"Modifica della legge regionale 5 dicembre 1977, n. 56 e successive modificazioni ed integrazioni su 'Tutela ed uso del suolo '."
 legge.regionale.piemonte:1992-01-14;2,live,"Integrazione e modifiche alla L.R. 8 giugno 1981, n. 20 sul personale dei Gruppi consiliari."
 legge.regionale.piemonte:1992-03-18;16,live,Diritto allo studio universitario.
 legge.regionale.piemonte:1992-06-30;32,live,"Attuazione del D.P.R. 17 maggio 1988, n. 175 , relativo al recepimento della Direttiva CEE n. 82/501, inerente i rischi di incidenti rilevanti connessi con determinate attività industriali - Disciplina delle funzioni di competenza regionale."
@@ -5547,7 +5407,6 @@ legge.regionale.piemonte:1993-08-31;45,live,Norme sull'attività statistica e di
 legge.regionale.piemonte:1993-11-17;48,live,"Individuazione, ai sensi della legge 8 giugno 1990, n. 142 , delle funzioni amministrative in capo a Province e Comuni in materia di rilevamento, disciplina e controllo degli scarichi delle acque di cui alla legge 10 maggio 1976, n. 319 e successive modifiche ed integrazioni."
 legge.regionale.piemonte:1994-04-13;5,repealed,Subdelega alle Province delle funzioni amministrative relative alle utilizzazioni delle acque pubbliche
 legge.regionale.piemonte:1994-05-16;14,live,"Modifiche e integrazioni alle leggi regionali 13 ottobre 1972, n. 10, 10 novembre 1972, n. 12, 30 dicembre 1981, n. 57, 23 gennaio 1984, n. 9 e successive modificazioni e integrazioni (Status dei Consiglieri e Gruppi consiliari)."
-legge.regionale.piemonte:1994-06-09;16,repealed,Interventi per la protezione dei boschi dagli incendi
 legge.regionale.piemonte:1994-06-09;18,live,"Norme di attuazione della legge 8 novembre 1991, n. 381 'Disciplina delle cooperative sociali '."
 legge.regionale.piemonte:1994-07-12;25,live,Ricerca e coltivazione di acque minerali e termali.
 legge.regionale.piemonte:1994-07-25;26,repealed,Norme sulle Commissioni giudicatrici dei concorsi per l'accesso alle qualifiche funzionali regionali
@@ -6018,10 +5877,8 @@ legge.regionale.puglia:1980-06-20;71,live,Inquadramento nel ruolo regionale del 
 legge.regionale.puglia:1980-06-21;78,repealed,"Interventi della Regione Puglia per la tutela della maternita' alle lavoratrici coltivatrici dirette, artigiane ed esercenti attivita' commerciali.(•)"
 legge.regionale.puglia:1980-06-23;79,repealed,Organizzazione dei trasporti e disciplina degli autoservizi di interesse regionale per il trasporto di persone.(•)
 legge.regionale.puglia:1981-01-07;2,live,Rendiconto generale per l' esercizio finanziario 1978.
-legge.regionale.puglia:1981-01-07;3,live,Bilancio di previsione per l' esercizio 1980 - Modifiche ed integrazioni .
 legge.regionale.puglia:1981-01-19;10,live,Autorizzazione all' esercizio provvisorio per l' esercizio finanziario 1981.
 legge.regionale.puglia:1981-02-09;17,live,Istituzione di un sistema di repressione delle frodi complementare a quello statale per il settore vitivinicolo.
-legge.regionale.puglia:1981-02-25;20,live,Norme sul referendum abrogativo e consultivo - Modifica alla legge regionale n. 27 del 20 dicembre 1973.(•)
 legge.regionale.puglia:1981-04-02;24,live,Azioni di rivalsa sanitaria.
 legge.regionale.puglia:1981-04-24;26,live,Bilancio di previsione per l' esercizio finanziario 1980 - Rettifica alla legge regionale n. 3 del 7gennaio 1981.
 legge.regionale.puglia:1981-06-23;33,live,Bilancio di previsione della regione Puglia per l' esercizio finanziario 1981 e bilancio pluriennale 1981/ 82 - Modificazioni alla delibera consiliare n. 94 del 28/ 29 aprile 1981.
@@ -6139,7 +5996,6 @@ legge.regionale.puglia:1990-01-23;2,live,Autorizzazione all' esercizio provvisor
 legge.regionale.puglia:1990-01-31;4,live,"Interventi per il rilancio, il risanamento e il sostegno della Cooperazione agricola."
 legge.regionale.puglia:1990-01-31;5,repealed,"Interventi straordinari per il ripianamento delle passivita' pregresse degli enti fieristici strumentali di cui alla legge regionale 4 maggio 1985, n. 25.(•)"
 legge.regionale.puglia:1990-02-14;6,live,Autorizzazione all' esercizio provvisorio per l' esercizio finanziario 1990. Integrazione.
-legge.regionale.puglia:1990-04-02;9,repealed,"Modifica ed integrazione alla legge regionale 25 gennaio 1977, n. 2, gia' modificata ed integrata con legge regionale 3 febbraio 1982, n. 11 concernente « Disciplina dei servizi del Settore Provveditorato, Economato, Contratti ed Appalti ».(•)"
 legge.regionale.puglia:1990-04-17;10,live,Bilancio di Previsione della Regione Puglia per l' esercizio finanziario 1990 e bilancio pluriennale 1990- 1992.
 legge.regionale.puglia:1990-04-17;11,live,"Disposizioni sostitutive ed integrative della legge regionale 4 ottobre 1989, n. 14.(•)"
 legge.regionale.puglia:1990-04-20;13,repealed,Disciplina degli impianti di carburante. Norme per la razionalizzazione della rete e per l' esercizio delle funzioni amministrative.*(•)
@@ -6174,7 +6030,6 @@ legge.regionale.puglia:1993-04-27;7,live,Esercizio provvisorio del Bilancio di p
 legge.regionale.puglia:1993-06-19;9,live,Bilancio di previsione per l' esercizio finanziario 1993 e bilancio pluriennale 1993- 1995.(•)
 legge.regionale.puglia:1993-08-02;12,live,Disciplina delle strutture ricettive extralberghiere.
 legge.regionale.puglia:1993-08-05;13,live,"Legge regionale 19 giugno 1993, n. 9 concernente « Bilancio di previsione per l' anno finanziario 1993 e pluriennale 1993 -' 95». Riesame delle disposizioni di legge coinvolte dal rinvio del Governo della Repubblica."
-legge.regionale.puglia:1993-08-09;14,live,"Modifica dell' art. 2, comma 2, della legge regionale 11 maggio 1990, n. 30."
 legge.regionale.puglia:1993-08-13;17,live,Organizzazione dei servizi di smaltimento dei rifiuti urbani.(•)
 legge.regionale.puglia:1993-08-23;18,repealed,Misure urgenti per il finanziamento delle attivita' di formazione professionale. Modifiche ed integrazioni alla vigente legislazione regionale.(•)
 legge.regionale.puglia:1993-12-15;27,live,Disciplina per l' autorizzazione e la vigilanza per il trasporto di infermi e feriti.(•)
@@ -6200,7 +6055,6 @@ legge.regionale.puglia:1995-02-20;6,live,Rendiconto generale della Regione Pugli
 legge.regionale.puglia:1995-02-27;7,live,Bilancio di previsione per l' esercizio finanziario 1995 e bilancio pluriennale 1995-97.
 legge.regionale.puglia:1995-03-24;8,live,Norme per il rilascio delle autorizzazioni in zone soggette a vincolo paesaggistico.
 legge.regionale.puglia:1995-04-03;10,live,Istituzione del Consiglio regionale dell' economica e del lavoro.(•)
-legge.regionale.puglia:1995-04-03;11,live,"Modifiche delle leggi regionali 8 gennaio 1992, n. 3 e 5 agosto 1993, n. 13."
 legge.regionale.puglia:1995-04-03;12,repealed,Interventi per la tutela degli animali d'affezione e prevenzione del randagismo.(•)
 legge.regionale.puglia:1995-04-03;9,repealed,Costituzione della Societa' Regionale trasporti - SRT SpA.(•)
 legge.regionale.puglia:1995-04-19;20,live,"Legge regionale 27 febbraio 1995, n. 7 « Bilancio di previsione per l' esercizio finanziario 1995 e bilancio pluriennale 1995- 1997». Rettifiche ed integrazioni."
@@ -6210,7 +6064,6 @@ legge.regionale.puglia:1995-05-02;30,repealed,"Disciplina delle funzioni amminis
 legge.regionale.puglia:1995-05-02;31,live,"Art. 14 legge 8 giugno 1990, n. 142: Autorita' competente al rilascio delle autorizzazioni degli scarichi.(•)"
 legge.regionale.puglia:1995-05-02;32,live,"Indicazioni programmatiche per il rilascio di nullaosta relativo alle grandi strutture di vendita previsto dagli articoli 26 e 27 della legge 11 giugno 1971, n. 426. Norme di attuazione.(•)"
 legge.regionale.puglia:1995-08-24;34,live,Prima variazione al Bilancio di previsione per l' esercizio finanziario 1995.
-legge.regionale.puglia:1995-10-23;35,live,"Integrazione alla legge regionale 26 aprile 1995, n. 27 « Disciplina del demanio e del patrimonio regionale»."
 legge.regionale.puglia:1995-10-31;37,live,Misure urgenti nel settore del trasporto pubblico locale.
 legge.regionale.puglia:1995-12-19;39,live,"Modifiche e integrazioni alla legge regionale 26 aprile 1988, n. 14, concernente "" Organizzazione della funzione regionale di Protezione civile"".(•)"
 legge.regionale.puglia:1996-01-11;1,live,Esercizio provvisorio del bilancio di previsione per l'anno finanziario 1996.(•)
@@ -6537,7 +6390,6 @@ legge.regionale.sardegna:1950-12-29;74,repealed,Provvidenze a favore dell'indust
 legge.regionale.sardegna:1951-03-21;4,repealed,Approvazione degli stati di previsione per l'entrata e per la spesa costituenti il bilancio della Regione sarda per l'anno 1951
 legge.regionale.sardegna:1951-05-15;20,repealed,Provvidenze a favore delle imprese di navigazione 
 legge.regionale.sardegna:1951-05-18;8,repealed,"Modifiche alla Legge Regionale 20 giugno 1950, n. 15"
-legge.regionale.sardegna:1952-02-06;5,live,Istituzione della Stazione sperimentale del sughero 
 legge.regionale.sardegna:1953-03-05;2,repealed,Provvidenze a favore dell'industria peschereccia
 legge.regionale.sardegna:1953-05-05;20,live,Modifiche agli organici e disciplina delle assunzioni del personale avventizio del Consiglio regionale
 legge.regionale.sardegna:1953-05-07;11,repealed,Provvedimenti per il servizio stampa e informazioni della Regione
@@ -6559,7 +6411,6 @@ legge.regionale.sardegna:1962-11-22;19,live,Istituzione del Comitato tecnico reg
 legge.regionale.sardegna:1962-12-19;27,live,Costruzione di villaggi per pescatori 
 legge.regionale.sardegna:1963-07-03;10,repealed,Stato giuridico ed ordinamento gerarchico del personale dipendente dalla Amministrazione regionale
 legge.regionale.sardegna:1964-03-18;8,repealed,Provvidenze a favore dell'industria alberghiera e turistica
-legge.regionale.sardegna:1964-07-21;15,repealed,Provvidenze per il miglioramento delle condizioni di abitabilità in Sardegna
 legge.regionale.sardegna:1964-11-27;19,repealed,Norme per l'esecuzione di opere pubbliche
 legge.regionale.sardegna:1965-03-25;3,repealed,Provvidenze a favore dei bieticoltori sardi
 legge.regionale.sardegna:1965-03-31;5,live,Concessione di un assegno mensile ai vecchi lavoratori senza pensione 
@@ -6599,7 +6450,6 @@ legge.regionale.sardegna:1970-08-06;13,live,"Convalidazione del decreto del Pres
 legge.regionale.sardegna:1970-08-06;14,live,"Convalidazione del decreto del Presidente della Giunta Regionale 16 dicembre 1969, n. 108, relativo al prelevamento della somma complessiva di lire 45.000.000 dal fondo di riserva per spese impreviste a favore dei capitoli 11118, 11137, 16105 e 26201 dello stato di previsione della spesa del bilanci"
 legge.regionale.sardegna:1970-08-06;16,live,Provvidenze a favore dei bieticoltori sardi
 legge.regionale.sardegna:1970-08-06;9,live,"Convalidazione del decreto del Presidente della Giunta Regionale 6 ottobre 1969, n. 85, relativo al prelevamento della somma di lire 50.000.000 dal fondo di riserva per spese impreviste a favore del capitolo 16612 dello stato di previsione della spesa del bilancio della regione per l’anno finanziari"
-legge.regionale.sardegna:1970-08-26;21,live,"Modifiche alla legge regionale 21 luglio 1964, n. 15 recante provvidenze per il miglioramento delle condizioni di abitabilità in Sardegna"
 legge.regionale.sardegna:1970-08-27;22,live,Rendiconto generale della Regione per l'esercizio finanziario 1958 e rendiconto generale dell'Azienda delle foreste demaniali della Regione per lo stesso esercizio 
 legge.regionale.sardegna:1970-09-03;30,live,Realizzazione di un programma di interventi a sostegno dell'occupazione mediante la contrazione di uno o più mutui per un importo massimo di lire 20.000.000.000 
 legge.regionale.sardegna:1970-11-19;35,live,"Convalidazione del Decreto del Presidente della Giunta regionale 26 giugno 1969, n. 51, relativo al prelevamento della somma di lire 25.000.000 dal fondo di riserva per le spese impreviste a favore del capitolo 16809 dello stato di previsione della spesa del bilancio della Regione per l’anno finanzi"
@@ -6639,7 +6489,6 @@ legge.regionale.sardegna:1973-05-24;11,live,"Convalidazione del Decreto del Pres
 legge.regionale.sardegna:1973-05-24;7,live,"Convalidazione del Decreto del Presidente della Giunta regionale 1º dicembre 1971, n. 160, relativo al prelevamento della somma di lire 1.500.000 dal fondo di riserva per spese impreviste a favore del capitolo 11149 dello stato di previsione della spesa del bilancio della Regione per l’anno finanzia"
 legge.regionale.sardegna:1973-05-24;8,live,"Convalidazione del Decreto del Presidente della Giunta regionale 27 dicembre 1971, n. 168, relativo al prelevamento della somma di lire 3.395.000, dal fondo di riserva per spese impreviste a favore del capitolo 13101 dello stato di previsione della spesa del bilancio della Regione per l’anno finanzi"
 legge.regionale.sardegna:1973-05-24;9,live,"Convalidazione del Decreto del Presidente della Giunta regionale 29 dicembre 1971, n. 170, relativo al prelevamento della somma di lire 30.000.000 dal fondo di riserva per spese impreviste a favore del capitolo 13442 dello stato di previsione della spesa del bilancio della Regione per l’anno finanzi"
-legge.regionale.sardegna:1973-08-01;17,repealed,"Norme per l'applicazione della legge 6 dicembre 1971, n. 1044, concernenti la costruzione, la gestione e il controllo degli asili-nido nella Regione Sarda"
 legge.regionale.sardegna:1973-08-10;18,live,"Convalidazione del decreto del Presidente della Giunta regionale 5 luglio 1971, n. 52, relativo al prelevamento della somma di lire 300.000.000, dal fondo di riserva per spese impreviste a favore del capitolo 26654 dello stato di previsione della spesa del bilancio della Regione per l’anno finanziar"
 legge.regionale.sardegna:1973-08-10;19,live,"Convalidazione del decreto del Presidente della Giunta regionale 21 settembre 1971, n. 101, relativo al prelevamento della somma di lire 20.000.000, dal fondo di riserva per spese impreviste a favore del capitolo 11143 dello stato di previsione della spesa del bilancio della Regione per l’anno finan"
 legge.regionale.sardegna:1973-11-16;21,live,"Convalidazione del D.P.G.R. 5 agosto 1971, n. 79, relativo al prelevamento della somma di L. 60.000.000, dal fondo di riserva per spese impreviste (capitolo 17903) a favore del capitolo 16809 dello stato di previsione della spesa del bilancio della Regione per l’anno finanziario 1971"
@@ -6893,7 +6742,6 @@ legge.regionale.sardegna:1983-05-05;11,repealed,Norme in materia di bilancio e d
 legge.regionale.sardegna:1983-05-10;12,live,Disposizioni per la formazione del bilancio annuale della Regione per l'anno finanziario 1983 (legge finanziaria) 
 legge.regionale.sardegna:1983-05-12;13,live,Approvazione del bilancio di previsione della Regione per l'anno finanziario 1983
 legge.regionale.sardegna:1983-06-02;15,live,"Attuazione nel territorio della Sardegna della legge 20 ottobre 1978, n. 674, recante norme sull'associazionismo dei produttori agricoli"
-legge.regionale.sardegna:1983-08-11;19,live,"Modifiche alla legge regionale 23 marzo 1979, n. 19, recante: «Provvedimenti per la ristrutturazione e lo sviluppo dell'agricoltura sarda»"
 legge.regionale.sardegna:1983-08-11;20,live,"Modifica dell'articolo 10 della legge regionale 11 ottobre 1971, n. 26, concernente: «Interventi della Regione per il diritto allo studio e la scuola a pieno tempo»"
 legge.regionale.sardegna:1983-08-11;22,repealed,Approvazione dello Statuto della IV Comunità montana denominata «Riviera di Gallura» (2).
 legge.regionale.sardegna:1983-08-19;24,live,"Convalidazione del decreto del Presidente della Giunta regionale n. 52 del 1.o luglio 1982, relativo al prelevamento della somma di lire 185.000.000 dal fondo di riserva per spese impreviste (cap. 03010), a favore del capitolo 04024 dello stato di previsione della spesa dell'Assessorato degli enti l"
@@ -6943,7 +6791,6 @@ legge.regionale.sardegna:1985-12-30;32,live,Fondo per l'edilizia abitativa (2).
 legge.regionale.sardegna:1985-12-30;35,live,"Norme per la definitiva sistemazione e la mobilità degli iscritti nelle graduatorie uniche regionali approvate ai sensi della legge regionale 19 novembre 1982, n. 42"
 legge.regionale.sardegna:1985-12-30;37,live,Finanziamenti integrativi a favore di diversi settori d'intervento
 legge.regionale.sardegna:1985-12-30;38,live,Autorizzazione all'esercizio provvisorio del bilancio della Regione e dei bilanci degli enti strumentali per l'anno finanziario 1986
-legge.regionale.sardegna:1986-01-08;1,repealed,Erogazione di contributi per favorire le attività dei coltivatori e degli allevatori diretti sui problemi dello sviluppo economico e sociale (2).
 legge.regionale.sardegna:1986-01-08;2,live,Delega alle province ed ai comuni in materia di autorizzazione alla circolazione ed ai trasporti eccezionali
 legge.regionale.sardegna:1986-01-15;3,live,"Inquadramento nel ruolo unico dell'Amministrazione regionale del personale trasferito ai sensi degli artt. 28 e 80 del D.P.R. 19 giugno 1979, n. 348."
 legge.regionale.sardegna:1986-01-15;6,live,"Norme modificative dello stato giuridico del personale dipendente dall'Amministrazione regionale in attuazione dell'art. 10 della L.R. 25 giugno 1984, n. 33."
@@ -7027,7 +6874,6 @@ legge.regionale.sardegna:1989-06-07;30,live,Disciplina delle attività di cava (
 legge.regionale.sardegna:1989-06-09;32,live,Finanziamenti diretti a fronteggiare la grave situazione idrica in Sardegna
 legge.regionale.sardegna:1989-06-09;34,live,"Inquadramento nel ruolo unico regionale del personale di ruolo dell’ERSAT, dell’EAF e del personale dei Consorzi di bonifica di cui all’articolo 2 della legge regionale 7 giugno 1984, n. 29, distaccato presso l’Amministrazione regionale"
 legge.regionale.sardegna:1989-06-09;36,repealed,Provvedimenti per lo sviluppo dello sport in Sardegna (2) (3).
-legge.regionale.sardegna:1989-06-09;37,live,Disciplina e provvidenze a favore della sughericoltura e dell'industria sughericola.
 legge.regionale.sardegna:1989-06-13;38,live,Norme per la ripartizione dei contributi di costruzione e sanzioni amministrative connesse all'attività urbanistico-edilizia
 legge.regionale.sardegna:1989-06-13;41,repealed,Disciplina del rapporto di lavoro a tempo parziale presso l'Amministrazione regionale e gli Enti strumentali della Regione
 legge.regionale.sardegna:1989-06-20;43,live,Norme in materia di opere concernenti linee ed impianti elettrici (2).
@@ -7140,7 +6986,6 @@ legge.regionale.sardegna:1994-12-13;38,repealed,Nuove norme sul controllo sugli 
 legge.regionale.sardegna:1994-12-27;40,live,Misure urgenti in materia di coordinamento di strutture organizzative regionali
 legge.regionale.sardegna:1995-01-05;1,live,Autorizzazione all'esercizio provvisorio del bilancio della Regione e dei bilanci degli enti strumentali per l'anno finanziario 1995 
 legge.regionale.sardegna:1995-01-05;2,live,"Modifiche alla legge regionale 29 gennaio 1994, n. 2 concernente: «Disposizioni per la formazione del bilancio annuale e pluriennale della Regione (legge finanziaria 1994)»."
-legge.regionale.sardegna:1995-01-13;4,repealed,"Modifiche alla legge regionale 13 dicembre 1994, n. 38 (Nuove norme sul controllo sugli atti degli enti locali)"
 legge.regionale.sardegna:1995-01-26;5,repealed,Norme di riforma del servizio sanitario regionale
 legge.regionale.sardegna:1995-04-07;6,live,Disposizioni per la formazione del bilancio annuale e pluriennale della Regione (Legge finanziaria 1995) 
 legge.regionale.sardegna:1995-04-07;8,live,Bilancio della Regione per l'anno finanziario 1996 e bilancio pluriennale per gli anni finanziari 1995-1997 
@@ -7408,7 +7253,6 @@ legge.regionale.sicilia:1949-07-21;36,,Alberatura e abbellimento delle strade ex
 legge.regionale.sicilia:1949-07-22;38,,"Proroga dei contratti di mezzadria, colonia parziaria, compartecipazione e di affitto, dei fondi rustici, nonche' delle concessioni di terre incolte o insufficientemente coltivate."
 legge.regionale.sicilia:1949-08-28;53,,Modifiche all' ordinamento ed agli organici dell' Amministrazione Centrale della Regione.
 legge.regionale.sicilia:1949-09-01;50,,Provvedimenti finanziari intesi ad agevolare l' esecuzione dei lavori di completamento dell' Acquedotto di Montescuro Ovest.
-legge.regionale.sicilia:1950-03-20;28,,Provvedimenti in materia di riscossione delle imposte dirette.
 legge.regionale.sicilia:1950-03-20;29,,Provvedimenti per lo sviluppo delle industrie nella Regione.
 legge.regionale.sicilia:1950-08-01;66,,Provvedimenti in materia di concessione di terre incolte e contro l' intermediazione parassitaria e gli abusi nella conduzione agraria.
 legge.regionale.sicilia:1950-12-01;83,,"Applicazione della legge 30 luglio 1950, n. 575, agli Enti locali della Regione siciliana."
@@ -8127,6 +7971,7 @@ legge.regionale.toscana:2000-03-21;37,repealed,Norme per la prevenzione dell’i
 legge.regionale.toscana:2000-03-21;39,live,Legge forestale della Toscana.
 legge.regionale.toscana:2000-03-23;42,repealed,Testo unico delle Leggi Regionali in materia di turismo.
 legge.regionale.toscana:2000-03-28;43,,"Interpretazione autentica dell’articolo 14, comma 4 della LR 49/1995; del comma 2 dell’art. 20 della LR 24/1994; del comma 2 dell'art. 20 della LR 65/97 - Integrazioni e modifiche alle leggi regionali 11 aprile 1995, n. 49 ""Norme sui parchi, le riserve naturali e le aree naturali di interesse locale"
+legge.regionale.toscana:2000-03-28;44,live,"Applicazione delle sanzioni amministrative per la la violazione delle disposizioni di cui all’art. 2 della legge 30 aprile 1962 n. 283 ""Disciplina igienica della produzione e della vendita delle sostanze alimentari e delle bevande""."
 legge.regionale.toscana:2000-03-28;45,repealed,Norme in materia di promozione delle attività nel settore dello spettacolo in Toscana.
 legge.regionale.toscana:2000-04-06;56,repealed,"Norme per la conservazione e la tutela degli habitat naturali e seminaturali, della flora e della fauna selvatiche - Modifiche alla legge regionale 23 gennaio 1998, n.7 - Modifiche alla legge regionale 11 aprile 1995, n.49"
 legge.regionale.toscana:2000-08-31;72,repealed,Riordino delle funzioni e delle attività in materia di promozione della cultura e della pratica delle attività motorie.
@@ -8173,14 +8018,12 @@ legge.regionale.toscana:2004-07-12;37,live,Bilancio di previsione per l'anno 200
 legge.regionale.toscana:2004-07-27;38,live,"Norme per la disciplina della ricerca, della coltivazione e dell'utilizzazione delle acque minerali, di sorgente e termali."
 legge.regionale.toscana:2004-07-27;39,live,"Norme a favore dei comuni montani e dei piccoli comuni in situazione di disagio. Modifiche alla legge regionale 7 maggio 1985, n. 57 (Finanziamenti per la redazione e l'attuazione di piani di recupero del patrimonio edilizio esistente). Modifiche alla legge regionale 2 novembre 1999, n. 58 (Norme su"
 legge.regionale.toscana:2004-10-20;53,live,Norme in materia di sanatoria edilizia straordinaria
-legge.regionale.toscana:2004-12-17;70,repealed,Norme per la selezione dei candidati e delle candidate alle elezioni per il Consiglio regionale e alla carica di Presidente della Giunta regionale.
 legge.regionale.toscana:2004-12-20;71,live,Legge finanziaria per l'anno 2005.
 legge.regionale.toscana:2004-12-23;74,live,"Norme sul procedimento elettorale relativo alle elezioni per il Consiglio regionale e per l'elezione del Presidente della Giunta regionale della Toscana, in applicazione della legge regionale 26 settembre 2014, n. 51 (Norme per l'elezione del Consiglio regionale e del Presidente della Giunta regiona"
 legge.regionale.toscana:2004-12-27;77,live,"Demanio e patrimonio della Regione Toscana. Modifiche alla legge regionale 21 marzo 2000, n. 39 (Legge forestale della Toscana)."
 legge.regionale.toscana:2005-01-03;1,repealed,Norme per il governo del territorio.
 legge.regionale.toscana:2005-01-03;4,live,Disciplina della tassa regionale per il diritto allo studio universitario e tassa di abilitazione.
 legge.regionale.toscana:2005-01-17;13,live,Intervento straordinario di solidarietà a favore delle popolazioni colpite dal maremoto del sud est asiatico del 26 dicembre 2004.
-legge.regionale.toscana:2005-01-27;16,live,"Modifiche alla legge regionale 17 dicembre 2004, n. 70 (Norme per la selezione dei candidati e delle candidate alle elezioni per il Consiglio regionale e alla carica di Presidente della Giunta regionale)."
 legge.regionale.toscana:2005-02-04;24,live,Norme per la promozione della salute e della sicurezza negli ambiti domestici.
 legge.regionale.toscana:2005-02-07;28,repealed,"Codice del Commercio. Testo unico in materia di commercio in sede fissa, su aree pubbliche, somministrazione di alimenti e bevande, vendita di stampa quotidiana e periodica e distribuzione di carburanti."
 legge.regionale.toscana:2005-02-18;30,live,Disposizioni in materia di espropriazione per pubblica utilità.
@@ -8248,7 +8091,6 @@ legge.regionale.toscana:2009-01-09;3,live,Testo unico delle norme sui consiglier
 legge.regionale.toscana:2009-02-04;4,live,Spese di rappresentanza del Consiglio regionale.
 legge.regionale.toscana:2009-03-06;7,live,Disciplina delle strutture veterinarie pubbliche e private.
 legge.regionale.toscana:2009-03-27;12,live,"Modifiche alla legge regionale 24 dicembre 2008, n. 69 (Legge finanziaria per l'anno 2009)."
-legge.regionale.toscana:2009-04-27;21,live,"Norme per l'esercizio, la tutela e la valorizzazione dell'apicoltura."
 legge.regionale.toscana:2009-05-22;26,live,Disciplina delle attività europee e di rilievo internazionale della Regione Toscana.
 legge.regionale.toscana:2009-06-09;29,,"Norme per l'accoglienza, l'integrazione partecipe e la tutela dei cittadini stranieri nella Regione Toscana."
 legge.regionale.toscana:2009-06-22;30,live,Nuova disciplina dell’Agenzia regionale per la protezione ambientale della Toscana (ARPAT).
@@ -8305,7 +8147,6 @@ legge.regionale.toscana:2012-10-17;57,live,"Modifiche alla legge regionale 5 ago
 legge.regionale.toscana:2012-11-06;61,repealed,"Istituzione dell'anagrafe pubblica dei consiglieri e degli assessori regionali e norme in materia di trasparenza patrimoniale e associativa dei componenti degli organi della Regione e dei titolari di cariche istituzionali di garanzia e di cariche direttive. Abrogazione della l.r. 49/1983, abrogazion"
 legge.regionale.toscana:2012-11-26;66,live,Interventi indifferibili e urgenti per fronteggiare le conseguenze degli eventi alluvionali del novembre 2012 in Toscana. Modifiche alla l.r. 66/2011.
 legge.regionale.toscana:2012-11-30;68,live,Disciplina per la gestione e il controllo del potenziale viticolo.
-legge.regionale.toscana:2012-12-03;69,live,Legge di semplificazione dell'ordinamento regionale 2012
 legge.regionale.toscana:2012-12-10;72,repealed,"Proroga del termine di abrogazione della legge regionale 27 dicembre 2007, n. 69 (Norme sulla promozione della partecipazione alla elaborazione delle politiche regionali e locali)."
 legge.regionale.toscana:2012-12-27;77,live,Legge finanziaria per l’anno 2013.
 legge.regionale.toscana:2012-12-27;79,live,Nuova disciplina in materia di consorzi di bonifica. Modifiche alla l.r. 69/2008 e alla l.r.91/1998. Abrogazione della l.r. 34/1994.
@@ -8327,7 +8168,6 @@ legge.regionale.toscana:2014-03-18;14,live,Invaso di Bilancino. Trasferimento de
 legge.regionale.toscana:2014-05-23;27,live,Disciplina dell’esercizio delle funzioni in materia di demanio collettivo civico e diritti di uso civico.
 legge.regionale.toscana:2014-05-23;28,live,Nuova disciplina della società Logistica Toscana S.c.r.l.
 legge.regionale.toscana:2014-07-04;37,live,Disposizioni in materia di permanenza in carica degli organi dell'Agenzia di promozione economica della Toscana (APET).
-legge.regionale.toscana:2014-07-30;45,live,"Modifiche alla legge regionale 24 febbraio 2005, n. 41 (Sistema integrato di interventi e servizi per la tutela dei diritti di cittadinanza sociale)."
 legge.regionale.toscana:2014-09-26;53,live,"Modifiche alla legge regionale 25 luglio 2006, n. 35 (Istituzione del servizio civile regionale), relative al servizio civile regionale finanziato con fondi europei."
 legge.regionale.toscana:2014-09-29;54,live,Contributi straordinari in favore della popolazione e degli enti locali colpiti dagli eccezionali eventi meteorologici nei giorni 21 – 22 luglio e 19 – 20 settembre 2014.
 legge.regionale.toscana:2014-10-14;59,live,"Modifiche alla legge regionale 26 luglio 2002, n. 32 (Testo unico della normativa della Regione Toscana in materia di educazione, istruzione, orientamento, formazione professionale e lavoro), in materia di educazione, istruzione, orientamento, formazione professionale e lavoro."
@@ -8399,7 +8239,6 @@ legge.regionale.toscana:2021-08-03;27,live,Valorizzazione del patrimonio storico
 legge.regionale.toscana:2021-11-05;40,live,"Disposizioni attuative del d.lgs. 31 luglio 2020, n. 101 (Attuazione della direttiva 2013/59/Euratom, che stabilisce norme fondamentali di sicurezza relative alla protezione contro i pericoli derivanti dall'esposizione alle radiazioni ionizzanti, e che abroga le direttive 89/618/Euratom, 90/641/Eura"
 legge.regionale.toscana:2021-11-29;44,live,Interventi normativi collegati alla seconda variazione al bilancio di previsione finanziario 2021 – 2023.
 legge.regionale.toscana:2021-12-28;56,live,Bilancio di previsione finanziario 2022-2024.
-legge.regionale.toscana:2022-12-29;45,live,Legge di stabilità per l’anno 2023.
 legge.regionale.toscana:2022-12-29;46,live,Bilancio di previsione finanziario 2023 – 2025.
 legge.regionale.toscana:2023-01-07;2,repealed,Disposizioni in materia di personale delle strutture di supporto agli organi di governo ed organismi politici della Regione. Modifiche alla l.r. 1/2009.
 legge.regionale.toscana:2023-05-19;23,live,"Disposizioni in materia di personale delle strutture di supporto agli organi politici. Abrogazione della l.r. 2/2023, reviviscenza di talune disposizioni e modifiche alla l.r. 1/2009."
@@ -8487,7 +8326,6 @@ legge.regionale.trentino.alto.adige:1980-05-22;8,live,"Norme sullo stato giuridi
 legge.regionale.trentino.alto.adige:1980-07-31;10,live,Modifiche alle circoscrizioni territoriali dei Comuni Castelbello-Ciardes e Naturno
 legge.regionale.trentino.alto.adige:1981-01-11;1,live,Disciplina della contabilità delle Unità sanitarie locali
 legge.regionale.trentino.alto.adige:1981-01-22;2,live,Bilancio di previsione della Regione Trentino - Alto Adige per l’esercizio finanziario 1981
-legge.regionale.trentino.alto.adige:1981-04-13;4,live,Adeguamento della misura delle quote di aggiunta di
 legge.regionale.trentino.alto.adige:1981-11-27;8,repealed,Modifica di alcune norme di contabilità generale della Regione in materia di bilancio
 legge.regionale.trentino.alto.adige:1982-01-13;1,live,Bilancio di previsione della Regione Trentino-Alto Adige per l’esercizio finanziario 1982
 legge.regionale.trentino.alto.adige:1982-11-25;10,live,Contributi a favore delle delegazioni provinciali UNCEM di Trento e di Bolzano
@@ -8653,7 +8491,6 @@ legge.regionale.umbria:1974-01-23;6,repealed,Assegno integrativo di natalità a 
 legge.regionale.umbria:1974-01-26;7,repealed,"Stralcio al programma regionale di sviluppo in attuazione dei finanziamenti di cui alle leggi 16 maggio 1970, n. 281 e 7 agosto 1973, n. 512. Interventi straordinari ed integrativi a favore della proprietà singola o associata in Umbria."
 legge.regionale.umbria:1974-01-28;10,live,Provvedimenti per agevolare la esecuzione di opere pubbliche e la formazione di strumenti urbanistici di interesse degli Enti locali.
 legge.regionale.umbria:1974-01-28;9,repealed,Erogazione di contributo speciale ai Comuni di Spoleto e di Città di Castello a favore delle famiglie dei lavoratori dello Stabilimento Pozzi di Spoleto e degli Stabilimenti del Gruppo Nardi di Città di Castello e San Giustino.
-legge.regionale.umbria:1974-03-11;19,repealed,"ComunitÃ montana zona omogenea ""H"". Approvazione dello Statuto ai sensi dell'art. 5 della legge regionale 6 settembre 1972, n. 23."
 legge.regionale.umbria:1974-03-11;20,repealed,"ComunitÃ montana zona omogenea ""I"". Approvazione dello Statuto ai sensi dell'art. 5 della legge regionale 6 settembre 1972, n. 23 ."
 legge.regionale.umbria:1974-03-11;21,repealed,"Attuazione dell'art. 6 della legge 6 dicembre 1971, n. 1044 . Asili nido."
 legge.regionale.umbria:1974-03-11;22,repealed,"Interventi per l' elaborazione e l' attuazione dei piani di sviluppo e di adeguamento della rete distributiva e per la realizzazione nei comuni di Perugia e Terni di strutture per l' approvvigionamento, la conservazione e la commercializzazione all' ingrosso dei prodotti alimentari."
@@ -8862,6 +8699,7 @@ legge.regionale.umbria:1982-11-02;49,live,"Nuove norme sui programmi pluriennali
 legge.regionale.umbria:1982-12-09;54,live,Censimento delle bellezze naturali e dei beni ambientali.
 legge.regionale.umbria:1982-12-24;59,repealed,"Modificazioni ed integrazioni delle leggi regionali 1 settembre 1982, n. 66, istitutiva dell'Ente regionale di gestione dei servizi per il diritto allo studio universitario, e 23 gennaio 1982, n. 2, recante norme per l'inquadramento nel ruolo regionale del personale proveniente dallo Stato e dagli a"
 legge.regionale.umbria:1982-12-27;61,live,Autorizzazione all'esercizio provvisorio del bilancio di previsione per l'anno 1983.
+legge.regionale.umbria:1983-01-17;2,repealed,Norme sul funzionamento delle strutture organizzative della Regione.
 legge.regionale.umbria:1983-01-24;3,repealed,"Ripartizione dei fondi previsti dalla legge 10 aprile 1981, n. 151 , per l'esercizio dei servizi pubblici di trasporto nell'anno 1983."
 legge.regionale.umbria:1983-03-14;6,live,Inserimento del territorio montano del Comune di Monte Castello di Vibio nella Comunità montana Monte Peglia e Selva di Meana.
 legge.regionale.umbria:1983-04-26;8,live,Rendiconto generale dell'Amministrazione della Regione Umbria per l'esercizio finanziario 1981.
@@ -8908,7 +8746,9 @@ legge.regionale.umbria:1985-01-14;2,live,Soppressione del premio di reinseriment
 legge.regionale.umbria:1985-01-21;3,live,Rendiconto generale dell'amministrazione della Regione dell'Umbria per l'esercizio finanziario 1983.
 legge.regionale.umbria:1985-01-21;4,live,Bilancio di previsione per l'anno finanziario 1985 e annesso bilancio pluriennale.
 legge.regionale.umbria:1985-03-06;7,live,"Interventi per la tutela e la valorizzazione dei beni ambientali, del paesaggio umbro e delle bellezze naturali."
+legge.regionale.umbria:1985-04-01;12,live,Modificazione dell'assetto dei Comprensori di bonifica montana nel territorio regionale.
 legge.regionale.umbria:1985-04-01;13,live,"Compartecipazione della Regione dell'Umbria alla conduzione dell'Istituto professionale per il commercio ""Orazio Antinori"" di Perugia."
+legge.regionale.umbria:1985-04-01;14,repealed,Interventi per lo sviluppo del settore artigianato.
 legge.regionale.umbria:1985-04-01;15,live,"Modificazioni della legge regionale 17 maggio 1980, nº 45 . Provvedimenti per lo snellimento delle procedure in materia di concorsi per l'accesso agli impieghi regionali."
 legge.regionale.umbria:1985-04-05;17,live,Nuovi interventi nel settore del credito agrario di miglioramento.
 legge.regionale.umbria:1985-04-11;18,live,Norme per la realizzazione di impianti di interesse comune a favore di produttori agricoli della Valnerina danneggiati dal sisma del 19 settembre 1979 e successivi e per l'acquisizione di aree da utilizzare per pubbliche calamità ed eventi straordinari.
@@ -8928,7 +8768,6 @@ legge.regionale.umbria:1986-05-20;19,repealed,Disciplina per la programmazione e
 legge.regionale.umbria:1986-06-03;21,live,Nuove norme in materia di tutela del patrimonio faunistico e di disciplina della caccia.
 legge.regionale.umbria:1986-06-23;25,live,"Integrazione delle norme per il reclutamento di personale con peculiari professionalità mediante le speciali procedure previste dall'art. 4 della legge regionale 26 febbraio 1981, n. 10 ."
 legge.regionale.umbria:1986-07-10;26,live,Criteri per l'esercizio da parte dei Comuni delle funzioni amministrative in materia di giornali e riviste.
-legge.regionale.umbria:1986-07-10;27,live,"Comunità montana ""Monte Peglia e Selva di Meana"" - San Venanzo - Modificazione dello Statuto."
 legge.regionale.umbria:1986-08-12;32,live,Riordinamento delle Aziende di promozione turistica dell'Umbria.
 legge.regionale.umbria:1986-08-12;33,repealed,Segreterie degli Amministratori e dei Gruppi consiliari.
 legge.regionale.umbria:1986-08-12;35,live,"Artt. 27 e 53, quinto comma, della legge regionale di contabilità 3 maggio 1978, n. 23 modificata con legge regionale 19 luglio 1979, n. 35 . Assestamento del bilancio di previsione dell'esercizio finanziario 1986 e reiscrizione di somme stanziate a fronte di entrate a destinazione vincolata non uti"
@@ -8937,7 +8776,6 @@ legge.regionale.umbria:1986-10-27;41,live,Variazioni al bilancio preventivo regi
 legge.regionale.umbria:1986-11-25;43,live,Norme per ridurre e controllare il fenomeno del randagismo.
 legge.regionale.umbria:1986-11-25;44,live,"Disciplina dell'esercizio delle funzioni amministrative di controllo sui Consorzi di bonifica e integrazione della LR 20 febbraio 1984, n. 5."
 legge.regionale.umbria:1987-01-09;1,live,Autorizzazione all' esercizio provvisorio del bilancio di previsione per l' anno 1987.
-legge.regionale.umbria:1987-01-21;3,live,"Ulteriori modificazioni ed integrazione della legge regionale 17 agosto 1984, n. 41 , recante il nuovo ordinamento degli uffici regionali."
 legge.regionale.umbria:1987-01-21;8,live,Rendiconto generale dell' Amministrazione della Regione dell' Umbria per l' esercizio finanziario 1985.
 legge.regionale.umbria:1987-01-23;12,live,"Disposizioni sulla raccolta ufficiale degli atti normativi della Regione, sul Bollettino Ufficiale e sulla pubblicità degli atti regionali."
 legge.regionale.umbria:1987-03-17;16,live,"Â Â ComunitÃ Â montana ""Monti del Trasimeno"" - Piegaro. Modificazioni ed integrazioni dello statuto."
@@ -9006,6 +8844,7 @@ legge.regionale.umbria:1990-04-27;31,live,Disciplina transitoria per il riordino
 legge.regionale.umbria:1990-04-30;34,live,Norme in materia di polizia municipale e locale
 legge.regionale.umbria:1990-05-03;35,live,Norme in materia di musei degli Enti locali e di interesse locale.
 legge.regionale.umbria:1990-05-03;36,live,Programma decennale di interventi per la conservazione e l'uso culturale di edifici monumentali di proprietà degli Enti locali.
+legge.regionale.umbria:1990-11-08;39,live,"Modificazione della lr 18 agosto 1989, n. 25 ""Disposizioni relative al rifinanziamento delle attività di ripristino e di ricostruzione delle opere e dei beni colpiti dal sisma del 19 settembre 1979, nonchè per il proseguimento dell'azione integrata di cui all'art. 3 della lr 3 aprile 1985 n. 40""."
 legge.regionale.umbria:1990-11-08;42,live,Nuovo piano regionale per la rete distributiva di carburanti per autotrazione.
 legge.regionale.umbria:1990-11-29;43,live,"Artt. 27 e 53, quinto comma, della legge regionale di contabilità 3 maggio 1978, n. 23 come modificata con legge regionale 19 luglio 1979, n. 35 . Assestamento del bilancio di previsione dell'esercizio finanziario 1990 e reiscrizione di somme stanziate a fronte di entrate a destinazione vincolata no"
 legge.regionale.umbria:1990-12-28;45,live,Autorizzazione all'esercizio provvisorio del bilancio di previsione per l'anno 1991.
@@ -9029,7 +8868,6 @@ legge.regionale.umbria:1991-12-17;35,live,Norme procedimentali per la gestione t
 legge.regionale.umbria:1991-12-30;37,live,Contributi regionali in conto capitale destinati ai Comuni per la realizzazione di parcheggi a raso.
 legge.regionale.umbria:1991-12-30;38,live,Contributi regionali in conto capitale per la realizzazione di piste ciclabili urbane ed extraurbane.
 legge.regionale.umbria:1992-01-14;1,live,Autorizzazione all' esercizio provvisorio del bilancio per l' anno finanziario 1992.
-legge.regionale.umbria:1992-01-27;2,live,"Ulteriore proroga di alcuni termini ed ulteriori modificazioni ed integrazioni delle LLRR 1 luglio 1981, n. 34, 31 maggio 1982, n. 26, 13 giugno 1983, n. 19, 22 aprile 1985, n. 20, 20 agosto 1987, n. 41 sulle attività di ripristino e ricostruzione delle opere e dei beni colpiti dal sisma del 19 sett"
 legge.regionale.umbria:1992-02-19;4,live,Costituzione della Fondazione Teatro Stabile dell' Umbria.
 legge.regionale.umbria:1992-03-30;7,live,Riordinamento del Comitato regionale di controllo sugli atti degli Enti Locali e delle UULLSSSS.
 legge.regionale.umbria:1992-06-16;10,live,Rendiconto generale dell' Amministrazione della Regione dell' Umbria per l' esercizio finanziario 1990.
@@ -9038,7 +8876,6 @@ legge.regionale.umbria:1992-11-11;17,live,"Costituzione in Gubbio dell' Istituto
 legge.regionale.umbria:1992-12-21;21,live,Autorizzazione all' esercizio provvisorio del bilancio di previsione per l' anno 1993.
 legge.regionale.umbria:1992-12-28;25,live,"Artt. 27 e 53, quinto comma, della LR di contabilità 3 maggio 1978, n. 23, come modificata con LR 19 luglio 1979, n. 35. Assestamento del bilancio di previsione dell' esercizio finanziario 1992 e reiscrizione di somme stanziate a fronte di entrate a destinazione vincolata non utilizzate entro l' ese"
 legge.regionale.umbria:1993-07-21;5,live,Bilancio di previsione per l'esercizio finanziario 1993 e annesso bilancio pluriennale 1993- 1995.
-legge.regionale.umbria:1993-07-26;7,live,"Ulteriore proroga di alcuni termini ed ulteriore modificazione ed integrazione delle LLRR 1 luglio 1981, n. 34, 31 maggio 1982, n. 26 e 20 agosto 1987, n. 41 sulle attività di ripristino e ricostruzione delle opere e dei beni colpiti dal sisma del 19 settembre 1979 e successivi."
 legge.regionale.umbria:1993-11-02;12,repealed,"Norme di attuazione della legge 8 novembre 1991, n. 381 , sulla disciplina delle cooperative sociali."
 legge.regionale.umbria:1994-01-24;1,live,Autorizzazione all'esercizio provvisorio del bilancio di previsione per l'anno 1994.
 legge.regionale.umbria:1994-02-22;4,live,Istituzione del Servizio volontario di vigilanza ecologica.
@@ -9064,7 +8901,6 @@ legge.regionale.umbria:1995-03-03;8,live,Realizzazione di strumenti per lo studi
 legge.regionale.umbria:1995-03-03;9,live,Tutela dell'ambiente e nuove norme in materia di Aree naturali protette
 legge.regionale.umbria:1995-03-13;10,repealed,Norme per il trasporto pubblico locale.
 legge.regionale.umbria:1995-03-23;12,repealed,Agevolazioni per favorire l'occupazione giovanile con il sostegno di nuove iniziative imprenditoriali.
-legge.regionale.umbria:1995-03-23;13,live,"Ulteriore proroga di alcuni termini di cui alle leggi regionali 1 luglio 1981, n. 34 e 20 agosto 1987, n. 41, sulle attività di ripristino e ricostruzione delle opere e dei beni colpiti dal sisma del 19 settembre 1979 e successivi, e fissazione del termine per la concedibilità delle provvidenze prev"
 legge.regionale.umbria:1995-04-03;21,live,Bilancio di previsione per l'esercizio finanziario 1995 e annesso bilancio pluriennale 1995/ 1997.
 legge.regionale.umbria:1995-04-10;25,live,Interventi regionali per la razionalizzazione del trasporto merci in Umbria.
 legge.regionale.umbria:1995-04-10;28,repealed,Norme in materia di strumenti di pianificazione territoriale e urbanistica
@@ -9129,6 +8965,7 @@ legge.regionale.umbria:1998-12-02;43,live,"Artt. 27 e 53, comma 5 della L.R. 3 m
 legge.regionale.umbria:1998-12-02;44,repealed,"Norme per la tutela e lo sviluppo del patrimonio ittico regionale, la salvaguardia degli ecosistemi acquatici e l'esercizio della pesca ."
 legge.regionale.umbria:1998-12-10;46,repealed,Criteri per il rilascio da parte dei Comuni delle autorizzazioni amministrative alla somministrazione di alimenti e di bevande in occasione di sagre.
 legge.regionale.umbria:1998-12-18;47,live,"Ulteriori modificazioni ed integrazioni della L.R. 21 ottobre 1981, n. 69 - Norme sul sistema formativo regionale."
+legge.regionale.umbria:1998-12-21;49,live,"Progetto integrato Valnerina - L.R. 30 aprile 1985, n. 40 e L.R. 18 agosto 1989, n. 25 - Utilizzazione risorse residuali."
 legge.regionale.umbria:1998-12-21;51,live,Autorizzazione all'esercizio provvisorio del bilancio di previsione per l'anno 1999 .
 legge.regionale.umbria:1999-03-02;3,live,"Riordino delle funzioni e dei compiti amministrativi del sistema regionale e locale delle Autonomie dell'Umbria in attuazione della L. 15 marzo 1997, n. 59 e del D.Lgs. 31 marzo 1998, n. 112 ."
 legge.regionale.umbria:1999-03-09;7,repealed,Interventi di promozione e di sostegno a favore dello sviluppo della cooperazione nel settore agro-alimentare.
@@ -9140,6 +8977,7 @@ legge.regionale.umbria:1999-07-16;21,live,"Autorizzazione all'acquisto dell'immo
 legge.regionale.umbria:1999-08-03;24,repealed,"Disposizioni in materia di commercio in attuazione del D.Lgs. 31 marzo 1998, n. 114 ."
 legge.regionale.umbria:1999-09-01;25,repealed,"Modificazioni ed integrazioni della L.R. 19 febbraio 1997, n. 5 - Norme per l'organizzazione e la gestione dell'Istituto zooprofilattico sperimentale dell'Umbria e delle Marche."
 legge.regionale.umbria:1999-10-27;26,live,Interventi regionali per la promozione della cooperazione internazionale allo sviluppo e della solidarietà tra i popoli.
+legge.regionale.umbria:1999-10-27;28,live,"Fondazione ""Umbria per la pace""."
 legge.regionale.umbria:1999-10-29;29,live,"Individuazione del sistema territoriale di interesse naturalistico-ambientale ""Monte Peglia e Selva di Meana""."
 legge.regionale.umbria:1999-11-30;33,live,Variazione al bilancio preventivo regionale per l'esercizio finanziario 1999.
 legge.regionale.umbria:1999-12-03;35,live,Autorizzazione all'esercizio provvisorio del bilancio di previsione per l'anno 2000.
@@ -9161,6 +8999,7 @@ legge.regionale.umbria:2000-03-27;28,live,Disposizioni per il settore lattiero -
 legge.regionale.umbria:2000-03-27;29,repealed,"Prime disposizioni di recepimento del decreto legislativo 19 giugno 1999, n. 229 , concernente: ""Norme per la razionalizzazione del Servizio sanitario nazionale, a norma dell'art. 1 della legge 30 novembre 1999, n. 419 "", d'integrazione e modificazione del decreto legislativo 30 dicembre 1992, n. 50"
 legge.regionale.umbria:2000-10-31;37,live,"Artt. 27 e 53, quinto comma, della legge regionale 3 maggio 1978, n. 23 di contabilità come modificata con L.R. 19 luglio 1979, n. 35 - Assestamento del bilancio di previsione dell'esercizio finanziario 2000 e reiscrizione di somme stanziate a fronte di entrate a destinazione vincolata non utilizzat"
 legge.regionale.umbria:2000-12-20;40,live,Autorizzazione all'esercizio provvisorio del bilancio di previsione per l'anno 2001.
+legge.regionale.umbria:2000-12-22;42,live,"Modificazioni ed integrazioni della L.R. 18 novembre 1998, n. 37 - Norme in materia di trasporto pubblico locale in attuazione del decreto legislativo 19 novembre 1997, n. 422 ."
 legge.regionale.umbria:2000-12-27;43,live,"""Rendiconto generale dell'Amministrazione della Regione dell'Umbria per l'esercizio finanziario 1999""."
 legge.regionale.umbria:2001-04-17;11,live,"""Disposizioni generali in materia di sanzioni amministrative per la violazione di norme tributarie di competenza della Regione o di enti da essa delegati - Ulteriori modificazioni della legge regionale 28 maggio 1980, n. 57 (Nuova disciplina delle tasse sulle concessioni regionali) e modificazioni d"
 legge.regionale.umbria:2001-04-27;13,live,"""Disposizioni per la formazione del bilancio annuale di previsione 2001 e del bilancio pluriennale 2001-2003. Legge finanziaria 2001""."
@@ -9392,7 +9231,6 @@ legge.regionale.umbria:2018-12-04;10,live,"Norme sull'amministrazione, gestione 
 legge.regionale.umbria:2018-12-04;11,live,Norme in materia di sostegno alle imprese che operano nell'ambito dell'informazione locale
 legge.regionale.umbria:2018-12-27;12,live,Disposizioni per la formazione del bilancio di previsione 2019-2021 della Regione Umbria (Legge di stabilità regionale 2019)
 legge.regionale.umbria:2020-05-20;4,live,Integrazioni a leggi regionali e ulteriori disposizioni.
-legge.regionale.umbria:2020-11-04;10,live,"Ulteriori modificazioni ed integrazioni alla legge regionale 27 dicembre 2012, n. 28 (Disposizioni di adeguamento al decreto legge 10 ottobre 2012, n. 174 (Disposizioni urgenti in materia di finanza e funzionamento degli enti territoriali, nonché ulteriori disposizioni in favore delle zone terremota"
 legge.regionale.umbria:2020-12-09;13,live,"Ulteriori modificazioni ed integrazioni alla legge regionale 8 febbraio 2013, n. 3 (Norme per la ricostruzione delle aree colpite dal sisma del 15 dicembre 2009)."
 legge.regionale.umbria:2021-02-03;1,live,Disposizioni in materia di soccorso alpino e speleologico.
 legge.regionale.umbria:2021-08-02;13,live,"Disposizioni per la fusione per incorporazione di società regionali. Nuova denominazione della società incorporante: ""PuntoZero S.c.ar.l.""."
@@ -9614,7 +9452,6 @@ legge:1865-06-25;2359,repealed,Sulle espropriazioni per causa di utilita' pubbli
 legge:1886-03-01;3682,repealed,Riordinamento dell'imposta fondiaria. (086U3682)
 legge:1890-07-17;6972,live,Sulle Opere Pie. (090U6972)
 legge:1907-07-14;542,repealed,Autorizzazione di spese per esecuzione di nuove opere marittime. (007U0542)
-legge:1913-05-22;468,repealed,Recante disposizioni sulla autorizzazione all'apertura ed all'esercizio delle farmacie. (013U0468)
 legge:1913-06-22;702,repealed,Concernente la protezione del bacino idrologico di Montecatini. (013U0702)
 legge:1925-12-24;2264,repealed,"Conversione in legge del R. decreto-legge 24 settembre 1923, n. 2072, concernente le norme per l'uso della bandiera nazionale. (025U2264)"
 legge:1926-04-18;731,repealed,Istituzione dei Consigli provinciali dell'economia. (026U0731)
@@ -9847,6 +9684,7 @@ legge:1979-02-07;43,repealed,Autorizzazione della spesa per l'esecuzione di oper
 legge:1979-12-18;632,repealed,Aumento dell'indennita' per amministratori e consiglieri di comuni e province.
 legge:1979-12-24;650,repealed,"Integrazioni e modifiche delle leggi 16 aprile 1973, n. 171 e 10 maggio 1976, n. 319, in materia di tutela delle acque dall'inquinamento."
 legge:1980-02-11;22,repealed,"Modifiche alla legge 9 gennaio 1956, n. 25, concernente il riordinamento dell'Ordine militare d'Italia."
+legge:1980-03-06;54,live,Interventi a sostegno delle attivita' musicali.
 legge:1980-03-19;80,repealed,Disciplina delle vendite straordinarie e di liquidazione.
 legge:1980-07-08;319,live,"Compensi spettanti ai periti, ai consulenti tecnici, interpreti e traduttori per le operazioni eseguite a richiesta dell'autorita' giudiziaria."
 legge:1980-07-29;385,repealed,"Norme provvisorie sulla indennita' di espropriazione di aree edificabili nonche' modificazioni di termini previsti dalle leggi 28 gennaio 1977, n. 10, 5 agosto 1978, n. 457 e 15 febbraio 1980, n. 25."
@@ -10009,7 +9847,6 @@ legge:2001-02-22;36,live,"Legge quadro sulla protezione dalle esposizioni a camp
 legge:2001-03-29;135,repealed,Riforma della legislazione nazionale del turismo.
 legge:2001-12-21;443,live,Delega al Governo in materia di infrastrutture ed insediamenti produttivi strategici ed altri interventi per il rilancio delle attivita' produttive.
 legge:2001-12-28;448,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 2002).
-legge:2002-08-01;166,live,Disposizioni in materia di infrastrutture e trasporti.
 legge:2002-12-27;289,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 2003).
 legge:2003-08-11;218,live,Disciplina dell'attivita' di trasporto di viaggiatori effettuato mediante noleggio di autobus con conducente.
 legge:2003-12-24;350,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 2004).
@@ -10021,6 +9858,7 @@ legge:2005-11-04;230,live,Nuove disposizioni concernenti i professori e i ricerc
 legge:2005-12-23;266,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 2006).
 legge:2006-01-09;11,live,"Ratifica ed esecuzione dell'Accordo di cooperazione culturale e scientifica tra il Governo della Repubblica italiana ed il Governo della Repubblica del Guatemala, fatto a Roma il 27 ottobre 2003."
 legge:2006-12-27;296,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 2007).
+legge:2007-02-08;9,live,Interventi per la riduzione del disagio abitativo per particolari categorie sociali.
 legge:2007-08-03;123,live,Misure in tema di tutela della salute e della sicurezza sul lavoro e delega al Governo per il riassetto e la riforma della normativa in materia.
 legge:2007-12-24;244,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 2008)
 legge:2008-12-22;203,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 2009).
@@ -10059,7 +9897,6 @@ regio.decreto.legge:1938-11-24;1926,repealed,"Modificazioni concernenti l'ordina
 regio.decreto.legge:1942-04-23;433,repealed,Disciplina dell'esercizio della trebbiatura e della sgranatura a macchina dei cereali e delle leguminose. (042U0433)
 regio.decreto.legislativo:1946-05-17;498,repealed,Istituzione dell'Ente autonomo del Flumendosa.
 regio.decreto.legislativo:1946-05-29;452,repealed,Provvedimenti a favore delle industrie alberghiere e turistiche.
-regio.decreto.legislativo:1946-06-02;587,repealed,Norme per la integrazione di aggio a favore degli esattori e dei ricevitori provinciali delle imposte dirette.
 regio.decreto:1895-05-25;350,repealed,"Che approva il regolamento sulla direzione, contabilita' e collaudazione dei lavori dello Stato. (095U0350)"
 regio.decreto:1898-07-14;403,repealed,Che approva il Regolamento per le Compagnie dei Barracelli. (098U0403)
 regio.decreto:1908-08-25;829,repealed,Che approva le annesse norme regolamentari per disciplinare l'impianto di vie funicolari aeree. (008U0829)
@@ -10072,11 +9909,9 @@ regio.decreto:1923-02-08;422,repealed,"Contenente emendamenti al D. L. 6 febbrai
 regio.decreto:1923-09-24;2072,repealed,Norme per l'uso della Bandiera nazionale. (023U2072)
 regio.decreto:1923-11-18;2440,live,Nuove disposizioni sull'amministrazione del patrimonio e sulla contabilita' generale dello Stato. (023U2440)
 regio.decreto:1923-12-30;2960,live,Disposizioni sullo stato giuridico degli impiegati civili dell'Amministrazione dello Stato. (023U2960)
-regio.decreto:1923-12-30;3024,repealed,Esecuzione dei rimborsi delle imposte dirette dichiarate indebite. (023U3024)
 regio.decreto:1923-12-30;3276,repealed,Approvazione del testo di legge dei diritti erariali sugli spettacoli. (023U3276)
 regio.decreto:1924-05-23;827,live,Regolamento per l'amministrazione del patrimonio e per la contabilita' generale dello Stato. (024U0827)
 regio.decreto:1925-05-04;653,repealed,"Regolamento sugli alunni, gli esami e le tasse negli istituti medi di istruzione. (025U0653)"
-regio.decreto:1925-05-24;1102,repealed,Approvazione del regolamento per le migliorie igieniche negli alberghi. (025U1102)
 regio.decreto:1925-11-15;2180,repealed,"Approvazione del regolamento per la liquidazione delle competenze ai delegati tecnici, agli istruttori ed ai periti incaricati delle operazioni di riordinamento degli usi civici nel Regno. (025U2180)"
 regio.decreto:1928-12-20;3298,repealed,Approvazione del regolamento per la vigilanza sanitaria delle carni. (028U3298)
 regio.decreto:1929-05-09;994,repealed,Approvazione del regolamento sulla vigilanza igienica del latte destinato al consumo diretto. (029U0994)
@@ -10147,6 +9982,7 @@ regolamento.regionale.calabria:2014-02-06;1,,Sistema di Misurazione e valutazion
 regolamento.regionale.calabria:2014-03-07;4,,"RIGUARDANTE MODALITA' DI SELEZIONE DEGLI ESPERTI INDIVIDUALI PER LE ATTIVITÀ DI ASSISTENZA TECNICA DEL POR CALABRIA FESR 2007/2013, DEL POR CALABRIA FSE 2007/2013 E DELL'FSC 2007-2013 interamente sostitutivo del Regolamento n. 8 del 10 giugno 2009 e del Regolamento n. 9 dell'11 giugno 2010."
 regolamento.regionale.calabria:2014-04-29;5,,"Ripartizione dell'incentivo previsto dall'art. 92, commi 5 - 6, del D. Lgs. n. 163/2006/2006.(Approvato con la Deliberazione della Giunta Regionale 5 agosto 2013, n. 284, limitatamente agli articoli 2, 3, 4, 5, 6, 11, 12 e 13 e con Deliberazione del Consiglio Regionale n. 392 del 31 marzo 2014, limi"
 regolamento.regionale.calabria:2015-06-10;8,,Regolamento N. 8 del 10 Giugno 2015 - ALBO REGIONALE DELLE IMPRESE FORESTALI.
+regolamento.regionale.calabria:2015-11-20;15,,"MODIFICA AL REGOLAMENTO REGIONALE DI ATTUAZIONE DELLA L.R. 3 SETTEMBRE 2012, N. 39, RECANTE “ISTITUZIONE DELLA STRUTTURA TECNICA DI VALUTAZIONE VAS-VIA-AIA-VI”, PUBBLICATA SUL BUR N. 16 DELL’11.9.2012, S.S. N. 2 DELL’11.9.2012 E S.M.I. APPROVATO CON DGR N. 381/2013."
 regolamento.regionale.calabria:2016-03-01;1,,"Regolamento Regionale dell’1 marzo 2016, n. 3 - DISPOSIZIONI E CRITERI PER L’ESERCIZIO, IL CONTROLLO, LA MANUTENZIONE E L’ISPEZIONE DEGLI IMPIANTI TERMICI."
 regolamento.regionale.calabria:2016-03-01;3,,"Disposizioni e criteri per l’esercizio, il controllo, la manutenzione e l’ispezione degli impianti termici."
 regolamento.regionale.calabria:2016-09-27;12,,"Regolamento sulle modalità di selezione di figure professionali per le attività di assistenza tecnica del POR Calabria FESR e FSE 2014/2020, del Piano di Azione Coesione e del Fondo di Sviluppo e Coesione."
@@ -10280,7 +10116,6 @@ regolamento.regionale.friuli.venezia.giulia:2005-10-11;350,,Regolamento per la c
 regolamento.regionale.friuli.venezia.giulia:2005-10-26;372,,"Legge regionale n. 2/1992 - Legge regionale n. 4/2005. Regolamento in materia di incentivi concessi dalle Camere di commercio, industria, artigianato e agricoltura a favore delle imprese del comparto turistico. Approvazione."
 regolamento.regionale.friuli.venezia.giulia:2005-11-26;415,,"Legge regionale n. 18/2005, articoli 61 e 62. Regolamento dell'apprendistato professionalizzante. Approvazione"
 regolamento.regionale.friuli.venezia.giulia:2005-12-05;430,,"Legge regionale n. 18/2005, Art. 19. Regolamento per l'acquisizione in economia di beni e servizi per le esigenze del consigliere regionale di parita'. Approvazione."
-regolamento.regionale.friuli.venezia.giulia:2005-12-20;444,,"Legge regionale n. 23/2002, Art. 6, comma 49. Regolamento concernente criteri e modalita' per la concessione delle agevolazioni di cui alla legge n. 1329/1965. Approvazione modifiche."
 regolamento.regionale.friuli.venezia.giulia:2006-02-23;46,,"Regolamento per la concessione di contributi a favore delle organizzazioni di volontariato, ai sensi dell'Art. 8 della legge regionale 20 febbraio 1995, n. 12, come da ultimo modificato dalla legge regionale n. 2/2006. Approvazione."
 regolamento.regionale.friuli.venezia.giulia:2006-03-03;62,,"Regolamento per l'istituzione, la tenuta e l'aggiornamento degli Albi dei vigneti a denominazione di origine (DO) e degli elenchi delle vigne ad indicazione geografica tipica (IGT) in esecuzione della legge regionale 20 agosto 2003, n. 14, Art. 6, comma 4. Approvazione."
 regolamento.regionale.friuli.venezia.giulia:2006-05-12;146,,"Regolamento per il trattamento dei dati sensibili e giudiziari ai sensi degli articoli 20, comma 2, e 21, comma 2, del decreto legislativo 30 giugno 2003, n. 196 «Codice in materia di protezione dei dati personali». Approvazione."
@@ -10632,7 +10467,6 @@ regolamento.regionale.puglia:2010-02-10;8,live,"Modifica ed integrazione del Reg
 regolamento.regionale.puglia:2010-11-04;16,live,Regolamento regionale dell'Assistenza domiciliare per trattamenti riabilitativi ex art. 26 della L. n. 833/1978.
 regolamento.regionale.puglia:2011-06-06;11,live,"Regolamento attuativo L.R. 1° agosto 2003, n. 11 e Reg. reg. 11 marzo 2011, n. 3: Modalità di organizzazione, durata e materie dei corsi professionali"
 regolamento.regionale.puglia:2011-08-01;19,live,"Reg. reg. 4 luglio 2011, n. 14: Riformulazione Reg. reg. 9 marzo 2009, n. 4 in materia di Sistemi Turistici Locali ai sensi dell'art. 5, legge regionale 11 febbraio 2002, n. 1 e s.m.i."
-regolamento.regionale.puglia:2011-08-04;20,live,"Regolamento regionale di modifiche al Reg. reg. 4 novembre 2010, n. 16."
 regolamento.regionale.puglia:2011-09-16;22,live,"Reg. reg. n. 6/2005 “Attuazione dell'articolo 18, comma 1, della legge 11 febbraio 1994, n. 109 e successive modificazioni e integrazioni” - Modifica”"
 regolamento.regionale.puglia:2011-11-02;23,live,Regolamento per l’uso dei beni immobili regionali
 regolamento.regionale.puglia:2011-11-15;25,live,"Regolamento per la disciplina delle procedure di acquisto in economia della Regione Puglia, ai sensi dell’art. 125 del D.Lgs. n. 163/2006."
@@ -10679,7 +10513,6 @@ regolamento.regionale.puglia:2020-09-21;17,live,"Attuazione della L.R. n. 9/2017
 regolamento.regionale.puglia:2020-10-28;19,live,Esenzione dal pagamento dell’imposta regionale sulle attività produttive (IRAP).
 regolamento.regionale.puglia:2021-05-10;5,live,Ambiti Territoriali di Caccia - ATC”
 regolamento.regionale.puglia:2021-09-06;7,live,Istituzione del energetico regionale
-regolamento.regionale.puglia:2021-09-23;9,live,"Modifiche al Regolamento regionale per gli aiuti in esenzione (R.R. 30 settembre 2014, n.17 “Regolamento della Puglia per gli aiuti compatibili con il mercato interno ai sensi del TFUE” e successive modifiche e integrazioni)"
 regolamento.regionale.puglia:2022-07-27;7,live,Regolamento per il funzionamento della Commissione Tecnica per le valutazioni ambientali.
 regolamento.regionale.puglia:2022-11-24;11,live,"Regolamento per la disciplina dell’armamento del personale appartenente al nucleo di vigilanza ambientale e al nucleo di vigilanza controllo tutela e rappresentanza, facenti capo alla sezione regionale di vigilanza."
 regolamento.regionale.puglia:2023-02-21;3,live,"Disciplina dell’Albo telematico dei docenti della Scuola regionale di Polizia locale” - Art. 22 della legge regionale 14 dicembre 2011, n. 37 (Ordinamento della polizia locale)."
@@ -10726,7 +10559,6 @@ regolamento.regionale.sicilia:2020-11-05;28,,"Regolamento di attuazione dell'art
 regolamento.regionale.umbria:1972-02-28;1,live,Funzionamento del Comitato di controllo sugli atti degli Enti locali dell'Umbria.
 regolamento.regionale.umbria:1977-08-22;47,live,"Regolamento in esecuzione all'art. 10 della legge regionale 27/1/1977, n. 8 ."
 regolamento.regionale.umbria:1984-01-19;1,live,"Disposizioni per l'attuazione degli artt. 6), 8) e 12) della legge 29/5/1982, n. 308."
-regolamento.regionale.umbria:1984-02-29;5,live,"Modificazioni ed integrazioni del Regolamento regionale 19/1/1984, n. 1, concernente: ""Disposizioni per l'attuazione degli artt. 6), 8) e 12) della legge 29/5/1982, n. 308""."
 regolamento.regionale.umbria:1984-10-30;7,live,"Istituzione dell'elenco regionale degli istruttori e periti demaniali per le operazioni di accertamento e valutazione degli usi civici, di cui all'art. 6 della L.R. 13/1/1984, n.1."
 regolamento.regionale.umbria:1986-08-07;3,live,Disciplina dell'attività della pesca nelle acque interne.
 regolamento.regionale.umbria:1987-05-21;29,live,Regolamento interno della consulta per i beni e le attività culturali.
