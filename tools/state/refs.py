@@ -1882,7 +1882,8 @@ def clean(t: str) -> str:
     t = re.sub(r";(?=\d)", ",", t)
     t = re.sub(r"(?<=\W)([a-z]{1,2}|\d{1,2}) \)", r"\1) ", t)  # "lettere da a ) a d)"
     t = re.sub(r"(\d(?:-[a-z]+)?)\.(\s+(?:del|dell['\u2019]|della|dei|degli|delle)\b)", r"\1 \2", t)  # "29-bis. dell'allegato"
-    t = re.sub(rf"(?<=\d)\u00ad(?=(?:{cite.LATIN_RE})\b)", "-", t)  # "comma 3\u00adbis": a hidden hyphen (#27)
+    # "comma 3\u00adbis": a hidden hyphen (#27); "114–terdecies", "6 – ter": a dash
+    t = re.sub(rf"(?<=\d)(\s?)[\u00ad\u2013\u2014](?=\s?(?:{cite.LATIN_RE})\b)", r"\1-", t)
     t = re.sub(r"(\d)- (bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)\b", r"\1-\2 ", t)  # "15- bis"
     t = re.sub(r"(\d+-(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)) (\d)(?=\s*[,;)]|\s+e\b)", r"\1.\2", t)
     # "lett.\n\na) della legge": a letter cited inline, put on a line of its own by the layout
