@@ -10,11 +10,34 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def test_front_page_is_current():
-    """README.md, README.it.md, REPRODUCE.md and assets/ match what tools/readme.py writes."""
+    """README.md, README.it.md, REPRODUCE.md, CITATION.cff and assets/ match what tools/readme.py writes."""
     for rel, text in readme.outputs().items():
         text = text if text.endswith("\n") else text + "\n"
         with open(os.path.join(ROOT, rel)) as f:
             assert f.read() == text, f"{rel} is out of date: run python3 -I tools/readme.py"
+
+
+def test_the_citation_names_the_author_of_the_licence():
+    """The front page in both languages and CITATION.cff ask to cite the person the licence names, with the
+    same title and address."""
+    with open(os.path.join(ROOT, "LICENSE")) as f:
+        author = re.search(r"Copyright \(c\) \d{4} (.+)", f.read()).group(1)
+    given, family = author.split(" ", 1)
+    for page, start in (("README.md", "## Sources and licence"), ("README.it.md", "## Fonti e licenza")):
+        with open(os.path.join(ROOT, page)) as f:
+            text = f.read()
+        section = text.split(start)[1]
+        assert f"> {author}, *{readme.CITE['title']}*, " in section, page
+        assert f"author = {{{family}, {given}}}" in section, page
+        for licence in ("[MIT](LICENSE)", "[CC BY 4.0](LICENSE-DATA)"):
+            assert f"{licence}, © 2026 {author}: " in section, (page, licence)
+    with open(os.path.join(ROOT, "LICENSE-DATA")) as f:
+        assert f.readline() == "Attribution 4.0 International\n"
+    with open(os.path.join(ROOT, "CITATION.cff")) as f:
+        cff = f.read()
+    for line in (f'  - family-names: "{family}"', f'    given-names: "{given}"', f'title: "{readme.CITE["title"]}"',
+                 f'url: "{readme.CITE["url"]}"'):
+        assert line in cff.splitlines(), line
 
 
 def test_social_preview_is_drawn_from_the_current_banner():

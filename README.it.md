@@ -225,4 +225,23 @@ Lean 4.36.0, solo il nucleo, nessuna dipendenza. La compilazione delle leggi del
 
 **Metodo.** È la controparte italiana di [lean-us-law](https://github.com/lexifina/lean-us-law) di Lexifina (diritto federale e statale degli Stati Uniti) e di [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) di Richardson Dackam (diritto federale canadese). Il codice e i dati sono un lavoro indipendente, scritto da zero per le fonti italiane.
 
-**Licenza del codice:** [MIT](LICENSE). I testi e i dati presi dalle fonti restano sotto i termini delle fonti, indicati sopra.
+**Come citare.** Chi usa il codice, i dati o i risultati, in un articolo, in uno studio, in un prodotto o in un altro repository, è pregato di citare:
+
+> Lorenzo Schiavone, *Italian law in Lean*, 2026, https://github.com/ls-lorenzo97/lean-italian-law
+
+```bibtex
+@software{schiavone_italian_law_in_lean,
+  author = {Schiavone, Lorenzo},
+  title  = {Italian law in Lean},
+  year   = {2026},
+  url    = {https://github.com/ls-lorenzo97/lean-italian-law}
+}
+```
+
+Il pulsante "Cite this repository" di GitHub dà la stessa citazione, presa da [`CITATION.cff`](CITATION.cff). I numeri cambiano quando le fonti sono rilette: accanto a un numero va indicato il commit o il giorno in cui è stato letto. Per un testo preso da una fonte serve anche la citazione della fonte, indicata sopra.
+
+**Licenza del codice:** [MIT](LICENSE), © 2026 Lorenzo Schiavone: ogni copia del codice, o di una sua parte sostanziale, deve conservare questa nota e il testo della licenza.
+
+**Licenza dei risultati e dei rapporti** (tutto ciò che è in `results/` e in `docs/`): [CC BY 4.0](LICENSE-DATA), © 2026 Lorenzo Schiavone: si possono ripubblicare e adattare, per qualsiasi scopo, a condizione di citare Lorenzo Schiavone come indicato sopra, mettere il link alla licenza e dire che cosa è stato cambiato.
+
+Nessuna delle due licenze riguarda i testi e i dati presi dalle fonti, anche dove un risultato li riporta: restano sotto i termini delle fonti, indicati sopra.

@@ -225,4 +225,23 @@ Lean 4.36.0, core only, no dependencies. The state build takes about 21 minutes 
 
 **Method.** This is the Italian counterpart of Lexifina's [lean-us-law](https://github.com/lexifina/lean-us-law) (US federal and state law) and Richardson Dackam's [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (Canadian federal law). The code and the data here are independent work, written from scratch for Italian sources.
 
-**Code licence:** [MIT](LICENSE). The texts and data taken from the sources keep the sources' terms, above.
+**How to cite.** If you use the code, the data or the findings, in an article, a paper, a product or another repository, please cite:
+
+> Lorenzo Schiavone, *Italian law in Lean*, 2026, https://github.com/ls-lorenzo97/lean-italian-law
+
+```bibtex
+@software{schiavone_italian_law_in_lean,
+  author = {Schiavone, Lorenzo},
+  title  = {Italian law in Lean},
+  year   = {2026},
+  url    = {https://github.com/ls-lorenzo97/lean-italian-law}
+}
+```
+
+The "Cite this repository" button on GitHub gives the same citation, from [`CITATION.cff`](CITATION.cff). The numbers change as the sources are read again: with a number, give the commit or the day you read it. A text taken from a source also needs the source's own credit, above.
+
+**Licence of the code:** [MIT](LICENSE), © 2026 Lorenzo Schiavone: every copy of the code, or of a substantial part of it, must keep this notice and the licence text.
+
+**Licence of the findings and reports** (everything in `results/` and `docs/`): [CC BY 4.0](LICENSE-DATA), © 2026 Lorenzo Schiavone: you may republish and adapt them, for any purpose, if you credit Lorenzo Schiavone with the citation above, link to the licence and say what you changed.
+
+Neither licence covers the texts and data taken from the sources, even where a finding quotes them: they keep the sources' terms, above.
