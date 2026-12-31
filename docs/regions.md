@@ -463,19 +463,18 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
   entered into force some days after its date, and where a repeal is put off to a day that only its
   clause gives ("A decorrere dal 1 luglio 2018 sono abrogate ...", Trento), or to an event that neither
   the note nor a reading dates ("Dalla data di entrata in vigore del regolamento di cui all'articolo
-  32", Toscana). Claude (an AI) read the clauses: at least 595 published rows, on 169 texts that 80 acts
-  repeal, are of this second kind (128 of them on what l.r. Sardegna 2 August 2006, n. 11, repeals from
-  a day of its own for each subject). No repeal is older than the act it repeals. No article goes after
-  its whole law, where the whole law is cited too, but for three that the repeal of the law left
-  standing. A test looks at every published row. A repeal the note tells of besides ("ad esclusione
-  dell'art. 13, abrogato dal comma 2 ...") is not taken for the law's own, and an earlier one of some
-  articles counts for those alone ("Gli artt. 6, 7 ... e 15 erano già stati abrogati dall'art. 19, l.r.
-  5 settembre 1992, n. 46", on each article of l.r. Marche 25/1980); of two repeals of the whole law the
-  first counts ("dalla legge regionale 4 settembre 1997, n. 36 ... e successivamente abrogata ... dalla
-  legge regionale 2 aprile 2015, n. 11", Liguria). A note that is on one comma alone names no act for
-  the law, and an act of another Region with the same day and number is not taken. Where a source marks
-  a repeal and says nothing of it, the finding gives no reason: the text of the provision, which some
-  sites keep struck through, is not one;
+  32", Toscana). Claude (an AI) read the clauses: at least 464 published rows, on 164 texts that 77 acts
+  repeal, are of this second kind. No repeal is older than the act it repeals. No article goes after its
+  whole law, where the whole law is cited too, but for three that the repeal of the law left standing. A
+  test looks at every published row. A repeal the note tells of besides ("ad esclusione dell'art. 13,
+  abrogato dal comma 2 ...") is not taken for the law's own, and an earlier one of some articles counts
+  for those alone ("Gli artt. 6, 7 ... e 15 erano già stati abrogati dall'art. 19, l.r. 5 settembre
+  1992, n. 46", on each article of l.r. Marche 25/1980); of two repeals of the whole law the first
+  counts ("dalla legge regionale 4 settembre 1997, n. 36 ... e successivamente abrogata ... dalla legge
+  regionale 2 aprile 2015, n. 11", Liguria). A note that is on one comma alone names no act for the law,
+  and an act of another Region with the same day and number is not taken. Where a source marks a repeal
+  and says nothing of it, the finding gives no reason: the text of the provision, which some sites keep
+  struck through, is not one;
 - the act that repealed a text, and the day, where its note does not tell them: the note says "Abrogato"
   and no more, there is none, it names all the acts that repealed a law by parts ("abrogata dal
   combinato disposto dell'art. 62 della l.p. 28 marzo 2003, n. 4 e dell'art. 84 ... della l.p. 27
