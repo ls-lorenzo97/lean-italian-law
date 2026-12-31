@@ -228,6 +228,7 @@ def load():
     D["st"] = rows_of(os.path.join(R, "state", "text-faults.csv"))
     D["rt"] = rows_of(os.path.join(R, "regions", "text-faults.csv"))
     D["sd"] = rows_of(os.path.join(R, "state", "cited-dates.csv"))
+    D["citations"] = json.load(open(os.path.join(R, "citations", "counts.json")))
     D["thm_names"] = {k: theorems(os.path.join(R, *p)) for k, p in
                       {"codes": ("axioms.txt",), "cited": ("cited-axioms.txt",), "checks": ("checks", "axioms.txt"),
                        "state": ("state", "axioms.txt"), "regions": ("regions", "axioms.txt")}.items()}
@@ -310,6 +311,8 @@ def derived(D):
               "regions/text-faults.csv", "regions/acts.csv", "faults.csv", "checks/comma-faults.csv",
               "cited-faults.csv", "historical.csv", "outside-corpus.csv"):
         X["rows"][p] = len(rows_of(os.path.join(R, p)))
+    for corpus in D["citations"].values():
+        X["rows"].update({f"citations/{file}": rows for file, rows in corpus["rows"].items()})
     return X
 
 
@@ -565,6 +568,32 @@ def page(D, X, lang):
     L.append("Sources, licences, method and samples: [`docs/regions.md`](docs/regions.md).\n" if E else
              "Fonti, licenze, metodo e campioni: [`docs/regions.md`](docs/regions.md) (in inglese).\n")
 
+    # --- who cites whom
+    refs, most = {k: v["references"] for k, v in D["citations"].items()}, D["citations"]["state"]["most cited"]
+    apart = D["citations"]["regions"]["citing act"]["status not given"]
+    L.append("## Who cites a provision\n" if E else "## Chi cita una disposizione\n")
+    if E:
+        L.append("Before a rule is changed or repealed one asks what points to it. `results/citations/` has the references "
+                 f"that were read and judged, not only those that fail: {N(refs['state'])} in state law and {N(refs['regions'])} "
+                 f"in regional law ({N(apart)} of them in laws whose source does not say whether they are in force). A command says "
+                 "which provisions cite an act, an article or a comma, with nothing to download:\n")
+    else:
+        L.append("Prima di cambiare o abrogare una norma ci si chiede che cosa vi rinvia. `results/citations/` contiene i "
+                 f"rinvii letti e giudicati, non solo quelli che falliscono: {N(refs['state'])} nelle leggi dello Stato e "
+                 f"{N(refs['regions'])} in quelle regionali ({N(apart)} in leggi di cui la fonte non dice se sono in vigore). Un "
+                 "comando dice quali disposizioni citano un atto, un articolo o un comma, senza scaricare nulla:\n")
+    L.append("```sh\npython3 -I tools/who_cites.py \"legge 23 agosto 1988, n. 400\" 17\n```\n")
+    if E:
+        L.append(f"The article that most acts of state law cite is article {most['article']} of {act_name(most['act'], lang)}: "
+                 f"{N(most['acts'])} acts. How many references the tools miss has not been measured, so a provision with no row is "
+                 "not proved to be cited by nobody. Files, counts and the sample read against the texts: "
+                 "[`docs/citations.md`](docs/citations.md).\n")
+    else:
+        L.append(f"L'articolo citato da più atti dello Stato è l'art. {most['article']}, {act_name(most['act'], lang)}: "
+                 f"{N(most['acts'])} atti. Quanti rinvii sfuggano agli strumenti non è stato misurato: una disposizione senza "
+                 "righe può essere citata lo stesso. File, conteggi e campione riletto sui testi: "
+                 "[`docs/citations.md`](docs/citations.md) (in inglese).\n")
+
     # --- codes
     L.append("## The codes, in depth\n" if E else "## I codici, a fondo\n")
     comma_f = k["missing_comma"] + k["repealed_comma"]
@@ -709,6 +738,14 @@ def page(D, X, lang):
          "date, termini, parole e gruppi di parole ripetuti nelle leggi regionali"),
         ("results/regions/acts.csv", "every act a regional finding names, with its status and title",
          "ogni atto indicato da un risultato regionale, con il suo stato e il titolo"),
+        ("results/citations/state.csv", "who cites whom: every judged reference of a state act to another act",
+         "chi cita chi: ogni rinvio giudicato di un atto dello Stato a un altro atto"),
+        ("results/citations/state-own.csv", "the same for the references of a state act to its own articles",
+         "lo stesso per i rinvii di un atto dello Stato ai propri articoli"),
+        ("results/citations/regions.csv", "every judged reference of a regional act to another act",
+         "ogni rinvio giudicato di un atto regionale a un altro atto"),
+        ("results/citations/regions-own.csv", "the same for the references of a regional act to its own articles",
+         "lo stesso per i rinvii di un atto regionale ai propri articoli"),
         ("results/faults.csv", "the codes: references to absent or repealed articles",
          "i codici: rinvii ad articoli inesistenti o abrogati"),
         ("results/checks/comma-faults.csv", "the codes: references to absent or repealed commi",
@@ -991,6 +1028,13 @@ python3 -I tools/regions/region_gen_lean.py                  # write RegionGen/*
 lake build RegionGen
 lake env lean AuditRegions.lean > results/regions/axioms.txt
 python3 -I tools/regions/region_report.py --write            # the numbers in docs/regions.md
+```
+
+## Who cites whom
+
+```sh
+python3 -I tools/citations.py             # results/citations/ and docs/citations.md, from the references of both
+python3 -I tools/citations.py --draw 100  # the rows of the sample to read (data/citations-sample.json)
 ```
 
 ## The front page and the tests

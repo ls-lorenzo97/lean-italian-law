@@ -136,6 +136,16 @@ The 15,647 references reported apart, by reason:
 
 Sources, licences, method and samples: [`docs/regions.md`](docs/regions.md).
 
+## Who cites a provision
+
+Before a rule is changed or repealed one asks what points to it. `results/citations/` has the references that were read and judged, not only those that fail: 587,235 in state law and 525,767 in regional law (199,586 of them in laws whose source does not say whether they are in force). A command says which provisions cite an act, an article or a comma, with nothing to download:
+
+```sh
+python3 -I tools/who_cites.py "legge 23 agosto 1988, n. 400" 17
+```
+
+The article that most acts of state law cite is article 17 of L. 23 agosto 1988, n. 400: 839 acts. How many references the tools miss has not been measured, so a provision with no row is not proved to be cited by nobody. Files, counts and the sample read against the texts: [`docs/citations.md`](docs/citations.md).
+
 ## The codes, in depth
 
 The Constitution and the 48 acts of the *Codici* collection, 18,816 articles, from the Codice civile and the Codice penale to the codes of procedure and the codes of the last thirty years, downloaded on 9 December 2026.
@@ -191,6 +201,10 @@ These samples measure the reading: that the words name that provision and that i
 | [`results/regions/findings.csv`](results/regions/findings.csv) | every judged regional finding | 28,763 |
 | [`results/regions/text-faults.csv`](results/regions/text-faults.csv) | dates, deadlines, repeated words and groups of words in regional law | 282 |
 | [`results/regions/acts.csv`](results/regions/acts.csv) | every act a regional finding names, with its status and title | 10,611 |
+| [`results/citations/state.csv`](results/citations/state.csv) | who cites whom: every judged reference of a state act to another act | 377,208 |
+| [`results/citations/state-own.csv`](results/citations/state-own.csv) | the same for the references of a state act to its own articles | 178,156 |
+| [`results/citations/regions.csv`](results/citations/regions.csv) | every judged reference of a regional act to another act | 327,250 |
+| [`results/citations/regions-own.csv`](results/citations/regions-own.csv) | the same for the references of a regional act to its own articles | 176,889 |
 | [`results/faults.csv`](results/faults.csv) | the codes: references to absent or repealed articles | 448 |
 | [`results/checks/comma-faults.csv`](results/checks/comma-faults.csv) | the codes: references to absent or repealed commi | 42 |
 | [`results/cited-faults.csv`](results/cited-faults.csv) | the codes' citations of other laws that fail | 170 |

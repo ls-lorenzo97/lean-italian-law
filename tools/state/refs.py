@@ -53,7 +53,10 @@ not counted: it names no provision. Where the commi of an article carry no
 label, the count runs over the article.
 
 Writes, per window, data/model/state/refs/<window>.jsonl.gz (every checked
-reference, one JSON array per line) and .findings.jsonl.gz, and
+reference, one JSON array per line: the citing act, text, article id and
+comma id; the act cited, its text, article and comma; how it was read; the
+result; the labels printed on the citing article and comma, as the articles
+of annexed texts have no id; what the words around it are) and .findings.jsonl.gz, and
 .redirects.jsonl.gz.
 """
 import argparse
@@ -1875,6 +1878,26 @@ def historical(ref: dict, t: str, spans: dict, ctx: Ctx):
     return None
 
 
+def around(ref: dict, t: str, res: str, hist, spans: dict, ctx: Ctx) -> str:
+    """What the words around a judged reference are, "" for those of an ordinary rule. Before what historical() says come
+    the words of another text the comma quotes, and, for a bare number read as the act's own: the heading of the article
+    ("Art. 8. Decorsi sei mesi ..."), and another act named beside it, whose number it may be."""
+    if not ref.get("target") or res == "unresolved":
+        return ""
+    if res == "unknown":
+        hist = historical(ref, t, spans, ctx)
+    at = ref["item"][0]
+    if any(a <= at < b for w in ("quoted text (continued)", "quoted text") for a, b in spans.get(w, ())):
+        return "quoted text"
+    if ref["target"] == ctx.key and ref["how"][0] == "bare":
+        if (ref["d"] and tuple(ref["d"]) == tuple(ctx.art.get("d") or ()) and not ref.get("comma")
+                and re.fullmatch(r"\W*", t[:ref["span"][0]])):
+            return "heading"
+        if other_act_before(ctx, ref):
+            return "other act named"
+    return hist or ""
+
+
 def clean(t: str) -> str:
     """The text with Normattiva's amendment brackets blanked and "4-sexies;4-septies" read as a
     list; same length, so tag offsets still hold."""
@@ -2137,7 +2160,8 @@ def process(job) -> tuple:
                             stats[status] = stats.get(status, 0) + 1
                             n_refs += 1
                             row = [key, pi, art.get("e"), c.get("e"), r.get("target") or r["key"], r.get("part"),
-                                   r["d"], r.get("comma"), r["how"][0], status]
+                                   r["d"], r.get("comma"), r["how"][0], status,
+                                   art.get("n"), c.get("n"), around(r, t, res, hist, spans, ctx)]
                             o_all.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
                             if res in FAULTS | PROBABLE:
                                 trans = bool(_TRANSITIONAL.search(t))

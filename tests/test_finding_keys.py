@@ -306,7 +306,44 @@ def test_the_second_convention_of_a_ratification_law_has_its_own_articles(tmp_pa
     _process(tmp_path, monkeypatch, [act], {CITING: known})
     with gzip.open(tmp_path / "refs" / "w.jsonl.gz", "rt", encoding="utf-8") as f:
         rows = [json.loads(line) for line in f]
-    assert [(r[4], r[5], r[6], r[-1]) for r in rows] == [(CITING, 2, [5, 0, 0, 0], "ok")]
+    assert [(r[4], r[5], r[6], r[9]) for r in rows] == [(CITING, 2, [5, 0, 0, 0], "ok")]
+
+
+def test_a_reference_keeps_the_label_of_its_place(tmp_path, monkeypatch, capsys):
+    # the articles of an annexed text have no id on Normattiva: only their label tells one from the other
+    act = _act(CITING, [("Art. 1.", [("1.", "E' approvato il testo unico.")])])
+    texts = _act(CITING, [("Art. 1", [("1.", f"Si applica {ART5}.")]), ("Art. 2 bis", [("", f"Si applica {ART7}.")])])["parts"][0]["articles"]
+    act["parts"].append({"name": "Testo unico", "articles": [dict(a, e="", c=[dict(c, e="") for c in a["c"]]) for a in texts]})
+    live = (False, {}, "", {})
+    known = ixm.Act("legge", "2000-01-01", "1", "", "live", "", [("", {(1, 0, 0, 0): live}, 1, 0),
+                                                                 ("Testo unico", {(1, 0, 0, 0): live, (2, 2, 0, 0): live}, 2, 0)])
+    _process(tmp_path, monkeypatch, [act], {CITING: known})
+    with gzip.open(tmp_path / "refs" / "w.jsonl.gz", "rt", encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f]
+    assert [(r[1], r[2], r[10], r[11]) for r in rows] == [(1, "", "Art. 1", "1."), (1, "", "Art. 2 bis", "")]
+
+
+def test_a_reference_says_what_the_words_around_it_are(tmp_path, monkeypatch, capsys):
+    # an article number inside the words written into another law is that law's, and the first words of an article can be its
+    # own heading; one that stands beside another act may be of either
+    commi = [("1.", "Alle imprese di cui alla legge 1 gennaio 1990, n. 9, si applica l'articolo 3."),
+             ("2.", "L'articolo 8 della legge 1 gennaio 1990, n. 9, e' sostituito dal seguente: \"Resta fermo l'articolo 3. Si applica "
+                    "l'articolo 6 della legge 1 gennaio 1990, n. 9\"."),
+             ("3.", "Si applica l'articolo 6 della legge 1 gennaio 1990, n. 9."),
+             ("4.", "Si applica l'articolo 3."),
+             ("5.", "Visto l'articolo 6 della legge 1 gennaio 1990, n. 9;")]
+    live = [(f"Art. {n}.", [("", "Testo.")]) for n in (2, 3, 4)]
+    act = _act(CITING, [("Art. 1.", commi)] + live + [("Art. 5.", [("", "Art. 5. Si applica l'articolo 3.")])])
+    for n, a in enumerate(act["parts"][0]["articles"], 1):
+        a["d"] = [n, 0, 0, 0]
+    _process(tmp_path, monkeypatch, [act])
+    with gzip.open(tmp_path / "refs" / "w.jsonl.gz", "rt", encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f]
+    said = {(r[10] + r[11], "own" if r[4] == CITING else "l. 9", r[6][0]): r[12] for r in rows if r[9] != "unresolved" and r[6]}
+    assert said == {("Art. 1.1.", "own", 3): "other act named",
+                    ("Art. 1.2.", "l. 9", 8): "amending comma", ("Art. 1.2.", "own", 3): "quoted text", ("Art. 1.2.", "l. 9", 6): "quoted text",
+                    ("Art. 1.3.", "l. 9", 6): "", ("Art. 1.4.", "own", 3): "", ("Art. 1.5.", "l. 9", 6): "recital",
+                    ("Art. 5.", "own", 5): "heading", ("Art. 5.", "own", 3): ""}
 
 
 def test_the_place_counts_every_time_the_comma_names_the_provision(tmp_path, monkeypatch, capsys):
