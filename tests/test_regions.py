@@ -1790,6 +1790,44 @@ def test_sardegna_brackets_and_notes_say_what_is_repealed():
     assert a["parts"][0]["articles"][0].get("x")  # every comma in brackets: the article is gone
 
 
+def test_sardegna_a_bracket_closed_inside_a_comma_does_not_run_on_to_the_next_one():
+    """L.r. 31/1998, art. 28: one sentence of comma 3 and one of comma 7 were repealed; the commi between them stand."""
+    art = {"n": "Art. 28", "c": [{"n": "3.", "t": "[Alla direzione dell'area legale \u00e8 preposto un avvocato.] Le altre funzioni sono conferite ad un dirigente."},
+                                 {"n": "4 bis.", "t": "La Giunta regionale pu\u00f2 attribuire le funzioni ai dipendenti."},
+                                 {"n": "7.", "t": "L'attribuzione ha durata quinquennale. [La durata \u00e8 stabilita col decreto.]"}]}
+    assert RI.bracketed(art) == [False, False, False]
+    # brackets within the brackets, and two pairs of them with nothing between, still hold the whole comma
+    art = {"n": "Art. 3", "c": [{"n": "1.", "t": "[Il contributo [di cui sopra] \u00e8 concesso"}, {"n": "2.", "t": "entro l'anno.]"},
+                                {"n": "3.", "t": "[Prima frase.] [Seconda frase.]"}, {"n": "4.", "t": "Il comma si applica."}]}
+    assert RI.bracketed(art) == [True, True, True, False]
+    # l.r. 5/1995, art. 44: a bracket too many, "[[1. Il programma ...", leaves one open to the end of the article
+    art = {"n": "Art. 44", "c": [{"n": "", "t": "[[1. Il programma contiene le previsioni."}, {"n": "2.", "t": "Il programma \u00e8 allegato.]"},
+                                 {"n": "3.", "t": "Il comma si applica."}]}
+    assert RI.bracketed(art) == [True, True, False]
+
+
+def _sardegna_article(*notes):
+    art = {"n": "Art. 3", "x": True, "c": [{"n": "1.", "t": "[Sono istituiti i Centri multizonali.", "x": True},
+                                           {"n": "2.", "t": "Il Centro raccoglie i dati.]", "x": True, "notes": list(notes)}]}
+    return RI.sardegna_repeals({"key": "k", "status": "live", "parts": [{"name": "", "articles": [art]}]})["parts"][0]["articles"][0]
+
+
+def test_sardegna_an_article_in_brackets_that_was_only_replaced_is_not_repealed():
+    """L.r. 16/1991, art. 3: the database keeps the old words in brackets, and its note gives the law that wrote the article anew."""
+    replaced = ("Articolo sostituito dall\u2019art. 2, comma 1, legge regionale 7 novembre 2012, n. 21, a decorrere dal 16 novembre 2012. "
+                "Il testo originario era cos\u00ec formulato: \"Art. 3. Sono abrogate le norme in contrasto\".")
+    a = _sardegna_article(replaced)
+    assert not a.get("x") and not any(c.get("x") for c in a["c"])
+    # replaced, and then struck down or repealed: gone all the same
+    for note in ("La Corte costituzionale, con sentenza n. 102 del 2008, ha dichiarato l'illegittimit\u00e0 costituzionale del presente articolo.",
+                 "Articolo abrogato dall'art. 34, L.R. 21 dicembre 1996, n. 37.", "La presente legge \u00e8 da ritenersi sostituita dalla l.r. 13/1959."):
+        a = _sardegna_article(replaced, note)
+        assert a.get("x") and all(c.get("x") for c in a["c"])
+    a = _sardegna_article("Articolo cos\u00ec sostituito dall'articolo unico, L.R. 24 dicembre 1993, n. 56, e successivamente abrogato dall'art. 34, L.R. 37/1996.")
+    assert a.get("x")
+    assert _sardegna_article().get("x")  # with no note at all the brackets are all there is
+
+
 # --- reviews, verdicts and published results ---
 
 def test_reviews_are_complete_and_gate_the_faults():
@@ -2079,10 +2117,11 @@ def test_a_provinces_legge_regionale_is_a_law_of_trentino_alto_adige(monkeypatch
 
 def test_the_same_regional_law_is_the_last_one_named():
     law = "legge.regionale.toscana:1999-01-01;3"
-    named = types.SimpleNamespace(key="legge.regionale.toscana:2004-12-06;17",
-                                  mentions=[(0, 10, law, "legge.regionale"), (0, 40, "legge:1990-08-07;241", "legge")])
-    assert RR.act_hook("della medesima legge regionale.", 0, named, 1)[0] == law
-    assert RR.act_hook("della medesima legge regionale.", 0, types.SimpleNamespace(key=named.key, mentions=[]), 1)[0] == RR.R.UNRES
+    ctx = RR.R.Ctx({"key": "legge.regionale.toscana:2004-12-06;17", "date": "2004-12-06"}, 0, {}, set())
+    ctx.texts = [" " * 60, "della medesima legge regionale."]
+    assert RR.act_hook("della medesima legge regionale.", 0, ctx, 1)[0] == RR.R.UNRES
+    ctx.mentions = [(0, 10, law, "legge.regionale"), (0, 40, "legge:1990-08-07;241", "legge")]
+    assert RR.act_hook("della medesima legge regionale.", 0, ctx, 1)[0] == law
 
 
 def test_an_article_with_two_suffixes_written_apart_has_its_number():
@@ -2210,6 +2249,18 @@ def test_a_bare_number_may_be_of_the_annex_of_a_named_law_with_articles_left_out
     ctx = types.SimpleNamespace(key="legge.provinciale.provincia.trento:1993-09-03;23", mentions=[(0, 10, key, "")])
     law.parts[1][1][(5, 0, 0, 0)] = (True, *law.parts[1][1][(5, 0, 0, 0)][1:])  # repealed, so that only the wider rule sees it
     assert RR.other_has(ctx, {"d": (5, 0, 0, 0), "comma": (2, 1)}) and not RR.other_has(ctx, {"d": (6, 0, 0, 0), "comma": (2, 1)})
+
+
+def test_an_act_named_only_in_a_later_comma_is_not_the_one_of_a_bare_number(monkeypatch):
+    """L.r. Sardegna 4/2006, art. 5: "delle imposte di cui agli articoli 2 e 3", and four commi later "della legge regionale 24 febbraio
+    2006, n. 1"; d.l. 297/2006, art. 6: "Dall'attuazione degli articoli 1, 2, 3 e 4"."""
+    key = "legge.regionale.sardegna:2006-02-24;1"
+    law = RI.act_of(_act([_art(2, ["1."]), _art(3, ["1."])], key=key))
+    law.parts[0][1][(3, 0, 0, 0)] = (True, *law.parts[0][1][(3, 0, 0, 0)][1:])  # repealed there too: only the rule of the Regions sees it
+    monkeypatch.setattr(RR.R, "IX", {"acts": {key: law}})
+    ctx = types.SimpleNamespace(key="legge.regionale.sardegna:2006-05-11;4", mentions=[(4, 38, key, "legge.regionale.sardegna")])
+    for n in (2, 3):
+        assert [RR.other_has(ctx, {"d": (n, 0, 0, 0), "ci": ci}) for ci in (0, 3, 4, 5)] == [False, False, True, True]
 
 
 def test_the_lean_table_of_a_law_holds_the_cited_articles_that_its_page_leaves_out():

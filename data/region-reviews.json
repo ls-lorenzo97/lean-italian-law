@@ -1234,6 +1234,266 @@
    "verdict": "confirmed",
    "note": "art. 3 of l.p. 10/2019, as the Province's Council gives it in force, has one comma: letters e) and f) are of comma 1.",
    "context": "ere e) e f), della legge provinciale, l'operatore agrituristico dispone di ambienti adeguati e attrezzati a disposizione degli ospiti anche in caso di maltempo."
+  },
+  {
+   "citing": "legge.regionale.sardegna:1991-01-15;7",
+   "part": 0,
+   "article": "Art. 38",
+   "comma": "1.",
+   "target": "legge.regionale.sardegna:1987-06-22;27",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "art. 1 of l.r. Sardegna 27/1987 has the comma; the source leaves the commi before 1 bis unnumbered.",
+   "context": "rticolo 1 della legge regionale 22 giugno 1987, n. 27, ed il gettone di presenza previsto dall’articolo 1, terzo comma, lettera c) della stessa legge regionale."
+  },
+  {
+   "citing": "regolamento.regionale.marche:1997-03-03;46",
+   "part": 0,
+   "article": "Art. 6",
+   "comma": "1.",
+   "target": "legge.regionale.marche:1996-06-04;18",
+   "d": [
+    16,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    8,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "art. 16 of l.r. Marche 18/1996 was replaced after the regulation and has three commi; the special list is in comma 3.",
+   "context": "ce, i Comuni singolarmente e in forma associata e le Comunità montane stipulano con tali organismi apposite convenzioni conformi allo schema tipo approvato con"
+  },
+  {
+   "citing": "legge.regionale.sardegna:1999-05-17;17",
+   "part": 0,
+   "article": "Art. 6",
+   "comma": "3.",
+   "target": "legge.regionale.sardegna:1987-06-22;27",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "art. 1 of l.r. Sardegna 27/1987 has the comma; the source leaves the commi before 1 bis unnumbered.",
+   "context": "ionale 22 giugno 1987, n. 27, ed una medaglia giornaliera di presenza nella misura fissata dall'articolo 1, comma 2, lettera a), della legge regionale medesima."
+  },
+  {
+   "citing": "regolamento.regionale.piemonte:2001-05-22;6",
+   "part": 0,
+   "article": "Art. 20.",
+   "comma": "2.",
+   "target": "regolamento.regionale.piemonte:2001-05-22;6",
+   "d": [
+    18,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "art. 18 of the regulation has one comma, on the payment of the loan.",
+   "context": "r ciascun beneficiario, se il beneficiario stesso intenda avvalersi della disposizione dell'articolo 18, comma 1 o della disposizione dell'articolo 18, comma 2."
+  },
+  {
+   "citing": "legge.regionale.campania:2004-11-18;10",
+   "part": 0,
+   "article": "Articolo 3",
+   "comma": "2.",
+   "target": "legge.regionale.campania:2003-12-10;21",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "art. 5 of l.r. Campania 21/2003 was replaced by l.r. 16/2014, art. 1, comma 77, and has commi 1 and 1 bis.",
+   "context": "nno destinazione residenziale, fatta eccezione per gli adeguamenti di natura igienico-sanitaria e funzionali di cui all'articolo 5, comma 2, della stessa legge."
+  },
+  {
+   "citing": "legge.provinciale.provincia.trento:2006-10-24;7",
+   "part": 0,
+   "article": "Art. 41",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.trento:2006-10-24;7",
+   "d": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "art. 23 of the law was replaced by l.p. 1/2017 and has three commi.",
+   "context": "Per i fini di cui agli articoli 23, comma 4 e 40, comma 1, è autorizzata la spesa di 230.000 euro per ciascuno degli esercizi finanziari 2007 e 2008."
+  },
+  {
+   "citing": "regolamento.regionale.liguria:2007-06-18;3",
+   "part": 0,
+   "article": "Art. 1.",
+   "comma": "3.",
+   "target": "legge.regionale.liguria:1999-04-28;13",
+   "d": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "art. 6 of l.r. Liguria 13/1999, as in force, has one comma.",
+   "context": "one in mare di materiali connessa alla realizzazione di strutture dedicate alla nautica da diporto, di cui al decreto del Presidente della Repubblica 2 dicembre"
+  },
+  {
+   "citing": "legge.regionale.toscana:2009-06-22;30",
+   "part": 0,
+   "article": "Art. 17",
+   "comma": "3.",
+   "target": "legge.regionale.toscana:2009-06-22;30",
+   "d": [
+    30,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "art. 30 of the law was replaced by l.r. 68/2019 and has one comma; the further resources are its letter c).",
+   "context": "teriori attività di cui all’articolo 16, comma 5, sono finanziate con le risorse aggiuntive degli enti richiedenti, di cui all’articolo 30, comma 2, lettera c)."
+  },
+  {
+   "citing": "regolamento.regionale.piemonte:2015-07-06;5",
+   "part": 0,
+   "article": "Art. 3.",
+   "comma": "4.",
+   "target": "regolamento.regionale.piemonte:2015-07-06;5",
+   "d": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "art. 6 of the regulation has four commi.",
+   "context": "rso i servizi di interoperabilità di cui al comma 3, ai fini di garantire lo svolgimento delle attività dell'autorità competente di cui all'articolo 6, comma 5."
+  },
+  {
+   "citing": "legge.regionale.emilia.romagna:2015-07-30;13",
+   "part": 0,
+   "article": "Art. 8",
+   "comma": "4.",
+   "target": "legge.regionale.emilia.romagna:2015-07-30;13",
+   "d": [
+    48,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "art. 48 of the law has one comma.",
+   "context": "in materia di vincolo idrogeologico e forestazione e l'articolo 48, comma 4, attribuisce loro alcune funzioni a presidio dello sviluppo turistico dei territori."
+  },
+  {
+   "citing": "legge.regionale.lazio:2016-08-10;11",
+   "part": 0,
+   "article": "Art. 73",
+   "comma": "2.",
+   "target": "legge.regionale.lazio:2016-08-10;11",
+   "d": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "art. 23 of the law has two commi.",
+   "context": "ll’articolo 29, comma 3, dall’articolo 60, comma 2, e dall’articolo 61, comma 3, si provvede nell'ambito delle risorse umane, strumentali e finanziarie previste"
+  },
+  {
+   "citing": "legge.regionale.lazio:2016-08-10;11",
+   "part": 0,
+   "article": "Art. 73",
+   "comma": "2.",
+   "target": "legge.regionale.lazio:2016-08-10;11",
+   "d": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "art. 24 of the law has three commi.",
+   "context": "ll’articolo 60, comma 2, e dall’articolo 61, comma 3, si provvede nell'ambito delle risorse umane, strumentali e finanziarie previste dalla legislazione vigente"
+  },
+  {
+   "citing": "legge.regionale.calabria:2026-04-01;12",
+   "part": 0,
+   "article": "Art. 1-ter",
+   "comma": "5.",
+   "target": "legge.regionale.calabria:2026-04-01;12",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "the comma is part of the art. 1 ter this law writes into l.r. Calabria 3/1996: the words name art. 1 of that law.",
+   "context": "sercizio del mandato; oltre alle altre spese e indennità previste per gli assessori ivi incluse quelle di cui all’articolo 1, comma 3, senza ulteriori rimborsi."
   }
  ]
 }

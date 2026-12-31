@@ -676,6 +676,20 @@
   {
    "target": "decreto.del.presidente.della.repubblica:1967-06-30;1523",
    "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "1978-04-27",
+   "in_force": null,
+   "version": "1968-07-09",
+   "why": "not told by the text of that date"
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1967-06-30;1523",
+   "d": [
     43,
     0,
     0,
@@ -732,6 +746,19 @@
    "date": "1982-08-07",
    "in_force": true,
    "version": "1982-08-07"
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1973-03-29;156",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "1989-06-01",
+   "in_force": false,
+   "version": "1973-05-04"
   },
   {
    "target": "decreto.del.presidente.della.repubblica:1973-09-29;600",
@@ -1633,6 +1660,22 @@
    "date": "1995-05-12",
    "in_force": false,
    "version": "1995-01-01"
+  },
+  {
+   "target": "decreto.legge:1987-11-20;474",
+   "d": [
+    13,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    3,
+    1
+   ],
+   "date": "1990-03-30",
+   "in_force": false,
+   "version": "1989-08-12"
   },
   {
    "target": "decreto.legge:1987-12-29;534",
@@ -3677,6 +3720,19 @@
   {
    "target": "decreto.legislativo:2003-06-30;196",
    "d": [
+    25,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2019-09-21",
+   "in_force": false,
+   "version": "2019-06-15"
+  },
+  {
+   "target": "decreto.legislativo:2003-06-30;196",
+   "d": [
     4,
     0,
     0,
@@ -5451,6 +5507,19 @@
    "version": "2003-01-30"
   },
   {
+   "target": "legge:1949-08-03;589",
+   "d": [
+    15,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "1967-06-30",
+   "in_force": false,
+   "version": "1965-08-14"
+  },
+  {
    "target": "legge:1950-08-10;646",
    "d": [
     3,
@@ -6939,6 +7008,19 @@
   {
    "target": "legge:1975-12-24;706",
    "d": null,
+   "comma": null,
+   "date": "1981-12-18",
+   "in_force": false,
+   "version": "1981-12-15"
+  },
+  {
+   "target": "legge:1975-12-24;706",
+   "d": [
+    3,
+    0,
+    0,
+    0
+   ],
    "comma": null,
    "date": "1981-12-18",
    "in_force": false,
@@ -9759,6 +9841,34 @@
    "date": "1974-09-10",
    "in_force": false,
    "version": "1942-04-21"
+  },
+  {
+   "target": "regio.decreto:1942-03-16;262",
+   "d": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2003-09-10",
+   "in_force": null,
+   "version": "1944-11-10",
+   "why": "not told by the text of that date"
+  },
+  {
+   "target": "regio.decreto:1942-03-16;262",
+   "d": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2008-02-08",
+   "in_force": null,
+   "version": "1944-11-10",
+   "why": "not told by the text of that date"
   },
   {
    "target": "regio.decreto:1942-03-16;262",

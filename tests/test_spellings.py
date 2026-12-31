@@ -77,7 +77,7 @@ def cited(monkeypatch):
     ("della legge comunale e provinciale 4 febbraio 1915, n. 148", L148), ("della legge statale 8 giugno 1990, n. 142", L142),
     # the number before the day, the year in two figures, "numero"
     ("del decreto del Presidente della Repubblica n. 602 del 29 settembre 1973", DPR602), ("della legge n. 833/78", L833), ("della legge n. 833 del 1978", L833),
-    ("del decreto del Presidente della Repubblica n. 382/80", DPR382), ("del D.L.vo 502/92", D502), ("del D.L.gs. n. 502/92", D502), ("del dpr 382/80", DPR382),
+    ("del decreto del Presidente della Repubblica n. 602, del 1973", DPR602), ("del decreto del Presidente della Repubblica n. 382/80", DPR382), ("del D.L.vo 502/92", D502), ("del D.L.gs. n. 502/92", D502), ("del dpr 382/80", DPR382),
     ("legge numero 588/1962", L588), ("della precitata legge 8 giugno 1990, n. 142", L142),
     # letters with no dots: l.r. Sicilia 54/1956, art. 80
     ("del RD 29 luglio 1927, n. 1443", RD1443), ("del regio-decreto 29 luglio 1927, n. 1443", RD1443), ("del RDL 14 maggio 1936, n. 1036", RDL1036),
@@ -131,3 +131,71 @@ def test_the_year_in_two_figures_is_before_the_act_that_says_it(cited):
 def test_after_and_the_act_is_a_second_thing(cited):
     # "ai sensi dell'articolo 14 e del testo unico 31 agosto 1933, n. 1592"
     assert cited("e del testo unico 31 agosto 1933, n. 1592") in (*NONE, R.SELF)
+
+
+# --- by the name alone ------------------------------------------------------------------------
+
+RD12, RD1611, DPR156, DPR43, D14, L89 = ("regio.decreto:1941-01-30;12", "regio.decreto:1933-10-30;1611", "decreto.del.presidente.della.repubblica:1973-03-29;156",
+                                         "decreto.del.presidente.della.repubblica:1973-01-23;43", "decreto.legislativo:2019-01-12;14", "legge:1913-02-16;89")
+D141, D117, D10, D173, D174, D175, D33 = (f"decreto.legislativo:{x}" for x in ("2026-08-05;141", "2026-06-19;117", "2026-01-19;10", "2024-11-05;173", "2024-11-05;174", "2024-11-14;175",
+                                                                              "2025-03-24;33"))
+RD148, RD645, RD795 = "regio.decreto:1915-02-04;148", "regio.decreto:1936-02-27;645", "regio.decreto:1910-08-09;795"
+D385, RD773, RD1265 = "decreto.legislativo:1993-09-01;385", "regio.decreto:1931-06-18;773", "regio.decreto:1934-07-27;1265"
+
+
+@pytest.fixture
+def named(cited, monkeypatch):
+    monkeypatch.delitem(R.IX["by_dn"], ("1915-02-04", "148"))
+    for k in (RD148, RD645, RD795, RD12, RD1611, DPR156, DPR43, D14, L89, D141, D117, D10, D173, D174, D175, D33, D385, RD773, RD1265):
+        monkeypatch.setitem(R.IX["acts"], k, act(k))
+        monkeypatch.setitem(R.IX["by_dn"], (act(k).date, act(k).number), [k])
+    return cited
+
+
+@pytest.mark.parametrize("words, key", [
+    # d.lgs. 147/2020, art. 38; d.lgs. 385/1993, art. 39
+    ("del codice della crisi e dell'insolvenza", D14), ("del codice della crisi d'impresa e dell'insolvenza", D14), ("del codice della crisi", D14),
+    # l. 161/2017, art. 35; l. 392/1951, art. 8; l. 154/2001, art. 4
+    ("dell'ordinamento giudiziario, di cui al regio decreto 30 gennaio 1941, n. 12", RD12), ("dell'ordinamento giudiziario approvato con regio decreto 30 gennaio 1941, n. 12", RD12),
+    ("dell'Ordinamento giudiziario approvato con R. decreto 30 gennaio 1941, n. 12", RD12), ("dell'ordinamento giudiziario", RD12),
+    ("dell'ordinamento penitenziario, di cui alla legge 26 luglio 1975, n. 354", R.OUTSIDE),
+    ("dell'ordinamento degli ufficiali giudiziari, approvato con decreto del Presidente della Repubblica 29 marzo 1973, n. 156", DPR156),
+    # d.P.R. 655/1982, art. 149; d.l. 77/2021, art. 11; d.P.R. 1096/1956, art. 7; d.m. 254/1994, art. 2
+    ("del codice postale", DPR156), ("del codice postale e delle telecomunicazioni", DPR156),
+    ("del testo unico delle leggi e delle norme giuridiche sulla rappresentanza e difesa in giudizio dello Stato e sull'ordinamento dell'Avvocatura dello Stato", RD1611),
+    ("del testo unico delle leggi sull'istruzione superiore", RD1592), ("del testo unico sull'istruzione superiore", RD1592), ("del testo unico delle leggi sulla istruzione superiore", RD1592),
+    ("del testo unico delle disposizioni legislative in materia doganale", DPR43), ("della legge notarile", L89),
+    ("del t.u. bancario", D385), ("del T.U. bancario", D385), ("del t.u.l.p.s.", RD773), ("del testo unico sulle leggi sanitarie", RD1265),
+    # d.lgs. 33/2025, artt. 54, 195; d.lgs. 173/2024, art. 69-quaterdecies; d.lgs. 141/2026, art. 6
+    ("del testo unico delle disposizioni legislative in materia di adempimenti e accertamento", D141), ("del testo unico in materia di adempimenti e accertamento", D141),
+    ("del testo unico delle disposizioni legislative in materia di imposte sui redditi", D117),
+    ("del testo unico delle disposizioni legislative in materia di imposta sul valore aggiunto", D10),
+    ("del testo unico delle sanzioni tributarie amministrative e penali", D173), ("del testo unico dei tributi erariali minori", D174),
+    ("del testo unico della giustizia tributaria", D175), ("del testo unico in materia di versamenti e di riscossione", D33),
+    # l'articolo 118 of 500 decrees that joined Communes
+    ("della legge comunale e provinciale, testo unico 4 febbraio 1915, n. 148", RD148), ("della legge comunale e provinciale (testo unico 4 febbraio 1915, n. 148)", RD148)])
+def test_an_act_by_its_name(words, key, named):
+    assert named(words, "legge:2026-10-02;7") == key
+
+
+@pytest.mark.parametrize("words, key", [
+    # l. 213/1997, art. 3-ter; d.lgs. 122/2026, art. 2
+    ("del regolamento di cui al decreto del Ministro delle finanze 31 maggio 1999, n. 164", DM164),
+    ("del regolamento adottato con decreto del Ministro delle finanze, di concerto con il Ministro del tesoro, 31 maggio 1999, n. 164", DM164),
+    ("del regolamento per i centri di assistenza, di cui al decreto ministeriale 31 maggio 1999, n. 164", DM164),
+    ("del regolamento di cui al decreto del Ministro delle finanze 31 maggio 1999", R.UNRES), ("del regolamento di cui al decreto del Ministro delle finanze n. 164 del 1999", R.UNRES)])
+def test_a_regulation_by_the_decree_of_the_minister(words, key, cited):
+    assert cited(words) == key
+
+
+@pytest.mark.parametrize("words, before, key", [
+    # the act that had the name before: r.d. 645/1936 (l. 1966/218, art. 71), r.d. 795/1910; for the others it is not told
+    ("del codice postale", "legge:1968-02-09;117", RD645), ("del codice postale e delle telecomunicazioni", "legge:1942-10-18;1408", RD645),
+    ("del codice postale", "legge:1930-07-25;1147", R.UNRES),
+    ("del testo unico delle leggi sull'istruzione superiore", "legge:1922-07-25;1147", RD795), ("del testo unico delle leggi sull'istruzione superiore", "legge:1905-07-25;1147", R.UNRES),
+    ("dell'ordinamento giudiziario", "legge:1930-07-25;1147", R.UNRES),
+    ("dell'ordinamento giudiziario militare", "legge:2001-02-02;7", R.UNRES), ("del codice della crisi climatica", "legge:2026-02-02;7", R.UNRES),
+    ("del testo unico delle leggi sull'istruzione elementare", "legge:2001-02-02;7", R.UNRES),
+    ("del testo unico delle disposizioni legislative in materia postale", "legge:2001-02-02;7", R.UNRES)])
+def test_a_name_that_says_another_act(words, before, key, named):
+    assert named(words, before) == key

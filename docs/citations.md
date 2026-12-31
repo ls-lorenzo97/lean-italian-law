@@ -12,8 +12,8 @@ The command needs Python and the repository, nothing else. An act is given by it
 
 | | references | in force | already dead | named as it was | not judged |
 |---|---|---|---|---|---|
-| state law | 599,582 | 496,926 | 44,377 | 57,863 | 416 |
-| regional law | 642,101 | 362,954 | 39,777 | 33,840 | 205,530 |
+| state law | 607,660 | 503,175 | 45,553 | 58,524 | 408 |
+| regional law | 642,364 | 363,734 | 40,301 | 33,796 | 204,533 |
 
 "Named as it was": the words name a dead text on purpose ("nel testo previgente", the act that repeals it). "Not judged": the source does not say what became of the act, or does not serve the cited text. The rows already dead are the ones `results/state/findings.csv` and `results/regions/findings.csv` report with their words and tiers.
 
@@ -21,8 +21,8 @@ What the words around the references in force are:
 
 | | rule | amendment | quoted | recital | note | title | past | unsure |
 |---|---|---|---|---|---|---|---|---|
-| state law | 287,361 | 93,482 | 35,748 | 10,133 | 5,527 | 0 | 4,596 | 60,079 |
-| regional law | 223,461 | 59,637 | 32,701 | 302 | 6,545 | 10,729 | 2,893 | 26,686 |
+| state law | 289,390 | 94,130 | 36,107 | 13,279 | 5,528 | 0 | 4,601 | 60,140 |
+| regional law | 224,472 | 59,683 | 32,896 | 300 | 6,479 | 10,736 | 2,900 | 26,268 |
 
 *Rule*: an ordinary provision, which a repeal without a redirect clause would leave pointing to nothing. *Quoted*: words between quotation marks, most of them written into another act, where they are counted again. *Recital*: "Visto l'articolo ...". *Amendment*: a comma that amends or repeals, or sends the references of one act to another; one such formula makes the whole comma an amendment. *Note*: a note, of the source or of the law, or a mention between brackets. *Title*: in the title of another act, told apart in regional law only. *Past*: a saving clause, the date of an act, words on what was in force. *Unsure*: a bare article number read as the act's own, where another act may be meant: one is named beside it, or the comma amends an act named elsewhere.
 
@@ -30,10 +30,10 @@ What the words around the references in force are:
 
 | file | rows |
 |---|---|
-| [`state.csv`](../results/citations/state.csv): state law, references to another act | 389,335 |
-| [`state-own.csv`](../results/citations/state-own.csv): state law, references of an act to its own articles | 178,022 |
-| [`regions.csv`](../results/citations/regions.csv): regional law, references to another act | 440,051 |
-| [`regions-own.csv`](../results/citations/regions-own.csv): regional law, references of an act to its own articles | 173,195 |
+| [`state.csv`](../results/citations/state.csv): state law, references to another act | 396,236 |
+| [`state-own.csv`](../results/citations/state-own.csv): state law, references of an act to its own articles | 178,097 |
+| [`regions.csv`](../results/citations/regions.csv): regional law, references to another act | 443,030 |
+| [`regions-own.csv`](../results/citations/regions-own.csv): regional law, references of an act to its own articles | 170,666 |
 
 Columns: `citing`, `article`, `comma` (where the reference stands), `cited`, `cited_article`, `cited_comma` (what it names; no article where the words name the whole act), `result` (as in [state.md](state.md)), `where` (above), `citing_act` (whether the act that cites is known to be in force, below), `times` (how many times the comma does so). `~ann1` after an act is the first text annexed to it. Articles and commi are written as in the key of a finding, so a row and a finding can be put side by side.
 
@@ -41,14 +41,14 @@ Columns: `citing`, `article`, `comma` (where the reference stands), `cited`, `ci
 
 | act | citing acts | references |
 |---|---|---|
-| `regio.decreto:1933-08-31;1592` | 3,577 | 4,992 |
+| `regio.decreto:1933-08-31;1592` | 3,599 | 5,104 |
 | `regio.decreto.legge:1935-06-20;1071` | 3,014 | 3,023 |
-| `regio.decreto:1942-03-16;262` | 1,826 | 8,883 |
+| `regio.decreto:1942-03-16;262` | 1,851 | 9,009 |
 | `costituzione:1947-12-27` | 1,564 | 3,028 |
-| `legge:1988-08-23;400` | 1,014 | 2,325 |
-| `regio.decreto:1930-10-19;1398` | 916 | 6,503 |
-| `legge:1962-12-06;1643` | 883 | 1,726 |
-| `legge:1968-02-12;132` | 864 | 4,477 |
+| `legge:1988-08-23;400` | 1,014 | 2,327 |
+| `regio.decreto:1930-10-19;1398` | 922 | 6,518 |
+| `legge:1962-12-06;1643` | 883 | 1,756 |
+| `legge:1968-02-12;132` | 864 | 7,739 |
 | `decreto.del.presidente.della.repubblica:1963-02-04;36` | 845 | 2,228 |
 | `legge:1931-06-15;889` | 768 | 1,392 |
 
@@ -57,30 +57,30 @@ Columns: `citing`, `article`, `comma` (where the reference stands), `cited`, `ci
 | act | article | citing acts | references |
 |---|---|---|---|
 | `legge:1988-08-23;400` | 17 | 840 | 1,880 |
-| `legge:1962-12-06;1643` | 4 | 807 | 837 |
+| `legge:1962-12-06;1643` | 4 | 807 | 839 |
+| `legge:1968-02-12;132` | 54 | 804 | 1,473 |
+| `legge:1968-02-12;132` | 3 | 796 | 805 |
 | `decreto.del.presidente.della.repubblica:1963-02-04;36` | 2 | 717 | 718 |
+| `legge:1968-02-12;132` | 9 | 714 | 747 |
 | `decreto.del.presidente.della.repubblica:1963-02-04;36` | 3 | 699 | 699 |
 | `costituzione:1947-12-27` | 87 | 696 | 696 |
-| `legge:1968-02-12;132` | 54 | 692 | 700 |
-| `legge:1968-02-12;132` | 19 | 690 | 695 |
-| `legge:1968-02-12;132` | 20 | 687 | 692 |
-| `legge:1931-06-15;889` | 36 | 611 | 611 |
-| `regio.decreto:1933-08-31;1592` | 17 | 594 | 600 |
+| `legge:1968-02-12;132` | 19 | 695 | 700 |
+| `legge:1968-02-12;132` | 20 | 692 | 697 |
 
 ## The acts regional law cites most
 
 | act | citing acts | references |
 |---|---|---|
 | `costituzione:1947-12-27` | 2,584 | 3,984 |
-| `decreto.legislativo:2011-06-23;118` | 2,276 | 7,408 |
+| `decreto.legislativo:2011-06-23;118` | 2,278 | 7,430 |
 | `legge:2009-05-05;42` | 1,771 | 4,204 |
-| `regio.decreto:1942-03-16;262` | 1,504 | 3,024 |
-| `legge:1990-08-07;241` | 1,164 | 2,819 |
-| `decreto.del.presidente.della.repubblica:2000-12-28;445` | 1,120 | 2,535 |
-| `decreto.legislativo:2006-04-03;152` | 944 | 4,667 |
+| `regio.decreto:1942-03-16;262` | 1,546 | 3,213 |
+| `legge:1990-08-07;241` | 1,164 | 2,818 |
+| `decreto.del.presidente.della.repubblica:2000-12-28;445` | 1,120 | 2,547 |
+| `decreto.legislativo:2006-04-03;152` | 945 | 4,720 |
 | `legge.costituzionale:1948-02-26;4` | 927 | 1,048 |
-| `decreto.legislativo:2004-01-22;42` | 791 | 2,506 |
-| `legge:1981-11-24;689` | 685 | 1,218 |
+| `decreto.legislativo:2004-01-22;42` | 794 | 2,547 |
+| `legge:1981-11-24;689` | 685 | 1,228 |
 
 ## The articles regional law cites most
 
@@ -91,10 +91,10 @@ Columns: `citing`, `article`, `comma` (where the reference stands), `cited`, `ci
 | `costituzione:1947-12-27` | 127 | 1,201 | 1,277 |
 | `legge.costituzionale:1948-02-26;4` | 31 | 873 | 875 |
 | `costituzione:1947-12-27` | 117 | 666 | 779 |
-| `decreto.legislativo:2011-06-23;118` | 73 | 638 | 1,933 |
-| `decreto.del.presidente.della.repubblica:2000-12-28;445` | 47 | 602 | 1,006 |
-| `legge:2002-07-06;137` | 10 | 519 | 602 |
-| `decreto.legislativo:2011-06-23;118` | 38 | 392 | 461 |
+| `decreto.legislativo:2011-06-23;118` | 73 | 639 | 1,934 |
+| `decreto.del.presidente.della.repubblica:2000-12-28;445` | 47 | 604 | 1,011 |
+| `legge:2002-07-06;137` | 10 | 520 | 603 |
+| `decreto.legislativo:2011-06-23;118` | 38 | 394 | 464 |
 | `legge.costituzionale:1948-02-26;3` | 33 | 349 | 350 |
 
 ## How many citations the tables miss
@@ -105,7 +105,7 @@ Columns: `citing`, `article`, `comma` (where the reference stands), `cited`, `ci
 |---|---|---|---|
 | state law, an article | 94 | 79 | 84% (76% to 92%) |
 | state law, a whole act | 18 | 12 | 67% (45% to 88%) |
-| regional law, an article | 84 | 70 | 83% (75% to 91%) |
+| regional law, an article | 84 | 71 | 85% (77% to 92%) |
 | regional law, a whole act | 27 | 22 | 81% (64% to 99%) |
 
 8 of the citations found were missed when the pieces were read: a rule written since, for the form they showed, reads them.
@@ -117,7 +117,7 @@ Why the others are not in the tables, in all the pieces:
 - The law that converted a decree-law, named after the decree ("decreto-legge ..., convertito dalla legge ..."). The tools leave it out on purpose: the decree is what is cited: 6 in state law, 3 in regional law.
 - A whole act named in words only, in a form the tools do not read ("legge statale sulle aree protette 6 dicembre 1991, n. 394") or that is not in their copy (most decrees of ministers): 5 in regional law.
 - An article named in the words that the comma writes into another act, or in a list of amendments to it. The number is of that act, and the tools do not say which it is: 10 in state law, 23 in regional law.
-- A reference the tools read and set aside: the words around it did not tell them its act ("l'articolo 2 della legge"), or what its link or its number names is not in their copy: 3 in state law, 18 in regional law.
+- A reference the tools read and set aside: the words around it did not tell them its act ("l'articolo 2 della legge"), or what its link or its number names is not in their copy: 3 in state law, 17 in regional law.
 - An article of another act taken for one of the citing act: 4 in regional law.
 - An article of the citing act left out of the tables, because the comma amends another act, or is taken to: 2 in state law, 3 in regional law.
 
@@ -126,7 +126,7 @@ Not written down: a comma named without its article, titles and headings, acts o
 ## What the tables do not say
 
 - They hold what the tools read, and the tools miss some citations (above): a provision with no row is not proved to be cited by nobody.
-- State acts are read as citing acts only when in force. 255,719 references are in regional acts whose source does not say whether they are in force, and 11,519 in acts of which it has only the original text: `citing_act` tells them apart, and some of those acts may be repealed. References the tools could not tie to an act, or whose words and link disagree, are left out. So are 24,376 in state law and 46,814 in regional law that the counts of the proofs take for references of an act to its own articles and are not: the number is in words the act writes into another one ("il divieto dell'articolo 89", which l. 151/1975 writes into the Codice civile), in a comma that amends or repeals another act ("alla legge 5 febbraio 1992, n. 175, ...: a) all'articolo 1"), or is the heading of the article. No finding is among them.
+- State acts are read as citing acts only when in force. 255,311 references are in regional acts whose source does not say whether they are in force, and 11,490 in acts of which it has only the original text: `citing_act` tells them apart, and some of those acts may be repealed. References the tools could not tie to an act, or whose words and link disagree, are left out. So are 24,658 in state law and 49,686 in regional law that the counts of the proofs take for references of an act to its own articles and are not: the number is in words the act writes into another one ("il divieto dell'articolo 89", which l. 151/1975 writes into the Codice civile), in a comma that amends or repeals another act ("alla legge 5 febbraio 1992, n. 175, ...: a) all'articolo 1"), or is the heading of the article. No finding is among them.
 - A row says that a provision is named, not what a repeal would do in law: a redirect clause can save the reference, and a general repeal can end the citing rule too.
 - The regional texts have the gaps [regions.md](regions.md) lists.
 

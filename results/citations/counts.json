@@ -1,19 +1,19 @@
 {
  "regions": {
-  "already dead": 39777,
+  "already dead": 40301,
   "citing act": {
-   "in force": 374863,
-   "original text": 11519,
-   "status not given": 255719
+   "in force": 375563,
+   "original text": 11490,
+   "status not given": 255311
   },
-  "in force": 362954,
+  "in force": 363734,
   "left out": {
-   "historical:article-missing": 46,
-   "historical:article-repealed": 24,
-   "historical:comma-missing": 83,
+   "historical:article-missing": 38,
+   "historical:article-repealed": 23,
+   "historical:comma-missing": 73,
    "historical:comma-repealed": 1,
-   "ok": 14822,
-   "unknown": 31838
+   "ok": 15532,
+   "unknown": 34019
   },
   "most cited": {
    "act": "legge:2009-05-05;42",
@@ -21,38 +21,38 @@
    "article": "2",
    "references": 2058
   },
-  "named as it was": 33840,
+  "named as it was": 33796,
   "named in the texts read": {
    "act": {
     "found": 22,
     "named": 27
    },
    "article": {
-    "found": 70,
+    "found": 71,
     "named": 84
    }
   },
-  "not judged": 205530,
-  "references": 642101,
+  "not judged": 204533,
+  "references": 642364,
   "rows": {
-   "regions-own.csv": 173195,
-   "regions.csv": 440051
+   "regions-own.csv": 170666,
+   "regions.csv": 443030
   }
  },
  "state": {
-  "already dead": 44377,
+  "already dead": 45553,
   "citing act": {
-   "in force": 599582,
+   "in force": 607660,
    "original text": 0,
    "status not given": 0
   },
-  "in force": 496926,
+  "in force": 503175,
   "left out": {
    "historical:article-missing": 53,
-   "historical:article-repealed": 39,
-   "historical:comma-missing": 117,
+   "historical:article-repealed": 34,
+   "historical:comma-missing": 115,
    "historical:comma-repealed": 1,
-   "ok": 23760,
+   "ok": 24049,
    "ok-range": 5,
    "unknown": 401
   },
@@ -62,7 +62,7 @@
    "article": "17",
    "references": 1880
   },
-  "named as it was": 57863,
+  "named as it was": 58524,
   "named in the texts read": {
    "act": {
     "found": 12,
@@ -73,11 +73,11 @@
     "named": 94
    }
   },
-  "not judged": 416,
-  "references": 599582,
+  "not judged": 408,
+  "references": 607660,
   "rows": {
-   "state-own.csv": 178022,
-   "state.csv": 389335
+   "state-own.csv": 178097,
+   "state.csv": 396236
   }
  }
 }

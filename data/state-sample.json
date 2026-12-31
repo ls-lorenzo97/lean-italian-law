@@ -334,7 +334,7 @@
    "reason": "organici dei comuni ricostituiti nel 1946 entro i limiti anteriori alla fusione \"disposta con R.D. 839/1928\": provvedimento puntuale gia' eseguito"
   },
   {
-   "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-12-23;574~artunico->decreto.legislativo.luogotenenziale:1944-10-05;249~art2",
+   "key": "decreto.legislativo.del.capo.provvisorio.dello.stato:1946-12-23;574~artunico->decreto.legislativo.luogotenenziale:1944-10-05;249~art2#1",
    "id": "S004508",
    "result": "act-repealed",
    "timing": "broken later",
@@ -1964,7 +1964,7 @@
    "reason": "concorso per dirigenti: ammessi \"i dipendenti ed i soggetti di cui all'articolo 28, comma 2, del D.Lgs. 165/2001\", comma abrogato dal d.P.R. 70/2013"
   },
   {
-   "key": "decreto.legislativo:2012-03-29;68~art1~com1->decreto:2002-01-10;38",
+   "key": "decreto.legislativo:2012-03-29;68~art1~com1->decreto:2002-01-10;38~art9~com2",
    "id": "S038554",
    "result": "act-repealed",
    "timing": "broken later",

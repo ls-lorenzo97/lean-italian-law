@@ -73,7 +73,7 @@ _ADJ = r"(?:(?:citat[oa]|predett[oa]|suddett[oa]|richiamat[oa])\s+)?"
 _NUM = r"(?:\(\(\s*)?(?:n(?:r|um)?(?:\s?[.,:;°º]{1,2})?|numero)(?!\s*?\n[^\S\n]*\n)\s*(?P<n>\d+)"
 # the year of the fascist era: "1941-XIX", also with another sign, in brackets or with a "1" for an "I"
 _ERA = r"(?:\s*[\-=.\u2013\u00ad]?\s*\(?(?:anno\s+)?[ivx][ivx1]{0,5}\b\)?(?:\s*\-)?)?"
-_DATE = (r"(?:(?:del|in\s+data)\s+)?(?P<d>\d{1,2})\s*(?:°|º|o\b)?\s+(?P<m>" + "|".join(MONTHS) + r")\s+(?P<y>\d{4})"
+_DATE = (r"(?:(?:del|in\s+data)\s+|n\.\s*)?(?P<d>\d{1,2})\s*(?:°|º|o\b)?\s+(?P<m>" + "|".join(MONTHS) + r")\s+(?P<y>\d{4})"
          + _ERA + r"\s*[,.]?\s*" + _NUM)
 _NUM_YEAR = r"(?:n\.|n°|numero)\s*(?P<n2>\d+)\s+del(?:l')?\s*(?:anno\s+)?(?P<y2>\d{4})\b"
 _SLASH = r"(?:(?:n\.|n°)\s*)?(?P<n3>\d+)\s*/\s*(?P<y3>\d{4})\b"
