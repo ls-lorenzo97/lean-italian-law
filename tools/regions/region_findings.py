@@ -116,12 +116,13 @@ _FROM = re.compile(rf"\b(?:a\s+(?:decorrere|partire|far\s+(?:data|tempo))|con\s+
 _STATED = re.compile(r"\b(?:l['’]\s*|tale\s+)abrogazione\b(?!\s+dell\s?['’]\s*art)(?:[^.;]|\.(?!\s+(?-i:[A-ZÈ]))){0,60}?\b(?:decorre(?:re)?|entra\s+in\s+vigore|differita)\b"
                      r"|\bl['’]\s*(?P<at>entrata\s+in\s+vigore)\b|\bci(?:ò|o['’])\s+si\s+(?:è|e['’])\s+verificato\b|\bpresente\s+legge\s+(?:è|e['’])\s+abrogata\s+a\s+decorrere\b"
                      r"|\bdata\b[^.;]{0,60}?\bfissata\b|\bposticipat[oa]\b|\bapprovato\s+con\s+delibera\b|\blegislatura\s+ha\s+avuto\s+inizio\b|\(vedi\s+regolamento\s+del\b", re.I)
-# where the words on the day end: with the sentence, and at words on another change, on another act ("e dall'art. 1, l.r. 12 maggio 2003, n. 7") or on a term
-_ENDS = (r"[.;]\s+(?=(?-i:[A-ZÈ]))|;|\b(?:modific|sostitu|introdott|inserit|aggiunt|istitui)|\bnon\s+oltre\b"
+# where the words on the day end: with the sentence, and at words on another act ("e dall'art. 1, l.r. 12 maggio 2003, n. 7") or on a term
+_ENDS = (r"[.;]\s+(?=(?-i:[A-ZÈ]))|;|\bnon\s+oltre\b"
          r"|\bed?\s+dal(?:l['’]\s*|l[ao]\s+|\s+)(?=art|comm|letter|numer|allegat|l\.|legge)")
 _TOGETHER = re.compile(r"\babrogat[aoie]\s+dal\s+combinato\s+disposto\b", re.I)
 _CLAUSE_END, _REPEAL_END = re.compile(_ENDS, re.I), re.compile(_ENDS + r"|\babrog", re.I)
-_TITLE = re.compile(r"[\"“«][^\"“”«»]{0,600}[\"”»]")
+# a later act that put the repeal into the one the note names: "n. 15, come inserito dall'articolo 17, comma 84 della legge regionale 14 agosto 2017, n. 9" (Lazio)
+_PUT_IN = re.compile(r"(?<=\d),?\s+(?:come\s+)?(?:aggiunt|inserit|introdott)[oaie]\s+(?=da)", re.I)
 # Trento's decrees of the President: "abrogati dall'art. 39 del d.p.p. 1 ottobre 2008, n. 42-149/Leg",
 # "dal d.p.g.p. 26 gennaio 1987, n. 1-41/Legisl."; since 2026 "dall'art. 23 del d.p.p. 30 novembre 2026, n. 66"
 _TN_DECREE = re.compile(rf"\bd\.\s?p\.\s?(?:g\.\s?)?p\.\s*(\d{{1,2}})[°º]?\s+({"|".join(common.MONTHS)})\s+(\d{{4}})\s*,?\s*n\.\s*(\d+)(?:\s*-\s*(\d+))?", re.I)
@@ -162,13 +163,12 @@ def trento_named(note: str, at: int):
 
 def days_after(words: str) -> list:
     """The days that the words after "abrogata da" give for the repeal: _FROM in the sentence that names the act, _STATED in what follows."""
-    words = _TITLE.sub(lambda m: "_" * len(m.group()), words)  # "Attuazione della legge 8 novembre 2000, n. 328" is in the act's title
     clause = _REPEAL_END.split(words, maxsplit=1)[0]
     m = _FROM.search(clause)
     found = [m and _DAY.search(clause, m.end())]
     for m in _STATED.finditer(words):
         clause = _CLAUSE_END.split(words[m.end():], maxsplit=1)[0]
-        found.append(next((d for d in _DAY.finditer(clause) if not m["at"] or re.search(r"\bal(?:l['’]\s*|\s+)$", clause[:d.start()], re.I)), None))
+        found.append(next((d for d in _DAY.finditer(clause) if not m["at"] or re.search(r"\bd?al(?:l['’]\s*|\s+)$", clause[:d.start()], re.I)), None))
     return [day for day in (common.date_it(*d.groups()) for d in found if d) if day]
 
 
@@ -213,14 +213,20 @@ def repealer(note: str, f=None):
         # the day the repeal took effect, where the words between give one: "abrogata dalla data di entrata in vigore del d.p.g.r.
         # 24 dicembre 2010, n. 61/R, in base alle disposizioni dell'art. 52 della l.r. 5 agosto 2009, n. 51"; or those after the act. A
         # repeal that reaches back ("che ha fatto retroagire l'abrogazione alla data del 1° gennaio 2024") found the text in force until its act came
+        after = words[m.end():]
+        put_in = _PUT_IN.search(_REPEAL_END.split(after, maxsplit=1)[0])
+        later = put_in and named_after(note, m.end() + put_in.end(), 60)
+        came = max(act[1], later and later[1] or "")
         days = (common.date_it(*d) for d in _DAY.findall(m.group(0)))
-        days = [d for d in (*days, *days_after(words[m.end():])) if d and int(d[:4]) <= int(act[1][:4]) + 10]  # "7 aprile 1966, n. 2, a decorrere dall'8 aprile 1996"
-        act = (act[0], max([act[1], *days]), act[2])
+        days = [d for d in (*days, *days_after(after)) if d and int(d[:4]) <= int(came[:4]) + 10]  # "7 aprile 1966, n. 2, a decorrere dall'8 aprile 1996"
+        act = (act[0], max([came, *days]), act[2])
     if note in NOTE_REGION and not (act and act[0]):
         # the state reading takes any act that a note names: "Articolo così sostituito dall'art. 6 della l.r. 31 marzo 1971, n. 6" tells of no repeal
         said = [m.end() for m in _SAID.finditer(words) if not re.search(r"\bha(?:nno)?\s+(?:in\s+pari\s+tempo\s+)?$", words[:m.start()], re.I)]
         after = words[said[-1]:] if said else ""
         k = by_its_clause(after, NOTE_REGION[note], f["target"], None if f["result"] == "act-repealed" else f["d"][0]) if f else None
+        if k and act and act[1] and F.refs.IX["acts"][k].date[:4] != act[1][:4]:
+            k = None  # of several repeals the first counts, and its act is not held: "dapprima dall'art. 19, L.R. 27 aprile 1985, n. 21; ... ed infine dall'art. 12, L.R. 25 gennaio 1993, n. 5"
         days = ([F.refs.IX["acts"][k].date] if k else []) + days_after(after)
         act = act if act and not k else (k, max(days, default=None), False)
     return act
@@ -240,8 +246,8 @@ def by_its_clause(words: str, region: str, target: str, article):
             if m:  # the statute of Liguria has no number
                 _BY_REGION.setdefault(_of(region_index.region_of(k)), []).append((*m.groups(), k))
     days = {day for day in (common.date_it(*d) for d in _DAY.findall(words)) if day}
-    numbers = {day[:4] for day in days} | set(re.findall(r"\d+", _DAY.sub(" ", words)))  # "1 ottobre 2002" is not the act 1 of 2002
-    acts = [k for day, n, k in _BY_REGION.get(_of(region), ()) if k != target and (day in days or {day[:4], n} <= numbers)]
+    numbers = {day[:4] for day in days} | set(re.findall(r"\d+", words))
+    acts = [k for day, n, k in _BY_REGION.get(_of(region), ()) if day in days or {day[:4], n} <= numbers]
     acts = [k for k in acts if any(_ABROG.search(t) and repeals_to_read.names(t, target) and (article is None or repeals_to_read.reaches(t, target, article))
                                    for _, _, t in (F.refs.act_record(k) or {"texts": ()})["texts"])]
     return acts[0] if len(acts) == 1 else None

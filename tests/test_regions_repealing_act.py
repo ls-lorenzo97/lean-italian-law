@@ -262,23 +262,55 @@ def test_a_repeal_that_names_no_act_keeps_its_day(model):
                                            "33", "1996-06-01"),
     ("sardegna", "sardegna 2014-01-09 2", "Articolo abrogato dall'art. 12, comma 1, lettera c), legge regionale 9 gennaio 2014, n. 2, a decorrere dalla XV "
                                           "legislatura (ai sensi di quanto stabilito dall'art. 13, comma 1, della medesima legge). La XV legislatura ha avuto "
-                                          "inizio il 20 marzo 2014", "2014-03-20")])
+                                          "inizio il 20 marzo 2014", "2014-03-20"),
+    # l.r. Piemonte 10/1972, art. 1.4
+    ("piemonte", "piemonte 2016-01-21 1", "L'articolo 1.4 è stato abrogato dal comma 2 dell'articolo 5 della legge regionale 1 del 2016. Il comma 1 dell'art. 12 "
+                                          "della l.r. 1/2016 ha disposto l'entrata in vigore di questa disposizione a decorrere dal 1/02/2016.", "2016-02-01")])
 def test_the_day_a_repeal_takes_effect_is_read_after_the_act(model, region, act, note, day):
     assert model(region, act)(note) == (key(act), day, False)
 
 
+@pytest.mark.parametrize("region, act, note, day", [
+    # the day of the later act: l.r. Lazio 21/1982, l.r. Puglia 34/1978, l.r. Calabria 43/2016, art. 5
+    ("lazio", "lazio 2015-11-16 15", "(2) Legge abrogata dall'articolo 2, comma 9ter, della legge regionale 16 novembre 2015, n. 15, come inserito dall'articolo "
+                                     "17, comma 84 della legge regionale 14 agosto 2017, n. 9", "2017-08-14"),
+    ("puglia", "puglia 1999-12-13 32", "La presente legge è stata abrogata dall'art. 12, comma 1-bis, numero 1), L.R. 13 dicembre 1999, n. 32, aggiunto dall'art. "
+                                       "39, L.R. 12 aprile 2000, n. 9 La presente legge è stata abrogata dall'art. 12, comma 1-bis, numero 1), L.R. 13 dicembre "
+                                       "1999, n. 32, aggiunto dall'art. 39, L.R. 12 aprile 2000, n. 9.", "2000-04-12"),
+    ("calabria", "calabria 2023-12-27 62", "Articolo abrogato dall’articolo 4-bis, l.r. 27 dicembre 2023, n. 62, introdotto dall’art. 10, comma 1, lettera b), "
+                                           "l.r. 18 marzo 2024, n. 14.", "2024-03-18"),
+    # the day that the note gives for the later act, eighteen years after the first in the second note: l.r. Sardegna 2/2007, art. 25, and 6/2004, art. 18
+    ("sardegna", "sardegna 2010-06-30 13", "Articolo abrogato dall’art. 16-ter, comma 7, legge regionale 30 giugno 2010, n. 13, come aggiunto dall’art. 15, comma 1, "
+                                           "legge regionale 2 agosto 2018, n. 30, a decorrere dal 10 agosto 2018 (ai sensi di quanto stabilito dall’art. 19, comma "
+                                           "1, della medesima legge).", "2018-08-10"),
+    ("sardegna", "sardegna 1998-07-03 21", "Comma abrogato dall’art. 2 bis, comma 5, legge regionale 3 luglio 1998, n. 21, aggiunto dall’art. 42, comma 1, legge "
+                                           "regionale 4 febbraio 2016, n. 2, a decorrere dal 12 febbraio 2016 (ai sensi dell’art. 77, comma 1, della medesima "
+                                           "legge).", "2016-02-12"),
+    # the later act changed the clause, and the note gives the day: l.r. Sardegna 7/1979, art. 21
+    ("sardegna", "sardegna 2013-07-26 16", "Articolo abrogato dall'art. 21, comma 1, legge regionale 26 luglio 2013, n. 16, come modificato dall'art. 5, comma 1, "
+                                           "lettera a), legge regionale 5 novembre 2013, n. 29, a decorrere dal 22 novembre 2013 (ai sensi dell'art. 16, comma 1, "
+                                           "della medesima legge).", "2013-11-22"),
+    # the clause changed another act, and the day is its own: l.r. Sardegna 23/1985, art. 15 bis
+    ("sardegna", "sardegna 2016-10-20 24", "Articolo abrogato dall’art. 29, comma 5, legge regionale 20 ottobre 2016, n. 24, che ha sostituito l'art. 10 della legge "
+                                           "regionale n. 8 del 2015, a decorrere dall’11 novembre 2016.", "2016-11-11"),
+    # the commi that the clause stands beside were added before it: l.r. Campania 28/2003, art. 6
+    ("campania", "campania 2011-03-15 4", "Comma abrogato dall'articolo 1, comma 225, della legge regionale 15 marzo 2011, n. 4 come aggiunto dall'articolo 2, comma "
+                                          "1, della legge regionale 29 dicembre 2005, n. 24.", "2011-03-15")])
+def test_a_repeal_that_a_later_act_put_into_an_older_one_counts_from_the_later_act(model, region, act, note, day):
+    assert model(region, act)(note) == (key(act), day, False)
+
+
 @pytest.mark.parametrize("region, act, note", [
-    # another rule's day: l.r. Lazio 30/1980 and 19/1995, l.r. Campania 17/1991 (the last two with a later day than the source's, so that the words
-    # alone tell)
+    # another rule's day: l.r. Lazio 30/1980; a term, and what the law still says: l.r. Lazio 4/1996, l.r. Marche 15/1984
     ("lazio", "lazio 2013-04-29 2", "(2) Legge abrogata dall'articolo 7, comma 14, lettera a), della legge regionale 29 aprile 2013, n. 2; al riguardo vedi il "
                                     "comma 1 del medesimo articolo 7 che istituisce le tasse sulle concessioni regionali (TCR) a decorrere dal 1° gennaio "
                                     "2014."),
-    ("lazio", "lazio 2013-06-28 4", "(2) Legge abrogata dall'articolo 36, comma 1, lettera q) della legge regionale 28 giugno 2013, n. 4 Lettera così "
-                                    "sostituita dall'art. 2 della legge regionale 21 ottobre 1996, n. 43, poi modificata dall'articolo 21, comma 2, lettera "
-                                    "d) della legge regionale 6 settembre 2001, n. 24 con decorrenza dal 1° gennaio 2014"),
-    ("campania", "campania 2007-10-23 11", "è stata abrogata per effetto dall'articolo 60, comma 1, lettera a), della Legge Regionale 23 ottobre 2007, n. 11: "
-                                           "\"Legge per la dignità e la cittadinanza sociale. Attuazione della legge 8 novembre 2020, n. 328\", a decorrere "
-                                           "dalla data di entrata in vigore dei regolamenti di attuazione"),
+    ("lazio", "lazio 2011-08-13 12", "(1a) Legge abrogata dall'articolo 1, comma 121, lettera a) della legge regionale 13 agosto 2011, n. 12; l'abrogazione "
+                                     "decorre, ai sensi del comma 122 del medesimo articolo 1, dalla data di pubblicazione del primo BUR telematico ai sensi "
+                                     "del presente articolo e comunque non oltre la data del 30 giugno 2012."),
+    ("marche", "marche 2017-04-28 15", "ticoli 3 e 4 di questa legge, abrogata dalla l.r. 28 aprile 2017, n. 15, nel periodo intercorrente tra l'abrogazione "
+                                       "medesima e l'entrata in vigore dei nuovi livelli essenziali di assistenza di cui alla deliberazione della Giunta "
+                                       "regionale 26 giugno 2017, n. 716, segue i criteri e le modalità stabiliti da questa legge.\""),
     # the day of what the repeal leaves out, and of the repeal of one article: l.r. Piemonte 69/1978 and 16/1995
     ("piemonte", "piemonte 2016-11-17 23", "La legge è stata abrogata dalla lettera a) del comma 1 dell'articolo 44 della legge regionale 23 del 2016 ad "
                                            "esclusione dell'articolo 5 la cui abrogazione decorre dal 20/10/2017 data di entrata in vigore del r.r. 11/2017."),
@@ -294,7 +326,10 @@ def test_the_day_a_repeal_takes_effect_is_read_after_the_act(model, region, act,
     ("provincia.trento", "T 2024-08-05 9", "Articolo abrogato dall’art. 6 della l.p. 5 agosto 2024, n. 9 (che ha fatto retroagire l’abrogazione alla data del 1° "
                                            "gennaio 2024)."),
     ("liguria", "liguria 2021-02-24 1", "Articolo abrogato dall'art. 3 della L.R. 24 febbraio 2021, n. 1 a partire dal 1° gennaio 2021."),
-    # no day at all: l.r. Liguria 11/1982, l.r. Marche 41/1994
+    # no day at all: l.r. Campania 65/1980, l.r. Liguria 11/1982, l.r. Marche 41/1994
+    ("campania", "campania 2007-10-23 11", "è abrogata dall'articolo 60, comma 1, lettera c) della legge regionale 23 ottobre 2007, n. 11: \"Legge per la "
+                                           "dignità e la cittadinanza sociale. Attuazione della legge 8 novembre 2000, n. 328\" con decorrenza dall'entrata in "
+                                           "vigore dei regolamenti di attuazione della medesima legge."),
     ("liguria", "liguria 2008-02-07 2", "Abrogata dall' art. 74 della L.R. 7 febbraio 2008, n. 2 , a decorrere dalla data di entrata in vigore di ogni singolo "
                                         "regolamento, in relazione alle materie in esso disciplinate. Tali regolamenti sono il n. 2 del 30 gennaio 2009, il n. "
                                         "3 del 13 marzo 2009"),
@@ -400,6 +435,15 @@ def test_a_slip_that_no_text_settles_leaves_the_act_unnamed(model, acts, note, d
     assert read(note, on("puglia 2008-02-19 1", 34)) == (None, day, False)
 
 
+def test_the_first_of_several_repeals_counts_where_only_a_later_act_is_held(model):
+    # l.r. Basilicata 32/1977: the text of l.r. 21/1985 is not held
+    note = ("legge totalmente abrogata dapprima dall’art. 19, L.R. 27 aprile 1985, n. 21; in seguito dall’art. 12, L.R. 12 agosto 1986, n. 16 ed infine dall’art. 12, "
+            "L.R. 25 gennaio 1993, n. 5.")
+    last = ("basilicata 1993-01-25 5", "[Sono abrogate la L.R. 23 agosto 1977, n. 32, la L.R. 14 agosto 1981, n. 27, la L.R. 17 aprile 1985, n. 21 e la L.R. 12 agosto "
+            "1986, n. 16.]")
+    assert model("basilicata", "basilicata 1977-08-23 32", last)(note, on("basilicata 1977-08-23 32", None, "act-repealed")) == (None, "1985-04-27", False)
+
+
 def test_a_note_that_names_its_act_well_is_not_searched_again(model):
     # another act of that day repeals the article too (made up): a search by the day would find two acts, and so none
     building = "liguria 2017-06-28 15", "Gli articoli 45, 46, 47, 49, 50 e 51 della l.r. 16/2008 e successive modificazioni e integrazioni, sono abrogati."
@@ -429,15 +473,18 @@ STAFF = ("Articolo abrogato a decorrere dalla data del 1 ottobre 2002 per il per
 
 
 @pytest.mark.parametrize("status, where", [("live", "article"), ("repealed", "article"), ("live", "comma"), ("live", "left out")])
-def test_the_index_keeps_a_note_as_far_as_the_act_it_names(model, status, where):
+def test_the_index_keeps_a_note_as_far_as_the_act_it_names_and_no_longer_than_500_characters(model, status, where):
+    def kept(note):
+        comma = {"n": "1.", "e": "com_1", "t": "Testo.", "r": [], **({"x": True, "notes": [note]} if where == "comma" else {})}
+        art = {"e": "art_12", "n": "Art. 12", "d": [12, 0, 0, 0], "h": "", "c": [comma], **({"x": True, "note": note} if where == "article" else {})}
+        part = {"name": "", "articles": [art], **({"gone": [[12, 14, note]]} if where == "left out" else {})}
+        a = RI.act_of({"key": key("lazio 1997-05-22 11"), "date": "1997-05-22", "number": "11", "title": "", "status": status, "status_note": "", "parts": [part]})
+        articles = a.parts[0][1]
+        return {"article": articles[(12, 0, 0, 0)][2], "comma": articles[(12, 0, 0, 0)][3].get((1, 1)), "left out": articles.get((13, 0, 0, 0), (0, 0, ""))[2]}[where]
     # l.r. Lazio 11/1997, art. 12: the act stands 270 characters after the repeal
-    comma = {"n": "1.", "e": "com_1", "t": "Testo.", "r": [], **({"x": True, "notes": [STAFF]} if where == "comma" else {})}
-    art = {"e": "art_12", "n": "Art. 12", "d": [12, 0, 0, 0], "h": "", "c": [comma], **({"x": True, "note": STAFF} if where == "article" else {})}
-    part = {"name": "", "articles": [art], **({"gone": [[12, 14, STAFF]]} if where == "left out" else {})}
-    a = RI.act_of({"key": key("lazio 1997-05-22 11"), "date": "1997-05-22", "number": "11", "title": "", "status": status, "status_note": "", "parts": [part]})
-    articles = a.parts[0][1]
-    kept = {"article": articles[(12, 0, 0, 0)][2], "comma": articles[(12, 0, 0, 0)][3].get((1, 1)), "left out": articles.get((13, 0, 0, 0), (0, 0, ""))[2]}[where]
-    assert model("lazio", "lazio 1997-05-22 11", "lazio 2002-02-18 6")(kept) == (key("lazio 2002-02-18 6"), "2003-03-15", False)
+    assert model("lazio", "lazio 1997-05-22 11", "lazio 2002-02-18 6")(kept(STAFF)) == (key("lazio 2002-02-18 6"), "2003-03-15", False)
+    longer = STAFF + " come modificata" * 20
+    assert kept(longer) == longer[:500] != longer
 
 
 def test_the_part_kept_of_a_note_on_two_repeals_is_the_one_that_names_them():
@@ -514,6 +561,16 @@ def test_a_reading_names_the_act_that_the_note_does_not(model, readings):
     assert read(note, on("sardegna 1988-10-24 33", 9))[0] is None  # another article
 
 
+def test_a_reading_on_a_law_leaves_an_article_repealed_before_it_to_its_own_note(model, readings):
+    # l.r. Basilicata 18/1991, art. 7
+    law, act, before = (key("basilicata " + x) for x in ("1991-09-09 18", "1998-07-27 22", "1997-09-03 45"))
+    read = model("basilicata", law, act, before)
+    readings({"law": law, "by": act, "clause": ["art_35", "art_35__com_1"], "words": "..."})
+    RF.F.refs.IX["acts"][law].note = "legge abrogata."
+    assert read("legge abrogata.", on(law, 8, "act-repealed"))[0] == act
+    assert read("articolo abrogato dall'art. 10, L.R. 3 settembre 1997, n. 45;", on(law, 7, "act-repealed"))[0] == before
+
+
 def test_the_day_of_a_reading_is_the_one_from_which_the_repeal_took_effect(model, readings):
     # l.r. Puglia 49/1981: the act of 2006 repeals it from the entry into force of its regulation
     law, act = key("puglia 1981-08-31 49"), key("puglia 2006-07-10 19")
@@ -549,6 +606,8 @@ def test_two_articles_of_one_act_repealed_together(model):
     read = model("marche", "marche 2011-11-23 22", act)
     assert read("Abrogata per il combinato disposto degli artt. 35 e 36, l.r. 30 novembre 2023, n. 19, dall'1 gennaio 2024.", on("marche 2011-11-23 22", 3, "act-repealed")) \
         == (act, "2024-01-01", False)
+    act = f"{LAW['T']}:2010-12-27;27"  # the note is made up: Trento writes so where two acts repealed by parts
+    assert model("provincia.trento", act)("Legge abrogata dal combinato disposto dell'art. 62 e dell'art. 84 della l.p. 27 dicembre 2010, n. 27.") == (act, "2010-12-27", False)
 
 
 def test_an_act_that_repealed_a_part_of_the_law_names_it_as_its_own_repeal(model, readings):
@@ -586,6 +645,7 @@ def test_a_reading_whose_words_do_not_stand_in_the_clause_is_not_used(model, rea
     good = {"law": law, "articles": [[8, 0]], "by": act, "clause": ["art_1", "com_0"], "words": "L'articolo 8 della legge regionale ... n. 33, \u00e8 abrogato"}
     model("sardegna", law, EGOV)
     for entry, held in ((good, True), ({**good, "words": "L'articolo 9 della legge regionale"}, False), ({**good, "clause": ["art_1", "com_7"]}, False),
+                        ({**good, "words": "L'articolo 8 ... L'articolo 8"}, False),
                         ({**good, "clause": None, "words": "", "why": "Its text is not held."}, True), ({**good, "by": key("sardegna 1998-01-01 1")}, False)):
         readings(entry)
         assert [e["law"] for e in RA.broken(RF.F.refs.act_record)] == ([] if held else [law])
