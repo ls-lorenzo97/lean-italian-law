@@ -617,9 +617,10 @@ def write_results(rows, trows, keys, acts, judged, unreadable=0) -> None:
     for k, v in judged.items():
         counts[f"judged:{k}"] = v
     counts["judged:all"] = sum(judged.values())
-    for a in acts.values():  # the whole corpus, by status
-        counts[f"corpus:{a.status}"] += 1
-    counts["corpus:all"] = len(acts)
+    for k, a in acts.items():  # the whole corpus, by status; the Constitution is in no export
+        if k != ixm.COST:
+            counts[f"corpus:{a.status}"] += 1
+            counts["corpus:all"] += 1
     counts["corpus:unreadable-files"] = unreadable  # files of the exports that are not well-formed XML
     with open(os.path.join(RESULTS, "counts.json"), "w") as f:
         json.dump(dict(sorted(counts.items())), f, indent=1)

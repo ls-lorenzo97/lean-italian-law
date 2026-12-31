@@ -11242,6 +11242,7 @@ legge.provinciale.provincia.trento:2008-09-12;16,27,1,legge.provinciale.provinci
 legge.provinciale.provincia.trento:2008-09-12;16,27,1,legge.provinciale.provincia.trento:2008-09-12;16,26,1,ok,unsure,in force,1
 legge.provinciale.provincia.trento:2008-09-12;16,27,2,legge.provinciale.provincia.trento:2008-09-12;16,26,,ok,rule,in force,1
 legge.provinciale.provincia.trento:2009-03-28;2,1,14,legge.provinciale.provincia.trento:2009-03-28;2,36,,ok,unsure,in force,1
+legge.provinciale.provincia.trento:2009-03-28;2,5,2,legge.provinciale.provincia.trento:2009-03-28;2,57,,ok,unsure,in force,1
 legge.provinciale.provincia.trento:2009-03-28;2,63,1,legge.provinciale.provincia.trento:2009-03-28;2,58,,ok,unsure,in force,1
 legge.provinciale.provincia.trento:2009-03-28;2,63,3,legge.provinciale.provincia.trento:2009-03-28;2,58,,ok,unsure,in force,1
 legge.provinciale.provincia.trento:2009-05-28;6,11,1,legge.provinciale.provincia.trento:2009-05-28;6,3,1,ok,unsure,in force,1
@@ -12956,6 +12957,7 @@ legge.provinciale.provincia.trento:2020-03-23;2,8,2-quinquies,legge.provinciale.
 legge.provinciale.provincia.trento:2020-03-23;2,8,2-sexies,legge.provinciale.provincia.trento:2020-03-23;2,2,,ok,unsure,in force,1
 legge.provinciale.provincia.trento:2020-03-23;2,8,2-sexies,legge.provinciale.provincia.trento:2020-03-23;2,3,,ok,unsure,in force,1
 legge.provinciale.provincia.trento:2020-05-13;3,10,1,legge.provinciale.provincia.trento:2020-05-13;3,5,,ok,unsure,in force,1
+legge.provinciale.provincia.trento:2020-05-13;3,10,1,legge.provinciale.provincia.trento:2020-05-13;3,57,,ok,unsure,in force,1
 legge.provinciale.provincia.trento:2020-05-13;3,13-quinquies,4,legge.provinciale.provincia.trento:2020-05-13;3,3,,ok,rule,in force,1
 legge.provinciale.provincia.trento:2020-05-13;3,14,4,legge.provinciale.provincia.trento:2020-05-13;3,4,1,ok,unsure,in force,1
 legge.provinciale.provincia.trento:2020-05-13;3,2,1,legge.provinciale.provincia.trento:2020-05-13;3,1,,ok,rule,in force,1
@@ -19831,7 +19833,7 @@ legge.regionale.abruzzo:2025-10-09;27,6,8,legge.regionale.abruzzo:2025-10-09;27,
 legge.regionale.abruzzo:2025-10-09;27,7,2,legge.regionale.abruzzo:2025-10-09;27,4,1,unknown,rule,status not given,1
 legge.regionale.abruzzo:2025-10-09;27,7,3,legge.regionale.abruzzo:2025-10-09;27,14,,unknown,rule,status not given,1
 legge.regionale.abruzzo:2025-10-09;27,7,3,legge.regionale.abruzzo:2025-10-09;27,4,1,unknown,rule,status not given,1
-legge.regionale.abruzzo:2025-10-09;27,8,1,legge.regionale.abruzzo:2025-10-09;27,15,,unknown,rule,status not given,1
+legge.regionale.abruzzo:2025-10-09;27,8,1,legge.regionale.abruzzo:2025-10-09;27,15,,unknown,unsure,status not given,1
 legge.regionale.abruzzo:2025-10-09;27,9,3,legge.regionale.abruzzo:2025-10-09;27,8,,unknown,rule,status not given,1
 legge.regionale.abruzzo:2025-10-09;27,9,4,legge.regionale.abruzzo:2025-10-09;27,4,1,unknown,rule,status not given,1
 legge.regionale.abruzzo:2025-11-13;28,10,1,legge.regionale.abruzzo:2025-11-13;28,3,,unknown,rule,status not given,1
@@ -21804,7 +21806,7 @@ legge.regionale.basilicata:1998-09-08;35,7,3,legge.regionale.basilicata:1998-09-
 legge.regionale.basilicata:1998-09-08;35,9,1,legge.regionale.basilicata:1998-09-08;35,6,,ok,rule,in force,1
 legge.regionale.basilicata:1998-09-08;37,7,2,legge.regionale.basilicata:1998-09-08;37,6,,unknown,rule,original text,1
 legge.regionale.basilicata:1998-09-08;37,8,3,legge.regionale.basilicata:1998-09-08;37,7,,unknown,unsure,original text,1
-legge.regionale.basilicata:1998-11-03;40,1,1,legge.regionale.basilicata:1998-11-03;40,5,,unknown,rule,original text,1
+legge.regionale.basilicata:1998-11-03;40,1,1,legge.regionale.basilicata:1998-11-03;40,5,,unknown,unsure,original text,1
 legge.regionale.basilicata:1998-11-03;40,2,1,legge.regionale.basilicata:1998-11-03;40,1,,unknown,rule,original text,2
 legge.regionale.basilicata:1998-11-03;40,3,1,legge.regionale.basilicata:1998-11-03;40,1,,unknown,rule,original text,1
 legge.regionale.basilicata:1998-11-03;40,3,1,legge.regionale.basilicata:1998-11-03;40,2,,unknown,rule,original text,1
@@ -24124,8 +24126,8 @@ legge.regionale.basilicata:2015-01-27;6,4,1,legge.regionale.basilicata:2015-01-2
 legge.regionale.basilicata:2015-01-27;6,4,3,legge.regionale.basilicata:2015-01-27;6,3,2,unknown,rule,original text,1
 legge.regionale.basilicata:2015-01-27;6,4,4,legge.regionale.basilicata:2015-01-27;6,3,3,unknown,rule,original text,1
 legge.regionale.basilicata:2015-01-27;6,6,1,legge.regionale.basilicata:2015-01-27;6,5,,unknown,rule,original text,1
-legge.regionale.basilicata:2015-03-20;12,1,1,legge.regionale.basilicata:2015-03-20;12,5,,unknown,rule,original text,1
-legge.regionale.basilicata:2015-03-20;12,1,1,legge.regionale.basilicata:2015-03-20;12,61,,unknown,rule,original text,1
+legge.regionale.basilicata:2015-03-20;12,1,1,legge.regionale.basilicata:2015-03-20;12,5,,unknown,unsure,original text,1
+legge.regionale.basilicata:2015-03-20;12,1,1,legge.regionale.basilicata:2015-03-20;12,61,,unknown,unsure,original text,1
 legge.regionale.basilicata:2015-03-20;12,12,2,legge.regionale.basilicata:2015-03-20;12,223-sexiesdecies,,unknown,unsure,original text,1
 legge.regionale.basilicata:2015-03-20;12,14,1,legge.regionale.basilicata:2015-03-20;12,3,,unknown,rule,original text,1
 legge.regionale.basilicata:2015-03-20;12,16,3,legge.regionale.basilicata:2015-03-20;12,11,,unknown,rule,original text,1
@@ -25071,6 +25073,7 @@ legge.regionale.basilicata:2020-07-09;19,22,1,legge.regionale.basilicata:2020-07
 legge.regionale.basilicata:2020-07-09;19,4,1,legge.regionale.basilicata:2020-07-09;19,3,,ok,rule,in force,1
 legge.regionale.basilicata:2020-07-09;19,6,1,legge.regionale.basilicata:2020-07-09;19,21,,ok,unsure,in force,1
 legge.regionale.basilicata:2020-07-09;19,8,1,legge.regionale.basilicata:2020-07-09;19,21,,ok,unsure,in force,1
+legge.regionale.basilicata:2020-08-06;25,1,1,legge.regionale.basilicata:2020-08-06;25,4,1,ok,unsure,in force,1
 legge.regionale.basilicata:2020-09-01;30,1,1,legge.regionale.basilicata:2020-09-01;30,2472,,unknown,unsure,original text,1
 legge.regionale.basilicata:2020-09-01;30,1,1,legge.regionale.basilicata:2020-09-01;30,2615-ter,,unknown,unsure,original text,1
 legge.regionale.basilicata:2020-09-01;30,2,1,legge.regionale.basilicata:2020-09-01;30,1,,unknown,rule,original text,1
@@ -27241,7 +27244,7 @@ legge.regionale.calabria:2004-10-19;25,35,9-bis,legge.regionale.calabria:2004-10
 legge.regionale.calabria:2004-10-19;25,39,1,legge.regionale.calabria:2004-10-19;25,48,,ok,rule,in force,1
 legge.regionale.calabria:2004-10-19;25,40,1,legge.regionale.calabria:2004-10-19;25,30,,ok,unsure,in force,1
 legge.regionale.calabria:2004-10-19;25,48,9,legge.regionale.calabria:2004-10-19;25,39,,ok,rule,in force,1
-legge.regionale.calabria:2004-10-19;25,59,5,legge.regionale.calabria:2004-10-19;25,33,,ok,rule,in force,1
+legge.regionale.calabria:2004-10-19;25,59,5,legge.regionale.calabria:2004-10-19;25,33,,ok,unsure,in force,1
 legge.regionale.calabria:2004-10-19;25,59,5-bis,legge.regionale.calabria:2004-10-19;25,5,,ok,unsure,in force,1
 legge.regionale.calabria:2004-11-12;26,11,1,legge.regionale.calabria:2004-11-12;26,3,,ok,rule,in force,1
 legge.regionale.calabria:2004-11-12;26,2,1,legge.regionale.calabria:2004-11-12;26,1,,ok,rule,in force,1
@@ -27662,7 +27665,7 @@ legge.regionale.calabria:2009-04-30;16,4,1,legge.regionale.calabria:2009-04-30;1
 legge.regionale.calabria:2009-04-30;16,7,1,legge.regionale.calabria:2009-04-30;16,2,,ok,rule,in force,1
 legge.regionale.calabria:2009-04-30;16,7,1,legge.regionale.calabria:2009-04-30;16,3,,ok,rule,in force,1
 legge.regionale.calabria:2009-04-30;16,7,4,legge.regionale.calabria:2009-04-30;16,6,,ok,rule,in force,1
-legge.regionale.calabria:2009-06-12;18,1,1,legge.regionale.calabria:2009-06-12;18,2,,ok,rule,in force,1
+legge.regionale.calabria:2009-06-12;18,1,1,legge.regionale.calabria:2009-06-12;18,2,,ok,unsure,in force,1
 legge.regionale.calabria:2009-06-12;18,2,6,legge.regionale.calabria:2009-06-12;18,3,,ok,rule,in force,1
 legge.regionale.calabria:2009-06-12;18,2,6,legge.regionale.calabria:2009-06-12;18,5,,ok,rule,in force,1
 legge.regionale.calabria:2009-06-12;18,4,1,legge.regionale.calabria:2009-06-12;18,2,,ok,rule,in force,1
@@ -28728,8 +28731,8 @@ legge.regionale.calabria:2016-10-12;30,10,1,legge.regionale.calabria:2016-10-12;
 legge.regionale.calabria:2016-10-12;30,10,1,legge.regionale.calabria:2016-10-12;30,8,,ok,rule,in force,1
 legge.regionale.calabria:2016-10-12;30,10,5,legge.regionale.calabria:2016-10-12;30,7,,ok,rule,in force,1
 legge.regionale.calabria:2016-10-12;30,15,1,legge.regionale.calabria:2016-10-12;30,14,2,ok,rule,in force,1
-legge.regionale.calabria:2016-10-12;30,16,1,legge.regionale.calabria:2016-10-12;30,14,,ok,rule,in force,1
-legge.regionale.calabria:2016-10-12;30,16,1,legge.regionale.calabria:2016-10-12;30,15,,ok,rule,in force,1
+legge.regionale.calabria:2016-10-12;30,16,1,legge.regionale.calabria:2016-10-12;30,14,,ok,unsure,in force,1
+legge.regionale.calabria:2016-10-12;30,16,1,legge.regionale.calabria:2016-10-12;30,15,,ok,unsure,in force,1
 legge.regionale.calabria:2016-10-12;30,3,4,legge.regionale.calabria:2016-10-12;30,4,2,ok,rule,in force,1
 legge.regionale.calabria:2016-10-12;30,5,1,legge.regionale.calabria:2016-10-12;30,3,,ok,unsure,in force,1
 legge.regionale.calabria:2016-10-12;30,5,1,legge.regionale.calabria:2016-10-12;30,4,,ok,unsure,in force,1
@@ -33736,6 +33739,7 @@ legge.regionale.campania:2016-02-15;4,2,7,legge.regionale.campania:2016-02-15;4,
 legge.regionale.campania:2016-02-15;4,2,8,legge.regionale.campania:2016-02-15;4,1,,ok,unsure,in force,1
 legge.regionale.campania:2016-02-15;4,2,9,legge.regionale.campania:2016-02-15;4,1,,ok,unsure,in force,1
 legge.regionale.campania:2016-04-05;6,16,4,legge.regionale.campania:2016-04-05;6,19,5,ok,rule,in force,1
+legge.regionale.campania:2016-04-05;6,19,5,legge.regionale.campania:2016-04-05;6,16,4,ok,rule,in force,1
 legge.regionale.campania:2016-05-09;11,5,1,legge.regionale.campania:2016-05-09;11,1,,ok,rule,in force,1
 legge.regionale.campania:2016-05-09;11,5,1,legge.regionale.campania:2016-05-09;11,4,,ok,rule,in force,1
 legge.regionale.campania:2016-05-09;11,6,1,legge.regionale.campania:2016-05-09;11,5,,ok,rule,in force,1
@@ -34276,9 +34280,9 @@ legge.regionale.campania:2020-03-02;2,22,2,legge.regionale.campania:2020-03-02;2
 legge.regionale.campania:2020-03-02;2,22,2,legge.regionale.campania:2020-03-02;2,6,,ok,rule,in force,1
 legge.regionale.campania:2020-03-02;2,22,2,legge.regionale.campania:2020-03-02;2,7,,ok,unsure,in force,1
 legge.regionale.campania:2020-03-02;2,4,1,legge.regionale.campania:2020-03-02;2,1,,ok,rule,in force,1
-legge.regionale.campania:2020-03-02;2,4,1,legge.regionale.campania:2020-03-02;2,14,,ok,rule,in force,1
-legge.regionale.campania:2020-03-02;2,4,1,legge.regionale.campania:2020-03-02;2,2,,ok,rule,in force,1
-legge.regionale.campania:2020-03-02;2,4,1,legge.regionale.campania:2020-03-02;2,5,,ok,rule,in force,1
+legge.regionale.campania:2020-03-02;2,4,1,legge.regionale.campania:2020-03-02;2,14,,ok,unsure,in force,1
+legge.regionale.campania:2020-03-02;2,4,1,legge.regionale.campania:2020-03-02;2,2,,ok,unsure,in force,1
+legge.regionale.campania:2020-03-02;2,4,1,legge.regionale.campania:2020-03-02;2,5,,ok,unsure,in force,1
 legge.regionale.campania:2020-03-02;2,5,1,legge.regionale.campania:2020-03-02;2,2,1,ok,unsure,in force,1
 legge.regionale.campania:2020-03-02;2,5,2,legge.regionale.campania:2020-03-02;2,6,,ok,rule,in force,1
 legge.regionale.campania:2020-03-02;2,6,1,legge.regionale.campania:2020-03-02;2,5,,ok,rule,in force,1
@@ -37889,7 +37893,7 @@ legge.regionale.emilia.romagna:2005-02-21;11,5,3,legge.regionale.emilia.romagna:
 legge.regionale.emilia.romagna:2005-03-31;13,21,2,legge.regionale.emilia.romagna:2005-03-31;13,20,,ok,rule,in force,1
 legge.regionale.emilia.romagna:2005-03-31;13,28,3,legge.regionale.emilia.romagna:2005-03-31;13,46,,ok,rule,in force,1
 legge.regionale.emilia.romagna:2005-03-31;13,43,1,legge.regionale.emilia.romagna:2005-03-31;13,32,,ok,rule,in force,1
-legge.regionale.emilia.romagna:2005-03-31;13,43,2,legge.regionale.emilia.romagna:2005-03-31;13,2,,ok,rule,in force,1
+legge.regionale.emilia.romagna:2005-03-31;13,43,2,legge.regionale.emilia.romagna:2005-03-31;13,2,,ok,unsure,in force,1
 legge.regionale.emilia.romagna:2005-03-31;13,46,2,legge.regionale.emilia.romagna:2005-03-31;13,28,4,ok,unsure,in force,1
 legge.regionale.emilia.romagna:2005-03-31;13,49,2,legge.regionale.emilia.romagna:2005-03-31;13,28,4,ok,unsure,in force,1
 legge.regionale.emilia.romagna:2005-03-31;13,53,3,legge.regionale.emilia.romagna:2005-03-31;13,41,,ok,unsure,in force,1
@@ -39188,7 +39192,7 @@ legge.regionale.emilia.romagna:2014-06-30;8,48,1,legge.regionale.emilia.romagna:
 legge.regionale.emilia.romagna:2014-06-30;8,48,1,legge.regionale.emilia.romagna:2014-06-30;8,47,2,article-repealed,rule,in force,1
 legge.regionale.emilia.romagna:2014-06-30;9,3,1,legge.regionale.emilia.romagna:2014-06-30;9,1,,ok,rule,in force,1
 legge.regionale.emilia.romagna:2014-07-17;11,3,1,legge.regionale.emilia.romagna:2014-07-17;11,1,4,ok,rule,in force,1
-legge.regionale.emilia.romagna:2014-07-17;12,1,1,legge.regionale.emilia.romagna:2014-07-17;12,3,,ok,rule,in force,1
+legge.regionale.emilia.romagna:2014-07-17;12,1,1,legge.regionale.emilia.romagna:2014-07-17;12,3,,ok,unsure,in force,1
 legge.regionale.emilia.romagna:2014-07-17;12,1,2,legge.regionale.emilia.romagna:2014-07-17;12,3,,ok,unsure,in force,1
 legge.regionale.emilia.romagna:2014-07-17;12,10,1,legge.regionale.emilia.romagna:2014-07-17;12,4,3,ok,unsure,in force,3
 legge.regionale.emilia.romagna:2014-07-17;12,10,2,legge.regionale.emilia.romagna:2014-07-17;12,3,,ok,rule,in force,1
@@ -41549,9 +41553,9 @@ legge.regionale.friuli.venezia.giulia:1988-03-14;11,20,3,legge.regionale.friuli.
 legge.regionale.friuli.venezia.giulia:1988-03-14;11,22,1,legge.regionale.friuli.venezia.giulia:1988-03-14;11,19,,unknown,rule,status not given,1
 legge.regionale.friuli.venezia.giulia:1988-03-14;11,23,1,legge.regionale.friuli.venezia.giulia:1988-03-14;11,19,,unknown,rule,status not given,1
 legge.regionale.friuli.venezia.giulia:1988-03-14;11,23,1,legge.regionale.friuli.venezia.giulia:1988-03-14;11,3,1,unknown,rule,status not given,1
-legge.regionale.friuli.venezia.giulia:1988-03-14;11,25,1,legge.regionale.friuli.venezia.giulia:1988-03-14;11,19,,unknown,rule,status not given,1
-legge.regionale.friuli.venezia.giulia:1988-03-14;11,25,1,legge.regionale.friuli.venezia.giulia:1988-03-14;11,22,,unknown,rule,status not given,1
-legge.regionale.friuli.venezia.giulia:1988-03-14;11,25,1,legge.regionale.friuli.venezia.giulia:1988-03-14;11,24,,unknown,rule,status not given,1
+legge.regionale.friuli.venezia.giulia:1988-03-14;11,25,1,legge.regionale.friuli.venezia.giulia:1988-03-14;11,19,,unknown,unsure,status not given,1
+legge.regionale.friuli.venezia.giulia:1988-03-14;11,25,1,legge.regionale.friuli.venezia.giulia:1988-03-14;11,22,,unknown,unsure,status not given,1
+legge.regionale.friuli.venezia.giulia:1988-03-14;11,25,1,legge.regionale.friuli.venezia.giulia:1988-03-14;11,24,,unknown,unsure,status not given,1
 legge.regionale.friuli.venezia.giulia:1988-03-14;11,26,1,legge.regionale.friuli.venezia.giulia:1988-03-14;11,3,,unknown,rule,status not given,1
 legge.regionale.friuli.venezia.giulia:1988-03-14;11,27,1,legge.regionale.friuli.venezia.giulia:1988-03-14;11,13,,unknown,rule,status not given,1
 legge.regionale.friuli.venezia.giulia:1988-03-14;11,28,1,legge.regionale.friuli.venezia.giulia:1988-03-14;11,15,,unknown,rule,status not given,1
@@ -51235,7 +51239,6 @@ legge.regionale.friuli.venezia.giulia:2015-07-10;15,8,1,legge.regionale.friuli.v
 legge.regionale.friuli.venezia.giulia:2015-07-10;15,8,2,legge.regionale.friuli.venezia.giulia:2015-07-10;15,10,,unknown,unsure,status not given,1
 legge.regionale.friuli.venezia.giulia:2015-07-10;15,9,1,legge.regionale.friuli.venezia.giulia:2015-07-10;15,10,,unknown,unsure,status not given,1
 legge.regionale.friuli.venezia.giulia:2015-07-10;16,1,1,legge.regionale.friuli.venezia.giulia:2015-07-10;16,1,,unknown,unsure,status not given,1
-legge.regionale.friuli.venezia.giulia:2015-07-10;16,1,1,legge.regionale.friuli.venezia.giulia:2015-07-10;16,2,,unknown,unsure,status not given,1
 legge.regionale.friuli.venezia.giulia:2015-07-17;18,10,1,legge.regionale.friuli.venezia.giulia:2015-07-17;18,9,,unknown,rule,status not given,1
 legge.regionale.friuli.venezia.giulia:2015-07-17;18,10,2,legge.regionale.friuli.venezia.giulia:2015-07-17;18,9,,unknown,rule,status not given,1
 legge.regionale.friuli.venezia.giulia:2015-07-17;18,11,1,legge.regionale.friuli.venezia.giulia:2015-07-17;18,2,,unknown,rule,status not given,1
@@ -60097,8 +60100,8 @@ legge.regionale.lazio:1999-08-06;14,22-bis,1,legge.regionale.lazio:1999-08-06;14
 legge.regionale.lazio:1999-08-06;14,22-bis,2,legge.regionale.lazio:1999-08-06;14,20,,ok,rule,in force,1
 legge.regionale.lazio:1999-08-06;14,22-bis,2,legge.regionale.lazio:1999-08-06;14,21,,ok,rule,in force,1
 legge.regionale.lazio:1999-08-06;14,22-bis,2,legge.regionale.lazio:1999-08-06;14,22,,article-repealed,rule,in force,1
-legge.regionale.lazio:1999-08-06;14,22-bis,3,legge.regionale.lazio:1999-08-06;14,20,,ok,rule,in force,1
-legge.regionale.lazio:1999-08-06;14,22-bis,3,legge.regionale.lazio:1999-08-06;14,21,,ok,rule,in force,1
+legge.regionale.lazio:1999-08-06;14,22-bis,3,legge.regionale.lazio:1999-08-06;14,20,,ok,unsure,in force,1
+legge.regionale.lazio:1999-08-06;14,22-bis,3,legge.regionale.lazio:1999-08-06;14,21,,ok,unsure,in force,1
 legge.regionale.lazio:1999-08-06;14,23-ter,4,legge.regionale.lazio:1999-08-06;14,23-bis,1,ok,rule,in force,1
 legge.regionale.lazio:1999-08-06;14,26,3,legge.regionale.lazio:1999-08-06;14,194,4,ok,rule,in force,1
 legge.regionale.lazio:1999-08-06;14,28,2,legge.regionale.lazio:1999-08-06;14,194,3,ok,rule,in force,1
@@ -60667,6 +60670,7 @@ legge.regionale.lazio:2002-01-31;5,5,1,legge.regionale.lazio:2002-01-31;5,2,2,ok
 legge.regionale.lazio:2002-01-31;5,6,1,legge.regionale.lazio:2002-01-31;5,2,2,ok,unsure,in force,1
 legge.regionale.lazio:2002-01-31;5,6,1-bis,legge.regionale.lazio:2002-01-31;5,2,5,ok,rule,in force,1
 legge.regionale.lazio:2002-01-31;5,7,1,legge.regionale.lazio:2002-01-31;5,3,1,ok,rule,in force,1
+legge.regionale.lazio:2002-01-31;5,7,2,legge.regionale.lazio:2002-01-31;5,2,,ok,rule,in force,1
 legge.regionale.lazio:2002-01-31;5,9,1,legge.regionale.lazio:2002-01-31;5,6,,ok,rule,in force,1
 legge.regionale.lazio:2002-02-18;6,12,1,legge.regionale.lazio:2002-02-18;6,11,,ok,unsure,in force,1
 legge.regionale.lazio:2002-02-18;6,12,3,legge.regionale.lazio:2002-02-18;6,29,,ok,unsure,in force,1
@@ -63232,9 +63236,9 @@ legge.regionale.lazio:2016-05-25;6,14,2,legge.regionale.lazio:2016-05-25;6,10,,o
 legge.regionale.lazio:2016-05-25;6,14,4,legge.regionale.lazio:2016-05-25;6,4,,ok,rule,in force,1
 legge.regionale.lazio:2016-05-25;6,14,4,legge.regionale.lazio:2016-05-25;6,4,5,ok,rule,in force,1
 legge.regionale.lazio:2016-05-25;6,14,6,legge.regionale.lazio:2016-05-25;6,4,4,ok,rule,in force,1
-legge.regionale.lazio:2016-05-25;6,2,1,legge.regionale.lazio:2016-05-25;6,1,,ok,rule,in force,1
-legge.regionale.lazio:2016-05-25;6,2,1,legge.regionale.lazio:2016-05-25;6,5,,ok,rule,in force,1
-legge.regionale.lazio:2016-05-25;6,2,1,legge.regionale.lazio:2016-05-25;6,8,,ok,rule,in force,1
+legge.regionale.lazio:2016-05-25;6,2,1,legge.regionale.lazio:2016-05-25;6,1,,ok,unsure,in force,1
+legge.regionale.lazio:2016-05-25;6,2,1,legge.regionale.lazio:2016-05-25;6,5,,ok,unsure,in force,1
+legge.regionale.lazio:2016-05-25;6,2,1,legge.regionale.lazio:2016-05-25;6,8,,ok,unsure,in force,1
 legge.regionale.lazio:2016-05-25;6,4,12,legge.regionale.lazio:2016-05-25;6,6,3,ok,rule,in force,1
 legge.regionale.lazio:2016-05-25;6,4,2,legge.regionale.lazio:2016-05-25;6,11,,ok,unsure,in force,1
 legge.regionale.lazio:2016-05-25;6,4,7,legge.regionale.lazio:2016-05-25;6,10,,ok,unsure,in force,1
@@ -66397,6 +66401,7 @@ legge.regionale.liguria:1994-07-01;29,42,1,legge.regionale.liguria:1994-07-01;29
 legge.regionale.liguria:1994-07-01;29,42,1,legge.regionale.liguria:1994-07-01;29,2,,ok,rule,in force,1
 legge.regionale.liguria:1994-07-01;29,42,1,legge.regionale.liguria:1994-07-01;29,41,,ok,rule,in force,1
 legge.regionale.liguria:1994-07-01;29,42,2,legge.regionale.liguria:1994-07-01;29,22,,ok,rule,in force,1
+legge.regionale.liguria:1994-07-01;29,43,1,legge.regionale.liguria:1994-07-01;29,42,3,ok,rule,in force,1
 legge.regionale.liguria:1994-07-01;29,45-bis,2,legge.regionale.liguria:1994-07-01;29,42,,ok,rule,in force,1
 legge.regionale.liguria:1994-07-01;29,47,7-quater,legge.regionale.liguria:1994-07-01;29,36,5-bis,ok,rule,in force,1
 legge.regionale.liguria:1994-07-01;29,48,1,legge.regionale.liguria:1994-07-01;29,27,,ok,unsure,in force,1
@@ -77634,7 +77639,7 @@ legge.regionale.molise:1989-08-25;12,2,4,legge.regionale.molise:1989-08-25;12,3,
 legge.regionale.molise:1989-08-25;12,3,1,legge.regionale.molise:1989-08-25;12,4,,unknown,rule,status not given,1
 legge.regionale.molise:1989-08-25;12,3,2,legge.regionale.molise:1989-08-25;12,18,,unknown,rule,status not given,1
 legge.regionale.molise:1989-08-25;12,4,1,legge.regionale.molise:1989-08-25;12,18,,unknown,rule,status not given,1
-legge.regionale.molise:1989-08-25;12,5,1,legge.regionale.molise:1989-08-25;12,3,,unknown,rule,status not given,1
+legge.regionale.molise:1989-08-25;12,5,1,legge.regionale.molise:1989-08-25;12,3,,unknown,unsure,status not given,1
 legge.regionale.molise:1989-08-25;12,8,2,legge.regionale.molise:1989-08-25;12,2,,unknown,rule,status not given,1
 legge.regionale.molise:1989-09-04;13,1,1,legge.regionale.molise:1989-09-04;13,2,,unknown,unsure,status not given,1
 legge.regionale.molise:1989-09-13;15,4,1,legge.regionale.molise:1989-09-13;15,2,,unknown,rule,status not given,1
@@ -78004,7 +78009,7 @@ legge.regionale.molise:1995-01-27;4,9,1,legge.regionale.molise:1995-01-27;4,11,,
 legge.regionale.molise:1995-01-27;4,9,2,legge.regionale.molise:1995-01-27;4,4,,unknown,rule,status not given,1
 legge.regionale.molise:1995-01-27;4,9,3,legge.regionale.molise:1995-01-27;4,12,,unknown,rule,status not given,1
 legge.regionale.molise:1995-01-27;4,9,3,legge.regionale.molise:1995-01-27;4,13,,unknown,rule,status not given,1
-legge.regionale.molise:1995-02-13;6,1,1,legge.regionale.molise:1995-02-13;6,4,,unknown,rule,status not given,1
+legge.regionale.molise:1995-02-13;6,1,1,legge.regionale.molise:1995-02-13;6,4,,unknown,unsure,status not given,1
 legge.regionale.molise:1995-02-13;6,1,4,legge.regionale.molise:1995-02-13;6,8,,unknown,rule,status not given,1
 legge.regionale.molise:1995-02-13;6,10,1,legge.regionale.molise:1995-02-13;6,8,,unknown,rule,status not given,1
 legge.regionale.molise:1995-02-13;6,10,1,legge.regionale.molise:1995-02-13;6,8,2,unknown,rule,status not given,1
@@ -78434,7 +78439,7 @@ legge.regionale.molise:1998-07-30;7,25,1,legge.regionale.molise:1998-07-30;7,14,
 legge.regionale.molise:1998-07-30;7,35,2,legge.regionale.molise:1998-07-30;7,11,,unknown,rule,status not given,1
 legge.regionale.molise:1998-07-30;7,35,2,legge.regionale.molise:1998-07-30;7,13,,unknown,rule,status not given,1
 legge.regionale.molise:1998-07-30;7,37,1,legge.regionale.molise:1998-07-30;7,21,1,unknown,rule,status not given,1
-legge.regionale.molise:1998-07-30;7,43,1,legge.regionale.molise:1998-07-30;7,38,,unknown,rule,status not given,1
+legge.regionale.molise:1998-07-30;7,43,1,legge.regionale.molise:1998-07-30;7,38,,unknown,unsure,status not given,1
 legge.regionale.molise:1998-07-30;7,5,1,legge.regionale.molise:1998-07-30;7,27,,unknown,rule,status not given,1
 legge.regionale.molise:1998-07-30;8,6-bis,1,legge.regionale.molise:1998-07-30;8,2,2,unknown,rule,status not given,1
 legge.regionale.molise:1998-07-30;8,6-bis,1,legge.regionale.molise:1998-07-30;8,3,3,unknown,rule,status not given,1
@@ -78735,7 +78740,7 @@ legge.regionale.molise:1999-09-29;34,93,4,legge.regionale.molise:1999-09-29;34,1
 legge.regionale.molise:1999-09-29;34,95,1,legge.regionale.molise:1999-09-29;34,6,,unknown,rule,status not given,1
 legge.regionale.molise:1999-09-29;34,97,1,legge.regionale.molise:1999-09-29;34,19,,unknown,rule,status not given,1
 legge.regionale.molise:1999-09-29;34,98,2,legge.regionale.molise:1999-09-29;34,6,,unknown,rule,status not given,1
-legge.regionale.molise:1999-10-11;35,11,1,legge.regionale.molise:1999-10-11;35,38,,unknown,rule,status not given,1
+legge.regionale.molise:1999-10-11;35,11,1,legge.regionale.molise:1999-10-11;35,38,,unknown,unsure,status not given,1
 legge.regionale.molise:1999-10-11;35,2,1,legge.regionale.molise:1999-10-11;35,1,,unknown,rule,status not given,1
 legge.regionale.molise:1999-10-11;35,4,1,legge.regionale.molise:1999-10-11;35,2,,unknown,rule,status not given,1
 legge.regionale.molise:1999-10-11;35,5,1,legge.regionale.molise:1999-10-11;35,6,1,unknown,rule,status not given,1
@@ -79435,7 +79440,7 @@ legge.regionale.molise:2005-04-01;10,3,1,legge.regionale.molise:2005-04-01;10,2,
 legge.regionale.molise:2005-04-01;10,4,1,legge.regionale.molise:2005-04-01;10,2,,unknown,unsure,status not given,1
 legge.regionale.molise:2005-04-01;10,4,1,legge.regionale.molise:2005-04-01;10,3,,unknown,rule,status not given,3
 legge.regionale.molise:2005-04-01;10,4,1,legge.regionale.molise:2005-04-01;10,3,,unknown,unsure,status not given,2
-legge.regionale.molise:2005-04-01;9,1,1,legge.regionale.molise:2005-04-01;9,32,,unknown,rule,status not given,1
+legge.regionale.molise:2005-04-01;9,1,1,legge.regionale.molise:2005-04-01;9,32,,unknown,unsure,status not given,1
 legge.regionale.molise:2005-04-01;9,10,1,legge.regionale.molise:2005-04-01;9,7,,unknown,rule,status not given,1
 legge.regionale.molise:2005-04-01;9,10,1,legge.regionale.molise:2005-04-01;9,9,,unknown,rule,status not given,1
 legge.regionale.molise:2005-04-01;9,2,3,legge.regionale.molise:2005-04-01;9,3,,unknown,rule,status not given,1
@@ -79509,7 +79514,7 @@ legge.regionale.molise:2005-10-24;36,12,1,legge.regionale.molise:2005-10-24;36,4
 legge.regionale.molise:2005-10-24;36,13,1,legge.regionale.molise:2005-10-24;36,5,3,unknown,rule,status not given,1
 legge.regionale.molise:2005-10-24;36,13,3,legge.regionale.molise:2005-10-24;36,11,,unknown,rule,status not given,1
 legge.regionale.molise:2005-10-24;36,14,13,legge.regionale.molise:2005-10-24;36,4,,unknown,rule,status not given,1
-legge.regionale.molise:2005-10-24;36,17,1,legge.regionale.molise:2005-10-24;36,2,3,unknown,rule,status not given,1
+legge.regionale.molise:2005-10-24;36,17,1,legge.regionale.molise:2005-10-24;36,2,3,unknown,unsure,status not given,1
 legge.regionale.molise:2005-10-24;36,3,1,legge.regionale.molise:2005-10-24;36,2,3,unknown,rule,status not given,1
 legge.regionale.molise:2005-10-24;36,4,1,legge.regionale.molise:2005-10-24;36,1,,unknown,unsure,status not given,1
 legge.regionale.molise:2005-10-24;36,5,1,legge.regionale.molise:2005-10-24;36,2,3,unknown,rule,status not given,1
@@ -81800,7 +81805,7 @@ legge.regionale.piemonte:1992-11-23;50,7,1,legge.regionale.piemonte:1992-11-23;5
 legge.regionale.piemonte:1992-12-02;51,13,1,legge.regionale.piemonte:1992-12-02;51,12,,ok,rule,in force,1
 legge.regionale.piemonte:1992-12-02;51,13,1,legge.regionale.piemonte:1992-12-02;51,2,3,ok,rule,in force,1
 legge.regionale.piemonte:1992-12-02;51,13,2,legge.regionale.piemonte:1992-12-02;51,12,,ok,rule,in force,1
-legge.regionale.piemonte:1992-12-02;51,3,3,legge.regionale.piemonte:1992-12-02;51,2-bis,2,ok,rule,in force,1
+legge.regionale.piemonte:1992-12-02;51,3,3,legge.regionale.piemonte:1992-12-02;51,2-bis,2,ok,unsure,in force,1
 legge.regionale.piemonte:1992-12-02;51,4,2,legge.regionale.piemonte:1992-12-02;51,2-bis,2,ok,rule,in force,1
 legge.regionale.piemonte:1992-12-02;51,7,5,legge.regionale.piemonte:1992-12-02;51,4,,ok,unsure,in force,1
 legge.regionale.piemonte:1992-12-09;54,11,1,legge.regionale.piemonte:1992-12-09;54,3,,ok,unsure,in force,1
@@ -89678,8 +89683,8 @@ legge.regionale.puglia:2006-07-10;19,16,3,legge.regionale.puglia:2006-07-10;19,4
 legge.regionale.puglia:2006-07-10;19,16,3,legge.regionale.puglia:2006-07-10;19,64,,ok,unsure,in force,1
 legge.regionale.puglia:2006-07-10;19,17,1,legge.regionale.puglia:2006-07-10;19,14,,ok,rule,in force,1
 legge.regionale.puglia:2006-07-10;19,17,2,legge.regionale.puglia:2006-07-10;19,18,,ok,rule,in force,1
-legge.regionale.puglia:2006-07-10;19,18,2,legge.regionale.puglia:2006-07-10;19,16,2,ok,rule,in force,1
-legge.regionale.puglia:2006-07-10;19,18,2,legge.regionale.puglia:2006-07-10;19,4,2,ok,rule,in force,1
+legge.regionale.puglia:2006-07-10;19,18,2,legge.regionale.puglia:2006-07-10;19,16,2,ok,unsure,in force,1
+legge.regionale.puglia:2006-07-10;19,18,2,legge.regionale.puglia:2006-07-10;19,4,2,ok,unsure,in force,1
 legge.regionale.puglia:2006-07-10;19,19,2,legge.regionale.puglia:2006-07-10;19,4,2,ok,rule,in force,1
 legge.regionale.puglia:2006-07-10;19,19,3,legge.regionale.puglia:2006-07-10;19,64,,ok,unsure,in force,1
 legge.regionale.puglia:2006-07-10;19,19,4,legge.regionale.puglia:2006-07-10;19,64,,ok,unsure,in force,1
@@ -90645,6 +90650,7 @@ legge.regionale.puglia:2010-02-25;3,8,1,legge.regionale.puglia:2010-02-25;3,5,3,
 legge.regionale.puglia:2010-02-25;3,8,1,legge.regionale.puglia:2010-02-25;3,5,4,ok,unsure,in force,1
 legge.regionale.puglia:2010-02-25;5,14,2,legge.regionale.puglia:2010-02-25;5,9,,ok,unsure,in force,1
 legge.regionale.puglia:2010-02-25;5,9,1,legge.regionale.puglia:2010-02-25;5,8,,historical:article-repealed,amendment,in force,1
+legge.regionale.puglia:2010-08-02;9,15,1,legge.regionale.puglia:2010-08-02;9,1,,ok,unsure,in force,1
 legge.regionale.puglia:2010-08-02;9,2,1,legge.regionale.puglia:2010-08-02;9,1,,ok,rule,in force,1
 legge.regionale.puglia:2010-10-18;13,2,2,legge.regionale.puglia:2010-10-18;13,2,1,ok,unsure,in force,1
 legge.regionale.puglia:2010-11-02;14,2,1,legge.regionale.puglia:2010-11-02;14,1,,ok,rule,in force,1
@@ -90744,7 +90750,7 @@ legge.regionale.puglia:2011-12-14;37,18,1,legge.regionale.puglia:2011-12-14;37,2
 legge.regionale.puglia:2011-12-14;37,19,1,legge.regionale.puglia:2011-12-14;37,18,,ok,unsure,in force,1
 legge.regionale.puglia:2011-12-14;37,19,3,legge.regionale.puglia:2011-12-14;37,20,,ok,rule,in force,1
 legge.regionale.puglia:2011-12-14;37,19,3,legge.regionale.puglia:2011-12-14;37,21,,ok,rule,in force,1
-legge.regionale.puglia:2011-12-14;37,2,1,legge.regionale.puglia:2011-12-14;37,1,,ok,rule,in force,1
+legge.regionale.puglia:2011-12-14;37,2,1,legge.regionale.puglia:2011-12-14;37,1,,ok,unsure,in force,1
 legge.regionale.puglia:2011-12-14;37,20,3,legge.regionale.puglia:2011-12-14;37,21,,ok,unsure,in force,1
 legge.regionale.puglia:2011-12-14;37,20,3,legge.regionale.puglia:2011-12-14;37,22,,ok,unsure,in force,1
 legge.regionale.puglia:2011-12-14;37,21,1,legge.regionale.puglia:2011-12-14;37,20,,ok,rule,in force,1
@@ -91394,7 +91400,7 @@ legge.regionale.puglia:2014-08-01;34,10,6,legge.regionale.puglia:2014-08-01;34,2
 legge.regionale.puglia:2014-08-01;34,10,6,legge.regionale.puglia:2014-08-01;34,4,,ok,rule,in force,1
 legge.regionale.puglia:2014-08-01;34,10,9,legge.regionale.puglia:2014-08-01;34,17,,ok,rule,in force,1
 legge.regionale.puglia:2014-08-01;34,11,2,legge.regionale.puglia:2014-08-01;34,8,,ok,unsure,in force,1
-legge.regionale.puglia:2014-08-01;34,12,1,legge.regionale.puglia:2014-08-01;34,10,,ok,rule,in force,1
+legge.regionale.puglia:2014-08-01;34,12,1,legge.regionale.puglia:2014-08-01;34,10,,ok,unsure,in force,1
 legge.regionale.puglia:2014-08-01;34,12,1,legge.regionale.puglia:2014-08-01;34,11,,ok,rule,in force,1
 legge.regionale.puglia:2014-08-01;34,16,1,legge.regionale.puglia:2014-08-01;34,15,,ok,unsure,in force,2
 legge.regionale.puglia:2014-08-01;34,18,1,legge.regionale.puglia:2014-08-01;34,11,,ok,unsure,in force,1
@@ -91662,7 +91668,7 @@ legge.regionale.puglia:2016-03-15;3,16,3,legge.regionale.puglia:2016-03-15;3,5,,
 legge.regionale.puglia:2016-03-15;3,16,3,legge.regionale.puglia:2016-03-15;3,6,,ok,unsure,in force,1
 legge.regionale.puglia:2016-03-15;3,16,3,legge.regionale.puglia:2016-03-15;3,7,,ok,unsure,in force,1
 legge.regionale.puglia:2016-03-15;3,16,3,legge.regionale.puglia:2016-03-15;3,9,,ok,unsure,in force,1
-legge.regionale.puglia:2016-03-15;3,2,1,legge.regionale.puglia:2016-03-15;3,1,,ok,rule,in force,1
+legge.regionale.puglia:2016-03-15;3,2,1,legge.regionale.puglia:2016-03-15;3,1,,ok,unsure,in force,1
 legge.regionale.puglia:2016-03-15;3,3,1,legge.regionale.puglia:2016-03-15;3,2,,ok,rule,in force,1
 legge.regionale.puglia:2016-03-15;3,5,3,legge.regionale.puglia:2016-03-15;3,8,4,ok,rule,in force,1
 legge.regionale.puglia:2016-03-15;3,5,7,legge.regionale.puglia:2016-03-15;3,13,,ok,rule,in force,1
@@ -96610,7 +96616,10 @@ legge.regionale.sardegna:1993-10-19;51,16,2,legge.regionale.sardegna:1993-10-19;
 legge.regionale.sardegna:1993-10-19;51,17,5,legge.regionale.sardegna:1993-10-19;51,17,,ok,rule,in force,1
 legge.regionale.sardegna:1993-10-19;51,21,1,legge.regionale.sardegna:1993-10-19;51,17,,ok,past,in force,1
 legge.regionale.sardegna:1993-10-19;51,21,4,legge.regionale.sardegna:1993-10-19;51,7,1,ok,rule,in force,2
+legge.regionale.sardegna:1993-10-19;51,21,5,legge.regionale.sardegna:1993-10-19;51,10,,ok,rule,in force,1
 legge.regionale.sardegna:1993-10-19;51,21,5,legge.regionale.sardegna:1993-10-19;51,11,,ok,rule,in force,1
+legge.regionale.sardegna:1993-10-19;51,21,5,legge.regionale.sardegna:1993-10-19;51,12,,ok,rule,in force,1
+legge.regionale.sardegna:1993-10-19;51,21,5,legge.regionale.sardegna:1993-10-19;51,7,1,ok,rule,in force,1
 legge.regionale.sardegna:1993-10-19;51,21,6,legge.regionale.sardegna:1993-10-19;51,7,1,ok,rule,in force,1
 legge.regionale.sardegna:1993-10-19;51,22,1,legge.regionale.sardegna:1993-10-19;51,11,,ok,note,in force,1
 legge.regionale.sardegna:1993-10-19;51,22,1,legge.regionale.sardegna:1993-10-19;51,12,,ok,note,in force,1
@@ -97343,7 +97352,7 @@ legge.regionale.sardegna:1998-11-13;31,5,2,legge.regionale.sardegna:1998-11-13;3
 legge.regionale.sardegna:1998-11-13;31,53,4,legge.regionale.sardegna:1998-11-13;31,52,,ok,unsure,in force,1
 legge.regionale.sardegna:1998-11-13;31,58,3,legge.regionale.sardegna:1998-11-13;31,63,,ok,unsure,in force,1
 legge.regionale.sardegna:1998-11-13;31,59,1-quater,legge.regionale.sardegna:1998-11-13;31,1,2-ter,ok,rule,in force,1
-legge.regionale.sardegna:1998-11-13;31,6.1,1,legge.regionale.sardegna:1998-11-13;31,1,2-bis,ok,rule,in force,1
+legge.regionale.sardegna:1998-11-13;31,6.1,1,legge.regionale.sardegna:1998-11-13;31,1,2-bis,ok,unsure,in force,1
 legge.regionale.sardegna:1998-11-13;31,62,3,legge.regionale.sardegna:1998-11-13;31,64,,ok,unsure,in force,1
 legge.regionale.sardegna:1998-11-13;31,65,4,legge.regionale.sardegna:1998-11-13;31,10,,ok,unsure,in force,1
 legge.regionale.sardegna:1998-11-13;31,66,1,legge.regionale.sardegna:1998-11-13;31,63,,ok,unsure,in force,1
@@ -98006,7 +98015,7 @@ legge.regionale.sardegna:2005-12-23;23,21,4,legge.regionale.sardegna:2005-12-23;
 legge.regionale.sardegna:2005-12-23;23,24,3,legge.regionale.sardegna:2005-12-23;23,42,,ok,unsure,in force,1
 legge.regionale.sardegna:2005-12-23;23,26,2,legge.regionale.sardegna:2005-12-23;23,25,,ok,rule,in force,1
 legge.regionale.sardegna:2005-12-23;23,27,3,legge.regionale.sardegna:2005-12-23;23,42,,ok,unsure,in force,1
-legge.regionale.sardegna:2005-12-23;23,28,1,legge.regionale.sardegna:2005-12-23;23,29,,ok,rule,in force,1
+legge.regionale.sardegna:2005-12-23;23,28,1,legge.regionale.sardegna:2005-12-23;23,29,,ok,unsure,in force,1
 legge.regionale.sardegna:2005-12-23;23,32,1,legge.regionale.sardegna:2005-12-23;23,20,,ok,unsure,in force,1
 legge.regionale.sardegna:2005-12-23;23,32,2,legge.regionale.sardegna:2005-12-23;23,16,,ok,unsure,in force,1
 legge.regionale.sardegna:2005-12-23;23,36,2,legge.regionale.sardegna:2005-12-23;23,20,,ok,rule,in force,1
@@ -105758,8 +105767,7 @@ legge.regionale.sicilia:1991-05-23;36,8,1,legge.regionale.sicilia:1991-05-23;36,
 legge.regionale.sicilia:1991-05-23;36,8,3,legge.regionale.sicilia:1991-05-23;36,17,,unknown,unsure,status not given,1
 legge.regionale.sicilia:1991-05-23;36,9,1,legge.regionale.sicilia:1991-05-23;36,7,,unknown,unsure,status not given,1
 legge.regionale.sicilia:1991-05-23;36,9,1,legge.regionale.sicilia:1991-05-23;36,8,,unknown,unsure,status not given,1
-legge.regionale.sicilia:1991-06-19;38,3,1,legge.regionale.sicilia:1991-06-19;38,2,,unknown,rule,status not given,1
-legge.regionale.sicilia:1991-06-19;38,3,1,legge.regionale.sicilia:1991-06-19;38,2,,unknown,unsure,status not given,1
+legge.regionale.sicilia:1991-06-19;38,3,1,legge.regionale.sicilia:1991-06-19;38,2,,unknown,unsure,status not given,2
 legge.regionale.sicilia:1991-06-19;38,4,1,legge.regionale.sicilia:1991-06-19;38,2,,unknown,rule,status not given,1
 legge.regionale.sicilia:1991-06-19;38,4,1,legge.regionale.sicilia:1991-06-19;38,3,,unknown,rule,status not given,1
 legge.regionale.sicilia:1991-06-19;38,6,1,legge.regionale.sicilia:1991-06-19;38,3,1,unknown,unsure,status not given,1
@@ -113291,6 +113299,7 @@ legge.regionale.toscana:2008-05-19;26,14,1,legge.regionale.toscana:2008-05-19;26
 legge.regionale.toscana:2008-05-19;26,14,2,legge.regionale.toscana:2008-05-19;26,2,,ok,amendment,in force,1
 legge.regionale.toscana:2008-05-19;26,14,5,legge.regionale.toscana:2008-05-19;26,11,1,ok,rule,in force,1
 legge.regionale.toscana:2008-05-19;26,15,1,legge.regionale.toscana:2008-05-19;26,11,,ok,rule,in force,1
+legge.regionale.toscana:2008-05-19;26,15,1,legge.regionale.toscana:2008-05-19;26,12,,ok,rule,in force,1
 legge.regionale.toscana:2008-05-21;28,3-bis,1,legge.regionale.toscana:2008-05-21;28,2,,ok,rule,in force,1
 legge.regionale.toscana:2008-05-21;28,3-bis,4,legge.regionale.toscana:2008-05-21;28,4,2,ok,rule,in force,1
 legge.regionale.toscana:2008-05-21;28,3-ter,1,legge.regionale.toscana:2008-05-21;28,3-bis,2,ok,rule,in force,1
@@ -139646,7 +139655,7 @@ legge.regionale.veneto:2019-09-10;38,15,1,legge.regionale.veneto:2019-09-10;38,7
 legge.regionale.veneto:2019-09-10;38,17,1,legge.regionale.veneto:2019-09-10;38,4,,unknown,unsure,status not given,1
 legge.regionale.veneto:2019-09-10;38,17,1,legge.regionale.veneto:2019-09-10;38,5,,unknown,unsure,status not given,1
 legge.regionale.veneto:2019-09-10;38,4,1,legge.regionale.veneto:2019-09-10;38,3,,unknown,rule,status not given,1
-legge.regionale.veneto:2019-09-10;38,6,1,legge.regionale.veneto:2019-09-10;38,7,,unknown,rule,status not given,1
+legge.regionale.veneto:2019-09-10;38,6,1,legge.regionale.veneto:2019-09-10;38,7,,unknown,unsure,status not given,1
 legge.regionale.veneto:2019-09-10;38,7,4,legge.regionale.veneto:2019-09-10;38,6,,unknown,unsure,status not given,1
 legge.regionale.veneto:2019-09-10;38,8,2,legge.regionale.veneto:2019-09-10;38,2,1,unknown,unsure,status not given,1
 legge.regionale.veneto:2019-09-25;39,2,1,legge.regionale.veneto:2019-09-25;39,1,,unknown,rule,status not given,1
@@ -139717,7 +139726,7 @@ legge.regionale.veneto:2020-05-04;14,6,2,legge.regionale.veneto:2020-05-04;14,4,
 legge.regionale.veneto:2020-05-04;14,6,2,legge.regionale.veneto:2020-05-04;14,5,,unknown,unsure,status not given,1
 legge.regionale.veneto:2020-05-04;14,6,2,legge.regionale.veneto:2020-05-04;14,7,,unknown,unsure,status not given,1
 legge.regionale.veneto:2020-05-04;14,7,1,legge.regionale.veneto:2020-05-04;14,2,2,unknown,rule,status not given,1
-legge.regionale.veneto:2020-05-20;17,1,1,legge.regionale.veneto:2020-05-20;17,2,,unknown,rule,status not given,1
+legge.regionale.veneto:2020-05-20;17,1,1,legge.regionale.veneto:2020-05-20;17,2,,unknown,unsure,status not given,1
 legge.regionale.veneto:2020-05-20;17,2,1,legge.regionale.veneto:2020-05-20;17,1,,unknown,unsure,status not given,1
 legge.regionale.veneto:2020-05-20;18,7,1,legge.regionale.veneto:2020-05-20;18,5,1,unknown,rule,status not given,1
 legge.regionale.veneto:2020-05-20;18,7,2,legge.regionale.veneto:2020-05-20;18,5,2,unknown,rule,status not given,1
@@ -142849,6 +142858,8 @@ regolamento.regionale.calabria:2010-09-16;13,12,13,regolamento.regionale.calabri
 regolamento.regionale.calabria:2010-09-16;13,16,3,regolamento.regionale.calabria:2010-09-16;13,20,,unknown,rule,status not given,1
 regolamento.regionale.calabria:2010-09-16;13,18,1,regolamento.regionale.calabria:2010-09-16;13,21,,unknown,rule,status not given,1
 regolamento.regionale.calabria:2010-09-16;13,19,3,regolamento.regionale.calabria:2010-09-16;13,20,4,unknown,rule,status not given,1
+regolamento.regionale.calabria:2010-09-16;13,2,3,regolamento.regionale.calabria:2010-09-16;13,4,,unknown,rule,status not given,1
+regolamento.regionale.calabria:2010-09-16;13,2,3,regolamento.regionale.calabria:2010-09-16;13,5,,unknown,rule,status not given,1
 regolamento.regionale.calabria:2010-09-16;13,7,1,regolamento.regionale.calabria:2010-09-16;13,8,,unknown,rule,status not given,1
 regolamento.regionale.calabria:2010-09-16;13,7,3,regolamento.regionale.calabria:2010-09-16;13,9,,unknown,rule,status not given,1
 regolamento.regionale.calabria:2010-09-16;13,9,1,regolamento.regionale.calabria:2010-09-16;13,9,1,unknown,rule,status not given,1
@@ -168866,6 +168877,7 @@ regolamento.regionale.puglia:2008-01-28;1,4,1,regolamento.regionale.puglia:2008-
 regolamento.regionale.puglia:2008-01-28;1,5,1,regolamento.regionale.puglia:2008-01-28;1,4,,ok,rule,in force,1
 regolamento.regionale.puglia:2008-01-28;1,5,3,regolamento.regionale.puglia:2008-01-28;1,6,,ok,rule,in force,1
 regolamento.regionale.puglia:2008-01-28;1,5,4,regolamento.regionale.puglia:2008-01-28;1,3,,ok,rule,in force,1
+regolamento.regionale.puglia:2008-01-28;1,6,2,regolamento.regionale.puglia:2008-01-28;1,15,,ok,rule,in force,1
 regolamento.regionale.puglia:2008-01-28;1,6,3,regolamento.regionale.puglia:2008-01-28;1,5,,ok,rule,in force,1
 regolamento.regionale.puglia:2008-01-28;1,6,7,regolamento.regionale.puglia:2008-01-28;1,14,,ok,rule,in force,1
 regolamento.regionale.puglia:2008-01-28;1,6,7,regolamento.regionale.puglia:2008-01-28;1,7,,ok,rule,in force,1
@@ -170822,7 +170834,7 @@ regolamento.regionale.sicilia:1997-11-21;48,4,2,regolamento.regionale.sicilia:19
 regolamento.regionale.sicilia:1997-11-21;48,4,2,regolamento.regionale.sicilia:1997-11-21;48,3,,unknown,rule,status not given,1
 regolamento.regionale.sicilia:1997-11-21;48,4,2,regolamento.regionale.sicilia:1997-11-21;48,5,,unknown,rule,status not given,1
 regolamento.regionale.sicilia:1997-11-21;48,5,4,regolamento.regionale.sicilia:1997-11-21;48,3,,unknown,rule,status not given,1
-regolamento.regionale.sicilia:1997-11-21;48,6,1,regolamento.regionale.sicilia:1997-11-21;48,2,,unknown,rule,status not given,1
+regolamento.regionale.sicilia:1997-11-21;48,6,1,regolamento.regionale.sicilia:1997-11-21;48,2,,unknown,unsure,status not given,1
 regolamento.regionale.sicilia:1998-03-16;8,3,2,regolamento.regionale.sicilia:1998-03-16;8,4,2,unknown,rule,status not given,1
 regolamento.regionale.sicilia:1998-03-16;8,3,3,regolamento.regionale.sicilia:1998-03-16;8,1,1,unknown,rule,status not given,1
 regolamento.regionale.sicilia:1998-03-16;8,5,3,regolamento.regionale.sicilia:1998-03-16;8,1,1,unknown,rule,status not given,1
