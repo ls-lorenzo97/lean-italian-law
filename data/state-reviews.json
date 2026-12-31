@@ -5459,6 +5459,272 @@
    "verdict": "false positive",
    "note": "the article is one of the annex (Allegato II.2-bis) that this article writes into the code of public contracts (d.lgs. 36/2023), not of the decree",
    "context": "forniti aggiornamenti e esempi relativi alla metodologia di calcolo di cui al presente Allegato. TABELLA C (articolo 5, comma 4) 1. Nelle ipotesi di cui all'articolo 5, comma 5, del presente Allegato, l'importo dello stato di avanzamento de"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1975-06-04;991",
+   "article": "Art. 2.",
+   "comma": "",
+   "target": "decreto.del.presidente.della.repubblica:1967-01-05;18",
+   "d": [
+    173,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 173 was replaced after the decree and has five commi (Normattiva's page of the article, read on 31 December 2026)",
+   "context": "anze di cui al sesto comma dell'art. 173 del decreto del Presidente della Repubblica n. 18/67 citato, nonche' dell'eventuale attivita' lavorativa retribuita del coniuge del richiedente.\nIl capo della rappresentanza diplomatica o dell'uffici"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1996-07-29;500",
+   "article": "Art. 10",
+   "comma": "",
+   "target": "decreto.legislativo:1993-12-07;517",
+   "d": [
+    8,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "article 8 has one comma, which replaces article 7 of d.lgs. 502/1992; comma 1-bis is of article 8 of d.lgs. 502/1992 (Normattiva's page of the article, read on 31 December 2026)",
+   "context": "8 n. 833 confermato ai sensi dell'art. 8 comma 1 bis del D.L.vo 517/93 in servizio alla data di entrata in vigore del presente Accordo, che faccia richiesta al Comitato zonale di cui all'art. 11 per ottenere un incarico specialistico nella"
+  },
+  {
+   "citing": "decreto:1996-09-17;557",
+   "article": "Art. 6.",
+   "comma": "4.",
+   "target": "decreto.legislativo:1995-10-26;504",
+   "d": [
+    62,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    9,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 62 has commi 1 to 8, with a 7-bis, and no comma 9 (Normattiva's page of the article, read on 31 December 2026)",
+   "context": "di oli lubrificanti e di bitume immessi in consumo e' soggetto alla disciplina prevista dall'art. 25 del testo unico, richiamato dall'art. 62, comma 9, del testo unico medesimo; a tal fine i bitumi sono equiparati   agli oli combustibili."
+  },
+  {
+   "citing": "decreto:1996-09-17;557",
+   "article": "Art. 7.",
+   "comma": "3.",
+   "target": "decreto.legislativo:1995-10-26;504",
+   "d": [
+    62,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    9,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 62 has commi 1 to 8, with a 7-bis, and no comma 9 (Normattiva's page of the article, read on 31 December 2026)",
+   "context": "osta\", rilasciandone attestazione; rilascia pure, se prevista, la licenza di cui all'art. 25, comma 4, del testo unico, richiamato dall'art. 62, comma 9, del testo unico medesimo. Si applicano le disposizioni di cui all'art. 2, commi 4 e 5."
+  },
+  {
+   "citing": "decreto:1996-09-17;557",
+   "article": "Art. 8.",
+   "comma": "3.",
+   "target": "decreto.legislativo:1995-10-26;504",
+   "d": [
+    62,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    9,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 62 has commi 1 to 8, with a 7-bis, and no comma 9 (Normattiva's page of the article, read on 31 December 2026)",
+   "context": "del testo unico, richiamato dall'art. 62, comma 9, del testo unico medesimo. La movimentazione dei prodotti denaturati e' contabilizzata giornalmente su un apposito registro di carico e scarico, cui devono essere allegati i relativi documen"
+  },
+  {
+   "citing": "decreto:1996-12-12;689",
+   "article": "Art. 1.",
+   "comma": "2.",
+   "target": "decreto.legislativo:1995-10-26;504",
+   "d": [
+    56,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 56 was replaced after the decree and has five commi (Normattiva's page of the article, read on 31 December 2026)",
+   "context": "ti;\n\n\n\n\n\n\ne)   ai sensi dell'articolo 56, comma 7, del testo unico, quando si rende dovuto il rimborso dell'imposta di consumo sull'energia elettrica;\n\n\n\n\n\n\nf)   ai sensi dell'articolo 7, comma 1, lettera e) del testo unico, quando, in caso"
+  },
+  {
+   "citing": "legge:1997-12-27;449",
+   "article": "Art. 4.",
+   "comma": "5.",
+   "target": "decreto:1995-10-20;527",
+   "d": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 6 has commi 1 to 4, with a 3-bis; the commi that d.m. 133/2000 suppressed stand after them with no number (Normattiva's page of the article, read on 31 December 2026)",
+   "context": ")   siano rispettati i parametri delle prestazioni ambientali come definiti dall'articolo 6, comma 6, lettera i), del decreto del Ministro dell'industria, del commercio e dell'artigianato 20 ottobre 1995, n. 527, e successive modificazioni."
+  },
+  {
+   "citing": "legge:1998-12-23;448",
+   "article": "Art. 3.",
+   "comma": "6.",
+   "target": "decreto:1995-10-20;527",
+   "d": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 6 has commi 1 to 4, with a 3-bis; the commi that d.m. 133/2000 suppressed stand after them with no number (Normattiva's page of the article, read on 31 December 2026)",
+   "context": ")   siano rispettati i parametri delle prestazioni ambientali come definiti dall'articolo 6, comma 6, lettera f), del decreto del Ministro dell'industria, del commercio e dell'artigianato 20 ottobre 1995, n. 527, e successive modificazioni."
+  },
+  {
+   "citing": "decreto:2003-12-24;400",
+   "article": "Art. 38.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2000-10-05;334",
+   "d": [
+    57,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 57 was amended after the decree and has two commi (Normattiva's page of the article, read on 31 December 2026)",
+   "context": "Agli effetti di quanto previsto dall'articolo 57, comma 3, del decreto legislativo, la frequenza con profitto dei corsi e' accertata mediante un colloquio su argomenti compresi nelle aree tematiche svolte durante il corso."
+  },
+  {
+   "citing": "decreto:2012-04-05;66",
+   "article": "Art. 2.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    18,
+    2,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 18-bis was replaced after the decree and has two commi (Normattiva's page of the article, read on 31 December 2026)",
+   "context": "omme di denaro o strumenti finanziari di pertinenza dei clienti. Resta fermo il rispetto delle cause di incompatibilita' determinate dalla Consob ai sensi dell'articolo 18-bis, comma 7, lett. c) del Testo Unico."
+  },
+  {
+   "citing": "decreto:2015-12-15;225",
+   "article": "Art. 5-bis.",
+   "comma": "4.",
+   "target": "decreto.legislativo:1995-10-26;504",
+   "d": [
+    26,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    13,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 26 was replaced by d.lgs. 43/2025 and has eleven commi (Normattiva's page of the article, read on 31 December 2026)",
+   "context": "Il venditore del GNL di cui al comma 3 indica i quantitativi di GNL esente riforniti nella dichiarazione presentata ai sensi dell'articolo 26, comma 13, del TUA."
+  },
+  {
+   "citing": "decreto:2015-12-15;225",
+   "article": "Art. 5-quater.",
+   "comma": "5.",
+   "target": "decreto.legislativo:1995-10-26;504",
+   "d": [
+    26,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    13,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 26 was replaced by d.lgs. 43/2025 and has eleven commi (Normattiva's page of the article, read on 31 December 2026)",
+   "context": "Il venditore di GNL e' tenuto agli adempimenti di cui all'articolo 26, comma 13, del TUA."
+  },
+  {
+   "citing": "decreto:2015-12-15;225",
+   "article": "Art. 5-ter.",
+   "comma": "4.",
+   "target": "decreto.legislativo:1995-10-26;504",
+   "d": [
+    26,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    14,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 26 was replaced by d.lgs. 43/2025 and has eleven commi (Normattiva's page of the article, read on 31 December 2026)",
+   "context": "Il titolare dell'impianto di stoccaggio di GNL trasmette all'ufficio competente, la dichiarazione riepilogativa annuale di cui all'articolo 26, comma 14, del TUA."
+  },
+  {
+   "citing": "decreto:2023-10-24;150",
+   "article": "Art. 40.",
+   "comma": "3.",
+   "target": "decreto.legislativo:2010-03-04;28",
+   "d": [
+    8,
+    2,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 8-bis was replaced after the decree and has four commi; the duty to keep the documents is in comma 4 (Normattiva's page of the article, read on 31 December 2026)",
+   "context": "La cancellazione non fa venire meno l'obbligo di conservazione previsto dall'articolo 8-bis, comma 5, del decreto legislativo e dall'articolo 16, comma 4, del presente decreto."
   }
  ]
 }

@@ -185,6 +185,8 @@ import RegionGen.ActRefs.Shard096
 import RegionGen.ActRefs.Shard097
 import RegionGen.ActRefs.Shard098
 import RegionGen.ActRefs.Shard099
+import RegionGen.ActRefs.Shard100
+import RegionGen.ActRefs.Shard101
 import RegionGen.Text.Shard000
 import RegionGen.Text.Shard001
 import RegionGen.Text.Shard002

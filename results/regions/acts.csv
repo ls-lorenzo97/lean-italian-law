@@ -53,6 +53,7 @@ decreto.del.presidente.della.repubblica:1965-03-18;342,repealed,"Norme integrati
 decreto.del.presidente.della.repubblica:1965-06-30;1124,live,Testo unico delle disposizioni per l'assicurazione obbligatoria contro gli infortuni sul lavoro e le malattie professionali.
 decreto.del.presidente.della.repubblica:1965-11-15;1390,repealed,"Norme di attuazione della legge 26 maggio 1965, n. 590, sullo sviluppo della proprieta' coltivatrice."
 decreto.del.presidente.della.repubblica:1966-02-14;253,repealed,Istituzione degli Enti di sviluppo nelle Marche e nell'Umbria.
+decreto.del.presidente.della.repubblica:1967-03-20;223,live,Approvazione del testo unico delle leggi per la disciplina dell'elettorato attivo e per la tenuta e la revisione delle liste elettorali.
 decreto.del.presidente.della.repubblica:1967-06-30;1523,live,Testo unico delle leggi sul Mezzogiorno.
 decreto.del.presidente.della.repubblica:1967-11-23;1318,repealed,Norme per il riordinamento della sperimentazione agraria.
 decreto.del.presidente.della.repubblica:1968-08-03;1255,repealed,"Regolamento concernente la disciplina della produzione, del commercio e della vendita di fitofarmaci e dei presidi delle derrate alimentari immagazzinate."
@@ -191,6 +192,7 @@ decreto.legge:1972-10-06;552,repealed,Ulteriori provvidenze a favore delle popol
 decreto.legge:1973-01-22;2,repealed,Provvidenze a favore delle popolazioni dei Comuni della Sicilia e della Calabria colpiti dalle alluvioni del dicembre 1972 e del gennaio 1973.
 decreto.legge:1973-02-12;8,repealed,Ulteriori provvidenze a favore delle popolazioni dei comuni della Sicilia colpiti dal terremoto nel gennaio 1968.
 decreto.legge:1973-03-16;31,repealed,"Provvidenze a favore delle popolazioni dei comuni delle Marche, dell'Umbria, dell'Abruzzo e del Lazio colpiti dal terremoto nel novembre-dicembre 1972 nonche' norme per accelerare l'opera di ricostruzione di Tuscania."
+decreto.legge:1973-07-24;428,repealed,"Norme per l'adeguamento dei servizi del Ministero del bilancio e della programmazione economica, del Comitato interministeriale dei prezzi e dei comitati provinciali dei prezzi."
 decreto.legge:1973-11-05;658,repealed,Interventi a favore delle popolazioni dei comuni interessati dalla infezione colerica dell'agosto e settembre 1973.
 decreto.legge:1976-08-10;544,repealed,"Proroga dei termini di cui agli articoli 15, 17 e 18 della legge 10 maggio 1976, n. 319, recante norme per la tutela delle acque dall'inquinamento."
 decreto.legge:1976-12-23;857,repealed,Modifica della disciplina dell'assicurazione obbligatoria della responsabilita' civile derivante dalla circolazione dei veicoli a motore e dei natanti.
@@ -206,6 +208,7 @@ decreto.legge:1981-02-14;24,repealed,Misure eccezionali per la tutela e lo svilu
 decreto.legge:1981-02-28;37,lapsed,Misure urgenti in materia di assistenza sanitaria.
 decreto.legge:1981-05-28;246,lapsed,Contenimento della spesa del bilancio statale e di quelli regionali.
 decreto.legge:1981-05-28;251,live,Provvedimenti per il sostegno delle esportazioni italiane.
+decreto.legge:1981-12-22;807,live,((Autorizzazione alla GEPI S.pa.)) ad intervenire nel settore dell'elettronica dei beni di consumo e della connessa componentistica.
 decreto.legge:1981-12-30;801,repealed,Provvedimenti urgenti in materia di tutela delle acque dall'inquinamento.
 decreto.legge:1982-01-23;9,live,Norme per l'edilizia residenziale e provvidenze in materia di sfratti.
 decreto.legge:1982-06-30;389,repealed,Durata dell'intervento straordinario nel Mezzogiorno.
@@ -253,8 +256,10 @@ decreto.legge:1991-11-22;369,live,"Provvidenze straordinarie per le province di 
 decreto.legge:1991-12-31;419,live,Istituzione del Fondo di sostegno per le vittime di richieste estorsive.
 decreto.legge:1992-01-20;11,lapsed,Disposizioni urgenti in materia di finanza locale per il 1992.
 decreto.legge:1992-03-17;233,lapsed,Disposizioni urgenti in materia di finanza locale per il 1992.
+decreto.legge:1992-03-17;234,lapsed,Finanziamento della maggiore spesa sanitaria relativa all'anno 1991 e disposizioni urgenti per il funzionamento del Servizio sanitario nazionale.
 decreto.legge:1992-07-11;333,live,Misure urgenti per il risanamento della finanza pubblica.
 decreto.legge:1992-09-18;382,lapsed,Disposizioni urgenti in materia di finanza derivata e di contabilita' pubblica.
+decreto.legge:1992-11-19;440,lapsed,Disposizioni urgenti in materia di finanza derivata e di contabilita' pubblica.
 decreto.legge:1992-12-19;485,repealed,Contributo straordinario per la parziale copertura dei disavanzi delle aziende di trasporto pubblico locale.
 decreto.legge:1993-01-18;9,live,Disposizioni urgenti in materia sanitaria e socio-assistenziale.
 decreto.legge:1993-02-12;31,lapsed,Interventi urgenti a salvaguardia dei livelli occupazionali e per il finanziamento dei lavori socialmente utili nell'area napoletana e nella citta' di Palermo.
@@ -272,6 +277,7 @@ decreto.legge:1994-03-18;184,lapsed,Interventi urgenti a sostegno dell'economia.
 decreto.legge:1994-04-29;257,lapsed,Disposizioni urgenti in materia di differimento di termini previsti da disposizioni legislative.
 decreto.legge:1994-05-16;290,repealed,"Proroga dei termini in materia di avanzamento degli ufficiali e di ferma volontaria dei sergenti, nonche' norme per la corresponsione di emolumenti a talune categorie di Forze di polizia."
 decreto.legge:1994-05-16;299,live,Disposizioni urgenti in materia di occupazione e di fiscalizzazione degli oneri sociali.
+decreto.legge:1994-05-31;331,lapsed,Disposizioni urgenti per la ripresa delle attivita' imprenditoriali.
 decreto.legge:1994-05-31;332,live,Norme per l'accelerazione delle procedure di dismissione di partecipazioni dello Stato e degli enti pubblici in societa' per azioni.
 decreto.legge:1994-09-28;553,lapsed,Sospensione temporanea dell'efficacia delle domande di pensionamento anticipato nel settore pubblico e privato.
 decreto.legge:1994-09-30;563,lapsed,Interventi urgenti in materia di trasporti e di parcheggi.
@@ -366,6 +372,7 @@ decreto.legislativo.del.capo.provvisorio.dello.stato:1947-03-29;143,repealed,Ist
 decreto.legislativo.del.capo.provvisorio.dello.stato:1947-04-03;372,repealed,Istituzione del Consorzio per la Zona industriale apuana.
 decreto.legislativo.del.capo.provvisorio.dello.stato:1947-04-15;458,repealed,Revisione delle sopratasse venatorie.
 decreto.legislativo.del.capo.provvisorio.dello.stato:1947-04-21;373,repealed,Conferimento di cattedre negli istituti e scuole di istruzione elementare e media a candidati reduci e non reduci e ad alcune categorie di perseguitati politici e razziali.
+decreto.legislativo.del.capo.provvisorio.dello.stato:1947-05-13;493,live,"Riscossione dei contributi dovuti dagli agricoltori e dai lavoratori agricoli per l'assistenza malattia, per la invalidita' e vecchiaia, per la tubercolosi, per la nuzialita' e natalita' e per la corresponsione degli assegni familiari."
 decreto.legislativo.del.capo.provvisorio.dello.stato:1947-05-30;604,repealed,Provvedimenti in materia di tasse sulle concessioni governative.
 decreto.legislativo.del.capo.provvisorio.dello.stato:1947-07-29;804,repealed,Riconoscimento giuridico degli Istituti di patronato e di assistenza sociale.
 decreto.legislativo.del.capo.provvisorio.dello.stato:1947-08-20;1016,repealed,"Aumento del limite fissato dall'art. 1 dei decreto legislativo luogotenenziale 9 aprile 1946, n. 386, per l'esenzione dai diritti e dalle tasse riguardanti i giudizi e gli atti relativi nelle controversie individuali del lavoro."
@@ -394,10 +401,12 @@ decreto.legislativo.luogotenenziale:1945-04-26;195,repealed,Punizione dell'attiv
 decreto.legislativo.luogotenenziale:1945-06-07;386,repealed,Nuovi provvedimenti in materia di imposta generale sull'entrata. (045U0386)
 decreto.legislativo.luogotenenziale:1945-09-22;675,repealed,Esecuzione di opere pubbliche straordinarie nella Sicilia. (045U0675)
 decreto.legislativo.luogotenenziale:1945-10-12;672,repealed,"Diritti e compensi spettanti agli Uffici distrettuali delle imposte dirette, agli Uffici tecnici erariali e del catasto, agli Uffici del registro ed agli Uffici dei registri immobiliari. (045U0672)"
+decreto.legislativo.luogotenenziale:1946-03-10;74,repealed,Norme per l'elezione dei deputati all'Assemblea Costituente.
 decreto.legislativo.luogotenenziale:1946-03-26;141,repealed,Norme per lo svolgimento dei concorsi.
 decreto.legislativo.luogotenenziale:1946-04-26;597,repealed,"Norme per l'applicazione del decreto legislativo Luogotenenziale 19 ottobre 1944, n. 279, relativo all concessione delle terre incolte ai contadini."
 decreto.legislativo.presidenziale:1946-06-27;19,live,Nuove norme per la concessione dei compensi per il lavoro straordinario e del premio di presenza ai dipendenti statali.
 decreto.legislativo:1948-02-05;61,repealed,Trattamento giuridico ed economico dei personale non di ruolo in servizio presso gli Enti pubblici locali.
+decreto.legislativo:1948-02-19;82,repealed,Modificazioni ed integrazioni ai provvedimenti legislativi in materia di contratti agrari.
 decreto.legislativo:1948-04-16;830,repealed,Concorsi a posti negli istituti medi e a posti di maestro elementare.
 decreto.legislativo:1948-04-17;774,repealed,"Modificazioni alla legge 19 gennaio 1942, n. 24, sull'Ente Acquedotti Siciliani."
 decreto.legislativo:1948-05-03;799,repealed,Nuovi provvedimenti in materia d'imposta generale sull'entrata.
@@ -611,7 +620,9 @@ decreto.legislativo:2017-07-03;117,live,"Codice del Terzo settore, a norma dell'
 decreto.legislativo:2017-09-15;147,live,Disposizioni per l'introduzione di una misura nazionale di contrasto alla poverta'. (17G00161)
 decreto.legislativo:2019-12-27;158,live,"Norme di attuazione dello statuto speciale della Regione siciliana in materia di armonizzazione dei sistemi contabili, dei conti giudiziali e dei controlli. (19G00168)"
 decreto.legislativo:2021-11-08;199,live,"((Attuazione della direttiva (UE) 2018/2001 del Parlamento europeo e del Consiglio, dell'11 dicembre 2018, sulla promozione dell'uso dell'energia da fonti rinnovabili, come modificata dalla direttiva (UE) 2023/2413 del Parlamento europeo e del Consiglio, del 18 ottobre 2023, che modifica la direttiv"
+decreto.legislativo:2023-03-31;36,live,"Codice dei contratti pubblici in attuazione dell'articolo 1 della legge 21 giugno 2022, n. 78, recante delega al Governo in materia di contratti pubblici. (23G00044)"
 decreto.luogotenenziale:1915-07-29;1295,repealed,"Contenente disposizioni per le zone industriali di Messina, Reggio Calabria e Villa San Giovanni, ed altri provvedimenti a favore dei paesi danneggiati dal terremoto del 28 dicembre 1908 (015U1295)"
+decreto.ministeriale:1988-08-04;375,live,"Norme di esecuzione della legge 11 giugno 1971, n. 426, sulla disciplina del commercio."
 decreto.presidente.giunta.provinciale.provincia.trento:1952-11-11;4,repealed,"Regolamento per l'esecuzione della legge provinciale 16 settembre 1952, n. 1 sulle amministrazioni separate dei beni frazionali di uso civico"
 decreto.presidente.giunta.provinciale.provincia.trento:1960-12-10;12,live,"Regolamento per l'esecuzione della legge provinciale 28 ottobre 1960, n. 12 sull'ordinamento delle Regole di Spinale e Manez"
 decreto.presidente.giunta.provinciale.provincia.trento:1976-08-09;17-69/Legisl,repealed,Approvazione delle norme relative agli indici di funzionalità didattica ai modelli edilizi e alle componenti costruttive per i diversi tipi di scuola
@@ -626,6 +637,7 @@ decreto.presidente.giunta.provinciale.provincia.trento:1989-12-27;15-13/Leg,repe
 decreto.presidente.giunta.provinciale.provincia.trento:1990-01-31;4-17/Leg,live,"Regolamento per lo svolgimento delle selezioni tra gli iscritti nelle liste di collocamento ed in quelle di mobilità ai sensi della legge provinciale 1 agosto 1988, n. 24"
 decreto.presidente.giunta.provinciale.provincia.trento:1990-10-31;16-29/Leg,live,Regolamento per il recepimento delle norme risultanti dalla disciplina prevista dall'accordo sindacale di data 27 ottobre 1990 concernente il personale della Provincia autonoma di Trento per il triennio 1988-1990
 decreto.presidente.giunta.provinciale.provincia.trento:1991-04-17;11-24/Leg,live,"Regolamento di esecuzione della legge provinciale 18 novembre 1988, n. 39, recante norme concernenti l'accertamento sanitario delle condizioni di minorazione ai sensi delle leggi 26 maggio 1970, n. 381, 27 maggio 1970, n. 382 e 30 marzo 1971, n. 118"
+decreto.presidente.giunta.provinciale.provincia.trento:1991-05-22;10-40/Leg,live,"Regolamento di attuazione della legge provinciale 19 luglio 1990, n. 23 concernente: ""Disciplina dell'attività contrattuale e dell'amministrazione dei beni della Provincia autonoma di Trento"""
 decreto.presidente.giunta.provinciale.provincia.trento:1991-05-22;9-39/Leg,repealed,Regolamento per il recepimento delle norme risultanti dalla disciplina prevista dall'accordo sindacale integrativo riguardante il personale della Provincia autonoma di Trento per il triennio 1988-1990
 decreto.presidente.giunta.provinciale.provincia.trento:1991-07-30;12-42/Leg,live,"Art. 87, comma 3, del T.U.L.P. in materia di tutela dell'ambiente dagli inquinamenti: approvazione del regolamento di esecuzione"
 decreto.presidente.giunta.provinciale.provincia.trento:1991-12-16;23-53/Leg,repealed,Decreto di recepimento delle norme risultanti dalla disciplina prevista dall'accordo sindacale di data 2 dicembre 1991 per l'area dirigenziale relativamente al triennio 1988-1990
@@ -693,6 +705,7 @@ decreto.presidente.provincia.provincia.trento:2005-05-16;11-41/Leg,live,"Regolam
 decreto.presidente.provincia.provincia.trento:2005-06-09;14-44/Leg,live,"Disposizioni regolamentari relative alle discariche di rifiuti, ai sensi dell'art. 11 della legge provinciale 15 dicembre 2004, n. 10"
 decreto.presidente.provincia.provincia.trento:2005-07-25;15-45/Leg,live,"Approvazione del regolamento concernente ""Disciplina degli istituti di formazione professionale provinciali (art. 10 della legge provinciale 3 settembre 1987, n. 21)"""
 decreto.presidente.provincia.provincia.trento:2005-09-29;18-48/Leg,live,"Regolamento di contabilità di cui all'articolo 78 ter della legge provinciale 14 settembre 1979, n. 7 e s.m. (Norme in materia di bilancio e di contabilità generale della Provincia autonoma di Trento)"
+decreto.presidente.provincia.provincia.trento:2005-11-09;21-51/Leg,live,"Regolamento recante disposizioni di attuazione della legge regionale 18 febbraio 2005, n. 1 (Pacchetto famiglia e previdenza sociale) e del relativo regolamento regionale di esecuzione emanato con decreto del Presidente della Regione 4 giugno 2008, n. 3/L"
 decreto.presidente.provincia.provincia.trento:2005-12-30;23-53/Leg,live,"Disposizioni regolamentari di attuazione dell'articolo 156 bis della legge provinciale 5 settembre 1991, n. 22 (Ordinamento urbanistico e tutela del territorio)"
 decreto.presidente.provincia.provincia.trento:2006-01-25;2-55/Leg,live,"Regolamento di esecuzione degli articoli 6 e 7 della legge provinciale 17 marzo 1988, n. 9 (Disciplina delle agenzie di viaggio e turismo)"
 decreto.presidente.provincia.provincia.trento:2006-04-06;6-59/Leg,live,"Regolamento di esecuzione della legge provinciale 14 giugno 2005, n. 6 (Nuova disciplina dell'amministrazione dei beni di uso civico)"
@@ -733,6 +746,10 @@ decreto.presidente.provincia.provincia.trento:2010-06-28;17-49/Leg,live,"Regolam
 decreto.presidente.provincia.provincia.trento:2010-07-13;18-50/Leg,repealed,"Disposizioni regolamentari di attuazione della legge provinciale 4 marzo 2008, n. 1 (Pianificazione urbanistica e governo del territorio)"
 decreto.presidente.provincia.provincia.trento:2010-07-13;19-51/Leg,live,"Approvazione del regolamento in materia di autorizzazione delle scuole nautiche, ai sensi dell'articolo 42 del decreto ministeriale di data 29 luglio 2008, n. 146 (Regolamento di attuazione dell'art. 65 del decreto legislativo di data 18 luglio 2005, n. 171 recante il codice della nautica da diporto"
 decreto.presidente.provincia.provincia.trento:2010-10-07;22-54/Leg,live,"Regolamento sulla valutazione periodica e annuale degli apprendimenti e della capacità relazionale degli studenti nonché sui passaggi tra percorsi del secondo ciclo (articoli 59 e 60, comma 1, della legge provinciale 7 agosto 2006, n. 5)"
+decreto.presidente.provincia.provincia.trento:2011-03-11;3-61/Leg,live,"Regolamento concernente ""Disciplina del museo Castello del Buonconsiglio, monumenti e collezioni provinciali"" (articolo 25 della L.P. 3 ottobre 2007 n. 15 (legge provinciale sulle attività culturali)"
+decreto.presidente.provincia.provincia.trento:2011-03-11;4-62/Leg,live,"Regolamento concernente ""Disciplina del Museo delle scienze"" (articolo 25 della L.P. 3 ottobre 2007 n. 15 (legge provinciale sulle attività culturali)"
+decreto.presidente.provincia.provincia.trento:2011-03-11;5-63/Leg,live,"Regolamento concernente ""Disciplina del Museo degli usi e costumi della gente trentina"" (articolo 25 della L.P. 3 ottobre 2007 n. 15 (legge provinciale sulle attività culturali)"
+decreto.presidente.provincia.provincia.trento:2011-03-11;6-64/Leg,live,"Regolamento concernente ""Disciplina del Museo d'arte moderna e contemporanea - MART"" (articolo 25 della L.P. 3 ottobre 2007 n. 15 (legge provinciale sulle attività culturali)"
 decreto.presidente.provincia.provincia.trento:2011-12-12;17-75/Leg,live,"Regolamento in materia di edilizia abitativa pubblica (legge provinciale 7 novembre 2005, n. 15 ""Disposizioni in materia di politica provinciale della casa e modificazioni della legge provinciale 13 novembre 1992,n. 21 (Disciplina degli interventi provinciali in materia di edilizia abitativa)"", arti"
 decreto.presidente.provincia.provincia.trento:2012-05-11;9-84/Leg,live,"Regolamento di attuazione della legge provinciale 10 settembre 1993, n. 26 concernente ""Norme in materia di lavori pubblici di interesse provinciale e per la trasparenza negli appalti"" e di altre norme provinciali in materia di lavori pubblici"
 decreto.presidente.provincia.provincia.trento:2012-09-11;18-93/Leg,live,"Regolamento di esecuzione del capo IV ""Distributori di carburante"" della legge provinciale 30 luglio 2010, n. 17 ""Disciplina dell'attività commerciale"""
@@ -770,11 +787,22 @@ decreto.presidente.provincia.provincia.trento:2023-08-16;20-96/Leg,live,"Capitol
 decreto.presidente.provincia.provincia.trento:2024-06-17;8-14/Leg,live,"Modificazione al decreto del Presidente della Provincia 12 dicembre 2011, n. 17-75/Leg ""Regolamento in materia di edilizia abitativa pubblica (legge provinciale 7 novembre 2005, n. 15 ""Disposizioni in materia di politica provinciale della casa e modificazioni della legge provinciale 13 novembre 1992"
 decreto.presidente.provincia.provincia.trento:2024-09-09;14-20/Leg,live,"Quinto regolamento stralcio di attuazione dell'articolo 38, comma 4, della legge provinciale 16 giugno 2006, n. 3 (Norme in materia di governo dell'autonomia del Trentino), concernente la disciplina degli organi collegiali"
 decreto.presidente.provincia.provincia.trento:2026-11-09;64,live,"Regolamento di attuazione dell'articolo 40 ter 1 della legge provinciale 30 novembre 1992, n. 23 (Principi per la democratizzazione, la semplificazione e la partecipazione all'azione amministrativa provinciale e norme in materia di procedimento amministrativo) concernente l'addestramento di modelli "
+decreto:1991-10-18;427,repealed,Regolamento per la profilassi della peste suina classica.
+decreto:1992-11-12;542,live,Regolamento recante i criteri di valutazione delle caratteristiche delle acque minerali naturali.
+decreto:1993-06-04;248,repealed,"Regolamento di esecuzione della legge 28 marzo 1991, n. 112, concernente norme in materia di commercio su aree pubbliche."
+decreto:1994-01-13;172,repealed,"Regolamento di esecuzione della legge 15 gennaio 1991, n. 30, recante: ""Disciplina della riproduzione animale""."
+decreto:1994-12-13;764,repealed,Regolamento recante nuovi criteri ((per l'erogazione del contributo al finanziamento degli istituti)) di patronato e di assistenza sociale.
+decreto:1996-09-17;561,live,"Regolamento concernente modificazioni al decreto ministeriale 4 agosto 1988, n. 375, contenente il regolamento di esecuzione della legge 11 giugno 1971, n. 426, sulla disciplina del commercio."
+decreto:1998-08-04;400,live,Regolamento generale recante norme per le funicolari aeree e terrestri in servizio pubblico destinate al trasporto di persone.
+decreto:1998-12-30;516,repealed,"Regolamento recante norme per la determinazione dei requisiti di professionalita' e di onorabilita' dei soggetti che svolgono funzioni di amministrazione, direzione e controllo presso gli intermediari finanziari, ai sensi dell'articolo 109 del decreto legislativo 1 settembre 1993, n. 385."
+decreto:2001-05-16;293,repealed,"Regolamento di attuazione della direttiva 96/82/CE, relativa al controllo dei pericoli di incidenti rilevanti connessi con determinate sostanze pericolose."
+decreto:2003-06-12;185,repeal-listed,"Regolamento recante norme tecniche per il riutilizzo delle acque reflue in attuazione dell'articolo 26, comma 2, del decreto legislativo 11 maggio 1999, n. 152."
 legge.costituzionale:1948-02-26;3,live,Statuto speciale per la Sardegna.
 legge.costituzionale:1948-02-26;5,live,Statuto speciale per il Trentino-Alto Adige.
 legge.costituzionale:1963-01-31;1,live,Statuto speciale della Regione Friuli-Venezia Giulia.
 legge.provinciale.provincia.bolzano:1988-05-11;17,,Concessione di mutui ad imprese per favorire la mobilita'.
 legge.provinciale.provincia.bolzano:1988-08-10;29,,Concessione di contributi per il miglioramento qualitativo di esercizi affittacamere.
+legge.provinciale.provincia.bolzano:1988-08-11;30,,Norme per l'accesso alle varie qualifiche del ruolo speciale dei servizi antincendi e modifiche agli organici - Istituzione dell'Ufficio Protezione Civile.
 legge.provinciale.provincia.bolzano:1988-08-23;38,,Disciplina dei musei e provvidenze per il loro sviluppo.
 legge.provinciale.provincia.bolzano:1988-10-27;41,,Riorganizzazione dei servizi di tutela dell'ambiente e del lavoro.
 legge.provinciale.provincia.bolzano:1988-11-14;45,,Cessione in proprieta' degli alloggi dell'Istituto per l'edilizia abitativa agevolata.
@@ -794,6 +822,7 @@ legge.provinciale.provincia.bolzano:2001-02-19;5,,Ordinamento della professione 
 legge.provinciale.provincia.bolzano:2001-03-05;7,,Riordinamento del servizio sanitario provinciale.
 legge.provinciale.provincia.bolzano:2001-11-05;11,,"Riordino dell'Istituto zooprofilattico sperimentale delle venezie (Regione del Veneto, Regione autonoma Friuli-Venezia Giulia e province autonome di Bolzano e Trento)."
 legge.provinciale.provincia.bolzano:2001-11-28;17,,Leggi sui masi chiusi.
+legge.provinciale.provincia.bolzano:2002-01-29;2,,Provvedimenti per l'adozione di minori in provincia di Bolzano.
 legge.provinciale.provincia.bolzano:2002-02-20;3,,Disciplina delle agenzie di viaggio e turismo.
 legge.provinciale.provincia.bolzano:2002-05-21;7,,Disposizioni per favorire il superamento o l'eliminazione delle barriere architettoniche.
 legge.provinciale.provincia.bolzano:2002-06-18;8,,Disposizioni sulle acque.
@@ -825,6 +854,7 @@ legge.provinciale.provincia.trento:1956-10-26;16,repealed,Disposizioni sul tratt
 legge.provinciale.provincia.trento:1957-08-09;4,repealed,"Riforma e miglioramento del trattamento di quiescenza dei medici condotti, loro vedove ed orfani, già iscritti al fondo pensioni medici comunali della Venezia Tridentina, istituito con legge tirolese 27 dicembre 1909 B.L.P. n. 4, ex 1910"
 legge.provinciale.provincia.trento:1958-01-20;4,live,"Compensi ai componenti delle commissioni, consigli e comitati, comunque denominati, istituiti presso la Provincia di Trento"
 legge.provinciale.provincia.trento:1959-07-04;9,repealed,Provvedimenti a favore dell'istruzione professionale
+legge.provinciale.provincia.trento:1960-10-28;12,live,Ordinamento delle Regole di Spinale e Manez
 legge.provinciale.provincia.trento:1962-05-02;7,repealed,Trattamento di missione al personale della Provincia di Trento
 legge.provinciale.provincia.trento:1962-08-29;11,repealed,Istituzione dell'Istituto trentino di cultura
 legge.provinciale.provincia.trento:1962-08-29;9,repealed,"Modifica della legge provinciale 9 agosto 1957, n. 4 concernente il trattamento di quiescenza dei medici condotti, loro vedove e loro orfani, già iscritti al fondo pensioni medici comunali della Venezia Tridentina istituito con legge tirolese 27 dicembre 1909, B.L.P. n. 4, ex 1910"
@@ -1280,6 +1310,7 @@ legge.regionale.abruzzo:1988-05-10;42,,"Conferma della vigente classificazione p
 legge.regionale.abruzzo:1988-06-29;52,,"Modifiche ed integrazioni alla legge regionale 11 settembre 1986, n. 55 recante norme per l'assegnazione degli alloggi di edilizia residenziale pubblica e per la determinazione dei relativi canoni di locazione."
 legge.regionale.abruzzo:1988-07-28;57,,"Ulteriori modifiche e integrazioni alla legge regionale 26 luglio 1983, n. 54, e successive modifiche e integrazioni."
 legge.regionale.abruzzo:1988-11-17;91,,"Norme sull'applicazione dell'art. 11 della legge 30 dicembre 1971, n. 1204, per la tutela delle lavoratrici madri."
+legge.regionale.abruzzo:1988-12-28;101,,"Norme integrative alle disposizioni di cui alle leggi regionali 5 dicembre 1979, n. 63 e 27 agosto 1982, n. 63, in materia di Formazione Professionale."
 legge.regionale.abruzzo:1989-02-14;15,,Norme per l'organizzazione e la gestione di interventi e servizi socio-assistenziali in favore di minori.
 legge.regionale.abruzzo:1989-05-31;44,,Norme per lo sviluppo dell'agricoltura e della forestazione nella regione Abruzzo nel biennio 1989-90.
 legge.regionale.abruzzo:1989-06-13;47,,Assegnazione di contributi in conto capitale ai Comuni per la esecuzione di opere pubbliche.
@@ -1288,6 +1319,7 @@ legge.regionale.abruzzo:1989-07-13;52,,"Norme per l'esercizio dei poteri di cont
 legge.regionale.abruzzo:1989-08-04;64,,Erogazione di anticipazione a favore degli allevatori degli indennizzi per l'abbattimento di animali colpiti da malattie infettive.
 legge.regionale.abruzzo:1989-09-14;85,,Norme sulla disciplina delle case di cura private.
 legge.regionale.abruzzo:1989-09-26;86,,Piano regionale di risanamento delle acque.
+legge.regionale.abruzzo:1989-10-24;90,,Norme risultanti dalla disciplina prevista dall'accordo intercompartimentale relativo al triennio 1988-1990. Personale regionale.
 legge.regionale.abruzzo:1989-12-12;100,,Interventi regionali per la difesa dell'ambiente per l'anno 1989.
 legge.regionale.abruzzo:1989-12-14;105,,"Svolgimento di attivita' di cooperazione allo sviluppo nei paesi in via di sviluppo, da parte della regione Abruzzo."
 legge.regionale.abruzzo:1990-02-13;10,,Interventi a favore dei cittadini abruzzesi che vivono all'estero e dei cittadini extracomunitari che vivono in Abruzzo.
@@ -1575,6 +1607,7 @@ legge.regionale.basilicata:1977-01-24;6,live,INTERVENTI IN FAVORE DEL CONSORZIO 
 legge.regionale.basilicata:1977-01-24;7,live,ISTITUZIONE DEI CONSULTORI FAMILIARI
 legge.regionale.basilicata:1977-02-08;10,live,NORME PER L'ACCELERAZIONE E LO SNELLIMENTO DELLE PROCEDURE - DELEGA DI FUNZIONI
 legge.regionale.basilicata:1977-04-04;13,live,MODIFICHE ED INTEGRAZIONI ALLA L.R. N. 16 DEL 25- 7- 1974
+legge.regionale.basilicata:1977-05-05;15,live,TRATTAMENTO ECONOMICO DI MISSIONE PER I DIPENDENTI REGIONALI
 legge.regionale.basilicata:1977-05-05;16,repealed,ORGANIZZAZIONE DEI SERVIZI E DELLE ATTIVITA’ CULTURALI. RIESAME
 legge.regionale.basilicata:1977-06-14;20,repealed,COSTRUZIONE E AMPLIAMENTO DI IMPIANTI DESTINATI ALLE ATTIVITÀ SPORTIVE
 legge.regionale.basilicata:1977-07-07;23,live,INTERVENTI IN FAVORE DELL'ENTE DI SVILUPPO PER FACILITARE L'ESECUZIONE DEI PIANI FEOGA DI RISTRUTTURAZIONE VITICOLA
@@ -1587,6 +1620,7 @@ legge.regionale.basilicata:1977-11-22;43,live,MODIFICHE ALLA LR 25- 7- 77 N. 26 
 legge.regionale.basilicata:1977-12-16;48,live,CONCESSIONE DI CONTRIBUTI ALLE IMPRESE DI TRASPORTO ESERCENTI AUTOSERVIZI DI LINEA DI INTERESSE REGIONALE
 legge.regionale.basilicata:1978-01-16;3,repealed,ISTITUZIONE DEL PARCO STORICO-NATURALE DELLE CHIESE RUPESTRI DI MATERA
 legge.regionale.basilicata:1978-02-03;7,repealed,PROCEDURE DELLA PROGRAMMAZIONE REGIONALE
+legge.regionale.basilicata:1978-02-03;9,repealed,"MODIFICHE ALLA L.R. 4-5-73, N. 10, RECANTE NORME SULLA DISCIPLINA DELLA FUNZIONE DI CONTROLLO SUGLI ATTI DEGLI ENTI LOCALI"
 legge.regionale.basilicata:1978-03-08;11,live,INTERVENTI PER OPERE DI PARTICOLARE INTERESSE TURISTICO
 legge.regionale.basilicata:1978-03-08;12,repealed,INTERVENTI CONTRIBUTIVI PER FAVORIRE LA RAZIONALIZZAZIONE DEL SETTORE DISTRIBUTIVO
 legge.regionale.basilicata:1978-03-28;15,live,DISCIPLINA E DELEGA DELLE FUNZIONI INERENTI ALL'APPLICAZIONE DELLE SANZIONI AMMINISTRATIVE DI COMPETENZA REGIONALE
@@ -1600,13 +1634,17 @@ legge.regionale.basilicata:1978-07-28;33,repealed,ISTITUZIONE DELL' AZIENDA PER 
 legge.regionale.basilicata:1978-08-12;34,repealed,MUTUI A TASSO AGEVOLATO PER LO SVILUPPO DELLA PROPRIETÀ DIRETTO-COLTIVATRICE (1)
 legge.regionale.basilicata:1978-08-18;37,live,"INTEGRAZIONE E MODIFICHE ALLA LEGGE REGIONALE 8 FEBBRAIO 1977, N. 10 RECANTE NORME PER L'ACCELERAZIONE E LO SNELLIMENTO DELLE PROCEDURE - DELEGA DI FUNZIONI"
 legge.regionale.basilicata:1978-08-18;38,live,FINANZIAMENTO PER L' EDILIZIA SCOLASTICA MINORE
+legge.regionale.basilicata:1978-09-01;39,live,SOPPRESSIONE DEI CONSORZI PROVINCIALI PER L' ISTRUZIONE TECNICA
 legge.regionale.basilicata:1978-11-15;48,repealed,INTEGRAZIONE ALLA LEGGE REGIONALE 25-7-1977 N. 26 ISTITUTIVA DELL’ESAB
 legge.regionale.basilicata:1978-11-23;50,repealed,INTERVENTI A FAVORE DELLA COOPERAZIONE E ISTITUZIONE DELLA CONSULTA REGIONALE
 legge.regionale.basilicata:1978-12-21;53,repealed,CRITERI PER LA DETERMINAZIONE DELL'ORARIO DI APERTURA E CHIUSURA DEI NEGOZI ED ESERCIZI PUBBLICI (16)
 legge.regionale.basilicata:1979-01-13;1,live,UNIFICAZIONE DEGLI ENTI OSPEDALIERI
+legge.regionale.basilicata:1979-03-05;7,live,RIDETERMINAZIONE DELLA MISURA DELLA INDENNITA' CHILOMETRICA E DEL TRATTAMENTO ECONOMICO DI MISSIONE PER I COMPONENTI DI ORGANISMI COLLEGIALI PREVISTI DA LEGGI REGIONALI
+legge.regionale.basilicata:1979-03-27;10,live,APPROVAZIONE DEL PIANO QUINQUENNALE DI SVILUPPO SOCIO - ECONOMICO DELLA COMUNITA' MONTANA DEL LAGONEGRESE
 legge.regionale.basilicata:1979-03-27;11,live,APPROVAZIONE DEL PIANO QUINQUENNALE DI SVILUPPO SOCIO-ECONOMICO DELLA COMUNITÀ MONTANA DEL MELANDRO
 legge.regionale.basilicata:1979-03-27;12,live,DISCIPLINA DELLA COLTIVAZIONE DI CAVE E TORBIERE E DI INERTI DEGLI ALVEI DEI CORSI D' ACQUA [1][2]
 legge.regionale.basilicata:1979-03-27;13,live,"NORME PER LA CONCESSIONE DI CONTRIBUTI DI GESTIONE, ADEGUAMENTO CONTRATTUALE E RINNOVO DEL PARCO AUTOBUS ALLE AZIENDE DI TRASPORTO ESERCENTI AUTOSERVIZI DI LINEA DI INTERESSE REGIONALE E LOCALE"
+legge.regionale.basilicata:1979-04-05;15,live,DETERMINAZIONE DEGLI AMBITI TERRITORIALI ADEGUATI ALLA GESTIONE DEI SERVIZI SOCIALI E SANITARI
 legge.regionale.basilicata:1979-06-04;18,live,"TRATTAMENTO ECONOMICO DI MISSIONE, DI TRASFERIMENTO DEL PERSONALE DELLA REGIONE"
 legge.regionale.basilicata:1979-06-20;19,live,"DELEGA ALLE COMUNITÀ MONTANE ED AL CONSORZIO DI COMUNI IN MATERIA DI MIGLIORAMENTO FONDIARIO, FORESTAZIONE E ASSISTENZA TECNICA"
 legge.regionale.basilicata:1979-06-20;20,live,ISTITUZIONE DEL CENTRO DI RIABILITAZIONE PSICO-MOTORIA DI ACERENZA
@@ -1640,6 +1678,7 @@ legge.regionale.basilicata:1980-05-21;37,repealed,DISCIPLINA DEI SERVIZI DI PUBB
 legge.regionale.basilicata:1980-05-21;39,live,"RIFINANZIAMENTO DELLA LEGGE REGIONALE 19 OTTOBRE 1973, N. 27, RECANTE NORME PER LA DELIMITAZIONE DELLE ZONE MONTANE E LA COSTITUZIONE DELLE COMUNITÀ MONTANE"
 legge.regionale.basilicata:1980-05-21;40,live,Norme sull'iniziativa popolare delle leggi regionali e del referendum abrogativo
 legge.regionale.basilicata:1980-05-22;42,repealed,TUTELA DELLA FLORA E DEI BIOTIPI IN BASILICATA
+legge.regionale.basilicata:1980-05-24;44,repealed,INTERVENTI PER LA COSTRUZIONE E RINNOVO DI STRUTTURE TURISTICHE SULL' INTERO TERRITORIO REGIONALE
 legge.regionale.basilicata:1980-05-24;45,live,PROVVEDIMENTI PER FAVORIRE IL CONTENIMENTO DEI CONSUMI ENERGETICI E PER LO SVILUPPO TECNOLOGICO IN AGRICOLTURA E NELL' EDILIZIA
 legge.regionale.basilicata:1980-05-29;47,live,"DENUNCIA DELLA QUANTITÀ E QUALITÀ DELLE ACQUE SCARICATE E DETERMINAZIONE DEI MASSIMALI RELATIVI ALLE TARIFFE PER I SERVIZI DI RACCOLTA, ALLONTANAMENTO, DEPURAZIONE E SCARICO DELLE ACQUE DI RIFIUTO, IN APPLICAZIONE DEGLI ARTT. 16 E 17 DELLA LEGGE 10 MAGGIO 1976, N. 319 E 25 DELLA LEGGE 24 DICEMBRE 19"
 legge.regionale.basilicata:1980-06-03;48,repealed,"NORME PER L' ATTUAZIONE DEL SERVIZIO UMA NELL' ESPLETAMENTO DELLE FUNZIONI TRASFERITE ALLA REGIONE IN ATTUAZIONE DEL DPR 24- 7- 1977, N. 616"
@@ -1744,6 +1783,7 @@ legge.regionale.basilicata:1988-02-17;5,live,DISCIPLINA DELLA SPESA DEL BILANCIO
 legge.regionale.basilicata:1988-03-08;8,repealed,NORME IN MATERIA DI POLIZIA LOCALE
 legge.regionale.basilicata:1988-03-08;9,repealed,INTERVENTI STRAORDINARI PER GLI ITINERARI DELLE NEVI
 legge.regionale.basilicata:1988-03-14;11,repealed,DISCIPLINA DELLA FUNZIONE DI CONTROLLO SUGLI ATTI DEGLI ENTI LOCALI E STRUMENTALI. NORME PER IL FUNZIONAMENTO DELL'ORGANO DI CONTROLLO
+legge.regionale.basilicata:1988-03-31;13,live,"MODIFICHE ED INTEGRAZIONI ALLA L.R. 29 AGOSTO 1985, N. 32 CONCERNENTE: INTERVENTI STRAORDINARI DI SOSTEGNO ALL'OCCUPAZIONE GIOVANILE CON PARTICOLARE RIFERIMENTO ALLA PROMOZIONE DI UNA NUOVA IMPRENDITORIALITÀ, ALLO SCOPO DEL TERZIARIO QUALIFICATO ED ALLA ELEVAZIONE DELLA QUALITÀ DELLA VITA"
 legge.regionale.basilicata:1988-05-03;15,repealed,INTERVENTI A FAVORE DELL'APICOLTURA
 legge.regionale.basilicata:1988-05-03;17,repealed,INTERVENTI PER LA VALORIZZAZIONE DELL'ATTIVITÀ DI ACQUACOLTURA
 legge.regionale.basilicata:1988-05-18;21,live,RECEPIMENTO DELL'ACCORDO CONTRATTUALE PER IL TRIENNIO 1-1-85 – 31-12-87 CONCERNENTE IL PERSONALE DELLE REGIONI A STATUTO ORDINARIO
@@ -1755,6 +1795,7 @@ legge.regionale.basilicata:1988-08-11;30,live,NORME PER IL COMPLETAMENTO DEGLI O
 legge.regionale.basilicata:1988-09-05;34,repealed,DETERMINAZIONE DEL COSTO ECONOMICO STANDARDIZZATO DEI SERVIZI PUBBLICI DI TRASPORTO DI INTERESSE REGIONALE E LOCALE
 legge.regionale.basilicata:1988-11-22;40,live,FINANZIAMENTI P.I.M. BASILICATA
 legge.regionale.basilicata:1988-11-22;41,live,"PROROGA DEL TERMINE DI SCADENZA DELLA L.R. 6 GENNAIO 1983, N. 5 - NORME PROVVISORIE SUL DIRITTO ALLO STUDIO UNIVERSITARIO"
+legge.regionale.basilicata:1988-11-28;42,live,"MODIFICHE ED INTEGRAZIONI ALLA LEGGE REGIONALE 29- 8- 1985, N. 32"
 legge.regionale.basilicata:1989-01-24;2,live,"FINANZIAMENTO DELLE SPESE DI PROGETTAZIONE DELLE OPERE PUBBLICHE DA REALIZZARE NELL'AMBITO DELLA LEGGE 1-3-1986, N. 64 ED ALTRI INTERVENTI STATALI E COMUNITARI"
 legge.regionale.basilicata:1989-01-24;5,live,BILANCIO DI PREVISIONE PER L'ESERCIZIO FINANZIARIO 1989
 legge.regionale.basilicata:1989-02-24;6,repealed,INTERVENTI CONTRIBUTIVI IN FAVORE DELLE ORGANIZZAZIONI PROFESSIONALI REGIONALI DEGLI IMPRENDITORI AGRICOLI
@@ -1772,6 +1813,7 @@ legge.regionale.basilicata:1990-02-21;4,live,DISCIPLINA E NORME DI CONTENIMENTO 
 legge.regionale.basilicata:1990-02-21;6,live,PROVVIDENZE PER I LAVORATORI LUCANI ALL'ESTERO ED ISTITUZIONE DELLA COMMISSIONE REGIONALE DEI LUCANI ALL'ESTERO E DELLA COMMISSIONE REGIONALE DEI LAVORATORI EXTRACOMUNITARI IN BASILICATA
 legge.regionale.basilicata:1990-03-02;7,repealed,ORDINAMENTO E DISCIPLINA DEL SISTEMA FORMATIVO REGIONALE (1)
 legge.regionale.basilicata:1990-04-12;14,repealed,PIANO SANITARIO REGIONALE PER IL TRIENNIO 1990-1992
+legge.regionale.basilicata:1990-04-24;20,live,FRUIZIONE DEGLI INTERVENTI DI CUI ALLA LR 18- 12- 1989 N. 34 DA PARTE DEGLI STUDENTI DEGLI ISTITUTI SUPERIORI DELLA BASILICATA
 legge.regionale.basilicata:1990-04-24;21,live,"PROCEDURE PER L'INQUADRAMENTO NEL RUOLO REGIONALE DEL PERSONALE IN SERVIZIO PRESSO IL COLLEGIO SCUOLA DI METAPONTO. ABROGAZIONE ULTIMO COMMA ART. 28 L.R. 6 GIUGNO 1986, N. 9"
 legge.regionale.basilicata:1990-04-24;23,live,NORME PER L' ULTERIORE SNELLIMENTO DELLE PROCEDURE E DISPOSIZIONI VARIE IN MATERIA DI OPERE PUBBLICHE
 legge.regionale.basilicata:1990-04-24;25,live,"NORME CONCERNENTI LE FUNZIONI RELATIVE ALLA PROGETTAZIONE, COSTRUZIONE, ESERCIZIO E VIGILANZA DEGLI SBARRAMENTI E RELATIVI BACINI DI ACCUMULO CHE NON SUPERANO I 10 MT. DI ALTEZZA E CHE DETERMINANO UN INVASO INFERIORE A 100.000 METRI CUBI"
@@ -1781,6 +1823,7 @@ legge.regionale.basilicata:1990-08-10;28,live,APPROVAZIONE DELL' ACCORDO CONTRAT
 legge.regionale.basilicata:1990-10-27;30,live,"NORME PER L'ORGANIZZAZIONE DEGLI UFFICI E LA DOTAZIONE ORGANICA DELL'E.R.G.A.L., ISTITUITO CON LA LEGGE REGIONALE 23 DICEMBRE 1986, N. 29"
 legge.regionale.basilicata:1990-11-07;31,live,CRITERI PER LA DETERMINAZIONE DEGLI ORARI DI APERTURA E CHIUSURA DI ESERCIZI CHE ESPLICANO ATTIVITA' DI TRATTENIMENTO E SVAGO IN APPLICAZIONE DEL DPCM 25 MAGGIO 1990
 legge.regionale.basilicata:1990-12-03;33,live,RISCOSSIONE COATTIVA DEI TRIBUTI E DI ALTRE ENTRATE REGIONALI
+legge.regionale.basilicata:1990-12-24;36,live,"MODIFICHE ED INTEGRAZIONI ALLA LR 29 AGOSTO 1985, N. 32, MODIFICATA CON LLRR N. 13 DEL 31 MARZO 1988 E N. 42 DEL 28 NOVEMBRE 1988, AVENTE AD OGGETTO ""INTERVENTI STRAORDINARI DI SOSTEGNO ALL' OCCUPAZIONE GIOVANILE, CON PARTICOLARE RIFERIMENTO ALLA PROMOZIONE DI UNA NUOVA IMPRENDITORIALITÀ , ALLO SVIL"
 legge.regionale.basilicata:1990-12-28;38,live,ISTITUZIONE DEL DIPARTIMENTO AMBIENTE
 legge.regionale.basilicata:1991-01-21;1,live,DISCIPLINA DELLA INIZIATIVA DEI COMUNI PER LA REVISIONE DELLE CIRCOSCRIZIONI PROVINCIALI E PER LA ISTITUZIONE DI NUOVE PROVINCE
 legge.regionale.basilicata:1991-02-18;4,live,DISCIPLINA E NORME DI CONTENIMENTO DELLA SPESA DEL BILANCIO PER L'ESERCIZIO 1991
@@ -1837,6 +1880,7 @@ legge.regionale.basilicata:1995-01-09;2,repealed,NORME PER LA PROTEZIONE DELLA F
 legge.regionale.basilicata:1995-01-16;3,live,"MODIFICA ALLA L.R. 2 SETTEMBRE 1993, N. 52 DISPOSIZIONI PER L' ACCELERAZIONE E LA TRASPARENZA DEL PROCEDIMENTO DI APPALTO DI OPERE E LAVORI PUBBLICI"
 legge.regionale.basilicata:1995-01-16;4,live,PUBBLICAZIONE DI ATTI AMMINISTRATIVI DI COMPETENZA REGIONALE CONCERNENTE LE PICCOLE DERIVAZIONI D’ACQUA
 legge.regionale.basilicata:1995-01-16;7,repealed,"Integrazione all'art. 4 della L.R. 13 giugno 1994, n. 20 - Istituzione dell'Osservatorio regionale del mercato del lavoro e delle attività produttive"
+legge.regionale.basilicata:1995-01-23;12,repealed,COSTITUZIONE DI UN FONDO DI SOLIDARIETÀ PER INTERVENTI UMANITARI A FAVORE DI POPOLAZIONI DI PAESI IN VIA DI SVILUPPO
 legge.regionale.basilicata:1995-01-23;14,live,INTERVENTI PER IL POTENZIAMENTO E LA RIQUALIFICAZIONE DEI SERVIZI TURISTICI DEL LITORALE JONICO
 legge.regionale.basilicata:1995-02-20;16,repealed,INCENTIVAZIONE PER LA CERTIFICAZIONE DEI BENI E SERVIZI E PER FAVORIRE IL RICONOSCIMENTO E LO SVILUPPO DEI LABORATORI DI PROVA
 legge.regionale.basilicata:1995-02-20;18,live,DISCIPLINA E NORME DI CONTENIMENTO DELLA SPESA DEL BILANCIO DI PREVISIONE PER L'ESERCIZIO 1995
@@ -1908,6 +1952,7 @@ legge.regionale.basilicata:1997-07-02;31,live,Norme per la realizzazione di un p
 legge.regionale.basilicata:1997-07-08;32,live,Norme attuative della sperimentazione gestionale fra il centro di riferimento oncologico regionale e l'Istituto nazionale tumori di Milano dell'ospedale oncologico di Rionero in Vulture
 legge.regionale.basilicata:1997-07-25;33,repealed,ISTITUZIONE DELL' OSSERVATORIO REGIONALE DELL' ARTIGIANATO [1]
 legge.regionale.basilicata:1997-08-06;38,live,NORME PER L'ESERCIZIO DELLE FUNZIONI REGIONALI IN MATERIA DI DIFESA DEL TERRITORIO DAL RISCHIO SISMICO
+legge.regionale.basilicata:1997-08-06;41,live,VARIAZIONE AL BILANCIO DI PREVISIONE PER L' ESERCIZIO FINANZIARIO 1997
 legge.regionale.basilicata:1997-09-03;43,live,Assestamento al bilancio di previsione per l'esercizio finanziario 1997
 legge.regionale.basilicata:1997-09-03;45,live,"Modifiche ed integrazioni alle leggi regionali 10/7/1981, n. 19 e 9/9/1991 n. 18 in materia di trasporto pubblico locale"
 legge.regionale.basilicata:1997-11-24;46,live,"Modifiche agli artt. 12 e 15 della legge regionale 24 giugno 1996, n. 29"
@@ -1943,6 +1988,7 @@ legge.regionale.basilicata:1999-03-01;5,live,Bilancio di previsione per l'eserci
 legge.regionale.basilicata:1999-03-01;6,live,APPROVAZIONE BILANCI DI PREVISIONE PER L'ESERCIZIO FINANZIARIO 1999 DEGLI ENTI DIPENDENTI DALLA REGIONE
 legge.regionale.basilicata:1999-03-08;7,live,"Conferimento di funzioni e compiti amministrativi al sistema delle autonomie locali e funzionali in attuazione del decreto legislativo 31 marzo 1998, n. 112"
 legge.regionale.basilicata:1999-03-29;8,live,DISCIPLINA DELLE ATTIVITÀ DI ORGANIZZAZIONE ED INTERMEDIAZIONE DI VIAGGI E TURISMO
+legge.regionale.basilicata:1999-04-27;15,live,"Modifiche alla L.R. 8 settembre 1998, n. 29 - Norme in materia di politiche regionali per il lavoro e servizi integrati per l'impiego"
 legge.regionale.basilicata:1999-07-20;19,live,Disciplina del commercio al dettaglio su aree private in sede fissa e su aree pubbliche
 legge.regionale.basilicata:1999-08-03;20,live,Modifica alla L.R. n. 18/1994 - Sostegno alla costruzione e manutenzione di impianti sportivi ed alle attività fisico-motorie
 legge.regionale.basilicata:1999-08-03;21,live,SISTEMA SANITARIO REGIONALE DELL'EMERGENZA/URGENZA (1)
@@ -2000,6 +2046,7 @@ legge.regionale.basilicata:2001-11-21;40,live,ABROGAZIONE DI LEGGI REGIONALI IN 
 legge.regionale.basilicata:2001-11-21;41,live,ACCELERAZIONE DEI PAGAMENTI PER INTERVENTI ELETTI AI FINANZIAMENTI COMUNITARI
 legge.regionale.basilicata:2002-01-04;4,live,Disciplina dei regimi regionali di aiuto
 legge.regionale.basilicata:2002-01-04;8,live,RECUPERO DEI SOTTOTETTI E DEI LOCALI SEMINTERRATI ED INTERRATI ESISTENTI
+legge.regionale.basilicata:2002-01-18;9,live,"Modifiche ed integrazioni alla L.R. 7.12.2000 n. 60, come modificata dalle leggi regionali 22/5/2001 n. 23 e 6/9/2001 n.35"
 legge.regionale.basilicata:2002-01-31;10,live,DISCIPLINA DEL BILANCIO DI PREVISIONE E NORME DI CONTENIMENTO E DI RAZIONALIZZAZIONE DELLA SPESA PER L'ESERCIZIO 2002
 legge.regionale.basilicata:2002-05-03;16,repealed,DISCIPLINA GENERALE DEGLI INTERVENTI IN FAVORE DEI LUCANI NEL MONDO [1]
 legge.regionale.basilicata:2002-05-20;18,live,"""Disposizioni per la precauzione in materia alimentare e per la coltivazione, l'allevamento, la sperimentazione e la commercializzazione di organismi modificati e di prodotti da essi derivati. Norme per la produzione dei prodotti biologici, tipici e tradizionali nelle mense pubbliche"""
@@ -2897,6 +2944,7 @@ legge.regionale.campania:1974-07-15;25,repealed,Modifiche alla legge regionale n
 legge.regionale.campania:1974-08-09;35,live,Sovvenzioni a favore delle Associazioni professionali dei coltivatori diretti e dei loro istituti di patronato
 legge.regionale.campania:1974-08-20;42,repealed,Finanziamento del programma di interventi per la balneazione 1974.
 legge.regionale.campania:1974-09-09;52,repealed,"Modifiche alla Legge regionale 16 marzo 1974, n. 11, concernente: «prima normativa sullo stato giuridico e sul trattamento economico del personale dipendente della Regione Campania"
+legge.regionale.campania:1974-11-09;59,live,Provvedimenti contro la diffusione delle malattie infettive dell'uomo
 legge.regionale.campania:1975-01-13;2,repealed,Norme per l'attuazione del diritto allo studio
 legge.regionale.campania:1975-04-01;13,repealed,Disciplina dei mercati all'ingrosso
 legge.regionale.campania:1975-05-14;29,repealed,Norme sull'ordinamento amministrativo della Regione
@@ -2937,6 +2985,7 @@ legge.regionale.campania:1979-01-18;3,repealed,Autorizzazione all'esercizio prov
 legge.regionale.campania:1979-01-23;6,live,Disciplina delle tasse sulle concessioni regionali
 legge.regionale.campania:1979-02-07;11,live,Istituzione dei Centri dei Servizi Culturali e Sociali della Regione Campania
 legge.regionale.campania:1979-02-07;14,repealed,"Interventi regionali nel quinquennio 1976-80 in materia di industria alberghiera ed impianti turistici complementari, ai sensi della legge 2 maggio 1976, n. 183"
+legge.regionale.campania:1979-05-04;21,repealed,Trattamento di missione del personale della Regione Campania
 legge.regionale.campania:1979-05-04;24,repealed,"Modifiche ed integrazioni alla Legge regionale 31 agosto 1973, n. 16 recante norme sulla previdenza dei consiglieri della Regione Campania"
 legge.regionale.campania:1979-05-04;27,repealed,Delega in materia di economia e bonifica montana e difesa del suolo
 legge.regionale.campania:1979-05-29;30,live,Formazione del personale tecnico - parasanitario
@@ -2979,6 +3028,7 @@ legge.regionale.campania:1982-01-25;8,repealed,Indennità di presenza ai membri 
 legge.regionale.campania:1982-02-23;10,live,"Indirizzi programmatici e direttive fondamentali per l'esercizio delle deleghe e sub - deleghe ai sensi dell' art. 1 della legge regionale 1 settembre 1981, n. 65: ""Tutela dei beni ambientali"
 legge.regionale.campania:1982-03-20;14,live,"Indirizzi programmatici e direttive fondamentali relative all' esercizio delle funzioni delegate in materia di urbanistica, ai sensi dell'art. 1 - II comma - della legge regionale 1° settembre 1981, n. 65"
 legge.regionale.campania:1982-03-20;17,live,Norme transitorie per le attività urbanistico - edilizie nei Comuni della Regione
+legge.regionale.campania:1982-04-22;24,repealed,Istituzione dell'Albo regionale degli operatori della formazione professionale
 legge.regionale.campania:1982-04-22;25,repealed,"Interventi a favore degli anziani - Modifiche alla legge regionale 30 aprile 1981, n. 29"
 legge.regionale.campania:1982-08-02;38,live,"Indirizzi e direttive fondamentali per l'esercizio delle funzioni delegate agli enti locali in materia di commercio ai sensi degli articoli 17 e 18 della legge regionale 29 maggio 1980, n. 54 integrata con legge regionale 1 settembre 1981, n. 65"
 legge.regionale.campania:1982-08-02;42,live,Provvedimenti per l'attuazione del programma agricolo regionale
@@ -3126,6 +3176,7 @@ legge.regionale.campania:1996-08-14;19,live,Norme in materia di utilizzo delle r
 legge.regionale.campania:1996-09-02;23,repealed,"Integrazioni e modifiche alla legge regionale 31 agosto 1993, n. 28, concernente gli interventi a sostegno di nuove iniziative imprenditoriali e produttive in favore dell'occupazione"
 legge.regionale.campania:1996-11-18;25,repealed,Istituzione dell'Agenzia regionale sanitaria
 legge.regionale.campania:1996-12-23;27,repealed,Variazione al bilancio di previsione della Regione Campania per l'anno finanziario 1996 e al bilancio pluriennale 1996/1998. Secondo provvedimento
+legge.regionale.campania:1997-01-21;5,live,Istituzione del Servizio di Telesoccorso – Telecontrollo
 legge.regionale.campania:1997-04-21;12,repealed,"Rideterminazione dell'organico del ruolo della giunta regionale. Norme di adeguamento al decreto legislativo 3 febbraio 1993, n. 29 articoli 30 e 31"
 legge.regionale.campania:1997-04-21;13,live,"Modifiche alla legge regionale 3 novembre 1994, n. 32 recante: ""Decreto legislativo 30 dicembre 1992, n. 502 e successive modifiche ed integrazioni, riordino del servizio sanitario regionale"". - Allegati ""A"" e ""C"""
 legge.regionale.campania:1997-05-21;14,repealed,Direttive per l'attuazione del servizio idrico integrato ai sensi della legge 5 gennaio 1994 n. 36
@@ -3364,6 +3415,7 @@ legge.regionale.emilia.romagna:1976-03-08;10,repealed,"INTERPRETAZIONE AUTENTICA
 legge.regionale.emilia.romagna:1976-04-27;19,live,RISTRUTTURAZIONE E RIQUALIFICAZIONE DEL SISTEMA PORTUALE DELL'EMILIA-ROMAGNA - PIANO REGIONALE DI COORDINAMENTO - ATTRIBUZIONE E DELEGA DI FUNZIONI AMMINISTRATIVE
 legge.regionale.emilia.romagna:1976-04-27;20,live,PROVVEDIMENTI STRAORDINARI PER IL COMPLETAMENTO DEL TRASFERIMENTO DELL'ABITATO DI SUCCISO (COMUNE DI RAMISETO) - DELEGA DELLE RELATIVE FUNZIONI AMMINISTRATIVE
 legge.regionale.emilia.romagna:1976-11-15;47,live,DISCIPLINA TRANSITORIA DEGLI INTERVENTI PER IL FINANZIAMENTO DI OPERE IDROIGIENICHE NEL TERRITORIO REGIONALE
+legge.regionale.emilia.romagna:1976-12-03;51,live,CONCESSIONE DI CONTRIBUTI A FAVORE DI COMUNI MINORI PER IL RIATTAMENTO DI EDIFICI DI LORO PROPRIETÀ DESTINATI AD ATTIVITÀ CIVICHE ED AMMINISTRATIVE
 legge.regionale.emilia.romagna:1976-12-30;57,repealed,INTERVENTO PROMOZIONALE PER LA REALIZZAZIONE DI UN TERMINAL MERCI IN COMUNE DI RAVENNA
 legge.regionale.emilia.romagna:1977-01-24;2,live,PROVVEDIMENTI PER LA SALVAGUARDIA DELLA FLORA REGIONALE - ISTITUZIONE DI UN FONDO REGIONALE PER LA CONSERVAZIONE DELLA NATURA - DISCIPLINA DELLA RACCOLTA DEI PRODOTTI DEL SOTTOBOSCO
 legge.regionale.emilia.romagna:1977-01-31;7,repealed,"TUTELA E VALORIZZAZIONE DEL PATRIMONIO STORICO, CULTURALE E POLITICO DELL'ANTIFASCISMO"
@@ -3373,6 +3425,7 @@ legge.regionale.emilia.romagna:1977-05-13;19,repealed,ISTITUZIONE DELL'ENTE REGI
 legge.regionale.emilia.romagna:1977-06-01;23,live,"DISTACCO DELLA FRAZIONE DI MONTEBELLO DAL COMUNE DI SOGLIANO AL RUBICONE E SUA AGGREGAZIONE AL COMUNE DI TORRIANA, IN PROVINCIA DI FORLÌ - CONSEGUENTE RETTIFICA DEL CONFINE FRA I COMUNI DI SOGLIANO AL RUBICONE E DI TORRIANA, IN PROVINCIA DI FORLÌ"
 legge.regionale.emilia.romagna:1977-07-06;31,repealed,NORME PER LA DISCIPLINA DELLA CONTABILITA' DELLA REGIONE EMILIA-ROMAGNA
 legge.regionale.emilia.romagna:1977-12-15;48,repealed,"AMMINISTRAZIONE, GESTIONE E ORGANIZZAZIONE DELL'ISTITUTO ZOOPROFILATTICO DELLA LOMBARDIA E DELL'EMILIA-ROMAGNA"
+legge.regionale.emilia.romagna:1977-12-15;49,live,COMPENSI E RIMBORSI SPETTANTI AI COMPONENTI DI ORGANI COLLEGIALI
 legge.regionale.emilia.romagna:1978-05-02;13,repealed,NUOVE NORME SULLE FUNZIONI REGIONALI IN MATRIA DI CAVE E TORBIERE
 legge.regionale.emilia.romagna:1978-08-31;39,live,"INTERVENTI PER LA RICERCA AMBIENTALE - NORME PER L'ESERCIZIO DELLA MOTONAVE REGIONALE ""DAPHNE"""
 legge.regionale.emilia.romagna:1978-12-07;47,repealed,TUTELA ED USO DEL TERRITORIO
@@ -3660,6 +3713,7 @@ legge.regionale.emilia.romagna:2002-06-24;12,live,"INTERVENTI REGIONALI PER LA C
 legge.regionale.emilia.romagna:2002-07-15;16,live,NORME PER IL RECUPERO DEGLI EDIFICI STORICO-ARTISTICI E LA PROMOZIONE DELLA QUALITÀ ARCHITETTONICA E PAESAGGISTICA DEL TERRITORIO
 legge.regionale.emilia.romagna:2002-08-01;17,live,INTERVENTI PER LA QUALIFICAZIONE DELLE STAZIONI INVERNALI E DEL SISTEMA SCIISTICO DELLA REGIONE EMILIA-ROMAGNA
 legge.regionale.emilia.romagna:2002-08-01;18,live,"LEGGE FINANZIARIA REGIONALE ADOTTATA A NORMA DELL'ART. 40 DELLA L.R. 15 NOVEMBRE 2001, N. 40 IN COINCIDENZA CON L'APPROVAZIONE DELLA LEGGE DI ASSESTAMENTO DEL BILANCIO DI PREVISIONE PER L'ESERCIZIO FINANZIARIO 2002 E DEL BILANCIO PLURIENNALE 2002-2004. PRIMO PROVVEDIMENTO GENERALE DI VARIAZIONE"
+legge.regionale.emilia.romagna:2002-08-01;19,live,"ASSESTAMENTO DEL BILANCIO DI PREVISIONE DELLA REGIONE EMILIA- ROMAGNA PER L'ESERCIZIO FINANZIARIO 2002 E DEL BILANCIO PLURIENNALE 2002-2004 A NORMA DELL'ART. 30 DELLA L.R. 15 NOVEMBRE 2001, N. 40. PRIMO PROVVEDIMENTO GENERALE DI VARIAZIONE"
 legge.regionale.emilia.romagna:2002-08-01;21,repealed,PROROGA DEGLI ORGANI AMMINISTRATIVI DEI CONSORZI DI BONIFICA
 legge.regionale.emilia.romagna:2002-10-31;26,live,RENDICONTO GENERALE DELLA REGIONE EMILIA-ROMAGNA PER L'ESERCIZIO FINANZIARIO 2001
 legge.regionale.emilia.romagna:2002-11-04;29,live,NORME PER L'ORIENTAMENTO DEI CONSUMI E L'EDUCAZIONE ALIMENTARE E PER LA QUALIFICAZIONE DEI SERVIZI DI RISTORAZIONE COLLETTIVA
@@ -4216,6 +4270,7 @@ legge.regionale.lazio:1978-08-07;38,repealed,Finanziamenti per interventi urgent
 legge.regionale.lazio:1978-08-17;45,live,Provvedimenti per la creazione di un sistema di campeggi nel Lazio.
 legge.regionale.lazio:1978-08-26;48,repealed,Individuazione dei settori e del numero degli uffici costituenti le strutture regionali.
 legge.regionale.lazio:1978-09-12;53,repealed,"Finanziamento del progetto di intervento denominato ""Isole Pontine""."
+legge.regionale.lazio:1978-09-22;58,repealed,"Legge di finanziamento relativa al progetto di intervento denominato ""Centri storici"""
 legge.regionale.lazio:1978-09-22;60,live,"Agevolazioni e provvidenze per la realizzazione di aree attrezzate per insediamenti produttivi, artigianali ed industriali."
 legge.regionale.lazio:1978-09-22;61,repealed,"Modifiche ed integrazioni alla legge regionale 5 marzo 1973, n. 5, concernente norme sugli asili-nido."
 legge.regionale.lazio:1978-09-22;64,repealed,Ristrutturazione regionalizzata dell'Istituto zooprofilattico sperimentale delle Regioni Lazio e Toscana.
@@ -4266,6 +4321,7 @@ legge.regionale.lazio:1980-01-16;1,repealed,Norme per la coltivazione di cave e 
 legge.regionale.lazio:1980-01-19;2,repealed,Disciplina del lavoro straordinario
 legge.regionale.lazio:1980-01-28;10,repealed,"Norme transitorie per la contabilita' ed il finanziamento delle unita' sanitarie locali, per il finanziamento degli enti che esercitano le funzioni del servizio sanitario nazionale e per la gestione degli enti ospedalieri"
 legge.regionale.lazio:1980-01-28;8,live,Bilancio di previsione della Regione Lazio per l' anno finanziario 1980
+legge.regionale.lazio:1980-01-28;9,live,Variazioni al bilancio regionale per l' anno finanziario 1980
 legge.regionale.lazio:1980-02-08;12,repealed,Interventi nel settore della produzione ortoflorofrutticola
 legge.regionale.lazio:1980-02-08;13,live,Concessione di contributi per il recupero dei tossicodipendenti
 legge.regionale.lazio:1980-02-28;17,live,Istituzione del difensore civico
@@ -4699,6 +4755,7 @@ legge.regionale.lazio:1995-05-22;30,repealed,Norme sulla gestione transitoria de
 legge.regionale.lazio:1995-05-22;31,repealed,Contributi per le bande musicali dei comuni del Lazio
 legge.regionale.lazio:1995-05-22;32,live,"Modificazioni ed integrazioni della legge regionale 26 ottobre 1993, n. 58. (Disposizioni per l'approvazione dei regolamenti comunali relativi all'esercizio di trasporto pubblico non di linea e norme concernenti il ruolo dei conducenti dei servizi pubblici di trasporto non di linea, di cui all'art. "
 legge.regionale.lazio:1995-05-22;33,live,"Intervento straordinario della Regione a favore del comune di Onano (VT) per il risanamento, consolidamento e riqualificazione del centro storico."
+legge.regionale.lazio:1995-05-22;36,repealed,"Riconoscimento come ente di interesse regionale dell'Istituto di studi politici ""S. Pio V"""
 legge.regionale.lazio:1995-05-22;38,repealed,"Disciplina regionale in materia di smaltimento dei rifiuti di cui al decreto del Presidente della Repubblica 10 settembre 1982, n. 915 e successive modificazioni ed integrazioni. Funzioni regionali, provinciali e comunali."
 legge.regionale.lazio:1995-05-22;39,repealed,"Istituzione e gestione delle ""strade dell'olio d'oliva"" del Lazio. Istituzione oleoteca regionale e centro analisi qualità"
 legge.regionale.lazio:1995-05-25;42,live,"Disciplina dei consorzi tra enti pubblici in adeguamento ai principi contenuti nella legge 8 giugno 1990, n. 142, ordinamento delle autonomie locali e successive modificazioni."
@@ -5739,6 +5796,8 @@ legge.regionale.marche:1973-11-05;31,live,Variazioni da introdursi al bilancio p
 legge.regionale.marche:1973-12-03;36,live,Variazione al bilancio di previsione per l'anno finanziario 1973 (variazione n. 4).
 legge.regionale.marche:1974-01-14;1,repealed,Provvedimenti per favorire il miglioramento e la ricostruzione delle abitazioni dei coltivatori diretti.
 legge.regionale.marche:1974-01-16;4,live,"Opere di difesa del litorale marchigiano in zone di interesse turistico per la costruzione, completamento o miglioramento di porti classificati di IV classe."
+legge.regionale.marche:1974-02-19;8,live,Variazione al bilancio per l'anno finanziario 1973 (Variazione n. 5).
+legge.regionale.marche:1974-05-07;11,live,Bilancio di previsione per l'anno finanziario 1974.
 legge.regionale.marche:1974-05-27;12,repealed,Norme provvisorie sullo stato giuridico ed economico e sull'inquadramento del personale regionale.
 legge.regionale.marche:1974-06-01;13,repealed,Provvedimenti per lo sviluppo della zootecnia.
 legge.regionale.marche:1974-07-08;14,repealed,"Contrazione di un mutuo passivo di L. 2.100.000.000 per la concessione di contributi in capitale agli Enti locali per la realizzazione di opere stradali ai sensi della legge 21 aprile 1962, n. 181, art. 4."
@@ -6045,6 +6104,7 @@ legge.regionale.marche:1988-11-04;42,repealed,Disposizioni sullo stato giuridico
 legge.regionale.marche:1988-11-05;43,repealed,"Norme per il riordino delle funzioni di assistenza sociale di competenza dei comuni, per l'organizzazione del servizio sociale e per la gestione dei relativi interventi nella regione."
 legge.regionale.marche:1988-11-28;44,repealed,Interventi a favore dei Consorzi e delle cooperative agricole di garanzia.
 legge.regionale.marche:1988-12-28;45,live,Assestamento del bilancio per l'anno 1988.
+legge.regionale.marche:1989-01-09;2,live,Autorizzazione all'esercizio provvisorio per l'anno 1989.
 legge.regionale.marche:1989-02-04;3,live,Autorizzazione all'esercizio provvisorio per l'anno 1989 II provvedimento.
 legge.regionale.marche:1989-04-24;6,repealed,"Modifica della L.R. 23 gennaio 1982, n. 2 concernente ""Finanziamento delle spese di funzionamento delle associazioni dei comuni e delle comunità Montane""."
 legge.regionale.marche:1989-05-02;7,repealed,Nuove norme per il diritto allo studio nelle Università aventi sede nella Regione Marche.
@@ -6220,13 +6280,19 @@ legge.regionale.marche:1996-11-05;45,live,Assestamento del bilancio per l'anno 1
 legge.regionale.marche:1996-11-15;46,live,Contributi per l'attività inerente l'assistenza tecnica attuata dalla Finanziaria Regionale Marche S.p.A.
 legge.regionale.marche:1996-11-19;47,live,"Norme in materia di programmazione, contabilità e controllo delle Aziende sanitarie."
 legge.regionale.marche:1996-11-19;48,live,Ordinamento dei Consorzi di sviluppo industriale.
+legge.regionale.marche:1997-01-09;5,live,"Adesione all'associazione ""ITACA""."
+legge.regionale.marche:1997-01-09;6,live,Interventi per il miglioramento della funzionalità del Porto di Ancona.
 legge.regionale.marche:1997-01-14;9,live,Istituzione dell'agenzia per i servizi nel settore agroalimentare delle Marche (ASSAM). Soppressione dell'Ente di Sviluppo Agricolo delle Marche (ESAM). Istituzione delle consulta economica e della programmazione nel settore agroalimentare (CEPA).
 legge.regionale.marche:1997-01-20;10,live,Norme in materia di animali da affezione e prevenzione del randagismo.
 legge.regionale.marche:1997-01-20;11,repealed,Interventi regionali per il recupero diffuso dei centri storici.
+legge.regionale.marche:1997-01-20;13,live,Autorizzazione all'esercizio provvisorio del bilancio per l'anno 1997.
 legge.regionale.marche:1997-01-20;14,live,Norme per la semplificazione delle procedure per la partecipazione delle imprese alle gare pubbliche.
 legge.regionale.marche:1997-01-20;15,live,Disciplina del tributo speciale per il deposito in discarica dei rifiuti solidi.
+legge.regionale.marche:1997-02-24;19,live,"Aggiornamento del piano smaltimento rifiuti prima fase. Ambito di smaltimento n. 1: Fagnano di Sotto, Comune di Talamello (PS). Modifica della tipologia dell'impianto da discarica per R.S.U. a discarica per ""inerti""."
 legge.regionale.marche:1997-03-03;20,repealed,Norme per l'organizzazione e la gestione dell'Istituto Zooprofilattico Sperimentale dell'Umbria e delle Marche.
+legge.regionale.marche:1997-03-03;21,live,Intervento straordinario sulle strutture sanitarie minori.
 legge.regionale.marche:1997-03-03;23,live,Istituzione del fondo per la progettazione della rete stradale.
+legge.regionale.marche:1997-03-18;25,live,Contributo una tantum ad associazioni protezionistiche che gestiscono canili e rifugi per cani.
 legge.regionale.marche:1997-05-05;27,repealed,Norme in materia di circolazione agevolata sugli autoservizi di trasporto pubblico locale.
 legge.regionale.marche:1997-05-05;28,live,Provvedimento generale di rifinanziamento e di modifica di leggi regionali per la formazione del bilancio annuale e pluriennale della Regione (Legge Finanziaria 1997).
 legge.regionale.marche:1997-05-05;29,live,Approvazione del bilancio di previsione per l'anno 1997 ed adozione del bilancio pluriennale per il triennio 1997/1999.
@@ -6609,6 +6675,7 @@ legge.regionale.molise:1996-03-13;17,,Norme per l'agricoltura biologica
 legge.regionale.molise:1996-06-06;20,,"Nuove norme per lo svolgimento delle procedure di cui alla legge 2 febbraio 1974, n. 64 in attuazione dell'articolo 20 della legge 10 dicembre 1981, n. 741"
 legge.regionale.molise:1996-09-20;29,,Disposizioni relative all'installazione di impianti serricoli.
 legge.regionale.molise:1996-09-20;31,,Istituzione del Servizio fitosanitario regionale
+legge.regionale.molise:1996-10-25;32,,Disciplina dell'esercizio delle attivita' professionali delle agenzie di viaggi e turismo
 legge.regionale.molise:1996-11-27;36,,"Disciplina per la regolamentazione delle attivita' di guida turistica, di interprete turistico e di accompagnatore turistico."
 legge.regionale.molise:1996-11-27;37,,"Trattamento in servio del personale delle Comunita' Montane delle aree interne, utilizzato nell'ambito del Progetto speciale 33 della ex Cassa per il Mezzogiorno"
 legge.regionale.molise:1997-03-18;4,,Disciplina delle funzioni regionali in materia di commercio su aree pubbliche
@@ -6665,6 +6732,7 @@ legge.regionale.molise:2003-01-13;1,,"Disposizioni per l'applicazione del tribut
 legge.regionale.molise:2003-01-27;2,,Disposizioni in favore delle piccole e medie imprese ad elevato rischio finanziario.
 legge.regionale.molise:2003-02-24;8,,Sistema statistico regionale Sistar Molise.
 legge.regionale.molise:2003-04-16;15,,"Interventi per la tutela, lo sviluppo e la valorizzazione del territorio montano."
+legge.regionale.molise:2003-11-07;28,,Nuova disciplina della societa' finanziaria regionale del Molise (Finmolise - S.p.a.)
 legge.regionale.molise:2004-01-09;1,,Legge finanziaria regionale 2004.
 legge.regionale.molise:2004-04-08;8,,Disciplina dei Consorzi di sviluppo industriale e prime indicazioni per l'individuazione dei distretti industriali e dei sistemi produttivi locali.
 legge.regionale.molise:2004-04-26;9,,Provvedimenti per l'adozione di minori da parte delle coppie residenti nella Regione Molise.
@@ -7263,6 +7331,7 @@ legge.regionale.puglia:1973-02-15;3,live,Adeguamento dell' indennita' spettante 
 legge.regionale.puglia:1973-03-03;5,repealed,Determinazione indennita' ai segretari degli Organi di Controllo sugli atti degli Enti Locali della Regione.
 legge.regionale.puglia:1973-03-03;6,repealed,Programmazione e finanziamento del piano di costruzione degli asili - nido.
 legge.regionale.puglia:1973-03-31;8,live,Istituzione in ogni Provincia dell' Ufficio regionale del Contenzioso.
+legge.regionale.puglia:1973-04-16;9,live,Partecipazione popolare all' attività normativa della Regione.
 legge.regionale.puglia:1973-07-04;16,repealed,"Adeguamento della legge 12- 3- 1968, n. 326, recante provvidenze per la razionalizzazione e lo sviluppo della ricettivita' alberghiera e turistica."
 legge.regionale.puglia:1973-08-18;21,live,Contributi della Regione a Comuni e Consorzi di Comuni per l' impianto di inceneritori di rifiuti solidi urbani.
 legge.regionale.puglia:1973-08-25;22,repealed,"Fondo regionale per gli ospedali, il servizio regionale di pronto soccorso, i centri di medicina sociale e del lavoro e i centri di diagnostica per le insufficienze e le minorazioni psichiche, fisiche e sensoriali."
@@ -7275,6 +7344,7 @@ legge.regionale.puglia:1974-02-07;15,repealed,Istituzione del Fondo di solidarie
 legge.regionale.puglia:1974-02-07;9,repealed,Erogazione di contributi straordinari per l' anno 1973 alle imprese concessionarie di autoservizi di linea per viaggiatori .
 legge.regionale.puglia:1974-02-26;16,repealed,Istituzione dell' Ente Regionale Pugliese Trasporti.
 legge.regionale.puglia:1974-03-25;18,live,Ordinamento degli uffici e stato giuridico e trattamento economico del personale della Regione Puglia.
+legge.regionale.puglia:1974-06-10;20,live,Bilancio di Previsione della Regione Puglia per l' esercizio finanziario 1974.
 legge.regionale.puglia:1974-07-04;21,repealed,Norme in materia di viabilita' minore.
 legge.regionale.puglia:1974-07-04;22,repealed,Delega alle province di funzioni amministrative in materia di pubblica assistenza.
 legge.regionale.puglia:1974-08-17;29,repealed,Compensi ai componenti il Comitato Tecnico Regionale della Cassa per il credito alle imprese artigiane.
@@ -7387,6 +7457,7 @@ legge.regionale.puglia:1979-10-31;66,live,Modifiche ed integrazioni alla legge r
 legge.regionale.puglia:1979-11-26;71,live,"Norme di attuazione della legge 22- 12- 1975, n. 685, sulla disciplina degli stupefacenti e sostanze psicotrope; prevenzione, cura e riabilitazione dei relativi stati di tossicodipendenza."
 legge.regionale.puglia:1979-11-26;72,repealed,Tutela dell' ambiente naturale e culturale caratteristico della Regione Puglia. Valorizzazione salvaguardia e destinazione d' uso dei trulli di Alberobello. Intervento urgente.
 legge.regionale.puglia:1979-12-12;76,live,Disciplina centri servizi sociali e culturali della Regione Puglia e interventi di programmazione culturale sul territorio.
+legge.regionale.puglia:1980-01-03;1,live,Rendiconto generale per l' esercizio finanziario 1977.
 legge.regionale.puglia:1980-01-17;6,live,Norme per la perequazione del trattamento economico e normativo al personale delle autolinee in concessione.
 legge.regionale.puglia:1980-03-13;16,live,"Disposizioni sull' ordinamento dei livelli funzionali e sul trattamento giuridico ed economico dei dipendenti regionali, in attuazione dell' accordo relativo al C.N. per il personale delle Regioni a Statuto ordinario."
 legge.regionale.puglia:1980-03-13;17,live,"Modifiche e integrazioni alla legge regionale approvata nella seduta consiliare del 30- 1- 1980 avente ad oggetto: "" Disposizioni sull' ordinamento dei livelli funzionali e sul trattamento giuridico ed economico dei dipendenti regionali in attuazione dell' accordo relativo al C.N. per il personale d"
@@ -7491,6 +7562,7 @@ legge.regionale.puglia:1985-05-22;38,live,Norme per il controllo statico dei fab
 legge.regionale.puglia:1985-05-24;43,repealed,"Istituzione del Comitato d' intesa fra Regione, Comuni, Province e Comunita' Montane della Puglia."
 legge.regionale.puglia:1985-05-25;41,live,Norme in materia di delega delle funzioni amministrative e di verifica sullo stato delle autonomie locali
 legge.regionale.puglia:1985-05-30;51,live,Disciplina concernente le case di cura private.
+legge.regionale.puglia:1985-06-03;53,live,"Adempimenti regionali in attuazione della legge statale 28 gennaio 1977, n. 10. Integrazioni alle leggi regionali n. 6 del 12 febbraio 1979 e n. 66 del 31 ottobre 1979."
 legge.regionale.puglia:1985-06-05;56,live,"Provvedimenti per la tutela, la conservazione e la valorizzazione dei centri storici."
 legge.regionale.puglia:1985-06-05;57,repealed,Interventi a sostegno delle strutture di pubblico spettacolo.
 legge.regionale.puglia:1985-06-08;62,live,Interventi per la tutela dei litorali e delle acque di balneazione.
@@ -7515,6 +7587,7 @@ legge.regionale.puglia:1986-12-10;38,live,Assestamento al bilancio di previsione
 legge.regionale.puglia:1986-12-23;40,live,"Norme in materia di controllo dell' attivita' urbanistico - edilizia, sanzioni, recuperi e sanatoria delle opere abusive. Modifiche e integrazioni alla legge regionale 13 maggio 1985, n. 26."
 legge.regionale.puglia:1987-02-13;6,live,Bilancio di previsione per l' esercizio finanziario 1987 e bilancio pluriennale 1987- 1989 della Regione Puglia.
 legge.regionale.puglia:1987-02-18;7,repealed,Disposizioni finanziarie per il triennio 1987/1989. (Legge finanziaria regionale) - Interventi straordinari per la tutela dell' ambiente e lo sviluppo delle attivita' produttive.
+legge.regionale.puglia:1987-04-22;10,live,"Variazione al bilancio di previsione per l' esercizio finanziario 1987: - Cap. 1402200 « legge regionale 15 marzo 1978, n. 17, art. 9, 3° comma » - Cap. 1501100 « leggi regionali n. 51 del 7 settembre 1978 e n. 33 del 16 giugno 1979."
 legge.regionale.puglia:1987-06-09;13,live,"Modifiche ed integrazioni alla legge regionale 22 maggio 1985, n. 37, concernente «Norme per la disciplina dell' attivita' estrattiva»."
 legge.regionale.puglia:1987-06-09;15,live,"Modifiche ed integrazioni della legge regionale 6 maggio 1986, n. 13 concernente «Promozione dell'associazionismo e della cooperazione nel commercio»."
 legge.regionale.puglia:1987-06-09;16,live,Norme organiche per l' integrazione scolastica degli handicappati.
@@ -7575,6 +7648,7 @@ legge.regionale.puglia:1992-06-23;10,repealed,"Modifiche alla L.R. 30 maggio 197
 legge.regionale.puglia:1992-06-23;11,live,Rendiconto generale per l' esercizio finanziario 1990 della Regione Puglia.
 legge.regionale.puglia:1992-06-23;12,live,Piano di risanamento della situazione debitoria della Regione Puglia al 31 dicembre 1990.
 legge.regionale.puglia:1992-06-29;15,live,Bilancio di previsione per l' esercizio finanziario 1992 e bilancio pluriennale 1992-1994.
+legge.regionale.puglia:1992-12-29;18,live,Variazione al Bilancio di Previsione per l' esercizio finanziario 1992.
 legge.regionale.puglia:1993-01-20;1,live,Esercizio provvisorio del bilancio di previsione per l' anno finanziario 1993.
 legge.regionale.puglia:1993-03-04;3,repealed,Disciplina transitoria per il rinnovo degli organi amministrativi e per le designazioni di competenza della Regione Puglia.
 legge.regionale.puglia:1993-04-27;7,live,Esercizio provvisorio del Bilancio di previsione per l' anno finanziario 1993 - Proroga..
@@ -8044,6 +8118,7 @@ legge.regionale.sardegna:1958-06-12;8,live,Ricostituzione del Comune di Genuri i
 legge.regionale.sardegna:1958-06-13;4,repealed,Norme per l'esecuzione di opere pubbliche
 legge.regionale.sardegna:1958-06-17;15,live,Ricostituzione del Comune di Elini in provincia di Nuoro
 legge.regionale.sardegna:1958-06-17;9,live,Ricostituzione del Comune di Setzu in provincia di Cagliari
+legge.regionale.sardegna:1958-06-26;18,repealed,"Estensione dell'indennità speciale regionale di cui all'articolo 1 della legge regionale 22 aprile 1955, n. 8, al personale degli uffici dell'Ispettorato compartimentale per l'agricoltura cui, ai sensi dell'articolo 6 della legge regionale 26 ottobre 1950, n. 46, è demandata l'istruttoria e l'approv"
 legge.regionale.sardegna:1958-12-22;23,repealed,"Proroga della legge regionale 25 novembre 1954, n. 25, concernente modifiche ed integrazioni alla legge regionale 16 maggio 1951, n. 21, sul completamento della Carta geologica della Sardegna ed istituzione del Comitato geologico regionale"
 legge.regionale.sardegna:1959-04-27;9,repealed,"Autorizzazione alla costruzione ed alla manutenzione dei porti di IV classe, e non classificati, della Sardegna"
 legge.regionale.sardegna:1959-06-18;13,live,Disciplina ed incoraggiamento della silvicoltura ed in particolare della sughericoltura
@@ -8142,6 +8217,7 @@ legge.regionale.sardegna:1970-11-19;39,live,"Ricostruzione in Comune autonomo di
 legge.regionale.sardegna:1970-12-16;40,live,"Modifiche alle leggi regionali 26 ottobre 1966, n. 10, e 1º dicembre 1967, n. 22, relative a provvedimenti per l’ammasso dei formaggi “pecorino romano” e “fiore sardo” prodotti nelle campagne 1965-66 e 1966-67"
 legge.regionale.sardegna:1971-04-15;2,live,"Modifica alla legge regionale 29 agosto 1966, n. 9, recante agevolazioni ai Comuni, alle Province e loro consorzi per la pubblicizzazione dei servizi di trasporto e per l’attuazione di complessi di opere pubbliche"
 legge.regionale.sardegna:1971-04-27;3,live,Approvazione del Bilancio di previsione della Regione per l'anno finanziario 1971
+legge.regionale.sardegna:1971-04-28;4,live,Variazioni allo stato di previsione della spesa del bilancio della Regione per l'anno finanziario 1970
 legge.regionale.sardegna:1971-04-28;5,live,"Istituzione di nuove Sezioni del Comitato di controllo sugli atti degli enti locali ai fini dell'ulteriore decentramento previsto dall'articolo 3 della legge regionale 31 gennaio 1956, n. 36"
 legge.regionale.sardegna:1971-05-21;7,live,Provvidenze a favore dei consorzi di cooperative ortofrutticole
 legge.regionale.sardegna:1971-06-04;9,live,Finanziamenti ai Comuni ed alle Province per la realizzazione di opere pubbliche
@@ -8368,6 +8444,7 @@ legge.regionale.sardegna:1978-08-02;50,repealed,Interventi a sostegno dell'occup
 legge.regionale.sardegna:1978-08-17;51,live,Ordinamento degli uffici e stato giuridico del personale regionale
 legge.regionale.sardegna:1978-08-17;52,repealed,"Delimitazione nei territori montani delle zone con caratteri omogenei ai sensi dell’articolo 2 della legge regionale 3 giugno 1975, n. 26"
 legge.regionale.sardegna:1978-08-31;55,live,Rimborso di sovvenzioni regionali non impegnate in termini dagli enti locali
+legge.regionale.sardegna:1978-09-18;59,live,"Ulteriori modifiche alla legge regionale 18 marzo 1964, n. 8, concernente provvidenze a favore dell’industria alberghiera e turistica"
 legge.regionale.sardegna:1978-09-18;60,live,"Variazioni agli stati di previsione della spesa del bilancio della Regione per l'anno finanziario 1978 - Utilizzo di somme recate dalla legge 1.o luglio 1977, n. 403"
 legge.regionale.sardegna:1978-10-23;62,live,I controlli sugli enti locali 
 legge.regionale.sardegna:1978-11-06;63,live,"Assistenza farmaceutica in favore dei coltivatori diretti, artigiani e piccoli imprenditori commerciali in attività e in pensione"
@@ -8565,6 +8642,7 @@ legge.regionale.sardegna:1986-01-23;20,live,"Contributi alle confederazioni dell
 legge.regionale.sardegna:1986-02-19;21,live,"Modifiche ed integrazioni della L.R. 11 ottobre 1985, n. 23."
 legge.regionale.sardegna:1986-02-26;22,live,Sistemazione delle aree limitrofe alla nuova sede del Consiglio regionale nella via Roma in Cagliari
 legge.regionale.sardegna:1986-03-11;24,live,"Costituzione in Comune autonomo con denominazione «Castiadas» delle frazioni di Camisa e l'Annunziata del Comune di Villaputzu, Buddui del Comune di San Vito e Castiadas Centro, Olia Speciosa, Sabadi, Monte Gruttas, Masone Pardu, Maloccu, Capucciu, Orteduso, Sitò, Masone Murtas, San Pietro, Cala Pir"
+legge.regionale.sardegna:1986-06-06;29,live,Provvedimenti a sostegno delle spese di funzionamento dei comuni e delle province per l'anno 1986 
 legge.regionale.sardegna:1986-06-20;32,repealed,Disciplina e incentivazione dell'agriturismo (2).
 legge.regionale.sardegna:1986-06-20;33,live,Agevolazioni per la contrazione di mutui per l'esecuzione di opere pubbliche da parte degli enti locali
 legge.regionale.sardegna:1986-06-20;34,live,Igiene e sicurezza negli ambienti di lavoro e costituzione dei presidii multizonali di prevenzione.
@@ -9070,13 +9148,22 @@ legge.regionale.sardegna:2026-09-21;20,live,"Variazioni di bilancio, riconoscime
 legge.regionale.sardegna:2026-11-27;25,live,"Modifiche e integrazioni alla legge regionale 21 settembre 2026, n. 20 e ulteriori disposizioni"
 legge.regionale.sicilia:1947-12-29;15,,Impiego dei fondi del bilancio della Regione dell' esercizio finanziario 1947 - 1948 per la esecuzione di opere pubbliche.
 legge.regionale.sicilia:1947-12-29;16,,Proroga di agevolazioni tributarie per anticipazioni e finanziamenti in genere in correlazione con operazioni di cessione o di costituzione in pegno di credito.
+legge.regionale.sicilia:1948-06-07;11,,Erezione a Comune autonomo della Frazione « Savoca » del Comune di S. Teresa di Riva (Messina).
+legge.regionale.sicilia:1948-06-07;12,,Erezione a Comune autonomo della Frazione « S. Alessio » del Comune di Forza d' Agro' (Messina).
 legge.regionale.sicilia:1948-06-18;13,,"Applicazione nel territorio della Regione siciliana del Decreto legislativo del Capo provvisorio dello Stato 5 ottobre 1947, n. 1159, pubblicato nella Gazzetta Ufficiale della Repubblica italiana n. 252 del 3 novembre 1947, concernente la proroga al 30 giugno 1948 della efficacia delle disposizioni "
 legge.regionale.sicilia:1948-06-25;22,,"Applicazione nel territorio della Regione Siciliana del DLCPS 5 Ottobre 1947, n. 1209, contenente norme integrative per la prestazione delle cauzioni esattoriali mediante polizza fideiussoria."
 legge.regionale.sicilia:1948-06-25;24,,"Applicazione nel territorio della Regione Siciliana del DLCPS 30 Maggio 1947, n. 604, contenente provvedimenti in materia di tasse sulle concessioni governative."
 legge.regionale.sicilia:1948-08-14;39,,"Applicazione nel territorio della Regione Siciliana del Decreto Legislativo del Capo Provvisorio dello Stato 25 novembre 1947, n. 1283, relativo alla istituzione di una addizionale straordinaria all' imposta generale sull' entrata."
+legge.regionale.sicilia:1948-09-29;40,,Provvedimenti in materia agricola per l' annata agraria 1947
+legge.regionale.sicilia:1948-12-03;42,,Erezione a Comune autonomo della Frazione Nizza di Sicilia del Comune di Roccalumera.
+legge.regionale.sicilia:1948-12-03;43,,Erezione a Comune autonomo della Frazione Valdina del Comune di Roccavaldina.
+legge.regionale.sicilia:1948-12-03;45,,Erezione a Comune autonomo della frazione Custonaci del Comune di Erice.
 legge.regionale.sicilia:1948-12-31;51,,Impiego dei fondi del bilancio della Regione dell' esercizio finanziario 1948 - 49 per la esecuzione di opere pubbliche.
 legge.regionale.sicilia:1948-12-31;52,,"Ratifica del Decreto Legislativo del Presidente della Regione Siciliana 28 agosto 1948, n. 19 concernente l' applicazione nel territorio della Regione Siciliana della legge 4 agosto 1948, n. 1094, recante norme per la proroga di contratti di mezzadria, colonia parziaria e compartecipazione."
 legge.regionale.sicilia:1949-01-18;1,,Istituzione dell' Ente Siciliano per le case ai lavoratori
+legge.regionale.sicilia:1949-03-25;5,,Stati di previsione dell' entrata e della spesa della Regione Siciliana per l' esercizio finanziario 1 - 30 giugno 1947.
+legge.regionale.sicilia:1949-03-25;6,,Stati di previsione dell' entrata e della spesa della Regione Siciliana per l' esercizio finanziario 1 luglio 1947 - 30 giugno 1948.
+legge.regionale.sicilia:1949-04-20;11,,Stati di previsione dell' entrata e della spesa della Regione Siciliana per l' anno finanziario dal 1 luglio 1948 al 30 giugno 1949.
 legge.regionale.sicilia:1949-07-01;19,,"Ratifica del decreto legislativo presidenziale 30 ottobre 1948, n. 35, relativo all' applicazione nel territorio della Regione Siciliana del decreto legislativo del Capo Provvisorio dello Stato 20 agosto 1947, n. 1016, concernente aumento del limite per l' esenzione dai diritti e dalle tasse riguard"
 legge.regionale.sicilia:1949-07-01;20,,"Ratifica del DLP 30 ottobre 1948, n. 37, relativo alla estensione al territorio della Regione Siciliana, del decreto legislativo del Capo Provvisorio dello Stato 17 dicembre 1947, n. 1444, sulla proroga dei termini di prescrizione e di decadenza in materia di imposte dirette."
 legge.regionale.sicilia:1949-07-01;21,,"Ratifica del decreto legislativo presidenziale 30 ottobre 1948, n. 38, relativo all' estensione al territorio della Regione Siciliana del decreto legislativo del Capo Provvisorio dello Stato 23 dicembre 1947, n. 1464, sulla proroga dei termini di prescrizione e di decadenza in materia di tasse ed im"
@@ -9092,11 +9179,16 @@ legge.regionale.sicilia:1949-09-01;50,,Provvedimenti finanziari intesi ad agevol
 legge.regionale.sicilia:1949-11-30;58,,"Ratifica del decreto legislativo presidenziale 31 ottobre 1948, n. 42, concernente l' applicazione nel territorio della Regione Siciliana del decreto legislativo 3 maggio 1948, n. 799, e della legge 19 agosto 1948, n. 1210, recanti nuovi provvedimenti in materia di imposta generale sull' entrata."
 legge.regionale.sicilia:1949-12-09;61,,"Ratifica del decreto legislativo presidenziale 31 ottobre 1948, n. 45, concernente l' applicazione nel territorio della Regione Siciliana del decreto legislativo del Capo provvisorio dello Stato 15 aprile 1947, n. 458, e del decreto legislativo 3 maggio 1948, n. 768, recante aumenti delle sopratasse"
 legge.regionale.sicilia:1949-12-30;67,,"Ratifica del decreto legislativo presidenziale 30 ottobre 1948, n. 36, relativo all' applicazione nel territorio della Regione Siciliana del DLCPS 28 novembre 1947, n. 1332, concernente agevolazioni in materia di imposte di ricchezza mobile e di imposte ipotecarie per la emissione di obbligazioni de"
+legge.regionale.sicilia:1950-02-03;1,,Stati di previsione dell' entrata e della spesa della Regione Siciliana per l' anno finanziario dal 1 luglio 1949 al 30 giugno 1950.
 legge.regionale.sicilia:1950-02-27;17,,"Istituzione di corsi di qualificazione, di perfezionamento e di rieducazione per lavoratori disoccupati."
 legge.regionale.sicilia:1950-03-20;29,,Provvedimenti per lo sviluppo delle industrie nella Regione.
+legge.regionale.sicilia:1950-03-21;31,,Abolizione delle giornate di punta a carico dei coltivatori diretti.
 legge.regionale.sicilia:1950-06-03;40,,"Ratifica del decreto legislativo presidenziale 29 dicembre 1949, n. 39, concernente l' applicazione nel territorio della Regione siciliana dei decreti legislativi 11 gennaio 1948, n. 72 e 3 maggio 1948, n. 801, recanti provvedimenti in materia di tasse di bollo."
+legge.regionale.sicilia:1950-06-29;46,,Erezione a Comune autonomo delle frazioni Fondachelli e Fantina del Comune di Novara di Sicilia.
 legge.regionale.sicilia:1950-06-29;48,,"Ratifica del DLP 21 dicembre 1949, n. 40, concernente la applicazione nel territorio della Regione siciliana della legge 8 marzo 1949, n. 99, riguardante proroga con modificazioni del DL 5 febbraio 1948, n. 61, relativo al conferimento di posti in ruolo mediante concorsi interni al personale non di "
 legge.regionale.sicilia:1950-07-14;54,,Riduzione degli estagli relativi alla locazione dei fondi rustici e della vendita di erbe per il pascolo per l' annata agraria 1949 - 50.
+legge.regionale.sicilia:1950-07-15;59,,Istituzione di una borsa - merci nella citta' di Catania. Concessione di un contributo per il primo impianto.
+legge.regionale.sicilia:1950-07-15;61,,"Erezione a Comune autonomo di « Buseto Palizzolo », frazione del Comune di Erice."
 legge.regionale.sicilia:1950-08-01;66,,Provvedimenti in materia di concessione di terre incolte e contro l' intermediazione parassitaria e gli abusi nella conduzione agraria.
 legge.regionale.sicilia:1950-11-02;80,,"Ratifica del decreto legislativo presidenziale 26 giugno 1950, n. 35, concernente: « Applicazione nel territorio della Regione siciliana della legge 29 dicembre 1949, n. 958, contenente disposizioni per le sale cinematografiche e per l' esercizio degli spettacoli cinematografici »."
 legge.regionale.sicilia:1950-12-01;83,,"Applicazione della legge 30 luglio 1950, n. 575, agli Enti locali della Regione siciliana."
@@ -9116,30 +9208,43 @@ legge.regionale.sicilia:1951-08-18;45,,"Proroga dei contratti di mezzadria, colo
 legge.regionale.sicilia:1951-12-31;47,,Stati di previsione dell' entrata e della spesa della Regione Siciliana per l' anno finanziario dal 1 luglio 1951 al 30 giugno 1952.
 legge.regionale.sicilia:1952-04-12;12,,Costruzione di alloggi per le categorie piu' disagiate.
 legge.regionale.sicilia:1952-07-04;22,,"Ratifica del decreto legislativo presidenziale 27 ottobre 1951, n. 34: Applicazione nel territorio della Regione Siciliana della legge 10 luglio 1951, n. 541, concernente l' ammasso per contingente del frumento di produzione nazionale 1950 - 51."
+legge.regionale.sicilia:1952-07-28;48,,"Erezione a Comune autonomo delle frazioni S. Vito Lo Capo, Castelluzzo e Macari del comune di Erice, sotto la denominazione di Comune di S. Vito Lo Capo."
+legge.regionale.sicilia:1952-11-26;52,,Erezione a Comune autonomo della frazione Gallodoro del comune di Letojanni (Messina).
+legge.regionale.sicilia:1952-11-26;53,,Erezione a Comune autonomo della frazione « Saponara » del comune di Villafranca Tirrena.
 legge.regionale.sicilia:1952-11-28;54,,Norme integrative per i concorsi del personale sanitario degli Ospedali della Regione siciliana.
+legge.regionale.sicilia:1952-12-31;56,,Stati di previsione dell' entrata e della spesa della Regione Siciliana per l' anno finanziario dal 1 luglio 1952 al 30 giugno 1953.
 legge.regionale.sicilia:1953-02-05;4,,Concessione di contributi per la costruzione di case comunali.
 legge.regionale.sicilia:1953-03-09;7,,Istituzione dell' Albo regionale degli appaltatori di opere pubbliche.
 legge.regionale.sicilia:1953-03-09;8,,Proroga al 31 dicembre 1953 dei contratti di appalto esattoriali; conferma in carica degli agenti della riscossione per il decennio 1954 - 1963; meccanizzazione dei ruoli esattoriali e norme integrative transitorie per la gestione delle esattorie condotte in delegazione governativa ed in gestione pr
+legge.regionale.sicilia:1953-04-02;26,,Disciplina dell' uso degli apparecchi da banco nella preparazione di acque e bevande gassate.
 legge.regionale.sicilia:1953-04-15;29,,Norme sul rapporto di lavoro dei dipendenti delle Esattorie delle imposte dirette.
 legge.regionale.sicilia:1953-04-21;30,,"Provvedimenti per il potenziamento della viabilita', dell' edilizia popolare e dell' economia della Sicilia."
+legge.regionale.sicilia:1953-05-02;33,,"Contributo della Regione al fondo previsto dall' art. 1 della legge dello Stato 2 luglio 1952, n. 703."
+legge.regionale.sicilia:1953-05-13;34,,Approvazione dei ruoli organici dell' Amministrazione regionale.
 legge.regionale.sicilia:1953-07-11;41,,"Modificazioni alla tabella « C » allegata alla legge regionale 13 maggio 1953, n. 34."
 legge.regionale.sicilia:1953-08-03;45,,"Ratifica dei decreti legislativi presidenziali 11 marzo 1952, n. 6, concernente: « Provvedimenti per agevolare la costruzione, l' ampliamento e l' attrezzatura di villaggi turistici, campeggi e tendopoli » e 31 ottobre 1952, n. 31, concernente: « Modifiche al decreto legislativo presidenziale 11 mar"
 legge.regionale.sicilia:1953-08-07;46,,Provvedimenti a favore dei Comuni della Sicilia.
 legge.regionale.sicilia:1953-08-07;48,,Partecipazione della Regione al fondo di dotazione dell' Istituto regionale per i finanziamenti alle industrie in Sicilia.
+legge.regionale.sicilia:1953-11-09;54,,Stati di previsione dell' entrata e della spesa della Regione siciliana per l' anno finanziario dal 1 luglio 1953 al 30 giugno 1954.
 legge.regionale.sicilia:1953-12-07;62,,Modificazioni ed aggiunte alla legislazione vigente nel territorio della Regione siciliana in materia comunale e provinciale.
 legge.regionale.sicilia:1953-12-28;72,,Provvedimenti in favore delle attivita' sportive.
 legge.regionale.sicilia:1954-02-26;2,,Costruzioni di edifici da destinare agli Uffici dipendenti dall' Assessorato per l' agricoltura e le foreste nei capoluoghi di provincia.
 legge.regionale.sicilia:1954-04-05;9,,"Interventi finanziari di carattere straordinario per favorire lo sviluppo agricolo in Sicilia e l' applicazione della legge 27 dicembre 1950, n. 104."
 legge.regionale.sicilia:1954-06-25;13,,Approvazione del piano di risanamento del Rione San Berillo in Catania.
+legge.regionale.sicilia:1954-07-03;19,,Erezione a Comune autonomo della frazione « Trappetto » del Comune di Balestrate.
 legge.regionale.sicilia:1954-07-28;24,,Provvidenze in favore delle imprese zolfifere siciliane.
 legge.regionale.sicilia:1954-08-02;29,,Norme integrative per l' assegnazione dei terreni conferiti in applicazione della legge sulla riforma agraria.
 legge.regionale.sicilia:1954-08-02;32,,Norme per l' acceleramento dell' esecuzione e dei pagamenti delle opere pubbliche di competenza della Regione nonche' degli Enti locali.
 legge.regionale.sicilia:1954-11-09;38,,Stati di previsione dell' entrata e della spesa della Regione siciliana per l' anno finanziario dal 1 luglio 1954 al 30 giugno 1955.
 legge.regionale.sicilia:1954-12-27;50,,Istituzione di una Cassa Regionale per il Credito alle imprese artigiane.
+legge.regionale.sicilia:1955-01-28;3,,Provvedimenti a favore delle industrie alberghiere e turistiche.
+legge.regionale.sicilia:1955-01-28;4,,Erezione a Comune autonomo della frazione « S. Elisabetta » del Comune di Aragona.
+legge.regionale.sicilia:1955-01-28;5,,"Erezione a Comune autonomo delle frazioni Paparella, San Marco, Bonagia, Crocevia, Misericordia, Fico, Casalbianco, Crocci, Lenzi, Chiesanuova del Comune di Erice (Trapani) sotto la denominazione di « Paparella S. Marco »."
 legge.regionale.sicilia:1955-02-04;11,,"Modifica alla legge 10 febbraio 1951, n. 8 concernente: « Istituzione del fondo di solidarieta' alberghiera »."
 legge.regionale.sicilia:1955-02-12;12,,Impiego del fondo di solidarieta' nazionale.
 legge.regionale.sicilia:1955-02-12;14,,"Modifiche alla legge regionale 6 aprile 1951, n. 35 recante provvidenze per l' incremento dello sport."
 legge.regionale.sicilia:1955-03-26;19,,Provvidenze per l' industria zolfifera.
+legge.regionale.sicilia:1955-04-01;21,,Ordinamento dei Patronati Scolastici nella Regione Siciliana.
 legge.regionale.sicilia:1955-04-21;37,,Trattamento economico del personale dell' Amministrazione centrale della Regione.
 legge.regionale.sicilia:1955-05-06;40,,Istituzione di un ruolo di insegnanti elementari in soprannumero.
 legge.regionale.sicilia:1955-11-09;42,,Stati di previsione dell' entrata e della spesa della Regione Siciliana per l' anno finanziario dal 1 luglio 1955 al 30 giugno 1956.
@@ -9149,15 +9254,20 @@ legge.regionale.sicilia:1956-02-20;16,,Esenzione dalla imposta sul bestiame.
 legge.regionale.sicilia:1956-04-03;22,,Concessione di anticipazioni a favore dei Comuni e delle Amministrazioni provinciali.
 legge.regionale.sicilia:1956-04-20;27,,Provvedimenti per l' incremento dello sport.
 legge.regionale.sicilia:1956-05-19;33,,Autorizzazione di spesa di lire venticinque miliardi per la costruzione di alloggi a tipo popolare.
+legge.regionale.sicilia:1956-06-22;35,,Norme per il finanziamento di posti di professore e di assistente universitario.
+legge.regionale.sicilia:1956-06-25;37,,Proroga delle provvidenze straordinarie in favore della pollicoltura e della coniglicoltura.
 legge.regionale.sicilia:1956-06-30;40,,Provvedimenti in materia di imposta generale sull' entrata.
 legge.regionale.sicilia:1956-09-13;46,,Applicazione della riforma agraria ai terreni degli enti pubblici.
 legge.regionale.sicilia:1956-10-01;54,,Disciplina della ricerca e coltivazione delle sostanze
 legge.regionale.sicilia:1956-10-08;48,,Agevolazioni per le imprese zolfifere.
+legge.regionale.sicilia:1956-10-12;52,,Modalita' per la riscossione delle imposte erariali e delle sovrimposte provinciali e comunali gravanti sulle proprieta' immobiliari della Regione Siciliana.
+legge.regionale.sicilia:1956-12-11;55,,Stati di previsione dell' entrata e della spesa della Regione Siciliana per l' anno finanziario dal 1 luglio 1956 al 30 giugno 1957.
 legge.regionale.sicilia:1957-01-23;2,,"Modifiche alla legge 29 aprile 1949, n. 264 e provvedimenti in materia di avviamento al lavoro e di assistenza ai lavoratori involontariamente disoccupati."
 legge.regionale.sicilia:1957-01-28;6,,"Conferimento dei posti di ruolo degli insegnanti elementari, vacanti per effetto dell' esodo volontario (Legge dello Stato 27 febbraio 1955, n. 53) e dei posti del ruolo in soprannumero vacanti all' inizio degli anni scolastici 1956 - 57, 195758, 195859."
 legge.regionale.sicilia:1957-02-07;15,,"Provvidenze per l' acquisto di sementi selezionate di cereali, foraggiere, piante orticole e di cotone."
 legge.regionale.sicilia:1957-02-07;17,,Norme per la sistemazione dei locali del Palazzo dei Normanni da destinare ad uffici dell' Assemblea regionale siciliana.
 legge.regionale.sicilia:1957-02-22;18,,Provvedimenti concernenti il pagamento di tributi sui terreni assegnati in applicazione della legge di riforma agraria.
+legge.regionale.sicilia:1957-02-22;19,,Agevolazioni fiscali per la messa in opera di materiale da costruzione dei loculi nei Cimiteri.
 legge.regionale.sicilia:1957-02-26;20,,Provvedimenti in materia di riscossione dei diritti erariali.
 legge.regionale.sicilia:1957-03-02;21,,Collocamento obbligatorio di centralinisti ciechi negli uffici della Regione e presso Aziende pubbliche e private.
 legge.regionale.sicilia:1957-05-13;26,,"Aumento del quinto dei posti messi a concorso con decreto dell' Assessore regionale alla pubblica istruzione 20 gennaio 1955, n. 117."
@@ -9165,6 +9275,7 @@ legge.regionale.sicilia:1957-06-07;29,,Intervento finanziario della Regione per 
 legge.regionale.sicilia:1957-06-07;30,,Provvidenze straordinarie per lo sviluppo turistico delle Isole Minori della Regione.
 legge.regionale.sicilia:1957-06-10;31,,Concessione di contributi per la costruzione di case comunali.
 legge.regionale.sicilia:1957-06-24;37,,Contributi a favore dei Comuni siciliani per la realizzazione e sistemazione di villette e giardini pubblici.
+legge.regionale.sicilia:1957-07-22;42,,"Sospensione dell' imposta di consumo sui vini, mosti ed uve da vino e provvedimenti in materia di imposta generale sulla entrata per il commercio dei prodotti stessi."
 legge.regionale.sicilia:1957-07-26;43,,Provvidenze per la manna.
 legge.regionale.sicilia:1957-08-05;51,,Provvedimenti straordinari per lo sviluppo industriale.
 legge.regionale.sicilia:1957-09-20;54,,Provvidenze per colonie permanenti marine e montane.
@@ -9174,40 +9285,63 @@ legge.regionale.sicilia:1958-04-18;12,,Impiego del fondo di solidarieta' naziona
 legge.regionale.sicilia:1958-05-07;14,,Norme sul personale della Regione.
 legge.regionale.sicilia:1958-07-24;19,,Ordinamento e compiti dell' Ente siciliano per le case ai lavoratori.
 legge.regionale.sicilia:1958-08-05;22,,"Modifiche alla legge 3 novembre 1952, n. 1902, concernente: « Misure di salvaguardia in pendenza dell' approvazione dei piani regolatori »."
+legge.regionale.sicilia:1958-10-08;26,,Stati di previsione dell' entrata e della spesa della Regione Siciliana per l' anno finanziario dal 1 luglio 1958 al 30 giugno 1959.
 legge.regionale.sicilia:1959-03-13;4,,Provvidenze per l' industria zolfifera.
 legge.regionale.sicilia:1959-03-13;5,,Norme sulla stabilita' del rapporto di lavoro dei dipendenti delle imposte di consumo.
 legge.regionale.sicilia:1959-03-31;10,,Norme relative al personale insegnante e non insegnante delle scuole ed istituti d' arte regionali nonche' degli Istituti e Magisteri professionali regionali.
+legge.regionale.sicilia:1959-03-31;9,,"Modifiche alla legge 20 marzo 1951, n. 29."
 legge.regionale.sicilia:1959-04-08;12,,Istituzione dei ruoli periferici provvisori dell' Amministrazione regionale delle foreste.
 legge.regionale.sicilia:1959-04-13;15,,"Modifiche alla legge 13 maggio 1953, n. 34, concernente i ruoli organici dell' Amministrazione regionale."
 legge.regionale.sicilia:1959-10-28;28,,Provvedimenti per agevolare i prestiti agrari di esercizio.
+legge.regionale.sicilia:1960-01-08;4,,Stati di previsione dell' entrata e della spesa della Regione Siciliana per l' anno finanziario dal 1 luglio 1959 al 30 giugno 1960.
 legge.regionale.sicilia:1960-02-21;5,,Provvedimenti per la celebrazione del centenario della Unita' d' Italia.
 legge.regionale.sicilia:1960-08-04;30,,Provvidenze in favore delle citta' della Regione con popolazione superiore a 150.000 abitanti.
 legge.regionale.sicilia:1960-09-12;40,,Provvedimenti per il personale temporaneamente assunto per l' espletamento di servizi interessanti le Amministrazioni regionali delle Finanze e del Demanio.
 legge.regionale.sicilia:1960-12-30;54,,Provvedimenti in favore degli ospedali della Regione siciliana.
+legge.regionale.sicilia:1961-01-03;6,,Stati di previsione dell' entrata e della spesa della Regione siciliana per l' anno finanziario dal 1 luglio 1960 al 30 giugno 1961.
+legge.regionale.sicilia:1961-11-27;23,,Stati di previsione dell' entrata e della spesa della Regione siciliana per l' anno finanziario dal 1 luglio 1961 al 30 giugno 1962.
 legge.regionale.sicilia:1961-12-28;29,,Proroga del termine di salvaguardia dei piani regolatori comunali delle citta' di Palermo e Catania.
+legge.regionale.sicilia:1961-12-28;33,,"Estensione di agevolazioni tributarie alla Societa' finanziaria siciliana prevista nel Titolo III della legge regionale 5 agosto 1957, n. 51."
+legge.regionale.sicilia:1962-02-23;2,,"Norme per il trattamento di quiescenza, previdenza ed assistenza del personale della Regione."
 legge.regionale.sicilia:1962-04-10;15,,Norme relative all' attivita' dell' Ente Siciliano di Elettricita' ed alla distribuzione di energia elettrica.
 legge.regionale.sicilia:1962-07-09;19,,"Modifiche ed aggiunte alla legge 1 aprile 1955, n. 21, concernente l' ordinamento dei Patronati scolastici nella Regione siciliana."
+legge.regionale.sicilia:1962-08-20;23,,Istituzione di un ruolo unico per i servizi periferici dell' Amministrazione regionale.
 legge.regionale.sicilia:1962-11-15;24,,Intervento finanziario della Regione per la costruzione dell' aeroporto civile di Palermo.
 legge.regionale.sicilia:1963-01-08;1,,Stati di previsione dell' entrata e della spesa della Regione Siciliana per l' anno finanziario dal 1 luglio 1962 al 30 giugno 1963.
 legge.regionale.sicilia:1963-01-11;8,,Conferma in carica degli agenti della riscossione per il decennio 1964 - 1973.
+legge.regionale.sicilia:1963-02-01;11,,Conglobamento ed adeguamento delle retribuzioni del personale dell' Amministrazione regionale.
 legge.regionale.sicilia:1963-02-07;12,,Istituzione dell' Istituto regionale per il credito alle cooperative.
+legge.regionale.sicilia:1963-02-22;14,,Nuove norme per il credito agrario di esercizio.
+legge.regionale.sicilia:1963-03-22;26,,Norme concernenti la disciplina della cessione in proprieta' degli alloggi di tipo popolare ed economico.
+legge.regionale.sicilia:1963-12-06;33,,Stati di previsione dell' entrata e della spesa della Regione Siciliana per l' anno finanziario dal 1 luglio 1963 al 30 giugno 1964.
 legge.regionale.sicilia:1964-03-13;3,,Provvedimenti relativi alla costruzione e ricostruzione di edifici di culto.
 legge.regionale.sicilia:1964-06-04;12,,Provvidenze in favore delle zone viticole colpite da peronospera.
+legge.regionale.sicilia:1964-09-17;17,,Stati di previsione dell' entrata e della spesa della Regione Siciliana per l' anno finanziario 1964 (periodo 1 luglio 31 dicembre 1964).
+legge.regionale.sicilia:1964-10-23;22,,Nuova disciplina della revisione dei prezzi di appalto delle opere pubbliche regionali.
 legge.regionale.sicilia:1964-11-18;29,,Nuove norme per l' acceleramento dell' esecuzione e dei pagamenti delle opere pubbliche.
 legge.regionale.sicilia:1965-02-27;4,,Impiego del Fondo di Solidarieta' Nazionale relativo al
+legge.regionale.sicilia:1965-04-17;8,,Stati di previsione dell' entrata e della spesa della Regione Siciliana per l' anno finanziario 1965.
 legge.regionale.sicilia:1965-06-25;16,,Provvedimenti di emergenza per fronteggiare pubbliche calamita'.
 legge.regionale.sicilia:1965-07-29;19,,Provvedimenti per gli autotrasporti nel territorio della Regione siciliana.
+legge.regionale.sicilia:1965-08-10;21,,Trasformazioni dell' Ente per la riforma agraria in Sicilia in Ente di sviluppo agricolo.
 legge.regionale.sicilia:1966-04-13;4,,Stati di previsione dell' entrata e della spesa della Regione Siciliana per l' anno finanziario 1966.
+legge.regionale.sicilia:1966-05-13;8,,Agevolazioni per l' attivita' edilizia in Sicilia.
 legge.regionale.sicilia:1966-07-05;16,,Determinazione del prezzo di vendita dei terreni compresi nelle zone industriali.
+legge.regionale.sicilia:1966-10-24;24,,Finanziamento di un programma di interventi produttivi.
 legge.regionale.sicilia:1966-11-25;30,,Provvidenze regionali per l' assistenza sanitaria generica agli artigiani.
 legge.regionale.sicilia:1966-12-30;34,,Provvidenze per la vendemmia 1966.
 legge.regionale.sicilia:1967-01-19;7,,Rendiconto generale dell' Amministrazione della Regione siciliana per l' esercizio finanziario 1951 - 52.
+legge.regionale.sicilia:1967-02-10;17,,Bilancio di previsione della Regione siciliana per l' anno finanziario 1967.
+legge.regionale.sicilia:1967-03-07;18,,Istituzione dell' Ente siciliano per la promozione industriale( ESPI).
 legge.regionale.sicilia:1967-03-21;19,,Provvedimenti di carattere finanziario per l' anno 1967.
 legge.regionale.sicilia:1967-03-23;24,,Istituzione del Consiglio regionale di Sanita'.
 legge.regionale.sicilia:1967-03-30;29,,"Contributi alle Amministrazioni provinciali, comunali e a loro consorzi ad integrazione di quelli previsti dalle leggi statali 12 febbraio 1958, n. 126, 21 aprile 1962, n. 181 e 26 gennaio 1963, n. 31."
+legge.regionale.sicilia:1967-03-30;30,,Provvidenze per l' esecuzione di opere di edilizia ospedaliera.
+legge.regionale.sicilia:1967-04-12;35,,Provvedimenti per agevolare le costruzioni edilizie.
 legge.regionale.sicilia:1967-04-12;46,,Provvedimenti per lo sviluppo dell' economia turistica nella Regione siciliana.
 legge.regionale.sicilia:1967-04-20;49,,Istituzione dell' Ente per i palazzi e le ville di Sicilia.
 legge.regionale.sicilia:1968-02-03;1,,Primi provvedimenti per la ripresa civile ed economica delle zone colpite dai terremoti del 1967 e 1968.
+legge.regionale.sicilia:1968-05-11;11,,Bilancio di previsione della Regione Siciliana per l' anno finanziario 1968.
 legge.regionale.sicilia:1968-06-06;14,,Norme integrative e di coordinamento della legislazione agricola in Sicilia.
 legge.regionale.sicilia:1968-07-18;20,,"Modifiche, integrazioni ed aggiunte alla legge regionale 3 febbraio 1968, n. 1, concernente: primi provvedimenti per la ripresa civile ed economica delle zone colpite dai terremoti del 1967 e 1968."
 legge.regionale.sicilia:1968-08-06;22,,Rendiconto generale dell' Amministrazione della Regione Siciliana per l' esercizio finanziario 1957 - 58.
@@ -9251,6 +9385,7 @@ legge.regionale.sicilia:1972-07-22;50,,"Convalidazione di decreti emanati dal Pr
 legge.regionale.sicilia:1972-10-26;51,,"Modifiche all' art. 5 del testo unico regionale delle leggi per l' elezione dei consigli comunali nella Regione siciliana, approvato con decreto del Presidente della Regione 20 agosto 1960, n. 3."
 legge.regionale.sicilia:1973-02-12;3,,Provvedimenti per interventi di urgenza nelle zone colpite dalle alluvioni del dicembre 1972 e del gennaio 1973.
 legge.regionale.sicilia:1973-04-27;19,,Modificazioni ed integrazioni di norme finanziarie.
+legge.regionale.sicilia:1973-04-27;20,,Bilancio di previsione della Regione siciliana per l' anno finanziario 1973.
 legge.regionale.sicilia:1973-05-26;21,,"Integrazioni e modifiche della legge regionale 31 marzo 1972, n. 19 e nuove norme per la semplificazione delle procedure amministrative e l' acceleramento della spesa."
 legge.regionale.sicilia:1973-05-26;23,,Provvedimenti in favore dell' Ente autonomo del Porto di Palermo.
 legge.regionale.sicilia:1973-06-07;26,,Estensione della assistenza farmaceutica agli artigiani e dell' assistenza sanitaria generica e farmaceutica agli esercenti attivita' commerciali.
@@ -9259,6 +9394,7 @@ legge.regionale.sicilia:1973-11-05;38,,Norme concernenti la durata dei vincoli d
 legge.regionale.sicilia:1973-11-05;41,,"Interpretazione autentica dell' art. 7, primo comma, della legge regionale 3 maggio 1969, n. 12, riguardante l' estensione al personale dell' Amministrazione regionale di talune disposizioni contenute nella legge statale 18 marzo 1968, n. 249."
 legge.regionale.sicilia:1974-05-09;10,,Integrazioni e modifiche di norme finanziarie.
 legge.regionale.sicilia:1974-05-09;11,,Impiego di parte del fondo di solidarieta' nazionale per il quinquennio 1972 - 1976.
+legge.regionale.sicilia:1974-05-09;8,,Bilancio di previsione della Regione siciliana per l' anno finanziario 1974.
 legge.regionale.sicilia:1974-05-09;9,,Provvedimenti urgenti per la zootecnia.
 legge.regionale.sicilia:1974-07-18;22,,Provvidenze straordinarie per l' economia siciliana.
 legge.regionale.sicilia:1974-08-01;28,,Ineleggibilita' a consigliere di amministrazione di ente ospedaliero.
@@ -9271,6 +9407,7 @@ legge.regionale.sicilia:1974-12-30;57,,Nuovi provvedimenti per potenziare gli uf
 legge.regionale.sicilia:1974-12-30;58,,"Convalidazione dei decreti emanati dal Presidente della Regione, concernenti prelevamenti dal fondo di riserva per le spese impreviste per l' anno finanziario 1972."
 legge.regionale.sicilia:1974-12-30;59,,"Convalidazione del decreto emanato dal Presidente della Regione, concernente prelevamenti dal fondo di riserva per le spese impreviste per l' anno finanziario 1973."
 legge.regionale.sicilia:1974-12-31;62,,"Impiego, per l' anno 1975, di parte del fondo di solidarieta' nazionale relativo al periodo 1972 - 1976."
+legge.regionale.sicilia:1974-12-31;63,,Bilancio di previsione della Regione siciliana per l' anno finanziario 1975.
 legge.regionale.sicilia:1974-12-31;64,,Interventi urgenti nel territorio di Messina danneggiato dall' alluvione del 6 novembre 1974 e nel territorio del comune di Castellammare del Golfo.
 legge.regionale.sicilia:1975-03-17;8,,Nuove norme sull' appalto di opere pubbliche e per l' acceleramento della spesa.
 legge.regionale.sicilia:1975-03-24;12,,Provvedimenti finanziari nel settore dei lavori pubblici.
@@ -9281,6 +9418,7 @@ legge.regionale.sicilia:1975-06-06;40,,Provvedimenti per il potenziamento e l' a
 legge.regionale.sicilia:1975-08-09;51,,Convalida dei decreti emanati dal Presidente della Regione concernenti prelevamenti dal fondo di riserva per le spese impreviste per l' anno finanziario 1974.
 legge.regionale.sicilia:1975-12-20;79,,Nuove norme per l' incentivazione dell' attivita' edilizia delle cooperative nella Regione.
 legge.regionale.sicilia:1975-12-29;88,,Interventi per la difesa e conservazione del suolo ed adeguamento delle strutture operative forestali.
+legge.regionale.sicilia:1975-12-29;92,,Bilancio di previsione della Regione siciliana per l' anno finanziario 1976.
 legge.regionale.sicilia:1976-02-21;5,,"Modifiche ed integrazioni alla legge regionale 28 dicembre 1974, n. 46, che estende ai comuni siciliani le norme di cui alla legge 25 gennaio 1974, n. 16, riguardante la rinunzia ai diritti di credito inferiori a lire mille."
 legge.regionale.sicilia:1976-03-05;18,,"Intervento a sostegno dei lavoratori dipendenti dalle imprese industriali operanti all' interno della ditta ISAB di Priolo Melilli, dei dipendenti dell' OMP (Officine meccaniche di Priolo) spa e della CEI Sicilia."
 legge.regionale.sicilia:1976-03-06;24,,Addestramento professionale dei lavoratori.
@@ -9300,6 +9438,7 @@ legge.regionale.sicilia:1976-06-12;78,,Provvedimenti per lo sviluppo del turismo
 legge.regionale.sicilia:1976-12-02;82,,Convalidazione dei decreti emanati dal Presidente della Regione concernenti prelevamenti dal fondo di riserva per le spese impreviste per l' anno finanziario 1975.
 legge.regionale.sicilia:1976-12-11;84,,Norme sul decentramento amministrativo e sulla partecipazione dei cittadini nell' amministrazione del comune attraverso i consigli di quartiere.
 legge.regionale.sicilia:1976-12-23;85,,Provvedimenti urgenti per la ripresa economica delle aziende agricole colpite da eccezionali avversita' atmosferiche e da attacchi parassitari.
+legge.regionale.sicilia:1976-12-30;92,,Bilancio di previsione della Regione siciliana per l' anno finanziario 1977.
 legge.regionale.sicilia:1977-02-21;7,,Provvidenze per gli autoservizi di trasporto.
 legge.regionale.sicilia:1977-03-18;10,,Norme in materia di edilizia pubblica residenziale e istituzione del Consorzio regionale tra gli istituti autonomi per le case popolari della Sicilia.
 legge.regionale.sicilia:1977-03-18;14,,Norme per la disciplina dei lavori di facchinaggio nel territorio della Regione.
@@ -9676,6 +9815,7 @@ legge.regionale.sicilia:2021-04-15;10,,Bilancio di previsione della Regione sici
 legge.regionale.sicilia:2021-04-15;9,,Disposizioni programmatiche e correttive per l'anno 2021.
 legge.regionale.sicilia:2021-08-06;23,,"Modifiche ed integrazioni alla legge regionale 10 agosto 2016, n. 16. Diposizioni varie in materia di edilizia ed urbanistica"
 legge.regionale.sicilia:2021-11-26;30,,Assestamento del Bilancio di previsione per l'esercizio
+legge.regionale.sicilia:2021-12-27;35,,Variazioni al bilancio della Regione per il triennio 2021-2023
 legge.regionale.sicilia:2022-05-25;13,,Legge di stabilità regionale 2022-2024
 legge.regionale.sicilia:2022-05-25;14,,Bilancio di previsione della Regione Siciliana per il
 legge.regionale.sicilia:2022-12-13;18,,Variazioni al bilancio di previsione della Regione siciliana
@@ -9701,6 +9841,7 @@ legge.regionale.toscana:1976-01-17;6,repealed,Interventi per la formazione profe
 legge.regionale.toscana:1976-04-07;15,repealed,Interventi in materia di assistenza sociale e delega di funzioni agli enti locali.
 legge.regionale.toscana:1976-06-16;28,repealed,"Modifica alle Leggi Regionali 7-12-1973, n. 64 e 20-8-1974, n. 50."
 legge.regionale.toscana:1976-07-12;37,live,Norme per la valutazione del latte alla produzione.
+legge.regionale.toscana:1976-09-04;64,repealed,Disciplina del patrimonio agricolo-forestale regionale - Programmazione e delega delle funzioni in materia.
 legge.regionale.toscana:1977-03-12;18,live,"Istituzione del servizio di assistenza alla famiglia, alla maternità, all’infanzia e ai giovani in età evolutiva."
 legge.regionale.toscana:1977-04-28;27,repealed,Istituzione della Commissione regionale per la prevenzione contro i rischi da radiazioni ionizzanti
 legge.regionale.toscana:1977-05-06;28,repealed,Ordinamento contabile regionale
@@ -9745,6 +9886,7 @@ legge.regionale.toscana:1982-05-10;35,live,Trattamento previdenziale del persona
 legge.regionale.toscana:1982-05-29;45,repealed,Composizione e funzionamento delle commissioni di disciplina delle Unità Sanitarie Locali
 legge.regionale.toscana:1982-06-29;52,repealed,Norme per la formazione del sistema delle aree protette dei Parchi e delle riserve naturali in Toscana
 legge.regionale.toscana:1982-11-08;80,live,Delega agli enti locali delle funzioni attribuite alla Regione in materia di sicurezza della circolazione su strade di interesse regionale e relativa disciplina.
+legge.regionale.toscana:1982-11-08;82,repealed,Normativa per disciplinare la raccolta dei prodotti del sottobosco e per la salvaguardia dell’ambiente naturale.
 legge.regionale.toscana:1982-12-06;89,live,Divieto di usare volatili di allevamento per il tiro a volo.(1)
 legge.regionale.toscana:1982-12-31;96,live,Procedure amministrative per l'estinzione delle Istituzioni Pubbliche di assistenza e beneficenza.
 legge.regionale.toscana:1983-05-02;20,live,Costituzione della Fondazione Mediateca Regionale Toscana.
@@ -9778,6 +9920,7 @@ legge.regionale.toscana:1985-05-07;57,live,Finanziamenti per la redazione e l’
 legge.regionale.toscana:1985-05-07;59,repealed,Norme per il riassetto del Consorzio Zona Industriale Apuana ai sensi dell’ art. 65 del D.P.R. 616/1977 .
 legge.regionale.toscana:1986-01-23;5,repealed,Disciplina regionale degli scarichi delle pubbliche fognature e degli insediamenti civili che non recapitano in pubbliche fognature (art. 14 L. 319/1976 )
 legge.regionale.toscana:1986-03-24;12,repealed,"Nuova disciplina delle Associazioni Intercomunali e abrogazione della L.R. 17 agosto 1979, n. 37"
+legge.regionale.toscana:1986-03-24;13,repealed,"Disciplina per l’autorizzazione dei corsi per le arti sanitarie di ottico, odontotecnico, meccanico ortopedico"
 legge.regionale.toscana:1986-06-20;28,live,Norme in materia di impiego di farmaci ad azione analgesico-narcotica nel trattamento dei tossicodipendenti.
 legge.regionale.toscana:1986-08-04;35,repealed,Norme di organizzazione per l’esercizio delle funzioni amministrative in materia di persone giuridiche private
 legge.regionale.toscana:1986-11-03;49,repealed,Riorganizzazione della struttura operativa dell’edilizia residenziale pubblica
@@ -9790,6 +9933,7 @@ legge.regionale.toscana:1988-07-11;48,live,Finanziamento straordinario dei progr
 legge.regionale.toscana:1988-08-03;58,repealed,"Norme per la raccolta, coltivazione e commercio dei tartufi freschi e conservati destinati al consumo"
 legge.regionale.toscana:1988-08-19;60,live,Norme per la limitazione ed il recupero dei rifiuti
 legge.regionale.toscana:1988-09-01;70,live,Trattamento economico ai membri di alcuni comitati e commissioni regionali.
+legge.regionale.toscana:1989-01-23;10,repealed,"Norme generali per l’esercizio delle funzioni amministrative in materia di agricoltura, foreste, caccia e pesca."
 legge.regionale.toscana:1989-03-01;15,live,Trasferimento a nuovo Ente dell’esercizio di funzioni amministrative regionali: disciplina generale delle competenze per gli affari pendenti e norme per la provvisoria utilizzazione del personale regionale comandato e dei beni regionali.
 legge.regionale.toscana:1989-05-04;25,repealed,R. n. 78/83 - Disciplina per l’assegnazione degli alloggi di edilizia residenziale pubblica e per la determinazione del canone sociale
 legge.regionale.toscana:1989-07-31;47,repealed,Istituzione Fondazione Toscana Spettacolo.
@@ -9885,6 +10029,7 @@ legge.regionale.toscana:1996-11-14;84,repealed,Interventi a sostegno della quali
 legge.regionale.toscana:1996-12-20;96,repealed,"Disciplina per l’assegnazione, gestione e determinazione del canone di locazione degli alloggi di edilizia residenziale pubblica."
 legge.regionale.toscana:1997-01-15;3,repealed,Disposizioni finanziarie per il finanziamento di provvedimenti di spesa per il periodo 1997/1999
 legge.regionale.toscana:1997-01-22;5,live,Assistenza ospedaliera in forma indiretta presso centri privati italiani di altissima specializzazione non accreditati.
+legge.regionale.toscana:1997-01-29;9,repealed,Valorizzazione ed alienazione dei beni del patrimonio agricolo-forestale.
 legge.regionale.toscana:1997-02-28;14,repealed,Disciplina delle aperture di credito per il pagamento delle spese regionali
 legge.regionale.toscana:1997-04-10;27,repealed,Disposizioni in materia di sanzioni amministrative.
 legge.regionale.toscana:1997-04-14;28,repealed,"Disciplina delle attività di promozione economica delle risorse toscane e di supporto al processo di internazionalizzazione nei settori produttivi dell’agricoltura, artigianato, piccola e media impresa industriale e turismo."
@@ -9906,6 +10051,8 @@ legge.regionale.toscana:1998-07-22;38,live,Governo del tempo e dello spazio urba
 legge.regionale.toscana:1998-07-29;41,live,Incentivazione a sostegno di programmi locali di sviluppo sostenibile.
 legge.regionale.toscana:1998-07-31;42,live,Norme per il trasporto pubblico locale.
 legge.regionale.toscana:1998-08-13;60,repealed,"Tutela e valorizzazione degli alberi monumentali e modifica dell’ art. 3 della legge regionale 11 aprile 1995, n. 49."
+legge.regionale.toscana:1998-09-30;72,repealed,Norme sulle procedure e gli strumenti della programmazione sanitaria e sull’organizzazione del servizio sanitario regionale.
+legge.regionale.toscana:1998-10-26;74,live,Norme per la formazione degli operatori del Servizio sanitario.
 legge.regionale.toscana:1998-11-03;77,live,Riordino delle competenze in materia di edilizia residenziale pubblica.
 legge.regionale.toscana:1998-11-03;78,live,Disposizioni in materia di miniere.
 legge.regionale.toscana:1998-11-03;79,live,Norme per l’applicazione della valutazione di impatto ambientale.
@@ -9918,12 +10065,15 @@ legge.regionale.toscana:1998-12-23;100,live,Disciplina tariffaria di trasporto p
 legge.regionale.toscana:1999-01-20;2,live,Interventi della Regione in materia di fondi immobiliari chiusi.
 legge.regionale.toscana:1999-02-23;8,repealed,"Norme in materia di requisiti strutturali, tecnologici ed organizzativi delle strutture sanitarie: autorizzazione e procedura di accreditamento."
 legge.regionale.toscana:1999-03-10;11,live,"Provvedimenti a favore delle scuole, delle Università toscane e della società civile per contribuire, mediante l’educazione alla legalità e lo sviluppo della coscienza civile democratica, alla lotta contro la criminalità organizzata e diffusa e contro i diversi poteri occulti."
+legge.regionale.toscana:1999-03-22;14,live,Disposizioni per la prevenzione e la cura del diabete mellito.
 legge.regionale.toscana:1999-03-22;16,live,Raccolta e commercio dei funghi epigei spontanei
 legge.regionale.toscana:1999-03-23;17,repealed,"Interventi per la promozione dell’attività di cooperazione e partenariato internazionale, a livello regionale e locale."
 legge.regionale.toscana:1999-04-09;19,repealed,Interventi in favore dei Toscani all’estero.
 legge.regionale.toscana:1999-04-14;21,live,Interventi in favore delle strutture dello spettacolo.
+legge.regionale.toscana:1999-04-14;22,repealed,Interventi educativi per l’infanzia e gli adolescenti.
 legge.regionale.toscana:1999-04-15;25,live,Norme per la valorizzazione dei prodotti agricoli ed alimentari ottenuti con tecniche di produzione integrata .
 legge.regionale.toscana:1999-07-01;36,live,Disciplina per l’impiego dei diserbanti e geodisinfestanti nei settori non agricoli e procedure per l’impiego dei diserbanti e geodisinfestanti in agricoltura.
+legge.regionale.toscana:1999-07-22;41,live,Modifiche ed integrazioni alla LR 12 aprile 1994 n. 29 ed alla LR 7 febbraio 1996 n. 11 concernenti interventi straordinari a favore delle imprese extragricole.
 legge.regionale.toscana:1999-07-29;44,repealed,Riordino dell’Istituto Zooprofilattico Sperimentale delle Regioni Toscana e Lazio.
 legge.regionale.toscana:1999-08-11;49,repealed,Norme in materia di programmazione regionale.
 legge.regionale.toscana:1999-08-11;51,live,Disposizioni in materia di linee elettriche ed impianti elettrici.
@@ -9942,6 +10092,7 @@ legge.regionale.toscana:2000-03-08;23,live,"Istituzione dell’anagrafe regional
 legge.regionale.toscana:2000-03-17;24,live,Disposizioni per la gestione della Tenuta di San Rossore e per il funzionamento del Comitato di Presidenza.
 legge.regionale.toscana:2000-03-17;26,repealed,Riordino della legislazione regionale in materia di organizzazione e personale.
 legge.regionale.toscana:2000-03-20;30,live,Nuove norme in materia di attività a rischio di incidenti rilevanti.
+legge.regionale.toscana:2000-03-20;31,live,Partecipazione dell’Istituto degli Innocenti di Firenze all’attuazione delle politiche regionali di promozione e di sostegno rivolte all’infanzia e all’adolescenza.
 legge.regionale.toscana:2000-03-20;32,live,Disposizioni in materia di imposta regionale sulle attività produttive (IRAP).
 legge.regionale.toscana:2000-03-20;35,repealed,Disciplina degli interventi regionali in materia di attività produttive e competitività delle imprese.
 legge.regionale.toscana:2000-03-21;37,repealed,Norme per la prevenzione dell’inquinamento luminoso.
@@ -9951,6 +10102,7 @@ legge.regionale.toscana:2000-03-28;43,,"Interpretazione autentica dell’articol
 legge.regionale.toscana:2000-03-28;44,live,"Applicazione delle sanzioni amministrative per la la violazione delle disposizioni di cui all’art. 2 della legge 30 aprile 1962 n. 283 ""Disciplina igienica della produzione e della vendita delle sostanze alimentari e delle bevande""."
 legge.regionale.toscana:2000-03-28;45,repealed,Norme in materia di promozione delle attività nel settore dello spettacolo in Toscana.
 legge.regionale.toscana:2000-04-06;56,repealed,"Norme per la conservazione e la tutela degli habitat naturali e seminaturali, della flora e della fauna selvatiche - Modifiche alla legge regionale 23 gennaio 1998, n.7 - Modifiche alla legge regionale 11 aprile 1995, n.49"
+legge.regionale.toscana:2000-06-26;58,live,Indennità integrativa nei casi di abbattimento totale di allevamento bovino nell’ambito di piani obbligatori di risanamento da tubercolosi.
 legge.regionale.toscana:2000-08-31;72,repealed,Riordino delle funzioni e delle attività in materia di promozione della cultura e della pratica delle attività motorie.
 legge.regionale.toscana:2000-12-28;81,live,Disposizioni in materia di sanzioni amministrative.
 legge.regionale.toscana:2001-01-26;2,live,Riduzione dell’aliquota dell’imposta regionale sulle attività produttive. (IRAP).
@@ -9958,6 +10110,7 @@ legge.regionale.toscana:2001-01-26;3,repealed,Disposizioni per il finanziamento 
 legge.regionale.toscana:2001-01-26;5,live,IRPET - Autorizzazione all’esercizio provvisorio del bilancio di previsione per l’anno 2001.
 legge.regionale.toscana:2001-03-08;12,repealed,Disciplina dell’attività contrattuale regionale.
 legge.regionale.toscana:2001-04-24;19,live,"Delegificazione della disciplina regionale in materia di persone giuridiche private e abrogazione della legge regionale 4 agosto 1986, n. 35 (Norme di organizzazione per l’esercizio delle funzioni amministrative in materia di persone giuridiche private)."
+legge.regionale.toscana:2001-05-15;23,live,"Legge regionale 16 gennaio 1995, n. 5 (Norme per il governo del territorio). Modifiche degli articoli 28 e 29 (mappa di accessibilità urbana) e dell’articolo 35 bis (poteri in deroga alle disposizioni dei piani regolatori generali)."
 legge.regionale.toscana:2001-05-22;25,repealed,Disciplina delle autorizzazioni e della vigilanza sull’attività di trasporto sanitario.
 legge.regionale.toscana:2001-06-21;26,repealed,Istituzione della Festa della Toscana.
 legge.regionale.toscana:2001-08-06;36,repealed,Ordinamento contabile della Regione Toscana.
@@ -10095,6 +10248,7 @@ legge.regionale.toscana:2009-12-29;87,live,"Trasformazione della società “Age
 legge.regionale.toscana:2010-02-12;10,live,"Norme in materia di valutazione ambientale strategica (VAS), di valutazione di impatto ambientale (VIA), di autorizzazione integrata ambientale (AIA) e di autorizzazione unica ambientale (AUA)."
 legge.regionale.toscana:2010-02-23;15,live,Norme sulle sponsorizzazioni e sul marchio del Consiglio regionale.
 legge.regionale.toscana:2010-02-25;21,live,"Testo unico delle disposizioni in materia di beni, istituti e attività culturali."
+legge.regionale.toscana:2010-02-26;24,live,Disposizioni in materia di agricoltura sociale.
 legge.regionale.toscana:2010-03-03;28,live,"Misure straordinarie in materia di scarichi nei corpi idrici superficiali. Modifiche alla legge regionale 31 maggio 2006 n. 20 (Norme per la tutela delle acque dall'inquinamento) e alla legge regionale 18 maggio 1998, n. 25 (Norme per la gestione dei rifiuti e la bonifica dei siti inquinati)"
 legge.regionale.toscana:2010-08-05;47,live,Disposizioni transitorie in materia di organi dei consorzi di bonifica.
 legge.regionale.toscana:2010-10-06;51,live,Norme sull'iniziativa popolare delle leggi.
@@ -10295,6 +10449,7 @@ legge.regionale.trentino.alto.adige:1958-07-15;12,live,Proroga della durata in c
 legge.regionale.trentino.alto.adige:1958-07-31;17,live,Ricostituzione della frazione di Predoi del Comune di Valle Aurina (Provincia di Bolzano) in Comune autonomo
 legge.regionale.trentino.alto.adige:1958-09-07;23,live,"Norme sullo stato giuridico, trattamento economico e ordinamento delle carriere del personale della Regione-"
 legge.regionale.trentino.alto.adige:1959-08-20;16,repealed,Determinazione delle indennità spettanti ai membri del Consiglio e della Giunta regionale del Trentino – Alto Adige
+legge.regionale.trentino.alto.adige:1959-08-28;17,live,"Modificazioni e aggiunte alla legge regionale 7 settembre 1958, n. 23, contenente norme sullo stato giuridico, trattamento economico e ordinamento delle carriere del personale della Regione"
 legge.regionale.trentino.alto.adige:1961-09-11;8,live,Norme integrative per l'assicurazione obbligatoria contro la silicosi e l'asbestosi
 legge.regionale.trentino.alto.adige:1961-11-22;10,live,"Nuovo incremento del fondo di cui alla legge regionale 30 giugno 1954, n. 14 e modifiche ed integrazioni alla legge stessa"
 legge.regionale.trentino.alto.adige:1963-10-21;29,live,Ordinamento dei Comuni
@@ -10523,11 +10678,13 @@ legge.regionale.umbria:1972-03-08;2,repealed,Istituzione del Centro regionale um
 legge.regionale.umbria:1972-07-10;5,live,Mutuo di lire 300.000.000 per l' acquisto di Palazzo della Penna in Perugia da destinare a sede della Presidenza della Giunta regionale e dei suoi Uffici.
 legge.regionale.umbria:1972-08-01;15,repealed,Indennità ai consiglieri regionali.
 legge.regionale.umbria:1972-10-31;24,live,Interventi per il diritto allo studio in materia di borse di studio per studenti bisognosi e meritevoli delle scuole secondarie superiori ed artistiche statali o riconosciute dallo Stato.
+legge.regionale.umbria:1972-12-04;26,live,Bilancio di previsione della Regione dell'Umbria per l' anno fina
 legge.regionale.umbria:1973-01-10;2,live,"Delega ai Comuni e alle Province delle funzioni di vigilanza, controllo e tutela esercitate dalla Regione sui Consorzi provinciali dei Patronati scolastici."
 legge.regionale.umbria:1973-01-15;8,live,Norme sulla previdenza dei consiglieri regionali.
 legge.regionale.umbria:1973-02-23;12,repealed,"Norme per l'assistenza a favore dei minori, anziani e inabili al lavoro."
 legge.regionale.umbria:1973-02-26;14,repealed,"Costituzione della SpA denominata ""Società regionale per la promozione dello sviluppo economico dell'Umbria""."
 legge.regionale.umbria:1973-03-15;17,repealed,Contributo alle Amministrazioni provinciali e comunali per interventi sulla viabilità minore.
+legge.regionale.umbria:1973-03-30;19,live,Bilancio di previsione della Regione dell'Umbria per l'anno finanziario 1973.
 legge.regionale.umbria:1973-05-25;26,live,Norme per l'assistenza agli alunni frequentanti le scuole materne statali e le scuole dell'obbligo della regione.
 legge.regionale.umbria:1973-06-30;30,repealed,Prestiti di conduzione a favore degli operatori agricoli dell'Umbria. Interventi della Regione mediante concorso negli interessi.
 legge.regionale.umbria:1973-08-09;33,repealed,"Stato giuridico, trattamento economico ed inquadramento in ruolo del personale della Regione."
@@ -10732,6 +10889,7 @@ legge.regionale.umbria:1983-06-13;19,live,"Modifiche ed integrazioni delle leggi
 legge.regionale.umbria:1983-07-13;23,live,"Artt. 27 e 53, quinto comma, della legge regionale di contabilità 3 maggio 1978 n. 23, modificata con legge regionale 19 luglio 1979, n. 35 . Assestamento del bilancio di previsione dell'esercizio finanziario 1983 e reiscrizione somme stanziate a fronte di entrate a destinazione vincolata non utiliz"
 legge.regionale.umbria:1983-07-13;25,repealed,Tutela e sviluppo del patrimonio ittico regionale e disciplina della pesca.
 legge.regionale.umbria:1983-08-11;31,repealed,Norme in materia di opere concernenti linee ed impianti elettrici fino a 150.000 Volt.
+legge.regionale.umbria:1983-08-23;38,repealed,Contributi regionali per attività promozionali in materia di artigianato.
 legge.regionale.umbria:1983-10-20;39,live,Variazioni al bilancio di previsione dell'esercizio finanziario 1983.
 legge.regionale.umbria:1983-10-20;41,repealed,Riorganizzazione dell'intervento regionale in materia di assistenza tecnica e connessa attività di ricerca e sperimentazione in agricoltura.
 legge.regionale.umbria:1983-11-21;44,repealed,Disciplina della gestione degli alloggi di edilizia residenziale pubblica e determinazione dei canoni di locazione.
@@ -10746,6 +10904,7 @@ legge.regionale.umbria:1984-01-23;4,repealed,Determinazione dei costi e dei rica
 legge.regionale.umbria:1984-02-20;5,repealed,Ristrutturazione organica e funzionale dell'Ente di sviluppo agricolo in Umbria.
 legge.regionale.umbria:1984-02-20;9,live,Rendiconto generale dell'amministrazione della Regione Umbria per l'esercizio finanziario 1982.
 legge.regionale.umbria:1984-03-01;10,repealed,"Modificazione alla legge regionale 13 luglio 1983, n. 25 : Tutela e sviluppo del patrimonio ittico regionale e disciplina della pesca."
+legge.regionale.umbria:1984-04-16;20,live,Sub - delega alle Province di Perugia e di Terni delle funzioni amministrative riguardanti le licenze annuali di attingimento di acqua dai corpi idrici iscritti negli elenchi delle acque pubbliche.
 legge.regionale.umbria:1984-05-02;25,repealed,Contributi alle amministrazioni comunali per interventi sulla viabilità minore e per la progettazione di opere viarie di interesse comunale e sovracomunale.
 legge.regionale.umbria:1984-05-03;27,live,Bilancio di previsione per l'esercizio finanziario 1984 e bilancio pluriennale 1984- 1986.
 legge.regionale.umbria:1984-06-08;29,live,"Norme urbanistiche ed ambientali modificative ed integrative delle leggi regionali 3 giugno 1975, n. 40, 9 maggio 1977, n. 20, 4 marzo 1980, n. 14, 18 marzo 1980, n. 19 e 2 maggio 1980, n. 37."
@@ -10771,6 +10930,8 @@ legge.regionale.umbria:1985-04-22;22,repealed,Interventi a favore dell'associazi
 legge.regionale.umbria:1985-04-26;23,live,"Applicazione dell'art. 37 della legge 28 febbraio 1985, n. 47 , in materia di abusivismo e condono edilizio."
 legge.regionale.umbria:1985-04-26;29,live,Prima variazione al bilancio preventivo regionale dell'anno 1985.
 legge.regionale.umbria:1985-04-26;30,repealed,"Modificazione ed integrazione della legge regionale 3 dicembre 1984, n. 46 , concernente l'istituzione della consulta regionale per le questioni comunitarie."
+legge.regionale.umbria:1985-04-26;33,repealed,"Ulteriori modificazioni ed integrazioni della LR 21 ottobre 1981, n. 69, recante norme sul sistema formativo regionale."
+legge.regionale.umbria:1985-04-26;34,repealed,Disciplina dell'insegnamento dello sci e dell'esercizio delle scuole di sci in Umbria.
 legge.regionale.umbria:1985-04-30;40,live,Nuove norme per lo sviluppo delle attività produttive in Valnerina.
 legge.regionale.umbria:1985-11-19;43,live,"Artt. 27 e 53, quinto comma, della legge regionale di contabilità 3 maggio 1978, n. 23 modificata con legge regionale 19 luglio 1979, n. 35 . Assestamento del bilancio di previsione dell'esercizio finanziario 1985 e reiscrizione di somme stanziate a fronte di entrate a destinazione vincolata non uti"
 legge.regionale.umbria:1986-01-09;1,live,Autorizzazione all'esercizio provvisorio del bilancio di previsione per l'anno 1986.
@@ -10811,6 +10972,7 @@ legge.regionale.umbria:1988-08-09;27,repealed,"Norme sullo stato giuridico e sul
 legge.regionale.umbria:1988-08-25;30,repealed,"Modificazioni ed integrazioni della legge regionale 21 novembre 1983, n. 44 , concernente: Disciplina della gestione degli alloggi di edilizia residenziale pubblica e determinazione dei canoni di locazione."
 legge.regionale.umbria:1988-08-30;33,live,Intervento a favore della «Tela Umbra»
 legge.regionale.umbria:1988-08-30;38,live,"Artt. 27 e 53, V comma, della legge regionale di contabilità 3 maggio 1978, n. 23 come modificata con legge regionale 19 luglio 1979, n. 35. Assestamento del bilancio di previsione dell'esercizio finanziario 1988 e reiscrizione di somme stanziate a fronte di entrate a destinazione vincolata non util"
+legge.regionale.umbria:1988-09-01;41,live,Interventi in agricoltura. Variazione al bilancio preventivo regionale per l'esercizio finanziario 1988.
 legge.regionale.umbria:1988-11-07;42,repealed,Norme per il funzionamento degli organi di rappresentanza e tutela dell'artigianato e per la tenuta degli albi provinciali delle imprese artigiane.
 legge.regionale.umbria:1988-12-29;46,live,Autorizzazione all'esercizio provvisorio del bilancio di previsione per l'anno 1989.
 legge.regionale.umbria:1989-01-18;6,live,Accettazione della donazione di opere d'arte alla Regione dell'Umbria da parte della Perugina Spa.
@@ -10842,6 +11004,7 @@ legge.regionale.umbria:1990-04-27;29,live,Promozione di interventi di qualificaz
 legge.regionale.umbria:1990-04-30;34,repealed,Norme in materia di polizia municipale e locale
 legge.regionale.umbria:1990-05-03;35,repealed,Norme in materia di musei degli Enti locali e di interesse locale.
 legge.regionale.umbria:1990-05-03;37,repealed,"Norme in materia di biblioteche, archivi storici, centri di documentazione, mediateche di Enti locali e di interesse locale."
+legge.regionale.umbria:1990-09-04;38,live,Interventi in agricoltura - Variazione al bilancio preventivo regionale per l'esercizio finanziario 1990.
 legge.regionale.umbria:1990-11-08;39,live,"Modificazione della lr 18 agosto 1989, n. 25 ""Disposizioni relative al rifinanziamento delle attività di ripristino e di ricostruzione delle opere e dei beni colpiti dal sisma del 19 settembre 1979, nonchè per il proseguimento dell'azione integrata di cui all'art. 3 della lr 3 aprile 1985 n. 40""."
 legge.regionale.umbria:1990-11-08;42,repealed,Nuovo piano regionale per la rete distributiva di carburanti per autotrazione.
 legge.regionale.umbria:1990-11-29;43,live,"Artt. 27 e 53, quinto comma, della legge regionale di contabilità 3 maggio 1978, n. 23 come modificata con legge regionale 19 luglio 1979, n. 35 . Assestamento del bilancio di previsione dell'esercizio finanziario 1990 e reiscrizione di somme stanziate a fronte di entrate a destinazione vincolata no"
@@ -10863,7 +11026,9 @@ legge.regionale.umbria:1992-06-16;10,live,Rendiconto generale dell' Amministrazi
 legge.regionale.umbria:1992-06-20;11,live,Bilancio di previsione per l' esercizio finanziario 1992 e annesso bilancio pluriennale 1992- 1994.
 legge.regionale.umbria:1992-11-11;17,live,"Costituzione in Gubbio dell' Istituto regionale per lo studio, la tutela e la valorizzazione del patrimonio folclorico dell' Umbria."
 legge.regionale.umbria:1992-12-21;21,live,Autorizzazione all' esercizio provvisorio del bilancio di previsione per l' anno 1993.
+legge.regionale.umbria:1992-12-21;22,live,"Acquisizione dell' immobile denominato ""Castello di Casilina"" in comune di Deruta."
 legge.regionale.umbria:1992-12-28;25,live,"Artt. 27 e 53, quinto comma, della LR di contabilità 3 maggio 1978, n. 23, come modificata con LR 19 luglio 1979, n. 35. Assestamento del bilancio di previsione dell' esercizio finanziario 1992 e reiscrizione di somme stanziate a fronte di entrate a destinazione vincolata non utilizzate entro l' ese"
+legge.regionale.umbria:1993-01-27;2,repealed,"Approvazione del Piano operativo biennale relativo agli interventi per lo sviluppo dei sistemi di qualità nelle imprese minori, in attuazione dell'art. 3 della LR 6 agosto 1991, n. 19."
 legge.regionale.umbria:1993-07-21;5,live,Bilancio di previsione per l'esercizio finanziario 1993 e annesso bilancio pluriennale 1993- 1995.
 legge.regionale.umbria:1993-09-03;10,live,Norme per il concorso al ripiano del disavanzo scoperto degli esercizi dal 1987 al 1991 delle Aziende di trasporto pubblico.
 legge.regionale.umbria:1993-11-02;12,repealed,"Norme di attuazione della legge 8 novembre 1991, n. 381 , sulla disciplina delle cooperative sociali."
@@ -10886,6 +11051,7 @@ legge.regionale.umbria:1994-10-26;35,live,Riordino delle funzioni amministrative
 legge.regionale.umbria:1994-12-20;38,live,Autorizzazione all'esercizio provvisorio del bilancio di previsione per l'anno 1995.
 legge.regionale.umbria:1994-12-23;39,live,Variazioni al bilancio preventivo regionale per l'esercizio finanziario 1994.
 legge.regionale.umbria:1994-12-23;40,live,"Artt. 27 e 53, quinto comma, della LR di contabilità 3 maggio 1978, n. 23, come modificata con LR 19 luglio 1979, n. 35. Assestamento del bilancio di previsione dell'esercizio finanziario 1994 e reiscrizione di somme stanziate a fronte di entrate a destinazione vincolata non utilizzate entro l'eserc"
+legge.regionale.umbria:1995-01-04;1,repealed,Misure di riordino del servizio socio-sanitario regionale
 legge.regionale.umbria:1995-02-06;5,live,Rendiconto generale dell'Amministrazione della Regione dell'Umbria per l'esercizio finanziario 1992
 legge.regionale.umbria:1995-02-14;6,live,Ristrutturazione organica e funzionale dell'Istituto per la storia dell'Umbria contemporanea.
 legge.regionale.umbria:1995-03-03;7,repealed,"Ulteriore modificazione ed integrazione della LR 17 maggio 1980, n. 45 - Provvedimenti per lo snellimento delle procedure in materia di concorsi per l'accesso agli impieghi regionali."
@@ -10897,6 +11063,7 @@ legge.regionale.umbria:1995-04-03;21,live,Bilancio di previsione per l'esercizio
 legge.regionale.umbria:1995-04-10;25,live,Interventi regionali per la razionalizzazione del trasporto merci in Umbria.
 legge.regionale.umbria:1995-04-10;28,repealed,Norme in materia di strumenti di pianificazione territoriale e urbanistica
 legge.regionale.umbria:1995-04-13;29,live,Regolamento CEE n. 2081/ 93 e seguenti - Obiettivi 2 e 5/ B - Approvazione dei piani finanziari dei documenti di programmazione per gli interventi strutturali comunitari nella regione Umbria.
+legge.regionale.umbria:1995-04-13;30,live,"Rifinanziamento per il biennio 1995/ 96 della LR n. 2/ 93, relativa agli interventi per lo sviluppo dei sistemi di qualità nelle imprese minori."
 legge.regionale.umbria:1995-04-13;31,live,Istituzione della Rete telematica regionale sugli appalti (ReTRA)
 legge.regionale.umbria:1995-08-09;33,repealed,"Istituzione dell'Agenzia per la promozione e l'educazione alla salute, la documentazione, l'informazione e la promozione culturale in ambito socio - sanitario, denominata SEDES"
 legge.regionale.umbria:1995-08-28;38,live,Partecipazione ed adesione della Regione dell'Umbria alla Fondazione Umbria contro l'usura.
@@ -10911,6 +11078,7 @@ legge.regionale.umbria:1996-08-08;20,repealed,Disciplina dell' organizzazione tu
 legge.regionale.umbria:1996-08-20;25,live,Rendiconto generale dell' amministrazione della Regione dell' Umbria per l' esercizio finanziario 1994.
 legge.regionale.umbria:1996-11-05;26,live,"Artt. 27 e 53, quinto comma, della LR di contabilità 3 maggio 1978, n. 23 come modificata con LR 19 luglio 1979, n. 35 - Assestamento del bilancio di previsione dell' esercizio finanziario 1996 e reiscrizione di somme stanziate a fronte di entrate a destinazione vincolata non utilizzate entro l' ese"
 legge.regionale.umbria:1996-11-15;27,live,Norme per la tutela e la promozione della qualità nel servizio di noleggio autobus con conducente per il trasporto di persone.
+legge.regionale.umbria:1996-12-18;29,live,Disciplina della tassa regionale per il diritto allo studio universitario (TDSU)
 legge.regionale.umbria:1996-12-23;32,live,Autorizzazione all' esercizio provvisorio del bilancio di previsione per l' anno 1997.
 legge.regionale.umbria:1996-12-23;33,repealed,"Disciplina per l' assegnazione, la gestione e la determinazione dei canoni di locazione degli alloggi di edilizia residenziale pubblica."
 legge.regionale.umbria:1997-01-15;2,repealed,"Integrazione della legge regionale 13 marzo 1995, n. 10 - Norme per il trasporto pubblico locale."
@@ -10932,6 +11100,7 @@ legge.regionale.umbria:1997-10-21;30,live,Disciplina del tributo speciale per il
 legge.regionale.umbria:1997-10-21;31,repealed,"Disciplina della pianificazione urbanistica comunale e norme di modificazione delle LL.RR. 2 settembre 1974, n. 53, 18 aprile 1989, n. 26, 17 aprile 1991, n. 6 e 10 aprile 1995, n. 28."
 legge.regionale.umbria:1997-11-20;36,live,"Artt. 27 e 53, V comma, della LR di contabilità 3 maggio 1978, n. 23, come modificata con Lr 19 luglio 1979, n. 35 - Assestamento del bilancio di previsione dell'esercizio finanziario 1997 e reiscrizione di somme stanziate a fronte di entrate a destinazione vincolata non utilizzate entro l'esercizio"
 legge.regionale.umbria:1997-11-20;37,repealed,Disciplina degli interventi a favore dei lavoratori emigrati e delle loro famiglie.
+legge.regionale.umbria:1997-11-20;38,live,Costituzione della Fondazione per la conservazione ed il restauro dei beni librari.
 legge.regionale.umbria:1997-12-05;42,live,"Modificazioni ed ulteriori integrazioni della legge regionale 13marzo 1995, n. 10 - Norme per il trasporto pubblico locale - e modificazione della legge regionale 14 giugno 1994, n. 17 - Norme per l'attuazione della legge 15 gennaio 1992, n. 21 in materia di trasporto di persone mediante mezzi di tr"
 legge.regionale.umbria:1997-12-05;43,live,"Norme di attuazione della legge 5 gennaio 1994, n. 36 , recante disposizioni in materia di risorse idriche."
 legge.regionale.umbria:1997-12-16;46,repealed,Norme per la riqualificazione della rete di trasporto e viaria nel territorio regionale e procedure per l'attuazione dei relativi interventi.
@@ -11255,6 +11424,7 @@ legge.regionale.valle.d.aosta:1987-08-17;80,,"Interventi a favore della cooperaz
 legge.regionale.valle.d.aosta:1987-11-02;91,,Norme concernenti le Comunita' montane.
 legge.regionale.valle.d.aosta:1987-12-18;102,,"Destinazione dei fondi assegnati dallo Stato ai sensi della legge 17 maggio 1983, n. 217: ""Legge quadro per il turismo""."
 legge.regionale.valle.d.aosta:1988-01-08;1,,"Finanziamenti di spesa nei diversi settori regionali di intervento e modificazioni alle autorizzazioni di spesa di leggi regionali in vigore, assunti in coincidenza con l'approvazione del bilancio di previsione per l'esercizio 1988 e del pluriennale 1988-90 (legge finanziaria per gli esercizi 1988-9"
+legge.regionale.valle.d.aosta:1988-01-29;7,,Attivita' e funzionamento del comitato regionale per il servizio radiotelevisivo della regione Valle d'Aosta. Autorizzazione di spesa.
 legge.regionale.valle.d.aosta:1988-04-19;19,,"Rifinanziamento della legge regionale 6 luglio 1984, n. 30 e 12 dicembre 1986, n. 62, recanti interventi regionali in materia di agricoltura in corrispondenza di autorizzazioni a contrarre mutui passivi."
 legge.regionale.valle.d.aosta:1988-05-27;37,,Norme per il volontariato dei servizi antincendi - protezione civile - Corpo valdostano dei Vigili del fuoco volontari.
 legge.regionale.valle.d.aosta:1988-06-16;40,,"Trasferimenti finanziari, in conto capitale, della Regione ai comuni della Valle d'Aosta per l'attuazione dei programmi di investimento in opere pubbliche di loro competenza."
@@ -11286,7 +11456,9 @@ legge.regionale.valle.d.aosta:1991-12-27;88,,Disposizioni per lo smaltimento di 
 legge.regionale.valle.d.aosta:1992-05-29;19,,Modificazioni ed integrazioni alle norme sull'ordinamento dei servizi regionali e sullo stato giuridico del personale della Regione. Approvazione delle nuove tabelle organiche dei posti e del personale dell'amministrazione regionale.
 legge.regionale.valle.d.aosta:1992-06-17;24,,"Costruzione, esercizio e vigilanza degli sbarramenti di ritenuta e dei bacini di accumulo di competenza regionale."
 legge.regionale.valle.d.aosta:1992-06-17;25,,Disposizioni regionali in materia di superamento ed eliminazione delle barriere architettoniche.
+legge.regionale.valle.d.aosta:1992-06-17;26,,Norme per l'allevamento e per la marchiatura obbligatoria dei cinghiali e dei relativi ibridi.
 legge.regionale.valle.d.aosta:1992-06-17;28,,"Istituzione del sistema bibliotecario regionale e nuove norme in materia di biblioteche regionali, comunali o di interesse locale. Abrogazione di leggi regionali."
+legge.regionale.valle.d.aosta:1992-08-19;42,,Norme risultanti dalla disciplina prevista dall'accordo per il triennio 1991-1993 relativa al personale regionale.
 legge.regionale.valle.d.aosta:1992-12-16;72,,Interventi finanziari per l'adeguamento delle casere alla vigente normativa igienico-sanitaria.
 legge.regionale.valle.d.aosta:1992-12-16;75,,Disciplina del controllo preventivo della giunta regionale sugli atti dell'unita' sanitaria locale della Valle d'Aosta.
 legge.regionale.valle.d.aosta:1993-01-12;1,,"Piano urbanistico-territoriale avente specifica considerazione dei valori paesistici ed ambientali, denominato piano territoriale paesistico della Valle d'Aosta."
@@ -11332,6 +11504,7 @@ legge.regionale.valle.d.aosta:1995-09-04;42,,Norme per l'eliminazione delle barr
 legge.regionale.valle.d.aosta:1995-10-23;45,,Riforma dell'organizzazione dell'Amministrazione regionale della Valle d'Aosta e revisione della disciplina del personale.
 legge.regionale.valle.d.aosta:1995-11-20;48,,Interventi regionali in materia di finanza locale
 legge.regionale.valle.d.aosta:1996-01-23;3,,Norme di profilassi e cura delle malattie degli animali.
+legge.regionale.valle.d.aosta:1996-04-09;9,,Contributi a favore di istituti di patronato e di assistenza sociale operanti in Valle d'Aosta
 legge.regionale.valle.d.aosta:1996-05-29;11,,Disciplina delle strutture ricettive extralberghiere.
 legge.regionale.valle.d.aosta:1996-06-20;12,,Legge regionale in materia di lavori pubblici
 legge.regionale.valle.d.aosta:1996-07-10;13,,"Norme di attuazione alla legge 25 agosto 1991, n. 287 (Aggiornamento della normativa sull'insediamento e sull'attivita' dei pubblici esercizi)"
@@ -11558,6 +11731,7 @@ legge:1940-05-27;627,repealed,Disposizioni relative all'attuazione di un program
 legge:1941-01-27;285,repealed,"Sostituzione delle tabelle annesse alla legge 1° giugno 1931-1X, n. 886, sul regime giuridico delle proprieta' in zone militarmente Importanti. (041U0285)"
 legge:1941-03-11;178,repealed,"Proroga di privilegi tributari per anticipazioni e finanziamenti in genere da parte di Istituti di credito, in correlazione con le operazioni di cessione o di costituzione in pegno di crediti. (041U0178)"
 legge:1941-03-20;366,repealed,"Raccolta, trasporto e smaltimento dei rifiuti solidi urbani. (041U0366)"
+legge:1942-01-19;22,repealed,Istituzione di un Ente nazionale fascista di previdenza ed assistenza per i dipendenti statali. (042U0022)
 legge:1942-01-19;24,repealed,Istituzione dell'Ente acquedotti siciliani (E.a.s.). (042U0024)
 legge:1942-01-19;86,repealed,Disposizioni concernenti le scuole non Regie e gli esami di Stato di maturita' e di abilitazione. (042U0086)
 legge:1942-03-30;511,repealed,"Modificazioni alla legge 10 giugno 1937-XV, n. 1139, relativa alla formazione dell'Albo nazionale degli appaltatori di opere pubbliche. (042U0511)"
@@ -11630,6 +11804,7 @@ legge:1954-10-29;1046,repealed,Istituzione di scuole per infermiere ed infermier
 legge:1954-11-22;1107,repealed,Adeguamento delle indennita' di residenza per le farmacie rurali.
 legge:1955-01-19;25,repealed,Disciplina dell'apprendistato.
 legge:1955-05-03;407,repealed,Per la disciplina dei lavori di facchinaggio.
+legge:1955-05-21;463,live,Provvedimenti per la costruzione di autostrade e strade e modifiche alle tasse automobilistiche.
 legge:1955-08-04;692,live,Estensione dell'assistenza di malattia ai pensionati di invalidita' e vecchiaia.
 legge:1955-12-21;1357,repealed,"Modifiche a disposizioni della legge urbanistica 17 agosto 1942, n. 1150, sui piani regolatori e della legge 27 ottobre 1951, n. 1402, sui piani di ricostruzione."
 legge:1956-05-05;524,repealed,Costruzione dei nuovi aeroporti civili di Venezia e Palermo ed esecuzione di opere straordinarie agli aeroporti gia' aperti al traffico aereo civile.
@@ -11639,6 +11814,7 @@ legge:1956-07-25;860,repealed,Norme per la disciplina giuridica delle imprese ar
 legge:1956-07-31;1002,repealed,Nuove norme sulla panificazione.
 legge:1956-10-19;1224,repealed,"Sovvenzioni, contro cessione del quinto della retribuzione, a favore degli iscritti agli Istituti di previdenza presso il Ministero del tesoro."
 legge:1956-11-27;1367,repealed,Disposizioni per il miglioramento ed il risanamento del patrimonio zootecnico.
+legge:1956-12-22;1589,repealed,Istituzione del Ministero delle partecipazioni statali.
 legge:1956-12-27;1423,repealed,Misure di prevenzione nei confronti delle persone pericolose per la sicurezza e per la pubblica moralita'.
 legge:1956-12-29;1533,repealed,Assicurazione obbligatoria contro le malattie per gli artigiani.
 legge:1957-02-03;16,repealed,Disposizioni sul servizio e la denominazione degli uscieri di conciliazione.
@@ -11665,6 +11841,7 @@ legge:1961-04-03;283,repealed,Esercizio delle concessioni minerarie da parte deg
 legge:1961-04-15;291,repealed,Trattamento economico di missione e di trasferimento dei dipendenti statali.
 legge:1961-05-13;469,live,"Ordinamento dei servizi antincendi e del Corpo nazionale dei vigili del fuoco e stato giuridico e trattamento economico del personale dei sottufficiali, vigili scelti e vigili del Corpo nazionale dei vigili del fuoco."
 legge:1961-06-02;454,live,Piano quinquennale per lo sviluppo dell'agricoltura.
+legge:1961-07-24;729,repealed,Piano di nuove costruzioni stradali ed autostradali.
 legge:1961-11-14;1268,repealed,Costituzione dell'Ente autonomo del porto di Palermo e provvedimenti per l'esecuzione del piano regolatore delle opere portuali.
 legge:1962-01-25;25,repealed,Proroga del termine per l'attuazione dei piani regolatori nei Comuni danneggiati dai terremoti del 28 dicembre 1908 e dei 13 gennaio 1915.
 legge:1962-01-30;18,repealed,Risanamento di quattro mandamenti e delle zone radiali esterne di Borgo e Denisinni nel comune di Palermo.
@@ -11676,6 +11853,7 @@ legge:1962-04-18;230,repealed,Disciplina del contratto di lavoro a tempo determi
 legge:1962-04-30;283,live,"Modifica degli articoli 242, 243, 247, 250 e 262 del testo unico delle leggi sanitarie, approvato con regio decreto 27 luglio 1934, n. 1265: Disciplina igienica della produzione e della vendita delle sostanze alimentari e delle bevande."
 legge:1962-07-06;921,repealed,Norme sui sussidi dei lebbrosi e dei familiari a loro carico.
 legge:1962-07-27;1228,repealed,Trattamento tributario degli Istituti di credito a medio e lungo termine.
+legge:1962-09-29;1462,repealed,"Norme di modifica ed integrazione delle leggi 10 agosto 1950, n. 646, 29 luglio 1957, n. 634 e 18 luglio 1959, n. 555, recanti provvedimenti per il Mezzogiorno."
 legge:1962-10-05;1431,repealed,Provvedimenti per la ricostruzione e la rinascita delle zone colpite dal terremoto dell'agosto 1962.
 legge:1962-12-31;1852,repealed,Modificazioni al regime fiscale dei prodotti petroliferi.
 legge:1963-01-26;31,repealed,"Disposizioni per l'ammissione a contributo della spesa per la sistemazione delle strade classificate provinciali anteriormente all'entrata in vigore della legge 12 febbraio 1958, n. 126, o non comprese nei piani di cui all'articolo 16 della legge stessa."
@@ -11899,6 +12077,7 @@ legge:1985-02-27;49,live,Provvedimenti per il credito alla cooperazione e misure
 legge:1985-02-28;47,live,"Norme in materia di controllo dell'attivita' urbanistico-edilizia, sanzioni, recupero e sanatoria delle opere edilizie."
 legge:1985-03-29;113,live,Aggiornamento della disciplina del collocamento al lavoro e del rapporto di lavoro dei ((centralinisti telefonici e operatori della comunicazione con qualifiche equipollenti minorati della vista)).
 legge:1985-05-08;205,repealed,Istituzione dei comitati dell'emigrazione italiana.
+legge:1985-05-13;197,repealed,"Rifinanziamento dei provvedimenti straordinari per il potenziamento e l'ammodernamento dei servizi del Corpo nazionale dei vigili del fuoco, stabiliti con legge 8 luglio 1980, n. 336."
 legge:1985-08-22;462,repealed,Ulteriori provvedimenti per la tutela del carattere artistico e storico della citta' di Urbino e per le opere di risanamento igienico e di interesse turistico.
 legge:1985-12-05;730,repealed,Disciplina dell'agriturismo.
 legge:1985-12-27;816,repealed,"Aspettative, permessi e indennita' degli amministratori locali."
@@ -12041,6 +12220,7 @@ legge:2001-03-29;135,repealed,Riforma della legislazione nazionale del turismo.
 legge:2001-12-21;443,live,Delega al Governo in materia di infrastrutture ed insediamenti produttivi strategici ed altri interventi per il rilancio delle attivita' produttive.
 legge:2001-12-28;448,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 2002).
 legge:2002-12-27;289,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 2003).
+legge:2003-06-05;131,live,"Disposizioni per l'adeguamento dell'ordinamento della Repubblica alla legge costituzionale 18 ottobre 2001, n. 3."
 legge:2003-08-11;218,live,Disciplina dell'attivita' di trasporto di viaggiatori effettuato mediante noleggio di autobus con conducente.
 legge:2003-12-24;350,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 2004).
 legge:2003-12-24;363,live,Norme in materia di sicurezza nella pratica degli sport invernali da discesa e da fondo.
@@ -12083,9 +12263,11 @@ regio.decreto.legge:1925-07-07;1173,repealed,Istituzione dei Provveditorati alle
 regio.decreto.legge:1925-07-16;1328,repealed,Norme per il ricupero delle somme da rimborsarsi da Comuni e da Provincie ad altri Enti per spese poste dalla legge a carico di gruppi di essi. (025U1328)
 regio.decreto.legge:1925-08-15;1832,repealed,"Facolta' della istituzione di «Scuole-convitto professionali» per infermiere, e di «Scuole specializzate di medicina, pubblica igiene, ed assistenza sociale» per assistenti sanitarie visitatrici. (025U1832)"
 regio.decreto.legge:1926-05-16;895,repealed,"Proroga dei termini assegnati dall'art. 2 del R. decreto-legge 22 maggio 1924, n. 751, per il riordinamento degli usi civici nel Regno. (026U0895)"
+regio.decreto.legge:1926-09-16;1606,repealed,Approvazione del regolamento legislativo per l'ordinamento e le funzioni dell'Opera nazionale per i combattenti. (026U1606)
 regio.decreto.legge:1926-12-16;2174,repealed,Disciplina del commercio di vendita al pubblico. (026U2174)
 regio.decreto.legge:1927-07-29;1509,repealed,Provvedimenti per l'ordinamento del credito agrario nel Regno. (027U1509)
 regio.decreto.legge:1931-06-18;973,repealed,Provvedimenti per la tutela dei castagneti e per il controllo delle fabbriche per la produzione del tannino dal legno di castagno. (031U0973)
+regio.decreto.legge:1932-06-30;815,repealed,Modifiche di alcune disposizioni inerenti alle Borse valori ed agli agenti di cambio. (032U0815)
 regio.decreto.legge:1934-01-29;454,repealed,"Norme per il disciplinamento delle mostre, fiere ed esposizioni. (034U0454)"
 regio.decreto.legge:1934-07-05;1176,repealed,Graduatoria dei titoli di preferenza per le ammissioni ai pubblici impieghi. (034U1176)
 regio.decreto.legge:1936-02-27;799,repealed,Razionale esercizio dei diritti esclusivi di pesca nelle acque interne. (036U0799)
@@ -12096,6 +12278,7 @@ regio.decreto.legge:1937-01-18;975,repealed,Classificazione degli alberghi e del
 regio.decreto.legge:1937-02-04;100,repealed,Disposizioni circa il trattamento del personale non di ruolo in servizio presso l'Amministrazione dello Stato. (037U0100)
 regio.decreto.legge:1937-03-08;529,repealed,Tutela della denominazione di «mannite» o «mannite di frassino». (037U0529)
 regio.decreto.legge:1937-10-21;2180,repealed,Provvedimenti per la dichiarazione di pubblica utilita' delle espropriazioni per la costruzione di nuovi alberghi e per l'ampliamento e la trasformazione di quelli esistenti in Comuni di particolare interesse turistico. (037U2180)
+regio.decreto.legge:1937-11-25;2298,repealed,Disposizioni a favore della pollicoltura e della coniglicoltura. (037U2298)
 regio.decreto.legge:1937-11-30;2145,repealed,"Istituzione di una addizionale di due centesimi per ogni lira di vari tributi erariali, comunali e provinciali, per l'integrazione dei bilanci degli Enti comunali di assistenza. (037U2145)"
 regio.decreto.legge:1938-11-08;1908,repealed,"Norme per disciplinare, in deroga ai regolamenti edilizi comunali, l'altezza degli edifici destinati ad uso di albergo. (038U1908)"
 regio.decreto.legge:1938-11-24;1926,repealed,"Modificazioni concernenti l'ordinamento della imposta di soggiorno, di cura e turismo. (038U1926)"
@@ -12104,6 +12287,7 @@ regio.decreto.legge:1942-04-23;433,repealed,Disciplina dell'esercizio della treb
 regio.decreto.legislativo:1946-05-17;498,repealed,Istituzione dell'Ente autonomo del Flumendosa.
 regio.decreto.legislativo:1946-05-20;373,repealed,Aumenta degli assegni integrativi della indennita' di disoccupazione concessione di sussidi straordinari ai lavoratori involontariamente disoccupati non aventi diritto alla indennita' predetta.
 regio.decreto.legislativo:1946-05-29;452,repealed,Provvedimenti a favore delle industrie alberghiere e turistiche.
+regio.decreto.legislativo:1946-06-02;587,repealed,Norme per la integrazione di aggio a favore degli esattori e dei ricevitori provinciali delle imposte dirette.
 regio.decreto:1878-11-08;4596,repealed,"Che sopprime il comune di Elini, e lo aggrega a quello di Ilbono (Cagliari). (078U4596)"
 regio.decreto:1889-11-19;6535,repealed,Che stabilisce le norme per l'applicazione dell'articolo 82 della legge 30 giugno 1889 sulla pubblica sicurezza. (089U6535)
 regio.decreto:1895-05-25;350,repealed,"Che approva il regolamento sulla direzione, contabilita' e collaudazione dei lavori dello Stato. (095U0350)"
@@ -12111,14 +12295,18 @@ regio.decreto:1898-07-14;368,repealed,Che approva il Regolamento per la prevenzi
 regio.decreto:1898-07-14;403,repealed,Che approva il Regolamento per le Compagnie dei Barracelli. (098U0403)
 regio.decreto:1898-07-14;404,repealed,Che approva il Regolamento per la repressione dell'abigeato e del pascolo abusivo in Sardegna (098U0404)
 regio.decreto:1904-03-10;108,repealed,Che approva il regolamento per la esecuzione della legge 29 marzo 1903 sulla assunzione diretta dei pubblici servizi da parte dei Comuni. (004U0108)
+regio.decreto:1905-07-16;646,repealed,Che approva l'annesso testo unico delle leggi sul credito fondiario. (005U0646)
 regio.decreto:1908-08-25;829,repealed,Che approva le annesse norme regolamentari per disciplinare l'impianto di vie funicolari aeree. (008U0829)
 regio.decreto:1909-08-16;615,repealed,Che approva l'annesso regolamento sui manicomi e sugli alienati. (009U0615)
 regio.decreto:1911-02-12;278,repealed,Che approva l'annesso regolamento relativo alla concessione d'appalti a Societa' cooperative di produzione e lavoro e per la costituzione dei Consorzi di cooperative per appalti di lavori pubblici. (011U0278)
 regio.decreto:1911-02-12;297,repealed,Che approva l'annesso regolamento per la esecuzione della legge comunale e provinciale. (011U0297)
 regio.decreto:1915-02-04;148,repealed,E' approvato l'annesso nuovo testo unico della legge comunale e provinciale. (015U0148)
+regio.decreto:1922-10-17;1401,repealed,Che approva il nuovo testo unico delle leggi per la riscossione delle imposte dirette. (022U1401)
 regio.decreto:1922-10-29;1647,repealed,"Che approva il regolamento per l'esecuzione della lege 24 marzo 1921, n. 312, sulla pesca e sui pescatori. (022U1647)"
 regio.decreto:1923-02-08;422,repealed,"Contenente emendamenti al D. L. 6 febbraio 1919, n. 107 recante norme per l'esecuzione delle opere pubbliche e al R. decreto 12 febbraio 1922, n.214, che ebbe a modificarlo. (023U0422)"
+regio.decreto:1923-09-15;2090,repealed,Approvazione del regolamento per l'esecuzione della legge sulla riscossione delle imposte dirette. (023U2090)
 regio.decreto:1923-09-24;2072,repealed,Norme per l'uso della Bandiera nazionale. (023U2072)
+regio.decreto:1923-11-11;2395,repealed,Ordinamento gerarchico delle amministrazioni dello Stato (023U2395)
 regio.decreto:1923-11-18;2440,live,Nuove disposizioni sull'amministrazione del patrimonio e sulla contabilita' generale dello Stato. (023U2440)
 regio.decreto:1923-12-30;2839,repealed,Riforma della legge comunale e provinciale. (023U2839)
 regio.decreto:1923-12-30;2841,repealed,"Riforma della legge 17 luglio 1890, n. 6972, sulle istituzioni pubbliche di assistenza e beneficenza. (023U2841)"
@@ -12171,7 +12359,9 @@ regio.decreto:1931-04-23;550,repealed,Aggregazione del comune di Avelengo a quel
 regio.decreto:1931-04-27;733,repealed,Approvazione dello statuto organico della Congregazione di carita' di Comeno. (031U0733)
 regio.decreto:1931-06-18;773,live,Approvazione del testo unico delle leggi di pubblica sicurezza. (031U0773)
 regio.decreto:1931-09-14;1175,repealed,Testo unico per la finanza locale. (031U1175)
+regio.decreto:1931-10-29;1601,repealed,Approvazione del regolamento per la disciplina igienica della produzione e del commercio delle acque gassose. (031U1601)
 regio.decreto:1932-05-26;772,repealed,Elenco delle piante dichiarate officinali. (032U0772)
+regio.decreto:1932-06-16;697,repealed,"Norme per la esecuzione della legge 31 dicembre 1931, n. 1806, riguardante la Istituzione di albi degli esportatori di prodotti orto-frutticoli ed agrumari, di essenze agrumarie e di fiori. (032U0697)"
 regio.decreto:1933-03-30;675,repealed,"Modifica all'art. 1 del regolamento per l'applicazione della legge 6 gennaio 1931, n. 99, concernente la disciplina della coltivazione, raccolta e commercio delle piante officinali. (033U0675)"
 regio.decreto:1933-08-24;1175,repealed,Autorizzazione all'Istituto « Florio e Salamone » di Palermo ad accettare un'eredita'. (033U1175)
 regio.decreto:1933-10-05;1577,repealed,Approvazione dello statuto-regolamento dell'Azienda di Stato per le foreste demaniali. (033U1577)
@@ -12201,6 +12391,7 @@ regio.decreto:1942-03-30;318,live,Disposizioni per l'attuazione del Codice civil
 regio.decreto:1942-06-21;929,repealed,((Testo delle disposizioni legislative in materia di marchi registrati)). (042U0929)
 regio.decreto:1943-02-26;383,repealed,"Contributo dovuto dal comune di Cuggiono, della provincia di Milano, per le Regie scuole ed i Regi corsi secondari di avviamento professionale. (043U0383)"
 regolamento.provinciale.provincia.bolzano:1987-12-15;25,,Nuovo regolamento di esecuzione sul compenso incentivante.
+regolamento.provinciale.provincia.bolzano:1988-08-01;19,,"Regolamento di esecuzione all'art. 1 della legge provinciale 12 luglio 1975, n. 34, sulla concessione di sussidi o contributi alle organizzazioni operanti nei settori della prevenzione e nel pronto soccorso per calamita' pubbliche."
 regolamento.provinciale.provincia.bolzano:1989-08-02;18,,"Regolamento di esecuzione: ""Criteri e modalita' per la concessione di acconti sulla indennita' di buonuscita ai dipendenti provinciali""."
 regolamento.provinciale.provincia.bolzano:1989-08-07;19,,"Regolamento di esecuzione della legge provinciale 21 dicembre 1987, n. 33, concernente: ""Assistenza e beneficienza pubblica; provvedimenti relativi agli affidamenti di minorenni""."
 regolamento.provinciale.provincia.bolzano:1990-02-09;5,,"Regolamento di esecuzione a sensi dell'art. 44-bis della legge provinciale 30 ottobre 1973, n. 77: ""Provvedimenti in favore dell'assistenza agli anziani"", e successive modifiche: Assistenza ai cittadini stranieri ospiti delle case di riposo."
@@ -12273,6 +12464,7 @@ regolamento.regionale.calabria:2026-07-02;5,,Regolamento per il funzionamento de
 regolamento.regionale.calabria:2026-09-22;10,,"Regolamento di attuazione della legge 28 gennaio 2025, n. 7 recante la ""Disciplina dell'Agricoltura Sociale in Calabria"
 regolamento.regionale.campania:2003-09-22;619,live,"Regolamento concernente la materia delle persone giuridiche private, di cui al D.P.R. 10 febbraio 2000 n. 361"
 regolamento.regionale.campania:2003-09-22;627,live,"Nuova disciplina per il funzionamento delle zone di addestramento cani su selvaggina di allevamento (art. 15, comma 5, lettera c) e comma 7 della Legge Regionale 10/4/1996, n. 8)"
+regolamento.regionale.campania:2004-06-04;1,repealed,"Regolamento di attuazione della legge regionale 19 febbraio 2004, n. 2 concernente ""Istituzione in via sperimentale del reddito di cittadinanza"""
 regolamento.regionale.campania:2004-12-23;2,live,"Regolamento di applicazione dell'articolo 23 della legge regionale 11 agosto 2001, n. 10 - Fondo di rotazione per l'acquisizione, infrastrutturazione e cessione di aree attrezzate per le attività produttive"
 regolamento.regionale.campania:2005-02-24;2,live,"Insediamenti produttivi ed aree industriali ai sensi dell'articolo 32 della legge 14 maggio 1981, n. 219 – Legge regionale 26 luglio 2002, n. 15, articolo 18"
 regolamento.regionale.campania:2006-10-14;4,live,"Regolamento di attuazione della Legge Regionale 28 marzo 2002, N. 4, concernente: Incentivazione di interventi a carattere territoriale per le emergenze fitosanitarie conclamate"
@@ -12291,6 +12483,7 @@ regolamento.regionale.campania:2010-03-24;7,live,"Attuazione della Legge regiona
 regolamento.regionale.campania:2010-04-02;10,live,"Regolamento: Disciplina della ricerca ed utilizzazione delle acque minerali e termali, delle ricerche geotermiche e delle acque di sorgente - (con allegati) Decreto del Presidente della Giunta Regionale della Campania n. 95 del 9 aprile 2010"
 regolamento.regionale.campania:2010-04-02;8,live,"Regolamento di attuazione di cui alla l.r. n. 14 del 18 novembre 2009 , art. 54, comma 1, lett a): - testo unico della normativa della regione campania in materia di lavoro e formazione professionale e per la promozione della qualità del lavoro"
 regolamento.regionale.campania:2010-04-02;9,live,"Regolamento di attuazione di cui alla L.R. n. 14 del 18 novembre 2009 art. 54, comma 1, lett. B) - disposizioni regionali per la formazione professionale"
+regolamento.regionale.campania:2011-02-21;2,live,"Integrazione al Regolamento per l'espletamento delle attività di autorizzazione e di deposito dei progetti ai fini della prevenzione dal rischio sismico in Campania n. 4 del 2010, emanato con D.P.G.R. n. 23 del 11 febbraio 2010"
 regolamento.regionale.campania:2011-05-13;3,live,"Modifiche al regolamento regionale 2 aprile 2010, n. 8 ""Regolamento di attuazione di cui alla Legge Regionale n. 14 del 18 novembre 2009, articolo 54, comma 1, lett. a): Testo Unico della normativa della Regione Campania in materia di lavoro e formazione professionale e per la promozione della quali"
 regolamento.regionale.campania:2011-08-04;5,repealed,Regolamento di attuazione per il governo del territorio
 regolamento.regionale.campania:2011-10-12;6,live,"Regolamento di attuazione dell'art. 11 della legge regionale 28 dicembre 2009, n. 19, avente ad oggetto ""Adeguamento delle strutture di allevamento animale nell'area Sorrentino-Agerolese"" alle direttive 91/629/CEE e 98/58/CE e s.m.i"
@@ -12410,6 +12603,7 @@ regolamento.regionale.friuli.venezia.giulia:2003-10-17;381,,"Legge regionale n. 
 regolamento.regionale.friuli.venezia.giulia:2003-11-26;426,,"Regolamento per la ripartizione alle province dei contributi previsti dall'Art. 21 della legge regionale n. 41/1996, per sostenere gli oneri connessi all'attuazione degli interventi ed all'erogazione dei servizi rientranti nei compiti di cui all'Art. 5 della medesima legge regionale. Approvazione."
 regolamento.regionale.friuli.venezia.giulia:2004-04-13;121,,Regolamento di esecuzione dell'Art. 4 della legge regionale n. 6/2003 concernente le agevolazioni per l'edilizia convenzionata. Approvazione.
 regolamento.regionale.friuli.venezia.giulia:2004-04-13;124,,Regolamento di esecuzione dell'Art. 5 della legge regionale n. 6/2003 concernente gli interventi di edilizia agevolata. Approvazione.
+regolamento.regionale.friuli.venezia.giulia:2004-06-07;180,,"Regolamento per la concessione alle sedi provinciali degli Istituti di patronato e di assistenza sociale dei contributi previsti dall'art. 3, comma 1 della legge regionale n. 12/1988 (contributi agli Istituti di patronato e di assistenza sociale). Approvazione."
 regolamento.regionale.friuli.venezia.giulia:2004-06-09;181,,Regolamento per la concessione di contributi diretti al consolidamento delle strutture associative e alla qualificazione dell'attivita' delle organizzazioni di volontariato ai sensi dell'Art. 8-bis della legge regionale n. 12/1995. Approvazione.
 regolamento.regionale.friuli.venezia.giulia:2004-06-17;198,,Regolamento di attuazione delle procedure tecnico-amministrative in applicazione del regolamento (CE) n. 1493/1999 e n. 1227/2000 in materia di potenziale produttivo viticolo. Approvazione.
 regolamento.regionale.friuli.venezia.giulia:2004-07-21;242,,"Legge regionale n. 18/2004 «regolamento recante criteri e modalita' per l'applicazione delle procedure relative all'espletamento dei controlli applicabili alle istanze di cui alla legge n. 185/1992, Art. 3, comma 2, lettere a) e b) e successive modifiche ed integrazioni». Approvazione."
@@ -12652,8 +12846,10 @@ regolamento.regionale.marche:1984-04-13;16,live,"Cattura della fauna a scopo ama
 regolamento.regionale.marche:1989-09-14;23,repealed,Regolamento edilizio tipo.
 regolamento.regionale.marche:1989-12-20;24,live,Requisiti organizzativi e funzionali dei servizio di assistenza domiciliare di natura socio - assistenziale e sanitaria.
 regolamento.regionale.marche:1990-02-27;27,live,Regolamento tipo per i mercati all'ingrosso dei prodotti ittici.
+regolamento.regionale.marche:1990-11-14;28,live,Modificazioni del Regolamento edilizio tipo 14 settembre 1989 n. 23
 regolamento.regionale.marche:1991-03-18;29,live,"Regolamento tipo per i mercati all'ingrosso dei prodotti agricolo-alimentari, sia freschi che conservati, dei prodotti floricoli, delle piante e delle sementi."
 regolamento.regionale.marche:1992-02-14;31,repealed,Accesso al finanziamento di azioni di formazione professionale da realizzare con il contributo Fondo Sociale Europeo (FSE) in attuazione della riforma dei fondi a finalità strutturali.
+regolamento.regionale.marche:1992-08-05;33,live,Disciplina Amministrativa e contabile delle attività di formazione professionale.
 regolamento.regionale.marche:1994-08-17;38,live,"Disciplina dei casi di esclusione del diritto di accesso ai documenti amministrativi in attuazione dell'art. 2, comma 6, della L.R. 14 gennaio 1992, n. 2."
 regolamento.regionale.marche:1994-10-10;39,live,Norme per il funzionamento del Comitato per le pari opportunità in attuazione dell'art. 28 dell'allegato alla L.R. n. 29/1990.
 regolamento.regionale.marche:1996-01-12;42,live,"Disciplina degli allevamenti di fauna selvatica, dei cani da caccia e della detenzione e l'uso dei richiami vivi, in attuazione degli articoli 23 e 32 della L.R. 5 gennaio 1995, n. 7."
@@ -12733,12 +12929,14 @@ regolamento.regionale.piemonte:1996-03-28;2,live,Regolamento regionale per la di
 regolamento.regionale.piemonte:1997-06-26;3,live,"Regolamento di attuazione della legge regionale 14 luglio 1988, n. 35 (Istituzione del certificato di garanzia di produzione delle carni bovine)"
 regolamento.regionale.piemonte:1999-07-29;1,live,"Approvazione del regolamento edilizio tipo ai sensi dell'articolo 3, comma 1, della legge regionale 8 luglio 1999, n. 19 relativa a 'Norme in materia di edilizia e modifiche alla legge regionale 5 dicembre 1977, n. 56 (Tutela ed uso del suolo)'"
 regolamento.regionale.piemonte:2000-04-14;1,live,"Nuovi criteri di tutela sanitaria ed ambientale per il rilascio dell'autorizzazione regionale all'installazione e modifica degli impianti di teleradiocomunicazioni di cui alla legge regionale 23 gennaio 1989, n. 6"
+regolamento.regionale.piemonte:2000-04-14;2,repealed,Modifiche agli articoli 4 e 12 del regolamento per l'attuazione degli interventi di edilizia residenziale pubblica sovvenzionata.
 regolamento.regionale.piemonte:2000-10-10;8,live,Disciplina delle scuole nautiche
 regolamento.regionale.piemonte:2001-01-15;1,live,Uso del marchio Piemonte Eccellenza Artigiana
 regolamento.regionale.piemonte:2001-02-19;2,live,Regolamento regionale dell'attivita' di tassidermia e di imbalsamazione e della detenzione e possesso di preparazioni tassidermiche e di trofei
 regolamento.regionale.piemonte:2001-03-05;4,live,Disciplina dei procedimenti di concessione preferenziale e di riconoscimento delle utilizzazioni di acque che hanno assunto natura pubblica
 regolamento.regionale.piemonte:2001-05-22;5,live,"Regolamento di attuazione di cui all'articolo 3 della legge regionale 7 aprile 2000, n. 39 (Cimiteri per animali d'affezione)"
 regolamento.regionale.piemonte:2001-05-22;6,live,"Regolamento per la fruizione delle agevolazioni finalizzate alla rilocalizzazione di attività produttive collocate in aree a rischio di esondazione ai sensi della legge 16 luglio 1997, n. 228 e successive integrazioni"
+regolamento.regionale.piemonte:2001-06-11;7,repealed,"Regolamento di attuazione dell'articolo 4 della legge regionale 27 gennaio 2000, n. 9 (misure straordinarie ad integrazione della legge regionale 4 settembre 1996, n. 70 'Norme per la protezione della fauna selvatica omeoterma e per il prelievo venatorio ', della legge regionale 16 agosto 1989, n. 4"
 regolamento.regionale.piemonte:2001-06-11;8,live,"Regolamento regionale recante: Regolamento per la concessione e l'erogazione dell'incentivo di cui all'articolo 4 quinquies della legge 16 luglio 1997, n. 228 e s.m.i. (Rilocalizzazione di attivita' produttive collocate in aree a rischio di esondazione) alle imprese artigiane"
 regolamento.regionale.piemonte:2001-07-09;9,live,"Regolamento regionale recante: Regolamento attuativo dell'articolo 24 della legge 11 febbraio 1994, n. 109 (Legge quadro in materia di lavori pubblici) per l'esecuzione di lavori forestali in economia"
 regolamento.regionale.piemonte:2001-07-31;12,live,Regolamento per l'accesso all'impiego regionale
@@ -12760,6 +12958,7 @@ regolamento.regionale.piemonte:2004-11-29;13,live,"Regolamento regionale relativ
 regolamento.regionale.piemonte:2004-12-06;14,repealed,"Prime disposizioni per il rilascio delle concessioni per l'utilizzo di beni del demanio idrico fluviale e lacuale non navigabile e determinazione dei relativi canoni (Legge regionale 18 maggio 2004, n. 12)."
 regolamento.regionale.piemonte:2005-10-17;7,live,"Regolamento di attuazione della legge regionale 20 giugno 2003, n. 10 (Esercizio del diritto alla libera scelta educativa). Abrogazione del regolamento regionale 1 agosto 2003, n. 11"
 regolamento.regionale.piemonte:2006-02-20;1,live,"Disciplina delle acque meteoriche di dilavamento e delle acque di lavaggio di aree esterne ( Legge regionale 29 dicembre 2000, n. 61 )"
+regolamento.regionale.piemonte:2006-04-24;2,repealed,"Attuazione del diritto di accesso ai documenti amministrativi (Articolo 28 della legge regionale 4 luglio 2005, n. 7)."
 regolamento.regionale.piemonte:2006-08-02;8,live,"Attuazione della legge regionale 16 gennaio 2006, n. 2 (Norme per la valorizzazione delle costruzioni in terra cruda)"
 regolamento.regionale.piemonte:2006-12-11;15,live,"Disciplina delle aree di salvaguardia delle acque destinate al consumo umano (Legge regionale 29 dicembre 2000, n. 61)"
 regolamento.regionale.piemonte:2006-12-28;16,live,"Attuazione della legge regionale 7 agosto 2006, n. 31 (Disposizioni di principio per l'autorizzazione alla deroga delle distanze legali lungo le ferrovie in concessione ai sensi dell'articolo 60 del decreto del Presidente della Repubblica n. 753 del 1980 )"
@@ -12874,6 +13073,7 @@ regolamento.regionale.puglia:2005-03-29;14,repealed,Figura professionale Operato
 regolamento.regionale.puglia:2005-04-06;15,live,"Art. 3, comma 1, lettera a), punto 1) della L.R. 28 maggio 2004, n. 8. Fabbisogno prestazioni per il rilascio della verifica di compatibilità e dell'accreditamento istituzionale alle strutture sanitarie e socio-sanitarie"
 regolamento.regionale.puglia:2005-04-06;16,live,"Legge regionale 28 maggio 2004, n. 8 art. 3: fabbisogno di posti letto delle Strutture Private eroganti prestazioni in regime di ricovero ospedaliero e ciclo continuativo e/o diurno"
 regolamento.regionale.puglia:2005-04-06;21,live,"POR Puglia 2000-2006 Asse IV ""Sistemi Locali di Sviluppo"" Mis. 4.14 ""Supporto alla competitività ed all'innovazione delle imprese e dei sistemi di imprese turistiche"" Approvazione definitiva regolamento attuativo ."
+regolamento.regionale.puglia:2005-04-06;22,live,"Approvazione definitiva regolamento attuativo ""Interventi per l'ampliamento dell'offerta turistico ricettiva della regione Puglia"" di cui all'Accordo di Programma Quadro (Realizzazione di interventi a sostegno dello sviluppo locale)"
 regolamento.regionale.puglia:2005-04-07;23,live,"Legge regionale 25 agosto 2003, n. 17 - Regolamento di attuazione"
 regolamento.regionale.puglia:2005-10-28;26,live,"Modifica Regolamento Regionale 2/09/2004, n. 2 e sospensione degli effetti dell'articolo 5 e norme ad esso correlate"
 regolamento.regionale.puglia:2006-01-10;1,live,Requisiti minimi e criteri generali per il riconoscimento dei laboratori di analisi non annessi alle industrie alimentari
@@ -13012,6 +13212,7 @@ regolamento.regionale.puglia:2022-11-22;11,live,"Regolamento per la disciplina d
 regolamento.regionale.puglia:2023-02-16;3,live,"Disciplina dell’Albo telematico dei docenti della Scuola regionale di Polizia locale” - Art. 22 della legge regionale 14 dicembre 2011, n. 37 (Ordinamento della polizia locale)."
 regolamento.regionale.puglia:2023-05-22;7,live,"“Definizione dei requisiti strutturali, tecnologici e organizzativi delle cure domiciliari necessari ai fini del rilascio dell’autorizzazione all’esercizio e dell’accreditamento istituzionale ai sensi dell’Accordo Stato - Regioni n. 151/CSR del 04 agosto 2021”"
 regolamento.regionale.puglia:2024-07-30;4,live,"Regolamento attuativo dell’articolo 3, comma 1, lett. b), della legge regionale 16 aprile 2015, n. 24 (Codice del Commercio): definizione degli obiettivi di presenza e di sviluppo per le grandi strutture di vendita."
+regolamento.regionale.puglia:2024-07-30;5,live,"Regolamento regionale sulle procedure per l’affidamento di contratti di lavori, servizi e forniture di importo inferiore alle soglie comunitarie ai sensi del D.lgs. 31 marzo 2023, n. 36."
 regolamento.regionale.puglia:2024-08-07;6,live,"Disciplina del riconoscimento delle propine liquidate con sentenze favorevoli all’Amministrazione regionale nei giudizi tributari di ogni ordine e grado ai sensi dell’articolo 7, comma 1 ter, della legge regionale 26 giugno 2006, n. 18."
 regolamento.regionale.puglia:2025-03-10;1,live,Regolamento in materia di accesso ai rapporti di lavoro della Regione Puglia
 regolamento.regionale.sardegna:1987-05-20;84,,"Regolamento recante: ""Modalita' applicative dell'art. 64 della legge regionale 31 maggio 1984, n. 26, concernente il credito di esercizio alle aziende turistico-ricettive""."
@@ -13032,6 +13233,7 @@ regolamento.regionale.sicilia:1994-08-31;46,,"Regolamento sulle elargizioni in f
 regolamento.regionale.sicilia:1995-01-31;43,,"Regolamento per la concessione dei contributi per l'avvio di attivita' imprenditoriali da parte di giovani partecipanti a progetti di pubblica utilita' di cui all'art. 21 della legge regionale 1 settembre 1993, n. 25"
 regolamento.regionale.sicilia:1995-03-08;50,,"Regolamento attuativo delle ulteriori disposizioni sull'Imprenditoria giovanile di cui all'art. 22 della legge regionale 1 settembre 1993, n. 25, e successive modifiche e integrazioni."
 regolamento.regionale.sicilia:1995-03-15;60,,"Regolamento concernente disposizioni di attuazione della legge regionale 30 aprile 1991, n. 10, recante nuove norme in materia di procedimento amministrativo, relativamente ai procedimenti di competenza della Direzione regionale dei beni culturali ed ambientali e dell'educazione permanente dell'Asse"
+regolamento.regionale.sicilia:1995-06-01;64,,"Regolamento di esecuzione di cui all'art. 71 della legge regionale 1 settembre 1993, n. 25"
 regolamento.regionale.sicilia:1995-06-26;63,,"Regolamento per la concessione di contributi ai comuni per la realizzazione di specifici interventi rivolti a dare attuazione a norme di decoro urbano contenute nei regolamenti edilizi comunali di cui all'art. 122 della legge regionale 1 settembre 1993, n. 25"
 regolamento.regionale.sicilia:1995-08-22;82,,"Regolamento concernente disposizioni di attuazione degli articoli 2 e 4 della legge regionale 30 aprile 1991, n. 10, riguardanti i termini e i responsabili dei procedimenti di competenza dell'Assessorato regionale del territorio e dell'ambiente."
 regolamento.regionale.sicilia:1995-08-26;83,,Regolamento concernente le modalita' di approvazione degli statuti e l'erogazione dei contributi ai consorzi di garanzia fidi tra piccole e medie imprese commerciali e/o artigiane.

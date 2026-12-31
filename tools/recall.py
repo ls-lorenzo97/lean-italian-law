@@ -35,7 +35,7 @@ WHY = {
     "conversion": "The law that converted a decree-law, named after the decree (\"decreto-legge ..., convertito dalla legge ...\"). "
                   "The tools leave it out on purpose: the decree is what is cited",
     "form": "A whole act named in words only, in a form the tools do not read (\"legge statale sulle aree protette 6 dicembre 1991, "
-            "n. 394\") or of a kind they do not look for (the decree of a minister)",
+            "n. 394\") or that is not in their copy (most decrees of ministers)",
     "quoted": "An article named in the words that the comma writes into another act, or in a list of amendments to it. The "
               "number is of that act, and the tools do not say which it is",
     "set aside": "A reference the tools read and set aside: the words around it did not tell them its act (\"l'articolo 2 della "

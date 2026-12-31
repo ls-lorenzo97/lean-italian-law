@@ -6089,6 +6089,30 @@
   {
    "target": "regolamento.regionale.liguria:2009-01-30;2",
    "why": "The provisions that the repeal waited for were approved by the resolution of the Giunta of 9 December 2019, n. 1068, which the note names."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1988-08-22;27",
+   "article": [
+    7,
+    0
+   ],
+   "why": "The exception is article 13."
+  },
+  {
+   "clause": [
+    "decreto.presidente.provincia.provincia.trento:2023-02-28;5-81/Leg",
+    "2023-03-01-14-53-12",
+    "c3"
+   ],
+   "why": "The comma repeals an article and a chapter of d.P.P. 19 May 2017, n. 8-61/Leg, which carries out the law, and nothing of the law."
+  },
+  {
+   "target": "legge.regionale.marche:1990-03-26;16",
+   "article": [
+    31,
+    0
+   ],
+   "why": "The staff was transferred: l.r. 16 December 2005, n. 35, art. 5, comma 3, is on \"personale trasferito ai sensi dell'articolo 30 della l.r. 38/1998\"."
   }
  ]
 }

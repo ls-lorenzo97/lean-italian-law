@@ -823,6 +823,17 @@
    "words": "I richiami all'articolo 12-sexies del decreto-legge 8 giugno 1992, n. 306, convertito, con modificazioni, dalla legge 7 agosto 1992, n. 356, ove specificamente riguardanti l'articolo 73 del decreto del Presidente della Repubblica 9 ottobre 1990, n. 309, si intendono riferiti all'articolo 85-bis del medesimo decreto e ove specificamente riguardanti l'articolo 295 del decreto del Presidente della Repubblica 23 gennaio 1973, n. 43, si intendono riferiti all'a ..."
   },
   {
+   "target": "decreto.del.presidente.della.repubblica:1990-10-09;309",
+   "clause": [
+    "decreto.legislativo:2018-03-01;21",
+    "art_8"
+   ],
+   "covers": "none",
+   "why": "the act is named as the place of the references, not as what they point to",
+   "clause_comma": "2",
+   "words": "I richiami all'articolo 12-sexies del decreto-legge 8 giugno 1992, n. 306, convertito, con modificazioni, dalla legge 7 agosto 1992, n. 356, ove specificamente riguardanti l'articolo 73 del decreto del Presidente della Repubblica 9 ottobre 1990, n. 309, si intendono riferiti all'articolo 85-bis del medesimo decreto e ove specificamente riguardanti l'articolo 295 del decreto del Presidente della Repubblica 23 gennaio 1973, n. 43, si intendono riferiti all'a ..."
+  },
+  {
    "target": "legge:1997-07-31;249",
    "clause": [
     "decreto.legislativo:2018-01-02;1",
