@@ -55,6 +55,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "state"))
 import common  # noqa: E402
 import region_index  # noqa: E402
 import region_refs  # noqa: E402
+import repealing_acts  # noqa: E402
 import repeals_to_read  # noqa: E402
 import apart  # noqa: E402  (tools/state/apart.py)
 import expired  # noqa: E402
@@ -168,8 +169,16 @@ def days_after(words: str) -> list:
     return [day for day in (common.date_it(*d.groups()) for d in found if d) if day]
 
 
+def law_note(key: str) -> str:
+    """The note on the repeal of a whole law."""
+    return F.refs.IX["acts"][key].note
+
+
 def repealer(note: str, f=None):
-    """The act that repealed, from a regional note; None to let the state reading try."""
+    """The act that repealed, from a regional note, or from a reading of the repealing act; None to let the state reading try."""
+    read = f and repealing_acts.told(f, law_note)
+    if read:
+        return (*read, False)
     either = note.split(region_index.OR) if note else []
     if len(either) > 1:  # what two acts repealed at one place (region_index.left_out)
         acts = {repealer(x) or (None, None, False) for x in either}
@@ -895,6 +904,11 @@ def main() -> None:
     REPEALS.update(load_repeals())
     apart.REPEALS = apart.load_repeals()
     expired.READ.update(expired.load())
+    repealing_acts.READ.update(repealing_acts.load())
+    broken = repealing_acts.broken(F.refs.act_record)
+    if broken:
+        print("readings of a repealing act whose words do not stand in its clause, not used:", len(broken), "(data/region-repealing-acts.json)")
+        print(*(json.dumps(e, ensure_ascii=False) for e in broken), sep="\n")
     NOTE_REGION.update(note_regions())
     dates = note_dates()
     for c in own_clauses():
@@ -908,12 +922,16 @@ def main() -> None:
     # a clause read as covering the laws in general covers a regional law's reference, one read as
     # covering some state acts' references does not; a clause nobody read keeps its scope (cure_scope).
     # The regional clauses read one by one (data/region-cures.json) are judged the same way
-    F.run(F.refs.IX, region_refs.OUT, common.MODEL, load_reviews(), "R", words_date, GATED, "own repeal", status_tier,
-          cure_scope, readings=F.load_vigenza(), cure_readings=load_cures())
+    rows = F.run(F.refs.IX, region_refs.OUT, common.MODEL, load_reviews(), "R", words_date, GATED, "own repeal", status_tier,
+                 cure_scope, readings=F.load_vigenza(), cure_readings=load_cures())
     unread = expired.to_read()
     if unread:
         print("sentences that may have run their course and that nobody has read:", len(unread), "(data/region-expired-reviews.json)")
         print(*unread, sep="\n")
+    unread = repealing_acts.to_read(rows, law_note)
+    if unread:
+        print(f"texts whose repealing act no note names and nobody has read: {len(unread)}, in {sum(n for *_, n in unread)} published faults (data/region-repealing-acts.json)")
+        print(*(json.dumps(t, ensure_ascii=False) for t in unread), sep="\n")
 
 
 if __name__ == "__main__":

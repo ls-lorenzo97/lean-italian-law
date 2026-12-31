@@ -180,7 +180,8 @@ def test_the_run_loads_the_readings_on_file_and_prints_what_nobody_has_read(inde
     for module, name in ((RF, "REPEALS"), (RF.apart, "REPEALS"), (RF, "NOTE_REGION"), (RF.F, "REPEALER_HOOK")):
         monkeypatch.setattr(module, name, {})  # set by main: put back after the test
     monkeypatch.setattr(EX, "READ", {})
-    monkeypatch.setattr(RF.F, "run", lambda *a, **kw: print(RF.status_tier(fault(TRENTO), "fault")))
+    monkeypatch.setattr(RF.repealing_acts, "load", lambda: {})
+    monkeypatch.setattr(RF.F, "run", lambda *a, **kw: print(RF.status_tier(fault(TRENTO), "fault")) or [])
     RF.main()
     assert EX.READ == EX.load() != {}
     out = capsys.readouterr().out.splitlines()

@@ -1479,7 +1479,7 @@ def test_the_citing_law_that_repealed_with_another_is_one_of_the_two(reg, monkey
     citing, target = "legge.regionale.puglia:1989-08-22;12", "legge.regionale.puglia:1979-06-29;39"
     monkeypatch.setattr(RF, "OWN_BY_CITING", {citing: [(citing, target, None, "art_8", "com1")]})
     monkeypatch.setattr(RF.F, "REPEALER_HOOK", RF.repealer)
-    f = {"citing": citing, "target": target, "d": None, "art_e": "art_9", "comma_e": "com1",
+    f = {"citing": citing, "target": target, "d": None, "art_e": "art_9", "comma_e": "com1", "result": "act-repealed",
          "detail": "La presente legge \u00e8 stata abrogata sia dall'art. 18, l.r. 11 febbraio 1988, n. 6 (a decorrere dal 1\u00b0 gennaio 1988) che "
                    "dal primo comma dell'art. 8, l.r. 22 agosto 1989, n. 12."}
     assert RF.F.repealer(f["detail"])[0] == "legge.regionale.puglia:1988-02-11;6" and RF.own_clause(f)
@@ -1488,7 +1488,7 @@ def test_the_citing_law_that_repealed_with_another_is_one_of_the_two(reg, monkey
     citing = "legge.regionale.liguria:2015-04-02;11"
     for day, number in (("1997-09-04", "36"), ("2015-04-02", "11")):
         monkeypatch.setitem(RR.REG["dn"], ("liguria", day, number), f"legge.regionale.liguria:{day};{number}")
-    f = {"citing": citing, "target": "legge.regionale.liguria:1985-05-02;29", "d": None, "art_e": "art82", "comma_e": "art82-cla1",
+    f = {"citing": citing, "target": "legge.regionale.liguria:1985-05-02;29", "d": None, "art_e": "art82", "comma_e": "art82-cla1", "result": "act-repealed",
          "detail": "Abrogata dalla legge regionale 4 settembre 1997, n. 36 salvo norma transitoria e successivamente abrogata, salvo norma "
                    "transitoria, dalla legge regionale 2 aprile 2015, n. 11."}
     assert RF.F.repealer(f["detail"])[0] == "legge.regionale.liguria:1997-09-04;36" and RF.own_clause(f)
@@ -1967,7 +1967,8 @@ def test_of_two_acts_that_repealed_what_is_missing_at_one_place_none_is_named(mo
     assert RF.F.repealer(one + " (oppure) " + other)[:2] == (None, None)
     again = "Sezione abrogata dall'art. 119 della l.p. 7 agosto 2006, n. 5."
     assert RF.F.repealer(other + " (oppure) " + again)[:2] == (law, "2006-08-07")
-    f = {"citing": decree, "target": _TN + "1990-11-09;29", "d": [14, 0, 0, 0], "art_e": "a37", "comma_e": "c1", "detail": one + " (oppure) " + other}
+    f = {"citing": decree, "target": _TN + "1990-11-09;29", "d": [14, 0, 0, 0], "art_e": "a37", "comma_e": "c1", "result": "article-repealed",
+         "detail": one + " (oppure) " + other}
     assert RF.own_clause(f) and RF.own_clause(dict(f, citing=law)) and not RF.own_clause(dict(f, citing=_TN + "1993-02-01;3"))
 
 
@@ -2015,7 +2016,7 @@ def test_the_place_that_the_note_names_for_the_transitional_rule_is_no_fault(cit
     monkeypatch.setattr(RF, "_TN_TITLES", [])
     monkeypatch.setattr(RF, "OWN_BY_CITING", {})
     monkeypatch.setattr(RF.F, "REPEALER_HOOK", RF.repealer)
-    f = {"citing": _TN + citing, "target": _TN + "1978-09-02;35", "d": None, "article": article, "comma": comma, "art_e": "a1", "comma_e": "c1", "detail": detail}
+    f = {"citing": _TN + citing, "target": _TN + "1978-09-02;35", "d": None, "article": article, "comma": comma, "art_e": "a1", "comma_e": "c1", "result": "act-repealed", "detail": detail}
     assert RF.own_clause(f) is own
 
 

@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import region_findings as RF  # noqa: E402
 import region_index as RI  # noqa: E402
 import region_refs as RR  # noqa: E402
+import repealing_acts as RA  # noqa: E402
 
 LAW = {"T": "legge.provinciale.provincia.trento"}
 
@@ -40,7 +41,7 @@ def model(monkeypatch):
         for (r, day, n), k in by_day.items():
             by_year.setdefault((r, day[:4], n), []).append(k)
         monkeypatch.setattr(RR, "REG", {"acts": dict.fromkeys(keys), "dn": by_day, "yn": by_year, **RI.regulations(dict.fromkeys(keys))})
-        monkeypatch.setattr(RF.F.refs, "IX", {"acts": {k: types.SimpleNamespace(date=k.split(":")[1].split(";")[0], title="") for k in keys},
+        monkeypatch.setattr(RF.F.refs, "IX", {"acts": {k: types.SimpleNamespace(date=k.split(":")[1].split(";")[0], title="", note="") for k in keys},
                                               "year_num": {}, "by_dn": {}, "by_kyn": {}}, raising=False)
         for name in ("_REGULATIONS", "_TN_DECREES", "_BY_REGION"):
             monkeypatch.setattr(RF, name, {})
@@ -50,7 +51,7 @@ def model(monkeypatch):
 
         def read(note, f=None):
             monkeypatch.setattr(RF, "NOTE_REGION", {note: region})
-            return RF.F.repealer(note, f)
+            return RF.F.repealer(note, f and {**f, "detail": note})
         return read
     return set_up
 
@@ -452,3 +453,112 @@ def test_the_clause_must_reach_the_article(model, clause, n, result, named):
     note = "Articolo abrogato dalla l. .r. 5/2010, art. 10, comma 1."
     law, act = "puglia 2004-11-04 20", "puglia 2010-02-25 5"
     assert model("puglia", law, (act, clause))(note, on(law, n, result)) == ((key(act), "2010-02-25", False) if named else (None, None, False))
+
+
+# --- the texts whose repealing act was read one by one: data/region-repealing-acts.json ---
+
+EGOV = ("sardegna 1998-12-24 36", "L'articolo 8 della legge regionale 24 ottobre 1988, n. 33, \u00e8 abrogato.")
+
+
+@pytest.fixture
+def readings(tmp_path, monkeypatch):
+    """The readings of a file with these entries."""
+    def set_up(*entries):
+        path = tmp_path / "acts.json"
+        path.write_text(json.dumps({"about": "", "acts": list(entries)}), encoding="utf-8")
+        monkeypatch.setattr(RA, "READ", RA.load(str(path)))
+    return set_up
+
+
+def test_a_reading_names_the_act_that_the_note_does_not(model, readings):
+    # l.r. Sardegna 33/1988, art. 8: the note says "legge regionale 24 dicembre 1988, n. 36", and the law is of 1998
+    note = "Articolo abrogato dall'art. 9, L.R. 24 dicembre 1988, n. 36, a decorrere dalla sua entrata in vigore."
+    law, act = key("sardegna 1988-10-24 33"), key(EGOV[0])
+    read = model("sardegna", "sardegna 1988-10-24 33", EGOV)
+    assert read(note, on("sardegna 1988-10-24 33", 8))[0] is None
+    readings({"law": law, "articles": [[8, 0]], "by": act, "clause": ["art_1", "com_0"], "words": "L'articolo 8 della legge regionale 24 ottobre 1988, n. 33, \u00e8 abrogato"})
+    assert read(note, on("sardegna 1988-10-24 33", 8)) == (act, "1998-12-24", False)
+    assert read(note, on("sardegna 1988-10-24 33", 9))[0] is None  # another article
+
+
+def test_the_day_of_a_reading_is_the_one_from_which_the_repeal_took_effect(model, readings):
+    # l.r. Puglia 49/1981: the act of 2006 repeals it from the entry into force of its regulation
+    law, act = key("puglia 1981-08-31 49"), key("puglia 2006-07-10 19")
+    readings({"law": law, "by": act, "clause": ["art_70", "com_5"], "words": "...", "from": "2007-02-06"})
+    assert model("puglia", law, act)("", on("puglia 1981-08-31 49", None, "act-repealed")) == (act, "2007-02-06", False)
+
+
+def test_the_reading_of_a_law_does_not_hold_for_an_article_with_a_note_of_its_own(model, readings):
+    # l.p. Trento 17/1981 went by parts: art. 62 of l.p. 4/2003 repealed some of its articles, l.p. 27/2010 the rest
+    law, first, last = (f"{LAW['T']}:{x}" for x in ("1981-07-27;17", "2003-03-28;4", "2010-12-27;27"))
+    both = "Legge abrogata dal combinato disposto dell\u2019art. 62 della l.p. 28 marzo 2003, n. 4 e dell\u2019art. 84 della l.p. 27 dicembre 2010, n. 27."
+    own = "Articolo abrogato dall\u2019art. 12 della l.p. 3 settembre 1993, n. 23."
+    read = model("provincia.trento", law, first, last, f"{LAW['T']}:1993-09-03;23")
+    RF.F.refs.IX["acts"][law].note = both
+    readings({"law": law, "by": last, "words": "", "clause": None}, {"law": law, "articles": [[3, 0], [4, 2]], "by": first, "words": "", "clause": None})
+    assert read(both, on(law, 9, "act-repealed"))[0] == last
+    assert read(both, on(law, None, "act-repealed"))[0] == last
+    assert read(both, on(law, 3, "act-repealed"))[0] == first
+    assert read(both, {**on(law, 4, "act-repealed"), "d": [4, 2, 0, 0]})[0] == first
+    assert read(own, on(law, 7, "act-repealed"))[0] == f"{LAW['T']}:1993-09-03;23"
+
+
+def test_a_reading_on_a_comma(model, readings):
+    law, a, b = key("lazio 2016-12-31 17"), key("lazio 2017-08-14 9"), key("lazio 2024-04-30 4")
+    readings({"law": law, "articles": [[3, 0]], "commi": [[2, 1]], "by": a, "clause": None, "words": ""}, {"law": law, "articles": [[3, 0]], "by": b, "clause": None, "words": ""})
+    read = model("lazio", law, a, b)
+    assert read("", {**on(law, 3, "comma-repealed"), "target_comma": [2, 1]})[0] == a
+    assert read("", {**on(law, 3, "comma-repealed"), "target_comma": [4, 1]})[0] == b
+
+
+def test_a_text_read_with_no_act_found_has_none(model, readings):
+    # l.r. Lazio 1/1986, art. 8: annulled by the Constitutional Court
+    law = key("lazio 1986-01-03 1")
+    note = "Articolo dichiarato costituzionalmente illegittimo con sentenza della Corte Costituzionale del 31 maggio 2018, n. 113"
+    readings({"law": law, "articles": [[8, 0]], "by": None, "from": "2018-05-31", "why": "Annulled by the Constitutional Court, judgment no. 113 of 2018."})
+    assert model("lazio", law)(note, on(law, 8)) == (None, "2018-05-31", False)
+
+
+def test_a_reading_whose_words_do_not_stand_in_the_clause_is_not_used(model, readings, monkeypatch, capsys):
+    law, act = key("sardegna 1988-10-24 33"), key(EGOV[0])
+    good = {"law": law, "articles": [[8, 0]], "by": act, "clause": ["art_1", "com_0"], "words": "L'articolo 8 della legge regionale ... n. 33, \u00e8 abrogato"}
+    model("sardegna", law, EGOV)
+    for entry, held in ((good, True), ({**good, "words": "L'articolo 9 della legge regionale"}, False), ({**good, "clause": ["art_1", "com_7"]}, False),
+                        ({**good, "clause": None, "words": "", "why": "Its text is not held."}, True), ({**good, "by": key("sardegna 1998-01-01 1")}, False)):
+        readings(entry)
+        assert [e["law"] for e in RA.broken(RF.F.refs.act_record)] == ([] if held else [law])
+        assert bool(RA.READ) == held
+
+
+def test_the_run_prints_the_readings_that_fail_and_the_texts_left_to_read(model, readings, monkeypatch, capsys):
+    """region_findings.main with one fault: the steps that need the corpus are put aside."""
+    law = key("sardegna 1988-10-24 33")
+    model("sardegna", law, EGOV)
+    fails = {"law": law, "articles": [[9, 0]], "by": key(EGOV[0]), "clause": ["art_1", "com_0"], "words": "L'articolo 9"}
+    readings(fails)
+    read, row = dict(RA.READ), {"tier": "fault", "result": "article-repealed", "target": law, "d": [9, 0, 0, 0], "target_comma": None, "repealer": None, "detail": "Abrogato."}
+    monkeypatch.setattr(RA, "READ", {})
+    monkeypatch.setattr(RA, "load", lambda: read)
+    monkeypatch.setattr(RR, "setup", lambda: None)
+    for step, gives in (("note_regions", {}), ("note_dates", {}), ("own_clauses", set()), ("state_redirects", 0)):
+        monkeypatch.setattr(RF, step, lambda *a, gives=gives: gives)
+    for module, name in ((RF, "REPEALS"), (RF.apart, "REPEALS"), (RF, "NOTE_REGION"), (RF.expired, "READ")):
+        monkeypatch.setattr(module, name, {})  # set by main: put back after the test
+    monkeypatch.setattr(RF.F, "run", lambda *a, **kw: [row])
+    RF.main()
+    out = capsys.readouterr().out.splitlines()
+    assert out[0] == "readings of a repealing act whose words do not stand in its clause, not used: 1 (data/region-repealing-acts.json)"
+    assert json.loads(out[1]) == fails
+    assert out[-2] == "texts whose repealing act no note names and nobody has read: 1, in 1 published faults (data/region-repealing-acts.json)"
+    assert json.loads(out[-1]) == [law, [9, 0], "Abrogato.", 1]
+
+
+def test_the_texts_left_to_read(readings):
+    # one line for each text that a published finding cites; a regional law only, and none that a reading is on
+    def row(target, d=None, **more):
+        return {"tier": "fault", "result": "article-repealed" if d else "act-repealed", "target": target, "d": d and [d, 0, 0, 0], "target_comma": None, "repealer": None,
+                "detail": "Abrogato.", **more}
+    law = key("lazio 1986-01-03 1")
+    rows = [row(law, 8), row(law, 8), row(law, 9, repealer="x"), row(law, 10, tier="spent"), row("legge:1990-08-07;241", 3), row(key("lazio 1990-01-01 1")), row(law, 12)]
+    readings({"law": law, "articles": [[12, 0]], "by": None, "why": "No act held names it."}, {"law": law, "by": None, "why": "The same."})
+    assert RA.to_read(rows, lambda key: "Another note.") == [(key("lazio 1986-01-03 1"), (8, 0), "Abrogato.", 2), (key("lazio 1990-01-01 1"), None, "Abrogato.", 1)]

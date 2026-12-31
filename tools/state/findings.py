@@ -508,6 +508,7 @@ def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, wor
     print(len(out), "findings", dict(by_tier))
     for (t, r, tm), n in sorted(summary.items(), key=lambda x: -x[1]):
         print("  %-9s %-18s %-13s %6d" % (t, r, tm, n))
+    return out
 
 
 if __name__ == "__main__":
