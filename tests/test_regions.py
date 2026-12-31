@@ -1406,12 +1406,12 @@ def test_the_repealing_act_and_its_date(reg, note, date):
     # a second statement that names no act: l.r. Marche 14/1976
     ("Abrogata dall'art. 28, l.r. 2 aprile 2012, n. 5. Ai sensi delle norme transitorie di cui all'art. 27 della l.r. 5/2012 la presente "
      "legge \u00e8 abrogata a decorrere dal 1\u00b0 gennaio 2013, inoltre fino all'adozione degli atti continuano ad applicarsi le "
-     "disposizioni legislative abrogate dall'art. 28 della stessa legge", "2012-04-02", "5"),
+     "disposizioni legislative abrogate dall'art. 28 della stessa legge", "2013-01-01", "5"),
     # the act that brings the repeal about, not the one an exception is in: l.r. Lazio 27/1993
     ("(2) Legge abrogata dalla data di entrata in vigore del regolamento di cui all'articolo 7 della legge regionale 6 dicembre 2004, "
      "n. 17 , fatto salvo quanto previsto dall'articolo 39, comma 2 della medesima legge regionale.", "2004-12-06", "17"),
     # l.r. Marche 22/2011, 40/2012 and 19/2013, Puglia 39/1979, r.r. Puglia 2/2003
-    ("Abrogata per il combinato disposto degli artt. 35 e 36, l.r. 30 novembre 2023, n. 19, dall'1 gennaio 2024.", "2023-11-30", "19"),
+    ("Abrogata per il combinato disposto degli artt. 35 e 36, l.r. 30 novembre 2023, n. 19, dall'1 gennaio 2024.", "2024-01-01", "19"),
     ("poi abrogata dallo art. 15 della l.r. 13 aprile 2015, n. 14.", "2015-04-13", "14"),
     ("Abrogata dalll'art. 19, l.r. 28 dicembre 2023, n. 25.", "2023-12-28", "25"),
     ("La presente legge \u00e8 stata abrogata sia dall'art. 18, l.r. 11 febbraio 1988, n. 6 (a decorrere dal 1\u00b0 gennaio 1988) che dal "
@@ -1423,7 +1423,7 @@ def test_the_repealing_act_and_its_date(reg, note, date):
      "1997, n. 36.", "1997-09-04", "36"),
     # the date after the number, and slips in the name: l.r. Calabria 37/2015, Toscana 14/2007
     ("Legge abrogata dall\u2019art. 18, comma 2, l.r. n. 16 del 17 settembre 2020 a decorrere dalla data di entrata in vigore del "
-     "regolamento regionale di attuazione n. 1 del 04 gennaio 2021", "2020-09-17", "16"),
+     "regolamento regionale di attuazione n. 1 del 04 gennaio 2021", "2021-01-04", "16"),
     ("Abrogata con l.r. 11 ottobre 2022, n, 35, art. 7.", "2022-10-11", "35"),
     # the act before the verb: l.r. Puglia 29/1990
     ("L'art. 13, della L.R. 12 dicembre 2000, n. 26, ha abrogato la presente legge, con eccezione dell'art. 15. L'art. 15 \u00e8 da "
@@ -1444,7 +1444,8 @@ def test_the_repealing_act_and_its_date(reg, note, date):
     ("Abrogata dalla legge regionale 4 settembre 1997, n. 36 salvo norma transitoria e successivamente abrogata, salvo norma transitoria, "
      "dalla legge regionale 2 aprile 2015, n. 11.", "1997-09-04", "36")])
 def test_the_repealing_act_with_other_words_before_it(reg, monkeypatch, note, date, act):
-    day = {"2003-03-15": "2002-02-18", "2010-12-24": "2009-08-05"}.get(date, date)
+    day = {"2003-03-15": "2002-02-18", "2010-12-24": "2009-08-05", "2013-01-01": "2012-04-02", "2024-01-01": "2023-11-30",
+           "2021-01-04": "2020-09-17"}.get(date, date)
     key = f"legge.regionale.toscana:{day};{act}"
     # every act the note names is one the model has: the note alone tells which of them repealed
     named = [m.groups() for m in RF._REG_LAW.finditer(note)] + [(*m.groups()[1:], m.group(1)) for m in RF._REG_NUM_DATE.finditer(note)]

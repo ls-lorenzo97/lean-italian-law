@@ -395,10 +395,10 @@ _LAPSE_DAYS = 60  # a decree-law not converted within 60 days of publication lap
 REPEALER_HOOK = None  # tools/regions/region_findings.py: the notes of the regional sources
 
 
-def repealer(note: str):
-    """(key or None, date or None, confirmed) for the act a stub note names (refs.repealing_act)."""
+def repealer(note: str, f=None):
+    """(key or None, date or None, confirmed) for the act a stub note names (refs.repealing_act). f: the finding the note is on, for the hook."""
     if REPEALER_HOOK is not None:
-        r = REPEALER_HOOK(note)
+        r = REPEALER_HOOK(note, f)
         if r is not None:
             return r
     return refs.repealing_act(note)
@@ -460,7 +460,7 @@ def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, wor
             citing_date = acts[f["citing"]].date if f["citing"] in acts else ""
             rkey, rdate, confirmed = None, None, False
             if res in ("act-repealed", "article-repealed", "comma-repealed", "act-repeal-listed"):
-                rkey, rdate, confirmed = repealer(f["detail"])
+                rkey, rdate, confirmed = repealer(f["detail"], f)
             elif res == "act-lapsed" and ta:
                 rdate = add_days(ta.date, _LAPSE_DAYS)
             # words a later act may have written (state: "((...))"; regional sources: notes that date the comma)

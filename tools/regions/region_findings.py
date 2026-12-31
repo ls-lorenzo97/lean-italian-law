@@ -71,35 +71,55 @@ GATED = ("article-missing", "comma-missing")
 _MONTHS = "|".join(common.MONTHS) + r"|[./-]\s*\d{1,2}\s*[./-]"  # "L.R. n. 16 del 7-09-1992", "L.R. 30.7.1996, n. 34" (Basilicata)
 # a source may leave out the blank beside the month: "l.r. 11gennaio 1994, n. 3" (Puglia), "l.r. 3 maggio2018, n. 2" (Trentino-Alto Adige)
 _DATE = re.compile(rf"(\d{{1,2}})[°º]?\s*({_MONTHS})\s*(\d{{4}})", re.I)
+# slips: "l.r.. 2 agosto 2010, n. 9", "L.R: 20 agosto 2012, n. 24" (Puglia), "legge regionale, 11 ottobre 1985, n. 23" (Sardegna); "legge regionale
+# del 4 dicembre 1997, n. 44" (Lazio)
 _REG_LAW = re.compile(rf"(?:(?:l\.\s?)?r\.|\bl\.\s?r\b|\breg\.|legge\s+regionale|legge\s+(?:della\s+)?regione\s+[^\d,;]{{2,30}}?|l\.\s?p\.|legge\s+provinciale)"
-                      rf"\s*(\d{{1,2}})[°º^]?\s*({_MONTHS})\s*(\d{{4}})\s*,?\s*n[.,]?\s*(\d+)", re.I)
+                      rf"(?:\s?[.,:])?(?:\s*del(?:l['’]|\s))?\s*(\d{{1,2}})[°º^]?\s*({_MONTHS})\s*(\d{{4}})\s*,?\s*n[.,]?\s*(\d+)", re.I)
 # "l.r. n. 16 del 17 settembre 2020" (Calabria)
 _REG_NUM_DATE = re.compile(rf"(?:l\.\s?r\.|legge\s+regionale)\s*n\.\s*(\d+)\s+del(?:l['’])?\s*(\d{{1,2}})[°º]?\s*({_MONTHS})\s*(\d{{4}})", re.I)
-_REG_SHORT = re.compile(r"\bl\.\s?r\.?\s*(?:n\.\s*)?(\d+)\s*/\s*(\d{4}|\d{2})\b", re.I)
+_REG_SHORT = re.compile(r"\b(?:l\.\s?r\.?|legge\s+regionale)\s*(?:n\.\s*)?(\d+)\s*/\s*(\d{4}|\d{2})\b", re.I)
 # "abrogata dal comma 1 dell'articolo 2 della legge regionale 13 del 2005" (Piemonte), "del regolamento
 # regionale 2 del 2001", "con l.r. n. 41 del 1994" (Toscana)
 _REG_NUM_DEL = re.compile(r"\b(legge\s+regionale|l\.\s?r\.|regolamento\s+regionale)\s*(?:n\.\s*)?(\d+)\s+del\s+(\d{4})\b", re.I)
 # a regulation: "del regolamento regionale 27 luglio 2020, n. 9" (Campania), "regolamento Regione Umbria 31 marzo 2021, n. 3", "r.r.
 # 28 febbraio 2005, n. 1" (Marche), "Reg. reg. 12 dicembre 2011, n. 26", "Reg. 18 dicembre 2007, n. 28", "RR 5/2025", "regolamento
 # regionale n. 19 del 13 ottobre 2017" (Puglia)
-_RR = r"(?:\br\.\s?r\.|\brr\b|\breg\.(?:\s?reg\.)?|\bregolamento\s+(?:regionale|(?:della\s+)?regione\s+[^\d,;]{2,30}?))\s*"
-_RR_DATE = re.compile(rf"{_RR}(?P<d>\d{{1,2}})[°º^]?\s*(?P<m>{_MONTHS})\s*(?P<y>\d{{4}})\s*,?\s*n[.,]?\s*(?P<n>\d+)"
+_RR = r"(?:\br\.\s?r\b\.?|\brr\b|\breg\.(?:\s?reg\.)?|\bregolamento\s+(?:regionale|(?:della\s+)?regione\s+[^\d,;]{2,30}?))\s*"
+_RR_DATE = re.compile(rf"{_RR}(?:del(?:l['’]|\s)\s*)?(?P<d>\d{{1,2}})[°º^]?\s*(?P<m>{_MONTHS})\s*(?P<y>\d{{4}})\s*,?\s*n[.,]?\s*(?P<n>\d+)"
                       rf"|{_RR}n\.\s*(?P<n2>\d+)\s+del(?:l['’])?\s*(?P<d2>\d{{1,2}})[°º]?\s*(?P<m2>{_MONTHS})\s*(?P<y2>\d{{4}})", re.I)
 _RR_SHORT = re.compile(rf"{_RR}(?:n\.\s*)?(\d+)\s*/\s*(\d{{4}}|\d{{2}})\b", re.I)
-_REPEAL = re.compile(r"abroga[tz]\w*\s*(?:,\s*)?(?:(?:l['’]\s*)?articolo\s+|(?:il\s+)?comma\s+)?"
-                     r"(?:(?:sia\s+)?(?:dal{2,3}|ai\s+sensi\s+dell|per\s+effetto\s+d[ae]ll)['’](?!\s*abrogazione)|(?:con|da|dal|dalla|dallo|dai|dagli|ai\s+sensi\s+d\w*)(?=\W|l\.)"
+# "abrogata dapprima dall'art. 6 ..., poi dall'art. 23", "abrogata dalle seguenti LL.RR.: art. 2, L.R. 26 febbraio 1996, n. 11; art.2, ..." (Basilicata)
+_REPEAL = re.compile(r"abroga[tz]\w*\s*(?:,\s*|\.\s*(?=(?-i:d)))?(?:(?:l['’]\s*)?articolo\s+|(?:il\s+)?comma\s+)?(?:sia\s+|(?:dap)?prima\s+)?"
+                     r"(?:(?:dal{2,3}|ai\s+sensi\s+dell|per\s+effetto\s+d[ae]ll)['’](?!\s*abrogazione)|(?:con|da|dal|dalla|dallo|dai|dagli|dalle\s+seguenti|ai\s+sensi\s+d\w*)(?=\W|l\.)"
                      # "Articolo abrogato per effetto della lettera d) del comma 1 dell'art. 40, L.R. 8 agosto 2006, n. 13" (Sardegna)
                      r"|per\s+effetto\s+del(?:la\s+lettera|\s+comma)\b)"
                      # Trento's slip: "Articolo abrogato dell'art. 119 e allegato A, lettera j) della l.p. 7 agosto 2006, n. 5"
                      r"|\babrogat[oaie]\s+dell['’]\s*art"
+                     # Puglia's: "Articolo abrogato l.r. 13 agosto 1998, n. 28, allegato C, n. 15)"
+                     r"|(?<!\bha\s)(?<!\bhanno\s)\babrogat[oaie]\s+(?=l\.\s?r\.\s*\d)"
                      r"|\babrogat[oaie]\s+per\s+il\s+combinato\s+disposto\s+d", re.I)  # "degli artt. 35 e 36, l.r. 30 novembre 2023, n. 19"
 # "abrogata parzialmente dall'art. 1 ... della L.R. 17 marzo 2000, n. 17 e integralmente dall'art. 2 della L.R. 14 maggio 2013";
 # "Abrogata implicitamente dall'art. 8, l.r. 24 ottobre 1978, n. 19, che ha abrogato la l.r. 11/1975 ed esplicitamente dall'art. 1, l.r. ..."
 _WHOLLY = re.compile(r"\bed?\s+(?:in\s+seguito\s+)?(?:integral|total|intera|esplicita)mente\s+da(?:ll['’]|l\s+|lla\s+)", re.I)
 _DAY = re.compile(rf"\b(\d{{1,2}})[°º]?\s*({_MONTHS})\s*(\d{{4}})", re.I)
+# The day from which the repeal holds, where the note gives it after the act: "n. 31, a decorrere dal 2 dicembre 1998" (Sardegna), "n. 19, dall'1
+# gennaio 2024" (Marche). It may be the day of what the repeal waits for: "a decorrere dalla data di entrata in vigore del regolamento ... n. 1 del 04
+# gennaio 2021" (Calabria)
+_FROM = re.compile(rf"\b(?:a\s+(?:decorrere|partire|far\s+(?:data|tempo))|con\s+(?:effetto|decorrenza)|a\s+seguito|dalla\s+data)\b|\bdal(?:l['’]\s*|\s+)(?=\d{{1,2}}[°º]?\s*(?:{_MONTHS}))", re.I)
+# ... or in a statement of its own: "L'abrogazione decorre dal 1° gennaio 1980" (Sardegna); "L'entrata in vigore dell'articolo 63 è stata differita ... e
+# infine stabilita all'1/1/2012" (Piemonte); "Ciò si è verificato con l'emanazione del regolamento 24 ottobre 2008" (Lazio); "la presente legge è
+# abrogata a decorrere dal 1° gennaio 2013" (Marche); "Tale data è stata fissata al 31 dicembre 2006" (Liguria)
+_STATED = re.compile(r"\b(?:l['’]\s*|tale\s+)abrogazione\b(?!\s+dell\s?['’]\s*art)(?:[^.;]|\.(?!\s+(?-i:[A-ZÈ]))){0,60}?\b(?:decorre(?:re)?|entra\s+in\s+vigore|differita)\b"
+                     r"|\bl['’]\s*(?P<at>entrata\s+in\s+vigore)\b|\bci(?:ò|o['’])\s+si\s+(?:è|e['’])\s+verificato\b|\bpresente\s+legge\s+(?:è|e['’])\s+abrogata\s+a\s+decorrere\b"
+                     r"|\bdata\b[^.;]{0,60}?\bfissata\b|\bposticipat[oa]\b|\blegislatura\s+ha\s+avuto\s+inizio\b|\(vedi\s+regolamento\s+del\b", re.I)
+# where the words on the day end: with the sentence, and at words on another change, on another act ("e dall'art. 1, l.r. 12 maggio 2003, n. 7") or on a term
+_ENDS = (r"[.;]\s+(?=(?-i:[A-ZÈ]))|;|\b(?:modific|sostitu|introdott|inserit|aggiunt|istitui)|\bnon\s+oltre\b"
+         r"|\bed?\s+dal(?:l['’]\s*|l[ao]\s+|\s+)(?=art|comm|letter|numer|allegat|l\.|legge)")
+_CLAUSE_END, _REPEAL_END = re.compile(_ENDS, re.I), re.compile(_ENDS + r"|\babrog", re.I)
+_TITLE = re.compile(r"[\"“«][^\"“”«»]{0,600}[\"”»]")
 # Trento's decrees of the President: "abrogati dall'art. 39 del d.p.p. 1 ottobre 2008, n. 42-149/Leg",
-# "dal d.p.g.p. 26 gennaio 1987, n. 1-41/Legisl."
-_TN_DECREE = re.compile(rf"\bd\.\s?p\.\s?(?:g\.\s?)?p\.\s*(\d{{1,2}})[°º]?\s+({"|".join(common.MONTHS)})\s+(\d{{4}})\s*,?\s*n\.\s*(\d+)\s*-\s*(\d+)", re.I)
+# "dal d.p.g.p. 26 gennaio 1987, n. 1-41/Legisl."; since 2026 "dall'art. 23 del d.p.p. 30 novembre 2026, n. 66"
+_TN_DECREE = re.compile(rf"\bd\.\s?p\.\s?(?:g\.\s?)?p\.\s*(\d{{1,2}})[°º]?\s+({"|".join(common.MONTHS)})\s+(\d{{4}})\s*,?\s*n\.\s*(\d+)(?:\s*-\s*(\d+))?", re.I)
 # and its laws by their names: "dall'art. 36 della legge provinciale sull'energia", "dall'art. 124 della legge
 # provinciale per il governo del territorio 2015"
 _TN_NAMED = re.compile(r"\blegge\s+provinciale\s+(?=[a-z'’])", re.I)
@@ -110,7 +130,7 @@ _TN_TITLES = []
 def trento_decree(x) -> str:
     if not _TN_DECREES:
         for k in region_refs.REG["acts"]:
-            m = re.match(r"decreto\.presidente\.(?:giunta\.provinciale|provincia)\.provincia\.trento:([\d-]+);(\d+)-(\d+)/", k)
+            m = re.match(r"decreto\.presidente\.(?:giunta\.provinciale|provincia)\.provincia\.trento:([\d-]+);(\d+)(?:-(\d+)/.*)?$", k)
             if m:
                 _TN_DECREES.setdefault(m.groups(), []).append(k)
     ks = _TN_DECREES.get((common.date_it(x.group(1), x.group(2), x.group(3)), x.group(4), x.group(5)), [])
@@ -135,7 +155,19 @@ def trento_named(note: str, at: int):
     return hits[0] if len(hits) == 1 else None
 
 
-def repealer(note: str):
+def days_after(words: str) -> list:
+    """The days that the words after "abrogata da" give for the repeal: _FROM in the sentence that names the act, _STATED in what follows."""
+    words = _TITLE.sub(lambda m: "_" * len(m.group()), words)  # "Attuazione della legge 8 novembre 2000, n. 328" is in the act's title
+    clause = _REPEAL_END.split(words, maxsplit=1)[0]
+    m = _FROM.search(clause)
+    found = [m and _DAY.search(clause, m.end())]
+    for m in _STATED.finditer(words):
+        clause = _CLAUSE_END.split(words[m.end():], maxsplit=1)[0]
+        found.append(next((d for d in _DAY.finditer(clause) if not m["at"] or re.search(r"\bal(?:l['’]\s*|\s+)$", clause[:d.start()], re.I)), None))
+    return [day for day in (common.date_it(*d.groups()) for d in found if d) if day]
+
+
+def repealer(note: str, f=None):
     """The act that repealed, from a regional note; None to let the state reading try."""
     either = note.split(region_index.OR) if note else []
     if len(either) > 1:  # what two acts repealed at one place (region_index.left_out)
@@ -155,9 +187,15 @@ def repealer(note: str):
     act, m = next((x for x in acts if x[0] and x[0][0]), None) or next((x for x in acts if x[0]), (None, None))
     if act and act[1]:
         # the day the repeal took effect, where the words between give one: "abrogata dalla data di entrata in vigore del d.p.g.r.
-        # 24 dicembre 2010, n. 61/R, in base alle disposizioni dell'art. 52 della l.r. 5 agosto 2009, n. 51"
+        # 24 dicembre 2010, n. 61/R, in base alle disposizioni dell'art. 52 della l.r. 5 agosto 2009, n. 51"; or those after the act. A
+        # repeal that reaches back ("che ha fatto retroagire l'abrogazione alla data del 1° gennaio 2024") found the text in force until its act came
         days = (common.date_it(*d) for d in _DAY.findall(m.group(0)))
-        act = (act[0], max([act[1], *(d for d in days if d)]), act[2])
+        days = [d for d in (*days, *days_after(words[m.end():])) if d and int(d[:4]) <= int(act[1][:4]) + 10]  # "7 aprile 1966, n. 2, a decorrere dall'8 aprile 1996"
+        act = (act[0], max([act[1], *days]), act[2])
+    if act is None and note in NOTE_REGION:
+        # the state reading takes any act that a note names: "Articolo così sostituito dall'art. 6 della l.r. 31 marzo 1971, n. 6" tells of no repeal
+        said = [m.end() for m in _ABROG.finditer(words)]
+        act = (None, max(days_after(words[said[-1]:]), default=None) if said else None, False)
     return act
 
 
@@ -221,6 +259,8 @@ def named_after(note: str, start: int, near: int):
         if i == 3:
             aid = _from_match(x)
             k = F.refs.resolve_key(aid.kind, aid.date, aid.year, aid.number)
+            if not k and aid.kind == "legge" and aid.date and note in NOTE_REGION:  # "legge 8 agosto 2006, n. 13", the Region's (l.r. Sardegna 8/1953)
+                k = region_refs.REG["dn"].get((NOTE_REGION[note], aid.date, str(aid.number)))
             if k:
                 return k, F.refs.IX["acts"][k].date, False
             return None, aid.date, False
@@ -343,7 +383,7 @@ def own_clause(f: dict) -> bool:
     again = _AGAIN.search(f["detail"])
     if again and (named_after(f["detail"], again.end(), 120) or (None,))[0] == f["citing"]:
         return True
-    if F.repealer(f["detail"])[0] is not None and not _BY_TWO.search(f["detail"]):
+    if F.repealer(f["detail"], f)[0] is not None and not _BY_TWO.search(f["detail"]):
         return False
     d = tuple(f["d"]) if f["d"] else None
     return any(c == f["citing"] and t == f["target"] and dd == d and (a, cm) != (f.get("art_e"), f.get("comma_e"))
