@@ -78,7 +78,10 @@ def test_the_reading_of_a_note_is_told_which_finding_it_is_on(tmp_path, monkeypa
     ("trentino.alto.adige", "Articolo così sostituito dall'art. 6 della l.r. 31 marzo 1971, n. 6."),
     ("trentino.alto.adige", "Articolo introdotto dall'art. 4 della l.r. 26 febbraio 1990, n. 4."),
     ("calabria", "Comma dapprima interpretato autenticamente dall’art. 2, comma 2, l.r. 23 dicembre 2011, n. 47, che deve essere inteso nel senso "
-                 "che “esso si applica anche agli")])
+                 "che “esso si applica anche agli"),
+    # what an article of the act itself repealed: l.r. Trentino-Alto Adige 4/1993, art. 69
+    ("trentino.alto.adige", " presente legge. L’art. 74 ha abrogato, con effetto dalla data di entrata in vigore della presente legge, tutte le norme "
+                            "contenute nelle ll.rr. 11 dicembre 1975")])
 def test_a_note_that_tells_of_no_repeal_gives_no_act_and_no_day(model, region, note):
     assert model(region, "trentino.alto.adige 1971-03-31 6", "trentino.alto.adige 1990-02-26 4", "calabria 2011-12-23 47")(note) == (None, None, False)
 
@@ -135,6 +138,13 @@ def test_more_ways_to_write_the_repealing_act(model, region, act, note):
                                           "febbraio 1994, n. 6.", ""),
     ("sardegna", "sardegna 2004-05-11 6", "Comma abrogato per effetto della sostituzione dei commi 5, 6, e 8 disposta dall'art. 9, comma 7, legge regionale 11 maggio "
                                           "2004, n. 6, a decorrere dal 12 maggio 2004", "2004-05-12"),
+    # l.r. Sardegna 19/2000; a day told by another article: l.r. Liguria 5/1999; a repeal that another repeal brought: l.r. Liguria 1/2014
+    ("sardegna", "sardegna 2014-12-15 31", "Legge abrogata dall'art. 1, comma 2, lettera a), legge regionale 15 dicembre 2014, n . 31, a decorrere dal 2 febbraio "
+                                           "2015.", "2015-02-02"),
+    ("liguria", "liguria 2012-12-06 42", "Articolo abrogato dall'art. 44, a decorrere da quanto previsto dall'art. 45, comma 4, della L.R. 6 dicembre 2012, n. 42 . "
+                                         "Modifica l' art. 20 della L.R. 1 giugn", ""),
+    ("liguria", "liguria 2014-11-19 35", "Articolo abrogato a seguito dell'entrata in vigore dell'art. 1 della L.R. 19 novembre 2014, n. 35 che ha disposto "
+                                         "l'abrogazione dell'art. 5 della l.r. 5 agosto ", ""),
     # of several repeals of the whole the first counts: l.r. Puglia 26/1994, l.r. Basilicata 17/1973, 27/1981 and 19/1986
     ("puglia", "puglia 1996-12-18 27", "Articolo abrogato sia dal quinto comma dell'art. 14, l.r. 18 dicembre 1996, n. 27 che dall'art. 36, l.r. 7 agosto 2002, "
                                        "n. 15.", ""),
@@ -225,6 +235,12 @@ def test_a_repeal_that_names_no_act_keeps_its_day(model):
                                       "la presente legge è abrogata a decorrere dal 1° gennaio 2013, inoltre fino all'adozione degli atti", "2013-01-01"),
     ("liguria", "liguria 2006-10-04 28", "abrogata dall' art. 32 della L.R. 4 ottobre 2006, n. 28 alla data di soppressione delle APT. Tale data è stata "
                                          "fissata al 31 dicembre 2006 dall'articolo 3 della l.r. 18/2005. Vedi anche la l.r. 24/2019.", "2006-12-31"),
+    # the day of the approval that the repeal waited for: l.r. Piemonte 37/1980, l.r. Emilia-Romagna 4/1994
+    ("piemonte", "piemonte 2019-01-22 1", "La legge è stata abrogata, come disposto dal comma 7 dell'articolo 110 della legge regionale 1 del 2019, "
+                                          "dall'approvazione della DGR n. 24-2775 del 15/01/2021.", "2021-01-15"),
+    ("emilia.romagna", "emilia.romagna 2002-06-24 12", "(Legge abrogata da art. 15 L.R. 24 giugno 2002, n. 12 a decorrere dall'approvazione del primo programma "
+                                                       "triennale previsto dall'art. 10 della stessa legge. Il primo programma triennale e' stato approvato con "
+                                                       "delibera n. 516 dell'11 aprile 2003)", "2003-04-11"),
     # put off by a later law: l.r. Sardegna 6/1992
     ("sardegna", "sardegna 1993-04-20 17", "Articolo abrogato dall'art. 26, comma 2, legge regionale 20 aprile 1993, n. 17, a decorrere dal 1° gennaio 1995, "
                                            "successivamente posticipato al al 1° giugno 1996, come stabilito dall'art. 10, legge regionale 5 dicembre 1995, n. "

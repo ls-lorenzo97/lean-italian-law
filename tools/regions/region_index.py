@@ -103,6 +103,10 @@ AFTER_WORDS = [re.compile(_BETWEEN + by + ")" + _ART, re.I) for by in (
 # "Articolo abrogato, a decorrere dal 1° gennaio 2026, con l.r. 8 agosto 2025, n. 45" (Toscana)
 AFTER_WORDS.append(re.compile(r"abrogat[oaie]\s*,?\s*a\s+decorrere\s+dal[^;.,]{0,40},\s*con\s+(?=l\.)", re.I))
 _BY = r"(?:dall['’]\s*|dall[ao]\s+|dal\s+)" + _ART
+# "abrogato dall'art. 44, a decorrere da quanto previsto dall'art. 45, comma 4, della L.R. 6 dicembre 2012, n. 42", "abrogato a seguito dell'entrata in
+# vigore dell'art. 1 della L.R. 19 novembre 2014, n. 35" (Liguria)
+AFTER_WORDS.append(re.compile(r"abrogat[oaie]\s+(?:dall['’]\s*art\.\s*\d+\s*,\s*a\s+decorrere\s+da\s+quanto\s+previsto\s+dall['’]\s*|a\s+seguito\s+dell['’]\s*entrata\s+in\s+vigore\s+"
+                              r"dell['’]\s*)(?=art)", re.I))
 # "abrogato, così come previsto dall'art. 20, comma 2, della L.R. 9/2017" (Liguria), "abrogata in quanto incompatibile, come disposto dall'art.36" (Basilicata)
 AFTER_WORDS.append(re.compile(r"abrogat[oaie]\s*,?\s*(?:in\s+quanto\s+incompatibile\s*,?\s*)?(?:cos(?:ì|i['’]?)\s+)?come\s+(?:previst|dispost|stabilit)o\s+" + _BY, re.I))
 # what went with something else: "abrogati per effetto dell'abrogazione delle citate leggi operata dall'art. 13", "privo di efficacia a seguito
