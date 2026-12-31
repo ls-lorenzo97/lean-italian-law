@@ -336,7 +336,8 @@
    "key": "regio.decreto:1934-07-12;2312~ann1~art66->regio.decreto.legge:1925-04-19;561~art37",
    "pattern": "closed class",
    "verdict": "confirmed",
-   "note": ""
+   "note": "",
+   "gone": "the tools no longer report it: the line that names the articles is the source of the article of the testo unico, not a rule"
   },
   {
    "key": "legge:1962-11-22;1707~art1->regio.decreto:1938-11-21;2280",
@@ -360,7 +361,8 @@
    "key": "regio.decreto:1934-07-12;2312~ann1~art66->regio.decreto.legge:1925-04-19;561~art44",
    "pattern": "closed class",
    "verdict": "confirmed",
-   "note": ""
+   "note": "",
+   "gone": "the tools no longer report it: the line that names the articles is the source of the article of the testo unico, not a rule"
   },
   {
    "key": "decreto.del.presidente.della.repubblica:1986-02-01;13~art21~com1->legge:1983-03-29;93~art11~com4",

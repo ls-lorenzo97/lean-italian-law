@@ -1011,6 +1011,8 @@ def test_recitals_inside_an_old_article_are_not_rules():
     t = "Veduto il regio decreto 1 marzo 1883, n. 868; Veduto l'altro regio decreto 17 maggio 1883, n. 1341, che rese"
     at = t.index("regio decreto 17")
     assert R._RECITAL.match(t, max(t.rfind("\n", 0, at), t.rfind(";", 0, at)) + 1)
+    # reg. Puglia 14/2008: "- Visto l’art. 44, comma 3°, della L.R. del 12/05/2004, n. 7": each recital on a line with a dash
+    assert R._RECITAL.match("- Visto l'art. 44, comma 3") and R._RECITAL.match(" \u2013 Vista la legge") and not R._RECITAL.match("- il visto")
 
 
 def test_old_formulas_and_amendment_histories_are_not_rules():
@@ -1021,6 +1023,11 @@ def test_old_formulas_and_amendment_histories_are_not_rules():
     for w in ("13 ottobre 1927", "31 ottobre 1929"):
         assert R._AMENDER_LIST.search(t, 0, t.index(w)), w
     assert not R._AMENDER_LIST.search(t, 0, t.index("14 ottobre 1926"))
+    # l.r. Umbria 14/1981, art. 9: "dal regolamento 23 marzo 1976, n. 16, modificato dalle leggi regionali 25 agosto 1978, n. 50 e ..."
+    t = "dal regolamento 23 marzo 1976, n. 16, modificato dalle leggi regionali 25 agosto 1978, n. 50 e 17 maggio 1980, n. 45."
+    for w in ("25 agosto", "17 maggio"):
+        assert R._AMENDER_LIST.search(t, 0, t.index(w)), w
+    assert not R._AMENDER_LIST.search("modificato dalla legge regionale 25 agosto 1978, n. 50 e 17 maggio 1980", 0, 58)
 
 
 def test_a_code_named_before_it_existed_is_the_earlier_code():
@@ -1185,6 +1192,94 @@ def test_the_source_line_of_a_testo_unico_is_a_note():
     assert seen(t) == seen(t, "Approvazione del testo unico delle leggi") == ["48/1986", "474/1987", "1089/1968"]
     # a table of another act that gives the law of each item (d.P.C.M. 178/2011) is no such note
     assert seen("Contributi\nArt. 3, L. n. 1622/1947", "Regolamento di attuazione del testo unico") == []
+
+
+@pytest.mark.parametrize("t, note", [
+    # l.r. Umbria 4/2011, d.P.Reg. Friuli-Venezia Giulia 61/2008, l.r. Friuli-Venezia Giulia 11/2015: the brackets are closed before the act
+    ("nel rispetto delle norme sulle risorse (decreto-legge 25 gennaio 2010, n. 2), le funzioni previste dagli articoli 148 e 201 del *D.LGS.* provvede", False),
+    ("il regolamento n. 165 (Regolamento di attuazione della l.r. n. 14/2002 in materia di lavori) per i lavori di cui all'art. 125 del *D.LGS.* e", False),
+    ("in conformita' (art. 3, comma 2) all'art. 41-bis (legge (statale) n. 4) del *D.LGS.*, provvede", False),
+    ("Fondo (legge n. 4/1990).\n\nLe spese dell'art. 3 del *D.LGS.* sono", False),
+    # the brackets are still open: a letter or a number of a list closes none
+    ("I contributi (articolo 3, comma 1, lettera b), e articolo 4 del *D.LGS.*) sono", True),
+    ("I contributi (articolo 3, comma 1, numero 2) e lettera b-bis) del *D.LGS.*) sono", True),
+    ("I contributi (articolo 3, lett. a), n. 2), e articolo 4 del *D.LGS.*) sono", True),
+    ("I contributi (legge n. 4/1990 (articolo 3) e *D.LGS.*) sono", True),
+    ("I contributi (come dice il *D.LGS.*) sono", False),
+    # l.r. Friuli-Venezia Giulia 22/2020: a bracket opened long before and never closed makes no note of what follows another one
+    ("a) i fondi (articolo 3, lettera b) della l.r. n. 4/2016 (Disposizioni per il riordino), per gli interventi dell'art. 155 del *D.LGS.* e", False)])
+def test_a_note_ends_where_its_brackets_close(t, note):
+    at = t.index("*D.LGS.*")
+    ctx = R.Ctx({"key": "k", "title": "Norme"}, 0, {}, set())
+    assert (R.historical({"item": (at, at + 8), "span": (at, at + 8), "d": None, "_res": "x"}, t, {}, ctx) == "source note") == note
+
+
+@pytest.mark.parametrize("title, t, words", [
+    # d.l.lgt. 1399/1917, art. 344: the date in full, and a dash between the acts
+    ("Col quale e' approvato il testo unico delle disposizioni di legge emanate in conseguenza del terremoto del 28 dicembre 1908.",
+     "Art. 318 testo unico - Art. 11 R. decreto 18 giugno 1914, numero 700 - Decreto Luogotenenziale 4 febbraio 1917, n. 151.\n(Decreto di passaggio).\n\n"
+     "Il passaggio di cui all'art. 5 della legge 2 marzo 1910, n. 6, avviene", ["18 giugno 1914", "4 febbraio 1917"]),
+    # r.d. 2312/1934, art. 22 and 3
+    ("Approvazione del testo unico delle disposizioni legislative sull'ordinamento della Cassa di previdenza.",
+     "Articoli 47 e 49 R. decreto 25 giugno 1926, n. 1149; art. 12 R. decreto 28 giugno 1933, n. 704.\n\nSono cumulabili i servizi", ["25 giugno 1926", "28 giugno 1933"]),
+    ("Approvazione del testo unico delle disposizioni legislative sull'ordinamento della Cassa di previdenza.",
+     "Art. 3 testo unico 2 gennaio 1913, n. 453, libro I e art. 1 R. decreto-legge 26 gennaio 1933, n. 241, convertito nella legge 8 giugno 1933, n. 773.\n\nLa Commissione",
+     ["2 gennaio 1913", "26 gennaio 1933", "8 giugno 1933"]),
+    # d.P.R. 39/1953, art. 18 and 21: the act before its article, under the rubric
+    ("Testo unico delle leggi sulle tasse automobilistiche.",
+     "Autocarri costruiti ai sensi dell'art. 1 del regio decreto-legge 14 luglio 1937, n. 1809\n\n\nRegio decreto-legge 10 marzo 1943, n. 94, art. 4, lett. b).\n"
+     "Decreto legislativo 7 maggio 1948, numero 1058, art. 8 (1° comma).\n\n((Gli autocarri", ["10 marzo 1943", "7 maggio 1948"]),
+    # r.d. 1447/1912, art. 48, d.lgs. 175/2024, art. 65
+    ("Col quale viene approvato il testo unico delle disposizioni di legge per le ferrovie concesse all'industria privata",
+     "Concessione di nuove ferrovie.\n\n(Art. 11, legge 16 giugno 1907, n. 540).\nLo Stato", ["16 giugno 1907"]),
+    ("Che approva l'annesso testo unico delle disposizioni di legge sulla navigazione interna", "Art. 33., legge 2 gennaio 1910, n. 9.\nNulla e' innovato", ["2 gennaio 1910"]),
+    # d.l.lgt. 1399/1917, art. 168, 352, 154, 227 and 129: the rubric in brackets on the same line, a line that ends with a semicolon
+    ("Col quale e' approvato il testo unico delle disposizioni emanate in conseguenza del terremoto.", "Art. 5 R. decreto 18 aprile 1915, n. 572. (Notifica al delegato e facolta' di appello).\n\nIl delegato",
+     ["18 aprile 1915"]),
+    ("Col quale e' approvato il testo unico delle disposizioni emanate in conseguenza del terremoto.", "Art. 8 R. decreto 18 giugno 1914, n. 700. (Decreto del prefetto).\nIl delegato",
+     ["18 giugno 1914"]),
+    ("Col quale e' approvato il testo unico delle disposizioni emanate in conseguenza del terremoto.", "Art. 8 R. decreto 18 giugno 1914, n. 700. - Decreto Luogotenenziale 4 febbraio 1917, n. 151;\n(Mutui).\nLa",
+     ["18 giugno 1914", "4 febbraio 1917"]),
+    ("Col quale e' approvato il testo unico delle disposizioni emanate in conseguenza del terremoto.", "Art. 14, 3° comma, decreto Luogotenenziale 29 luglio 1915, numero 1295. (Zona falcata).\nLa", ["29 luglio 1915"]),
+    ("Col quale e' approvato il testo unico delle disposizioni emanate in conseguenza del terremoto.", "Art. 24 norme approvate con R. decreto 29 aprile 1915, n. 573. - Articoli 1, commi primo, quinto ed ultimo, e 2 decreto "
+     "Luogotenenziale 11 maggio 1916, n. 906.\nLa", ["29 aprile 1915", "11 maggio 1916"]),
+    ("Col quale e' approvato il testo unico delle disposizioni emanate in conseguenza del terremoto.", "Art. 10 R. decreto 18 giugno 1914, n. 700. - ((...)). (Concorso alla gara dell'Unione).\nLa", ["18 giugno 1914"]),
+    # d.P.R. 2109/1962, art. 20
+    ("Approvazione del testo unico delle leggi sulla previdenza marinara.",
+     "Pensione.\n\nArt. 5 regio decreto-legge 29 marzo 1923, n. 884; decreto ministeriale 15 ottobre 1940; art. 552 Codice della navigazione.\n\nLa", ["29 marzo 1923", "15 ottobre 1940"])])
+def test_the_source_line_of_an_old_testo_unico_gives_its_acts_with_the_whole_date(title, t, words):
+    ctx, spans = R.Ctx({"key": "k", "title": title}, 0, {}, set()), {}
+    seen = [m[0] for m in re.finditer(rf"\d+ (?:{R._MONTHS}) \d{{4}}", t)
+            if R.historical({"item": m.span(), "span": m.span(), "d": None, "_res": "x"}, t, spans, ctx) == "source note"]
+    assert seen == words
+
+
+def test_the_source_can_be_an_older_testo_unico_or_an_act_with_a_misprint():
+    # d.l.lgt. 1399/1917, art. 3 and 160, r.d. 2312/1934, art. 69, d.P.R. 2109/1962, art. 4 and 7
+    for t in ("Art. 3 testo unico.\n(Prima assegnazione).\n\nPer la", "Art. 143 testo unico. - ((...)). (Case economiche).\nLa",
+              "Art. 43 R. decreto-legge 19 aprile, 1925, n. 561.\nLa", "Art. 6 decreto legislativo luogotenziale 22 marzo 1946, numero 891.\nLa",
+              "Art. 3 decreto legislativo del Capo provvisorio dello Stato 13 maggio 1947, n. 436.\nLa"):
+        assert [a for a, _ in R.source_lines(t)] == [0], t
+    assert R.source_lines("Mutui\nArt. 3 testo unico\nPer la") == [] == R.source_lines("Art. 3 del testo unico si applica.\nPer la")
+
+
+@pytest.mark.parametrize("t", [
+    # one row of a list, the rest of a sentence, and a line that says something of the act
+    "Si applicano:\nart. 4 legge 2 marzo 1910, n. 6;\nart. 5 legge 3 aprile 1911, n. 7.\nIl Ministro provvede.",
+    "Le quote sono fissate con\nregio decreto 2 marzo 1910, n. 6.\nIl Ministro provvede.",
+    "Le quote sono quelle della\nlegge 2 marzo 1910, n. 6.\nIl Ministro provvede.",
+    "Legge 2 marzo 1910, n. 6, art. 4 si applica alle quote.\nIl Ministro provvede.",
+    "Le quote sono:\nart. 4 legge 2 marzo 1910, n. 6. (Mutui)\nIl Ministro provvede.", "Art. 4 legge 2 marzo 1910, n. 6 (Mutui) e successive modificazioni.\nIl"])
+def test_a_line_that_goes_on_or_is_one_of_a_list_gives_no_source(t):
+    assert R.source_lines(t) == []
+
+
+def test_only_a_testo_unico_prints_sources():
+    t = "Art. 44 R. decreto 25 giugno 1926, n. 1149.\n\nL'ufficiale giudiziario provvede."
+    at = t.index("25 giugno")
+    for title, why in (("Approvazione del testo unico delle leggi sulla Cassa.", "source note"), ("Modifiche al testo unico delle leggi sulla Cassa.", None)):
+        ctx = R.Ctx({"key": "k", "title": title}, 0, {}, set())
+        assert R.historical({"item": (at, at + 14), "span": (at, at + 14), "d": None, "_res": "x"}, t, {}, ctx) == why
 
 
 def test_a_link_that_gives_an_act_by_its_year_is_read():

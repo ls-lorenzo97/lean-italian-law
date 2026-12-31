@@ -100,6 +100,19 @@ def test_a_citation_that_was_missed_and_is_now_in_the_tables_is_counted_as_found
     assert "| state law, a whole act | 1 | 1 | 100%" in text and M.WHY["form"] not in text
 
 
+def test_a_citation_found_by_a_rule_that_the_readings_led_to_is_said_to_be():
+    """The rule was written after these pieces had shown the form: the share now says a little more than chance would give."""
+    cites = [(B, "17"), (B, "18"), (B, "19", "quoted")]
+    one = piece(*cites, corpus="regions", citing=REG)
+    one["cites"][1]["taught"] = True
+    rows = made(regions=[(REG, "1", "2", B, "17"), (REG, "1", "2", B, "18")])
+    text = "\n".join(M.lines({"read": "today", "seed": 7, "pieces": [one]}, rows))
+    assert "| regional law, an article | 3 | 2 |" in text
+    assert "1 of the citations found was missed when the pieces were read: a rule written since, for the form they showed, reads it." in text
+    del one["cites"][1]["taught"]
+    assert "was missed when" not in "\n".join(M.lines({"read": "today", "seed": 7, "pieces": [one]}, rows))
+
+
 def test_the_readings_are_well_formed():
     with open(M.READINGS, encoding="utf-8") as f:
         readings = json.load(f)

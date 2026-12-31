@@ -314,7 +314,46 @@
   },
   {
    "target": "decreto.del.presidente.della.repubblica:1959-01-17;2",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "1993-12-24",
+   "in_force": false,
+   "version": "1977-08-18"
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1959-01-17;2",
+   "d": [
+    26,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "1993-12-24",
+   "in_force": false,
+   "version": "1977-08-18"
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1959-01-17;2",
    "d": null,
+   "comma": null,
+   "date": "1996-10-23",
+   "in_force": false,
+   "version": "1977-08-18"
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1959-01-17;2",
+   "d": [
+    26,
+    0,
+    0,
+    0
+   ],
    "comma": null,
    "date": "1996-10-23",
    "in_force": false,
@@ -470,6 +509,14 @@
    "date": "2004-01-22",
    "in_force": false,
    "version": "2004-01-01"
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1964-02-13;185",
+   "d": null,
+   "comma": null,
+   "date": "1996-07-29",
+   "in_force": false,
+   "version": "1995-06-28"
   },
   {
    "target": "decreto.del.presidente.della.repubblica:1964-02-13;185",
@@ -1193,6 +1240,30 @@
    "version": "2006-01-01"
   },
   {
+   "target": "decreto.del.presidente.della.repubblica:2002-05-30;115",
+   "d": [
+    236,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    1,
+    1
+   ],
+   "date": "2025-03-24",
+   "in_force": false,
+   "version": "2025-01-01"
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:2008-01-30;43",
+   "d": null,
+   "comma": null,
+   "date": "2025-03-24",
+   "in_force": false,
+   "version": "2013-06-30"
+  },
+  {
    "target": "decreto.del.presidente.della.repubblica:2017-03-15;57",
    "d": [
     10,
@@ -1414,6 +1485,32 @@
    "version": "1995-07-19"
   },
   {
+   "target": "decreto.legge:1987-01-26;10",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "1996-11-12",
+   "in_force": false,
+   "version": "1996-11-12"
+  },
+  {
+   "target": "decreto.legge:1987-09-11;374",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2011-05-19",
+   "in_force": false,
+   "version": "1998-05-23"
+  },
+  {
    "target": "decreto.legge:1987-09-21;387",
    "d": [
     2,
@@ -1458,6 +1555,22 @@
     1
    ],
    "date": "1997-03-28",
+   "in_force": false,
+   "version": "1997-01-01"
+  },
+  {
+   "target": "decreto.legge:1987-12-30;536",
+   "d": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    26,
+    1
+   ],
+   "date": "2010-03-25",
    "in_force": false,
    "version": "1997-01-01"
   },
@@ -1774,6 +1887,22 @@
    "version": "2010-11-25"
   },
   {
+   "target": "decreto.legge:2008-06-25;112",
+   "d": [
+    72,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    1,
+    1
+   ],
+   "date": "2013-08-31",
+   "in_force": false,
+   "version": "2013-08-21"
+  },
+  {
    "target": "decreto.legge:2008-11-29;185",
    "d": [
     29,
@@ -1812,6 +1941,32 @@
    "date": "2024-08-09",
    "in_force": false,
    "version": "2011-10-13"
+  },
+  {
+   "target": "decreto.legge:2010-05-31;78",
+   "d": [
+    21,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2018-12-30",
+   "in_force": true,
+   "version": "2018-12-19"
+  },
+  {
+   "target": "decreto.legge:2010-05-31;78",
+   "d": [
+    21,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2024-11-05",
+   "in_force": false,
+   "version": "2024-08-10"
   },
   {
    "target": "decreto.legge:2011-05-13;70",
@@ -1910,6 +2065,22 @@
    "version": "2025-10-08"
   },
   {
+   "target": "decreto.legge:2011-07-06;98",
+   "d": [
+    27,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    1,
+    1
+   ],
+   "date": "2026-08-05",
+   "in_force": false,
+   "version": "2026-07-04"
+  },
+  {
    "target": "decreto.legge:2011-12-06;201",
    "d": [
     23,
@@ -1924,6 +2095,22 @@
    "date": "2021-11-08",
    "in_force": false,
    "version": "2020-05-19"
+  },
+  {
+   "target": "decreto.legge:2011-12-06;201",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    8,
+    1
+   ],
+   "date": "2024-11-05",
+   "in_force": false,
+   "version": "2024-01-01"
   },
   {
    "target": "decreto.legge:2011-12-06;201",
@@ -1972,6 +2159,22 @@
    "date": "2025-12-30",
    "in_force": false,
    "version": "2025-12-11"
+  },
+  {
+   "target": "decreto.legge:2011-12-06;201",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    4,
+    1
+   ],
+   "date": "2026-06-19",
+   "in_force": false,
+   "version": "2026-04-29"
   },
   {
    "target": "decreto.legge:2012-01-24;1",
@@ -2290,7 +2493,23 @@
    "target": "decreto.legislativo:1991-08-08;256",
    "d": null,
    "comma": null,
+   "date": "2002-07-23",
+   "in_force": false,
+   "version": "1999-11-07"
+  },
+  {
+   "target": "decreto.legislativo:1991-08-08;256",
+   "d": null,
+   "comma": null,
    "date": "2003-12-24",
+   "in_force": false,
+   "version": "1999-11-07"
+  },
+  {
+   "target": "decreto.legislativo:1991-08-08;256",
+   "d": null,
+   "comma": null,
+   "date": "2009-03-03",
    "in_force": false,
    "version": "1999-11-07"
   },
@@ -2323,6 +2542,14 @@
     1
    ],
    "date": "2013-06-25",
+   "in_force": false,
+   "version": "1999-11-07"
+  },
+  {
+   "target": "decreto.legislativo:1991-08-08;256",
+   "d": null,
+   "comma": null,
+   "date": "2022-03-15",
    "in_force": false,
    "version": "1999-11-07"
   },
@@ -3051,6 +3278,19 @@
    "version": "2022-08-23"
   },
   {
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    116,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2026-06-19",
+   "in_force": false,
+   "version": "2026-06-06"
+  },
+  {
    "target": "decreto.legislativo:1998-03-31;143",
    "d": [
     6,
@@ -3099,6 +3339,22 @@
    "version": "2004-08-05"
   },
   {
+   "target": "decreto.legislativo:1998-03-31;80",
+   "d": [
+    45,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    12,
+    1
+   ],
+   "date": "2011-12-29",
+   "in_force": false,
+   "version": "2010-09-16"
+  },
+  {
    "target": "decreto.legislativo:1999-01-30;36",
    "d": [
     2,
@@ -3136,6 +3392,14 @@
    "date": "2006-03-31",
    "in_force": false,
    "version": "2003-09-28"
+  },
+  {
+   "target": "decreto.legislativo:1999-05-11;152",
+   "d": null,
+   "comma": null,
+   "date": "2018-12-30",
+   "in_force": false,
+   "version": "2006-04-29"
   },
   {
    "target": "decreto.legislativo:1999-05-22;185",
@@ -3221,6 +3485,32 @@
    "date": "2011-04-21",
    "in_force": false,
    "version": "2010-11-24"
+  },
+  {
+   "target": "decreto.legislativo:2003-09-10;276",
+   "d": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2026-06-19",
+   "in_force": false,
+   "version": "2025-12-31"
+  },
+  {
+   "target": "decreto.legislativo:2003-09-10;276",
+   "d": [
+    70,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2026-06-19",
+   "in_force": false,
+   "version": "2025-12-31"
   },
   {
    "target": "decreto.legislativo:2003-12-29;387",
@@ -4419,6 +4709,14 @@
    "version": "2023-07-01"
   },
   {
+   "target": "decreto.legislativo:2016-04-18;50",
+   "d": null,
+   "comma": null,
+   "date": "2026-06-19",
+   "in_force": false,
+   "version": "2023-07-01"
+  },
+  {
    "target": "decreto:1990-09-24;322",
    "d": null,
    "comma": null,
@@ -4459,6 +4757,84 @@
    "version": "2009-12-16"
   },
   {
+   "target": "legge:1912-06-13;555",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2024-12-30",
+   "in_force": false,
+   "version": "2001-05-26"
+  },
+  {
+   "target": "legge:1912-06-13;555",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2024-12-30",
+   "in_force": false,
+   "version": "2001-05-26"
+  },
+  {
+   "target": "legge:1912-06-13;555",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2024-12-30",
+   "in_force": false,
+   "version": "2001-05-26"
+  },
+  {
+   "target": "legge:1912-06-13;555",
+   "d": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2024-12-30",
+   "in_force": false,
+   "version": "2001-05-26"
+  },
+  {
+   "target": "legge:1912-06-13;555",
+   "d": [
+    11,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2024-12-30",
+   "in_force": false,
+   "version": "2001-05-26"
+  },
+  {
+   "target": "legge:1912-06-13;555",
+   "d": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2024-12-30",
+   "in_force": false,
+   "version": "2001-05-26"
+  },
+  {
    "target": "legge:1939-06-29;1054",
    "d": null,
    "comma": null,
@@ -4484,6 +4860,32 @@
    "d": null,
    "comma": null,
    "date": "1990-10-12",
+   "in_force": false,
+   "version": "1944-02-09"
+  },
+  {
+   "target": "legge:1939-07-13;1055",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "1944-10-19",
+   "in_force": false,
+   "version": "1944-02-09"
+  },
+  {
+   "target": "legge:1939-07-13;1055",
+   "d": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "1944-10-19",
    "in_force": false,
    "version": "1944-02-09"
   },
@@ -4550,6 +4952,61 @@
    "date": "2025-12-30",
    "in_force": false,
    "version": "1950-09-10"
+  },
+  {
+   "target": "legge:1949-04-29;264",
+   "d": [
+    13,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2003-09-30",
+   "in_force": false,
+   "version": "2003-01-30"
+  },
+  {
+   "target": "legge:1949-04-29;264",
+   "d": [
+    18,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2003-09-30",
+   "in_force": false,
+   "version": "2003-01-30"
+  },
+  {
+   "target": "legge:1949-04-29;264",
+   "d": [
+    19,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2003-09-30",
+   "in_force": false,
+   "version": "2003-01-30"
+  },
+  {
+   "target": "legge:1949-04-29;264",
+   "d": [
+    27,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    2,
+    1
+   ],
+   "date": "2003-09-30",
+   "in_force": false,
+   "version": "2003-01-30"
   },
   {
    "target": "legge:1950-08-10;646",
@@ -6455,6 +6912,22 @@
    "version": "2006-01-01"
   },
   {
+   "target": "legge:1985-02-28;47",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    6,
+    1
+   ],
+   "date": "2006-12-27",
+   "in_force": false,
+   "version": "2003-11-26"
+  },
+  {
    "target": "legge:1985-03-08;73",
    "d": null,
    "comma": null,
@@ -7075,6 +7548,22 @@
   {
    "target": "legge:1991-07-23;223",
    "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    9,
+    1
+   ],
+   "date": "2015-09-14",
+   "in_force": true,
+   "version": "2015-06-25"
+  },
+  {
+   "target": "legge:1991-07-23;223",
+   "d": [
     8,
     0,
     0,
@@ -7119,6 +7608,14 @@
    "date": "1992-05-20",
    "in_force": true,
    "version": "1991-11-14"
+  },
+  {
+   "target": "legge:1992-02-06;180",
+   "d": null,
+   "comma": null,
+   "date": "1994-09-07",
+   "in_force": true,
+   "version": "1992-03-17"
   },
   {
    "target": "legge:1992-02-06;180",
@@ -7339,6 +7836,22 @@
    "version": "2018-02-06"
   },
   {
+   "target": "legge:1992-02-24;225",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    1,
+    1
+   ],
+   "date": "2026-06-19",
+   "in_force": false,
+   "version": "2018-02-06"
+  },
+  {
    "target": "legge:1993-08-12;312",
    "d": [
     2,
@@ -7371,6 +7884,22 @@
    "date": "2007-05-14",
    "in_force": false,
    "version": "2006-04-29"
+  },
+  {
+   "target": "legge:1994-01-31;97",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    3,
+    1
+   ],
+   "date": "2026-06-19",
+   "in_force": false,
+   "version": "2025-09-20"
   },
   {
    "target": "legge:1996-12-23;662",
@@ -7419,6 +7948,22 @@
    "date": "2013-12-30",
    "in_force": true,
    "version": "2013-06-08"
+  },
+  {
+   "target": "legge:1996-12-23;662",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    7,
+    1
+   ],
+   "date": "2026-06-19",
+   "in_force": false,
+   "version": "2025-01-01"
   },
   {
    "target": "legge:1996-12-31;675",
@@ -7617,6 +8162,38 @@
    "version": "2005-10-23"
   },
   {
+   "target": "legge:1999-04-30;130",
+   "d": [
+    7,
+    3,
+    0,
+    0
+   ],
+   "comma": [
+    1,
+    2
+   ],
+   "date": "2026-06-19",
+   "in_force": false,
+   "version": "2026-04-07"
+  },
+  {
+   "target": "legge:1999-10-28;410",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    7,
+    1
+   ],
+   "date": "2006-12-27",
+   "in_force": false,
+   "version": "2006-07-18"
+  },
+  {
    "target": "legge:1999-10-28;410",
    "d": [
     8,
@@ -7694,6 +8271,38 @@
    "date": "2015-01-24",
    "in_force": false,
    "version": "2015-01-01"
+  },
+  {
+   "target": "legge:2000-12-23;388",
+   "d": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    13,
+    1
+   ],
+   "date": "2019-10-26",
+   "in_force": false,
+   "version": "2019-03-30"
+  },
+  {
+   "target": "legge:2000-12-23;388",
+   "d": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    13,
+    1
+   ],
+   "date": "2025-12-02",
+   "in_force": false,
+   "version": "2025-10-31"
   },
   {
    "target": "legge:2001-12-28;448",
@@ -7877,6 +8486,22 @@
    "version": "2022-03-01"
   },
   {
+   "target": "legge:2006-12-27;296",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    280,
+    1
+   ],
+   "date": "2026-08-05",
+   "in_force": false,
+   "version": "2026-07-04"
+  },
+  {
    "target": "legge:2007-12-24;244",
    "d": [
     2,
@@ -7920,6 +8545,38 @@
    "date": "2012-12-31",
    "in_force": true,
    "version": "2012-12-19"
+  },
+  {
+   "target": "legge:2014-12-23;190",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    37,
+    1
+   ],
+   "date": "2026-06-19",
+   "in_force": false,
+   "version": "2026-03-19"
+  },
+  {
+   "target": "legge:2014-12-23;190",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    37,
+    1
+   ],
+   "date": "2026-08-05",
+   "in_force": false,
+   "version": "2026-03-19"
   },
   {
    "target": "legge:2017-12-27;205",
@@ -8035,6 +8692,19 @@
   {
    "target": "regio.decreto.legge:1939-02-09;126",
    "d": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "1945-04-12",
+   "in_force": false,
+   "version": "1944-10-21"
+  },
+  {
+   "target": "regio.decreto.legge:1939-02-09;126",
+   "d": [
     30,
     0,
     0,
@@ -8044,6 +8714,48 @@
    "date": "1945-04-12",
    "in_force": false,
    "version": "1944-10-21"
+  },
+  {
+   "target": "regio.decreto.legge:1939-02-09;126",
+   "d": [
+    37,
+    0,
+    0,
+    0
+   ],
+   "comma": [
+    2,
+    1
+   ],
+   "date": "1945-04-12",
+   "in_force": false,
+   "version": "1944-10-21"
+  },
+  {
+   "target": "regio.decreto.legge:1939-02-09;126",
+   "d": [
+    55,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "1945-04-12",
+   "in_force": false,
+   "version": "1944-10-21"
+  },
+  {
+   "target": "regio.decreto:1895-02-21;70",
+   "d": [
+    184,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "1960-07-19",
+   "in_force": true,
+   "version": "1895-04-07"
   },
   {
    "target": "regio.decreto:1895-02-21;70",
@@ -8086,6 +8798,19 @@
    "date": "1982-04-30",
    "in_force": false,
    "version": "1974-05-24"
+  },
+  {
+   "target": "regio.decreto:1912-05-09;1447",
+   "d": [
+    123,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "1929-08-02",
+   "in_force": false,
+   "version": "1913-03-15"
   },
   {
    "target": "regio.decreto:1922-02-05;186",
@@ -8544,6 +9269,19 @@
   {
    "target": "regio.decreto:1940-10-28;1443",
    "d": [
+    173,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "1950-10-17",
+   "in_force": false,
+   "version": "1942-04-21"
+  },
+  {
+   "target": "regio.decreto:1940-10-28;1443",
+   "d": [
     455,
     0,
     0,
@@ -8566,6 +9304,19 @@
    "date": "1974-09-10",
    "in_force": false,
    "version": "1942-04-21"
+  },
+  {
+   "target": "regio.decreto:1942-03-16;262",
+   "d": [
+    2771,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2025-03-24",
+   "in_force": false,
+   "version": "1944-11-10"
   },
   {
    "target": "regio.decreto:1942-03-16;267",
