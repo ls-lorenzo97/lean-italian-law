@@ -825,8 +825,8 @@ def page(D, X, lang):
               "own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, "
               "a staff agreement for past years. A rule that has run its course but that the four rules do not catch "
               "is still counted in the headline, and so is a sentence of regional law that can be read in both ways. "
-              "The sample just below the headline says how many there are in state law; regional law has no such "
-              "sample.\n"]
+              "The sample in [docs/state.md](docs/state.md#which-faults-are-errors-to-fix) tells how many there are in "
+              "state law; regional law has no such sample.\n"]
     else:
         L += ["- Il testo è quello consolidato e gratuito di Normattiva e delle banche dati regionali, che non è il "
               "testo ufficiale: lo sono solo la Gazzetta Ufficiale e i bollettini regionali.",
@@ -851,8 +851,9 @@ def page(D, X, lang):
               "giunte al termine per le loro stesse parole: un atto su un solo caso, un termine scaduto, "
               "una classe di casi passati chiusa da cinquant'anni o più, un accordo sindacale per anni passati. Una "
               "norma giunta al termine che le quattro regole non riconoscono è ancora contata nel numero in apertura, e "
-              "così una frase delle leggi regionali che si può leggere in due modi. Il campione subito sotto dice "
-              "quante sono nelle leggi dello Stato; per le leggi regionali un campione simile non c'è.\n"]
+              "così una frase delle leggi regionali che si può leggere in due modi. Il campione in "
+              "[docs/state.md](docs/state.md#which-faults-are-errors-to-fix) dice quante sono nelle leggi dello Stato; per "
+              "le leggi regionali un campione simile non c'è.\n"]
 
     # --- sources, credits, licence
     L.append("## Sources and licence\n" if E else "## Fonti e licenza\n")

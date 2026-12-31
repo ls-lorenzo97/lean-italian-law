@@ -270,6 +270,8 @@ def test_the_documentation_counts_the_readings():
             f"class of cases, and {count['either way']} can be read in both ways") in text
     staff = sum(r["why"] == "past years" and r["verdict"] == "ended" for r in readings())
     assert f"For a staff agreement ({staff} of the {count['ended']}) the years in the title of the law decide" in text
+    trento = sum(r["why"] == "past years" and r["verdict"] == "ended" and "trento" in r["act"] for r in readings())
+    assert f"Trento, which has {trento} of the {staff}" in text  # d.lgs. 165/2001, art. 69, comma 1, does not decide there
 
 
 def test_every_tier_of_the_regional_findings_is_told_in_the_report():
@@ -285,8 +287,11 @@ def test_the_front_page_says_that_a_reading_decides_the_regional_tier():
         assert "data/region-expired-reviews.json" in readme.page(D, X, lang), lang
 
 
-def test_the_front_page_says_that_the_sample_under_the_headline_is_of_state_law():
+def test_the_front_page_says_where_the_rules_that_have_run_their_course_are_counted():
     D = readme.load()
     X = readme.derived(D)
-    assert "says how many there are in state law; regional law has no such sample" in readme.page(D, X, "en")
-    assert "dice quante sono nelle leggi dello Stato; per le leggi regionali un campione simile non c'è" in readme.page(D, X, "it")
+    where = "[docs/state.md](docs/state.md#which-faults-are-errors-to-fix)"  # the page has the number, the note under the headline has not
+    with open(os.path.join(ROOT, "docs", "state.md"), encoding="utf-8") as fh:
+        assert "89 of the 200 rows sit in a rule that has spent it" in " ".join(fh.read().split())
+    assert f"The sample in {where} tells how many there are in state law; regional law has no such sample" in readme.page(D, X, "en")
+    assert f"Il campione in {where} dice quante sono nelle leggi dello Stato; per le leggi regionali un campione simile non c'è" in readme.page(D, X, "it")
