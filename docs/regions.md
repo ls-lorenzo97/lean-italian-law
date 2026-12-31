@@ -176,9 +176,9 @@ its state repeal for a while. The checks read the state act as Normattiva gives 
   quoted commi are still read as the law's: where the source has no opening mark, where the quoted
   text opens with words, and in an amendment inside a quoted article. Veneto's converter has a rule
   of its own, which was not changed.
-- A law whose source leaves out articles below its last one (Toscana drops the chapters a later
-  law repealed, "Legge parzialmente abrogata con ..."): a reference to an article it lacks is
-  "unknown", not "article missing".
+- A law whose source leaves out articles and does not say which were repealed (Toscana drops the
+  chapters a later law repealed, "Legge parzialmente abrogata con ..."): a reference to an article it
+  lacks is "unknown", not "article missing".
 
 Known limits of the reading, found by the independent re-check and left as they are:
 
@@ -222,7 +222,11 @@ One law per line, the state format (tools/state/parse.py) plus what the regional
 source says), `status_note` (the source's words), and for each article and comma the source's
 editorial `notes`. A title or chapter that the source shows only as a heading with "Titolo abrogato
 con ..." is kept as `gone`: the article numbers between the article before it and the article after
-it are marked repealed with that note (tools/regions/region_index.py).
+it are marked repealed with that note (tools/regions/region_index.py). How many more there were, with
+a suffix or after the last article that the source shows, it does not say. A reference to one of them
+stays unknown, for a later law may have put it there: l.r. Toscana 61/2020 put article 5 bis into a title
+of l.r. 3/1994 repealed in 2016, and the page shows the heading alone. Trento prints every article that
+stands, so there it is read as repealed (choose_part in tools/regions/region_refs.py).
 
 Some pages print the same text twice, and each print would be read as a provision of its own
 ([#10](https://github.com/ls-lorenzo97/lean-italian-law/issues/10)). The converters keep the first print:
@@ -260,6 +264,16 @@ repeal on the article, on one of its commi, or nowhere. The article is marked re
 its commi says only that, whatever the note; the note kept is the one of the latest repeal. One
 heading may stand for several articles ("Art. 37- Art. 61", "Articoli abrogati."): each of those
 numbers is marked repealed.
+
+Trento prints of a law in force only what stands. Of a chapter that was repealed the page keeps the number, the
+word "omissis" and the note on the repeal, and not the articles: the numbers missing at such a place are marked
+repealed with that note (left_out in tools/regions/trento.py), 42 places in 30 laws and decrees. Where two chapters
+without articles stand together and only one was repealed, the page does not tell whose the missing numbers are, and
+they stay unknown. Where two acts repealed what is missing at one place, the articles are repealed and no act is
+named. Of 45 laws repealed but for some articles it prints these alone, and the note stands on the law ("Tranne che
+per gli articoli 3 e 4 questa legge è stata abrogata dall'art. 29 ..."): any other number is repealed with it.
+17 more laws print no article at all: what was kept of them only amends other laws, or was repealed later. They are
+read by hand, in data/region-repeal-reviews.json.
 
 In a law repealed in full a reference to an article gives the repeal of that article, from the notes on
 it, also where the source does not mark the article itself as repealed (#54). The notes hold several
@@ -450,7 +464,7 @@ its subject and those words are not findings.
   esclusione del Titolo VIII"; "a decorrere dalla data di costituzione del comitato"; "con effetto
   dalla conclusione della procedura di liquidazione"). The repeal notes that carry an exception or
   a condition were read one by one (data/region-repeal-reviews.json: each law, the source's words
-  and the reason; 22 repeals in part, 28 from an event, 3 articles). A reference to the part left standing, to the law as a whole, or to a law
+  and the reason; 39 repeals in part, 28 from an event, 3 articles). A reference to the part left standing, to the law as a whole, or to a law
   whose repeal waits for the event, is reported apart; a reference to an article the note does
   not keep stays a fault. A condition the note dates ("a decorrere dal 1° ottobre 2002") is not in
   doubt: that repeal happened. A clause of the repealing law that keeps the old one alive for a

@@ -264,6 +264,14 @@ def test_index_reads_bracketed_comma_numbers_and_gone_chapters():
     assert a.parts[0][3] == 0
 
 
+def test_index_names_no_act_where_two_repealed_what_is_missing_at_one_place():
+    # l.r. Piemonte 67/1980: titles III and IV stood between articles 6 and 14, and the page does not say where the one ended
+    third = "Gli articoli di questo titolo sono stati abrogati dal terzo comma dell'articolo 19 della l.r. 45/1994."
+    fourth = "Il Titolo IV \u00e8 stato abrogato dal comma 1 dell'articolo 7 della l.r. 13/2003."
+    am = RI.act_of(_act([_art(6, ["1."]), _art(14, ["1."])], gone=[[0, 6, third], [6, 14, third], [6, 14, fourth]])).parts[0][1]
+    assert am[(1, 0, 0, 0)] == (True, {}, third, {}) and am[(7, 0, 0, 0)] == am[(13, 0, 0, 0)] == (True, {}, "", {})
+
+
 def test_index_does_not_call_missing_what_the_source_left_out():
     # no article text at all (a law kept as a scanned annex): no article map
     assert RI.act_of(_act([])).parts == []
@@ -1308,7 +1316,7 @@ def test_a_repealed_law_whose_note_is_on_a_comma_names_no_repealing_act():
 
 def set_up(monkeypatch):
     """What the runs of the regions set in the tools of the state laws, without a model."""
-    for name in ("HREF_HOOK", "ACT_HOOK", "lead_in", "other_has", "historical", "TAG_COMMA_HOOK", "NAMES_ACT_HOOK", "comma_of", "check", "clean", "extract", "CITING", "IX"):
+    for name in ("HREF_HOOK", "ACT_HOOK", "lead_in", "other_has", "historical", "TAG_COMMA_HOOK", "NAMES_ACT_HOOK", "comma_of", "check", "clean", "extract", "choose_part", "CITING", "IX"):
         monkeypatch.setattr(RR.R, name, getattr(RR.R, name))
     monkeypatch.setattr(RR, "REG", RR.REG)
     monkeypatch.setattr(RR.stix, "load", lambda: {"acts": {}})
@@ -1916,6 +1924,56 @@ def test_words_in_square_brackets_cite_nothing_in_a_law_kept_up_to_date(monkeypa
     assert [r["d"][0] for r in RR.extract(ctx, 0, RR.clean(text), [])] == articles
 
 
+_ALL_BUT = "Tranne che per gli articoli 3 e 7 ter questa legge \u00e8 stata abrogata dall'art. 42 della l.p. 21 aprile 2016, n. 4."
+_CHAPTER = "Capo abrogato dall'art. 11 della l.p. 9 maggio 2016, n. 5."
+
+
+@pytest.mark.parametrize("cited, gone, result", [
+    # l.p. Trento 21/1990: the page prints articles 3 and 7 ter alone
+    ("articolo 3", None, ("ok", "")), ("articolo 7 ter", None, ("ok", "")),
+    *((c, None, ("article-repealed", _ALL_BUT)) for c in ("articolo 2", "articolo 3 bis", "articolo 5 bis", "articolo 7", "articolo 7 bis", "articolo 45")),
+    # a chapter was repealed between articles 3 and 7 ter
+    ("articolo 5", [[3, 8, _CHAPTER]], ("article-repealed", _CHAPTER)), ("articolo 5 bis", [[3, 8, _CHAPTER]], ("article-repealed", _CHAPTER)),
+    ("articolo 2", [[3, 8, _CHAPTER]], ("unknown", "annex or unreadable article")),
+    *((c, [[3, 8, _CHAPTER]], ("unknown", "annex or unreadable article")) for c in ("articolo 3 bis", "articolo 45")),
+])
+def test_a_reference_to_an_article_that_a_page_leaves_out(cited, gone, result, monkeypatch):
+    set_up(monkeypatch)
+    key = "legge.provinciale.provincia.trento:1990-07-16;21"
+    law = RI.act_of({**_act([_art(3, ["1."]), _art("7 ter", ["1."])], key=key, gone=gone or [[0, None, _ALL_BUT]]),
+                     "date": "1990-07-16", "number": "21"})
+    monkeypatch.setattr(RR.R, "IX", {"acts": {key: law}, "by_dn": {}, "by_kyn": {}, "src": {}})
+    monkeypatch.setattr(RR, "REG", {"acts": {key: law}, "dn": {("provincia.trento", "1990-07-16", "21"): key}, "yn": {}})
+    t = f"ai sensi dell'{cited} della legge provinciale 16 luglio 1990, n. 21"
+    ctx = RR.R.Ctx({"key": "legge.provinciale.provincia.trento:2012-12-12;25", "date": "2012-12-12", "status": "live"}, 0, {"n": "Art. 1", "h": "", "c": [{"n": "1.", "t": t}]}, set())
+    refs = RR.R.extract(ctx, 0, t, [])
+    assert [RR.R.check({**r, "_t": t}, ctx) for r in refs] == [result]
+
+
+def test_a_number_in_a_repealed_title_is_in_doubt_where_a_page_shows_only_its_heading(monkeypatch):
+    # l.r. Toscana 61/2020 put article 5 bis into l.r. 3/1994, four years after the repeal of the title that ends with article 5: the page
+    # shows the heading "Titolo abrogato con l.r. 1 marzo 2016, n. 20, art. 3." and not the article
+    set_up(monkeypatch)
+    key = "legge.regionale.toscana:1994-01-12;3"
+    law = RI.act_of(_act([_art(2, ["1."]), _art(6, ["1."])], key=key, gone=[[2, 6, "Titolo abrogato con l.r. 1 marzo 2016, n. 20, art. 3."]]))
+    monkeypatch.setattr(RR.R, "IX", {"acts": {key: law}, "by_dn": {}, "by_kyn": {}, "src": {}})
+    monkeypatch.setattr(RR, "REG", {"acts": {key: law}, "dn": {("toscana", "1994-01-12", "3"): key}, "yn": {}})
+    t = "ai sensi dell'articolo 5 bis della legge regionale 12 gennaio 1994, n. 3, e dell'articolo 5 della legge regionale 12 gennaio 1994, n. 3"
+    ctx = RR.R.Ctx({"key": "legge.regionale.toscana:2021-01-01;1", "date": "2021-01-01", "status": "live"}, 0, {"n": "Art. 1", "h": "", "c": [{"n": "1.", "t": t}]}, set())
+    assert [RR.R.check({**r, "_t": t}, ctx)[0] for r in RR.R.extract(ctx, 0, t, [])] == ["unknown", "article-repealed"]
+
+
+def test_the_lean_table_of_a_law_holds_the_cited_articles_that_its_page_leaves_out():
+    import region_gen_lean as RG
+    key = "legge.provinciale.provincia.trento:1990-07-16;21"
+    law = RI.act_of(_act([_art(3, ["1."]), _art("7 ter", ["1."])], key=key, gone=[[0, 3, _ALL_BUT], [3, 8, _ALL_BUT], [7, None, _ALL_BUT]]))
+    cited = [(5, (45, 0, 0, 0), "article-repealed"), (0, (3, 0, 0, 0), "ok"), (6, (45, 0, 0, 0), "article-repealed")]
+    text = RG.G.gen_target(key, law, [{"id": i, "citing": "x", "cpart": 0, "target": key, "part": 0, "d": d, "comma": None, "status": s} for i, d, s in cited])
+    row = f"\u27e8{RG.G.lean_desig((45, 0, 0, 0))}, true\u27e9"
+    assert text.count(row) == 1 and "9 articles" in text  # 1 to 7, 7 ter and 45
+    assert re.findall(r"\u27e8([56]), 0, \u27e845, 0, 0, 0\u27e9, (\d+)\u27e9", text) == [("5", "8"), ("6", "8")]  # the place of the article in the table
+
+
 def test_the_runs_of_the_regions_leave_out_the_words_in_square_brackets(monkeypatch):
     set_up(monkeypatch)
     monkeypatch.setattr(RR.R, "IX", {"acts": {}, "by_dn": {}, "by_kyn": {}, "src": {}})
@@ -2018,6 +2076,30 @@ def test_the_repeal_of_a_long_note_is_not_the_effects_it_kept():
     assert RI.repeal_part(twice + again + tail) == twice + again + tail  # a law goes once: the second repeal hides no first (#66)
     reworded = "Articolo prima sostituito con l.r. 6 agosto 2001, n. 38, art. 2, poi modificato con l.r. 3 marzo 2010, n. 28, art. 5, ed ora "
     assert RI.repeal_part(reworded + again + tail)[30:] == again + tail  # from the repeal, with thirty characters before it
+
+
+def test_a_long_note_whose_subject_is_the_act_that_repealed_is_kept_from_that_act_on():
+    # l.p. Trento 6/1999: "... favore dell'economia 2023 ha abrogato questa legge" was left
+    note = ("L'art. 33 della legge provinciale sugli interventi a favore dell'economia 2023 ha abrogato questa legge eccettuando dall'abrogazione, per\u00f2, gli "
+            "articoli 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis e 41; vedi per\u00f2, per una disposizione transitoria connessa all\u2019abrogazione, "
+            "l\u2019art. 31, comma 2 della legge provinciale sugli interventi a favore dell'economia 2023.")
+    assert RI.repeal_part(note) == note
+    before = "Legge cos\u00ec modificata dall'art. 2 della l.p. 7 aprile 2011, n. 7. "
+    assert RI.repeal_part(before + note) == note
+    # l.p. Trento 6/1989: what the note says next is on single articles of the law
+    note = ("L'art. 119 e allegato A, lettera b) della l.p. 7 agosto 2006, n. 5 hanno abrogato questa legge, fatta eccezione per gli articoli 2 ter, 2 quater e "
+            "2 quinquies, aggiunti dagli articoli 2, 3 e 4 della l.p. 15 marzo 2005, n. 5. Successivamente l'art. 2 ter \u00e8 stato abrogato dall'art. 8 del "
+            "d.p.p. 28 dicembre 2006, n. 27-80/Leg")
+    assert RI.repeal_part(note) == note
+    # l.r. Puglia 29/2003 and a chapter of l.p. Trento 1/2008: the note has already told of the repeal in other words
+    note = ("Il presente provvedimento \u00e8 stato abrogato dall\u2019art. 27, comma 1, lettera e), L.R. 5 febbraio 2013, n. 4. Vedi anche la l.r. 4/2013 \u201cTesto "
+            "unico delle disposizioni legislative in materia di demanio armentizio e beni della soppressa Opera nazionale combattenti\u201d che con l\u2019art. 27, "
+            "c.1, lett. e) ha abrogato la presente legge Il presente provvedimento \u00e8 stato abrogato dalla l.r. n. 4/2013,art. 27, comma 1, lettera e)")
+    assert RI.repeal_part(note).endswith("resente provvedimento \u00e8 stato abrogato dalla l.r. n. 4/2013,art. 27, comma 1, lettera e)")
+    assert len(RI.repeal_part(note)) < 160
+    note = ("Articoli abrogati dall'art. 124 della legge provinciale per il governo del territorio 2015. L'art. 124 della legge provinciale per il governo del "
+            "territorio 2015 ha abrogato questa legge eccettuando dall'abrogazione, per\u00f2, gli articoli 57, da 81 a 91")
+    assert RI.repeal_part(note) == note
 
 
 def test_a_long_note_on_an_annulment_is_kept_from_the_ruling_on():

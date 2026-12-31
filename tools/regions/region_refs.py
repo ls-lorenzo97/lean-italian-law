@@ -723,6 +723,19 @@ def check(ref: dict, ctx) -> tuple:
 
 
 STATE_CHECK = R.check
+STATE_CHOOSE_PART = R.choose_part
+
+
+def choose_part(a, d, self_part):
+    """The state rule, and the articles that a source leaves out because they were repealed: those with a suffix, and those after
+    the last one it shows, come into the act's own list as they are cited."""
+    pi, how = STATE_CHOOSE_PART(a, d, self_part)
+    if pi is None and how in ("unknown", "missing") and not self_part:
+        for lo, hi, note in a.gone:
+            if lo < d[0] and (hi is None or d[0] < hi):
+                a.parts[0][1][d] = (True, {}, note, {})
+                return 0, "left out"
+    return pi, how
 
 
 # Trento numbers the commi put in after "4 bis" as "4 bis 1", "4 bis 2": "l'articolo 84, comma 4 bis 1"
@@ -762,7 +775,7 @@ def setup() -> None:
     R.TAG_COMMA_HOOK = tag_comma
     R.NAMES_ACT_HOOK = names_act
     R.comma_of = comma_of
-    R.check, R.clean, R.extract = check, clean, extract
+    R.check, R.clean, R.extract, R.choose_part = check, clean, extract, choose_part
     # a law whose status the source does not give (an original text) is read too: its findings are
     # kept apart by tools/regions/region_findings.py ("status not given")
     R.CITING = ("live", "repeal-listed", "")

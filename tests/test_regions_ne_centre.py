@@ -7,6 +7,7 @@ import shutil
 
 import pytest
 
+from desig import parse_desig
 from regions import marche, trento, umbria
 from regions import trentino_alto_adige as taa
 from regions.harvest import finalize
@@ -145,6 +146,151 @@ def test_trento_ranges_become_articles():
     out = trento.expand([a])
     assert [(b["n"], b["d"], b["x"]) for b in out] == [
         ("Art. 3", [3, 0, 0, 0], True), ("Art. 4", [4, 0, 0, 0], True), ("Art. 5", [5, 0, 0, 0], True)]
+
+
+@pytest.mark.parametrize("head, numbers", [
+    # l.p. 5/1992, d.p.p. 23-29/Leg of 2024, d.p.p. 14-89/Leg of 2012, l.p. 3/2017
+    ("Art. 1 - Art. Art. 4", ["1", "2", "3", "4"]), ("Art. 1 - art. 3", ["1", "2", "3"]), ("Articolo 2 - Articolo 4", ["2", "3", "4"]),
+    ("Art. 71 - Art- 72", ["71", "72"]),
+    # l.p. 2/1983 and 12/1983: up to an article added later, and between two of them
+    ("Art. 33 - Art. 35 bis", ["33", "34", "35", "35 bis"]), ("Art. 171 ter - Art. 171 quater", ["171 ter", "171 quater"]),
+    # l.p. 36/1993, d.p.g.p. 11-51/Legisl of 1987, l.p. 26/1993
+    ("Art. 19 bis - Art. 19 ter - Art. 20", ["19 bis", "19 ter", "20"]), ("Art. 31/13 - Art. 31/15", ["31/13", "31/14", "31/15"]),
+    ("Art. 58.23 - Art. 58.24", ["58.23", "58.24"])])
+def test_trento_heading_of_several_articles(head, numbers):
+    raw = (f'<p class="Intestarticolo">{head}</p><p class="Rubricaarticolo">omissis</p><p class="NoteArtintestazione">Note al testo</p>'
+           '<p class="NoteArtStandard">Articoli abrogati dall\'art. 65 della l.p. 10 settembre 1993, n. 26.</p>')
+    _, parts, _, _ = trento.convert_text(raw)
+    for a in parts[0]["articles"]:
+        trento.settle(a)
+    out = trento.expand(parts[0]["articles"])
+    assert [(a["n"], a["d"]) for a in out] == [(f"Art. {n}", list(parse_desig(n))) for n in numbers]
+    assert all(a["x"] and a["note"].startswith("Articoli abrogati dall'art. 65") for a in out) and len({a["e"] for a in out}) == len(out)
+
+
+def test_trento_heading_that_names_no_run_of_articles():
+    # a dash in the number of one article, and two numbers in the wrong order
+    for head in ("Art. 5 - bis", "Art. 9 - Art. 3"):
+        a = {"e": "x1", "n": head, "d": None, "h": "", "c": [], "notes": []}
+        assert trento.expand([a]) == [a]
+
+
+def _page(*blocks):
+    return "".join(f'<p class="{c}">{t}</p>' for c, t in blocks)
+
+
+def _art(n, *notes):
+    return [("Intestarticolo", f"Art. {n}"), ("Rubricaarticolo", "Oggetto"), ("Comma", "1. Testo.")] + [("NoteArtStandard", x) for x in notes]
+
+
+def _division(name, *notes, rubric="omissis"):
+    kind = name.split()[0].lower()
+    return [(f"Intest{kind}", name), (f"Rubrica{kind}", rubric), ("NoteArtintestazione", "Note al testo")] + [("NoteArtStandard", x) for x in notes]
+
+
+def test_trento_chapters_that_a_repeal_took_off_the_page():
+    # l.p. 21/1992: two chapters between articles 6 and 20, repealed by two acts; d.p.g.p. 16-29/Leg of 1990: the first titles and the last ones
+    third = "Capo abrogato dall'art. 19 del d.p.p. 28 marzo 2014, n. 4-6/Leg, ai sensi dell'art. 38, comma 4 della l.p. 16 giugno 2006, n. 3."
+    fourth = "Capo abrogato dall'art. 12 della l.p. 7 novembre 2005, n. 15."
+    titles = "Titoli abrogati dall'art. 2 e allegato A, n. 162 del d.p.p. 14 aprile 2008, n. 14-121/Leg."
+    _, parts, notes, _ = trento.read_text(_page(
+        *_division("Titolo I - Titolo IV", titles), *_art(5), *_art(6, "Articolo aggiunto dall'art. 3 della l.p. 7 novembre 2005, n. 15."),
+        *_division("Capo III", third), *_division("Capo IV", fourth), *_division("Capo V", rubric="Deleghe ai comuni"), *_art(20),
+        *_division("Titolo VI - Titolo VII", titles)))
+    assert parts[0]["gone"] == [[0, 5, titles], [6, 20, third], [6, 20, fourth], [20, None, titles]]
+    # the note on a chapter is not one on the article before it, nor on the law
+    assert notes == [] and [a.get("notes") for a in parts[0]["articles"]] == [None, ["Articolo aggiunto dall'art. 3 della l.p. 7 novembre 2005, n. 15."], None]
+
+
+@pytest.mark.parametrize("note", [
+    "Sezione abrogata dall'art. 34 e allegato A, n. 37 della l.p. 29 dicembre 2017, n. 17.",  # l.p. 13/1997
+    "Articoli abrogati dall'art. 32 della l.p. 2 agosto 2005, n. 14.",  # l.p. 11/2000
+    "Capo aggiunto dall'art. 17 della l.p. 13 novembre 2014, n. 12 e abrogato dall\u2019art. 12 della l.p. 6 giugno 2022, n. 7.",  # l.p. 3/2006
+    "Il titolo II \u00e8 stato implicitamente abrogato in seguito all'abrogazione dell'art. 47 della l.p. 21 marzo 1977, n. 13 da parte "
+    "dell'art. 2 della l.p. 23 luglio 2004, n. 7; vedi ora, in materia, l'art. 50 della l.p. n. 13 del 1977."])  # d.p.g.p. 24/96/Leg of 1998
+def test_trento_words_for_a_chapter_that_was_repealed(note):
+    _, parts, _, _ = trento.read_text(_page(*_art(9), *_division("Capo II", note), *_art(14)))
+    assert parts[0]["gone"] == [[9, 14, note]]
+
+
+@pytest.mark.parametrize("note", [
+    "Rubrica abrogata dall'art. 14 della l.p. 2 maggio 2012, n. 8.",  # l.p. 10/2001: only the heading is gone
+    # l.p. 22/2010: the text went into the law that it amends
+    "Capo modificativo dell'art. 41 della l.p. 23 febbraio 1990, n. 6; il testo delle modifiche, quindi, \u00e8 riportato in quest'ultimo articolo.",
+    "Capo sostitutivo dell'art. 5 della l.p. 14 febbraio 1980, n. 2, abrogata dall'art. 9 della l.p. 3 aprile 1997, n. 7."])
+def test_trento_chapters_left_out_and_not_repealed(note):
+    _, parts, _, _ = trento.read_text(_page(*_art(9), *_division("Capo II", note), *_art(14)))
+    assert "gone" not in parts[0]
+    # nor is it known which of the articles left out are the repealed ones, where only one of two chapters is
+    repealed = "Capo abrogato dall'art. 12 della l.p. 7 novembre 2005, n. 15."
+    for two in ([note, repealed], [repealed, note]):
+        _, parts, _, _ = trento.read_text(_page(*_art(9), *_division("Capo II", two[0]), *_division("Capo III", two[1]), *_division("Capo IV", rubric="Altro"), *_art(14)))
+        assert "gone" not in parts[0]
+
+
+@pytest.mark.parametrize("note", [
+    # l.p. 21/1990, l.p. 14/2010, l.p. 27/1988, l.p. 6/1999, d.p.p. 18-139/Leg of 2003
+    "Tranne che per gli articoli 7 ter e 18 ter questa legge \u00e8 stata abrogata dall'art. 42 della legge provinciale sullo sport 2016.",
+    "Legge abrogata dall'art. 25, comma 1 della legge sulla promozione turistica provinciale 2020, fatta eccezione per gli articoli 7 ter e 18 ter.",
+    "Questa legge \u00e8 stata abrogata dall'art. 38 della l.p. 13 dicembre 1999, n. 6; i soli articoli 7 ter e 18 ter sono stati esclusi dall'abrogazione.",
+    "L'art. 33 della legge provinciale sugli interventi a favore dell'economia 2023 ha abrogato questa legge eccettuando dall'abrogazione, per\u00f2, gli articoli 7 ter e 18 ter.",
+    "Questo regolamento \u00e8 stato abrogato dall'art. 7 del d.p.p. 22 marzo 2021, n. 8-42/Leg, fatta eccezione per i suoi articoli 7 ter e 18 ter."])
+def test_trento_law_repealed_but_for_some_articles(note):
+    # the page prints those that stand, and has the note under the title, or under an "omissis" with the class of a rubric (l.p. 1/2000 and 9/2012)
+    for first in ([], [("Rubricaarticolo", "omissis")]):
+        _, parts, notes, _ = trento.read_text(_page(*first, ("NoteArtStandard", note), *_art("7 ter"), *_art("18 ter")))
+        assert [a["n"] for a in parts[0]["articles"]] == ["Art. 7 ter", "Art. 18 ter"] and notes == [note]
+        assert parts[0]["gone"] == [[0, None, note]]  # any other
+
+
+@pytest.mark.parametrize("note", [
+    # l.p. 21/1987: the repeal waits for an event
+    "L'art. 119 e allegato B, lettera k) della legge provinciale sulla scuola hanno abrogato questa legge - fatta eccezione per gli articoli 9 e 15 - a decorrere dal "
+    "verificarsi della condizione indicata dallo stesso art. 119; fino al suo verificarsi, quindi, le disposizioni in parola restano in vigore.",
+    # d.p.p. 25-105/Leg of 2007
+    "Per una probabile abrogazione implicita di questo regolamento vedi l'abrogazione dell'art. 2 della l.p. 9 febbraio 2007, n. 3; va fatto salvo, per\u00f2, l'art. 56.",
+    "Per il regolamento di attuazione di questa legge vedi il d.p.p. 11 settembre 2012, n. 18-93/Leg."])
+def test_trento_notes_that_leave_a_law_in_force(note):
+    _, parts, _, _ = trento.read_text(_page(("NoteArtStandard", note), *_art(9), *_art(15)))
+    assert "gone" not in parts[0]
+
+
+def test_trento_law_repealed_but_for_some_articles_and_a_chapter():
+    # l.p. 20/1990: of articles 1 to 47 the page does not say which stood in the chapter that another act repealed
+    law = "Tranne che per il capo I del titolo II e per il comma 5 dell'art. 48 questa legge \u00e8 stata abrogata dall'art. 34 della l.p. 29 dicembre 2017, n. 17."
+    chapter = "Capo abrogato dall'art. 11 del d.p.p. 9 maggio 2016, n. 5-39/Leg."
+    _, parts, _, _ = trento.read_text(_page(("NoteArtStandard", law), *_division("Capo I", chapter), *_division("Titolo VI", rubric="Norme finanziarie"), *_art(48)))
+    assert parts[0]["gone"] == [[0, 48, chapter], [0, 48, law], [0, None, law]]
+
+
+def test_trento_title_that_goes_on_in_its_chapters():
+    # l.p. 20/1990: "Titolo II", "omissis", without a note, holds "Capo I", which was repealed
+    note = "Capo abrogato dall'art. 11 del d.p.p. 9 maggio 2016, n. 5-39/Leg."
+    page = [*_art(2), ("Intesttitolo", "Titolo II"), ("Rubricatitolo", "omissis"), *_division("Capo I", note), *_division("Titolo VI", rubric="Norme finanziarie"), *_art(48)]
+    _, parts, _, _ = trento.read_text(_page(*page))
+    assert parts[0]["gone"] == [[2, 48, note]]
+
+
+def test_trento_heading_that_is_no_chapter():
+    # d.p.p. 14-90/Leg of 2023: "il seguente regolamento:" has the class of a title, and the note under it is on the decree
+    note = "Si riporta un estratto della premessa del decreto, dato il suo interesse normativo."
+    _, parts, notes, _ = trento.read_text(_page(("Intesttitolo", "il seguente regolamento:"), ("NoteArtStandard", note), *_art(1)))
+    assert notes == [note] and [a["n"] for a in parts[0]["articles"]] == ["Art. 1"]
+
+
+def test_trento_chapter_with_no_rubric_of_its_own():
+    # l.p. 8/1993: chapter II is repealed, and of chapter III, which has the next articles, only the heading
+    second = "Capo abrogato dall'art. 10 del d.p.p. 20 ottobre 2008, n. 47-154/Leg."
+    _, parts, _, _ = trento.read_text(_page(*_art(8), *_division("Capo II", second), *_division("Capo III", "Rubrica abrogata dall'art. 10 del d.p.p. 20 ottobre 2008."), *_art(19)))
+    assert parts[0]["gone"] == [[8, 19, second]]
+    # l.p. 2/1983 and 10/2001: the class of its rubric is the one of an article's, or the class of its heading
+    note = "Capo abrogato dall'art. 23 della l.p. 13 luglio 1995, n. 7."
+    for first in ([], _art(1)):
+        page = _page(*first, ("Intestcapo", "Capo IV"), ("Rubricaarticolo", "omissis"), ("NoteArtStandard", note), *_art(42))
+        _, parts, notes, _ = trento.read_text(page)
+        assert parts[0]["gone"] == [[len(first) and 1, 42, note]] and notes == [] and parts[0]["articles"][-1]["n"] == "Art. 42"
+    _, parts, _, _ = trento.read_text(_page(("Intestarticolo", "Capo I"), ("Rubricaarticolo", "Finalit\u00e0"), *_art(1), ("Intestarticolosenzarubrica", "Capo IV"), *_art(2)))
+    assert [a["n"] for a in parts[0]["articles"]] == ["Art. 1", "Art. 2"]
 
 
 # --- Trentino-Alto Adige: consolidated PDFs -------------------------------------------------

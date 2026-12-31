@@ -63,6 +63,7 @@ class Act(NamedTuple):
     parts: list  # [(name, {desig: (repealed, {comma: repealed})}, n_articles, n_unreadable)]
     loose: frozenset = frozenset()  # designations seen in annexes we could not split into articles
     annexed: frozenset = frozenset()  # designations in the annexes of the original text, for an act repealed in full
+    gone: tuple = ()  # (after, before, note) for the articles that a regional source leaves out, as they were repealed; before may be None
 
 
 _LOOSE = re.compile(r"^[ \t(]*(?:ART(?:ICOLO)?|Art(?:icolo)?)\.?[ \t]*(\d+(?:[ \t\-]*[A-Za-z]+)?)\b", re.M)
