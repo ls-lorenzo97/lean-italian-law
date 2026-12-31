@@ -1,0 +1,63 @@
+{
+ "regions": {
+  "already dead": 28763,
+  "citing act": {
+   "in force": 318942,
+   "original text": 7239,
+   "status not given": 199586
+  },
+  "in force": 299719,
+  "left out": {
+   "historical:article-missing": 51,
+   "historical:article-repealed": 25,
+   "historical:comma-missing": 84,
+   "historical:comma-repealed": 1,
+   "ok": 15007,
+   "unknown": 31435
+  },
+  "most cited": {
+   "act": "legge:2009-05-05;42",
+   "acts": 1719,
+   "article": "2",
+   "references": 2057
+  },
+  "named as it was": 25813,
+  "not judged": 171472,
+  "references": 525767,
+  "rows": {
+   "regions-own.csv": 176889,
+   "regions.csv": 327250
+  }
+ },
+ "state": {
+  "already dead": 42926,
+  "citing act": {
+   "in force": 587235,
+   "original text": 0,
+   "status not given": 0
+  },
+  "in force": 487734,
+  "left out": {
+   "historical:article-missing": 55,
+   "historical:article-repealed": 39,
+   "historical:comma-missing": 180,
+   "historical:comma-repealed": 1,
+   "ok": 23746,
+   "ok-range": 5,
+   "unknown": 401
+  },
+  "most cited": {
+   "act": "legge:1988-08-23;400",
+   "acts": 839,
+   "article": "17",
+   "references": 1879
+  },
+  "named as it was": 56157,
+  "not judged": 418,
+  "references": 587235,
+  "rows": {
+   "state-own.csv": 178156,
+   "state.csv": 377208
+  }
+ }
+}

@@ -11,6 +11,7 @@ for each citing comma, cited provision and outcome:
   results/citations/state-own.csv    state acts that cite an article of their own
   results/citations/regions.csv      the same for regional acts
   results/citations/regions-own.csv
+  results/citations/counts.json      how many rows and references they have, and how many were left out
 
   citing, article, comma          where the reference stands
   cited, cited_article, cited_comma   what it names; no article where the words name the whole act
@@ -27,6 +28,8 @@ for each citing comma, cited provision and outcome:
                                     past       a saving clause, the date of an act, words on what was in force
                                     unsure     a bare number read as the act's own, where another act may be meant: one is named
                                                beside it, or the comma amends an act named elsewhere
+  citing_act                      "in force", or why a regional act may not be, as it is read: "status not given" (the source
+                                  does not say whether it is in force) or "original text" (the only text the source has)
   times                           how many times the comma does so
 
 An act is its URN without "urn:nir:stato:" ("legge:1988-08-23;400"), with "~ann1" after it for the first text
@@ -65,7 +68,7 @@ REGIONS = os.path.join(ROOT, "data", "model", "regions")
 PAGE = os.path.join(ROOT, "docs", "citations.md")
 READINGS = os.path.join(ROOT, "data", "citations-sample.json")
 CORPORA = {"state": "State law", "regions": "Regional law"}
-COLUMNS = ["citing", "article", "comma", "cited", "cited_article", "cited_comma", "result", "where", "times"]
+COLUMNS = ["citing", "article", "comma", "cited", "cited_article", "cited_comma", "result", "where", "citing_act", "times"]
 FILES = ["state.csv", "state-own.csv", "regions.csv", "regions-own.csv"]
 
 WHERE = {"": "rule", "quoted text": "quoted", "recital": "recital", "source note": "note", "title of another act": "title",
@@ -78,6 +81,8 @@ WHERE = {"": "rule", "quoted text": "quoted", "recital": "recital", "source note
 AMENDING = {"amending comma", "repealing comma", "list under an amending lead-in", "list under a repealing lead-in",
             "regional amending comma", "repeal list annex"}
 KINDS = ["rule", "amendment", "quoted", "recital", "note", "title", "past", "unsure"]
+STANDINGS = ["in force", "already dead", "named as it was", "not judged"]
+CITING = ["in force", "status not given", "original text"]
 
 _SIDE = re.compile(r"(?P<act>[^~]*(?:~ann\d+)?)(?:~art(?P<art>[^~]*))?(?:~com(?P<com>[^~]*))?")
 
@@ -134,9 +139,22 @@ def _count(path: str) -> tuple:
     return out, aside
 
 
-def tables(refs: str, jobs: int = 1) -> tuple:
+def _original(path: str) -> list:
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        return [a["key"] for a in map(json.loads, f) if a.get("key") and str(a.get("text") or "").startswith(("original", "originale"))]
+
+
+def acts_in_doubt(status: dict, models: list, jobs: int = 1) -> dict:
+    """The regional acts that are read and may not be in force, or not in these words, and why: the ones whose faults
+    tools/regions/region_findings.py reports apart. status: of every act, by its key; models: the files of the acts."""
+    with mp.get_context("fork").Pool(jobs) as pool:
+        out = {k: "original text" for part in pool.imap_unordered(_original, models) for k in part}
+    return {**out, **{k: "status not given" for k, s in status.items() if s not in ("live", "repeal-listed")}}
+
+
+def tables(refs: str, jobs: int = 1, doubts: dict = {}) -> tuple:
     """The rows of one corpus, sorted, with their counts: those that cite another act, and those that cite their own;
-    then how many were left out as misread, by result. refs: the folder of the references."""
+    then how many were left out as misread, by result. refs: the folder of the references; doubts: see acts_in_doubt()."""
     work = sorted(p for p in glob.glob(os.path.join(refs, "*.jsonl.gz"))
                   if not re.search(r"\.(?:findings|redirects)\.jsonl\.gz$", p))
     total, left = {}, {}
@@ -152,7 +170,8 @@ def tables(refs: str, jobs: int = 1) -> tuple:
             left[k] = left.get(k, 0) + n
     others, own = [], []
     for r in sorted(total):
-        (own if r[0].split("~")[0] == r[3].split("~")[0] else others).append(r + (total[r],))
+        act = r[0].split("~")[0]
+        (own if act == r[3].split("~")[0] else others).append(r + (doubts.get(act, "in force"), total[r]))
     return others, own, left
 
 
@@ -187,7 +206,7 @@ def standing(result: str) -> str:
 def most(rows: list, n: int, articles: bool = False) -> list:
     """The n acts, or articles, most acts cite and that are in force: (act, article, acts, references)."""
     seen = {}
-    for citing, _, _, act, article, _, result, _, times in rows:
+    for citing, _, _, act, article, _, result, _, _, times in rows:
         if standing(result) == "in force" and (article or not articles):
             acts, count = seen.setdefault((act.split("~")[0], article if articles else ""), (set(), [0]))
             acts.add(citing.split("~")[0])
@@ -196,10 +215,25 @@ def most(rows: list, n: int, articles: bool = False) -> list:
     return ranked[:n]
 
 
+def counts(made: dict) -> dict:
+    """results/citations/counts.json. made: the tables of each corpus. tools/readme.py reads it, and a test holds the tables,
+    which are too large to look at, to it and to the counts of the proofs."""
+    out = {}
+    for corpus, (others, own, aside) in made.items():
+        n, citing = dict.fromkeys(STANDINGS, 0), dict.fromkeys(CITING, 0)
+        for r in others + own:
+            n[standing(r[6])] += r[-1]
+            citing[r[8]] += r[-1]
+        first = most(others, 1, articles=True)
+        out[corpus] = {"rows": {f"{corpus}.csv": len(others), f"{corpus}-own.csv": len(own)}, "references": sum(n.values()), **n,
+                       "left out": aside, "citing act": citing, "most cited": dict(zip(("act", "article", "acts", "references"), first[0])) if first else None}
+    return out
+
+
 def draw(rows: list, n: int, seed: int) -> list:
     """n places at random among those whose provision is in force: the others are findings, which have samples of
-    their own. A place that has two rows, as the words around its references differ, is drawn once. The order is by the hash of the row's key, so that a row that comes or goes changes one place of the
-    sample and not all of it."""
+    their own. A place that has two rows, as the words around its references differ, is drawn once. The order is by the
+    hash of the row's key, so that a row that comes or goes changes one place of the sample and not all of it."""
     pool = {r[:7]: r for r in rows if standing(r[6]) == "in force"}
     return sorted(pool.values(), key=lambda r: hashlib.sha256(f"{seed} {key_of(r)} {r[6]}".encode()).digest())[:n]
 
@@ -216,9 +250,8 @@ def sample_lines(readings: dict) -> list:
 
 
 def page(made: dict, readings: dict) -> str:
-    """docs/citations.md. made: the two tables of each corpus."""
-    num = "{:,}".format
-    kinds = ["in force", "already dead", "named as it was", "not judged"]
+    """docs/citations.md. made: the tables of each corpus."""
+    num, said = "{:,}".format, counts(made)
     out = ["# Who cites whom", "",
            "`results/citations/` has every reference the tools read in the law in force and could judge, not only the ones "
            "that fail: one row for each citing comma, cited provision and outcome. It answers the question a legislator has "
@@ -229,10 +262,7 @@ def page(made: dict, readings: dict) -> str:
            "The command needs Python and the repository, nothing else. An act is given by its name, by the name of a code or by "
            "its URN.", "", "| | references | in force | already dead | named as it was | not judged |", "|---|---|---|---|---|---|"]
     for corpus, name in CORPORA.items():
-        n = dict.fromkeys(kinds, 0)
-        for r in made[corpus][0] + made[corpus][1]:
-            n[standing(r[6])] += r[-1]
-        out.append(f"| {name.lower()} | {num(sum(n.values()))} | " + " | ".join(num(n[k]) for k in kinds) + " |")
+        out.append(f"| {name.lower()} | " + " | ".join(num(said[corpus][k]) for k in ["references"] + STANDINGS) + " |")
     out += ["", "\"Named as it was\": the words name a dead text on purpose (\"nel testo previgente\", the act that repeals it). "
             "\"Not judged\": the source does not say what became of the act, or does not serve the cited text. The rows already "
             "dead are the ones `results/state/findings.csv` and `results/regions/findings.csv` report with their words and tiers.",
@@ -246,17 +276,17 @@ def page(made: dict, readings: dict) -> str:
     out += ["", "*Rule*: an ordinary provision, which a repeal without a redirect clause would leave pointing to nothing. *Quoted*: words "
             "between quotation marks, most of them written into another act, where they are counted again. *Recital*: \"Visto "
             "l'articolo ...\". *Amendment*: a comma that amends or repeals, or sends the references of one act to another; one such "
-            "formula makes the whole comma an amendment. *Note*: a note, of the source or of the law, or a mention between brackets. *Title*: in the title of another act, told apart in regional law only. *Past*: a saving "
-            "clause, the date of an act, words on what was in force. *Unsure*: a bare article number read as the act's own, where "
-            "another act may be meant: one is named beside it, or the comma amends an act named elsewhere.",
+            "formula makes the whole comma an amendment. *Note*: a note, of the source or of the law, or a mention between "
+            "brackets. *Title*: in the title of another act, told apart in regional law only. *Past*: a saving clause, the date of "
+            "an act, words on what was in force. *Unsure*: a bare article number read as the act's own, where another act may be meant: one is named beside it, or the comma amends an act named elsewhere.",
             "", "## The files", "", "| file | rows |", "|---|---|"]
     for corpus in CORPORA:
         for file, what, rows in ((corpus, "references to another act", made[corpus][0]),
                                  (f"{corpus}-own", "references of an act to its own articles", made[corpus][1])):
             out.append(f"| [`{file}.csv`](../results/citations/{file}.csv): {CORPORA[corpus].lower()}, {what} | {num(len(rows))} |")
     out += ["", "Columns: `citing`, `article`, `comma` (where the reference stands), `cited`, `cited_article`, `cited_comma` (what it "
-            "names; no article where the words name the whole act), `result` (as in [state.md](state.md)), `where` (above), `times` (how many "
-            "times the comma does so). `~ann1` after an act is the first text annexed to it. Articles and commi are written as "
+            "names; no article where the words name the whole act), `result` (as in [state.md](state.md)), `where` (above), `citing_act` (whether the act that cites is "
+            "known to be in force, below), `times` (how many times the comma does so). `~ann1` after an act is the first text annexed to it. Articles and commi are written as "
             "in the key of a finding, so a row and a finding can be put side by side.", ""]
     for corpus, name in CORPORA.items():
         for title, articles in (("acts", False), ("articles", True)):
@@ -268,7 +298,10 @@ def page(made: dict, readings: dict) -> str:
     out += ["## What the tables do not say", "",
             "- They hold what the tools read. How many references the tools miss has not been measured, so a provision with no "
             "row is not proved to be cited by nobody.",
-            "- Only acts in force are read as citing acts. References the tools could not tie to an act, or whose words and link "
+            f"- State acts are read as citing acts only when in force. {num(said['regions']['citing act']['status not given'])} "
+            "references are in regional acts whose source does not say whether they are in force, and "
+            f"{num(said['regions']['citing act']['original text'])} in acts of which it has only the original text: `citing_act` "
+            "tells them apart, and some of those acts may be repealed. References the tools could not tie to an act, or whose words and link "
             "disagree, are left out. So are " + " and ".join(f"{num(sum(made[c][2].values()))} in {CORPORA[c].lower()}" for c in CORPORA) +
             " that the counts of the proofs take for references of an act to its own articles and are not: the number is in words the "
             "act writes into another one (\"il divieto dell'articolo 89\", which l. 151/1975 writes into the Codice civile), in a comma "
@@ -283,6 +316,13 @@ def page(made: dict, readings: dict) -> str:
     return "\n".join(out + sample_lines(readings)) + "\n"
 
 
+def regional_doubts() -> dict:
+    sys.path.insert(0, os.path.join(HERE, "regions"))
+    import common
+    import region_index
+    return acts_in_doubt({k: a.status for k, a in region_index.load()["acts"].items()}, common.models(), 4)
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--draw", type=int, default=0)
@@ -291,7 +331,7 @@ def main() -> None:
         readings = json.load(f)
     made = {}
     for name, model in (("state", STATE), ("regions", REGIONS)):
-        made[name] = tables(os.path.join(model, "refs"), 4)
+        made[name] = tables(os.path.join(model, "refs"), 4, regional_doubts() if name == "regions" else {})
         with open(os.path.join(ROOT, "results", name, "counts.json"), encoding="utf-8") as f:
             check(made[name], json.load(f), name)
     if n:
@@ -305,6 +345,9 @@ def main() -> None:
             with open(os.path.join(OUT, file), "w", encoding="utf-8", newline="") as f:
                 write(f, rows)
             print(file, len(rows), "rows", sum(r[-1] for r in rows), "references")
+    with open(os.path.join(OUT, "counts.json"), "w", encoding="utf-8") as f:
+        json.dump(counts(made), f, indent=1, sort_keys=True)
+        f.write("\n")
     with open(PAGE, "w", encoding="utf-8") as f:
         f.write(page(made, readings))
 

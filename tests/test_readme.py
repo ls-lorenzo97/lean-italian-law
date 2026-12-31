@@ -178,3 +178,23 @@ def test_a_theorem_that_two_audits_name_is_counted_once():
     # a name that a second file repeats does not move the total, whatever the files hold today
     D["thm_names"]["regions"] = D["thm_names"]["regions"] + D["thm_names"]["state"][:3]
     assert readme.derived(D)["thm_total"] == len(different)
+
+
+def test_the_front_page_says_how_to_ask_who_cites_a_provision():
+    """The section on who cites a provision has the counts of the tables and the command, the files are in the table of
+    results, in both languages, and REPRODUCE.md has the step that makes them."""
+    D = readme.load()
+    X = readme.derived(D)
+    counts = D["citations"]
+    for lang, start in (("en", "## Who cites a provision"), ("it", "## Chi cita una disposizione")):
+        text = readme.page(D, X, lang)
+        section = text.split(start)[1].split("\n## ")[0]
+        assert "python3 -I tools/who_cites.py" in section and "docs/citations.md" in section, lang
+        most = counts["state"]["most cited"]
+        assert readme.act_name(most["act"], lang) in section and readme.n(most["acts"], lang) in section, lang
+        for corpus in ("state", "regions"):
+            assert readme.n(counts[corpus]["references"], lang) in section, (lang, corpus)
+            for file, rows in counts[corpus]["rows"].items():
+                line = next(ln for ln in text.splitlines() if ln.startswith(f"| [`results/citations/{file}`]"))
+                assert line.endswith(f"| {readme.n(rows, lang)} |"), (lang, file)
+    assert "tools/citations.py" in readme.outputs()["REPRODUCE.md"]

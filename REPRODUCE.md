@@ -61,6 +61,13 @@ lake env lean AuditRegions.lean > results/regions/axioms.txt
 python3 -I tools/regions/region_report.py --write            # the numbers in docs/regions.md
 ```
 
+## Who cites whom
+
+```sh
+python3 -I tools/citations.py             # results/citations/ and docs/citations.md, from the references of both
+python3 -I tools/citations.py --draw 100  # the rows of the sample to read (data/citations-sample.json)
+```
+
 ## The front page and the tests
 
 ```sh

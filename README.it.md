@@ -136,6 +136,16 @@ I 15.647 rinvii riportati a parte, per motivo:
 
 Fonti, licenze, metodo e campioni: [`docs/regions.md`](docs/regions.md) (in inglese).
 
+## Chi cita una disposizione
+
+Prima di cambiare o abrogare una norma ci si chiede che cosa vi rinvia. `results/citations/` contiene i rinvii letti e giudicati, non solo quelli che falliscono: 587.235 nelle leggi dello Stato e 525.767 in quelle regionali (199.586 in leggi di cui la fonte non dice se sono in vigore). Un comando dice quali disposizioni citano un atto, un articolo o un comma, senza scaricare nulla:
+
+```sh
+python3 -I tools/who_cites.py "legge 23 agosto 1988, n. 400" 17
+```
+
+L'articolo citato da più atti dello Stato è l'art. 17, L. 23 agosto 1988, n. 400: 839 atti. Quanti rinvii sfuggano agli strumenti non è stato misurato: una disposizione senza righe può essere citata lo stesso. File, conteggi e campione riletto sui testi: [`docs/citations.md`](docs/citations.md) (in inglese).
+
 ## I codici, a fondo
 
 La Costituzione e i 48 atti della raccolta *Codici*, 18.816 articoli, dal Codice civile e dal Codice penale ai codici di procedura e ai codici degli ultimi trent'anni, scaricati il 9 dicembre 2026.
@@ -191,6 +201,10 @@ Questi campioni misurano la lettura: che le parole indichino quella disposizione
 | [`results/regions/findings.csv`](results/regions/findings.csv) | ogni risultato regionale giudicato | 28.763 |
 | [`results/regions/text-faults.csv`](results/regions/text-faults.csv) | date, termini, parole e gruppi di parole ripetuti nelle leggi regionali | 282 |
 | [`results/regions/acts.csv`](results/regions/acts.csv) | ogni atto indicato da un risultato regionale, con il suo stato e il titolo | 10.611 |
+| [`results/citations/state.csv`](results/citations/state.csv) | chi cita chi: ogni rinvio giudicato di un atto dello Stato a un altro atto | 377.208 |
+| [`results/citations/state-own.csv`](results/citations/state-own.csv) | lo stesso per i rinvii di un atto dello Stato ai propri articoli | 178.156 |
+| [`results/citations/regions.csv`](results/citations/regions.csv) | ogni rinvio giudicato di un atto regionale a un altro atto | 327.250 |
+| [`results/citations/regions-own.csv`](results/citations/regions-own.csv) | lo stesso per i rinvii di un atto regionale ai propri articoli | 176.889 |
 | [`results/faults.csv`](results/faults.csv) | i codici: rinvii ad articoli inesistenti o abrogati | 448 |
 | [`results/checks/comma-faults.csv`](results/checks/comma-faults.csv) | i codici: rinvii a commi inesistenti o abrogati | 42 |
 | [`results/cited-faults.csv`](results/cited-faults.csv) | le citazioni di altre leggi nei codici che falliscono | 170 |

@@ -1,4 +1,4 @@
-"""Say which provisions in force cite an act, an article or a comma.
+"""Say which provisions of the law in force cite an act, an article or a comma.
 
   python3 -I tools/who_cites.py "legge 23 agosto 1988, n. 400" 17
   python3 -I tools/who_cites.py "d.lgs. 165/2001" 1 2          article 1, comma 2
@@ -12,7 +12,8 @@ The first lines count the references by what became of the provision they name. 
 no redirect clause would leave pointing to nothing; "already dead" points to nothing today; "named as it was" names the
 dead text on purpose. The line after says what the words of those in force are ("rule", "amendment", "quoted", ...:
 tools/citations.py). A reference to the article counts when one asks for the article, whatever comma it names; asked
-for a comma, only the references that name that comma do.
+for a comma, only the references that name that comma do. Some Regions do not say whether a law is in force, or publish
+only its original text: a line says how many of the references are in such laws.
 """
 import argparse
 import csv
@@ -45,9 +46,10 @@ def cites(rows, act: str, article: str = "", comma: str = "") -> list:
 
 def summary(hits: list) -> dict:
     out = {"references": 0, "acts": len({r[0].split("~")[0] for r in hits}), "in force": 0, "already dead": 0,
-           "named as it was": 0, "not judged": 0, "where": {}}
-    for *_, result, where, n in hits:
+           "named as it was": 0, "not judged": 0, "where": {}, "citing act": {}}
+    for *_, result, where, citing_act, n in hits:
         out["references"] += n
+        out["citing act"][citing_act] = out["citing act"].get(citing_act, 0) + n
         out[citations.standing(result)] += n
         if citations.standing(result) == "in force":
             out["where"][where] = out["where"].get(where, 0) + n
@@ -77,7 +79,7 @@ def place(article: str, comma: str, none: str = "the act") -> str:
 
 
 def main(argv=None) -> None:
-    p = argparse.ArgumentParser(description="Say which provisions in force cite an act, an article or a comma.")
+    p = argparse.ArgumentParser(description="Say which provisions of the law in force cite an act, an article or a comma.")
     p.add_argument("act")
     p.add_argument("article", nargs="?", default="")
     p.add_argument("comma", nargs="?", default="")
@@ -92,13 +94,17 @@ def main(argv=None) -> None:
         return
     s = summary(hits)
     print(f"{act} {place(a.article, a.comma)}: {s.pop('references')} references in {s.pop('acts')} acts")
-    where = s.pop("where")
+    where, citing_act = s.pop("where"), s.pop("citing act")
     print("  " + ", ".join(f"{k} {n}" for k, n in s.items()))
     if where:
         print("  in force, by the words around them: " + ", ".join(f"{k} {where[k]}" for k in citations.KINDS if k in where))
-    for citing, art, com, _, cart, ccom, result, where, n in hits:
+    for why, words in (("status not given", "does not say whether they are in force"), ("original text", "has only their original text")):
+        if why in citing_act:
+            print(f"  {citing_act[why]} of the references are in acts whose source {words}")
+    for citing, art, com, _, cart, ccom, result, where, citing_act, n in hits:
         print(f"{citing}  {place(art, com, '(no article number)')}  -> {place(cart, ccom)}" + (f"  ({n} times)" if n > 1 else "") +
-              ("" if where == "rule" else f"  ({where})") + ("" if result.startswith("ok") else f"  [{result}]"))
+              ("" if where == "rule" else f"  ({where})") + ("" if citing_act == "in force" else f"  ({citing_act})") +
+              ("" if result.startswith("ok") else f"  [{result}]"))
 
 
 if __name__ == "__main__":
