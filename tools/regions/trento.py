@@ -290,7 +290,31 @@ def convert_text(raw: str):
 
 
 # "Articolo abrogativo dell'art. 52 della l.p. 28 marzo 2009, n. 2": what the article did, not what became of it
-REPEALED = re.compile(r"\b(articol[oi]|legge|cap[oi]|titol[oi]|sezion[ei])\b[^.]*\babrogat(?!iv)", re.I)
+# What a note says was repealed: the article, or what stands in its place ("Allegato abrogato dall'art. 28 ..."), and not the act
+# it amended ("Articolo modificativo dell'art. 4 della l.r. ... n. 19, abrogata ora dall'art. 27 ...") nor one of its commi
+_CLAUSE = re.compile(r"\.(?=\s+[A-Z]|\s*$)|;")  # the dots of "dall'art. 39 della l.p. 9 dicembre 2015, n. 18" end nothing
+# The participle agrees with what was repealed: "Articolo sostituito dall'art. 2 della l.p. ..., abrogata dall'art. 9 ..." is on the law
+_WHOLE = re.compile(r"\W*(?:(?:articol|cap|titol|allegat)[oi]\b(?!\s+\w+iv[oi]\b).*?{0}[oi]|(?:legg[ei]|sezion[ei]|tabell[ae])\b(?!\s+\w+iv[ae]\b).*?{0}[ae])\b"
+                    .format(r"(?<!\bha\s)(?<!\bhanno\s)(?<!\baveva\s)(?<!\bavevano\s)\babrogat"), re.I | re.S)
+_IS_REPEALED = re.compile(r"\b(?:articol[oi]|legge)\b[^;]*?\b(?:è|sono)\s+stat[oaie][\s,]+(?:\w+[\s,]+)?abrogat[oaie]\b", re.I)
+_PART = re.compile(r"\W*(?:(?:il|i|la|le|gli|un|una|ll?)\W+)?(?:\w+\s+)?(?:comm[ai]|letter[ae]|numer[oi]|period[oi]|disposizion[ei])\b", re.I)
+
+
+def says_repealed(note: str) -> bool:
+    """The note says that the article itself is repealed, on its own or with its whole act."""
+    text = re.sub(r"\([^()]*\)", "", note)
+    return any(_WHOLE.match(c) or _IS_REPEALED.search(c) and not _PART.match(c) for c in _CLAUSE.split(text))
+
+
+def comma_repealed(n: str, note: str) -> list:
+    """The sentences of the notes that say comma n is repealed."""
+    num = re.escape(n) + r"\b(?!\s+(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)\b)"
+    said = re.compile(r"\bcomm[ai]\b[^.]*\b" + re.escape(n) + r"\b[^.]*\babrogat(?!iv)"
+                      r"|\babrogat[oaie]\s+(?:il|i)\s+comm[ai]\s+(?:\d+(?:\s+[a-z]+)?(?:,\s+ed?|,|\s+ed?)\s+)*" + num, re.I)
+    # "Il comma 7 bis è stato aggiunto dall'art. 47 della l.p. ... e abrogato dall'art. 13 ...": the dots end nothing
+    added = re.compile(r"\W*(?:il|i)\s+comm[ai]\s+(?:[\w\s,]*?\b)?" + num + r"[\w\s,]*?\baggiunt[oi]\b.*?\be\s+(?:\w+\s+)?abrogat[oi]\b", re.I | re.S)
+    rep = [s for s in re.split(r"(?<=\.)\s+", note) if said.search(s)]
+    return rep or [s.strip() for s in re.split(r"(?<=\.)\s+(?=[A-Z])", note) if any(added.match(c) for c in _CLAUSE.split(s))]
 
 
 def settle(art: dict):
@@ -298,7 +322,7 @@ def settle(art: dict):
     notes = art.get("notes") or []
     allnote = " ".join(notes)
     if OMISSIS.match(art.get("h") or "") and not any(c["t"] and not OMISSIS.match(c["t"]) for c in art["c"]):
-        rep = [n for n in notes if REPEALED.search(n)]
+        rep = [n for n in notes if says_repealed(n)]
         if rep:
             art["x"] = True
             art["note"] = " ".join(rep)
@@ -316,8 +340,7 @@ def settle(art: dict):
             continue
         if OMISSIS.match(c["t"]):
             n = c["n"].rstrip(".").strip()
-            rep = [s for s in re.split(r"(?<=\.)\s+", allnote)
-                   if n and re.search(r"\bcomm[ai]\b[^.]*\b" + re.escape(n) + r"\b[^.]*\babrogat(?!iv)", s, re.I)]
+            rep = comma_repealed(n, allnote) if n else []
             c["t"] = ""
             if rep:
                 c["x"] = True
@@ -329,7 +352,7 @@ def settle(art: dict):
         art["note"] = "; ".join(dict.fromkeys(c.get("note") or "; ".join(c.get("notes", [])) for c in art["c"]))
     elif not any(c["t"] for c in art["c"]):
         # no text and no "omissis" heading: the words live elsewhere (e.g. a statute replaced by deliberation)
-        rep = [n for n in notes if REPEALED.search(n)]
+        rep = [n for n in notes if says_repealed(n)]
         if rep:
             art["x"] = True
             art["note"] = " ".join(rep)
