@@ -1,4 +1,5 @@
 act,status,title
+costituzione:1947-12-27,live,Costituzione della Repubblica italiana
 decreto.del.presidente.del.consiglio.dei.ministri:1988-08-10;377,repealed,"Regolamentazione delle pronunce di compatibilita' ambientale di cui all'art. 6 della legge 8 luglio 1986, n. 349, recante istituzione del Ministero dell'ambiente e norme in materia di danno ambientale."
 decreto.del.presidente.del.consiglio.dei.ministri:1991-01-10;55,repealed,"Regolamento recante disposizioni per garantire omogeneita' di comportamenti delle stazioni committenti relativamente ai contenuti dei bandi, avvisi di gara e capitolati speciali, nonche' disposizioni per la qualificazione dei soggetti partecipanti alle gare per l'esecuzione di opere pubbliche."
 decreto.del.presidente.del.consiglio.dei.ministri:1994-09-16;716,repealed,Regolamento recante la disciplina della mobilita' dei dipendenti delle pubbliche amministrazioni.
@@ -4789,6 +4790,7 @@ legge.regionale.lazio:1998-10-26;46,live,Indennità dei componenti degli organi 
 legge.regionale.lazio:1998-10-30;47,live,Sistema statistico regionale - SISTAR Lazio
 legge.regionale.lazio:1998-11-10;49,repealed,Sostegno alle associazioni per la valorizzazione delle tradizioni dei cittadini di altre regioni d'Italia presenti nel territorio laziale.
 legge.regionale.lazio:1998-11-10;50,live,Assestamento del bilancio di previsione della Regione Lazio per l'anno finanziario 1998.
+legge.regionale.lazio:1998-11-18;51,live,Localizzazione delle sedi degli enti dipendenti e degli organi di controllo.
 legge.regionale.lazio:1998-12-11;53,live,"Organizzazione regionale della difesa del suolo in applicazione della legge 18 maggio 1989, n. 183"
 legge.regionale.lazio:1998-12-21;57,live,Variazione al bilancio di previsione della Regione Lazio per l'esercizio finanziario 1998.
 legge.regionale.lazio:1999-01-12;1,live,Autorizzazione all'esercizio provvisorio del bilancio per l'anno finanziario 1999
@@ -6943,6 +6945,7 @@ legge.regionale.piemonte:1995-02-23;24,live,Legge generale sui servizi di traspo
 legge.regionale.piemonte:1995-03-01;27,live,Disposizioni in materia di trattamento indennitario dei Consiglieri.
 legge.regionale.piemonte:1995-03-14;31,repealed,Istituzione di Ecomusei del Piemonte
 legge.regionale.piemonte:1995-03-14;35,repealed,"Individuazione, tutela e valorizzazione dei beni culturali architettonici nell'ambito comunale"
+legge.regionale.piemonte:1995-03-23;39,live,Criteri e disciplina delle nomine ed incarichi pubblici di competenza regionale e dei rapporti tra la Regione ed i soggetti nominati.
 legge.regionale.piemonte:1995-03-23;45,repealed,Impiego di detenuti in semiliberta' o ammessi al lavoro all'esterno per lavori socialmente utili a protezione dell'ambiente
 legge.regionale.piemonte:1995-03-28;46,repealed,Nuove norme per le assegnazioni e per la determinazione dei canoni degli alloggi di edilizia residenziale pubblica
 legge.regionale.piemonte:1995-04-03;48,repealed,Valorizzazione e promozione dell'associazionismo

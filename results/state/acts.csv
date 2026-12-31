@@ -1,4 +1,5 @@
 act,status,title
+costituzione:1947-12-27,live,Costituzione della Repubblica italiana
 "decreto.del.capo.del.governo,.primo.ministro.segretario.di.stato:1943-08-18;726",live,Accordi economici collettivi complementari per il regolamento dei rapporti fra produttori agricoli ed industriali esercenti macchine trebbiatrici. (043U0726)
 decreto.del.capo.del.governo:1936-01-28;123,live,Norme per il regolamento collettivo dei rapporti economici tra noleggiatori di pellicole cinematografiche ed esercenti di cinematografi. (036U0123)
 decreto.del.capo.del.governo:1937-08-07;2061,repealed,Tariffa nazionale delle prestazioni medico-chirurgiche stabilita dalla Corporazione delle professioni e delle arti. (037U2061)
@@ -4541,6 +4542,7 @@ decreto.del.presidente.della.repubblica:1987-10-14;641,live,Istituzione di un is
 decreto.del.presidente.della.repubblica:1987-10-14;642,live,Istituzione di un istituto professionale di Stato femminile in Cesena.
 decreto.del.presidente.della.repubblica:1987-10-14;646,live,Istituzione di un istituto professionale di Stato per il commercio in Cerveteri.
 decreto.del.presidente.della.repubblica:1987-11-19;511,live,"Norme di attuazione dello statuto speciale per il Trentino-Alto Adige in materia di promozione e orientamento dei consumi alimentari, rilevazione e controllo dei dati sul fabbisogno alimentare e repressione delle frodi sulla lavorazione e sul commercio dei prodotti agricoli."
+decreto.del.presidente.della.repubblica:1987-11-19;526,live,"Estensione alla regione Trentino-Alto Adige ed alle province autonome di Trento e Bolzano delle disposizioni del decreto del Presidente della Repubblica 24 luglio 1977, n. 616."
 decreto.del.presidente.della.repubblica:1987-11-19;527,live,Norme di attuazione dello statuto speciale per il Trentino-Alto Adige in materia di comunicazioni e trasporti di interesse provinciale.
 decreto.del.presidente.della.repubblica:1987-12-03;493,live,"Modificazioni, delle aliquote dell'imposta di fabbricazione su alcuni prodotti petroliferi."
 decreto.del.presidente.della.repubblica:1987-12-05;551,repealed,"Adeguamento della disciplina dei dirigenti del parastato a quella dei dirigenti delle amministrazioni statali, ai sensi dell'art. 2, terzo comma, della legge 8 marzo 1985, n. 72."
@@ -7504,6 +7506,7 @@ decreto.legislativo:1996-11-25;624,live,Attuazione della direttiva 92/91/CEE rel
 decreto.legislativo:1996-11-25;625,live,"Attuazione della direttiva 94/22/CEE relativa alle condizioni di rilascio e di esercizio delle autorizzazioni alla prospezione, ricerca e coltivazione di idrocarburi."
 decreto.legislativo:1996-11-25;645,repealed,"Recepimento della direttiva 92/85/CEE concernente il miglioramento della sicurezza e della salute sul lavoro delle lavoratrici gestanti, puerpere o in periodo di allattamento."
 decreto.legislativo:1997-01-02;7,repealed,Recepimento della direttiva 93/15/CEE relativa all'armonizzazione delle disposizioni in materia di immissione sul mercato e controllo degli esplosivi per uso civile.
+decreto.legislativo:1997-01-02;9,live,Norme di attuazione dello statuto speciale per la regione FriuliVenezia Giulia in materia di ordinamento degli enti locali e delle relative circoscrizioni.
 decreto.legislativo:1997-02-03;52,live,"Attuazione della direttiva 92/32/CEE concernente classificazione, imballaggio ed etichettatura delle sostanze pericolose."
 decreto.legislativo:1997-02-05;22,repealed,"Attuazione delle direttive 91/156/CEE sui rifiuti, 91/689/CEE sui rifiuti pericolosi e 94/62/CE sugli imballaggi e sui rifiuti di imballaggio."
 decreto.legislativo:1997-02-18;44,repealed,"Attuazione direttiva 93/39/CEE, che modifica le direttive 65/65/CEE, 75/318/CEE e 75/319/CEE relative ai medicinali."
@@ -12589,6 +12592,15 @@ legge:1971-05-11;390,live,"Modifiche ed integrazioni alla legge 4 gennaio 1968, 
 legge:1971-05-14;271,live,Proroga a favore dell'UNIRE dell'abbuono sui diritti erariali accertati sulle scommesse che hanno luogo nelle corse dei cavalli e riduzione dell'aliquota di tributo sulle scommesse accettate in occasione delle corse dei cani.
 legge:1971-05-19;367,repealed,Conversione al 6 per cento delle obbligazioni opere pubbliche in circolazione a tasso inferiore e istituzione di un diritto di contingenza sui mutui concessi dalle sezioni autonome per il finanziamento di opere pubbliche e impianti di pubblica utilita'.
 legge:1971-05-19;403,live,Nuove norme sulla professione e sul collocamento dei massaggiatori e massofisioterapisti ciechi.
+legge:1971-05-22;340,live,"Approvazione, ai sensi dell'articolo 123, comma secondo, della Costituzione, dello Statuto della Regione Veneto."
+legge:1971-05-22;342,live,"Approvazione, ai sensi dell'articolo 123, comma secondo, della Costituzione, dello Statuto della Regione Emilia-Romagna."
+legge:1971-05-22;343,live,"Approvazione, ai sensi dell'articolo 123, comma secondo, della Costituzione, dello Statuto della Regione Toscana."
+legge:1971-05-22;344,live,"Approvazione, ai sensi dell'articolo 123, comma secondo, della Costituzione, dello Statuto della Regione Umbria."
+legge:1971-05-22;345,live,"Approvazione, ai sensi dell'articolo 123, comma secondo, della Costituzione, dello Statuto della Regione Marche."
+legge:1971-05-22;346,live,"Approvazione, ai sensi dell'articolo 123, comma secondo, della Costituzione, dello Statuto della Regione Lazio."
+legge:1971-05-22;347,live,"Approvazione, ai sensi dell'articolo 123, comma secondo, della Costituzione, dello Statuto della Regione Molise."
+legge:1971-05-22;349,live,"Approvazione, ai sensi dell'articolo 123, comma secondo, della Costituzione, dello Statuto della Regione Puglia."
+legge:1971-05-22;350,live,"Approvazione, ai sensi dell'articolo 123, comma secondo, della Costituzione, dello Statuto della Regione Basilicata."
 legge:1971-06-01;291,live,Provvedimenti per l'accelerazione di procedure in materia di opere pubbliche e in materia urbanistica e per la incentivazione dell'attivita' edilizia.
 legge:1971-06-01;436,live,Nuove norme in materia di contabilita' per le istituzioni pubbliche di assistenza e beneficenza.
 legge:1971-06-03;404,live,Modifiche alle norme sui sussidi agli hanseniani e familiari a carico.
@@ -12600,9 +12612,11 @@ legge:1971-06-24;507,live,Aumento del capitale della Banca nazionale del lavoro.
 legge:1971-07-04;601,live,Disposizioni in materia di mutui per la realizzazione di opere di viabilita' comunale e provinciale.
 legge:1971-07-19;565,repealed,Riordinamento dell'Opera nazionale di assistenza all'infanzia delle regioni di confine (ONAIRC).
 legge:1971-07-19;581,live,Proroga della gestione del servizio di tesoreria statale.
+legge:1971-07-22;480,live,"Approvazione, ai sensi dell'articolo 123, comma secondo, della Costituzione, dello Statuto della regione Abruzzo."
 legge:1971-07-22;536,repealed,Norme in materia di avanzamento di ufficiali sottufficiali in particolari situazioni.
 legge:1971-07-25;545,live,Norme sul riordinamento delle circoscrizioni territoriali delle Conservatorie dei registri immobiliari e disposizioni connesse.
 legge:1971-07-25;568,live,"Norme integrative del decreto-legge 28 agosto 1970, numero 622, convertito, con modificazioni, nella legge 19 ottobre 1970, n. 744, e nuove provvidenze in favore dei profughi e rimpatriati."
+legge:1971-07-28;519,live,"Approvazione, ai sensi dell'articolo 123, comma secondo, della Costituzione, dello Statuto della regione Calabria."
 legge:1971-07-28;546,live,Organici dei sottufficiali e dei militari di truppa della guardia di finanza.
 legge:1971-07-28;576,repealed,"Integrazioni e modifiche alla legge 2 aprile 1968, n. 516, concernente l'autorizzazione alla concessione di mutui allo Istituto autonomo per le case popolari della provincia di Messina."
 legge:1971-07-28;585,live,Nuove provvidenze in materia di pensioni di guerra.
@@ -13778,6 +13792,7 @@ legge:1990-10-15;295,repeal-listed,"Modifiche ed integrazioni all'articolo 3 del
 legge:1990-10-20;302,live,Norme a favore delle vittime del terrorismo e della criminalita' organizzata.
 legge:1990-11-05;329,live,"Ratifica ed esecuzione della convenzione tra il Governo della Repubblica italiana e il Governo del Regno Unito di Gran Bretagna e d'Irlanda del Nord per evitare le doppie imposizioni e prevenire le evasioni fiscali in materia di imposte sul reddito, con scambio di note, fatta a Pallanza il 21 ottobr"
 legge:1990-11-06;323,live,"Estensione dei benefici previsti dalla legge 8 agosto 1980, n. 434, a favore di altre categorie di partigiani combattenti e degli internati militari in Germania."
+legge:1990-11-09;336,live,"Approvazione, ai sensi dell'articolo 123, secondo comma, della Costituzione, dello statuto della regione Emilia-Romagna."
 legge:1990-11-19;341,live,Riforma degli ordinamenti didattici universitari.
 legge:1990-11-22;354,live,Istituzione della commissione di indagine sulla poverta' e sull'emarginazione.
 legge:1990-11-24;365,live,Rendiconto generale dell'Amministrazione dello Stato per l'esercizio finanziario 1989.
@@ -13893,6 +13908,7 @@ legge:1992-01-15;21,live,Legge quadro per il trasporto di persone mediante autos
 legge:1992-01-20;57,live,Istituzione della scuola di restauro presso l'opificio delle pietre dure di Firenze.
 legge:1992-01-23;32,live,"Disposizioni in ordine alla ricostruzione nei territori di cui al testo unico delle leggi per gli interventi nei territori della Campania, Basilicata, Puglia e Calabria colpiti dagli eventi sismici del novembre 1980, del febbraio 1981 e del marzo 1982, approvato con decreto legislativo 30 marzo 1990"
 legge:1992-01-23;34,repealed,Proroga e rifinanziamento di disposizioni di legge concernenti la ricostruzione dei territori del Friuli colpiti dal terremoto del 1976.
+legge:1992-01-23;44,live,"Approvazione, ai sensi dell'articolo 123, secondo comma, della Costituzione, dello statuto della regione Umbria."
 legge:1992-01-31;138,live,Disposizioni urgenti per assicurare la funzionalita' del Comitato olimpico nazionale italiano (CONI).
 legge:1992-01-31;59,live,Nuove norme in materia di societa' cooperative.
 legge:1992-01-31;64,repealed,Norme sugli organi del servizio della leva militare.
