@@ -376,6 +376,26 @@ def test_gu_regulation_after_a_quotation_never_closed():
     assert arts[3]["c"][0]["t"].endswith("Art. 6.\n1. Citato.\"")
 
 
+def test_the_repeal_note_of_a_law_of_calabria_runs_to_its_own_bracket():
+    import calabria
+    m = calabria.MARK
+    note = lambda *lines: calabria.repeal_note("\n".join(("Legge regionale 14 luglio 2003, n. 10", *lines, "TITOLO I")))  # noqa: E731
+    # "lettera a)" has a bracket of its own, and the act was lost with what follows it (l.r. 10/2003)
+    assert note("(Legge abrogata dall’art. 83, comma 1, lettera a), l.r. 24 maggio 2023, n. 22)") == (
+        "Legge abrogata dall’art. 83, comma 1, lettera a), l.r. 24 maggio 2023, n. 22")
+    # a note on several lines, with an exception (l.r. 9/1992), and one with a full stop after the bracket (l.r. 4/1997)
+    assert note("(Legge abrogata dall’art. 3, comma 1, l.r. 10 agosto 2011, n. 28, in relazione all’allegato B, n. 6),",
+                "della stessa legge, ad eccezione dell’art. 5, comma 5)").endswith("ad eccezione dell’art. 5, comma 5")
+    assert note("(Legge abrogata dall’art. 30, comma 1, della l.r. 24 febbraio 2023, n. 9).").endswith("n. 9")
+    # the bracket that nothing closes: the full stop at the end of the line does (l.r. 26/1975)
+    assert note("(Legge abrogata dall’art. 38, comma 1, lettera a), l.r. 10 agosto 2023, n. 39.").endswith("n. 39.")
+    # its digits in small type, which are read as footnote marks everywhere else (l.r. 33/2004); a mark after the note is one
+    small = f"(Legge abrogata dall’art. {m}3{m}1, comma {m}1, numero {m}2), della L.R. {m}6 novembre {m}2{m}0{m}1{m}2, n. {m}5{m}4)"
+    assert note(small) == "Legge abrogata dall’art. 31, comma 1, numero 2), della L.R. 6 novembre 2012, n. 54"
+    assert note(f"(Legge abrogata dall’art. 5 della L.R. 30 marzo 2001, n. 6){m}1").endswith("n. 6")
+    assert note("(Testo coordinato con le modifiche di cui alla L.R. 24 maggio 1999, n. 14)") == ""
+
+
 def test_calabria_act_in_one_block():
     import calabria
     text = ("REGOLAMENTO REGIONALE 23 marzo 2010, n. 3\nTitolo\nLA GIUNTA REGIONALE\nHA APPROVATO\n"

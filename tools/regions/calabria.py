@@ -410,6 +410,21 @@ def marks_out(s):
     return t, nums
 
 
+# "(Legge abrogata dall'art. 83, comma 1, lettera a), l.r. 24 maggio 2023, n. 22)": to the bracket at the end of a line, or to the full stop of a
+# note that no bracket closes
+_REPEALED = re.compile(r"\(\s*Legge\s+abrogata.*?(?:\)\.?|(?<=\d)\.)\s*(?:\n|$)", re.I | re.S)
+
+
+def repeal_note(head: str) -> str:
+    """The note on the repeal of the law, from the lines that stand before its articles; "" for none. A note in small type has only digits that look
+    like footnote marks: they are its own (l.r. 17/1990, 33/2004)."""
+    for text in (marks_out(head)[0], head.replace(MARK, "")):
+        m = _REPEALED.search(sc.clean_space(text))
+        if m and re.search(r"\d", m[0]):
+            return re.sub(r"\)\.?$", "", m[0].strip()).strip("( ")
+    return ""
+
+
 def generic_marks(s):
     """"\ue0001\ue0002" (a mark on each digit) -> "\ue00012\ue001" (southcommon.pull_marks)."""
     return re.sub(f"((?:{MARK}\\d)+)", lambda m: "\ue000" + m.group(0).replace(MARK, "") + "\ue001", s)
@@ -567,10 +582,8 @@ def parse(args):
                 cm = re.search(r"testo\s+coordinato[^)]*\)", headtxt, re.I | re.S)
                 amend_dates = [d for d in (sc.it_date(x) for x in re.findall(
                     r"\d{1,2}\s*[°º]?\s+[a-z]+\s+\d{4}", cm.group(0) if cm else "", re.I)) if d]
-                ab = re.search(r"\(\s*Legge\s+abrogata[^)]*\)", headtxt, re.I)
-                if ab:
-                    note = ab.group(0).strip("() ")
-                elif status == "repealed":
+                note = repeal_note("\n".join(head))
+                if not note and status == "repealed":
                     note = next((v for v in notes.values() if re.search(r"abrogat", v, re.I)), "abrogata (lista open data: TESTO=abrogato)")
                 parts = [{"name": "", "articles": arts}]
                 if gone:
