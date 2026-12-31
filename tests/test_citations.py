@@ -200,7 +200,7 @@ def test_the_page_gives_the_counts_and_the_sample():
         {"corpus": "regions", "reading": "right"}]}
     recall = {"read": "31 December 2026", "seed": 7, "pieces": [
         {"corpus": "state", "citing": DL1, "article": "2", "comma": "1", "from": 0,
-         "cites": [{"act": L400, "article": "17"}, {"act": L241, "article": "", "why": "no link"}]}]}
+         "cites": [{"act": L400, "article": "17"}, {"act": L241, "article": "", "why": "form"}]}]}
     page = C.page(made, readings, recall)
     assert "| state law, an article | 1 | 1 | 100%" in page and "| state law, a whole act | 1 | 0 | 0%" in page
     assert "has not been measured" not in page

@@ -66,7 +66,7 @@ python3 -I tools/regions/region_report.py --write            # the numbers in do
 ```sh
 python3 -I tools/citations.py             # results/citations/ and docs/citations.md, from the references of both
 python3 -I tools/citations.py --draw 100  # the rows of the sample to read (data/citations-sample.json)
-python3 -I tools/recall.py --draw 90      # the pieces of the texts to read (data/citations-recall.json)
+python3 -I tools/recall.py --draw 270     # the pieces of the texts to read (data/citations-recall.json)
 ```
 
 ## The front page and the tests
