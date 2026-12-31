@@ -144,7 +144,9 @@ def repeal_lines(a: dict) -> list:
     return [(d, re.sub(r"\s+", " ", words.replace("((", " ").replace("))", " ")).strip(" ().")) for d, words in out]
 
 
-def article_map(articles: list) -> dict:
+def article_map(articles: list, said=lambda c: c.get("t") or "") -> dict:
+    """The articles of a part by designation: (repealed, commi, note, notes of its commi). said gives the words on the repeal of
+    a repealed comma: here they stand in the place of its text."""
     out = {}
     for a in articles:
         d = a.get("d")
@@ -169,7 +171,7 @@ def article_map(articles: list) -> dict:
                     live_seen.add(cd)
                 commi[cd] = commi.get(cd, True) and bool(c.get("x"))  # a live duplicate wins
                 if c.get("x"):
-                    cnotes[cd] = _cut(re.sub(r"\s+", " ", c.get("t") or "").strip(" ()"))
+                    cnotes[cd] = _cut(re.sub(r"\s+", " ", said(c)).strip(" ()"))
         rep, note = bool(a.get("x")), ""
         if rep:
             note, lines = _cut(a.get("note") or ""), repeal_lines(a)
