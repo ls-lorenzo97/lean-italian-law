@@ -1,7 +1,7 @@
 """Puglia: "Bussola Normativa", the Consiglio regionale's banca dati of leggi and regolamenti.
 
   python3 -I tools/regions/puglia.py fetch      # search every year, then every act's latest text
-  python3 -I tools/regions/puglia.py burp       # BURP dates where the record's Anno and Data disagree
+  python3 -I tools/regions/puglia.py burp       # the day of each act in the BURP, where the record has another
   python3 -I tools/regions/puglia.py convert    # -> data/model/regions/puglia.jsonl.gz
 
 Source: https://bussolanormativa.consiglio.puglia.it/public/Leges/
@@ -12,11 +12,12 @@ Source: https://bussolanormativa.consiglio.puglia.it/public/Leges/
           link and the text, with one anchor per article (<a class="articolo" name="art1">).
 The site says "La presente Banca Dati non riveste carattere di ufficialità" and states no licence.
 
-A few records give a "Data" whose year is not the record's "Anno" (L.R. 2020 n. 35 has Data
-01/01/2021, and its page heading reads "1 gennaio 2020"). For those only, the step "burp" reads
-the head of the act in the official Bollettino (the PDF the record links to, through the
-poppler tool pdftotext) and keeps it in puglia_burp_dates.json, which is in the repository so
-that "convert" needs nothing but the standard library.
+The record's "Data" is often not the day of the act: it is that of the bulletin, or of the entry
+into force (L.R. 38/2016 is of 12 December, Data says the 14th), and a few times it is not even in
+the record's "Anno" (L.R. 2020 n. 35 has Data 01/01/2021). The step "burp" reads the head of each
+act in the official Bollettino (the PDF the record links to, through the poppler tool pdftotext)
+and keeps in puglia_burp_dates.json the acts for which it gives another day. The file is in the
+repository, so that "convert" needs nothing but the standard library.
 """
 import argparse
 import html as htmlmod
@@ -28,6 +29,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import cs_common as C  # noqa: E402
+from regions.region_keys import with_key  # noqa: E402
 
 REGION = "puglia"
 BASE = "https://bussolanormativa.consiglio.puglia.it/public/Leges/"
@@ -35,6 +37,7 @@ ACT = BASE + "LeggeNavscroll.aspx?id={id}"
 FIRST_YEAR, LAST_YEAR = 1972, 2026
 P = "ctl00$ContentPlaceHolder1$"
 BURP_DATES = os.path.join(HERE, "puglia_burp_dates.json")
+BURP_SITE = "burp.regione.puglia.it"
 
 
 def hidden(t: str) -> dict:
@@ -363,24 +366,21 @@ def law_gone(notes: list, number: str, date: str) -> list:
     return out
 
 
-def _conflicts(raw: str, index: dict):
-    """(id, parsed act) of the records whose Data is not in their Anno."""
-    for aid in sorted(index, key=int):
-        path = os.path.join(raw, "acts", f"{aid}.html")
-        if not os.path.exists(path):
-            continue
-        with open(path, "rb") as f:
-            p = parse_act(f.read())
-        date = C.it_date(p["meta"]["Data"]) or ""
-        if p["meta"]["Anno"].strip() and date and not date.startswith(p["meta"]["Anno"].strip()):
-            yield aid, p
+_BURP_HEAD = re.compile(r"(LEGGE(?=\s+REGIONALE)|REGOLAMENTO)(?:\s+REGIONALE)?,?\s+(\d{1,2})\s*[°º]?\s*([a-zA-Z]+)\s+(\d{4})\s*,?\s*n\.\s*(\d+)", re.I)
 
 
-_BURP_HEAD = re.compile(r"(LEGGE|REGOLAMENTO)\s+REGIONALE\s+(\d{1,2})\s*[°º]?\s+([a-zA-Z]+)\s+(\d{4})\s*,?\s*n\.\s*(\d+)", re.I)
+def burp_day(text: str, kind: str, number: str, year: str):
+    """(day, heading) of the act as the BURP prints it at its head, or None if these pages do not have it."""
+    for m in _BURP_HEAD.finditer(text):
+        day = C.it_date(" ".join(m.group(2, 3, 4)))
+        if day and m.group(5) == str(number) and m.group(4) == str(year) and kind.startswith(m.group(1).lower()):
+            return day, " ".join(m.group(0).split())
+    return None
 
 
 def burp(args):
-    """The date of each conflicting record as the BURP prints it at the head of the act."""
+    """The day of each act as the BURP prints it at the head of the act. puglia_burp_dates.json keeps the
+    records it does not agree with, and those whose Data is not in their Anno."""
     import hashlib
     import shutil
     import subprocess
@@ -391,25 +391,41 @@ def burp(args):
         index = json.load(f)
     http = C.Http(REGION)
     out = {}
-    for aid, p in _conflicts(raw, index):
-        number = p["meta"]["Numero"] or index[aid]["number"]
+    for aid in sorted(index, key=int):
+        path = os.path.join(raw, "acts", f"{aid}.html")
+        if not os.path.exists(path):
+            continue
+        with open(path, "rb") as f:
+            p = parse_act(f.read())
+        number, anno = p["meta"]["Numero"] or index[aid]["number"], p["meta"]["Anno"].strip()
+        data = C.it_date(p["meta"]["Data"]) or ""
+        conflict = bool(anno and data and not data.startswith(anno))
         entry = {"anno": p["meta"]["Anno"], "data": p["meta"]["Data"], "number": number, "burp": p["burp"]}
-        if not p["burp"]:
-            out[aid] = {**entry, "date": "", "problem": "no BURP link"}
+        if BURP_SITE not in p["burp"]:  # the site has no link, or one to the scanned issues of the seventies
+            if conflict:
+                out[aid] = {**entry, "date": "", "problem": "no BURP link"}
             continue
         pdf = http.cached(f"burp/{aid}.pdf", p["burp"])
-        path = os.path.join(raw, "burp", f"{aid}.pdf")
-        text = subprocess.run(["pdftotext", "-l", "3", path, "-"], capture_output=True, text=True, check=True).stdout
-        heads = [m for m in _BURP_HEAD.finditer(text) if m.group(5) == str(number)]
-        date = C.it_date(" ".join(heads[0].group(2, 3, 4))) if heads else ""
-        out[aid] = {**entry, "date": date or "", "head": " ".join(heads[0].group(0).split()) if heads else "",
-                    "sha256": hashlib.sha256(pdf).hexdigest()}
-        if not date:
-            out[aid]["problem"] = "no act head with this number in the first pages of the BURP"
-        print(aid, out[aid].get("head") or out[aid].get("problem"))
+        text = subprocess.run(["pdftotext", "-l", "4", "-layout", os.path.join(raw, "burp", f"{aid}.pdf"), "-"],
+                              capture_output=True, text=True, check=True).stdout
+        kind = "regolamento.regionale" if index[aid]["kind"].lower().startswith("regol") else "legge.regionale"
+        day, head = burp_day(text, kind, number, anno or data[:4]) or ("", "")
+        if conflict or (day and day != data):
+            out[aid] = {**entry, "date": day, "head": head, "sha256": hashlib.sha256(pdf).hexdigest()}
+            if not day:
+                out[aid]["problem"] = "no act head with this number in the first pages of the BURP"
+            print(aid, head or out[aid].get("problem"))
     with open(BURP_DATES, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
+
+
+def under_burp_day(law: dict, entry: dict) -> dict:
+    """The act under the day that the BURP prints, if the record gives another."""
+    if not entry.get("date") or str(entry.get("number")) != str(law["number"]) or entry["date"] == law["date"]:
+        return law
+    key = law["key"].replace(f":{law['date']};", f":{entry['date']};", 1)
+    return {**with_key(law, key), "date_source": "BURP: " + entry["head"]}
 
 
 def convert(args):
@@ -461,16 +477,13 @@ def convert(args):
         if p["meta"]["Anno"].strip() and not date.startswith(p["meta"]["Anno"].strip()):
             # the record's year and date disagree (Anno 2020, Data 01/01/2021): the date is the
             # one the BURP prints at the head of the act; without it the record's Data stays
-            law = laws[-1]
-            law["date_conflict"] = f"Anno {p['meta']['Anno']}, Data {p['meta']['Data']}"
+            laws[-1]["date_conflict"] = f"Anno {p['meta']['Anno']}, Data {p['meta']['Data']}"
             fixed = burp_dates.get(aid, {})
-            if fixed.get("date") and str(fixed.get("number")) == str(number):
-                law["date"], law["date_source"] = fixed["date"], "BURP: " + fixed["head"]
-                law["key"] = C.law_key(kind, REGION, law["date"], number)
-                problems.append({"id": aid, "problem": f"date_conflict: {law['date_conflict']}; "
-                                                       f"date from the BURP, {fixed['head']}"})
-            else:
-                problems.append({"id": aid, "problem": "date_conflict: " + law["date_conflict"] + "; kept as given"})
+            problems.append({"id": aid, "problem": "date_conflict: " + laws[-1]["date_conflict"] + (
+                f"; date from the BURP, {fixed['head']}" if fixed.get("date") else "; kept as given")})
+        # elsewhere too the record often has the day of the bulletin, or a later one (l.r. 38/2016 is of 12
+        # December, the record says the 14th): the day is the one that the BURP prints at the head of the act
+        laws[-1] = under_burp_day(laws[-1], burp_dates.get(aid, {}))
         if title_m and C.it_date(title_m.group(1)) and C.it_date(title_m.group(1)) != date:
             laws[-1]["date_in_text"] = C.it_date(title_m.group(1))
     # one law listed twice (two "Vigente" pages): keep the page with text, else the later id

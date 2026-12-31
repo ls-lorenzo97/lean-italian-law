@@ -244,3 +244,8 @@ def test_who_cites_a_statute(words, key):
 def test_who_cites_a_statute_that_no_table_has():
     with pytest.raises(SystemExit, match="no act in the table has this name"):
         W.find_act("Statuto della Regione Veneto", set(ACTS))
+
+
+def test_the_statute_of_lombardia_is_of_30_august_2008():
+    assert statutes.in_force("lombardia", "2008-07-01") is None
+    assert statutes.in_force("lombardia", "2008-09-01") == "legge.statutaria.regionale.lombardia:2008-08-30;1"

@@ -429,7 +429,7 @@ _PREP_ONLY = re.compile(r"^\s*(?:(?:del|dello|della|delle|dei|degli|di|al|allo|a
 _WORDSTART = re.compile(r"(?<![\w'’])\S")
 _CONTEXT_HIST = re.compile(
     r"\babrogat[oaie]\b|\babrogar[ei]\b|\babrogando\b|\babrog(?:a|ano|ava|avano)\b|\bnon\s+convertit[oaie]\b|\bsoppress[oaie]\b|\bprevigent[ei]\b|\babolit[oaie]\b|\babrogazione\b|\bpregress[oaie]\b"
-    r"|\bnel(?:la)?\s+(?:testo|formulazione|versione)\s+(?:vigente\s+)?(?:anteriore|precedente|previgente|originari)"
+    r"|\bnel(?:la)?\s+(?:testo|formulazione|versione)\s+(?:(?:vigente\s+)?(?:anteriore|precedente|previgente|originari)|operante\s+prima)"
     r"|\b(?:vigente|in\s+vigore)\s+(?:prima|fino|anteriormente|alla\s+data)"
     r"|\bgi[aà]'?\s+(?:previst|disciplinat|contenut|recat)", re.I)
 def sentence_start(t: str, at: int) -> int:

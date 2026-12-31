@@ -110,7 +110,6 @@ decreto.del.presidente.della.repubblica:1987-05-13;268,repealed,"Norme risultant
 decreto.del.presidente.della.repubblica:1988-01-28;43,repealed,"Istituzione del Servizio di riscossione dei tributi e di altre entrate dello Stato e di altri enti pubblici, ai sensi dell'art. 1, comma 1, della legge 4 ottobre 1986, n. 657."
 decreto.del.presidente.della.repubblica:1988-05-17;175,live,"Attuazione della direttiva CEE n. 82/501, relativa ai rischi di incidenti rilevanti connessi con determinate attivita' industriali, ai sensi della legge 16 aprile 1987, n. 183."
 decreto.del.presidente.della.repubblica:1988-05-24;236,live,"Attuazione della direttiva CEE n. 80/778 concernente la qualita' delle acque destinate al consumo umano, ai sensi dell'art. 15 della legge 16 aprile 1987, n. 183."
-decreto.del.presidente.della.repubblica:1988-07-15;405,live,Norme di attuazione dello statuto speciale per la regione Trentino-Alto Adige in materia di ordinamento scolastico in provincia di Trento.
 decreto.del.presidente.della.repubblica:1988-08-05;404,repealed,"Regolamento di attuazione della legge 25 marzo 1985, n. 106, concernente la disciplina del volo da diporto o sportivo."
 decreto.del.presidente.della.repubblica:1988-09-22;447,live,Approvazione del codice di procedura penale.
 decreto.del.presidente.della.repubblica:1989-05-30;223,live,Approvazione del nuovo regolamento anagrafico della popolazione residente.
@@ -240,7 +239,6 @@ decreto.legge:1988-11-28;511,live,Disposizioni urgenti in materia di finanza reg
 decreto.legge:1988-12-12;526,repealed,"Disposizioni per il differimento al 1° gennaio 1990 del termine di entrata in funzione del servizio centrale della riscossione dei tributi, nonche' per assicurare la riscossione delle imposte dirette nell'anno 1989."
 decreto.legge:1989-03-02;65,live,Disposizioni in materia di finanza pubblica.
 decreto.legge:1989-03-02;66,live,Disposizioni urgenti in materia di autonomia impositiva degli enti locali e di finanza locale.
-decreto.legge:1989-07-10;249,lapsed,Norme in materia di reclutamento del personale della scuola.
 decreto.legge:1989-12-28;415,live,"Norme urgenti in materia di finanza locale e di rapporti finanziari tra lo Stato e le regioni, nonche' disposizioni varie."
 decreto.legge:1989-12-30;416,live,"Norme urgenti in materia di asilo politico, di ingresso e soggiorno dei cittadini extracomunitari e di regolarizzazione dei cittadini extracomunitari ed apolidi gia' presenti nel territorio dello Stato."
 decreto.legge:1990-06-28;167,live,"Rilevazione a fini fiscali di taluni trasferimenti da e per l'estero di denaro, titoli e valori."
@@ -787,7 +785,6 @@ legge.provinciale.provincia.bolzano:1988-12-07;54,,Modifiche all'ordinamento del
 legge.provinciale.provincia.bolzano:1988-12-14;57,,La disciplina e lo sviluppo dell'agriturismo.
 legge.provinciale.provincia.bolzano:1988-12-14;58,,Norme in materie di esercizi pubblici.
 legge.provinciale.provincia.bolzano:1989-08-17;5,,Mutui per l'impiantistica sportiva ai comuni tramite la Cassa depositi e prestiti.
-legge.provinciale.provincia.bolzano:1989-08-28;6,,Organizzazione amministrativa provinciale in materia di istruzione.
 legge.provinciale.provincia.bolzano:1990-02-27;3,,Disposizioni per la formazione del bilancio di previsione per l'anno finanziario 1990 e per il triennio 1990-1992 (legge finanziaria 1990).
 legge.provinciale.provincia.bolzano:1990-03-13;6,,Nuove norme sulla contrattazione.
 legge.provinciale.provincia.bolzano:1999-12-14;10,,Disposizioni urgenti nel settore dell'agricoltura
@@ -1518,9 +1515,9 @@ legge.regionale.abruzzo:2016-07-20;22,,"Disciplina in materia di sagra tipica de
 legge.regionale.abruzzo:2016-08-23;27,,"Disposizioni in materia di Protezione Civile, iniziative a supporto del risanamento dell'ATER di Chieti, norme per l'efficientamento logistico delle societa' in house providing e degli enti e agenzie di cui agli articoli 55 e 56 dello Statuto e disposizioni inerenti il Fondo Sociale Europeo."
 legge.regionale.abruzzo:2016-08-30;30,,"Adeguamento dell'ordinamento regionale agli obblighi derivanti dall'appartenenza dell'Italia all'Unione Europea. Disposizioni per l'adeguamento della legge regionale 10 novembre 2014, n. 39 in materia di procedure d'infrazione e aiuti di Stato, per l'attuazione della direttiva 2014/64/UE, della dire"
 legge.regionale.abruzzo:2020-06-16;14,,"Disposizioni contabili per la gestione del bilancio 2020/2022, modifiche ed integrazioni a leggi regionali ed ulteriori disposizioni urgenti ed indifferibili."
+legge.regionale.abruzzo:2020-12-07;37,,Interventi per la prevenzione e il trattamento delle dipendenze patologiche ed altre disposizioni.
 legge.regionale.abruzzo:2021-04-23;8,,Esternalizzazione del servizio gestione degli archivi dei Geni Civili regionali e ulteriori disposizioni.
 legge.regionale.abruzzo:2021-11-03;21,,Disposizioni per fronteggiare l'aumento dei prezzi dei materiali nei contratti pubblici regionali.
-legge.regionale.abruzzo:2021-12-07;37,,Interventi per la prevenzione e il trattamento delle dipendenze patologiche ed altre disposizioni.
 legge.regionale.abruzzo:2022-07-14;12,,Istituzione del Registro Tumori della Regione Abruzzo.
 legge.regionale.abruzzo:2023-04-05;19,,Norme in materia di gestione dei corsi d'acqua e di interventi di manutenzione fluviale a compensazione.
 legge.regionale.abruzzo:2023-06-05;23,,"Definizione agevolata carichi affidati all'Agente della riscossione relativamente alla tassa automobilistica dovuta dai cittadini residenti nel c.d. «cratere», con riguardo alle annualita' di imposta 2009 e 2010 e ulteriori disposizioni urgenti."
@@ -1694,6 +1691,7 @@ legge.regionale.basilicata:1984-06-21;14,live,AUTORIZZAZIONE ACQUISTO IMMOBILE D
 legge.regionale.basilicata:1984-06-21;16,live,"RIFINANZIAMENTO DELLA L.R. 22 DICEMBRE 1980, N. 56 E SUCCESSIVE MODIFICAZIONI SUI MIGLIORAMENTI FONDIARI"
 legge.regionale.basilicata:1984-08-14;26,live,"MODIFICHE ED INTEGRAZIONI ALLA L.R. 18 DICEMBRE 1981, N. 54, L.R. 16 NOVEMBRE 1982, N. 36 E ALLA L.R. 6 GENNAIO 1983, N. 1 IN MATERIA DI PREVENZIONE, IGIENE E SANITÀ PUBBLICA"
 legge.regionale.basilicata:1984-08-18;28,live,NORME ATTUATIVE DELLE DISPOSIZIONI CONTENUTE NELLA LEGGE 29/ 5/ 1982 N. 308 IN MATERIA DI CONTENIMENTO DI CONSUMI ENERGETICI
+legge.regionale.basilicata:1984-09-01;30,live,ISTITUZIONE DELLA SOCIETÀ CONSORTILE METAPONTUM AGROBIOS S.R.L.
 legge.regionale.basilicata:1984-09-01;31,live,MODIFICHE ED INTEGRAZIONI ALLE LL.RR. 7 SETTEMBRE 1981 N. 37 E 5 LUGLIO 1983 N. 18
 legge.regionale.basilicata:1984-09-01;32,repealed,"INTEGRAZIONI E MODIFICAZIONI ALLA LEGGE REGIONALE 31/1/1975, N. 17 CONCERNENTE INTERVENTI PER L' AVVIAMENTO ED IL SOSTEGNO DELLA COOPERATIVA AGRICOLA"
 legge.regionale.basilicata:1984-10-30;33,live,"NORME PER LA CLASSIFICAZIONE, LA MANUTENZIONE E LA SISTEMAZIONE DI STRADE PROVINCIALI"
@@ -1716,6 +1714,7 @@ legge.regionale.basilicata:1985-04-13;19,live,PROVVIDENZE REGIONALI PER IL RAFFO
 legge.regionale.basilicata:1985-04-17;20,repealed,PARTECIPAZIONE DELLA REGIONE BASILICATA AL CONSORZIO LUCANO UNIVERSITARIO
 legge.regionale.basilicata:1985-04-26;24,live,"INTEGRAZIONE E RIFINANZIAMENTO DELLA LEGGE REGIONALE 4-5-1973, N. 9 RECANTE NORME PER LA CONCESSIONE DI CONTRIBUTI PER OPERE DI PERTINENZA DEGLI ENTI LOCALI"
 legge.regionale.basilicata:1985-08-29;32,repealed,"INTERVENTI STRAORDINARI DI SOSTEGNO ALL'OCCUPAZIONE GIOVANILE CON PARTICOLARE RIFERIMENTO ALLA PROMOZIONE DI UNA NUOVA IMPRENDITORIALITÀ, ALLO SVILUPPO DEL TERZIARIO QUALIFICATO ED ALLA ELEVAZIONE DELLA QUALITÀ DELLA VITA (1) (2)"
+legge.regionale.basilicata:1985-11-22;33,live,PIANO QUINQUENNALE DI SVILUPPO SOCIO-ECONOMICO DELLA COMUNITÀ MONTANA DEL LAGONEGRESE PER IL PERIODO 1983-1987
 legge.regionale.basilicata:1985-12-30;34,repealed,"PROROGA TERMINE SCADENZA LEGGE REGIONALE 6-1-1983, N. 5"
 legge.regionale.basilicata:1986-01-30;2,live,DISCIPLINA DELLE INCOMPATIBILITÀ PER I COMPONENTI GLI ORGANI DEI CIRCONDARI E DEL CONSORZIO DEI COMUNI NON MONTANI DEL MATERANO
 legge.regionale.basilicata:1986-01-30;3,repealed,ISTITUZIONE DEL PARCO REGIONALE DEL POLLINO (2)
@@ -1848,12 +1847,14 @@ legge.regionale.basilicata:1995-03-13;24,live,ISTITUZIONE DEL RUOLO DEL PERSONAL
 legge.regionale.basilicata:1995-03-27;32,repealed,PROVVIDENZE PER I LAVORATORI LUCANI ALL'ESTERO ED ISTITUZIONE DELLA COMMISSIONE REGIONALE DEI LUCANI ALL'ESTERO
 legge.regionale.basilicata:1995-03-27;34,live,NORME PER LA DISCIPLINA DELLA CONTABILITÀ DELLA UTILIZZAZIONE E GESTIONE DEL PATRIMONIO E DEL CONTROLLO DELLE AZIENDE SANITARIE UNITÀ SANITARIE LOCALI E OSPEDALIERE
 legge.regionale.basilicata:1995-04-06;42,live,"FUNZIONI AMMINISTRATIVE RELATIVE ALLA PROGETTAZIONE, COSTRUZIONE, ESERCIZIO E VIGILANZA DEGLI SBARRAMENTI E RELATIVI BACINI DI ACCUMULO CHE NON SUPERINO I 15 METRI DI ALTEZZA E CHE DETERMININO UN INVASO INFERIORE A 1.000.000 DI METRI CUBI"
+legge.regionale.basilicata:1995-04-13;45,live,"MODIFICHE ED INTEGRAZIONI ALLA L.R. 29 AGOSTO 1985, N. 32"
 legge.regionale.basilicata:1995-04-14;49,live,NORME PER LA PREVENZIONE DELLE NEOPLASIE CERVICO-VAGINALI E DELLA MAMMELLA
 legge.regionale.basilicata:1995-07-31;52,live,"NORMA TRANSITORIA PER L'EFFETTUAZIONE DELLE NOMINE DI CUI ALLA L.R. 31 MAGGIO 1993, N. 27"
 legge.regionale.basilicata:1995-08-25;57,live,ASSESTAMENTO DEL BILANCIO DI PREVISIONE PER L'ESERCIZIO 1995
 legge.regionale.basilicata:1995-08-31;60,repealed,NORME PER IL RIORDINAMENTO DELLE FUNZIONI AMMINISTRATIVE IN MATERIA DI ESPROPRIAZIONE PER PUBBLICA UTILITÀ. DELEGA DI FUNZIONI AGLI ENTI LOCALI. DISCIPLINA DEI POTERI ESPROPRIATIVI RELATIVI ALLE OPERE ED INTERVENTI DEI CONSORZI PER LE AREE DI SVILUPPO INDUSTRIALE
 legge.regionale.basilicata:1995-09-05;61,live,MODIFICHE ALLA L.R. 29.8.1985 N. 32 E SUE SUCCESSIVE MODIFICAZIONI
 legge.regionale.basilicata:1995-11-03;62,live,"VARIAZIONE N. 1 AL BILANCIO DI PREVISIONE PER L'ESERCIZIO FINANZIARIO 1995 E MODIFICA ALLA L.R. 17.2.1993, N. 9 IN MATERIA DI DELEGA AGLI ENTI LOCALI PER INTERVENTI DI FORESTAZIONE"
+legge.regionale.basilicata:1995-11-28;67,live,"MODIFICA TRANSITORIA DEL TERMINE DI CUI ALL'ART. 1 DELLA L.R. 24.12.1990, N. 36"
 legge.regionale.basilicata:1995-12-30;69,live,ULTERIORI NORME IN MATERIA DI DISCIPLINA URBANISTICA DEI SERVIZI RELIGIOSI E MODIFICHE ALLA L.R. N. 9 DEL 17.4.1987
 legge.regionale.basilicata:1996-01-27;5,live,Deroga alla l.r 28.2.1995 n. 22 in tema di contrazione dei mutui di indebitamento da parte dei consorzi di bonifica limitatamente agli esercizi finanziari 1995 - 96 norma eccezionale sulla elezione del primo consiglio consortile [1]
 legge.regionale.basilicata:1996-02-17;10,live,Disciplina e norme di contenimento della spesa del bilancio di previsione per l'esercizio 1996
@@ -2118,7 +2119,6 @@ legge.regionale.basilicata:2019-03-13;4,live,ULTERIORI DISPOSIZIONI URGENTI IN V
 legge.regionale.basilicata:2019-12-30;29,live,RIORDINO DEGLI UFFICI DELLA PRESIDENZA E DELLA GIUNTA REGIONALE E DISCIPLINA DEI CONTROLLI INTERNI
 legge.regionale.basilicata:2020-01-20;1,live,RIORDINO DELLA DISCIPLINA DELL’AGENZIA REGIONALE PER LA PROTEZIONE DELL’AMBIENTE DELLA BASILICATA (ARPAB)
 legge.regionale.basilicata:2020-07-09;19,live,"NORME IN MATERIA DI REQUISITI IGIENICO-SANITARI PER LA COSTRUZIONE, LA MANUTENZIONE E LA VIGILANZA DELLE PISCINE AD USO NATATORIO"
-legge.regionale.basilicata:2020-09-01;30,live,BILANCIO DI PREVISIONE FINANZIARIO PER IL TRIENNIO 2020-2022 DELL’ENTE DI GESTIONE DEL PARCO ARCHEOLOGICO STORICO NATURALE DELLE CHIESE RUPESTRI DEL MATERANO
 legge.regionale.basilicata:2020-11-24;38,live,"MODIFICHE ALLA LEGGE REGIONALE 6 AGOSTO 1997, N. 38 (NORME PER L’ESERCIZIO DELLE FUNZIONI REGIONALI IN MATERIA DI DIFESA DEL TERRITORIO DAL RISCHIO SISMICO)"
 legge.regionale.basilicata:2021-03-03;7,live,SCIOGLIMENTO DEL CONSORZIO INDUSTRIALE DELLA PROVINCIA DI POTENZA E COSTITUZIONE DELLA SOCIETÀ AREE PRODUTTIVE INDUSTRIALI BASILICATA S.P.A.
 legge.regionale.basilicata:2021-07-26;29,live,"DISCIPLINA DELLE MODALITÀ E DELLE PROCEDURE DI ASSEGNAZIONE DELLE CONCESSIONI DI GRANDI DERIVAZIONI IDROELETTRICHE IN BASILICATA E DETERMINAZIONE DEL CANONE IN ATTUAZIONE DELL’ARTICOLO 12 DEL DECRETO LEGISLATIVO 16 MARZO 1999, N. 79 (ATTUAZIONE DELLA DIRETTIVA 96/92/CE RECANTE NORME COMUNI PER IL ME"
@@ -2632,10 +2632,10 @@ legge.regionale.calabria:2001-01-22;1,repealed,Autorizzazione all'esercizio prov
 legge.regionale.calabria:2001-01-22;2,live,Istituzione e funzionamento del Comitato regionale per le Comunicazioni - CORECOM.
 legge.regionale.calabria:2001-01-30;4,live,Misure di politiche attive dell'impiego in Calabria.
 legge.regionale.calabria:2001-02-19;5,repealed,"Norme in materia di politiche del lavoro e di servizi per l'impiego in attuazione del decreto legislativo 23 dicembre 1997, n. 469."
-legge.regionale.calabria:2001-03-26;7,repealed,Disposizioni per la formazione del bilancio annuale 2001 e pluriennale 2001/2003 della Regione Calabria (Legge Finanziaria).
-legge.regionale.calabria:2001-03-26;8,repealed,Bilancio di previsione della Regione Calabria per l’anno finanziario 2001 e bilancio pluriennale per il triennio 2001/2003.
 legge.regionale.calabria:2001-05-02;11,live,Gestione ed organizzazione dei servizi sanitari ed assistenziali in conformità alle norme della serie UNI EN ISO 9000.
 legge.regionale.calabria:2001-05-02;15,live,Recepimento del D.P.R. n. 503 del 1° dicembre 1999 – Anagrafe regionale delle aziende agricole.
+legge.regionale.calabria:2001-05-02;7,repealed,Disposizioni per la formazione del bilancio annuale 2001 e pluriennale 2001/2003 della Regione Calabria (Legge Finanziaria).
+legge.regionale.calabria:2001-05-02;8,repealed,Bilancio di previsione della Regione Calabria per l’anno finanziario 2001 e bilancio pluriennale per il triennio 2001/2003.
 legge.regionale.calabria:2001-05-03;17,repealed,Interventi a sostegno di iniziative infrastrutturali ed imprenditoriali per lo sviluppo della New Economy in Calabria.
 legge.regionale.calabria:2001-08-13;18,repealed,Interventi urgenti nel settore del trasporto.
 legge.regionale.calabria:2001-09-04;19,live,"Norme sul procedimento amministrativo, la pubblicità degli atti ed il diritto di accesso."
@@ -3942,7 +3942,7 @@ legge.regionale.friuli.venezia.giulia:1994-12-13;19,,Disposizioni urgenti in mat
 legge.regionale.friuli.venezia.giulia:1995-02-20;12,,Disciplina dei rapporti tra le istituzioni pubbliche e le organizzazioni di volontariato
 legge.regionale.friuli.venezia.giulia:1995-02-27;13,,Revisione della rete ospedaliera regionale.
 legge.regionale.friuli.venezia.giulia:1995-03-09;14,,"Norme per le elezioni comunali nel territorio della Regione autonoma Friuli-Venezia Giulia, nonche' modificazioni alla legge regionale 12 settembre 1991, n. 49."
-legge.regionale.friuli.venezia.giulia:1995-04-13;18,,"Concessione di contributi per la realizzazione di opere pubbliche e servizi sociali in attuazione dell'art. 4, commi 2 e 3, della legge 2 maggio 1990, n. 104, relativa alle servitu' militari."
+legge.regionale.friuli.venezia.giulia:1995-04-19;18,,"Concessione di contributi per la realizzazione di opere pubbliche e servizi sociali in attuazione dell'art. 4, commi 2 e 3, della legge 2 maggio 1990, n. 104, relativa alle servitu' militari."
 legge.regionale.friuli.venezia.giulia:1995-07-14;27,,Norme per la promozione delle donazioni di organi nel Friuli-Venezia Giulia
 legge.regionale.friuli.venezia.giulia:1995-08-28;34,,"Disciplina delle attribuzioni in materia di commercio su aree pubbliche e integrazione alla legge regionale 7 settembre 1990, n. 41, in materia di centri commerciali al dettaglio"
 legge.regionale.friuli.venezia.giulia:1995-09-05;37,,"Istituzione, compiti ed assetto organizzativo dell'Agenzia regionale della sanita' ed altre norme in materia sanitaria."
@@ -4300,7 +4300,7 @@ legge.regionale.lazio:1980-06-24;84,repealed,Nuova disciplina degli interventi s
 legge.regionale.lazio:1980-06-26;88,live,Norme in materia di opere e lavori pubblici
 legge.regionale.lazio:1980-06-26;89,repealed,Programma di investimenti destinati ad interventi per i pubblici servizi di trasporto autoferroviari di interesse regionale per il triennio 1980/ 1982
 legge.regionale.lazio:1980-06-26;90,live,"Norme per la ricerca, coltivazione e utilizzazione delle acque minerali e termali nella Regione Lazio"
-legge.regionale.lazio:1980-07-26;92,repealed,Norme per la promozione del turismo sociale nel Lazio
+legge.regionale.lazio:1980-06-26;92,repealed,Norme per la promozione del turismo sociale nel Lazio
 legge.regionale.lazio:1981-01-17;3,repealed,Norme per il recepimento del secondo accordo relativo al personale delle regioni a statuto ordinario
 legge.regionale.lazio:1981-01-17;4,live,Assestamento del bilancio di previsione della Regione Lazio per l' anno finanziario 1980
 legge.regionale.lazio:1981-01-17;5,repealed,Attuazione diritto allo studio universitario
@@ -4337,7 +4337,7 @@ legge.regionale.lazio:1982-09-22;45,live,Programma pluriennale di investimenti n
 legge.regionale.lazio:1982-09-28;47,repealed,Istituzione della riserva naturale parziale << Lago di Vico >>
 legge.regionale.lazio:1982-09-28;48,repealed,Criteri e principi per l' attuazione del piano pluriennale regionale per la tutela della fauna selvatica e per il risarcimento dei danni.
 legge.regionale.lazio:1982-12-03;52,live,Disposizioni concernenti le tariffe dei pubblici servizi di trasporto di interesse regionale.
-legge.regionale.lazio:1982-12-05;53,repealed,"Modifica alla legge regionale 9 giugno 1975, n. 60, concernente: << Compensi ai componenti delle commissioni, consigli, comitati e collegi operanti nell' amministrazione della Regione Lazio >>."
+legge.regionale.lazio:1982-12-15;53,repealed,"Modifica alla legge regionale 9 giugno 1975, n. 60, concernente: << Compensi ai componenti delle commissioni, consigli, comitati e collegi operanti nell' amministrazione della Regione Lazio >>."
 legge.regionale.lazio:1982-12-17;56,repealed,Interventi regionali straordinari per il collegamento delle isole Pontine con i porti regionali del Lazio
 legge.regionale.lazio:1982-12-17;57,repealed,Interventi contributivi e creditizi a favore delle aziende agricole singole od associate della Regione Lazio danneggiate da eccezionali calamita' naturali od avversita' atmosferiche.
 legge.regionale.lazio:1983-01-15;2,repealed,"Inquadramento nei ruoli regionali del personale comandato ai sensi delle leggi 17 aprile 1974, n. 386, 29 giugno 1977, n. 349, 23 dicembre 1978, n. 833, del personale messo a disposizione ai sensi del decreto del Presidente della Repubblica 24 luglio 1977, n. 616 e del personale di cui al decreto de"
@@ -4531,14 +4531,14 @@ legge.regionale.lazio:1989-05-25;31,repealed,Norme per l'utilizzo temporaneo dei
 legge.regionale.lazio:1989-05-25;33,live,Interventi sperimentali della Regione Lazio sul centro storico di Palestrina in connessione con il recupero e valorizzazione del Tempio della Fortuna Primigenia e della zona archeologica.
 legge.regionale.lazio:1989-06-15;39,live,"Disposizioni finanziarie per la redazione del bilancio di previsione della Regione Lazio per l'esercizio finanziario 1989 (articolo 28 della legge regionale 11 aprile 1986, n. 17)."
 legge.regionale.lazio:1989-06-26;41,live,Istituzione del parco naturale dei Monti Lucretili.
-legge.regionale.lazio:1989-07-07;47,live,Costituzione di centri per la promozione delle pietre ornamentali del Lazio
 legge.regionale.lazio:1989-07-10;42,live,"Studio di fattibilità per un piano di sviluppo del comprensorio riva destra del Garigliano nel territorio dei comuni di Castelforte, San Cosma e Damiano, Minturno e Spigno Saturnia."
 legge.regionale.lazio:1989-07-17;44,live,Interventi a favore dello sviluppo della proprietà diretto- coltivatrice e della ricomposizione fondiaria.
 legge.regionale.lazio:1989-07-17;46,repealed,Interventi finanziari in occasione dei campionatimondiali di calcio del 1990.
+legge.regionale.lazio:1989-07-17;47,live,Costituzione di centri per la promozione delle pietre ornamentali del Lazio
 legge.regionale.lazio:1989-07-17;49,live,"Disciplina del servizio di trasporto infermi da parte di istituti, organizzazioni ed associazioni private."
 legge.regionale.lazio:1989-07-27;51,repealed,Norme per l'agricoltura biologica.
+legge.regionale.lazio:1989-08-01;52,repealed,Nuove norme in materia di agevolazioni tariffarie sui servizi di pubblico trasporto di persone di concessione regionale.
 legge.regionale.lazio:1989-08-08;55,live,Istituzione del parco regionale urbano di Aguzzano.
-legge.regionale.lazio:1989-08-10;52,repealed,Nuove norme in materia di agevolazioni tariffarie sui servizi di pubblico trasporto di persone di concessione regionale.
 legge.regionale.lazio:1989-09-01;56,live,Piano regionale degli insediamenti radiotelevisivi.
 legge.regionale.lazio:1989-11-25;69,repealed,"Ripianamento passività delle istituzioni pubbliche di assistenza e beneficenza estinte ai sensi della legge regionale 11 maggio 1984, n. 19"
 legge.regionale.lazio:1989-12-04;71,live,Norme sul funzionamento delle commissioni provinciali per la determinazione dei valori agricoli medi e delle indennità di espropriazione e di occupazione
@@ -4564,11 +4564,11 @@ legge.regionale.lazio:1990-03-23;33,repealed,"Definizione delle situazioni deter
 legge.regionale.lazio:1990-04-03;37,live,"Norme per l'esercizio dell'attività ispettiva dell'Amministrazione regionale in materia di servizi di pubblico trasporto di persone di interesse regionale. Modificazioni alla legge regionale 2 aprile 1973, n. 12, nonchŠ alla legge regionale 11 aprile 1985, n. 36"
 legge.regionale.lazio:1990-04-10;39,live,Norme per il potenziamento degli aeroclub
 legge.regionale.lazio:1990-04-10;40,live,Istituzione dell'osservatorio del sistema abitativo laziale e provvidenze per il recupero del patrimonio edilizio esistente
-legge.regionale.lazio:1990-05-04;60,live,Disciplina regionale in materia di opere idrauliche
 legge.regionale.lazio:1990-05-10;42,repealed,Norme in materia di opere concernenti linee ed impianti elettrici fino a 150 kV
 legge.regionale.lazio:1990-05-10;48,live,"Primi interventi a tutela delle risorse idropotabili. Decreto del Presidente della Repubblica 24 maggio 1988, n. 236"
 legge.regionale.lazio:1990-05-10;52,live,Ricerca sull'ambito territoriale nord della provincia di Roma. Quadro conoscitivo sistematico dell'evoluzione dell'area. Affidamento all'Istituto regionale di studi e ricerche per la programmazione economica del Lazio
 legge.regionale.lazio:1990-05-24;59,live,"Norme di attuazione della legge 14 aprile 1982, n.164, concernente: ""Norme in materia di rettificazione di attribuzione di sesso"""
+legge.regionale.lazio:1990-05-24;60,live,Disciplina regionale in materia di opere idrauliche
 legge.regionale.lazio:1990-05-24;64,live,Iniziative della Regione Lazio finalizzate alla realizzazione di nuovi collegamenti a guida vincolata per l'area metropolitana romana
 legge.regionale.lazio:1990-06-01;66,live,"Modifica del primo comma dell'art. 8 della legge regionale 2 maggio 1973, n. 16 e variazioni della delimitazione della zona omogenea n. 2 ed inclusione del comune di Vallerano nella comunità montana dei Cimini"
 legge.regionale.lazio:1990-06-07;70,live,"Istituzione della riserva naturale parziale delle ""Montagne della Duchessa"" nel territorio del comune di Borgorose"
@@ -4670,11 +4670,11 @@ legge.regionale.lazio:1994-05-26;15,live,"Modifiche ed integrazioni alla legge r
 legge.regionale.lazio:1994-06-03;16,live,"Disposizioni finanziarie per la redazione del bilancio di previsione della Regione Lazio per l'esercizio finanziario 1994 (articolo 28 della legge regionale 11 aprile 1986, n. 17)."
 legge.regionale.lazio:1994-06-03;17,live,Bilancio di previsione della Regione Lazio per l'anno finanziario 1994.
 legge.regionale.lazio:1994-06-16;18,live,"Disposizioni per il riordino del servizio sanitario regionale ai sensi del decreto legislativo 30 dicembre 1992, n. 502 e successive modificazioni e integrazioni. Istituzione delle aziende unità sanitarie locali e delle aziende ospedaliere"
-legge.regionale.lazio:1994-09-09;47,live,"Proroga del termine per l'attivit… di assistenza domiciliare e dei servizi tutelari previsto al terzo comma dell'art. 10 della legge regionale 12 settembre 1986, n. 42."
 legge.regionale.lazio:1994-09-12;38,live,"Definizione delle situazioni determinate dalla legge regionale 1 giugno 1982, n. 24, riguardante l'inquadramento del personale dell'ERSAL."
 legge.regionale.lazio:1994-09-12;43,live,Proroga della gestione straordinaria dell'Ente regionale di sviluppo agricolo nel Lazio (ERSAL).
 legge.regionale.lazio:1994-09-12;44,live,"Norme per l'accantonamento e l'utilizzazione delle quote finanziarie sugli incassi realizzati per tagli nei boschi appartenenti ai comuni ed altri enti. Modificazioni ed integrazioni alla legge regionale 22 gennaio 1993, n. 6, concernente: ""Istituzione della sezione agricoltura del comitato tecnico "
 legge.regionale.lazio:1994-09-12;45,live,Istituzione della riserva naturale parziale Selva del Lamone.
+legge.regionale.lazio:1994-09-19;47,live,"Proroga del termine per l'attivit… di assistenza domiciliare e dei servizi tutelari previsto al terzo comma dell'art. 10 della legge regionale 12 settembre 1986, n. 42."
 legge.regionale.lazio:1994-09-19;48,repealed,Proroga straordinaria di interventi urgenti nella provincia di Roma per la tutela e lo sviluppo dell'area compresa tra l'autostrada del Sole e il lago di Bracciano complementare a quella della media Valle del Tevere
 legge.regionale.lazio:1994-10-31;51,repealed,Norme per l'attuazione del diritto agli studi universitari
 legge.regionale.lazio:1994-10-31;52,live,Interventi a favore della cooperazione agricola e delle aziende agricole per il consolidamento delle passività onerose.
@@ -4738,8 +4738,8 @@ legge.regionale.lazio:1996-12-21;59,live,Assestamento del bilancio di previsione
 legge.regionale.lazio:1997-01-20;1,live,Autorizzazione all'esercizio provvisorio del bilancio per l'anno finanziario 1997.
 legge.regionale.lazio:1997-02-26;3,repealed,Disposizioni per l'assegnazione del fondo regionale trasporti - Contributi per l'esercizio del servizio di trasporto pubblico locale.
 legge.regionale.lazio:1997-03-05;4,repealed,Criteri e modalità per l'organizzazione delle funzioni amministrative a livello locale.
-legge.regionale.lazio:1997-05-06;6,live,Approvazione rendiconto generale per l'esercizio finanziario 1995 della Regione Lazio.
 legge.regionale.lazio:1997-05-15;10,repealed,"Modifiche alla deliberazione legislativa approvata dal Consiglio regionale nella seduta del 13 marzo 1997 (leggasi: ""legge regionale 15 maggio 1997, n. 9""), concernente: ""Nuove norme in materia di organizzazione turistica nel Lazio""."
+legge.regionale.lazio:1997-05-15;6,live,Approvazione rendiconto generale per l'esercizio finanziario 1995 della Regione Lazio.
 legge.regionale.lazio:1997-05-15;9,repealed,Nuove norme in materia di organizzazione turisitca nel Lazio
 legge.regionale.lazio:1997-05-22;11,live,"Disposizioni finanziarie per la redazione del bilancio di previsione della Regione Lazio per l'esercizio finanziario 1997 (art. 28 L.R. 11 aprile 1986, n. 17)."
 legge.regionale.lazio:1997-05-22;12,live,Bilancio di previsione della Regione Lazio per l'anno finanziario 1997
@@ -5666,8 +5666,8 @@ legge.regionale.liguria:2014-08-05;20,live,DISPOSIZIONI IN MATERIA DI PARTECIPAZ
 legge.regionale.liguria:2014-10-31;29,live,"ASSESTAMENTO DEL BILANCIO DI PREVISIONE DELLA REGIONE LIGURIA PER L’ANNO FINANZIARIO 2014 AI SENSI DELL’ARTICOLO 35 DELLA LEGGE REGIONALE 26 MARZO 2002, N. 15 (ORDINAMENTO CONTABILE DELLA REGIONE LIGURIA) E SUCCESSIVE MODIFICAZIONI E INTEGRAZIONI"
 legge.regionale.liguria:2014-11-12;30,live,"Modifiche alla legge regionale 6 agosto 2001, n. 24 (Recupero ai fini abitativi dei sottotetti esistenti) e alla legge regionale 6 giugno 2008, n. 16 (Disciplina dell'attività edilizia)."
 legge.regionale.liguria:2014-11-12;32,repealed,TESTO UNICO IN MATERIA DI STRUTTURE TURISTICO RICETTIVE E NORME IN MATERIA DI IMPRESE TURISTICHE
+legge.regionale.liguria:2014-11-12;33,live,DISCIPLINA DELLE AZIENDE PUBBLICHE DI SERVIZI ALLA PERSONA E FONDAZIONI DERIVANTI DALLA TRASFORMAZIONE DELLE ISTITUZIONI PUBBLICHE DI ASSISTENZA E BENEFICENZA
 legge.regionale.liguria:2014-11-12;34,live,Adeguamento delle disposizioni in materia di ordinamento contabile della Regione Liguria.
-legge.regionale.liguria:2014-11-15;33,live,DISCIPLINA DELLE AZIENDE PUBBLICHE DI SERVIZI ALLA PERSONA E FONDAZIONI DERIVANTI DALLA TRASFORMAZIONE DELLE ISTITUZIONI PUBBLICHE DI ASSISTENZA E BENEFICENZA
 legge.regionale.liguria:2014-12-19;40,live,DISPOSIZIONI PER LA FORMAZIONE DEL BILANCIO ANNUALE E PLURIENNALE DELLA REGIONE LIGURIA (LEGGE FINANZIARIA 2015)
 legge.regionale.liguria:2014-12-29;41,live,DISPOSIZIONI COLLEGATE ALLA LEGGE FINANZIARIA 2015
 legge.regionale.liguria:2014-12-29;42,live,BILANCIO DI PREVISIONE DELLA REGIONE LIGURIA PER GLI ANNI FINANZIARI 2015-2017
@@ -5686,7 +5686,7 @@ legge.regionale.liguria:2016-12-27;33,live,DISPOSIZIONI COLLEGATE ALLA LEGGE DI 
 legge.regionale.liguria:2016-12-27;34,live,LEGGE DI STABILITÀ DELLA REGIONE LIGURIA PER L’ANNO FINANZIARIO 2017
 legge.regionale.liguria:2016-12-27;35,live,BILANCIO DI PREVISIONE DELLA REGIONE LIGURIA PER GLI ANNI FINANZIARI 2017 – 2019
 legge.regionale.liguria:2017-05-11;9,live,"NORME IN MATERIA DI AUTORIZZAZIONE E ACCREDITAMENTO DELLE STRUTTURE SANITARIE, SOCIOSANITARIE E SOCIALI PUBBLICHE E PRIVATE"
-legge.regionale.liguria:2017-07-03;15,live,ADEGUAMENTO DELLA LEGISLAZIONE REGIONALE IN MATERIA DI ATTIVITÀ EDILIZIA ALLA DISCIPLINA STATALE DEI TITOLI ABILITATIVI EDILIZI
+legge.regionale.liguria:2017-06-28;15,live,ADEGUAMENTO DELLA LEGISLAZIONE REGIONALE IN MATERIA DI ATTIVITÀ EDILIZIA ALLA DISCIPLINA STATALE DEI TITOLI ABILITATIVI EDILIZI
 legge.regionale.liguria:2017-08-02;21,live,ISTITUZIONE DEL NUOVO COMUNE DENOMINATO MONTALTO CARPASIO A SEGUITO DELLA FUSIONE DEI COMUNI DI MONTALTO LIGURE E CARPASIO
 legge.regionale.liguria:2017-11-10;25,live,QUALIFICAZIONE E TUTELA DELL’IMPRESA BALNEARE
 legge.regionale.liguria:2017-11-10;26,live,DISCIPLINA DELLE CONCESSIONI DEMANIALI MARITTIME PER FINALITÀ TURISTICO RICREATIVE
@@ -6614,8 +6614,8 @@ legge.regionale.molise:1996-11-27;37,,"Trattamento in servio del personale delle
 legge.regionale.molise:1997-03-18;4,,Disciplina delle funzioni regionali in materia di commercio su aree pubbliche
 legge.regionale.molise:1997-03-24;6,,Norme per le produzioni agroalimentari integrate
 legge.regionale.molise:1997-04-08;7,,"Norme sulla riorganizzazione dell'amministrazione regionale secondo i principi stabiliti dal decreto legislativo 3 febbraio 1993, n. 29."
-legge.regionale.molise:1997-04-10;9,,"Tutela, valorizzazione e gestione del demanio tratturi."
 legge.regionale.molise:1997-04-11;10,,"Modifiche ed integrazioni alla legge regionale 20 settembre 1996, n. 31, ad oggetto: ""Istituzione del servizio fitosanitario regionale"""
+legge.regionale.molise:1997-04-11;9,,"Tutela, valorizzazione e gestione del demanio tratturi."
 legge.regionale.molise:1997-05-14;11,,"Disciplina del Servizio Sanitario nella Regione Molise - Abrogazione della legge regionale 13 gennaio 1995, n. 2"
 legge.regionale.molise:1997-05-14;12,,"Norme sull'assetto programmatorio contabile, gestionale e di controllo delle Aziende Unita' Sanitarie Locali (ASL) in attuazione del decreto legislativo 30 dicembre 1992, n. 502 ""Riordino della disciplina in materia sanitaria e successive integrazioni e modificazioni"""
 legge.regionale.molise:1997-10-21;21,,"Norme in materia di programmi attuativi per il commercio e turismo previsti dall'art. 2, comma 42, della legge 28 dicembre 1995, n. 549"
@@ -6696,7 +6696,7 @@ legge.regionale.molise:2009-01-13;1,,Legge finanziaria regionale 2009.
 legge.regionale.molise:2009-03-03;8,,Nuova disciplina in materia di organizzazione del servizio idrico integrato.
 legge.regionale.molise:2009-05-05;16,,Interventi per la promozione e lo sviluppo del Sistema Cooperativo del Molise.
 legge.regionale.molise:2009-08-07;22,,Nuova disciplina degli insediamenti degli impianti di produzione di energia elettrica da fonti rinnovabili nel territorio della Regione Molise.
-legge.regionale.molise:2009-12-16;30,,"Intervento regionale straordinario volto a rilanciare il settore edilizio, a promuovere le tecniche di bioedilizia e l'utilizzo di fonti di energia alternative e rinnovabili, nonche' a sostenere l'edilizia sociale da destinare alle categorie svantaggiate e l'edilizia scolastica."
+legge.regionale.molise:2009-12-11;30,,"Intervento regionale straordinario volto a rilanciare il settore edilizio, a promuovere le tecniche di bioedilizia e l'utilizzo di fonti di energia alternative e rinnovabili, nonche' a sostenere l'edilizia sociale da destinare alle categorie svantaggiate e l'edilizia scolastica."
 legge.regionale.molise:2010-02-22;8,,"Disciplina sull'assetto programmatorio, contabile, gestionale e di controllo dell'Azienda sanitaria regionale del Molise - Abrogazione della legge regionale 14 maggio 1997, n. 12."
 legge.regionale.molise:2010-03-22;9,,Disciplina delle attivita' agrituristiche.
 legge.regionale.molise:2010-08-20;16,,Misure di razionalizzazione della spesa regionale
@@ -7777,9 +7777,9 @@ legge.regionale.puglia:2006-03-15;6,live,Istituzione del parco naturale regional
 legge.regionale.puglia:2006-04-03;8,live,Disposizioni in materia di Consorzi di bonifica
 legge.regionale.puglia:2006-05-12;9,live,Proroga della nomina dei Commissari straordinari degli Enti regionali per il diritto agli studi universitari (EDISU) e disciplina in materia di sospensione e revoca dell'accreditamento delle attività formative
 legge.regionale.puglia:2006-05-15;10,live,Istituzione del Parco naturale regionale 'Bosco Incoronata
+legge.regionale.puglia:2006-05-15;11,live,Istituzione della Riserva naturale regionale orientata 'Palude La Vela
 legge.regionale.puglia:2006-05-15;13,live,"Modifiche alla legge regionale 30 settembre 2004, n. 15 (Riforma delle istituzioni pubbliche di assistenza e beneficenza) e disciplina delle aziende pubbliche dei servizi alle persone."
-legge.regionale.puglia:2006-06-12;16,live,Istituzione della Riserva naturale regionale orientata dei Laghi di Conversano e Gravina di Monsignore
-legge.regionale.puglia:2006-06-15;11,live,Istituzione della Riserva naturale regionale orientata 'Palude La Vela
+legge.regionale.puglia:2006-06-13;16,live,Istituzione della Riserva naturale regionale orientata dei Laghi di Conversano e Gravina di Monsignore
 legge.regionale.puglia:2006-06-23;17,live,Disciplina della tutela e dell'uso della costa
 legge.regionale.puglia:2006-06-26;18,live,Istituzione dell'Avvocatura della Regione Puglia
 legge.regionale.puglia:2006-07-10;19,live,Disciplina del sistema integrato dei servizi sociali per la dignità e il benessere delle donne e degli uomini in Puglia
@@ -7805,13 +7805,13 @@ legge.regionale.puglia:2007-08-03;23,live,Promozione e riconoscimento dei distre
 legge.regionale.puglia:2007-08-03;25,live,Assestamento e seconda variazione al bilancio di previsione per l'esercizio finanziario 2007
 legge.regionale.puglia:2007-10-01;27,live,"Istituzione della Commissione d'indagine sull'applicazione della legge regionale 3 aprile 1995, n. 12 (Interventi per la tutela degli animali d'affezione e prevenzione del randagismo), ai sensi dell'articolo 31 dello Statuto della Regione Puglia"""
 legge.regionale.puglia:2007-10-31;30,live,"Disciplina del regime di deroga in attuazione della legge 3 ottobre 2002, n. 221 (Integrazioni alla legge 11 febbraio 1992, n. 157) e dell'articolo 9 della direttiva 79/409/CEE"
+legge.regionale.puglia:2007-11-15;33,live,"Recupero dei sottotetti, dei porticati, di locali seminterrati e interventi esistenti e di aree pubbliche non autorizzate"
 legge.regionale.puglia:2007-11-15;34,repealed,Trasferimento ai comuni della competenza amministrativa in materia di esercizio dell'attività di agenzia di viaggio e turismo
-legge.regionale.puglia:2007-11-26;33,live,"Recupero dei sottotetti, dei porticati, di locali seminterrati e interventi esistenti e di aree pubbliche non autorizzate"
 legge.regionale.puglia:2007-12-18;39,repealed,Norme di attuazione della legge 7 dicembre 2000 n. 383 (Disciplina delle associazioni di promozione sociale)
 legge.regionale.puglia:2007-12-31;40,live,Disposizioni per la formazione del bilancio previsione 2008 e bilancio pluriennale 2008 - 2010 della Regione Puglia
 legge.regionale.puglia:2008-02-19;1,live,"Disposizioni integrative e modifiche della legge regionale 31 dicembre 2007, n. 40 (Disposizioni per la formazione del bilancio di previsione 2008 e bilancio pluriennale 2008-2010 della Regione Puglia) e prima variazione al bilancio di previsione per l'esercizio finanziario 2008"
 legge.regionale.puglia:2008-05-07;5,live,"Modifiche e integrazioni alla legge regionale 1 agosto 2003, n. 11 (Nuova disciplina del commercio)"
-legge.regionale.puglia:2008-05-21;6,live,Disposizioni in materia di incidenti rilevanti connessi con determinate sostanze pericolose
+legge.regionale.puglia:2008-05-07;6,live,Disposizioni in materia di incidenti rilevanti connessi con determinate sostanze pericolose
 legge.regionale.puglia:2008-05-21;7,live,Interventi in materia di riorganizzazione delle società partecipate regionali
 legge.regionale.puglia:2008-05-21;8,live,Disciplina in materia di autorizzazioni all'insediamento dell'esercizio cinematografico
 legge.regionale.puglia:2008-06-10;14,live,Misure a sostegno della qualità delle opere di architettura e di trasformazione del territorio
@@ -7856,7 +7856,7 @@ legge.regionale.puglia:2012-07-24;19,live,Interventi di valorizzazione del compa
 legge.regionale.puglia:2012-07-24;21,live,"Norme a tutela della salute, dell’ambiente e del territorio sulle emissioni industriali inquinanti per le aree pugliesi già dichiarate a elevato rischio ambientale"
 legge.regionale.puglia:2012-08-20;24,live,Rafforzamento delle pubbliche funzioni nell’organizzazione e nel governo dei Servizi pubblici locali
 legge.regionale.puglia:2012-09-24;25,live,Regolazione dell’uso dell’energia da fonti rinnovabili
-legge.regionale.puglia:2012-12-12;40,live,Boschi didattici della Puglia
+legge.regionale.puglia:2012-12-10;40,live,Boschi didattici della Puglia
 legge.regionale.puglia:2012-12-14;44,live,Disciplina regionale in materia di valutazione ambientale strategica
 legge.regionale.puglia:2012-12-28;45,live,Disposizioni per la formazione del bilancio di previsione 2013 e bilancio pluriennale 2013-2015 della Regione Puglia
 legge.regionale.puglia:2013-02-05;4,live,"Testo unico delle disposizioni legislative in materia di demanio armentizio, beni della soppressa Opera nazionale combattenti e beni della soppressa Riforma fondiaria"
@@ -7879,32 +7879,32 @@ legge.regionale.puglia:2015-01-27;1,live,Valorizzazione del patrimonio di archeo
 legge.regionale.puglia:2015-01-27;4,live,"Modifiche all’articolo 32 della legge regionale 12 gennaio 2005, n. 1 (Disposizioni per la formazione del bilancio di previsione 2005 e bilancio pluriennale 2005‐2007 della Regione Puglia), come modificato dell’articolo 28 della legge regionale 22 febbraio 2005, n. 3. Ulteriore proroga termini."
 legge.regionale.puglia:2015-03-23;12,repealed,"Promozione della cultura della legalità, della memoria e dell’impegno"
 legge.regionale.puglia:2015-03-23;13,live,Disciplina del pescaturismo e dell’ittiturismo
+legge.regionale.puglia:2015-04-10;16,live,"Misure per l’applicazione nell’anno 2015 e 2016 dell’articolo 7 della legge regionale 30 dicembre 2011, n.38"
 legge.regionale.puglia:2015-04-10;17,live,Disciplina della tutela e dell’uso della costa
-legge.regionale.puglia:2015-04-15;16,live,"Misure per l’applicazione nell’anno 2015 e 2016 dell’articolo 7 della legge regionale 30 dicembre 2011, n.38"
 legge.regionale.puglia:2015-04-16;24,live,Codice del commercio
-legge.regionale.puglia:2015-08-12;27,live,"Anticipazione di liquidità di cui all’articolo 8 del decreto-legge 19 giugno 2015, n. 78. Variazione al bilancio di previsione per l’esercizio finanziario 2015 e bilancio pluriennale 2015-2017"
+legge.regionale.puglia:2015-08-05;27,live,"Anticipazione di liquidità di cui all’articolo 8 del decreto-legge 19 giugno 2015, n. 78. Variazione al bilancio di previsione per l’esercizio finanziario 2015 e bilancio pluriennale 2015-2017"
 legge.regionale.puglia:2015-11-19;32,live,"Riconoscimento di debiti fuori bilancio ai sensi dell’articolo 73, comma 1, lettera a) e lettera e), del decreto legislativo 23 giugno 2011, n. 118 (Disposizioni in materia di armonizzazione dei sistemi contabili e degli schemi di bilancio delle Regioni, degli enti locali e dei loro organismi, a nor"
 legge.regionale.puglia:2015-12-14;35,live,Assestamento e variazione al bilancio di previsione per l’esercizio finanziario 2015 e pluriennale 2015-2017 della Regione Puglia
 legge.regionale.puglia:2016-02-15;1,live,Disposizioni per la formazione del bilancio di previsione 2016 e bilancio pluriennale 2016 – 2018 della Regione Puglia (Legge di stabilità regionale 2016)Disposizioni per la formazione del bilancio di previsione 2016 e bilancio pluriennale 2016 – 2018 della Regione Puglia (Legge di stabilità regiona
-legge.regionale.puglia:2016-03-15;3,live,Reddito di dignità regionale e politiche per l’inclusione sociale attiva
-legge.regionale.puglia:2016-05-30;10,live,"Riconoscimento di debiti fuori bilancio ai sensi dell’articolo 73, comma1, lettera a) ed e), del decreto legislativo 23 giugno 2011, n. 118, come modificato dal decreto legislativo 10 agosto 2014, n. 126, e modifiche all’articolo 53 della legge regionale 15 febbraio 2016, n. 1(Disposizioni per la fo"
-legge.regionale.puglia:2016-05-30;9,live,"Disposizioni per il completamento del processo di riordino previsto dalla legge regionale 30 ottobre 2015, n.31 (Riforma del sistema di governo regionale e territoriale)"
-legge.regionale.puglia:2016-06-20;12,live,"Riconoscimento di debiti fuori bilancio ai sensi dell’articolo 73, comma 1, lettere a) ed e), del decreto legislativo 23 giugno 2011, n. 118, come modificato dal decreto legislativo 10 agosto 2014, n. 126, e modifica all’articolo 1 della legge regionale 27 maggio 2016, n. 10 (Riconoscimenti di debit"
-legge.regionale.puglia:2016-06-20;13,live,"Riconoscimento di debiti fuori bilancio ai sensi dell’articolo 73, comma 1, lettere a) ed e), del decreto legislativo 23 giugno 2011, n. 118, come modificato dal decreto legislativo 10 agosto 2014, n. 126"
-legge.regionale.puglia:2016-11-10;29,live,Istituzione di una Commissione regionale di studio e di inchiesta sul fenomeno della criminalità organizzata in Puglia
-legge.regionale.puglia:2016-11-17;30,live,Norme in materia di riduzione dalle esposizioni alla radioattività naturale derivante dal gas ‘radon’ in ambiente chiuso.
-legge.regionale.puglia:2016-12-09;33,live,"Disposizioni in materia di valutazione di impatto ambientale e attività estrattiva. Modifica all’articolo 1 della legge regionale 12 novembre 2004, n. 21 (Disposizione in materia di attività estrattiva)"
-legge.regionale.puglia:2016-12-19;36,live,"Norme di attuazione del decreto legislativo 19 agosto 2005, n. 192 e dei decreti del Presidente della Repubblica 16 aprile 2013, n. 74 e n. 75, di recepimento della direttiva 2010/31/UE del 19 maggio 2010 del Parlamento europeo e del Consiglio sulla prestazione energetica nell’edilizia. Istituzione "
+legge.regionale.puglia:2016-03-14;3,live,Reddito di dignità regionale e politiche per l’inclusione sociale attiva
+legge.regionale.puglia:2016-05-27;10,live,"Riconoscimento di debiti fuori bilancio ai sensi dell’articolo 73, comma1, lettera a) ed e), del decreto legislativo 23 giugno 2011, n. 118, come modificato dal decreto legislativo 10 agosto 2014, n. 126, e modifiche all’articolo 53 della legge regionale 15 febbraio 2016, n. 1(Disposizioni per la fo"
+legge.regionale.puglia:2016-05-27;9,live,"Disposizioni per il completamento del processo di riordino previsto dalla legge regionale 30 ottobre 2015, n.31 (Riforma del sistema di governo regionale e territoriale)"
+legge.regionale.puglia:2016-06-17;12,live,"Riconoscimento di debiti fuori bilancio ai sensi dell’articolo 73, comma 1, lettere a) ed e), del decreto legislativo 23 giugno 2011, n. 118, come modificato dal decreto legislativo 10 agosto 2014, n. 126, e modifica all’articolo 1 della legge regionale 27 maggio 2016, n. 10 (Riconoscimenti di debit"
+legge.regionale.puglia:2016-06-17;13,live,"Riconoscimento di debiti fuori bilancio ai sensi dell’articolo 73, comma 1, lettere a) ed e), del decreto legislativo 23 giugno 2011, n. 118, come modificato dal decreto legislativo 10 agosto 2014, n. 126"
+legge.regionale.puglia:2016-10-26;29,live,Istituzione di una Commissione regionale di studio e di inchiesta sul fenomeno della criminalità organizzata in Puglia
+legge.regionale.puglia:2016-11-03;30,live,Norme in materia di riduzione dalle esposizioni alla radioattività naturale derivante dal gas ‘radon’ in ambiente chiuso.
+legge.regionale.puglia:2016-11-23;33,live,"Disposizioni in materia di valutazione di impatto ambientale e attività estrattiva. Modifica all’articolo 1 della legge regionale 12 novembre 2004, n. 21 (Disposizione in materia di attività estrattiva)"
+legge.regionale.puglia:2016-12-05;36,live,"Norme di attuazione del decreto legislativo 19 agosto 2005, n. 192 e dei decreti del Presidente della Repubblica 16 aprile 2013, n. 74 e n. 75, di recepimento della direttiva 2010/31/UE del 19 maggio 2010 del Parlamento europeo e del Consiglio sulla prestazione energetica nell’edilizia. Istituzione "
 legge.regionale.puglia:2016-12-30;40,live,Disposizioni per la formazione del bilancio di previsione 2017 e bilancio pluriennale 2017–2019 della Regione Puglia (legge di stabilità regionale 2017)
 legge.regionale.puglia:2017-05-02;5,live,Tributo speciale per il deposito in discarica e in impianti di incenerimento senza recupero energetico dei rifiuti solidi
 legge.regionale.puglia:2017-05-02;9,live,"Nuova disciplina in materia di autorizzazione alla realizzazione e all’esercizio, all’accreditamento istituzionale e accordi contrattuali delle strutture sanitarie e socio-sanitarie pubbliche e private"
-legge.regionale.puglia:2017-06-22;20,live,Disposizione in materia di tassa automobilistica per i veicoli di proprietà del volontariato di Protezione civile
-legge.regionale.puglia:2017-06-22;21,live,Promozione della coltivazione della canapa per scopi produttivi ed ambientali
+legge.regionale.puglia:2017-06-06;20,live,Disposizione in materia di tassa automobilistica per i veicoli di proprietà del volontariato di Protezione civile
+legge.regionale.puglia:2017-06-06;21,live,Promozione della coltivazione della canapa per scopi produttivi ed ambientali
 legge.regionale.puglia:2017-08-07;31,live,"Modifiche e integrazioni all’articolo 28 della legge regionale 12 aprile 2001, n. 11 (Norme sulla valutazione di impatto ambientale) e norma transitoria"
 legge.regionale.puglia:2017-08-07;33,live,"Nuove norme in materia di difesa attiva delle colture agrarie dalle avversità atmosferiche e fitosanitarie. Adeguamento della normativa regionale alle prescrizioni del decreto Ministero delle politiche agricole, alimentari e forestali 22 gennaio 2014, di adozione del Piano di azione nazionale per l’"
 legge.regionale.puglia:2017-08-09;36,live,Assestamento e variazioni al bilancio di previsione per l'esercizio finanziario 2017 e pluriennale 2017/2019 della Regione Puglia
+legge.regionale.puglia:2017-10-13;39,live,"Riconoscimento di debiti fuori bilancio ai sensi dell'articolo 73, comma 1, lettere a) ed e), del decreto legislativo 23 giugno 2011, n. 118, come modificato dal decreto legislativo 10 agosto 2014, n. 126"
 legge.regionale.puglia:2017-11-02;41,live,Legge di riordino dell’Agenzia regionale per la mobilità nella regione Puglia (AREM): istituzione dell’Agenzia regionale strategica per lo sviluppo ecosostenibile del territorio (ASSET)
-legge.regionale.puglia:2017-11-07;39,live,"Riconoscimento di debiti fuori bilancio ai sensi dell'articolo 73, comma 1, lettere a) ed e), del decreto legislativo 23 giugno 2011, n. 118, come modificato dal decreto legislativo 10 agosto 2014, n. 126"
 legge.regionale.puglia:2017-12-01;47,live,"Riconoscimento di debiti fuori bilancio ai sensi dell’articolo 73, comma 1, lettere a) ed e), del decreto legislativo 23 giugno 2011, n. 118, come modificato dal decreto legislativo 10 agosto 2014, n. 126"
 legge.regionale.puglia:2017-12-12;57,live,"“Riconoscimento di debiti fuori bilancio ai sensi dell'articolo 73, comma 1, lettere a) ed e), del decreto legislativo 23 giugno 2011, n. 118, come modificato dal decreto legislativo 10 agosto 2014, n. 126"
 legge.regionale.puglia:2017-12-20;59,live,"Norme per la protezione della fauna selvatica omeoterma, per la tutela e la programmazione delle risorsefaunistico-ambientali e per il prelievo venatorio"
@@ -7928,7 +7928,7 @@ legge.regionale.puglia:2019-03-28;14,live,"Testo unico in materia di legalità, 
 legge.regionale.puglia:2019-03-28;6,live,"Decreto del Presidente del Consiglio dei ministri 12 gennaio 2017 (Definizione e aggiornamento dei livelli essenziali di assistenza, di cui all’articolo 1, comma 7, del decreto legislativo 30 dicembre 1992, n. 502) – LEA sociosanitari – Quote di compartecipazione"
 legge.regionale.puglia:2019-06-07;20,live,"Attuazione dell’intesa, ai sensi dell’articolo 8, comma 6, della legge 5 giugno 2003, n. 131, tra il Governo, le Regioni e le Province autonome in materia di contenimento della spesa pubblica attraverso la sostanziale riduzione dei costi legati al funzionamento delle Istituzioni in attuazione di qua"
 legge.regionale.puglia:2019-07-05;22,live,Nuova disciplina generale in materia di attività estrattiva
-legge.regionale.puglia:2019-07-25;34,live,Norme in materia di promozione dell’utilizzo di idrogeno e disposizioni concernenti il rinnovo degli impianti esistenti di produzione di energia elettrica da fonte eolica e per conversione fotovoltaica della fonte solare e disposizioni urgenti in materia di edilizia
+legge.regionale.puglia:2019-07-23;34,live,Norme in materia di promozione dell’utilizzo di idrogeno e disposizioni concernenti il rinnovo degli impianti esistenti di produzione di energia elettrica da fonte eolica e per conversione fotovoltaica della fonte solare e disposizioni urgenti in materia di edilizia
 legge.regionale.puglia:2019-08-09;37,live,Norme in materia di contrasto alle delocalizzazioni produttive al fine di salvaguardare i livelli produttivi e occupazionali
 legge.regionale.puglia:2019-08-09;38,live,"Riconoscimento di debiti fuori bilancio ai sensi dell’articolo 73, comma 1, lettere a) ed e), del decreto legislativo 23 giugno 2011, n. 118, come modificato dal decreto legislativo 10 agosto 2014, n. 126"
 legge.regionale.puglia:2019-08-09;42,live,Istituzione del Reddito energetico regionale
@@ -7944,15 +7944,15 @@ legge.regionale.puglia:2021-04-19;4,live,Screening obbligatorio per l’atrofia 
 legge.regionale.puglia:2021-06-08;15,live,Misure di razionalizzazione in materia sanitaria e disposizioni varie.
 legge.regionale.puglia:2021-08-06;27,live,"XI legislatura – 6° provvedimento di riconoscimento di debiti fuori bilancio ai sensi dell’articolo 73, comma 1, lettere a) ed e), del decreto legislativo 23 giugno 2011, n. 118, come modificato dal decreto legislativo 10 agosto 2014, n. 126 e disposizioni in materia di trattamento indennitario dei "
 legge.regionale.puglia:2021-08-06;30,live,Promozione e valorizzazione delle attività storiche e di tradizione della Puglia”
-legge.regionale.puglia:2021-12-03;42,live,“Norme in materia di valorizzazione e promozione dei prodotti e delle attività dei produttori di birra artigianale pugliese”.
+legge.regionale.puglia:2021-11-30;42,live,“Norme in materia di valorizzazione e promozione dei prodotti e delle attività dei produttori di birra artigianale pugliese”.
 legge.regionale.puglia:2021-12-30;51,live,“Disposizioni per la formazione del bilancio di previsione 2022 e bilancio pluriennale 2022-2024 della Regione Puglia - legge di stabilità regionale 2022”
 legge.regionale.puglia:2022-03-04;3,live,"Modifiche alla legge regionale 6 agosto 2021, n. 29 (Disciplina dell’enoturismo), modifiche alla legge regionale 20 dicembre 2017, n. 59 (Norme per la protezione della fauna selvatica omeoterma, per la tutela e la programmazione delle risorse faunistico-ambientali e per il prelievo venatorio) e modi"
 legge.regionale.puglia:2022-08-12;13,live,"XI legislatura - 10° provvedimento di riconoscimento di debiti fuori bilancio ai sensi dell’articolo 73, comma 1, lettere a) ed e), del decreto legislativo 23 giugno 2011, n. 118, come modificato dal decreto legislativo 10 agosto 2014, n. 126."
-legge.regionale.puglia:2022-11-08;28,live,Norme in materia di incentivazione alla transizione energetica.
+legge.regionale.puglia:2022-11-07;28,live,Norme in materia di incentivazione alla transizione energetica.
 legge.regionale.puglia:2023-03-21;1,live,Legge in materia di foreste e filiere forestali e disposizioni diverse
-legge.regionale.puglia:2023-04-20;7,live,"Norme per lo sviluppo, la valorizzazione e la tutela dell’artigianato pugliese."
-legge.regionale.puglia:2023-06-20;14,live,"“XI legislatura - 15° provvedimento di riconoscimento di debiti fuori bilancio ai sensi dell’articolo 73, comma 1, lettere a) ed e), del decreto legislativo 23 giugno 2011, n. 118, come modificato dal decreto legislativo 10 agosto 2014, n. 126 e modifiche alle leggi regionali 13 luglio 2017, n. 26, "
-legge.regionale.puglia:2023-11-13;26,live,Nuova disciplina in materia di tirocini extracurriculari.
+legge.regionale.puglia:2023-04-18;7,live,"Norme per lo sviluppo, la valorizzazione e la tutela dell’artigianato pugliese."
+legge.regionale.puglia:2023-06-15;14,live,"“XI legislatura - 15° provvedimento di riconoscimento di debiti fuori bilancio ai sensi dell’articolo 73, comma 1, lettere a) ed e), del decreto legislativo 23 giugno 2011, n. 118, come modificato dal decreto legislativo 10 agosto 2014, n. 126 e modifiche alle leggi regionali 13 luglio 2017, n. 26, "
+legge.regionale.puglia:2023-11-10;26,live,Nuova disciplina in materia di tirocini extracurriculari.
 legge.regionale.puglia:2023-11-30;34,live,Assestamento e variazione al bilancio di previsione per l’esercizio finanziario 2023 e pluriennale 2023– 2025
 legge.regionale.puglia:2023-12-19;36,live,"“Disciplina regionale degli interventi di ristrutturazione edilizia ai sensi dell’articolo 3, comma 1, lettera d), del decreto del Presidente della Repubblica 6 giugno 2001, n. 380 (Testo unico delle disposizioni legislative e regolamentari in materia edilizia) e disposizioni diverse”"
 legge.regionale.puglia:2023-12-29;37,live,Disposizioni per la formazione del bilancio di previsione 2024 e bilancio pluriennale 2024-2026 della Regione Puglia (legge di stabilità regionale 2024)
@@ -8463,7 +8463,7 @@ legge.regionale.sardegna:1982-01-12;2,live,"Inquadramento nel ruolo unico region
 legge.regionale.sardegna:1982-01-26;4,live,"Ulteriore proroga della legge regionale 28 novembre 1957, n. 25, limitatamente alle esigenze operative degli interventi per il primo semestre dell'anno 1982"
 legge.regionale.sardegna:1982-02-05;6,live,Norme per gli interventi regionali di attuazione del piano per l'eradicazione della peste suina africana
 legge.regionale.sardegna:1982-03-02;7,live,"Inquadramento nel ruolo unico regionale del personale del ruolo speciale della formazione professionale e modifiche ed integrazioni delle leggi regionali 17 agosto 1978, n. 51 e 1° giugno 1979, n. 47"
-legge.regionale.sardegna:1982-03-09;9,live,Approvazione del bilancio di previsione della Regione per l'anno finanziario 1982 
+legge.regionale.sardegna:1982-04-26;9,live,Approvazione del bilancio di previsione della Regione per l'anno finanziario 1982 
 legge.regionale.sardegna:1982-05-18;11,live,"Disposizioni per l'organizzazione del servizio antincendi, per interventi di forestazione e di salvaguardia dei laghi salsi"
 legge.regionale.sardegna:1982-07-02;15,live,"Ulteriore proroga della legge regionale 28 novembre 1957, n. 25, limitatamente alle esigenze operative degli interventi per il secondo semestre dell'anno 1982"
 legge.regionale.sardegna:1982-08-27;16,repealed,Norme per la concessione di contributi di esercizio e per investimenti alle aziende di trasporto esercenti servizi pubblici di linea a carattere regionale e locale
@@ -9419,8 +9419,8 @@ legge.regionale.sicilia:1990-08-07;30,,"Interventi nel settore abitativo, per la
 legge.regionale.sicilia:1990-08-07;32,,"Proroga degli interventi a favore dei lavoratori delle imprese Keller S.p.A. di Palermo e Birra Dreher di Catania e provvedimenti a favore dei lavoratori delle imprese Gafer S.p.A. e Fenicia S.p.A. di Palermo, e Società Laterizi Akragas."
 legge.regionale.sicilia:1990-09-05;35,,Istituzione e disciplina del servizio di riscossione dei tributi e di altre entrate.
 legge.regionale.sicilia:1990-09-21;36,,"Norme modificative ed integrative della legge 28 febbraio 1987, n. 56 e delle leggi regionali 23 gennaio 1957, n. 2, 27 dicembre 1969, n. 52 e 5 marzo 1979, n. 18, in materia di disciplina del collocamento e di organizzazione del mercato del lavoro. Norme integrative dell'articolo 23 della legge 11 "
-legge.regionale.sicilia:1991-01-17;6,,Bilancio di previsione della Regione Siciliana e dell'Azienda delle foreste demaniali per l'anno finanziario 1991 e bilancio pluriennale per il triennio 1991 - 1993.
 legge.regionale.sicilia:1991-01-26;5,,Rendiconto generale dell'Amministrazione della Regione e dell'Azienda delle foreste demaniali per l'esercizio finanziario 1989.
+legge.regionale.sicilia:1991-01-26;6,,Bilancio di previsione della Regione Siciliana e dell'Azienda delle foreste demaniali per l'anno finanziario 1991 e bilancio pluriennale per il triennio 1991 - 1993.
 legge.regionale.sicilia:1991-04-30;10,,"Disposizioni per i procedimenti amministrativi, il diritto di accesso ai documenti amministrativi e la migliore funzionalità dell'attività amministrativa."
 legge.regionale.sicilia:1991-04-30;11,,"Nuove norme per l'assunzione presso l'Amministrazione regionale e gli enti, aziende ed istituti sottoposti al controllo della Regione. Norme in materia di personale."
 legge.regionale.sicilia:1991-04-30;15,,"Modifiche ed integrazioni alla legge regionale 27 dicembre 1978, n. 71, in materia urbanistica e proroga di vincoli in materia di parchi e riserve naturali."
@@ -9542,7 +9542,7 @@ legge.regionale.sicilia:1999-01-05;4,,"Integrazione del fondo per i comuni di cu
 legge.regionale.sicilia:1999-01-20;5,,Soppressione e liquidazione degli enti economici regionali
 legge.regionale.sicilia:1999-02-15;6,,Ricorso al mercato finanziario per l'anno 1998
 legge.regionale.sicilia:1999-04-27;10,,"Misure di finanza regionale e norme in materia di programmazione, contabilità e controllo. Disposizioni varie aventi riflessi di natura finanziaria"
-legge.regionale.sicilia:1999-05-15;11,,Bilancio di previsione della Regione siciliana per l'anno finanziario 1999 e bilancio pluriennale per il triennio 1999-2001
+legge.regionale.sicilia:1999-05-18;11,,Bilancio di previsione della Regione siciliana per l'anno finanziario 1999 e bilancio pluriennale per il triennio 1999-2001
 legge.regionale.sicilia:1999-08-19;13,,"Modifiche alla legge regionale 6 aprile 1996, n. 16, concernente 'Riordino della legislazione in materia forestale e di tutela della vegetazione'."
 legge.regionale.sicilia:1999-08-19;14,,Approvazione del rendiconto generale dell'Amministrazione della Regione siciliana e dell'Azienda delle foreste demaniali per l'esercizio finanziario 1997
 legge.regionale.sicilia:1999-08-19;18,,Disposizioni in materia di lavoro.
@@ -9557,11 +9557,11 @@ legge.regionale.sicilia:2000-03-17;9,,Bilancio di previsione della Regione sicil
 legge.regionale.sicilia:2000-05-15;10,,Norme sulla dirigenza e sui rapporti di impiego e di lavoro alle dipendenze della Regione siciliana. Conferimento di funzioni e compiti agli enti locali. Istituzione dello Sportello unico per le attività produttive. Disposizioni in materia di protezione civile. Norme in materia di pensionamento.
 legge.regionale.sicilia:2000-07-03;14,,"Disciplina della prospezione, della ricerca, della coltivazione, del trasporto e dello stoccaggio di idrocarburi liquidi e gassosi e delle risorse geotermiche nella Regione siciliana. Attuazione della direttiva 94/22.CE."
 legge.regionale.sicilia:2000-07-03;15,,Istituzione dell'anagrafe canina e norme per la tutela degli
-legge.regionale.sicilia:2000-10-23;30,,Norme sull'ordinamento degli enti locali
 legge.regionale.sicilia:2000-11-03;20,,Istituzione del Parco archeologico e paesaggistico della Valle dei Templi di Agrigento. Norme sull'istituzione del sistema dei parchi archeologici in Sicilia.
 legge.regionale.sicilia:2000-11-26;24,,Disposizioni per l'inserimento lavorativo dei soggetti utilizzati nei lavori socialmente utili. Norme urgenti in materia di lavoro ed istituzione del fondo regionale per l'occupazione dei disabili.
 legge.regionale.sicilia:2000-12-18;26,,Norme finanziarie urgenti e variazioni di bilancio per l'anno
 legge.regionale.sicilia:2000-12-23;28,,Proroga delle cambiali agrarie ed altre norme in materia di agricoltura. Norme in materia di usi civici.
+legge.regionale.sicilia:2000-12-23;30,,Norme sull'ordinamento degli enti locali
 legge.regionale.sicilia:2000-12-23;32,,Disposizione per l'attuazione del Por 2000-2006 e di riordino
 legge.regionale.sicilia:2000-12-30;36,,"Norme concernenti la medicina dello sport e la tutela sanitaria delle attività sportive. Proroga del termine per la gestione del sistema di emergenza e del numero unico 118 di cui al comma 1 dell'articolo 39 della legge regionale 7 agosto 1997, n. 30."
 legge.regionale.sicilia:2001-03-31;2,,"Disposizioni urgenti per l'inserimento lavorativo di soggetti impegnati nel bacino dei lavori socialmente utili. Modifiche ed integrazioni alle leggi regionali 7 agosto 1997, N. 30 e 23 dicembre 2000, n. 32."
@@ -9713,7 +9713,7 @@ legge.regionale.toscana:1977-10-18;72,repealed,Istituzione dell’Ente Toscano d
 legge.regionale.toscana:1978-04-07;23,repealed,Disciplina delle attribuzioni in materia di provveditorato ed economato
 legge.regionale.toscana:1978-07-22;46,repealed,"Norme per l’attuazione del D.P.R. 24-7-1977, n. 616"
 legge.regionale.toscana:1978-08-09;52,repealed,Trattamento economico di missione e di trasferimento del personale della Regione Toscana
-legge.regionale.toscana:1978-08-24;59,repealed,Studio del farmaco sull’uomo
+legge.regionale.toscana:1978-08-25;59,repealed,Studio del farmaco sull’uomo
 legge.regionale.toscana:1979-02-19;10,repealed,Norme urbanistiche transitorie relative alle zone agricole
 legge.regionale.toscana:1979-03-08;11,repealed,Norme sulle nomine e designazioni dei rappresentanti della Regione in enti ed organismi esterni.
 legge.regionale.toscana:1979-08-17;37,repealed,Istituzione delle associazioni intercomunali
@@ -9910,9 +9910,9 @@ legge.regionale.toscana:1998-11-03;77,live,Riordino delle competenze in materia 
 legge.regionale.toscana:1998-11-03;78,live,Disposizioni in materia di miniere.
 legge.regionale.toscana:1998-11-03;79,live,Norme per l’applicazione della valutazione di impatto ambientale.
 legge.regionale.toscana:1998-11-26;85,live,"Attribuzione agli enti locali e disciplina generale delle funzioni e dei compiti amministrativi in materia di tutela della salute, servizi sociali, istruzione scolastica, formazione professionale, beni e attività culturali e spettacolo, conferiti alla Regione dal decreto legislativo 31 marzo 1998, n"
+legge.regionale.toscana:1998-12-01;87,live,"Attribuzione agli enti locali e disciplina generale delle funzioni e dei compiti amministrativi in materia di artigianato, industria, fiere e mercati, commercio, turismo, sport, internazionalizzazione delle imprese e camere di commercio, industria, artigianato e agricoltura, conferiti alla Regione d"
+legge.regionale.toscana:1998-12-01;88,live,"Attribuzione agli enti locali e disciplina generale delle funzioni amministrative e dei compiti in materia di urbanistica e pianificazione territoriale, protezione della natura e dell’ambiente, tutela dell’ambiente dagli inquinamenti e gestione dei rifiuti, risorse idriche e difesa del suolo, energi"
 legge.regionale.toscana:1998-12-01;89,live,Norme in materia di inquinamento acustico.
-legge.regionale.toscana:1998-12-10;87,live,"Attribuzione agli enti locali e disciplina generale delle funzioni e dei compiti amministrativi in materia di artigianato, industria, fiere e mercati, commercio, turismo, sport, internazionalizzazione delle imprese e camere di commercio, industria, artigianato e agricoltura, conferiti alla Regione d"
-legge.regionale.toscana:1998-12-10;88,live,"Attribuzione agli enti locali e disciplina generale delle funzioni amministrative e dei compiti in materia di urbanistica e pianificazione territoriale, protezione della natura e dell’ambiente, tutela dell’ambiente dagli inquinamenti e gestione dei rifiuti, risorse idriche e difesa del suolo, energi"
 legge.regionale.toscana:1998-12-11;91,,Norme per la difesa del suolo.
 legge.regionale.toscana:1998-12-23;100,live,Disciplina tariffaria di trasporto pubblico locale in favore di particolari categorie.
 legge.regionale.toscana:1999-01-20;2,live,Interventi della Regione in materia di fondi immobiliari chiusi.
@@ -9923,7 +9923,7 @@ legge.regionale.toscana:1999-03-23;17,repealed,"Interventi per la promozione del
 legge.regionale.toscana:1999-04-09;19,repealed,Interventi in favore dei Toscani all’estero.
 legge.regionale.toscana:1999-04-14;21,live,Interventi in favore delle strutture dello spettacolo.
 legge.regionale.toscana:1999-04-15;25,live,Norme per la valorizzazione dei prodotti agricoli ed alimentari ottenuti con tecniche di produzione integrata .
-legge.regionale.toscana:1999-07-10;36,live,Disciplina per l’impiego dei diserbanti e geodisinfestanti nei settori non agricoli e procedure per l’impiego dei diserbanti e geodisinfestanti in agricoltura.
+legge.regionale.toscana:1999-07-01;36,live,Disciplina per l’impiego dei diserbanti e geodisinfestanti nei settori non agricoli e procedure per l’impiego dei diserbanti e geodisinfestanti in agricoltura.
 legge.regionale.toscana:1999-07-29;44,repealed,Riordino dell’Istituto Zooprofilattico Sperimentale delle Regioni Toscana e Lazio.
 legge.regionale.toscana:1999-08-11;49,repealed,Norme in materia di programmazione regionale.
 legge.regionale.toscana:1999-08-11;51,live,Disposizioni in materia di linee elettriche ed impianti elettrici.
@@ -10326,8 +10326,8 @@ legge.regionale.trentino.alto.adige:1972-07-16;15,live,Norme sull'iniziativa pop
 legge.regionale.trentino.alto.adige:1972-08-30;17,live,Variazione al bilancio di previsione della Regione per l’esercizio finanziario 1972 (1° provvedimento)
 legge.regionale.trentino.alto.adige:1973-07-23;8,live,Distacco delle frazioni di Riol e Prà di Sotto dal Comune di Varna e loro aggregazione al Comune di Fortezza
 legge.regionale.trentino.alto.adige:1973-08-16;12,live,Alienazione di immobili ad uso abitazione
-legge.regionale.trentino.alto.adige:1973-09-03;19,live,"Modifica della legge regionale 14 agosto 1971, n. 29, concernente provvidenze a favore dei superstiti di coltivatori diretti, mezzadri e coloni"
 legge.regionale.trentino.alto.adige:1973-11-03;18,repealed,"Norme concernenti il trattamento di quiescenza e di previdenza del personale delle Camere di commercio, industria, agricoltura e artigianato"
+legge.regionale.trentino.alto.adige:1973-11-03;19,live,"Modifica della legge regionale 14 agosto 1971, n. 29, concernente provvidenze a favore dei superstiti di coltivatori diretti, mezzadri e coloni"
 legge.regionale.trentino.alto.adige:1973-12-07;21,live,Norme per le carriere direttive del personale regionale
 legge.regionale.trentino.alto.adige:1974-06-04;1,live,Proroga della durata in carica di Consigli comunali nella Regione
 legge.regionale.trentino.alto.adige:1974-07-17;4,live,Bilancio di previsione della Regione Trentino – Alto Adige per l'esercizio finanziario 1974
@@ -11089,9 +11089,9 @@ legge.regionale.umbria:2007-05-14;15,live,"Norma di interpretazione autentica de
 legge.regionale.umbria:2007-05-16;17,live,Disposizioni in ordine alle indennità dei consiglieri regionali.
 legge.regionale.umbria:2007-05-30;18,repealed,Disciplina dell'apprendistato.
 legge.regionale.umbria:2007-07-09;23,live,Riforma del sistema amministrativo regionale e locale - Unione europea e relazioni internazionali - Innovazione e semplificazione.
+legge.regionale.umbria:2007-07-23;24,live,"Ulteriori modificazioni ed integrazioni della legge regionale 24 settembre 2003, n. 18 (Norme in materia di forme associative dei Comuni e di incentivazione delle stesse - Altre disposizioni in materia di sistema pubblico endoregionale) e della legge regionale 3 marzo 1995, n. 9 (Tutela dell'ambient"
 legge.regionale.umbria:2007-07-24;25,repealed,Prestito sociale d'onore. Istituzione di un fondo per agevolarne l'accesso.
 legge.regionale.umbria:2007-07-31;27,live,"Istituzione e disciplina della Commissione di garanzia statutaria. Modifiche alla legge regionale 4 luglio 1997, n. 22 (Norme sul referendum abrogativo e sul referendum consultivo in materia di circoscrizioni comunali)."
-legge.regionale.umbria:2007-08-01;24,live,"Ulteriori modificazioni ed integrazioni della legge regionale 24 settembre 2003, n. 18 (Norme in materia di forme associative dei Comuni e di incentivazione delle stesse - Altre disposizioni in materia di sistema pubblico endoregionale) e della legge regionale 3 marzo 1995, n. 9 (Tutela dell'ambient"
 legge.regionale.umbria:2007-11-28;31,live,"Art. 45 e art. 82 - comma 6 - della legge regionale 28 febbraio 2000, n. 13 di contabilità - Assestamento del bilancio di previsione dell'esercizio finanziario 2007 e reiscrizione di somme stanziate a fronte di entrate a destinazione vincolata non utilizzate entro l'esercizio 2006 - Modificazioni ed"
 legge.regionale.umbria:2007-12-14;33,live,Autorizzazione all'esercizio provvisorio del bilancio di previsione per l'anno 2008.
 legge.regionale.umbria:2007-12-24;36,live,Disposizioni in materia tributaria e di altre entrate della Regione Umbria.
@@ -11251,12 +11251,10 @@ legge.regionale.umbria:2025-10-16;7,live,Misure urgenti per la transizione energ
 legge.regionale.umbria:2025-10-31;9,live,Figure di garanzia regionali. Riordino della disciplina legislativa dei Garanti regionali.
 legge.regionale.umbria:2026-07-31;11,live,Assestamento del Bilancio di previsione della Regione Umbria 2026-2028 con modifiche di leggi.
 legge.regionale.umbria:2026-11-26;17,live,"Norme a sostegno della transizione ecologica della gestione integrata dei rifiuti, dell'economia circolare e della bonifica delle aree inquinate."
-legge.regionale.valle.d.aosta:1973-08-23;73,,Disciplina dei controlli sugli atti degli enti locali.
 legge.regionale.valle.d.aosta:1987-08-17;80,,"Interventi a favore della cooperazione. Modificazioni della legge regionale 1 giugno 1984, n. 16, e della pianta organica del personale dell'assessorato industria, commercio, artigianato e trasporti."
 legge.regionale.valle.d.aosta:1987-11-02;91,,Norme concernenti le Comunita' montane.
 legge.regionale.valle.d.aosta:1987-12-18;102,,"Destinazione dei fondi assegnati dallo Stato ai sensi della legge 17 maggio 1983, n. 217: ""Legge quadro per il turismo""."
 legge.regionale.valle.d.aosta:1988-01-08;1,,"Finanziamenti di spesa nei diversi settori regionali di intervento e modificazioni alle autorizzazioni di spesa di leggi regionali in vigore, assunti in coincidenza con l'approvazione del bilancio di previsione per l'esercizio 1988 e del pluriennale 1988-90 (legge finanziaria per gli esercizi 1988-9"
-legge.regionale.valle.d.aosta:1988-01-30;6,,Interventi volti ad agevolare la formazione di medici specialisti e di personale sanitario laureato non medico
 legge.regionale.valle.d.aosta:1988-04-19;19,,"Rifinanziamento della legge regionale 6 luglio 1984, n. 30 e 12 dicembre 1986, n. 62, recanti interventi regionali in materia di agricoltura in corrispondenza di autorizzazioni a contrarre mutui passivi."
 legge.regionale.valle.d.aosta:1988-05-27;37,,Norme per il volontariato dei servizi antincendi - protezione civile - Corpo valdostano dei Vigili del fuoco volontari.
 legge.regionale.valle.d.aosta:1988-06-16;40,,"Trasferimenti finanziari, in conto capitale, della Regione ai comuni della Valle d'Aosta per l'attuazione dei programmi di investimento in opere pubbliche di loro competenza."
@@ -11303,6 +11301,7 @@ legge.regionale.valle.d.aosta:1993-05-26;60,,"Criteri e incentivi regionali per 
 legge.regionale.valle.d.aosta:1993-08-20;62,,"Norme in materia di uso razionale dell'energia, di risparmio energetico e di sviluppo delle fonti rinnovabili."
 legge.regionale.valle.d.aosta:1993-08-20;63,,Disciplina dell'attivita' di estetista nella regione Valle d'Aosta.
 legge.regionale.valle.d.aosta:1993-08-20;64,,"Norme di attuazione della legge 5 marzo 1990, n. 46: ""Norme per la sicurezza degli impianti""."
+legge.regionale.valle.d.aosta:1993-08-23;73,,Disciplina dei controlli sugli atti degli enti locali.
 legge.regionale.valle.d.aosta:1993-12-06;83,,Disciplina del volontariato.
 legge.regionale.valle.d.aosta:1993-12-07;84,,"Interventi regionali in favore della ricerca, dello sviluppo e della qualita' nel settore industriale."
 legge.regionale.valle.d.aosta:1993-12-24;90,,Concessione di contributi per la realizzazione di iniziative di interesse naturalistico ed ambientale.
@@ -11337,7 +11336,7 @@ legge.regionale.valle.d.aosta:1996-05-29;11,,Disciplina delle strutture ricettiv
 legge.regionale.valle.d.aosta:1996-06-20;12,,Legge regionale in materia di lavori pubblici
 legge.regionale.valle.d.aosta:1996-07-10;13,,"Norme di attuazione alla legge 25 agosto 1991, n. 287 (Aggiornamento della normativa sull'insediamento e sull'attivita' dei pubblici esercizi)"
 legge.regionale.valle.d.aosta:1996-07-11;15,,"Norme per la coltivazione di cave e torbiere, per il reperimento dei materiali di cava e per il riassetto delle cave abbandonate"
-legge.regionale.valle.d.aosta:1996-07-12;19,,"Norme sull'assetto contabile, gestionale e di controllo dell'Unita' sanitaria locale della Valle d'Aosta, in attuazione del decreto legislativo 30 dicembre 1992, n. 502 (Riordino della disciplina in materia sanitaria, a norma dell'articolo 1 della legge 23 ottobre 1992, n. 421), come modificato dal "
+legge.regionale.valle.d.aosta:1996-07-16;19,,"Norme sull'assetto contabile, gestionale e di controllo dell'Unita' sanitaria locale della Valle d'Aosta, in attuazione del decreto legislativo 30 dicembre 1992, n. 502 (Riordino della disciplina in materia sanitaria, a norma dell'articolo 1 della legge 23 ottobre 1992, n. 421), come modificato dal "
 legge.regionale.valle.d.aosta:1996-09-02;32,,"Ulteriori modificazioni alle leggi regionali 15 giugno 1978, n. 14 (Norme in materia urbanistica e di pianificazione territoriale) e 12 gennaio 1993, n. 1 (Piano urbanistico-territoriale avente specifica considerazione dei valo ri paesistici ed ambientali, denominato Piano territoriale paesistico de"
 legge.regionale.valle.d.aosta:1996-11-29;41,,Esercizio delle funzioni amministrative in materia di impianti di distribuzione automatica di carburanti per autotrazione.
 legge.regionale.valle.d.aosta:1996-12-24;42,,Disciplina delle professioni di guida turistica e di accompagnatore turistico
@@ -11350,6 +11349,7 @@ legge.regionale.valle.d.aosta:1997-07-07;26,,Intervento finanziario per l'acquis
 legge.regionale.valle.d.aosta:1997-07-21;27,,"Norme per la partecipazione della Regione autonoma Valle d'Aosta alle iniziative di riordino, inventariazione, conservazione, tutela e valorizzazione degli archivi di interesse storico."
 legge.regionale.valle.d.aosta:1997-10-31;35,,Disciplina del servizio di trasporto a mezzo elicotteri .
 legge.regionale.valle.d.aosta:1997-12-16;40,,"Norme in materia di contabilita' e di controlli sugli atti degli enti locali. Modificazioni alle leggi regionali 20 novembre 1995, n. 48, (Interventi regionali in materia di finanza locale) e 23 agosto 1993, n. 73, (Disciplina dei controlli sugli atti degli enti locali)"
+legge.regionale.valle.d.aosta:1998-01-30;6,,Interventi volti ad agevolare la formazione di medici specialisti e di personale sanitario laureato non medico
 legge.regionale.valle.d.aosta:1998-02-27;7,,Ripartizione e distribuzione dei contingenti di carburante e lubrificanti in esenzione fiscale
 legge.regionale.valle.d.aosta:1998-04-06;11,,Normativa urbanistica e di pianificazione territoriale della Valle d'Aosta
 legge.regionale.valle.d.aosta:1998-04-17;15,,"Attuazione della legge 31 luglio 1956, n. 1002 (Nuove norme sulla panificazione) e modificazioni alla legge regionale 7 marzo 1995, n. 7 (Attivita' per la produzione di pane da parte delle imprese artigiane)"
@@ -12212,10 +12212,10 @@ regolamento.provinciale.provincia.bolzano:2001-10-04;57,,Regolamento concernente
 regolamento.provinciale.provincia.bolzano:2002-10-11;40,,Regolamento di esecuzione sull'accesso all'impiego presso il servizio sanitario provinciale.
 regolamento.provinciale.provincia.bolzano:2003-03-25;6,,Modifica del regolamento di esecuzione relativo alla legge urbanistica provinciale.
 regolamento.provinciale.provincia.bolzano:2005-01-17;1,,Regolamento sulla mediazione al lavoro pubblica
+regolamento.provinciale.provincia.bolzano:2005-06-13;25,,Regolamento relativo alle disposizioni sul pronto soccorso nelle aziende della Provincia Autonoma di Bolzano-Alto Adige.
 regolamento.provinciale.provincia.bolzano:2006-07-10;33,,Regolamento relativo all'applicazione del canone per l'occupazione di aree pubbliche.
 regolamento.provinciale.provincia.bolzano:2008-10-28;52,,"Riedizione del regolamento: «Coltivazione, raccolta, lavorazione, preparazione, confezionamento e vendita di prodotti agricoli e piante officinali»."
 regolamento.provinciale.provincia.bolzano:2009-10-26;48,,Regolamento recante norme transitorie in materia di lavori pubblici di interesse provinciale.
-regolamento.provinciale.provincia.bolzano:2010-06-13;25,,Regolamento relativo alle disposizioni sul pronto soccorso nelle aziende della Provincia Autonoma di Bolzano-Alto Adige.
 regolamento.provinciale.provincia.bolzano:2010-09-27;31,,Regolamento sull'utilizzo dei siti radioripetitori della Provincia.
 regolamento.provinciale.provincia.bolzano:2011-06-29;24,,Regolamento per la disciplina della tassa automobilistica provinciale.
 regolamento.provinciale.provincia.bolzano:2013-07-08;19,,Regolamento di esecuzione in materia di protezione degli animali.
@@ -12239,7 +12239,6 @@ regolamento.regionale.calabria:2009-07-02;9,,"Regolamento per la selezione di es
 regolamento.regionale.calabria:2009-08-20;12,,Regolamento per la disciplina delle procedure di alienazione del patrimonio immobiliare disponibile della Regione Calabria.
 regolamento.regionale.calabria:2009-10-19;15,,"Regolamento per la concessione di contributi alle vittime della criminalità e in materia di usura, ai sensi della legge regionale n. 31 del 16 ottobre 2008."
 regolamento.regionale.calabria:2010-09-16;13,,"Regolamento per la costituzione e gestione dei centri pubblici e privati di produzione della fauna selvatica, l’allevamento, la detenzione ed il recupero della fauna selvatica, la detenzione e l’allevamento a scopo amatoriale e ornamentale di forma ornitica selvatica non oggetto di caccia."
-regolamento.regionale.calabria:2010-11-05;10,,"del 5 Novembre 2010 - REGOLAMENTO REGIONALE DI ATTUAZIONE DELLA L.R. 3 SETTEMBRE 2012, N. 39, RECANTE: ""ISTITUZIONE DELLA STRUTTURA TECNICA DI VALUTAZIONE VAS-VIA-AIA-VI"" PUBBLICATA SUL BUR N. 16 DELL'1/9/2012, S. S. N. 2 DELL'11/9/2012."
 regolamento.regionale.calabria:2011-03-07;2,,Regolamento per l’esecuzione della legge regionale n. 14.
 regolamento.regionale.calabria:2011-05-05;3,,"Regolamento di attuazione Legge Regionale 5 novembre 2009, n. 40 - Attività estrattiva nel territorio della regione Calabria."
 regolamento.regionale.calabria:2011-05-25;6,,"Modifica al regolamento regionale 26 gennaio 2005, n. 1. Disciplina degli interventi per la programmazione e lo sviluppo regionale dell'attività teatrale di cui alla legge regionale 9 febbraio 2004 n. 3."
@@ -12251,7 +12250,6 @@ regolamento.regionale.calabria:2014-04-29;5,,"Ripartizione dell'incentivo previs
 regolamento.regionale.calabria:2015-06-10;8,,Regolamento N. 8 del 10 Giugno 2015 - ALBO REGIONALE DELLE IMPRESE FORESTALI.
 regolamento.regionale.calabria:2015-11-20;15,,"MODIFICA AL REGOLAMENTO REGIONALE DI ATTUAZIONE DELLA L.R. 3 SETTEMBRE 2012, N. 39, RECANTE “ISTITUZIONE DELLA STRUTTURA TECNICA DI VALUTAZIONE VAS-VIA-AIA-VI”, PUBBLICATA SUL BUR N. 16 DELL’11.9.2012, S.S. N. 2 DELL’11.9.2012 E S.M.I. APPROVATO CON DGR N. 381/2013."
 regolamento.regionale.calabria:2015-12-23;16,,Regolamento di organizzazione delle strutture della Giunta regionale.
-regolamento.regionale.calabria:2016-03-01;1,,"Regolamento Regionale dell’1 marzo 2016, n. 3 - DISPOSIZIONI E CRITERI PER L’ESERCIZIO, IL CONTROLLO, LA MANUTENZIONE E L’ISPEZIONE DEGLI IMPIANTI TERMICI."
 regolamento.regionale.calabria:2016-03-01;3,,"Disposizioni e criteri per l’esercizio, il controllo, la manutenzione e l’ispezione degli impianti termici."
 regolamento.regionale.calabria:2016-09-27;12,,"Regolamento sulle modalità di selezione di figure professionali per le attività di assistenza tecnica del POR Calabria FESR e FSE 2014/2020, del Piano di Azione Coesione e del Fondo di Sviluppo e Coesione."
 regolamento.regionale.calabria:2016-09-27;13,,"REGOLAMENTO REGIONALE N. 13 del 27.09.2016 - MODIFICHE AL REGOLAMENTO REGIONALE 01 MARZO 2016, N. 3 “DISPOSIZIONI E CRITERI PER L’ESERCIZIO, IL CONTROLLO, LA MANUTENZIONE E L’ISPEZIONE DEGLI IMPIANTI TERMICI”."
@@ -12332,7 +12330,7 @@ regolamento.regionale.friuli.venezia.giulia:1990-08-23;450,,"Regolamento per l'a
 regolamento.regionale.friuli.venezia.giulia:1990-12-18;712,,"Regolamento di esecuzione della legge regionale 9 giugno 1988, n. 43, cosi' come modificata con la legge regionale 7 settembre 1990, n. 45, concernente nuove disposizioni in materia di pesca nelle acque interne."
 regolamento.regionale.friuli.venezia.giulia:1991-10-08;502,,"Revoca del D.P.G.R. 6 maggio 1988, n. 0160/Pres. ed approvazione del nuovo ""Regolamento di esecuzione della legge regionale 7 settembre 1987, n. 30 e successive modifiche ed integrazioni""."
 regolamento.regionale.friuli.venezia.giulia:1993-03-10;140,,"Regolamento per la sostituzione di dipendenti assenti ai sensi dell'art. 25 della legge regionale 11 giugno 1988, n. 44."
-regolamento.regionale.friuli.venezia.giulia:1993-12-24;237,,"Legge regionale 6 dicembre 1976, n. 63. Regolamento per gli interventi contributivi regionali su operazioni di locazione finanziaria mobiliare. Approvazione."
+regolamento.regionale.friuli.venezia.giulia:1993-05-24;237,,"Legge regionale 6 dicembre 1976, n. 63. Regolamento per gli interventi contributivi regionali su operazioni di locazione finanziaria mobiliare. Approvazione."
 regolamento.regionale.friuli.venezia.giulia:1995-01-04;9,,"Regolamento recante norme attuative della legge 4 gennaio 1968, n. 15, con particolare riferimento all'art. 3 e ad altre disposizioni in materia di dichiarazioni sostitutive - Approvazione."
 regolamento.regionale.friuli.venezia.giulia:1995-03-07;76,,Regolamento per l'istituzione e la disciplina del sistema regionale di certificazione volontaria delle pomoidee. Approvazione.
 regolamento.regionale.friuli.venezia.giulia:1995-09-01;298,,"Approvazione del Regolamento di esecuzione del Capo VI della legge regionale 3 giugno 1978, n. 47 e successive modificazioni ed integrazioni, concernente: ""Interventi regionali per favorire le iniziative per la depurazione, il trattamento e lo smaltimento delle sostanze utilizzate nel ciclo produtti"
@@ -12835,8 +12833,8 @@ regolamento.regionale.puglia:1997-04-02;1,live,"Art. 4, comma 2, lett. b), legge
 regolamento.regionale.puglia:1999-08-05;3,repealed,Ambiti territoriali di caccia (ATC).
 regolamento.regionale.puglia:2000-02-28;1,live,Criteri e modalità per il finanziamento regionale dei progetti di lotta alla droga.
 regolamento.regionale.puglia:2000-12-05;2,live,Regolamento di organizzazione del Gabinetto del Presidente della Giunta regionale.
+regolamento.regionale.puglia:2001-03-20;3,live,Disciplina delle modalità di funzionamento del nucleo di valutazione e delle attività di verifica dei risultati delle strutture regionali e delle prestazioni dei dirigenti regionali.
 regolamento.regionale.puglia:2001-03-20;4,repealed,Art. 1 e 2. lett a della l.r. 24/99. Regolamento per la programmazione delle medie e grandi strutture di vendita.
-regolamento.regionale.puglia:2001-05-03;3,live,Disciplina delle modalità di funzionamento del nucleo di valutazione e delle attività di verifica dei risultati delle strutture regionali e delle prestazioni dei dirigenti regionali.
 regolamento.regionale.puglia:2001-05-03;5,repealed,Regolamento per la costituzione dell'elenco regionale degli istruttori e dei periti delegati tecnici. Definizione dei compensi spettanti.
 regolamento.regionale.puglia:2001-10-03;7,live,"""Attività di tassidermia e di imbalsamazione"" art. 60 - comma 1 - l.r. n. 27/98"
 regolamento.regionale.puglia:2001-11-16;9,live,"Centri privati di produzione di fauna selavtica allo stato naturale, modalità di costituzione, gestione e funzionamento."
@@ -12847,7 +12845,7 @@ regolamento.regionale.puglia:2002-11-27;7,live,Regolamento regionale di organizz
 regolamento.regionale.puglia:2002-12-20;8,live,Regolamento di organizzazione e funzionamento delle RSA
 regolamento.regionale.puglia:2002-12-20;9,live,"Regolamento regionale: Art. 3, comma 1 bis del D.Lgs.vo n. 502/92 e successive modificazioni ed integrazioni. Principi, criteri ed indirizzi per l'adozione dell'atto aziendale"
 regolamento.regionale.puglia:2002-12-23;10,live,Regolamento n. 4/2001: sospensione degli effetti delle norme concernenti le grandi strutture di vendita
-regolamento.regionale.puglia:2003-02-03;1,live,Sospensione Regolamento regionale n. 4/2001 e direttive ai comuni
+regolamento.regionale.puglia:2003-01-28;1,live,Sospensione Regolamento regionale n. 4/2001 e direttive ai comuni
 regolamento.regionale.puglia:2003-04-18;3,live,Regolamento n. 4/2001: sospensione degli effetti delle norme concernenti le grandi strutture di vendita
 regolamento.regionale.puglia:2003-05-27;4,live,Sospensione degli effetti delle norme concernenti le grandi strutture di vendita
 regolamento.regionale.puglia:2003-06-30;5,live,Sospensione degli effetti delle norme concernenti le grandi strutture di vendita
@@ -12863,7 +12861,7 @@ regolamento.regionale.puglia:2004-11-11;6,live,L.R. 13/01 art. 22 - Albo Regiona
 regolamento.regionale.puglia:2004-11-11;7,live,"L.r. 13/01 art. 21 - Determinazione dei criteri per la compilazione delle specifiche relative agli incarichi per collaudo tecnico-amministrativo, collaudo statico e certificato regolare esecuzione"
 regolamento.regionale.puglia:2004-12-23;10,live,"Regolamento attuativo l.r. 1 agosto 2003, n. 11 art. 2 comma 1, lett. f): ""Modalità per l'organizzazione e il funzionamento dell'Osservatorio regionale"""
 regolamento.regionale.puglia:2004-12-23;13,repealed,"Regolamento attuativo l.r. 1 agosto 2003, n. 11, art. 2, comma 1, lett. g): ""Modalità di autorizzazione e finanziamento dei centri di assistenza"""
-regolamento.regionale.puglia:2005-01-14;3,live,Requisiti per autorizzazione ed accreditamento delle strutture sanitarie
+regolamento.regionale.puglia:2005-01-13;3,live,Requisiti per autorizzazione ed accreditamento delle strutture sanitarie
 regolamento.regionale.puglia:2005-03-18;10,live,Delibera di G.R. n° 2089 del 29/12/2004 - L.R. n. 10/04 - Procedure per l'ammissibilità ed erogazione di incentivi per l'incremento degli investimenti in ricerca e sviluppo per le p.m.i .
 regolamento.regionale.puglia:2005-03-18;11,live,Delibera di G.R. n° 2087 del 29/12/2004 - L.R. n° 10/04 - Procedure per l'ammissibilità ed erogazione di incentivi per programmi integrati di agevolazioni da realizzare nell'ambito dei progetti integrati territoriali (PIT)
 regolamento.regionale.puglia:2005-03-18;12,live,L.R. n° 10/04 - Procedure per l'ammissibilità ed erogazione di incentivi per interventi di ampliamento della base produttiva - attività commerciali
@@ -12876,35 +12874,35 @@ regolamento.regionale.puglia:2005-03-29;14,repealed,Figura professionale Operato
 regolamento.regionale.puglia:2005-04-06;15,live,"Art. 3, comma 1, lettera a), punto 1) della L.R. 28 maggio 2004, n. 8. Fabbisogno prestazioni per il rilascio della verifica di compatibilità e dell'accreditamento istituzionale alle strutture sanitarie e socio-sanitarie"
 regolamento.regionale.puglia:2005-04-06;16,live,"Legge regionale 28 maggio 2004, n. 8 art. 3: fabbisogno di posti letto delle Strutture Private eroganti prestazioni in regime di ricovero ospedaliero e ciclo continuativo e/o diurno"
 regolamento.regionale.puglia:2005-04-06;21,live,"POR Puglia 2000-2006 Asse IV ""Sistemi Locali di Sviluppo"" Mis. 4.14 ""Supporto alla competitività ed all'innovazione delle imprese e dei sistemi di imprese turistiche"" Approvazione definitiva regolamento attuativo ."
-regolamento.regionale.puglia:2005-05-04;23,live,"Legge regionale 25 agosto 2003, n. 17 - Regolamento di attuazione"
+regolamento.regionale.puglia:2005-04-07;23,live,"Legge regionale 25 agosto 2003, n. 17 - Regolamento di attuazione"
 regolamento.regionale.puglia:2005-10-28;26,live,"Modifica Regolamento Regionale 2/09/2004, n. 2 e sospensione degli effetti dell'articolo 5 e norme ad esso correlate"
 regolamento.regionale.puglia:2006-01-10;1,live,Requisiti minimi e criteri generali per il riconoscimento dei laboratori di analisi non annessi alle industrie alimentari
 regolamento.regionale.puglia:2006-01-10;2,repealed,Razionalizzazione ed ammodernamento della rete distributiva dei carburanti sulla rete stradale ordinaria
 regolamento.regionale.puglia:2006-03-02;3,live,"Art. 3, comma 1, lettera a), punto 1) della L.r. 28 maggio 2004, n. 8. Fabbisogno prestazioni per il rilascio della verifica di compatibilità e dell'accreditamento istituzionale alle strutture sanitarie e socio-sanitarie"
-regolamento.regionale.puglia:2006-04-30;4,live,Regolamento organizzativo del servizio volontario di vigilanza ecologica
+regolamento.regionale.puglia:2006-03-30;4,live,Regolamento organizzativo del servizio volontario di vigilanza ecologica
 regolamento.regionale.puglia:2006-05-25;5,live,Regolamento per il Trattamento dei Dati Sensibili e Giudiziari ai sensi degli artt. 20 e 21 del Decreto Legislativo 196/03
 regolamento.regionale.puglia:2006-06-12;6,live,Regolamento regionale per la gestione dei materiali edili
 regolamento.regionale.puglia:2006-06-19;8,live,"Legge Regionale 28/05/04 n. 8, art. 3: Rimodulazione e riorganizzazione dei posti letto della U.O. di Medicina Interna (Unità Oncologica) dell'Ospedale di Casarano ai sensi dell'art. 9 della L.R. 19/03"
 regolamento.regionale.puglia:2006-08-21;12,live,"L.R. 22.02.2005, n. 3 Disposizioni regionaliin materia di espropriazioni per pubblica utilità - Regolamento di attuazione dell'art. 17, recante norme per il funzionamento e l'organizzazione delle Commissioni Provinciali Espropri"
 regolamento.regionale.puglia:2006-09-14;14,live,"Regolamento per l'applicazione della Legge regionale 8 marzo 2002 n. 5, recante ""Norme transitorie per la tutela dell'inquinamento elettromagnetico prodotto da sistemi di telecomunicazioni e radiotelevisivi operanti nell'intervallo di frequenze tra 0Hz e 300GHz"""
+regolamento.regionale.puglia:2006-10-04;15,repealed,"Modifica dell'articolo 5 (rimodulazione e qualificazione ai fini dell'accreditamento del fabbisogno di posti letto delle case di cura private) del regolamento regionale 6 aprile 2005, n. 16"" legge regionale 28 maggio 2004, n. 8 art. 3: fabbisogno di posti letto delle strutture private eroganti prest"
 regolamento.regionale.puglia:2006-10-04;16,live,Regolamento per la realizzazione di impianti eolici nella Regione Puglia
-regolamento.regionale.puglia:2006-10-16;15,repealed,"Modifica dell'articolo 5 (rimodulazione e qualificazione ai fini dell'accreditamento del fabbisogno di posti letto delle case di cura private) del regolamento regionale 6 aprile 2005, n. 16"" legge regionale 28 maggio 2004, n. 8 art. 3: fabbisogno di posti letto delle strutture private eroganti prest"
 regolamento.regionale.puglia:2006-10-16;17,repealed,Regolamento in materia di accesso ai rapporti di lavoro a tempo indeterminato della Regione Puglia
 regolamento.regionale.puglia:2006-11-02;18,live,"Criteri e procedure per la disciplina dei rapporti patrimoniali ed economico-finanziari di cui all'articolo 7 della Legge regionale n. 26 del 20.12.1973, recante 'Norme in materia di circoscrizioni comunali'"
+regolamento.regionale.puglia:2007-01-12;3,live,"Regolamento regionale n. 14/2004: ""Modalità di organizzazione, durata e materie dei corsi professionali"". Adeguamento disposizioni Legge 04/08/2006, n. 248 (Bersani)."
 regolamento.regionale.puglia:2007-01-18;4,live,"Legge Regionale 10 luglio 2006, n. 19 - ""Disciplina del sistema integrato dei servizi sociali per la dignità e il benessere delle donne e degli uomini di Puglia"
-regolamento.regionale.puglia:2007-01-29;3,live,"Regolamento regionale n. 14/2004: ""Modalità di organizzazione, durata e materie dei corsi professionali"". Adeguamento disposizioni Legge 04/08/2006, n. 248 (Bersani)."
 regolamento.regionale.puglia:2007-03-08;6,live,Modalità e criteri per l'individuazione dell'alunno come soggetto in situazione di handicap ai fini dell'integrazione scolastica
 regolamento.regionale.puglia:2007-03-15;7,repealed,"Norme regionali in materia di Opere e Lavori Pubblici"". Adozione definitiva del regolamento concernente le modalità di organizzazione e funzionamento del Consiglio Regionale dei Lavori Pubblici"
 regolamento.regionale.puglia:2007-03-26;8,live,Albo Regionale dei Collaudatori - Adozione definitiva delle modifiche e delle integrazioni al Regolamento dell'11 novembre 2004 n. 6
 regolamento.regionale.puglia:2007-03-30;9,live,"Disposizioni regolamentari ed attuative per l'applicazione dell'Art. 5 (Modifica ambiti territoriali delle AUSL) del Titolo II della Legge regionale 28 dicembre 2006, n. 39"
 regolamento.regionale.puglia:2007-06-12;14,live,"Attuazione dell'art. 92 comma 6 del Decreto legislativo n. 163/2006 (già art. 18, comma 2 Legge n. 109/94 e successive modifiche ed integrazioni)"
-regolamento.regionale.puglia:2007-08-01;20,live,Regolamento per la disciplina delle progressioni verticali
-regolamento.regionale.puglia:2007-10-08;24,live,"Regolamento per l'attuazione del decreto legislativo 19 agosto 2005 n. 192, modificato dal decreto legislativo 29 dicembre 2006 n. 311, in materia di esercizio, controllo e manutenzione, ispezione degli impianti termici e di climatizzazione del territorio regionale"
+regolamento.regionale.puglia:2007-07-24;20,live,Regolamento per la disciplina delle progressioni verticali
+regolamento.regionale.puglia:2007-09-27;24,live,"Regolamento per l'attuazione del decreto legislativo 19 agosto 2005 n. 192, modificato dal decreto legislativo 29 dicembre 2006 n. 311, in materia di esercizio, controllo e manutenzione, ispezione degli impianti termici e di climatizzazione del territorio regionale"
 regolamento.regionale.puglia:2007-12-18;28,live,Figura professionale operatore socio-sanitario
 regolamento.regionale.puglia:2008-03-06;2,live,Disciplina dei compiti e definizione dell'assetto organizzativo dei DIMT (Dipartimenti Interaziendali di Medicina Trasfusionale)
 regolamento.regionale.puglia:2008-04-08;3,live,Regolamento di organizzazione e di funzionamento dello sportello unico regionale per le attività estrattive
 regolamento.regionale.puglia:2008-06-10;7,live,Agenzia Regionale per la Protezione Ambientale
-regolamento.regionale.puglia:2008-07-08;10,live,Regolamento regimi di aiuto per le strutture e i servizi e socio-assistenziali
+regolamento.regionale.puglia:2008-06-26;10,live,Regolamento regimi di aiuto per le strutture e i servizi e socio-assistenziali
 regolamento.regionale.puglia:2008-07-14;12,live,Regolamento per la realizzazione degli impianti di produzione di energia alimentata a biomasse
 regolamento.regionale.puglia:2008-08-07;19,live,"Modifiche al Regolamento Regionale 18 gennaio 2007, n. 4""Legge Regionale 10 luglio 2006, n. 19 - ""Disciplina del sistema integrato dei servizi sociali per la dignità e il benessere delle donne e degli uomini di Puglia"""
 regolamento.regionale.puglia:2008-10-14;20,live,Regolamento per aiuti alle piccole imprese innovative operative e di nuova costituzione
@@ -12914,13 +12912,13 @@ regolamento.regionale.puglia:2008-11-21;24,repealed,Regolamento per la concessio
 regolamento.regionale.puglia:2008-11-21;25,live,Regolamento per la concessione di Aiuti agli investimenti e allo start up di microimprese di nuova costituzione realizzate da soggetti svantaggiati.
 regolamento.regionale.puglia:2008-11-21;26,live,"Regolamento per aiuti agli investimenti delle PMI nel risparmio energetico, nella cogenera-zione ad alto rendimento e per l'impiego di fonti di energia rinnovabile in esenzione ai sensi del Regolamento (CE) n. 800/2008"
 regolamento.regionale.puglia:2009-01-19;1,live,Regolamento generale dei regimi di aiuto in esenzione
-regolamento.regionale.puglia:2009-03-17;4,repealed,"Regolamento ai sensi dell'art. 5 Legge regionale 11 febbraio 2002, n. 1, in materia di Sistemi Turistici Locali."
+regolamento.regionale.puglia:2009-03-09;4,repealed,"Regolamento ai sensi dell'art. 5 Legge regionale 11 febbraio 2002, n. 1, in materia di Sistemi Turistici Locali."
 regolamento.regionale.puglia:2009-04-28;7,repealed,Requisiti e procedimenti per l'insediamento di medie e grandi strutture in vendita
 regolamento.regionale.puglia:2009-06-30;10,repealed,Tagli boschivi
 regolamento.regionale.puglia:2009-06-30;11,live,Regolamento per il conferimento degli incarichi di lavoro autonomo.
 regolamento.regionale.puglia:2009-06-30;13,live,Organizzazione del dipartimento di prevenzione
 regolamento.regionale.puglia:2009-06-30;14,live,"Art. 3, comma 1, lett. a), punto 1) della L. R. 28 maggio 2004, n. 8 - Determinazione degli ambiti territoriali e fabbisogno prestazioni PET per il rilascio della verifica di compatibilità e dell'accreditamento istituzionale alle strutture sanitarie e socio-sanitarie."
-regolamento.regionale.puglia:2009-10-20;23,live,"Legge regionale 3 agosto 2007, n. 23 - 'Promozione e riconoscimento dei distretti produttivi' -articolo 8. 'Compiti e funzioni del Nucleo tecnico di valutazione'."
+regolamento.regionale.puglia:2009-10-12;23,live,"Legge regionale 3 agosto 2007, n. 23 - 'Promozione e riconoscimento dei distretti produttivi' -articolo 8. 'Compiti e funzioni del Nucleo tecnico di valutazione'."
 regolamento.regionale.puglia:2009-10-26;25,live,Regolamento di disciplina e gestione dei contratti di sponsorizzazione
 regolamento.regionale.puglia:2009-12-04;32,live,"Disciplina sulle modalità di macellazione aziendale in attuazione della L.R. n. 45-08, art. 7"
 regolamento.regionale.puglia:2009-12-28;34,live,Regolamento Regionale per la disciplina della pesca e della molluschicoltura nelle acque della Laguna di Varano - Provincia di Foggia
@@ -12938,8 +12936,8 @@ regolamento.regionale.puglia:2011-06-06;11,live,"Regolamento attuativo L.R. 1° 
 regolamento.regionale.puglia:2011-08-01;19,live,"Reg. reg. 4 luglio 2011, n. 14: Riformulazione Reg. reg. 9 marzo 2009, n. 4 in materia di Sistemi Turistici Locali ai sensi dell'art. 5, legge regionale 11 febbraio 2002, n. 1 e s.m.i."
 regolamento.regionale.puglia:2011-09-16;22,live,"Reg. reg. n. 6/2005 “Attuazione dell'articolo 18, comma 1, della legge 11 febbraio 1994, n. 109 e successive modificazioni e integrazioni” - Modifica”"
 regolamento.regionale.puglia:2011-11-02;23,live,Regolamento per l’uso dei beni immobili regionali
+regolamento.regionale.puglia:2011-11-02;24,live,"Modello assistenziale riabilitativo e di presa in carico dei soggetti in Stato Vegetativo e Stato di Minima Coscienza - Fabbisogno territoriale e requisiti strutturali, tecnologici ed organizzativi per l'autorizzazione ed accreditamento delle strutture di riabilitazione extraospedaliera_Centro Risve"
 regolamento.regionale.puglia:2011-11-15;25,live,"Regolamento per la disciplina delle procedure di acquisto in economia della Regione Puglia, ai sensi dell’art. 125 del D.Lgs. n. 163/2006."
-regolamento.regionale.puglia:2011-11-17;24,live,"Modello assistenziale riabilitativo e di presa in carico dei soggetti in Stato Vegetativo e Stato di Minima Coscienza - Fabbisogno territoriale e requisiti strutturali, tecnologici ed organizzativi per l'autorizzazione ed accreditamento delle strutture di riabilitazione extraospedaliera_Centro Risve"
 regolamento.regionale.puglia:2012-01-31;2,repealed,Regolamento per la concessione di aiuti di importanza minore (de minimis) alle PMI e abrogazione dei Regolamenti Regionali n. 24 del 21 novembre 2008 e n. 8 del 27 aprile 2011.
 regolamento.regionale.puglia:2012-02-20;5,live,Ulteriori modifiche al Regolamento generale dei regimi di aiuto in esenzione della Regione Puglia n. 1 del 19 gennaio 2009 come modificato dall’art. 1 del Regolamento Regionale n. 19 del 10 agosto 2009 e del Tit. IX del Regolamento Regionale n. 4 del 24 marzo 2011.
 regolamento.regionale.puglia:2012-03-22;6,live,Regolamento attuativo dell’attività ricettiva di albergo diffuso di cui alla l.r. n.17/2011
@@ -12959,7 +12957,6 @@ regolamento.regionale.puglia:2013-10-17;19,live,Adozione regolamento per la conc
 regolamento.regionale.puglia:2013-11-12;21,live,"Attuazione degli articoli 20 bis e 20 ter della l.r. 30 novembre 2000, n. 18 - Trasformazione boschiva con compensazione"
 regolamento.regionale.puglia:2013-12-30;27,repealed,L’attività pascoliva sul territorio della Regione Puglia
 regolamento.regionale.puglia:2014-01-09;1,live,"Disciplina per il rilascio del giudizio di idoneità, per la sorveglianza e il controllo dell'acqua destinata al consumo umano"
-regolamento.regionale.puglia:2014-03-10;3,live,Disposizioni concernenti l’attivazione di tirocini diretti all’orientamento e all’inserimento nel mercato del lavoro
 regolamento.regionale.puglia:2014-03-10;4,live,Regolamento regionale per la costituzione ed il funzionamento dei Comitati Consultivi Misti (C.C.M.) delle Aziende Sanitarie della Puglia
 regolamento.regionale.puglia:2014-04-07;6,live,"Sospensione degli effetti del regolamento regionale 30 dicembre 2013, n. 27 «L’attività pascoliva sul territorio della regione Puglia»"
 regolamento.regionale.puglia:2014-04-09;7,live,"Semplificazioni in materia di rilascio di certificazioni di idoneità all’attività sportiva agonistica -Integrazioni alla legge regionale 9 agosto 2006, n.26 (Interventi in materia sanitaria)”. L.R. n.18 del 19 luglio 2013"
@@ -12973,23 +12970,23 @@ regolamento.regionale.puglia:2015-02-26;5,live,L’attività pascoliva sul terri
 regolamento.regionale.puglia:2015-02-26;6,live,Regolamento Regionale per gli aiuti compatibili con il mercato interno ai sensi del TFUE (Regolamento Regionale della Puglia per gli aiuti in esenzione). Regimi di aiuti a favore delle opere audiovisive.
 regolamento.regionale.puglia:2015-03-11;7,live,"Regolamento Regionale “Disciplina sulle modalità di macellazione aziendale inerenti animali della specie ovina, caprina, bovina e suina”"
 regolamento.regionale.puglia:2015-03-11;9,live,Norme per i terreni sottoposti a vincolo idrogeologico
-regolamento.regionale.puglia:2015-04-22;12,live,"Regolamento regionale “Presidi territoriali di recupero e riabilitazione funzionale dei soggetti portatori di disabilità fisiche, psichiche, sensoriali o miste: fabbisogno, autorizzazione alla realizzazione, autorizzazione all’esercizio, accreditamento, requisiti strutturali, organizzativi e tecnolo"
+regolamento.regionale.puglia:2015-04-16;12,live,"Regolamento regionale “Presidi territoriali di recupero e riabilitazione funzionale dei soggetti portatori di disabilità fisiche, psichiche, sensoriali o miste: fabbisogno, autorizzazione alla realizzazione, autorizzazione all’esercizio, accreditamento, requisiti strutturali, organizzativi e tecnolo"
 regolamento.regionale.puglia:2015-06-04;14,repealed,Regolamento per la definizione dei criteri per il riordino della rete Ospedaliera della Regione Puglia e dei modelli di riconversione dell’assistenza ospedaliera in applicazione dell’Intesa Stato-Regioni 10 luglio 2014 - Patto per la Salute 2014-2016
 regolamento.regionale.puglia:2016-02-11;2,live,"Linee Guida sull’attività libero – professionale intramuraria del personale dipendente della Dirigenza Medica, Veterinaria e del Ruolo Sanitario delle Aziende del S.S.R."
-regolamento.regionale.puglia:2016-07-07;8,live,"Legge regionale 14 marzo 2016, n. 3 recante la disciplina del “Reddito di dignità regionale e politiche per l’inclusione sociale attiva”. Regolamento attuativo della legge regionale, ai sensi dell’art. 44 della l.r. n. 7/2004 come modificato dalla l.r. n. 44/2014."
-regolamento.regionale.puglia:2017-03-23;5,live,Regolamento per la disciplina dei compensi professionali agli avvocati dell’Avvocatura regionale (ai sensi dell’art. 9 del D.L. 24 giugno 2014 convertito con modificazioni dalla legge 11 agosto 2014 n. 114).
-regolamento.regionale.puglia:2017-03-28;6,live,"Requisiti strutturali, tecnologici e organizzativi per l’autorizzazione e l’accreditamento della Rete di assistenza per i Disturbi del Comportamento Alimentare. Fabbisogno”. (LR 28-5-2004, n. 8 e ss. mm. ed ii. – art.3 – comma 1 – lett. a)."
-regolamento.regionale.puglia:2017-03-28;7,repealed,"Regolamento Regionale: “Riordino ospedaliero della Regione Puglia ai sensi del D.M. N. 70/2015 e delle leggi di stabilità 2016-2017. Modifica e integrazione del R.R. N. 14/2015"""
-regolamento.regionale.puglia:2017-04-06;8,live,"Regolamento Regionale “ Requisiti strutturali, tecnologici e organizzativi per l’autorizzazione e l’accreditamento della Rete di assistenza per i Disturbi del Comportamento Alimentare. Fabbisogno ”. ( LR 28-5-2004, n.8 e ss. mm. ed ii. - art.3 - comma 1 - lett. a )."
-regolamento.regionale.puglia:2017-04-07;9,live,Compiti e funzioni dell’Ufficio del Garante regionale dei diritti delle persone con disabilità
-regolamento.regionale.puglia:2017-05-26;10,live,"Determinazione dei requisiti strutturali e organizzativi per l'autorizzazione e l'accreditamento delle strutture e dei servizi per la prevenzione, la cura, la riabilitazione e l'assistenza a persone con problemi di uso, abuso o dipendenza da sostanze o comunque affette da una dipendenza patologica. "
-regolamento.regionale.puglia:2017-06-08;13,live,"Disposizioni in materia di reti di fognatura, di impianti di depurazione delle acque reflue urbane e dei loro scarichi a servizio degli agglomerati urbani"
-regolamento.regionale.puglia:2017-08-22;16,live,Regolamento sull’attività ispettiva sanitaria nella Regione Puglia
-regolamento.regionale.puglia:2017-08-24;15,live,“Regolamento per l’Alienazione di Beni Immobili Regionali”
+regolamento.regionale.puglia:2016-06-23;8,live,"Legge regionale 14 marzo 2016, n. 3 recante la disciplina del “Reddito di dignità regionale e politiche per l’inclusione sociale attiva”. Regolamento attuativo della legge regionale, ai sensi dell’art. 44 della l.r. n. 7/2004 come modificato dalla l.r. n. 44/2014."
+regolamento.regionale.puglia:2017-03-06;5,live,Regolamento per la disciplina dei compensi professionali agli avvocati dell’Avvocatura regionale (ai sensi dell’art. 9 del D.L. 24 giugno 2014 convertito con modificazioni dalla legge 11 agosto 2014 n. 114).
+regolamento.regionale.puglia:2017-03-10;6,live,"Requisiti strutturali, tecnologici e organizzativi per l’autorizzazione e l’accreditamento della Rete di assistenza per i Disturbi del Comportamento Alimentare. Fabbisogno”. (LR 28-5-2004, n. 8 e ss. mm. ed ii. – art.3 – comma 1 – lett. a)."
+regolamento.regionale.puglia:2017-03-10;7,repealed,"Regolamento Regionale: “Riordino ospedaliero della Regione Puglia ai sensi del D.M. N. 70/2015 e delle leggi di stabilità 2016-2017. Modifica e integrazione del R.R. N. 14/2015"""
+regolamento.regionale.puglia:2017-03-21;8,live,"Regolamento Regionale “ Requisiti strutturali, tecnologici e organizzativi per l’autorizzazione e l’accreditamento della Rete di assistenza per i Disturbi del Comportamento Alimentare. Fabbisogno ”. ( LR 28-5-2004, n.8 e ss. mm. ed ii. - art.3 - comma 1 - lett. a )."
+regolamento.regionale.puglia:2017-03-21;9,live,Compiti e funzioni dell’Ufficio del Garante regionale dei diritti delle persone con disabilità
+regolamento.regionale.puglia:2017-04-11;10,live,"Determinazione dei requisiti strutturali e organizzativi per l'autorizzazione e l'accreditamento delle strutture e dei servizi per la prevenzione, la cura, la riabilitazione e l'assistenza a persone con problemi di uso, abuso o dipendenza da sostanze o comunque affette da una dipendenza patologica. "
+regolamento.regionale.puglia:2017-05-22;13,live,"Disposizioni in materia di reti di fognatura, di impianti di depurazione delle acque reflue urbane e dei loro scarichi a servizio degli agglomerati urbani"
+regolamento.regionale.puglia:2017-07-24;15,live,“Regolamento per l’Alienazione di Beni Immobili Regionali”
+regolamento.regionale.puglia:2017-08-07;16,live,Regolamento sull’attività ispettiva sanitaria nella Regione Puglia
 regolamento.regionale.puglia:2017-10-13;19,live,"Modifiche al Regolamento Regionale 30 giugno 2009, n. 10 - TAGLI BOSCHIVI"
-regolamento.regionale.puglia:2017-11-17;20,live,Regolamento per la caccia in Battuta alla Volpe (Vulpes vulpes)
-regolamento.regionale.puglia:2017-12-07;21,live,Regolamento per la caccia al cinghiale in forma collettiva
-regolamento.regionale.puglia:2018-02-13;1,live,"REGOLAMENTO REGIONALE 26 febbraio 2015, n. 5. “L’attività pascoliva sul territorio della Regione Puglia sottoposto a vincolo idrogeologico ai sensi del Regio Decreto‐Legge n. 3267/1923 - Modifica ed integrazione."
+regolamento.regionale.puglia:2017-11-02;20,live,Regolamento per la caccia in Battuta alla Volpe (Vulpes vulpes)
+regolamento.regionale.puglia:2017-11-15;21,live,Regolamento per la caccia al cinghiale in forma collettiva
+regolamento.regionale.puglia:2018-01-25;1,live,"REGOLAMENTO REGIONALE 26 febbraio 2015, n. 5. “L’attività pascoliva sul territorio della Regione Puglia sottoposto a vincolo idrogeologico ai sensi del Regio Decreto‐Legge n. 3267/1923 - Modifica ed integrazione."
 regolamento.regionale.puglia:2018-02-19;3,repealed,Approvazione - Regolamento regionale: “Riordino ospedaliero della Regione Puglia ai sensi del D.M. n. 70/2015 e delle Leggi di Stabilità 2016-2017. Modifica e integrazione del R.R. n. 7/2017”.
 regolamento.regionale.puglia:2018-10-31;16,live,"Attuazione della legge regionale 29 maggio 2017, n. 15 “Modifiche e integrazioni alla legge regionale 20 maggio 2014, n. 26 (Disposizioni per favorire l’accesso dei giovani all’agricoltura e contrastare l’abbandono e il consumo dei suoli agricoli)"
 regolamento.regionale.puglia:2019-01-21;3,live,Disposizioni per la promozione e il sostegno pubblico al pluralismo e all’innovazione dell’informazione e della comunicazione regionale
@@ -13010,10 +13007,10 @@ regolamento.regionale.puglia:2021-03-26;3,live,Modifiche urgenti al Regolamento 
 regolamento.regionale.puglia:2021-05-10;5,live,Ambiti Territoriali di Caccia - ATC”
 regolamento.regionale.puglia:2021-09-06;7,live,Istituzione del energetico regionale
 regolamento.regionale.puglia:2022-07-27;7,live,Regolamento per il funzionamento della Commissione Tecnica per le valutazioni ambientali.
-regolamento.regionale.puglia:2022-08-16;9,live,"Fabbisogno prestazioni per il rilascio della verifica di compatibilità e per il rilascio dell’accreditamento istituzionale per strutture che erogano prestazioni di specialistica in regime ambulatoriale TC e RMN. Abrogazione dell’art. 1, comma 1, C., lett. c) del R.R. n. 3/2006."
-regolamento.regionale.puglia:2022-11-24;11,live,"Regolamento per la disciplina dell’armamento del personale appartenente al nucleo di vigilanza ambientale e al nucleo di vigilanza controllo tutela e rappresentanza, facenti capo alla sezione regionale di vigilanza."
-regolamento.regionale.puglia:2023-02-21;3,live,"Disciplina dell’Albo telematico dei docenti della Scuola regionale di Polizia locale” - Art. 22 della legge regionale 14 dicembre 2011, n. 37 (Ordinamento della polizia locale)."
-regolamento.regionale.puglia:2023-05-23;7,live,"“Definizione dei requisiti strutturali, tecnologici e organizzativi delle cure domiciliari necessari ai fini del rilascio dell’autorizzazione all’esercizio e dell’accreditamento istituzionale ai sensi dell’Accordo Stato - Regioni n. 151/CSR del 04 agosto 2021”"
+regolamento.regionale.puglia:2022-08-12;9,live,"Fabbisogno prestazioni per il rilascio della verifica di compatibilità e per il rilascio dell’accreditamento istituzionale per strutture che erogano prestazioni di specialistica in regime ambulatoriale TC e RMN. Abrogazione dell’art. 1, comma 1, C., lett. c) del R.R. n. 3/2006."
+regolamento.regionale.puglia:2022-11-22;11,live,"Regolamento per la disciplina dell’armamento del personale appartenente al nucleo di vigilanza ambientale e al nucleo di vigilanza controllo tutela e rappresentanza, facenti capo alla sezione regionale di vigilanza."
+regolamento.regionale.puglia:2023-02-16;3,live,"Disciplina dell’Albo telematico dei docenti della Scuola regionale di Polizia locale” - Art. 22 della legge regionale 14 dicembre 2011, n. 37 (Ordinamento della polizia locale)."
+regolamento.regionale.puglia:2023-05-22;7,live,"“Definizione dei requisiti strutturali, tecnologici e organizzativi delle cure domiciliari necessari ai fini del rilascio dell’autorizzazione all’esercizio e dell’accreditamento istituzionale ai sensi dell’Accordo Stato - Regioni n. 151/CSR del 04 agosto 2021”"
 regolamento.regionale.puglia:2024-07-30;4,live,"Regolamento attuativo dell’articolo 3, comma 1, lett. b), della legge regionale 16 aprile 2015, n. 24 (Codice del Commercio): definizione degli obiettivi di presenza e di sviluppo per le grandi strutture di vendita."
 regolamento.regionale.puglia:2024-08-07;6,live,"Disciplina del riconoscimento delle propine liquidate con sentenze favorevoli all’Amministrazione regionale nei giudizi tributari di ogni ordine e grado ai sensi dell’articolo 7, comma 1 ter, della legge regionale 26 giugno 2006, n. 18."
 regolamento.regionale.puglia:2025-03-10;1,live,Regolamento in materia di accesso ai rapporti di lavoro della Regione Puglia
@@ -13158,10 +13155,10 @@ regolamento.regionale.umbria:2021-09-16;6,live,"Regolamento per il funzionamento
 regolamento.regionale.umbria:2022-04-12;2,live,Disciplina in materia di requisiti aggiuntivi e classificazione delle strutture sanitarie e socio-sanitarie di assistenza territoriale extra-ospedaliera.
 regolamento.regionale.umbria:2024-05-27;6,live,Disciplina per l'autorizzazione e per l'accreditamento all'esercizio del trasporto sanitario.
 regolamento.regionale.valle.d.aosta:1990-03-06;1,,"Concessione di prestiti d'onore in applicazione dell'art. 8 della legge regionale 14 giugno 1989, n. 30, sul diritto allo studio nell'ambito universitario."
-regolamento.regionale.valle.d.aosta:1995-06-17;3,,Regolamento per la disciplina delle modalita' di esercizio del diritto di accesso ai documenti amministrativi
 regolamento.regionale.valle.d.aosta:1995-06-30;4,,"Modalita' di elaborazione, di presentazione e di approvazione dei progetti relativi ad impianti per lo smaltimento dei rifiuti, in applicazione dell'art. 6 della legge regionale 2 agosto 1994, n. 39 (Disposizioni per l'approvazione dei progetti per la realizzazione di impianti per lo smaltimento dei"
 regolamento.regionale.valle.d.aosta:1995-08-09;6,,"Norme tecniche per lo stoccaggio, il trattamento, la maturazione ed il riutilizzo dei reflui zootecnici"
 regolamento.regionale.valle.d.aosta:1996-02-23;1,,Disciplina delle autorizzazioni e della vigilanza dell'attivita' di consulenza per la circolazione dei mezzi di trasporto
+regolamento.regionale.valle.d.aosta:1996-06-17;3,,Regolamento per la disciplina delle modalita' di esercizio del diritto di accesso ai documenti amministrativi
 regolamento.regionale.valle.d.aosta:1996-12-11;6,,"Norme sull'accesso agli organici dell'Amministrazione regionale, degli enti pubblici non economici dipendenti dalla Regione e degli enti locali della Valle d'Aosta"
 regolamento.regionale.valle.d.aosta:1997-03-21;2,,"Applicazione dell'art. 30 della legge regionale 29 maggio 1996, n. 11 (Disciplina delle strutture ricettive extralberghiere). Definizione dei requisiti igienico-sanitari, ivi compresi quelli relativi all'approvvigionamento idro-potabile ed agli scarichi, nonche' dei requisiti di sicurezza"
 regolamento.regionale.valle.d.aosta:1998-04-14;1,,"Regolamento di applicazione della legge regionale 24 luglio 1995, n. 27 (Interventi a favore dell'agriturismo)."

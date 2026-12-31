@@ -21539,12 +21539,6 @@
     "sha256": "161df49c06b5ae00468fedf36c8a46f3342cbb6df75e9ad6bbae369fb1e076bf"
    },
    {
-    "key": "legge.regionale.abruzzo:1995-05-22;37",
-    "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1995-12-23 codiceRedazionale=095R1109",
-    "bytes": 8027,
-    "sha256": "c3e3aa3d105df663625d649524be8905974f411630957ccb9adab68196cfc8af"
-   },
-   {
     "key": "legge.regionale.abruzzo:1995-04-03;30",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1996-01-20 codiceRedazionale=095R0950",
     "bytes": 16745,
@@ -25817,7 +25811,7 @@
     "sha256": "e7d8be27ffcfe7ad9890375b2a39d48f20a35973821a8767383c6aa6ffb68711"
    },
    {
-    "key": "legge.regionale.abruzzo:2006-06-16;20",
+    "key": "legge.regionale.abruzzo:2006-06-23;20",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=2006-11-11 codiceRedazionale=006R0488",
     "bytes": 33411,
     "sha256": "85cdc64505f30c06874de20674265a5acbfb5ed19d2376776918803cba537159"
@@ -28829,7 +28823,7 @@
     "sha256": "d4f030b00d176f6da1bdac419d77785c3faa57793f85dbb72e868c67836a267d"
    },
    {
-    "key": "legge.regionale.abruzzo:2020-07-19;16",
+    "key": "legge.regionale.abruzzo:2020-07-09;16",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=2021-03-27 codiceRedazionale=21R00053",
     "bytes": 39879,
     "sha256": "23f1dad4004d31d8874aacebe97e598a27690bf5b110e0e6632e90509d5eddde"
@@ -28901,7 +28895,7 @@
     "sha256": "beedb763ab1075a1b2c695d236a8dcd2945e0d44dc612bbb81e514a829299aee"
    },
    {
-    "key": "legge.regionale.abruzzo:2021-12-07;37",
+    "key": "legge.regionale.abruzzo:2020-12-07;37",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=2021-04-10 codiceRedazionale=21R00061",
     "bytes": 54688,
     "sha256": "708e2b98da98466caa1cc9b3199e21a7090bc7035a95ff69560c028e6ded8aa6"
@@ -65152,7 +65146,7 @@
     "sha256": "c2f4c767f95c9670c7fc1cb7ce331567ef9b4f0774dc55017f5e84a9faca3cbe"
    },
    {
-    "key": "regolamento.regionale.friuli.venezia.giulia:1993-12-24;237",
+    "key": "regolamento.regionale.friuli.venezia.giulia:1993-05-24;237",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1993-12-18 codiceRedazionale=093R0641",
     "bytes": 23952,
     "sha256": "57d8d6bb270f7060bb0fb8a885ecf8a86bf2305e1709bef6e8139f1aa8769417"
@@ -65440,7 +65434,7 @@
     "sha256": "63c18b305a89ba00a09f2c2e225d883a2a3b1d275e1f18de119dad8ad1bdf991"
    },
    {
-    "key": "legge.regionale.friuli.venezia.giulia:1995-04-13;18",
+    "key": "legge.regionale.friuli.venezia.giulia:1995-04-19;18",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1995-12-16 codiceRedazionale=095R0730",
     "bytes": 12327,
     "sha256": "20ec5c07b9ea1f08eda391f1d4302396467a4d55d65d5814adb2dd6218260664"
@@ -65458,13 +65452,13 @@
     "sha256": "822f614b80e31ae0bee740d3833cace1c9a617ca4bb96999f5a6924b2227c6d6"
    },
    {
-    "key": "legge.regionale.friuli.venezia.giulia:1992-04-26;20",
+    "key": "legge.regionale.friuli.venezia.giulia:1995-04-26;20",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1996-01-13 codiceRedazionale=095R0862",
     "bytes": 26950,
     "sha256": "195a680c8ebb327c60739011f206ad27934b359dda76a070ee536afe7d868728"
    },
    {
-    "key": "legge.regionale.friuli.venezia.giulia:1995-04-15;21",
+    "key": "legge.regionale.friuli.venezia.giulia:1995-05-15;21",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1996-01-27 codiceRedazionale=095R1077",
     "bytes": 10187,
     "sha256": "2fc0a7b631c65a2b847553277212abf5252880c1657e34761362e997a1a6b798"
@@ -75028,7 +75022,7 @@
     "sha256": "79fe0445da2779180ccb7bf8ffcd2a973ebe53c9de4fc28a9ccc4cdc2c997443"
    },
    {
-    "key": "regolamento.regionale.friuli.venezia.giulia:2009-12-22;352",
+    "key": "regolamento.regionale.friuli.venezia.giulia:2008-12-22;352",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=2009-08-29 codiceRedazionale=009R0240",
     "bytes": 22111,
     "sha256": "d973ab1006413c53ee887284b547bf1b43f206eb3113194687624d3bc81a39db"
@@ -75478,7 +75472,7 @@
     "sha256": "e380bb6752b9e68067201079cdd3654dadddb34e68b5e4c5935cb754280cae9d"
    },
    {
-    "key": "legge.regionale.friuli.venezia.giulia:2009-07-29;12",
+    "key": "legge.regionale.friuli.venezia.giulia:2009-07-23;12",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=2010-04-03 codiceRedazionale=009R0756",
     "bytes": 4929,
     "sha256": "e682ee6277f403a8da6542e43db273efa5512a352ac452ebbef6d122f01e16c1"
@@ -81664,7 +81658,7 @@
     "sha256": "75002afe21f9ff8b79723a72aaf086ee9f71b74e58ba1ba6883fdf67e271e9b6"
    },
    {
-    "key": "legge.regionale.friuli.venezia.giulia:2014-05-24;17",
+    "key": "legge.regionale.friuli.venezia.giulia:2017-05-24;17",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=2017-12-16 codiceRedazionale=17R00332",
     "bytes": 9771,
     "sha256": "b42f3b2e6e0e33be2f0fd310d7185dcb6f9ca26c471722ba677e3ac223bddd97"
@@ -83764,7 +83758,7 @@
     "sha256": "4c1657a7a06fe2b63d58d771aaecdb08e6ec3979118549508bb9e23459dcc404"
    },
    {
-    "key": "regolamento.regionale.friuli.venezia.giulia:2020-12-17;217",
+    "key": "regolamento.regionale.friuli.venezia.giulia:2019-12-17;217",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=2020-04-18 codiceRedazionale=20R00098",
     "bytes": 38349,
     "sha256": "8dc9aba444ba42c3bdea9e4dae6f270e07f9fbdba6450ddcddc3e5b50afd7898"
@@ -85390,7 +85384,7 @@
     "sha256": "10599073ec54a17dd6ef796fba475abacc70d183104799e24a7b60f6ebae2ff9"
    },
    {
-    "key": "regolamento.regionale.friuli.venezia.giulia:2023-09-30;119",
+    "key": "regolamento.regionale.friuli.venezia.giulia:2022-09-30;119",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=2023-04-08 codiceRedazionale=23R00073",
     "bytes": 173685,
     "sha256": "5588727627603ab77ca55e5e05d3dd1a460366d7a508c8fcdd340a2f77fa6c72"
@@ -376633,7 +376627,7 @@
   }
  },
  "liguria": {
-  "acts": 2211,
+  "acts": 2207,
   "base": "https://lrv.regione.liguria.it/liguriass_prod/",
   "converted": "2026-12-10T13:42:51+00:00",
   "files": [
@@ -407406,7 +407400,7 @@
   "without_text": 1
  },
  "lombardia": {
-  "acts": 2772,
+  "acts": 2762,
   "bulk": [
    {
     "at": "2026-12-10T10:27:17+00:00",
@@ -441577,7 +441571,7 @@
     "sha256": "1825808fd55b1e0d22cdf4dcd2b514e251ae428dd04084e09449f1c6b95224b9"
    },
    {
-    "key": "legge.regionale.molise:1991-07-22;3",
+    "key": "legge.regionale.molise:1991-07-22;13",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1991-11-16 codiceRedazionale=091R0604",
     "bytes": 6296,
     "sha256": "8d9314041c2297ad50efb3d0d6c1a17b48a3e93231fddf00746d0bf742ae17d7"
@@ -442519,7 +442513,7 @@
     "sha256": "12e8e09026f73dd7ab1c1ef7f1859ee03fe5b59522e4f9b65affaa5a3746ac0c"
    },
    {
-    "key": "legge.regionale.molise:1997-04-10;9",
+    "key": "legge.regionale.molise:1997-04-11;9",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1997-08-02 codiceRedazionale=097R0348",
     "bytes": 14451,
     "sha256": "9dba8aea0ece5e00085eb7c5a7634a60938323f2939f2e279c6336ef27f9ada7"
@@ -442565,12 +442559,6 @@
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1997-10-11 codiceRedazionale=097A0483",
     "bytes": 15036,
     "sha256": "a2a7b7ec24e52a4d93b794661e20265087f477c25170257359cd1ba2203beeb1"
-   },
-   {
-    "key": "legge.regionale.molise:1997-06-24;29",
-    "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1997-11-08 codiceRedazionale=097R0614",
-    "bytes": 5897,
-    "sha256": "764f07717ff696b8e953d0eb9c978a8fd69251428f4ff043e9771078b6fb1e97"
    },
    {
     "key": "regolamento.regionale.molise:1997-03-24;1",
@@ -443137,7 +443125,7 @@
     "sha256": "a9ae586b8d771ba75d6739c036c0411671f26a3cec222be592d5d3a46160d0a2"
    },
    {
-    "key": "legge.regionale.molise:2000-02-17;11",
+    "key": "legge.regionale.molise:2000-02-21;11",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=2000-09-16 codiceRedazionale=000R0286",
     "bytes": 35972,
     "sha256": "49ca819a839429e44f2069a990892e2d70e0b5d55f1f1b30ec9a7c64a1de8634"
@@ -444913,7 +444901,7 @@
     "sha256": "90ebb2e72470cc2910b5926658581c795ce6fe4b4f0691c30137157c81c448f2"
    },
    {
-    "key": "legge.regionale.molise:2007-03-20;8",
+    "key": "legge.regionale.molise:2007-03-22;8",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=2007-06-30 codiceRedazionale=007R0236",
     "bytes": 14393,
     "sha256": "74c39ea18e1dc25a87dcc371962db88e8038681bfbc9a7b41d9000c5e6ee1005"
@@ -445495,7 +445483,7 @@
     "sha256": "e1dc8b65d8ed30596cfcbfcbd4905b046c9c0996f3f2cfa768d98ea9a587ef2d"
    },
    {
-    "key": "legge.regionale.molise:2009-12-16;30",
+    "key": "legge.regionale.molise:2009-12-11;30",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=2010-07-24 codiceRedazionale=009R0997",
     "bytes": 41965,
     "sha256": "64ad181609e4fae05ef19a3f602510e084a55992e50bc2727dbd2b28b010f8e7"
@@ -485973,18 +485961,6 @@
     "sha256": "7f3d87b25081b1fa8b253dffe0e901ff13144158bcb1bbde6aa71cdce200af12"
    },
    {
-    "key": "legge.provinciale.provincia.bolzano:1989-08-24;5",
-    "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1990-04-28 codiceRedazionale=089R0918",
-    "bytes": 9084,
-    "sha256": "7a5cc91ffa08272bf55e621f7804921f28aa449a269ba78b057ff84765c426dc"
-   },
-   {
-    "key": "legge.provinciale.provincia.bolzano:1989-08-28;6",
-    "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1990-04-28 codiceRedazionale=089R0919",
-    "bytes": 26636,
-    "sha256": "65686f71838792b9e1ffb8b41bd6e8fdcdcf1334ed78c7073a8f952126338dbc"
-   },
-   {
     "key": "legge.provinciale.provincia.bolzano:1989-08-02;2",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1990-05-05 codiceRedazionale=089R0961",
     "bytes": 6073,
@@ -489057,7 +489033,7 @@
     "sha256": "ea1aef2ca7d71e2bce68883bff19869192d80d3edc94e60a88c0e6d3360d6032"
    },
    {
-    "key": "legge.provinciale.provincia.bolzano:2010-11-13;9",
+    "key": "legge.provinciale.provincia.bolzano:2009-11-13;9",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=2010-09-25 codiceRedazionale=009R0895",
     "bytes": 24502,
     "sha256": "f483b870701daa2ac719c8aa7f026007f1de47b29318bb2d92eeb017f7d1d910"
@@ -489333,7 +489309,7 @@
     "sha256": "2bc1ec353b8ebd13c4821c480a5ab99814f522d9e210091c5dcf0df0e5ae74ca"
    },
    {
-    "key": "regolamento.provinciale.provincia.bolzano:2010-06-13;25",
+    "key": "regolamento.provinciale.provincia.bolzano:2005-06-13;25",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=2011-02-26 codiceRedazionale=010R1300",
     "bytes": 12601,
     "sha256": "cb2f55c399a5c54a76dacf1e42e3391f5a6f5cac9b82424df43ba34dffcd6dde"
@@ -492849,7 +492825,7 @@
     "sha256": "db816fe1e32d545779e3ec8f7f734f768a36f9e8b2c0a562c2bf244b4960b142"
    },
    {
-    "key": "regolamento.provinciale.provincia.bolzano:2021-11-20;43",
+    "key": "regolamento.provinciale.provincia.bolzano:2020-11-20;43",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=2021-02-20 codiceRedazionale=21R00003",
     "bytes": 25173,
     "sha256": "42ade3392f88ef3ba03004769212d029f3b9fa54b346bfade8933c5c2ad80110"
@@ -574792,7 +574768,7 @@
     "regolamento.regionale.puglia:2003-11-17;17",
     "regolamento.regionale.puglia:2004-11-11;5",
     "regolamento.regionale.puglia:2004-11-11;7",
-    "regolamento.regionale.puglia:2005-01-14;3",
+    "regolamento.regionale.puglia:2005-01-13;3",
     "regolamento.regionale.puglia:2005-11-28;27",
     "regolamento.regionale.puglia:2008-07-18;14",
     "regolamento.regionale.puglia:2009-11-27;29",
@@ -574800,8 +574776,8 @@
     "regolamento.regionale.puglia:2009-12-18;33",
     "regolamento.regionale.puglia:2015-03-11;10",
     "regolamento.regionale.puglia:2005-03-18;13",
-    "legge.regionale.puglia:2016-11-25;34",
-    "regolamento.regionale.puglia:2017-06-14;14",
+    "legge.regionale.puglia:2016-11-23;34",
+    "regolamento.regionale.puglia:2017-05-29;14",
     "regolamento.regionale.puglia:2019-01-10;2",
     "legge.regionale.puglia:2021-09-21;34"
    ],
@@ -622424,7 +622400,7 @@
     "sha256": "dc38f0f6f19f384238a4b8f317ff0f3ef77c9bfa49e5a04f30c170bc5fdee739"
    },
    {
-    "key": "regolamento.regionale.valle.d.aosta:1989-12-27;2",
+    "key": "regolamento.regionale.valle.d.aosta:1989-12-23;2",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1990-09-22 codiceRedazionale=090R0190",
     "bytes": 48648,
     "sha256": "87cefecfeaeda14139db0702320886cbe51c8ec6e88531fc781b46d8e247f8f7"
@@ -623120,7 +623096,7 @@
     "sha256": "4e24a440300ce18423a78db2d3fe856afaf69236ec15804c22b77bfd93ef9a4b"
    },
    {
-    "key": "legge.regionale.valle.d.aosta:1991-06-17;19",
+    "key": "legge.regionale.valle.d.aosta:1991-06-13;19",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1991-09-28 codiceRedazionale=091R0464",
     "bytes": 17761,
     "sha256": "9522fe119cfdb8a7205f04a556c282a72544729416b967db85d75b0ee84069ee"
@@ -624548,7 +624524,7 @@
     "sha256": "7260d87141bea47028019b2df9a0f5e188f64692841a74e0c62d9f544a0eb67d"
    },
    {
-    "key": "legge.regionale.valle.d.aosta:1973-08-23;73",
+    "key": "legge.regionale.valle.d.aosta:1993-08-23;73",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1994-03-12 codiceRedazionale=093R0979",
     "bytes": 36452,
     "sha256": "bdff5bff71203c1b2d6a2d70955db06c074b4f65dd73967c6722269452c90964"
@@ -625022,12 +624998,6 @@
     "sha256": "6f4a8b5345bd088f7343d8f7f9852c10b124f974d15ba80de2483914de67fcfe"
    },
    {
-    "key": "regolamento.regionale.valle.d.aosta:1994-06-02;1",
-    "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1995-01-28 codiceRedazionale=094R0888",
-    "bytes": 30993,
-    "sha256": "58fdd7fb210551f163b851d164274848443b563ef885ffc3303779d095d36562"
-   },
-   {
     "key": "legge.regionale.valle.d.aosta:1994-08-27;54",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1995-01-28 codiceRedazionale=095R0033",
     "bytes": 4852,
@@ -625254,12 +625224,6 @@
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1995-12-23 codiceRedazionale=095R1074",
     "bytes": 6410,
     "sha256": "9ae1b78578d89c9fdef1bbf579b755c26a09701a4022632531b8f36ca2634f1c"
-   },
-   {
-    "key": "legge.regionale.valle.d.aosta:1995-04-11;34",
-    "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1995-12-23 codiceRedazionale=095R0754",
-    "bytes": 14159,
-    "sha256": "6626aa6a35f10234cdf2cec6c1d8c6e0b951e60a3c6e3632f8506190f360efd5"
    },
    {
     "key": "legge.regionale.valle.d.aosta:1995-05-02;12",
@@ -625640,7 +625604,7 @@
     "sha256": "068334442b57b43315d88cab2e5377dee855c59a9f765df24fc59fbb2626c8b4"
    },
    {
-    "key": "regolamento.regionale.valle.d.aosta:1995-06-17;3",
+    "key": "regolamento.regionale.valle.d.aosta:1996-06-17;3",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1996-11-23 codiceRedazionale=096R0524",
     "bytes": 26828,
     "sha256": "af23537c37bbe6a7123f2c46cbd2eb4b5af6070f1bbc075887ee027acf3b3cf0"
@@ -625682,7 +625646,7 @@
     "sha256": "6e35b112f620a4cd122232ae154eb174d80eeb790c89eca347fca4e81e8f1688"
    },
    {
-    "key": "legge.regionale.valle.d.aosta:1996-07-12;19",
+    "key": "legge.regionale.valle.d.aosta:1996-07-16;19",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1996-12-14 codiceRedazionale=096R0602",
     "bytes": 61286,
     "sha256": "1be33436e3aa540e7353a23e7268b8cdeac82e514c499c55effa9010fc0aaafe"
@@ -626186,7 +626150,7 @@
     "sha256": "c05676bb52ba2e825fd16e617bda9db2483c18d14af938effb781303da181ddf"
    },
    {
-    "key": "legge.regionale.valle.d.aosta:1988-01-30;6",
+    "key": "legge.regionale.valle.d.aosta:1998-01-30;6",
     "request": "POST https://www.gazzettaufficiale.it/atto/stampa/regioni/originario dataPubblicazioneGazzetta=1998-07-11 codiceRedazionale=098R0262",
     "bytes": 15613,
     "sha256": "68e860376c764036ca95ef360f7a9fd24f98a98cced9c533fda905e19a1c15c0"
@@ -638353,7 +638317,7 @@
    }
   ],
   "gu_catalogue": {
-   "added": 811,
+   "added": 796,
    "index": {
     "built_by": "tools/regions/gu_regioni.py index",
     "bytes": 10430897,
