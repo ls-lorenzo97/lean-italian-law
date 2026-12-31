@@ -197,7 +197,7 @@ def repealer(note: str, f=None):
         # the state reading takes any act that a note names: "Articolo così sostituito dall'art. 6 della l.r. 31 marzo 1971, n. 6" tells of no repeal
         said = [m.end() for m in _SAID.finditer(words) if not re.search(r"\bha(?:nno)?\s+(?:in\s+pari\s+tempo\s+)?$", words[:m.start()], re.I)]
         after = words[said[-1]:] if said else ""
-        k = by_its_clause(after, NOTE_REGION[note], f["target"]) if f else None
+        k = by_its_clause(after, NOTE_REGION[note], f["target"], None if f["result"] == "act-repealed" else f["d"][0]) if f else None
         days = ([F.refs.IX["acts"][k].date] if k else []) + days_after(after)
         act = act if act and not k else (k, max(days, default=None), False)
     return act
@@ -207,10 +207,10 @@ _BY_REGION = {}
 _SAID = re.compile(r"\babroa?gat|\babrogazione\s+da\b", re.I)  # "Legge abroagata dall'articolo 29 ..." (l.r. Lazio 17/1990), "Abrogazione da: Articolo 50 ..."
 
 
-def by_its_clause(words: str, region: str, target: str):
-    """The act that repeals a law in its own text, for a note with a slip in its day or its number ("art. 30 della L.R. 28 giugno 2017, n. 15", and the
-    law is of 3 July): of the Region's acts of a day, or of a number and a year, that stand after "abrogato", the only one that names the law in a comma
-    that repeals."""
+def by_its_clause(words: str, region: str, target: str, article):
+    """The act that repeals a law, or this article of it, in its own text, for a note with a slip in its day or its number ("art. 30 della L.R. 28 giugno
+    2017, n. 15", and the law is of 3 July): of the Region's acts of a day, or of a number and a year, that stand after "abrogato", the only one that
+    names the law in a comma that repeals."""
     if not _BY_REGION:
         for k in region_refs.REG["acts"]:
             m = re.search(r":([\d-]+);(.+)$", k)
@@ -219,7 +219,8 @@ def by_its_clause(words: str, region: str, target: str):
     days = {day for day in (common.date_it(*d) for d in _DAY.findall(words)) if day}
     numbers = {day[:4] for day in days} | set(re.findall(r"\d+", _DAY.sub(" ", words)))  # "1 ottobre 2002" is not the act 1 of 2002
     acts = [k for day, n, k in _BY_REGION.get(_of(region), ()) if k != target and (day in days or {day[:4], n} <= numbers)]
-    acts = [k for k in acts if any(_ABROG.search(t) and repeals_to_read.names(t, target) for _, _, t in (F.refs.act_record(k) or {"texts": ()})["texts"])]
+    acts = [k for k in acts if any(_ABROG.search(t) and repeals_to_read.names(t, target) and (article is None or repeals_to_read.reaches(t, target, article))
+                                   for _, _, t in (F.refs.act_record(k) or {"texts": ()})["texts"])]
     return acts[0] if len(acts) == 1 else None
 
 

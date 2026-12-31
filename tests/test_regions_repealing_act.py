@@ -307,6 +307,11 @@ def test_a_decree_of_trento_with_a_plain_number(model):
 
 # --- a note with a wrong day or number: the act whose own text repeals the law ---
 
+def on(target, n, result="article-repealed"):
+    """A finding on the article n of a law, or on a law that is repealed whole."""
+    return {"target": key(target), "d": [n, 0, 0, 0] if n else None, "result": result}
+
+
 BUILDING = "liguria 2017-07-03 15", "Gli articoli 45, 46, 47, 49, 50 e 51 della l.r. 16/2008 e successive modificazioni e integrazioni, sono abrogati."
 STUDY = ("toscana 2002-07-26 32", "Dalla data di entrata in vigore del regolamento di cui all' articolo 32, sono abrogate le seguenti disposizioni e leggi:"
          "\na)\nlegge regionale 19 giugno 1981, n. 53 (Interventi per il diritto allo studio);")
@@ -349,7 +354,7 @@ STUDY = ("toscana 2002-07-26 32", "Dalla data di entrata in vigore del regolamen
 ])
 def test_a_note_with_a_slip_is_settled_by_the_text_of_the_repealing_act(model, region, target, acts, note, day):
     read = model(region, target, *acts)
-    assert read(note, {"target": key(target)}) == (key(acts[0][0]), day, False)
+    assert read(note, on(target, 45) if note.startswith("Articolo") else on(target, None, "act-repealed")) == (key(acts[0][0]), day, False)
 
 
 def test_the_acts_named_before_the_last_repeal_do_not_count(model):
@@ -357,7 +362,7 @@ def test_the_acts_named_before_the_last_repeal_do_not_count(model):
     before = "liguria 2012-04-05 9", "Il comma 2 dell'articolo 5 della l.r. 16/2008 e successive modificazioni ed integrazioni \u00e8 abrogato."
     note = ("Articolo gi\u00e0 sostituito dall' art. 42 della L.R. 5 aprile 2012, n. 9 e successivamente abrogato dall'art. 36 della L.R. 28 giugno 2017, n. 15.")
     read = model("liguria", "statuto.regionale.liguria:1971-05-22", "liguria 2008-06-06 16", before, BUILDING)  # a key with no number
-    assert read(note, {"target": key("liguria 2008-06-06 16")}) == (key("liguria 2017-07-03 15"), "2017-07-03", False)
+    assert read(note, on("liguria 2008-06-06 16", 45)) == (key("liguria 2017-07-03 15"), "2017-07-03", False)
 
 
 @pytest.mark.parametrize("acts, note, day", [
@@ -366,8 +371,8 @@ def test_the_acts_named_before_the_last_repeal_do_not_count(model):
      "Articolo abrogato dall'art. 30 della L.R. 28 giugno 2017, n. 15.", "2017-06-28"),
     # the "l.r. 16/2008" of another Region's law (made up)
     ([("basilicata 2017-06-26 15", BUILDING[1])], "Articolo abrogato dall'art. 30 della L.R. 28 giugno 2017, n. 15.", "2017-06-28"),
-    # two acts fit
-    ([BUILDING, ("liguria 2017-06-28 14", "L\u2019articolo 34 della l.r. 16/2008 \u00e8 abrogato.")],
+    # two acts fit (the second made up)
+    ([BUILDING, ("liguria 2017-06-28 14", "L\u2019articolo 45 della l.r. 16/2008 \u00e8 abrogato.")],
      "Articolo abrogato dall'art. 30 della L.R. 28 giugno 2017, n. 15.", "2017-06-28"),
     # the note tells of no repeal
     ([BUILDING], "Articolo sostituito dall'art. 30 della L.R. 28 giugno 2017, n. 15.", None),
@@ -376,13 +381,14 @@ def test_the_acts_named_before_the_last_repeal_do_not_count(model):
 ])
 def test_a_slip_that_no_text_settles_leaves_the_act_unnamed(model, acts, note, day):
     read = model("liguria", "liguria 2008-06-06 16", *acts)
-    assert read(note, {"target": key("liguria 2008-06-06 16")}) == (None, day, False)
+    assert read(note, on("liguria 2008-06-06 16", 45)) == (None, day, False)
 
 
 def test_a_note_that_names_its_act_well_is_not_searched_again(model):
     # both laws repeal parts of l.r. 16/2008: the one the note names did it here
     read = model("liguria", "liguria 2008-06-06 16", ("liguria 2017-06-28 14", "L\u2019articolo 34 della l.r. 16/2008 \u00e8 abrogato."), BUILDING)
-    assert read("Articolo abrogato dall'art. 30 della L.R. 3 luglio 2017, n. 15.", {"target": key("liguria 2008-06-06 16")}) == (key("liguria 2017-07-03 15"), "2017-07-03", False)
+    assert read("Articolo abrogato dall'art. 30 della L.R. 3 luglio 2017, n. 15.", on("liguria 2008-06-06 16", 45)) == (
+        key("liguria 2017-07-03 15"), "2017-07-03", False)
 
 
 def test_a_law_and_a_regulation_of_one_number_are_two_acts(model):
@@ -392,11 +398,12 @@ def test_a_law_and_a_regulation_of_one_number_are_two_acts(model):
     clause = ("Dalla data di entrata in vigore del presente regolamento sono abrogati:\ni) regolamento regionale 10 maggio 2001, n. 10 \u00abRegolamento di attuazione "
               "dell'Art. 22, comma 8, della legge")
     read = model("lazio", "lazio 2001-05-10 10", ("regolamento.regionale.lazio:2002-09-06;1", clause))
-    assert read(note, {"target": key("lazio 2001-05-10 10")})[0] is None
+    assert read(note, on("lazio 2001-05-10 10", 12))[0] is None
     # a slip in the number (made up): the clause settles it for the regulation, and not for the law
     slip = "abrogat{} dal regolamento regionale 6 settembre 2002, n. 11."
-    assert read("Legge " + slip.format("a"), {"target": key("lazio 2001-05-10 10")}) == (None, "2002-09-06", False)
-    assert read("Regolamento " + slip.format("o"), {"target": "regolamento.regionale.lazio:2001-05-10;10"}) == ("regolamento.regionale.lazio:2002-09-06;1", "2002-09-06", False)
+    assert read("Legge " + slip.format("a"), on("lazio 2001-05-10 10", None, "act-repealed")) == (None, "2002-09-06", False)
+    assert read("Regolamento " + slip.format("o"), on("regolamento.regionale.lazio:2001-05-10;10", None, "act-repealed")) == (
+        "regolamento.regionale.lazio:2002-09-06;1", "2002-09-06", False)
 
 
 # --- how much of a note is kept ---
@@ -425,3 +432,23 @@ def test_the_part_kept_of_a_note_on_two_repeals_is_the_one_that_names_them():
             "anche, per le norme transitorie, il comma 6 del suddetto art. 70; il comma 3 del medesimo articolo ha in pari tempo abrogato la citata L.R. n. 17/2003).")
     kept = RI.repeal_part(note)
     assert "abrogato sia dall'art. 48" in kept and "dall'art. 70, comma 5" in kept
+
+
+# --- the clause of the repealing act, for one article ---
+
+@pytest.mark.parametrize("clause, n, result, named", [
+    # l.r. Puglia 5/2010, art. 10, c. 1, on l.r. 20/2004: "a esclusione degli articoli 17 e 18"
+    ("E\u2019 abrogata la l.r. 20/2004 e successive modifiche e integrazioni, a esclusione degli articoli 17 e 18, nonch\u00e9 tutte le disposizioni incompatibili con le "
+     "presenti disposizioni.", 17, "article-repealed", False),
+    ("L'articolo 12 della l.r. 4 novembre 2004, n. 20 \u00e8 abrogato.", 10, "article-repealed", False),
+    ("L'articolo 12 della l.r. 4 novembre 2004, n. 20 \u00e8 abrogato.", 12, "article-repealed", True),
+    ("L'articolo 12 della l.r. 4 novembre 2004, n. 20 \u00e8 abrogato.", 12, "comma-repealed", True),
+    ("E\u2019 abrogata la l.r. 20/2004 e successive modifiche e integrazioni.", 10, "article-repealed", True),
+    # the note is the law's own, whatever article is cited
+    ("E\u2019 abrogata la l.r. 20/2004 e successive modifiche e integrazioni, a esclusione degli articoli 17 e 18, nonch\u00e9 tutte le disposizioni incompatibili con le "
+     "presenti disposizioni.", 3, "act-repealed", True),
+])
+def test_the_clause_must_reach_the_article(model, clause, n, result, named):
+    note = "Articolo abrogato dalla l. .r. 5/2010, art. 10, comma 1."
+    law, act = "puglia 2004-11-04 20", "puglia 2010-02-25 5"
+    assert model("puglia", law, (act, clause))(note, on(law, n, result)) == ((key(act), "2010-02-25", False) if named else (None, None, False))

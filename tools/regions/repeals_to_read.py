@@ -174,6 +174,14 @@ def said_of(t: str, target: str) -> str:
     return " ".join(on if any(names(p, target) for _, p in pieces) else lines)
 
 
+def reaches(t: str, target: str, article: int) -> bool:
+    """The comma that repeals a law, or part of it, repeals this article: "\u00c8 abrogata la l.r. 20/2004 ..., a esclusione degli articoli 17 e 18" repeals
+    neither of the two (l.r. Puglia 5/2010, art. 10)."""
+    said = said_of(t, target)
+    articles = {int(n) for m in _ARTICLES.finditer(said) for n in re.findall(r"\d+", m[1])}
+    return not articles or article in articles and not _exception(said)
+
+
 def _pointed(words: str, own) -> set:
     """The numbers of the articles that the exceptions of a clause point to; own, the number of its own article, for one that names only commi."""
     out = set()
