@@ -27,6 +27,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from copies import law_once  # noqa: E402
+from signs import put_right  # noqa: E402
 from desig import LATIN, comma_place, label_of_num, next_comma, parse_desig  # noqa: E402
 
 sys.path.insert(0, HERE)
@@ -282,6 +283,7 @@ def clean(text: str) -> str:
 
 def _norm(text: str, refs: list):
     """Collapse whitespace to single spaces, trim, and move the ref spans with the text."""
+    text = put_right(text)
     if any(ord(ch) < 0x20 and ch not in "\n\t\r" or 0x80 <= ord(ch) < 0xa0 for ch in text):
         # rare: clean, and drop the spans rather than misplace them
         text, refs = clean(text), []
@@ -995,7 +997,7 @@ def write_model(region: str, laws: list, dest: str = None) -> str:
                     a["e"] = f"{a['e']}_{seen[a['e']]}"
     with gzip.open(path + ".part", "wt", encoding="utf-8") as f:
         for law in laws:
-            f.write(json.dumps(law, ensure_ascii=False, separators=(",", ":")) + "\n")
+            f.write(put_right(json.dumps(law, ensure_ascii=False, separators=(",", ":"))) + "\n")
     os.replace(path + ".part", path)
     return path
 

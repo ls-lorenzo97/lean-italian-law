@@ -142,9 +142,27 @@ DSP_WORD = {"abrogazione": "Abrogazione", "sostituzione": "Sostituzione",
             "sospensione": "Sospensione", "proroga": "Proroga"}
 
 
+# a letter in two bytes, as iso-8859-15 shows them
+_TWO_BYTES = re.compile("[\u00c2\u00c3][%s]" % re.escape(bytes(range(0x80, 0xc0)).decode("iso-8859-15")))
+_TWO_REFERENCES = re.compile(r"&#(19[45]);&#(12[89]|1[3-8]\d|19[01]);")  # "legge 1&#194;&#186; giugno 1977" (l.r. 27/1984)
+
+
+def decoded(data: bytes) -> str:
+    """The text of a file, in the encoding that it declares: iso-8859-15, but windows-1252 in 142 files and UTF-8 in 12.
+    34 files that declare iso-8859-15 have some letters in UTF-8 ("piÃ¹ elevata" in l.r. 26/1979, "legge 1Âº luglio 1977" in
+    l.r. 24/1978); of "è", written "Ã¨" there, the second sign is not in that encoding and is a question mark ("cioÃ? :", l.r. 9/1978)."""
+    declared = re.match(rb"\s*<\?xml[^>]*?\bencoding=[\"']([\w-]+)", data)
+    text = data.decode(declared.group(1).decode() if declared else "iso-8859-15")
+    text = _TWO_REFERENCES.sub(lambda m: bytes((int(m.group(1)), int(m.group(2)))).decode("utf-8"), text)
+    return _TWO_BYTES.sub(lambda m: m.group().encode("iso-8859-15").decode("utf-8"), text.replace("\u00c3?", "\u00e8"))
+
+
 def parse_bytes(data: bytes):
     """NIR files name HTML entities their DTD defines; ElementTree reads no DTD."""
-    text = data.decode("iso-8859-15")
+    try:
+        text = decoded(data)
+    except (UnicodeDecodeError, LookupError) as e:
+        raise ET.ParseError(f"not in the encoding that the file declares: {e}") from e
     text = re.sub(r"<!DOCTYPE[^>]*>", "", text, count=1)
     text = re.sub(r"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)(\w+);",
                   lambda m: html.unescape(m.group(0)) if html.unescape(m.group(0)) != m.group(0)

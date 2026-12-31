@@ -3732,12 +3732,12 @@ theorem p5_wf : p5.wf = true := by decide +kernel
 def parts : Corpus := (.node 3 (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2))) (.node 1 (.leaf p3) (.node 1 (.leaf p4) (.leaf p5))))
 
 /-- Every judged citation of an article of this act (7). -/
-def refs : List Ref := [⟨0, 1, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 1, ⟨46, 0, 0, 0⟩, 45⟩, ⟨0, 1, ⟨47, 0, 0, 0⟩, 46⟩, ⟨867, 1, ⟨81, 0, 0, 0⟩, 80⟩, ⟨0, 1, ⟨58, 0, 0, 0⟩, 57⟩, ⟨32818, 1, ⟨81, 0, 0, 0⟩, 80⟩,
+def refs : List Ref := [⟨0, 1, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 1, ⟨46, 0, 0, 0⟩, 45⟩, ⟨0, 1, ⟨47, 0, 0, 0⟩, 46⟩, ⟨867, 1, ⟨81, 0, 0, 0⟩, 80⟩, ⟨0, 1, ⟨58, 0, 0, 0⟩, 57⟩, ⟨32839, 1, ⟨81, 0, 0, 0⟩, 80⟩,
   ⟨0, 1, ⟨32, 0, 0, 0⟩, 31⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [867, 32818] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [867, 32839] := by decide +kernel
 
 end StateGen.Targets.RD666_1909_08_20
 

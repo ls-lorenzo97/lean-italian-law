@@ -2149,6 +2149,19 @@ def test_a_hidden_hyphen_before_the_latin_word_of_a_number():
     assert len(c) == len(t)
 
 
+@pytest.mark.parametrize("raw, read", [
+    # d.lgs. 11/2010, artt. 33 and 27, whose dash came in another code (tools/signs.py); l.r. Puglia 7/2002
+    ("ai sensi dell'articolo 114\u2013terdecies e", "ai sensi dell'articolo 114-terdecies e"),
+    ("si applica l'articolo 114 \u2013 duodecies, comma 2", "si applica l'articolo 114 - duodecies, comma 2"),
+    ("di cui all'articolo 114\u2014sexies", "di cui all'articolo 114-sexies"),
+    ("all\u2019articolo 6 \u2013 ter: - al comma 2", "all\u2019articolo 6 - ter: - al comma 2"),
+    # two numbers, and a dash that opens the text
+    ("gli articoli 6 \u2013 7", "gli articoli 6 \u2013 7"), ("\u00abArt. 12. \u2013 1. In caso di", "\u00abArt. 12. \u2013 1. In caso di")])
+def test_a_dash_before_the_latin_word_of_a_number(raw, read):
+    assert R.clean(raw) == read
+    assert len(read) == len(raw)
+
+
 def test_the_words_after_a_long_list_are_read_in_no_time():
     # d.lgs. 285/1992, art. 202: "articoli 83, comma 6; 88, comma 3; ...": each article of the list doubled the time (#27)
     import time

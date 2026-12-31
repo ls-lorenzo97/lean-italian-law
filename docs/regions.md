@@ -180,6 +180,13 @@ Two prints that differ by a word are two versions, and the page does not say whi
 both stay. So does an article of an annex that equals one of the law, and an equal comma that is not
 right after its copy, which can stand in another list of the same article.
 
+Signs that came in another code than the text's are put right as the model is written (tools/signs.py): the "°"
+of "legge 1° marzo 1986, n. 64" in 321 laws and regulations, all read from the Gazzetta Ufficiale, and the marks of
+windows-1252 ("dell’art. 115") in 40, of which 31 of Umbria. In 11 laws of Basilicata of 1989-1995 the "°" comes as
+"›" ("4› comma del precedente art. 17", l.r. 6/1990). Umbria's files are read in the encoding that each of
+them declares: iso-8859-15, windows-1252 in 142 and UTF-8 in 12. 34 files that declare iso-8859-15 have some letters
+in UTF-8 ("piÃ¹ elevata", l.r. 26/1979), and these are read as what they are.
+
 Toscana also keeps a repealed article as its number and the word "Abrogato.", with the note of the
 repeal on the article, on one of its commi, or nowhere. The article is marked repealed when each of
 its commi says only that, whatever the note; the note kept is the one of the latest repeal. One
@@ -479,10 +486,10 @@ not checked for these: it may have been repealed. A live law known only in its o
 | Sicilia | 3,141 | 0 | 0 | 3,141 | 0 | 0 | 0 | 0 |
 | Toscana | 3,838 | 1,553 | 2,278 | 7 | 1,318 | 878 | 710 | 46 |
 | Trentino-Alto Adige | 1,231 | 797 | 66 | 368 | 769 | 165 | 146 | 3 |
-| Umbria | 2,289 | 1,401 | 888 | 0 | 1,401 | 1,428 | 1,030 | 19 |
+| Umbria | 2,289 | 1,401 | 888 | 0 | 1,401 | 1,419 | 1,021 | 19 |
 | Valle d'Aosta | 1,664 | 0 | 0 | 1,664 | 0 | 0 | 0 | 0 |
 | Veneto | 1,676 | 0 | 0 | 1,676 | 0 | 0 | 0 | 0 |
-| **all** | **52,156** | **22,551** | **13,522** | **16,083** | **17,231** | **13,445** | **10,638** | **290** |
+| **all** | **52,156** | **22,551** | **13,522** | **16,083** | **17,231** | **13,436** | **10,629** | **290** |
 
 Texts checked: laws in force whose source gives their article text. A law whose status the source does not give (an original text from a bulletin) is checked too, but its faults are reported apart ("status not given"), and a reference to one of its articles is not judged. 35,282 of the 52,156 acts indexed come with article text.
 
@@ -515,7 +522,7 @@ What each source holds, counted on its laws (regulations and decrees are numbere
 
 | Fault | Target | Born broken | Broken later | Timing unknown | Total | Dead provisions |
 |---|---|--:|--:|--:|--:|--:|
-| cites an act repealed in full | regional law | 0 | 5,762 | 844 | 6,606 | 3,704 |
+| cites an act repealed in full | regional law | 0 | 5,753 | 844 | 6,597 | 3,703 |
 | cites an act repealed in full | state act | 0 | 2,325 | 561 | 2,886 | 1,326 |
 | cites a repealed article | regional law | 0 | 1,453 | 510 | 1,963 | 1,148 |
 | cites a repealed article | state act | 0 | 1,223 | 302 | 1,525 | 596 |
@@ -526,7 +533,7 @@ What each source holds, counted on its laws (regulations and decrees are numbere
 | cites a comma the article does not have | regional law | 0 | 0 | 9 | 9 | 9 |
 | cites a comma the article does not have | state act | 0 | 0 | 11 | 11 | 9 |
 
-Judged references: 351,575 (288,709 to an article or comma that is there, 34,102 to a live act as a whole).
+Judged references: 351,566 (288,708 to an article or comma that is there, 34,102 to a live act as a whole).
 
 Reported apart, not in the headline:
 
@@ -535,14 +542,14 @@ Reported apart, not in the headline:
 | own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites an act repealed in full | 883 | 744 |
 | own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites a repealed article | 168 | 138 |
 | own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites a repealed comma | 32 | 23 |
-| status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites an act repealed in full | 2,089 | 1,638 |
+| status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites an act repealed in full | 2,092 | 1,640 |
 | status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites a repealed article | 1,290 | 1,067 |
 | status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites a repealed comma | 175 | 171 |
 | original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites an act repealed in full | 213 | 184 |
 | original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites a repealed article | 39 | 37 |
 | original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites an article the act never had | 1 | 1 |
-| original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites a repealed comma | 8 | 8 |
-| cured: a clause of the law redirects the reference | cites an act repealed in full | 3,188 | 2,543 |
+| original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites a repealed comma | 7 | 7 |
+| cured: a clause of the law redirects the reference | cites an act repealed in full | 3,187 | 2,543 |
 | cured: a clause of the law redirects the reference | cites a repealed article | 736 | 605 |
 | cured: a clause of the law redirects the reference | cites a repealed comma | 44 | 43 |
 | spent: the citing provision is a figure of a budget law for a year gone by, or a spending rule for named years gone by | cites an act repealed in full | 3,821 | 2,992 |
@@ -564,9 +571,9 @@ Reported apart, not in the headline:
 
 | Sample | Population (distinct references / groups) | Read | Confirmed | Wilson 95% lower bound |
 |---|--:|--:|--:|--:|
-| cured:act-repealed | 3,114 / 1,118 | 20 | 20 | 0.839 |
+| cured:act-repealed | 3,113 / 1,117 | 20 | 20 | 0.839 |
 | cured:article-repealed | 706 / 223 | 20 | 19 | 0.764 |
-| fault:act-repealed | 9,181 / 5,030 | 40 | 40 | 0.912 |
+| fault:act-repealed | 9,172 / 5,029 | 40 | 40 | 0.912 |
 | fault:article-repealed | 3,417 / 1,744 | 40 | 38 | 0.835 |
 | fault:comma-repealed | 420 / 278 | 40 | 40 | 0.912 |
 | lapsed:act-lapsed | 45 / 33 | 30 | 26 | 0.703 |

@@ -50,6 +50,35 @@ def test_umbria_repealed_commi_keep_their_note(tmp_path):
     assert not art.get("x")
 
 
+@pytest.mark.parametrize("declared, raw, read", [
+    # l.r. 16/1987, art. 2: twelve files are in UTF-8
+    ("UTF-8", "della Comunit\u00e0, \u00e8 cos\u00ec sostituito".encode("utf-8"), "della Comunit\u00e0, \u00e8 cos\u00ec sostituito"),
+    # l.r. 11/1995, art. 5; l.r. 4/1998
+    ("windows-1252", b"di cui al comma 7 dell\x92articolo 2, \x93Regolamento\x94, \x80 5",
+     "di cui al comma 7 dell\u2019articolo 2, \u201cRegolamento\u201d, \u20ac 5"),
+    ("iso-8859-15", b"la comunit\xe0 \xe8 di \xa4 5", "la comunit\u00e0 \u00e8 di \u20ac 5"),
+    # some letters of a file in UTF-8, the rest as declared: l.r. 26/1979, l.r. 24/1978, l.r. 37/1975, l.r. 9/1998
+    ("iso-8859-15", b"la professionalit\xe0 pi\xc3\xb9 elevata, altres\xc3\xac, contabilit\xc3\xa0 e nonch\xc3\xa9",
+     "la professionalit\u00e0 pi\u00f9 elevata, altres\u00ec, contabilit\u00e0 e nonch\u00e9"),
+    ("iso-8859-15", b"della legge 1\xc2\xba luglio 1977, n. 404", "della legge 1\u00ba luglio 1977, n. 404"),
+    # l.r. 27/1984: the two bytes as two references
+    ("iso-8859-15", b"alla legge 1&#194;&#186; giugno 1977, n. 285; uno o pi&#195;&#185; mutui, necessit&#224;&#160; di",
+     "alla legge 1\u00ba giugno 1977, n. 285; uno o pi\u00f9 mutui, necessit\u00e0\u00a0 di"),
+    # l.r. 9/1978, l.r. 37/1975: of "\u00e8" the second byte was lost
+    ("iso-8859-15", b"nei concorsi, e cio\xc3? : il funzionamento \xc3? regolato", "nei concorsi, e cio\u00e8 : il funzionamento \u00e8 regolato")])
+def test_umbria_files_are_read_in_the_encoding_they_declare(declared, raw, read):
+    root = umbria.parse_bytes(b'<?xml version="1.0" encoding="%s"?>\n\t<!DOCTYPE NIR SYSTEM \'nircompleto.dtd\'>\n<NIR>%s</NIR>'
+                              % (declared.encode(), raw))
+    assert root.text == read
+
+
+@pytest.mark.parametrize("declared, raw", [("UTF-8", b"comunit\xe0 montana"), ("windows-1252", b"\x9d"), ("iso-8859-99", b"")])
+def test_an_umbria_file_that_is_not_in_the_encoding_it_declares_is_one_that_cannot_be_read(declared, raw):
+    # convert() lists such a file among the problems and goes on with the others
+    with pytest.raises(umbria.ET.ParseError):
+        umbria.parse_bytes(b'<?xml version="1.0" encoding="%s"?>\n<NIR>%s</NIR>' % (declared.encode(), raw))
+
+
 # --- Marche: HTML pages of the Consiglio regionale ------------------------------------------
 
 def test_marche_text_notes_and_repealed_article():
