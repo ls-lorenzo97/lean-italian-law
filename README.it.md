@@ -144,7 +144,9 @@ Prima di cambiare o abrogare una norma ci si chiede che cosa vi rinvia. `results
 python3 -I tools/who_cites.py "legge 23 agosto 1988, n. 400" 17
 ```
 
-L'articolo citato da più atti dello Stato è l'art. 17, L. 23 agosto 1988, n. 400: 839 atti. Quanti rinvii sfuggano agli strumenti non è stato misurato: una disposizione senza righe può essere citata lo stesso. File, conteggi e campione riletto sui testi: [`docs/citations.md`](docs/citations.md) (in inglese).
+L'articolo citato da più atti dello Stato è l'art. 17, L. 23 agosto 1988, n. 400: 839 atti.
+
+Alcune citazioni sfuggono agli strumenti. In brani estratti a caso e letti da un'IA, le tabelle hanno 77 su 94 citazioni di un articolo nelle leggi dello Stato e 78 su 92 in quelle regionali; delle citazioni di un atto intero, senza articolo, 12 su 18 e 12 su 31 (la legge di conversione di un decreto-legge è lasciata fuori di proposito). Una disposizione senza righe può quindi essere citata lo stesso. File, conteggi, cause e campione riletto sui testi: [`docs/citations.md`](docs/citations.md) (in inglese).
 
 ## I codici, a fondo
 

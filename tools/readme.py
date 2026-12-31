@@ -571,6 +571,8 @@ def page(D, X, lang):
     # --- who cites whom
     refs, most = {k: v["references"] for k, v in D["citations"].items()}, D["citations"]["state"]["most cited"]
     apart = D["citations"]["regions"]["citing act"]["status not given"]
+    seen = [D["citations"][c]["named in the texts read"][kind][k] for kind in ("article", "act") for c in ("state", "regions")
+            for k in ("found", "named")]
     L.append("## Who cites a provision\n" if E else "## Chi cita una disposizione\n")
     if E:
         L.append("Before a rule is changed or repealed one asks what points to it. `results/citations/` has the references "
@@ -585,14 +587,21 @@ def page(D, X, lang):
     L.append("```sh\npython3 -I tools/who_cites.py \"legge 23 agosto 1988, n. 400\" 17\n```\n")
     if E:
         L.append(f"The article that most acts of state law cite is article {most['article']} of {act_name(most['act'], lang)}: "
-                 f"{N(most['acts'])} acts. How many references the tools miss has not been measured, so a provision with no row is "
-                 "not proved to be cited by nobody. Files, counts and the sample read against the texts: "
-                 "[`docs/citations.md`](docs/citations.md).\n")
+                 f"{N(most['acts'])} acts.\n")
+        L.append("The tools miss some citations. In pieces of the texts drawn at random and read by an AI, "
+                 "the tables have {} of {} citations of an article in state law and {} of {} in regional law; of the citations of a whole "
+                 "act, with no article, {} of {} and {} of {} (the law that converted a decree-law is left out on purpose). So a "
+                 "provision with no row is not proved to be cited by nobody. "
+                 "Files, counts, causes and the sample read against the texts: "
+                 "[`docs/citations.md`](docs/citations.md).\n".format(*seen))
     else:
         L.append(f"L'articolo citato da più atti dello Stato è l'art. {most['article']}, {act_name(most['act'], lang)}: "
-                 f"{N(most['acts'])} atti. Quanti rinvii sfuggano agli strumenti non è stato misurato: una disposizione senza "
-                 "righe può essere citata lo stesso. File, conteggi e campione riletto sui testi: "
-                 "[`docs/citations.md`](docs/citations.md) (in inglese).\n")
+                 f"{N(most['acts'])} atti.\n")
+        L.append("Alcune citazioni sfuggono agli strumenti. In brani estratti a caso e letti da un'IA, le "
+                 "tabelle hanno {} su {} citazioni di un articolo nelle leggi dello Stato e {} su {} in quelle regionali; delle citazioni "
+                 "di un atto intero, senza articolo, {} su {} e {} su {} (la legge di conversione di un decreto-legge "
+                 "è lasciata fuori di proposito). Una disposizione senza righe può quindi essere citata lo stesso. File, conteggi, cause e campione riletto sui testi: "
+                 "[`docs/citations.md`](docs/citations.md) (in inglese).\n".format(*seen))
 
     # --- codes
     L.append("## The codes, in depth\n" if E else "## I codici, a fondo\n")
@@ -1035,6 +1044,7 @@ python3 -I tools/regions/region_report.py --write            # the numbers in do
 ```sh
 python3 -I tools/citations.py             # results/citations/ and docs/citations.md, from the references of both
 python3 -I tools/citations.py --draw 100  # the rows of the sample to read (data/citations-sample.json)
+python3 -I tools/recall.py --draw 90      # the pieces of the texts to read (data/citations-recall.json)
 ```
 
 ## The front page and the tests

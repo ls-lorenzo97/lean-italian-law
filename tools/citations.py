@@ -42,7 +42,8 @@ docs/citations.md says how many there are.
 
 The tables must count the references the Lean proofs count (results/state/counts.json, results/regions/counts.json,
 "judged:..."), or nothing is written. tools/who_cites.py answers from them. The rows of the sample were read against
-the text of the citing comma, and the readings are in data/citations-sample.json.
+the text of the citing comma, and the readings are in data/citations-sample.json. How many citations of the texts are not in
+the tables is measured by tools/recall.py.
 """
 import argparse
 import csv
@@ -59,6 +60,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "state"))
+import recall  # noqa: E402
 import refkey  # noqa: E402  (tools/state/refkey.py)
 
 ROOT = os.path.dirname(HERE)
@@ -215,10 +217,10 @@ def most(rows: list, n: int, articles: bool = False) -> list:
     return ranked[:n]
 
 
-def counts(made: dict) -> dict:
-    """results/citations/counts.json. made: the tables of each corpus. tools/readme.py reads it, and a test holds the tables,
+def counts(made: dict, read: dict) -> dict:
+    """results/citations/counts.json. made: the tables of each corpus; read: the readings of tools/recall.py. tools/readme.py reads it, and a test holds the tables,
     which are too large to look at, to it and to the counts of the proofs."""
-    out = {}
+    out, named = {}, recall.found(read["pieces"], made)
     for corpus, (others, own, aside) in made.items():
         n, citing = dict.fromkeys(STANDINGS, 0), dict.fromkeys(CITING, 0)
         for r in others + own:
@@ -226,7 +228,9 @@ def counts(made: dict) -> dict:
             citing[r[8]] += r[-1]
         first = most(others, 1, articles=True)
         out[corpus] = {"rows": {f"{corpus}.csv": len(others), f"{corpus}-own.csv": len(own)}, "references": sum(n.values()), **n,
-                       "left out": aside, "citing act": citing, "most cited": dict(zip(("act", "article", "acts", "references"), first[0])) if first else None}
+                       "left out": aside, "citing act": citing,
+                       "named in the texts read": {k: {"named": v[1], "found": v[0]} for k, v in named[corpus].items()},
+                       "most cited": dict(zip(("act", "article", "acts", "references"), first[0])) if first else None}
     return out
 
 
@@ -249,9 +253,9 @@ def sample_lines(readings: dict) -> list:
     return out
 
 
-def page(made: dict, readings: dict) -> str:
-    """docs/citations.md. made: the tables of each corpus."""
-    num, said = "{:,}".format, counts(made)
+def page(made: dict, readings: dict, read: dict) -> str:
+    """docs/citations.md. made: the tables of each corpus; readings: of the sample of rows; read: of tools/recall.py."""
+    num, said = "{:,}".format, counts(made, read)
     out = ["# Who cites whom", "",
            "`results/citations/` has every reference the tools read in the law in force and could judge, not only the ones "
            "that fail: one row for each citing comma, cited provision and outcome. It answers the question a legislator has "
@@ -295,8 +299,9 @@ def page(made: dict, readings: dict) -> str:
                     "|---|---|---|" + ("---|" if articles else "")]
             out += [f"| `{act}` | " + (f"{article} | " if articles else "") + f"{num(acts)} | {num(refs)} |"
                     for act, article, acts, refs in most(made[corpus][0], 10, articles)] + [""]
+    out += recall.lines(read, made)
     out += ["## What the tables do not say", "",
-            "- They hold what the tools read. How many references the tools miss has not been measured, so a provision with no "
+            "- They hold what the tools read, and the tools miss some citations (above): a provision with no "
             "row is not proved to be cited by nobody.",
             f"- State acts are read as citing acts only when in force. {num(said['regions']['citing act']['status not given'])} "
             "references are in regional acts whose source does not say whether they are in force, and "
@@ -329,6 +334,8 @@ def main() -> None:
     n = p.parse_args().draw
     with open(READINGS, encoding="utf-8") as f:
         readings = json.load(f)
+    with open(recall.READINGS, encoding="utf-8") as f:
+        read = json.load(f)
     made = {}
     for name, model in (("state", STATE), ("regions", REGIONS)):
         made[name] = tables(os.path.join(model, "refs"), 4, regional_doubts() if name == "regions" else {})
@@ -346,10 +353,10 @@ def main() -> None:
                 write(f, rows)
             print(file, len(rows), "rows", sum(r[-1] for r in rows), "references")
     with open(os.path.join(OUT, "counts.json"), "w", encoding="utf-8") as f:
-        json.dump(counts(made), f, indent=1, sort_keys=True)
+        json.dump(counts(made, read), f, indent=1, sort_keys=True)
         f.write("\n")
     with open(PAGE, "w", encoding="utf-8") as f:
-        f.write(page(made, readings))
+        f.write(page(made, readings, read))
 
 
 if __name__ == "__main__":

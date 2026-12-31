@@ -12,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools", "state"))
 
 import citations as C  # noqa: E402
+import recall as M  # noqa: E402
 import refkey as K  # noqa: E402
 import who_cites as W  # noqa: E402
 
@@ -197,7 +198,12 @@ def test_the_page_gives_the_counts_and_the_sample():
     readings = {"read": "27 December 2026", "seed": 1, "rows": [
         {"corpus": "state", "reading": "right"}, {"corpus": "state", "key": "a->b", "reading": "wrong", "note": "it cites article 18"},
         {"corpus": "regions", "reading": "right"}]}
-    page = C.page(made, readings)
+    recall = {"read": "31 December 2026", "seed": 7, "pieces": [
+        {"corpus": "state", "citing": DL1, "article": "2", "comma": "1", "from": 0,
+         "cites": [{"act": L400, "article": "17"}, {"act": L241, "article": "", "why": "no link"}]}]}
+    page = C.page(made, readings, recall)
+    assert "| state law, an article | 1 | 1 | 100%" in page and "| state law, a whole act | 1 | 0 | 0%" in page
+    assert "has not been measured" not in page
     assert "| state law | 7 | 6 | 1 | 0 | 0 |" in page
     assert "| regional law | 1,008 | 0 | 0 | 0 | 1,008 |" in page
     assert "5 references are in regional acts whose source does not say" in page and "1,003 in acts" in page
@@ -212,7 +218,10 @@ def test_the_counts_say_how_many_rows_and_references_there_are():
                        (DL1, "2", "2", L400, "17", "", "historical:act-repealed", "past", F, 3)],
                       [(DL1, "2", "1", DL1, "1", "", "ok", "unsure", F, 4)], {"ok": 7}),
             "regions": ([(LAZIO, "", "", L400, "", "", "unknown", "rule", "status not given", 5)], [], {})}
-    n = C.counts(made)
+    recall = {"pieces": [{"corpus": "state", "citing": DL1, "article": "2", "comma": "1", "from": 0, "cites": [
+        {"act": L400, "article": "17"}, {"act": L400, "article": "18"}, {"act": L241, "article": ""}]}]}
+    n = C.counts(made, recall)
+    assert n["state"].pop("named in the texts read") == {"article": {"named": 2, "found": 1}, "act": {"named": 1, "found": 0}}
     assert n["state"] == {"rows": {"state.csv": 3, "state-own.csv": 1}, "references": 10, "in force": 6, "already dead": 1,
                           "named as it was": 3, "not judged": 0, "left out": {"ok": 7},
                           "citing act": {F: 10, "status not given": 0, "original text": 0},
@@ -232,9 +241,10 @@ def test_the_published_tables_count_what_the_proofs_count():
             said[corpus]["left out"],)
         with open(os.path.join(ROOT, "results", corpus, "counts.json"), encoding="utf-8") as f:
             C.check(made[corpus], json.load(f), corpus)
-    assert C.counts(made) == said
-    with open(C.READINGS, encoding="utf-8") as f:
-        text = C.page(made, json.load(f))
+    with open(C.READINGS, encoding="utf-8") as f, open(M.READINGS, encoding="utf-8") as g:
+        readings, recall = json.load(f), json.load(g)
+    assert C.counts(made, recall) == said
+    text = C.page(made, readings, recall)
     with open(C.PAGE, encoding="utf-8") as f:
         assert f.read() == text
 

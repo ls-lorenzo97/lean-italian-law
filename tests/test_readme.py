@@ -194,7 +194,10 @@ def test_the_front_page_says_how_to_ask_who_cites_a_provision():
         assert readme.act_name(most["act"], lang) in section and readme.n(most["acts"], lang) in section, lang
         for corpus in ("state", "regions"):
             assert readme.n(counts[corpus]["references"], lang) in section, (lang, corpus)
+            for said in counts[corpus]["named in the texts read"].values():
+                assert f"{said['found']} {'of' if lang == 'en' else 'su'} {said['named']}" in section, (lang, corpus)
             for file, rows in counts[corpus]["rows"].items():
                 line = next(ln for ln in text.splitlines() if ln.startswith(f"| [`results/citations/{file}`]"))
                 assert line.endswith(f"| {readme.n(rows, lang)} |"), (lang, file)
     assert "tools/citations.py" in readme.outputs()["REPRODUCE.md"]
+    assert "tools/recall.py --draw 90" in readme.outputs()["REPRODUCE.md"]

@@ -1,0 +1,100 @@
+"""How many of the citations a reader finds in the texts are in the tables of who cites whom (tools/recall.py)."""
+import json
+import os
+
+import pytest
+
+import citations as C
+import recall as M
+
+A, B, REG = "legge:2001-01-01;9", "legge:1988-08-23;400", "legge.regionale.lazio:2001-01-01;9"
+
+
+def made(*rows, regions=()):
+    full = [[(*r, "", "ok", "rule", "in force", 1) for r in part] for part in (rows, regions)]
+    return {"state": (full[0], [], {}), "regions": ([], full[1], {})}
+
+
+def piece(*cites, corpus="state", citing=A, article="1", comma="2"):
+    return {"corpus": corpus, "citing": citing, "article": article, "comma": comma, "from": 0,
+            "cites": [dict(zip(("act", "article", "why"), c)) for c in cites]}
+
+
+def test_a_text_is_cut_into_pieces_and_those_that_can_hold_a_citation_are_kept():
+    text = "a" * 400 + "di cui all'articolo 5".ljust(400) + "la legge dello Stato".ljust(400) + "euro 5".ljust(400) + "L. 5"
+    assert [(k, len(p)) for k, p in M.pieces(text)] == [(400, 400), (1600, 4)]
+
+
+def test_the_draw_takes_the_same_pieces_whatever_the_order_they_come_in():
+    pool = [(A, (0, i, 0), k) for i in range(30) for k in (0, 400)]
+    drawn = M.first(pool, 5, seed=1)
+    assert len(drawn) == 5 and M.first(pool[::-1], 5, seed=1) == drawn and M.first(pool, 5, seed=2) != drawn
+    assert M.first([p for p in pool if p in drawn or p[2]], 5, seed=1) == drawn
+
+
+def test_a_citation_is_found_when_its_comma_has_a_row_with_that_act_and_article():
+    rows = made((A, "1", "2", B, "17"), (A, "1", "3", B, "18"), (A, "1", "2", B + "~ann1", "4"))
+    n = M.found([piece((B, "17"), (B, "18"), (B, ""), (B, "4"))], rows)
+    assert n["state"]["article"][:2] == (2, 3) and n["state"]["act"][:2] == (0, 1)
+    assert n["regions"]["article"][:2] == (0, 0)
+
+
+def test_an_article_of_an_annexed_text_is_looked_for_in_the_commi_of_that_text():
+    rows = made((A + "~ann1", "1", "2", B, "17"))
+    assert M.found([piece((B, "17"))], rows)["state"]["article"][:2] == (0, 1)
+    assert M.found([piece((B, "17"), citing=A + "~ann1")], rows)["state"]["article"][:2] == (1, 1)
+
+
+def test_the_interval_is_wider_when_the_misses_stand_together():
+    """Ten missed out of forty: one to a piece, or all in the same one."""
+    apart = [(3, 4)] * 10
+    together = [(4, 4)] * 7 + [(2, 4)] + [(0, 4)] * 2
+    low, high = M.interval(apart)
+    assert low == high == 0.75
+    low, high = M.interval(together)
+    assert low < 0.6 and high > 0.95 and high <= 1
+
+
+def test_the_interval_of_a_known_case():
+    """Ratio of two sums over the pieces, by its linear form: pieces (1,1), (1,1), (0,1), (1,1): p = 3/4, the residuals are
+    1/4, 1/4, -3/4, 1/4, their squares sum to 3/4, times 4/3 is 1, over 4 squared: standard error 1/4."""
+    low, high = M.interval([(1, 1), (1, 1), (0, 1), (1, 1)])
+    assert low == pytest.approx(0.75 - 1.96 / 4) and high == 1
+
+
+def test_a_missed_citation_must_say_why():
+    with pytest.raises(SystemExit, match="17"):
+        M.lines({"read": "today", "seed": 1, "pieces": [piece((B, "17"))]}, made())
+
+
+def test_the_page_gives_the_shares_and_the_reasons():
+    readings = {"read": "31 December 2026", "seed": 7, "pieces": [
+        piece((B, "17"), (B, "18", "quoted")), piece((B, "", "no link")), piece(),
+        piece((B, "", "no link"), (B, "3"), corpus="regions", citing=REG)]}
+    text = "\n".join(M.lines(readings, made((A, "1", "2", B, "17"), regions=[(REG, "1", "2", B, "3")])))
+    assert "3 pieces of state law and 1 of regional law" in text and "seed 7" in text and "31 December 2026" in text
+    assert "| state law, an article | 2 | 1 | 50% (" in text
+    assert "| regional law, an article | 1 | 1 | 100%" in text
+    assert "| state law, a whole act | 1 | 0 | 0%" in text
+    assert f"- {M.WHY['no link']}: 1 in state law, 1 in regional law." in text
+    assert f"- {M.WHY['quoted']}: 1 in state law." in text
+    assert M.WHY["own"] not in text
+
+
+def test_a_citation_that_was_missed_and_is_now_in_the_tables_is_counted_as_found():
+    text = "\n".join(M.lines({"read": "today", "seed": 7, "pieces": [piece((B, "", "no link"))]}, made((A, "1", "2", B, ""))))
+    assert "| state law, a whole act | 1 | 1 | 100%" in text and M.WHY["no link"] not in text
+
+
+def test_the_readings_are_well_formed():
+    with open(M.READINGS, encoding="utf-8") as f:
+        readings = json.load(f)
+    for corpus in C.CORPORA:
+        assert sum(p["corpus"] == corpus for p in readings["pieces"]) == 90
+    seen = set()
+    for p in readings["pieces"]:
+        place = (p["citing"], p["article"], p["comma"], p["from"])
+        assert p["from"] % M.SIZE == 0 and place not in seen, place
+        seen.add(place)
+        for c in p["cites"]:
+            assert c["act"] and "~" not in c["act"] and c.get("why", "own") in M.WHY, place
