@@ -375,11 +375,6 @@ _NEXT = re.compile(r"(?:,?\s+(?:come\s+)?(?:modificat|integrat|sostituit|convert
 _LAWS = re.compile(r"(?:(?:altr|vigent|predett|suddett|citat)[ei]\s+)?(?:(?P<acts>atti|provvedimenti)|(?P<rules>norme|disposizioni)|leggi|normativ[ae]|ordinamento|regolamenti)\b", re.I)
 _RULES = re.compile(r"\b(?:leggi|regolamenti)\b|\b(?:legislativ|regolamentar|normativ)[ei]\b", re.I)
 _OF_REGION = re.compile(r"\b(?:regional|provincial)[ei]\b|\bdella\s+(?:Regione|Provincia)\b", re.I)
-# "decreto del Presidente della Regione 31 gennaio 2012, n. 13", "decreto del Presidente della Giunta provinciale n. 12-10/Leg. del
-# 1994", "d.p.p. 1 ottobre 2008, n. 42-149/Leg"
-_PRES_DECREE = re.compile(rf"\b(?:decreto\s+del\s+Presidente\s+della\s+(?:Regione|Provincia|Giunta)\b|d\.\s?p\.\s?(?:g\.\s?[pr]|p|reg)\.)[^\d;,]{{0,20}}?"
-                          rf"(?:(?P<d>\d{{1,2}})[°º]?\s+(?P<m>{'|'.join(common.MONTHS)})\s+(?P<y>\d{{4}}),?\s+n\.\s*(?P<n>\d+(?:-\d+)?)(?:/Leg\w*)?"
-                          rf"|n\.\s*(?P<n2>\d+(?:-\d+)?)(?:/Leg\w*\.?)?\s+del\s+(?P<y2>\d{{4}}))", re.I)
 
 
 # A state redirect clause covers a regional law's references when its words cover the laws in
@@ -660,7 +655,7 @@ def _held_in(words: str, target, region: str):
 def _acts_named(words: str, target, region: str) -> tuple:
     """Where a place names its first act, and the acts that it names one after the other ("nella l.r. 2/2010 e l.r. 12/2010", and not
     the last in "nella l.r. 2/2010, come modificata dalla l.r. 30/1998"), as _held_in gives them; (None, None) with no act."""
-    patterns = (region_refs._REG_ACT, region_refs._PROV_ACT, _PRES_DECREE, _TN_NAMED, _ACT)
+    patterns = (region_refs._REGUL_ACT, region_refs._REG_ACT, region_refs._PROV_ACT, _TN_NAMED, _ACT)
     m = min((m for m in (p.search(words) for p in patterns) if m), key=lambda m: m.start(), default=None)
     at, named = m and m.start(), set()
     while m:
@@ -676,27 +671,19 @@ def _act_of(m, words: str, target, region: str) -> str:
     if m.re is _ACT:
         aid = _from_match(m)
         k, when, number = "@a state act's references", str(aid.year), str(aid.number)
-    elif m.re is _PRES_DECREE:
-        when, number = common.date_it(m["d"], m["m"], m["y"]) if m["n"] else m["y2"], m["n"] or m["n2"]
-        k = decree_key(region, when, number)
+    elif m.re is region_refs._REGUL_ACT:
+        k, info = region_refs.regulation(m, region)
+        when, number = info.split(":")[1].split(";")
     elif m.re is _TN_NAMED:
         k = trento_named(words, m.start()) if region == "provincia.trento" else None
     else:
         when, number = region_refs.when_number(m)
-        k = (_named_key(m, region) if m.re is region_refs._PROV_ACT or re.match(region_refs._LAW, m["kind"], re.I)
-             else regulation_key(region, when, number))
+        k = _named_key(m, region)
     # the act redirected itself: by its key, or by its number and its year where the words give it no key
     same = re.match(r"[^:]+:(\d{4})[^;]*;([\w-]+)", target or "") if when and (k or "@")[0] == "@" else None
     if k and k == target or same and same.groups() == (when[:4], number):
         return "@no act redirected"
     return k or "@unread scope"
-
-
-def decree_key(region: str, when: str, number: str):
-    """The decree of the President, or the regulation that it approves, by its number and its year or date."""
-    ks = [k for k in region_refs.REG["acts"] if region_of_key(k) == region
-          and re.match(rf"(?:regolamento|decreto)\.[^:]*:{when}[\d-]*;{number}(?:/|$)", k)]
-    return ks[0] if len(ks) == 1 else None
 
 
 def _named_key(a, region: str):

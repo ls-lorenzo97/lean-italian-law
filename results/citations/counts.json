@@ -1,19 +1,19 @@
 {
  "regions": {
-  "already dead": 38154,
+  "already dead": 38555,
   "citing act": {
-   "in force": 361628,
-   "original text": 10867,
-   "status not given": 236049
+   "in force": 367350,
+   "original text": 10870,
+   "status not given": 248849
   },
-  "in force": 347870,
+  "in force": 352142,
   "left out": {
-   "historical:article-missing": 51,
+   "historical:article-missing": 46,
    "historical:article-repealed": 24,
-   "historical:comma-missing": 84,
+   "historical:comma-missing": 83,
    "historical:comma-repealed": 1,
-   "ok": 14806,
-   "unknown": 31482
+   "ok": 14851,
+   "unknown": 31827
   },
   "most cited": {
    "act": "legge:2009-05-05;42",
@@ -21,22 +21,22 @@
    "article": "2",
    "references": 2058
   },
-  "named as it was": 32657,
+  "named as it was": 33566,
   "named in the texts read": {
    "act": {
     "found": 22,
     "named": 27
    },
    "article": {
-    "found": 64,
+    "found": 67,
     "named": 84
    }
   },
-  "not judged": 189863,
-  "references": 608544,
+  "not judged": 202806,
+  "references": 627069,
   "rows": {
-   "regions-own.csv": 174323,
-   "regions.csv": 406868
+   "regions-own.csv": 173757,
+   "regions.csv": 424902
   }
  },
  "state": {

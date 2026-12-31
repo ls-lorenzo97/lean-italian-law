@@ -19,7 +19,7 @@ OUT = RR.R.OUTSIDE
 def read(monkeypatch):
     """A function that reads a comma of a law of Sardegna: the acts found with no article, as (act, how, the words)."""
     for name in ("HREF_HOOK", "ACT_HOOK", "lead_in", "other_has", "historical", "TAG_COMMA_HOOK", "NAMES_ACT_HOOK", "comma_of", "check",
-                 "clean", "extract", "choose_part", "CITING", "IX"):
+                 "clean", "extract", "choose_part", "CITING", "IX", "coded_links"):
         monkeypatch.setattr(RR.R, name, getattr(RR.R, name))
     monkeypatch.setattr(RR.stix, "load", lambda: {"acts": {}})
     monkeypatch.setattr(RR.region_index, "load", lambda: {

@@ -801,6 +801,16 @@ def test_puglia_law_printed_again_after_its_annex():
     assert [len(x["articles"]) for x in p["parts"]] == [3, 4]
 
 
+def test_a_cell_of_a_table_does_not_end_the_text_of_puglia():
+    """R.r. 4/2007, art. 47: a cell of the table under the article ends as the text of the page does, in the words of the article
+    and before 63 more. The text ends at the last such place."""
+    cell = "<table><tr><td><div><span>Ricettivit\u00e0</span>\n</div>\n</td><td>Massimo 6 ospiti</td></tr></table>"
+    p = puglia.parse_act(_puglia_law(_puglia_anchor("Art. 47", "Comunit\u00e0 familiare", "1. Tipologia." + cell + "Fine."),
+                                     _puglia_anchor("Art. 48", "Comunit\u00e0 educativa", "1. Altra.")))
+    first, second = p["parts"][0]["articles"]
+    assert "Massimo 6 ospiti" in str(first["c"]) and "Fine." in str(first["c"]) and second["n"] == "Art. 48"
+
+
 def _puglia_article(heading, *lines, notes=(), name="Art. 1"):
     """The article of a page of Puglia; the notes stand in a box at its end."""
     box = "".join(f"<span class='nota'>{n}</span><BR />" for n in notes)

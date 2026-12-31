@@ -258,7 +258,7 @@ def parse_act(raw: bytes) -> dict:
         idm = re.search(r"id=(\d+)", a.attrs.get("href", "")) if a is not None else None
         vig.append({"label": cells[0] if cells else "", "date": cells[1] if len(cells) > 1 else "",
                     "id": int(idm.group(1)) if idm else None})
-    m = re.search(r'<span id="ContentPlaceHolder1_lblTesto">(.*?)</span>\s*</div>\s*</td>', s, re.S)
+    m = re.search(r'<span id="ContentPlaceHolder1_lblTesto">(.*)</span>\s*</div>\s*</td>', s, re.S)  # to the last: a table in the text can end a cell so
     text_html = m.group(1) if m else ""
     pieces = _ANCHOR.split(text_html)
     # pieces: [before, desc1, name1, seg1, desc2, name2, seg2, ...]
@@ -351,6 +351,18 @@ def parse_act(raw: bytes) -> dict:
 _LAW_GONE = re.compile(r"^\W*(?:La\s+)?(?:presente\s+)?(?:Legge|Regolamento|L\.\s*R\.)\b[^.]{0,40}?\babrogat", re.I)
 
 
+def law_gone(notes: list, number: str, date: str) -> list:
+    """The notes on the title that say the act is repealed. One that names the act it speaks of names this one: under r.r.
+    3/2011 "La legge 11/2003 è stata abrogata dalla l.r. 24/2015" tells of another."""
+    out = []
+    for note in notes:
+        m = _LAW_GONE.match(note)
+        named = m and re.search(r"\b(\d+)/(\d{2,4})\b", m.group())
+        if m and (not named or named[1] == str(number) and date[:4].endswith(named[2])):
+            out.append(note)
+    return out
+
+
 def _conflicts(raw: str, index: dict):
     """(id, parsed act) of the records whose Data is not in their Anno."""
     for aid in sorted(index, key=int):
@@ -428,8 +440,8 @@ def convert(args):
         status = "repealed" if ab in ("si", "sì", "yes") else ("live" if ab == "no" else "")
         arts = [a for part in p["parts"] for a in part["articles"]]
         all_gone = bool(arts) and all(a.get("x") for a in arts)
-        law_gone = [n for n in p["law_notes"] if _LAW_GONE.match(n)]
-        if status == "live" and (all_gone or law_gone):
+        said_gone = law_gone(p["law_notes"], number, date)
+        if status == "live" and (all_gone or said_gone):
             # the field says "No" but the source's own notes repeal the law, or every article
             status = "repealed"
         own = next((v for v in p["vigenze"] if v["id"] == int(aid)), None)
@@ -440,9 +452,9 @@ def convert(args):
             "status": status, "status_field": p["meta"]["Abrogato"],
             "status_note": " ".join(x for x in [p["meta"]["Note"]] + p["law_notes"] if x)
                            + ((" [Abrogato: " + p["meta"]["Abrogato"] + " nella scheda; "
-                               + ("nota sul titolo: " + law_gone[0] if law_gone else
+                               + ("nota sul titolo: " + said_gone[0] if said_gone else
                                   "tutti gli articoli abrogati nelle note: " + (arts[0].get("note") or "")) + "]")
-                              if (all_gone or law_gone) and ab == "no" else ""),
+                              if (all_gone or said_gone) and ab == "no" else ""),
             "source": ACT.format(id=aid), "parts": p["parts"],
             "versions": [{"label": v["label"], "date": C.it_date(v["date"]) or v["date"], "id": v["id"]} for v in p["vigenze"]],
             "burp": p["burp"], **({"no_article_heads": True} if p["no_heads"] else {})})

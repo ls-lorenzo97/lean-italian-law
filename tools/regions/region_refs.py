@@ -54,7 +54,7 @@ REGION_NAMES = {
 _MONTHS = "|".join(common.MONTHS)
 _REGNAME = r"(?:\s+(?:della\s+|dell['’]\s*)?(?:Regione\s+)?(?P<reg>" + "|".join(
     f"(?P<r{i}>{p})" for i, p in enumerate(REGION_NAMES.values())) + r"))?"
-_NUM = r"(?:(?:n\.\s*)?n\.|n°|nr\.|numero)\s*"
+_NUM = r"(?:(?:n\.\s*)?n\.|nn\.|n°|nr\.|numero)\s*"
 # the month in words or in figures: "8 novembre 2000", "8/11/2000", "23- 12- 78"
 _MONTH = rf"(?:(?<=\s)(?:{_MONTHS})(?=\s)|[./-]\s*\d{{1,2}}\s*[./-])"
 _FORMS = (rf"(?:del\s+)?(?P<d>\d{{1,2}})\s*(?:°|º)?\s*(?P<m>{_MONTH})\s*(?P<y>\d{{4}}|\d\d)\b\s*,?\s*{_NUM}(?P<n>\d+)"
@@ -63,8 +63,20 @@ _FORMS = (rf"(?:del\s+)?(?P<d>\d{{1,2}})\s*(?:°|º)?\s*(?P<m>{_MONTH})\s*(?P<y>
           rf"|(?:{_NUM})?(?P<n3>\d+)\s*/\s*(?P<y3>\d{{4}}|\d{{2}})\b(?!\s*/)")
 _ADJ = r"(?:(?:citat[ao]|predett[ao]|suddett[ao]|richiamat[ao])\s+)?"
 _LAW = r"(?:legge\s+regionale|legge\s+reg\.|l\.\s?r\.|l\.\s?reg\.)"
-_REG_ACT = re.compile(rf"(?:{cite.GEN})?{_ADJ}(?P<kind>{_LAW}|regolamento\s+regionale|reg\.\s?reg\.|r\.\s?r\.|"
-                      rf"regolamento\s+reg\.){_REGNAME}\s*(?:{_FORMS})", re.I)
+_REG_ACT = re.compile(rf"(?:{cite.GEN})?{_ADJ}{_LAW}{_REGNAME}\s*(?:{_FORMS})", re.I)
+# A regulation of a Region is named as such, or by the decree of the President that gives it: "decreto del Presidente della Regione
+# 29 dicembre 2005, n. 0463/Pres.", "d.P.P. 22 giugno 2004, n. 6-16/Leg". "D.P.R." alone is a decree of the President of the Republic.
+_REGULATION = r"(?:(?:regolamento\s+|reg(?:olam|ol)?\.\s?)(?:regionale|reg\.)|r\.\s?r\.)"
+_DECREE = (r"(?P<decree>decreto\s+del\s+presidente\s+della\s+(?:(?P<giunta>giunta)\s+(?:regionale|provinciale)|regione|provincia)|"
+           r"d\.\s?p\.\s?(?:g\.\s?[rp]\.|p\.|reg\.|r\.\s?reg\.))")
+# "regolamento per la concessione di contributi ..., emanato con decreto del Presidente della Regione 4 dicembre 2007, n. 0396/Pres."
+_GIVEN_BY = r"regolamento\b[^.;()]{0,250}?\b(?:(?:emanato|approvato|adottato|emesso)\s+con|di\s+cui\s+al)\s+"
+_DAY = rf"(?P<d>\d{{1,2}})\s*(?:°|º)?\s*(?P<m>{_MONTH})\s*(?P<y>\d{{4}}|\d\d)\b"
+_RNUM = r"(?P<n{0}>\d+(?:\s?[-\u2013]\s?\d+(?=\s?/\s?l))?)(?:\s?/\s?(?:pres|leg(?:isl)?|l|r)\b\.?)?"
+_REGUL_ACT = re.compile(
+    rf"(?:{cite.GEN})?{_ADJ}(?:{_REGULATION}{_REGNAME}|(?:{_GIVEN_BY})?{_DECREE})\s*,?\s*(?:(?:del\s+)?{_DAY}\s*,?\s*{_NUM}{_RNUM.format('')}"
+    rf"|{_NUM}{_RNUM.format('4')}\s*,?\s*del\s+{_DAY.replace('<d>', '<d4>').replace('<m>', '<m4>').replace('<y>', '<y4>')}"
+    rf"|(?:{_NUM})?{_RNUM.format('2')}\s*(?:/|del(?:l['\u2019])?\s*(?:anno\s+)?)\s*(?P<y2>\d{{4}}|\d\d(?!\d))\b(?!\s*/))", re.I)
 # a law of the Province of Trento, in its own laws: "legge provinciale 12 agosto 1993, n. 20", "l.p. n. 20 del 1993"
 _PLAW = r"(?:legge\s+provinciale|l\.\s?p\.)"
 _PROV_ACT = re.compile(rf"(?:{cite.GEN})?{_ADJ}{_PLAW}\s*(?:{_FORMS})", re.I)
@@ -105,6 +117,31 @@ def regional_key(region: str, date, year, number) -> str | None:
     return ks[0] if len(ks) == 1 else None
 
 
+# where all that the President decrees is in one series of numbers in a year, or all the regulations are: the year and the number are enough
+_ONE_SERIES = ("friuli.venezia.giulia", "provincia.bolzano", "provincia.trento")
+
+
+def regulation(m, own: str) -> tuple:
+    """The regulation that a match of _REGUL_ACT names, and its words: (key or None, "regolamento.regionale.lazio:2002-09-06;1"). A
+    decree of the President can be no regulation, and is one here only by its day, but for the Regions of one series."""
+    decree = m.group("decree")
+    region = own if decree else region_by_name(m) if m.group("reg") else "trentino.alto.adige" if own.startswith("provincia.") else own
+    if m["n2"]:
+        when, n = year4(m["y2"]), m["n2"]
+    else:
+        d, month, y, n = (m[g] for g in (("d", "m", "y", "n") if m["n"] else ("d4", "m4", "y4", "n4")))
+        when = common.date_it(d, month, year4(y)) or year4(y)
+    key = regulation_key(region, when, n, by_year=not decree or region in _ONE_SERIES)
+    return key, f"{'decreto.presidente' if decree else 'regolamento.regionale'}.{region}:{when};{region_index.regulation_number(n)}"
+
+
+def regulation_key(region: str, when: str, number: str, by_year: bool = True):
+    """The regulation of a day and a number, or the one of the year with that number where it is alone (by_year); or None."""
+    n = region_index.regulation_number(number)
+    of_year = REG["ryn"].get((region, when[:4], n), ())
+    return REG["rdn"].get((region, when, n)) or (of_year[0] if by_year and len(of_year) == 1 else None)
+
+
 _SHORT = {}  # the pattern of the short titles, and the table it was made of
 
 
@@ -126,11 +163,13 @@ def short_key(m) -> str | None:
 
 
 def act_hook(t: str, w: int, ctx, ci: int):
-    m = _REG_ACT.match(t, w)
     own = region_index.region_of(ctx.key)
+    m = _REGUL_ACT.match(t, w)
     if m:
-        if not re.match(_LAW, m.group("kind"), re.I):
-            return R.OUTSIDE, ("named", m.group(0)), m.end()  # a regional regulation: not indexed
+        key, info = regulation(m, own)
+        return key or R.OUTSIDE, ("text", info), m.end()
+    m = _REG_ACT.match(t, w)
+    if m:
         # a Province's "legge regionale" is a law of the Region Trentino-Alto Adige, not one of its own
         region = region_by_name(m) if m.group("reg") else "trentino.alto.adige" if own.startswith("provincia.") else own
         when, n = when_number(m)
@@ -184,6 +223,9 @@ _PUGLIA = re.compile(r"bussolanormativa\.consiglio\.puglia\.it/public/leges/azio
 # is a state constitutional law, outside the corpus
 _SARDEGNA = re.compile(r"leggiregionali\.regione\.sardegna\.it/(?P<kind>legge|statuto)/(?P<n>\d+)/(?P<y>\d{4})"
                        r"(?:/articolo/(?P<art>\d+(?:(?:%20|\s|-)?[a-z]+)?))?", re.I)
+# the acts of the State in the archive of Trento, by the name of their page
+_ARCHIVE_STATE = ("legge", "legge.costituzionale", "decreto.legge", "decreto.legislativo", "regio.decreto",
+                  "decreto.del.presidente.della.repubblica")
 SITE_IDS = {}  # ("lazio", "123") or ("campania", "G19I231R456") -> key, from the acts' sources
 
 
@@ -233,6 +275,8 @@ def target_key(issuer: str, kind: str, date: str | None, year, n: str):
         region = m.group(1)
         k = regional_key(region, date, year, n) or (date and regional_key(region, None, date[:4], n))
         return k or R.OUTSIDE, f"legge.regionale.{region}:{date or year};{n}"
+    if m and kind == "regolamento":
+        return regulation_key(m.group(1), date or year, n) or R.OUTSIDE, f"regolamento.regionale.{m.group(1)}:{date or year};{n}"
     return R.OUTSIDE, f"{issuer}:{kind}:{date or year};{n}"
 
 
@@ -250,11 +294,9 @@ def href_hook(href: str):
         return R.COST(), frag_of(m.group("frag") or pfrag), href
     m = _MARCHE.search(href)
     if m:
-        if m.group("kind") != "legge":
-            return R.OUTSIDE, "", href
         d = m.group("date")
         date, year = (d, d[:4]) if len(d) == 10 else (None, d)
-        key, info = target_key("regione.marche", "legge", date, year, m.group("n"))
+        key, info = target_key("regione.marche", m.group("kind"), date, year, m.group("n"))
         return key, frag_of(pfrag), info
     m = _TOSC.match(href)
     if m:
@@ -268,10 +310,12 @@ def href_hook(href: str):
         return key, frag_of(m.group("frag") or ""), info
     m = _TRENTO_PAGE.search(href)
     if m:
-        if not re.fullmatch(r"legge\s+provinciale", m.group("kind"), re.I):
-            return R.OUTSIDE, "", href  # a decree of the President of the Province: a regulation
+        kind = ".".join(m.group("kind").lower().split())
         date = common.date_it(m.group("d"), m.group("m"), m.group("y"))
-        key, info = target_key("regione.provincia.trento", "legge.provinciale", date, m.group("y"), m.group("n").strip())
+        issuer = "stato" if kind in _ARCHIVE_STATE else "regione.provincia.trento"
+        if issuer != "stato" and kind.startswith("decreto.del.presidente.della."):
+            kind = "regolamento"
+        key, info = target_key(issuer, kind, date, m.group("y"), m.group("n").strip())
         return key, "", info
     sid = site_id(href)
     if sid:
@@ -280,9 +324,8 @@ def href_hook(href: str):
         return key or R.OUTSIDE, frag_of((m.group("frag") if m else "") or ""), key or ":".join(sid)
     m = _PUGLIA.search(href)
     if m:
-        if m.group("k").upper() == "R":
-            return R.OUTSIDE, "", f"regolamento.regionale.puglia:{m.group('y')};{m.group('n')}"
-        key, info = target_key("regione.puglia", "legge", None, m.group("y"), m.group("n"))
+        kind = "regolamento" if m.group("k").upper() == "R" else "legge"
+        key, info = target_key("regione.puglia", kind, None, m.group("y"), m.group("n"))
         return key, frag_of(m.group("frag") or ""), info
     m = _SARDEGNA.search(href)
     if m:
@@ -418,6 +461,9 @@ _AMENDER_LAST = re.compile(r"(?:modificat|introdott|inserit|sostituit|aggiunt|in
                            r"(?:da|per|in)\s+ultimo\s*,?\s*(?:da\w*['\u2019]?|con)\s*(?:il|la|l['\u2019]|i|gli|le|lo)?\s*$", re.I)
 
 
+# "il regolamento regionale 29 maggio 1998, n. 16 (Norme di attuazione ... (Tutela della salute ...) della legge ..., n. 21),
+# ancorché abrogato dall'articolo 29 ...": the title in brackets, however long, stands between the act and what is said of it
+_THOUGH_GONE = re.compile(r"\s*\((?:[^()]|\([^()]*\))*\)\s*,?\s*(?:ancorch|bench)\S+\s+abrogat[oaie]\b", re.I)
 _GONE_LEAD = re.compile(r"\b(?:soppress|abolit|abrogat|cessat)[oaie]\b", re.I)
 
 
@@ -673,6 +719,8 @@ def historical(ref: dict, t: str, spans: dict, ctx):
     s0 = min(ref["item"][0], ref["span"][0])
     if why is None and _AMENDER_LAST.search(t, max(0, s0 - 60), s0):
         return "amending article"
+    if why is None and _THOUGH_GONE.match(t, ref["span"][1]):
+        return "said to be repealed or old"
     colon = t.rfind(":", 0, s0)
     if why is None and colon >= 0 and _GONE_LEAD.search(t, R.sentence_start(t, colon), colon):
         # "Le Aziende UUSSLL continuano a svolgere le funzioni dei seguenti organi già soppressi: ...
@@ -733,11 +781,14 @@ def clean(t: str) -> str:
 STATE_CLEAN = R.clean
 
 
-_ACT_START = re.compile(r"\b(?=[ldrt]\.|legg|decret|r\.?d|regi|d\.?p|dlgs|dl\b|lr\b|ll|dd)", re.I)
+_ACT_START = re.compile(r"\b(?=[ldrt]\.|legg|decret|r\.?d|regi|regol|reg\.|d\.?p|dlgs|dl\b|lr\b|ll|dd)", re.I)
 # "le leggi regionali 23 gennaio 1986, n. 7 e 21 gennaio 1987, n. 7": what comes before the number of one act alone
 _LISTS = [(r"leggi\s+regionali|leggi\s+reg\.|ll\.?\s?rr\.?|l\.\s?r\.", "legge regionale "), (r"leggi\s+provinciali|ll\.?\s?pp\.?", "legge provinciale "),
           (r"decreti\s+legislativi", "decreto legislativo "), (r"decreti[\s-]+legge", "decreto-legge "), (r"regi\s+decreti", "regio decreto "),
           (r"decreti\s+del\s+Presidente\s+della\s+Repubblica|dd\.?\s?pp\.?\s?rr\.?", "decreto del Presidente della Repubblica "),
+          (r"regolamenti\s+(?:regionali|reg\.)|rr\.?\s?rr\.?", "regolamento regionale "),
+          *((rf"decreti\s+del\s+Presidente\s+della\s+{of}", f"decreto del Presidente della {one} ") for of, one in (
+              (r"regione", "Regione"), (r"provincia", "Provincia"), (r"giunta\s+regionale", "Giunta regionale"), (r"giunta\s+provinciale", "Giunta provinciale"))),
           (r"leggi(?:\s+statali)?|ll\.", "legge ")]
 _LIST = re.compile("(?:" + "|".join(f"({said})" for said, _ in _LISTS) + r")\s*", re.I)
 _NUMBER = re.compile(_FORMS, re.I)
@@ -815,6 +866,26 @@ def extract(ctx, ci: int, t: str, tags: list) -> list:
 
 
 STATE_EXTRACT = R.extract
+STATE_LINKS = R.coded_links
+
+
+def linked(t: str, tags: list, ctx) -> list:
+    """The links of a comma as tools/state/refs.py takes them. Puglia writes some to the regulation of a year and number on the
+    words of the law ("art. 5, comma 6 della L.R. n. 9/2017"), and the other way round: such a link, and the one on the number of
+    its article before it, goes to the act that the words say."""
+    out, said = STATE_LINKS(t, tags, ctx), {}
+    for link in reversed(out):
+        key, frag, info = R.href_act(link[2])
+        if key not in REG["acts"]:
+            continue
+        if _REGUL_ACT.match(t, link[0]) or _REG_ACT.match(t, link[0]):
+            new = act_hook(t, link[0], ctx, 0)[0]
+            said[key] = new if new in REG["acts"] and new.split(".")[0] != key.split(".")[0] else key
+        if said.get(key, key) != key:
+            link[2] = f"={said[key]}|{frag}|{info}"
+    return out
+
+
 _KNOWN = ("live", "repealed", "lapsed", "repeal-listed")
 
 
@@ -884,7 +955,7 @@ def setup() -> None:
     R.TAG_COMMA_HOOK = tag_comma
     R.NAMES_ACT_HOOK = names_act
     R.comma_of = comma_of
-    R.check, R.clean, R.extract, R.choose_part = check, clean, extract, choose_part
+    R.check, R.clean, R.extract, R.choose_part, R.coded_links = check, clean, extract, choose_part, linked
     # a law whose status the source does not give (an original text) is read too: its findings are
     # kept apart by tools/regions/region_findings.py ("status not given")
     R.CITING = ("live", "repeal-listed", "")
