@@ -498,19 +498,47 @@ def test_the_day_of_a_reading_is_the_one_from_which_the_repeal_took_effect(model
     assert model("puglia", law, act)("", on("puglia 1981-08-31 49", None, "act-repealed")) == (act, "2007-02-06", False)
 
 
-def test_the_reading_of_a_law_does_not_hold_for_an_article_with_a_note_of_its_own(model, readings):
-    # l.p. Trento 17/1981 went by parts: art. 62 of l.p. 4/2003 repealed some of its articles, l.p. 27/2010 the rest
-    law, first, last = (f"{LAW['T']}:{x}" for x in ("1981-07-27;17", "2003-03-28;4", "2010-12-27;27"))
-    both = "Legge abrogata dal combinato disposto dell\u2019art. 62 della l.p. 28 marzo 2003, n. 4 e dell\u2019art. 84 della l.p. 27 dicembre 2010, n. 27."
+TOGETHER = ("Legge abrogata dal combinato disposto dell'art. 62 della l.p. 28 marzo 2003, n. 4 e dell'art. 84 e allegato A, n. 23 della l.p. 27 dicembre 2010, n. 27.",
+            "1981-08-31;17", ("2003-03-28;4", "2010-12-27;27"))
+
+
+def test_a_law_that_several_acts_repealed_by_parts(model, readings):
+    # l.p. Trento 17/1981: art. 62 of l.p. 4/2003 repealed it but for art. 50, and l.p. 27/2010 art. 50. The note names both, and tells them not apart
+    note, law, first, last = TOGETHER[0], *(f"{LAW['T']}:{x}" for x in (TOGETHER[1], *TOGETHER[2]))
     own = "Articolo abrogato dall\u2019art. 12 della l.p. 3 settembre 1993, n. 23."
     read = model("provincia.trento", law, first, last, f"{LAW['T']}:1993-09-03;23")
-    RF.F.refs.IX["acts"][law].note = both
-    readings({"law": law, "by": last, "words": "", "clause": None}, {"law": law, "articles": [[3, 0], [4, 2]], "by": first, "words": "", "clause": None})
-    assert read(both, on(law, 9, "act-repealed"))[0] == last
-    assert read(both, on(law, None, "act-repealed"))[0] == last
-    assert read(both, on(law, 3, "act-repealed"))[0] == first
-    assert read(both, {**on(law, 4, "act-repealed"), "d": [4, 2, 0, 0]})[0] == first
+    RF.F.refs.IX["acts"][law].note = note
+    for d in (12, None):
+        assert read(note, on(law, d, "act-repealed")) == (None, None, False)
+    readings({"law": law, "articles": [[12, 0], [16, 2]], "by": first, "clause": None, "words": "", "from": "2003-12-09"},
+             {"law": law, "whole": True, "by": last, "clause": None, "words": ""})
+    assert read(note, on(law, 12, "act-repealed")) == (first, "2003-12-09", False)
+    assert read(note, {**on(law, 16, "act-repealed"), "d": [16, 2, 0, 0]})[0] == first
+    assert read(note, on(law, None, "act-repealed")) == (last, "2010-12-27", False)
+    assert read(note, on(law, 9, "act-repealed"))[0] is None  # nobody has read which of the two it was
     assert read(own, on(law, 7, "act-repealed"))[0] == f"{LAW['T']}:1993-09-03;23"
+
+
+def test_two_articles_of_one_act_repealed_together(model):
+    # l.r. Marche 22/2011
+    act = key("marche 2023-11-30 19")
+    read = model("marche", "marche 2011-11-23 22", act)
+    assert read("Abrogata per il combinato disposto degli artt. 35 e 36, l.r. 30 novembre 2023, n. 19, dall'1 gennaio 2024.", on("marche 2011-11-23 22", 3, "act-repealed")) \
+        == (act, "2024-01-01", False)
+
+
+def test_an_act_that_repealed_a_part_of_the_law_names_it_as_its_own_repeal(model, readings):
+    # l.p. Trento 15/2007, art. 28, comma 4: "Le domande per la concessione di agevolazioni presentate ai sensi della legge provinciale n. 12 del 1987 prima
+    # della data dell'abrogazione prevista con le modalit\u00e0 di cui al comma 2 ..."
+    note = ("Legge abrogata dal combinato disposto dell'art. 12 del d.p.p. 16 ottobre 2012, n. 22-97/Leg, ai sensi dell'art. 28 della l.p. 3 ottobre 2007, n. 15, "
+            "e dell'art. 37 della l.p. 19 giugno 2008, n. 6.")
+    law, by, power, later = (f"{LAW['T']}:{x}" for x in ("1987-07-30;12", "2008-06-19;6", "2007-10-03;15", "2009-01-01;1"))
+    decree = "decreto.presidente.provincia.provincia.trento:2012-10-16;22-97/Leg"
+    model("provincia.trento", law, by, power, later, decree)(note)
+    readings({"law": law, "whole": True, "by": decree, "clause": None, "words": ""}, {"law": law, "articles": [[2, 0]], "by": decree, "clause": None, "words": ""})
+    RF.F.refs.IX["acts"][law].note = note
+    for citing, d, own in ((power, None, True), (by, None, True), (decree, None, True), (later, None, False), (by, 2, False)):
+        assert RF.own_clause({**on(law, d, "act-repealed"), "citing": citing, "detail": note, "article": "Art. 28", "comma": "4", "art_e": "a", "comma_e": "c"}) == own, (citing, d)
 
 
 def test_a_reading_on_a_comma(model, readings):
@@ -538,6 +566,16 @@ def test_a_reading_whose_words_do_not_stand_in_the_clause_is_not_used(model, rea
         readings(entry)
         assert [e["law"] for e in RA.broken(RF.F.refs.act_record)] == ([] if held else [law])
         assert bool(RA.READ) == held
+
+
+def test_the_words_of_a_reading_may_stand_in_any_row_with_the_id_of_its_clause(readings, monkeypatch):
+    # l.r. Emilia-Romagna 13/2015, art. 81: the source gives the same id to two rows, and the commi of l.r. 12/2003 are in the second
+    law, act = key("emilia.romagna 2003-06-30 12"), key("emilia.romagna 2015-07-30 13")
+    rows = [("art81", 'art81-com"4', "4. La Regione svolge le funzioni di programmazione."), ("art81", 'art81-com"4', "e) i commi 2, 3 e 9 sono abrogati;")]
+    entry = {"law": law, "articles": [[45, 0]], "commi": [[3, 1]], "by": act, "clause": ["art81", 'art81-com"4']}
+    for words, held in (("e) i commi 2, 3 e 9 sono abrogati", True), ("La Regione svolge ... i commi 2, 3 e 9", False)):  # not across two rows
+        readings({**entry, "words": words})
+        assert RA.broken({act: {"texts": rows}}.get) == ([] if held else [{**entry, "words": words}])
 
 
 def test_the_run_prints_the_readings_that_fail_and_the_texts_left_to_read(model, readings, monkeypatch, capsys):

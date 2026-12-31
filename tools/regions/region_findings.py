@@ -118,6 +118,7 @@ _STATED = re.compile(r"\b(?:l['’]\s*|tale\s+)abrogazione\b(?!\s+dell\s?['’]\
 # where the words on the day end: with the sentence, and at words on another change, on another act ("e dall'art. 1, l.r. 12 maggio 2003, n. 7") or on a term
 _ENDS = (r"[.;]\s+(?=(?-i:[A-ZÈ]))|;|\b(?:modific|sostitu|introdott|inserit|aggiunt|istitui)|\bnon\s+oltre\b"
          r"|\bed?\s+dal(?:l['’]\s*|l[ao]\s+|\s+)(?=art|comm|letter|numer|allegat|l\.|legge)")
+_TOGETHER = re.compile(r"\babrogat[aoie]\s+dal\s+combinato\s+disposto\b", re.I)
 _CLAUSE_END, _REPEAL_END = re.compile(_ENDS, re.I), re.compile(_ENDS + r"|\babrog", re.I)
 _TITLE = re.compile(r"[\"“«][^\"“”«»]{0,600}[\"”»]")
 # Trento's decrees of the President: "abrogati dall'art. 39 del d.p.p. 1 ottobre 2008, n. 42-149/Leg",
@@ -170,6 +171,15 @@ def days_after(words: str) -> list:
     return [day for day in (common.date_it(*d.groups()) for d in found if d) if day]
 
 
+def together(note: str) -> set:
+    """The acts that repealed a law by parts, where the note names them all: "abrogata dal combinato disposto dell'art. 62 della l.p. 28 marzo 2003, n. 4 e
+    dell'art. 84 e allegato A, n. 23 della l.p. 27 dicembre 2010, n. 27" (Trento). An act that is not held is given by its day."""
+    m = _TOGETHER.search(note or "")
+    end = m and m.end() + len(_CLAUSE_END.split(note[m.end():], maxsplit=1)[0])
+    acts = [named_after(note, x.start(), 90) for x in re.finditer(r"\bdell['\u2019]\s*art", note[:end]) if x.start() > m.end()] if m else []
+    return {act[0] or act[1] for act in acts if act}
+
+
 def law_note(key: str) -> str:
     """The note on the repeal of a whole law."""
     return F.refs.IX["acts"][key].note
@@ -180,6 +190,8 @@ def repealer(note: str, f=None):
     read = f and repealing_acts.told(f, law_note)
     if read:
         return (*read, False)
+    if len(together(note)) > 1:  # which of them repealed this text the note does not say
+        return None, None, False
     either = note.split(region_index.OR) if note else []
     if len(either) > 1:  # what two acts repealed at one place (region_index.left_out)
         acts = {repealer(x) or (None, None, False) for x in either}
@@ -408,12 +420,15 @@ def own_clause(f: dict) -> bool:
     """A repeal whose note names no act, while another comma of the citing law repeals the same
     provision: the citing law did the repealing (E-R 2016/15, art. 14, and its transitional art. 13).
     So it did where the note tells of a second repeal, by the citing law, or of two acts of which the citing one
-    may have repealed the provision (d.p.p. Trento 42-149/Leg of 2008, art. 37, on l.p. 29/1990). A transitional rule
-    that the note names is the repeal's own too, in the law that repealed or where that law put it."""
+    may have repealed the provision (d.p.p. Trento 42-149/Leg of 2008, art. 37, on l.p. 29/1990), or of several that
+    repealed the law by parts, the citing one among them (l.p. Trento 15/2007, art. 28, on l.p. 12/1987). A transitional
+    rule that the note names is the repeal's own too, in the law that repealed or where that law put it."""
     if its_rule(f):
         return True
     either = f["detail"].split(region_index.OR)
     if len(either) > 1 and any((repealer(x) or (None,))[0] == f["citing"] for x in either):
+        return True
+    if not f["d"] and f["citing"] in together(f["detail"]):
         return True
     again = _AGAIN.search(f["detail"])
     if again and (named_after(f["detail"], again.end(), 120) or (None,))[0] == f["citing"]:

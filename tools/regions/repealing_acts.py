@@ -7,6 +7,7 @@ another day or number that no rule settles. For these the act was looked for in 
 
   law, articles, commi  the text: these articles of the law ([number, suffix rank]), or these commi of one article; without them the law, and those of
                         its articles that no reading and no note of their own speaks of
+  whole                 true: the law as a whole and none of its articles. It went by parts, and by is the act that repealed the last of them
   by                    the act that repealed it; null where none was found, and why says what was looked at
   clause, words         the comma of that act that repeals it (article and comma eId) and its words, as they stand there, " ... " for what is left out;
                         clause is null where the text of the act is not held, and why says how the act is known
@@ -25,35 +26,43 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ACTS = os.path.join(ROOT, "data", "region-repealing-acts.json")
 READ = {}  # load(), set by region_findings.main
+WHOLE = ("whole",)  # in the place of an article
 _DAY = re.compile(r":(\d{4}-\d\d-\d\d);")
 _REGIONAL = re.compile(r"[^:]*\.(?:regionale|provinciale|provincia)[.:]")
 
 
 def load(path: str = ACTS) -> dict:
     with open(path, encoding="utf-8") as fh:
-        return {(e["law"], a and tuple(a), c and tuple(c)): e for e in json.load(fh)["acts"] for a in e.get("articles") or [None] for c in e.get("commi") or [None]}
+        return {(e["law"], a and tuple(a), c and tuple(c)): e for e in json.load(fh)["acts"]
+                for a in e.get("articles") or [WHOLE if e.get("whole") else None] for c in e.get("commi") or [None]}
 
 
 def told(f: dict, note):
     article = tuple(f["d"][:2]) if f["d"] else None
     comma = tuple(f["target_comma"][:2]) if f.get("target_comma") else None
     e = article and (READ.get((f["target"], article, comma)) or READ.get((f["target"], article, None)))
-    if not e and f["result"] == "act-repealed" and (f["target"], None, None) in READ and f["detail"] == note(f["target"]):
-        e = READ[f["target"], None, None]
+    if not e and f["result"] == "act-repealed":
+        e = READ.get((f["target"], None, None)) or not article and READ.get((f["target"], WHOLE, None))
+        e = e if e and f["detail"] == note(f["target"]) else None
     return (e["by"], e.get("from") or (_DAY.search(e["by"])[1] if e["by"] else None)) if e else None
 
 
-def _stands(e: dict, record) -> bool:
-    if not e["by"] or not e["clause"]:
-        return True
-    text = next((re.sub(r"\s+", " ", t) for a, c, t in (record(e["by"]) or {"texts": ()})["texts"] if [a, c] == e["clause"]), None)
+def _in_order(pieces, text: str) -> bool:
     at = 0
-    for piece in e["words"].split(" ... "):
-        at = text.find(piece, at) if text is not None else -1
+    for piece in pieces:
+        at = text.find(piece, at)
         if at < 0:
             return False
         at += len(piece)
     return True
+
+
+def _stands(e: dict, record) -> bool:
+    """Whether the words stand in the clause: in one row of it, where the source gives the same id to several."""
+    if not e["by"] or not e["clause"]:
+        return True
+    texts = (record(e["by"]) or {"texts": ()})["texts"]
+    return any([a, c] == e["clause"] and _in_order(e["words"].split(" ... "), re.sub(r"\s+", " ", t)) for a, c, t in texts)
 
 
 def broken(record) -> list:
