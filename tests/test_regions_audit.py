@@ -116,7 +116,8 @@ TN, CALABRIA = "legge.provinciale.provincia.trento:", "legge.regionale.calabria:
 REGISTERS, CRUC = [MARCHE + "2025-08-07;23", "art25"], [LAZIO + "2016-05-25;6", "art_13"]
 ADDED = {LAZIO + "1992-11-10;44": CRUC, LIGURIA + "1999-07-30;20": [LIGURIA + "2012-08-09;29", "art18"],  # clauses that no search lists
          TOSCANA + "2004-07-27;39": [TOSCANA + "2011-12-27;68", "art116"], TN + "1976-11-26;39": [TN + "2000-09-04;11", "2001-10-17-13-06-35"],
-         "legge:1977-12-27;968": [TN + "1991-12-09;24", "2000-07-21-13-11-22"], CALABRIA + "2001-09-04;19": [CALABRIA + "2017-07-05;29", "art_36"]}
+         "legge:1977-12-27;968": [TN + "1991-12-09;24", "2000-07-21-13-11-22"], CALABRIA + "2001-09-04;19": [CALABRIA + "2017-07-05;29", "art_36"],
+         TN + "2008-03-04;1": [TN + "2015-08-04;15", "2015-08-06-11-09-17"], TN + "2001-12-19;10": [TN + "2019-10-30;10", "2019-11-05-11-01-32~8"]}
 FARMING, COLLECTION = [ER + "2021-11-15;15", "art16"], [TN + "2026-08-07;6", "2026-08-13-16-15-53"]
 
 
@@ -173,6 +174,16 @@ FARMING, COLLECTION = [ER + "2021-11-15;15", "art16"], [TN + "2026-08-07;6", "20
     (CALABRIA + "2003-10-30;16", "Art. 4", "2.", CALABRIA + "2001-09-04;19", [24, 0, 0, 0], None, "covered"),
     (CALABRIA + "2003-10-30;16", "Art. 4", "2.", CALABRIA + "2001-09-04;19", [17, 0, 0, 0], None, "not covered"),
     (CALABRIA + "2017-07-05;29", "Art. 35", "1.", CALABRIA + "2001-09-04;19", [24, 0, 0, 0], None, "not covered"),
+    # "continuano ad applicarsi gli articoli da 123 a 138 della legge urbanistica provinciale 2008 ... Con deliberazione della Giunta provinciale è
+    # indicata, a mero titolo ricognitivo, la corrispondenza fra le disposizioni richiamate dagli articoli da 123 a 138 ... e quelle della presente legge"
+    (TN + "2008-03-04;1", "Art. 134", "5.", TN + "2008-03-04;1", [101, 0, 0, 0], None, "uncertain"),
+    (TN + "2008-03-04;1", "Art. 83", "1.", TN + "2008-03-04;1", [99, 0, 0, 0], None, "not covered"),
+    (TN + "2010-03-03;4", "Art. 37", "2.", TN + "2008-03-04;1", [61, 0, 0, 0], None, "not covered"),
+    # "I rinvii alla legge provinciale sull'agriturismo 2001 relativi alle attività agrituristiche si intendono rivolti alle corrispondenti
+    # disposizioni della presente legge": the new law has no "nulla osta previsto dall'articolo 4", and its own article 18 speaks of the old law
+    (TN + "2003-03-28;4", "Art. 64 bis", "4.", TN + "2001-12-19;10", [11, 0, 0, 0], None, "covered"),
+    (TN + "2003-03-28;4", "Art. 27", "1.", TN + "2001-12-19;10", [4, 0, 0, 0], None, "uncertain"),
+    (TN + "2019-10-30;10", "Art. 18", "3.", TN + "2001-12-19;10", [4, 0, 0, 0], None, "not covered"),
 ])
 def test_a_regional_clause_that_was_read_covers_what_its_reading_says(citing, article, comma, target, d, listed, want):
     f = fault(citing=citing, article=article, comma=comma, target=target, d=d, repealer=None)

@@ -92,7 +92,6 @@ _REPEAL = re.compile(r"abroga[tz]\w*\s*(?:,\s*)?(?:(?:l['’]\s*)?articolo\s+|(?
 # "Abrogata implicitamente dall'art. 8, l.r. 24 ottobre 1978, n. 19, che ha abrogato la l.r. 11/1975 ed esplicitamente dall'art. 1, l.r. ..."
 _WHOLLY = re.compile(r"\bed?\s+(?:in\s+seguito\s+)?(?:integral|total|intera|esplicita)mente\s+da(?:ll['’]|l\s+|lla\s+)", re.I)
 _DAY = re.compile(rf"\b(\d{{1,2}})[°º]?\s*({_MONTHS})\s*(\d{{4}})", re.I)
-_HAS_REPEALED = re.compile(r"\bha\s+abrogato\s+(?:la\s+presente\s+legge|il\s+presente\s+(?:articolo|regolamento))\b", re.I)
 # Trento's decrees of the President: "abrogati dall'art. 39 del d.p.p. 1 ottobre 2008, n. 42-149/Leg",
 # "dal d.p.g.p. 26 gennaio 1987, n. 1-41/Legisl."
 _TN_DECREE = re.compile(rf"\bd\.\s?p\.\s?(?:g\.\s?)?p\.\s*(\d{{1,2}})[°º]?\s+({"|".join(common.MONTHS)})\s+(\d{{4}})\s*,?\s*n\.\s*(\d+)\s*-\s*(\d+)", re.I)
@@ -133,8 +132,12 @@ def trento_named(note: str, at: int):
 
 def repealer(note: str):
     """The act that repealed, from a regional note; None to let the state reading try."""
+    either = note.split(region_index.OR) if note else []
+    if len(either) > 1:  # what two acts repealed at one place (region_index.left_out)
+        acts = {repealer(x) or (None, None, False) for x in either}
+        return acts.pop() if len(acts) == 1 else (None, None, False)
     words = region_index.on_the_repeal(note or "")
-    said = _HAS_REPEALED.search(words)
+    said = region_index.REPEALED_THIS.search(words)
     if said:  # "L'art. 13, della l.r. 26/2000, ha abrogato la presente legge": the act its sentence names before the words
         start = max((m.end() for m in re.finditer(r"[.;]\s+(?=[A-Z])", words[:said.start()])), default=0)
         return named_after(note, start, said.start() - start)
@@ -167,12 +170,13 @@ def named_after(note: str, start: int, near: int):
     # the act named nearest after the repeal ("abrogate dalla medesima l.r. 19/2023. Ai sensi del
     # comma 3 dell'art. 1, l.r. 23 novembre 2011, n. 22, ...": l.r. 19/2023)
     tn = _TN_DECREE.search(note, start)
+    ts = region_refs.short_title().search(note, start)
     tl = _TN_NAMED.search(note, start)
     nd = _REG_NUM_DATE.search(note, start)
     rd = _RR_DATE.search(note, start)
     rs = _RR_SHORT.search(note, start)
     found = sorted((x.start(), i, x) for i, x, room in ((-1, rd, near), (0, m, near), (0, nd, near), (1, y, near), (1, rs, near), (2, z, near + 50),
-                                                        (3, a, near), (4, tn, near), (5, tl, near)) if x and x.start() - start < room)
+                                                        (3, a, near), (4, tn, near), (5, ts, near), (6, tl, near)) if x and x.start() - start < room)
     for _, i, x in found:
         if i == -1:  # a regulation, before "reg." or the second "r." of its words is taken for a law's
             date = common.date_it(x["d"] or x["d2"], x["m"] or x["m2"], x["y"] or x["y2"])
@@ -204,8 +208,8 @@ def named_after(note: str, start: int, near: int):
             if k:
                 return k, F.refs.IX["acts"][k].date, False
             return None, common.date_it(x.group(1), x.group(2), x.group(3)), False
-        if i == 5:
-            k = trento_named(note, x.start())
+        if i in (5, 6):
+            k = region_refs.short_key(x) if i == 5 else trento_named(note, x.start())
             if k:
                 return k, F.refs.IX["acts"][k].date, False
             continue
@@ -237,10 +241,11 @@ def note_regions() -> dict:
     seen = {}
     for key, a in region_refs.REG["acts"].items():
         r = region_index.region_of(key)
-        notes = [a.note] + [n for p in a.parts for v in p[1].values() for n in [v[2], *v[3].values()]]
+        notes = [a.note, *(n for _, _, n in a.gone)] + [n for p in a.parts for v in p[1].values() for n in [v[2], *v[3].values()]]
         for note in notes:
-            if note:
-                seen.setdefault(note, set()).add(r)
+            for one in {note, region_index.on_one_article(note)[1], *(note or "").split(region_index.OR)}:
+                if one:
+                    seen.setdefault(one, set()).add(r)
     return {note: rs.pop() for note, rs in seen.items() if len(rs) == 1}
 
 
@@ -302,10 +307,34 @@ _BY_TWO = re.compile(r"abrogat\w+\s+sia\s+da", re.I)
 _AGAIN = re.compile(r"\be,?\s+successivamente,?\s+(?:abrogat\w+|(?=da))", re.I)
 
 
+# "(per una disposizione transitoria connessa a quest'ultima abrogazione vedi l'art. 56, comma 3 sexies della legge provinciale sulla tutela della
+# salute)", "dall'art. 71, comma 2 della l.p. 30 luglio 2010, n. 17 (per una disposizione transitoria connessa vedi lo stesso art. 71, comma 3)"
+_NUMBER = rf"\d+(?:\s+(?:{region_refs._LAT}))?"
+_ITS_RULE = re.compile(rf"\btransitoria\s+connessa\b[^.;]{{0,40}}?\bvedi\s+(?:l['\u2019]|(?P<same>lo\s+stesso\s+))(?P<art>art\.\s*{_NUMBER}),\s*comma\s+(?P<comma>{_NUMBER})", re.I)
+
+
+def its_rule(f: dict) -> bool:
+    """The note on the repeal names the citing comma as the transitional rule that goes with it. The index may cut the note before the law."""
+    note = f["detail"]
+    m = _ITS_RULE.search(note)
+    if not m or common.desig(f.get("article") or "") != common.desig(m["art"].capitalize()) or re.sub(r"\W", "", f.get("comma") or "") != re.sub(r"\W", "", m["comma"]):
+        return False
+    if re.fullmatch(r"\s*(?:della?\s*)?", note[m.end():]):
+        return True
+    return (named_after(note, note.index(m["art"]) + len(m["art"]) if m["same"] else m.end(), 60) or (None,))[0] == f["citing"]
+
+
 def own_clause(f: dict) -> bool:
     """A repeal whose note names no act, while another comma of the citing law repeals the same
     provision: the citing law did the repealing (E-R 2016/15, art. 14, and its transitional art. 13).
-    So it did where the note tells of a second repeal, by the citing law."""
+    So it did where the note tells of a second repeal, by the citing law, or of two acts of which the citing one
+    may have repealed the provision (d.p.p. Trento 42-149/Leg of 2008, art. 37, on l.p. 29/1990). A transitional rule
+    that the note names is the repeal's own too, in the law that repealed or where that law put it."""
+    if its_rule(f):
+        return True
+    either = f["detail"].split(region_index.OR)
+    if len(either) > 1 and any((repealer(x) or (None,))[0] == f["citing"] for x in either):
+        return True
     again = _AGAIN.search(f["detail"])
     if again and (named_after(f["detail"], again.end(), 120) or (None,))[0] == f["citing"]:
         return True

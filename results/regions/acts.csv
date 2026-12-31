@@ -550,9 +550,11 @@ decreto.presidente.provincia.provincia.trento:2006-01-25;2-55/Leg,live,"Regolame
 decreto.presidente.provincia.provincia.trento:2006-04-06;6-59/Leg,live,"Regolamento di esecuzione della legge provinciale 14 giugno 2005, n. 6 (Nuova disciplina dell'amministrazione dei beni di uso civico)"
 decreto.presidente.provincia.provincia.trento:2006-04-12;8-61/Leg,live,"Regolamento di esecuzione del titolo II, capo II, della legge provinciale 28 marzo 2003, n. 4 (Sostegno dell'economia agricola, disciplina dell'agricoltura biologica e della contrassegnazione di prodotti geneticamente non modificati) concernente il rilascio e l'utilizzo del contrassegno sui prodotti"
 decreto.presidente.provincia.provincia.trento:2006-09-14;15-68/Leg,live,"Disposizioni regolamentari di applicazione della direttiva 2001/42/CE, concernente la valutazione degli effetti di determinati piani e programmi sull'ambiente, ai sensi dell'articolo 11 della legge provinciale 15 dicembre 2004, n. 10"
+decreto.presidente.provincia.provincia.trento:2006-12-21;24-77/Leg,live,"Regolamento di attuazione dell'articolo 25 bis della legge provinciale 12 luglio 1991, n. 14 e successive modificazioni ""Ordinamento dei servizi socio-assistenziali in provincia di Trento"", concernente i criteri e le procedure per l'erogazione dei prestiti sull'onore"
 decreto.presidente.provincia.provincia.trento:2007-08-24;20-100/Leg,repealed,"Regolamento per il reclutamento dei dirigenti delle istituzioni scolastiche e formative provinciali (articolo 100 della legge provinciale 7 agosto 2006, n. 5)"
 decreto.presidente.provincia.provincia.trento:2007-10-12;22-102/Leg,live,"Regolamento per l'accesso all'impiego presso la Provincia autonoma di Trento e per la costituzione, il funzionamento e la corresponsione dei compensi delle commissioni esaminatrici (articoli 37 e 39 della legge provinciale 3 aprile 1997, n. 7)"
 decreto.presidente.provincia.provincia.trento:2007-11-20;25-105/Leg,live,"Nuova organizzazione delle verifiche periodiche obbligatorie a fini di sicurezza (art. 2 L.P. 9 febbraio 2007, n. 3)"
+decreto.presidente.provincia.provincia.trento:2008-02-12;4-111/Leg,live,"Regolamento di esecuzione dell'articolo 28 bis della legge provinciale 12 luglio 1991, n. 14 (Ordinamento dei servizi socio-assistenziali in provincia di Trento), concernente l'anticipazione dell'assegno di mantenimento a tutela dei minori"
 decreto.presidente.provincia.provincia.trento:2008-02-12;5-112/Leg,live,"Regolamento di attuazione dell'articolo 75, comma 7 ter, della legge provinciale 11 settembre 1998, n. 10, concernente lo svolgimento di attività in materia funeraria e dell'articolo 10, comma 2 bis, della legge provinciale 20 giugno 2008, n. 7, concernente la definizione dei requisiti tecnico costr"
 decreto.presidente.provincia.provincia.trento:2008-02-25;7-114/Leg,live,Regolamento tecnico per la prevenzione dei rischi di infortunio a seguito di cadute dall'alto nei lavori di manutenzione ordinaria sulle coperture
 decreto.presidente.provincia.provincia.trento:2008-03-27;8-115/Leg,repealed,"Regolamento per l'inserimento e l'integrazione degli studenti stranieri nel sistema educativo provinciale (articolo 75 della legge provinciale 7 agosto 2006, n. 5)"
@@ -563,6 +565,7 @@ decreto.presidente.provincia.provincia.trento:2008-06-23;22-129/Leg,live,Regolam
 decreto.presidente.provincia.provincia.trento:2008-07-04;24-131/Leg,live,"Regolamento avente ad oggetto ""Sistema dei controlli interni sull'attività amministrativa della Provincia autonoma di Trento"""
 decreto.presidente.provincia.provincia.trento:2008-07-21;27-134/Leg,live,"Nuovo regolamento del corpo forestale della Provincia autonoma di Trento (art. 67 della legge provinciale 3 aprile 1997, n. 7)"
 decreto.presidente.provincia.provincia.trento:2008-08-21;34-141/Leg,live,"Regolamento concernente l'organizzazione, il funzionamento e i compiti dell'Agenzia provinciale delle foreste demaniali (articolo 68 della legge provinciale 23 maggio 2007, n. 11)"
+decreto.presidente.provincia.provincia.trento:2008-08-26;35-142/Leg,live,"Regolamento concernente la procedura di approvazione del piano forestale e montano, dei piani di gestione forestale aziendale e dei piani semplificati di coltivazione e dei piani degli interventi d'interesse pubblico nonché dei piani per la difesa dei boschi dagli incendi (articoli 2, 6, 57, 85 e 86"
 decreto.presidente.provincia.provincia.trento:2008-09-01;37-144/Leg,live,Regolamento di attuazione della legge provinciale 10 ottobre 2006 n. 6 (Disciplina della formazione in apprendistato)
 decreto.presidente.provincia.provincia.trento:2008-09-17;38-145/Leg,live,"Legge provinciale 11 marzo 2005, n. 3 - Regolamento per la definizione dei requisiti specifici e delle norme procedurali per il riconoscimento e la vigilanza di organizzazioni dei produttori agricoli operanti nella provincia di Trento non regolamentate da specifica normativa comunitaria"
 decreto.presidente.provincia.provincia.trento:2008-10-01;42-149/Leg,live,"Approvazione del ""Regolamento di attuazione concernente il riconoscimento della parità scolastica e formativa e relativi interventi, nonché la disciplina degli interventi a favore delle scuole steineriane (articoli 30, 36, 76, 77 e 106, comma 6, della legge provinciale 7 agosto 2006, n. 5)"""
@@ -574,17 +577,22 @@ decreto.presidente.provincia.provincia.trento:2008-12-31;54-2/Leg,live,"Regolame
 decreto.presidente.provincia.provincia.trento:2009-03-10;5-7/Leg,live,"Regolamento in materia di equipaggiamento e uniformi del personale del corpo forestale della Provincia autonoma di Trento (art. 10, comma 2, lett. a), del D.P.P. 21 luglio 2008, n. 27-134/Leg)"
 decreto.presidente.provincia.provincia.trento:2009-07-13;11-13/Leg,live,"Disposizioni regolamentari in materia di edilizia sostenibile in attuazione del titolo IV della legge provinciale 4 marzo 2008, n. 1 (Pianificazione urbanistica e governo del territorio)"
 decreto.presidente.provincia.provincia.trento:2010-01-21;3-35/Leg,live,"Regolamento concernente l'organizzazione ed il funzionamento dei parchi naturali provinciali, nonché la procedura per l'approvazione del piano del parco (articoli 42, 43 e 44 della legge provinciale 23 maggio 2007, n. 11)"
+decreto.presidente.provincia.provincia.trento:2010-05-13;15-47/Leg,live,"Regolamento concernente la formazione dell'elenco e l'individuazione delle fasce di rispetto delle opere pubbliche di bonifica, la disciplina dei rapporti tra il consorzio di bonifica e i propri consorziati, nonché l'individuazione delle soglie di assoggettabilità (articoli 8, 11, 12 e 23 della legg"
+decreto.presidente.provincia.provincia.trento:2010-06-28;17-49/Leg,live,"Regolamento per l'accesso all'impiego del personale sanitario presso l'Azienda provinciale per i servizi sanitari e per la costituzione, il funzionamento e la corresponsione dei compensi delle commissioni esaminatrici (dell'articolo 49, comma 10, della legge provinciale 1 aprile 1993, n. 10 sul serv"
 decreto.presidente.provincia.provincia.trento:2010-07-13;19-51/Leg,live,"Approvazione del regolamento in materia di autorizzazione delle scuole nautiche, ai sensi dell'articolo 42 del decreto ministeriale di data 29 luglio 2008, n. 146 (Regolamento di attuazione dell'art. 65 del decreto legislativo di data 18 luglio 2005, n. 171 recante il codice della nautica da diporto"
 decreto.presidente.provincia.provincia.trento:2010-10-07;22-54/Leg,live,"Regolamento sulla valutazione periodica e annuale degli apprendimenti e della capacità relazionale degli studenti nonché sui passaggi tra percorsi del secondo ciclo (articoli 59 e 60, comma 1, della legge provinciale 7 agosto 2006, n. 5)"
 decreto.presidente.provincia.provincia.trento:2012-05-11;9-84/Leg,live,"Regolamento di attuazione della legge provinciale 10 settembre 1993, n. 26 concernente ""Norme in materia di lavori pubblici di interesse provinciale e per la trasparenza negli appalti"" e di altre norme provinciali in materia di lavori pubblici"
 decreto.presidente.provincia.provincia.trento:2012-09-11;18-93/Leg,live,"Regolamento di esecuzione del capo IV ""Distributori di carburante"" della legge provinciale 30 luglio 2010, n. 17 ""Disciplina dell'attività commerciale"""
+decreto.presidente.provincia.provincia.trento:2012-12-20;25-100/Leg,live,"Regolamento per la protezione dall'esposizione a campi elettrici, magnetici ed elettromagnetici generati a frequenze comprese tra 100 kHz e 300 GHz, nonché per la localizzazione e l'installazione degli impianti per le telecomunicazioni e la radiodiffusione (articolo 61 della legge provinciale 11 set"
 decreto.presidente.provincia.provincia.trento:2013-04-23;6-108/Leg,live,"Regolamento di esecuzione concernente l'esercizio del commercio al dettaglio e all'ingrosso (legge provinciale 30 luglio 2010, n. 17)"
+decreto.presidente.provincia.provincia.trento:2013-07-15;12-114/Leg,live,"Regolamento di esecuzione della legge provinciale 4 ottobre 2012, n. 19 concernente la ricezione turistica all'aperto"
 decreto.presidente.provincia.provincia.trento:2013-09-20;23-125/Leg,live,"Regolamento recante: ""Disposizioni regolamentari per l'applicazione della legge provinciale 28 marzo 2012, n. 4 (Protezione degli animali di affezione e prevenzione del randagismo)"""
 decreto.presidente.provincia.provincia.trento:2013-10-08;27-129/Leg,live,"Approvazione del regolamento per il trattamento dei dati sensibili e giudiziari, ai sensi degli articoli 20 e 21 del decreto legislativo 30 giugno 2003, n. 196 (Codice in materia di protezione dei dati personali)"
 decreto.presidente.provincia.provincia.trento:2014-03-28;4-6/leg,live,"Secondo regolamento stralcio di attuazione dell'articolo 38, comma 4, della legge provinciale 16 giugno 2006, n. 3 (Norme in materia di governo dell'autonomia del Trentino), concernente la disciplina degli organi collegiali"
 decreto.presidente.provincia.provincia.trento:2014-12-29;12-14/Leg,live,"Approvazione del regolamento di attuazione del capo II della legge provinciale 14 febbraio 2007, n. 5 relativo alla disciplina del servizio civile universale provinciale"
 decreto.presidente.provincia.provincia.trento:2015-07-20;8-22/Leg,live,Nuovo regolamento sull'immatricolazione e guida dei veicoli e delle imbarcazioni a disposizione di strutture operative della protezione civile provinciale
 decreto.presidente.provincia.provincia.trento:2015-09-14;12-26/Leg,repealed,"Regolamento d'esecuzione dell'articolo 18 della legge provinciale 16 febbraio 2015, n. 2 (Attività della Provincia nell'ambito dell'Unione europea, rapporti interregionali e cooperazione territoriale) per l'attuazione dei programmi operativi 2014-2020 del fondo sociale europeo e del fondo europeo di"
+decreto.presidente.provincia.provincia.trento:2015-10-20;16-30/Leg,live,"Regolamento di esecuzione dell'articolo 8 bis della legge provinciale 4 ottobre 2012, n. 19 concernente ""Disciplina delle case sugli alberi nell'ambito dell'offerta turistica ricettiva"" e modificazioni ad altre disposizioni regolamentari in materia di ricettività e agriturismo"
 decreto.presidente.provincia.provincia.trento:2015-11-24;18-32/Leg,live,"Disposizioni regolamentari di attuazione della legge provinciale 27 agosto 1982, n. 20 (Disposizioni per l'applicazione delle sanzioni amministrative) concernenti il temperamento del regime sanzionatorio in materia di monitoraggio e attività di controllo sugli impianti termici civili"
 decreto.presidente.provincia.provincia.trento:2017-02-28;7-60/Leg,live,"Regolamento di attuazione degli articoli 10, comma 3, 21, comma 6, 26, comma 13, della legge provinciale 9 marzo 2016, n. 2, in materia di corrispettivo per l’affidamento della progettazione di lavori pubblici, di compensi dei commissari delle commissioni tecniche esterni all'amministrazione e di so"
 decreto.presidente.provincia.provincia.trento:2017-05-19;8-61/Leg,live,"Regolamento urbanistico-edilizio provinciale in esecuzione della legge provinciale 4 agosto 2015, n. 15 (legge provinciale per il governo del territorio 2015) Prot. n. 103/17cdz"
@@ -592,6 +600,8 @@ decreto.presidente.provincia.provincia.trento:2017-11-15;21-74/Leg,live,"Regolam
 decreto.presidente.provincia.provincia.trento:2018-04-09;3-78/Leg,live,"Regolamento di esecuzione degli articoli 19, 20 e 21 della legge provinciale 27 luglio 2007, n. 13 (Politiche sociali nella provincia di Trento) in materia di autorizzazione, accreditamento e vigilanza dei soggetti che operano in ambito socio assistenziale"
 decreto.presidente.provincia.provincia.trento:2018-05-03;5-80/Leg,live,"Regolamento di esecuzione della legge provinciale 11 luglio 2017, n. 7, in materia di veterinario aziendale"
 decreto.presidente.provincia.provincia.trento:2019-07-03;7-8/Leg,live,"Modificazioni al decreto del Presidente della Provincia 12 dicembre 2011, n. 17-75/Leg ""Regolamento in materia di edilizia pubblica (legge provinciale 7 novembre 2005, n. 15 ""Disposizioni in materia di politica provinciale della casa e modificazioni della legge provinciale 13 novembre 1992, n. 21 (D"
+decreto.presidente.provincia.provincia.trento:2020-04-27;4-17/Leg,live,Regolamento concernente criteri e modalità applicativi della legge provinciale n. 2 del 23 marzo 2020 per l'affidamento di contratti pubblici in emergenza COVID-19
+decreto.presidente.provincia.provincia.trento:2021-03-22;8-42/Leg,live,"Regolamento di esecuzione della legge provinciale 12 agosto 2020, n. 8 (legge sulla promozione turistica provinciale 2020)"
 decreto.presidente.provincia.provincia.trento:2021-12-27;22-56/Leg,live,"Regolamento di esecuzione dell'articolo 16 della legge provinciale 30 ottobre 2019, n. 10 (legge provinciale sull'agriturismo 2019)"
 decreto.presidente.provincia.provincia.trento:2023-06-30;13-89/Leg,live,"Regolamento di esecuzione dell'articolo 18 della legge provinciale 16 febbraio 2015, n. 2 (legge provinciale sull'Europa 2015) per l'attuazione del programma Fondo sociale europeo plus (FSE+) e del programma Fondo europeo di sviluppo regionale (FESR) 2021 - 2027"
 decreto.presidente.provincia.provincia.trento:2023-08-16;20-96/Leg,live,"Capitolato generale per l'esecuzione di lavori pubblici, in attuazione dell'articolo 4 ter della legge provinciale di recepimento delle direttive europee in materia di contratti pubblici 2016"
@@ -660,8 +670,10 @@ legge.provinciale.provincia.trento:1971-09-06;12,repealed,Tutela del paesaggio
 legge.provinciale.provincia.trento:1972-01-31;1,repealed,Istituzione del Museo degli usi e costumi della gente trentina
 legge.provinciale.provincia.trento:1972-09-07;20,repealed,Interventi a favore del Consorzio garanzia collettiva fidi fra le piccole industrie della provincia di Trento
 legge.provinciale.provincia.trento:1972-12-15;28,repealed,Provvedimenti per promuovere e potenziare gli impianti delle cooperative agricole e le opere di miglioramento fondiario
+legge.provinciale.provincia.trento:1972-12-30;31,repealed,Riordinamento della disciplina in materia di edilizia abitativa e norme sull'espropriazione per pubblica utilità
 legge.provinciale.provincia.trento:1973-01-22;4,repealed,Norme di integrazione alle provvidenze statali per i ciechi civili
 legge.provinciale.provincia.trento:1973-02-12;7,repealed,Provvidenze a favore del patrimonio alpinistico provinciale
+legge.provinciale.provincia.trento:1973-04-09;13,live,"Partecipazione della Provincia al ""Centro tecnico finanziario per lo sviluppo economico della provincia di Trento"""
 legge.provinciale.provincia.trento:1973-07-25;16,repealed,Norme per la tutela di alcune specie della fauna inferiore
 legge.provinciale.provincia.trento:1973-11-23;53,repealed,Ristrutturazione del sistema dei trasporti pubblici su strada
 legge.provinciale.provincia.trento:1973-11-23;56,repealed,Unificazione dei presìdi sanitari di base
@@ -736,6 +748,7 @@ legge.provinciale.provincia.trento:1981-07-20;10,live,Nuove norme in materia di 
 legge.provinciale.provincia.trento:1981-07-27;12,repealed,"Norme per il superamento di situazioni emarginanti sopportate da persone con difficoltà psichiche, fisiche e sensoriali"
 legge.provinciale.provincia.trento:1981-08-18;16,repealed,Disposizioni in materia di catalogazione del patrimonio bibliografico del Trentino ed istituzione del catalogo bibliografico trentino
 legge.provinciale.provincia.trento:1981-08-31;17,repealed,Interventi organici in materia di agricoltura
+legge.provinciale.provincia.trento:1981-09-01;19,live,"Disposizioni finanziarie concernenti l'autorizzazione e la variazione di spese relative a leggi provinciali, nuovi interventi e modificazioni di disposizioni relative ad interventi previsti da leggi provinciali, assunti per la formazione dell'assestamento del bilancio di previsione per l'esercizio f"
 legge.provinciale.provincia.trento:1981-11-16;23,repealed,"Disciplina degli esercizi alberghieri, degli esercizi di affittacamere e dell'ospitalità turistica familiare"
 legge.provinciale.provincia.trento:1981-12-29;25,repealed,Concessione di miglioramenti economici al personale provinciale e modifiche al vigente ordinamento del personale
 legge.provinciale.provincia.trento:1982-01-16;2,repealed,Finanziamento del servizio sanitario provinciale
@@ -759,6 +772,8 @@ legge.provinciale.provincia.trento:1983-10-31;36,repealed,Disciplina della navig
 legge.provinciale.provincia.trento:1983-10-31;37,live,"Protezione del patrimonio mineralogico, paleontologico, paletnologico, speleologico e carsico"
 legge.provinciale.provincia.trento:1983-11-23;41,repealed,Nuovo assetto retributivo del personale dirigente e miglioramenti economici al personale collocato nei livelli funzionali-retributivi
 legge.provinciale.provincia.trento:1983-12-22;46,repealed,Disciplina del settore commerciale della provincia autonoma di Trento
+legge.provinciale.provincia.trento:1984-07-30;2,repealed,Disposizioni per la formazione del bilancio annuale e pluriennale della Provincia autonoma di Trento (legge finanziaria)
+legge.provinciale.provincia.trento:1984-09-03;8,repealed,Nuove declaratorie di livello e disposizioni concernenti il personale provinciale
 legge.provinciale.provincia.trento:1984-12-21;13,live,Norme in materia di edilizia universitaria
 legge.provinciale.provincia.trento:1984-12-28;15,repealed,Nuova disciplina dell'insegnamento dello sci e delle scuole di sci nella provincia autonoma di Trento
 legge.provinciale.provincia.trento:1984-12-28;16,live,Disciplina della riproduzione animale e modifiche di leggi provinciali in materia di agricoltura
@@ -779,6 +794,7 @@ legge.provinciale.provincia.trento:1986-08-04;21,repealed,Nuova organizzazione d
 legge.provinciale.provincia.trento:1986-08-04;23,live,Interventi straordinari per la profilassi e per la lotta contro la rabbia e disposizioni varie in materia di veterinaria
 legge.provinciale.provincia.trento:1986-09-01;26,repealed,Disposizioni in materia di finanza locale per l'anno 1986
 legge.provinciale.provincia.trento:1986-09-01;27,live,"Disposizioni concernenti i compensi spettanti ai componenti di commissioni, consigli e comitati"
+legge.provinciale.provincia.trento:1986-10-17;28,repealed,"Disposizioni finanziarie concernenti l'autorizzazione e la variazione di spese relative a leggi provinciali, nuovi interventi e modificazioni di disposizioni relative ad interventi previsti da leggi provinciali, assunti per la formazione dell'assestamento del bilancio di previsione per l'esercizio f"
 legge.provinciale.provincia.trento:1986-11-04;29,repealed,Interventi a favore dell'edilizia scolastica
 legge.provinciale.provincia.trento:1986-12-16;33,repealed,"Interventi a favore delle aziende forestali pubbliche e norme integrative della legge provinciale 23 novembre 1978, n. 48 e della legge provinciale 31 ottobre 1977, n. 30"
 legge.provinciale.provincia.trento:1987-01-20;3,live,Disposizioni per la formazione del bilancio annuale e pluriennale della Provincia autonoma di Trento (legge finanziaria)
@@ -799,6 +815,7 @@ legge.provinciale.provincia.trento:1987-11-20;28,live,Ulteriori interventi a fav
 legge.provinciale.provincia.trento:1987-11-23;32,repealed,Istituzione del museo d'arte moderna e contemporanea
 legge.provinciale.provincia.trento:1988-01-04;2,repealed,Norme di recepimento dell'accordo provinciale unitario 13 marzo 1987
 legge.provinciale.provincia.trento:1988-01-19;4,live,Disposizioni per la formazione del bilancio annuale e pluriennale della Provincia autonoma di Trento (legge finanziaria)
+legge.provinciale.provincia.trento:1988-02-18;6,live,Interventi per il settore minerario nel Trentino
 legge.provinciale.provincia.trento:1988-03-17;10,live,Sostegno alla cooperazione per lo sviluppo
 legge.provinciale.provincia.trento:1988-05-06;18,repealed,Ordinamento dei parchi naturali
 legge.provinciale.provincia.trento:1988-07-06;21,live,Proroga della durata di utenze d'acqua pubblica per piccole derivazioni
@@ -807,6 +824,8 @@ legge.provinciale.provincia.trento:1988-07-25;23,repealed,Norme concernenti aspe
 legge.provinciale.provincia.trento:1988-08-01;24,live,Disposizioni in materia di assunzioni
 legge.provinciale.provincia.trento:1988-08-08;25,repealed,Interventi a favore dell'opera universitaria dell'università degli studi di Trento
 legge.provinciale.provincia.trento:1988-08-22;26,live,Norme in materia di servizi antincendi
+legge.provinciale.provincia.trento:1988-08-22;27,live,Interventi per la riqualificazione ed il potenziamento della ricettività alberghiera
+legge.provinciale.provincia.trento:1988-08-29;28,repealed,Disciplina della valutazione dell'impatto ambientale e ulteriori norme di tutela dell'ambiente
 legge.provinciale.provincia.trento:1988-09-05;31,repealed,Interventi per la realizzazione delle pari opportunità fra uomo e donna
 legge.provinciale.provincia.trento:1988-09-05;33,live,"Modifiche e integrazioni alla legge provinciale 6 dicembre 1980, n. 33, e ad altre leggi provinciali in materia sanitaria"
 legge.provinciale.provincia.trento:1988-11-15;34,live,"Modificazioni alle leggi provinciali concernenti l'ordinamento della scuola dell'infanzia, i servizi ed il personale, gli asili nido e gli interventi in materia di edilizia scolastica della Provincia di Trento"
@@ -815,6 +834,7 @@ legge.provinciale.provincia.trento:1988-11-18;36,repealed,Interventi provinciali
 legge.provinciale.provincia.trento:1988-11-18;37,repealed,Istituzione del Centro servizi culturali S. Chiara
 legge.provinciale.provincia.trento:1988-11-18;38,repealed,Modifiche di leggi provinciali e altre disposizioni in materia di agricoltura
 legge.provinciale.provincia.trento:1988-11-18;39,repealed,"Norme concernenti l'accertamento sanitario delle condizioni di minorazione ai sensi delle leggi 30 marzo 1971, n. 118, 27 maggio 1970, n. 382 e 26 maggio 1970, n. 381"
+legge.provinciale.provincia.trento:1988-11-21;41,repealed,Disposizioni per la formazione del bilancio annuale e pluriennale della Provincia autonoma di Trento (legge finanziaria)
 legge.provinciale.provincia.trento:1988-11-25;47,repealed,Concessione di miglioramenti economici al personale provinciale
 legge.provinciale.provincia.trento:1989-03-30;1,repealed,Norme generali in materia di assetto della disciplina del rapporto di impiego del personale della Provincia
 legge.provinciale.provincia.trento:1989-08-28;6,repealed,Organizzazione amministrativa provinciale in materia di istruzione
@@ -824,20 +844,28 @@ legge.provinciale.provincia.trento:1990-02-23;6,live,"Disposizioni generali sul 
 legge.provinciale.provincia.trento:1990-03-12;10,repealed,Disposizioni per l'attuazione di progetti
 legge.provinciale.provincia.trento:1990-03-12;11,repealed,Provvidenze a favore di mutilati ed invalidi civili e sordomuti ultrasessantacinquenni e di mutilati ed invalidi civili di età inferiore a 18 anni
 legge.provinciale.provincia.trento:1990-03-12;7,repealed,Approvazione del programma di sviluppo provinciale per il triennio 1990-1992
+legge.provinciale.provincia.trento:1990-03-12;8,live,Disposizioni per la formazione del bilancio annuale e pluriennale della Provincia autonoma di Trento (legge finanziaria)
 legge.provinciale.provincia.trento:1990-05-02;13,live,Interventi nel settore dell'immigrazione straniera extracomunitaria
 legge.provinciale.provincia.trento:1990-06-18;18,repealed,"Norme sulla circolazione di veicoli a motore sulle strade forestali e nel territorio sottoposto a vincolo idrogeologico a modifica della legge provinciale 23 novembre 1978, n. 48 concernente ""Provvedimenti per il potenziamento delle aree forestali e delle loro risorse"", e successive modificazioni"
+legge.provinciale.provincia.trento:1990-07-03;20,live,"Disposizioni in materia di finanza locale per il triennio 1990/1992 e modifiche alle leggi provinciali 16 agosto 1976, n. 23, sul servizio di custodia forestale, 13 marzo 1978, n. 13, sugli asili nido comunali, 30 luglio 1987, n. 12, sulla programmazione delle attività culturali, 18 novembre 1988, n"
+legge.provinciale.provincia.trento:1990-07-16;21,live,Interventi per lo sviluppo e la promozione delle attività sportive
 legge.provinciale.provincia.trento:1990-07-16;22,repealed,"Norme concernenti l'inquadramento nel ruolo unico del personale provinciale del personale contemplato dall'articolo 10 della legge provinciale 28 agosto 1989, n. 6, concernente ""Organizzazione amministrativa provinciale in materia di istruzione"""
 legge.provinciale.provincia.trento:1990-07-19;23,live,Disposizioni organizzative per l'attività contrattuale e l'amministrazione dei beni della Provincia autonoma di Trento
 legge.provinciale.provincia.trento:1990-08-24;24,repealed,Disposizioni concernenti l'autorizzazione e la variazione di spese previste da leggi provinciali e da altre disposizioni finanziarie assunte per la formazione dell'assestamento di bilancio annuale e pluriennale della Provincia autonoma di Trento
+legge.provinciale.provincia.trento:1990-11-05;28,repealed,Istituto agrario di San Michele all'Adige
 legge.provinciale.provincia.trento:1990-11-09;29,live,"Norme in materia di autonomia delle scuole, organi collegiali e diritto allo studio"
+legge.provinciale.provincia.trento:1990-11-27;32,live,Interventi provinciali per il ripristino e la valorizzazione ambientale
+legge.provinciale.provincia.trento:1990-12-13;33,repealed,"Disciplina della ricezione turistica all'aperto e modifiche a disposizioni provinciali in materia di impatto ambientale, zone svantaggiate, esercizi alberghieri, campionati mondiali di sci nordico e attività idrotermali"
 legge.provinciale.provincia.trento:1990-12-24;34,live,Nuova disciplina dei servizi di dialisi e disposizioni varie in materia sanitaria e socio-assistenziale
 legge.provinciale.provincia.trento:1991-01-07;1,live,Eliminazione delle barriere architettoniche in provincia di Trento
 legge.provinciale.provincia.trento:1991-01-28;2,live,Disposizioni per la formazione del bilancio annuale e pluriennale della Provincia autonoma di Trento (legge finanziaria)
 legge.provinciale.provincia.trento:1991-02-06;4,live,"Interventi volti ad agevolare la formazione di medici specialisti, di personale infermieristico e di laureati non medici di area sanitaria"
+legge.provinciale.provincia.trento:1991-02-14;5,live,Disposizioni in materia di agricoltura
 legge.provinciale.provincia.trento:1991-03-18;6,live,Provvedimenti per la prevenzione ed il risanamento ambientale in materia di inquinamento acustico
 legge.provinciale.provincia.trento:1991-05-17;8,repealed,Nuove norme in materia di agevolazioni al settore commerciale e modifiche a disposizioni concernenti la disciplina del commercio
 legge.provinciale.provincia.trento:1991-05-24;9,live,Norme in materia di diritto allo studio nell'ambito dell'istruzione superiore
 legge.provinciale.provincia.trento:1991-06-10;13,repealed,Norme in materia di agricoltura biologica
+legge.provinciale.provincia.trento:1991-07-12;14,live,Ordinamento dei servizi socio-assistenziali in provincia di Trento
 legge.provinciale.provincia.trento:1991-08-22;17,repealed,Disposizioni per l'adeguamento normativo ed economico della dirigenza anche in relazione al nuovo regime retributivo del personale provinciale
 legge.provinciale.provincia.trento:1991-08-31;18,live,Disposizioni concernenti l'autorizzazione e la variazione di spese previste da leggi provinciali e altre disposizioni finanziarie assunte per la formazione dell'assestamento del bilancio annuale e pluriennale della Provincia autonoma di Trento
 legge.provinciale.provincia.trento:1991-08-31;20,repealed,Interventi volti ad agevolare l'accesso a prestazioni di assistenza odontoiatrica protesica ed ortodontica
@@ -848,9 +876,13 @@ legge.provinciale.provincia.trento:1992-01-07;1,repealed,"Interventi della Provi
 legge.provinciale.provincia.trento:1992-01-10;2,live,Organizzazione degli interventi della Provincia in materia di protezione civile
 legge.provinciale.provincia.trento:1992-01-13;3,live,Norme per la nomina a guardia dei sottufficiali e guardie forestali della Provincia autonoma di Trento e altre disposizioni in materia di personale forestale
 legge.provinciale.provincia.trento:1992-01-24;5,live,"Norme di recepimento dell'accordo sindacale provinciale di data 27 ottobre 1990 concernente il personale della Provincia autonoma di Trento per il triennio 1988-1990. Modifiche alla legge provinciale 29 aprile 1983, n. 12 ed altre disposizioni in materia di personale della scuola dell'infanzia e dei"
+legge.provinciale.provincia.trento:1992-01-30;6,live,Disposizioni per la formazione del bilancio annuale e pluriennale della Provincia autonoma di Trento (legge finanziaria)
 legge.provinciale.provincia.trento:1992-02-13;8,repealed,Valorizzazione e riconoscimento del volontariato
 legge.provinciale.provincia.trento:1992-02-14;10,live,"Modifiche alla legge provinciale 30 luglio 1987, n. 12, concernente programmazione e sviluppo delle attività culturali in Trentino, alla legge provinciale 3 gennaio 1983, n. 2 relativamente alle opere d'arte negli edifici pubblici nonché alla legge provinciale 18 novembre 1988, n. 37 sul Centro serv"
+legge.provinciale.provincia.trento:1992-02-14;11,repealed,"Disposizioni in materia di archivi e istituzione dell'archivio provinciale. Modifiche alla legge provinciale 27 dicembre 1975, n. 55 in materia di tutela del patrimonio storico, artistico e popolare, all'articolo 7 della legge provinciale 25 febbraio 1985, n. 3 in materia di tariffe per l'ingresso a"
+legge.provinciale.provincia.trento:1992-04-07;14,repealed,Interventi a favore dell'agricoltura di montagna
 legge.provinciale.provincia.trento:1992-08-31;17,repealed,Istituzione del Centro di ecologia alpina Viote del Monte Bondone
+legge.provinciale.provincia.trento:1992-10-16;19,live,Disposizioni concernenti l'autorizzazione e la variazione di spese previste da leggi provinciali e altre disposizioni finanziarie assunte per la formazione dell'assestamento del bilancio annuale e pluriennale della Provincia autonoma di Trento
 legge.provinciale.provincia.trento:1992-11-13;21,live,Disciplina degli interventi provinciali in materia di edilizia abitativa
 legge.provinciale.provincia.trento:1992-11-30;23,live,"Principi per la democratizzazione, la semplificazione e la partecipazione all'azione amministrativa provinciale e norme in materia di procedimento amministrativo"
 legge.provinciale.provincia.trento:1993-01-15;1,live,"Norme per il recupero degli insediamenti storici e interventi finanziari nonché modificazioni alla legge provinciale 5 settembre 1991, n. 22"
@@ -865,6 +897,7 @@ legge.provinciale.provincia.trento:1993-07-09;16,live,Disciplina dei servizi pub
 legge.provinciale.provincia.trento:1993-07-12;17,repealed,Servizi alle imprese
 legge.provinciale.provincia.trento:1993-08-23;18,live,"Criteri generali per le politiche di incentivazione alle attività economiche, adeguamenti delle leggi provinciali di settore e nuova disciplina degli organismi di garanzia"
 legge.provinciale.provincia.trento:1993-08-23;20,live,"Ordinamento della professione di guida alpina, di accompagnatore di media montagna e di maestro di sci nella provincia di Trento e modifiche alla legge provinciale 21 aprile 1987, n. 7 (Disciplina delle linee funiviarie in servizio pubblico e delle piste da sci)"
+legge.provinciale.provincia.trento:1993-08-27;21,live,Norme concernenti le materie prime secondarie (MPS) e ulteriori modifiche al testo unico delle leggi provinciali in materia di tutela dell'ambiente dagli inquinamenti
 legge.provinciale.provincia.trento:1993-09-03;23,live,Disposizioni concernenti l'autorizzazione e la variazione di spese previste da leggi provinciali e altre disposizioni finanziarie assunte per la formazione dell'assestamento del bilancio annuale e pluriennale della Provincia autonoma di Trento
 legge.provinciale.provincia.trento:1993-09-10;26,live,Norme in materia di lavori pubblici di interesse provinciale e per la trasparenza negli appalti
 legge.provinciale.provincia.trento:1993-09-10;27,live,Norme in materia di insegnanti supplementari delle scuole dell'infanzia
@@ -876,6 +909,7 @@ legge.provinciale.provincia.trento:1993-11-29;37,live,Istituzione registro provi
 legge.provinciale.provincia.trento:1993-12-10;39,repealed,Disposizioni per la formazione del bilancio annuale 1994 e pluriennale 1994-1996 della Provincia autonoma di Trento (legge finanziaria)
 legge.provinciale.provincia.trento:1993-12-10;41,repealed,Interventi per la realizzazione delle pari opportunità tra uomo e donna
 legge.provinciale.provincia.trento:1993-12-16;42,live,"Modifiche alla legge provinciale 4 marzo 1980, n. 6 concernente ""Disciplina dell'attività di ricerca e di coltivazione delle cave e torbiere nella provincia autonoma di Trento"" e altre disposizioni in materia di salvaguardia ambientale, di igiene e sanità, di industria e per la ricostruzione di Stav"
+legge.provinciale.provincia.trento:1993-12-17;43,live,Norme in materia di personale e provvidenze integrative in materia sanitaria
 legge.provinciale.provincia.trento:1994-08-26;2,live,"Modifiche alla legge provinciale 9 dicembre 1991, n. 24, recante ""Norme per la protezione della fauna selvatica e per l'esercizio della caccia"""
 legge.provinciale.provincia.trento:1994-09-12;4,live,Disposizioni concernenti l'autorizzazione e la variazione di spese previste da leggi provinciali e altre disposizioni finanziarie assunte per la formazione dell'assestamento del bilancio annuale 1994 e pluriennale 1994-1996 della Provincia autonoma di Trento
 legge.provinciale.provincia.trento:1994-09-12;6,live,Disposizioni modificative della normativa vigente in materia di lavori pubblici di interesse provinciale e in materia di edilizia abitativa
@@ -911,6 +945,7 @@ legge.provinciale.provincia.trento:1998-11-23;17,live,Interventi per lo sviluppo
 legge.provinciale.provincia.trento:1999-08-23;1,live,Disposizioni concernenti l'autorizzazione e la variazione di spese previste da leggi provinciali e altre disposizioni finanziarie assunte per la formazione dell'assestamento del bilancio annuale 1999 e pluriennale 1999-2001 della Provincia autonoma di Trento (legge finanziaria)
 legge.provinciale.provincia.trento:1999-08-27;3,live,Misure collegate con l'assestamento del bilancio per l'anno 1999
 legge.provinciale.provincia.trento:1999-08-30;4,repealed,Norme per la tutela delle popolazioni di lingua minoritaria nella provincia di Trento
+legge.provinciale.provincia.trento:1999-12-13;6,live,"Interventi della Provincia per il sostegno dell'economia e della nuova imprenditorialità locale, femminile e giovanile. Aiuti per i servizi alle imprese, alle reti d'impresa, all'innovazione e all'internazionalizzazione. Modificazioni della legge sulla programmazione provinciale"
 legge.provinciale.provincia.trento:2000-03-20;3,live,Misure collegate con la manovra di finanza pubblica per l'anno 2000
 legge.provinciale.provincia.trento:2000-05-08;4,repealed,Disciplina dell'attività commerciale in provincia di Trento
 legge.provinciale.provincia.trento:2000-05-11;5,repealed,"Istituzione in ente di diritto pubblico del museo ""Castello del Buonconsiglio, monumenti e collezioni provinciali"""
@@ -952,6 +987,7 @@ legge.provinciale.provincia.trento:2005-06-27;8,live,Promozione di un sistema in
 legge.provinciale.provincia.trento:2005-07-28;12,repealed,"Partecipazione delle istituzioni locali e delle professioni sanitarie per la realizzazione delle politiche per la salute e modificazioni della legge provinciale 1 aprile 1993, n. 10 (Nuova disciplina del servizio sanitario provinciale)"
 legge.provinciale.provincia.trento:2005-08-02;14,live,"Riordino del sistema provinciale della ricerca e dell'innovazione. Modificazioni delle leggi provinciali 13 dicembre 1999, n. 6, in materia di sostegno dell'economia, 5 novembre 1990, n. 28, sull'Istituto agrario di San Michele all'Adige, e di altre disposizioni connesse"
 legge.provinciale.provincia.trento:2005-11-07;15,live,"Disposizioni in materia di politica provinciale della casa e modificazioni della legge provinciale 13 novembre 1992, n. 21 (Disciplina degli interventi provinciali in materia di edilizia abitativa)"
+legge.provinciale.provincia.trento:2005-11-11;16,live,"Modificazioni della legge provinciale 5 settembre 1991, n. 22 (Ordinamento urbanistico e tutela del territorio). Disciplina della perequazione, della residenza ordinaria e per vacanze e altre disposizioni in materia di urbanistica"
 legge.provinciale.provincia.trento:2005-12-16;19,live,Disciplina del Comitato provinciale per le comunicazioni
 legge.provinciale.provincia.trento:2005-12-29;20,live,Disposizioni per la formazione del bilancio annuale 2006 e pluriennale 2006 - 2008 della Provincia autonoma di Trento (legge finanziaria)
 legge.provinciale.provincia.trento:2006-06-16;3,live,Norme in materia di governo dell'autonomia del Trentino
@@ -977,26 +1013,38 @@ legge.provinciale.provincia.trento:2008-03-04;1,live,Pianificazione urbanistica 
 legge.provinciale.provincia.trento:2008-03-11;2,live,Norme per la tutela e per la promozione dell'apicoltura
 legge.provinciale.provincia.trento:2008-05-27;5,live,Approvazione del nuovo piano urbanistico provinciale
 legge.provinciale.provincia.trento:2008-06-20;7,live,Disciplina della cremazione e altre disposizioni in materia cimiteriale
+legge.provinciale.provincia.trento:2008-07-24;10,live,"Modificazioni della legge provinciale 10 settembre 1993, n. 26, in materia di lavori pubblici, della legge provinciale 13 dicembre 1999, n. 6, in materia di sostegno dell'economia, e della legge provinciale 4 marzo 2008, n. 1, in materia di urbanistica"
 legge.provinciale.provincia.trento:2008-07-25;11,live,"Istituzione del servizio di volontariato civile delle persone anziane, istituzione della consulta provinciale della terza età e altre iniziative a favore degli anziani"
+legge.provinciale.provincia.trento:2008-07-25;12,live,Iniziative di sostegno alla produzione e all'utilizzo ecologico di biomassa legnosa per scopi energetici
 legge.provinciale.provincia.trento:2008-08-04;15,live,Distretto agricolo del Garda trentino
 legge.provinciale.provincia.trento:2008-09-12;16,live,Disposizioni per la formazione dell'assestamento del bilancio annuale 2008 e pluriennale 2008-2010 e per la formazione del bilancio annuale 2009 e pluriennale 2009-2011 della Provincia autonoma di Trento (legge finanziaria provinciale 2009)
 legge.provinciale.provincia.trento:2009-03-28;2,live,Disposizioni per l'assestamento del bilancio annuale 2009 e pluriennale 2009-2011 della Provincia autonoma di Trento (legge finanziaria di assestamento 2009)
 legge.provinciale.provincia.trento:2009-04-03;4,live,Norme di semplificazione e anticongiunturali di accompagnamento alla manovra finanziaria provinciale di assestamento per l'anno 2009
 legge.provinciale.provincia.trento:2009-10-29;12,live,Misure per favorire l'integrazione dei gruppi sinti e rom residenti in provincia di Trento
 legge.provinciale.provincia.trento:2009-12-28;19,live,Disposizioni per la formazione del bilancio annuale 2010 e pluriennale 2010-2012 della Provincia autonoma di Trento (legge finanziaria provinciale 2010)
+legge.provinciale.provincia.trento:2010-03-03;4,live,"Modificazioni della legge urbanistica provinciale, altre disposizioni in materia di incentivazione dell'edilizia sostenibile, semplificazione in materia di urbanistica e riqualificazione architettonica degli edifici esistenti, modificazione della legge provinciale sui lavori pubblici, modificazione "
+legge.provinciale.provincia.trento:2010-03-09;6,live,Interventi per la prevenzione della violenza di genere e per la tutela delle donne che ne sono vittime
+legge.provinciale.provincia.trento:2010-06-11;12,live,"Sviluppo della mobilità e della viabilità ciclistica e ciclopedonale nonché modificazioni dell'articolo 52 della legge provinciale 20 marzo 2000, n. 3, in materia di procedure di approvazione del piano provinciale della mobilità"
+legge.provinciale.provincia.trento:2010-06-17;13,live,Promozione e sviluppo dell'economia solidale e della responsabilità sociale delle imprese
 legge.provinciale.provincia.trento:2010-07-23;16,live,Tutela della salute in provincia di Trento
 legge.provinciale.provincia.trento:2010-07-30;17,live,Disciplina dell'attività commerciale
 legge.provinciale.provincia.trento:2010-12-27;27,live,Disposizioni per la formazione del bilancio annuale 2011 e pluriennale 2011-2013 della Provincia autonoma di Trento (legge finanziaria provinciale 2011)
 legge.provinciale.provincia.trento:2011-03-02;1,live,Sistema integrato delle politiche strutturali per la promozione del benessere familiare e della natalità
 legge.provinciale.provincia.trento:2011-04-04;6,live,Sviluppo del settore termale trentino e modificazioni della legge provinciale sulla ricettività turistica
+legge.provinciale.provincia.trento:2011-04-07;7,live,"Modificazioni della legge provinciale sui lavori pubblici, della legge provinciale sulla ricerca e della legge provinciale 16 giugno 2006, n. 3 (Norme in materia di governo dell'autonomia del Trentino)"
+legge.provinciale.provincia.trento:2011-06-03;8,live,Interventi a favore delle persone affette da celiachia
 legge.provinciale.provincia.trento:2011-07-01;9,live,Disciplina delle attività di protezione civile in provincia di Trento
 legge.provinciale.provincia.trento:2011-08-01;11,live,Interventi per favorire l'occupazione femminile
+legge.provinciale.provincia.trento:2011-08-01;12,live,Modificazioni della legge provinciale sugli incentivi alle imprese e di altre disposizioni provinciali in materia di attività economiche
 legge.provinciale.provincia.trento:2011-12-12;15,live,Promozione della cultura della legalità e della cittadinanza responsabile per la prevenzione del crimine organizzato
 legge.provinciale.provincia.trento:2011-12-27;18,live,Disposizioni per la formazione del bilancio annuale 2012 e pluriennale 2012-2014 della Provincia autonoma di Trento (legge finanziaria provinciale 2012)
 legge.provinciale.provincia.trento:2012-05-31;10,live,Interventi urgenti per favorire la crescita e la competitività del Trentino
+legge.provinciale.provincia.trento:2012-06-18;13,live,Promozione della parità di trattamento e della cultura delle pari opportunità tra donne e uomini
 legge.provinciale.provincia.trento:2012-07-24;15,live,"Tutela delle persone non autosufficienti e delle loro famiglie e modificazioni delle leggi provinciali 3 agosto 2010, n. 19, e 29 agosto 1983, n. 29, in materia sanitaria"
 legge.provinciale.provincia.trento:2012-07-27;16,live,Disposizioni per la promozione della società dell'informazione e dell'amministrazione digitale e per la diffusione del software libero e dei formati di dati aperti
+legge.provinciale.provincia.trento:2012-10-04;19,live,"Disciplina della ricezione turistica all'aperto e modificazioni della legge provinciale 28 maggio 2009, n. 6, in materia di soggiorni socio-educativi"
 legge.provinciale.provincia.trento:2012-10-04;20,live,"Legge provinciale sull'energia e attuazione dell'articolo 13 della direttiva 2009/28/CE del Parlamento europeo e del Consiglio del 23 aprile 2009 sulla promozione dell'uso dell'energia da fonti rinnovabili, recante modifica e successiva abrogazione delle direttive 2001/77/CE e 2003/30/CE"
+legge.provinciale.provincia.trento:2012-12-07;24,live,"Modificazioni della legge provinciale sulle foreste e sulla protezione della natura, della legge urbanistica provinciale e della legge provinciale 25 luglio 2008, n. 12, in materia di produzione e utilizzo di biomassa legnosa"
 legge.provinciale.provincia.trento:2012-12-27;25,live,Disposizioni per la formazione del bilancio annuale 2013 e pluriennale 2013-2015 della Provincia autonoma di Trento (legge finanziaria provinciale 2013)
 legge.provinciale.provincia.trento:2013-09-17;19,live,"Disciplina provinciale della valutazione dell'impatto ambientale. Modificazioni della legislazione in materia di ambiente e territorio e della legge provinciale 15 maggio 2013, n. 9 (Ulteriori interventi a sostegno del sistema economico e delle famiglie)"
 legge.provinciale.provincia.trento:2014-04-22;1,live,Disposizioni per l'assestamento del bilancio annuale 2014 e pluriennale 2014-2016 della Provincia autonoma di Trento (legge finanziaria provinciale di assestamento 2014)
@@ -1004,6 +1052,7 @@ legge.provinciale.provincia.trento:2014-10-23;9,live,"Riordino dell'attività st
 legge.provinciale.provincia.trento:2014-12-05;13,live,Disposizioni in materia di esenzione dei terreni agricoli dall'imposta municipale propria
 legge.provinciale.provincia.trento:2014-12-30;14,live,Disposizioni per la formazione del bilancio annuale 2015 e pluriennale 2015-2017 della Provincia autonoma di Trento (legge finanziaria provinciale 2015)
 legge.provinciale.provincia.trento:2015-02-16;2,live,"Attività della Provincia nell'ambito dell'Unione europea, rapporti interregionali e cooperazione territoriale"
+legge.provinciale.provincia.trento:2015-06-03;9,live,Disposizioni per l'assestamento del bilancio annuale 2015 e pluriennale 2015-2017 della Provincia autonoma di Trento (legge finanziaria provinciale di assestamento 2015)
 legge.provinciale.provincia.trento:2015-07-22;13,live,Interventi per la prevenzione e la cura della dipendenza da gioco
 legge.provinciale.provincia.trento:2015-08-04;15,live,Legge provinciale per il governo del territorio
 legge.provinciale.provincia.trento:2016-03-09;2,live,"Recepimento della direttiva 2014/23/UE del Parlamento europeo e del Consiglio, del 26 febbraio 2014, sull'aggiudicazione dei contratti di concessione, e della direttiva 2014/24/UE del Parlamento europeo e del Consiglio, del 26 febbraio 2014, sugli appalti pubblici: disciplina delle procedure di appa"
@@ -1013,20 +1062,33 @@ legge.provinciale.provincia.trento:2016-12-29;20,live,Legge di stabilità provin
 legge.provinciale.provincia.trento:2017-06-30;6,live,Pianificazione e gestione degli interventi in materia di mobilità sostenibile
 legge.provinciale.provincia.trento:2017-07-11;7,live,Rete di sorveglianza epidemiologica e veterinario aziendale
 legge.provinciale.provincia.trento:2017-08-02;9,live,Assestamento del bilancio di previsione della Provincia autonoma di Trento per gli esercizi finanziari 2017 - 2019
+legge.provinciale.provincia.trento:2017-09-22;10,live,"Riduzione degli sprechi, recupero e distribuzione delle eccedenze alimentari e non alimentari e dei prodotti farmaceutici e modifiche di leggi provinciali connesse"
+legge.provinciale.provincia.trento:2017-09-22;12,live,Promozione e tutela dell'attività di panificazione
 legge.provinciale.provincia.trento:2017-12-29;17,live,Legge collegata alla manovra di bilancio provinciale 2018
 legge.provinciale.provincia.trento:2017-12-29;18,live,Legge di stabilità provinciale 2018
 legge.provinciale.provincia.trento:2019-02-12;1,live,Variazione al bilancio di previsione della Provincia autonoma di Trento per gli esercizi finanziari 2019 - 2021
+legge.provinciale.provincia.trento:2019-06-11;2,live,Misure di semplificazione e potenziamento della competitività
+legge.provinciale.provincia.trento:2019-10-30;10,live,Disciplina dell’agriturismo e modificazioni della legge provinciale sull'agriturismo 2001 e della legge provinciale sugli incentivi alle imprese 1999
+legge.provinciale.provincia.trento:2019-12-23;12,live,Legge collegata alla manovra di bilancio provinciale 2020
 legge.provinciale.provincia.trento:2019-12-23;13,live,Legge di stabilità provinciale 2020
 legge.provinciale.provincia.trento:2020-03-23;2,live,"Misure urgenti di sostegno per le famiglie, i lavoratori e i settori economici connesse all’emergenza epidemiologica da COVID-19 e altre disposizioni"
 legge.provinciale.provincia.trento:2020-05-13;3,live,"Ulteriori misure di sostegno per le famiglie, i lavoratori e i settori economici connesse all’emergenza epidemiologica da COVID-19 e conseguente variazione al bilancio di previsione della Provincia autonoma di Trento per gli esercizi finanziari 2020 - 2022"
 legge.provinciale.provincia.trento:2020-08-06;6,live,Assestamento del bilancio di previsione della Provincia autonoma di Trento per gli esercizi finanziari 2020 - 2022
+legge.provinciale.provincia.trento:2020-08-12;8,live,"Disciplina della promozione territoriale e del marketing turistico in Trentino, e modificazioni della legge provinciale 23 marzo 2020, n. 2, relative ai contratti pubblici"
 legge.provinciale.provincia.trento:2020-12-11;14,live,Disciplina della ricerca e delle concessioni minerarie e modificazioni della legge provinciale sulle cave 2006
+legge.provinciale.provincia.trento:2020-12-28;15,live,Legge collegata alla manovra di bilancio provinciale 2021
+legge.provinciale.provincia.trento:2021-05-17;7,live,Prime misure del 2021 connesse all'emergenza epidemiologica da COVID-19 e conseguente variazione al bilancio di previsione della Provincia autonoma di Trento per gli esercizi finanziari 2021 - 2023
 legge.provinciale.provincia.trento:2021-05-18;8,live,"Misure straordinarie per l'organizzazione dei venticinquesimi giochi olimpici invernali, dei quattordicesimi giochi paralimpici invernali 2026 e dei quinti giochi olimpici giovanili invernali 2028 e modificazioni della legge provinciale 8 settembre 1997, n. 13, in materia di valutazione dell'impatto"
 legge.provinciale.provincia.trento:2021-08-04;18,live,Assestamento del bilancio di previsione della Provincia autonoma di Trento per gli esercizi finanziari 2021 - 2023
+legge.provinciale.provincia.trento:2021-12-27;21,live,Legge collegata alla manovra di bilancio provinciale 2022
 legge.provinciale.provincia.trento:2021-12-27;22,live,Legge di stabilità provinciale 2022
 legge.provinciale.provincia.trento:2022-07-06;7,live,"Riforma delle comunità: modificazioni della legge provinciale 16 giugno 2006, n. 3 (Norme in materia di governo dell’autonomia del Trentino), e della legge provinciale per il governo del territorio 2015. Modificazioni della legge provinciale sulle fonti rinnovabili 2022"
+legge.provinciale.provincia.trento:2022-12-29;19,live,Legge collegata alla manovra di bilancio provinciale 2023
+legge.provinciale.provincia.trento:2023-08-08;9,live,Assestamento del bilancio di previsione della Provincia autonoma di Trento per gli esercizi finanziari 2023 - 2025
 legge.provinciale.provincia.trento:2024-03-13;3,live,Variazione al bilancio di previsione della Provincia autonoma di Trento per gli esercizi finanziari 2024 - 2026
 legge.provinciale.provincia.trento:2024-12-30;13,live,Legge di stabilità provinciale 2025
+legge.provinciale.provincia.trento:2025-12-09;9,live,"Valorizzazione del volontariato, degli enti del terzo settore e degli altri enti senza scopo di lucro in Trentino e connesse modificazioni della legge provinciale sulle politiche sociali 2007 e della legge provinciale 22 settembre 2017, n. 10 (Riduzione degli sprechi, recupero e distribuzione delle "
+legge.provinciale.provincia.trento:2025-12-29;10,live,Legge collegata alla manovra di bilancio provinciale 2026
 legge.provinciale.provincia.trento:2026-11-03;7,live,"Modificazioni della legge provinciale 27 luglio 2012, n. 16 (Disposizioni per la promozione della società dell'informazione e dell'amministrazione digitale e per la diffusione del software libero e dei formati di dati aperti), e abrogazione di disposizioni connesse, nonché modificazione della legge "
 legge.regionale.abruzzo:1987-09-16;66,,Norme per la individuazione degli enti destinatari delle opere acquedottistiche realizzate dalla Cassa per il mezzogiorno ed attualmente in gestione provvisoria da parte della Regione ed altri enti.
 legge.regionale.abruzzo:1987-12-18;97,,Norme sullo statuto del personale in attuazione dell'accordo nazionale per il triennio 1985-1987.

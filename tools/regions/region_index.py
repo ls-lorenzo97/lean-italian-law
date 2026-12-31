@@ -81,8 +81,11 @@ _ASIDE = re.compile(
     # abrogata dall'art. 33 ..." (l.r. Lazio 9/1974), "la quale a sua volta è stato abrogato ..." (r.r. Puglia 5/2020, art. 10)
     r"|\ba\s+sua\s+volta\s*,?\s+(?:(?:\u00e8\s+)?[a-z]+\s+)?abrogat\w+"
     r"|(?<=\d),\s+(?:successivamente|anche\s+quest['\u2019]ultima)\s+abrogata\b"
-    # of one article: "L'art. 15 è da intendersi abrogato dall'art. 14 ..." (l.r. Puglia 29/1990)
-    r"|(?<=[.;]\s)l['\u2019]\s*(?:art\.|articolo)\s*\d+(?:\s+(?:bis|ter|quater))?\s+(?:del\s[^;]{0,120}?)?(?:\u00e8|era)\s[^.;]{0,40}?abrogat\w+", re.I)
+    # of one article: "L'art. 15 è da intendersi abrogato dall'art. 14 ..." (l.r. Puglia 29/1990), "il solo art. 54 quater, eccettuato da
+    # quest'abrogazione, è stato successivamente abrogato dall'art. 44 ..." (l.p. Trento 10/1993); of an article of the law that repealed:
+    # "L'art. 13, comma 1 della legge provinciale sul volontariato 2025 è stato abrogato ..." (l.p. Trento 8/1992)
+    r"|(?<=[.;]\s)(?:l['\u2019]\s*|il\s+solo\s+)(?:art\.|articolo)\s*\d+(?:\s+(?:bis|ter|quater))?(?:,\s+comma\s+\d+|,\s[^,;]{1,60},)?\s+"
+    r"(?:del(?:la)?\s[^;]{0,120}?)?(?:\u00e8|era)\s[^.;]{0,40}?abrogat\w+", re.I)
 
 
 # words between the repeal and the act: "abrogata, unitamente alle sue successive modifiche ed integrazioni, dall'art. 72"; "abrogata a
@@ -116,6 +119,10 @@ _ANNULLED = re.compile(r"(?:\bLa\s+Corte\s+costituzionale|(?-i:Articolo|Comma|Le
                        r"(?:[^.;]|\.(?!\s+(?-i:[A-Z])))*?(?:illegittim|incostituzional)", re.I)
 
 
+# "L'art. 33 della legge provinciale sugli interventi a favore dell'economia 2023 ha abrogato questa legge eccettuando ..." (l.p. Trento 6/1999)
+REPEALED_THIS = re.compile(r"\bha(?:nno)?\s+abrogato\s+(?:quest[ao]|(?:il|la)\s+presente)\s+(?:articolo|legge|regolamento)\b", re.I)
+
+
 def repeal_part(note: str) -> str:
     """The part of a long note that says who repealed ("Articolo prima sostituito con ..., ed ora
     abrogato con l.r. 6 dicembre 2017, n. 68, art. 12."), or else that the Constitutional Court
@@ -128,9 +135,23 @@ def repeal_part(note: str) -> str:
     hits = (sorted((m for p in (_REPEALED_BY, *AFTER_WORDS) for m in p.finditer(t)), key=lambda m: m.start())
             or list(re.finditer(r"abrogat(?!iv)|\babrogazione\s+da:", t, re.I)))  # not "fermi restando gli effetti abrogativi"
     if len(note or "") > 150 and hits:
+        this = REPEALED_THIS.search(t)
+        if this and not re.search(r"abrogat(?!iv)", t[:this.start()], re.I):  # its sentence, which begins with the act that repealed
+            return note[max((m.end() for m in re.finditer(r"[.;]\s+(?=[A-Z\u00c8])", t[:this.start()])), default=0):]
         return note[max(0, hits[-1].start() - 30):]
     rulings = list(_ANNULLED.finditer(t)) if len(t) > 150 else []
     return note[rulings[-1].start():] if rulings else note
+
+
+# "Legge abrogata dall'art. 55 ...; il solo art. 54 quater, eccettuato da quest'abrogazione, è stato successivamente abrogato dall'art. 44
+# della l.p. 22 aprile 2014, n. 1 (...)" (l.p. Trento 10/1993)
+_KEPT_THEN = re.compile(r"(?<=;\s)il\s+solo\s+(art\.\s*\d+(?:\s+[a-z]+)?),\s+eccettuato\s+da\s+quest['\u2019]abrogazione,.*", re.I | re.S)
+
+
+def on_one_article(note: str) -> tuple:
+    """(number, words) of the one article that the repeal of a law had kept and a later one took; (None, "") for any other note."""
+    m = _KEPT_THEN.search(note or "")
+    return (tuple(common.desig(m.group(1).capitalize())), m.group(0)) if m else (None, "")
 
 
 # the notes of the regions hold several statements, on the law, the article and its parts: "Legge abrogata dalla l.r. 13/99,
@@ -240,6 +261,19 @@ def its_own(note: str, d=None) -> str:
     return note[m.start():] if d and tuple(d) in some else note[:m.start()].strip()
 
 
+OR = " (oppure) "
+
+
+def left_out(ranges: list) -> tuple:
+    """(after, before, note) for the articles that the source leaves out because they were repealed, once for each place. Where the
+    ones missing at one place were repealed by two acts the note has the words on both, with OR between them: of which of the two
+    an article was, the source does not say."""
+    notes = {}
+    for lo, hi, note in ranges:
+        notes.setdefault((lo, hi), {})[repeal_part(note)[:160]] = None
+    return tuple((*place, OR.join(said)) for place, said in notes.items())
+
+
 def act_of(a: dict):
     law = its_own(a.get("status_note") or "")
     number, year = str(a["number"]), a["date"][:4]
@@ -249,7 +283,7 @@ def act_of(a: dict):
     if a["status"] == "repealed" and told and all(_OF_PART.match(s) and not _OF_THE_LAW.search(s) for s in told):
         law = ""  # "comma abrogato dall'art. 1, lettera a), L.R. 31 agosto 1995, n. 58", the only note of l.r. Basilicata 18/1978 (#66)
     law = repeal_part(law)
-    parts = []
+    parts, body_gone = [], ()
     for p in a["parts"]:
         arts = []
         for x in p["articles"]:
@@ -278,14 +312,15 @@ def act_of(a: dict):
                 if x.get("d") and (x["note"] or tuple(x["d"]) not in said):
                     said[tuple(x["d"])] = x["note"][:160]
             am = {d: (gone, commi, said.get(d, note), cnotes) for d, (gone, commi, note, cnotes) in am.items()}
-        for lo, hi, note in p.get("gone", []):
-            note = repeal_part(note)
-            # the articles of a title repealed in full (tools/regions/toscana.py): every plain number
-            # between the article before the title and the article after it
-            if hi is None:
-                continue
-            for k in range(lo + 1, hi):
-                am.setdefault((k, 0, 0, 0), (True, {}, note[:160], {}))
+        gone = left_out(p.get("gone", []))
+        for lo, hi, note in gone:
+            # the articles of a title repealed in full (tools/regions/toscana.py): every plain number between the article before
+            # the title and the article after it. How many more there were, with a suffix or after the last article, the source does
+            # not say. Trento prints every article that stands, so there any other number that is cited is one of them
+            # (region_refs.choose_part). The page of Toscana shows of such a title the heading alone, and not an article that a
+            # later law put there (5 bis in l.r. 3/1994)
+            for k in range(lo + 1, hi or 0):
+                am.setdefault((k, 0, 0, 0), (True, {}, note, {}))
         bad = sum(1 for x in arts if x.get("d") is None and not re.search(r"\bunic[oa]\b", x.get("n") or "", re.I))
         nums = {d[0] for d in am}
         if nums and not parts and set(range(1, max(nums) + 1)) - nums:
@@ -296,6 +331,7 @@ def act_of(a: dict):
         if not parts and merged_heading(arts, nums):
             bad += 1  # the source ran the next article into a comma: its articles are not all there
         parts.append((p["name"], am, len(arts), bad))
+        body_gone = gone if len(parts) == 1 else body_gone
     if not any(n for _, _, n, _ in parts):
         parts = []  # no article text at the source (an old law kept as a scanned annex): refs.check says "unknown"
     if str(a.get("text") or "").startswith(("original", "originale")) or a["status"] not in ("live", "repealed"):
@@ -303,7 +339,7 @@ def act_of(a: dict):
         # articles added since are not in it and repealed ones not marked, so a reference to an article of it is "unknown"; the law is checked as a whole
         parts = []
     return stix.Act(kind_of(a["key"]), a["date"], a["number"], a.get("title", ""), a["status"],
-                    law, parts)
+                    law, parts, gone=body_gone if parts and region_of(a["key"]) == "provincia.trento" else ())
 
 
 def merged(a: dict, b: dict):
@@ -328,8 +364,21 @@ def merged(a: dict, b: dict):
 _KEY = re.compile(r'"key":\s*"([^"]+)"')
 
 
+# 'In base all'art. 9 della l.p. 12 settembre 2008, n. 16 questa legge può essere citata usando solo il titolo breve "legge provinciale
+# sulla scuola"' (a note of the site) and 'Questa legge è citata usando il seguente titolo breve: "legge provinciale sullo sport 2016"'
+_SHORT_TITLE = re.compile(r"\btitolo\s+breve\b[^\"\u201c\u00ab\u201d\u00bb.;]{0,60}[\"\u201c\u00ab]([^\"\u201d\u00bb]{5,160})[\"\u201d\u00bb]", re.I)
+
+
+def short_titles(act: dict) -> set:
+    """The words by which a law of Trento is cited without its date and number, from its own notes and text; small letters, single
+    blanks and straight apostrophes."""
+    arts = [art for p in act["parts"] for art in p["articles"]]
+    said = [*(act.get("notes") or []), *(n for art in arts for n in art.get("notes") or []), *(c.get("t") or "" for art in arts for c in art["c"])]
+    return {" ".join(m.group(1).replace("\u2019", "'").lower().split()) for t in said for m in _SHORT_TITLE.finditer(t)}
+
+
 def build() -> dict:
-    acts, src = {}, {}
+    acts, src, short = {}, {}, defaultdict(set)
     dn, yn = {}, defaultdict(list)
     seen, twice = set(), set()  # keys a source gives more than once
     for path in common.models():
@@ -355,12 +404,14 @@ def build() -> dict:
             if k in twice:
                 first[k] = a
             acts[k], src[k] = act_of(a), slug
+            for title in short_titles(a) if region_of(k) == "provincia.trento" else ():
+                short[title].add(k)
             if not k.startswith(("legge.regionale.", "legge.provinciale.")):
                 continue  # regulations are indexed, but the words name a law by date and number
             r = region_of(k)
             dn[(r, a["date"], str(a["number"]))] = k
             yn[(r, a["date"][:4], str(a["number"]))].append(k)
-    return {"acts": acts, "src": src, "dn": dn, "yn": dict(yn)}
+    return {"acts": acts, "src": src, "dn": dn, "yn": dict(yn), "short": {t: min(ks) for t, ks in short.items() if len(ks) == 1}}
 
 
 def load() -> dict:

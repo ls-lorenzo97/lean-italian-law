@@ -8886,7 +8886,6 @@ import RegionGen
 #print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento15_2012_08_09.commaRepealed_exact
 #print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento18_2012_09_11.p0_wf
 #print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento18_2012_09_11.t0_aligned
-#print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento18_2012_09_11.p1_wf
 #print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento18_2012_09_11.missing_exact
 #print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento18_2012_09_11.repealed_exact
 #print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento18_2012_09_11.commaMissing_exact
@@ -9372,6 +9371,12 @@ import RegionGen
 #print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento20_2024_12_03.repealed_exact
 #print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento20_2024_12_03.commaMissing_exact
 #print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento20_2024_12_03.commaRepealed_exact
+#print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento23_2024_12_17.p0_wf
+#print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento23_2024_12_17.t0_aligned
+#print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento23_2024_12_17.missing_exact
+#print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento23_2024_12_17.repealed_exact
+#print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento23_2024_12_17.commaMissing_exact
+#print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento23_2024_12_17.commaRepealed_exact
 #print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento17_2025_04_18.p0_wf
 #print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento17_2025_04_18.missing_exact
 #print axioms RegionGen.Targets.DecretoPresidenteProvinciaProvinciaTrento17_2025_04_18.repealed_exact
@@ -9669,6 +9674,9 @@ import RegionGen
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento19_1983_06_16.repealed_exact
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento19_1983_06_16.commaMissing_exact
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento19_1983_06_16.commaRepealed_exact
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento26_1983_08_16.p0_wf
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento26_1983_08_16.missing_exact
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento26_1983_08_16.repealed_exact
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento29_1983_08_29.p0_wf
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento29_1983_08_29.t0_aligned
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento29_1983_08_29.missing_exact
@@ -9740,6 +9748,9 @@ import RegionGen
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento27_1986_09_01.p0_wf
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento27_1986_09_01.missing_exact
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento27_1986_09_01.repealed_exact
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento3_1987_01_20.p0_wf
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento3_1987_01_20.missing_exact
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento3_1987_01_20.repealed_exact
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento7_1987_04_21.p0_wf
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento7_1987_04_21.t0_aligned
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento7_1987_04_21.missing_exact
@@ -9861,6 +9872,9 @@ import RegionGen
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento6_1990_02_23.repealed_exact
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento6_1990_02_23.commaMissing_exact
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento6_1990_02_23.commaRepealed_exact
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento8_1990_03_12.p0_wf
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento8_1990_03_12.missing_exact
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento8_1990_03_12.repealed_exact
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento13_1990_05_02.p0_wf
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento13_1990_05_02.t0_aligned
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento13_1990_05_02.missing_exact
@@ -9873,6 +9887,9 @@ import RegionGen
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento16_1990_06_18.repealed_exact
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento16_1990_06_18.commaMissing_exact
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento16_1990_06_18.commaRepealed_exact
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento20_1990_07_03.p0_wf
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento20_1990_07_03.missing_exact
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento20_1990_07_03.repealed_exact
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento21_1990_07_16.p0_wf
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento21_1990_07_16.missing_exact
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento21_1990_07_16.repealed_exact
@@ -10093,6 +10110,9 @@ import RegionGen
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento37_1993_11_29.p6_wf
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento37_1993_11_29.missing_exact
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento37_1993_11_29.repealed_exact
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento43_1993_12_17.p0_wf
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento43_1993_12_17.missing_exact
+#print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento43_1993_12_17.repealed_exact
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento2_1994_08_26.p0_wf
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento2_1994_08_26.p1_wf
 #print axioms RegionGen.Targets.LeggeProvincialeProvinciaTrento2_1994_08_26.missing_exact
@@ -67126,6 +67146,9 @@ import RegionGen
 #print axioms RegionGen.ActRefs.Shard075.toRepealedAct_found
 #print axioms RegionGen.ActRefs.Shard075.toLapsedAct_found
 #print axioms RegionGen.ActRefs.Shard075.toRepealListedAct_found
+#print axioms RegionGen.ActRefs.Shard076.toRepealedAct_found
+#print axioms RegionGen.ActRefs.Shard076.toLapsedAct_found
+#print axioms RegionGen.ActRefs.Shard076.toRepealListedAct_found
 #print axioms RegionGen.Text.Shard000.dates_faults
 #print axioms RegionGen.Text.Shard001.deadlines_faults
 #print axioms RegionGen.Text.Shard002.repeats_faults
