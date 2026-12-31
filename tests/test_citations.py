@@ -3,6 +3,7 @@ import csv
 import gzip
 import json
 import os
+import subprocess
 import sys
 
 import pytest
@@ -335,3 +336,15 @@ def test_the_command_says_which_citing_acts_may_not_be_in_force(tmp_path, capsys
     assert f"{DL1}  art. 1  -> art. 17\n" in out
     W.main(["L. 400/1988", "17", "--table", table(tmp_path, rows[:1])])
     assert "does not say" not in capsys.readouterr().out
+
+
+def test_the_command_ends_quietly_when_its_reader_stops(tmp_path):
+    """"python3 -I tools/who_cites.py ... | head": 1,884 places are more than one page."""
+    rows = [(DL1, str(i), "", L400, "17", "", "ok", "rule", F, 1) for i in range(20000)]
+    p = subprocess.Popen([sys.executable, "-I", os.path.join(ROOT, "tools", "who_cites.py"), "L. 400/1988", "17", "--table",
+                          table(tmp_path, rows)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    assert "20000 references" in p.stdout.readline()
+    p.stdout.close()
+    assert p.stderr.read() == ""
+    p.stderr.close()
+    p.wait()
