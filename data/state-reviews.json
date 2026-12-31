@@ -498,6 +498,38 @@
    "verdict": "false positive",
    "note": "article 106 of the TUB; the 1939 law is named for the trust companies (the reader now gives an acronym its own act)",
    "context": "Rientrano nella categoria di altri operatori finanziari:\n\n\n\n\n\na)   le societa' fiduciarie, diverse da quelle iscritte nell'albo previsto ai sensi dell'articolo "
+  },
+  {
+   "citing": "regio.decreto:1941-12-18;1368",
+   "part": 1,
+   "article": "Art. 128",
+   "comma": "",
+   "target": "regio.decreto:1940-10-28;1443",
+   "d": [
+    1633,
+    0,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "the code of civil procedure has 840 articles; the president's decree on the days of the hearings is in article 163, second comma",
+   "context": "Il decreto del primo presidente della corte d'appello, che stabilisce, a norma dell'art. 1633 secondo comma del Codice, i giorni della settimana e le ore delle udienze (destinate esclusivamente alla p"
+  },
+  {
+   "citing": "regio.decreto:1942-03-30;318",
+   "part": 1,
+   "article": "Art. 111-septies",
+   "comma": "",
+   "target": "regio.decreto:1942-03-16;262",
+   "d": [
+    223,
+    12,
+    0,
+    0
+   ],
+   "verdict": "confirmed",
+   "note": "article 223-duodecies, which sets the time limit, is one of these same rules and not of the civil code",
+   "context": "i al terzo comma dell'articolo 2513 del codice. Le piccole societa' cooperative costituite ai sensi della legge 7 agosto 1997, n. 266, nel termine previsto all'articolo 223-duodecies del codice devono"
   }
  ],
  "comma-missing": [
@@ -5985,6 +6017,44 @@
    "verdict": "confirmed",
    "note": "article 7 of the decree is on the final ranking and has two commi",
    "context": "l'articolo 9 il personale che:\n\n\n\n\n\na)   dichiara di rinunciare al corso;\n\n\n\n\n\n\nb)   non e' riconosciuto idoneo al volo o al servizio di istituto ai sensi dell'articolo 7, commi 4 e 9;\n\n\n\n\n\n\nc)   non supera l'esame teorico-pratico di cui all'articolo 9, comma 5;\n\n\n\n\n\n\nd)   non supera le verifiche intermedie di cui all'articolo 9, comma 8;\n\n\n\n\n\n\ne)   non supera l'esame"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1952-02-15;328",
+   "article": "Art. 310",
+   "comma": "",
+   "target": "regio.decreto:1942-03-30;327",
+   "d": [
+    143,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 143 of the code was replaced and has one comma",
+   "context": "Agli effetti dell'articolo 143, secondo comma, del codice, la prevalenza degli interessi nazionali nel capitale sociale si considera sussistente nelle societa' le cui partecipazioni spettano per tre q"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1988-04-12;177",
+   "article": "Art. 29",
+   "comma": "",
+   "target": "legge:1987-02-26;49",
+   "d": [
+    14,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 14 of the law has three commi",
+   "context": " propri decreti il Ministro degli affari esteri ed il direttore generale possono delegare funzionari dirigenti a firmare gli ordinativi di pagamento di cui all'art. 14, commi 5 e 6, della legge quando"
   }
  ]
 }

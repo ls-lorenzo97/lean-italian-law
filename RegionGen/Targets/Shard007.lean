@@ -406,18 +406,18 @@ def parts : Corpus := (.leaf p0)
 def tables : CommaTables := (.leaf t0)
 
 /-- Every judged citation of an article of this act (3). -/
-def refs : List Ref := [⟨39586, 0, ⟨10, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 20⟩]
+def refs : List Ref := [⟨39642, 0, ⟨10, 0, 0, 0⟩, 20⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 6⟩, ⟨0, 0, ⟨10, 0, 0, 0⟩, 20⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
 theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (1). -/
-def commaRefs : List CommaRef := [⟨39586, 0, 20, ⟨10, 0, 0, 0⟩, ⟨3, 0⟩, false⟩]
+def commaRefs : List CommaRef := [⟨39642, 0, 20, ⟨10, 0, 0, 0⟩, ⟨3, 0⟩, false⟩]
 
 theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
 
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [39586] := by decide +kernel
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [39642] := by decide +kernel
 
 end RegionGen.Targets.DL44_2021_04_01
 
@@ -2662,18 +2662,18 @@ def parts : Corpus := (.leaf p0)
 def tables : CommaTables := (.leaf t0)
 
 /-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨40287, 0, ⟨8, 0, 0, 0⟩, 13⟩]
+def refs : List Ref := [⟨40343, 0, ⟨8, 0, 0, 0⟩, 13⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
 theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (1). -/
-def commaRefs : List CommaRef := [⟨40287, 0, 13, ⟨8, 0, 0, 0⟩, ⟨6, 2⟩, false⟩]
+def commaRefs : List CommaRef := [⟨40343, 0, 13, ⟨8, 0, 0, 0⟩, ⟨6, 2⟩, false⟩]
 
 theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
 
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [40287] := by decide +kernel
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [40343] := by decide +kernel
 
 end RegionGen.Targets.DL92_2024_07_04
 
@@ -3476,16 +3476,16 @@ def parts : Corpus := (.leaf p0)
 def tables : CommaTables := (.leaf t0)
 
 /-- Every judged citation of an article of this act (27). -/
-def refs : List Ref := [⟨15205, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨19169, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨27, 3, 0, 0⟩, 28⟩, ⟨0, 0, ⟨27, 3, 0, 0⟩, 28⟩, ⟨0, 0, ⟨27, 3, 0, 0⟩, 28⟩, ⟨17335, 0, ⟨13, 0, 0, 0⟩, 12⟩,
-  ⟨0, 0, ⟨26, 0, 0, 0⟩, 25⟩, ⟨26408, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨26, 0, 0, 0⟩, 25⟩, ⟨28533, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨28846, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨26, 0, 0, 0⟩, 25⟩,
-  ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨456, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨11800, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨15492, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨8616, 0, ⟨5, 0, 0, 0⟩, 4⟩,
-  ⟨8614, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨8615, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨19564, 0, ⟨16, 0, 0, 0⟩, 15⟩, ⟨19561, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩,
+def refs : List Ref := [⟨15245, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨19210, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨27, 3, 0, 0⟩, 28⟩, ⟨0, 0, ⟨27, 3, 0, 0⟩, 28⟩, ⟨0, 0, ⟨27, 3, 0, 0⟩, 28⟩, ⟨17375, 0, ⟨13, 0, 0, 0⟩, 12⟩,
+  ⟨0, 0, ⟨26, 0, 0, 0⟩, 25⟩, ⟨26452, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨26, 0, 0, 0⟩, 25⟩, ⟨28587, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨28900, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨26, 0, 0, 0⟩, 25⟩,
+  ⟨0, 0, ⟨11, 0, 0, 0⟩, 10⟩, ⟨456, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨11841, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨15532, 0, ⟨13, 0, 0, 0⟩, 12⟩, ⟨8653, 0, ⟨5, 0, 0, 0⟩, 4⟩,
+  ⟨8651, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨8652, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨19605, 0, ⟨16, 0, 0, 0⟩, 15⟩, ⟨19602, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨8, 0, 0, 0⟩, 7⟩,
   ⟨0, 0, ⟨22, 0, 0, 0⟩, 21⟩, ⟨0, 0, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 0, ⟨26, 0, 0, 0⟩, 25⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [15205, 19169, 17335, 26408, 28533, 28846, 456, 11800, 15492, 8616, 8614, 8615,
-  19564, 19561] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [15245, 19210, 17375, 26452, 28587, 28900, 456, 11841, 15532, 8653, 8651, 8652,
+  19605, 19602] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (2). -/
 def commaRefs : List CommaRef := [⟨0, 0, 25, ⟨26, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 0, 25, ⟨26, 0, 0, 0⟩, ⟨1, 0⟩, false⟩]

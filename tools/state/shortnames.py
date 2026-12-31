@@ -3,9 +3,13 @@
     names = Names(); names.read(where, t, act_at, quoted)    every comma of the act, in order: the names given in it
     names.at(where, t, w)                                    the act that the words at w name, as refs.act_at gives it, or None
 
-A name is given in two ways:
+A name is given in two ways, besides the title:
 - after the act: "la legge regionale 11 agosto 2014, n. 16 (Norme regionali in materia di attivita' culturali), di seguito denominata legge";
 - in a list of definitions: "a) decreto: il decreto legislativo 5 febbraio 1997, n. 22", "per \u00ablegge\u00bb si intende la legge ...".
+
+names.title(t, kind, act_at)    the name that needs no words: a regulation "di esecuzione della legge 26 febbraio 1987, n. 49" calls that law
+                                "la legge", and the rules "di attuazione del codice di procedura penale" call that code "il codice"
+
 
 After that "l'articolo 21 della legge" is an article of that act. The words must be the name and no more: "della legge di stabilita'",
 "della legge statale" are of another law. A name holds from where it is given on, until the act gives it to another one. Words between
@@ -28,10 +32,11 @@ _WAY = (r"(?:(?:anche|pi[u\u00f9]|solo|soltanto|semplicemente|brevemente|per\s+b
 _GIVEN = re.compile(
     rf"{_ON}\s*,?\s*{_WAY}(?:(?:denominat|indicat|definit|chiamat|citat|richiamat)(?P<g>[oaie])\b\s*)?{_WAY}:?\s*(?:(?:il|la)\s+)?"
     rf"(?P<q>{_QUOTE})?\s*(?P<head>(?:{_HEADS})(?!\w)|{_LETTERS})", re.I)
+_SHUT = "[\u00bb\u201d\"]"  # per "legge" la legge ...
 _LISTED = re.compile(
     r"(?:^|(?<=[;:.,])|(?<=\))|(?<=\s)(?=per\s)|(?<=[\"\u201c])(?=per\s))\s*(?:\d+\)|[a-z]{1,2}(?:[\s-]?(?:bis|ter|quater))?\))?\s*(?:per\s+)?"
     rf"(?P<q>{_QUOTE})?\s*(?P<name>(?:{_HEADS})(?!\w)(?:\s+[^\u00ab\u00bb\u201c\u201d\";:,.()\d]{{1,45}}?)?|{_LETTERS})\s*(?:{_CLOSE})?\s*"
-    r"(?::|,|=|\s(?=si\s)|\s(?=s['\u2019]))\s*(?:(?:si|s['\u2019])\s*intend(?:e|ono)\s*:?\s*)?(?:(?:il|la)\s+|l['\u2019]\s*)", re.I)
+    rf"(?::|,|=|\s(?=si\s)|\s(?=s['\u2019])|(?<={_SHUT})(?=\s*(?:il|la|l['\u2019])\s))\s*(?:(?:si|s['\u2019])\s*intend(?:e|ono)\s*:?\s*)?(?:(?:il|la)\s+|l['\u2019]\s*)", re.I)
 _BACK = r"(?:(?:sopra)?citat|medesim|stess|predett|suddett|sopraddett|richiamat|menzionat)[oa]"
 _PREP = r"(?:(?:del|della|dello|al|alla|allo|dal|dalla|dallo|nel|nella|nello)\s+|(?:dell|all|dall|nell)['\u2019]\s*)?"
 _LEAD = re.compile(rf"\s*{_PREP}(?:{_BACK}\s+)?{_QUOTE}?\s*", re.I)
@@ -155,8 +160,11 @@ def _antecedent(t: str, at: int, name: str, gender, act_at) -> str:
     return UNRES
 
 
-def given(t: str, act_at) -> list:
-    """The names that t gives: [(where it holds from, name, act, where t says so)]."""
+_PRESENT = re.compile(r"\bpresente\s+(?:legge|decreto(?:[\s-]+legge|\s+legislativo)?|codice|testo\s+unico|regolamento)\s*[,(]?\s*$", re.I)
+
+
+def given(t: str, act_at, own: str = UNRES) -> list:
+    """The names that t gives: [(where it holds from, name, act, where t says so)]. own: the act that speaks."""
     out = []
     for m in _GIVEN.finditer(t):
         end, name = m.end("head"), m.group("head")
@@ -172,13 +180,68 @@ def given(t: str, act_at) -> list:
             name = t[m.start("head"):end]
             if re.search(r"\s\w$", name):
                 continue  # "decreto legislativo n. 7", read by its number
-        out.append((end, _plain(name), _antecedent(t, m.start(), _plain(name), m.group("g"), act_at), m.start()))
+        itself = _PRESENT.search(t, max(0, m.start() - 60), m.start())  # "del presente decreto, di seguito denominato codice"
+        out.append((end, _plain(name), own if itself else _antecedent(t, m.start(), _plain(name), m.group("g"), act_at), m.start()))
     for m in _LISTED.finditer(t):
         r = act_at(t, m.end())
         name = _plain(m.group("name"))
         if r and ":" in _colon(r) and _fits(name, _kind(r[0], r[1])):
             out.append((r[2], name, r[0] if _same_day(r) else UNRES, m.end()))
     return sorted(out)
+
+
+_RULES = r"(?:esecuzion|attuazion|applicazion|esecutiv|attuativ|applicativ|coordinament|transitori|integrativ|complementar)\w+"
+CARRIES = re.compile(
+    rf"\b(?:esecuzione|attuazione|applicazione|(?:esecutiv|attuativ|applicativ)[oaie])\b(?:\s*,?\s*(?:(?:e|ed|di|per|la|l['\u2019])\s*)*{_RULES})*\s+"
+    r"(?:relativ[oaie]\s+)?(?:(?:del|al)(?:l['\u2019]\s*|la\s+|lo\s+|le\s+|gli\s+|\s+)|de(?:i|gli)\s+)"
+    r"(?:(?:art(?:icol[oi]|t?\.)|titol[oi]|cap[oi]|sezion[ei]|part[ei])\s[^;:]{1,80}?\bdel(?:la|lo)?\s+)?(?:(?:nuov|vigent)[oe]\s+)?", re.I)
+_AMENDS = re.compile(r"\b(?:modific|integrazion|aggiunt|correttiv|abrogazion|sostituzion|soppression|proroga)", re.I)
+_OF_MANY_THINGS = re.compile(r"(?:regio\.)?decreto\.legge$|legge(?:\.(?:regionale|provinciale)\b.*)?$")  # "disposizioni urgenti per ..., per l'attuazione del codice della strada e ..."
+_TITLES = {"legge": r"legge(?:\s+(?:regionale|provinciale))?", "decreto-legge": r"(?:r(?:egio|\.)\s+)?decreto[\s-]+legge", "decreto legislativo":
+           r"decreto\s+legislativo|d\.\s?lgs\.?", "codice": r"codice", "testo unico": r"testo\s+unico|t\.\s?u\."}
+
+
+# "Codice dei contratti pubblici in attuazione dell'articolo 1 della legge ...": the act is itself the code
+_IS_ONE = re.compile(r"\s*(?:nuovo\s+)?(?P<name>codice|testo\s+unico)\b", re.I)
+_LATER_ACT = re.compile(r"\b(?:a\s+norma|ai\s+sensi|di\s+cui|(?:approvat|emanat|adottat)[oa]\s+con)\b[^;:]{0,60}?\b(?=(?:regio\s+)?decreto\b|legge\b)", re.I)
+
+
+_ITS_DAY = re.compile(r"[^;:]{0,200}?\b(\d{1,2}\s*\u00b0?\s+[a-z]+\s+\d{4}[\w-]*\s*,\s*n\.\s*\d+)", re.I)
+
+
+def titled(t: str, kind: str, act_at, own: str, title_of) -> list:
+    """The names that the title of an act of this kind gives without saying so: [(name, act)]. The act that the title says it carries out
+    has the name of its kind, and "codice" or "testo unico" where its own title (title_of) calls it so, unless the title names another one of
+    that kind. The law that a legislative decree carries out is the one that gave the Government its power, and the decree does not call it
+    "la legge". A code calls itself "il codice"."""
+    day = (own.split(":")[1:] or [""])[0][:10]
+    itself = _IS_ONE.match(t)
+    if itself and not _AMENDS.search(t):
+        return [(_plain(itself["name"]), own)]
+    m = CARRIES.search(t)
+    if not m or _AMENDS.search(t, 0, m.start()) or _OF_MANY_THINGS.match(kind):
+        return []
+    name = next((n for n, rx in _TITLES.items() if re.compile(rf"(?:{rx})(?!\w)", re.I).match(t, m.end())), None)
+    r = act_at(t, m.end())
+    if name == "testo unico" and (not r or ":" not in r[0]):  # "testo unico delle disposizioni ..., a norma dell'articolo 1 del decreto legislativo ..."
+        later = [act_at(t, x.end()) for x in _LATER_ACT.finditer(t, m.end())]
+        r = later[0] if len(later) == 1 else None
+    if r and day and re.sub(r".*?:|;.*", "", r[0]) > day:  # the testo unico that has the name today: the title says the day of its own
+        its = _ITS_DAY.match(t, m.end()) if name == "testo unico" else None
+        r = act_at(f"testo unico {its[1]}", 0) if its else None
+        r = r and (*r[:2], its.end())
+    if not r or not name or ":" not in r[0] or not _same_day(r) or kind == "decreto.legislativo" and name not in ("codice", "testo unico"):
+        return []
+    called = _IS_ONE.match(title_of(r[0]) or "")
+    names = {name, *([_plain(called["name"])] if called else []), *(["legge"] if name == "testo unico" and kind != "decreto.legislativo" else []),
+             *(["legge regionale", "legge provinciale"] if r[0].startswith("legge.regionale") else [])}
+    return [(n, r[0]) for n in sorted(names) if n not in _TITLES or not any(
+        not _BY_ITS_POWER.search(t, 0, x.start()) for x in re.finditer(
+            rf"(?<![\w.])(?:{_TITLES[n]}|{n[:-1]}[ie](?=\s[^;]*\d))(?!\w)", _blank(t), re.I) if not m.end() <= x.start() < r[2])]
+
+
+# "convertito, con modificazioni, dalla legge ...", "ai sensi dell'articolo 17 della legge ...", "recante norme di modifica della legge ..."
+_BY_ITS_POWER = re.compile(r"\b(?:convertit[oa]|modificat[oa]|integrat[oa]|sensi|norma|modific(?:a|he|azioni)|integrativ[oaie])\b[^;:]{0,60}$", re.I)
 
 
 def _named(name: str, t: str, s: int):
@@ -204,13 +267,18 @@ def _another(name: str, t: str, w: int) -> bool:
 class Names:
     """The names an act has given so far."""
 
-    def __init__(self):
+    def __init__(self, own: str = UNRES):
         self.of = {}  # name -> [(where it was given, act)]
+        self.own = own  # the act that speaks
 
     def read(self, where: tuple, t: str, act_at, quoted=()) -> None:
-        for end, name, key, at in given(t, act_at):
-            if (key != UNRES or name in self.of) and not any(a <= at < b for a, b in quoted):
+        for end, name, key, at in given(t, act_at, self.own):
+            if (key != UNRES or name in self.of and self.of[name][-1][1] != self.own) and not any(a <= at < b for a, b in quoted):
                 self.of.setdefault(name, []).append(((*where, end), key))
+
+    def title(self, t: str, kind: str, act_at, title_of=lambda key: "") -> None:
+        for name, key in titled(t, kind, act_at, self.own, title_of):
+            self.of.setdefault(name, []).append(((-1, -1, -1, 0), key))
 
     def __bool__(self) -> bool:
         return bool(self.of)
@@ -222,13 +290,18 @@ class Names:
             end = _named(name, t, s)
             if end is None:
                 continue
-            if not end or re.search(_BACK, t[w:s] + t[end - 12:end], re.I) and _another(name, t, w):
+            again = end and re.search(_BACK, t[w:s] + t[end - 12:end], re.I)  # "del citato testo unico"
+            if not end or again and _another(name, t, w):
                 return None
             places = self.of[name]
             i = bisect.bisect_right([p for p, _ in places], (*where, w))
+            if i and again and places[i - 1][1] == self.own:
+                return None  # an act does not call itself the one cited
+            if i and places[i - 1][0][0] < 0 and _another(name, t, w):
+                return None  # the name of the title, and another act of that kind before it in the comma
             return (places[i - 1][1], ("name", name), end) if i and places[i - 1][1] != UNRES else None
         return None
 
 
 # a comma that gives a name has one of these
-TRIGGER = re.compile(rf"{_ON}|{_CLOSE}?\s*(?::|,|=|(?:si|s['\u2019])\s*intend\w+)\s*(?:il\s+|la\s+|l['\u2019]\s*)(?:legge|decreto|regio|regolamento|codice|testo|l\.|d\.)", re.I)
+TRIGGER = re.compile(rf"{_ON}|{_CLOSE}?\s*(?::|,|=|(?:si|s['\u2019])\s*intend\w+|(?<={_SHUT}))\s*(?:il\s+|la\s+|l['\u2019]\s*)(?:legge|decreto|regio|regolamento|codice|testo|l\.|d\.)", re.I)

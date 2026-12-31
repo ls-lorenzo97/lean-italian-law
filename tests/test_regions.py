@@ -1804,6 +1804,10 @@ def test_sardegna_a_bracket_closed_inside_a_comma_does_not_run_on_to_the_next_on
     art = {"n": "Art. 44", "c": [{"n": "", "t": "[[1. Il programma contiene le previsioni."}, {"n": "2.", "t": "Il programma \u00e8 allegato.]"},
                                  {"n": "3.", "t": "Il comma si applica."}]}
     assert RI.bracketed(art) == [True, True, False]
+    # l.r. 33/1988, art. 11; l.r. 26/1997, art. 2: a point after the last bracket
+    art = {"n": "Art. 11", "c": [{"n": "", "t": "Misure in favore dell'occupazione femminile."}, {"n": "1.", "t": "[Gli incentivi possono essere elevati."},
+                                 {"n": "2.", "t": "L'elevazione non pu\u00f2 essere consentita per le imprese] ."}, {"n": "3.", "t": "[Il comma decade];"}]}
+    assert RI.bracketed(art) == [False, True, True, True]
 
 
 def _sardegna_article(*notes):

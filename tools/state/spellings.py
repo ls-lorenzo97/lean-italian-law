@@ -33,7 +33,7 @@ _LETTERS = [
     (r"legge(?:[\s-]+quadro)?(?:\s+(?:statale|nazionale|(?:dello|dallo)\s+stato))?", "legge"),
 ]
 _KINDS = _LETTERS + actref.KINDS
-_EXACT = re.compile(rf"{_START}(?:{'|'.join(f'(?P<k{i}>(?<!\w)(?:{p})(?!\w))' for i, (p, _) in enumerate(_KINDS))})\s*,?\s*(?:{_DATED}|{_OF_YEAR})", re.I)
+_EXACT = re.compile(rf"{_START}(?:{'|'.join(rf'(?P<k{i}>(?<!\w)(?:{p})(?!\w))' for i, (p, _) in enumerate(_KINDS))})\s*,?\s*(?:{_DATED}|{_OF_YEAR})", re.I)
 
 _TEXT = r"(?:legge\s+comunale\s+e\s+provinciale\s*[,(]\s*testo\s+unico|testo\s+unico|t\.?\s?u\.?|legge\s*\(\s*testo\s+unico\s*\))(?!\w)"
 # the words between the name and the day are of its matter or its author: no other act, no number, no new clause
