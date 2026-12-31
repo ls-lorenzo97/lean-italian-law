@@ -377,6 +377,29 @@ def short_titles(act: dict) -> set:
     return {" ".join(m.group(1).replace("\u2019", "'").lower().split()) for t in said for m in _SHORT_TITLE.finditer(t)}
 
 
+def regulation_number(number: str) -> str:
+    """The number of a regulation as it is compared, with no zero before it and no letters after: "0463/Pres." is 463, "10/R" is 10,
+    "6-16/Leg" and "7-25/Legisl." are 6-16 and 7-25."""
+    m = re.match(r"\s*0*(\d+)(?:\s*[-\u2013]\s*(\d+))?", str(number))
+    return "-".join(g for g in m.groups() if g) if m else str(number)
+
+
+_REGULATION = re.compile(r'"?(?:regolamento\.(?!consiglio)|decreto\.presidente\.)')
+
+
+def regulations(keys) -> dict:
+    """The regulations among the acts: "rdn", {(region, day, number): key} where one alone has the three, and "ryn",
+    {(region, year, number): [keys]}. The decrees of a President that the sources give are regulations."""
+    rdn, ryn = defaultdict(list), defaultdict(list)
+    for k in keys:
+        if _REGULATION.match(k):
+            when, number = k.split(":", 1)[1].split(";", 1)
+            n = regulation_number(number)
+            rdn[region_of(k), when, n].append(k)
+            ryn[region_of(k), when[:4], n].append(k)
+    return {"rdn": {x: ks[0] for x, ks in rdn.items() if len(ks) == 1}, "ryn": dict(ryn)}
+
+
 def build() -> dict:
     acts, src, short = {}, {}, defaultdict(set)
     dn, yn = {}, defaultdict(list)
@@ -406,12 +429,13 @@ def build() -> dict:
             acts[k], src[k] = act_of(a), slug
             for title in short_titles(a) if region_of(k) == "provincia.trento" else ():
                 short[title].add(k)
-            if not k.startswith(("legge.regionale.", "legge.provinciale.")):
-                continue  # regulations are indexed, but the words name a law by date and number
             r = region_of(k)
+            if not k.startswith(("legge.regionale.", "legge.provinciale.")):
+                continue  # regulations have an index apart: one can have the day and the number of a law
             dn[(r, a["date"], str(a["number"]))] = k
             yn[(r, a["date"][:4], str(a["number"]))].append(k)
-    return {"acts": acts, "src": src, "dn": dn, "yn": dict(yn), "short": {t: min(ks) for t, ks in short.items() if len(ks) == 1}}
+    return {"acts": acts, "src": src, "dn": dn, "yn": dict(yn), **regulations(acts),
+            "short": {t: min(ks) for t, ks in short.items() if len(ks) == 1}}
 
 
 def load() -> dict:

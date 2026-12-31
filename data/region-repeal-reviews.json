@@ -946,6 +946,21 @@
    "target": "legge.regionale.liguria:1991-05-02;6",
    "why": "L.r. 2 April 2015, n. 11, art. 80, comma 1, letter a), number 3), goes on applying the law in the municipalities with a general plan of the old kind until each has its new plan (PUC), which no text dates; comma 2 applies it too to the variants of the regional plans until the new ones.",
    "note": "Legge regionale abrogata dall'art. 82 della L.R. 2 aprile 2015, n. 11 salvo quanto stabilito in via transitoria agli articoli 79, 80 e 81 della medesima legge."
+  },
+  {
+   "target": "decreto.presidente.giunta.provinciale.provincia.trento:1976-08-09;17-69/Legisl",
+   "why": "D.P.P. 28 September 2009, n. 18-20/Leg, art. 5, comma 4, applies the decree, though repealed, until the technical rules of l.p. 5/2006, art. 106, comma 4, are approved. The source names the acts that carry out commi 2, 6 and 7 of that article, and none for comma 4.",
+   "note": "Regolamento abrogato dall'art. 6 del d.p.p. 28 settembre 2009, n. 18-20/Leg. Per una disposizione transitoria connessa all'abrogazione vedi l'art. 5, comma 4 dello stesso decreto."
+  },
+  {
+   "target": "regolamento.regionale.marche:1989-09-14;23",
+   "why": "L.r. 20 April 2015, n. 17, art. 19, comma 4, goes on applying the regulation, except article 13, until each municipality has adapted its own building regulation, which no text dates.",
+   "note": "Errata corrige nel b.u.r. n. 108 del 5 ottobre 1989. Abrogato dall'art. 20, l.r. 20 aprile 2015, n. 17. Ai sensi del comma 4 dell'art. 19, l.r. 20 aprile 2015, n. 17, come modificato dall'art. 9, l.r. 3 maggio 2018, n. 8, le disposizioni di questo regolamento continuano ad applicarsi, ad eccezione dell'art. 13, in quanto compatibili sino all'adeguamento da parte dei Comuni dei propri regolamenti edilizi allo schema di RET e relativi allegati previsti nell'intesa del 20 ottobre 2016 avente ad oggetto: Intesa, ai sensi dell'articolo 8, comma 6, della legge 5 giugno 2003, n. 131, tra il Governo, le Regioni e i Comuni concernente l'adozione del regolamento edilizio-tipo di cui all'articolo 4, comma 1-sexies del decreto del Presidente della Repubblica 6 giugno 2001, n. 380. Testo del r.r. 23/1989 alla data di promulgazione della l.r. 20 aprile 2015, n. 17"
+  },
+  {
+   "target": "regolamento.regionale.puglia:2009-06-30;10",
+   "why": "L.r. 21 March 2023, n. 1, art. 44, comma 2, repeals the regulation from the entry into force of the regulation of its article 12, and no regulation of the Region up to November 2026 is that one.",
+   "note": "Il presente regolamento deve intendersi implicitamente abrogato dal Reg."
   }
  ],
  "provisions": [
@@ -6018,6 +6033,62 @@
   {
    "target": "legge.regionale.lazio:1989-01-03;1",
    "why": "The agency was at work: l.r. 10 August 2016, n. 12, art. 3, comma 5."
+  },
+  {
+   "clause": [
+    "regolamento.regionale.marche:2022-10-27;7",
+    "art38",
+    "c2"
+   ],
+   "why": "The day is that on which the regulation that repeals came into force."
+  },
+  {
+   "clause": [
+    "regolamento.regionale.marche:2022-10-27;6",
+    "art35",
+    "c2"
+   ],
+   "why": "The day is that on which the regulation that repeals came into force."
+  },
+  {
+   "clause": [
+    "regolamento.regionale.marche:2022-06-07;4",
+    "art58",
+    "c13"
+   ],
+   "why": "The day is that on which the regulation that repeals came into force."
+  },
+  {
+   "clause": [
+    "regolamento.regionale.piemonte:2022-12-16;10",
+    "art31",
+    "art31-com1"
+   ],
+   "why": "The day is that on which the regulation that repeals came into force, 1 February 2023. Its article 30, comma 2, keeps the old one for the procedures already begun."
+  },
+  {
+   "clause": [
+    "regolamento.regionale.puglia:2007-12-18;28",
+    "art_17",
+    "com_1"
+   ],
+   "why": "The day is that on which the regulation that repeals was published."
+  },
+  {
+   "clause": [
+    "legge.regionale.puglia:2006-07-10;19",
+    "art_50",
+    "com_2"
+   ],
+   "why": "The regulation that the comma waits for, that of article 64, is r.r. 18 January 2007, n. 4."
+  },
+  {
+   "target": "regolamento.regionale.puglia:2006-10-16;17",
+   "why": "The regulation that the note names is there, and its article 46 repeals this one."
+  },
+  {
+   "target": "regolamento.regionale.liguria:2009-01-30;2",
+   "why": "The provisions that the repeal waited for were approved by the resolution of the Giunta of 9 December 2019, n. 1068, which the note names."
   }
  ]
 }

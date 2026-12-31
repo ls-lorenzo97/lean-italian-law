@@ -180,6 +180,8 @@ import RegionGen.ActRefs.Shard092
 import RegionGen.ActRefs.Shard093
 import RegionGen.ActRefs.Shard094
 import RegionGen.ActRefs.Shard095
+import RegionGen.ActRefs.Shard096
+import RegionGen.ActRefs.Shard097
 import RegionGen.Text.Shard000
 import RegionGen.Text.Shard001
 import RegionGen.Text.Shard002

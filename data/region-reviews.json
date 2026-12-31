@@ -184,6 +184,23 @@
    "verdict": "rejected",
    "note": "Reg. Umbria 5/1984 amends Reg. 1/1984; art. 3 is of the amended regulation, not of the single-article citing act.",
    "context": "- all'art. 3, 6° comma, dopo le parole \" (riferite ad una superficie non superiore a 750 mq.) \", va inserita la seguente frase: \" (Qualora trattasi di piscine i"
+  },
+  {
+   "citing": "regolamento.regionale.piemonte:2022-02-22;1",
+   "part": 0,
+   "article": "Art. 7.",
+   "comma": "1.",
+   "target": "regolamento.regionale.piemonte:2011-10-04;11",
+   "d": [
+    35,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "verdict": "confirmed",
+   "note": "r.r. Piemonte 11/R of 4 October 2011 (cambi alloggio) has 6 articles; there is no art. 35. The words give the date and the title of the forest regulation, r.r. 20 September 2011, n. 8/R: the number is wrong.",
+   "context": "Per la gestione dei materiali MB iscritti al Registro di cui all'articolo 5, localizzati all'interno dei popolamenti forestali, si applica quanto previsto all' "
   }
  ],
  "comma-missing": [
@@ -846,6 +863,106 @@
    "verdict": "rejected",
    "note": "The Umbrian source shows l.r. 34/1981 in its original text, without the commi added by l.r. 26/1982; the comma exists.",
    "context": "Il quarto comma dell'articolo 27 della legge regionale 1 luglio 1981, n. 34, già modificato dall'articolo 8 della legge regionale 31 maggio 1982, n. 26, dal com"
+  },
+  {
+   "citing": "decreto.presidente.provincia.provincia.trento:2005-06-09;14-44/Leg",
+   "part": 0,
+   "article": "Art. 3",
+   "comma": "5.",
+   "target": "decreto.presidente.provincia.provincia.trento:2002-05-13;9-99/Leg",
+   "d": [
+    15,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "d.P.P. 9-99/Leg of 2002, art. 15, in force, has commi 1 to 7 with 4 bis and 4 ter, and no 6 bis or 6 ter: it now applies titolo III bis of d.lgs. 152/2006.",
+   "context": "Resta fermo quanto stabilito dall'articolo 15, commi 6 bis e 6 ter, del decreto del Presidente della Provincia n. 9-99/Leg del 2002 relativamente al rilascio de"
+  },
+  {
+   "citing": "decreto.presidente.provincia.provincia.trento:2005-06-09;14-44/Leg",
+   "part": 0,
+   "article": "Art. 7",
+   "comma": "1.",
+   "target": "decreto.presidente.provincia.provincia.trento:2002-05-13;9-99/Leg",
+   "d": [
+    15,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "d.P.P. 9-99/Leg of 2002, art. 15, in force, has commi 1 to 7 with 4 bis and 4 ter, and no 6 bis: it now applies titolo III bis of d.lgs. 152/2006.",
+   "context": "piano di adeguamento delle discariche per rifiuti non pericolosi, già autorizzate alla data del 27 marzo 2003, è approvato in conformità alle disposizioni dell'"
+  },
+  {
+   "citing": "regolamento.regionale.puglia:2016-07-07;8",
+   "part": 0,
+   "article": "Art. 14",
+   "comma": "3.",
+   "target": "regolamento.regionale.puglia:2014-03-10;3",
+   "d": [
+    11,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "The source's page of r.r. Puglia 3/2014 (training placements, by its title) prints the text of r.r. 4/2014 (Comitati Consultivi Misti), article by article: art. 11 comma 3 of the regulation cited cannot be read there.",
+   "context": "Ai sensi dell’articolo 11 comma 3 del Regolamento Regionale 10 marzo 2014, n. 3, ogni tutor responsabile può seguire contemporaneamente un numero massimo di die"
+  },
+  {
+   "citing": "regolamento.regionale.puglia:2020-08-20;15",
+   "part": 0,
+   "article": "Art. 14",
+   "comma": "8.",
+   "target": "regolamento.regionale.puglia:2020-08-20;15",
+   "d": [
+    4,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    8,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "r.r. Puglia 15/2020, art. 4, has commi 1 to 5; there is no comma 8. The regulation cites itself by its number.",
+   "context": "e quali non siano state specificate la disciplina/le discipline dell’area chirurgica di cui al comma 2 oggetto dell’istanza medesima, come invece previsto dall’"
+  },
+  {
+   "citing": "decreto.presidente.provincia.provincia.trento:2003-10-23;32-153/Leg",
+   "part": 0,
+   "article": "Art. 2",
+   "comma": "1.",
+   "target": "decreto.presidente.giunta.provinciale.provincia.trento:1992-11-17;16-69/Leg",
+   "d": [
+    31,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "d.p.g.p. 16-69/Leg of 1992, art. 31 (Allevamenti), as the Province's Council gives it in force, has commi 1 to 5 and no 2 bis: the birds of prey that may be bred are in comma 3.",
+   "context": "Le autorizzazioni relative a specie di rapace diverse da quelle individuate dall’articolo 31, comma 2 bis, del decreto del Presidente della Giunta provinciale d"
   }
  ]
 }

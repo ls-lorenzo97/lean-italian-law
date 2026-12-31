@@ -294,7 +294,7 @@ def reg(monkeypatch):
                                                          ("provincia.trento", "1988-08-29", "28"): "legge.provinciale.provincia.trento:1988-08-29;28"},
                                     "yn": {("puglia", "1998", "28"): ["legge.regionale.puglia:1998-04-02;28"],
                                            ("toscana", "1999", "3"): ["legge.regionale.toscana:1999-01-01;3"],
-                                           ("provincia.trento", "1988", "28"): ["legge.provinciale.provincia.trento:1988-08-29;28"]}})
+                                           ("provincia.trento", "1988", "28"): ["legge.provinciale.provincia.trento:1988-08-29;28"]}, **RI.regulations(acts)})
     monkeypatch.setattr(RR, "SITE_IDS", {("lazio", "123"): "legge.regionale.lazio:2000-01-01;5",
                                          ("provincia.trento", "760"): "legge.provinciale.provincia.trento:1988-08-29;28"})
 
@@ -769,6 +769,8 @@ def held(reg, monkeypatch):
         monkeypatch.setitem(RR.REG["yn"], (region, day[:4], number), [k])
     for k in (DPR_SICILIA, "regolamento.regionale.sardegna:2012-01-31;13", RR_UMBRIA, DPGP_TRENTO, DPP_TRENTO, RR_VENETO):
         monkeypatch.setitem(RR.REG["acts"], k, None)
+    for name, table in RI.regulations(RR.REG["acts"]).items():
+        monkeypatch.setitem(RR.REG, name, table)
     monkeypatch.setattr(RF, "_REGULATIONS", {})
     monkeypatch.setattr(RF, "_TN_DECREES", {})
     monkeypatch.setattr(RF, "_TN_TITLES", [("legge provinciale sulla scuola 2006", TRENTO + "2006-08-07;5")])
@@ -1317,7 +1319,7 @@ def test_a_repealed_law_whose_note_is_on_a_comma_names_no_repealing_act():
 
 def set_up(monkeypatch):
     """What the runs of the regions set in the tools of the state laws, without a model."""
-    for name in ("HREF_HOOK", "ACT_HOOK", "lead_in", "other_has", "historical", "TAG_COMMA_HOOK", "NAMES_ACT_HOOK", "comma_of", "check", "clean", "extract", "choose_part", "CITING", "IX"):
+    for name in ("HREF_HOOK", "ACT_HOOK", "lead_in", "other_has", "historical", "TAG_COMMA_HOOK", "NAMES_ACT_HOOK", "comma_of", "check", "clean", "extract", "choose_part", "CITING", "IX", "coded_links"):
         monkeypatch.setattr(RR.R, name, getattr(RR.R, name))
     monkeypatch.setattr(RR, "REG", RR.REG)
     monkeypatch.setattr(RR.stix, "load", lambda: {"acts": {}})

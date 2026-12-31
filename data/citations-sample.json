@@ -112,6 +112,7 @@
 {"corpus": "regions", "key": "legge.regionale.puglia:1999-02-11;11~art41~com6-bis->decreto.legislativo:2008-04-09;81~art46~com3", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.valle.d.aosta:2023-12-19;26~art2~com1->decreto.legislativo:2011-06-23;118~art11~com3", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.sardegna:2002-04-22;7~art3~com1->legge.regionale.sardegna:1976-12-10;66~art6", "result": "ok", "reading": "right"},
+{"corpus": "regions", "key": "regolamento.regionale.piemonte:2015-03-09;2~art19~com3->regolamento.regionale.piemonte:2003-07-29;10~art25~com7", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.friuli.venezia.giulia:2011-05-19;6~art22~com1->legge:1991-01-09;9~art15~com2", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.basilicata:2024-12-30;43~art2~com2->regio.decreto:1942-03-16;262~ann2~art2135", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.toscana:2026-12-03;35~art18~com1->decreto.legislativo:2021-11-08;199~art30~com1", "result": "ok", "reading": "right"},
@@ -134,6 +135,7 @@
 {"corpus": "regions", "key": "legge.regionale.puglia:2006-08-09;26~art14~com2->legge:2004-12-30;311~art1~com164", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.toscana:2024-12-31;61~art136~com3->legge.regionale.toscana:2024-12-31;61~art133~com1", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.calabria:1995-03-07;4~art10~com3->legge.regionale.calabria:1985-05-03;26", "result": "ok-act", "reading": "right"},
+{"corpus": "regions", "key": "legge.regionale.piemonte:2004-08-03;19~art18~com3->regolamento.regionale.piemonte:2000-04-14;1", "result": "ok-act", "reading": "right"},
 {"corpus": "regions", "key": "legge.provinciale.provincia.trento:1977-03-21;13~art4~com1->decreto.legislativo:1998-07-25;286~art38", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.toscana:2014-11-10;65~art200~com1->legge.regionale.toscana:2014-11-10;65~art135~com2", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.piemonte:2018-08-01;11~art40~com14->legge.regionale.piemonte:2008-06-25;18~art15~com4", "result": "ok", "reading": "right"},
@@ -171,6 +173,7 @@
 {"corpus": "regions", "key": "regolamento.regionale.campania:2017-09-28;3~art129~com1->regolamento.regionale.campania:2017-09-28;3~art126", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.piemonte:2017-08-03;13~art21~com7->legge.regionale.piemonte:2017-08-03;13~art18", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.sardegna:2018-08-02;28~art6~com6->legge.regionale.sardegna:1994-03-14;12~art8", "result": "ok", "reading": "right"},
+{"corpus": "regions", "key": "regolamento.regionale.piemonte:2019-12-17;10~art9~com6->regolamento.regionale.piemonte:2007-10-29;10~art12~com8", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.puglia:1985-03-08;6~art5~com1->legge.regionale.puglia:1979-02-12;6", "result": "ok-act", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.lazio:2006-04-28;4~art71~com6->legge.regionale.lazio:1998-07-06;24~art27-bis", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "regolamento.regionale.marche:2022-10-27;7~art29~com1->regolamento.regionale.marche:2022-10-27;7~art26", "result": "ok", "reading": "right"},
@@ -195,8 +198,5 @@
 {"corpus": "regions", "key": "legge.provinciale.provincia.trento:1991-12-09;24~art53~com3->legge.provinciale.provincia.trento:1991-12-09;24~art5", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.trentino.alto.adige:2000-07-21;3~art4~com2->legge.regionale.trentino.alto.adige:1993-12-06;22~art4", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.sardegna:1992-08-14;14~art1~com1->legge.regionale.sardegna:1991-07-22;25", "result": "ok-act", "reading": "right"},
-{"corpus": "regions", "key": "legge.regionale.veneto:2012-12-21;47~art7~com2->regio.decreto:1930-10-19;1398~ann1~art29", "result": "ok", "reading": "right"},
-{"corpus": "regions", "key": "legge.regionale.toscana:2015-12-18;79~art5~com6->legge.regionale.toscana:2009-05-08;24~art4~com8", "result": "ok", "reading": "right"},
-{"corpus": "regions", "key": "legge.regionale.friuli.venezia.giulia:2020-11-06;22~art12~com1->legge:2009-05-05;42~art1", "result": "ok", "reading": "right"},
-{"corpus": "regions", "key": "legge.regionale.calabria:2023-10-03;45~art38~com7->decreto.legislativo:2022-08-05;136", "result": "ok-act", "reading": "right"}
+{"corpus": "regions", "key": "legge.regionale.veneto:2012-12-21;47~art7~com2->regio.decreto:1930-10-19;1398~ann1~art29", "result": "ok", "reading": "right"}
 ]}
