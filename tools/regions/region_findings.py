@@ -317,19 +317,39 @@ def own_clause(f: dict) -> bool:
 
 
 OWN_BY_CITING = {}
-# a redirect clause that covers the references of one act only: "I riferimenti contenuti nella l.r.
-# 13/2007 relativi all'Agenzia ... sono da intendersi riferiti ...", "Nella legge regionale n. 14 del
-# 1999, tutti i riferimenti alla legge regionale n. 41 del 1997 sono da intendersi riferiti ..."
-_SCOPE = re.compile(r"\b(?:contenut[oaie]|operat[oaie]|presenti)\s+(?:nelle\s+disposizioni\s+)?(?:della|del|nella|nel)\s+"
-                    r"(?=l\.\s?r\.|legge\s+regionale|presente\s+legge)", re.I)
-_SCOPE_IN = re.compile(r"(?:^|[.;:]\s+)Nella\s+(?=legge\s+regionale|l\.\s?r\.)")
-
-
-# the references of a state act: "I rinvii effettuati dal d.p.r. 235/2001 alle disposizioni della legge
-# 25 agosto 1991 n. 287 devono intendersi riferiti ..." (Piemonte 2006/38): no regional law's
-_OTHER_SCOPE = re.compile(r"\b(?:rinvi[oi]|riferiment[oi])\s+(?:effettuat|contenut|operat|disposti|fatt)[oaie]*\s+"
-                          r"(?:dal|dall['\u2019]|dalla|dai|dagli|nel|nell['\u2019]|nella|nei|negli)\s*"
-                          r"(?:d\.\s?p\.\s?r|d\.\s?lgs|d\.\s?l\.|decreto|codice|legge\s+\d|l\.\s?\d)", re.I)
+# A regional redirect clause covers the references that stand where it says: after the word that agrees with them ("I riferimenti
+# ... contenuti nelle disposizioni della l.r. 6/1999 ... si intendono fatti ...", "Il rinvio disposto dai commi 1 e 3 dell'articolo 53
+# della legge regionale n. 31 del 1998 ..."), not after one that agrees with what they name ("i richiami alle disposizioni contenute
+# nella legge ..."); right after them ("I rinvii interni del decreto ...", "Il rinvio dell'articolo 1, comma 5, della legge regionale 27
+# febbraio 2007, n. 4 alle norme ..."); or ahead of them ("Nella legge regionale n. 14 del 1999, tutti i riferimenti alla legge regionale
+# n. 41 del 1997 ...", "Al comma 3 dell'art. 70 della legge regionale 11 settembre 1991, n. 48, il riferimento all'art. 50 ...")
+_NEL = r"(?:(?:in|nel|nello|nella|nei|negli|nelle)\s+|nell['\u2019\u00b4]\s*)"
+_DAL = r"(?:(?:da|dal|dallo|dalla|dai|dagli|dalle)\s+|dall['\u2019\u00b4]\s*)"
+_DEL = r"(?:(?:del|dello|della|dei|degli|delle)\s+|dell['\u2019\u00b4]\s*)"
+_AL = r"(?:(?:al|allo|alla|ai|agli|alle)\s+|all['\u2019\u00b4]\s*)"
+_OLD = re.compile(r"\b(?:riferiment|rinvi|richiam)([oi])\b(\s+(?:e|ed|o)\s+(?:riferiment|rinvi|richiam)[oi]\b)?", re.I)
+_STAND = {n: re.compile(rf"\b(?:(?:contenut|operat|effettuat|dispost|fatt){n}|{verb})\s+(?={_NEL}|{_DAL})", re.I)
+          for n, verb in (("o", r"presente|si\s+contiene"), ("i", r"presenti|si\s+contengono"),
+                          ("[oi]", r"present[ei]|si\s+conten\w+|(?:citat|richiamat)[oi]"))}
+_RIGHT_AFTER = re.compile(rf",?\s+(?:interni\s+)?(?={_DEL}|{_NEL})", re.I)
+_PART = r"(?:articol[oi]|artt?\.|comm[ai]|letter[ae]|allegat[oi]|tabell[ae]|titol[oi]|cap[oi]|part[ei])"
+_WHOLE = r"(?:tutt[oa]\s+(?:il|la)|inter[oa])\s+"
+_AHEAD = re.compile(rf"(?:^\W*(?:\w{{1,2}}\W+)?|,\s+)((?:{_NEL}(?:{_WHOLE}|ambito\s+{_DEL}|\w+\s+)?(?:legg[ei]\b|[dlr]\.|decreto\b|regolamento\b|testo\b|disposizioni\b|{_PART})"
+                    rf"|{_AL}(?:\w+\s+)?{_PART}).*?),?\s+(?:i|il|gli|ogni|tutti\s+i|qualsiasi|qualunque)\s+$", re.I)
+_MEANT = re.compile(r"\bintend(?:e|ono|ersi)\b|\b(?:ritener|considerar)si\b", re.I)
+_TO = re.compile(rf"\s(?:a\s|{_AL})|,?\s+(?:(?:si|deve|devono|debbono|va|vanno|\u00e8|sono|da|[es]['\u2019])\s*){{1,4}}$", re.I)  # "... n. 26 alle norme di cui": what they name
+_JOIN = r"(?:\s*,\s*(?:(?:ed?|o|nonch[e\u00e9])\s+)?|\s+(?:ed?|o|nonch[e\u00e9])\s+)"
+_PLACES = [(re.compile(p, re.I), re.compile(rf"{_JOIN}(?={p})", re.I)) for p in (_NEL, _DAL, _DEL, _AL)]
+_NEXT = re.compile(r"(?:,?\s+(?:come\s+)?(?:modificat|integrat|sostituit|convertit|abrogat|recepit)[aoie]\b[^,;]*|\s+e\s+successive\s+modific\w+(?:\s+ed?\s+integrazioni)?)?"
+                   rf"{_JOIN}(?:{_DEL})?", re.I)  # "nella l.r. 2/2010, come modificata dalla l.r. 30/1998, e l.r. 12/2010"
+_LAWS = re.compile(r"(?:(?:altr|vigent|predett|suddett|citat)[ei]\s+)?(?:(?P<acts>atti|provvedimenti)|(?P<rules>norme|disposizioni)|leggi|normativ[ae]|ordinamento|regolamenti)\b", re.I)
+_RULES = re.compile(r"\b(?:leggi|regolamenti)\b|\b(?:legislativ|regolamentar|normativ)[ei]\b", re.I)
+_OF_REGION = re.compile(r"\b(?:regional|provincial)[ei]\b|\bdella\s+(?:Regione|Provincia)\b", re.I)
+# "decreto del Presidente della Regione 31 gennaio 2012, n. 13", "decreto del Presidente della Giunta provinciale n. 12-10/Leg. del
+# 1994", "d.p.p. 1 ottobre 2008, n. 42-149/Leg"
+_PRES_DECREE = re.compile(rf"\b(?:decreto\s+del\s+Presidente\s+della\s+(?:Regione|Provincia|Giunta)\b|d\.\s?p\.\s?(?:g\.\s?[pr]|p|reg)\.)[^\d;,]{{0,20}}?"
+                          rf"(?:(?P<d>\d{{1,2}})[°º]?\s+(?P<m>{'|'.join(common.MONTHS)})\s+(?P<y>\d{{4}}),?\s+n\.\s*(?P<n>\d+(?:-\d+)?)(?:/Leg\w*)?"
+                          rf"|n\.\s*(?P<n2>\d+(?:-\d+)?)(?:/Leg\w*\.?)?\s+del\s+(?P<y2>\d{{4}}))", re.I)
 
 
 # A state redirect clause covers a regional law's references when its words cover the laws in
@@ -367,9 +387,10 @@ _REFERENCES = re.compile(r"\b(?:riferiment|rinvi|richiam)[oi]\b|\bfa(?:nno)?\s+r
 _CLAUSES = re.compile(r";\s+|\.\s+(?=[A-Z\u00ab\u201c\"(])|\n\s*(?:[a-z]{1,2}|\d{1,2})\)\s+")
 
 
-def clause_of(t: str, target: str) -> str:
+def clause_of(t: str, target: str, said=None) -> str:
     """The clause of a redirect record's window that names the target (its number and year), the
-    one nearest the reference (200 characters in): the window runs into the clauses around it."""
+    one nearest the reference (200 characters in): the window runs into the clauses around it.
+    With said, a pattern, one that says it when any does."""
     m = re.match(r"[^:]+:(\d{4})[^;]*;([\w-]+)", target or "")
     if not m:
         return t
@@ -377,6 +398,8 @@ def clause_of(t: str, target: str) -> str:
     cuts = [0] + [x.end() for x in _CLAUSES.finditer(t)] + [len(t) + 1]
     found = [(a, b) for a, b in zip(cuts, cuts[1:])
              if re.search(r"(?<![\w.])" + re.escape(num) + r"(?!\w)", t[a:b]) and year in t[a:b]]
+    if said:
+        found = [(a, b) for a, b in found if said.search(t, a, b)] or found
     if not found:
         return t
     # the window starts 200 characters before the reference, or at the comma's start when the
@@ -540,43 +563,127 @@ def region_of_key(key: str):
 
 
 def cure_scope(rec: list):
-    """The acts whose references a redirect clause covers: one act when the clause says so, the
-    acts of its own Region when a regional clause does not (a state clause: None, every act); none
-    when the one act it names is the scope ("ogni riferimento al catasto delle cave contenuto nella
-    l.r. 71/1997": the redirect is to something else than an act) or a state act's references."""
+    """The acts whose references a redirect clause covers. A state clause: state_cure_scope. A regional one: those of the acts it
+    names as the place of the old references, or of its own Region's laws when it speaks of the laws or names no place; none of
+    them ("@...") when the act redirected is the place itself ("ogni riferimento al catasto delle cave contenuto nella l.r.
+    71/1997": the redirect is of something else than an act), only the repealer, or no reference is redirected."""
     key, target, t = rec[0], rec[3], rec[6] or ""
     region = region_of_key(key)
     if region is None:
         return state_cure_scope(rec)  # a state clause (state_redirects)
-    if _OTHER_SCOPE.search(t):
-        return {"@a state act's references"}
     if repealer_named(t, target, region):
         return {"@the repealer, not the act redirected"}
-    m = _SCOPE.search(t) or _SCOPE_IN.search(t)
-    if not m:
-        return InRegion(region)
-    if re.match(r"presente\s+legge", t[m.end():], re.I):
-        return {key}
-    a = region_refs._REG_ACT.match(t, m.end())
-    if not a:
-        return {"@unread scope"}
-    k = _named_key(a, region)
-    if k is not None and k == target:
+    clause = " ".join(clause_of(t, target, _MEANT).split())
+    place = place_of(clause)
+    if place is None:
+        article = re.match(r"\W*(?:l['\u2019\u00b4]\s*|gli\s+)articol", clause, re.I) and not _OLD.search(clause)
+        return {"@not a redirect of references"} if article else InRegion(region)  # "L'articolo 8, comma 47, ... deve intendersi riferito al progetto"
+    again = next(join for first, join in _PLACES if first.match(place))  # "nella l.r. 6/1999 e nel r.r. 4/1998", with one preposition
+    held = [_held_in(words, target, region) for words in again.split(place)]
+    own = {"@no act redirected"} if target == key else {key}
+    for i in reversed(range(len(held))):  # "nella tabella H e nell'art. 50 della legge regionale 1 luglio 1981, n. 34": parts of one act
+        if held[i] == PART:
+            held[i] = held[i + 1] if held[i + 1:] and isinstance(held[i + 1], set) else own
+    if any("@no act redirected" in h for h in held if isinstance(h, set)):
         return {"@no act redirected"}
-    return {k or "@unread scope"}
+    return InRegion(region) if InRegion(region) in held else set().union(*held)
+
+
+def place_of(clause: str):
+    """The words of a regional clause that say where the old references stand, or None."""
+    old = _OLD.search(clause)
+    start = old.end() if old else 0  # a window may begin after "I riferimenti"
+    end = _MEANT.search(clause, start)
+    words = re.sub(r"\([^()]*\)", " ", clause[start:end.start() if end else len(clause)])
+    stand = _STAND["[oi]" if not old or old.group(2) else old.group(1).lower()].search(words) or old and _RIGHT_AFTER.match(words)
+    if stand:
+        return _TO.split(words[stand.end():])[0]
+    ahead = old and _AHEAD.search(re.sub(r"\([^()]*\)", " ", clause[:old.start()]))
+    return ahead.group(1) if ahead else None
+
+
+PART = "a part of an act that other words name"
+
+
+def _held_in(words: str, target, region: str):
+    """The acts that hold the references, as one place names them ("nella l.r. 6/1999", "nel decreto del Presidente della Regione 31
+    gennaio 2012, n. 13"): their keys, "@..." for what is no act of a Region; the acts of the Region ("nelle leggi regionali"); or PART."""
+    words = re.sub(rf"^(?:{_NEL}|{_DAL}|{_DEL}|{_AL})(?:{_WHOLE})?(?:(?:disposizioni|norme)\s+(?:{_DEL}|di\s+)(?=presente|quest|medesim|stess|{_PART}))?", "", words, flags=re.I)
+    at, named = _acts_named(words, target, region)
+    laws = _LAWS.match(words)
+    # "nelle leggi regionali", "nelle disposizioni legislative ... di cui alla l.r. 3/2000", and not "nelle disposizioni della l.r. 6/1999"
+    if laws and (at is None or words[laws.end():at].strip() and (not laws["rules"] or _RULES.search(words[:at]) or _OF_REGION.search(words[:at]))):
+        if re.search(r"\bstatal[ei]\b|\bdello\s+Stato\b", words, re.I) and not _OF_REGION.search(words):
+            return {"@a state act's references"}
+        if laws["acts"] and re.match(r"\s+amministrativi\b", words[laws.end():], re.I) and not _RULES.search(words):
+            return {"@administrative acts"}
+        return InRegion(region)
+    if named:
+        return named
+    if re.search(r"\b(?:medesim|stess)[oa]\b", words, re.I):
+        return {target}  # "nella parte II del medesimo decreto"
+    if re.search(rf"\b(?:presente|quest[oa]|{_PART})(?!\w)", words, re.I):
+        return PART
+    return {"@unread scope"} if re.match(r"(?:decreto|legge|regolamento|codice|testo\s+unico)\b|[dlr]\.", words, re.I) else InRegion(region)
+
+
+def _acts_named(words: str, target, region: str) -> tuple:
+    """Where a place names its first act, and the acts that it names one after the other ("nella l.r. 2/2010 e l.r. 12/2010", and not
+    the last in "nella l.r. 2/2010, come modificata dalla l.r. 30/1998"), as _held_in gives them; (None, None) with no act."""
+    patterns = (region_refs._REG_ACT, region_refs._PROV_ACT, _PRES_DECREE, _TN_NAMED, _ACT)
+    m = min((m for m in (p.search(words) for p in patterns) if m), key=lambda m: m.start(), default=None)
+    at, named = m and m.start(), set()
+    while m:
+        named.add(_act_of(m, words, target, region))
+        after = _NEXT.match(words, m.end())
+        m = after and next((m for m in (p.match(words, after.end()) for p in patterns) if m), None)
+    return at, named or None
+
+
+def _act_of(m, words: str, target, region: str) -> str:
+    """The key of the act that a match of one of the patterns of _acts_named names, or "@..."."""
+    k = when = number = None
+    if m.re is _ACT:
+        aid = _from_match(m)
+        k, when, number = "@a state act's references", str(aid.year), str(aid.number)
+    elif m.re is _PRES_DECREE:
+        when, number = common.date_it(m["d"], m["m"], m["y"]) if m["n"] else m["y2"], m["n"] or m["n2"]
+        k = decree_key(region, when, number)
+    elif m.re is _TN_NAMED:
+        k = trento_named(words, m.start()) if region == "provincia.trento" else None
+    else:
+        when, number = _when_number(m)
+        k = (_named_key(m, region) if m.re is region_refs._PROV_ACT or re.match(region_refs._LAW, m["kind"], re.I)
+             else regulation_key(region, when, number))
+    # the act redirected itself: by its key, or by its number and its year where the words give it no key
+    same = re.match(r"[^:]+:(\d{4})[^;]*;([\w-]+)", target or "") if when and (k or "@")[0] == "@" else None
+    if k and k == target or same and same.groups() == (when[:4], number):
+        return "@no act redirected"
+    return k or "@unread scope"
+
+
+def decree_key(region: str, when: str, number: str):
+    """The decree of the President, or the regulation that it approves, by its number and its year or date."""
+    ks = [k for k in region_refs.REG["acts"] if region_of_key(k) == region
+          and re.match(rf"(?:regolamento|decreto)\.[^:]*:{when}[\d-]*;{number}(?:/|$)", k)]
+    return ks[0] if len(ks) == 1 else None
+
+
+def _when_number(a) -> tuple:
+    """The date, or the year, and the number that a region_refs._REG_ACT match gives."""
+    if a.group("n"):
+        return common.date_it(a.group("d"), a.group("m"), a.group("y")), a.group("n")
+    if a.group("n4"):
+        return common.date_it(a.group("d4"), a.group("m4"), a.group("y4")), a.group("n4")
+    if a.group("n2"):
+        return a.group("y2"), a.group("n2")
+    return region_refs.year4(a.group("y3")), a.group("n3")
 
 
 def _named_key(a, region: str):
     """The regional law a region_refs._REG_ACT match names, in the given Region."""
-    if a.group("n"):
-        date, year, n = common.date_it(a.group("d"), a.group("m"), a.group("y")), a.group("y"), a.group("n")
-    elif a.group("n4"):
-        date, year, n = common.date_it(a.group("d4"), a.group("m4"), a.group("y4")), a.group("y4"), a.group("n4")
-    elif a.group("n2"):
-        date, year, n = None, a.group("y2"), a.group("n2")
-    else:
-        date, year, n = None, region_refs.year4(a.group("y3")), a.group("n3")
-    return region_refs.regional_key(region, date, year, n)
+    when, number = _when_number(a)
+    return region_refs.regional_key(region, when if "-" in when else None, when[:4], number)
 
 
 _REPEALED_BY = re.compile(r"\babrogat[aoie]\s+(?:dall['\u2019]\s*(?:art\.|articolo)\s*\d+\s*(?:,\s*)?(?:della|del)?\s*|dall[ao]\s+|dal\s+|da\s+|con\s+(?:la\s+)?)", re.I)

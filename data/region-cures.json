@@ -1,5 +1,5 @@
 {
- "about": "The saving clauses of regional laws that redirect references to repealed texts, read one by one. The extractor lists a clause for the acts its sentence names; these name none (\"tutti i richiami alle leggi e alle norme regionali abrogate ai sensi del comma 1 si intendono riferiti al presente Testo unico\") or word the redirect in a way it does not read, so a reading attaches each one to what it covers. Same shape as data/state-cures.json; read beside it by tools/regions/region_findings.py. general: the clause holds for every reference to a text that the act in repealed_by repealed. clauses: the clause holds for the references to one target (some articles, some citing acts). note: the reading holds only where the source's note on the repealed text has one of these words (a clause for what one comma repealed). covers: all, none, uncertain; why says so when it is not all. words: the clause, from the source.",
+ "about": "The saving clauses of regional laws that redirect references to repealed texts, read one by one. The extractor lists a clause for the acts its sentence names; these name none (\"tutti i richiami alle leggi e alle norme regionali abrogate ai sensi del comma 1 si intendono riferiti al presente Testo unico\") or word the redirect in a way it does not read, so a reading attaches each one to what it covers. Same shape as data/state-cures.json; read beside it by tools/regions/region_findings.py. general: the clause holds for every reference to a text that the act in repealed_by repealed. clauses: the clause holds for the references to one target (some articles, some citing acts); added marks one that the extractor does not list, or lists for one article only. rows: a reference read by itself, where the clause speaks of a thing that the act set up and not every reference to the act does. note: the reading holds only where the source's note on the repealed text has one of these words (a clause for what one comma repealed). covers: all, none, uncertain; why says so when it is not all. words: the clause, from the source.",
  "general": [
   {
    "repealed_by": "legge.regionale.umbria:2015-04-09;11",
@@ -289,6 +289,464 @@
     "legge.regionale.marche:2008-06-17;14"
    ],
    "words": "I riferimenti contenuti nel comma 1 dell'articolo 5 della legge regionale 17 giugno 2008, n. 14 (Norme per l'edilizia sostenibile) si intendono effettuati agli strumenti della pianificazione urbanistica di cui agli articoli 14 e 16 di questa legge."
+  },
+  {
+   "target": "legge.regionale.marche:2004-04-28;9",
+   "clause": [
+    "legge.regionale.marche:2025-08-07;23",
+    "art25"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "words": "I rinvii contenuti nelle leggi e negli atti amministrativi della Regione ai registri costituiti con la l.r. 9/2004 e con la l.r. 15/2012 si intendono riferiti agli enti iscritti nelle corrispondenti sezioni del Registro unico nazionale del Terzo settore di cui all'articolo 46 del d.lgs. 117/2017."
+  },
+  {
+   "target": "legge.regionale.marche:2012-05-30;15",
+   "clause": [
+    "legge.regionale.marche:2025-08-07;23",
+    "art25"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "words": "I rinvii contenuti nelle leggi e negli atti amministrativi della Regione ai registri costituiti con la l.r. 9/2004 e con la l.r. 15/2012 si intendono riferiti agli enti iscritti nelle corrispondenti sezioni del Registro unico nazionale del Terzo settore di cui all'articolo 46 del d.lgs. 117/2017."
+  },
+  {
+   "target": "legge.regionale.lazio:1992-11-10;44",
+   "clause": [
+    "legge.regionale.lazio:2016-05-25;6",
+    "art_13"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "1",
+   "citing": [
+    "legge.regionale.lazio:1998-07-09;26",
+    "legge.regionale.lazio:2006-10-23;13",
+    "legge.regionale.lazio:2011-03-16;1"
+   ],
+   "words": "Qualsiasi rinvio al Comitato regionale degli utenti e dei consumatori (CRUC) di cui all’articolo 3 della legge regionale 10 novembre 1992, n. 44 (Norme per la tutela dell’utente e del consumatore) e successive modifiche, presente nella normativa regionale si intende riferito al CRCU."
+  },
+  {
+   "target": "legge:1990-08-07;241",
+   "clause": [
+    "legge.regionale.trentino.alto.adige:2014-10-29;10",
+    "art_1"
+   ],
+   "covers": "none",
+   "clause_comma": "1",
+   "words": "i richiami alle disposizioni dei decreti legislativi 27 ottobre 2009, n. 150 e 30 marzo 2001, n. 165 e successive modificazioni contenuti nel decreto debbono intendersi riferiti alle corrispondenti disposizioni delle leggi regionali in materia di ordinamento del personale della Regione ovvero degli enti a ordinamento regionale, ove previste, e quelli alla legge 7 agosto 1990, n. 241 e successive modificazioni debbono intendersi riferiti alle disposizioni regionali ovvero provinciali in materia di procedimento amministrativo, ove previste.",
+   "why": "The references are those contained in \"the decree\", which the comma's first words name: d.lgs. 14 March 2013, n. 33. No regional law's reference is redirected."
+  },
+  {
+   "target": "legge.regionale.liguria:1999-07-30;20",
+   "clause": [
+    "legge.regionale.liguria:2012-08-09;29",
+    "art18"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "2",
+   "articles": [
+    [
+     13,
+     0
+    ]
+   ],
+   "citing": [
+    "legge.regionale.liguria:2010-12-29;23"
+   ],
+   "words": "Qualsiasi rinvio alla Commissione indicata al comma 1 contenuto nella l.r. 20/1999 e successive modificazioni ed integrazioni, in altre leggi, regolamenti o provvedimenti regionali si intende riferito all'ARS."
+  },
+  {
+   "target": "legge.regionale.toscana:2004-07-27;39",
+   "clause": [
+    "legge.regionale.toscana:2011-12-27;68",
+    "art116"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "3",
+   "words": "Le disposizioni della l.r. 39/2004, cui si fa riferimento nelle leggi e negli atti regionali, si intendono riferite alle corrispondenti disposizioni degli articoli da 79 a 82 della presente legge."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1976-11-26;39",
+   "clause": [
+    "legge.provinciale.provincia.trento:2000-09-04;11",
+    "2001-10-17-13-06-35"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "2",
+   "articles": [
+    [
+     76,
+     0
+    ]
+   ],
+   "citing": [
+    "legge.provinciale.provincia.trento:1992-11-13;21"
+   ],
+   "words": "Con l'attivazione dell'archivio provinciale delle imprese agricole i riferimenti della vigente normativa provinciale all'albo degli imprenditori agricoli di cui al titolo III della legge provinciale 26 novembre 1976, n. 39 s'intendono sostituiti con il riferimento all'archivio provinciale delle imprese agricole di cui al capo II della presente legge."
+  },
+  {
+   "target": "legge:1977-12-27;968",
+   "clause": [
+    "legge.provinciale.provincia.trento:1991-12-09;24",
+    "2000-07-21-13-11-22"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "1",
+   "citing": [
+    "legge.provinciale.provincia.trento:1991-12-09;24"
+   ],
+   "words": "I riferimenti contenuti nella presente legge alle disposizioni della legge 27 dicembre 1977, n. 968 devono ritenersi sostituiti con il riferimento alle pertinenti disposizioni della legge 11 febbraio 1992, n. 157."
+  },
+  {
+   "target": "legge.regionale.calabria:2001-09-04;19",
+   "clause": [
+    "legge.regionale.calabria:2017-07-05;29",
+    "art_36"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "1",
+   "articles": [
+    [
+     18,
+     0
+    ],
+    [
+     24,
+     0
+    ],
+    [
+     25,
+     0
+    ],
+    [
+     26,
+     0
+    ],
+    [
+     27,
+     0
+    ]
+   ],
+   "citing_before": "2017-07-05",
+   "words": "I rinvii operati dalle disposizioni vigenti alle norme della l.r. 19/2001 si intendono riferiti alle disposizioni di cui alla medesima, per come modificati dalla presente legge.",
+   "why": "The law that holds the clause repeals articles 17, 18 and 24 to 28 of l.r. 19/2001 (article 35) and puts the matter of five of them into other articles of the same law: 18 into 10, 24 into 11, 25 into 13, 26 into 15 and 27 into 16. No article takes the place of 17 and 28."
+  },
+  {
+   "target": "legge:1991-08-25;287",
+   "clause": [
+    "legge.regionale.liguria:2007-01-02;1",
+    "art154"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "7",
+   "articles": [
+    [
+     3,
+     0
+    ]
+   ],
+   "comma": 4,
+   "citing": [
+    "legge.regionale.liguria:2007-01-02;1"
+   ],
+   "words": "In luogo delle disposizioni di cui all'articolo 3, commi 4 e 5, della l. 287/1991, ove richiamate, si applicano le disposizioni della programmazione comunale di cui all'articolo 55.",
+   "why": "the clause names commi 4 and 5 of article 3, and no reference of this law names comma 5"
+  },
+  {
+   "target": "legge.regionale.emilia.romagna:1997-05-30;15",
+   "clause": [
+    "legge.regionale.emilia.romagna:2021-11-15;15",
+    "art16"
+   ],
+   "covers": "all",
+   "clause_comma": "3",
+   "citing_before": "2021-11-15",
+   "words": "Il rinvio alla legge regionale n. 15 del 1997 in merito all’esercizio delle funzioni amministrative in materia di agricoltura, disposto in altre leggi regionali o regolamenti, si intende riferito alla presente legge."
+  },
+  {
+   "target": "decreto.legislativo:1999-04-13;112",
+   "clause": [
+    "legge.provinciale.provincia.trento:2026-08-07;6",
+    "2026-08-13-16-15-53"
+   ],
+   "covers": "all",
+   "clause_comma": "4",
+   "articles": [
+    [
+     19,
+     0
+    ],
+    [
+     20,
+     0
+    ]
+   ],
+   "citing": [
+    "legge.provinciale.provincia.trento:1979-09-14;7"
+   ],
+   "words": "Alle entrate insolute affidate prima di quest'ultima data continuano ad applicarsi i commi 5 ter e 5 quater dell'articolo 51 della legge provinciale di contabilità 1979, ancorché abrogati; i relativi rinvii agli articoli 19 e 20 del decreto legislativo 13 aprile 1999, n. 112 (Riordino del servizio nazionale della riscossione, in attuazione della delega prevista dalla legge 28 settembre 1998, n. 337), si intendono riferiti al testo degli articoli vigente il 7 agosto 2024."
+  },
+  {
+   "target": "legge:1998-09-28;337",
+   "clause": [
+    "legge.provinciale.provincia.trento:2026-08-07;6",
+    "2026-08-13-16-15-53"
+   ],
+   "covers": "none",
+   "clause_comma": "4",
+   "words": "Alle entrate insolute affidate prima di quest'ultima data continuano ad applicarsi i commi 5 ter e 5 quater dell'articolo 51 della legge provinciale di contabilità 1979, ancorché abrogati; i relativi rinvii agli articoli 19 e 20 del decreto legislativo 13 aprile 1999, n. 112 (Riordino del servizio nazionale della riscossione, in attuazione della delega prevista dalla legge 28 settembre 1998, n. 337), si intendono riferiti al testo degli articoli vigente il 7 agosto 2024.",
+   "why": "The law is named only in the title of d.lgs. 112/1999: no reference to it is redirected."
+  },
+  {
+   "target": "legge:2014-04-07;56",
+   "clause": [
+    "legge.regionale.sardegna:2016-02-04;2",
+    "_bill__akn_article_BtgixU"
+   ],
+   "covers": "none",
+   "clause_comma": "5",
+   "words": "I riferimenti all'articolo 1, comma 33, della legge n. 56 del 2014, contenuti nei commi riportati al primo periodo del presente comma, si intendono fatti all'articolo 28.",
+   "why": "The references are those in the commi of l. 56/2014 that the first sentence applies. No regional law's reference is redirected."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1993-08-27;21",
+   "clause": [
+    "legge.provinciale.provincia.trento:1993-08-27;21",
+    "2000-07-21-13-18-22"
+   ],
+   "covers": "none",
+   "clause_comma": "1",
+   "words": "Ai fini dell'applicazione delle leggi statali di recepimento delle direttive comunitarie in materia di tutela dell'ambiente dagli inquinamenti, i richiami a disposizione di altre leggi statali sostituite nel territorio della Provincia dalle corrispondenti disposizioni del testo unico di cui all'articolo 7 si intendono effettuati a quest'ultimo.",
+   "why": "Article 7 says which consolidated text is meant. The references redirected are those to laws of the State."
+  },
+  {
+   "target": "decreto.legislativo:2004-01-22;42",
+   "clause": [
+    "legge.regionale.friuli.venezia.giulia:2017-07-21;29",
+    "art_30"
+   ],
+   "covers": "none",
+   "clause_comma": "1",
+   "words": "I rinvii alle disposizioni del decreto del Presidente della Repubblica 9 luglio 2010, n. 139 (Regolamento recante procedimento semplificato di autorizzazione per gli interventi di lieve entita' a norma dell'art. 146, comma 9, del decreto legislativo 22 gennaio 2004, n. 42 e successive modificazioni), si intendono riferiti alle corrispondenti disposizioni del decreto del Presidente della Repubblica 31/2017.",
+   "why": "The article is named only in the title of d.P.R. 139/2010, whose references are the ones redirected."
+  },
+  {
+   "target": "legge.regionale.basilicata:2015-11-06;49",
+   "clause": [
+    "legge.regionale.basilicata:2015-11-06;49",
+    "art_5"
+   ],
+   "covers": "none",
+   "clause_comma": "1",
+   "words": "Con decorrenza dalla data di effettivo trasferimento delle funzioni, stabilita nei rispettivi accordi disciplinati dall’art. 4, ogni riferimento alle Province contenuto nella normativa regionale vigente relativamente all’esercizio delle funzioni di cui all’art. 3, si intende fatto alla Regione ovvero agli altri enti successori.",
+   "why": "Article 3 says which functions are meant. The references redirected are those to the Provinces."
+  },
+  {
+   "target": "legge.regionale.marche:2015-04-03;13",
+   "clause": [
+    "legge.regionale.marche:2015-04-03;13",
+    "art6"
+   ],
+   "covers": "none",
+   "clause_comma": "10",
+   "words": "Con decorrenza dalla data di effettivo trasferimento delle funzioni, ogni riferimento alle Province contenuto nella normativa regionale vigente relativamente all’esercizio delle funzioni di cui all’articolo 2, comma 2, si intende fatto alla Regione.",
+   "why": "Article 2 says which functions are meant. The references redirected are those to the Provinces."
+  },
+  {
+   "target": "legge.regionale.marche:2017-02-20;5",
+   "clause": [
+    "legge.regionale.marche:2017-02-20;5",
+    "art7"
+   ],
+   "covers": "none",
+   "clause_comma": "2",
+   "words": "Alla voce: “l.r. n. 45/1998” della colonna: “Normativa di riferimento” relativa alla Materia: “Trasporto pubblico locale e viabilità” di cui all’allegato A della l.r. 13/2015, il riferimento all’articolo 8 si intende fatto a esclusione della disposizione di cui alla lettera m) del comma 2 del medesimo articolo, trattandosi di funzione fondamentale, come tale non ricompresa nel riordino operato con la suddetta legge regionale.",
+   "why": "The article is article 8 of l.r. 45/1998, and the clause says how much of it annex A of l.r. 13/2015 means. No reference is sent elsewhere."
+  },
+  {
+   "target": "legge.regionale.toscana:2017-04-03;16",
+   "clause": [
+    "legge.regionale.toscana:2017-08-02;42",
+    "art2"
+   ],
+   "covers": "none",
+   "clause_comma": "7",
+   "words": "Si applicano le disposizioni dell’articolo 7, commi da 2 a 4, della l.r. 16/2017; il riferimento agli allegati alla suddetta l.r. 16/2017 si intende riferito anche all’allegato A alla presente legge.",
+   "why": "Annex A of l.r. 42/2017 is added to the annexes that article 7 of l.r. 16/2017 speaks of. No reference is sent away from that law."
+  }
+ ],
+ "rows": [
+  {
+   "citing": "regolamento.regionale.marche:2014-09-18;4",
+   "article": "Art. 2",
+   "comma": "3.",
+   "target": "legge.regionale.marche:2012-05-30;15",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "legge.regionale.marche:2025-08-07;23",
+    "art25"
+   ],
+   "verdict": "not covered",
+   "why": "The agreements that article 5 of l.r. 15/2012 and article 13 of l.r. 9/2004 allowed, not the registers."
+  },
+  {
+   "citing": "regolamento.regionale.marche:2014-09-18;4",
+   "article": "Art. 2",
+   "comma": "3.",
+   "target": "legge.regionale.marche:2004-04-28;9",
+   "d": [
+    13,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "legge.regionale.marche:2025-08-07;23",
+    "art25"
+   ],
+   "verdict": "not covered",
+   "why": "The agreements that article 5 of l.r. 15/2012 and article 13 of l.r. 9/2004 allowed, not the registers."
+  },
+  {
+   "citing": "legge.regionale.marche:2014-12-01;32",
+   "article": "Art. 27",
+   "comma": "1.",
+   "target": "legge.regionale.marche:2004-04-28;9",
+   "d": null,
+   "target_comma": null,
+   "clause": [
+    "legge.regionale.marche:2025-08-07;23",
+    "art25"
+   ],
+   "verdict": "not covered",
+   "why": "A fund that finances the two laws, not the registers."
+  },
+  {
+   "citing": "legge.regionale.marche:2014-12-01;32",
+   "article": "Art. 27",
+   "comma": "1.",
+   "target": "legge.regionale.marche:2012-05-30;15",
+   "d": null,
+   "target_comma": null,
+   "clause": [
+    "legge.regionale.marche:2025-08-07;23",
+    "art25"
+   ],
+   "verdict": "not covered",
+   "why": "A fund that finances the two laws, not the registers."
+  },
+  {
+   "citing": "legge.regionale.marche:2017-08-07;27",
+   "article": "Art. 7",
+   "comma": "1.",
+   "target": "legge.regionale.marche:2012-05-30;15",
+   "d": null,
+   "target_comma": null,
+   "clause": [
+    "legge.regionale.marche:2025-08-07;23",
+    "art25"
+   ],
+   "verdict": "not covered",
+   "why": "The organisations that the two laws speak of, not the registers."
+  },
+  {
+   "citing": "legge.regionale.marche:2017-08-07;27",
+   "article": "Art. 7",
+   "comma": "1.",
+   "target": "legge.regionale.marche:2004-04-28;9",
+   "d": null,
+   "target_comma": null,
+   "clause": [
+    "legge.regionale.marche:2025-08-07;23",
+    "art25"
+   ],
+   "verdict": "not covered",
+   "why": "The organisations that the two laws speak of, not the registers."
+  },
+  {
+   "citing": "legge.regionale.emilia.romagna:2001-02-22;5",
+   "article": "Art. 2",
+   "comma": "1.",
+   "target": "legge.regionale.emilia.romagna:1997-05-30;15",
+   "d": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "legge.regionale.emilia.romagna:2021-11-15;15",
+    "art16"
+   ],
+   "verdict": "uncertain",
+   "why": "The clause speaks of the references on the exercise of the functions in agriculture. Article 24 is cited for the staff that the Region sent to the Provinces, and its text was not read."
+  },
+  {
+   "citing": "legge.regionale.emilia.romagna:2001-02-22;5",
+   "article": "Art. 7",
+   "comma": "2.",
+   "target": "legge.regionale.emilia.romagna:1997-05-30;15",
+   "d": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "legge.regionale.emilia.romagna:2021-11-15;15",
+    "art16"
+   ],
+   "verdict": "uncertain",
+   "why": "The clause speaks of the references on the exercise of the functions in agriculture. Article 24 is cited for the staff that the Region sent to the Provinces, and its text was not read."
+  },
+  {
+   "citing": "legge.regionale.emilia.romagna:2015-07-30;13",
+   "article": "Art. 43",
+   "comma": "1.",
+   "target": "legge.regionale.emilia.romagna:1997-05-30;15",
+   "d": null,
+   "target_comma": null,
+   "clause": [
+    "legge.regionale.emilia.romagna:2021-11-15;15",
+    "art16"
+   ],
+   "verdict": "uncertain",
+   "why": "The law is named as one of those that later acts were to amend, and not for a rule on the functions in agriculture."
+  },
+  {
+   "citing": "legge.regionale.toscana:2011-12-27;68",
+   "article": "Art. 111",
+   "comma": "3.",
+   "target": "legge.regionale.toscana:2004-07-27;39",
+   "d": [
+    15,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "legge.regionale.toscana:2011-12-27;68",
+    "art116"
+   ],
+   "verdict": "not covered",
+   "why": "The funds of the year 2011 go on being given under article 15 as it was: no provision of the new law is meant."
   }
  ]
 }

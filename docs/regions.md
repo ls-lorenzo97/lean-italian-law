@@ -458,14 +458,25 @@ its subject and those words are not findings.
   provision follows the notes read for state law (data/state-repeal-reviews.json,
   [state.md](state.md)): three regional references name article 6 of d.P.R. 601/1973, whose repeal
   applies from the first tax period of a relief scheme the note does not date.
-- **probable**, **lapsed**, **cured**: as for state law. A redirect clause ("i rinvii alla l.r.
-  20/2001 contenuti nella presente legge si intendono riferiti ...", "Nella legge regionale 5/2009
-  ogni riferimento ...") cures only the references of the laws it names: the law itself, or the
-  law named after "contenuti nella", "presenti nella", "nella legge regionale". A regional clause
-  that names no scope covers the laws of its own Region; one that covers a state act's references
-  ("i rinvii effettuati dal d.p.r. 235/2001 alla legge 287/1991") or whose only act named is its
-  scope ("ogni riferimento al catasto delle cave contenuto nella l.r. 71/1997") cures no regional
-  reference, and neither does one whose scope names a law not in the index.
+- **probable**, **lapsed**, **cured**: as for state law. A regional redirect clause cures the
+  references that stand where it says, and no others: in the law itself ("i rinvii alla l.r.
+  20/2001 contenuti nella presente legge si intendono riferiti ..."), in the acts that it names
+  ("Nella legge regionale 5/2009 ogni riferimento ..."; "contenuti nella legge regionale n. 12/2011
+  e nel decreto del Presidente della Regione 31 gennaio 2012, n. 13", Sicilia l.r. 8/2016), or in
+  the laws of its own Region, when it speaks of the laws ("contenuti nelle leggi e negli atti
+  amministrativi della Regione") or names no place. The place follows the word that agrees with the
+  references, or the references themselves ("I rinvii interni del decreto del Presidente della Giunta
+  provinciale n. 12-10/Leg. del 1994 ...", Trento l.p. 7/2011), or comes before them ("Al comma 3
+  dell'art. 70 della legge regionale 11 settembre 1991, n. 48, il riferimento ...", Friuli-Venezia
+  Giulia l.r. 64/1991): in "i richiami alle disposizioni contenute nella legge ..." the word agrees
+  with what the references name, and no place is told. A clause cures no regional reference when it
+  speaks of those of state acts ("i rinvii effettuati dal d.p.r. 235/2001 alla legge 287/1991"; "I
+  richiami contenuti nelle predette norme statali", Trento l.p. 5/1995) or only of "atti
+  amministrativi" (Trento l.p. 7/1997), when the only act that it names is the place ("ogni
+  riferimento al catasto delle cave contenuto nella l.r. 71/1997"), when the place is an act that the
+  words do not tell or that is not in the index, and when it redirects no reference ("L'articolo 8,
+  comma 47, della legge regionale n. 48 del 2018, deve intendersi riferito al progetto ...",
+  Sardegna l.r. 20/2019).
   A state clause (the redirects tools/state/refs.py found) cures a regional reference when its
   words cover the laws in general: "Ogni richiamo in disposizioni legislative, regolamentari o
   amministrative vigenti al decreto legislativo 18 aprile 2016, n. 50 ... si intende riferito alle
@@ -502,7 +513,7 @@ its subject and those words are not findings.
   disposizioni del presente testo unico" (Umbria l.r. 11/2015, art. 410). Such a clause names no
   act, so the search for redirect clauses does not find it. Each one was looked for in the laws
   that repealed the targets of the faults and read (data/region-cures.json: 16 general clauses
-  and 7 clauses for one act, with the words and the reason; the reading of a state clause met on
+  and 27 clauses for one act, with the words and the reason; the reading of a state clause met on
   the way, d.lgs. 190/2024, art. 15, on permits for renewable energy, is with the state ones in
   data/state-cures.json). It cures a reference to a text that
   law repealed, in a citing law older than the clause, when its words cover it: one that speaks
@@ -510,7 +521,20 @@ its subject and those words are not findings.
   (Trentino-Alto Adige l.r. 2/2018, art. 338, for art. 337, comma 1). A clause in a law that has
   since been repealed itself cures nothing (Lazio l.r. 25/2001, art. 64: its 291 references stay
   faults or spent), and a clause for one earlier repealing law covers only what that law
-  repealed (Umbria l.r. 12/2015, art. 168).
+  repealed (Umbria l.r. 12/2015, art. 168). Thirteen of the clauses for one act are among those that
+  the search finds: they were read because the rules above do not tell which references their words
+  mean. "I rinvii ... ai registri costituiti con la l.r. 9/2004 e con la l.r. 15/2012" (Marche
+  l.r. 23/2025, art. 25) are those to the registers, so the six references to something else in
+  the two laws were read by themselves, and they stay faults. Nine of the thirteen send away no
+  regional reference to the act that they name: "ogni riferimento alle Province ... relativamente
+  all'esercizio delle funzioni di cui all'art. 3" (Basilicata l.r. 49/2015, art. 5) is not one to
+  article 3. One clause more, Lazio l.r. 6/2016, art. 13, is found for article 3 of l.r. 44/1992 alone;
+  its reading covers the laws that name the committee of that article without the article. A clause
+  can send the references to the same law, as it is after the change: Calabria l.r. 29/2017 repeals
+  seven articles of l.r. 19/2001 and puts the matter of five of them into other articles, and its
+  article 36 covers the references to those five. A clause for one act holds for the laws made after
+  it too, unless its reading says otherwise (Toscana l.r. 69/2011 is one day younger than the clause
+  of l.r. 68/2011, art. 116).
 
 ## Text checks
 

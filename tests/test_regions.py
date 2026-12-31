@@ -741,6 +741,240 @@ def test_a_redirect_clause_that_covers_one_act_only(reg):
     assert "legge.regionale.puglia:2010-01-01;1" not in RF.cure_scope(rec)  # 28/1998 is the repealer only
 
 
+SICILIA, UMBRIA, FRIULI = "legge.regionale.sicilia:", "legge.regionale.umbria:", "legge.regionale.friuli.venezia.giulia:"
+TRENTO, LIGURIA = "legge.provinciale.provincia.trento:", "legge.regionale.liguria:"
+DPR_SICILIA, RR_UMBRIA = "regolamento.regionale.sicilia:2012-01-31;13", "regolamento.regionale.umbria:1998-02-04;4"
+RR_VENETO = "regolamento.regionale.veneto:2018-08-10;4"
+DPGP_TRENTO = "decreto.presidente.giunta.provinciale.provincia.trento:1994-09-30;12-10/Leg"
+DPP_TRENTO = "decreto.presidente.provincia.provincia.trento:2008-10-01;42-149/Leg"
+
+
+@pytest.fixture
+def held(reg, monkeypatch):
+    for k in (SICILIA + "2011-07-12;12", SICILIA + "1969-07-30;29", SICILIA + "2007-02-27;4", UMBRIA + "2010-01-04;2", UMBRIA + "2010-02-16;12",
+              UMBRIA + "1998-07-20;30", UMBRIA + "1998-01-21;4", UMBRIA + "1981-07-01;34", FRIULI + "1991-09-11;48", LIGURIA + "1998-08-20;27",
+              LIGURIA + "1999-12-23;44", LIGURIA + "2014-04-01;7", LIGURIA + "2006-10-04;28", "legge.regionale.toscana:2009-05-22;26",
+              TRENTO + "1993-09-10;26"):
+        region, (day, number) = RI.region_of(k), k.split(":")[1].split(";")
+        monkeypatch.setitem(RR.REG["dn"], (region, day, number), k)
+        monkeypatch.setitem(RR.REG["yn"], (region, day[:4], number), [k])
+    for k in (DPR_SICILIA, "regolamento.regionale.sardegna:2012-01-31;13", RR_UMBRIA, DPGP_TRENTO, DPP_TRENTO, RR_VENETO):
+        monkeypatch.setitem(RR.REG["acts"], k, None)
+    monkeypatch.setattr(RF, "_REGULATIONS", {})
+    monkeypatch.setattr(RF, "_TN_DECREES", {})
+    monkeypatch.setattr(RF, "_TN_TITLES", [("legge provinciale sulla scuola 2006", TRENTO + "2006-08-07;5")])
+
+
+@pytest.mark.parametrize("key, t, target, scope", [
+    # the act named is where the old references stand, and the clause sends them away from something else
+    (SICILIA + "2011-07-12;12", "I riferimenti al Bollettino ufficiale della Regione' e alla Gazzetta ufficiale della Repubblica italiana' "
+     "contenuti nel decreto legislativo 163/2006 devono intendersi riferiti alla Gazzetta ufficiale della Regione siciliana'; nel caso di "
+     "riferimenti ad organi ed istituzioni statali deve farsi riferimento ai corrispondenti organi ed istituzioni regionali.",
+     "decreto.legislativo:2006-04-12;163", {"@no act redirected"}),
+    (TRENTO + "2000-05-16;6", "I riferimenti contenuti nella legge provinciale 10 settembre 1993, n. 26 alle norme di cui è disposta la "
+     "cessazione di efficacia ai sensi del comma 1, sono da intendersi fatti alle corrispondenti norme applicabili ai sensi del comma 2.",
+     TRENTO + "1993-09-10;26", {"@no act redirected"}),
+    ("legge.regionale.sardegna:1979-03-06;7", "I richiami agli articoli del testo unico approvato con decreto del Presidente della "
+     "Repubblica 5 febbraio 1948, n. 26, contenuti nel decreto del Presidente della Repubblica 12 dicembre 1948, n. 1462, si intendono "
+     "riferiti ai corrispondenti articoli del testo unico approvato con decreto del Presidente della Repubblica 30 marzo 1957, n. 361.",
+     "decreto.del.presidente.della.repubblica:1948-12-12;1462", {"@no act redirected"}),
+    ("legge.regionale.sardegna:2004-05-11;6", "II rinvio disposto dai commi 1 e 3 dell\u00b4articolo 53 della legge regionale n. 31 del 1998 "
+     "al decreto del Presidente della Repubblica n. 487 del 1994 è da intendersi riferito anche alle sue successive modificazioni",
+     "legge.regionale.sardegna:1998-11-13;31", {"@no act redirected"}),
+    ("legge.regionale.marche:2023-11-30;19", "I riferimenti contenuti nel comma 1 dell'articolo 5 della legge regionale 17 giugno 2008, "
+     "n. 14 (Norme per l'edilizia sostenibile) si intendono effettuati agli strumenti della pianificazione urbanistica di cui agli articoli "
+     "14 e 16 di questa legge.", "legge.regionale.marche:2008-06-17;14", {"@no act redirected"}),
+    ("legge.regionale.umbria:2015-02-23;4", "I riferimenti normativi al Consiglio regionale contenuti nella l.r. 2/2010 e nella l. 108/1968, "
+     "come recepita dalla legislazione regionale, si intendono effettuati all'Assemblea legislativa dell'Umbria.",
+     "legge:1968-02-17;108", {"@no act redirected"}),
+    (TRENTO + "2011-04-07;7", "I rinvii interni del decreto del Presidente della Giunta provinciale n. 12-10/Leg. del 1994 alle disposizioni "
+     "della legge provinciale sui lavori pubblici si intendono riferiti ai corrispondenti istituti", DPGP_TRENTO, {"@no act redirected"}),
+    # the window of the clause begins after "I riferimenti"
+    ("legge.regionale.marche:2011-05-24;11", "ervizio sistema informativo statistico di cui alla legge regionale 26 aprile 1990, n. 30 "
+     "(Organizzazione amministrativa della Regione), abrogata dalla l.r. 20/2001, contenuti nelle disposizioni della l.r. 6/1999 non "
+     "espressamente modificate dalla presente legge si intendono fatti alla struttura organizzativa regionale competente in materia di "
+     "sistema informativo statistico ai sensi della l.r. 20/2001 suddetta.", "legge.regionale.marche:1999-03-29;6", {"@no act redirected"}),
+    # another clause of the window names the same act
+    ("legge.regionale.marche:2025-07-02;13", "A partire dalla data di cui al comma 1: a) ogni riferimento al catasto delle cave contenuto "
+     "nella l.r. 71/1997 è da intendersi riferito al SIRMAE; b) i commi 2, 3, 3 bis, 3 ter e 4 dell'articolo 23 della l.r. 71/1997 cessano "
+     "di avere applicazione rispetto al catasto delle cave.", "legge.regionale.marche:1997-12-01;71", {"@no act redirected"}),
+    # its own articles
+    (TRENTO + "1982-12-20;28", "In tali casi i riferimenti al Presidente della Giunta provinciale contenuti nel primo comma del presente "
+     "articolo e nel secondo comma dell'articolo 3 si intendono fatti nei confronti dei legali rappresentanti degli enti di cui al presente "
+     "comma.", TRENTO + "1982-12-20;28", {"@no act redirected"}),
+    (TRENTO + "2014-12-30;14", "I rinvii a disposizioni statali contenuti negli articoli 1, 5, commi 4 e 5, 6, commi 4 e 6, e nell'articolo 7 "
+     "s'intendono effettuati al testo vigente alla data di entrata in vigore di questa legge.", TRENTO + "2014-12-30;14",
+     {"@no act redirected"}),
+    ("regolamento.regionale.sicilia:2012-07-18;48", "Tutti i riferimenti contenuti nelle disposizioni del presente articolo al decreto del Presidente della "
+     "Repubblica 3 giugno 1998, n. 252, devono intendersi riferiti alle sue eventuali modifiche, integrazioni e sostituzioni",
+     "decreto.del.presidente.della.repubblica:1998-06-03;252", {"regolamento.regionale.sicilia:2012-07-18;48"}),
+    # the references of the acts it names, and no other's
+    (SICILIA + "2016-05-17;8", "Tutti i riferimenti al decreto legislativo 12 aprile 2006, n. 163 e successive modifiche ed integrazioni, "
+     "contenuti nella legge regionale n. 12/2011 e nel decreto del Presidente della Regione 31 gennaio 2012, n. 13, si intendono riferiti "
+     "alle omologhe disposizioni previste dal decreto legislativo n. 50/2016 e dai relativi provvedimenti di attuazione.",
+     "decreto.legislativo:2006-04-12;163", {SICILIA + "2011-07-12;12", DPR_SICILIA}),
+    (SICILIA + "1971-04-14;11", "Il richiamo all' art. 2 del decreto legge 11 dicembre 1967, n. 1150, convertito nella legge 7 febbraio 1968, "
+     "n. 26, che si contiene nell' art. 4 della legge regionale 30 luglio 1969, n. 29, deve intendersi riferito al primo comma dell' art. 43 "
+     "del decreto legge 15 marzo 1965, n. 124", "legge:1968-02-07;26", {SICILIA + "1969-07-30;29"}),
+    (TRENTO + "2011-04-07;7", "I rinvii interni del decreto del Presidente della Giunta provinciale n. 12-10/Leg. del 1994 alle disposizioni "
+     "della legge provinciale sui lavori pubblici si intendono riferiti ai corrispondenti istituti disciplinati dalla legge provinciale sui "
+     "lavori pubblici come modificata da questa legge.", TRENTO + "1993-09-10;26", {DPGP_TRENTO}),
+    ("legge.regionale.valle.d.aosta:2015-12-11;19", "I rinvii alle disposizioni della parte I del decreto legislativo n. 267/2000 contenuti "
+     "nella parte II del medesimo decreto si intendono riferiti alle corrispondenti disposizioni della normativa regionale vigente.",
+     "decreto.legislativo:2000-08-18;267", {"decreto.legislativo:2000-08-18;267"}),
+    # the references of the laws of the State
+    (TRENTO + "1995-04-18;5", " diversamente disposto dalla presente legge. I richiami contenuti nelle predette norme statali a disposizioni "
+     "di altre leggi statali sostituite nel territorio della Provincia dalle disposizioni della legge provinciale 5 settembre 1991, n. 22 "
+     "(Ordinamento urbanistico e tutela del territorio) e successive modifiche o integrazioni, o di altre leggi provinciali si intendono "
+     "effettuati a queste ultime.", TRENTO + "1991-09-05;22", {"@a state act's references"}),
+    (TRENTO + "1995-04-18;5", "I richiami contenuti nelle leggi dello Stato alla legge provinciale 5 settembre 1991, n. 22 si intendono "
+     "effettuati alla presente legge.", TRENTO + "1991-09-05;22", {"@a state act's references"}),
+    # an act that the words do not tell
+    (TRENTO + "1995-04-18;5", "I richiami contenuti nel d.p.g.p. 20-52 alla legge provinciale 5 settembre 1991, n. 22 si intendono effettuati "
+     "alla presente legge.", TRENTO + "1991-09-05;22", {"@unread scope"}),
+    # those of administrative acts, which no law is
+    (TRENTO + "1997-04-03;7", "I richiami all'articolo 92 della legge provinciale n. 12 del 1983 contenuti in atti amministrativi applicativi "
+     "del medesimo articolo, si intendono riferiti a questo articolo.", TRENTO + "1983-04-29;12", {"@administrative acts"}),
+    # the act is told by its own number, not by one of an article: adapted, as are the next ones on l.r. Umbria 34/1998 and l.p. Trento 22/1991
+    (UMBRIA + "2015-01-21;1", "I riferimenti alla l.r. 34/1998 contenuti nell'articolo 34 della l.r. 30/1998 si intendono effettuati alla presente "
+     "legge.", UMBRIA + "1998-10-14;34", {UMBRIA + "1998-07-20;30"}),
+    # several acts, and an act named in other ways
+    (UMBRIA + "2015-01-21;1", "I riferimenti alla l.r. 34/1998 contenuti nel regolamento regionale 4 febbraio 1998, n. 4, nella l.r. 30/1998 o nella "
+     "legge regionale 4 gennaio 2010, n. 2 (Norme relative alla montagna) e nella l.r. 12/2010 si intendono effettuati alla presente legge.",
+     UMBRIA + "1998-10-14;34", {RR_UMBRIA, UMBRIA + "1998-07-20;30", UMBRIA + "2010-01-04;2", UMBRIA + "2010-02-16;12"}),
+    (UMBRIA + "2015-01-21;1", "I riferimenti alla l.r. 34/1998 contenuti nel r.r. 4/1998, nella l.r. 2/2010, come modificata dalla l.r. 30/1998, e l.r. "
+     "12/2010 si intendono effettuati alla presente legge.", UMBRIA + "1998-10-14;34", {RR_UMBRIA, UMBRIA + "2010-01-04;2", UMBRIA + "2010-02-16;12"}),
+    (TRENTO + "1995-04-18;5", "I richiami alla legge provinciale 5 settembre 1991, n. 22 contenuti nel d.p.p. 1 ottobre 2008, n. 42-149/Leg si "
+     "intendono effettuati alla presente legge.", TRENTO + "1991-09-05;22", {DPP_TRENTO}),
+    # a law of Trento named by its short title: adapted, and no law of Bolzano
+    (TRENTO + "1995-04-18;5", "I richiami alla legge provinciale 5 settembre 1991, n. 22 contenuti nella legge provinciale sulla scuola si intendono "
+     "effettuati alla presente legge.", TRENTO + "1991-09-05;22", {TRENTO + "2006-08-07;5"}),
+    ("legge.provinciale.provincia.bolzano:1995-04-18;5", "I richiami alla legge provinciale 5 settembre 1991, n. 22 contenuti nella legge provinciale sulla "
+     "scuola si intendono effettuati alla presente legge.", "legge.provinciale.provincia.bolzano:1991-09-05;22", {"@unread scope"}),
+    # parts of one act: the act is named after the last
+    (UMBRIA + "1982-05-31;26", "I riferimenti contenuti nella tabella H e nell'art. 50 della legge regionale 1 luglio 1981, n. 34, alla legge "
+     "regionale 3 giugno 1975, n. 40, devono intendersi riferiti alla presente legge.", UMBRIA + "1975-06-03;40", {UMBRIA + "1981-07-01;34"}),
+    # the place right after the word, or ahead of it
+    (SICILIA + "2020-07-20;16", "Il rinvio dell'articolo 1, comma 5, della legge regionale 27 febbraio 2007, n. 4 alle norme in atto in vigore deve "
+     "intendersi riferito a quelle vigenti alla data di entrata in vigore della medesima legge regionale n. 4/2007.", SICILIA + "2007-02-27;4",
+     {"@no act redirected"}),
+    ("legge.regionale.valle.d.aosta:2002-11-13;21", "Ogni riferimento, nel testo della legge regionale n. 3/1993, al \"Pretore\" o alla \"Pretura\" deve "
+     "intendersi effettuato al \"Tribunale ordinario\".", "legge.regionale.valle.d.aosta:1993-01-12;3", {"@no act redirected"}),
+    ("regolamento.regionale.veneto:2025-01-27;5", "Alla lettera b) del comma 1 dell’articolo 4 del regolamento regionale 10 agosto 2018, n. 4 il rinvio "
+     "all’articolo 25 della legge regionale 3 novembre 2017, n. 39 deve intendersi riferito al testo della disposizione come modificata dalla sentenza "
+     "della Corte Costituzionale 7 marzo 2024, n. 67.", "legge.regionale.veneto:2017-11-03;39", {RR_VENETO}),
+    (UMBRIA + "2015-01-21;1", "I riferimenti della l.r. 2/2010 e della l.r. 12/2010 alla l.r. 34/1998 si intendono effettuati alla presente legge.",
+     UMBRIA + "1998-10-14;34", {UMBRIA + "2010-01-04;2", UMBRIA + "2010-02-16;12"}),
+    (FRIULI + "1991-12-27;64", "Al comma 3 dell'art. 70 della legge regionale 11 settembre 1991, n. 48, il riferimento all'art. 50 della legge "
+     "regionale 18 ottobre 1990, n. 50, deve intendersi sostituito con il riferimento all'art. 150 della medesima legge regionale n. 50 del 1990",
+     FRIULI + "1990-10-18;50", {FRIULI + "1991-09-11;48"}),
+    (LIGURIA + "2016-11-30;30", "Nel testo della l.r. 27/1998 e successive modificazioni ed integrazioni ogni riferimento ad Agenzia Liguria Lavoro si "
+     "intende riferito ad ARSEL.", LIGURIA + "1998-08-20;27", {"@no act redirected"}),
+    (LIGURIA + "2015-04-10;15", "In tutto il testo della l.r. 44/1999 e successive modificazioni e integrazioni e della l.r. 7/2014 i riferimenti alle "
+     "province, dove non specificamente indicato nel testo del presente Titolo, si intendono sostituiti dal riferimento alla Regione.",
+     LIGURIA + "2014-04-01;7", {"@no act redirected"}),
+    (LIGURIA + "2014-02-24;2", "c) nel testo della l.r. 28/2006 e successive modificazioni ed integrazioni tutti i riferimenti al Presidente si intendono "
+     "riferiti al Direttore generale.", LIGURIA + "2006-10-04;28", {"@no act redirected"}),
+    ("legge.regionale.toscana:2019-12-30;82", "Nell’ambito della l.r. 26/2009 tutti i riferimenti alla legge 4 febbraio 2005, n. 11 (Norme generali sulla "
+     "partecipazione dell’Italia al processo normativo dell’Unione europea e sulle procedure di esecuzione degli obblighi comunitari) si intendono "
+     "riferimenti alla legge 24 dicembre 2012, n. 234", "legge:2005-02-04;11", {"legge.regionale.toscana:2009-05-22;26"}),
+    ("legge.regionale.toscana:2020-06-16;39", "In osservanza del decreto legislativo 3 luglio 2017, n. 117 (Codice del Terzo settore), il riferimento nella "
+     "presente legge alle organizzazioni di volontariato e alle associazioni di promozione sociale è da intendersi agli enti del Terzo settore",
+     "decreto.legislativo:2017-07-03;117", {"legge.regionale.toscana:2020-06-16;39"}),
+    (UMBRIA + "2015-01-21;1", "Nel secondo comma dell'articolo 3 della l.r. 2/2010, il richiamo alla l.r. 34/1998 deve intendersi riferito alla presente "
+     "legge.", UMBRIA + "1998-10-14;34", {UMBRIA + "2010-01-04;2"}),
+    (UMBRIA + "2015-01-21;1", "In tutta la legge, ogni riferimento alla l.r. 34/1998 è da intendersi riferito alla presente legge.",
+     UMBRIA + "1998-10-14;34", {"@unread scope"}),
+    (UMBRIA + "2015-01-21;1", "A decorrere dal 1° gennaio 2016, nella l.r. 2/2010 qualunque riferimento alla l.r. 34/1998 si intende effettuato alla "
+     "presente legge.", UMBRIA + "1998-10-14;34", {UMBRIA + "2010-01-04;2"}),
+    # "contenuti" agrees with both words
+    (UMBRIA + "2015-01-21;1", "Ogni rinvio e riferimento contenuti nella l.r. 2/2010 alla l.r. 34/1998 si intendono effettuati alla presente legge.",
+     UMBRIA + "1998-10-14;34", {UMBRIA + "2010-01-04;2"}),
+    # no word for a reference, and yet the articles are cited
+    (UMBRIA + "2015-01-21;1", "Gli articoli della l.r. 34/1998 citati nella l.r. 2/2010 si intendono riferiti ai corrispondenti articoli della presente "
+     "legge.", UMBRIA + "1998-10-14;34", {UMBRIA + "2010-01-04;2"}),
+    (UMBRIA + "2015-01-21;1", "I riferimenti alla l.r. 34/1998 contenuti nel testo unico in materia di agricoltura si intendono effettuati alla presente "
+     "legge.", UMBRIA + "1998-10-14;34", {"@unread scope"}),
+    # a rule that is explained, and no reference
+    ("legge.regionale.sardegna:2019-12-06;20", "L'articolo 8, comma 47, della legge regionale n. 48 del 2018, deve intendersi riferito al "
+     "progetto \"RigenerAzione urbana\" attivato nel quartiere Sant'Elia di Cagliari", "legge.regionale.sardegna:2018-12-28;48",
+     {"@not a redirect of references"}),
+])
+def test_a_regional_clause_covers_the_references_that_stand_where_it_says(held, key, t, target, scope):
+    assert RF.cure_scope([key, "art1", "c1", target, None, None, t]) == scope
+
+
+@pytest.mark.parametrize("key, t, target", [
+    ("legge.regionale.emilia.romagna:2021-11-15;15", "Il rinvio alla legge regionale n. 15 del 1997 in merito all’esercizio delle funzioni "
+     "amministrative in materia di agricoltura, disposto in altre leggi regionali o regolamenti, si intende riferito alla presente legge.",
+     "legge.regionale.emilia.romagna:1997-05-30;15"),
+    ("legge.regionale.emilia.romagna:2023-04-13;3", "I rinvii contenuti nelle leggi e negli atti amministrativi della Regione alla legge "
+     "regionale n. 12 del 2005 e alla legge regionale n. 34 del 2002 si intendono riferiti al d.lgs. 117/2017 e alla presente legge.",
+     "legge.regionale.emilia.romagna:2002-12-09;34"),
+    ("legge.regionale.friuli.venezia.giulia:1997-11-12;34", "il richiamo, contenuto in leggi statali o regionali, delle categorie degli "
+     "interventi di recupero del patrimonio edilizio esistente secondo le definizioni previste dall'articolo 31 della legge 5 agosto 1978, "
+     "n. 457, si intende riferito alle definizioni di cui al presente capo.\".", "legge:1978-08-05;457"),
+    ("legge.regionale.sardegna:1998-11-13;31", "I rinvii alle disposizioni del decreto del Presidente della Repubblica 10 gennaio 1957, n. 3, "
+     "contenuti nell'ordinamento del personale regionale, devono intendersi riferiti al testo vigente del medesimo decreto.",
+     "decreto.del.presidente.della.repubblica:1957-01-10;3"),
+    (TRENTO + "2016-12-29;19", "Dalla medesima data i richiami al decreto del Presidente della Giunta provinciale n. 24-42/Leg del 2000 "
+     "presenti nella normativa provinciale si intendono riferiti alla predetta deliberazione della Giunta provinciale.",
+     "decreto.presidente.giunta.provinciale.provincia.trento:2000-09-25;24-42/Leg"),
+    ("legge.regionale.umbria:2008-12-16;20", "Dall'abrogazione di cui al comma 1, ogni rinvio all'articolo 15 della L.R. n. 34/1998, operato "
+     "da norme regionali, si intende riferito alla presente legge.", "legge.regionale.umbria:1998-10-14;34"),
+    ("legge.regionale.umbria:2015-01-21;1", "Le normative, contenute anche nei piani approvati ai sensi del d.lgs. 152/2006, che fanno rinvio "
+     "alla legge regionale 2 settembre 1974, n. 53 (Prime norme di politica urbanistica), alla l.r. 31/1997 ed alla l.r. 11/2005, comprese "
+     "quelle che riguardano gli interventi nelle zone agricole, nonché quelle che fanno rinvio alle leggi regionali abrogate al Titolo IX, "
+     "devono intendersi riferite alle corrispondenti disposizioni del presente TU.", "legge.regionale.umbria:1974-09-02;53"),
+    ("legge.regionale.umbria:2015-04-09;12", "Ogni rinvio effettuato da leggi regionali e da altri atti, normativi o amministrativi a norme "
+     "abrogate dalla abroganda l.r. 16/2014 deve intendersi riferito, ove compatibili, alle corrispondenti disposizioni del presente "
+     "Titolo.", "legge.regionale.umbria:2014-08-07;16"),
+    ("legge.regionale.umbria:2010-02-16;12", "Ogni rinvio e riferimento alle disposizioni della l.r. 34/1998, contenuto in atti amministrativi, "
+     "regolamenti e leggi regionali, si intende riferito alla presente legge.", "legge.regionale.umbria:1998-10-14;34"),
+    (UMBRIA + "2010-02-16;12", "I riferimenti alla l.r. 34/1998 contenuti negli atti amministrativi e normativi della Regione si intendono effettuati "
+     "alla presente legge.", UMBRIA + "1998-10-14;34"),
+    (UMBRIA + "2010-02-16;12", "I riferimenti alla l.r. 34/1998 contenuti in leggi dello Stato e della Regione si intendono effettuati alla presente "
+     "legge.", UMBRIA + "1998-10-14;34"),
+    (UMBRIA + "2010-02-16;12", "Gli articoli della l.r. 34/1998 citati nelle leggi regionali si intendono riferiti ai corrispondenti articoli della "
+     "presente legge.", UMBRIA + "1998-10-14;34"),
+    (TRENTO + "2003-03-28;4", "i riferimenti della vigente normativa provinciale all'albo degli imprenditori agricoli di cui al titolo III della legge "
+     "provinciale 26 novembre 1976, n. 39 s'intendono sostituiti con il riferimento all'archivio provinciale delle imprese agricole",
+     TRENTO + "1976-11-26;39"),
+    # the words after "si intendono" tell the new act, and no place
+    (UMBRIA + "2010-02-16;12", "I riferimenti alla l.r. 34/1998 si intendono effettuati ai principi contenuti nella l.r. 2/2010.",
+     UMBRIA + "1998-10-14;34"),
+    # a day, and no place
+    (UMBRIA + "2010-02-16;12", "Alla data di cui all'articolo 5 della l.r. 2/2010, i riferimenti alla l.r. 34/1998 si intendono effettuati alla presente "
+     "legge.", UMBRIA + "1998-10-14;34"),
+    # a case, and no place
+    ("legge.regionale.umbria:2010-02-16;12", "Nei casi di cui all'articolo 5 i riferimenti alla l.r. 34/1998 si intendono effettuati alla "
+     "presente legge.", "legge.regionale.umbria:1998-10-14;34"),
+    # an article is repealed, and the references to it are redirected (Basilicata 2021/13, art. 14, without its first words)
+    (UMBRIA + "2015-01-21;1", "L'articolo 2 della l.r. 34/1998 è abrogato e ogni richiamo alla Conferenza di cui all'articolo 2 della l.r. 34/1998 si intende "
+     "riferito al Consiglio delle Autonomie Locali.", UMBRIA + "1998-10-14;34"),
+    # the provisions that stand in the old act are not where the references stand
+    ("legge.regionale.umbria:2015-01-21;1", "I richiami alle disposizioni contenute nella legge regionale 2 settembre 1974, n. 53, si "
+     "intendono riferiti alla presente legge.", "legge.regionale.umbria:1974-09-02;53"),
+])
+def test_a_regional_clause_that_speaks_of_the_laws_covers_those_of_its_region(held, key, t, target):
+    assert RF.cure_scope([key, "art1", "c1", target, None, None, t]) == RF.InRegion(RF.region_of_key(key))
+
+
+@pytest.mark.parametrize("t", ["I rinvii alla l.r. 34/1998 %s nella l.r. 2/2010 si intendono effettuati alla presente legge." % w
+                               for w in ("contenuti", "operati", "effettuati", "disposti", "fatti", "presenti", "che si contengono")]
+                         + ["Il rinvio alla l.r. 34/1998 %s nella l.r. 2/2010 si intende effettuato alla presente legge." % w
+                            for w in ("contenuto", "operato", "effettuato", "disposto", "fatto", "presente", "che si contiene")])
+def test_each_word_that_says_where_the_old_references_stand(held, t):
+    assert RF.cure_scope([UMBRIA + "2015-01-21;1", "art1", "c1", UMBRIA + "1998-10-14;34", None, None, t]) == {UMBRIA + "2010-01-04;2"}
+
+
+@pytest.mark.parametrize("place", ["nell'articolo 5", "nell'art. 5", "negli artt. 5 e 6", "nel comma 2", "nella lettera a)", "nell'allegato A", "nella tabella B",
+                                   "nel titolo II", "nel capo I", "nella parte II"])
+def test_a_part_that_names_no_act_is_one_of_the_clause_s_own_act(held, place):
+    t = f"I rinvii alla l.r. 34/1998 contenuti {place} si intendono effettuati alla presente legge."
+    assert RF.cure_scope([UMBRIA + "2015-01-21;1", "art1", "c1", UMBRIA + "1998-10-14;34", None, None, t]) == {UMBRIA + "2015-01-21;1"}
+
+
 @pytest.mark.parametrize("t, target, scope", [
     ("Ogni richiamo in disposizioni legislative, regolamentari o amministrative vigenti al decreto legislativo 18 aprile 2016, "
      "n. 50, o al codice dei contratti pubblici vigente alla data di entrata in vigore del codice, si intende riferito alle "
