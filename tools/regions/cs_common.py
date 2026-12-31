@@ -9,6 +9,7 @@ turn a page's text into the common regional model (docs/regions.md; the same sha
 tools/state/parse.py): articles with designation, heading and commi, references as the source
 marks them, repeal stubs flagged.
 """
+import copy
 import datetime as dt
 import gzip
 import hashlib
@@ -328,11 +329,13 @@ def join_blocks(blocks: list):
 # articles and commi
 
 _LAT = "|".join(sorted(LATIN, key=len, reverse=True))
-# "Art. 1", "Art. 16 bis", "Articolo 3-ter.", "ART. 2 -", "Art.1", "Articolo unico"
+# "Art. 1", "Art. 16 bis", "Articolo 3-ter.", "ART. 2 -", "Art.1", "Articolo unico", "Art. 7 quater1 (9)", "Art. 83.septies"
 ART_HEAD = re.compile(
-    rf"^\s*(?:\[\s*)?(?:Art(?:icolo|\s*\.|\s))\s*(\d+(?:[\s\-]*(?:{_LAT})\b)?(?:\.\d+)?|unico|UNICO)"
+    rf"^\s*(?:\[\s*)?(?:A\s?rt(?:icolo|\s*\.|\s))\s*(\d+(?:[\s.\-]*(?:{_LAT})(?:\.?\s?\d+(?=\s*(?:\(|$))|\b))?(?:\.\d+)?|unico|UNICO)"
     r"\s*[\.\-–—:]?\s*", re.I)
-COMMA_HEAD = re.compile(rf"^\s*(?:\[\s*)?(\d+)(?:[\s\-]*({_LAT}))?\s*\.(?:\s+|(?=[A-Z«\"“(]))", re.I)
+# one head for several articles, whose text the source leaves out: "Art. 1 - Art. 4", "Art. 20. - 28", "Art. 1. - 2. (Omissis)."
+SEVERAL = re.compile(r"^\s*(?:\[\s*)?Art\s*\.?\s*(\d+)\s*\.?\s*[-–—]\s*(?:Art\s*\.?\s*)?(\d+)\s*\.?\s*(\(.*)?$", re.I | re.S)
+COMMA_HEAD = re.compile(rf"^\s*(?:\[\s*)?(\d+)(?:[\s\-]*({_LAT}))?\s*\.(?!\s?(?:{_LAT})\b)(?:\s+|(?=[A-Z«\"“(]))", re.I)  # "8.bis." is not 8
 
 
 def desig_of(label: str):
@@ -347,9 +350,15 @@ def art_head(text: str):
     m = ART_HEAD.match(text)
     if not m:
         return None
-    label = re.sub(r"\s+", " ", m.group(1)).strip()
+    label = re.sub(r"(?<=[a-z])\.?\s?(?=\d+$)", ".", re.sub(r"\s*\.\s*(?=[a-z])|\s+", " ", m.group(1), flags=re.I).strip())
     rest = text[m.end():].strip()
     return label, rest
+
+
+def several(text: str):
+    """(first number, last number, the words after them) for a head of several articles, else None."""
+    m = SEVERAL.match(text)
+    return (int(m[1]), int(m[2]), (m[3] or "").strip()) if m and int(m[1]) < int(m[2]) else None
 
 
 def _quote_balance(t: str) -> int:
@@ -405,6 +414,87 @@ def _comes_after(n: tuple, seen: set) -> bool:
     return any(x[0] == n[0] - 1 for x in seen) if not n[1] else (n[0], n[1] - 1) in seen or n[1] == 2 and (n[0], 0) in seen
 
 
+# the number of a comma with the signs that stand between it and its text: "6.[ Il direttore", "1[. Alle", "3.. Il", "8.bis. Nel", "4bis) Gli",
+# "5 bis - I", "5 La", "2, Le", "“2 bis. L'Unità"
+_SIGNS = re.compile(rf"([\s\[\]“]*)(\d{{1,3}}|[lI])([\s.\-]*(?i:(?:ter|quater|quinquies|sexies|septies|octies|novies)\s+decies|{_LAT})\b)?"
+                    r"([\s.,:;)\[\]*…–\-\u2060]{0,6})(?=[A-ZÀ-Ý«“\"(\ue000])")
+_SENTENCE = re.compile(r"(?<!\bn\.)(?<!\bnn\.)(?<!\bart\.)(?<!\bartt\.)(?<!\blett\.)(?<=[.;)\]»”\"])\s*$", re.I)
+_GOES_ON = re.compile(r"(?:[:,]|\b(?:articol[oi]|comm[ai]|artt?\.|\w{1,3}))\s*$", re.I)
+_NOTE_SIGNS = re.compile("(?:\\s*(?:\\(\\s*)?\ue000\\w+\ue001)+\\s*$")  # the marks of the notes in a page of Puglia
+_LETTER = re.compile(r"\s*(“?)(?=[a-z](?:\s(?:bis|ter|quater))?\))")
+_PUTS_IN = re.compile(rf"\b(?:{common._NEW_TEXT}|costituit)\w*[^\n]*(?:\bseguent[ei]\b|:)\W*$", re.I)
+_BROUGHT_IN = re.compile(r"([\s\[]*(\d{1,3})\.\s+)il comma \2 è sostituito dal seguente\s*:\s*“\2\.\s*", re.I)
+
+
+def _with_head(b: dict, head: str, end: int) -> dict:
+    """The block with another head in the place of the first signs of its text, up to end."""
+    move = len(head) - end
+    return {**b, "t": head + b["t"][end:], "r": [[s + move, e + move, h] for s, e, h in b["r"] if s >= end]}
+
+
+def _with_point(b: dict, m) -> dict:
+    """The block with ". " after the number of its comma, and after that the brackets that stood round the number."""
+    latin = re.sub(r"(?<=[a-z])\s+(?=[a-z])", "", re.sub(r"^[\s\-]*\.[\s.\-]*", " ", m[3] or ""), flags=re.I)
+    number = ("1" if m[2] in "lI" else m[2]) + latin.rstrip()
+    return _with_head(b, number + ". " + "".join(x for x in m[1] + m[4] if x in "[]*"), m.end())
+
+
+def _puts_in(line: str) -> bool:
+    """A line that ends with the words that put a text into another act ("è aggiunto il seguente:"), or begins with such a text."""
+    line = _NOTE_SIGNS.sub("", line)
+    return bool(re.match(r"\s*[“«\"]", line) or _PUTS_IN.search(line))
+
+
+def with_points(blocks: list) -> list:
+    """The blocks where the number of a comma has the point that the source lost or put among other signs. A number with no point ("5 La
+    commissione", "2, Le amministrazioni", "4bis) Gli archivi", and "l. La Regione" for the first) is a comma's where it comes right
+    after the last one, outside a quotation, begins a sentence, and the next number with a point comes right after it; where no number
+    follows, a line of a table or of a list is told by its few words or by a number out of place. A comma that another act put in may keep
+    the mark that opened it there ("“2 bis. L'Unità"), or the words ("2. il comma 2 è sostituito dal seguente: “2. Le"): they go, and so does
+    the mark before a letter that comes after another ("“b) somministrare")."""
+    blocks = [_with_head(b, m[1], m.end()) if (m := _BROUGHT_IN.match(b["t"])) and common.quote_marks(b["t"])[0] > 0 else b for b in blocks]
+    blocks = [_with_head(b, "", m.end()) if (m := _LETTER.match(b["t"])) and m[1] and (a := _LETTER.match(before["t"])) and not a[1]
+              and not _puts_in(before["t"]) else b for before, b in zip([{"t": ""}] + blocks, blocks)]
+    signed = [_with_point(b, m) if (m := _SIGNS.match(b["t"])) and m[2] not in "lI" and "." in (m[3] or "") + m[4] and "“" not in m[1]
+              and not COMMA_HEAD.match(b["t"]) else b for b in blocks]
+    own, seen = _comma_heads([{**b, "t": b["t"] + " "} if _NUMBER_ALONE.match(b["t"]) else b for b in signed]), set()
+    for i in list(own):  # "9.ter." is a comma's where "9 bis" is there, and not where the text puts it into another act
+        n = _comma_number(own[i])[:2]
+        if n[1] and signed[i] is not blocks[i] and "." in _SIGNS.match(blocks[i]["t"])[3] and not _comes_after(n, seen):
+            del own[i]
+        else:
+            seen.add(n)
+    blocks = [signed[i] if i in own else b for i, b in enumerate(blocks)]
+    out, last, start, run, marks, listed = list(blocks), (0, 0), 0, {}, (0, 0, 0), False
+    for i, b in enumerate(blocks + [None]):
+        h = b and (own.get(i) or run and COMMA_HEAD.match(b["t"]))
+        n = _comma_number(h) if h else (0, 0, True)
+        follows = not n[2] and _comes_after(n[:2], {last})
+        if b is None or i in own or follows:
+            if run and (not listed if b is None else follows):
+                out[:] = [_with_point(x, run[j]) if j in run else x for j, x in enumerate(out)]
+                if b is not None and i not in own:  # it was hidden by a quotation that one of them opens and does not close
+                    return with_points(out)
+            if b is None:
+                break
+            last, start, run, marks, listed = last if n[2] else n[:2], i, {}, (0, 0, 0), False
+        elif (m := _SIGNS.match(b["t"])) and (m[2] not in "lI" or m[3] or i < 4 and "." in m[4]) and b["t"][m.end()] not in "«“\"(":
+            n = (1 if m[2] in "lI" else int(m[2]), LATIN[re.sub(r"[\s.\-]", "", m[3].lower())] if m[3] else 0)
+            before, left, signs = _NOTE_SIGNS.sub("", blocks[i - 1]["t"]), "“" in m[1], m[4].strip(" [")
+            begins = n == (1, 0) and i < 4 or (not _GOES_ON.search(before) if m[3] and not left else _SENTENCE.search(before))  # after the heading
+            quoted = left and any(_puts_in(x["t"]) for x in blocks[start:i])
+            if marks[0] + marks[1] <= 0 and _comes_after(n, {last}) and begins and not quoted and (
+                    m[3] or m[2] in "lI" or signs in ("", ",") and m[4] or left and signs == "."):
+                last, start, run[i] = n, i + left, m
+                listed = (listed or not m[3] and len(b["t"]) < 40 and b["t"].rstrip()[-1:] != ":" or n == (1, 0) and i > 0 and not _SENTENCE.search(blocks[i - 1]["t"])
+                          or m[2] == "I" and any(re.match(r"\s*II\b", x["t"]) for x in blocks))
+                b = {**b, "t": b["t"][m.end():]}
+            elif not (left or m[3]):
+                listed = True
+        marks = tuple(x + y for x, y in zip(marks, common.quote_marks(b["t"])))
+    return out
+
+
 def _join_numbers(blocks: list) -> list:
     """The blocks with a comma number alone on its line ("2.") put before the text it numbers; one
     that the next number follows, or nothing, is an empty comma. It is a comma's where the number
@@ -438,7 +528,7 @@ def split_commi(blocks: list) -> list:
     ("2.", "2 bis.") starts a comma; other blocks (lettere, continuation) join the current one.
     An article whose blocks carry no numbers keeps one comma per block (older laws).
     Numbers inside an open quotation (« ... ») belong to quoted text and do not split."""
-    blocks = _join_numbers(blocks)
+    blocks = _join_numbers(with_points(blocks))
     numbered = any(COMMA_HEAD.match(b["t"]) for b in blocks)
     commi = []
     if not numbered:
@@ -535,22 +625,76 @@ def text_part(blocks: list, heading: str = "", eid: str = "text") -> dict:
     return a
 
 
-def bracketed(a: dict, notes: list = (), opened: bool = False) -> None:
+_AFTER_A_BRACKET = re.compile("(?:[\\s.,;:()\\d\\[\\]]|\ue000\\w+\ue001)*")  # a point, or the mark of a note, or a bracket too many: "] .", "] (3)", "] 9", "]["
+_ARTICLE_GONE = re.compile(r"\b(?:articolo|legge|regolamento)\b[^.]{0,120}?\b(?:abrogat|soppress[oa]\b)", re.I)
+_COMMA_GONE = re.compile(r"\bcomma\b[^.]{0,120}?\b(?:abrogat|soppresso\b)", re.I)
+_A_PIECE = re.compile(r"\W*(?:(?:il|la|le|i|gli)\s+|l['’])?(?:\w+\s+)?(?:parol|period|letter|numer|punt[oi]\b|incis|rubric|alinea)", re.I)  # what a note tells of
+
+
+def in_brackets(texts: list, told: list, opened: bool = False, gone: bool = False) -> list:
+    """For each text of an article whether it stands in square brackets from its first sign to its last. A bracket that opens a line goes
+    on over the texts after it. One that is never closed is a sign of a formula, or its other half was lost: it goes to a later "]" that
+    another half took ("in [dieci anni", in a text before; "2. [Alla legge", a comma read inside another); to the end where it opens the
+    article and gone (a note says that the article was repealed); or else it holds the text that it opens, and no other, where told says
+    that a note tells of its repeal. opened: a bracket is open before the first text."""
+    pairs, open_ = [], [(0, -1)] if opened and texts else []
+    for i, t in enumerate(texts):
+        for m in re.finditer(r"[\[\]]", t):
+            if m[0] == "[":
+                open_.append((i, m.start()))
+            elif open_:
+                pairs.append((open_.pop(), (i, m.start())))
+
+    def before(i, j):  # what stands before a bracket on its line, and in its text
+        return texts[i][:max(j, 0)].split("\n")[-1].strip(" ["), texts[i][:max(j, 0)].strip(" \n[")
+    closed = [p for p in pairs if p[0][0] == p[1][0] or not before(*p[0])[0]]
+    for o in open_:
+        if not before(*o)[1]:
+            lost = [end for start, end in pairs if start > o and (start[0] != end[0] and before(*start)[0] or re.fullmatch(r"\d+\.", before(*start)[0]))
+                    and _AFTER_A_BRACKET.fullmatch(texts[end[0]], end[1] + 1)]
+            if lost:
+                closed.append((o, lost[-1]))
+            elif o[1] < 0 or gone and not any(t.strip() for t in texts[:o[0]]):
+                closed.append((o, (len(texts), 0)))
+            elif told[o[0]]:
+                closed.append((o, (o[0], len(texts[o[0]]))))
+    out = []
+    for i, t in enumerate(texts):
+        at, outside = 0, []
+        for (a, x), (b, y) in sorted(closed):
+            if a <= i <= b:
+                x, y = x if a == i else 0, y + 1 if b == i else len(t)
+                outside.append(t[at:max(x, at)])
+                at = max(at, y)
+        out.append(bool(t.strip() and outside) and not outside[0].strip() and all(_AFTER_A_BRACKET.fullmatch(x) for x in (*outside, t[at:])))
+    return out
+
+
+def _closed_too_early(texts: list) -> bool:
+    """Whether the texts stand between a "[" and a "]", with one more between them that closes the first too early: a note on them tells
+    whether the brackets hold it all."""
+    text = "\n".join(texts).strip()
+    return text.startswith("[") and text.count("]") > text.count("[") and bool(_AFTER_A_BRACKET.fullmatch(text, text.rfind("]")))
+
+
+def bracketed(a: dict, notes: list = (), opened: bool = False, act_gone: bool = False) -> None:
     """Some banche dati keep repealed text in square brackets, with a note ("Articolo soppresso
     dalla l.r. 5/2010, art. 11"): a comma wholly in brackets is repealed, and so is an article
     whose every comma is, or an article left without text whose note says it is gone. notes are
-    the article's notes (they are not stored here: apply_notes does that)."""
-    depth = 1 if opened else 0
-    for c in a["c"]:
-        t = c["t"].strip()
-        start_in = depth > 0 or t.startswith("[")
-        depth += t.count("[") - t.count("]")
-        if t and start_in and (t.endswith("]") or depth > 0):
+    the article's notes (they are not stored here: apply_notes does that). act_gone: a note says
+    that the act itself was repealed."""
+    first = next((i for i, c in enumerate(a["c"]) if c["t"].strip()), len(a["c"]))
+    own = [*a.get("notes", []), *(n for c in a["c"][:first] for n in c.get("notes", []))]  # those on the article, or on a paragraph with no text before it
+    gone = act_gone or any(_ARTICLE_GONE.search(n) for n in own)
+    told = [gone or any(GONE.search(n) and not _A_PIECE.match(n) for n in (*own, *c.get("notes", []))) for c in a["c"]]
+    within = in_brackets([c["t"] for c in a["c"]], told, opened, gone)
+    whole = gone and _closed_too_early([c["t"] for c in a["c"]])
+    for c, inside in zip(a["c"], within):
+        said = [n for n in c.get("notes", []) if (_COMMA_GONE if c["t"].strip() else GONE).search(n)]
+        if inside or whole or said and (not c["t"].strip() or _closed_too_early([c["t"]])):
             c["x"] = True
-        elif not t and any(GONE.search(n) for n in c.get("notes", [])):
-            c["x"] = True
-        depth = max(depth, 0)
     gone = [n for n in notes if GONE.search(n)]
+    gone = [n for n in gone if not _A_PIECE.match(n)] or gone  # "Lettera abrogata dall'articolo 1 ...": of another law than the article
     texts = [c for c in a["c"] if c["t"].strip()]
     if not texts and gone:
         a["x"] = True
@@ -567,16 +711,23 @@ FORMULA = re.compile(
     r"|[ÈE]['’]?\s+fatto\s+obbligo|Data\s+(?:a|in)\s+[A-Z]|Formula\s+Finale)", re.I)
 
 
-NOTES_HEAD = re.compile(r"^\W*(?:Note|NOTE|Nota|NOTA|Note redazionali|Note all'articolo \S+)\s*:?\s*$")
-NOTE_ITEM = re.compile(r"^\((\d+[a-z]?|[a-z])\)\s*(.+)$", re.S)
-_MARK = re.compile(r"\s?\((\d+[a-z]?|[a-z])\)(?=\s|$|[.;,:\]\)»”\"])")
+NOTES_HEAD = re.compile(r"^\W*(?:Note|NOTE|Nota|NOTA|note(?=\s*:)|Note redazionali|Note all'articolo \S+)\s*:?\s*$")
+_PUBLISHED = re.compile(r"^\(1\)\s*Pubblicat[ao]\s+su", re.I)  # the first note of a law of Lazio, which may go on in a line of its own
+# the mark of a note: "1", "1a"; put between two others, "1a.1", "2b1", "3.1.1", "3aa", "7 bis"; one for two notes, "2-3"
+MARK_ID = r"\d{1,3}(?:[.\-]\d{1,3}|[a-z]{1,4}(?![a-z])\d*)*(?:\s(?:bis|ter|quater))?"
+NOTE_ITEM = re.compile(rf"^\(({MARK_ID}|[a-z])\)\s*(.+)$", re.S)
+_ALONE = re.compile(rf"\(({MARK_ID}|[a-z])\)")
+_MARK = re.compile(rf"\s?\(({MARK_ID}|[a-z])\)(?=\s|$|[.;,:(\]\)»”\"])")
+_MARKS_AT_THE_END = re.compile(rf"(?:\s*\({MARK_ID}\))+\s*$")
 GONE = re.compile(r"\b(?:abrogat|soppress|illegittimit[àa] costituzionale|cessat[oa] di avere (?:efficacia|vigore))", re.I)
 
 
 def notes_start(blocks: list) -> int:
-    """Where the notes at the end of a page start: a "Note" line, or else a closing run of
-    paragraphs that all open with a note number, from "(1)"; len(blocks) if there are none."""
+    """Where the notes at the end of a page start: a "Note" line, a line "(1) Pubblicata sul ...", or
+    else a closing run of paragraphs that all open with a note number, from "(1)"; len(blocks) if
+    there are none."""
     i = next((i for i, b in enumerate(blocks) if NOTES_HEAD.match(b["t"])), None)
+    i = next((i for i, b in enumerate(blocks) if _PUBLISHED.match(b["t"])), None) if i is None else i
     if i is not None:
         return i
     start = len(blocks)
@@ -601,8 +752,10 @@ def notes_after(blocks: list) -> dict:
         if m:
             cur = m.group(1)
             out[cur] = (out[cur] + "\n" + m.group(2).strip()) if cur in out else m.group(2).strip()
+        elif alone := _ALONE.fullmatch(b["t"].strip()):  # the note is in the next lines
+            cur = alone.group(1)
         elif cur:
-            out[cur] += "\n" + b["t"]
+            out[cur] = out[cur] + "\n" + b["t"] if cur in out else b["t"]
         else:  # text under "Note:" with no number: a note on the whole act
             out[""] = (out.get("", "") + "\n" + b["t"]).strip()
     return out
@@ -699,7 +852,7 @@ def apply_notes(arts: list, notes: dict, mark=None) -> None:
                 every += used
         if own:
             a["notes"] = list(dict.fromkeys(a.get("notes", []) + [notes[n] for n in own]))
-        if every and not a.get("x"):
+        if every:  # an article in brackets is marked already, without the note that says who repealed it
             bracketed(a, [notes[n] for n in dict.fromkeys(every)], a.get("_open", False))
 
 
@@ -725,26 +878,51 @@ def _index_like(blocks, heads, upto) -> bool:
 _INDEX = re.compile(r"^\W*(?:s\s*o\s*m\s*m\s*a\s*r\s*i\s*o|i\s*n\s*d\s*i\s*c\s*e)\W*$", re.I)
 
 
-def _skip_index(blocks: list, numbers: list) -> list:
-    """numbers without those of an index: the heads after a line "Sommario" or "Indice", up to the
-    first of them again, with no numbered comma among them."""
-    i = next((i for i, n in enumerate(numbers) if n), 0)
-    j = next((j for j in range(i + 1, len(numbers)) if numbers[j] == numbers[i]), 0)
-    if not j or not any(_INDEX.match(b["t"]) for b in blocks[:i]) or any(COMMA_HEAD.match(b["t"]) for b in blocks[i:j]):
-        return numbers
-    return [None] * j + numbers[j:]
+def _skip_index(blocks: list, heading_cls) -> tuple:
+    """The number of each block that is a head, without those of an index, and the numbers of that index: the
+    lines of any length after a line "Sommario" or "Indice" that name an article, up to the first of them
+    again ("Art. 1, comma 2 ..." goes on with it), with no numbered comma among them."""
+    numbers = [_number_of_head(b, heading_cls) for b in blocks]
+    k = next((k for k, b in enumerate(blocks) if _INDEX.match(b["t"])), None)
+    if k is None or any(numbers[:k]):
+        return numbers, set()
+    lines = [_number_of_head(b, heading_cls, True) for b in blocks]
+    i = next((i for i in range(k, len(lines)) if lines[i]), 0)
+    j = next((j for j in range(i + 1, len(lines)) if lines[j] == lines[i]), 0)
+    while j and lines[j + 1:j + 2] == [lines[i]]:
+        j += 1
+    if not j or any(COMMA_HEAD.match(b["t"]) for b in blocks[i:j]):
+        return numbers, set()
+    return [None] * j + numbers[j:], {n for n in lines[i:j] if n}
 
 
-def _cut_structure(body: list) -> tuple:
+def _come_again(numbers: list, heads: list, i: int) -> bool:
+    """More than a third of the articles so far come again from block i on: what a page holds of the articles of its
+    index (the pages of a long law share them), and not an article or two printed twice."""
+    seen = {numbers[h[0]] for h in heads}
+    return 3 * len(seen & set(numbers[i:])) > len(seen)
+
+
+_A_SUM = re.compile(r"\d\.\d{3}\b|[€£]|\beuro\b", re.I)
+
+
+def cut_structure(body: list) -> tuple:
     """Split off the headings of the next Capo/Titolo/Sezione that close an article's body:
-    (body, heading blocks)."""
+    (body, heading blocks). The parts of an accounting text are no headings: they come after a colon,
+    or with their sums ("ENTRATA", "TITOLO I", "Entrate proprie", "L. 9.900.000")."""
     for j, b in enumerate(body):
         if STRUCT.match(b["t"]) and all(len(x["t"]) < 400 and not COMMA_HEAD.match(x["t"]) for x in body[j:]):
+            if j and body[j - 1]["t"].rstrip().endswith(":") or any(_A_SUM.search(x["t"]) for x in body[j:]):
+                break
             return body[:j], body[j:]
     return body, []
 
 
 STRUCT_GONE = re.compile(r"\b(?:titolo|capo|sezione|parte|libro)\b[^.;]{0,160}?\b(?:abrogat|soppress)", re.I)
+
+
+# "Articolo abrogato per effetto dell'abrogazione dell'intero Capo IV della presente legge come previsto dall'articolo 1 ..."
+_WITH_ITS_CHAPTER = re.compile(r"\bper\s+effetto\s+dell['’]\s*abrogazione\s+dell['’]\s*intero\s+(?:titolo|capo)\b", re.I)
 
 
 _LEVEL = {"libro": 0, "parte": 1, "titolo": 2, "capo": 3, "sezione": 4}
@@ -768,7 +946,7 @@ def gone_structures(arts: list, notes: dict, mark=None) -> list:
         heads = [i for i, b in enumerate(after) if STRUCT.match(b["t"])]
         for j, i in enumerate(heads):
             seg = after[i:heads[j + 1] if j + 1 < len(heads) else len(after)]
-            nums = [m.group(1) for b in seg[:2] for m in mark.finditer(b["t"]) if m.group(1) in notes]
+            nums = [m.group(1) for b in seg for m in mark.finditer(b["t"]) if m.group(1) in notes]
             inline = [NOTE_ITEM.match(b["t"]).group(2) for b in seg[1:] if NOTE_ITEM.match(b["t"])]
             gone = [notes[n] for n in nums if STRUCT_GONE.search(notes[n])] + \
                 [t for t in inline if STRUCT_GONE.search(t)]
@@ -782,7 +960,8 @@ def gone_structures(arts: list, notes: dict, mark=None) -> list:
                 continue
             for b in arts[k + 1:]:
                 b["x"] = True
-                b.setdefault("note", note)
+                if not b.get("note") or _WITH_ITS_CHAPTER.search(b["note"]):
+                    b["note"] = note
                 b["notes"] = list(dict.fromkeys(b.get("notes", []) + [note]))
                 if any(STRUCT.match(x["t"]) and _level(x["t"]) <= lv for x in b.get("_after") or []):
                     break
@@ -799,38 +978,73 @@ NOTE_LIKE = re.compile(
 OMISSIS = re.compile(r"^\W*omissis\W*(?:\(\d+[a-z]?\)\W*)*$", re.I)
 
 
+def _before_a_note(blocks: list, marks: set) -> bool:
+    """After the blocks comes a note with one of these marks, and no comma before it."""
+    for b in blocks:
+        m = NOTE_ITEM.match(b["t"])
+        if m and m.group(1) in marks or COMMA_HEAD.match(b["t"]):
+            return bool(m)
+    return False
+
+
 def _inline_notes(head: str, body: list) -> tuple:
     """Notes printed inside an article, after the text they annotate ("(1) Articolo abrogato
     dall'articolo 1, comma 47 della legge regionale 29 dicembre 2018, n. 60."): a paragraph that
     opens with a marker already seen in the article, or, closing the article, one that reads as
-    an editorial note although its marker is missing from the text.
+    an editorial note although its marker is missing from the text. So is what stands between two notes
+    whose marks both come before the first: a note with no marker in the text, or more of the first.
     (body without them, {"1": text}, [notes with no marker in the text])."""
     seen = {m.group(1) for m in _MARK.finditer(head)}
     keep, notes, orphans = [], {}, []
+    k, others = None, set()  # the marker of the last note, and the other ones that came before it
     for i, b in enumerate(body):
         m = NOTE_ITEM.match(b["t"])
         if m and m.group(1) in seen:
-            k = m.group(1)
+            k, others = m.group(1), seen - {m.group(1)}
             notes[k] = (notes[k] + "\n" + m.group(2).strip()) if k in notes else m.group(2).strip()
             continue
-        if m and NOTE_LIKE.match(m.group(2)) and all(NOTE_ITEM.match(x["t"]) for x in body[i:]):
+        between = _before_a_note(body[i:], others)
+        if m and NOTE_LIKE.match(m.group(2)) and (between or all(NOTE_ITEM.match(x["t"]) for x in body[i:])):
             orphans.append(m.group(2).strip())
+            continue
+        if between:
+            notes[k] += "\n" + b["t"].strip()
             continue
         seen.update(x.group(1) for x in _MARK.finditer(b["t"]))
         keep.append(b)
     return keep, notes, orphans
 
 
-def _number_of_head(b: dict, heading_cls) -> tuple:
-    """The number of the article that a block is the head of, None for another block."""
+def _number_of_head(b: dict, heading_cls, any_length=False) -> tuple:
+    """The number of the article that a block is the head of, None for another block: the first of several. A line
+    that begins with "art." in small letters goes on with the text before it, unless its number is all it has."""
     h = art_head(b["t"])
     if not h:
         return None
     label, rest = h
-    short = len(rest) <= 3 or re.match(r"^[\(\[«“\"].*[\)\]»”\"]\.?$", rest) \
+    quoted = re.match(r"^[\(\[«“\"].*[\)\]»”\"]\.?$", rest)
+    if rest and not quoted and re.match(r"\W*art", b["t"]):
+        return None
+    short = any_length or len(rest) <= 3 or quoted or several(b["t"]) \
         or (len(rest) < 300 and not re.search(r"[.;:]\s*$", rest) and not COMMA_HEAD.match(rest)) \
         or b["cls"] in heading_cls
     return (0, 0, 0, 0) if label.lower() == "unico" else short and desig_of(label) and tuple(desig_of(label)) or None
+
+
+_HEAD_NUMBER = re.compile(rf"\W*(\d{{1,3}})\s*\.?\s*(?:\({MARK_ID}\)\s*)*")
+
+
+def _with_its_word(blocks: list, numbers: list) -> tuple:
+    """The blocks and the numbers of their heads, with "Art." before a line that is only the number of the one article
+    that lacks between two heads ("255", between "Art. 254" and "Art. 256")."""
+    blocks, numbers = list(blocks), list(numbers)
+    heads = [i for i, n in enumerate(numbers) if n]
+    for i, j in zip(heads, heads[1:]):
+        lost = numbers[i][0] + 1
+        k = next((k for k in range(i + 1, j) if (m := _HEAD_NUMBER.fullmatch(blocks[k]["t"])) and int(m.group(1)) == lost), None)
+        if k and numbers[j][0] == lost + 1:
+            blocks[k], numbers[k] = {**blocks[k], "t": "Art. " + re.sub(r"^\D+", "", blocks[k]["t"]).strip()}, (lost, 0, 0, 0)
+    return blocks, numbers
 
 
 def _fills_gap(hidden: list, last: int, following: int) -> bool:
@@ -844,23 +1058,43 @@ def _fills_gap(hidden: list, last: int, following: int) -> bool:
 _RULE = re.compile(r"\b(?:è|sono|si|sarà|saranno|viene|vengono|deve|devono|può|possono|(?:sostituit|abrogat|aggiunt|inserit|soppress)[oaie]"
                    r"|omissis)\b|\b(?:e|puo|sara)['’](?!\w)", re.I)
 _POINT = re.compile(r"^\W*(?:[a-z]{1,2}\s?\)|[A-Z]\s?[)–-]\s|1\s+[A-ZÀ-Ý])")  # "a) i comuni", "A - Fascia protetta", "1 Requisiti"
-_HEAD_MARK = re.compile(r"^\(\d[\da-z.]*\)$")
+
+
+# "lettera a)", "lettere a) e b)", "numero 4)": brackets that close nothing
+_LETTERS = re.compile(r"\b(lett(?:er[ae]|\.)|numer[oi]|punt[oi])(?:\s*(?:,|e|ed|o)?\s*\b(?:[a-z]{1,2}|\d{1,2})(?:[\s.]?(?:bis|ter|quater))?\))+", re.I)
+
+
+def _bracketed_lines(lines: list) -> int:
+    """How many lines, from the first, are the text in round brackets that begins with it, where its bracket closes
+    at the end of a line; 0 where it closes before that, or not before a numbered comma."""
+    text = ""
+    for n, line in enumerate(lines, 1):
+        text = f"{text} {line.strip()}".strip()
+        if n > 1 and (COMMA_HEAD.match(line) or len(text) > 1000):
+            return 0
+        depth, words = 0, _LETTERS.sub(r"\1", _NOTE_SIGNS.sub("", _MARKS_AT_THE_END.sub("", text)))
+        for i, ch in enumerate(words):
+            depth += (ch == "(") - (ch == ")")
+            if not depth:
+                return 0 if words[i + 1:].strip(" .") else n
+    return 0
 
 
 def heading_lines(heading: str, body: list) -> int:
-    """How many blocks between "Art. N" and comma 1 are the heading, or go on with it, where the
-    source breaks it on more lines: all of them, when they are in brackets from the first to the
-    last ("(Modifiche all'articolo 13", "della l.r. 25/1996)"), or are short, with no list and none
+    """How many blocks between "Art. N" and the text are the heading, or go on with it, where the
+    source breaks it on more lines: those in brackets from the first to the last ("(Modifiche
+    all'articolo 13", "della l.r. 25/1996)"), or, before comma 1, short lines with no list and none
     of the words of a rule ("La l.r. 2/1990 è abrogata."). None, where the number and the heading of
     the next article are among them ("255", "(Capitoli)")."""
+    first = [heading] if heading else []
+    if (whole := _bracketed_lines(first + [b["t"] for b in body])) > 1:
+        return whole - len(first)
     n = next((i for i, b in enumerate(body) if _number_of_block(b)), 0)
     text = " ".join(b["t"].strip() for b in body[:n])
     if not n or not re.match(r"^\s*\[?\s*1\s*\.", body[n]["t"]) or OMISSIS.match(text) or NOTE_ITEM.match(text) \
             or not re.match(r"(?!\W*giurisprudenza).*[^\W\d_]{2}", text, re.I) or any(ART_HEAD.match(b["t"]) for b in body[:n]) \
             or re.search(r"^\W*\d+\W*\n\s*\(", "\n".join(b["t"] for b in body[:n]), re.M):
         return 0
-    if (not heading or _HEAD_MARK.match(heading)) and re.match(r"^\(.*\)\.?$", text) and text.count("(") == text.count(")"):
-        return n
     rule = len(text) >= 400 or _RULE.search(text) or any(b["t"].rstrip().endswith((":", ";")) or _POINT.match(b["t"]) for b in body[:n])
     return 0 if rule or text.endswith(",") else n
 
@@ -873,9 +1107,10 @@ def articles_from_blocks(blocks: list, heading_cls=(), cut_formula=True) -> tupl
     text, or of the law where common.own_numbers says it of a comma, or where with those that follow
     it fills a gap of three or more in the heads outside. A head that skips numbers is of
     a quoted text with no opening mark, where the number that follows the last head's comes later
-    and before its own next."""
+    and before its own next, or where the law's index does not have it."""
     heads = []
-    numbers = _skip_index(blocks, [_number_of_head(b, heading_cls) for b in blocks])
+    numbers, index = _skip_index(blocks, heading_cls)
+    blocks, numbers = _with_its_word(blocks, numbers)
     prev = first = held = quoted = None
     quote, i = 0, -1
     while i + 1 < len(blocks) or held and (held[1] or quote > 0):
@@ -892,16 +1127,16 @@ def articles_from_blocks(blocks: list, heading_cls=(), cut_formula=True) -> tupl
                 held = (i, other) if not held or other and not held[1] else held
             quoted = d[0]
         elif d:
-            if heads and d <= prev and (d == first or len(heads) >= 3) and _index_like(blocks, heads, i):
+            if heads and d <= prev and (d == first or len(heads) >= 3) and _index_like(blocks, heads, i) and _come_again(numbers, heads, i):
                 heads, prev, held = [], None, None  # the heads so far were an index ("Indice": one line per article)
             if prev is None or d > prev:
                 after = prev and d > following and [n for n in numbers[i + 1:] if n in (following, (d[0] + 1, 0, 0, 0))]
-                if after and after[0] == following:
+                if after and after[0] == following or prev and d > following and index and d not in index:
                     continue
                 if not heads:
                     first = d
                 heads.append((i, *art_head(b["t"])))
-                prev, quote, held = d, 0, None
+                prev, quote, held = (several(b["t"])[1], 0, 0, 0) if several(b["t"]) else d, 0, None
                 continue
         if heads and (quote > 0 or not art_head(b["t"])):  # quotations matter inside articles only
             quote += _quote_balance(b["t"])                # (a title, an index line may leave one open)
@@ -913,17 +1148,30 @@ def articles_from_blocks(blocks: list, heading_cls=(), cut_formula=True) -> tupl
     arts = []
     for k, (i, label, rest) in enumerate(heads):
         end = heads[k + 1][0] if k + 1 < len(heads) else len(blocks)
-        body, after = _cut_structure(blocks[i + 1:end])
+        body, after = cut_structure(blocks[i + 1:end])
         head_t = blocks[i]["t"]
+        many = several(head_t)
+        if many:
+            words = [{**blocks[i], "t": many[2]}] if many[2] else []
+            for n in range(many[0], many[1] + 1):
+                a = article(str(n), f"Art. {n}", "", copy.deepcopy(words + body))
+                if head_t.lstrip().startswith("["):
+                    a["_open"] = True
+                    bracketed(a, [], True)
+                arts.append(a)
+            if after:
+                arts[-1]["_after"] = after
+            continue
         printed_m = ART_HEAD.match(head_t)
         printed = head_t[:printed_m.end()].strip().lstrip("[ ").rstrip("-–—:").strip()
         opened = head_t.lstrip().startswith("[") and head_t.count("[") > head_t.count("]")
         heading = rest.lstrip("] ").strip() if head_t.lstrip().startswith("[") else rest
-        mk = re.search(r"(?:\s*\(\d+\))+\s*$", heading)
-        if mk and not re.match(r"^\(\d+\)$", heading[:mk.start()].strip() or "x"):
+        mk = _MARKS_AT_THE_END.search(heading)
+        if mk:
             printed += " " + mk.group(0).strip()  # note markers on the head: notes on the article
             heading = heading[:mk.start()].strip()
-        if not heading and body and not OMISSIS.match(body[0]["t"]) \
+        body = with_points(body)
+        if not heading and body and not OMISSIS.match(body[0]["t"]) and not COMMA_HEAD.match(body[0]["t"].lstrip("«“")) \
                 and (re.match(r"^[\(\[«“].*[\)\]»”]\.?$", body[0]["t"])
                      or (heading_cls and body[0]["cls"] in heading_cls)):
             heading = body[0]["t"]
@@ -937,11 +1185,11 @@ def articles_from_blocks(blocks: list, heading_cls=(), cut_formula=True) -> tupl
         more = heading_lines(heading, body)
         heading = " ".join([heading, *(b["t"].strip() for b in body[:more])]).strip()
         body = body[more:]
-        mk = re.search(r"(?:\s*\(\d+\))+\s*$", heading)
+        mk = _MARKS_AT_THE_END.search(heading)
         if mk and heading[:mk.start()].strip():
             printed += " " + mk.group(0).strip()
             heading = heading[:mk.start()].strip()
-        if re.match(r"^\(.*\)\.?$", heading) and heading.count("(") == 1 and not re.match(r"^\(\d+\)$", heading):
+        if re.match(r"^\(.*\)\.?$", heading) and heading.count("(") == 1 and not _MARKS_AT_THE_END.match(heading):
             heading = heading.strip(".")[1:-1].strip()
         elif re.match(r"^\[[^\[\]]*\]\.?$", heading):
             heading = heading.strip(".")[1:-1].strip()  # "[Rubrica]": the heading of a repealed article

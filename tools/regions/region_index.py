@@ -111,9 +111,15 @@ _REPEALED_BY = re.compile(r"(?<!\bha\s)abrogat\w*\s*,?\s*(?:(?:l['’]\s*)?artic
                           r"(?:dall['’]|(?:con|da|dal|dalla|dai|dagli|ai\s+sensi|per\s+effetto\s+d\w+(?!['’\s]*abrogazione))(?=\W|l\.))", re.I)
 
 
+# "La Corte Costituzionale con sentenza n. 68/2011 ha dichiarato l'illegittimità ...", "Articolo dichiarato costituzionalmente illegittimo ..."
+_ANNULLED = re.compile(r"(?:\bLa\s+Corte\s+costituzionale|(?-i:Articolo|Comma|Legge|Regolamento)\s+dichiarat[oa])\b"
+                       r"(?:[^.;]|\.(?!\s+(?-i:[A-Z])))*?(?:illegittim|incostituzional)", re.I)
+
+
 def repeal_part(note: str) -> str:
     """The part of a long note that says who repealed ("Articolo prima sostituito con ..., ed ora
-    abrogato con l.r. 6 dicembre 2017, n. 68, art. 12."): the index keeps 160 characters."""
+    abrogato con l.r. 6 dicembre 2017, n. 68, art. 12."), or else that the Constitutional Court
+    annulled the text: the index keeps 160 characters."""
     # the last "abrogato con / da / dall'articolo", not an "abrogate" inside a quoted title ("è stata
     # abrogata dall'articolo 3 della legge regionale 5 dicembre 2005, n. 21 "Riordino normativo ed
     # abrogazione espressa di leggi tacitamente abrogate ...")
@@ -123,7 +129,8 @@ def repeal_part(note: str) -> str:
             or list(re.finditer(r"abrogat(?!iv)|\babrogazione\s+da:", t, re.I)))  # not "fermi restando gli effetti abrogativi"
     if len(note or "") > 150 and hits:
         return note[max(0, hits[-1].start() - 30):]
-    return note
+    rulings = list(_ANNULLED.finditer(t)) if len(t) > 150 else []
+    return note[rulings[-1].start():] if rulings else note
 
 
 # the notes of the regions hold several statements, on the law, the article and its parts: "Legge abrogata dalla l.r. 13/99,
@@ -410,12 +417,13 @@ def sardegna_repeals(a: dict) -> dict:
 def repeal_reviews() -> tuple:
     """What a reading of the repealing acts found (data/region-repeal-reviews.json): the laws that were repealed, {key: note},
     also where the repeal leaves some articles or waits for an event, with "" for a law that stands whatever its note says; and
-    the articles that were repealed while their source keeps the text, {key: {(number, suffix): note}}."""
+    the articles that were repealed while their source keeps the text, {key: {(number, suffix): note}}, or their commi, with the
+    number and the rank of the comma after those of the article."""
     with open(REPEAL_REVIEWS, encoding="utf-8") as f:
         doc = json.load(f)
     articles = defaultdict(dict)
     for r in doc["articles"]:
-        articles[r["target"]][tuple(r["article"])] = r["note"]
+        articles[r["target"]].update({(*r["article"], *c): r["note"] for c in r.get("commas", [[]])})
     whole = {r["target"]: r["note"] for kind in ("whole", "partial", "conditional") for r in doc[kind]}
     return {**whole, **{r["target"]: "" for r in doc["stands"]}}, dict(articles)
 

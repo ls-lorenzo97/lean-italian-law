@@ -133,8 +133,8 @@ def parse_law(raw: bytes, lid: int) -> dict:
     date = C.it_date(meta.get("Data", "")) or ""
     number = meta.get("Numero della legge", "")
     pub = C.it_date(meta.get("Data BUR", "")) or ""
-    marks = re.findall(r"\((\d+)\)", re.search(r"((?:\s*\(\d+\))*)\s*$", title).group(1))
-    title = re.sub(r"(?:\s*\(\d+\))+\s*$", "", title)
+    marks = MARK.findall(MARKS_AT_THE_END.search(title)[0])
+    title = MARKS_AT_THE_END.sub("", title)
     body = C.find(doc, tag="div", id="contenuto_legge")
     parts = []
     note = ""
@@ -146,14 +146,19 @@ def parse_law(raw: bytes, lid: int) -> dict:
             C.drop(f)
         blocks = [b for b in C.blocks_of(body) if not NO_VALUE.match(b["t"])]
         footnotes = C.notes_after(blocks)
+        told, blocks = under_the_title(blocks, C.notes_start(blocks))
         cut = C.notes_start(blocks)
-        pre, arts = C.articles_from_blocks(blocks[:cut], heading_cls=())
+        # the header and the title are no head: "Articolo 23 legge regionale 26 ottobre 1993, n. 58. Riapertura termini."
+        top = next((k for k, b in enumerate(blocks[:min(cut, 3)]) if not HEADER.match(b["t"]) and not _same(b["t"], title)), min(cut, 3))
+        pre, arts = C.articles_from_blocks(blocks[top:cut], heading_cls=())
+        pre = blocks[:top] + pre
         # the header ("L.R. 29 Aprile 1974, n. 23", the title) carries the law's own notes
         head = pre if arts else [b for b in blocks[:cut][:3] if HEADER.match(b["t"]) or _same(b["t"], title)]
         for b in head:
-            marks += re.findall(r"\((\d+)\)", b["t"])
+            marks += MARK.findall(b["t"])
         marks = list(dict.fromkeys(marks))
         law_notes = ([footnotes[""]] if "" in footnotes else []) + [f"({n}) {footnotes[n]}" for n in marks if n in footnotes]
+        law_notes += [told] if told else []
         C.apply_notes(arts, footnotes)
         gone = C.gone_structures(arts, footnotes)
         if not arts:
@@ -170,9 +175,9 @@ def parse_law(raw: bytes, lid: int) -> dict:
             # (older laws number their articles "1.", "2." without "Art.": flagged, not guessed)
             text_blocks = [b for b in blocks[:cut] if b not in head]
             for b in list(text_blocks):
-                if re.fullmatch(r"(?:\s*\(\d+[a-z]?\))+\s*", b["t"]):  # a marker on its own line: on the law
-                    marks += [x for x in re.findall(r"\((\d+[a-z]?)\)", b["t"]) if x not in marks]
-                    law_notes += [f"({x}) {footnotes[x]}" for x in re.findall(r"\((\d+[a-z]?)\)", b["t"])
+                if b["t"].strip() and not MARKS_AT_THE_END.sub("", b["t"]).strip():  # a marker on its own line: on the law
+                    marks += [x for x in MARK.findall(b["t"]) if x not in marks]
+                    law_notes += [f"({x}) {footnotes[x]}" for x in MARK.findall(b["t"])
                                   if x in footnotes and f"({x}) {footnotes[x]}" not in law_notes]
                     text_blocks.remove(b)
                 elif (LAW_NOTE_LINE.match(b["t"]) or NOTE_TEXT.match(b["t"])) and len(b["t"]) < 600:
@@ -180,14 +185,14 @@ def parse_law(raw: bytes, lid: int) -> dict:
                     text_blocks.remove(b)
             text = "\n".join(b["t"] for b in text_blocks)
             note = text[:600]
-            bare = re.sub(r"[\W_]+", "", re.sub(r"\(\d+[a-z]?\)", "", text)).lower()
+            bare = re.sub(r"[\W_]+", "", MARK.sub("", text)).lower()
             if NOTE_TEXT.match(text) and len(text) < 800:
                 # the page has only an unnumbered note ("Pubblicata sul BUR ... e abrogata dall'art. 3 ...")
                 law_notes.append(" ".join(text.split()))
                 text_blocks = []
             elif bare in ("", "omissis"):
                 # "Omissis (2)": the text is left out; the note says why (repealed, lapsed)
-                more = [n for n in re.findall(r"\((\d+)\)", text) if n in footnotes and n not in marks]
+                more = [n for n in MARK.findall(text) if n in footnotes and n not in marks]
                 law_notes += [f"({n}) {footnotes[n]}" for n in more]
                 text_blocks = []
             if text_blocks and not C.is_repeal_stub(text):
@@ -215,23 +220,45 @@ def parse_law(raw: bytes, lid: int) -> dict:
             "parts": parts, "note": note, "law_notes": law_notes, "no_heads": no_heads}
 
 
+MARK = re.compile(rf"\(\s*({C.MARK_ID})\s*\)")
+MARKS_AT_THE_END = re.compile(rf"(?:(?:\s*\(\s*{C.MARK_ID}\s*\))+[\s.]*)?$")  # "(1)", "( 1 )", "(1) (2)."
 NO_VALUE = re.compile(r"^\s*Il testo non ha valore legale")
 LAW_NOTE_LINE = re.compile(r"^\W*(?:\(\d+[a-z]?\)\s*)?(?:(?:La\s+presente\s+)?Legge\s+)?abrogat[ao]\b", re.I)
-NOTE_TEXT = re.compile(r"^\W*(?:\(\d+\)\s*)?(?:Legge\s+)?Pubblicat[ao]\s+(?:sul|nel)\s+B\.?\s*U\.?\s*R\.?", re.I)
+NOTE_TEXT = re.compile(rf"^\W*(?:\({C.MARK_ID}\)\s*)?(?:Legge\s+)?Pubblicat[ao]\s+(?:sul|nel)\s+B\.?\s*U\.?\s*R\.?", re.I)
 HEADER = re.compile(r"^\s*L\.\s*R\.\s+\d{1,2}\s*[°º]?\s+\w+\s+\d{4}")
+
+
+_UNDER = re.compile(r"^(?:Pubblicat[ao]\s+(?:sul|nel)\s+B\.?\s*U\.?\s*R\b|(?:Legge\s+)?Abrogat[ao]\b)", re.I)
+_TELLS = re.compile(r"^(?:Pubblicat[ao]\b.{0,60}?\b|(?:Legge\s+)?)abrogat[ao]\s+(?:da|a\s+decorrere|all['’]art)", re.I)
+_REPORTS = re.compile(r"^(?:\(\d+\)|N\.\s?B\.).*\briporta", re.I)
+
+
+def under_the_title(blocks: list, upto: int) -> tuple:
+    """(note, the other blocks). Some pages print the note on the repeal under the title, with no "Note:", on more lines: "Pubblicata sul BUR
+    20 agosto 1991, n. 23 ed", "abrogata dall'art. 21 della legge regionale", "25 luglio 1996, n. 29." The articles after a line that says that
+    they are reported ("(1) Per utile coordinamento, si ritiene opportuno riportare ...") are of the law that repealed this one."""
+    first = next((i for i, b in enumerate(blocks[:min(upto, 5)]) if _UNDER.match(b["t"])), upto)
+    end = next((i + 1 for i, b in enumerate(blocks[first:min(upto, first + 5)], first) if b["t"].endswith(".")), upto)
+    note = " ".join(" ".join(b["t"] for b in blocks[first:end]).split())
+    if not _TELLS.match(note) or any(C.ART_HEAD.match(b["t"]) for b in blocks[first:end]):
+        return "", blocks
+    reported = end < upto and _REPORTS.match(blocks[end]["t"])
+    return note, blocks[:first] + blocks[upto if reported else end:]
 
 
 def _same(a: str, b: str) -> bool:
     """The same title, give or take a word (the page's heading and the text's title line differ
     at times: "d'oliva, dei prodotti" / "d'oliva e dei prodotti")."""
-    norm = lambda t: re.sub(r"[\W_]+", " ", re.sub(r"\(\d+[a-z]?\)", "", t)).strip().lower()
+    norm = lambda t: re.sub(r"[\W_]+", " ", MARK.sub("", t)).strip().lower()
     x, y = norm(a), norm(b)
     return bool(x) and bool(y) and (x == y or difflib.SequenceMatcher(None, x, y).ratio() > 0.9)
 
 
-# a note on the title that repeals the whole law: "(2) Legge abrogata dal numero 16) dell'allegato E ..."
-LAW_GONE = re.compile(r"^\(\d+\)\s*(?:La\s+presente\s+)?(?:Legge|legge|L\.\s*R\.)\b[^.]{0,120}?\b(?:abrogat|dichiarat[ao] costituzionalmente illegittim)"
-                      r"|^\(\d+\)\s*Abrogat", re.I)
+# a note on the title that repeals the whole law: "(2) Legge abrogata dal numero 16) dell'allegato E ...",
+# "(1) Legge pubblicata sul Bollettino ... n. 10, abrogata dall'articolo 107 ..."
+LAW_GONE = re.compile(rf"^(?:\({C.MARK_ID}\)\s*)?(?:(?:La\s+presente\s+)?(?:Legge|L\.\s*R\.)\b[^.]{{0,120}}?\b"
+                      r"(?:abrogat|dichiarat[ao] costituzionalmente illegittim)|Abrogat"
+                      r"|(?:Legge\s+)?Pubblicat[ao]\b(?:(?!\.\s+(?-i:[A-Z]))[^;\n]){0,160}?(?:,|\bed?)\s+abrogat[ao]\s+(?:da|a\s))", re.I)
 
 
 def urljoin(base, href):

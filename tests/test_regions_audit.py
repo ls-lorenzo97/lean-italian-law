@@ -279,6 +279,17 @@ def test_the_repeal_reviews_are_well_formed():
     assert len(loaded["provisions"]) == len(doc["provisions"])
 
 
+def test_the_documentation_counts_the_repeals_that_were_read():
+    """The two sentences with these numbers are written by hand."""
+    doc = json.load(open(os.path.join(ROOT, "data", "region-repeal-reviews.json"), encoding="utf-8"))
+    n = {kind: len(rows) for kind, rows in doc.items() if isinstance(rows, list)}
+    commi = [len(a["commas"]) for a in doc["articles"] if a.get("commas")]
+    text = " ".join(open(os.path.join(ROOT, "docs", "regions.md"), encoding="utf-8").read().split())
+    assert f"{n['partial']} repeals in part, {n['conditional']} from an event, {n['provisions']} articles)" in text
+    assert (f"{n['articles'] - len(commi)} articles, {sum(commi)} commi of others and {n['whole']} laws that were repealed, "
+            f"and {n['stands']} laws that stand") in text
+
+
 # --- the old references of a redirect clause, in the regional wordings ---
 
 @pytest.mark.parametrize("t, inside", [

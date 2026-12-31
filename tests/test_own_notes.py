@@ -213,6 +213,18 @@ def test_an_article_is_gone_when_only_its_heading_is_left(commi):
     assert gone(law(article(1, STANDS), article(2, *commi, notes=[REPEALED]))) == ["2"]
 
 
+def test_a_bracket_never_closed_says_nothing_of_the_commi_after_the_one_it_opens():
+    # l.r. Puglia 65/1980, art. 6: the note is on the third comma, which has no number and stands in the text of the second
+    a = article(6, comma("[Chi esercita un'attività senza aver assolto la tassa è punito con la sanzione amministrativa.", n="1."),
+                comma("Il pubblico ufficiale è tenuto al pagamento del tributo medesimo.\nNel caso di pagamento oltre i termini si incorre in una sopratassa.",
+                      "Comma abrogato dalla l.r. 25/2003, art. 8", n="2."), notes=["Articolo così sostituito dalla l.r. 14/98, art. 59, comma 1"])
+    assert gone(law(a)) == [] and gone_commi(law(a)) == []
+    # but the whole article is struck by it: l.r. Sardegna 23/2014, art. 7, with the note on the law under the other articles
+    note = "La presente legge è stata abrogata dall'art. 52, comma 1, lettera c), legge regionale 11 settembre 2020, n. 24."
+    a = article(7, comma("[La Regione promuove la realizzazione delle Case della salute.", n="1."), comma("Le Case della salute operano per l'integrazione dei servizi.", n="2."))
+    assert ON.read(law(article(1, f"[{STANDS}]", notes=[note]), a), {})["status"] == "repealed"
+
+
 @pytest.mark.parametrize("commi", [
     [STANDS],
     ["[La Regione concede contributi.]", "I contributi sono revocati quando l'impresa cessa la sua attività nel territorio."],
@@ -658,6 +670,20 @@ def test_an_article_read_as_repealed_is_gone_with_its_text():
     assert b["status"] == "live" and ON.read(b, {}, {(1, 0): note, (2, 2): "Articolo abrogato."}) == b
 
 
+def test_a_comma_read_as_repealed_is_gone_with_its_text():
+    """L.r. Lazio 26/2007, art. 38, c. 4: l.r. 12/2011 repeals the comma that the site still shows with this note. The other
+    commi of the article stand, and so do those with the same number elsewhere."""
+    note, before = "Comma abrogato dall'articolo 1, comma 52, lettera b), della legge regionale 13 agosto 2011, n. 12", "Comma modificato dalla l.r. 14/2008"
+    a = law(article(38, comma(STANDS, n="1."), comma(STANDS, before, note, n="4."), comma(STANDS, n="4 bis.")), article(39, comma(STANDS, n="4.")))
+    a["parts"].append({"name": "Allegato A", "articles": [article(38, comma(STANDS, n="4."))]})
+    assert ON.read(a, {}) == a
+    b = ON.read(a, {}, {(38, 0, 4, 1): note, (39, 0, 9, 1): note})
+    assert [(x["n"], c["n"], c["notes"]) for p in b["parts"] for x in p["articles"] for c in x["c"] if c.get("x")] == [("Art. 38", "4.", [note, before])]
+    assert not any(x.get("x") for p in b["parts"] for x in p["articles"]) and ON.read(b, {}, {(38, 0, 4, 1): note}) == b
+    c = ON.read(a, {}, {(38, 0, 1, 1): note, (38, 0, 4, 1): note, (38, 0, 4, 2): note})
+    assert [(x["n"], x["note"]) for x in c["parts"][0]["articles"] if x.get("x")] == [("Art. 38", note)]  # with all its commi
+
+
 # --- the square brackets of Basilicata, mostly without a note ---
 
 COURT = ("la Corte costituzionale, con sentenza 18-30 luglio 2012, n. 211 (Gazz. Uff. 8 agosto 2012, n. 32 - Prima serie speciale), ha dichiarato, "
@@ -861,10 +887,16 @@ def test_what_was_read_in_the_repealing_acts_is_in_the_data_file():
     doc = json.load(open(os.path.join(ROOT, "data", "region-repeal-reviews.json"), encoding="utf-8"))
     whole, articles = RI.repeal_reviews()
     for kind in ("whole", "stands", "articles"):
-        assert doc[kind] and all(re.fullmatch(r"(?:legge|regolamento|decreto)\.[a-z.]+:\d{4}-\d\d-\d\d;\d+(?:-\d+/Leg)?", r["target"])
-                                 and r["why"].strip() and re.search("abrogat|soppress", r["note"], re.I) for r in doc[kind])
+        assert doc[kind] and all(re.fullmatch(r"(?:legge|regolamento|decreto)\.[a-z.]+:\d{4}-\d\d-\d\d;\d+(?:-\d+/Leg)?", r["target"]) for r in doc[kind])
+        # the note tells of the repeal, or the reason says what it has instead
+        assert [r["target"] for r in doc[kind] if not re.search("abrogat|soppress", r["note"], re.I) and not re.search("the note says", r["why"], re.I)] == []
+        assert all(r["why"].strip() and r["note"].strip() for r in doc[kind])
     # a law of which the repeal leaves some articles, or waits, is counted as repealed too, and its references are put in doubt
     gone = {r["target"]: r["note"] for kind in ("whole", "partial", "conditional") for r in doc[kind]}
     assert whole == {**gone, **{r["target"]: "" for r in doc["stands"]}} and len(whole) == sum(len(doc[k]) for k in ("whole", "partial", "conditional", "stands"))
-    assert sum(map(len, articles.values())) == len(doc["articles"]) and not set(articles) & set(whole)
-    assert all(articles[r["target"]][tuple(r["article"])] == r["note"] for r in doc["articles"])
+    assert not set(articles) & set(whole)
+    # an entry with commas is of these commi, [number, rank], and not of the whole article
+    assert articles == {k: {t: r["note"] for r in doc["articles"] if r["target"] == k
+                            for t in ([(*r["article"], *c) for c in r["commas"]] if "commas" in r else [tuple(r["article"])])} for k in {r["target"] for r in doc["articles"]}}
+    assert sum(map(len, articles.values())) == sum(len(r.get("commas", [0])) for r in doc["articles"]) and any("commas" in r for r in doc["articles"])
+    assert all(len(c) == 2 and c[1] > 0 for r in doc["articles"] for c in r.get("commas", []))

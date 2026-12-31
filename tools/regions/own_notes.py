@@ -52,8 +52,8 @@ def outside_brackets(commi: list, whole: bool = False) -> list:
     """What each comma holds outside "[ ... ]", which may open in one comma and close in another, with STRUCK in the place of
     what is inside; a comma that is marked already is struck whole. A "]" that nothing opened closes what comes before it, in
     its own comma or, where a note says that the whole article was repealed, in the article: the other may stand in the heading
-    (l.r. Lazio 18/2022, art. 4). A "[" that is never closed counts only where the article starts with it (l.r. Basilicata
-    33/1974, art. 9)."""
+    (l.r. Lazio 18/2022, art. 4). A "[" that is never closed counts only for the whole article, where it starts with it
+    (l.r. Basilicata 33/1974, art. 9), and says nothing of the other commi."""
     texts, opened, inside, at = [(c.get("t") or "") + "\n" for c in commi], [], [], 0
     for t in texts:
         for m in re.finditer(r"[\[\]]", t):
@@ -63,7 +63,7 @@ def outside_brackets(commi: list, whole: bool = False) -> list:
                 inside.append((opened.pop() if opened else 0 if whole else at, at + m.end()))
         at += len(t)
     text = "".join(texts)
-    if opened and not commi[0].get("x") and not re.search(r"\w", text[:opened[0]]):
+    if whole and opened and not commi[0].get("x") and not re.search(r"\w", text[:opened[0]]):
         inside.append((opened[0], at))
     for start, end in inside:
         text = text[:start] + STRUCK * (end - start) + text[end:]
@@ -321,10 +321,21 @@ def _with_its_repeal(x: dict, told: list) -> dict:
     return x if not said or any(on is None and unit != "comma" for on, unit, _, _ in told) else {**x, "note": said[0]}
 
 
+def _as_read(x: dict, articles: dict) -> dict:
+    """An article with the repeals that were read in the acts: its own, or those of its commi, and its own again where no comma is left."""
+    d = tuple((x.get("d") or ())[:2])
+    if d in articles:
+        return {**x, "x": True, "note": articles[d]}
+    notes = [n and articles.get((*d, n[0], n[1] or 1)) for n in map(_number, x["c"])]
+    commi = [{**c, "x": True, "notes": [note, *(n for n in c.get("notes") or [] if n != note)]} if note else c for c, note in zip(x["c"], notes)]
+    gone = any(notes) and all(c.get("x") for c in commi)
+    return {**x, "c": commi, **({"x": True, "note": next(filter(None, notes))} if gone else {})}
+
+
 def read(law: dict, whole: dict, articles: dict = None) -> dict:
     """The law with the marks that its notes give it. whole: {key: note} of the laws whose repeal was read in the act that repeals
     them, with "" for one that stands whatever its note says; articles: {(number, suffix): note} of the articles of this law whose
-    repeal was read so, while the source keeps their text."""
+    repeal was read so, while the source keeps their text, and {(number, suffix, number of the comma, rank): note} of the commi."""
     if law.get("status") != "live":
         return law  # repealed as a whole, or a text of a bulletin, which tells nothing of what came after it
     number, year = str(law["number"]), law["date"][:4]
@@ -337,13 +348,13 @@ def read(law: dict, whole: dict, articles: dict = None) -> dict:
         elsewhere = [(runs, s) for t in told for _, unit, runs, s in t if unit == "article" and runs]
         marked = [_with_its_repeal(x, t) if x.get("x") else _read_article(_amending(x, ns, t), t, elsewhere) for x, ns, t in zip(p["articles"], notes, told)]
         if articles and not p.get("name"):
-            marked = [{**x, "x": True, "note": articles[tuple(x["d"][:2])]} if tuple((x.get("d") or ())[:2]) in articles else x for x in marked]
+            marked = [_as_read(x, articles) for x in marked]
         parts.append({**p, "articles": marked})
         for x, t in zip(marked, told):
             of_law = [s for _, unit, _, s in t if unit == "law"]
             said += of_law
             stand += [x] if x.get("d") and not x.get("x") and not of_law else []
-    if not all(nothing_left(outside_brackets(x["c"])) for x in stand):
+    if not all(nothing_left(outside_brackets(x["c"], True)) for x in stand):
         said = []
     of_law = [n for n in [*(law.get("notes") or []), law.get("status_note") or ""] if any(u == "law" for u, _, _ in claims(n, "law", number, year))]
     law, note = {**law, "parts": parts}, whole.get(law["key"], next(iter(of_law + said), ""))
