@@ -397,3 +397,31 @@ def test_a_law_and_a_regulation_of_one_number_are_two_acts(model):
     slip = "abrogat{} dal regolamento regionale 6 settembre 2002, n. 11."
     assert read("Legge " + slip.format("a"), {"target": key("lazio 2001-05-10 10")}) == (None, "2002-09-06", False)
     assert read("Regolamento " + slip.format("o"), {"target": "regolamento.regionale.lazio:2001-05-10;10"}) == ("regolamento.regionale.lazio:2002-09-06;1", "2002-09-06", False)
+
+
+# --- how much of a note is kept ---
+
+STAFF = ("Articolo abrogato a decorrere dalla data del 1 ottobre 2002 per il personale regionale in servizio presso la Giunta regionale e dalla data del 15 marzo 2003 "
+         "per il personale regionale in servizio presso il Consiglio regionale, ai sensi dell'articolo 43, comma 1 della legge regionale 18 febbraio 2002, n.6")
+
+
+@pytest.mark.parametrize("status, where", [("live", "article"), ("repealed", "article"), ("live", "comma"), ("live", "left out")])
+def test_the_index_keeps_a_note_as_far_as_the_act_it_names(model, status, where):
+    # l.r. Lazio 11/1997, art. 12: the act stands 270 characters after the repeal
+    comma = {"n": "1.", "e": "com_1", "t": "Testo.", "r": [], **({"x": True, "notes": [STAFF]} if where == "comma" else {})}
+    art = {"e": "art_12", "n": "Art. 12", "d": [12, 0, 0, 0], "h": "", "c": [comma], **({"x": True, "note": STAFF} if where == "article" else {})}
+    part = {"name": "", "articles": [art], **({"gone": [[12, 14, STAFF]]} if where == "left out" else {})}
+    a = RI.act_of({"key": key("lazio 1997-05-22 11"), "date": "1997-05-22", "number": "11", "title": "", "status": status, "status_note": "", "parts": [part]})
+    articles = a.parts[0][1]
+    kept = {"article": articles[(12, 0, 0, 0)][2], "comma": articles[(12, 0, 0, 0)][3].get((1, 1)), "left out": articles.get((13, 0, 0, 0), (0, 0, ""))[2]}[where]
+    assert model("lazio", "lazio 1997-05-22 11", "lazio 2002-02-18 6")(kept) == (key("lazio 2002-02-18 6"), "2003-03-15", False)
+
+
+def test_the_part_kept_of_a_note_on_two_repeals_is_the_one_that_names_them():
+    # r.r. Puglia 1/1983: the last "abrogato" of the note is of another law
+    note = ("Vedi anche l'art. 50, comma 2, L.R. 10 luglio 2006, n. 19. Il presente regolamento \u00e8 stato abrogato sia dall'art. 48, comma 2, L.R. 25 agosto 2003, n. 17, a "
+            "decorrere dall'entrata in vigore del regolamento previsto dall'art. 43 della stessa legge (vedi anche, per le norme transitorie, il comma 3 del suddetto art. 48), "
+            "che dall'art. 70, comma 5, lettera b), L.R. 10 luglio 2006, n. 19, a decorrere dall'entrata in vigore del regolamento previsto dall'art. 64 della stessa legge (vedi "
+            "anche, per le norme transitorie, il comma 6 del suddetto art. 70; il comma 3 del medesimo articolo ha in pari tempo abrogato la citata L.R. n. 17/2003).")
+    kept = RI.repeal_part(note)
+    assert "abrogato sia dall'art. 48" in kept and "dall'art. 70, comma 5" in kept

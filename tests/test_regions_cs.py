@@ -1160,6 +1160,18 @@ def test_the_repeal_of_a_piece_is_not_the_one_of_its_article():
     assert (arts[0]["x"], arts[0]["note"], arts[0]["notes"]) == (True, article, [article]) and "x" not in arts[1]
 
 
+@pytest.mark.parametrize("text", [["1. La Giunta regionale, entro il 30 giugno di ogni anno, approva il programma. (1)"], ["(1)"]])
+def test_the_whole_note_on_a_repealed_article_is_kept(text):
+    # l.r. Puglia 5/1985, art. 13: the number of the act that repealed it stands at the 405th character
+    note = ("La presente \u00e8 stata abrogata dall\u2019art. 27, comma 1, lettera c), l.r. 5 febbraio 2013, n. 4, a decorrere dal giorno stesso della sua pubblicazione. Detto art. 27 "
+            "ha abrogato anche, con la medesima decorrenza, la l.r. 9 giugno 1980, n. 67 (modificata dalla presente legge). Articolo cos\u00ec sostituito dal primo comma "
+            "dell'art. 18, l.r. 17 aprile 1990, n. 10, poi abrogato dall'art. 7, l.r. 23 dicembre 2003, n. 29.")
+    text = [t if t == "(1)" else "[" + t.replace(" (1)", "] (1)") for t in text]
+    _, arts = C.articles_from_blocks(B("Art. 13", *text, "Art. 14", "1. Testo."))
+    C.apply_notes(arts, {"1": note})
+    assert arts[0]["x"] and arts[0]["note"] == note
+
+
 def test_the_years_at_the_end_of_a_heading_are_no_mark():
     _, arts = C.articles_from_blocks(B("Art. 3", "(Programma triennale)", "1. Testo.", "Art. 4 Programma triennale (1992-1994)", "1. Testo."))
     assert [(a["n"], a["h"]) for a in arts] == [("Art. 3", "Programma triennale"), ("Art. 4", "Programma triennale (1992-1994)")]

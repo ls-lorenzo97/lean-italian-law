@@ -274,7 +274,9 @@ def test_the_index_keeps_the_beginning_of_a_regional_note():
     # l.r. Sardegna 5 maggio 1965, n. 15
     note = ("Articolo abrogato dall'art. 17, comma 1, legge regionale 22 dicembre 2011, n. 27, a decorrere dal 30 dicembre 2011 "
             "(ai sensi dell'art. 18, comma 1, della medesima legge).")
-    assert len(note) > 160 and _regional(note)[2] == note[:160]
+    assert _regional(note)[2] == note
+    long = note + " Il testo originario era il seguente: " + "parole " * 100
+    assert _regional(long)[2] == long[:I.KEPT]
 
 
 def test_a_repealed_article_with_a_namesake_in_force_leaves_the_notes_of_its_commi():

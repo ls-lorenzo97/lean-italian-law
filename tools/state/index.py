@@ -99,11 +99,17 @@ def comma_desig(c: dict):
     return parse_comma(*m.groups())
 
 
+# how much of a note of the regional sources is kept: "Articolo abrogato a decorrere dalla data del 1 ottobre 2002 per il personale regionale in
+# servizio presso la Giunta regionale e dalla data del 15 marzo 2003 ..., ai sensi dell'articolo 43, comma 1 della legge regionale 18 febbraio 2002,
+# n.6" (l.r. Lazio 11/1997, art. 12) names its act after 270 characters
+KEPT = 500
+
+
 def _cut(note: str) -> str:
     """The note the index keeps: a repeal line of the source whole, for its last words may say that the act named only
     confirmed the repeal; of another note (the regional sources' own) the beginning."""
     m = STUB.match(note)
-    return note if m and _in_capitals(m.group()) else note[:160]
+    return note if m and _in_capitals(m.group()) else note[:KEPT]
 
 
 _MONTHS = {m: i + 1 for i, m in enumerate("GENNAIO FEBBRAIO MARZO APRILE MAGGIO GIUGNO LUGLIO AGOSTO SETTEMBRE OTTOBRE NOVEMBRE DICEMBRE".split())}

@@ -125,7 +125,7 @@ def on_the_repeal(note: str) -> str:
     return _ASIDE.sub(lambda m: "_" * len(m.group(0)) if m.start() > first.start() else m.group(0), note)
 
 
-_REPEALED_BY = re.compile(r"(?<!\bha\s)abrogat\w*\s*,?\s*(?:(?:l['’]\s*)?articolo\s+|(?:il\s+)?comma\s+)?"
+_REPEALED_BY = re.compile(r"(?<!\bha\s)abrogat\w*\s*,?\s*(?:(?:l['’]\s*)?articolo\s+|(?:il\s+)?comma\s+|sia\s+)?"
                           r"(?:dall['’]|(?:con|da|dal|dalla|dai|dagli|ai\s+sensi|per\s+effetto\s+d\w+(?!['’\s]*abrogazione))(?=\W|l\.))", re.I)
 
 
@@ -142,7 +142,7 @@ REPEALED_THIS = re.compile(r"\bha(?:nno)?\s+abrogato\s+(?:quest[ao]|(?:il|la)\s+
 def repeal_part(note: str) -> str:
     """The part of a long note that says who repealed ("Articolo prima sostituito con ..., ed ora
     abrogato con l.r. 6 dicembre 2017, n. 68, art. 12."), or else that the Constitutional Court
-    annulled the text: the index keeps 160 characters."""
+    annulled the text: the index keeps the first stix.KEPT characters."""
     # the last "abrogato con / da / dall'articolo", not an "abrogate" inside a quoted title ("è stata
     # abrogata dall'articolo 3 della legge regionale 5 dicembre 2005, n. 21 "Riordino normativo ed
     # abrogazione espressa di leggi tacitamente abrogate ...")
@@ -286,7 +286,7 @@ def left_out(ranges: list) -> tuple:
     an article was, the source does not say."""
     notes = {}
     for lo, hi, note in ranges:
-        notes.setdefault((lo, hi), {})[repeal_part(note)[:160]] = None
+        notes.setdefault((lo, hi), {})[repeal_part(note)[:stix.KEPT]] = None
     return tuple((*place, OR.join(said)) for place, said in notes.items())
 
 
@@ -326,7 +326,7 @@ def act_of(a: dict):
             said = {}
             for x in arts:  # of two articles with one number, the one with a note
                 if x.get("d") and (x["note"] or tuple(x["d"]) not in said):
-                    said[tuple(x["d"])] = x["note"][:160]
+                    said[tuple(x["d"])] = x["note"][:stix.KEPT]
             am = {d: (gone, commi, said.get(d, note), cnotes) for d, (gone, commi, note, cnotes) in am.items()}
         gone = left_out(p.get("gone", []))
         for lo, hi, note in gone:

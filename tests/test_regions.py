@@ -1228,8 +1228,8 @@ def test_in_a_repealed_law_an_article_keeps_only_a_note_that_says_it_was_repeale
     for c, n in zip(art["c"], ("Comma abrogato dalla l.r. 13/2001, art. 27", "Comma abrogato dal primo comma dell'art. 4, l.r. 4 febbraio 1994, n. 4.")):
         c.update(x=True, notes=[n])  # the lines on its commi say no more on the article
     note = lambda status, art: RI.act_of(_act([art], status=status)).parts[0][1][(1, 0, 0, 0)][2]  # noqa: E731
-    assert note("repealed", art) == (notes[0] if said is None else said)[:160]
-    assert note("live", _art(1, ["1."], x=True, notes=notes)) == RI.repeal_part(" ".join(notes))[:160]
+    assert note("repealed", art) == (notes[0] if said is None else said)
+    assert note("live", _art(1, ["1."], x=True, notes=notes)) == RI.repeal_part(" ".join(notes))
 
 
 def test_in_a_repealed_law_the_article_has_a_repeal_the_source_does_not_mark():
@@ -1470,7 +1470,7 @@ def test_the_repealing_act_with_other_words_before_it(reg, monkeypatch, note, da
 def test_the_part_of_a_note_the_index_keeps_has_the_repealing_act(reg, monkeypatch, note, date, act):
     for one, number in (("2007-10-23", "11"), ("2002-01-04", "7"), ("2002-10-29", "38"), ("1996-06-04", "18"), ("1982-05-12", "18")):
         monkeypatch.setitem(RR.REG["dn"], ("toscana", one, number), f"legge.regionale.toscana:{one};{number}")
-    assert RF.repealer(RI.repeal_part(note)[:160])[:2] == (f"legge.regionale.toscana:{date};{act}", date)
+    assert RF.repealer(RI.repeal_part(note)[:RI.stix.KEPT])[:2] == (f"legge.regionale.toscana:{date};{act}", date)
 
 
 def test_the_citing_law_that_repealed_with_another_is_one_of_the_two(reg, monkeypatch):
@@ -1947,7 +1947,7 @@ def test_the_repeal_of_one_article_told_after_the_laws_own_is_not_the_laws(note,
                                                         "legge provinciale sulla tutela della salute": _TN + "2010-07-23;16"}})
     monkeypatch.setattr(RF, "_TN_DECREES", {})
     monkeypatch.setattr(RF, "_TN_TITLES", [])
-    assert RF.repealer(RI.repeal_part(note)[:160])[:2] == (_TN + act, act[:10])
+    assert RF.repealer(RI.repeal_part(note)[:RI.stix.KEPT])[:2] == (_TN + act, act[:10])
 
 
 def test_of_two_acts_that_repealed_what_is_missing_at_one_place_none_is_named(monkeypatch):
