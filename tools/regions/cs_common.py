@@ -29,6 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from copies import law_once  # noqa: E402
 from signs import put_right  # noqa: E402
+from regions.region_keys import right_acts  # noqa: E402
 from desig import LATIN, comma_place, label_of_num, next_comma, parse_desig  # noqa: E402
 
 sys.path.insert(0, HERE)
@@ -1233,7 +1234,7 @@ def write_model(region: str, laws: list, dest: str = None) -> str:
     dest = dest or os.path.join(ROOT, "data", "model", "regions")
     os.makedirs(dest, exist_ok=True)
     path = os.path.join(dest, f"{region}.jsonl.gz")
-    laws = sorted(laws, key=lambda x: (x["kind"], x["date"] or "", _numkey(x["number"])))
+    laws = sorted(right_acts(laws), key=lambda x: (x["kind"], x["date"] or "", _numkey(x["number"])))
     for law in laws:
         for part in law_once(law)["parts"]:
             seen = {}

@@ -391,6 +391,15 @@ def test_calabria_act_in_one_block():
     assert calabria.parse_body(text, {}, dotted=True)[1] == []
 
 
+def test_calabria_two_days_of_a_regolamento_are_one_act():
+    # the list of the Council and the BURC give r.r. 11/2017 two days: its texts are weighed together, so that the
+    # newest coordinated one is taken, of whichever list
+    import calabria
+    assert calabria.act_of("2017-05-09", "11") == calabria.act_of("2017-05-05", "11") == ("2017-05-05", "11")
+    assert calabria.act_of("2018-06-25", "13") == ("2019-06-21", "13")
+    assert calabria.act_of("2018-09-03", "13") == ("2018-09-03", "13")
+
+
 def test_sicilia_bare_angle_quotes(tmp_path):
     import sicilia
     page = ('<html><body><p><center><b>ARTICOLO 1</b></center></p>'

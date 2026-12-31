@@ -31,6 +31,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from copies import law_once  # noqa: E402
 from signs import put_right  # noqa: E402
+from regions.region_keys import right_acts  # noqa: E402
 
 UA = "lean-italian-law/0.3 (open-data research)"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -204,7 +205,7 @@ def write_model(region: str, laws: list, also_shared: bool = True) -> str:
     """Write <region>.jsonl.gz, one act per line, in key order."""
     os.makedirs(MODEL, exist_ok=True)
     out = os.path.join(MODEL, f"{region}.jsonl.gz")
-    laws = sorted((finalize(law_once(a)) for a in laws), key=lambda a: (a["kind"], a["date"] or "", _num_key(a["number"])))
+    laws = sorted((finalize(law_once(a)) for a in right_acts(laws)), key=lambda a: (a["kind"], a["date"] or "", _num_key(a["number"])))
     with gzip.open(out + ".part", "wt", encoding="utf-8") as f:
         for a in laws:
             f.write(put_right(json.dumps(a, ensure_ascii=False, separators=(",", ":"))) + "\n")

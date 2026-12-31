@@ -32,7 +32,7 @@ ORDINARY = {"basilicata": [("2016-11-18", "legge.statutaria.basilicata:2016-11-1
             "emilia.romagna": [("2005-05-01", "legge.regionale.emilia.romagna:2005-03-31;13")],
             "lazio": [("2004-12-01", "legge.statutaria.regionale.lazio:2004-11-11;1")],
             "liguria": [("2005-06-01", "legge.statutaria.regionale.liguria:2005-05-03;1")],
-            "lombardia": [("2008-06-15", "legge.statutaria.regionale.lombardia:2008-05-14;1")],
+            "lombardia": [("2008-09-01", "legge.statutaria.regionale.lombardia:2008-08-30;1")],
             "marche": [("2005-04-01", "legge.statutaria.marche:2005-03-08;1")],
             "puglia": [("2004-06-01", "legge.regionale.puglia:2004-05-12;7")],
             "umbria": [("2005-06-01", "legge.regionale.umbria:2005-04-16;21")]}

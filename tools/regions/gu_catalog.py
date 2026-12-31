@@ -31,6 +31,15 @@ MONTHS = {m: i + 1 for i, m in enumerate(
     "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split())}
 _HEAD = re.compile(r"^(LEGGE REGIONALE|REGOLAMENTO REGIONALE)\s+(\d{1,2})[°º]?\s+(\w+)\s+(\d{4})\s*,?\s*n\.\s*(\d+)", re.I)
 _CODE = re.compile(r"\s*\(\s*[0-9A-Z]{6,10}\s*\)\s*$")
+# Acts that the Gazzetta's index files under a Region that did not make them, by their code: the Region that did. Its own site has each
+# of them, with the same day, number and title, and what they say agrees ("Rendiconto generale dell'Amministrazione della regione Liguria").
+MISFILED = {**{f"093R{n:04d}": "liguria" for n in range(813, 827)},  # l.r. 36-49/1993, under Veneto, which has its own 36-49/1993
+            "089R0918": "provincia.trento", "089R0919": "provincia.trento",  # l.p. 5 and 6/1989, under Bolzano
+            "094R0888": "puglia",  # r.r. 1/1994, under Valle d'Aosta
+            "095R0667": "lombardia",  # l.r. 19/1995, under Veneto
+            "095R0754": "sicilia",  # l.r. 34/1995, under Valle d'Aosta
+            "095R1109": "lazio",  # l.r. 37/1995, under Abruzzo
+            "097R0614": "basilicata"}  # l.r. 29/1997, under Molise
 KINDS = {"legge regionale": "legge.regionale", "regolamento regionale": "regolamento.regionale"}
 
 
@@ -50,7 +59,7 @@ def catalogue(region: str, index: dict, last_year: int = 2026) -> list:
     """Acts of a Region in the GU index, one per key (the first publication)."""
     out, seen = [], set()
     for x in index.get("acts", []):
-        if x.get("emettitore") != ISSUERS[region]:
+        if x.get("emettitore") != ISSUERS[region] or x.get("code") in MISFILED:
             continue
         m = _HEAD.match(x.get("head") or "")
         if not m or m.group(3).lower() not in MONTHS:

@@ -187,6 +187,19 @@ def test_an_act_kept_though_repealed_is_said_so_after_its_title(words, said, rea
     assert RR.historical({"key": LAZ1, "d": None, "item": at, "span": at}, t, {}, ctx) == said
 
 
+@pytest.mark.parametrize("words, said", [
+    # l.r. Liguria 3/2013, art. 28 c. 1-bis: the articles as they were before that law, and repealed in full by a later one
+    ("nel testo operante prima delle intervenute abrogazioni e/o modifiche di tali disposizioni introdotte dalla presente legge", "said to be repealed or old"),
+    ("e alle imprese già operanti prima dell'entrata in vigore della presente legge", None)])
+def test_a_text_that_was_in_use_before_is_an_old_text(words, said, read):
+    t = f"Si applicano gli articoli 37, comma 3, e 49, comma 5, della l.r. 16/2008, {words}."
+    span = t.index("articoli"), t.index(", " + words[:6])
+    ctx = RR.R.Ctx({"key": f"{LZ}:2018-01-01;1", "date": "2018-01-01", "status": ""}, 0, {"c": []}, set())
+    ctx.texts = [t]
+    for item in (t.index("37"), t.index("37") + 2), (t.index("49"), t.index("49") + 2):
+        assert RR.historical({"key": LAZ1, "d": None, "item": item, "span": span}, t, {}, ctx) == said
+
+
 @pytest.mark.parametrize("note, gone", [
     ("Legge abrogata dalla l.r. 32/78, art. 19", True), ("La presente legge è stata abrogata dalla l.r. 10/2014, art. 44, lettera a)", True),
     ("Regolamento abrogato dal Reg. reg. 12/2010", True), ("Legge da ritenersi implicitamente abrogata dalla l.r. 28/98, allegato A", True),

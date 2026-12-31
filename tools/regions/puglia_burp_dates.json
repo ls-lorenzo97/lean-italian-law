@@ -1,4 +1,436 @@
 {
+ "10989": {
+  "anno": "2003",
+  "burp": "https://burp.regione.puglia.it/documents/20135/115775/REGOLAMENTO+REGIONALE+28gennaio+2003%2C+n.1+%28id+5330627%29.pdf/93ef970b-c8b8-0840-6fb2-ec6fe7e31631?version=1.0&t=1622128038399",
+  "data": "03/02/2003",
+  "date": "2003-01-28",
+  "head": "REGOLAMENTO REGIONALE 28gennaio 2003, n.1",
+  "number": "1",
+  "sha256": "a052bbc5129838c96e33637163fc86d7d7abd85fdd1e84047c1abc7fb4da1e3a"
+ },
+ "11014": {
+  "anno": "2003",
+  "burp": "https://burp.regione.puglia.it/documents/20135/116393/LEGGE+REGIONALE+7+febbraio+2003%2C+n.+3+%28id+5331210%29.pdf/4546c6ee-a80f-283c-3271-47bda6037110?version=1.0&t=1622128045693",
+  "data": "19/02/2003",
+  "date": "2003-02-07",
+  "head": "LEGGE REGIONALE 7 febbraio 2003, n. 3",
+  "number": "3",
+  "sha256": "186c33d7b402ce71f22a243116d4a76e0ff5745913636b0518101a487620f035"
+ },
+ "11301": {
+  "anno": "2001",
+  "burp": "https://burp.regione.puglia.it/documents/20135/48614/REGOLAMENTO+REGIONALE+20+MARZO+2001%2C+N.+3+%28id+5393567%29.pdf/57fa091b-ddba-eaec-d46b-5a3de6473252?version=1.0&t=1622047635506",
+  "data": "03/05/2001",
+  "date": "2001-03-20",
+  "head": "REGOLAMENTO REGIONALE 20 MARZO 2001, N. 3",
+  "number": "3",
+  "sha256": "ff26b7e1d58d22f5294af76a027dd24d83c0166e0a081b4319c6f795654786f4"
+ },
+ "11373": {
+  "anno": "2004",
+  "burp": "https://burp.regione.puglia.it/documents/20135/165286/LEGGE+REGIONALE+1+giugno+2004%2C+n.+9+%28id+5310372%29.pdf/fd66fe22-0081-3732-bfe5-119d729084ff?version=1.0&t=1622130584066",
+  "data": "15/06/2004",
+  "date": "2004-06-01",
+  "head": "LEGGE REGIONALE 1 giugno 2004, n. 9",
+  "number": "9",
+  "sha256": "967bf317411a012db83d346e3dac18115cac64f049c30294f0c10dd083c68e4a"
+ },
+ "11441": {
+  "anno": "2005",
+  "burp": "https://burp.regione.puglia.it/documents/20135/193679/REGOLAMENTO+REGIONALE+13+gennaio+2005%2C+n.+3+%28id+5265333%29.pdf/7fc3ac84-1bde-2f64-e5eb-3f383d954fee?version=1.0&t=1622219987073",
+  "data": "14/01/2005",
+  "date": "2005-01-13",
+  "head": "REGOLAMENTO REGIONALE 13 gennaio 2005, n. 3",
+  "number": "3",
+  "sha256": "71fe84e211d6d0b55a8b6a56477021963982ba8bc5ecc3a21f4615f28ff6fdf7"
+ },
+ "11449": {
+  "anno": "2005",
+  "burp": "https://burp.regione.puglia.it/documents/20135/197361/LEGGE+REGIONALE+22+febbraio+2005%2C+n.+5+%28id+5269620%29.pdf/d6b164d1-2664-bf60-5624-2dfbfee92661?version=1.0&t=1622220037709",
+  "data": "01/03/2005",
+  "date": "2005-02-22",
+  "head": "LEGGE REGIONALE 22 febbraio 2005, n. 5",
+  "number": "5",
+  "sha256": "7c79f0cd2263a53a49d44a80d1653b27e1de19f6ce23805c16b575b7c6ce9685"
+ },
+ "11491": {
+  "anno": "2005",
+  "burp": "https://burp.regione.puglia.it/documents/20135/202189/REGOLAMENTO+REGIONALE+7+aprile+2005%2C+n.+23+%28id+5274338%29.pdf/ca9a7ca8-a1f3-c963-76e6-400111be71e3?version=1.0&t=1622220147343",
+  "data": "04/05/2005",
+  "date": "2005-04-07",
+  "head": "REGOLAMENTO REGIONALE 7 aprile 2005, n. 23",
+  "number": "23",
+  "sha256": "c51056000594a907e41e009fccc0a0e990a85331e11724b9399c2274bd5afeee"
+ },
+ "11550": {
+  "anno": "2006",
+  "burp": "https://burp.regione.puglia.it/documents/20135/251142/REGOLAMENTO+REGIONALE+30+marzo+2006%2C+n.+4+%28id+5214351%29.pdf/df123586-dc12-bfc7-3455-38289bf4ceb1?version=1.0&t=1622716453148",
+  "data": "30/04/2006",
+  "date": "2006-03-30",
+  "head": "REGOLAMENTO REGIONALE 30 marzo 2006, n. 4",
+  "number": "4",
+  "sha256": "1e429671c5ce2ec0005e6fdbfa5f04d01ab4c5e9bb523c09ac3753befce7d546"
+ },
+ "11559": {
+  "anno": "2006",
+  "burp": "https://burp.regione.puglia.it/documents/20135/254217/LEGGE+REGIONALE+15+maggio+2006%2C+n.+11+%28id+5218557%29.pdf/7cfb5983-51b1-d8be-349d-5203d9623d49?version=1.0&t=1622716539749",
+  "data": "15/06/2006",
+  "date": "2006-05-15",
+  "head": "LEGGE REGIONALE 15 maggio 2006, n. 11",
+  "number": "11",
+  "sha256": "a4edcd238147a14b31faed0e6aa427ef9de8d1ec16e92981a6fe67718058c092"
+ },
+ "11564": {
+  "anno": "2005",
+  "burp": "https://burp.regione.puglia.it/documents/20135/216198/REGOLAMENTO+REGIONALE+28+settembre+2005%2C+n.+24+%28id+5288608%29.pdf/c296607d-afcd-6ae5-ab42-0fc0c831a392?version=1.0&t=1622220671293",
+  "data": "04/10/2005",
+  "date": "2005-09-28",
+  "head": "REGOLAMENTO REGIONALE 28 settembre 2005, n. 24",
+  "number": "24",
+  "sha256": "48ac0902beb04047c4a9a02ecdae1099f828589b32fd569b8befdd0ce7b5bf44"
+ },
+ "11571": {
+  "anno": "2006",
+  "burp": "https://burp.regione.puglia.it/documents/20135/258176/LEGGE+REGIONALE+13+giugno+2006%2C+n.+16+%28id+5222425%29.pdf/5550576a-2023-6d67-10a9-aa2eb0e3cc49?version=1.0&t=1622716671626",
+  "data": "12/06/2006",
+  "date": "2006-06-13",
+  "head": "LEGGE REGIONALE 13 giugno 2006, n. 16",
+  "number": "16",
+  "sha256": "4fe023bace6040c0b2d8f83bfdde950968393e005b180e7a349d7a81c5e74fa6"
+ },
+ "11612": {
+  "anno": "2006",
+  "burp": "https://burp.regione.puglia.it/documents/20135/263101/REGOLAMENTO+REGIONALE+18+luglio+2006%2C+n.+10+%28id+5227185%29.pdf/fc18fc5e-b440-a4b6-0453-27128dad9393?version=1.0&t=1622716878384",
+  "data": "12/09/2006",
+  "date": "2006-07-18",
+  "head": "REGOLAMENTO REGIONALE 18 luglio 2006, n. 10",
+  "number": "10",
+  "sha256": "90efc26ea445dc68adff49aee78a7eac7c47ff83e429d165bf71e19d397e5e70"
+ },
+ "11619": {
+  "anno": "2006",
+  "burp": "https://burp.regione.puglia.it/documents/20135/268991/REGOLAMENTO+REGIONALE+4+ottobre+2006%2C+n.+15+%28id+5232823%29.pdf/66d3e859-3c59-8ef1-69f3-72f657261a63?version=1.0&t=1622717180022",
+  "data": "16/10/2006",
+  "date": "2006-10-04",
+  "head": "REGOLAMENTO REGIONALE 4 ottobre 2006, n. 15",
+  "number": "15",
+  "sha256": "6dfa361976fd42bdb9f2cf44be8f348f069df9036d3d36b6ff7c7d039df68c3a"
+ },
+ "11662": {
+  "anno": "2007",
+  "burp": "https://burp.regione.puglia.it/documents/20135/297557/REGOLAMENTO+REGIONALE+12+gennaio+2007%2C+n.+3+%28id+5172773%29.pdf/64d797c6-f9e7-a3f2-d709-08ffd30800a1?version=1.0&t=1622718297835",
+  "data": "29/01/2007",
+  "date": "2007-01-12",
+  "head": "REGOLAMENTO REGIONALE 12 gennaio 2007, n. 3",
+  "number": "3",
+  "sha256": "4f10eb661ccd2ba1f8fe53be3364e99402a92b18a0cba54b6112d073299cd4da"
+ },
+ "11729": {
+  "anno": "2007",
+  "burp": "https://burp.regione.puglia.it/documents/20135/312364/REGOLAMENTO+REGIONALE+18+GIUGNO++2007%2C+N.+15+%28id+5186938%29.pdf/8c5c428e-7234-0c66-264f-253046a41e9c?version=1.0&t=1622718655978",
+  "data": "06/07/2007",
+  "date": "2007-06-18",
+  "head": "REGOLAMENTO REGIONALE 18 GIUGNO 2007, N. 15",
+  "number": "15",
+  "sha256": "526207d4e50be11c2a0cf97b1e185ea9ee7d6770071a392ff617cf201a4cc33a"
+ },
+ "11730": {
+  "anno": "2007",
+  "burp": "https://burp.regione.puglia.it/documents/20135/312364/REGOLAMENTO+REGIONALE+18+GIUGNO++2007%2C+N.+16+%28id+5186950%29.pdf/56b616e5-a53a-926d-7601-555a021cc606?version=1.0&t=1622718655557",
+  "data": "06/07/2007",
+  "date": "2007-06-18",
+  "head": "REGOLAMENTO REGIONALE 18 GIUGNO 2007, N. 16",
+  "number": "16",
+  "sha256": "21ad7f70ccb5ce4e907bc06abb3724f800c985eddce2e1a43e1273d2da7df9e5"
+ },
+ "11740": {
+  "anno": "2007",
+  "burp": "https://burp.regione.puglia.it/documents/20135/314962/REGOLAMENTO+REGIONALE++24+luglio+2007%2C+n.+20+%28id+5189471%29.pdf/8169e690-be60-ca2e-787b-c341ef01b058?version=1.0&t=1622718768927",
+  "data": "01/08/2007",
+  "date": "2007-07-24",
+  "head": "REGOLAMENTO REGIONALE 24 luglio 2007, n. 20",
+  "number": "20",
+  "sha256": "140b8ffa68d759f9bff52f6ccccc00dc80d1d6dc47768bd41b54dc76270fc266"
+ },
+ "11758": {
+  "anno": "2007",
+  "burp": "https://burp.regione.puglia.it/documents/20135/321629/REGOLAMENTO+REGIONALE+27+SETTEMBRE+2007%2C+N.+24+%28id+5195720%29.pdf/3aa7d74a-5549-2eaf-2989-64cdec3a00e1?version=1.0&t=1622719078854",
+  "data": "08/10/2007",
+  "date": "2007-09-27",
+  "head": "REGOLAMENTO REGIONALE 27 SETTEMBRE 2007, N. 24",
+  "number": "24",
+  "sha256": "290a3067d3c749eebb8ad0d6e3cad3d9af2b51a7a840f3e0027c67ea930fbedc"
+ },
+ "11802": {
+  "anno": "2008",
+  "burp": "https://burp.regione.puglia.it/documents/20135/351792/LEGGE++REGIONALE+++4+marzo++2008%2C+n.+3+%28id+5139161%29.pdf/1f1d5187-ebb7-9a63-607f-517c4548a8ff?version=1.0&t=1622720126689",
+  "data": "14/03/2008",
+  "date": "2008-03-04",
+  "head": "LEGGE REGIONALE 4 marzo 2008, n. 3",
+  "number": "3",
+  "sha256": "61c6781af83b3d017caba347c71c4c01abcb47b7876dfcf1beff7392de60148f"
+ },
+ "11812": {
+  "anno": "2008",
+  "burp": "https://burp.regione.puglia.it/documents/20135/359845/LEGGE+REGIONALE++7+maggio+2008%2C+n.6+%28id+5146994%29.pdf/dffad462-2a7b-6474-3d11-72ba9c987d2f?version=1.0&t=1622720341347",
+  "data": "21/05/2008",
+  "date": "2008-05-07",
+  "head": "LEGGE REGIONALE 7 maggio 2008, n.6",
+  "number": "6",
+  "sha256": "7cef0211dd10b228bcff251f991c6719a7d895e5a6ed4aa862c32d1be00f8b7b"
+ },
+ "11838": {
+  "anno": "2008",
+  "burp": "https://burp.regione.puglia.it/documents/20135/365271/REGOLAMENTO+REGIONALE++20+giugno+2008%2C+n.+8+%28id+5152155%29.pdf/1ffce5e9-c2fc-83a8-a633-2640e88a01f8?version=1.0&t=1622720544792",
+  "data": "01/07/2008",
+  "date": "2008-06-20",
+  "head": "REGOLAMENTO REGIONALE 20 giugno 2008, n. 8",
+  "number": "8",
+  "sha256": "c2a35ec3fdb07839e979ee80d26c266a47b58d5b0d872d355b7883b030ea0067"
+ },
+ "11843": {
+  "anno": "2008",
+  "burp": "https://burp.regione.puglia.it/documents/20135/365308/REGOLAMENTO+REGIONALE++26+giugno+2008%2C+n.+9+%28id+5152187%29.pdf/4ba68ac6-3fd7-937e-a4c4-b6156097bfb3?version=1.0&t=1622720546805",
+  "data": "08/07/2008",
+  "date": "2008-06-26",
+  "head": "REGOLAMENTO REGIONALE 26 giugno 2008, n. 9",
+  "number": "9",
+  "sha256": "d1943cb43f3b8b4fa3f89e3731569821bf38e9e0decb670f2fbabc50fa80a15e"
+ },
+ "11844": {
+  "anno": "2008",
+  "burp": "https://burp.regione.puglia.it/documents/20135/365308/REGOLAMENTO+REGIONALE++26+giugno+2008%2C+n.+10+%28id+5152199%29.pdf/ce41f056-3fd2-6de0-dc72-cdcb308ad514?version=1.0&t=1622720546355",
+  "data": "08/07/2008",
+  "date": "2008-06-26",
+  "head": "REGOLAMENTO REGIONALE 26 giugno 2008, n. 10",
+  "number": "10",
+  "sha256": "0bcfdc87679972542dc2bd09c051204ec0d3958e365dd440706756e70d6c6b97"
+ },
+ "11953": {
+  "anno": "2009",
+  "burp": "https://burp.regione.puglia.it/documents/20135/410261/REGOLAMENTO+REGIONALE+9+marzo+2009%2C+n.4+%28id+5092061%29.pdf/add509d5-c27f-0c20-81e4-e2fe6876e6f8?version=1.0&t=1622722522070",
+  "data": "17/03/2009",
+  "date": "2009-03-09",
+  "head": "REGOLAMENTO REGIONALE 9 marzo 2009, n.4",
+  "number": "4",
+  "sha256": "70f6cf6ef255a142239d60ae6d060f4fa3a39105c680733c23103ab9f7dd13b2"
+ },
+ "11956": {
+  "anno": "2009",
+  "burp": "https://burp.regione.puglia.it/documents/20135/411288/LEGGE+REGIONALE+16+marzo+2009%2C+n.+5+%28id+5093012%29.pdf/5a0c79f2-9282-7f98-3896-3bd55b67b6ff?version=1.0&t=1622722546248",
+  "data": "19/03/2009",
+  "date": "2009-03-16",
+  "head": "LEGGE REGIONALE 16 marzo 2009, n. 5",
+  "number": "5",
+  "sha256": "e36901b0c5fa3892cdc3291356bf078c506ec18af9ea9ad2676f6e8355b6c04a"
+ },
+ "11977": {
+  "anno": "2009",
+  "burp": "https://burp.regione.puglia.it/documents/20135/419980/REGOLAMENTO+REGIONALE+26+maggio+2009%2C+n.+8+%28id+5101379%29.pdf/546ce305-1e01-a980-aa32-1d677acac076?version=1.0&t=1622722825093",
+  "data": "06/05/2009",
+  "date": "2009-05-26",
+  "head": "REGOLAMENTO REGIONALE 26 maggio 2009, n. 8",
+  "number": "8",
+  "sha256": "bb5a8e44d425a9ee4ce0002a53f3c6667475478ff06a7ee7343dd57cc41aa30f"
+ },
+ "11986": {
+  "anno": "2009",
+  "burp": "https://burp.regione.puglia.it/documents/20135/424802/REGOLAMENTO+REGIONALE+30+giugno+2009%2C+n.+12+%28id+5106006%29.pdf/5f56154a-4e7a-f891-dafa-4e51fda95ccc?version=1.0&t=1622723031159",
+  "data": "16/07/2009",
+  "date": "2009-06-30",
+  "head": "REGOLAMENTO REGIONALE 30 giugno 2009, n. 12",
+  "number": "12",
+  "sha256": "246589988e105cd62a24f30908c1545c062caa052c12c0e5e02b384d62ec9724"
+ },
+ "12018": {
+  "anno": "2009",
+  "burp": "https://burp.regione.puglia.it/documents/20135/437666/REGOLAMENTO+REGIONALE+12+ottobre+2009%2C+n.+23+%28id+5119318%29.pdf/1bc4ed5d-357b-4318-89c5-f65ff8c978a4?version=1.0&t=1622723854291",
+  "data": "20/10/2009",
+  "date": "2009-10-12",
+  "head": "REGOLAMENTO REGIONALE 12 ottobre 2009, n. 23",
+  "number": "23",
+  "sha256": "18688ad516882f7f9ea3ce618fc9cef1df840e3f0aa17e49cf0adf75e5204955"
+ },
+ "12092": {
+  "anno": "2009",
+  "burp": "https://burp.regione.puglia.it/documents/20135/414492/REGOLAMENTO+REGIONALE+15+aprile+2009%2C+n.+6+%28id+5096072%29.pdf/4ba4af9f-a603-79ee-d1fd-42888786f5f5?version=1.0&t=1622722630660",
+  "data": "17/04/2009",
+  "date": "2009-04-15",
+  "head": "REGOLAMENTO REGIONALE 15 aprile 2009, n. 6",
+  "number": "6",
+  "sha256": "edefdcf0ed642c0632dce0253397ea6a4083423297c27a848ba1f140a50dd962"
+ },
+ "12149": {
+  "anno": "2010",
+  "burp": "https://burp.regione.puglia.it/documents/20135/522063/REGOLAMENTO+REGIONALE+22+novembre+2010%2C+n.+17+%28id+5077530%29.pdf/227fa8dd-d598-897a-8618-9b0cc30051b5?version=1.0&t=1622727858848",
+  "data": "14/12/2010",
+  "date": "2010-11-22",
+  "head": "REGOLAMENTO REGIONALE 22 novembre 2010, n. 17",
+  "number": "17",
+  "sha256": "aca1407ac91fb559c558889f55857c7ec0dd65328c4391dd89bd0b0fca97e475"
+ },
+ "12191": {
+  "anno": "2011",
+  "burp": "https://burp.regione.puglia.it/documents/20135/571919/LEGGE+REGIONALE+21+aprile+2011+n.+6+%28id+4986279%29.pdf/740ae2b2-c1d1-57ba-ff4e-b7b11e074162?version=1.0&t=1622722223398",
+  "data": "17/05/2011",
+  "date": "2011-04-21",
+  "head": "LEGGE REGIONALE 21 aprile 2011 n. 6",
+  "number": "6",
+  "sha256": "c544ce1d42b35bb9581a1a945755675d362f434bbe27e01b6bbf3a9c3f98f7c7"
+ },
+ "12193": {
+  "anno": "2011",
+  "burp": "https://burp.regione.puglia.it/documents/20135/574720/LEGGE+REGIONALE+10+maggio+2011%2C+n.+7+%28id+4989662%29.pdf/88941432-2c90-abbe-2da3-e4b565678bd7?version=1.0&t=1622722369134",
+  "data": "17/05/2011",
+  "date": "2011-05-10",
+  "head": "LEGGE REGIONALE 10 maggio 2011, n. 7",
+  "number": "7",
+  "sha256": "4bfac0d9345297ec364c4bad16177e328e91b77d6e2f22311261b4d8acf86864"
+ },
+ "12195": {
+  "anno": "2011",
+  "burp": "https://burp.regione.puglia.it/documents/20135/574720/LEGGE+REGIONALE+10+maggio+2011%2C+n.+8+%28id+4989674%29.pdf/737aa2bb-7862-a1db-b522-05370de67b2c?version=1.0&t=1622722368677",
+  "data": "17/05/2011",
+  "date": "2011-05-10",
+  "head": "LEGGE REGIONALE 10 maggio 2011, n. 8",
+  "number": "8",
+  "sha256": "2293f4629d08c5dcb7fed3b985107dee5d7f73f12970528334451568f4a06557"
+ },
+ "12299": {
+  "anno": "2011",
+  "burp": "https://burp.regione.puglia.it/documents/20135/614922/LEGGE+REGIONALE+22+dicembre+2011%2C+n.+39+%28id+5027795%29.pdf/7eda3328-bb52-7afd-bd7e-b2a1dddbd67a?version=1.0&t=1622725410067",
+  "data": "30/12/2011",
+  "date": "2011-12-22",
+  "head": "LEGGE REGIONALE 22 dicembre 2011, n. 39",
+  "number": "39",
+  "sha256": "beb3aa96ac33ec0ad7a28309daaec18c74a29b507a47e2dd622c469df03c247d"
+ },
+ "12329": {
+  "anno": "2012",
+  "burp": "https://burp.regione.puglia.it/documents/20135/654907/LEGGE+REGIONALE+30+marzo+2012%2C+n.+8+%28id+4924901%29.pdf/c642bfcf-a6f2-f50d-90fe-638c7d9b217c?version=1.0&t=1622727006830",
+  "data": "16/04/2012",
+  "date": "2012-03-30",
+  "head": "LEGGE REGIONALE 30 marzo 2012, n. 8",
+  "number": "8",
+  "sha256": "36d69e1d8b3cbde5e5f5c7cdec9eb68c986d31250c28539e6f925d3d0ec069cf"
+ },
+ "12365": {
+  "anno": "2012",
+  "burp": "https://burp.regione.puglia.it/documents/20135/670524/REGOLAMENTO+REGIONALE+25+giugno+2012%2C+n.+14+%28id+4939953%29.pdf/89147fc8-ed81-19c5-db86-208418c0e35c?version=1.0&t=1622727755185",
+  "data": "03/07/2012",
+  "date": "2012-06-25",
+  "head": "REGOLAMENTO REGIONALE 25 giugno 2012, n. 14",
+  "number": "14",
+  "sha256": "98c8393b0fe99b36b33b33bf30e50ba57541f59c79d327599b7fc5be76c3d58d"
+ },
+ "12391": {
+  "anno": "2012",
+  "burp": "https://burp.regione.puglia.it/documents/20135/679703/REGOLAMENTO+REGIONALE+20+agosto+2012%2C+n.+19+%28id+4948783%29.pdf/ac043985-a96a-c276-2184-91816cc93b11?version=1.0&t=1622728420978",
+  "data": "03/09/2012",
+  "date": "2012-08-20",
+  "head": "REGOLAMENTO REGIONALE 20 agosto 2012, n. 19",
+  "number": "19",
+  "sha256": "0b2bac1e514b13cb1c56394223d4ed20e410b4aa9c92a1fdac627cd9f85408b4"
+ },
+ "12494": {
+  "anno": "2013",
+  "burp": "https://burp.regione.puglia.it/documents/20135/735351/REGOLAMENTO+REGIONALE+19+febbraio+2013%2C+n.+2+%28id+4858600%29.pdf/2df24405-9ac9-09ed-c1ac-83f326c4627e?version=1.0&t=1622783111737",
+  "data": "12/03/2013",
+  "date": "2013-02-19",
+  "head": "REGOLAMENTO REGIONALE 19 febbraio 2013, n. 2",
+  "number": "2",
+  "sha256": "2c34a106401056401c795c47756a5bf745eea4de141c056b1da7a2d73f9cb02d"
+ },
+ "12502": {
+  "anno": "2013",
+  "burp": "https://burp.regione.puglia.it/documents/20135/737783/REGOLAMENTO+REGIONALE+4+marzo+2013%2C+n.6+%28id+4861175%29.pdf/7213ed21-efe3-0eeb-c52b-185b78adee33?version=1.0&t=1622783178695",
+  "data": "12/03/2013",
+  "date": "2013-03-04",
+  "head": "REGOLAMENTO REGIONALE 4 marzo 2013, n.6",
+  "number": "6",
+  "sha256": "7c1d6bff94a99797e920600de481054b023c569fb02e889ea9ae84a9237575cb"
+ },
+ "12567": {
+  "anno": "2013",
+  "burp": "https://burp.regione.puglia.it/documents/20135/785998/LEGGE+REGIONALE+12+dicembre+2013%2C+n.+40+%28id+4907747%29.pdf/9fa7131e-bc25-4967-b20e-7f4cdaa71924?version=1.0&t=1622786436823",
+  "data": "11/12/2013",
+  "date": "2013-12-12",
+  "head": "LEGGE REGIONALE 12 dicembre 2013, n. 40",
+  "number": "40",
+  "sha256": "a6754e838735eae309380d81b99279d5844fac5a84206286634c0d4a08893267"
+ },
+ "12571": {
+  "anno": "2013",
+  "burp": "https://burp.regione.puglia.it/documents/20135/785998/LEGGE+REGIONALE+17+dicembre+2013%2C+n.+44+%28id+4907795%29.pdf/f3e02e23-a676-0a30-6446-299d2f0510a9?version=1.0&t=1622786431876",
+  "data": "13/12/2013",
+  "date": "2013-12-17",
+  "head": "LEGGE REGIONALE 17 dicembre 2013, n. 44",
+  "number": "44",
+  "sha256": "1ecff1bfc533f10b5d064e3c8d2442d2641008757393234f78811675ee39098b"
+ },
+ "12618": {
+  "anno": "2014",
+  "burp": "https://burp.regione.puglia.it/documents/20135/812110/REGOLAMENTO+REGIONALE+12+febbraio+2014%2C+n.+2+%28id+4789782%29.pdf/8b1e91bb-253f-561b-a1c1-0efe5548691e?version=1.0&t=1622787206661",
+  "data": "10/02/2014",
+  "date": "2014-02-12",
+  "head": "REGOLAMENTO REGIONALE 12 febbraio 2014, n. 2",
+  "number": "2",
+  "sha256": "1f7e1cd2b5a34b3c9da1ad9d780640eb28cebc4afbc26e1268400ce49381419c"
+ },
+ "12665": {
+  "anno": "2015",
+  "burp": "https://burp.regione.puglia.it/documents/20135/899116/REGOLAMENTO+REGIONALE+19+gennaio+2015%2C+n.+1+%28id+4728739%29.pdf/8f5e0132-c0a5-7f82-8e49-257c3c4ba371?version=1.0&t=1622791673977",
+  "data": "23/01/2015",
+  "date": "2015-01-19",
+  "head": "REGOLAMENTO REGIONALE 19 gennaio 2015, n. 1",
+  "number": "1",
+  "sha256": "207f861d2691e09f4f664cb739754ddbed9579bcfd21ed30a7e8873171e785dc"
+ },
+ "12675": {
+  "anno": "2015",
+  "burp": "https://burp.regione.puglia.it/documents/20135/918031/LEGGE+REGIONALE+23+marzo+2015%2C+n.+9+%28id+4739176%29.pdf/964d24be-fdc6-4e7d-c061-37277bad114f?version=1.0&t=1622791947110",
+  "data": "23/04/2015",
+  "date": "2015-03-23",
+  "head": "LEGGE REGIONALE 23 marzo 2015, n. 9",
+  "number": "9",
+  "sha256": "721e55344ab1b1c825cc6557871a8724c69a7959f2fed9a91ce8949c3f07ef84"
+ },
+ "12676": {
+  "anno": "2015",
+  "burp": "https://burp.regione.puglia.it/documents/20135/918031/LEGGE+REGIONALE+23+marzo+2015%2C+n.+10+%28id+4739188%29.pdf/6d5bac8d-1071-1e4a-64c8-75177a9f9f9a?version=1.0&t=1622791946770",
+  "data": "23/04/2015",
+  "date": "2015-03-23",
+  "head": "LEGGE REGIONALE 23 marzo 2015, n. 10",
+  "number": "10",
+  "sha256": "dc997c7f5be8a93c8098dd62a59d67569a9a4378b7f0df6980eabd1a11187ecf"
+ },
+ "12709": {
+  "anno": "2015",
+  "burp": "https://burp.regione.puglia.it/documents/20135/930697/REGOLAMENTO+REGIONALE+4+giugno+2015%2C+n.+15+%28id+4751612%29.pdf/71142e79-5cec-20ec-dee3-6241de611d8e?version=1.0&t=1622792485954",
+  "data": "05/06/2015",
+  "date": "2015-06-04",
+  "head": "REGOLAMENTO REGIONALE 4 giugno 2015, n. 15",
+  "number": "15",
+  "sha256": "fb4098d4a48cce324c28ed4cb1e44dd5a26be89266e31663490cc234672e9d81"
+ },
+ "12724": {
+  "anno": "2015",
+  "burp": "https://burp.regione.puglia.it/documents/20135/942044/LEGGE+REGIONALE+5+agosto+2015%2C+n.+26+%28id+4762409%29.pdf/62e1e269-978f-9687-a2f8-3e06e150c6e2?version=1.0&t=1622793202231",
+  "data": "12/08/2015",
+  "date": "2015-08-05",
+  "head": "LEGGE REGIONALE 5 agosto 2015, n. 26",
+  "number": "26",
+  "sha256": "8f2403c3c45f7b0acf39d9c0fcae6e519ce8772700a46d8137826fb39be14f2f"
+ },
+ "12725": {
+  "anno": "2015",
+  "burp": "https://burp.regione.puglia.it/documents/20135/942044/LEGGE+REGIONALE+5+agosto+2015%2C+n.+27+%28id+4762428%29.pdf/a2a301f4-1e12-bafb-5a36-2003d84116db?version=1.0&t=1622793204368",
+  "data": "12/08/2015",
+  "date": "2015-08-05",
+  "head": "LEGGE REGIONALE 5 agosto 2015, n. 27",
+  "number": "27",
+  "sha256": "ee124307dd854626da6c342dc51edfe20090e7eeb5f8c0ae889b0366e769d2c6"
+ },
  "12734": {
   "anno": "2005",
   "burp": "https://burp.regione.puglia.it/documents/20135/199197/REGOLAMENTO+REGIONALE+18+marzo+2005%2C+n.+13+%28id+5271435%29.pdf/a5de3204-9734-a038-0207-5e9293be1398?version=1.0&t=1622220071743",
@@ -7,6 +439,636 @@
   "head": "REGOLAMENTO REGIONALE 18 marzo 2005, n. 13",
   "number": "13",
   "sha256": "1c95f3679c9c4b35c031652e5bab974f49fae603277fb1fd6422b1bb3836569b"
+ },
+ "12757": {
+  "anno": "2015",
+  "burp": "https://burp.regione.puglia.it/documents/20135/961743/LEGGE+REGIONALE+29+dicembre+2015%2C+n.+39+%28id+4781375%29.pdf/7980dc31-2fa4-1ab7-4d1f-c84a2507daf0?version=1.0&t=1622794912358",
+  "data": "28/12/2015",
+  "date": "2015-12-29",
+  "head": "LEGGE REGIONALE 29 dicembre 2015, n. 39",
+  "number": "39",
+  "sha256": "8bb2f89a8aa5698ad4f0cd0bf72919c796e961cef273853283ca6fe3b9df6237"
+ },
+ "12774": {
+  "anno": "2015",
+  "burp": "https://burp.regione.puglia.it/documents/20135/956089/LEGGE+REGIONALE+19+novembre+2015%2C+n.+33+%28id+4775899%29.pdf/610c7d4d-772e-10dc-2e2c-482795425ec9?version=1.0&t=1622794346491",
+  "data": "20/11/2015",
+  "date": "2015-11-19",
+  "head": "LEGGE REGIONALE 19 novembre 2015, n. 33",
+  "number": "33",
+  "sha256": "b67768a73045b7be5868f4767bf82b8a4cf42efd2c950b31da0b19236dd6824a"
+ },
+ "12778": {
+  "anno": "2015",
+  "burp": "https://burp.regione.puglia.it/documents/20135/921021/LEGGE+REGIONALE+10+aprile+2015%2C+n.+16+%28id+4742194%29.pdf/36df06e0-21d4-db06-8b6b-033af3a152d5?version=1.0&t=1622792056821",
+  "data": "15/04/2015",
+  "date": "2015-04-10",
+  "head": "LEGGE REGIONALE 10 aprile 2015, n. 16",
+  "number": "16",
+  "sha256": "9b034b3057f6169baeabda3f08320eba62a181e8aacd46b7ab03af368ebce0c4"
+ },
+ "12789": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/984906/REG4.pdf/998dcd45-f408-1720-e47c-c6a0905c61c9?version=1.0&t=1622802849736",
+  "data": "29/03/2016",
+  "date": "2016-03-14",
+  "head": "REGOLAMENTO 14 marzo 2016, n. 4",
+  "number": "4",
+  "sha256": "1f49daf74c7bba66fbe183e1d2fc635b24d0f39740fbc34c4b123e1b09f6b508"
+ },
+ "12791": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/998242/LG5.pdf/c722c3f2-1d2f-849f-c90b-9e1e67e59986?version=1.0&t=1622803108743",
+  "data": "12/04/2016",
+  "date": "2016-04-11",
+  "head": "LEGGE REGIONALE 11 aprile 2016, n. 5",
+  "number": "5",
+  "sha256": "6f56c84e32e43c05a3c75c25a79953af7f9d3b3788f8559c63311ffad573e2f0"
+ },
+ "12792": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/998242/LG6.pdf/07daca92-7239-5667-e55c-45af724a1f90?version=1.0&t=1622803108284",
+  "data": "12/04/2016",
+  "date": "2016-04-11",
+  "head": "LEGGE REGIONALE 11 aprile 2016, n. 6",
+  "number": "6",
+  "sha256": "c239448559b97dff1003d904376cfe872c213f8518e241cfa4161636cfabb70f"
+ },
+ "12793": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/998242/LG7.pdf/2b67dad4-e67c-a602-fb7a-fa9e41059435?version=1.0&t=1622803107830",
+  "data": "12/04/2016",
+  "date": "2016-04-11",
+  "head": "LEGGE REGIONALE 11 aprile 2016, n. 7",
+  "number": "7",
+  "sha256": "12112ef416a8077731948978be21eea87fd9414d6a0e54b9ef0d7eeab346521f"
+ },
+ "12798": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/988014/RR5.pdf/599d3044-0832-d565-5343-3a0ee40ae078?version=1.0&t=1622802928878",
+  "data": "08/04/2016",
+  "date": "2016-03-22",
+  "head": "REGOLAMENTO REGIONALE 22 marzo 2016, n. 5",
+  "number": "5",
+  "sha256": "a5753ef5bf1b9c2258aecc8b6949e8e761497bf0a2657bfa8bb57f45c7a18996"
+ },
+ "12800": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1007437/RR7.pdf/c2fb1060-a39a-14fa-f736-c2453c6a5113?version=1.0&t=1622803460638",
+  "data": "10/06/2016",
+  "date": "2016-05-26",
+  "head": "REGOLAMENTO REGIONALE 26 maggio 2016, n. 7",
+  "number": "7",
+  "sha256": "b5f6e4248e254c6bdf1194252bdacd9b59535c9b71feefbb0d76c8a27b893260"
+ },
+ "12802": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1007437/LR9.pdf/15ab3237-a653-e5c6-d82c-1b89fd641853?version=1.0&t=1622803461745",
+  "data": "30/05/2016",
+  "date": "2016-05-27",
+  "head": "LEGGE REGIONALE 27 maggio 2016, n. 9",
+  "number": "9",
+  "sha256": "a84dd1efafe22bccdb6238265c305330ebfcde126eba5c3e143742aeea25c543"
+ },
+ "12808": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1010734/LR12.pdf/265c89ff-461d-22a2-fe0f-7ed2b77ceba5?version=1.0&t=1622803646642",
+  "data": "20/06/2016",
+  "date": "2016-06-17",
+  "head": "LEGGE REGIONALE 17 giugno 2016, n. 12",
+  "number": "12",
+  "sha256": "c48b1c38cb012bb309a6e5fda39c7b4e20cd99a065dad476cc26d04e78f3cfcf"
+ },
+ "12809": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1007437/LR10.pdf/e4cd179d-5cda-04f5-5889-81f8caa6920d?version=1.0&t=1622803461206",
+  "data": "30/05/2016",
+  "date": "2016-05-27",
+  "head": "LEGGE REGIONALE 27 maggio 2016, n. 10",
+  "number": "10",
+  "sha256": "7429841a8981487cbad0282029be77600ad1027ab652d62c543a292aa0c6c4f6"
+ },
+ "12810": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1010734/LR13.pdf/5e8d288b-d289-1f0b-fed8-2c8e227f475d?version=1.0&t=1622803646043",
+  "data": "20/06/2016",
+  "date": "2016-06-17",
+  "head": "LEGGE REGIONALE 17 giugno 2016, n. 13",
+  "number": "13",
+  "sha256": "4490e341976327a02e29643cde468c3bff4d21d389092833752d211e211d2791"
+ },
+ "12811": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1010734/LR14.pdf/3edc3a52-bb90-d521-f78f-b88a5add7d71?version=1.0&t=1622803645396",
+  "data": "20/06/2016",
+  "date": "2016-06-17",
+  "head": "LEGGE REGIONALE 17 giugno 2016, n. 14",
+  "number": "14",
+  "sha256": "3a5279a80ff978abbd59aa421ffcb9fefe48598b434ee6643f239a8f56539343"
+ },
+ "12813": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1011206/LR16.pdf/fd2f964b-dd89-c225-0424-3b96fbfa01fa?version=1.0&t=1622803699295",
+  "data": "07/07/2016",
+  "date": "2016-06-23",
+  "head": "LEGGE REGIONALE 23 giugno 2016, n. 16",
+  "number": "16",
+  "sha256": "503158d7daca0567753127896620c705c6955dc5a296100ec833f3d3ffae2125"
+ },
+ "12826": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1016182/LR19.pdf/da492074-28ae-af84-d9fe-e8acb36bff7a?version=1.0&t=1622804081867",
+  "data": "17/08/2016",
+  "date": "2016-08-03",
+  "head": "LEGGE REGIONALE 3 agosto 2016, n. 19",
+  "number": "19",
+  "sha256": "351eaa2821b66e53254a9c70c7f480c19e325407d0b4736d3654b44a999e769b"
+ },
+ "12828": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1017446/3397%282%29_LR21.pdf/4dbe589d-e423-1296-ee54-383a47adb07f?version=1.0&t=1622804195565",
+  "data": "23/08/2016",
+  "date": "2016-08-09",
+  "head": "LEGGE REGIONALE 9 agosto 2016, n. 21",
+  "number": "21",
+  "sha256": "697e4a2e7170bb25777c87de22a1d48413abf759f550fa8a6e85053516f1674c"
+ },
+ "12842": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1026125/LEGGE25.pdf/dd4a0a1f-6b9e-55d5-89e3-22333d7555f9?version=1.0&t=1622804882855",
+  "data": "19/10/2016",
+  "date": "2016-10-18",
+  "head": "LEGGE REGIONALE 18 ottobre 2016, n. 25",
+  "number": "25",
+  "sha256": "83720dddd90b5e0527f1047099e9f2765cc2f25e0696687c32c83c626739b80d"
+ },
+ "12845": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1027151/LEGGE27.pdf/39584753-bdfa-203e-4379-5171e4849ec5?version=1.0&t=1622804988841",
+  "data": "28/10/2016",
+  "date": "2016-10-24",
+  "head": "LEGGE REGIONALE 24 ottobre 2016, n. 27",
+  "number": "27",
+  "sha256": "481f4dc64af40ecdcd3a2587454c33026018a37b554009f9e524912a10247564"
+ },
+ "12846": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1027151/LEGGE28.pdf/9c118ebb-c07b-0607-24df-5e0b294ad8ca?version=1.0&t=1622804987864",
+  "data": "12/11/2016",
+  "date": "2016-10-26",
+  "head": "LEGGE REGIONALE 26 ottobre 2016, n. 28",
+  "number": "28",
+  "sha256": "4fbea27d37c8d90480143c4b78cb1b307626dd7017416156287865d74f3911b0"
+ },
+ "12849": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1030418/LEGGE31.pdf/c84ca175-9f39-c9e7-d2f8-d82d686c8a18?version=1.0&t=1622805314691",
+  "data": "22/11/2016",
+  "date": "2016-11-21",
+  "head": "LEGGE REGIONALE 21 novembre 2016, n. 31",
+  "number": "31",
+  "sha256": "a3ef4db0f1e4121fc81b5099329caa3c91884e15a083d0704b66712b384a76e2"
+ },
+ "12850": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1030418/LEGGE32.pdf/098688d6-8586-d483-ebc7-382637c16d69?version=1.0&t=1622805313581",
+  "data": "05/12/2016",
+  "date": "2016-11-21",
+  "head": "LEGGE REGIONALE 21 novembre 2016, n. 32",
+  "number": "32",
+  "sha256": "e3b29d7be34ed23f4593306107b861f22b2cc66ebd4741aff724979063e206ff"
+ },
+ "12855": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1031210/LEGGE33.pdf/7f92f63a-fb06-96e9-e0b6-5fb2a1e82bf8?version=1.0&t=1622805390429",
+  "data": "09/12/2016",
+  "date": "2016-11-23",
+  "head": "LEGGE REGIONALE 23 novembre 2016, n. 33",
+  "number": "33",
+  "sha256": "3adc22a1d974bb4eb6c1e14be64e5970fcfee0f58cd32e8d24154dbcba764fab"
+ },
+ "12856": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1031210/LEGGE34.pdf/59d6c6e9-282c-7484-56c8-2feaea53e2b0?version=1.0&t=1622805389447",
+  "data": "25/11/2016",
+  "date": "2016-11-23",
+  "head": "LEGGE REGIONALE 23 novembre 2016, n. 34",
+  "number": "34",
+  "sha256": "37abee2825bb34b8d3ab6666eb29e79669a074993cc92626d2f4ae3c4be62854"
+ },
+ "12858": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1033098/LR35.pdf/a8b1ddcc-3344-4dca-d025-8114f112f08d?version=1.0&t=1622805599848",
+  "data": "09/12/2016",
+  "date": "2016-12-05",
+  "head": "LEGGE REGIONALE 5 dicembre 2016, n. 35",
+  "number": "35",
+  "sha256": "4dea3ecf6ee6fa42742a76b0724e8637e053bc5463fe99190ea451f1172909e8"
+ },
+ "12860": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1033098/LR37.pdf/78ac7dcc-af24-be12-af62-995453d8c403?version=1.0&t=1622805597825",
+  "data": "09/12/2016",
+  "date": "2016-12-05",
+  "head": "LEGGE REGIONALE 5 dicembre 2016, n. 37",
+  "number": "37",
+  "sha256": "1820c165c6a4cc0e8b7e096fb1e6ab099b1465710110f152e7aff84373f08861"
+ },
+ "12864": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1033438/LR39.pdf/d46aacc6-86ae-3f01-9bc6-c7cb695fa799?version=1.0&t=1622805630609",
+  "data": "14/12/2016",
+  "date": "2016-12-12",
+  "head": "LEGGE REGIONALE 12 dicembre 2016, n. 39",
+  "number": "39",
+  "sha256": "5f6c01fd764772e3028cf23a0112d1e9081c79006c8146256114ad2f155f41f2"
+ },
+ "12868": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1061714/LR2.pdf/9d353c41-22d1-e902-9fbd-9a933a9739d1?version=1.0&t=1622807894387",
+  "data": "09/03/2017",
+  "date": "2017-03-06",
+  "head": "LEGGE REGIONALE 6 marzo 2017, n. 2",
+  "number": "2",
+  "sha256": "3641242683c0887dab01b32f55a7cb60289b0982e30595ee3d1e57a46db6eed1"
+ },
+ "12869": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1061714/LR3.pdf/1b0dafdf-6522-01cd-cc23-4b49da72546f?version=1.0&t=1622807894005",
+  "data": "23/03/2017",
+  "date": "2017-03-06",
+  "head": "LEGGE REGIONALE 6 marzo 2017, n. 3",
+  "number": "3",
+  "sha256": "a4f7dd616cdb04ac4525db2aef630f2115b6ccc73bfd9c1fd246e26ccac53ed4"
+ },
+ "12871": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1026125/REG11.pdf/a2229976-4ff9-8b8b-8c78-cf89056b330e?version=1.0&t=1622804881091",
+  "data": "30/10/2016",
+  "date": "2016-10-18",
+  "head": "REGOLAMENTO REGIONALE 18 ottobre 2016, n. 11",
+  "number": "11",
+  "sha256": "1030466c0b82cfa1140ff58e99b0e8d2bd5a9dfd6595f8899f85b30999ec8ef9"
+ },
+ "12872": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1026125/REG12.pdf/9ecbfccd-30a9-601d-10c3-e8fcb05bba18?version=1.0&t=1622804879985",
+  "data": "30/10/2016",
+  "date": "2016-10-18",
+  "head": "REGOLAMENTO REGIONALE 18 ottobre 2016, n.12",
+  "number": "12",
+  "sha256": "2e1745eee218e59dc7cc8575c6edc1692c64e80e18566d608ba3d2d58bf2799c"
+ },
+ "12873": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1030418/REGOLA13.pdf/49963e7d-4725-d0e0-2d54-f71518c6794e?version=1.0&t=1622805312512",
+  "data": "05/12/2016",
+  "date": "2016-11-21",
+  "head": "REGOLAMENTO REGIONALE 21 novembre 2016, n. 13",
+  "number": "13",
+  "sha256": "a0ea033491089ee904edb2bf6e79fc176e10f431996ed5a3af55dcfcb07754b6"
+ },
+ "12875": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1058591/RR1.pdf/6ba709f9-0239-a40f-5a2d-2a11aea35520?version=1.0&t=1622807723559",
+  "data": "23/02/2017",
+  "date": "2017-02-07",
+  "head": "REGOLAMENTO REGIONALE 7 febbraio 2017, n. 1",
+  "number": "1",
+  "sha256": "2680133e5d40dfd9b3ab634b6727d4d061c5a01db1fbb2c6662efb79977ade1b"
+ },
+ "12877": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1060041/REG2.pdf/f24172c2-c9b5-73d5-9283-1f77473173c6?version=1.0&t=1622807876442",
+  "data": "16/03/2017",
+  "date": "2017-02-28",
+  "head": "REGOLAMENTO REGIONALE 28 febbraio 2017, n. 2",
+  "number": "2",
+  "sha256": "d852b0be3fbce3bc11ce1fd8d7f19f341e5d208b4b3ebe3319be45e1bd06f8ec"
+ },
+ "12878": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1060041/REG3.pdf/aa843e74-d17e-82cb-1ca0-516d28cda26c?version=1.0&t=1622807876095",
+  "data": "16/03/2017",
+  "date": "2017-02-28",
+  "head": "REGOLAMENTO REGIONALE 28 febbraio 2017, n. 3",
+  "number": "3",
+  "sha256": "5e6033681b893d8e14e4e7510cace216cf35a703a6395fac4336a3c03782d480"
+ },
+ "12879": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1060041/REG4.pdf/09903cff-2f57-4c44-2b68-9134efaabc56?version=1.0&t=1622807875782",
+  "data": "16/03/2017",
+  "date": "2017-02-28",
+  "head": "REGOLAMENTO REGIONALE 28 febbraio 2017, n. 4",
+  "number": "4",
+  "sha256": "834a5df32bea52dd8cd8401f9cee266dcf06bd1ce569d6abd98734b6eaedfe6b"
+ },
+ "12881": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1063423/REG6.pdf/1938e2aa-65f4-4010-b8c9-e5c6c7274bce?version=1.0&t=1622807935846",
+  "data": "28/03/2017",
+  "date": "2017-03-10",
+  "head": "REGOLAMENTO REGIONALE 10 marzo 2017, n. 6",
+  "number": "6",
+  "sha256": "e9732e89cac420ca89568788517032cdb35bdf01fe737a9336d185d508141bf3"
+ },
+ "12883": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1064628/RR8.pdf/170cf3fe-dc78-a90f-0d54-626f51df3153?version=1.0&t=1622808114859",
+  "data": "06/04/2017",
+  "date": "2017-03-21",
+  "head": "REGOLAMENTO REGIONALE 21 marzo 2017, n. 8",
+  "number": "8",
+  "sha256": "89d927a7aa287e99da05fbc31e4faa83532bc5af1ef2fbb6a1c55e0804c773e9"
+ },
+ "12884": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1064628/RR9.pdf/6e6176a1-c994-c474-525f-81bf9b579cc9?version=1.0&t=1622808114404",
+  "data": "07/04/2017",
+  "date": "2017-03-21",
+  "head": "REGOLAMENTO REGIONALE 21 marzo 2017, n. 9",
+  "number": "9",
+  "sha256": "113054db758d5943b338c5cbdda1cceaa5204b0526eab8b239943e46542318eb"
+ },
+ "12887": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1076959/RR.pdf/2f1487da-b34a-1d99-7db6-0cd113f2b6d4?version=1.0&t=1622809441151",
+  "data": "12/05/2017",
+  "date": "2017-05-10",
+  "head": "REGOLAMENTO REGIONALE 10 maggio 2017, n. 12",
+  "number": "12",
+  "sha256": "e937399c3aebcc79a50ffb8bbd44aa4a8818d4ff53d23b3eabd5229c95f1e17c"
+ },
+ "12893": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1107803/LR10.pdf/feb606d9-c949-0e6e-7cac-7983ee06aa06?version=1.0&t=1622811757971",
+  "data": "19/05/2017",
+  "date": "2017-05-18",
+  "head": "LEGGE REGIONALE 18 maggio 2017, n. 10",
+  "number": "10",
+  "sha256": "a0727384586604f820a084e0cf6b4baddff97c8541ce7429005b209bd6d9261a"
+ },
+ "12894": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1077466/RR13.pdf/42915218-57dc-4729-2000-c936a81e92c0?version=1.0&t=1622809524422",
+  "data": "08/06/2017",
+  "date": "2017-05-22",
+  "head": "REGOLAMENTO REGIONALE 22 maggio 2017, n. 13",
+  "number": "13",
+  "sha256": "beddcc8c38032ec3e34575a3d5917fc5e6871dee371b6f695cd13e58cb757a88"
+ },
+ "12897": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1107803/LR13.pdf/25be0e9e-29de-f42f-c249-3af4c86d0256?version=1.0&t=1622811754859",
+  "data": "19/05/2017",
+  "date": "2017-05-18",
+  "head": "LEGGE REGIONALE 18 maggio 2017, n. 13",
+  "number": "13",
+  "sha256": "cd9b0a243612da92a4e77b40cbc2727dcc880d58eb0757bbcb0c1fcdbe19fc48"
+ },
+ "12898": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1107803/LR14.pdf/eda645ae-67ed-8b31-abd4-5b458a55cd5e?version=1.0&t=1622811753824",
+  "data": "02/06/2017",
+  "date": "2017-05-18",
+  "head": "LEGGE REGIONALE 18 maggio 2017, n. 14",
+  "number": "14",
+  "sha256": "7c4a56d2e23852a721cb856f8d81244b68ce90623c01b2f172424c5a69e93621"
+ },
+ "12899": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1080750/RR14.pdf/7f06b73d-a2a7-3e44-6384-cee9742ad18f?version=1.0&t=1622809585411",
+  "data": "14/06/2017",
+  "date": "2017-05-29",
+  "head": "REGOLAMENTO REGIONALE 29 maggio 2017, n. 14",
+  "number": "14",
+  "sha256": "f428dcb201f116ef49b520df9a86b2b25c9f1499f69130c55c06a50250e44d62"
+ },
+ "12900": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1080750/LEGGE15.pdf/6cd281d8-8b94-db68-ea1d-545e41d74553?version=1.0&t=1622809587498",
+  "data": "14/06/2017",
+  "date": "2017-05-29",
+  "head": "LEGGE REGIONALE 29 maggio 2017, n. 15",
+  "number": "15",
+  "sha256": "acd3d143600d496c5875a817172249e940f25bc75af78b7b9ba94c296d11d0f5"
+ },
+ "12901": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1080750/LEGGE16.pdf/6bc2da39-f6a5-4c94-63be-b50e06b53054?version=1.0&t=1622809586785",
+  "data": "14/06/2017",
+  "date": "2017-05-29",
+  "head": "LEGGE REGIONALE 29 maggio 2017, n. 16",
+  "number": "16",
+  "sha256": "cacc72b80e4928df8fd86ec221073cb51476eeaa2e68111dfbdb433ba14f23ed"
+ },
+ "12903": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1082804/LR18.pdf/597164fb-b750-683a-1c95-c4c8fac53f8a?version=1.0&t=1622809747659",
+  "data": "08/06/2017",
+  "date": "2017-06-06",
+  "head": "LEGGE REGIONALE 6 giugno 2017, n. 18",
+  "number": "18",
+  "sha256": "d5efbc2413eab6698a13d00a5959aaf1641b15ce4290db332c18f95b41d05f64"
+ },
+ "12905": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1082804/LR20.pdf/94153c7f-13d5-bdb6-5405-ddb66d4a6e18?version=1.0&t=1622809746324",
+  "data": "22/06/2017",
+  "date": "2017-06-06",
+  "head": "LEGGE REGIONALE 6 giugno 2017, n. 20",
+  "number": "20",
+  "sha256": "0933cdf9932a1cb248217a9265dc9d55e966be1040dd960a1114744bc9ff90f8"
+ },
+ "12919": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1082804/LR19.pdf/b2d46f5c-4225-669e-038e-db8ee5cba54b?version=1.0&t=1622809746996",
+  "data": "08/06/2017",
+  "date": "2017-06-06",
+  "head": "LEGGE REGIONALE 6 giugno 2017, n. 19",
+  "number": "19",
+  "sha256": "a888d01c60c9e6f1740c555e36202783c7398c74e6c56e0a037cb70bfdcc2c5d"
+ },
+ "12934": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1004914/REG6.pdf/8f12008e-f63e-744f-628c-d584cea68e67?version=1.0&t=1622803331065",
+  "data": "12/05/2016",
+  "date": "2016-05-10",
+  "head": "REGOLAMENTO REGIONALE 10 maggio 2016, n. 6",
+  "number": "6",
+  "sha256": "2b3926560b6ecfe4f67d0980a57cbe14414f8ee322442e4f95b219a7f3a6e07b"
+ },
+ "12935": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1026125/REG10.pdf/3f665c49-47fa-4d35-eaeb-0b51789ac950?version=1.0&t=1622804881992",
+  "data": "02/11/2016",
+  "date": "2016-10-18",
+  "head": "REGOLAMENTO REGIONALE 18 ottobre 2016, n. 10",
+  "number": "10",
+  "sha256": "bfb79014270db7a03ce9969dce67f40b2797778516926ee539693be14e795cc4"
+ },
+ "12936": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1092565/LR22.pdf/5af40b9c-8f6e-dd16-c9ac-58668e527b07?version=1.0&t=1622810286214",
+  "data": "17/07/2017",
+  "date": "2017-07-13",
+  "head": "LEGGE REGIONALE 13 luglio 2017, n. 22",
+  "number": "22",
+  "sha256": "addaad527e2739ac9dafe372571cb5a480a28a5857fb65b745d144d6b9dee792"
+ },
+ "12937": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1092565/LR23.pdf/5ec6055c-0607-06f9-62b2-386682ba7657?version=1.0&t=1622810285470",
+  "data": "17/07/2017",
+  "date": "2017-07-13",
+  "head": "LEGGE REGIONALE 13 luglio 2017, n. 23",
+  "number": "23",
+  "sha256": "16dbcdb436784eef26fc5130104e18a7edeabb4bd3f0066cc348389ca96270db"
+ },
+ "12938": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1092565/LR24.pdf/fc77f404-cbdc-a763-32d4-345f0011e94e?version=1.0&t=1622810284749",
+  "data": "17/07/2017",
+  "date": "2017-07-13",
+  "head": "LEGGE REGIONALE 13 luglio 2017, n. 24",
+  "number": "24",
+  "sha256": "dc1ab4ca08d974648de8b51f53b34adb4b6149ad46bae47b5afcbf44db199e56"
+ },
+ "12939": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1092565/LR25.pdf/36da9667-9f51-7232-43a3-89f565fb9cd0?version=1.0&t=1622810284024",
+  "data": "17/07/2017",
+  "date": "2017-07-13",
+  "head": "LEGGE REGIONALE 13 luglio 2017, n. 25",
+  "number": "25",
+  "sha256": "ea5cc5142cea608209a8db33099d299e0e576e212737e133ddb772078af7fa8a"
+ },
+ "12941": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1092565/LR27.pdf/44944341-e2ee-fca7-6f6a-1a0dd4162bfc?version=1.0&t=1622810282451",
+  "data": "17/07/2017",
+  "date": "2017-07-13",
+  "head": "LEGGE REGIONALE 13 luglio 2017, n. 27",
+  "number": "27",
+  "sha256": "87f9a92c2ab3ed0567cefd86149e8abc6aa7705900b2b9369fedbaa463416262"
+ },
+ "12950": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1093246/LEX30.pdf/d6ef42bb-de25-07ce-455c-a584c08fceaa?version=1.0&t=1622810333008",
+  "data": "08/08/2017",
+  "date": "2017-07-24",
+  "head": "LEGGE REGIONALE 24 luglio 2017, n. 30",
+  "number": "30",
+  "sha256": "7d06d10d47b625e4028273fbf90b0e621ea024d17169dcc3836841f7d90075fa"
+ },
+ "12956": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1101409/LR37.pdf/a63e0dfd-b682-8baa-991a-0d78cb9963d7?version=1.0&t=1622811156529",
+  "data": "19/09/2017",
+  "date": "2017-09-20",
+  "head": "LEGGE REGIONALE 20 settembre 2017, n. 37",
+  "number": "37",
+  "sha256": "33aac534e9b78012a30d5c02f752f514a757f7cf1be148ba33f17e7aaf1f76ff"
+ },
+ "12959": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1093246/REG15.pdf/bf9be520-6984-a896-6256-518a284499ca?version=1.0&t=1622810332242",
+  "data": "24/08/2017",
+  "date": "2017-07-24",
+  "head": "REGOLAMENTO REGIONALE 24 luglio 2017, n. 15",
+  "number": "15",
+  "sha256": "09f40d3b356546de0c07a1ef6959362cb46730296fa7c0a98ad99a814c711256"
+ },
+ "12961": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1105596/LEG39.pdf/08dc833b-fabb-a98a-e5a9-bf74f0aa0028?version=1.0&t=1622811603214",
+  "data": "07/11/2017",
+  "date": "2017-10-13",
+  "head": "LEGGE REGIONALE 13 ottobre 2017, n. 39",
+  "number": "39",
+  "sha256": "1e0b56582c0ca5a16a1e3bbd9f2b366b5a758fabaec64ae02b552e3d3871f5dc"
+ },
+ "12962": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1107777/LR40.pdf/5afaf22a-2004-7b45-d3ed-7e7fa55f7454?version=1.0&t=1622811751138",
+  "data": "07/11/2017",
+  "date": "2017-10-26",
+  "head": "LEGGE REGIONALE 26 ottobre 2017, n. 40",
+  "number": "40",
+  "sha256": "c6b66bd449c450d096d8445ad2a4a8827b424214a5dc091c44989443650e0d3e"
+ },
+ "12964": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1108727/LR42.pdf/1441838c-d88b-2e75-de90-19c5b9fb33b2?version=1.0&t=1622811840810",
+  "data": "18/11/2017",
+  "date": "2017-11-03",
+  "head": "LEGGE REGIONALE 3 novembre 2017, n. 42",
+  "number": "42",
+  "sha256": "c9123f1f06302ae0a411f965dad9bfd78760393137562e014812c76052d3a852"
+ },
+ "12967": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1027820/LR30.pdf/f85c4583-3130-824f-345a-955c5cb3385f?version=1.0&t=1622805045663",
+  "data": "17/11/2016",
+  "date": "2016-11-03",
+  "head": "LEGGE REGIONALE 3 novembre 2016, n. 30",
+  "number": "30",
+  "sha256": "861f8cbed595eac21fdf09632387520068c4fd85df9f15a5083f5e570d93819f"
+ },
+ "12974": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1105596/REG17.pdf/f0458366-8713-61ea-2358-e10797c0fd90?version=1.0&t=1622811602206",
+  "data": "28/10/2017",
+  "date": "2017-10-13",
+  "head": "REGOLAMENTO REGIONALE 13 ottobre 2017, n. 17",
+  "number": "17",
+  "sha256": "6d1d777896c04f3f2aea00f37324d5ff336721ae910f1ca7444263eaf2d663dc"
+ },
+ "12975": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1105596/REG18.pdf/603fd597-bea7-e3c8-3c2b-97fb54d2ef5a?version=1.0&t=1622811601253",
+  "data": "28/10/2017",
+  "date": "2017-10-13",
+  "head": "REGOLAMENTO REGIONALE 13 ottobre 2017, n. 18",
+  "number": "18",
+  "sha256": "6c7e0bdecff34f865cd8e7cdec219098136c3e37dc076471947ab2576408c080"
+ },
+ "12983": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1110042/LR44.pdf/97b5de79-cb71-92b1-e7a2-f07f0882c526?version=1.0&t=1622812043684",
+  "data": "22/11/2017",
+  "date": "2017-11-15",
+  "head": "LEGGE REGIONALE 15 novembre 2017, n. 44",
+  "number": "44",
+  "sha256": "e69175cd233fd8b8042a0c4d4b55a2a8deb3c997e9407c12bbc98e1c2630ead4"
+ },
+ "12985": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1107877/RR20.pdf/855199e7-c5a3-95c6-c82b-a70f1448762d?version=1.0&t=1622811836014",
+  "data": "17/11/2017",
+  "date": "2017-11-02",
+  "head": "REGOLAMENTO REGIONALE 2 novembre 2017, n. 20",
+  "number": "20",
+  "sha256": "7ad911bd0deb7499bc063d7a4bb81782385f32855f43d9fe5faebed2a6d5aa2d"
+ },
+ "12989": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1107803/LR11.pdf/0b2e1798-d0d9-7fb1-5acb-32d900c55133?version=1.0&t=1622811756947",
+  "data": "19/05/2017",
+  "date": "2017-05-18",
+  "head": "LEGGE REGIONALE 18 maggio 2017, n. 11",
+  "number": "11",
+  "sha256": "1a4e84dc45a7bedbfda440d1a174f3d776b2811a4e31c8287049bc1d3304164d"
+ },
+ "12993": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1113088/LR50.pdf/129a1061-5ff4-fef9-4e9b-0d9318db04db?version=1.0&t=1622812281999",
+  "data": "16/12/2017",
+  "date": "2017-12-01",
+  "head": "LEGGE REGIONALE 1 dicembre 2017, n. 50",
+  "number": "50",
+  "sha256": "e23bb64d0e2396e2cc9abe35e6d520443aba30dd98c8f4b26b9ed7a6f3b93c69"
  },
  "13019": {
   "anno": "2017",
@@ -44,6 +1106,240 @@
   "number": "64",
   "sha256": "84a467bb2e161e0cc388c129819db13437ade879834ed87d4818f123fb29ad83"
  },
+ "13032": {
+  "anno": "2018",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1133121/LR_01_2018.pdf/e66b44ef-7982-51cc-f96c-76bb21b6e2d0?version=1.0&t=1622814219933",
+  "data": "09/02/2018",
+  "date": "2018-01-25",
+  "head": "LEGGE REGIONALE 25 gennaio 2018, n. 1",
+  "number": "1",
+  "sha256": "e15756f39730351c2319ded5d2d41cc1beefbce34a79cb719abe9d86a40dd72c"
+ },
+ "13033": {
+  "anno": "2018",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1133121/LR_02_2018.pdf/0917cf68-9788-1e3a-641a-00f7f87bdc5f?version=1.0&t=1622814219583",
+  "data": "09/02/2018",
+  "date": "2018-01-25",
+  "head": "LEGGE REGIONALE 25 gennaio 2018, n. 2",
+  "number": "2",
+  "sha256": "d9facffc2a04ca6a4326b741ca9665722e98e2e648b640ba50228167cfce9941"
+ },
+ "13034": {
+  "anno": "2018",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1133121/RR_01_2018.pdf/d2e1f4be-f9dd-4d03-b25e-3cab8ccf9824?version=1.0&t=1622814219249",
+  "data": "13/02/2018",
+  "date": "2018-01-25",
+  "head": "REGOLAMENTO REGIONALE 25 gennaio 2018, n. 1",
+  "number": "1",
+  "sha256": "7b0cc78734330414c3d1f53f03b03c1b8d83558ab9611aef1034cc3139be10f1"
+ },
+ "13054": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1110042/LR45.pdf/aca104b0-ba51-12dd-3bfe-9261a9d7f02f?version=1.0&t=1622812042640",
+  "data": "22/11/2017",
+  "date": "2017-11-15",
+  "head": "LEGGE REGIONALE 15 novembre 2017, n. 45",
+  "number": "45",
+  "sha256": "eb7b1f511979c4e5a7c95f8b20c3362b38a07e70d1cc095cc140afa2842d12f2"
+ },
+ "13083": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1011206/RR8.pdf/0ec44492-10ac-9876-96f2-0dd054f96231?version=1.0&t=1622803698715",
+  "data": "07/07/2016",
+  "date": "2016-06-23",
+  "head": "REGOLAMENTO REGIONALE 23 giugno 2016, n. 8",
+  "number": "8",
+  "sha256": "491a97d2bed52e6eb8b665bb80b2078b94431b63c27317bd508b358a2e3702c1"
+ },
+ "13088": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1070686/RR10.pdf/6870c00d-1066-ffcd-6cb9-da6ac225533f?version=1.0&t=1622808660427",
+  "data": "26/05/2017",
+  "date": "2017-04-11",
+  "head": "REGOLAMENTO REGIONALE 11 aprile 2017, n. 10",
+  "number": "10",
+  "sha256": "709c3667339472f1d160a3b6025c9744f018d4eb45981886159346c2ce4fd4a6"
+ },
+ "13097": {
+  "anno": "2018",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1148580/LR_06_2018.pdf/ce442021-032a-cb66-0dca-a80efda0e8fb?version=1.0&t=1622814750307",
+  "data": "30/03/2018",
+  "date": "2018-03-27",
+  "head": "LEGGE REGIONALE 27 marzo 2018, n. 6",
+  "number": "6",
+  "sha256": "6733aa7078e3ec26c8c40715a5ef588d8bf0d4578690f34f10c6edbbd2d5414b"
+ },
+ "13142": {
+  "anno": "2018",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1156905/LR_17_2018.pdf/6bef7540-5e2c-0eab-12d0-5a77db016dfb?version=1.0&t=1622815138927",
+  "data": "03/04/2018",
+  "date": "2018-04-30",
+  "head": "LEGGE REGIONALE 30 aprile 2018, n. 17",
+  "number": "17",
+  "sha256": "e1426b12f59b6db4ef41113b826c2239d4f9621fff2471d1cb97cd09feac0b0c"
+ },
+ "13163": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1007437/LR8.pdf/d4c96e1b-1c43-5da9-d425-7c8073dac71c?version=1.0&t=1622803462283",
+  "data": "30/05/2016",
+  "date": "2016-05-27",
+  "head": "LEGGE REGIONALE 27 maggio 2016, n. 8",
+  "number": "8",
+  "sha256": "18b476b475a9304990851179854722c5f9d38522336b1d17ec63ee064f940e57"
+ },
+ "13207": {
+  "anno": "2018",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1173810/LR_38_2018.pdf/ae90dae8-d807-73d1-3dd9-184318cfd9a4?version=1.0&t=1622816378330",
+  "data": "23/07/2018",
+  "date": "2018-07-16",
+  "head": "LEGGE REGIONALE 16 luglio 2018, n. 38",
+  "number": "38",
+  "sha256": "b74ece1cdf83b0db10b55a5323bc69a98d162769309c1b6a3037885090b61aa1"
+ },
+ "13279": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1107803/LR12.pdf/8e210eaf-1704-e39d-7c67-6d8f04b1fb76?version=1.0&t=1622811755879",
+  "data": "19/05/2017",
+  "date": "2017-05-18",
+  "head": "LEGGE REGIONALE 18 maggio 2017, n. 12",
+  "number": "12",
+  "sha256": "d4ea72bfe0707766dfd12d677985980f20236e3b9fb148a6e22c295b6afe97cb"
+ },
+ "13305": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1063423/REG7.pdf/ee021529-f1ab-0af1-2767-97a279b96009?version=1.0&t=1622807935495",
+  "data": "28/03/2017",
+  "date": "2017-03-10",
+  "head": "REGOLAMENTO REGIONALE 10 marzo 2017, n. 7",
+  "number": "7",
+  "sha256": "a991f99185bc9342902b8eccecc66fd389a9d051610633b875e075be51ec4f2b"
+ },
+ "13313": {
+  "anno": "2018",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1199867/LR_58_2018.pdf/b2c80b98-db6c-fcb3-874e-fb2e7d684475?version=1.0&t=1622820598207",
+  "data": "20/12/2018",
+  "date": "2018-12-17",
+  "head": "LEGGE REGIONALE 17 DICEMBRE 2018, n. 58",
+  "number": "58",
+  "sha256": "d4f9e9ce7c93ae3dd01e11289bc0412fd1be2bc16990d46585fe6d81c87bd5c4"
+ },
+ "13314": {
+  "anno": "2018",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1199867/LR_57_2018.pdf/2e00f7d3-928d-d310-a68c-26dfcbabdcfd?version=1.0&t=1622820599837",
+  "data": "20/12/2018",
+  "date": "2018-12-17",
+  "head": "LEGGE REGIONALE 17 DICEMBRE 2018, n. 57",
+  "number": "57",
+  "sha256": "4bc338deb37b8ca4ccbe589448526ade0fd719dad31b3b722c0ce08bb20b7fd7"
+ },
+ "13315": {
+  "anno": "2018",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1199867/LR_56_2018.pdf/27af4f51-c911-0e4b-42be-03b76eb75928?version=1.0&t=1622820603037",
+  "data": "20/12/2018",
+  "date": "2018-12-17",
+  "head": "LEGGE REGIONALE 17 DICEMBRE 2018, n. 56",
+  "number": "56",
+  "sha256": "8d7ee6251bec2f918fdc8be5b456f39dd217351d667f4fd4a6d61d24aae15183"
+ },
+ "13399": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1033098/LR36.pdf/7d22bfef-a0f1-1af6-5a2a-e1650f2e92b8?version=1.0&t=1622805598818",
+  "data": "19/12/2016",
+  "date": "2016-12-05",
+  "head": "LEGGE REGIONALE 5 dicembre 2016, n. 36",
+  "number": "36",
+  "sha256": "37c1f3b6fac8040b3e4ebc57f70e3b326e3f5acfbab5e7f2a7eedf5cdfea0768"
+ },
+ "13413": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1070686/RR11.pdf/f1c04476-35a2-3656-2f25-d8f97aa02fd1?version=1.0&t=1622808659771",
+  "data": "26/04/2017",
+  "date": "2017-04-11",
+  "head": "REGOLAMENTO REGIONALE 11 aprile 2017, n. 11",
+  "number": "11",
+  "sha256": "f98aa5d3249a253cbbfdb1d593805fe27cb16ae79ef7351778b67eadf78db107"
+ },
+ "13420": {
+  "anno": "2019",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1339589/RR_22_2019.pdf/1e51ab96-3f6d-7c26-834f-7e5321fad3c2?version=1.0&t=1623060719591",
+  "data": "21/11/2019",
+  "date": "2019-11-18",
+  "head": "REGOLAMENTO REGIONALE 18 novembre 2019, n. 22",
+  "number": "22",
+  "sha256": "dcb097adb2a96f1f13eadb9342de1cfd721692bb9bf0ddfd2513744022ee1b4e"
+ },
+ "13490": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1013319/RR9.pdf/4ec98c38-04bc-b9f9-2623-9da4d4139cfd?version=1.0&t=1622803815065",
+  "data": "22/07/2016",
+  "date": "2016-07-08",
+  "head": "REGOLAMENTO REGIONALE 8 luglio 2016, n. 9",
+  "number": "9",
+  "sha256": "850f4c8ef7ab3f7d4590d459e71f505e0ac3a9244c6e12e3183ef402355fcfe7"
+ },
+ "13515": {
+  "anno": "2020",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1409263/LR_24_2020.pdf/738b9070-501f-148f-ef55-674c3b8ed2d1?version=1.0&t=1623062746491",
+  "data": "24/07/2020",
+  "date": "2020-07-20",
+  "head": "LEGGE REGIONALE 20 luglio 2020, n. 24",
+  "number": "24",
+  "sha256": "1417c864a76ba391d8049de0bfdf76c391fc55190017e720bd59777e6e41b574"
+ },
+ "13516": {
+  "anno": "2020",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1409263/LR_25_2020.pdf/3822f809-e173-7f5c-23e9-79ecf2754b5a?version=1.0&t=1623062745411",
+  "data": "24/07/2020",
+  "date": "2020-07-20",
+  "head": "LEGGE REGIONALE 20 luglio 2020, n. 25",
+  "number": "25",
+  "sha256": "751b62b481803f47fe0b6559d2ff53f05cb8304ddec931c7d2bf7d5b06232984"
+ },
+ "13526": {
+  "anno": "2019",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1299059/LR_19_2019.pdf/f614f640-5aa0-bb24-74ad-d3678649ee60?version=1.0&t=1623049709674",
+  "data": "03/05/2019",
+  "date": "2019-04-30",
+  "head": "LEGGE REGIONALE 30 aprile 2019, n. 19",
+  "number": "19",
+  "sha256": "a7bd1c1942bed7b519ee2548a6f57b4d24d2d4934b84708bafb3f34df057825b"
+ },
+ "13529": {
+  "anno": "2018",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1199867/LR_55_2018.pdf/b65e3aa7-271b-cee5-5d8d-184466dcc7c1?version=1.0&t=1622820604330",
+  "data": "20/12/2018",
+  "date": "2018-12-17",
+  "head": "LEGGE REGIONALE 17 DICEMBRE 2018, n. 55",
+  "number": "55",
+  "sha256": "e0cfc52ecd3b26abcc0a8b0bfc4d21a9d74289eda7596800373cef4701bcc1f9"
+ },
+ "13540": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1026125/LEGGE24.pdf/df5d404e-169a-5216-5312-7ebae26a604e?version=1.0&t=1622804883781",
+  "data": "19/10/2016",
+  "date": "2016-10-18",
+  "head": "LEGGE REGIONALE 18 ottobre 2016, n. 24",
+  "number": "24",
+  "sha256": "8e50a1527b3a68a13087c5e62088d5827eb6931cee2401095e53f8946a4e6858"
+ },
+ "13549": {
+  "anno": "2015",
+  "burp": "https://burp.regione.puglia.it/documents/20135/922231/REGOLAMENTO+REGIONALE+16+aprile+2015%2C+n.+12+%28id+4743501%29.pdf/5edeaa48-6c36-4924-b05f-fce78ba213cc?version=1.0&t=1622792105202",
+  "data": "22/04/2015",
+  "date": "2015-04-16",
+  "head": "REGOLAMENTO REGIONALE 16 aprile 2015, n. 12",
+  "number": "12",
+  "sha256": "4f63774891063cc14dd3b66ce5cadbc36c9845db3bcdcc54728dece1a8ccc157"
+ },
+ "13557": {
+  "anno": "2020",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1388804/RR_09_2020.pdf/8e0d8eb4-05b8-3886-de41-e1ef61121ec4?version=1.0&t=1623067906146",
+  "data": "15/05/2020",
+  "date": "2020-05-11",
+  "head": "REGOLAMENTO REGIONALE 11 maggio 2020, n. 9",
+  "number": "9",
+  "sha256": "d6be0b9b874a1dc431734b052e4696b1237ba46a88e297a2af8035a0f5bd1595"
+ },
  "13560": {
   "anno": "2020",
   "burp": "https://burp.regione.puglia.it/documents/20135/1451186/LR_36_2020.pdf/d6b5c9c1-1276-e2cd-a1dd-cc625d9d60a4?version=1.0&t=1623068483342",
@@ -52,6 +1348,51 @@
   "head": "LEGGE REGIONALE 30 dicembre 2020, n. 36",
   "number": "36",
   "sha256": "93ead2659eb4ce750c253833bfe674abdbe058f0de3880eba9e889891f9d6a7f"
+ },
+ "13562": {
+  "anno": "2020",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1449726/LR_32_2020.pdf/94b6208e-b5d6-e3c7-b544-e805200c4833?version=1.0&t=1623068305791",
+  "data": "24/12/2020",
+  "date": "2020-12-22",
+  "head": "LEGGE REGIONALE 22 dicembre 2020, n. 32",
+  "number": "32",
+  "sha256": "0c1625d5640aaf464d4fe3eb0a814b08440586e679f2d69ec9e23ad9d2e4cefd"
+ },
+ "13564": {
+  "anno": "2020",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1449726/LR_34_2020.pdf/eb176240-a880-9a8a-cc98-35ff1da9a063?version=1.0&t=1623068302487",
+  "data": "24/12/2020",
+  "date": "2020-12-22",
+  "head": "LEGGE REGIONALE 22 dicembre 2020, n. 34",
+  "number": "34",
+  "sha256": "42e4c1824535c5de507ed781eccb52f762880f460e88ba537711b0f25486757b"
+ },
+ "13566": {
+  "anno": "2020",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1451186/RR_20_2020.pdf/61653df9-4edc-6455-45a3-b122acb561a2?version=1.0&t=1623075681369",
+  "data": "31/12/2020",
+  "date": "2020-12-30",
+  "head": "REGOLAMENTO REGIONALE 30 dicembre 2020, n. 20",
+  "number": "20",
+  "sha256": "09b7c539afa76a7d359a497b797120e3d25b43e47ac037914a7e11c0fc4f511c"
+ },
+ "13587": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1489619/RR_01_2020.pdf/3c06080f-4899-9257-06b7-27240b8119cd?version=1.0&t=1623138273965",
+  "data": "09/02/2021",
+  "date": "2021-02-08",
+  "head": "REGOLAMENTO REGIONALE 8 febbraio 2021, n. 1",
+  "number": "1",
+  "sha256": "d583dadc821911aaf8fd6f8bd95b3d885614c19443d5e174a5f8cb607b50f815"
+ },
+ "13588": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1096443/RR16.pdf/454da702-b56f-bc3f-ef45-7552149f9fb1?version=1.0&t=1622810621891",
+  "data": "22/08/2017",
+  "date": "2017-08-07",
+  "head": "REGOLAMENTO REGIONALE 7 agosto 2017, n. 16",
+  "number": "16",
+  "sha256": "6da1be155b63909403051cba396c3a42f48f645b02d3c27bb69a6a70ef3dd9f8"
  },
  "13589": {
   "anno": "2020",
@@ -62,6 +1403,303 @@
   "number": "33",
   "sha256": "1dc6690f337405f42a46bb21d9391c833f499ac899dd2b9a4698fee4a0671ce4"
  },
+ "13590": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1492265/RR_02_2020.pdf/b977c921-ed85-3128-4ce1-c78c963a2080?version=1.0&t=1623138418886",
+  "data": "19/02/2021",
+  "date": "2021-02-16",
+  "head": "REGOLAMENTO REGIONALE 16 febbraio 2021, n. 2",
+  "number": "2",
+  "sha256": "407183c56eccfe043d1fe8729da46ccf8d807107b9604cc506e69ee1ec498c77"
+ },
+ "13606": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1033438/LR38.pdf/00b0bc1f-8ea5-ced8-8b4e-953571e85d57?version=1.0&t=1622805631612",
+  "data": "14/12/2016",
+  "date": "2016-12-12",
+  "head": "LEGGE REGIONALE 12 dicembre 2016, n. 38",
+  "number": "38",
+  "sha256": "934afb48b5035b2b9ed5300bd72659cd87cf96412c7435837c32fd81243737b3"
+ },
+ "13637": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1539133/LR_22_2021.pdf/ee2a7fbf-9970-3ebd-8eb1-0c883cf4b171?version=1.0&t=1631875724762",
+  "data": "08/07/2021",
+  "date": "2021-07-07",
+  "head": "LEGGE REGIONALE 7 luglio 2021, n. 22",
+  "number": "22",
+  "sha256": "0458e407a8e16555f581666a720dafb04e339d8187f8658f9814bbee41e40f2b"
+ },
+ "13638": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1539133/LR_23_2021.pdf/2a7863d9-1012-c2a9-be55-91786bffa5d8?version=1.0&t=1631875724587",
+  "data": "08/07/2021",
+  "date": "2021-07-07",
+  "head": "LEGGE REGIONALE 7 luglio 2021, n. 23",
+  "number": "23",
+  "sha256": "47cde4dad0596f16ffa07d17d991ee51ddcd5c40674ae17d558bb0a2b9011aff"
+ },
+ "13640": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1536196/RR_06_2021.pdf/e3a86f69-feb4-9e69-c9dc-b9423deb2346?version=1.0&t=1625478785885",
+  "data": "02/07/2021",
+  "date": "2021-07-01",
+  "head": "REGOLAMENTO REGIONALE 1 luglio 2021, n. 6",
+  "number": "6",
+  "sha256": "ec15e6de42653c7bde17dba7706bb03bf74ef747d34d4a383a619c4cf0dd1277"
+ },
+ "13675": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1082804/LR21.pdf/3899a368-e9a4-3349-6215-a521c251e265?version=1.0&t=1622809745576",
+  "data": "22/06/2017",
+  "date": "2017-06-06",
+  "head": "LEGGE REGIONALE 6 giugno 2017, n. 21",
+  "number": "21",
+  "sha256": "47d3d3639313cf6b054ac24a647919e73fd24b157bf5e43b2a34447239bcefce"
+ },
+ "13676": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1776980/LR_36_2021.pdf/f964949d-8841-b0da-a171-2e4d4753326e?version=1.0&t=1638543907033",
+  "data": "03/12/2021",
+  "date": "2021-11-30",
+  "head": "LEGGE REGIONALE 30 novembre 2021, n. 36",
+  "number": "36",
+  "sha256": "06e19705d45f25a77ced41503d0a23f10b9c02382b9cf54655bf38e1337c4047"
+ },
+ "13677": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1776980/LR_37_2021.pdf/8c93da69-757e-685d-db95-ff4fc0a18a22?version=1.0&t=1638543907114",
+  "data": "03/12/2021",
+  "date": "2021-11-30",
+  "head": "LEGGE REGIONALE 30 novembre 2021, n. 37",
+  "number": "37",
+  "sha256": "c97e86d5cdcae2b14fc4d61b231b73f08166ad664237c0dab2079a06481dfcb5"
+ },
+ "13678": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1776980/LR_38_2021.pdf/bbb851d9-fcea-a956-a6f8-d8194a81c124?version=1.0&t=1638543907402",
+  "data": "03/12/2021",
+  "date": "2021-11-30",
+  "head": "LEGGE REGIONALE 30 novembre 2021, n. 38",
+  "number": "38",
+  "sha256": "b55086154a2568f74c1f7427b17f00fb3a8bf5b9b6f2ba691186ed4b477d1df6"
+ },
+ "13680": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1776980/LR_40_2021.pdf/d535ed9d-5e50-6247-6fc0-178de52df878?version=1.0&t=1638543907554",
+  "data": "03/12/2021",
+  "date": "2021-11-30",
+  "head": "LEGGE REGIONALE 30 novembre 2021, n. 40",
+  "number": "40",
+  "sha256": "aadd5fecf7e06e55b523744044d566d162e2dac94a9f3935cf59c2078de605a4"
+ },
+ "13681": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1776980/LR_41_2021.pdf/0357fa9e-9424-228b-70d1-ef58151ac61c?version=1.0&t=1638543908088",
+  "data": "03/12/2021",
+  "date": "2021-11-30",
+  "head": "LEGGE REGIONALE 30 novembre 2021, n. 41",
+  "number": "41",
+  "sha256": "c9bc1cb32fc5242ece71b35deb026abb37898f3da45826e4e346e7a4a0a4f0d2"
+ },
+ "13682": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1776980/LR_42_2021.pdf/62087650-8673-ab2b-cd22-7137a228cc57?version=1.0&t=1638543908130",
+  "data": "03/12/2021",
+  "date": "2021-11-30",
+  "head": "LEGGE REGIONALE 30 novembre 2021, n. 42",
+  "number": "42",
+  "sha256": "db604f5de8a38cca6b517add448ef8c3e9aa53fe97cfefbe12fcfc799068e21d"
+ },
+ "13683": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1776980/LR_43_2021.pdf/a9e263be-e9e0-b593-c738-aa755df20a1e?version=1.0&t=1638543908413",
+  "data": "03/12/2021",
+  "date": "2021-11-30",
+  "head": "LEGGE REGIONALE 30 novembre 2021, n. 43",
+  "number": "43",
+  "sha256": "c19e3fe6fa2c4faa0053b6fc939a6024e5b8a72889b71287c0736a5cc399d97a"
+ },
+ "13684": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1776980/LR_44_2021.pdf/ed9956f9-9a44-986e-e071-b5bf6485d0dc?version=1.0&t=1638543908468",
+  "data": "03/12/2021",
+  "date": "2021-11-30",
+  "head": "LEGGE REGIONALE 30 novembre 2021, n. 44",
+  "number": "44",
+  "sha256": "6d8d24b61eef933853afb2450d4407ad9ef15b9fc0f25667ecf0d551b802784c"
+ },
+ "13685": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1776980/LR_45_2021.pdf/030478c5-718a-cf52-7a31-9ae2f206c161?version=1.0&t=1638543908917",
+  "data": "03/12/2021",
+  "date": "2021-11-30",
+  "head": "LEGGE REGIONALE 30 novembre 2021, n. 45",
+  "number": "45",
+  "sha256": "0abd242120c599e158fd29715cec57f3526f7d8c84971b02425b66c9afabf703"
+ },
+ "13686": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1776980/LR_46_2021.pdf/cbedbabf-ba1f-9c36-086e-09ed1085f270?version=1.0&t=1638543909085",
+  "data": "03/12/2021",
+  "date": "2021-11-30",
+  "head": "LEGGE REGIONALE 30 novembre 2021, n. 46",
+  "number": "46",
+  "sha256": "af082ae167c29ef9d0ae1fe63052027d6fff20e560230a825a54a0d310a0fa3a"
+ },
+ "13687": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1776980/LR_47_2021.pdf/52d13be0-1b0b-a423-07e9-a2e21387fc85?version=1.0&t=1638543957836",
+  "data": "03/12/2021",
+  "date": "2021-11-30",
+  "head": "LEGGE REGIONALE 30 novembre 2021, n. 47",
+  "number": "47",
+  "sha256": "293566e04ce50a921a38fdb1fa68b70b27a31cbfe413e6f018a7b59b523d76cf"
+ },
+ "13688": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1776980/LR_48_2021.pdf/2c2e1f43-ffb4-73f2-9e62-296dea971f22?version=1.0&t=1638543987788",
+  "data": "03/12/2021",
+  "date": "2021-11-30",
+  "head": "LEGGE REGIONALE 30 novembre 2021, n. 48",
+  "number": "48",
+  "sha256": "b485ebc8caeb9c956de09324947a6b33e37e01930309e6196191a0ce0cafa974"
+ },
+ "13697": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1532510/LR_18_2021.pdf/77f7e1fb-ac6f-2074-a8dd-a53d6350b6bf?version=1.0&t=1625471464685",
+  "data": "17/06/2021",
+  "date": "2021-06-16",
+  "head": "LEGGE REGIONALE 16 giugno 2021, n. 18",
+  "number": "18",
+  "sha256": "d523036779e2b8038a25ef8efac2aa7c43e932ca6f02c35d13c790681ddcb4b2"
+ },
+ "13700": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1066954/LEGREG4.pdf/9bf69b00-6536-b575-f3dc-e37173c30de5?version=1.0&t=1622808305487",
+  "data": "13/04/2017",
+  "date": "2017-03-29",
+  "head": "LEGGE REGIONALE 29 marzo 2017, n. 4",
+  "number": "4",
+  "sha256": "b6698a085b3b4e35bfe3c82a3993b926ac50c420eb4a35640e6cdd7ba4e1768a"
+ },
+ "13710": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1784491/RR_14_2021.pdf/43185b99-48d8-0e2b-92b5-654d91d0ca0e?version=1.0&t=1639672103617",
+  "data": "16/12/2021",
+  "date": "2021-12-15",
+  "head": "REGOLAMENTO REGIONALE 15 dicembre 2021, n. 14",
+  "number": "14",
+  "sha256": "2020d36862e4b2993a7505af3f04a120eef5566c39ffb37a08de9c5e9e9f1c15"
+ },
+ "13718": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1080750/LEGGE17.pdf/26439464-c431-4a17-77b9-0d76459d0e56?version=1.0&t=1622809586088",
+  "data": "31/05/2017",
+  "date": "2017-05-29",
+  "head": "LEGGE REGIONALE 29 maggio 2017, n. 17",
+  "number": "17",
+  "sha256": "b70dc7f8d02c082505288cfed25bd2c81dbb2f23180cd62cae5180446cbebef0"
+ },
+ "13752": {
+  "anno": "2015",
+  "burp": "https://burp.regione.puglia.it/documents/20135/961743/LEGGE+REGIONALE+29+dicembre+2015%2C+n.+40+%28id+4781387%29.pdf/d099ba06-da5a-1be2-68f3-8bc4b17ed4ad?version=1.0&t=1622794911154",
+  "data": "28/12/2015",
+  "date": "2015-12-29",
+  "head": "LEGGE REGIONALE 29 dicembre 2015, n. 40",
+  "number": "40",
+  "sha256": "70c7c0f0a33b3c1f7a7a5575eb82536d6f9c8906df3f8a429bf3a760dd7aac48"
+ },
+ "13769": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1905179/LR_11_2022.pdf/7a135be0-0951-099f-0960-829d54dd93e1?version=1.0&t=1656601421406",
+  "data": "30/06/2022",
+  "date": "2022-06-29",
+  "head": "LEGGE REGIONALE 29 giugno 2022, n. 11",
+  "number": "11",
+  "sha256": "db516ba93f4f6aec1443b23c3980b09ecfcf9a9351740c51e48eefd35c66ee8b"
+ },
+ "13772": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1913830/LR_12_2022.pdf/af444d99-a8df-7189-bee6-b09ee2b1725c?version=1.0&t=1657882543118",
+  "data": "15/07/2022",
+  "date": "2022-07-13",
+  "head": "LEGGE REGIONALE 13 luglio 2022, n. 12",
+  "number": "12",
+  "sha256": "e3ae7dc0e08d09e35276681dd41fbbaef1d98ada72fac4a51bca9778827b0ce3"
+ },
+ "13788": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1956647/RR_08_2022.pdf/161cee1f-625e-8148-8b0f-de5768ba01f4?version=1.0&t=1660656667482",
+  "data": "16/08/2022",
+  "date": "2022-08-12",
+  "head": "REGOLAMENTO REGIONALE 12 agosto 2022, n. 8",
+  "number": "8",
+  "sha256": "1fb9ae282012fb4248d05d87333486736377310e5e3a741561f889ddf3f6e633"
+ },
+ "13791": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1956647/LR_19_2022.pdf/914afc8a-ba82-eb3d-69e7-5d0ca6e20767?version=1.0&t=1660656667395",
+  "data": "16/08/2022",
+  "date": "2022-08-12",
+  "head": "LEGGE REGIONALE 12 agosto 2022, n. 19",
+  "number": "19",
+  "sha256": "a53ed48ff91a50f0f1dc0249c17f3844d37ac55bb2f0ce3cda13bce3343cf3b9"
+ },
+ "13792": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1971720/RR_10_2022.pdf/b1c96abe-e46f-4410-2eec-7958d83740d4?version=1.0&t=1664794793418",
+  "data": "04/10/2022",
+  "date": "2022-09-28",
+  "head": "REGOLAMENTO REGIONALE 28 settembre 2022 n. 10",
+  "number": "10",
+  "sha256": "f46b179622c9bd8bb0941692b27e95b884805627cec643fc7a077ef882f5fee2"
+ },
+ "13794": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1978588/LR_21_2022.pdf/ab422698-a665-73f2-ce82-c8a6c09d2e47?version=1.0&t=1666705488639",
+  "data": "25/10/2022",
+  "date": "2022-10-24",
+  "head": "LEGGE REGIONALE 24 ottobre 2022, n. 21",
+  "number": "21",
+  "sha256": "76144a23cfe5c70ba2e5c8e2ec4290782ccd1910d0bf037b7300a271a7c39b1a"
+ },
+ "13795": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1978588/LR_22_2022.pdf/5d67fa6a-a8e1-fccf-95dd-06c1a4fac1bc?version=1.0&t=1666705488703",
+  "data": "25/10/2022",
+  "date": "2022-10-24",
+  "head": "LEGGE REGIONALE 24 ottobre 2022, n. 22",
+  "number": "22",
+  "sha256": "31d85a8a111fbbf7efe9f017f8220aab0019390f8b46dd644a3d7c79aec6c1fc"
+ },
+ "13800": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1983093/LR_25_2022.pdf/7376ff3b-8137-ea5c-c598-1a3245d5ce3b?version=1.0&t=1667920693576",
+  "data": "08/11/2022",
+  "date": "2022-11-07",
+  "head": "LEGGE REGIONALE 7 novembre 2022, n. 25",
+  "number": "25",
+  "sha256": "51e7c929837662293f1f674a5f357193b0ba857b703888b9d25cee1bbdab074e"
+ },
+ "13805": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1989895/RR_11_2022.pdf/611e787b-4a9f-5a67-5677-ff174fc4c0b8?version=1.0&t=1669306191157",
+  "data": "24/11/2022",
+  "date": "2022-11-22",
+  "head": "REGOLAMENTO REGIONALE 22 novembre 2022 n. 11",
+  "number": "11",
+  "sha256": "309ce0bf7750a63d824e8a81aef65ee61ebcc596b84e926d6b0d86ffe2503bd0"
+ },
+ "13818": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1997009/LR_31_2022.pdf/35108893-5e36-8f8c-021b-af3cad5b8f55?version=1.0&t=1671119371070",
+  "data": "15/12/2022",
+  "date": "2022-12-14",
+  "head": "LEGGE REGIONALE 14 dicembre 2022, n. 31",
+  "number": "31",
+  "sha256": "124c21ecad3c306b40d9f36ffce9cb4a4734fa4d5a1cc81448cd9e822a042d33"
+ },
  "13822": {
   "anno": "2022",
   "burp": "https://burp.regione.puglia.it/documents/20135/2002111/LR_33_2022.pdf/8acf1f0f-8c95-5c32-28c8-08bdfc8c1ff7?version=1.0&t=1672417604348",
@@ -70,6 +1708,285 @@
   "head": "LEGGE REGIONALE 29 dicembre 2022, n. 33",
   "number": "33",
   "sha256": "986645744c7ebf9cb781868c7b85e8b1cee50f8633551693940f7c747d271b60"
+ },
+ "13834": {
+  "anno": "2019",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1316761/LR_34_2019.pdf/6f0e8b81-da7a-b6da-f11d-20f17950857f?version=1.0&t=1623051034319",
+  "data": "25/07/2019",
+  "date": "2019-07-23",
+  "head": "LEGGE REGIONALE 23 luglio 2019, n. 34",
+  "number": "34",
+  "sha256": "ee1e9b8d9c15ea7f8d691c97f7b94461a4b7e57e99d3f4522c69a68a214c7f44"
+ },
+ "13854": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1983093/LR_24_2022.pdf/4d9d1c0d-a79b-234a-d1fe-ffcf8f53f6f6?version=1.0&t=1667920693517",
+  "data": "08/11/2022",
+  "date": "2022-11-07",
+  "head": "LEGGE REGIONALE 7 novembre 2022, n. 24",
+  "number": "24",
+  "sha256": "83df93c885c36bcb68f6e51625e01756c46ebeabc75522230537fd64fc246ac2"
+ },
+ "13863": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2015701/RR_2_2023.pdf/b46043e3-287a-9b88-7741-e9ce9681a761?version=1.0&t=1676990315916",
+  "data": "21/02/2023",
+  "date": "2023-02-16",
+  "head": "REGOLAMENTO REGIONALE 16 febbraio 2023, n. 2",
+  "number": "2",
+  "sha256": "5b59fe4b86a621ca3ea591d98a71cb3a13d23dea0f56f43434c890f8e24d6215"
+ },
+ "13864": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2015701/RR_3_2023.pdf/08c9d426-f596-1db2-e8e9-0c710af65066?version=1.0&t=1676990315966",
+  "data": "21/02/2023",
+  "date": "2023-02-16",
+  "head": "REGOLAMENTO REGIONALE 16 febbraio 2023, n. 3",
+  "number": "3",
+  "sha256": "df0bf36d331c72ea419e9485b7815f9a099f8de4fbf26622e66e3387a60c7620"
+ },
+ "13865": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2015701/RR_4_2023.pdf/5f8f8241-d8ee-e569-ae80-fadcdc0adde9?version=1.0&t=1676990316018",
+  "data": "21/02/2023",
+  "date": "2023-02-16",
+  "head": "REGOLAMENTO REGIONALE 16 febbraio 2023, n. 4",
+  "number": "4",
+  "sha256": "a7868384cbcb6a2accf69ff9d105c99587071d6dda82036b41adaef317b2823e"
+ },
+ "13893": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2143115/LR_04_2023.pdf/03316d25-90df-dc9f-facd-602a0183fcb4?version=1.0&t=1680266097823",
+  "data": "31/03/2023",
+  "date": "2023-03-30",
+  "head": "LEGGE REGIONALE 30 marzo 2023, n. 4",
+  "number": "4",
+  "sha256": "ed63314fd6a63a779efeba4aecf5ebd4d94c84db5b02ceb3304090fa8b76b660"
+ },
+ "13897": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2143115/LR_05_2023.pdf/2d048182-5b5b-e097-8720-42c9b65004e2?version=1.0&t=1680266097982",
+  "data": "31/03/2023",
+  "date": "2023-03-30",
+  "head": "LEGGE REGIONALE 30 marzo 2023, n. 5",
+  "number": "5",
+  "sha256": "a5e0214046e92e372f8ffd925e2af10e672b7395c08613a3b6b2561cb8373d61"
+ },
+ "13901": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2150059/LR_8_2023.pdf/5e2b6d7a-99bd-11fa-1b01-ad95846453a4?version=1.0&t=1681999041691",
+  "data": "20/04/2023",
+  "date": "2023-04-18",
+  "head": "LEGGE REGIONALE 18 aprile 2023, n. 8",
+  "number": "8",
+  "sha256": "4a2f6a41bf264d2b1fd7ade31c7b923c07fdbcbecf67658753bd8f2c108918d6"
+ },
+ "13907": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2161052/RR_6_2023.pdf/608426f5-4ed7-9989-38bd-ce6b51b049c3?version=1.0&t=1684842528463",
+  "data": "23/05/2023",
+  "date": "2023-05-22",
+  "head": "REGOLAMENTO REGIONALE 22 maggio 2023, n. 6",
+  "number": "6",
+  "sha256": "4ef29eca21f74b3e66ae2e27e50debeea0d6b59c4b9d2d6b229368dd450eb4a9"
+ },
+ "13909": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2161052/RR_7_2023.pdf/a45a4982-d4f6-e8a9-da13-622d6f3d8623?version=1.0&t=1684842528564",
+  "data": "23/05/2023",
+  "date": "2023-05-22",
+  "head": "REGOLAMENTO REGIONALE 22 maggio 2023, n. 7",
+  "number": "7",
+  "sha256": "3eaee67fe50878c100bcbee153391113d3d6c8713936eb2c1a3d48b3d4b221f5"
+ },
+ "13910": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2161052/RR_8_2023.pdf/a4879340-9a19-9c87-adc1-b60c03ef05d5?version=1.0&t=1684842528648",
+  "data": "23/05/2023",
+  "date": "2023-05-22",
+  "head": "REGOLAMENTO REGIONALE 22 maggio 2023, n. 8",
+  "number": "8",
+  "sha256": "c1470df1e7b2daa9fdded7d6c0a2a0c4e7432112e0dbfb11a8a02f75e91ffdd4"
+ },
+ "13915": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2172330/LR_12_2023.pdf/941467e9-aad1-6278-6182-ffbd00b7a82d?version=1.0&t=1687250916892",
+  "data": "20/06/2023",
+  "date": "2023-06-15",
+  "head": "LEGGE REGIONALE 15 giugno 2023, n. 12",
+  "number": "12",
+  "sha256": "5f80639fc26996079daf22268e4a51ac6e44dd94c228a1e88e7bf7174f86e06f"
+ },
+ "13916": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2172330/LR_13_2023.pdf/0878a3e9-25e4-9bbc-7360-554011187d2d?version=1.0&t=1687250916993",
+  "data": "20/06/2023",
+  "date": "2023-06-15",
+  "head": "LEGGE REGIONALE 15 giugno 2023, n. 13",
+  "number": "13",
+  "sha256": "685a117cc519304c16ce8fc8632fe9f035e514b8913b828b0b2587b6c50f3eab"
+ },
+ "13918": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2172330/LR_14_2023.pdf/866087f3-a02a-6749-bb86-14fbc4e81e90?version=1.0&t=1687250917115",
+  "data": "20/06/2023",
+  "date": "2023-06-15",
+  "head": "LEGGE REGIONALE 15 giugno 2023, n. 14",
+  "number": "14",
+  "sha256": "af1fce6889d3873a3d3d695ff6a1c7d4fb394fd4908bcdd7071799e06380f6fe"
+ },
+ "13921": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2172330/LR_16_2023.pdf/0aa3983c-505d-3da2-f4fa-c55cbdca249a?version=1.0&t=1687250917401",
+  "data": "20/06/2023",
+  "date": "2023-06-15",
+  "head": "LEGGE REGIONALE 15 giugno 2023, n. 16",
+  "number": "16",
+  "sha256": "5554f1e4a7f41b08395435bd82d6b3c1a21c7326301aa6589273adc3a118783d"
+ },
+ "13924": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2172330/LR_18_2023.pdf/311f6db2-5aa1-a2cf-0ac9-62e51969b7fd?version=1.0&t=1687250917598",
+  "data": "20/06/2023",
+  "date": "2023-06-15",
+  "head": "LEGGE REGIONALE 15 giugno 2023, n. 18",
+  "number": "18",
+  "sha256": "3fa1bf17657251660b627742ef5c18d37ca671bd1e8225a0dc2e80a22f1abdc9"
+ },
+ "13935": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2187483/LR_23_2023.pdf/2605a3e7-cbe7-d9b2-6cbf-0906becfb8a8?version=1.0&t=1691073044529",
+  "data": "03/08/2023",
+  "date": "2023-08-01",
+  "head": "LEGGE REGIONALE 1 agosto 2023, n. 23",
+  "number": "23",
+  "sha256": "6a5fa3ea6ba6f47dbf32fb118fd2a2dad81b3bd485cb3578a198bcc4d0e9fe1f"
+ },
+ "13942": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2217394/RR_10_2023.pdf/18753c35-9368-a9d0-34f2-2da64552691c?version=1.0&t=1698058428852",
+  "data": "23/10/2023",
+  "date": "2023-10-20",
+  "head": "REGOLAMENTO REGIONALE 20 ottobre 2023, n. 10",
+  "number": "10",
+  "sha256": "6a0634ae30366ef3294f0e64038f011dc7b07b4ba729fe16e6d41e3b28e10c25"
+ },
+ "13944": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2224947/LR_27_2023.pdf/a4983f89-27ff-b6db-9383-49812d7aca4e?version=1.0&t=1699894564005",
+  "data": "13/11/2023",
+  "date": "2023-11-10",
+  "head": "LEGGE REGIONALE 10 novembre 2023, n. 27",
+  "number": "27",
+  "sha256": "a76e81c11c84c3bbf6b355c184727236a7a10ded190e8cb4389f3e374bc9ae7b"
+ },
+ "13945": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1983093/LR_28_2022.pdf/8d67eac5-cd49-a80a-1b90-a50cb6018ee2?version=1.0&t=1667920694334",
+  "data": "08/11/2022",
+  "date": "2022-11-07",
+  "head": "LEGGE REGIONALE 7 novembre 2022, n. 28",
+  "number": "28",
+  "sha256": "6a7eabeb6444da58fbbe6850565045e5d441e028174e3cad760fd376e98cef1b"
+ },
+ "13947": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2224947/RR_11_2023.pdf/5b653f19-9b87-47fc-2c68-365bd84064e9?version=1.0&t=1699894564757",
+  "data": "13/11/2023",
+  "date": "2023-11-10",
+  "head": "REGOLAMENTO REGIONALE 10 novembre 2023, n. 11",
+  "number": "11",
+  "sha256": "e379db8606c52d4f64c1352b3b0c9a6a603d1b3ebe6a8df184ef3712e3604402"
+ },
+ "13948": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1061714/RR5.pdf/e0da9384-ce96-1763-af87-137c68b989df?version=1.0&t=1622807893648",
+  "data": "23/03/2017",
+  "date": "2017-03-06",
+  "head": "REGOLAMENTO REGIONALE 6 marzo 2017, n. 5",
+  "number": "5",
+  "sha256": "0908a170146db771a7aa67bf0239edaea903c3559521f44fbaeeb770b556f209"
+ },
+ "13954": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2230105/LR_29_2023.pdf/8ddcd782-c2a3-5c15-6933-fb53c3264ba0?version=1.0&t=1701354217089",
+  "data": "30/11/2023",
+  "date": "2023-11-28",
+  "head": "LEGGE REGIONALE 28 novembre 2023, n. 29",
+  "number": "29",
+  "sha256": "ac0d780a697dc9fd663b10c1ff4de3d25aa9d2e0e8511451c649c218741cddb9"
+ },
+ "13957": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2230105/RR_12_2023.pdf/ff907875-2c75-4eaf-86c0-cea902e59209?version=1.0&t=1701354217355",
+  "data": "30/11/2023",
+  "date": "2023-11-28",
+  "head": "REGOLAMENTO REGIONALE 28 novembre 2023, n. 12",
+  "number": "12",
+  "sha256": "b1b5aec7a3be15fc6e9b876c626071ef60742bbaaeead47a195c2e20ce9464bd"
+ },
+ "13962": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2161052/LR_9_2023.pdf/4c6a84d6-8440-2ad6-f772-484d14c7ab91?version=1.0&t=1684842528382",
+  "data": "23/05/2023",
+  "date": "2023-05-22",
+  "head": "LEGGE REGIONALE 22 maggio 2023, n. 9",
+  "number": "9",
+  "sha256": "fb22a9f943f4747c0039e4b3bfd410b23f4c8e29d2dd3d45e9bac267895bccdd"
+ },
+ "13963": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2172330/LR_15_2023.pdf/c85a22c1-84f0-91f8-0e15-0059c2c969ac?version=1.0&t=1687250917251",
+  "data": "20/06/2023",
+  "date": "2023-06-15",
+  "head": "LEGGE REGIONALE 15 giugno 2023, n. 15",
+  "number": "15",
+  "sha256": "f763dbae48aa00e915b7c050baf5a3d1d34f616e805c7c6c2077b28e7a6ab0c3"
+ },
+ "13964": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2181090/LR_20_2023.pdf/f6eb3ac1-f102-3a79-59a8-c022c7d5502d?version=1.0&t=1689594561405",
+  "data": "17/07/2023",
+  "date": "2023-07-13",
+  "head": "LEGGE REGIONALE 13 luglio 2023, n. 20",
+  "number": "20",
+  "sha256": "168f50bd4e6704176a68324eb173b67f3f9a18e0da5a6d39a73b693955a4f89c"
+ },
+ "13965": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2187483/LR_22_2023.pdf/0bfb4389-84f1-8a15-83db-e4166883f64a?version=1.0&t=1691073044230",
+  "data": "03/08/2023",
+  "date": "2023-08-01",
+  "head": "LEGGE REGIONALE 1 agosto 2023, n. 22",
+  "number": "22",
+  "sha256": "6a5aaaa0411a3edc4ca1cf9ee482f71ac25b659badfe941f620c474d6904dd2f"
+ },
+ "13975": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1993105/LR_30_2022.pdf/960ed551-5453-70a8-7bd7-872e99c13c0d?version=1.0&t=1669918289467",
+  "data": "01/12/2022",
+  "date": "2022-11-30",
+  "head": "LEGGE REGIONALE 30 novembre 2022, n. 30",
+  "number": "30",
+  "sha256": "9b89cba84e9933bf3ec6d274f9a68937265adb8f813624230bf1d786da6c9cf7"
+ },
+ "13978": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1956647/LR_20_2022.pdf/5e845aed-4b66-065f-3bed-95df4bf9435f?version=1.0&t=1660656667430",
+  "data": "16/08/2022",
+  "date": "2022-08-12",
+  "head": "LEGGE REGIONALE 12 agosto 2022, n. 20",
+  "number": "20",
+  "sha256": "0398ceaf54c7a2266076970f6cfe48a1b62fb73e53998d286235afbf39d70094"
+ },
+ "13990": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1956647/LR_18_2022.pdf/55908bdd-569a-9d2d-032e-7825f1ae61f8?version=1.0&t=1660656667362",
+  "data": "16/08/2022",
+  "date": "2022-08-12",
+  "head": "LEGGE REGIONALE 12 agosto 2022, n. 18",
+  "number": "18",
+  "sha256": "b2e0d9fe1557f8b4ffa08d357e8a60bbce017bfbde7f9d38f6fee95be87d69af"
  },
  "13993": {
   "anno": "2020",
@@ -80,6 +1997,393 @@
   "number": "35",
   "sha256": "92093e8cf6d35ae01455d05e9fad2b922c742391e675a8d50214bca2b5921dcd"
  },
+ "13997": {
+  "anno": "2014",
+  "burp": "https://burp.regione.puglia.it/documents/20135/814073/LEGGE+REGIONALE+18+febbraio+2014%2C+n.+5+%28id+4790763%29.pdf/8e76a479-e83c-2c49-5dcd-c7ec93208453?version=1.0&t=1622787231534",
+  "data": "18/03/2014",
+  "date": "2014-02-18",
+  "head": "LEGGE REGIONALE 18 febbraio 2014, n. 5",
+  "number": "5",
+  "sha256": "0cc129e1713cc49c82627d90b3788309a21968e8c4a67c51ba0303260a73f2cd"
+ },
+ "14006": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2217394/LR_25_2023.pdf/a37bc5b0-34b8-f3aa-398d-f5414377b155?version=1.0&t=1698058428808",
+  "data": "23/10/2023",
+  "date": "2023-10-20",
+  "head": "LEGGE REGIONALE 20 ottobre 2023, n. 25",
+  "number": "25",
+  "sha256": "d20c6e5bd29d4ad4d6efaddc9f5de76ab8edf1aab23ae82231cbccedbe4eca2a"
+ },
+ "14014": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2238409/RR_13_2023.pdf/e7594cf7-a6f7-8f25-810b-299d2ee72476?version=1.0&t=1703183133924",
+  "data": "21/12/2023",
+  "date": "2023-12-19",
+  "head": "REGOLAMENTO REGIONALE 19 dicembre 2023, n. 13",
+  "number": "13",
+  "sha256": "30ab7a522247c8ad507877845710440f478cbdc8e97ba7429111302b9693d53a"
+ },
+ "14015": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2238409/RR_14_2023.pdf/8dd809f0-0313-4877-d30c-f2e4e33fc8ac?version=1.0&t=1703183134027",
+  "data": "21/12/2023",
+  "date": "2023-12-19",
+  "head": "REGOLAMENTO REGIONALE 19 dicembre 2023, n. 14",
+  "number": "14",
+  "sha256": "b85b9c611fc063fc3d35a4c61241c2e2d7a2f5fad086f083c4dfc51ecb0dbb5e"
+ },
+ "14016": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2242706/RR_15_2023.pdf/7ae71de9-ff57-d144-a17f-c56242e385cf?version=1.0&t=1703935263497",
+  "data": "30/12/2023",
+  "date": "2023-12-29",
+  "head": "REGOLAMENTO REGIONALE 29 dicembre 2023, n. 15",
+  "number": "15",
+  "sha256": "d9f474e3e40ad383a211f05a372e8a8664847a6334a6697e1014c32a74a45a28"
+ },
+ "14020": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2187483/LR_21_2023.pdf/7b29077b-0c2f-2a81-7d3d-64dd27d91434?version=1.0&t=1691073043759",
+  "data": "03/08/2023",
+  "date": "2023-07-31",
+  "head": "LEGGE REGIONALE 31 luglio 2023, n. 21",
+  "number": "21",
+  "sha256": "6041172026a6c00a83db0c63e91a04a3854c62598597cdba7f577825dba1412d"
+ },
+ "14023": {
+  "anno": "2024",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2430277/RR_1_2024.pdf/947fb05f-1c71-594e-d021-b8d8ff2dc09e?version=1.0&t=1708359060012",
+  "data": "19/02/2024",
+  "date": "2024-02-16",
+  "head": "REGOLAMENTO REGIONALE 16 febbraio 2024, n. 1",
+  "number": "1",
+  "sha256": "1740bc7732cc435e9c23dbc36d94632358af8912843f2bd6e64a9ef66e5b1988"
+ },
+ "14024": {
+  "anno": "2024",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2431267/LR_4_2024.pdf/4fa4ec56-cf06-961e-de1c-50b80be151d2?version=1.0&t=1708615562155",
+  "data": "22/02/2024",
+  "date": "2024-02-19",
+  "head": "LEGGE REGIONALE 19 febbraio 2024, n. 4",
+  "number": "4",
+  "sha256": "808b3a13b023bae288620857f9b4e312d504825f3d02061b12c49300f52218e1"
+ },
+ "14026": {
+  "anno": "2024",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2431267/LR_6_2024.pdf/279575a4-37d4-9cd5-7048-21487a8a149f?version=1.0&t=1708615562355",
+  "data": "22/02/2024",
+  "date": "2024-02-19",
+  "head": "LEGGE REGIONALE 19 febbraio 2024, n. 6",
+  "number": "6",
+  "sha256": "9cc4e449fa88d8e405454238fe672982cc13482dc10f02f8729104b4bfff30c5"
+ },
+ "14027": {
+  "anno": "2024",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2431267/LR_7_2024.pdf/f01cb3d2-bd44-945f-2ada-7a9122391c43?version=1.0&t=1708615562445",
+  "data": "22/02/2024",
+  "date": "2024-02-19",
+  "head": "LEGGE REGIONALE 19 febbraio 2024, n. 7",
+  "number": "7",
+  "sha256": "903f0ff6eee0aaedddd4c4f4f9179b05e67582aaaa26df9c5d504f132d058257"
+ },
+ "14028": {
+  "anno": "2024",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2431267/LR_8_2024.pdf/d004819f-61b5-a839-2ff9-3575cbb45f46?version=1.0&t=1708615562616",
+  "data": "22/02/2024",
+  "date": "2024-02-19",
+  "head": "LEGGE REGIONALE 19 febbraio 2024, n. 8",
+  "number": "8",
+  "sha256": "af5032782f39f6d5804d948acc79b3dbf0ea579c440c3d0310ebd1126bdb7baa"
+ },
+ "14030": {
+  "anno": "2024",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2431267/LR_10_2024.pdf/898cbf31-9098-19d2-451d-9ea2fc661b5d?version=1.0&t=1708619162801",
+  "data": "22/02/2024",
+  "date": "2024-02-19",
+  "head": "LEGGE REGIONALE 19 febbraio 2024, n. 10",
+  "number": "10",
+  "sha256": "2877ec291bee7de05d94f974ae3be80618101213542e26ef7919e9552cb8544d"
+ },
+ "14031": {
+  "anno": "2024",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2431267/LR_11_2024.pdf/9cb6a43c-7e48-3dc0-adc8-929d7f371dd7?version=1.0&t=1708619162884",
+  "data": "22/02/2024",
+  "date": "2024-02-19",
+  "head": "LEGGE REGIONALE 19 febbraio 2024, n. 11",
+  "number": "11",
+  "sha256": "833f50a0ab07eb20735d32b200b6ed838bad75bb1db01c2e2bea1bb490bdd42c"
+ },
+ "14034": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2150059/LR_7_2023.pdf/1fd2994a-c5e4-923d-f2c4-4a9affd1c715?version=1.0&t=1681999040977",
+  "data": "20/04/2023",
+  "date": "2023-04-18",
+  "head": "LEGGE REGIONALE 18 aprile 2023, n. 7",
+  "number": "7",
+  "sha256": "3b959a16a7594ca7ac2edf1c44bff6fb65911eed9f08fb83742f0eb0fd423ff3"
+ },
+ "14045": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2224947/LR_26_2023.pdf/1d245cf0-fda6-a805-bafc-63d9ff5a0486?version=1.0&t=1699894563893",
+  "data": "13/11/2023",
+  "date": "2023-11-10",
+  "head": "LEGGE REGIONALE 10 novembre 2023, n. 26",
+  "number": "26",
+  "sha256": "14527732e6c1274310c0da0d4679992dd172ec8ebb7130b9782bafd59e965189"
+ },
+ "14062": {
+  "anno": "2024",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2430277/LR_1_2024.pdf/7a19f630-7e1e-2d4c-a57a-97a5e0a72afc?version=1.0&t=1708359059786",
+  "data": "19/02/2024",
+  "date": "2024-02-16",
+  "head": "LEGGE REGIONALE 16 febbraio 2024, n. 1",
+  "number": "1",
+  "sha256": "1fff401113d502225cf9a482a6e72c48e94afe0e63cfa297131508a969462ba5"
+ },
+ "14067": {
+  "anno": "2024",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2430277/LR_3_2024.pdf/f475348e-ba48-0e6c-9f5b-375ad985bed1?version=1.0&t=1708359059900",
+  "data": "19/02/2024",
+  "date": "2024-02-16",
+  "head": "LEGGE REGIONALE 16 febbraio 2024, n. 3",
+  "number": "3",
+  "sha256": "ee8c8b86ac188e9e9664149a3285f110ac62fbf7cd4908b6c0b5bcf243fbf95b"
+ },
+ "14087": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1905179/LR_10_2022.pdf/d4e9db16-ce78-5e4d-0d9f-5740775bcad0?version=1.0&t=1656601421364",
+  "data": "30/06/2022",
+  "date": "2022-06-29",
+  "head": "LEGGE REGIONALE 29 giugno 2022, n. 10",
+  "number": "10",
+  "sha256": "b99e9d76fdc72360ba25e93f99284165df28840089b266dcf4d42bd134d315c9"
+ },
+ "14088": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2143115/LR_03_2023.pdf/34f3a674-e429-2200-a9f8-7af242f0fa55?version=1.0&t=1680266097734",
+  "data": "31/03/2023",
+  "date": "2023-03-30",
+  "head": "LEGGE REGIONALE 30 marzo 2023, n. 3",
+  "number": "3",
+  "sha256": "b3355b5e558d2be3df919f9e116dad2a6af5a110728da9fb5d048da399262dce"
+ },
+ "14090": {
+  "anno": "2024",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2431267/LR_9_2024.pdf/4b7cd279-6a4e-a3fe-839c-1102d44d7b7b?version=1.0&t=1708615562702",
+  "data": "22/02/2024",
+  "date": "2024-02-19",
+  "head": "LEGGE REGIONALE 19 febbraio 2024, n. 9",
+  "number": "9",
+  "sha256": "0ac43fbff2746f9182446f746844b694dd1d2ba7f904c955fbeb8c916d7d90e2"
+ },
+ "14092": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2177352/LR_19_2023.pdf/91142f0a-2094-139c-1a0c-548f086ed737?version=1.0&t=1688660993283",
+  "data": "06/07/2023",
+  "date": "2023-07-04",
+  "head": "LEGGE REGIONALE 4 luglio 2023, n. 19",
+  "number": "19",
+  "sha256": "1c967225c44b573ec44587aa62bc3c4d2b3a8fa29f11cdbf708cf1a71d3e46b6"
+ },
+ "14129": {
+  "anno": "2011",
+  "burp": "https://burp.regione.puglia.it/documents/20135/589741/LEGGE+REGIONALE+1+agosto+2011%2C+n.+21+%28id+5003637%29.pdf/a4c92d3c-d5db-dd08-cad1-70207d0c8fcc?version=1.0&t=1622723200203",
+  "data": "13/08/2011",
+  "date": "2011-08-01",
+  "head": "LEGGE REGIONALE 1 agosto 2011, n. 21",
+  "number": "21",
+  "sha256": "5acfbbafdbba843b2fffe5805916dcc1f424bf81973a0bd26c5b9982b7bc8caa"
+ },
+ "14151": {
+  "anno": "2024",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2431267/LR_12_2024.pdf/1e35fba1-35df-5034-b3fe-140e4ff5e472?version=1.0&t=1708619162960",
+  "data": "22/02/2024",
+  "date": "2024-02-19",
+  "head": "LEGGE REGIONALE 19 febbraio 2024, n. 12",
+  "number": "12",
+  "sha256": "d8828c7a91ca2a49a6a7e4e85d6f570551e19c29cc6b1c48d4f1a9e0fbc4bd94"
+ },
+ "14182": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1956647/RR_09_2022.pdf/d308c36c-5337-3a88-0cba-87e2a4f6e493?version=1.0&t=1660656667520",
+  "data": "16/08/2022",
+  "date": "2022-08-12",
+  "head": "REGOLAMENTO REGIONALE 12 agosto 2022, n. 9",
+  "number": "9",
+  "sha256": "e9dd089332e7c95aacab836fd9d1a9cbfd6adc1a369cdc9e16f42f9aecbaeb7a"
+ },
+ "14196": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2172330/LR_17_2023.pdf/fd95ee64-57a5-dc91-982a-18c26bd1624b?version=1.0&t=1687250917504",
+  "data": "20/06/2023",
+  "date": "2023-06-15",
+  "head": "LEGGE REGIONALE 15 giugno 2023, n. 17",
+  "number": "17",
+  "sha256": "3f436d98a8a359d495043963fc4ea4aaee6ff081695160cdb10616f7603fd5be"
+ },
+ "14200": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1981558/LR_23_2022.pdf/6a91ce99-159c-8d71-9e9a-459020755b2b?version=1.0&t=1667489419225",
+  "data": "03/11/2022",
+  "date": "2022-11-02",
+  "head": "LEGGE REGIONALE 2 novembre 2022, n. 23",
+  "number": "23",
+  "sha256": "09b984297bc020ebd6fd3cfc8e37cfeb0fd4f0b119184b5fc01a0b4cdb4aca9f"
+ },
+ "14233": {
+  "anno": "2021",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1776980/LR_39_2021.pdf/42237a0f-04a5-a70a-2c7c-5e9f5f37e64e?version=1.0&t=1638543907499",
+  "data": "03/12/2021",
+  "date": "2021-11-30",
+  "head": "LEGGE REGIONALE 30 novembre 2021, n. 39",
+  "number": "39",
+  "sha256": "42a1d61fdb76fe1d7f782bf5ad9477aab35d3a5c08fdc985dfe17d3cf56ad571"
+ },
+ "14235": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1058333/LEGGE1.pdf/7f59116a-129c-c4d0-d408-6267cd1b3bdf?version=1.0&t=1622807713198",
+  "data": "06/02/2017",
+  "date": "2017-02-03",
+  "head": "LEGGE REGIONALE 3 febbraio 2017, n. 1",
+  "number": "1",
+  "sha256": "9277094a1479e04246afaf695d3f98e735710d5490cdc617b921959cfd8c4b88"
+ },
+ "14271": {
+  "anno": "2007",
+  "burp": "https://burp.regione.puglia.it/documents/20135/326722/LEGGE+REGIONALE++15+novembre+2007%2C+n.+33+%28id+5200601%29.pdf/36851abe-48a3-6ada-3453-ebda404a012a?version=1.0&t=1622719382791",
+  "data": "26/11/2007",
+  "date": "2007-11-15",
+  "head": "LEGGE REGIONALE 15 novembre 2007, n. 33",
+  "number": "33",
+  "sha256": "bff9617f808c1a3e607e8204e36e72bfaf4601acb9465fc72194f0f2d0c878ee"
+ },
+ "14272": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1113088/LR48.pdf/16788875-ac9a-ff2e-71a8-cefefada94d1?version=1.0&t=1622812284138",
+  "data": "16/12/2017",
+  "date": "2017-12-01",
+  "head": "LEGGE REGIONALE 1 dicembre 2017, n. 48",
+  "number": "48",
+  "sha256": "d840bdf3f68a196081e12a059e0cf846419d50a670ad8b6947844b03992016c4"
+ },
+ "14273": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1983093/LR_26_2022.pdf/fb5fbf0d-3b96-89d6-fd8c-33009c36593f?version=1.0&t=1667920693975",
+  "data": "08/11/2022",
+  "date": "2022-11-07",
+  "head": "LEGGE REGIONALE 7 novembre 2022, n. 26",
+  "number": "26",
+  "sha256": "21614bb3c45476a505c477cf600c49bf6d371bb58ec830bb66243b69a79218bb"
+ },
+ "14286": {
+  "anno": "2025",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2713266/RR_11_2025.pdf/0a64d327-da01-19b0-21d4-645b1f8cffce?version=1.0&t=1764864112317",
+  "data": "11/11/2025",
+  "date": "2025-11-27",
+  "head": "REGOLAMENTO REGIONALE 27 novembre 2025, n. 11",
+  "number": "11",
+  "sha256": "cbcd5db04b95b7a6ac2a3ef5bf19396d4e3255455b79b13951d46d3ad1afed05"
+ },
+ "14292": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2187483/RR_09_2023.pdf/3e6bb68b-2fba-f413-a6f7-e82d934a7c4b?version=1.0&t=1691073044750",
+  "data": "03/08/2023",
+  "date": "2023-07-31",
+  "head": "REGOLAMENTO REGIONALE 31 luglio 2023, n. 9",
+  "number": "9",
+  "sha256": "2cd38f986652ff4f716b58e8502c548da12b3eb37d131843f7e7cda574c0f1b6"
+ },
+ "14302": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1016182/LR18.pdf/a7122a70-f358-87b7-4c59-11f86b88d7a0?version=1.0&t=1622804082598",
+  "data": "17/08/2016",
+  "date": "2016-08-03",
+  "head": "LEGGE REGIONALE 3 agosto 2016, n. 18",
+  "number": "18",
+  "sha256": "344abc5530dcf23d266f231a7a01f2666977858a7dceef5ce977042760c6672a"
+ },
+ "14303": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1027151/LEGGE26.pdf/a0548124-7e78-0576-ba61-958316bec5cc?version=1.0&t=1622804989804",
+  "data": "28/10/2016",
+  "date": "2016-10-24",
+  "head": "LEGGE REGIONALE 24 ottobre 2016, n. 26",
+  "number": "26",
+  "sha256": "fc2dec158c1389ee11ca69881961f9155e2a4ed329924f1145a4d60a6cf9a24f"
+ },
+ "14304": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1092565/LR26.pdf/bcdc4cee-92ce-e698-c1d5-80ee020395b2?version=1.0&t=1622810283243",
+  "data": "17/07/2017",
+  "date": "2017-07-13",
+  "head": "LEGGE REGIONALE 13 luglio 2017, n. 26",
+  "number": "26",
+  "sha256": "19ac32d71fd4a534792dbcd90db15c2435b103e54183a093164aaa53a4f75c67"
+ },
+ "14308": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2217394/LR_24_2023.pdf/58c0260a-87d1-0289-cfcd-57bc437d160f?version=1.0&t=1698058428770",
+  "data": "23/10/2023",
+  "date": "2023-10-20",
+  "head": "LEGGE REGIONALE 20 ottobre 2023, n. 24",
+  "number": "24",
+  "sha256": "d9ecd44db9c0cd13f059091b811437e4570bc80f87073514434b25880cb3971e"
+ },
+ "14309": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2230105/LR_30_2023.pdf/82da0a78-24c4-8a0d-dd51-e1c9bcb7e6a5?version=1.0&t=1701354217161",
+  "data": "30/11/2023",
+  "date": "2023-11-28",
+  "head": "LEGGE REGIONALE 28 novembre 2023, n. 30",
+  "number": "30",
+  "sha256": "97bafc48d2a2380cda3e90202f3126f4bf83e66730bc9a9839d1c00bdec5d6e7"
+ },
+ "14310": {
+  "anno": "2024",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2431267/LR_5_2024.pdf/704d6788-e5a6-7cf2-945a-a923930375ad?version=1.0&t=1708615562239",
+  "data": "22/02/2024",
+  "date": "2024-02-19",
+  "head": "LEGGE REGIONALE 19 febbraio 2024, n. 5",
+  "number": "5",
+  "sha256": "d3642c6b9608947d132847d3590190502f75d24bd2570886043142128ef2aa60"
+ },
+ "14318": {
+  "anno": "2012",
+  "burp": "https://burp.regione.puglia.it/documents/20135/695946/LEGGE+REGIONALE+10+dicembre+2012%2C+n.+40+%28id+4964384%29.pdf/140e6f63-0b34-4840-375c-c8d86279a9f8?version=1.0&t=1622729883761",
+  "data": "12/12/2012",
+  "date": "2012-12-10",
+  "head": "LEGGE REGIONALE 10 dicembre 2012, n. 40",
+  "number": "40",
+  "sha256": "c45bde35362224c165e0abfc1a4e6eb8d19e5280c93095ed8291e455dffcaabc"
+ },
+ "14330": {
+  "anno": "2023",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2150059/LR_6_2023.pdf/ee86ff36-9852-b5fc-a4c2-8a139a151501?version=1.0&t=1681999039936",
+  "data": "20/04/2023",
+  "date": "2023-04-18",
+  "head": "LEGGE REGIONALE 18 aprile 2023, n. 6",
+  "number": "6",
+  "sha256": "0c6b3d2ac0e37b069b518dd67984333f80e9adf799856b636b4433e8c0f06a5d"
+ },
+ "14332": {
+  "anno": "2016",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1027151/LEGGE29.pdf/3fe8fc21-1734-7cfa-a3ad-4721d5da399e?version=1.0&t=1622804986922",
+  "data": "10/11/2016",
+  "date": "2016-10-26",
+  "head": "LEGGE REGIONALE 26 ottobre 2016, n. 29",
+  "number": "29",
+  "sha256": "f690e1858d7a64258fed17a225bb0d2c03619d3057dd38643734c4ebf8e0f18b"
+ },
+ "14334": {
+  "anno": "2026",
+  "burp": "https://burp.regione.puglia.it/documents/20135/2814368/LR_14_2026.pdf/12da3ff6-3d6d-9278-3655-11af1a3c8339?version=1.0&t=1784232997964https://giac.consiglio.puglia.it/web/timeline/2530",
+  "data": "14/07/2026",
+  "date": "2026-07-13",
+  "head": "LEGGE REGIONALE 13 luglio 2026, n. 14",
+  "number": "14",
+  "sha256": "00b0d1b2599aba035cc73927cc4f10849dd259db184778ba4d51b6277a744c80"
+ },
  "14342": {
   "anno": "2022",
   "burp": "https://burp.regione.puglia.it/documents/20135/2002111/LR_32_2022.pdf/a1983ab0-eba5-2873-20dc-a1965b7de6ef?version=1.0&t=1672417604056",
@@ -88,5 +2392,14 @@
   "head": "LEGGE REGIONALE 29 dicembre 2022, n. 32",
   "number": "32",
   "sha256": "0cd25b90e21351ed2a7b396ea10461086b68080dbde888ff7e1c9ac45ea95582"
+ },
+ "14359": {
+  "anno": "2017",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1092565/LR28.pdf/64edba6b-c05d-d1f3-2531-6d98484ccbc3?version=1.0&t=1622810281680",
+  "data": "17/07/2017",
+  "date": "2017-07-13",
+  "head": "LEGGE REGIONALE 13 luglio 2017, n. 28",
+  "number": "28",
+  "sha256": "918265c3c6f6f5b630175acd9a227287cbe7d9a99f85846335de01205d077454"
  }
 }

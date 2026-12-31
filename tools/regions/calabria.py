@@ -24,6 +24,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import southcommon as sc  # noqa: E402
+from regions.region_keys import right_key  # noqa: E402
 
 REGION = "calabria"
 SITE = "https://www.consiglioregionale.calabria.it"
@@ -657,6 +658,14 @@ def burc_items(problems):
     return out
 
 
+def act_of(date, number):
+    """(day, number) of the regolamento that an entry of a list names: the lists give some of them two days."""
+    if not date:
+        return date, number
+    date, number = right_key(sc.law_key(REGION, date, number, "regolamento.regionale")).split(":")[1].split(";")
+    return date, number
+
+
 def parse_regolamenti(problems):
     p = raw("regolamenti", "items.json")
     if not os.path.exists(p):
@@ -671,14 +680,14 @@ def parse_regolamenti(problems):
         if re.search(r"errata\s+corrige", it["name"], re.I):
             problems.append({"regolamento": it["name"], "problem": "errata corrige: not an act of its own, left out"})
             continue
-        key = (sc.it_date(m.group(1)), m.group(2))
+        key = act_of(sc.it_date(m.group(1)), m.group(2))
         coord = bool(re.search(r"testo\s+coordinato", it["name"], re.I))
         # the latest coordinated text first (date of its BURC in the list entry), the text as published last
         dates = [sc.it_date(d) for d in re.findall(r"\d{1,2}\s+[A-Za-z]+\s+\d{4}", it["name"][m.end():])]
         when = max([d for d in dates if d] or [""])
         cands.setdefault(key, []).append((not coord, when, i, it, coord))
     for i, it in enumerate(burc_items(problems)):
-        key = (it["date"], it["number"])
+        key = act_of(it["date"], it["number"])
         cands.setdefault(key, []).append((not it["coord"], it["when"], 100000 + i, it, it["coord"]))
     recs = []
     for (date, n), cs in sorted(cands.items()):

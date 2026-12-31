@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nordovest import (Blocked, Client, SHARED, act_key, clean, now,  # noqa: E402
                        read_log, write_json, write_model, MODEL)
 from gu_catalog import merge_missing  # noqa: E402
+from region_keys import day_in, one_of_each, with_key  # noqa: E402
 
 REGION = "lombardia"
 DATASET = "abjw-hhay"
@@ -100,8 +101,12 @@ def convert_rows(rows: list) -> list:
                         "xml": r.get("link_testo_xml") or ""},
             "text_missing": "normelombardia rejects automated requests (Request Rejected)",
         }
-        acts.append(a)
-    return acts
+        # the citation and the column of the day disagree on 14 rows, and the citation is right: the laws
+        # that cite these, and the Gazzetta, give its day (l.r. 15/2025 is of 8 August, the column says 31
+        # July); for ten of them the catalogue has a second row with the right day in both
+        day = day_in(a["catalog"]["estremi"])
+        acts.append(with_key(a, act_key(kind, REGION, day, number)) if day and day != date else a)
+    return one_of_each(acts)
 
 
 def convert(args):

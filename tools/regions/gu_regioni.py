@@ -28,6 +28,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import cs_common as C  # noqa: E402
+from gu_catalog import MISFILED  # noqa: E402
 
 G = "https://www.gazzettaufficiale.it"
 YEAR = G + "/ricercaArchivioCompleto/regioni/{y}?anno={y}"
@@ -321,6 +322,10 @@ def convert_region(region: str, out=None, kinds=None, write=True):
     mine = [a for a in idx["acts"] if a["emettitore"] in EMETTITORE[region]]
     laws, problems, seen = {}, [], {}
     for a in mine:
+        if a["code"] in MISFILED:
+            problems.append({"code": a["code"], "head": a["head"], "problem":
+                             f"an act of {MISFILED[a['code']]}, filed under {region}; not taken"})
+            continue
         m = _HEAD.match(a["head"])
         path = os.path.join(raw, "acts", f"{a['gu_date']}_{a['code']}.html")
         if not m and os.path.exists(path):

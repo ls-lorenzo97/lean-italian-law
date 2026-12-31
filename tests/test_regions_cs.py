@@ -1370,6 +1370,31 @@ def test_burp_head_gives_the_date_and_number():
     assert C.it_date(" ".join(m.group(2, 3, 4))) == "2020-12-30" and m.group(5) == "35"
 
 
+def test_the_day_that_the_burp_prints_for_an_act():
+    page = ("Bollettino Ufficiale della Regione Puglia - n. 145 del 19-12-2016\nLEGGE REGIONALE 12 dicembre 2016, n. 38\n"
+            "“Norme in materia di contrasto agli incendi boschivi”\nVista la legge regionale 7 aprile 2015, n. 38 ...\n")
+    assert puglia.burp_day(page, "legge.regionale", "38", "2016") == ("2016-12-12", "LEGGE REGIONALE 12 dicembre 2016, n. 38")
+    assert puglia.burp_day(page, "legge.regionale", "39", "2016") is None  # the page of another act
+    assert puglia.burp_day(page, "regolamento.regionale", "38", "2016") is None
+    assert puglia.burp_day(page, "legge.regionale", "38", "2017") is None
+    # a heading without "regionale", or with a comma after it
+    assert puglia.burp_day("REGOLAMENTO 14 marzo 2016, n. 4 Modifiche", "regolamento.regionale", "4", "2016")[0] == "2016-03-14"
+    assert puglia.burp_day("REGOLAMENTO REGIONALE, 10 gennaio 2019, n. 2", "regolamento.regionale", "2", "2019")[0] == "2019-01-10"
+    assert puglia.burp_day("REGOLAMENTO REGIONALE 28gennaio 2003, n.1", "regolamento.regionale", "1", "2003")[0] == "2003-01-28"
+    assert puglia.burp_day("ai sensi della legge 7 agosto 1990, n. 241", "legge.regionale", "241", "1990") is None  # the State's
+
+
+def test_an_act_of_puglia_has_the_day_of_the_burp():
+    law = {"key": "legge.regionale.puglia:2016-12-14;38", "date": "2016-12-14", "number": "38", "version": "2021-04-19"}
+    entry = {"date": "2016-12-12", "head": "LEGGE REGIONALE 12 dicembre 2016, n. 38", "number": "38"}
+    a = puglia.under_burp_day(law, entry)
+    assert (a["key"], a["date"], a["source_key"]) == ("legge.regionale.puglia:2016-12-12;38", "2016-12-12", law["key"])
+    assert a["date_source"] == "BURP: LEGGE REGIONALE 12 dicembre 2016, n. 38"
+    assert puglia.under_burp_day(law, {}) == law
+    assert puglia.under_burp_day(law, {**entry, "number": "39"}) == law
+    assert puglia.under_burp_day(law, {**entry, "date": "2016-12-14"})["key"] == law["key"]
+
+
 def _stampa(head, title, body):
     return (f'<html><body><div id="testa_atto_preview"><h1>REGIONE ABRUZZO</h1>{head}<pre>{title}</pre></div>'
             f'<div class="wrapper_pre"><PRE>{body}</PRE></div></body></html>').encode()

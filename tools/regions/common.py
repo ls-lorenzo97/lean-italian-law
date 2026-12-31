@@ -19,6 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.dirname(HERE))
 from copies import law_once  # noqa: E402
 from signs import put_right  # noqa: E402
+from regions.region_keys import right_acts  # noqa: E402
 from desig import LATIN_RE, parse_desig  # noqa: E402
 
 RAW = os.path.join(ROOT, "data", "raw", "regions")
@@ -375,6 +376,7 @@ def plain(frag) -> str:
 def write_model(slug: str, acts: list) -> str:
     os.makedirs(MODEL, exist_ok=True)
     path = os.path.join(MODEL, f"{slug}.jsonl.gz")
+    acts = right_acts(acts)
     with gzip.open(path, "wt", encoding="utf-8") as f:
         for a in acts:
             f.write(put_right(json.dumps(law_once(a), ensure_ascii=False, separators=(",", ":"))) + "\n")
