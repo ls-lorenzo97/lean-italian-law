@@ -267,7 +267,7 @@ numbers is marked repealed.
 
 Trento prints of a law in force only what stands. Of a chapter that was repealed the page keeps the number, the
 word "omissis" and the note on the repeal, and not the articles: the numbers missing at such a place are marked
-repealed with that note (left_out in tools/regions/trento.py), 42 places in 30 laws and decrees. Where two chapters
+repealed with that note (left_out in tools/regions/trento.py), 38 places in 30 laws and decrees. Where two chapters
 without articles stand together and only one was repealed, the page does not tell whose the missing numbers are, and
 they stay unknown. Where two acts repealed what is missing at one place, the articles are repealed, the detail gives
 the notes on both with "(oppure)" between them, no act is named, and a reference by either of the two is its own
