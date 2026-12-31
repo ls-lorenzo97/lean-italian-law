@@ -453,8 +453,12 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
   in vigore del d.p.g.r. 24 dicembre 2010, n. 61/R, in base alle disposizioni dell'art. 52 della l.r.
   5 agosto 2009, n. 51", Toscana): the act is the law, and the date is the day the words give, where
   it is later. So is a day written after the act ("l.r. 30 novembre 2023, n. 19, dall'1 gennaio 2024",
-  Marche) or in a sentence of its own ("L'abrogazione decorre dal 1° gennaio 1980", Sardegna). A repeal
-  that reaches back counts from the day of its act: until then the text was in force. A repeal the note
+  Marche) or in a sentence of its own ("L'abrogazione decorre dal 1° gennaio 1980", Sardegna), and the
+  day of a later act that put the clause into the one named ("abrogato dall'articolo 4-bis, l.r. 27
+  dicembre 2023, n. 62, introdotto dall'art. 10, comma 1, lettera b), l.r. 18 marzo 2024, n. 14",
+  Calabria). A repeal that reaches back counts from the day of its act: until then the text was in
+  force. No repeal is older than the act it repeals, and no article goes after its whole law, but for
+  three that the repeal of the law left standing: a test looks at every published row. A repeal the note
   tells of besides ("ad esclusione dell'art. 13, abrogato dal comma 2 ...") is not taken for the law's
   own, and an earlier one of some articles counts for those alone ("Gli artt. 6, 7 ... e 15 erano già
   stati abrogati dall'art. 19, l.r. 5 settembre 1992, n. 46", on each article of l.r. Marche 25/1980); of
@@ -463,15 +467,17 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
   on one comma alone names no act for the law, and an act of another Region with the same day and
   number is not taken. Where a source marks a repeal and says nothing of it, the finding gives no
   reason: the text of the provision, which some sites keep struck through, is not one;
-- the act that repealed a text whose note does not tell it: the note says "Abrogato" and no more, there is
-  none, or it names all the acts that repealed a law by parts ("abrogata dal combinato disposto dell'art.
-  62 della l.p. 28 marzo 2003, n. 4 e dell'art. 84 ... della l.p. 27 dicembre 2010, n. 27", Trento) and
-  not which of them took the article. Claude (an AI) looked for the act among those of the Region and read
-  its clause: 273 readings on 235 laws and regulations, in data/region-repealing-acts.json. 198 have the
-  comma that repeals the text, with its words: at every run region_findings.py looks for them in that
-  comma, leaves out a reading whose words are not there, and says so. 31 have an act whose text the source
-  does not hold or does not print (Trento and the Marche leave out what an amending article says), and why
-  says how it is known. 44 have none: the Constitutional Court annulled the text (it is gone from the day
+- the act that repealed a text, and the day, where its note does not tell them: the note says "Abrogato"
+  and no more, there is none, it names all the acts that repealed a law by parts ("abrogata dal combinato
+  disposto dell'art. 62 della l.p. 28 marzo 2003, n. 4 e dell'art. 84 ... della l.p. 27 dicembre 2010, n.
+  27", Trento) and not which of them took the article, or it names the act and not the day that the clause
+  waits for ("Con l'entrata in vigore del regolamento regionale previsto dalla presente legge sono
+  abrogati: a) la L.R. n. 49/1981", Puglia). Claude (an AI) looked for the act among those of the Region
+  and read its clause: 296 readings on 253 laws and regulations, in data/region-repealing-acts.json. 217
+  have the comma that repeals the text, with its words: at every run region_findings.py looks for them in
+  that comma, leaves out a reading whose words are not there, and says so. 38 have an act whose text the
+  source does not hold or does not print (Trento and the Marche leave out what an amending article says),
+  and why says how it is known. 41 have none: the Constitutional Court annulled the text (it is gone from the day
   after the judgment was published, art. 136 of the Constitution), or several acts changed the article and
   the source does not say which one, or no clause was found. A reading holds for the texts it names.
   Another text of a law that went by parts, or with a note that names no act, has no act until someone

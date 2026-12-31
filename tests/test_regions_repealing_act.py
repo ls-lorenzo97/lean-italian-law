@@ -1,5 +1,6 @@
 """Which act repealed a regional text, and from which day (tools/regions/region_findings.py repealer): what a source's note says of it, and
 what the text of the repealing act says where the note is wrong or silent."""
+import csv
 import gzip
 import json
 import os
@@ -574,8 +575,8 @@ def test_a_reading_on_a_law_leaves_an_article_repealed_before_it_to_its_own_note
 def test_the_day_of_a_reading_is_the_one_from_which_the_repeal_took_effect(model, readings):
     # l.r. Puglia 49/1981: the act of 2006 repeals it from the entry into force of its regulation
     law, act = key("puglia 1981-08-31 49"), key("puglia 2006-07-10 19")
-    readings({"law": law, "by": act, "clause": ["art_70", "com_5"], "words": "...", "from": "2007-02-06"})
-    assert model("puglia", law, act)("", on("puglia 1981-08-31 49", None, "act-repealed")) == (act, "2007-02-06", False)
+    readings({"law": law, "by": act, "clause": ["art_70", "com_5"], "words": "...", "from": "2007-01-18"})
+    assert model("puglia", law, act)("", on("puglia 1981-08-31 49", None, "act-repealed")) == (act, "2007-01-18", False)
 
 
 TOGETHER = ("Legge abrogata dal combinato disposto dell'art. 62 della l.p. 28 marzo 2003, n. 4 e dell'art. 84 e allegato A, n. 23 della l.p. 27 dicembre 2010, n. 27.",
@@ -694,3 +695,34 @@ def test_the_texts_left_to_read(readings):
     rows = [row(law, 8), row(law, 8), row(law, 9, repealer="x"), row(law, 10, tier="spent"), row("legge:1990-08-07;241", 3), row(key("lazio 1990-01-01 1")), row(law, 12)]
     readings({"law": law, "articles": [[12, 0]], "by": None, "why": "No act held names it."}, {"law": law, "by": None, "why": "The same."})
     assert RA.to_read(rows, lambda key: "Another note.") == [(key("lazio 1986-01-03 1"), (8, 0), "Abrogato.", 2), (key("lazio 1990-01-01 1"), None, "Abrogato.", 1)]
+
+
+def test_the_documentation_counts_the_readings():
+    acts = json.load(open(RA.ACTS, encoding="utf-8"))["acts"]
+    text = " ".join(open(os.path.join(ROOT, "docs", "regions.md"), encoding="utf-8").read().split())
+    clause, act = sum(bool(e["clause"]) for e in acts), sum(bool(e["by"]) and not e["clause"] for e in acts)
+    assert f"{len(acts)} readings on {len({e['law'] for e in acts})} laws and regulations, in data/region-repealing-acts.json. {clause} have the comma" in text
+    assert f"{act} have an act whose text the source does not hold" in text and f"{len(acts) - clause - act} have none:" in text
+
+
+# --- the published findings: their acts and days agree with one another ---
+
+@pytest.fixture(scope="module")
+def published():
+    """The rows of results/regions/findings.csv on a repealed regional text."""
+    with open(os.path.join(ROOT, "results", "regions", "findings.csv"), newline="", encoding="utf-8") as fh:
+        return [r for r in csv.DictReader(fh) if r["result"].endswith("-repealed") and RA._REGIONAL.match(r["target"])]
+
+
+def test_a_repeal_is_later_than_the_act_it_repeals(published):
+    # l.r. Emilia-Romagna 10/2008, art. 16: the clause stands in l.r. 24/1996, and l.r. 13/2015 put it there
+    dated = [r for r in published if r["repeal_date"]]
+    assert len(dated) > 20000
+    assert [r["key"] for r in dated if r["repeal_date"] <= RA._DAY.search(r["target"])[1]] == []
+
+
+def test_an_article_is_not_repealed_after_its_whole_law(published):
+    whole = {r["target"]: r["repeal_date"] for r in published if r["result"] == "act-repealed" and not r["d"] and r["repeal_date"]}
+    later = {(r["target"], *json.loads(r["d"])[:2]) for r in published if r["d"] and r["repeal_date"] > whole.get(r["target"], r["repeal_date"])}
+    # the articles that the repeal of the law left standing, and a later act repealed (notes of the sources)
+    assert later == {("legge.provinciale.provincia.trento:1993-04-01;10", 54, 4), ("legge.regionale.marche:1980-04-30;25", 53, 0), ("legge.regionale.marche:1980-04-30;25", 111, 0)}
