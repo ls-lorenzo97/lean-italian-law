@@ -22,6 +22,16 @@
    "references": 2057
   },
   "named as it was": 25813,
+  "named in the texts read": {
+   "act": {
+    "found": 12,
+    "named": 31
+   },
+   "article": {
+    "found": 78,
+    "named": 92
+   }
+  },
   "not judged": 171472,
   "references": 525767,
   "rows": {
@@ -53,6 +63,16 @@
    "references": 1879
   },
   "named as it was": 56157,
+  "named in the texts read": {
+   "act": {
+    "found": 12,
+    "named": 18
+   },
+   "article": {
+    "found": 77,
+    "named": 94
+   }
+  },
   "not judged": 418,
   "references": 587235,
   "rows": {

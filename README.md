@@ -144,7 +144,9 @@ Before a rule is changed or repealed one asks what points to it. `results/citati
 python3 -I tools/who_cites.py "legge 23 agosto 1988, n. 400" 17
 ```
 
-The article that most acts of state law cite is article 17 of L. 23 agosto 1988, n. 400: 839 acts. How many references the tools miss has not been measured, so a provision with no row is not proved to be cited by nobody. Files, counts and the sample read against the texts: [`docs/citations.md`](docs/citations.md).
+The article that most acts of state law cite is article 17 of L. 23 agosto 1988, n. 400: 839 acts.
+
+The tools miss some citations. In pieces of the texts drawn at random and read by an AI, the tables have 77 of 94 citations of an article in state law and 78 of 92 in regional law; of the citations of a whole act, with no article, 12 of 18 and 12 of 31 (the law that converted a decree-law is left out on purpose). So a provision with no row is not proved to be cited by nobody. Files, counts, causes and the sample read against the texts: [`docs/citations.md`](docs/citations.md).
 
 ## The codes, in depth
 
