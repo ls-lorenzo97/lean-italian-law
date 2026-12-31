@@ -527,6 +527,62 @@
    "why": "Article 7 says which consolidated text is meant. The references redirected are those to laws of the State."
   },
   {
+   "target": "legge.provinciale.provincia.trento:2008-03-04;1",
+   "clause": [
+    "legge.provinciale.provincia.trento:2015-08-04;15",
+    "2015-08-06-11-09-17"
+   ],
+   "covers": "uncertain",
+   "added": true,
+   "clause_comma": "1",
+   "citing": [
+    "legge.provinciale.provincia.trento:2008-03-04;1"
+   ],
+   "words": "In materia di vigilanza sull'attività edilizia, di definizione delle costruzioni abusive, di sanzioni, comprese le sanzioni a tutela del paesaggio, e dei relativi procedimenti comminatori continuano ad applicarsi gli articoli da 123 a 138 della legge urbanistica provinciale 2008, anche con riferimento alle nuove categorie d'intervento introdotte dall'articolo 77. Con deliberazione della Giunta provinciale è indicata, a mero titolo ricognitivo, la corrispondenza fra le disposizioni richiamate dagli articoli da 123 a 138 della legge urbanistica provinciale 2008 e quelle della presente legge.",
+   "why": "The clause takes it that what articles 123 to 138 cite has its counterpart in the new law, and leaves the list to a decision of the Giunta; it does not say that the references are read so."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:2001-12-19;10",
+   "clause": [
+    "legge.provinciale.provincia.trento:2019-10-30;10",
+    "2019-11-05-11-01-32~8"
+   ],
+   "covers": "all",
+   "added": true,
+   "clause_comma": "7",
+   "articles": [
+    [
+     2,
+     0
+    ],
+    [
+     11,
+     0
+    ]
+   ],
+   "citing_before": "2019-10-30",
+   "words": "I rinvii alla legge provinciale sull'agriturismo 2001 relativi alle attività agrituristiche si intendono rivolti alle corrispondenti disposizioni della presente legge."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:2001-12-19;10",
+   "clause": [
+    "legge.provinciale.provincia.trento:2019-10-30;10",
+    "2019-11-05-11-01-32~8"
+   ],
+   "covers": "uncertain",
+   "added": true,
+   "clause_comma": "7",
+   "articles": [
+    [
+     4,
+     0
+    ]
+   ],
+   "citing_before": "2019-10-30",
+   "words": "I rinvii alla legge provinciale sull'agriturismo 2001 relativi alle attività agrituristiche si intendono rivolti alle corrispondenti disposizioni della presente legge.",
+   "why": "The nulla osta of article 4 has no counterpart of that name: the new law asks for a certified notice (article 9) and, before some building works, for an opinion on the link with the farm (article 8)."
+  },
+  {
    "target": "decreto.legislativo:2004-01-22;42",
    "clause": [
     "legge.regionale.friuli.venezia.giulia:2017-07-21;29",
@@ -747,6 +803,25 @@
    ],
    "verdict": "not covered",
    "why": "The funds of the year 2011 go on being given under article 15 as it was: no provision of the new law is meant."
+  },
+  {
+   "citing": "legge.provinciale.provincia.trento:2008-03-04;1",
+   "article": "Art. 83",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.trento:2008-03-04;1",
+   "d": [
+    99,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "legge.provinciale.provincia.trento:2015-08-04;15",
+    "2015-08-06-11-09-17"
+   ],
+   "verdict": "not covered",
+   "why": "Article 83 is not among articles 123 to 138, of which the clause speaks."
   }
  ]
 }

@@ -532,7 +532,7 @@ its subject and those words are not findings.
   disposizioni del presente testo unico" (Umbria l.r. 11/2015, art. 410). Such a clause names no
   act, so the search for redirect clauses does not find it. Each one was looked for in the laws
   that repealed the targets of the faults and read (data/region-cures.json: 16 general clauses
-  and 27 clauses for one act, with the words and the reason; the reading of a state clause met on
+  and 30 clauses for one act, with the words and the reason; the reading of a state clause met on
   the way, d.lgs. 190/2024, art. 15, on permits for renewable energy, is with the state ones in
   data/state-cures.json). It cures a reference to a text that
   law repealed, in a citing law older than the clause, when its words cover it: one that speaks
@@ -551,7 +551,12 @@ its subject and those words are not findings.
   its reading covers the laws that name the committee of that article without the article. A clause
   can send the references to the same law, as it is after the change: Calabria l.r. 29/2017 repeals
   seven articles of l.r. 19/2001 and puts the matter of five of them into other articles, and its
-  article 36 covers the references to those five. A clause for one act holds for the laws made after
+  article 36 covers the references to those five. A reading can end in a doubt, and then the reference
+  is not a published fault either: articles 123 to 138 of l.p. Trento 1/2008 stay in force and cite
+  articles of the same law that are repealed, and the new law leaves it to a decision of the Giunta to
+  say what corresponds to them (l.p. 15/2015, art. 69); l.p. 10/2019, art. 18, sends the references to
+  l.p. 10/2001 on agritourism to its own provisions, and none of them is the permit of the old
+  article 4. A clause for one act holds for the laws made after
   it too, unless its reading says otherwise (Toscana l.r. 69/2011 is one day younger than the clause
   of l.r. 68/2011, art. 116).
 
