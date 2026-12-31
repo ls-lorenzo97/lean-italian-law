@@ -8925,9 +8925,6 @@ import StateGen
 #print axioms StateGen.Targets.DPR57_1956_01_25.p0_wf
 #print axioms StateGen.Targets.DPR57_1956_01_25.missing_exact
 #print axioms StateGen.Targets.DPR57_1956_01_25.repealed_exact
-#print axioms StateGen.Targets.DPR1498_1956_01_30.p0_wf
-#print axioms StateGen.Targets.DPR1498_1956_01_30.missing_exact
-#print axioms StateGen.Targets.DPR1498_1956_01_30.repealed_exact
 #print axioms StateGen.Targets.DPR260_1956_02_01.p0_wf
 #print axioms StateGen.Targets.DPR260_1956_02_01.missing_exact
 #print axioms StateGen.Targets.DPR260_1956_02_01.repealed_exact

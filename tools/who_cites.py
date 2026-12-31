@@ -4,6 +4,7 @@
   python3 -I tools/who_cites.py "d.lgs. 165/2001" 1 2          article 1, comma 2
   python3 -I tools/who_cites.py "codice civile" 2043 --csv > rows.csv
   python3 -I tools/who_cites.py "Costituzione" 117
+  python3 -I tools/who_cites.py "Statuto speciale per la Sardegna" 33
 
 Reads results/citations/ (tools/citations.py): nothing is downloaded and nothing else is needed. The act is given by
 its name, with its date or only its year, by the name of a code, or by its URN. An article is looked for in the act and
@@ -69,7 +70,7 @@ def find_act(words: str, acts: set) -> str:
                        re.fullmatch(rf"{re.escape(named.kind)}:{named.year}-\d\d-\d\d;{named.number}", a))
     else:
         names = [refs.ixm.COST if k == "@cost" else k for rx, k in refs.NAMED if rx.fullmatch(re.sub(r"^la\s+", "", words))]
-        found = [k for k in names if k in acts][:1]
+        found = [k for k in [refs.statutes.by_name(words), *names] if k in acts][:1]
     if len(found) != 1:
         raise SystemExit(f"{words}: " + ("two acts or more have this name: " + ", ".join(found) if found else
                                          "no act in the table has this name"))

@@ -772,6 +772,7 @@ decreto.presidente.provincia.provincia.trento:2023-08-16;20-96/Leg,live,"Capitol
 decreto.presidente.provincia.provincia.trento:2024-06-17;8-14/Leg,live,"Modificazione al decreto del Presidente della Provincia 12 dicembre 2011, n. 17-75/Leg ""Regolamento in materia di edilizia abitativa pubblica (legge provinciale 7 novembre 2005, n. 15 ""Disposizioni in materia di politica provinciale della casa e modificazioni della legge provinciale 13 novembre 1992"
 decreto.presidente.provincia.provincia.trento:2024-09-09;14-20/Leg,live,"Quinto regolamento stralcio di attuazione dell'articolo 38, comma 4, della legge provinciale 16 giugno 2006, n. 3 (Norme in materia di governo dell'autonomia del Trentino), concernente la disciplina degli organi collegiali"
 decreto.presidente.provincia.provincia.trento:2026-11-09;64,live,"Regolamento di attuazione dell'articolo 40 ter 1 della legge provinciale 30 novembre 1992, n. 23 (Principi per la democratizzazione, la semplificazione e la partecipazione all'azione amministrativa provinciale e norme in materia di procedimento amministrativo) concernente l'addestramento di modelli "
+legge.costituzionale:1948-02-26;3,live,Statuto speciale per la Sardegna.
 legge.costituzionale:1948-02-26;5,live,Statuto speciale per il Trentino-Alto Adige.
 legge.costituzionale:1963-01-31;1,live,Statuto speciale della Regione Friuli-Venezia Giulia.
 legge.provinciale.provincia.bolzano:1988-05-11;17,,Concessione di mutui ad imprese per favorire la mobilita'.
@@ -2127,6 +2128,7 @@ legge.regionale.basilicata:2021-12-13;58,live,DISPOSIZIONI IN MATERIA SANITARIA
 legge.regionale.basilicata:2022-07-29;22,live,NORME IN MATERIA DI SOSTEGNO ALLE IMPRESE CHE OPERANO NELL’AMBITO DELL’INFORMAZIONE LOCALE
 legge.regionale.basilicata:2022-08-10;24,live,ISTITUZIONE DELL’ALBO REGIONALE DEI COMUNI ADERENTI AL BARATTO AMMINISTRATIVO
 legge.regionale.basilicata:2023-04-18;3,live,DISPOSIZIONI LEGISLATIVE IN VARIE MATERIE D’INTERVENTO
+legge.regionale.basilicata:2023-06-16;16,live,ISTITUZIONE DELLA CONSULTA DI GARANZIA STATUTARIA DELLA REGIONE BASILICATA
 legge.regionale.basilicata:2023-12-14;47,repealed,MISURE PER IL POTENZIAMENTO DELLO SCREENING DI POPOLAZIONE SUI TUMORI EREDO-FAMILIARI E ISTITUZIONE DEL PROGRAMMA DI VALUTAZIONE DEL RISCHIO PER PAZIENTI E FAMIGLIE CON MUTAZIONE GENETICHE
 legge.regionale.basilicata:2024-01-12;1,repealed,ISTITUZIONE DEL DIFENSORE CIVICO E GARANTE DELLE VITTIME DI REATO E DELLE PERSONE SOTTOPOSTE A MISURE RESTRITTIVE DELLA LIBERTÀ PERSONALE NONCHÉ DEL GARANTE PER L’INFANZIA E L’ADOLESCENZA E DEL DIRITTO ALLA SALUTE E DEI DIRITTI DELLE PERSONE CON DISABILITÀ
 legge.regionale.basilicata:2024-04-05;14,live,COLLEGATO ALLA LEGGE DI STABILITÀ REGIONALE 2024
@@ -8034,6 +8036,7 @@ legge.regionale.sardegna:1956-12-31;36,repealed,Controlli sulle province e sui c
 legge.regionale.sardegna:1957-01-31;1,repealed,Provvidenze in favore della lotta contro i parassiti dell'ulivo
 legge.regionale.sardegna:1957-02-20;18,live,Istituzione dell'Ente sardo acquedotti e fognature (E.S.A.F.)
 legge.regionale.sardegna:1957-02-22;3,live,"Norme per la disciplina giuridica delle imprese artigiane e modifica dei termini previsti dal D. P. R. 23 ottobre 1956, n. 1202, in applicazione della legge 25 luglio 1956, n. 860"
+legge.regionale.sardegna:1957-05-17;20,live,Norme in materia di referendum popolare regionale
 legge.regionale.sardegna:1957-05-17;22,repealed,"Disposizioni modificative ed integrative della legge regionale 31 dicembre 1956, n. 36, concernente i controlli sulle province e sui comuni"
 legge.regionale.sardegna:1957-11-28;25,repealed,"Lotta antimalarica, contro gli insetti nocivi e contro i parassiti degli animali e delle piante. Centro regionale antimalarico ed anti-insetti (C.R.A.I.) "
 legge.regionale.sardegna:1958-02-07;1,live,"Disposizioni per i musei degli Enti locali, lo sviluppo delle ricerche archeologiche ed il finanziamento di opere urgenti per la conservazione dei monumenti"
@@ -10269,6 +10272,7 @@ legge.regionale.trentino.alto.adige:1953-04-27;5,live,Ricostituzione del Comune 
 legge.regionale.trentino.alto.adige:1953-04-27;6,live,"Autorizzazione di supercontribuzioni al Comune di Bolzano per l’anno 1952, a sensi dell’art. 69 dello Statuto regionale"
 legge.regionale.trentino.alto.adige:1953-08-24;12,live,Ricostituzione dei Comuni di Lasino e Calavino
 legge.regionale.trentino.alto.adige:1953-11-05;16,live,Ricostituzione del Comune di San Martino in Passiria
+legge.regionale.trentino.alto.adige:1953-11-20;20,live,I° provvedimento di variazione al bilancio di previsione per l’esercizio finanziario 1953
 legge.regionale.trentino.alto.adige:1954-01-29;7,repealed,Vigilanza sulle cooperative
 legge.regionale.trentino.alto.adige:1954-06-01;11,repealed,Norme per l’approvazione dei conti consuntivi degli enti locali
 legge.regionale.trentino.alto.adige:1954-06-30;14,live,"Agevolazioni creditizie a favore delle piccole imprese commerciali, delle cooperative di consumo e dei pubblici esercizi"
@@ -11060,6 +11064,7 @@ legge.regionale.umbria:2005-02-22;11,repealed,Norme in materia di governo del te
 legge.regionale.umbria:2005-02-22;13,repealed,"Norme per la disciplina delle fattorie didattiche e modificazione dell'art. 20 della legge regionale 28 febbraio 1994, n. 6 , come integrata e modificata dalla legge regionale 26 marzo 1997, n. 10 e dalla legge regionale 26 maggio 2004, n. 8 ."
 legge.regionale.umbria:2005-02-22;14,repealed,Norme per l'esercizio e la valorizzazione della pesca professionale e dell'acquacoltura.
 legge.regionale.umbria:2005-02-23;17,repealed,Costituzione di una società per la gestione integrata di funzioni tecnico-amministrative in materia di sanità pubblica.
+legge.regionale.umbria:2005-04-16;21,live,Nuovo Statuto della Regione Umbria.
 legge.regionale.umbria:2005-11-02;25,live,"Art. 45 e art. 82, comma 6, della legge regionale 28 febbraio 2000, n. 13 di contabilità - Assestamento del bilancio di previsione dell'esercizio finanziario 2005 e reiscrizione di somme stanziate a fronte di entrate a destinazione vincolata non utilizzate entro l'esercizio 2004 - Modificazioni ed i"
 legge.regionale.umbria:2005-12-12;27,live,Autorizzazione all'esercizio provvisorio del bilancio di previsione per l'anno 2006.
 legge.regionale.umbria:2005-12-22;30,repealed,Sistema integrato dei servizi socio-educativi per la prima infanzia
@@ -11134,6 +11139,7 @@ legge.regionale.umbria:2010-02-12;10,live,Bilancio di previsione annuale per l'e
 legge.regionale.umbria:2010-02-12;9,live,Disposizioni collegate alla manovra di bilancio 2010 in materia di entrate e di spese.
 legge.regionale.umbria:2010-02-16;12,live,"Norme di riordino e semplificazione in materia di valutazione ambientale strategica e valutazione di impatto ambientale, in attuazione dell'articolo 35 del decreto legislativo 3 aprile 2006, n. 152 (Norme in materia ambientale) e successive modificazioni ed integrazioni."
 legge.regionale.umbria:2010-02-16;13,repealed,Disciplina dei servizi e degli interventi a favore della famiglia.
+legge.regionale.umbria:2010-02-16;14,live,"""Disciplina degli istituti di partecipazione alle funzioni delle istituzioni regionali (Iniziativa legislativa e referendaria, diritto di petizione e consultazione)""."
 legge.regionale.umbria:2010-02-16;15,live,Disposizioni per l'adempimento degli obblighi derivanti alla Regione Umbria dall'appartenenza dell'Italia all'Unione europea - Attuazione della direttiva 2006/123/CE del Parlamento europeo e del Consiglio del 12.12.2006 relativa ai servizi nel mercato interno - Modificazioni ed integrazioni di leggi
 legge.regionale.umbria:2010-07-09;16,live,"Modificazioni della legge regionale 12 giugno 2007, n. 21 (Struttura organizzativa e dirigenza del Consiglio regionale) e ulteriori modificazioni della L.R. 11 gennaio 2000, n. 3 (Norme in materia di comunicazione e di emittenza radiotelevisiva locale e istituzione del Comitato regionale per le comu"
 legge.regionale.umbria:2010-08-03;19,live,Istituzione dell'Azienda territoriale per l'edilizia residenziale della Regione Umbria - ATER regionale.

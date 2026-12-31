@@ -219,8 +219,8 @@ _LAZIO = re.compile(r"consiglio\.regione\.lazio\.it/(?:consiglio-regionale/)?\?v
 _CAMPANIA = re.compile(r"regione\.campania\.it/normativa/item\.php\?pgCode=(?P<id>G19I23[18]R\d+)")
 _PUGLIA = re.compile(r"bussolanormativa\.consiglio\.puglia\.it/public/leges/azione\.asp\?K=(?P<y>\d{4})(?P<k>[LR])[VS](?P<n>\d+)"
                      r"(?:#(?P<frag>[\w\-]+))?", re.I)
-# Sardegna by number and year: ".../legge/12/2007/articolo/25%20bis"; the Statute (".../statuto/...")
-# is a state constitutional law, outside the corpus
+# Sardegna by number and year: ".../legge/12/2007/articolo/25%20bis"; the Statute (".../statuto/3/1948/...")
+# is a constitutional law of the State
 _SARDEGNA = re.compile(r"leggiregionali\.regione\.sardegna\.it/(?P<kind>legge|statuto)/(?P<n>\d+)/(?P<y>\d{4})"
                        r"(?:/articolo/(?P<art>\d+(?:(?:%20|\s|-)?[a-z]+)?))?", re.I)
 # the acts of the State in the archive of Trento, by the name of their page
@@ -329,9 +329,10 @@ def href_hook(href: str):
         return key, frag_of(m.group("frag") or ""), info
     m = _SARDEGNA.search(href)
     if m:
-        if m.group("kind").lower() != "legge":
-            return R.OUTSIDE, "", href
-        key, info = target_key("regione.sardegna", "legge", None, m.group("y"), m.group("n"))
+        if m.group("kind").lower() == "legge":
+            key, info = target_key("regione.sardegna", "legge", None, m.group("y"), m.group("n"))
+        else:  # the Statute, l.cost. 3/1948, or a constitutional law that changed it
+            key, info = target_key("stato", "legge.costituzionale", None, m.group("y"), m.group("n"))
         art = re.sub(r"%20|\s|-", "", m.group("art") or "")
         return key, frag_of("art" + art if art else ""), info
     m = _URN.search(href) or _URN2.search(href)

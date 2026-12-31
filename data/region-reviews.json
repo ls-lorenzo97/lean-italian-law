@@ -865,6 +865,26 @@
    "context": "Il quarto comma dell'articolo 27 della legge regionale 1 luglio 1981, n. 34, già modificato dall'articolo 8 della legge regionale 31 maggio 1982, n. 26, dal com"
   },
   {
+   "citing": "legge.provinciale.provincia.trento:2004-12-15;10",
+   "part": 0,
+   "article": "Art. 19.2",
+   "comma": "4.",
+   "target": "decreto.del.presidente.della.repubblica:1972-08-31;670",
+   "d": [
+    80,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "Article 80 of the special statute (d.P.R. 670/1972) has commi 1 to 4 in force and no 1-bis (Normattiva's page of the article, read on 31 December 2026).",
+   "context": "Ai sensi dell'articolo 80, comma 1 bis, dello Statuto speciale, i comuni possono prevedere l'esenzione dalla tassa per l'occupazione di spazi e aree pubbliche (TOSAP)"
+  },
+  {
    "citing": "decreto.presidente.provincia.provincia.trento:2005-06-09;14-44/Leg",
    "part": 0,
    "article": "Art. 3",
