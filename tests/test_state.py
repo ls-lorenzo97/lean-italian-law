@@ -2876,18 +2876,39 @@ def test_the_articles_between_the_ends_of_a_range_are_of_the_act_the_links_give_
     assert read(f"gli articoli da 87 a 90, commi {', '.join(map(str, range(1, 90)))}, della convenzione", linked=(0, 1)) == whole
     # the range alone, not the article before it, which this law has
     assert read("l'articolo 5 si applica; gli articoli da 87 a 90 sono abrogati", own=(5,), linked=(1, 2)) == [(5, R.SELF, "bare")] + whole
-    # one link is enough, and one article that this law does not have
+    # one link is enough
     assert read("gli articoli da 87 a 90 sono abrogati", linked=(0,)) == read("gli articoli da 87 a 90 sono abrogati", linked=(1,)) == whole
-    assert read("gli articoli da 87 a 90 sono abrogati", own=(87, 88, 89)) == whole
     # this law has both ends: the links and the bare numbers disagree on the whole range
     doubt = [(n, R.UNRES, "tag-conflict") for n in (87, 88, 89, 90)]
     assert read("gli articoli da 87 a 90 sono abrogati", own=(87, 88, 89, 90)) == doubt
     # no link, no change; and what the words say stands
     assert read("gli articoli da 87 a 90 sono abrogati", linked=()) == [(n, R.SELF, "bare") for n in (87, 88, 89, 90)]
     assert {k for _, k, _ in read("gli articoli da 87 a 90 della legge 1 marzo 1991, n. 8", linked=(0, 1))} == {"legge:1991-03-01;8"}
-    # two ends linked to two acts say nothing of the articles between them
-    two = read("gli articoli da 87 a 90 sono abrogati", linked=(0,), more=[("90", "/akn/it/act/legge/stato/1991-03-01/8/!main#art_90")])
-    assert two == [(87, _LAW5, "tag"), (88, R.SELF, "bare"), (89, R.SELF, "bare"), (90, "legge:1991-03-01;8", "tag")]
+    # each end stands as its link says, and where the two do not say the same the articles between them are in doubt. This law
+    # has one end: d.lgs. 71/2001, art. 3, "gli articoli da 1 a 24, ed i commi ... del regio decreto 3 giugno 1924, n. 969",
+    # with both ends linked to another act
+    t = "gli articoli da 87 a 90 sono abrogati"
+    first, last = (87, _LAW5, "tag"), (90, _LAW5, "tag")
+    assert read(t, own=(87,)) == read(t, own=(87, 88, 89)) == doubt[:3] + [last]
+    assert read(t, own=(90,)) == [first] + doubt[1:]
+    # the two ends are linked to two acts, of which this law has neither end, one or both
+    law8 = [("90", "/akn/it/act/legge/stato/1991-03-01/8/!main#art_90")]
+    assert read(t, linked=(0,), more=law8) == [first] + doubt[1:3] + [(90, "legge:1991-03-01;8", "tag")]
+    assert read(t, own=(90,), linked=(0,), more=law8) == [first] + doubt[1:]
+    assert read(t, own=(87, 88, 89, 90), linked=(0,), more=law8) == doubt
+    # one of them is a link to this law
+    this = [("90", "/akn/it/act/legge/stato/2000-02-02/7/!main#art_90")]
+    assert read(t, own=(90,), linked=(0,), more=this) == [first] + doubt[1:3] + [(90, R.SELF, "bare")]
+    assert read(t, own=(87, 90), linked=(), more=this) == [(n, R.SELF, "bare") for n in (87, 88, 89, 90)]
+    # an end linked twice: to one act it is still a link alone, that the words do not confirm; to two acts it says neither
+    again = [("87", f"{_TO_LAW5}#art_87")]
+    assert read(t, linked=(0,), more=again)[1:] == read(t, more=again)[1:3] + [last] == whole[1:]
+    assert read(t, linked=(0,), more=[("87", law8[0][1].replace("art_90", "art_87"))])[1:] == doubt[1:]
+    # two acts outside the corpus are two acts, and one of them is one
+    eu = [(str(n), f"/akn/it/act/regolamento//2016/{a}/!main#art_{n}") for n, a in ((87, 679), (90, 680))]
+    assert [x[1:] for x in read(t, linked=(), more=eu)] == [(R.OUTSIDE, "tag"), (R.UNRES, "tag-conflict"), (R.UNRES, "tag-conflict"), (R.OUTSIDE, "tag")]
+    eu[1] = ("90", eu[1][1].replace("680", "679"))
+    assert [x[1:] for x in read(t, linked=(), more=eu)] == [(R.OUTSIDE, "tag")] * 4
 
 
 def test_the_article_after_a_range_of_commi_is_an_article_where_the_words_announce_more():

@@ -1351,9 +1351,6 @@
 'StateGen.Targets.DPR643_1948_04_16.p0_wf' does not depend on any axioms
 'StateGen.Targets.DPR643_1948_04_16.missing_exact' does not depend on any axioms
 'StateGen.Targets.DPR643_1948_04_16.repealed_exact' does not depend on any axioms
-'StateGen.Targets.DPR718_1948_04_24.p0_wf' does not depend on any axioms
-'StateGen.Targets.DPR718_1948_04_24.missing_exact' does not depend on any axioms
-'StateGen.Targets.DPR718_1948_04_24.repealed_exact' does not depend on any axioms
 'StateGen.Targets.DPR1308_1948_05_05.p0_wf' does not depend on any axioms
 'StateGen.Targets.DPR1308_1948_05_05.missing_exact' does not depend on any axioms
 'StateGen.Targets.DPR1308_1948_05_05.repealed_exact' does not depend on any axioms

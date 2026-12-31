@@ -56,7 +56,7 @@ Corpus: 204,770 acts (80,694 live, 121,984 repealed in full, 1,735 decree-laws l
 | cites a comma the article does not have | 0 | 0 | 143 | 143 | 137 | 104 |
 | **all faults** | **434** | **23,159** | **2,459** | **26,052** | **19,204** | **12,732** |
 
-The faults sit in 8,007 live acts. Judged references: 553,649 (429,866 to an article that is there, and to its comma where the article's commi are numbered without doubt, 81,246 to a live act as a whole).
+The faults sit in 8,007 live acts. Judged references: 553,648 (429,865 to an article that is there, and to its comma where the article's commi are numbered without doubt, 81,246 to a live act as a whole).
 
 570 of the faults cite a text whose repeal was enacted before the citing act. Read in the text in force on the citing act's date (data/state-vigenza.json), 433 were already out of force (born broken), 114 were still in force (the repeal took effect later: broken later) and 23 are left without a timing.
 
@@ -831,12 +831,15 @@ a number, a comma or a sentence that is gone ("NUMERO ABROGATO DALLA L. ...") is
 A range in the qualifiers of an article or in a list of articles is one item of the list ("articolo
 71, commi da 1 a 5 del decreto ...", "articoli 1, 2 e dal 4 all'8"), and the act after it is read. Of a
 range of articles each number is read by itself, with its two ends as they are written ("da 7 a
-9-bis"); of more than 50 articles only the ends are read. Normattiva links the ends alone, and where
-the act of a range is found by its link the articles between them are of that act too. Of a range of
-commi the row names the first. Neither is a fault while one article, or one comma, between the ends is
-in force. After "articoli" and one article, the number that a conjunction adds to a range of commi is
-the next article ("articoli 71, commi da 1 a 5, e 72"). A list that a conjunction joins to running
-words ends before the conjunction ("e 36, comma 1, e la relativa disciplina").
+9-bis"); of more than 50 articles only the ends are read. Normattiva links the ends alone. Where the
+act of a range is found by its links, each end is read as its own link says, and the articles between
+them, or an end without a link, as the linked ends are. Where the two links do not say the same,
+because they give two acts or the citing law itself has the article of one end, the articles between
+them are left unresolved. Of a range of commi the row names the first. Neither is a fault while one
+article, or one comma, between the ends is in force. After "articoli" and one article, the number that
+a conjunction adds to a range of commi is the next article ("articoli 71, commi da 1 a 5, e 72"). A
+list that a conjunction joins to running words ends before the conjunction ("e 36, comma 1, e la
+relativa disciplina").
 
 ## Which faults are errors to fix
 
