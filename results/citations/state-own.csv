@@ -2938,9 +2938,9 @@ decreto.del.presidente.della.repubblica:1950-05-09;203~ann1,94,,decreto.del.pres
 decreto.del.presidente.della.repubblica:1950-05-09;203~ann1,94,,decreto.del.presidente.della.repubblica:1950-05-09;203~ann1,90,,ok,unsure,in force,1
 decreto.del.presidente.della.repubblica:1950-05-19;366,2,,decreto.del.presidente.della.repubblica:1950-05-19;366,1,,ok,rule,in force,1
 decreto.del.presidente.della.repubblica:1950-06-28;596,2,,decreto.del.presidente.della.repubblica:1950-06-28;596,1,,ok,rule,in force,1
-decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,10,,decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,7,,ok,rule,in force,1
-decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,10,,decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,8,,ok,rule,in force,1
-decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,10,,decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,9,,ok,rule,in force,1
+decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,10,,decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,7,,ok,unsure,in force,1
+decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,10,,decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,8,,ok,unsure,in force,1
+decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,10,,decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,9,,ok,unsure,in force,1
 decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,15,,decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,18,,ok,unsure,in force,1
 decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,21,,decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,23,,ok,rule,in force,1
 decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,22,,decreto.del.presidente.della.repubblica:1950-07-07;442~ann1,25,,ok,rule,in force,1
@@ -21335,6 +21335,8 @@ decreto.del.presidente.della.repubblica:1973-01-20;116,1,,decreto.del.presidente
 decreto.del.presidente.della.repubblica:1973-01-20;116,10,,decreto.del.presidente.della.repubblica:1973-01-20;116,4,,ok,rule,in force,1
 decreto.del.presidente.della.repubblica:1973-01-20;116,12,,decreto.del.presidente.della.repubblica:1973-01-20;116,4,1,ok,rule,in force,1
 decreto.del.presidente.della.repubblica:1973-01-20;116,2,,decreto.del.presidente.della.repubblica:1973-01-20;116,1,,ok,rule,in force,1
+decreto.del.presidente.della.repubblica:1973-01-20;116,28,,decreto.del.presidente.della.repubblica:1973-01-20;116,24,,ok,unsure,in force,1
+decreto.del.presidente.della.repubblica:1973-01-20;116,28,,decreto.del.presidente.della.repubblica:1973-01-20;116,25,,ok,unsure,in force,1
 decreto.del.presidente.della.repubblica:1973-01-20;116,30,,decreto.del.presidente.della.repubblica:1973-01-20;116,21,,ok,rule,in force,1
 decreto.del.presidente.della.repubblica:1973-01-20;116,31,,decreto.del.presidente.della.repubblica:1973-01-20;116,13,,ok,amendment,in force,1
 decreto.del.presidente.della.repubblica:1973-01-20;116,32,,decreto.del.presidente.della.repubblica:1973-01-20;116,1,,ok,rule,in force,1
@@ -29902,7 +29904,8 @@ decreto.del.presidente.della.repubblica:1988-09-22;447,484,2-bis,decreto.del.pre
 decreto.del.presidente.della.repubblica:1988-09-22;447,489,,decreto.del.presidente.della.repubblica:1988-09-22;447,420-bis,,ok,rule,in force,1
 decreto.del.presidente.della.repubblica:1988-09-22;447,489,1,decreto.del.presidente.della.repubblica:1988-09-22;447,420-bis,,ok,unsure,in force,1
 decreto.del.presidente.della.repubblica:1988-09-22;447,490,1,decreto.del.presidente.della.repubblica:1988-09-22;447,132,,ok,rule,in force,1
-decreto.del.presidente.della.repubblica:1988-09-22;447,491,1,decreto.del.presidente.della.repubblica:1988-09-22;447,91,,ok,unsure,in force,1
+decreto.del.presidente.della.repubblica:1988-09-22;447,491,1,decreto.del.presidente.della.repubblica:1988-09-22;447,181,2,ok,rule,in force,1
+decreto.del.presidente.della.repubblica:1988-09-22;447,491,1,decreto.del.presidente.della.repubblica:1988-09-22;447,91,,ok,rule,in force,1
 decreto.del.presidente.della.repubblica:1988-09-22;447,492,1,decreto.del.presidente.della.repubblica:1988-09-22;447,484,,ok,rule,in force,1
 decreto.del.presidente.della.repubblica:1988-09-22;447,493,1,decreto.del.presidente.della.repubblica:1988-09-22;447,189,,ok,rule,in force,1
 decreto.del.presidente.della.repubblica:1988-09-22;447,493,1,decreto.del.presidente.della.repubblica:1988-09-22;447,190,,ok,rule,in force,1
@@ -45609,9 +45612,9 @@ decreto.legge:2013-04-08;35,6,10,decreto.legge:2013-04-08;35,5,1,ok,rule,in forc
 decreto.legge:2013-04-08;35,6,10,decreto.legge:2013-04-08;35,6,2,ok,rule,in force,1
 decreto.legge:2013-04-08;35,6,10,decreto.legge:2013-04-08;35,7,2,ok,rule,in force,1
 decreto.legge:2013-04-08;35,6,10,decreto.legge:2013-04-08;35,7,4,ok,rule,in force,1
-decreto.legge:2013-04-08;35,6,11-bis,decreto.legge:2013-04-08;35,1,2,ok,rule,in force,1
-decreto.legge:2013-04-08;35,6,11-bis,decreto.legge:2013-04-08;35,2,1,ok,rule,in force,1
-decreto.legge:2013-04-08;35,6,11-bis,decreto.legge:2013-04-08;35,3,4,ok,rule,in force,1
+decreto.legge:2013-04-08;35,6,11-bis,decreto.legge:2013-04-08;35,1,2,ok,unsure,in force,1
+decreto.legge:2013-04-08;35,6,11-bis,decreto.legge:2013-04-08;35,2,1,ok,unsure,in force,1
+decreto.legge:2013-04-08;35,6,11-bis,decreto.legge:2013-04-08;35,3,4,ok,unsure,in force,1
 decreto.legge:2013-04-08;35,6,9,decreto.legge:2013-04-08;35,1,,ok,unsure,in force,3
 decreto.legge:2013-04-08;35,6,9,decreto.legge:2013-04-08;35,2,,ok,unsure,in force,3
 decreto.legge:2013-04-08;35,6,9,decreto.legge:2013-04-08;35,3,,ok,unsure,in force,3
@@ -56155,6 +56158,7 @@ decreto.legislativo:1994-04-16;297,571,4,decreto.legislativo:1994-04-16;297,10,2
 decreto.legislativo:1994-04-16;297,576,1,decreto.legislativo:1994-04-16;297,575,,ok,rule,in force,1
 decreto.legislativo:1994-04-16;297,576,6,decreto.legislativo:1994-04-16;297,577,,ok,rule,in force,1
 decreto.legislativo:1994-04-16;297,576,8,decreto.legislativo:1994-04-16;297,575,,ok,rule,in force,1
+decreto.legislativo:1994-04-16;297,577,1,decreto.legislativo:1994-04-16;297,575,,ok,unsure,in force,1
 decreto.legislativo:1994-04-16;297,577,1,decreto.legislativo:1994-04-16;297,578,,ok,unsure,in force,1
 decreto.legislativo:1994-04-16;297,583,2,decreto.legislativo:1994-04-16;297,27,9,ok,rule,in force,1
 decreto.legislativo:1994-04-16;297,587,2,decreto.legislativo:1994-04-16;297,581,,article-repealed,rule,in force,1
@@ -57540,7 +57544,7 @@ decreto.legislativo:1997-11-19;422,20,3,decreto.legislativo:1997-11-19;422,8,2,o
 decreto.legislativo:1997-11-19;422,20,7-bis,decreto.legislativo:1997-11-19;422,8,,ok,rule,in force,1
 decreto.legislativo:1997-11-19;422,5,1,decreto.legislativo:1997-11-19;422,4,,ok,rule,in force,1
 decreto.legislativo:1997-11-19;422,5,1,decreto.legislativo:1997-11-19;422,6,,ok,rule,in force,1
-decreto.legislativo:1997-11-19;422,6,1,decreto.legislativo:1997-11-19;422,14,,ok,rule,in force,1
+decreto.legislativo:1997-11-19;422,6,1,decreto.legislativo:1997-11-19;422,14,,ok,unsure,in force,1
 decreto.legislativo:1997-11-19;422,6,2,decreto.legislativo:1997-11-19;422,10,,ok,unsure,in force,1
 decreto.legislativo:1997-11-19;422,6,2,decreto.legislativo:1997-11-19;422,8,,ok,unsure,in force,1
 decreto.legislativo:1997-11-19;422,6,2,decreto.legislativo:1997-11-19;422,9,,ok,unsure,in force,1
@@ -61368,6 +61372,8 @@ decreto.legislativo:2000-08-18;267,11,3,decreto.legislativo:2000-08-18;267,127,,
 decreto.legislativo:2000-08-18;267,110,5,decreto.legislativo:2000-08-18;267,108,,ok,rule,in force,1
 decreto.legislativo:2000-08-18;267,114,2,decreto.legislativo:2000-08-18;267,151,2,ok,unsure,in force,1
 decreto.legislativo:2000-08-18;267,114,2,decreto.legislativo:2000-08-18;267,232,3,ok,unsure,in force,1
+decreto.legislativo:2000-08-18;267,118,2,decreto.legislativo:2000-08-18;267,274,,ok,unsure,in force,1
+decreto.legislativo:2000-08-18;267,118,2,decreto.legislativo:2000-08-18;267,31,,ok,unsure,in force,1
 decreto.legislativo:2000-08-18;267,123,1,decreto.legislativo:2000-08-18;267,114,,ok,rule,in force,1
 decreto.legislativo:2000-08-18;267,127,3,decreto.legislativo:2000-08-18;267,133,,ok,rule,in force,1
 decreto.legislativo:2000-08-18;267,128,2,decreto.legislativo:2000-08-18;267,130,1,ok,rule,in force,1
@@ -62290,6 +62296,7 @@ decreto.legislativo:2001-03-26;151,85,2,decreto.legislativo:2001-03-26;151,21,,o
 decreto.legislativo:2001-03-26;151,86,2,decreto.legislativo:2001-03-26;151,85,,ok,amendment,in force,1
 decreto.legislativo:2001-03-26;151,87,1,decreto.legislativo:2001-03-26;151,86,,ok,rule,in force,1
 decreto.legislativo:2001-03-30;165,10,1,decreto.legislativo:2001-03-30;165,2,1,ok,unsure,in force,2
+decreto.legislativo:2001-03-30;165,10,2,decreto.legislativo:2001-03-30;165,11,,ok,unsure,in force,1
 decreto.legislativo:2001-03-30;165,14,1,decreto.legislativo:2001-03-30;165,16,,ok,rule,in force,1
 decreto.legislativo:2001-03-30;165,14,1,decreto.legislativo:2001-03-30;165,4,1,ok,rule,in force,2
 decreto.legislativo:2001-03-30;165,14,3,decreto.legislativo:2001-03-30;165,10,,ok,unsure,in force,1
@@ -77491,7 +77498,7 @@ decreto.legislativo:2011-05-06;68,15,8,decreto.legislativo:2011-05-06;68,14,2,ok
 decreto.legislativo:2011-05-06;68,15,8-bis,decreto.legislativo:2011-05-06;68,2,3,ok,rule,in force,2
 decreto.legislativo:2011-05-06;68,2,3,decreto.legislativo:2011-05-06;68,15,,ok,unsure,in force,1
 decreto.legislativo:2011-05-06;68,2,3,decreto.legislativo:2011-05-06;68,7,,ok,unsure,in force,1
-decreto.legislativo:2011-05-06;68,2,4,decreto.legislativo:2011-05-06;68,7,,ok,past,in force,1
+decreto.legislativo:2011-05-06;68,2,4,decreto.legislativo:2011-05-06;68,7,,ok,unsure,in force,1
 decreto.legislativo:2011-05-06;68,20,1,decreto.legislativo:2011-05-06;68,17,,ok,past,in force,1
 decreto.legislativo:2011-05-06;68,20,1,decreto.legislativo:2011-05-06;68,18,,ok,past,in force,1
 decreto.legislativo:2011-05-06;68,21,2,decreto.legislativo:2011-05-06;68,18,1,ok,rule,in force,1
@@ -79279,8 +79286,7 @@ decreto.legislativo:2012-12-31;235,16,1,decreto.legislativo:2012-12-31;235,15,,o
 decreto.legislativo:2012-12-31;235,17,2,decreto.legislativo:2012-12-31;235,10,,ok,rule,in force,1
 decreto.legislativo:2012-12-31;235,17,2,decreto.legislativo:2012-12-31;235,11,,ok,rule,in force,1
 decreto.legislativo:2012-12-31;235,2,2,decreto.legislativo:2012-12-31;235,1,,ok,unsure,in force,2
-decreto.legislativo:2012-12-31;235,3,1,decreto.legislativo:2012-12-31;235,1,,ok,rule,in force,1
-decreto.legislativo:2012-12-31;235,3,1,decreto.legislativo:2012-12-31;235,1,,ok,unsure,in force,1
+decreto.legislativo:2012-12-31;235,3,1,decreto.legislativo:2012-12-31;235,1,,ok,unsure,in force,2
 decreto.legislativo:2012-12-31;235,3,3,decreto.legislativo:2012-12-31;235,1,,ok,rule,in force,1
 decreto.legislativo:2012-12-31;235,4,1,decreto.legislativo:2012-12-31;235,1,,ok,rule,in force,1
 decreto.legislativo:2012-12-31;235,5,2,decreto.legislativo:2012-12-31;235,1,,ok,unsure,in force,2
@@ -89289,6 +89295,7 @@ decreto.legislativo:2023-03-31;36,118,3,decreto.legislativo:2023-03-31;36,117,1,
 decreto.legislativo:2023-03-31;36,118,9,decreto.legislativo:2023-03-31;36,117,12,ok,rule,in force,1
 decreto.legislativo:2023-03-31;36,119,1,decreto.legislativo:2023-03-31;36,120,1,ok,unsure,in force,1
 decreto.legislativo:2023-03-31;36,119,12,decreto.legislativo:2023-03-31;36,11,2-bis,ok,unsure,in force,1
+decreto.legislativo:2023-03-31;36,119,18,decreto.legislativo:2023-03-31;36,68,15,ok,rule,in force,1
 decreto.legislativo:2023-03-31;36,119,2,decreto.legislativo:2023-03-31;36,1,,ok,unsure,in force,1
 decreto.legislativo:2023-03-31;36,119,2,decreto.legislativo:2023-03-31;36,1,1,ok,unsure,in force,1
 decreto.legislativo:2023-03-31;36,119,2,decreto.legislativo:2023-03-31;36,104,11,ok,unsure,in force,1
@@ -109194,6 +109201,8 @@ legge:1865-03-20;2248~ann8,102,,legge:1865-03-20;2248~ann8,99,,ok,rule,in force,
 legge:1865-03-20;2248~ann8,103,,legge:1865-03-20;2248~ann8,96,,ok,rule,in force,1
 legge:1865-03-20;2248~ann8,105,,legge:1865-03-20;2248~ann8,96,,ok,rule,in force,1
 legge:1865-03-20;2248~ann8,105,,legge:1865-03-20;2248~ann8,97,,ok,rule,in force,1
+legge:1865-03-20;2248~ann8,117,,legge:1865-03-20;2248~ann8,108,,ok,unsure,in force,1
+legge:1865-03-20;2248~ann8,117,,legge:1865-03-20;2248~ann8,109,,ok,unsure,in force,1
 legge:1865-03-20;2248~ann8,118,,legge:1865-03-20;2248~ann8,112,,ok,rule,in force,1
 legge:1865-03-20;2248~ann8,119,,legge:1865-03-20;2248~ann8,105,,ok,unsure,in force,1
 legge:1865-03-20;2248~ann8,123,,legge:1865-03-20;2248~ann8,94,,ok,unsure,in force,1
@@ -113373,7 +113382,7 @@ legge:1952-06-13;811,3,,legge:1952-06-13;811,1,,ok,rule,in force,1
 legge:1952-06-18;700,2,,legge:1952-06-18;700,1,,ok,rule,in force,1
 legge:1952-06-18;761,2,,legge:1952-06-18;761,1,,ok,rule,in force,1
 legge:1952-06-20;645,2,,legge:1952-06-20;645,1,,ok,rule,in force,1
-legge:1952-06-20;645,3,,legge:1952-06-20;645,1,,ok,rule,in force,1
+legge:1952-06-20;645,3,,legge:1952-06-20;645,1,,ok,unsure,in force,1
 legge:1952-06-20;645,4,,legge:1952-06-20;645,1,,ok,rule,in force,1
 legge:1952-06-20;645,5-bis,,legge:1952-06-20;645,2,,ok,rule,in force,1
 legge:1952-06-20;645,8,,legge:1952-06-20;645,4,,ok,rule,in force,1
@@ -113513,7 +113522,7 @@ legge:1952-08-02;1221,5,,legge:1952-08-02;1221,3,,ok,rule,in force,2
 legge:1952-08-02;1221,6,,legge:1952-08-02;1221,2,,ok,rule,in force,1
 legge:1952-08-02;1221,6,,legge:1952-08-02;1221,3,,ok,rule,in force,1
 legge:1952-08-02;1221,6,,legge:1952-08-02;1221,3,,ok,unsure,in force,1
-legge:1952-08-02;1221,6,,legge:1952-08-02;1221,5,,ok,unsure,in force,1
+legge:1952-08-02;1221,6,,legge:1952-08-02;1221,5,,ok,rule,in force,1
 legge:1952-08-02;1221,7,,legge:1952-08-02;1221,2,,ok,rule,in force,1
 legge:1952-08-02;1221,7,,legge:1952-08-02;1221,3,,ok,rule,in force,1
 legge:1952-08-02;1221,7,,legge:1952-08-02;1221,3,,ok,unsure,in force,1
@@ -113606,7 +113615,7 @@ legge:1953-02-10;62,26,,legge:1953-02-10;62,34,,ok,rule,in force,1
 legge:1953-02-10;62,31,,legge:1953-02-10;62,22,,ok,unsure,in force,1
 legge:1953-02-10;62,31,,legge:1953-02-10;62,25,,ok,unsure,in force,1
 legge:1953-02-10;62,49,,legge:1953-02-10;62,45,,ok,rule,in force,1
-legge:1953-02-10;62,53,,legge:1953-02-10;62,29,,ok,rule,in force,1
+legge:1953-02-10;62,53,,legge:1953-02-10;62,29,,ok,unsure,in force,1
 legge:1953-02-10;62,57,,legge:1953-02-10;62,55,,ok,rule,in force,1
 legge:1953-02-10;62,57,,legge:1953-02-10;62,56,,ok,rule,in force,1
 legge:1953-02-10;62,58,,legge:1953-02-10;62,55,,ok,rule,in force,1
@@ -113809,6 +113818,7 @@ legge:1953-12-27;941,2,,legge:1953-12-27;941,1,,ok,rule,in force,1
 legge:1953-12-27;942,2,,legge:1953-12-27;942,1,,ok,rule,in force,1
 legge:1953-12-27;945,2,,legge:1953-12-27;945,1,,ok,rule,in force,1
 legge:1953-12-27;947,3,,legge:1953-12-27;947,2,,ok,rule,in force,1
+legge:1953-12-27;959,2,,legge:1953-12-27;959,1,,ok,rule,in force,1
 legge:1953-12-27;959,3,,legge:1953-12-27;959,1,,ok,rule,in force,2
 legge:1953-12-27;966,10,,legge:1953-12-27;966,1,,ok,rule,in force,2
 legge:1953-12-27;966,3,,legge:1953-12-27;966,1,,ok,unsure,in force,1
@@ -120573,6 +120583,7 @@ legge:1966-10-27;910,51,,legge:1966-10-27;910,50,,ok,rule,in force,1
 legge:1966-10-27;910,53,,legge:1966-10-27;910,57,,ok,rule,in force,1
 legge:1966-10-31;950,2,,legge:1966-10-31;950,1,,ok,rule,in force,1
 legge:1966-10-31;957,2,,legge:1966-10-31;957,3,,ok,rule,in force,1
+legge:1966-10-31;957,3,,legge:1966-10-31;957,1,,ok,rule,in force,1
 legge:1966-11-21;1044,2,,legge:1966-11-21;1044,1,,ok,rule,in force,1
 legge:1966-11-23;1176~ann1,11,,legge:1966-11-23;1176~ann1,10,,ok,rule,in force,1
 legge:1966-11-23;1176~ann1,13,,legge:1966-11-23;1176~ann1,10,,ok,rule,in force,2
@@ -123374,7 +123385,7 @@ legge:1971-05-22;339~ann1,58,,legge:1971-05-22;339~ann1,15,,ok,rule,in force,1
 legge:1971-05-22;339~ann1,64,,legge:1971-05-22;339~ann1,6,,ok,unsure,in force,1
 legge:1971-05-22;340~ann1,29,,legge:1971-05-22;340~ann1,11,2,ok,unsure,in force,1
 legge:1971-05-22;340~ann1,52,,legge:1971-05-22;340~ann1,49,,ok,unsure,in force,1
-legge:1971-05-22;340~ann1,55,,legge:1971-05-22;340~ann1,53,,ok,rule,in force,1
+legge:1971-05-22;340~ann1,55,,legge:1971-05-22;340~ann1,53,,ok,unsure,in force,1
 legge:1971-05-22;341~ann1,29,,legge:1971-05-22;341~ann1,8,,ok,rule,in force,1
 legge:1971-05-22;342~ann1,22,,legge:1971-05-22;342~ann1,7,,ok,rule,in force,1
 legge:1971-05-22;342~ann1,24,,legge:1971-05-22;342~ann1,7,,ok,rule,in force,1
@@ -132512,6 +132523,7 @@ legge:1981-05-14;219,23,,legge:1981-05-14;219,4,,ok,rule,in force,1
 legge:1981-05-14;219,24,,legge:1981-05-14;219,3,,ok,rule,in force,1
 legge:1981-05-14;219,26,,legge:1981-05-14;219,3,,ok,rule,in force,1
 legge:1981-05-14;219,28,,legge:1981-05-14;219,3,,ok,rule,in force,1
+legge:1981-05-14;219,28,,legge:1981-05-14;219,8,,ok,rule,in force,1
 legge:1981-05-14;219,29,,legge:1981-05-14;219,27,,ok,rule,in force,1
 legge:1981-05-14;219,29,,legge:1981-05-14;219,28,,ok,rule,in force,1
 legge:1981-05-14;219,3,,legge:1981-05-14;219,21,,article-repealed,rule,in force,1
@@ -141382,6 +141394,7 @@ legge:1990-12-22;401,18,1,legge:1990-12-22;401,15,,ok,unsure,in force,1
 legge:1990-12-22;401,18,1,legge:1990-12-22;401,4,,ok,unsure,in force,1
 legge:1990-12-22;401,19,11,legge:1990-12-22;401,17,,ok,amendment,in force,1
 legge:1990-12-22;401,19,11,legge:1990-12-22;401,17,,ok,rule,in force,1
+legge:1990-12-22;401,19,12,legge:1990-12-22;401,7,,ok,unsure,in force,1
 legge:1990-12-22;401,19,8,legge:1990-12-22;401,13,,ok,rule,in force,1
 legge:1990-12-22;401,19,8,legge:1990-12-22;401,13,,ok,unsure,in force,1
 legge:1990-12-22;401,19,8,legge:1990-12-22;401,14,,ok,rule,in force,1
@@ -147428,7 +147441,7 @@ legge:1997-11-10;415~ann1,40,,legge:1997-11-10;415~ann1,47,,ok,unsure,in force,1
 legge:1997-11-10;415~ann1,45,,legge:1997-11-10;415~ann1,37,,ok,unsure,in force,1
 legge:1997-11-10;415~ann1,45,,legge:1997-11-10;415~ann1,38,,ok,unsure,in force,1
 legge:1997-11-10;415~ann1,45,,legge:1997-11-10;415~ann1,41,,ok,unsure,in force,1
-legge:1997-11-10;415~ann1,45,,legge:1997-11-10;415~ann1,44,,ok,unsure,in force,2
+legge:1997-11-10;415~ann1,45,,legge:1997-11-10;415~ann1,44,,ok,unsure,in force,3
 legge:1997-11-10;415~ann1,5,,legge:1997-11-10;415~ann1,29,,ok,rule,in force,1
 legge:1997-11-10;415~ann1,6,,legge:1997-11-10;415~ann1,27,,ok,unsure,in force,1
 legge:1997-11-10;415~ann4,10,,legge:1997-11-10;415~ann4,9,,ok,unsure,in force,1
@@ -147509,8 +147522,7 @@ legge:1998-01-19;16~ann1,12,5,legge:1998-01-19;16~ann1,14,,ok,rule,in force,1
 legge:1998-01-19;17,2,1,legge:1998-01-19;17,1,,ok,unsure,in force,1
 legge:1998-01-19;8,2,1,legge:1998-01-19;8,1,,ok,unsure,in force,1
 legge:1998-01-19;9,2,1,legge:1998-01-19;9,1,,ok,unsure,in force,1
-legge:1998-02-05;22,1,2,legge:1998-02-05;22,2,,ok,rule,in force,1
-legge:1998-02-05;22,1,2,legge:1998-02-05;22,2,,ok,unsure,in force,1
+legge:1998-02-05;22,1,2,legge:1998-02-05;22,2,,ok,unsure,in force,2
 legge:1998-02-05;22,2,3,legge:1998-02-05;22,1,,ok,unsure,in force,1
 legge:1998-03-02;46,2,1,legge:1998-03-02;46,1,,ok,unsure,in force,1
 legge:1998-03-02;46~ann2,1,,legge:1998-03-02;46~ann2,2,,ok,unsure,in force,1
@@ -149824,8 +149836,9 @@ legge:2000-03-08;53,21,1,legge:2000-03-08;53,7,,ok,unsure,in force,1
 legge:2000-03-08;53,21,1,legge:2000-03-08;53,8,,ok,unsure,in force,1
 legge:2000-03-08;53,21,1,legge:2000-03-08;53,9,,ok,rule,in force,1
 legge:2000-03-08;53,21,1,legge:2000-03-08;53,9,,ok,unsure,in force,1
-legge:2000-03-08;53,22,2,legge:2000-03-08;53,27,,ok,unsure,in force,1
-legge:2000-03-08;53,22,2,legge:2000-03-08;53,28,,ok,unsure,in force,1
+legge:2000-03-08;53,22,2,legge:2000-03-08;53,24,,ok,rule,in force,1
+legge:2000-03-08;53,22,2,legge:2000-03-08;53,27,,ok,rule,in force,1
+legge:2000-03-08;53,22,2,legge:2000-03-08;53,28,,ok,rule,in force,1
 legge:2000-03-08;53,23,1,legge:2000-03-08;53,22,1,ok,unsure,in force,1
 legge:2000-03-08;53,24,1,legge:2000-03-08;53,1,1,ok,rule,in force,1
 legge:2000-03-08;53,25,1,legge:2000-03-08;53,24,,ok,rule,in force,1
@@ -150778,7 +150791,7 @@ legge:2001-12-27;459,16,1,legge:2001-12-27;459,15,,ok,rule,in force,1
 legge:2001-12-27;459,2,1,legge:2001-12-27;459,1,1,ok,rule,in force,1
 legge:2001-12-27;459,2,1,legge:2001-12-27;459,1,3,ok,rule,in force,1
 legge:2001-12-27;459,20,1-bis,legge:2001-12-27;459,4-bis,,ok,rule,in force,1
-legge:2001-12-27;459,23,1,legge:2001-12-27;459,1,1,ok,rule,in force,1
+legge:2001-12-27;459,23,1,legge:2001-12-27;459,1,1,ok,unsure,in force,1
 legge:2001-12-27;459,23,2,legge:2001-12-27;459,7,1,ok,unsure,in force,1
 legge:2001-12-27;459,23,2,legge:2001-12-27;459,8,2,ok,unsure,in force,1
 legge:2001-12-27;459,23,2,legge:2001-12-27;459,8,3,ok,unsure,in force,1
@@ -154324,7 +154337,7 @@ legge:2009-05-05;42,3,5,legge:2009-05-05;42,4,,ok,rule,in force,1
 legge:2009-05-05;42,3,5,legge:2009-05-05;42,5,,ok,rule,in force,1
 legge:2009-05-05;42,3,7,legge:2009-05-05;42,20,,ok,rule,in force,1
 legge:2009-05-05;42,3,7,legge:2009-05-05;42,21,,ok,rule,in force,1
-legge:2009-05-05;42,4,1,legge:2009-05-05;42,2,,ok,rule,in force,1
+legge:2009-05-05;42,4,1,legge:2009-05-05;42,2,,ok,unsure,in force,1
 legge:2009-05-05;42,4,4,legge:2009-05-05;42,5,,ok,rule,in force,1
 legge:2009-05-05;42,5,1,legge:2009-05-05;42,10,1,ok,rule,in force,1
 legge:2009-05-05;42,5,1,legge:2009-05-05;42,16,,ok,rule,in force,1
@@ -154647,7 +154660,7 @@ legge:2009-12-31;196,17,12-bis,legge:2009-12-31;196,21,,ok,rule,in force,2
 legge:2009-12-31;196,17,12-quater,legge:2009-12-31;196,21,1-ter,ok,rule,in force,1
 legge:2009-12-31;196,17,3,legge:2009-12-31;196,10,,ok,unsure,in force,1
 legge:2009-12-31;196,18,3,legge:2009-12-31;196,21,1-ter,ok,rule,in force,1
-legge:2009-12-31;196,19,2,legge:2009-12-31;196,17,,ok,rule,in force,1
+legge:2009-12-31;196,19,2,legge:2009-12-31;196,17,,ok,unsure,in force,1
 legge:2009-12-31;196,2,1,legge:2009-12-31;196,1,,ok,rule,in force,1
 legge:2009-12-31;196,2,4,legge:2009-12-31;196,17,3,ok,rule,in force,1
 legge:2009-12-31;196,2,8,legge:2009-12-31;196,40,,ok,rule,in force,1
@@ -156166,8 +156179,8 @@ legge:2012-12-24;243,18,1,legge:2012-12-24;243,6,,ok,rule,in force,1
 legge:2012-12-24;243,18,1,legge:2012-12-24;243,8,,ok,rule,in force,1
 legge:2012-12-24;243,19,1,legge:2012-12-24;243,18,,ok,rule,in force,1
 legge:2012-12-24;243,2,1,legge:2012-12-24;243,3,3,ok,unsure,in force,1
-legge:2012-12-24;243,20,1,legge:2012-12-24;243,13,,ok,rule,in force,1
-legge:2012-12-24;243,20,1,legge:2012-12-24;243,9,,ok,rule,in force,1
+legge:2012-12-24;243,20,1,legge:2012-12-24;243,13,,ok,unsure,in force,1
+legge:2012-12-24;243,20,1,legge:2012-12-24;243,9,,ok,unsure,in force,1
 legge:2012-12-24;243,21,2,legge:2012-12-24;243,15,,ok,rule,in force,1
 legge:2012-12-24;243,21,3,legge:2012-12-24;243,15,,ok,unsure,in force,1
 legge:2012-12-24;243,3,3,legge:2012-12-24;243,6,,ok,rule,in force,1
@@ -157660,6 +157673,7 @@ legge:2015-08-04;138~ann1,7.40,,legge:2015-08-04;138~ann1,7.14,,ok,rule,in force
 legge:2015-08-04;138~ann1,7.40,,legge:2015-08-04;138~ann1,7.6,,ok,rule,in force,1
 legge:2015-08-04;138~ann1,7.40,,legge:2015-08-04;138~ann1,7.8,,ok,rule,in force,1
 legge:2015-08-04;138~ann1,7.45,,legge:2015-08-04;138~ann1,14.11,,ok,unsure,in force,1
+legge:2015-08-04;138~ann1,7.45,,legge:2015-08-04;138~ann1,14.5,,ok,unsure,in force,1
 legge:2015-08-04;138~ann1,7.5,,legge:2015-08-04;138~ann1,7.9,,ok,rule,in force,1
 legge:2015-08-04;138~ann1,7.50,,legge:2015-08-04;138~ann1,7.12,,ok,rule,in force,1
 legge:2015-08-04;138~ann1,7.50,,legge:2015-08-04;138~ann1,7.6,,ok,rule,in force,1
@@ -158069,7 +158083,7 @@ legge:2016-06-22;112,5,2,legge:2016-06-22;112,9,,ok,rule,in force,1
 legge:2016-06-22;112,6,1,legge:2016-06-22;112,1,,ok,unsure,in force,1
 legge:2016-06-22;112,6,12,legge:2016-06-22;112,9,,ok,rule,in force,1
 legge:2016-06-22;112,6,2,legge:2016-06-22;112,1,,ok,unsure,in force,1
-legge:2016-06-22;112,6,3,legge:2016-06-22;112,1,,ok,unsure,in force,8
+legge:2016-06-22;112,6,3,legge:2016-06-22;112,1,,ok,unsure,in force,9
 legge:2016-06-22;112,6,4,legge:2016-06-22;112,1,,ok,unsure,in force,1
 legge:2016-06-22;112,6,5,legge:2016-06-22;112,1,,ok,unsure,in force,1
 legge:2016-06-22;112,6,6,legge:2016-06-22;112,1,,ok,unsure,in force,1
@@ -159673,8 +159687,8 @@ legge:2019-05-08;42~ann1,85,,legge:2019-05-08;42~ann1,1,,ok,unsure,in force,1
 legge:2019-05-08;42~ann1,85,,legge:2019-05-08;42~ann1,7,,ok,unsure,in force,1
 legge:2019-06-19;56,6,1,legge:2019-06-19;56,1,,ok,unsure,in force,1
 legge:2019-06-19;56,6,1,legge:2019-06-19;56,3,,ok,unsure,in force,1
-legge:2019-06-19;56,6,2,legge:2019-06-19;56,2,,ok,rule,in force,1
-legge:2019-06-19;56,6,3,legge:2019-06-19;56,5,,ok,rule,in force,1
+legge:2019-06-19;56,6,2,legge:2019-06-19;56,2,,ok,unsure,in force,1
+legge:2019-06-19;56,6,3,legge:2019-06-19;56,5,,ok,unsure,in force,1
 legge:2019-07-11;68,2,1,legge:2019-07-11;68,1,,ok,unsure,in force,1
 legge:2019-07-11;68,3,1,legge:2019-07-11;68,1,,ok,unsure,in force,1
 legge:2019-07-19;66,2,1,legge:2019-07-19;66,1,,ok,unsure,in force,1
@@ -161140,6 +161154,7 @@ legge:2023-07-31;117~ann1,2.1,,legge:2023-07-31;117~ann1,2.3,,ok,unsure,in force
 legge:2023-07-31;117~ann1,2.5,,legge:2023-07-31;117~ann1,4.3,,ok,rule,in force,1
 legge:2023-07-31;117~ann1,2.7,,legge:2023-07-31;117~ann1,2.8,,ok,rule,in force,1
 legge:2023-07-31;117~ann1,2.8,,legge:2023-07-31;117~ann1,2.6,,ok,unsure,in force,1
+legge:2023-07-31;117~ann1,3.13,,legge:2023-07-31;117~ann1,3.7,,ok,unsure,in force,1
 legge:2023-07-31;117~ann1,3.14,,legge:2023-07-31;117~ann1,3.2,,ok,rule,in force,2
 legge:2023-07-31;117~ann1,3.15,,legge:2023-07-31;117~ann1,3.14,,ok,rule,in force,1
 legge:2023-07-31;117~ann1,3.15,,legge:2023-07-31;117~ann1,3.14,,ok,unsure,in force,3
@@ -161149,9 +161164,11 @@ legge:2023-07-31;117~ann1,3.15,,legge:2023-07-31;117~ann1,3.2,,ok,unsure,in forc
 legge:2023-07-31;117~ann1,3.16,,legge:2023-07-31;117~ann1,3.15,,ok,rule,in force,1
 legge:2023-07-31;117~ann1,3.16,,legge:2023-07-31;117~ann1,3.15,,ok,unsure,in force,2
 legge:2023-07-31;117~ann1,3.16,,legge:2023-07-31;117~ann1,3.2,,ok,unsure,in force,2
+legge:2023-07-31;117~ann1,3.17,,legge:2023-07-31;117~ann1,3.7,,ok,rule,in force,1
 legge:2023-07-31;117~ann1,3.18,,legge:2023-07-31;117~ann1,3.24,,ok,rule,in force,1
 legge:2023-07-31;117~ann1,3.21,,legge:2023-07-31;117~ann1,3.2,,ok,unsure,in force,1
 legge:2023-07-31;117~ann1,3.22,,legge:2023-07-31;117~ann1,3.2,,ok,unsure,in force,1
+legge:2023-07-31;117~ann1,3.23,,legge:2023-07-31;117~ann1,3.7,,ok,unsure,in force,1
 legge:2023-07-31;117~ann1,3.24,,legge:2023-07-31;117~ann1,3.15,,ok,unsure,in force,1
 legge:2023-07-31;117~ann1,3.24,,legge:2023-07-31;117~ann1,3.5,,ok,unsure,in force,1
 legge:2023-07-31;117~ann1,3.27,,legge:2023-07-31;117~ann1,3.38,,ok,rule,in force,1
@@ -161363,9 +161380,12 @@ legge:2023-09-22;139~ann1,3.29,,legge:2023-09-22;139~ann1,3.28,,ok,rule,in force
 legge:2023-09-22;139~ann1,3.29,,legge:2023-09-22;139~ann1,3.44,,ok,unsure,in force,7
 legge:2023-09-22;139~ann1,3.3,,legge:2023-09-22;139~ann1,3.2,,ok,rule,in force,1
 legge:2023-09-22;139~ann1,3.3,,legge:2023-09-22;139~ann1,3.6,,ok,rule,in force,1
+legge:2023-09-22;139~ann1,3.34,,legge:2023-09-22;139~ann1,3.29,,ok,unsure,in force,1
 legge:2023-09-22;139~ann1,3.35,,legge:2023-09-22;139~ann1,3.25,,ok,rule,in force,3
+legge:2023-09-22;139~ann1,3.35,,legge:2023-09-22;139~ann1,3.29,,ok,unsure,in force,1
 legge:2023-09-22;139~ann1,3.36,,legge:2023-09-22;139~ann1,3.25,,ok,rule,in force,1
 legge:2023-09-22;139~ann1,3.36,,legge:2023-09-22;139~ann1,3.25,,ok,unsure,in force,3
+legge:2023-09-22;139~ann1,3.36,,legge:2023-09-22;139~ann1,3.29,,ok,unsure,in force,1
 legge:2023-09-22;139~ann1,3.36,,legge:2023-09-22;139~ann1,3.35,,ok,rule,in force,1
 legge:2023-09-22;139~ann1,3.36,,legge:2023-09-22;139~ann1,3.35,,ok,unsure,in force,1
 legge:2023-09-22;139~ann1,3.36,,legge:2023-09-22;139~ann1,3.37,,ok,unsure,in force,2
@@ -161376,6 +161396,7 @@ legge:2023-09-22;139~ann1,3.38,,legge:2023-09-22;139~ann1,3.45,,ok,rule,in force
 legge:2023-09-22;139~ann1,3.4,,legge:2023-09-22;139~ann1,3.3,,ok,unsure,in force,1
 legge:2023-09-22;139~ann1,3.42,,legge:2023-09-22;139~ann1,3.25,,ok,unsure,in force,2
 legge:2023-09-22;139~ann1,3.43,,legge:2023-09-22;139~ann1,3.25,,ok,unsure,in force,1
+legge:2023-09-22;139~ann1,3.44,,legge:2023-09-22;139~ann1,3.29,,ok,unsure,in force,1
 legge:2023-09-22;139~ann1,3.45,,legge:2023-09-22;139~ann1,3.28,,ok,unsure,in force,1
 legge:2023-09-22;139~ann1,3.45,,legge:2023-09-22;139~ann1,3.32,,ok,unsure,in force,1
 legge:2023-09-22;139~ann1,3.45,,legge:2023-09-22;139~ann1,3.36,,ok,unsure,in force,1
@@ -162541,7 +162562,7 @@ legge:2025-11-10;167,20,1,legge:2025-11-10;167,2,,ok,rule,in force,1
 legge:2025-11-10;167,20,2,legge:2025-11-10;167,2,2,ok,rule,in force,1
 legge:2025-11-10;167,21,2,legge:2025-11-10;167,2,,ok,rule,in force,1
 legge:2025-11-10;167,21,3,legge:2025-11-10;167,2,2,ok,unsure,in force,1
-legge:2025-11-10;167,3,1,legge:2025-11-10;167,2,1,ok,rule,in force,1
+legge:2025-11-10;167,3,1,legge:2025-11-10;167,2,1,ok,unsure,in force,1
 legge:2025-11-10;167,5,1,legge:2025-11-10;167,4,,ok,rule,in force,1
 legge:2025-11-10;167,5,2,legge:2025-11-10;167,4,,ok,rule,in force,1
 legge:2025-11-10;167,9,2,legge:2025-11-10;167,2,,ok,rule,in force,1
@@ -165996,6 +166017,8 @@ regio.decreto:1904-07-25;523~ann1,10,,regio.decreto:1904-07-25;523~ann1,9,,ok,ru
 regio.decreto:1904-07-25;523~ann1,102,,regio.decreto:1904-07-25;523~ann1,65,,ok,rule,in force,1
 regio.decreto:1904-07-25;523~ann1,12,,regio.decreto:1904-07-25;523~ann1,21,,ok,rule,in force,2
 regio.decreto:1904-07-25;523~ann1,18,,regio.decreto:1904-07-25;523~ann1,12,,ok,rule,in force,1
+regio.decreto:1904-07-25;523~ann1,28,,regio.decreto:1904-07-25;523~ann1,21,,ok,unsure,in force,1
+regio.decreto:1904-07-25;523~ann1,28,,regio.decreto:1904-07-25;523~ann1,22,,ok,unsure,in force,1
 regio.decreto:1904-07-25;523~ann1,29,,regio.decreto:1904-07-25;523~ann1,25,,ok,rule,in force,1
 regio.decreto:1904-07-25;523~ann1,30,,regio.decreto:1904-07-25;523~ann1,18,,ok,rule,in force,1
 regio.decreto:1904-07-25;523~ann1,32,,regio.decreto:1904-07-25;523~ann1,6,,ok,rule,in force,2

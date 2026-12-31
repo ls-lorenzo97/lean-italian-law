@@ -2,7 +2,8 @@
 
   python3 -I tools/state/index.py
 
-Reads data/model/state/V/*.jsonl.gz (tools/state/parse.py) and, when present,
+Reads data/model/state/V/*.jsonl.gz (tools/state/parse.py), data/model/cost.json (the Constitution,
+which no collection of state acts holds: tools/akn.py) and, when present,
 data/model/state/O3/*.jsonl.gz (original text of the acts repealed in full),
 and writes data/model/state/index.pkl:
 
@@ -44,6 +45,8 @@ from parse import STUB, _in_capitals  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(HERE))
 MODEL = os.path.join(ROOT, "data", "model", "state")
 INDEX = os.path.join(MODEL, "index.pkl")
+CONSTITUTION = os.path.join(ROOT, "data", "model", "cost.json")
+COST = "costituzione:1947-12-27"  # its key: it has no number
 
 LAPSED = re.compile(r"D+ECRE[TD]O\s+DECADUTO|DECRETO-LEGGE\s+DECADUTO|NON\s+CONVERTITO|DECADUT[OA]\s+PER\s+MANCATA\s+CONVERSIONE", re.I)
 _COMMA = re.compile(rf"^\(*\s*({COMMA_NUM})(?:[\s\-]*([a-z]+))?\s*\.", re.I)
@@ -247,6 +250,18 @@ def amendments(act: dict):
             pass  # an article whose number cannot be read
 
 
+def constitution() -> Act:
+    """The Constitution as a cited act: the articles 1-139. Its commi are not numbered in the source, so none is judged; the
+    transitional provisions, whose numbers start again, are left out: a reference calls them by that name."""
+    if not os.path.exists(CONSTITUTION):
+        sys.exit(f"{CONSTITUTION} is missing: tools/fetch.py downloads the Constitution and tools/akn.py reads it")
+    with open(CONSTITUTION, encoding="utf-8") as f:
+        c = json.load(f)
+    arts = article_map([{"n": a["label"], "d": a["desig"], "x": a["repealed"], "note": a["text"] if a["repealed"] else "", "c": []}
+                        for a in c["articles"] if a["context"] == "cost"])
+    return Act("costituzione", c["date"], "", c["title"], "live", "", [("", arts, len(arts), 0)])
+
+
 def load() -> dict:
     """The index, with each act as an Act."""
     with open(INDEX, "rb") as f:
@@ -258,6 +273,7 @@ def load() -> dict:
 
 
 def main() -> None:
+    cost = constitution()
     o3 = {}
     for path in sorted(glob.glob(os.path.join(MODEL, "O3", "*.jsonl.gz"))):
         for line in gzip.open(path, "rt", encoding="utf-8"):
@@ -299,6 +315,7 @@ def main() -> None:
             acts[k] = Act(a["kind"], a["date"], a["number"], a.get("title", ""), "repealed", "classe 3",
                           [("", {d: (True, {c: True for c in v[1]}, "", {}) for d, v in m.items()}, len(m), 0)],
                           annexed=annexed_designations(a))
+    acts[COST] = cost
     by_dn, by_kyn = defaultdict(list), defaultdict(list)
     for k, a in acts.items():
         by_dn[(a.date, a.number)].append(k)

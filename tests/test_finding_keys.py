@@ -495,9 +495,10 @@ def test_the_index_keeps_the_articles_annexed_to_the_original_of_a_repealed_act(
             o.writelines(json.dumps(a) + "\n" for a in acts)
     monkeypatch.setattr(ixm, "MODEL", str(tmp_path))
     monkeypatch.setattr(ixm, "INDEX", str(tmp_path / "index.pkl"))
+    monkeypatch.setattr(ixm, "constitution", lambda: ixm.Act("costituzione", "1947-12-27", "", "", "live", "", []))
     ixm.main()
     acts = ixm.load()["acts"]
-    assert {k: sorted(d[0] for d in a.annexed) for k, a in acts.items()} == {stub: [1, 9, 10], only: [5], "legge:1990-01-01;9": []}
+    assert {k: sorted(d[0] for d in a.annexed) for k, a in acts.items() if k != ixm.COST} == {stub: [1, 9, 10], only: [5], "legge:1990-01-01;9": []}
     assert sorted(d[0] for d in acts[stub].parts[0][1]) == [1, 2, 3]
     # an index made before the field stops the tools: read without it, those articles would be in no text
     with open(ixm.INDEX, "wb") as f:

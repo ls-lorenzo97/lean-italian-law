@@ -96,9 +96,9 @@
 {"corpus": "state", "key": "decreto.legge:2017-10-16;148~art9~com2-bis->decreto.legge:2008-11-29;185~art11~com5", "result": "ok", "reading": "right"},
 {"corpus": "state", "key": "decreto.del.presidente.della.repubblica:2002-05-30;150~art35~com3->decreto.del.presidente.della.repubblica:2002-05-30;150~art34~com5", "result": "ok", "reading": "right"},
 {"corpus": "state", "key": "legge:2005-12-23;266~art1~com298->decreto.legge:2003-09-30;269~art48~com18", "result": "ok", "reading": "right"},
+{"corpus": "state", "key": "decreto.del.presidente.della.repubblica:1968-10-02;1639~art1->costituzione:1947-12-27~art87~com5", "result": "ok", "reading": "right"},
 {"corpus": "state", "key": "decreto.legislativo:2014-08-10;126~art1~com1->legge:2011-11-12;183~art8~com2-bis", "result": "ok", "reading": "right"},
 {"corpus": "state", "key": "decreto.del.presidente.della.repubblica:1996-09-16;610~art131~com1->decreto.del.presidente.della.repubblica:1992-12-16;495~art225", "result": "ok", "reading": "right"},
-{"corpus": "state", "key": "decreto.del.presidente.della.repubblica:1960-12-24;1585~art7->decreto.del.presidente.della.repubblica:1960-12-24;1585~art1", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.provinciale.provincia.bolzano:2017-11-16;18~art12~com2->regio.decreto:1931-06-18;773~ann1~art88", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.lazio:2008-08-11;14~art1~com86->legge.regionale.lazio:2006-09-18;10~art1", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.piemonte:2020-10-29;26~art22~com2->legge.regionale.piemonte:2000-04-26;44~art56~com1", "result": "ok", "reading": "right"},
@@ -161,6 +161,7 @@
 {"corpus": "regions", "key": "legge.regionale.basilicata:1998-09-08;28~art5~com2->legge:1995-12-28;549~art3~com27", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.emilia.romagna:2004-10-21;23~art18~com1->legge.regionale.emilia.romagna:2004-10-21;23~art16", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.liguria:2015-04-10;15~art10~com7->legge.regionale.liguria:2015-04-10;15~art5~com1", "result": "ok", "reading": "right"},
+{"corpus": "regions", "key": "legge.regionale.basilicata:1999-12-23;37~art2~com1->costituzione:1947-12-27~art127", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "decreto.presidente.provincia.provincia.trento:2023-10-20;26-102/Leg~art1~com2->legge.provinciale.provincia.trento:1983-06-16;19", "result": "ok-act", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.umbria:2018-02-14;1~art50~com1->legge.regionale.umbria:2018-02-14;1~art49~com9", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "regolamento.regionale.campania:2013-12-06;8~art9~com1->legge.regionale.campania:2010-11-22;13~art1~com3", "result": "ok", "reading": "right"},
@@ -197,6 +198,5 @@
 {"corpus": "regions", "key": "legge.regionale.toscana:2018-06-08;28~art2~com1->legge:2014-12-10;183~art1~com4", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.provinciale.provincia.trento:1991-12-09;24~art53~com3->legge.provinciale.provincia.trento:1991-12-09;24~art5", "result": "ok", "reading": "right"},
 {"corpus": "regions", "key": "legge.regionale.trentino.alto.adige:2000-07-21;3~art4~com2->legge.regionale.trentino.alto.adige:1993-12-06;22~art4", "result": "ok", "reading": "right"},
-{"corpus": "regions", "key": "legge.regionale.sardegna:1992-08-14;14~art1~com1->legge.regionale.sardegna:1991-07-22;25", "result": "ok-act", "reading": "right"},
-{"corpus": "regions", "key": "legge.regionale.veneto:2012-12-21;47~art7~com2->regio.decreto:1930-10-19;1398~ann1~art29", "result": "ok", "reading": "right"}
+{"corpus": "regions", "key": "legge.regionale.sardegna:1992-08-14;14~art1~com1->legge.regionale.sardegna:1991-07-22;25", "result": "ok-act", "reading": "right"}
 ]}

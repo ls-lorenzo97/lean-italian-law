@@ -1,19 +1,19 @@
 {
  "regions": {
-  "already dead": 38555,
+  "already dead": 38575,
   "citing act": {
-   "in force": 367350,
-   "original text": 10870,
-   "status not given": 248849
+   "in force": 370055,
+   "original text": 11208,
+   "status not given": 249831
   },
-  "in force": 352142,
+  "in force": 356140,
   "left out": {
    "historical:article-missing": 46,
    "historical:article-repealed": 24,
    "historical:comma-missing": 83,
    "historical:comma-repealed": 1,
-   "ok": 14851,
-   "unknown": 31827
+   "ok": 14853,
+   "unknown": 31842
   },
   "most cited": {
    "act": "legge:2009-05-05;42",
@@ -21,38 +21,38 @@
    "article": "2",
    "references": 2058
   },
-  "named as it was": 33566,
+  "named as it was": 33572,
   "named in the texts read": {
    "act": {
     "found": 22,
     "named": 27
    },
    "article": {
-    "found": 67,
+    "found": 68,
     "named": 84
    }
   },
-  "not judged": 202806,
-  "references": 627069,
+  "not judged": 202807,
+  "references": 631094,
   "rows": {
-   "regions-own.csv": 173757,
-   "regions.csv": 424902
+   "regions-own.csv": 173769,
+   "regions.csv": 428888
   }
  },
  "state": {
-  "already dead": 42737,
+  "already dead": 42763,
   "citing act": {
-   "in force": 587850,
+   "in force": 590932,
    "original text": 0,
    "status not given": 0
   },
-  "in force": 487710,
+  "in force": 490765,
   "left out": {
    "historical:article-missing": 56,
    "historical:article-repealed": 39,
    "historical:comma-missing": 181,
    "historical:comma-repealed": 1,
-   "ok": 23741,
+   "ok": 23744,
    "ok-range": 5,
    "unknown": 401
   },
@@ -62,7 +62,7 @@
    "article": "17",
    "references": 1880
   },
-  "named as it was": 56987,
+  "named as it was": 56988,
   "named in the texts read": {
    "act": {
     "found": 12,
@@ -74,10 +74,10 @@
    }
   },
   "not judged": 416,
-  "references": 587850,
+  "references": 590932,
   "rows": {
-   "state-own.csv": 178070,
-   "state.csv": 377988
+   "state-own.csv": 178093,
+   "state.csv": 380958
   }
  }
 }

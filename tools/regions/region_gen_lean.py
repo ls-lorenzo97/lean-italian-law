@@ -49,7 +49,7 @@ G.gen_target = gen_target
 def main() -> None:
     region_refs.setup()
     ix = region_refs.R.IX
-    G.ixm = types.SimpleNamespace(load=lambda: ix)
+    G.ixm = types.SimpleNamespace(load=lambda: ix, COST=G.ixm.COST)
     write_results = G.write_results
 
     def regional_results(rows, trows, keys, acts, judged, unreadable=0):

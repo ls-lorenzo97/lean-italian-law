@@ -318,11 +318,54 @@ def resolve_key(kind: str, date, year, number) -> str | None:
     return cands[0] if len(cands) == 1 else None
 
 
+# after the word: "della Costituzione dell'Organizzazione internazionale del lavoro", "... della Repubblica Federativa del Brasile",
+# "... europea", and "costituzione di parte civile", which is no constitution
+_ITALIAN = re.compile(r"\s+della\s+[Rr]epubblica\b(?!\s+(?:di\b|del|(?!(?i:italiana)\b)[A-Z]|federa|popolare|socialista|democratica|islamica))")
+_OF_ANOTHER = re.compile(r"\s+(?P<which>europea|federale|politica)\b|\s+(?:de(?:l(?:l[aeo])?|gli|i)\s+|dell['\u2019]\s*|di\s+)(?-i:(?P<name>[A-Z])|)", re.I)
+_IN_A_TITLE = re.compile(r"[(\-\u2013\u2014]\s*$")  # "Art. 62 (Costituzione). - 1. ...", "Art. 65 - Costituzione. - ..."
+_OF_IT = re.compile(r"\bdella\s+$", re.I)
+# "articoli 31, paragrafo 2, e 33 della Costituzione" (d.P.R. 1717/1965): the one of the Universal Postal Union. The Italian one has no paragraphs
+_IN_PARAGRAPHS = re.compile(r"\bart(?:icol[oi]|t?\.)\s*[\d\s,]+(?:ed?\s+)?par(?:agraf[oi]|\.)\s*(?:[\s,\d]|\b(?:ed?|o|bis|ter|paragraf[oi])\b|\bpar\.)*\bdella\s+$", re.I)
+_POSTAL_UNION = re.compile(r"\bUnione\s+postale\b", re.I)  # its acts, annexed to the decrees that apply them, cite its own Constitution
+_COST_WORD = re.compile(r"\bcostituzione\b|\bCost\b(?=[\s.,])", re.I)
+
+
 def COST() -> str:
-    """The index key of the Constitution (Normattiva gives it no number)."""
-    ks = [k for k in IX["by_dn"].get(("1947-12-27", "None"), []) + IX["by_dn"].get(("1947-12-27", None), [])
-          if k.startswith("costituzione")]
-    return ks[0] if ks else OUTSIDE
+    """The index key of the Constitution."""
+    return ixm.COST if ixm.COST in IX["acts"] else OUTSIDE
+
+
+def constitution(t: str, s: int, e: int, ctx=None):
+    """What the word t[s:e], "Costituzione" or "Cost.", names: the Constitution; OUTSIDE where the words after it say whose it
+    is, and it is another, and in the text of a treaty, which may mean its own or the one of the other state, unless they say
+    the Italian Republic's; None where it is no constitution at all."""
+    if _ITALIAN.match(t, e):
+        return COST()
+    other, of_it = _OF_ANOTHER.match(t, e), _OF_IT.search(t[max(0, s - 8):s])
+    if t[s:e].lower() == "costituzione" and _IN_A_TITLE.search(t[max(0, s - 4):s]):
+        return None
+    if other and not other["name"] and not other["which"]:  # what is made: "della costituzione dei fondi di scorta"
+        if t[s] == "c" or not of_it:
+            return None
+        other = None  # "a norma dell'articolo 83 della Costituzione dei delegati della Regione"
+    if other and t[s] == "c" and not of_it:
+        return None  # "la costituzione dell'Ente"
+    if other or _IN_PARAGRAPHS.search(t[max(0, s - 90):s]) or ctx is not None and own_constitution(ctx):
+        return OUTSIDE
+    return COST()
+
+
+def own_constitution(ctx) -> bool:
+    """Whether the text is one that may have a constitution of its own: a treaty, or an act of the Universal Postal Union."""
+    return bool(ctx.part and (ctx.treaty or _POSTAL_UNION.search(ctx.act.get("title") or "")))
+
+
+def constitution_link(t: str, s: int, e: int, ctx):
+    """The same for a link to the Constitution on t[s:e]: by the word in it, or the first one after it in the clause."""
+    m = _COST_WORD.search(t, s, e) or re.compile(r"[^;:(]{0,140}?(?P<word>" + _COST_WORD.pattern + ")", re.I).match(t, e)
+    if not m:
+        return OUTSIDE if own_constitution(ctx) else COST()
+    return constitution(t, *m.span("word" if m.groupdict() else 0), ctx)
 
 
 # Hooks for tools/regions/refs.py, which reads regional laws with this module: the links of the
@@ -639,6 +682,11 @@ def coded_links(t: str, tags: list, ctx) -> list:
         key, frag, info = href_act(h)
         if no_law(t, s, e, info):
             continue
+        if key == ixm.COST:
+            new = constitution_link(t, s, e, ctx)
+            if new is None:
+                continue
+            h = h if new == key else f"={new}|{frag}|{info}"
         if key in IX["acts"] and not _ACT.search(t, s, e):
             new, name = key, None
             for name in _CODE_NAME.finditer(t, s, e):
@@ -715,7 +763,10 @@ def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
                 return (anaphora(ctx, ci, w, am.group("noun"), num.group(1) if num else None),
                         ("anaphora", am.group(0) + (" n. " + num.group(1) if num else "")), am.end())
             if key == "@cost":
-                return COST(), ("named", "Cost."), am.end()
+                key = constitution(t, _COST_WORD.search(t, am.start(), am.end() + 1).start(), am.end(), ctx)
+                if key is None:
+                    continue
+                return key, ("named", "Cost."), am.end()
             if key == SELF:
                 return SELF, ("named", am.group(0)), am.end()
             link = cite_link(t, am.end()) if key in APPROVED or key == CPP else None
