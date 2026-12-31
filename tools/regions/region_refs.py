@@ -70,6 +70,7 @@ _PLAW = r"(?:legge\s+provinciale|l\.\s?p\.)"
 _PROV_ACT = re.compile(rf"(?:{cite.GEN})?{_ADJ}{_PLAW}\s*(?:{_FORMS})", re.I)
 # an act of the State in the forms that Normattiva's texts seldom use: "legge 8/11/2000, n. 328", "L. 59/97", "legge n. 38 del 15 marzo 2010"
 _STATE_ACT = re.compile(rf"{actref._PREP}{actref._ADJ}(?:{actref._KIND_RE})\s*,?\s*(?:{_FORMS})", re.I)
+_BEFORE_TITLE = re.compile(rf"(?:{cite.GEN})?\s*{_ADJ}", re.I)
 _SAME = re.compile(rf"(?:{cite.GEN})?(?:stess|medesim|citat|predett|suddett|richiamat)[ao]\s+{_LAW}(?!\s*(?:n\.|n°|\d))", re.I)
 
 
@@ -104,6 +105,26 @@ def regional_key(region: str, date, year, number) -> str | None:
     return ks[0] if len(ks) == 1 else None
 
 
+_SHORT = {}  # the pattern of the short titles, and the table it was made of
+
+
+def short_title():
+    """The pattern of the short titles by which the laws of Trento are cited: "legge provinciale sulla scuola". The year may follow, alone
+    or in the date or the number ("legge urbanistica provinciale 4 marzo 2008, n. 1", "legge provinciale di contabilità 7/1979")."""
+    table = REG.get("short") or {}
+    if _SHORT.get("of") is not table:
+        titles = "|".join(r"\s+".join(re.escape(x).replace("'", "['\u2019]") for x in title.split()) for title in sorted(table, key=len, reverse=True))
+        _SHORT.update(of=table, rx=re.compile(rf"(?P<title>{titles or '(?!)'})(?![\w'\u2019])"
+                                              rf"(?:\s+(?:del\s+)?(?:\d{{1,2}}[°º]?\s+(?:{_MONTHS})\s+|\d+/)?(?P<year>(?:19|20)\d\d)\b)?", re.I))
+    return _SHORT["rx"]
+
+
+def short_key(m) -> str | None:
+    """The law that a short title names; another year than the law's own is of another law."""
+    key = REG["short"][" ".join(m.group("title").replace("\u2019", "'").lower().split())]
+    return key if m.group("year") in (None, key.split(":")[1][:4]) else None
+
+
 def act_hook(t: str, w: int, ctx, ci: int):
     m = _REG_ACT.match(t, w)
     own = region_index.region_of(ctx.key)
@@ -121,6 +142,9 @@ def act_hook(t: str, w: int, ctx, ci: int):
         # only a Province's own laws say which Province: Trento or Bolzano otherwise
         key = regional_key(own, when, None, n) if own.startswith("provincia.") else None
         return (key or R.OUTSIDE), ("text", f"legge.provinciale.{own}:{when};{n}"), m.end()
+    m = short_title().match(t, _BEFORE_TITLE.match(t, w).end()) if own == "provincia.trento" else None
+    if m and short_key(m):
+        return short_key(m), ("text", short_key(m)), m.end()
     m = _SAME.match(t, w)
     if m:
         prev = [k for (c, p, k, _) in ctx.mentions if (c, p) < (ci, w) and k.startswith(("legge.regionale.", "legge.provinciale."))]
@@ -329,12 +353,19 @@ def lead_in(t: str, pos: int, tags: list, ctx, ci: int):
     return R.list_act(t, colon, tags, ctx, ci)
 
 
+def gap_of(a, d):
+    """The note on the repeal of an article that the source of an act leaves out for it, by the numbers that are missing; or None."""
+    return next((note for lo, hi, note in a.gone if lo < d[0] and (hi is None or d[0] < hi)), None)
+
+
 def other_has(ctx, ref: dict) -> bool:
     """The state rule (a bare number that fails may mean another act the article names, if that
     act has the article live), widened: any act the article names that has the article, in force
     or not, or a repealed act whose articles the source no longer gives. In "Al comma 2
     dell'articolo 6 della l.r. 38/2001 ... La modifica dell'articolo 6, comma 2, si applica ..."
-    the second article 6 is the repealed law's, not the citing law's."""
+    the second article 6 is the repealed law's, not the citing law's. The articles that a page of
+    Trento leaves out do not count: "dei soggetti di cui all'articolo 2" (l.p. 23/1990, art. 39) is
+    of the law's own, repealed too, and not of l.p. 10/2001, whose articles 2 to 14 are gone."""
     if STATE_OTHER_HAS(ctx, ref):
         return True
     d, c = ref["d"], ref.get("comma")
@@ -346,7 +377,7 @@ def other_has(ctx, ref: dict) -> bool:
             continue
         if a.status != "live" and not any(p[1] for p in a.parts):
             return True
-        for p in a.parts:
+        for p in a.parts if gap_of(a, d) is None else a.parts[1:]:
             hit = p[1].get(d)
             if hit and (c is None or c in hit[1] or not hit[1]):
                 return True
@@ -746,17 +777,25 @@ def _acts_said(t: str, w: int, ctx, ci: int) -> list:
     return out
 
 
+_IN_BRACKETS = re.compile(r"(?<!\s)\s*\($")
+
+
 def named_acts(ctx, ci: int, t: str, tags: list, refs: list) -> list:
     """The acts a comma names by their number with no article and no link: "la sanatoria di cui alla legge 28 febbraio 1985, n. 47".
     Normattiva puts a link on nearly every act, and tools/state/refs.py reads a whole act from its link alone; the Regions put
-    few or none. The words that name the act of an article (refs), those a link stands on, and the law that converted a decree
-    are left out."""
+    few or none. The words that name the act of an article (refs), those a link stands on, the law that converted a decree, and
+    the title of the act just named ("legge provinciale 7 agosto 2006, n. 5 (legge provinciale sulla scuola 2006)") are left out."""
     taken = [r["act"] for r in refs if r.get("act")] + [(s, e) for s, e, _ in tags]
+    named = {r["act"][1] if r.get("act") else r["span"][1]: r["key"] for r in refs if r.get("act") or r["d"] is None}
     out, end = [], 0
     for w in (m.start() for m in _ACT_START.finditer(t)):
         if w < end:
             continue
         for key, how, s, end in _acts_said(t, w, ctx, ci):
+            before = _IN_BRACKETS.search(t, max(0, s - 5), s)
+            if before and named.get(before.start()) == key:
+                continue
+            named[end] = key
             if not any(a < end and s < b for a, b in taken) and not R._CONVERTED_BY.search(t, max(0, s - 60), s):
                 out.append({"key": key, "d": None, "comma": None, "how": ("text-act", how[1]), "span": (s, end), "item": (s, end)})
     return out
@@ -781,8 +820,12 @@ _KNOWN = ("live", "repealed", "lapsed", "repeal-listed")
 
 def check(ref: dict, ctx) -> tuple:
     """The state check, but a law whose source gives no status (a bulletin's original text: Veneto,
-    Abruzzo, Molise) is neither in force nor repealed as far as this run knows: "unknown"."""
+    Abruzzo, Molise) is neither in force nor repealed as far as this run knows: "unknown". Of the
+    note on a repealed law, the words on the one article cited, where another act repealed it."""
     r = STATE_CHECK(ref, ctx)
+    if r[0] == "act-repealed" and ref["d"]:
+        d, words = region_index.on_one_article(r[1])
+        return r[0], words if d == tuple(ref["d"]) else r[1]
     a = R.IX["acts"].get(ref.get("target"))
     if a is not None and a.status not in _KNOWN and r[0] == "ok-act":
         return "unknown", "status not given"
@@ -790,6 +833,18 @@ def check(ref: dict, ctx) -> tuple:
 
 
 STATE_CHECK = R.check
+STATE_CHOOSE_PART = R.choose_part
+
+
+def choose_part(a, d, self_part):
+    """The state rule, and the articles that a source leaves out because they were repealed: those with a suffix, and those after
+    the last one it shows, come into the act's own list as they are cited."""
+    pi, how = STATE_CHOOSE_PART(a, d, self_part)
+    note = gap_of(a, d) if pi is None and how in ("unknown", "missing") and not self_part else None
+    if note is not None:
+        a.parts[0][1][d] = (True, {}, note, {})
+        return 0, "left out"
+    return pi, how
 
 
 # Trento numbers the commi put in after "4 bis" as "4 bis 1", "4 bis 2": "l'articolo 84, comma 4 bis 1"
@@ -814,7 +869,7 @@ def names_act(note: str) -> bool:
     l.r. 28/98", "abrogato dall'art. 14, comma 1, lett. a), numero 1), l.r. 29 marzo 2024, n. 16". Which act it is,
     region_findings.repealer says."""
     said = list(re.finditer(r"abrogat|abrogazione|soppress", note, re.I))
-    return bool(said and _NAMES_ACT.search(note, said[-1].end()))
+    return bool(said and (_NAMES_ACT.search(note, said[-1].end()) or short_title().search(note, said[-1].end())))
 
 
 def setup() -> None:
@@ -829,7 +884,7 @@ def setup() -> None:
     R.TAG_COMMA_HOOK = tag_comma
     R.NAMES_ACT_HOOK = names_act
     R.comma_of = comma_of
-    R.check, R.clean, R.extract = check, clean, extract
+    R.check, R.clean, R.extract, R.choose_part = check, clean, extract, choose_part
     # a law whose status the source does not give (an original text) is read too: its findings are
     # kept apart by tools/regions/region_findings.py ("status not given")
     R.CITING = ("live", "repeal-listed", "")

@@ -11,6 +11,7 @@ import region_refs as RR  # noqa: E402
 
 L47, L241, D118 = "legge:1985-02-28;47", "legge:1990-08-07;241", "decreto.legislativo:2011-06-23;118"
 LR17, LR3 = "legge.regionale.sardegna:1950-06-21;17", "legge.regionale.sardegna:2009-08-07;3"
+LP5 = "legge.provinciale.provincia.trento:2006-08-07;5"
 OUT = RR.R.OUTSIDE
 
 
@@ -18,22 +19,23 @@ OUT = RR.R.OUTSIDE
 def read(monkeypatch):
     """A function that reads a comma of a law of Sardegna: the acts found with no article, as (act, how, the words)."""
     for name in ("HREF_HOOK", "ACT_HOOK", "lead_in", "other_has", "historical", "TAG_COMMA_HOOK", "NAMES_ACT_HOOK", "comma_of", "check",
-                 "clean", "extract", "CITING", "IX"):
+                 "clean", "extract", "choose_part", "CITING", "IX"):
         monkeypatch.setattr(RR.R, name, getattr(RR.R, name))
     monkeypatch.setattr(RR.stix, "load", lambda: {"acts": {}})
     monkeypatch.setattr(RR.region_index, "load", lambda: {
-        "acts": {}, "src": {}, "dn": {("sardegna", "1950-06-21", "17"): LR17, ("sardegna", "2009-08-07", "3"): LR3},
-        "yn": {("sardegna", "1950", "17"): [LR17], ("sardegna", "2009", "3"): [LR3]}})
+        "acts": {}, "src": {}, "dn": {("sardegna", "1950-06-21", "17"): LR17, ("sardegna", "2009-08-07", "3"): LR3,
+                                      ("provincia.trento", "2006-08-07", "5"): LP5},
+        "yn": {("sardegna", "1950", "17"): [LR17], ("sardegna", "2009", "3"): [LR3]}, "short": {"legge provinciale sulla scuola": LP5}})
     monkeypatch.setattr(RR.common, "models", lambda: [])
     monkeypatch.setattr(RR, "REG", RR.REG)
     RR.setup()
-    known = dict.fromkeys((L47, L241, D118, LR17, LR3))
+    known = dict.fromkeys((L47, L241, D118, LR17, LR3, LP5))
     monkeypatch.setattr(RR.R, "IX", {"acts": known, "by_dn": {}, "src": {}, "by_kyn": {
         ("legge", "1985", "47"): [L47], ("legge", "1990", "241"): [L241], ("decreto.legislativo", "2011", "118"): [D118]}})
 
-    def one(t, links=(), every=False):
+    def one(t, links=(), every=False, own="legge.regionale.sardegna"):
         tags = [[t.index(words), t.index(words) + len(words), href] for words, href in links]
-        ctx = RR.R.Ctx({"key": "legge.regionale.sardegna:2015-01-01;1", "date": "2015-01-01", "status": ""}, 0, {"c": []}, set())
+        ctx = RR.R.Ctx({"key": f"{own}:2015-01-01;1", "date": "2015-01-01", "status": ""}, 0, {"c": []}, set())
         ctx.texts = [t]
         RR.R.record_mentions(ctx, 0, t, tags)
         return [(r["key"], r["how"][0], t[r["item"][0]:r["item"][1]]) for r in RR.R.extract(ctx, 0, t, tags) if every or r["d"] is None]
@@ -134,3 +136,21 @@ def test_what_names_no_act_by_its_number_is_no_reference(read):
 def test_the_references_to_articles_stay_as_they_were(read):
     t = "Ai sensi dell'articolo 5 della legge 28 febbraio 1985, n. 47, della l.r. n. 3/2009 e dell'articolo 2."
     assert [r[1:] for r in read(t, every=True) if r[1] != "text-act"] == [("text", "5"), ("bare", "2")]
+
+
+def test_a_law_of_trento_named_by_its_short_title_alone_is_a_reference_to_the_whole_law(read):
+    # l.p. Trento 7/1997: "Resta fermo quanto disposto dalla legge provinciale sulla scuola 2006 per il reclutamento dei dirigenti"
+    t, own = "nel rispetto della legge provinciale sulla scuola 2006 e della legge provinciale sulla scuola.", "legge.provinciale.provincia.trento"
+    assert read(t, own=own) == [(LP5, "text-act", "legge provinciale sulla scuola 2006"), (LP5, "text-act", "legge provinciale sulla scuola")]
+    assert read(t) == []
+    assert read("l'articolo 5 della legge provinciale sulla scuola", own=own) == []
+
+
+def test_the_short_title_after_the_law_is_not_named_a_second_time(read):
+    # l.p. Trento 5/2007: "dalla legge provinciale 27 giugno 2005, n. 8 (legge provinciale sulla polizia locale 2005), dalla legge ..."
+    own = "legge.provinciale.provincia.trento"
+    law = "legge provinciale 7 agosto 2006, n. 5"
+    assert read(f"previsti dalla {law} (legge provinciale sulla scuola 2006), e", own=own) == [(LP5, "text-act", law)]
+    assert read(f"dall'articolo 5 della {law} (legge provinciale sulla scuola 2006), e", own=own) == []
+    assert read(f"dalla {law}, e (legge provinciale sulla scuola 2006)", own=own) == [
+        (LP5, "text-act", law), (LP5, "text-act", "legge provinciale sulla scuola 2006")]

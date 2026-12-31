@@ -23,7 +23,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from regions.harvest import Client, log, write_model, provenance  # noqa: E402
-from desig import parse_desig, label_of_num  # noqa: E402
+from desig import parse_desig, label_of_num, show  # noqa: E402
 
 REGION = "provincia.trento"
 SITE = "https://www.consiglio.provincia.tn.it"
@@ -101,6 +101,8 @@ CLASS = re.compile(r"class=\"?([\w-]+)")
 COMMA_NUM = re.compile(r"^\s*(\d+(?:\s*[a-z]+)?\s*\.)(?:\s|\xa0)+")
 OMISSIS = re.compile(r"^\(?\s*omissis\s*\)?\.?$", re.I)
 STRUCT = re.compile(r"^(Intest|Rubrica)(capo|titolo|sezione|parte|libro|paragrafo)", re.I)
+DIVISION = re.compile(r"(?:Capo|Titolo|Sezione)\s+[IVXL]+\b")  # a chapter whose heading has the class of an article's
+RANKS = ("parte", "libro", "titolo", "capo", "sezione", "paragrafo")
 NOTE_CLS = re.compile(r"^NoteArt", re.I)
 
 
@@ -163,21 +165,24 @@ def convert_text(raw: str):
     article heading can come as Rubricaarticolo, Intestcapo, Comma or Intestallegato,
     and some acts have no article headings at all (only Rubricaarticolo "1. ..."
     paragraphs, or plain commi). Text before the first article is the preamble,
-    unless the act has no articles: then it is the act's one unnumbered article."""
+    unless the act has no articles: then it is the act's one unnumbered article.
+    The chapters of the body are in parts[0]["divisions"], each with how many articles stand before it."""
     head = {"estremi": "", "title": "", "pub": ""}
     parts = [{"name": "", "articles": []}]
     art = None
     comma = None
+    division = None  # the chapter whose heading, rubric and notes are being read
+    divisions = []
     law_notes = []
     pre = []  # (class, text, refs) before the first article
     part = parts[0]
     last = ""  # what the previous block was: "art", "struct" or ""
 
     def new_art(n, h, e="", d=None, **kw):
-        nonlocal art, comma
+        nonlocal art, comma, division
         art = {"e": e, "n": n, "d": d, "h": h, "c": [], "notes": [], **kw}
         part["articles"].append(art)
-        comma = None
+        comma = division = None
 
     def body(lc, t, r):
         nonlocal comma
@@ -208,7 +213,7 @@ def convert_text(raw: str):
                 pre.append(("table", t, r))
             else:
                 body("table", t, r)
-            last = ""
+            last, division = "", None
             continue
         cm = CLASS.search(m.group(2) or "")
         cls = cm.group(1) if cm else ""
@@ -223,6 +228,13 @@ def convert_text(raw: str):
         elif lc == "datipubblicazione" or (art is None and PUB_ONLY.match(t)):
             head["pub"] = head["pub"] or t
         elif lc in ("stcentrato",):
+            continue
+        elif lc.startswith("intest") and (STRUCT.match(cls) and not ART_ONLY.match(t) or DIVISION.match(t)):
+            rank = next((i for i, name in enumerate(RANKS) if t.lower().startswith(name)), None)
+            if part is parts[0] and rank is not None:
+                division = {"rank": rank, "h": "", "notes": [], "after": len(part["articles"])}
+                divisions.append(division)
+            last = "struct"
             continue
         elif lc.startswith("intestarticolo") or (
                 ART_ONLY.match(t) and lc != "intestpernovella" and not lc.startswith(("stgiustificato", "noteart"))):
@@ -248,9 +260,13 @@ def convert_text(raw: str):
                 art["h"] = t
         elif lc.startswith("rubrica") and last == "art":
             art["h"] = t  # the rubric of a heading, whatever its class
+        elif lc.startswith("rubrica") and last == "struct" and division and not division["h"] and not RUB_NUM.match(t):
+            division["h"] = t
         elif lc == "rubricaarticolo":
             if art is not None and not art["c"] and not art["h"]:
                 art["h"] = t
+            elif art is None and OMISSIS.match(t):
+                pass  # what a repeal left out before the first article: the note under it is on the act
             elif art is None or art.get("by_rubric"):
                 # no article headings: "1. Composizione del comitato" paragraphs, or a lost "Art. 1"
                 rm = RUB_NUM.match(t)
@@ -268,11 +284,13 @@ def convert_text(raw: str):
         elif NOTE_CLS.match(cls):
             if lc == "noteartintestazione":
                 continue
-            (art["notes"] if art is not None else law_notes).append(re.sub(r"^-\s*", "", t))
-        elif art is None:
-            pre.append((lc, t, r))
+            (division["notes"] if division else art["notes"] if art is not None else law_notes).append(re.sub(r"^-\s*", "", t))
         else:
-            body(lc, t, r)
+            division = None
+            if art is None:
+                pre.append((lc, t, r))
+            else:
+                body(lc, t, r)
         last = ""
     preamble = ""
     if pre:
@@ -286,6 +304,8 @@ def convert_text(raw: str):
     for p in parts:
         for a in p["articles"]:
             a.pop("by_rubric", None)
+    if divisions:
+        parts[0]["divisions"] = divisions
     return head, parts, law_notes, preamble
 
 
@@ -296,7 +316,7 @@ _CLAUSE = re.compile(r"\.(?=\s+[A-Z]|\s*$)|;")  # the dots of "dall'art. 39 dell
 # The participle agrees with what was repealed: "Articolo sostituito dall'art. 2 della l.p. ..., abrogata dall'art. 9 ..." is on the law
 _WHOLE = re.compile(r"\W*(?:(?:articol|cap|titol|allegat)[oi]\b(?!\s+\w+iv[oi]\b).*?{0}[oi]|(?:legg[ei]|sezion[ei]|tabell[ae])\b(?!\s+\w+iv[ae]\b).*?{0}[ae])\b"
                     .format(r"(?<!\bha\s)(?<!\bhanno\s)(?<!\baveva\s)(?<!\bavevano\s)\babrogat"), re.I | re.S)
-_IS_REPEALED = re.compile(r"\b(?:articol[oi]|legge)\b[^;]*?\b(?:è|sono)\s+stat[oaie][\s,]+(?:\w+[\s,]+)?abrogat[oaie]\b", re.I)
+_IS_REPEALED = re.compile(r"\b(?:articol[oi]|legge|cap[oi]|titol[oi]|sezion[ei])\b[^;]*?\b(?:è|sono)\s+stat[oaie][\s,]+(?:\w+[\s,]+)?abrogat[oaie]\b", re.I)
 _PART = re.compile(r"\W*(?:(?:il|i|la|le|gli|un|una|ll?)\W+)?(?:\w+\s+)?(?:comm[ai]|letter[ae]|numer[oi]|period[oi]|disposizion[ei])\b", re.I)
 
 
@@ -361,7 +381,32 @@ def settle(art: dict):
 
 
 GONE = re.compile(r"^\(?\s*omissis\s*\)?\s*\(\s*(abrogat[oaie]|commi abrogati|incostituzionale)\s*\)\.?$", re.I)
-RANGE = re.compile(r"^Art\.\s*(\d+)\s*[-–]\s*(?:Art\.\s*)?(\d+)$")
+# "Art. 3 - Art. 5", and the slips of the export: "Art. 1 - art. 7", "Art. 1 - Art. Art. 22", "Art. 71 - Art- 72"
+_NEXT = re.compile(r"\s*[-\u2013]\s*(?:Art(?:icolo|[.-])\s*)*", re.I)
+
+
+def run(a: tuple, b: tuple) -> list:
+    """The numbers after article a up to article b: 28 to 35 and 35 bis for 27 and 35 bis; [] where b does not come after a."""
+    if b[0] > a[0]:
+        return [(n, 0, 0, 0) for n in range(a[0] + 1, b[0] + 1)] + (run((b[0], 0, 0, 0), b) if any(b[1:]) else [])
+    i = next((i for i in (1, 2, 3) if a[i] != b[i]), 0)
+    first = max(a[i] + 1, 2 if i == 1 else 1)  # the first Latin word is "bis"
+    return [(*a[:i], k) + (0,) * (3 - i) for k in range(first, b[i] + 1)] if i and b[0] == a[0] and not any(b[i + 1:]) else []
+
+
+def several(head: str) -> list:
+    """The numbers of the articles printed under one heading, [] for the heading of one article."""
+    try:
+        ends = [parse_desig(x) for x in _NEXT.split(label_of_num(head) or "")]
+    except ValueError:
+        return []  # "Art. 12-bis"
+    runs = [run(a, b) for a, b in zip(ends, ends[1:])]
+    return [ends[0], *(d for r in runs for d in r)] if runs and all(runs) and ends[-1][0] - ends[0][0] < 300 else []
+
+
+def _held(a: dict) -> list:
+    """The numbers of the articles under a heading, whose text is left out where they are several."""
+    return (several(a.get("n") or "") if not a["c"] else []) or ([a["d"]] if a.get("d") else [])
 
 
 def expand(arts: list) -> list:
@@ -369,15 +414,59 @@ def expand(arts: list) -> list:
     become one article each, with the same notes."""
     out = []
     for a in arts:
-        m = RANGE.match(a.get("n") or "")
-        if not m or not 0 < int(m.group(2)) - int(m.group(1)) < 300 or a["c"]:
-            out.append(a)
-            continue
-        for k in range(int(m.group(1)), int(m.group(2)) + 1):
+        numbers = _held(a)
+        for d in numbers if len(numbers) > 1 else []:
             b = json.loads(json.dumps(a))
-            b["n"], b["d"], b["e"] = f"Art. {k}", [k, 0, 0, 0], f"{a['e']}-{k}"
+            b["n"], b["d"], b["e"] = "Art. " + show(d).replace("-", " "), list(d), f"{a['e']}-{show(d)}"
             out.append(b)
+        if len(numbers) < 2:
+            out.append(a)
     return out
+
+
+# "Tranne che per gli articoli 3 e 4 questa legge è stata abrogata dall'art. 29 ...", "Legge abrogata dall'art. 25 ..., fatta eccezione per gli
+# articoli 5 e 12.", "L'art. 33 ... ha abrogato questa legge eccettuando dall'abrogazione, però, gli articoli 11 ter ..."
+_ACT_REPEALED = re.compile(r"\b(?:legge|regolamento)\s+(?:è\s+stat[oa]\s+)?abrogat[oa]\b|\bha(?:nno)?\s+abrogato\s+quest[ao]\s+(?:legge|regolamento)\b", re.I)
+_ALL_BUT = re.compile(r"\btranne\s+che\s+per\b|\beccezione\s+per\b|\beccettua|\besclus[oaie]\s+dall['’]abrogazione\b", re.I)
+
+
+def _gap(arts: list, at: int) -> tuple:
+    """(after, before) for the article numbers that are missing at a place of the page; before is None behind its last article."""
+    return (next((n[-1][0] for n in map(_held, reversed(arts[:at])) if n), 0),
+            next((n[0][0] + any(n[0][1:]) for n in map(_held, arts[at:]) if n), None))
+
+
+def left_out(arts: list, divisions: list, law_notes: list) -> list:
+    """[after, before, note] for the articles that were repealed and that the page leaves out, by the numbers missing on it.
+
+    The page shows a chapter that was repealed as "Capo III", "omissis", with a note, and no article. Where another chapter with no
+    articles stands at the same place and was not repealed, the page does not tell whose the numbers are. Of a law repealed but for some
+    articles it shows these, and any other is gone: [0, None, note], and the note once more at the place of a chapter with its own."""
+    said = {}
+    for at in dict.fromkeys(v["after"] for v in divisions):
+        here = [(v["rank"], " ".join(n for n in v["notes"] if says_repealed(n)) if OMISSIS.match(v["h"]) else "") for v in divisions if v["after"] == at]
+        notes = [note for (rank, note), following in zip(here, here[1:] + [(0, "")]) if note or rank >= following[0]]  # a title goes on in its chapters
+        if all(notes[:-1]):
+            said.setdefault(_gap(arts, at), {}).update(dict.fromkeys(filter(None, notes)))
+    but = [n for n in law_notes if _ACT_REPEALED.search(n) and _ALL_BUT.search(n) and "condizione" not in n] if any(map(_held, arts)) else []
+    gone = [[*gap, note] for gap, notes in sorted(said.items(), key=lambda x: x[0][0]) if gap[1] is None or gap[1] - gap[0] > 1 for note in [*notes, *but[:1]]]
+    return gone + [[0, None, note] for note in but[:1]]
+
+
+def read_text(raw: str):
+    """convert_text with the repealed articles marked, those of a repealed chapter that the page leaves out as "gone" (see cs_common)."""
+    head, parts, law_notes, preamble = convert_text(raw)
+    for p in parts:
+        for art in p["articles"]:
+            settle(art)
+            if not art.get("notes"):
+                art.pop("notes", None)
+    gone = left_out(parts[0]["articles"], parts[0].pop("divisions", []), law_notes)
+    for p in parts:
+        p["articles"] = expand(p["articles"])
+    if gone:
+        parts[0]["gone"] = gone
+    return head, parts, law_notes, preamble
 
 
 def convert(args):
@@ -394,13 +483,7 @@ def convert(args):
             continue
         info = info_of(open(pi, encoding="utf-8").read())
         raw_text = open(pt, encoding="utf-8").read()
-        head, parts, law_notes, preamble = convert_text(raw_text)
-        for p in parts:
-            for art in p["articles"]:
-                settle(art)
-                if not art.get("notes"):
-                    art.pop("notes", None)
-            p["articles"] = expand(p["articles"])
+        head, parts, law_notes, preamble = read_text(raw_text)
         em = ESTREMI.match(a["label"])
         kind, date, number = a["kind"], None, None
         if em:
