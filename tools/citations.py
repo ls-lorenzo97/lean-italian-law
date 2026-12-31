@@ -220,7 +220,7 @@ def most(rows: list, n: int, articles: bool = False) -> list:
 def counts(made: dict, read: dict) -> dict:
     """results/citations/counts.json. made: the tables of each corpus; read: the readings of tools/recall.py. tools/readme.py reads it, and a test holds the tables,
     which are too large to look at, to it and to the counts of the proofs."""
-    out, named = {}, recall.found(read["pieces"], made)
+    out, named = {}, recall.found(recall.measured(read["pieces"]), made)
     for corpus, (others, own, aside) in made.items():
         n, citing = dict.fromkeys(STANDINGS, 0), dict.fromkeys(CITING, 0)
         for r in others + own:

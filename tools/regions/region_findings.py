@@ -681,7 +681,7 @@ def _act_of(m, words: str, target, region: str) -> str:
     elif m.re is _TN_NAMED:
         k = trento_named(words, m.start()) if region == "provincia.trento" else None
     else:
-        when, number = _when_number(m)
+        when, number = region_refs.when_number(m)
         k = (_named_key(m, region) if m.re is region_refs._PROV_ACT or re.match(region_refs._LAW, m["kind"], re.I)
              else regulation_key(region, when, number))
     # the act redirected itself: by its key, or by its number and its year where the words give it no key
@@ -698,20 +698,9 @@ def decree_key(region: str, when: str, number: str):
     return ks[0] if len(ks) == 1 else None
 
 
-def _when_number(a) -> tuple:
-    """The date, or the year, and the number that a region_refs._REG_ACT match gives."""
-    if a.group("n"):
-        return common.date_it(a.group("d"), a.group("m"), a.group("y")), a.group("n")
-    if a.group("n4"):
-        return common.date_it(a.group("d4"), a.group("m4"), a.group("y4")), a.group("n4")
-    if a.group("n2"):
-        return a.group("y2"), a.group("n2")
-    return region_refs.year4(a.group("y3")), a.group("n3")
-
-
 def _named_key(a, region: str):
     """The regional law a region_refs._REG_ACT match names, in the given Region."""
-    when, number = _when_number(a)
+    when, number = region_refs.when_number(a)
     return region_refs.regional_key(region, when if "-" in when else None, when[:4], number)
 
 

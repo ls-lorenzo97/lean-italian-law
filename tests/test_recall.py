@@ -69,28 +69,42 @@ def test_a_missed_citation_must_say_why():
 
 def test_the_page_gives_the_shares_and_the_reasons():
     readings = {"read": "31 December 2026", "seed": 7, "pieces": [
-        piece((B, "17"), (B, "18", "quoted")), piece((B, "", "no link")), piece(),
-        piece((B, "", "no link"), (B, "3"), corpus="regions", citing=REG)]}
+        piece((B, "17"), (B, "18", "quoted")), piece((B, "", "form")), piece(),
+        piece((B, "", "form"), (B, "3"), corpus="regions", citing=REG)]}
     text = "\n".join(M.lines(readings, made((A, "1", "2", B, "17"), regions=[(REG, "1", "2", B, "3")])))
     assert "3 pieces of state law and 1 of regional law" in text and "seed 7" in text and "31 December 2026" in text
     assert "| state law, an article | 2 | 1 | 50% (" in text
     assert "| regional law, an article | 1 | 1 | 100%" in text
     assert "| state law, a whole act | 1 | 0 | 0%" in text
-    assert f"- {M.WHY['no link']}: 1 in state law, 1 in regional law." in text
+    assert f"- {M.WHY['form']}: 1 in state law, 1 in regional law." in text
     assert f"- {M.WHY['quoted']}: 1 in state law." in text
     assert M.WHY["own"] not in text
 
 
+def test_a_piece_that_changed_the_tools_is_not_part_of_the_measure():
+    """The tools were made to read what the first pieces of regional law showed they did not: those cannot say how much is missed
+    in the others."""
+    taught = {**piece((B, "3"), (B, "", "form"), corpus="regions", citing=REG), "taught": True}
+    fresh = piece((B, "3"), (B, "5", "quoted"), corpus="regions", citing=REG)
+    rows = made(regions=[(REG, "1", "2", B, "3")])
+    text = "\n".join(M.lines({"read": "today", "seed": 7, "pieces": [taught, fresh, piece((B, "17", "own"))]}, rows))
+    assert "| regional law, an article | 2 | 1 | 50% (" in text and "regional law, a whole act | 0" in text
+    assert "1 of state law and 1 of regional law" in text.replace(" pieces", "")
+    assert "1 other piece of regional law" in text and "1 of the 1 articles and 0 of the 1 whole acts" in text
+    assert f"- {M.WHY['form']}: 1 in regional law." in text  # the reasons are those of every piece
+    assert [p for p in M.measured([taught, fresh])] == [fresh]
+
+
 def test_a_citation_that_was_missed_and_is_now_in_the_tables_is_counted_as_found():
-    text = "\n".join(M.lines({"read": "today", "seed": 7, "pieces": [piece((B, "", "no link"))]}, made((A, "1", "2", B, ""))))
-    assert "| state law, a whole act | 1 | 1 | 100%" in text and M.WHY["no link"] not in text
+    text = "\n".join(M.lines({"read": "today", "seed": 7, "pieces": [piece((B, "", "form"))]}, made((A, "1", "2", B, ""))))
+    assert "| state law, a whole act | 1 | 1 | 100%" in text and M.WHY["form"] not in text
 
 
 def test_the_readings_are_well_formed():
     with open(M.READINGS, encoding="utf-8") as f:
         readings = json.load(f)
     for corpus in C.CORPORA:
-        assert sum(p["corpus"] == corpus for p in readings["pieces"]) == 90
+        assert sum(p["corpus"] == corpus for p in M.measured(readings["pieces"])) == 90
     seen = set()
     for p in readings["pieces"]:
         place = (p["citing"], p["article"], p["comma"], p["from"])

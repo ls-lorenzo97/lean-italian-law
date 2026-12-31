@@ -36,6 +36,7 @@ import own_notes  # noqa: E402
 import region_index  # noqa: E402
 import refs as R  # noqa: E402  (tools/state/refs.py)
 import index as stix  # noqa: E402  (tools/state/index.py)
+import actref  # noqa: E402
 import cite  # noqa: E402
 from desig import COMMA_NUM, parse_comma  # noqa: E402
 
@@ -53,10 +54,12 @@ REGION_NAMES = {
 _MONTHS = "|".join(common.MONTHS)
 _REGNAME = r"(?:\s+(?:della\s+|dell['’]\s*)?(?:Regione\s+)?(?P<reg>" + "|".join(
     f"(?P<r{i}>{p})" for i, p in enumerate(REGION_NAMES.values())) + r"))?"
-_NUM = r"(?:n\.|n°|nr\.|numero)\s*"
-_FORMS = (rf"(?:del\s+)?(?P<d>\d{{1,2}})\s*(?:°|º)?\s+(?P<m>{_MONTHS})\s+(?P<y>\d{{4}})\s*,?\s*{_NUM}(?P<n>\d+)"
-          rf"|{_NUM}(?P<n4>\d+)\s*(?:,\s*)?del\s+(?P<d4>\d{{1,2}})\s*(?:°|º)?\s+(?P<m4>{_MONTHS})\s+(?P<y4>\d{{4}})"
-          rf"|{_NUM}(?P<n2>\d+)\s+del(?:l['’])?\s*(?:anno\s+)?(?P<y2>\d{{4}})\b"
+_NUM = r"(?:(?:n\.\s*)?n\.|n°|nr\.|numero)\s*"
+# the month in words or in figures: "8 novembre 2000", "8/11/2000", "23- 12- 78"
+_MONTH = rf"(?:(?<=\s)(?:{_MONTHS})(?=\s)|[./-]\s*\d{{1,2}}\s*[./-])"
+_FORMS = (rf"(?:del\s+)?(?P<d>\d{{1,2}})\s*(?:°|º)?\s*(?P<m>{_MONTH})\s*(?P<y>\d{{4}}|\d\d)\b\s*,?\s*{_NUM}(?P<n>\d+)"
+          rf"|{_NUM}(?P<n4>\d+)\s*(?:,\s*)?del\s+(?P<d4>\d{{1,2}})\s*(?:°|º)?\s*(?P<m4>{_MONTH})\s*(?P<y4>\d{{4}}|\d\d)\b"
+          rf"|(?:{_NUM})?(?P<n2>\d+)\s+del(?:l['’])?\s*(?:anno\s+)?(?P<y2>\d{{4}})\b"
           rf"|(?:{_NUM})?(?P<n3>\d+)\s*/\s*(?P<y3>\d{{4}}|\d{{2}})\b(?!\s*/)")
 _ADJ = r"(?:(?:citat[ao]|predett[ao]|suddett[ao]|richiamat[ao])\s+)?"
 _LAW = r"(?:legge\s+regionale|legge\s+reg\.|l\.\s?r\.|l\.\s?reg\.)"
@@ -65,6 +68,8 @@ _REG_ACT = re.compile(rf"(?:{cite.GEN})?{_ADJ}(?P<kind>{_LAW}|regolamento\s+regi
 # a law of the Province of Trento, in its own laws: "legge provinciale 12 agosto 1993, n. 20", "l.p. n. 20 del 1993"
 _PLAW = r"(?:legge\s+provinciale|l\.\s?p\.)"
 _PROV_ACT = re.compile(rf"(?:{cite.GEN})?{_ADJ}{_PLAW}\s*(?:{_FORMS})", re.I)
+# an act of the State in the forms that Normattiva's texts seldom use: "legge 8/11/2000, n. 328", "L. 59/97", "legge n. 38 del 15 marzo 2010"
+_STATE_ACT = re.compile(rf"{actref._PREP}{actref._ADJ}(?:{actref._KIND_RE})\s*,?\s*(?:{_FORMS})", re.I)
 _BEFORE_TITLE = re.compile(rf"(?:{cite.GEN})?\s*{_ADJ}", re.I)
 _SAME = re.compile(rf"(?:{cite.GEN})?(?:stess|medesim|citat|predett|suddett|richiamat)[ao]\s+{_LAW}(?!\s*(?:n\.|n°|\d))", re.I)
 
@@ -78,6 +83,16 @@ def region_by_name(m) -> str | None:
 
 def year4(y: str) -> str:
     return y if len(y) == 4 else ("20" + y if int(y) <= 30 else "19" + y)
+
+
+def when_number(m) -> tuple:
+    """The date, or the year, and the number that a match of one of the _FORMS gives."""
+    if m["n2"]:
+        return m["y2"], m["n2"]
+    if m["n3"]:
+        return year4(m["y3"]), m["n3"]
+    d, month, y, n = (m[g] for g in (("d", "m", "y", "n") if m["n"] else ("d4", "m4", "y4", "n4")))
+    return common.date_it(d, month, year4(y)) or year4(y), n
 
 
 def regional_key(region: str, date, year, number) -> str | None:
@@ -118,31 +133,15 @@ def act_hook(t: str, w: int, ctx, ci: int):
             return R.OUTSIDE, ("named", m.group(0)), m.end()  # a regional regulation: not indexed
         # a Province's "legge regionale" is a law of the Region Trentino-Alto Adige, not one of its own
         region = region_by_name(m) if m.group("reg") else "trentino.alto.adige" if own.startswith("provincia.") else own
-        if m.group("n"):
-            date = common.date_it(m.group("d"), m.group("m"), m.group("y"))
-            year, n = m.group("y"), m.group("n")
-        elif m.group("n4"):
-            date = common.date_it(m.group("d4"), m.group("m4"), m.group("y4"))
-            year, n = m.group("y4"), m.group("n4")
-        elif m.group("n2"):
-            date, year, n = None, m.group("y2"), m.group("n2")
-        else:
-            date, year, n = None, year4(m.group("y3")), m.group("n3")
-        key = regional_key(region, date, year, n)
-        return (key or R.OUTSIDE), ("text", f"legge.regionale.{region}:{date or year};{n}"), m.end()
+        when, n = when_number(m)
+        key = regional_key(region, when, None, n)
+        return (key or R.OUTSIDE), ("text", f"legge.regionale.{region}:{when};{n}"), m.end()
     m = _PROV_ACT.match(t, w)
     if m:
-        if m.group("n"):
-            date, year, n = common.date_it(m.group("d"), m.group("m"), m.group("y")), m.group("y"), m.group("n")
-        elif m.group("n4"):
-            date, year, n = common.date_it(m.group("d4"), m.group("m4"), m.group("y4")), m.group("y4"), m.group("n4")
-        elif m.group("n2"):
-            date, year, n = None, m.group("y2"), m.group("n2")
-        else:
-            date, year, n = None, year4(m.group("y3")), m.group("n3")
+        when, n = when_number(m)
         # only a Province's own laws say which Province: Trento or Bolzano otherwise
-        key = regional_key(own, date, year, n) if own.startswith("provincia.") else None
-        return (key or R.OUTSIDE), ("text", f"legge.provinciale.{own}:{date or year};{n}"), m.end()
+        key = regional_key(own, when, None, n) if own.startswith("provincia.") else None
+        return (key or R.OUTSIDE), ("text", f"legge.provinciale.{own}:{when};{n}"), m.end()
     m = short_title().match(t, _BEFORE_TITLE.match(t, w).end()) if own == "provincia.trento" else None
     if m and short_key(m):
         return short_key(m), ("text", short_key(m)), m.end()
@@ -150,6 +149,12 @@ def act_hook(t: str, w: int, ctx, ci: int):
     if m:
         prev = [k for (c, p, k, _) in ctx.mentions if (c, p) < (ci, w) and k.startswith(("legge.regionale.", "legge.provinciale."))]
         return (prev[-1] if prev else R.UNRES), ("anaphora", m.group(0)), m.end()
+    m = None if R._ACT.match(t, w) else _STATE_ACT.match(t, w)
+    if m:
+        kind = next(k for i, (_, k) in enumerate(actref.KINDS) if m[f"k{i}"])
+        when, n = when_number(m)
+        key = R.resolve_key(kind, when if "-" in when else None, int(when[:4]), int(n))
+        return (key or R.OUTSIDE), ("text", f"{kind}:{when};{n}"), m.end()
     return None
 
 
@@ -728,10 +733,80 @@ def clean(t: str) -> str:
 STATE_CLEAN = R.clean
 
 
+_ACT_START = re.compile(r"\b(?=[ldrt]\.|legg|decret|r\.?d|regi|d\.?p|dlgs|dl\b|lr\b|ll|dd)", re.I)
+# "le leggi regionali 23 gennaio 1986, n. 7 e 21 gennaio 1987, n. 7": what comes before the number of one act alone
+_LISTS = [(r"leggi\s+regionali|leggi\s+reg\.|ll\.?\s?rr\.?|l\.\s?r\.", "legge regionale "), (r"leggi\s+provinciali|ll\.?\s?pp\.?", "legge provinciale "),
+          (r"decreti\s+legislativi", "decreto legislativo "), (r"decreti[\s-]+legge", "decreto-legge "), (r"regi\s+decreti", "regio decreto "),
+          (r"decreti\s+del\s+Presidente\s+della\s+Repubblica|dd\.?\s?pp\.?\s?rr\.?", "decreto del Presidente della Repubblica "),
+          (r"leggi(?:\s+statali)?|ll\.", "legge ")]
+_LIST = re.compile("(?:" + "|".join(f"({said})" for said, _ in _LISTS) + r")\s*", re.I)
+_NUMBER = re.compile(_FORMS, re.I)
+# between two acts of a list, with the title of the first: "28 gennaio 1982, n. 8 \"Interventi ...\", 29 dicembre 1988, n. 62"
+_NEXT = re.compile(r"(?:\s*(?:\([^()]{0,200}\)|[«\"“][^«»\"“”]{0,300}[»\"”]))?(?:\s*[,;]\s*(?:(?:ed?|nonch[eé]['’]?)\s+)?|\s+(?:ed?|nonch[eé]['’]?)\s+)"
+                   r"(?:del(?:la)?\s+)?", re.I)
+
+
+def _act_said(t: str, w: int, ctx, ci: int):
+    """The act that the words at w name by its number: (key, how, end), or None."""
+    said = act_hook(t, w, ctx, ci)
+    if said is not None:
+        return said if said[1][0] == "text" else None
+    m = R._ACT.match(t, w)
+    if m is None:
+        return None
+    act = R._from_match(m)
+    return R.resolve_key(act.kind, act.date, act.year, act.number) or R.OUTSIDE, ("text", act.key), m.end()
+
+
+def _acts_said(t: str, w: int, ctx, ci: int) -> list:
+    """The acts named at w, one or a list of the same kind: [(key, how, start, end)]."""
+    m = _LIST.match(t, w)
+    one = _LISTS[m.lastindex - 1][1] if m else None
+    if m is None or not _NUMBER.match(t, m.end()):
+        said = _act_said(t, w, ctx, ci)
+        return [(said[0], said[1], w, said[2])] if said else []
+    out, at = [], m.end()
+    while at is not None and _NUMBER.match(t, at):
+        said = _act_said(one + t[at:at + 80], 0, ctx, ci)
+        if said is None:
+            break
+        end = at + said[2] - len(one)
+        out.append((said[0], said[1], at if out else w, end))
+        after = _NEXT.match(t, end)
+        at = after.end() if after else None
+    return out
+
+
+_IN_BRACKETS = re.compile(r"(?<!\s)\s*\($")
+
+
+def named_acts(ctx, ci: int, t: str, tags: list, refs: list) -> list:
+    """The acts a comma names by their number with no article and no link: "la sanatoria di cui alla legge 28 febbraio 1985, n. 47".
+    Normattiva puts a link on nearly every act, and tools/state/refs.py reads a whole act from its link alone; the Regions put
+    few or none. The words that name the act of an article (refs), those a link stands on, the law that converted a decree, and
+    the title of the act just named ("legge provinciale 7 agosto 2006, n. 5 (legge provinciale sulla scuola 2006)") are left out."""
+    taken = [r["act"] for r in refs if r.get("act")] + [(s, e) for s, e, _ in tags]
+    named = {r["act"][1] if r.get("act") else r["span"][1]: r["key"] for r in refs if r.get("act") or r["d"] is None}
+    out, end = [], 0
+    for w in (m.start() for m in _ACT_START.finditer(t)):
+        if w < end:
+            continue
+        for key, how, s, end in _acts_said(t, w, ctx, ci):
+            before = _IN_BRACKETS.search(t, max(0, s - 5), s)
+            if before and named.get(before.start()) == key:
+                continue
+            named[end] = key
+            if not any(a < end and s < b for a, b in taken) and not R._CONVERTED_BY.search(t, max(0, s - 60), s):
+                out.append({"key": key, "d": None, "comma": None, "how": ("text-act", how[1]), "span": (s, end), "item": (s, end)})
+    return out
+
+
 def extract(ctx, ci: int, t: str, tags: list) -> list:
-    """The references of a comma but for those in words that the source strikes: one that keeps its texts up to date leaves what was
-    repealed or annulled in its place, in square brackets. A bulletin gives a text as it was made, and strikes nothing."""
+    """The references of a comma, with the acts it names in words alone, but for those in words that the source strikes: one that
+    keeps its texts up to date leaves what was repealed or annulled in its place, in square brackets. A bulletin gives a text as
+    it was made, and strikes nothing."""
     refs = STATE_EXTRACT(ctx, ci, t, tags)
+    refs += named_acts(ctx, ci, t, tags, refs)
     if ctx.act.get("status") != "live":
         return refs
     if not hasattr(ctx, "struck"):

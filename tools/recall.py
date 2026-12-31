@@ -1,13 +1,13 @@
 """How many citations the tables of who cites whom miss: a reader's list of what random pieces of the texts cite, compared
 with results/citations/.
 
-  python3 -I tools/recall.py --draw 90   print the pieces of each corpus to read, one JSON line each (needs data/model/)
+  python3 -I tools/recall.py --draw 270  print the pieces of each corpus to read, one JSON line each (needs data/model/)
 
 A sample of rows says how many rows are right, not what is missing from them. So pieces of the commi that the tools read are
 drawn at random, whatever the tools found there, and a reader writes down every article and every whole act that the words name
 by its number. data/citations-recall.json has the readings: corpus, citing, article, comma (as in the tables), from (where the
 piece starts in the text of the comma), cites (act, article: empty for the whole act; why: why the tables did not have it on
-the day of the reading). tools/citations.py looks for each in the tables, and writes the outcome in docs/citations.md and in
+the day of the reading), and taught, if the tools were changed to read what the piece showed that they did not. tools/citations.py looks for each in the tables, and writes the outcome in docs/citations.md and in
 results/citations/counts.json: a citation is found when its comma has a row with that act and that article.
 
 Not written down: a comma named without its article, the act's own title and headings, acts of the European Union and treaties
@@ -34,12 +34,14 @@ KINDS = {"article": "an article", "act": "a whole act"}
 WHY = {
     "conversion": "The law that converted a decree-law, named after the decree (\"decreto-legge ..., convertito dalla legge ...\"). "
                   "The tools leave it out on purpose: the decree is what is cited",
-    "no link": "A whole act named in words only (\"legge 28 febbraio 1985, n. 47\"). The tools record a whole act where the source "
-               "has a link to it, and here it has none",
+    "form": "A whole act named in words only, in a form the tools do not read (\"legge statale sulle aree protette 6 dicembre 1991, "
+            "n. 394\") or of a kind they do not look for (the decree of a minister)",
     "quoted": "An article named in the words that the comma writes into another act, or in a list of amendments to it. The "
               "number is of that act, and the tools do not say which it is",
     "set aside": "A reference the tools read and set aside: the words around it did not tell them its act (\"l'articolo 2 della "
                  "legge\"), or what its link or its number names is not in their copy",
+    "beside": "An article written beside its act with no \"della\" between the two (\"art. 9, d.P.R. 249/1961\", \"l.r. 5/1999, art. 7\"): "
+              "the tools take the act as cited whole, and the article as one of the citing act or as none",
     "own": "An article of another act taken for one of the citing act",
     "left out": "An article of the citing act left out of the tables, because the comma amends another act, or is taken to",
 }
@@ -66,6 +68,11 @@ def interval(counts: list) -> tuple:
     share = sum(c[0] for c in counts) / named
     error = (n / (n - 1) * sum((f - share * m) ** 2 for f, m in counts)) ** 0.5 / named if n > 1 else 1
     return max(0.0, share - 1.96 * error), min(1.0, share + 1.96 * error)
+
+
+def measured(read: list) -> list:
+    """The pieces that say how many citations are missed: not those that showed what the tools did not read, and changed them."""
+    return [p for p in read if not p.get("taught")]
 
 
 def _rows(made: dict) -> set:
@@ -108,22 +115,29 @@ def reasons(read: list, made: dict) -> dict:
 
 def lines(readings: dict, made: dict) -> list:
     """The section of docs/citations.md."""
-    read = readings["pieces"]
+    read, taught = measured(readings["pieces"]), [p for p in readings["pieces"] if p.get("taught")]
     n = {c: sum(p["corpus"] == c for p in read) for c in CORPORA}
     out = ["## How many citations the tables miss", "",
            f"{n['state']} pieces of state law and {n['regions']} of regional law, of {SIZE} characters each, were drawn at random "
            f"(seed {readings['seed']}) among those that have a number and a word such as \"articolo\" or \"legge\", whatever the "
            f"tools had found there. Claude (an AI) read them on {readings['read']} and wrote down every article and every whole "
            "act that the words name by its number; then each was looked for in the tables. It is found when its comma has a row "
-           "with that act and that article. The pieces where the two differed were read again in the whole article, and four "
-           "readings were corrected. No lawyer has read them.", "",
+           "with that act and that article. The pieces where the two differed were read again in the whole article, and "
+           f"{readings.get('corrected', 0)} readings were corrected. No lawyer has read them.", "",
            "| | named | in the tables | share (95% interval) |", "|---|---|---|---|"]
     for corpus, kinds in found(read, made).items():
         for kind, (hit, named, low, high) in kinds.items():
             share = f"{hit / named:.0%} ({low:.0%} to {high:.0%})" if named else ""
             out.append(f"| {CORPORA[corpus]}, {KINDS[kind]} | {named} | {hit} | {share} |")
-    out += ["", "Why the others are not in the tables:", ""]
-    why = reasons(read, made)
+    for corpus, kinds in found(taught, made).items():
+        k = sum(p["corpus"] == corpus for p in taught)
+        if k:
+            (articles, of_articles, *_), (acts, of_acts, *_) = kinds["article"], kinds["act"]
+            out += ["", f"{k} other piece{'s' * (k > 1)} of {CORPORA[corpus]}, drawn in the same way, had been read before. They showed "
+                    "what the tools did not read, and the tools were changed to read it: so they are not in the measure. In them the "
+                    f"tables now have {articles} of the {of_articles} articles and {acts} of the {of_acts} whole acts."]
+    out += ["", f"Why the others are not in the tables{', in all the pieces' if taught else ''}:", ""]
+    why = reasons(readings["pieces"], made)
     out += [f"- {WHY[k]}: " + ", ".join(f"{m} in {CORPORA[c]}" for c, m in why[k].items() if m) + "." for k in WHY if k in why]
     return out + ["", "Not written down: a comma named without its article, titles and headings, acts of the European Union and "
                   "treaties (but for the articles a treaty cites of itself), ordinances, decrees without a number, and an article "

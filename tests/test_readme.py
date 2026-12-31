@@ -200,4 +200,4 @@ def test_the_front_page_says_how_to_ask_who_cites_a_provision():
                 line = next(ln for ln in text.splitlines() if ln.startswith(f"| [`results/citations/{file}`]"))
                 assert line.endswith(f"| {readme.n(rows, lang)} |"), (lang, file)
     assert "tools/citations.py" in readme.outputs()["REPRODUCE.md"]
-    assert "tools/recall.py --draw 90" in readme.outputs()["REPRODUCE.md"]
+    assert "tools/recall.py --draw 270" in readme.outputs()["REPRODUCE.md"]
