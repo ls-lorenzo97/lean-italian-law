@@ -228,8 +228,12 @@ NAMED = [(re.compile(p, re.I), k) for p, k in [
     (rf"{G}(?:presente|stess[oa]|medesim[oa]|citat[oa]|predett[oa]|suddett[oa])\s+(?:convenzione|accordo|trattato|protocollo|"
      r"memorandum|patto|carta|statuto|intesa|direttiva|emendament)", OUTSIDE),
     (rf"{G}(?:stess[oa]|medesim[oa]|citat[oa]|predett[oa]|suddett[oa]|richiamat[oa]|menzionat[oa]|dett[oa])\s+"
-     r"(?P<noun>legge|decreto[\s\-]+legge|decreto\s+legislativo|decreto|d\.\s?lgs|d\.\s?l\.|d\.\s?p\.\s?r|testo\s+unico|"
+     r"(?P<noun>legge|decreto[\s\-]+legge|decreto\s+legislativo|decreto\s+del\s+presidente\s+della\s+repubblica|decreto|d\.\s?lgs|d\.\s?l\.|d\.\s?p\.\s?r|testo\s+unico|"
      r"t\.\s?u\.|regolamento|codice|provvedimento|atto|direttiva|regio\s+decreto|r\.\s?d\.)", "@anaphora"),
+    (rf"{G}(?P<noun>legge|decreto[\s\-]+legge|decreto\s+legislativo|decreto\s+del\s+presidente\s+della\s+repubblica|decreto|d\.\s?lgs\.?|d\.\s?l\.|"
+     r"d\.\s?p\.\s?r\.?|regio\s+decreto|r\.\s?d\.)(?=\s+(?:n\.|n\u00b0|numero)\s*\d+\b(?!\s*(?:/|,?\s*del(?:l['\u2019])?\s*(?:anno\s+)?\d)))", "@anaphora"),
+    (rf"{G}(?P<noun>legge|decreto[\s\-]+legge|decreto\s+legislativo|decreto|d\.\s?lgs\.?|d\.\s?l\.|d\.\s?p\.\s?r\.?|regio\s+decreto|r\.\s?d\.)\s+"
+     r"(?:stess|medesim|predett|suddett|anzidett|(?:(?:sopra|so[pv]ra|sovra|pre|suc?)\s?)?citat|(?:sopra\s?|sum)?menzionat|richiamat)[oa]\b", "@anaphora"),
     (rf"{G}(?:legge|decreto[\s\-]+legge|decreto\s+legislativo)\s+(?:regionale|provinciale)", OUTSIDE),
     (rf"{G}(?:disposizioni|norme)\s+(?:di\s+attuazione|di\s+coordinamento|transitorie|di\s+esecuzione)\b", UNRES),
     (rf"{G}(?:regolamento|direttiva|decisione|trattato|convenzione|accordo|protocollo)\s*\(?(?:CE|CEE|UE|Euratom)\b", OUTSIDE),
@@ -245,9 +249,10 @@ ACTISH = cite._ACTISH  # some act is named, but not one we can identify
 # Acts cited by name: the codes of the first release (tools/codes.py) and the common testi unici.
 from codes import REGISTRY  # noqa: E402
 _AP = "['’]"
+_TU_OF = r"testo\s+unico\s+(?:delle\s+disposizioni\s+legislative\s+)?in\s+materia\s+di"
 TU = [
     (r"testo\s+unico\s+delle\s+imposte\s+sui\s+redditi|(?-i:TUIR)\b|t\.\s?u\.\s?i\.\s?r\.", "decreto.del.presidente.della.repubblica", "1986-12-22", "917"),
-    (r"testo\s+unico\s+(?:delle\s+leggi\s+in\s+materia\s+bancaria|bancario)|(?-i:TUB)\b|t\.\s?u\.\s?b\.", "decreto.legislativo", "1993-09-01", "385"),
+    (r"testo\s+unico\s+(?:delle\s+leggi\s+in\s+materia\s+bancaria|bancario)|t\.\s?u\.\s?bancario|(?-i:TUB)\b|t\.\s?u\.\s?b\.(?!\w)", "decreto.legislativo", "1993-09-01", "385"),
     (r"testo\s+unico\s+(?:delle\s+disposizioni\s+in\s+materia\s+di\s+intermediazione\s+finanziaria|della\s+finanza)|(?-i:TUF)\b|t\.\s?u\.\s?f\.",
      "decreto.legislativo", "1998-02-24", "58"),
     (rf"testo\s+unico\s+delle\s+leggi\s+sull{_AP}ordinamento\s+degli\s+enti\s+locali|testo\s+unico\s+degli\s+enti\s+locali|(?-i:TUEL)\b|t\.\s?u\.\s?e\.\s?l\.",
@@ -258,11 +263,11 @@ TU = [
      "decreto.del.presidente.della.repubblica", "2001-06-06", "380"),
     (r"testo\s+unico\s+delle\s+disposizioni\s+legislative\s+e\s+regolamentari\s+in\s+materia\s+di\s+documentazione\s+amministrativa",
      "decreto.del.presidente.della.repubblica", "2000-12-28", "445"),
-    (r"testo\s+unico\s+delle\s+leggi\s+di\s+pubblica\s+sicurezza|(?-i:TULPS)\b", "regio.decreto", "1931-06-18", "773"),
+    (r"testo\s+unico\s+delle\s+leggi\s+di\s+pubblica\s+sicurezza|(?-i:TULPS)\b|t\.\s?u\.\s?l\.\s?p\.\s?s\.", "regio.decreto", "1931-06-18", "773"),
     (r"testo\s+unico\s+delle\s+disposizioni\s+legislative\s+e\s+regolamentari\s+in\s+materia\s+di\s+spese\s+di\s+giustizia|testo\s+unico\s+(?:in\s+materia\s+di|sulle)\s+spese\s+di\s+giustizia",
      "decreto.del.presidente.della.repubblica", "2002-05-30", "115"),
     (r"testo\s+unico\s+delle\s+disposizioni\s+legislative\s+in\s+materia\s+di\s+tutela\s+e\s+sostegno\s+della\s+maternit", "decreto.legislativo", "2001-03-26", "151"),
-    (r"testo\s+unico\s+delle\s+leggi\s+sanitarie", "regio.decreto", "1934-07-27", "1265"),
+    (r"testo\s+unico\s+(?:delle|sulle)\s+leggi\s+sanitarie", "regio.decreto", "1934-07-27", "1265"),
     (r"testo\s+unico\s+delle\s+disposizioni\s+legislative\s+vigenti\s+in\s+materia\s+di\s+istruzione", "decreto.legislativo", "1994-04-16", "297"),
     (rf"testo\s+unico\s+(?:delle\s+disposizioni\s+concernenti\s+l{_AP}imposta|dell{_AP}imposta)\s+di\s+registro", "decreto.del.presidente.della.repubblica", "1986-04-26", "131"),
     (r"testo\s+unico\s+delle\s+disposizioni\s+legislative\s+e\s+regolamentari\s+in\s+materia\s+di\s+espropriazione", "decreto.del.presidente.della.repubblica", "2001-06-08", "327"),
@@ -278,7 +283,28 @@ TU = [
     (r"statuto\s+(?:dei\s+diritti\s+)?del\s+contribuente", "legge", "2000-07-27", "212"),
     (r"legge\s+fallimentare", "regio.decreto", "1942-03-16", "267"),
     (r"ordinamento\s+penitenziario", "legge", "1975-07-26", "354"),
+    # "del codice della crisi e dell'insolvenza": tools/codes.py has the name with "d'impresa"
+    (rf"codice\s+della\s+crisi(?:\s+e\s+dell{_AP}insolvenza\b|(?=\s*(?:[,.;:)\u00bb]|$)))", "decreto.legislativo", "2019-01-12", "14"),
+    (r"ordinamento\s+giudiziario(?!\s+(?:militare|della|del|in)\b)", "regio.decreto", "1941-01-30", "12"),
+    (r"codice\s+postale(?:\s+e\s+delle\s+telecomunicazioni)?", "decreto.del.presidente.della.repubblica", "1973-03-29", "156"),
+    (rf"testo\s+unico\s+(?:delle\s+leggi\s+)?sull(?:{_AP}|a\s+)istruzione\s+superiore", "regio.decreto", "1933-08-31", "1592"),
+    (rf"testo\s+unico\s+delle\s+leggi\s+e\s+delle\s+norme\s+giuridiche\s+(?:sulla|nella)\s+rappresentanza\s+e\s+difesa\s+in\s+giudizio\s+dello\s+Stato"
+     rf"(?:\s+e\s+sull{_AP}ordinamento\s+dell{_AP}\s?Avvocatura\s+dello\s+Stato)?", "regio.decreto", "1933-10-30", "1611"),
+    (r"testo\s+unico\s+delle\s+disposizioni\s+legislative\s+in\s+materia\s+doganale", "decreto.del.presidente.della.repubblica", "1973-01-23", "43"),
+    (r"legge\s+notarile", "legge", "1913-02-16", "89"),
+    # the testi unici of the tax reform (l. 111/2023, art. 21)
+    (r"testo\s+unico\s+delle\s+sanzioni\s+tributarie\s+amministrative\s+e\s+penali", "decreto.legislativo", "2024-11-05", "173"),
+    (r"testo\s+unico\s+dei\s+tributi\s+erariali\s+minori", "decreto.legislativo", "2024-11-05", "174"),
+    (r"testo\s+unico\s+della\s+giustizia\s+tributaria", "decreto.legislativo", "2024-11-14", "175"),
+    (r"testo\s+unico\s+in\s+materia\s+di\s+versamenti\s+e\s+(?:di\s+)?riscossione", "decreto.legislativo", "2025-03-24", "33"),
+    (rf"{_TU_OF}\s+imposta\s+sul\s+valore\s+aggiunto", "decreto.legislativo", "2026-01-19", "10"),
+    (rf"{_TU_OF}\s+imposte\s+sui\s+redditi", "decreto.legislativo", "2026-06-19", "117"),
+    (rf"{_TU_OF}\s+adempimenti\s+e\s+(?:di\s+)?accertamento", "decreto.legislativo", "2026-08-05", "141"),
 ]
+# the names that an older act had, and that act where it is known: they say it in an act made before the day of the newer one
+_DPR = "decreto.del.presidente.della.repubblica"
+NAMED_BEFORE = {(_DPR, "1973-03-29", "156"): ("regio.decreto", "1936-02-27", "645"), ("regio.decreto", "1933-08-31", "1592"): ("regio.decreto", "1910-08-09", "795"),
+                ("regio.decreto", "1941-01-30", "12"): None, ("regio.decreto", "1933-10-30", "1611"): None, (_DPR, "1973-01-23", "43"): None, ("legge", "1913-02-16", "89"): None}
 NAMED_ACTS = [(re.compile(rf"(?:{cite.GEN})?(?:{p})", re.I), (k, d, n)) for p, k, d, n in TU]
 for _c in REGISTRY:
     for _nm in _c.names:
@@ -470,6 +496,7 @@ class Ctx:
     def __init__(self, act: dict, part: int, art: dict, mod_dests: set):
         self.act, self.key, self.part, self.art = act, act["key"], part, art
         self.mentions = []  # (comma index, pos, key, kind) of acts named so far, for "medesima legge"
+        self.said = {}  # (comma index, pos) of a mention: where its words end, the number of the act
         self.mod_dests = mod_dests  # acts this article amends (activeModifications)
         self.treaty = bool(_TREATY.search(act.get("title") or ""))
         self.texts = None  # the article's commi, cleaned, once read
@@ -498,13 +525,15 @@ class Ctx:
 
 def kind_of_noun(noun: str):
     n = re.sub(r"\s+", " ", noun.lower())
+    if re.match(r"legge[ -]+(?:reg|prov)|l\. ?[rp]|lr", n):
+        return ("legge.regionale",)
     if n.startswith("legge"):
         return ("legge",)
     if re.match(r"decreto[\s\-]+legge|d\.\s?l\.", n):
         return ("decreto.legge", "regio.decreto.legge", "decreto.legge.luogotenenziale")  # "R. decreto-legge ... Lo stesso decreto-legge"
     if re.match(r"decreto legislativo|d\.\s?lgs", n):
         return ("decreto.legislativo",)
-    if re.match(r"d\.\s?p\.\s?r", n):
+    if re.match(r"d\.\s?p\.\s?r|decreto del presidente della repubblica", n):
         return ("decreto.del.presidente.della.repubblica",)
     if re.match(r"regio|r\.\s?d", n):
         return ("regio.decreto",)
@@ -539,32 +568,140 @@ def repeals(t: str) -> bool:
 _AMENDER = re.compile(r"(?:modificat|introdott|inserit|sostituit|aggiunt|integrat)[oaie]\s*,?\s*(?:da\w*['\u2019]?|con)\s*(?:il|la|l['\u2019]|i|gli|le|lo)?\s*$", re.I)
 
 
-def anaphora(ctx: Ctx, ci: int, pos: int, noun: str, number=None):
-    """"della medesima legge": the last act of that kind named before it in the article. Only
-    for kinds that say which act; "citato testo unico", "medesimo regolamento" stay unresolved
-    unless a number follows ("citato decreto-legge n. 18")."""
+_MADE = re.compile(r"(?P<by>modificat|introdott|inserit|sostituit|aggiunt|integrat|convertit)[oaie]\b(?:[\s,]|"
+                 r"\b(?:dal|dalla|dai|dalle|dagli|con|modificazioni|nella|in|il|la|i|gli|le|lo|e|ed|nonch[e\u00e9]|poi|successivamente|del|della)\b|"
+                 r"\b(?:dall|dell|l)['\u2019]|\b(?:articol[oi]|artt?\.|comm[ai]|letter[ae]|numer[oi]|n\.)\s*[\w-]+\)?)*$", re.I)
+
+
+# what stands between an act and "modificato dalla legge ...": "la disciplina introdotta dalla legge" is about no act named before
+_AS_AMENDED = re.compile(r"(?:[\s,()\u2013-]|\b(?:articol[oi]|artt?\.|comm[ai]|letter[ae]|numer[oi])\s*[\w-]+|"
+                         r"(?<!\w)(?:come|cos[i\u00ec]['\u2019]?|ed?|gi[a\u00e0]['\u2019]?|poi|da|ultimo|anche|quale|nel|nella|suo|sua|testo|formulazione|versione|vigente|"
+                         r"risultante|successiv\w+|modific\w+|integrazioni|parzialmente|[e\u00e8]['\u2019]?|stat[oa]|n\.)(?!\w))*")
+# after a title too: "legge n. 968, sulla concessione di indennizzi, modificata dalla legge n. 607"
+_AS_LAST = re.compile(r"(?:(?!;|[a-z\u00e0-\u00f9]['\u2019]?\.\s+[A-Z]).)*(?:[,(]\s*|\b(?i:come|cos[i\u00ec]['\u2019]?|ultimo|successivamente)\s+)", re.S)
+
+
+_IN_BRACKETS = re.compile(r"\s*\([^()]*\)")  # after an act, its title: "legge regionale n. 18 (Modificazioni alla legge regionale n. 75)"
+
+
+def _made_by(t: str, at: int, ends: list) -> str:
+    """What the act named at t[at] did to the one before it: "amended", "converted" or nothing. ends: where the acts named in t end."""
+    start = max(0, at - 400)
+    said = t[:start] + re.sub(r"\([^()]*\)", lambda m: " " * len(m[0]), t[start:at])
+    for m in _ACT.finditer(t, start, at):  # "modificato dal d.lgs. n. 517 e dal d.lgs. n. 229": each of them
+        said = said[:m.start()] + " " * (m.end() - m.start()) + said[m.end():]
+    m = _MADE.search(said + re.match(r"(?:(?:da\w*|con|nella|dell[ao]?|del)\b)?", t[at:])[0], start)
+    if not m or m["by"].lower() == "convertit":
+        return m and "converted" or ""
+    end = max((e for e in ends if e <= m.start()), default=None)
+    return "amended" if end is not None and (_AS_AMENDED.fullmatch(said[end:m.start()]) or _AS_LAST.fullmatch(said[end:m.start()])) else ""
+
+
+def _is(kind: str, kinds: tuple) -> bool:
+    """Whether an act of this kind is one of the kinds a noun can say: "legge" is of a Region too, "decreto" any decree."""
+    return kind in kinds or kinds == ("decreto",) and "decreto" in kind or kinds[:1] in (("legge",), ("legge.regionale",)) and kind.startswith(
+        kinds[0] + ".") or kinds == ("legge.regionale",) and kind.startswith("legge.provinciale.")
+
+
+# after "citata legge", "medesimo decreto": the day, or the number and the year, that say which of the acts named before it is
+_ITS_DAY = re.compile(rf"\s*(?:del\s+|in\s+data\s+)?(?P<d>\d{{1,2}})\s*[°º]?\s+(?P<m>{_MONTHS})\s+(?P<y>\d{{4}})\b", re.I)
+_ITS_NUMBER = re.compile(rf"\s*(?:(?:del\s+)?(?P<y1>\d{{4}})\s*,?\s*)?(?:n\.|n°|numero)\s*(?P<n1>\d+)(?:\s*(?:/|,?\s*del(?:l['\u2019])?\s*(?:anno\s+)?)(?P<y2>\d{{4}})\b)?|"
+                         rf"\s+(?P<n2>\d+)\s*(?:/|del(?:l['\u2019])?\s*(?:anno\s+)?)(?P<y3>\d{{4}})\b|"
+                         rf"\s+(?P<n3>\d+)\b(?!\s*(?:[/°º,]|del\b|{_MONTHS}))", re.I)
+
+
+def its_day(t: str, pos: int = 0) -> str | None:
+    """"[della citata legge] 10 agosto 1893": the day the words at t[pos] give, "1893-08-10"."""
+    m = _ITS_DAY.match(t, pos)
+    return m and f"{m['y']}-{_MONTHS[3:-1].split('|').index(m['m'].lower()) + 1:02d}-{int(m['d']):02d}"
+
+
+def _day_named(ctx: Ctx, ci: int, pos: int, key: str) -> str:
+    """The day of an act named at a place, or its year: of its key, or of its words where the collection does not hold it."""
+    if key != OUTSIDE:
+        return key.split(":")[1].split(";")[0]
+    words = ctx.texts[ci][pos:ctx.said.get((ci, pos), (pos, None))[0]] if ci < len(ctx.texts) else ""
+    m = re.search(rf"\d{{1,2}}\s*[°º]?\s+{_MONTHS}\s+\d{{4}}\b", words, re.I)
+    return its_day(m[0]) if m else (re.findall(r"\b\d{4}\b", words) or [""])[-1]
+
+
+def anaphora(ctx: Ctx, ci: int, pos: int, noun: str, number=None, said: str = "", when: str = ""):
+    """"della medesima legge", "del decreto stesso": the last act of that kind named before it in the article, not one that only amended
+    the act before it, nor one named in the words written into another act. With a number, "del decreto legislativo n. 152", or a day (when),
+    "della citata legge 10 agosto 1893", the one act named before that has it; the year tells apart two of one number. The words "testo unico", "regolamento" say no kind and stay unresolved without a number. said is the whole
+    of the words: "stessa" and "medesima" can be of the act that speaks, "citata" and "predetta" are not."""
     kinds = kind_of_noun(noun)
     if kinds is None:
         return OUTSIDE
-    if (not kinds or kinds == ("decreto",)) and number is None:
-        return UNRES
-    for (mci, mpos, key, kind) in reversed(ctx.mentions):
-        if (mci, mpos) >= (ci, pos):
-            continue
-        if mci == ci and _AMENDER.search(ctx.texts[ci] if ctx.texts else "", max(0, mpos - 50), mpos):
-            continue  # "decreto legislativo n. 502, come modificato dal decreto legislativo n. 229": not the subject
-        if number is not None:
-            if key not in (OUTSIDE, UNRES) and key.endswith(";" + number) and (
-                    not kinds or kinds == ("decreto",) and "decreto" in (kind or "") or (kind or "") in kinds):
-                return key
-            continue
-        if (kind or "") in kinds:
-            return key
+    before = [x for x in ctx.mentions if (x[0], x[1]) < (ci, pos)]
+    if number is not None or when:
+        held = [x for x in before if x[2] != UNRES and (not kinds or _is(x[3] or "", kinds)) and (
+            number is None or ctx.said.get(x[:2], (0, x[2].split(";")[-1]))[1] == number)]
+        then = [x for x in held if when and _day_named(ctx, *x[:3]).startswith(when)]
+        held = then if then or number is None else held
+        keys = {x[2] for x in held}
+        if number is not None and then and len(keys) == 2 and len({x[3] for x in held if x[3]}) == 1:
+            keys -= {OUTSIDE}  # "d.P.R. 27 ottobre 1972, n. 633", and then "26 ottobre": a slip in the day
+        return keys.pop() if len(keys) == 1 else UNRES
+    within = _in_quotes(ctx, ci, pos)
+    titles = [(c, *m.span()) for (c, _), (end, _) in ctx.said.items() if c < len(ctx.texts) and (m := _IN_BRACKETS.match(ctx.texts[c], end))]
+    before = [x for x in before if _in_quotes(ctx, x[0], x[1]) == within and not any(
+        c == x[0] and a <= x[1] < b and (c < ci or b <= pos) for c, a, b in titles)]
+    itself = re.search(r"stess|medesim", said or "stess", re.I) and _is(ctx.key.split(":")[0], kinds)
+    later = None  # the act that amended the one before it, where that is of another kind
+    for mci, mpos, key, kind in reversed(before) if kinds else ():
+        by = _made_by(ctx.texts[mci], mpos, [e for (c, p), (e, _) in ctx.said.items() if c == mci and p < mpos]) if mci < len(ctx.texts) else ""
+        if by == "amended":  # "decreto legislativo n. 502, come modificato dal decreto legislativo n. 229"
+            later = later or _is(kind or "", kinds) and ((mci, mpos), key) or None
+        elif later or _is(kind or "", kinds):
+            at, key = ((mci, mpos), key) if _is(kind or "", kinds) else later
+            return UNRES if by == "converted" and at == (mci, mpos) or _another(ctx, at, (ci, pos), kinds, itself) else key
     return UNRES
 
 
+# the words after "citato decreto", "medesima legge" that say another act than the last one named
+_SAYS_ANOTHER = re.compile(
+    r"\s*(?:del(?:l['\u2019])?\s*(?P<year>\d{4})\b(?!\s*,?\s*n\.)|(?:del\s+|in\s+data\s+)?\d|(?:inter)?ministerial|president|prefettizi|dirigenzial|direttorial|commissarial|assessoril|"
+    r"delegat|attuativ|finanziari|costituzional|(?:delega|quadro)\b|di\s+(?:\w+(?:[zs]ione|mento)|nomina|rinvio|riforma|modifica|"
+    r"revoca|rilascio|esercizio|bilancio|stabilit|contabilit|riordino|registro|guerra|esproprio)|"
+    r"de(?:l|lla|llo|i|gli|lle)\s+(?:president|minist|capo|dirett|commissar|sindac|prefett|giunta|region|ragionier|governo|stato\b)|dell['\u2019]\s*(?:assessor|agenzi|autorit|intendent))", re.I)
+_BACK = r"(?:stess|medesim|predett|suddett|anzidett|dett|(?:(?:sopra|so[pv]ra|sovra|pre|suc?)\s?)?citat|(?:sopra\s?|sum)?menzionat|richiamat|ripetut)[oa]"
+_DECREE = r"decreto(?:[\s-]+legge|\s+legislativo|\s+del\s+presidente\s+della\s+repubblica)?"
+# after the act named: its title in brackets, and the short name it is given
+_ITS_TITLE = re.compile(r"\s*\([^()]*\)|[\s,(]*(?:(?:di|in)\s+seguito|d['\u2019]ora\s+in\s+(?:avanti|poi))[\w\s,]*?\b(?:(?:de)?nominat|indicat|definit|chiamat)[oa]\W+"
+                        r"(?:legge|decreto)(?:\s+(?:regionale|provinciale|legislativo))?", re.I)
+_DECREE_AGAIN = re.compile(rf"\b(?:{_BACK}\s+{_DECREE}|{_DECREE}\s+{_BACK})\b", re.I)
+_A_DECREE = re.compile(r"\bdecret[oi]\b|\bd\.\s?m\.", re.I)
+_A_LAW = re.compile(r"\blegg[ei]\s+(?:(?:regional|provincial|costituzional|statal|finanziari|delega|quadro)|\d|n\.|di\s+(?:conversione|bilancio|approvazione|ratifica|delega))", re.I)
+
+
+def _in_quotes(ctx: Ctx, ci: int, pos: int):
+    """The words written into another act that the place is in: (comma index, start, end), or None."""
+    return next(((ci, a, b) for a, b in ctx.quoted.get(ci, ()) if a <= pos < b), None)
+
+
+def _another(ctx: Ctx, start: tuple, end: tuple, kinds: tuple, itself: bool) -> bool:
+    """Whether the words between two places name, with no number or in the plural, another act that the noun can mean, or (itself) the act
+    that speaks: "dalla data di entrata in vigore della presente legge", "con decreto del Ministro". Words written into another act between
+    the two do not count."""
+    law = kinds[0].startswith("legge")
+    for i in range(start[0], min(end[0] + 1, len(ctx.texts))):
+        t = ctx.texts[i][:end[1]] if i == end[0] else ctx.texts[i]
+        gone = [(mpos, mend) for (mci, mpos), (mend, _) in ctx.said.items() if mci == i and (i, mpos) >= start]
+        gone += [(0, start[1])] * (i == start[0]) + ([] if _in_quotes(ctx, *end) else list(ctx.quoted.get(i, ())))
+        for a, b in gone:
+            title = _ITS_TITLE.match(ctx.texts[i], b)
+            b = title.end() if title else b
+            t = t[:a] + " " * (min(b, len(t)) - a) + t[b:]
+        if itself and re.search(rf"\b(?:presente|quest[oa])\s+{'legge' if law else 'decreto'}\b", t, re.I):
+            return True
+        if law and _A_LAW.search(t) or kinds == ("decreto",) and _A_DECREE.search(_DECREE_AGAIN.sub(" ", t)):
+            return True
+    return False
+
+
 _TEXT_NAME = re.compile(r"(?:(?:del|della|dello|dei|degli|delle|al|alla|il|lo|la|di)\s+|(?:dell|all)['’]\s*)?"
-                        r"(?:testo\s+unico|t\.\s?u\.|codice|regolamento|disciplina|norme)\b", re.I)
+                        r"(?:testo\s+unico|t\.\s?u\.|codice|regolamento|disciplina|norme|ordinamento)\b", re.I)
 _LINK = re.compile(r",?\s*(?:di\s+cui\s+(?:al|alla|all['\u2019])|approvat[oaie]\s+(?:con|col(?:la)?|dal|dalla)|"
                    r"(?:emanat|adottat)[oaie]\s+(?:con|col(?:la)?)|recat[oaie]\s+(?:dal|dalla))\s*", re.I)
 
@@ -755,7 +892,10 @@ def _act_at_word(t: str, w: int, tags: list, ctx: Ctx, ci: int):
             link = None if _ACRONYM.search(am.group(0)) else cite_link(t, other.end() if other else am.end())
             if link:
                 return link
-            if kdn is None or other:  # "testo unico della finanza locale" is not the one of finance
+            day = ctx.act.get("date") or "9999"
+            while kdn in NAMED_BEFORE and day < kdn[1] and not put_in_later(ctx, t, w, kdn[1]):
+                kdn = NAMED_BEFORE[kdn]
+            if kdn is None or other or day < kdn[1] and kdn in NAMED_BEFORE.values():  # "testo unico della finanza locale" is not the one of finance
                 return UNRES, ("named", am.group(0)), am.end()
             key = dated_code(f"{kdn[0]}:{kdn[1]};{kdn[2]}", ctx, t, w, am.end())
             if key == UNRES:
@@ -776,9 +916,24 @@ def _act_at_word(t: str, w: int, tags: list, ctx: Ctx, ci: int):
                 link = cite_link(t, am.end())
                 if link:
                     return link
-                num = re.match(r"\s*(?:n\.|n°|numero)\s*(\d+)", t[am.end():am.end() + 20])
-                return (anaphora(ctx, ci, w, am.group("noun"), num.group(1) if num else None),
-                        ("anaphora", am.group(0) + (" n. " + num.group(1) if num else "")), am.end())
+                num = _ITS_NUMBER.match(t, am.end())  # "della suddetta legge 1684", "del citato decreto n. 633 del 1972"
+                year = num and (num["y1"] or num["y2"] or num["y3"]) or ""
+                num = num and (num["n1"] or num["n2"] or num["n3"])
+                more = am.end() == am.end("noun") and not num and _SAYS_ANOTHER.match(t, am.end())
+                if more:  # "del citato decreto del Ministro della salute": not the last one named; "della citata legge del 1990" may be
+                    said = spellings.act_at(t, w, int((ctx.act.get("date") or ctx.key.split(":")[1])[:4]), IX, resolve_key)
+                    if said and said[0]:
+                        return said[0], ("text", said[1]), said[2]
+                    day = its_day(t, am.end())  # "della citata legge 10 agosto 1893"
+                    if day:
+                        return anaphora(ctx, ci, w, am.group("noun"), None, am.group(0), day), ("anaphora", am.group(0)), am.end()
+                    key = anaphora(ctx, ci, w, am.group("noun"), None, am.group(0)) if more["year"] else UNRES
+                    return key if more["year"] and f":{more['year']}-" in key else UNRES, ("anaphora", am.group(0)), am.end()
+                key = anaphora(ctx, ci, w, am.group("noun"), num, am.group(0), year)
+                said = key == UNRES and year and spellings.act_at(t, w, int((ctx.act.get("date") or ctx.key.split(":")[1])[:4]), IX, resolve_key)
+                if said and said[0]:  # "del citato decreto del Presidente della Repubblica 309 del 1990", which was not named before
+                    return said[0], ("text", said[1]), said[2]
+                return (key, ("anaphora", am.group(0) + (" n. " + num if num else "")), am.end())
             if key == "@cost":
                 key = constitution(t, _COST_WORD.search(t, am.start(), am.end() + 1).start(), am.end(), ctx)
                 if key is None:
@@ -816,6 +971,9 @@ def _act_at_word(t: str, w: int, tags: list, ctx: Ctx, ci: int):
                     # a law provides for a regulation, the decree that approves it holds it
                 aid_key = resolve_key(aid.kind, aid.date, aid.year, aid.number)
                 return (aid_key or OUTSIDE), ("text", aid.key), a.end()
+            r = spellings.act_at(t, lk.end(), int((ctx.act.get("date") or ctx.key.split(":")[1])[:4]), IX, resolve_key)
+            if r and r[0]:  # "del regolamento di cui al decreto del Ministro delle finanze 31 maggio 1999, n. 164"
+                return r[0], ("text", r[1]), r[2]
             if not _TEXT_NAME.match(t, lk.end()):  # "le norme recate dal regolamento di cui al decreto ...": its act is further on
                 break
     r = spellings.act_at(t, w, int((ctx.act.get("date") or ctx.key.split(":")[1])[:4]), IX, resolve_key)
@@ -1343,6 +1501,28 @@ def short_names(act: dict) -> shortnames.Names:
     return names
 
 
+_NAMES_ACT = re.compile(r"(?<![\w'\u2019])(?:legg[ei]|decret[oi]|regi[oa]?|testo\s+unico|[ldrt]\.\s?(?:[a-z]{1,4}\.?)?|[ldr][a-z]{1,4}\.?)(?![a-z])", re.I)
+
+
+_NO_YEAR = r"(?!\s*(?:\d|/|,?\s*del(?:l['\u2019])?\s*(?:anno\s+)?\d))"
+_BY_NUMBER = re.compile(rf"(?<!\w)(?P<noun>legge(?:\s+(?:regionale|provinciale))?|{_DECREE}|regio\s+decreto|d\.\s?lgs\.?|d\.\s?l\.|d\.\s?p\.\s?r\.?|r\.\s?d\.|"
+                        rf"l\.\s?[rp]\.)\s*(?:n\.|n\u00b0|numero)\s*(?P<n>\d+)\b{_NO_YEAR}", re.I)
+
+
+def _named_with_number(t: str, w: int, ctx: Ctx, ci: int):
+    """The act that the words at t[w] name with its day or year and its number: (key, "legge:1990-08-07;241", end) or None."""
+    if ACT_HOOK is not None:
+        r = ACT_HOOK(t, w, ctx, ci)
+        if r is not None and r[1][0] == "text":
+            return r[0], r[1][1], r[2]
+    m = _ACT.match(t, w)
+    if m:
+        aid = _from_match(m)
+        return resolve_key(aid.kind, aid.date, aid.year, aid.number) or OUTSIDE, aid.key, m.end()
+    r = spellings.act_at(t, w, int((ctx.act.get("date") or ctx.key.split(":")[1])[:4]), IX, resolve_key)
+    return r and (r[0] or OUTSIDE, r[1], r[2])
+
+
 def record_mentions(ctx: Ctx, ci: int, t: str, tags: list) -> None:
     stubs = [m.span() for m in _STUB.finditer(t)]  # the act that repealed a number of the comma is not one the comma cites
     for s, e, h in tags:
@@ -1353,12 +1533,26 @@ def record_mentions(ctx: Ctx, ci: int, t: str, tags: list) -> None:
         # unresolved keeps the kind of its link, and "medesimo decreto legislativo" after it stays unresolved
         kind = info if key == UNRES or not h.startswith("=") else "" if key == OLD_CPP else key
         ctx.mentions.append((ci, s, key, kind.split(":")[0] if ":" in kind else ""))
-    for m in _ACT.finditer(t):
-        if any(a <= m.start() and m.end() <= b for a, b in stubs):
+        ctx.said[ci, s] = e, (info if ";" in info else key).split(";")[-1]
+    read = 0
+    for m in _NAMES_ACT.finditer(t):
+        if m.start() < read:
             continue
-        aid = _from_match(m)
-        key = resolve_key(aid.kind, aid.date, aid.year, aid.number) or OUTSIDE
-        ctx.mentions.append((ci, m.start(), key, aid.kind))
+        said = _named_with_number(t, m.start(), ctx, ci)
+        if said is None and ctx.names and not re.match(rf"\S+\s+{_BACK}\b", t[m.start():], re.I) and not any(a <= m.start() < b for a, b in ctx.quoted.get(ci, ())):
+            name = ctx.names.at((*ctx.place, ci), t, m.start())  # "la legge", where the act calls one so
+            said = name and (name[0], name[0], name[2])
+        if said is None or any(a <= m.start() and said[2] <= b for a, b in stubs):
+            continue
+        key, name, read = said
+        ctx.mentions.append((ci, m.start(), key, name.split(":")[0]))
+        ctx.said[ci, m.start()] = read, name.split(";")[-1]
+    ctx.mentions.sort(key=lambda x: (x[0], x[1]))
+    for m in _BY_NUMBER.finditer(t):  # "della citata legge n. 132": the act of that number, named there again
+        key = anaphora(ctx, ci, m.start(), m["noun"], m["n"])
+        if key != UNRES:
+            ctx.mentions.append((ci, m.start(), key, kind_of_noun(m["noun"])[0] if key == OUTSIDE else key.split(":")[0]))
+            ctx.said[ci, m.start()] = m.end(), m["n"]
     ctx.mentions.sort(key=lambda x: (x[0], x[1]))
 
 
@@ -1410,6 +1604,20 @@ def choose_part(a, d, self_part):
     if all(p[2] == 0 for p in parts[1:]) and parts[0][2] <= 3 and body and d[0] > max(x[0] for x in body):
         return None, "unknown"  # "approvato con decreto ... n. 1032": the text it approves is an annex we lack
     return None, "missing"
+
+
+# "articolo 7, comma 6, del testo unico delle disposizioni ...", "articolo 2 del codice civile": from the article to the name of the text
+_OF_THE_TEXT = re.compile(rf"(?:(?!\bde(?:l|llo|lla|i|gli|lle)\b|\bdell['\u2019])[^.;:]|(?<=\bart)\.|(?<=\blett)\.){{0,90}}?\bde(?:l|llo|ll['\u2019])\s*(?:{_BACK}\s+)?"
+                          r"(?:testo\s+unico|t\.\s?u\.|codice|ordinamento)(?!\w)", re.I)
+
+
+def named_annex(ref: dict, a):
+    """The annex that the words of a reference call "testo unico", "codice" or "ordinamento": the longest text of the act, where it has the
+    article and more of them than the decree that approves it. None where the words name the decree, or the act has no such text."""
+    if len(a.parts) < 2 or not _OF_THE_TEXT.match(ref.get("_t") or "", ref["span"][1]):
+        return None
+    i = max(range(1, len(a.parts)), key=lambda i: a.parts[i][2])
+    return i if a.parts[i][2] > max(9, a.parts[0][2]) and ref["d"] in a.parts[i][1] else None
 
 
 GONE = ("lapsed", "repealed", "repeal-listed")  # the statuses at which check() stops: the act is not in force
@@ -1553,7 +1761,7 @@ def check(ref: dict, ctx: Ctx) -> tuple:
         self_part = len(a.parts) - 1  # not article 1 of the decree that approves it
     if not a.parts:
         return "unknown", "no articles"
-    pi, why = choose_part(a, d, self_part)
+    pi, why = choose_part(a, d, named_annex(ref, a) if self_part is None else self_part)
     if pi is None and key != ctx.key:
         dl = converted(a) if why == "missing" else in_decree(key, ref) if why == "unknown" else None
         if dl:
@@ -1895,14 +2103,19 @@ def veto(ref: dict, t: str, res: str, detail: str) -> tuple:
     return res, detail
 
 
+def acts_named(ctx: Ctx, ref: dict) -> set:
+    """The other acts that the article names up to the comma of a reference. One named only further on is not what a bare number means:
+    "di cui agli articoli 2 e 3", and four commi later "della legge regionale 24 febbraio 2006, n. 1"."""
+    return {k for (ci, _, k, _) in ctx.mentions if k not in (OUTSIDE, UNRES, None) and ci <= ref.get("ci", ci)} - {ctx.key}
+
+
 def other_has(ctx: Ctx, ref: dict) -> bool:
     """A bare number whose article (and comma) is live in an act the same article names: the
     words may mean that act ("all'articolo 17-bis, comma 2, ovvero ... della legge n. 241")."""
     d, c = ref["d"], ref.get("comma")
     if d is None:
         return False
-    keys = {k for (_, _, k, _) in ctx.mentions if k not in (OUTSIDE, UNRES, None)} - {ctx.key}
-    for k in keys:
+    for k in acts_named(ctx, ref):
         a = IX["acts"].get(k)
         if not a or a.status != "live":
             continue

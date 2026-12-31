@@ -1,5 +1,5 @@
 {
- "about": "What was read on the repeals of the Regions, beyond what the sources mark. The first four lists hold laws that the sources mark as repealed whose repeal is partial, or waits for an event that nothing dates, or keeps the law for some cases, by the source's note or by the act that repeals. A reference to what such a repeal leaves is not counted as a fault: it is reported apart as \"repeal in doubt\" (tools/regions/region_findings.py). partial: kept lists the articles [number, suffix rank] the repeal leaves standing, or keeps until an event that was not found; null when the exception names a Title or a subject and no articles and the law's text does not show which they are, so every reference is in doubt; a reference to the law as a whole is always in doubt. conditional: the event. provisions: an article [number, suffix rank] that is repealed from an event that nothing dates, or that goes on applying, to a group of people with no last day or until an event that has not come; a reference to it is in doubt also where the whole law was repealed. kept_for: a law that the act that repeals it keeps, or whose effects it saves, for some of the laws that cite it: a reference in the laws under citing is in doubt; those under not were read too, and the rule is not for them. note: the source's words or, where the source has no note, those of the act that repeals. These entries were found by reading the repeal notes that carry an exception or a condition, and the clauses and notes that tools/regions/repeals_to_read.py lists for the published faults. A day that a note or a clause gives (\"a decorrere dal 1 ottobre 2002\") needs no entry: those repeals happened. A law that the source counts as in force while a note on the law says such a repeal stands under partial or conditional too, and is counted as repealed (tools/regions/own_notes.py). The next three lists are laws, articles and commi that the source counts as in force, for which the act that repeals them was read (for the articles whose reason says so, the index at the head of the law). whole: the law was repealed, and its notes alone do not say so: they stand on some of its articles only, or tell of an exception or an event that is over, or are missing. A note is taken for the whole law when it is on the law or stands on every article that keeps a text, not on one article, because l.r. Puglia 22/2019 repeals three articles of l.r. 21/2004, whose note says \"Legge abrogata\". stands: the law stands, whatever its note says. articles: an article [number, suffix rank] that was repealed while the source keeps its text in full, or, where the entry has commas, only these commi of it, [number, rank], with rank 1 for a plain number, 2 for bis and 3 for ter; without such an entry a text kept in full is read as in force, because the notes are sometimes wrong, or tell of a repeal that was undone. settled: clauses and notes with the words of an event, of an exception or of a law that goes on applying, which were read and leave no doubt, each with the reason: the event came, the exception is another text, the rule was for a time that is over or for the cases already begun. clause: [act, article, comma], by their ids in the source, read for every law it repeals, or for one law only where the entry has a target; without a clause, the repeal of the target, or of its article. Only tools/regions/repeals_to_read.py uses this list, so as not to ask for them again.",
+ "about": "What was read on the repeals of the Regions, beyond what the sources mark. The first four lists hold laws that the sources mark as repealed whose repeal is partial, or waits for an event that nothing dates, or keeps the law for some cases, by the source's note or by the act that repeals. A reference to what such a repeal leaves is not counted as a fault: it is reported apart as \"repeal in doubt\" (tools/regions/region_findings.py). partial: kept lists the articles [number, suffix rank] the repeal leaves standing, or keeps until an event that was not found; null when the exception names a Title or a subject and no articles and the law's text does not show which they are, so every reference is in doubt; a reference to the law as a whole is always in doubt. conditional: the event. provisions: an article [number, suffix rank] that is repealed from an event that nothing dates, or that goes on applying, to a group of people with no last day or until an event that has not come, or that was struck down only in part; a reference to it is in doubt also where the whole law was repealed. kept_for: a law that the act that repeals it keeps, or whose effects it saves, for some of the laws that cite it: a reference in the laws under citing is in doubt; those under not were read too, and the rule is not for them. note: the source's words or, where the source has no note, those of the act that repeals. These entries were found by reading the repeal notes that carry an exception or a condition, and the clauses and notes that tools/regions/repeals_to_read.py lists for the published faults. A day that a note or a clause gives (\"a decorrere dal 1 ottobre 2002\") needs no entry: those repeals happened. A law that the source counts as in force while a note on the law says such a repeal stands under partial or conditional too, and is counted as repealed (tools/regions/own_notes.py). The next three lists are laws, articles and commi that the source counts as in force, for which the act that repeals them was read (for the articles whose reason says so, the index at the head of the law). whole: the law was repealed, and its notes alone do not say so: they stand on some of its articles only, or tell of an exception or an event that is over, or are missing. A note is taken for the whole law when it is on the law or stands on every article that keeps a text, not on one article, because l.r. Puglia 22/2019 repeals three articles of l.r. 21/2004, whose note says \"Legge abrogata\". stands: the law stands, whatever its note says. articles: an article [number, suffix rank] that was repealed while the source keeps its text in full, or, where the entry has commas, only these commi of it, [number, rank], with rank 1 for a plain number, 2 for bis and 3 for ter; without such an entry a text kept in full is read as in force, because the notes are sometimes wrong, or tell of a repeal that was undone. settled: clauses and notes with the words of an event, of an exception or of a law that goes on applying, which were read and leave no doubt, each with the reason: the event came, the exception is another text, the rule was for a time that is over or for the cases already begun. clause: [act, article, comma], by their ids in the source, read for every law it repeals, or for one law only where the entry has a target; without a clause, the repeal of the target, or of its article. Only tools/regions/repeals_to_read.py uses this list, so as not to ask for them again.",
  "partial": [
   {
    "target": "legge.regionale.trentino.alto.adige:1993-03-05;4",
@@ -1422,6 +1422,15 @@
    ],
    "why": "L.r. 22 June 2012, n. 8, art. 5, comma 2: the functions given by the law stay with the municipalities that had passed the check of the Region, until the new check of comma 1 is completed, which nothing dates.",
    "note": "Articolo abrogato dall'articolo 6, comma 1, lettera b), della legge regionale 22 giugno 2012, n. 8, fatto salvo quanto previsto dall'articolo 5, comma 2, della medesima legge regionale"
+  },
+  {
+   "target": "legge.regionale.puglia:2006-08-09;26",
+   "article": [
+    6,
+    0
+   ],
+   "why": "The source puts the whole of comma 5 in square brackets, but the Constitutional Court struck down only what it says of the INPDAP contributions (judgment n. 239 of 2020).",
+   "note": "La corte Costituzionale dichiara l'illegittimità costituzionale ... dell'art. 6, comma 5, della L.R. Puglia 9 agosto 2006, n. 26 (Interventi in materia sanitaria), come sostituito dall'art. 24 della L.R. Puglia 16 aprile 2007, n. 10 ..., nella parte in cui dispongono che il servizio prestato in regime convenzionale ... sia coperto da contribuzione INPDAP"
   }
  ],
  "kept_for": [
@@ -6243,6 +6252,50 @@
   {
    "target": "regolamento.regionale.puglia:1983-05-09;1",
    "why": "The regulation of l.r. 19/2006, art. 64, is r.r. 18 January 2007, n. 4."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1993-03-15;8",
+   "clause": [
+    "legge.provinciale.provincia.trento:2007-11-15;20",
+    "2007-11-21-12-44-41",
+    "c1"
+   ],
+   "why": "The comma repeals articles 3, 19, 20, 33, 34 and 39 of the law and its chapter II, which comes before article 19; article 28 is not among them, and the source prints its comma 2 as repealed."
+  },
+  {
+   "target": "legge.regionale.marche:2003-06-03;11",
+   "clause": [
+    "legge.regionale.marche:2015-04-03;13",
+    "allegati_art_1",
+    "c1"
+   ],
+   "why": "The exclusion is on article 8 of l.r. 45/1998, on local transport."
+  },
+  {
+   "target": "legge.regionale.puglia:1992-01-08;1",
+   "clause": [
+    "legge.regionale.puglia:1997-02-04;7",
+    "art_20",
+    "com_6"
+   ],
+   "why": "The day is that of the first appointments under the law of 1997, whose rules on the offices were replaced in their turn on 22 February 2008 (D.P.G.R. n. 161); the source prints the article as repealed."
+  },
+  {
+   "target": "legge.regionale.sardegna:1979-03-06;7",
+   "clause": [
+    "legge.regionale.sardegna:2013-07-26;16",
+    "_art_1",
+    "_art_1__para_1"
+   ],
+   "why": "The comma keeps in use what is left of the law; article 21, comma 1, repeals article 80 by its number."
+  },
+  {
+   "target": "legge.regionale.toscana:2008-07-31;42",
+   "article": [
+    2,
+    0
+   ],
+   "why": "The plan came: the note names the resolution of the Council of 11 July 2012, n. 55."
   }
  ]
 }

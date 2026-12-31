@@ -58,7 +58,7 @@ _REGNAME = r"(?:\s+(?:della\s+|dell['’]\s*)?(?:Regione\s+)?(?P<reg>" + "|".joi
 _NUM = r"(?:(?:n\.\s*)?n\.|nn\.|n°|nr\.|numero)\s*"
 # the month in words or in figures: "8 novembre 2000", "8/11/2000", "23- 12- 78"
 _MONTH = rf"(?:(?<=\s)(?:{_MONTHS})(?=\s)|[./-]\s*\d{{1,2}}\s*[./-])"
-_FORMS = (rf"(?:del\s+)?(?P<d>\d{{1,2}})\s*(?:°|º)?\s*(?P<m>{_MONTH})\s*(?P<y>\d{{4}}|\d\d)\b\s*,?\s*{_NUM}(?P<n>\d+)"
+_FORMS = (rf"(?:del\s+|n\.\s*)?(?P<d>\d{{1,2}})\s*(?:°|º)?\s*(?P<m>{_MONTH})\s*(?P<y>\d{{4}}|\d\d)\b\s*,?\s*{_NUM}(?P<n>\d+)"
           rf"|{_NUM}(?P<n4>\d+)\s*(?:,\s*)?del\s+(?P<d4>\d{{1,2}})\s*(?:°|º)?\s*(?P<m4>{_MONTH})\s*(?P<y4>\d{{4}}|\d\d)\b"
           rf"|(?:{_NUM})?(?P<n2>\d+)\s+del(?:l['’])?\s*(?:anno\s+)?(?P<y2>\d{{4}})\b"
           rf"|(?:{_NUM})?(?P<n3>\d+)\s*/\s*(?P<y3>\d{{4}}|\d{{2}})\b(?!\s*/)")
@@ -87,7 +87,10 @@ _PROV_ACT = re.compile(rf"(?:{cite.GEN})?{_ADJ}{_PLAW}\s*(?:{_FORMS})", re.I)
 # an act of the State in the forms that Normattiva's texts seldom use: "legge 8/11/2000, n. 328", "L. 59/97", "legge n. 38 del 15 marzo 2010"
 _STATE_ACT = re.compile(rf"{actref._PREP}{actref._ADJ}(?:{actref._KIND_RE})\s*,?\s*(?:{_FORMS})", re.I)
 _BEFORE_TITLE = re.compile(rf"(?:{cite.GEN})?\s*{_ADJ}", re.I)
-_SAME = re.compile(rf"(?:{cite.GEN})?(?:stess|medesim|citat|predett|suddett|richiamat)[ao]\s+{_LAW}(?!\s*(?:n\.|n°|\d))", re.I)
+# "della medesima legge regionale", "della legge regionale stessa", "della legge regionale n. 16", "della citata legge regionale 11 agosto
+# 2014": a law named before
+_SAME = re.compile(rf"(?:{cite.GEN})?(?:{R._BACK}\s+{_LAW}(?:\s*(?:n\.|n°)\s*(?P<n1>\d+)|(?P<day>{R._ITS_DAY.pattern}))?|{_LAW}\s+{R._BACK}(?!\w)|{_LAW}\s*(?:n\.|n°)\s*(?P<n2>\d+))"
+                   r"(?!\s*(?:\d|/|,?\s*del(?:l['\u2019])?\s*(?:anno\s+)?\d))", re.I)
 
 
 def region_by_name(m) -> str | None:
@@ -199,8 +202,8 @@ def act_hook(t: str, w: int, ctx, ci: int):
         return short_key(m), ("text", short_key(m)), m.end()
     m = _SAME.match(t, w)
     if m:
-        prev = [k for (c, p, k, _) in ctx.mentions if (c, p) < (ci, w) and k.startswith(("legge.regionale.", "legge.provinciale."))]
-        return (prev[-1] if prev else R.UNRES), ("anaphora", m.group(0)), m.end()
+        day = m["day"] and R.its_day(m["day"]) or ""
+        return R.anaphora(ctx, ci, w, "legge regionale", m["n1"] or m["n2"], m.group(0), day), ("anaphora", m.group(0)), m.end()
     m = None if R._ACT.match(t, w) else _STATE_ACT.match(t, w)
     if m:
         kind = next(k for i, (_, k) in enumerate(actref.KINDS) if m[f"k{i}"])
@@ -428,7 +431,7 @@ def other_has(ctx, ref: dict) -> bool:
     d, c = ref["d"], ref.get("comma")
     if d is None:
         return False
-    for k in {k for (_, _, k, _) in ctx.mentions if k not in (R.OUTSIDE, R.UNRES, None)} - {ctx.key}:
+    for k in R.acts_named(ctx, ref):
         a = R.IX["acts"].get(k)
         if not a:
             continue

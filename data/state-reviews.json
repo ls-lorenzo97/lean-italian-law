@@ -5725,6 +5725,266 @@
    "verdict": "confirmed",
    "note": "article 8-bis was replaced after the decree and has four commi; the duty to keep the documents is in comma 4 (Normattiva's page of the article, read on 31 December 2026)",
    "context": "La cancellazione non fa venire meno l'obbligo di conservazione previsto dall'articolo 8-bis, comma 5, del decreto legislativo e dall'articolo 16, comma 4, del presente decreto."
+  },
+  {
+   "citing": "legge:1992-02-05;104",
+   "part": 0,
+   "article": "Art. 15.",
+   "comma": "4.",
+   "target": "legge:1992-02-05;104",
+   "d": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "d.lgs. 66/2017, which wrote this comma, means its own article 20; the text it left in the law names the law's article 20, which has commi 1, 2 and 2-bis",
+   "context": "stegno ovvero puo' esprimere su tale richiesta un parere difforme. Agli oneri relativi al personale docente di cui al presente comma, si provvede ai sensi dell'articolo 20, comma 4."
+  },
+  {
+   "citing": "decreto.legislativo:1996-07-24;434",
+   "part": 0,
+   "article": "Art. 15.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1996-07-24;434",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the words name article 1 of the act this decree amends (d.P.R. 89/1983), 'come introdotto dall'art. 1 del presente decreto'",
+   "context": "Sono a carico della provincia gli eventuali maggiori oneri derivanti da provvedimenti adottati dalla stessa in attuazione dei seguenti articoli:\nart. 1, comma 3, come introdotto dall'art. 1 del presente decreto;\nart. 4, cosi' come sostituito dall'art. 2 del presente decreto;\nart. 7, comma 2, cosi' come modificato dall'art. 4 del presente decreto;\nar"
+  },
+  {
+   "citing": "decreto.legislativo:1996-07-24;434",
+   "part": 0,
+   "article": "Art. 15.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1996-07-24;434",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the words name article 7 of the act this decree amends (d.P.R. 89/1983), 'cosi' come modificato dall'art. 4 del presente decreto'",
+   "context": "zione dei seguenti articoli:\nart. 1, comma 3, come introdotto dall'art. 1 del presente decreto;\nart. 4, cosi' come sostituito dall'art. 2 del presente decreto;\nart. 7, comma 2, cosi' come modificato dall'art. 4 del presente decreto;\nart. 9, cosi' come sostituito dall'art. 5 del presente decreto;\nart. 12, cosi' come sostituito dall'art. 7, commi 8, 9 e 10 del prese"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1998-03-10;76",
+   "part": 0,
+   "article": "Art. 8-bis.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1998-03-10;76",
+   "d": [
+    8,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 3 is there; the source prints commi 1.1 to 8 of the article as one block",
+   "context": "lle attivita' di realizzazione dell'intervento alla Presidenza del Consiglio dei ministri, entro dodici mesi dalla data dell'ordinativo di pagamento di cui all'articolo 8, comma 3;\nb) mancata presentazione della relazione di cui all'articolo 8, comma 6, completa di allegato, entro il termine ivi indicato;\nc) mancata esecuzione o mancata conclusione dell'intervento, re"
+  },
+  {
+   "citing": "decreto.legislativo:2001-02-28;87",
+   "part": 0,
+   "article": "Art. 32.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2001-02-28;87",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    2
+   ],
+   "verdict": "false positive",
+   "note": "the words name article 5 of the act this decree amends (d.lgs. 201/1995), 'introdotto dall'articolo 3, comma 7, del presente provvedimento'",
+   "context": "Le disposizioni dell' articolo 5, comma 2-bis, introdotto dall'articolo 3, comma 7, del presente provvedimento, dell'articolo 9, comma 4, come integrato dall'articolo 4, comma 1, lettera e) del presente provvedimento e dell'articolo"
+  },
+  {
+   "citing": "decreto.legislativo:2001-02-28;87",
+   "part": 0,
+   "article": "Art. 32.",
+   "comma": "1.",
+   "target": "decreto.legislativo:2001-02-28;87",
+   "d": [
+    9,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the words name article 9 of the act this decree amends (d.lgs. 201/1995), 'come integrato dall'articolo 4, comma 1, lettera e) del presente provvedimento'",
+   "context": "Le disposizioni dell' articolo 5, comma 2-bis, introdotto dall'articolo 3, comma 7, del presente provvedimento, dell'articolo 9, comma 4, come integrato dall'articolo 4, comma 1, lettera e) del presente provvedimento e dell'articolo 36, comma 7-bis, introdotto dall'articolo 17, comma 8 del presente provvedimento si applicano "
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2001-05-23;316",
+   "part": 0,
+   "article": "Art. 21.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:2001-05-23;316",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "article 1 of the decree of the Minister of the Interior of 17 March 2001, named just before",
+   "context": "creto del Ministro dell'interno 17 marzo 2001, e' determinata nei seguenti valori annui lordi per tredici mensilita':\n\n\n\n\n\na)   posizione funzionale di cui all'articolo 1, comma 2, lettera a): L. 50.616.000;\n\n\n\n\n\n\nb)   posizione funzionale di cui all'articolo 1, comma 2, lettera b): L. 43.694.000;\n\n\n\n\n\n\nc)   posizione funzionale di cui all'articolo 1, comma 2, lettera"
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2003-08-01;252",
+   "part": 0,
+   "article": "Art. 16.",
+   "comma": "2.",
+   "target": "decreto.del.presidente.della.repubblica:2003-08-01;252",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "article 1 of the decree of the Minister of the Interior of 17 March 2001, named just before",
+   "context": "determinata, nelle componenti parte fissa e parte variabile, nei seguenti importi annui lordi per tredici mensilita':\n\n\n\n\n\na)   posizione funzionale di cui all'articolo 1, comma 2, lettera a): Euro 29.460,00;\n\n\n\n\n\n\nb)   posizione funzionale di cui all'articolo 1, comma 2, lettera b): Euro 25.440,00;\n\n\n\n\n\n\nc)   posizione funzionale di cui all'articolo 1, comma 2, lette"
+  },
+  {
+   "citing": "decreto.legislativo:2007-11-09;205",
+   "part": 0,
+   "article": "Art. 3.",
+   "comma": "2.",
+   "target": "decreto.legislativo:2006-04-03;152",
+   "d": [
+    298,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 1, comma 6, of the citing decree wrote a comma 3 into the article; a later rewriting left commi 1, 2, 2-bis and 2-ter",
+   "context": "tenuta del registro previsto all'articolo 295, comma 12, del medesimo decreto introdotto dal comma 4 dell'articolo 1, ed alla redazione del rapporto di cui all'articolo 298, comma 3, del medesimo decreto introdotto dal comma 6 dell'articolo 1, le competenti autorita' provvedono nell'ambito delle risorse umane, finanziarie e strumentali disponibili a legislazione vigente"
+  },
+  {
+   "citing": "decreto:2008-09-03;156",
+   "part": 0,
+   "article": "Art. 8.",
+   "comma": "2.",
+   "target": "decreto:2008-09-03;156",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "commi 3, 4 and 5 are there; the source prints the commi of the article as one block",
+   "context": "ecessarie per l'accertamento della regolarita' dell'impiego del gasolio miscelato con biodiesel utilizzato per autotrazione, secondo le modalita' indicate nell'articolo 7, commi 3, 4 e 5. I medesimi soggetti tengono, per ciascuna delle assegnazioni annuali effettuate ai sensi dell'articolo 3, commi 4 e 5, una apposita contabilita' a scalare contenente l'indicazione de"
+  },
+  {
+   "citing": "decreto.del.presidente.del.consiglio.dei.ministri:2018-04-16;78",
+   "part": 0,
+   "article": "Art. 5.",
+   "comma": "5.",
+   "target": "decreto.del.presidente.del.consiglio.dei.ministri:2018-04-16;78",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 2 of the decree has four commi; the public bodies are named in article 5, comma 2",
+   "context": "i titoli di studio universitari di cui all'articolo 2, comma 1; i servizi di leva prestati in costanza di rapporto di lavoro con i soggetti pubblici di cui all'articolo 2, comma 5, sono valutati come prestati nella qualifica di ruolo di appartenenza."
+  },
+  {
+   "citing": "decreto.legge:2022-08-09;115",
+   "part": 0,
+   "article": "Art. 33.",
+   "comma": "2.",
+   "target": "decreto.legge:2022-08-09;115",
+   "d": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "article 12 of d.lgs. 152/2006: the comma speaks of the check of plans and programmes that article governs",
+   "context": "ente entro venti giorni dall'invio del rapporto preliminare di assoggettabilita' a VAS di cui all'articolo 12, comma 1. Il provvedimento di verifica di cui all'articolo 12, comma 4, e' emesso entro quarantacinque giorni dalla trasmissione del predetto parere."
+  },
+  {
+   "citing": "decreto:2024-04-02;72",
+   "part": 0,
+   "article": "Art. 10.",
+   "comma": "1.",
+   "target": "decreto:2024-04-02;72",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 7 of the decree is on the final ranking and has two commi",
+   "context": "l'articolo 9 il personale che:\n\n\n\n\n\na)   dichiara di rinunciare al corso;\n\n\n\n\n\n\nb)   non e' riconosciuto idoneo al volo o al servizio di istituto ai sensi dell'articolo 7, commi 4 e 9;\n\n\n\n\n\n\nc)   non supera l'esame teorico-pratico di cui all'articolo 9, comma 5;\n\n\n\n\n\n\nd)   non supera le verifiche intermedie di cui all'articolo 9, comma 8;\n\n\n\n\n\n\ne)   non supera l'esame"
   }
  ]
 }

@@ -470,22 +470,46 @@ _LAW_REPEALED_NOTE = re.compile(r"\s*Legge\s+abrogata\b", re.I)
 
 def bracketed(art: dict) -> list:
     """For each comma of an article, whether it stands inside "[ ... ]" (the bracket opened and closed
-    within the article)."""
+    within the article). A bracket closed before the end of a comma, with more words after it, holds a
+    sentence and no comma."""
     out = [False] * len(art.get("c", []))
-    start = None
+    start, depth, end = None, 0, None
     for i, c in enumerate(art.get("c", [])):
         t = (c.get("t") or "").strip()
         if start is None and t.startswith("["):
-            start = i
-        if start is not None and t.endswith("]"):
-            out[start:i + 1] = [True] * (i + 1 - start)
+            start, depth, end = i, 0, None
+        if start is None:
+            continue
+        for sign in re.findall(r"[\[\]]|[^\[\]]+", t):
+            if depth <= 0 and re.search(r"\w", sign):  # words outside the brackets
+                start = None
+                break
+            depth += {"[": 1, "]": -1}.get(sign, 0)
+        if start is None:
+            continue
+        if t.endswith("]"):
+            end = i
+        if end is not None and (depth <= 0 or i + 1 == len(out)):  # with a bracket too many, "[[", one stays open
+            out[start:end + 1] = [True] * (end + 1 - start)
             start = None
     return out
 
 
+# "Articolo sostituito dall'art. 2, comma 1, legge regionale 7 novembre 2012, n. 21 ... Il testo originario era ...": the brackets
+# hold the words that the article had before another law wrote it anew
+_ONLY_REPLACED = re.compile(r"\s*Articolo\s+(?:così\s+)?sostituito\b(?!.*(?:abrogat|soppress|illegittim))", re.I | re.S)
+_OLD_WORDS = re.compile(r"\bIl\s+testo\s+(?:originario|previgente|precedente)\b.*", re.I | re.S)
+
+
+def only_replaced(x: dict) -> bool:
+    """Whether all that the notes say of an article in brackets is that another law wrote it anew."""
+    notes = {_OLD_WORDS.sub("", n) for y in [x] + x.get("c", []) for n in (y.get("notes") or [])}
+    return bool(notes) and all(_ONLY_REPLACED.match(n) for n in notes)
+
+
 def sardegna_repeals(a: dict) -> dict:
     """The law as its brackets and notes say: repealed in full when a note says "Legge abrogata", a
-    bracketed comma repealed."""
+    bracketed comma repealed, an article that was only replaced in force."""
     note = next((n for p in a.get("parts", []) for x in p.get("articles", [])
                  for y in [x] + x.get("c", []) for n in (y.get("notes") or []) if _LAW_REPEALED_NOTE.match(n)), None)
     if a.get("status") == "live" and note:
@@ -494,6 +518,9 @@ def sardegna_repeals(a: dict) -> dict:
     for p in a.get("parts", []):
         arts = []
         for x in p.get("articles", []):
+            if a.get("status") == "live" and only_replaced(x):
+                arts.append({**{k: v for k, v in x.items() if k != "x"}, "c": [{k: v for k, v in c.items() if k != "x"} for c in x["c"]]})
+                continue
             br = bracketed(x)
             if any(b and not c.get("x") for b, c in zip(br, x.get("c", []))):
                 x = {**x, "c": [{**c, "x": True} if b else c for b, c in zip(br, x["c"])]}

@@ -145,7 +145,8 @@ def _antecedent(t: str, at: int, name: str, gender, act_at) -> str:
         if not _PLAIN.fullmatch(between):
             return UNRES
         if head == "regolamento":
-            return key if kind.startswith("regolamento") or kind.startswith("decreto") and _GIVES_IT.search(said, start, s) else UNRES
+            return key if kind.startswith("regolamento") or kind.startswith("decreto") and (
+                re.match(r"regolamento\b", said[s:e], re.I) or _GIVES_IT.search(said, start, s)) else UNRES
         if not head and gender == "a" and not kind.startswith("legge"):
             return UNRES  # "la posta certificata di cui al decreto ..., di seguito denominata PEC"
         if not head and _OF_IT.search(said, start, s) and not _A_TEXT.search(said, max(start, s - 200), s):

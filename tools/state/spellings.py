@@ -20,7 +20,7 @@ _DAY2 = _DAY.replace("(?:(?:del|in\\s+data)\\s+)?", r"del(?:l['\u2019])?\s*", 1)
 for _g in ("d", "m", "mm", "y"):
     _DAY2 = _DAY2.replace(f"(?P<{_g}>", f"(?P<{_g}2>")
 _DATED = rf"(?:{_DAY}\s*[,.]?\s*{_NUM}(?P<n>\d+)|{_NUM}(?P<n2>\d+)\s*,?\s*{_DAY2})(?!\s?\d)"
-_OF_YEAR = rf"(?:{_NUM})?(?P<n3>\d+)\s*(?:/\s*(?P<y3>\d{{4}}|\d\d)|del(?:l['\u2019])?\s*(?:anno\s+)?(?P<y4>\d{{4}}))\b(?!\s*/)"
+_OF_YEAR = rf"(?:{_NUM})?(?P<n3>\d+)\s*(?:/\s*(?P<y3>\d{{4}}|\d\d)|,?\s*del(?:l['\u2019])?\s*(?:anno\s+)?(?P<y4>\d{{4}}))\b(?!\s*/)"
 
 # the kinds of actref with the letters bare, or with a hyphen: the first that fits
 _LETTERS = [
@@ -35,7 +35,7 @@ _LETTERS = [
 _KINDS = _LETTERS + actref.KINDS
 _EXACT = re.compile(rf"{_START}(?:{'|'.join(f'(?P<k{i}>(?<!\w)(?:{p})(?!\w))' for i, (p, _) in enumerate(_KINDS))})\s*,?\s*(?:{_DATED}|{_OF_YEAR})", re.I)
 
-_TEXT = r"(?:testo\s+unico|t\.?\s?u\.?|legge\s*\(\s*testo\s+unico\s*\))(?!\w)"
+_TEXT = r"(?:legge\s+comunale\s+e\s+provinciale\s*[,(]\s*testo\s+unico|testo\s+unico|t\.?\s?u\.?|legge\s*\(\s*testo\s+unico\s*\))(?!\w)"
 # the words between the name and the day are of its matter or its author: no other act, no number, no new clause
 _WORDS = (r"(?:(?!\b(?:articol|decret|regolament|codic|direttiv|convenzion|trattat|accord|sentenz|ordinanz|deliber|disegn|region[ei]\b|provinci[ae]\b|"
           r"che\b|sono\b|si\b|ha\b|dal\b|dalla\b){0})[^\d;:.()\u00ab\u00bb\"]){{0,90}}?")
