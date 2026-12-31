@@ -114,10 +114,12 @@ def test_a_note_that_tells_of_no_repeal_gives_no_act_and_no_day(model, region, n
     ("emilia.romagna", "emilia.romagna 1991-07-18 17", "(Già modificati articoli 18 e 21 e abrogato art. 19 da art. 45 L.R. 27 febbraio 1984 n. 6; legge infine "
                                                        "abrogata da art. 35 L.R. 18 luglio 1991 n. 17)"),
     ("emilia.romagna", "emilia.romagna 1993-01-05 1", "(Legge abrogata dall'art. 48 della L.R. 5 gennaio 1993 n. 1 che abroga la L.R. 17 agosto 1973 n. 30 a cui "
-                                                      "la presente legge si riferisce)")])
+                                                      "la presente legge si riferisce)"),
+    ("emilia.romagna", "emilia.romagna 2005-02-17 6", "(modificato comma 3 da art. 8 L.R. 12 novembre 1992 n. 40; infine abrogato intero articolo da art. 71 L.R. "
+                                                      "17 febbraio 2005 n. 6)")])  # l.r. 11/1988, art. 12
 def test_more_ways_to_write_the_repealing_act(model, region, act, note):
     others = {"lazio": ["lazio 1998-08-07 38"], "basilicata": ["basilicata 1981-07-10 19", "basilicata 1981-08-25 29", "basilicata 1994-06-13 20"],
-              "calabria": ["calabria 1989-11-09 2"], "emilia.romagna": ["emilia.romagna 1984-02-27 6", "emilia.romagna 1973-08-17 30"]}.get(region, [])
+              "calabria": ["calabria 1989-11-09 2"], "emilia.romagna": ["emilia.romagna 1984-02-27 6", "emilia.romagna 1973-08-17 30", "emilia.romagna 1992-11-12 40"]}.get(region, [])
     assert model(region, act, *others)(note) == (key(act), act.split()[1], False)
 
 

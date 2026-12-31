@@ -91,7 +91,7 @@ _RR_DATE = re.compile(rf"{_RR}(?:del(?:l['’]|\s)\s*)?(?P<d>\d{{1,2}})[°º^]?\
                       rf"|{_RR}n\.\s*(?P<n2>\d+)\s+del(?:l['’])?\s*(?P<d2>\d{{1,2}})[°º]?\s*(?P<m2>{_MONTHS})\s*(?P<y2>\d{{4}})", re.I)
 _RR_SHORT = re.compile(rf"{_RR}(?:n\.\s*)?(\d+)\s*/\s*(\d{{4}}|\d{{2}})\b", re.I)
 # "abrogata dapprima dall'art. 6 ..., poi dall'art. 23", "abrogata dalle seguenti LL.RR.: art. 2, L.R. 26 febbraio 1996, n. 11; art.2, ..." (Basilicata)
-_REPEAL = re.compile(r"abroga[tz]\w*\s*(?:,\s*|\.\s*(?=(?-i:d)))?(?:(?:l['’]\s*)?articolo\s+|(?:il\s+)?comma\s+)?(?:sia\s+|(?:dap)?prima\s+)?"
+_REPEAL = re.compile(r"abroga[tz]\w*\s*(?:,\s*|\.\s*(?=(?-i:d)))?(?:(?:l['’]\s*)?(?:intero\s+)?articolo\s+|(?:il\s+)?comma\s+)?(?:sia\s+|(?:dap)?prima\s+)?"
                      r"(?:(?:dal{2,3}|ai\s+sensi\s+dell|per\s+effetto\s+d[ae]ll)['’](?!\s*abrogazione)|(?:con|da|dal|dalla|dallo|dai|dagli|dalle\s+seguenti|ai\s+sensi\s+d\w*)(?=\W|l\.)"
                      # "Articolo abrogato per effetto della lettera d) del comma 1 dell'art. 40, L.R. 8 agosto 2006, n. 13" (Sardegna)
                      r"|per\s+effetto\s+del(?:la\s+lettera|\s+comma)\b)"
