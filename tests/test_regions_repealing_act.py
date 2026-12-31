@@ -3,6 +3,7 @@ what the text of the repealing act says where the note is wrong or silent."""
 import gzip
 import json
 import os
+import re
 import sys
 import types
 
@@ -480,6 +481,24 @@ def readings(tmp_path, monkeypatch):
     return set_up
 
 
+def test_the_shape_of_the_file():
+    doc = json.load(open(RA.ACTS, encoding="utf-8"))
+    acts, key_of, day = doc["acts"], re.compile(r"(?:legge|regolamento|decreto)\.[a-z.]+:\d{4}-\d\d-\d\d;\d+(?:-\d+/\w+)?"), re.compile(r"\d{4}-\d\d-\d\d")
+    assert len(acts) > 200 and len(doc["about"]) > 500 and doc["judged_by"] == "Claude (AI), not a person" and day.fullmatch(doc["read_on"])
+    for e in acts:
+        assert set(e) <= {"law", "articles", "commi", "whole", "by", "clause", "words", "from", "why"} and {"law", "by", "clause"} <= set(e), e
+        assert all(key_of.fullmatch(k) for k in (e["law"], e["by"]) if k), e
+        assert all(isinstance(n, int) and isinstance(k, int) and n >= 0 and k >= 0 for n, k in e.get("articles", []) + e.get("commi", [])), e
+        assert e.get("whole", True) is True and not (e.get("commi") and (len(e["articles"]) > 1 or "whole" in e)), e
+        assert "from" not in e or day.fullmatch(e["from"]) and (not e["by"] or e["from"] >= RA._DAY.search(e["by"])[1]), e
+        assert bool(e["clause"]) == bool(e.get("words")) and (e["clause"] is None or len(e["clause"]) == 2 and e["by"]), e
+        # what no clause shows needs a reason, and so does a day that the words do not give
+        assert e.get("why") or e["clause"] and ("from" not in e or e["from"][:4] in e["words"]), e
+    order = [(e["law"], e.get("articles", []), e.get("commi", [])) for e in acts]
+    assert order == sorted(order)
+    assert len(RA.load()) == sum(len(e.get("articles") or [None]) * len(e.get("commi") or [None]) + (e.get("whole", False) and "articles" in e) for e in acts)  # no text twice
+
+
 def test_a_reading_names_the_act_that_the_note_does_not(model, readings):
     # l.r. Sardegna 33/1988, art. 8: the note says "legge regionale 24 dicembre 1988, n. 36", and the law is of 1998
     note = "Articolo abrogato dall'art. 9, L.R. 24 dicembre 1988, n. 36, a decorrere dalla sua entrata in vigore."
@@ -511,8 +530,9 @@ def test_a_law_that_several_acts_repealed_by_parts(model, readings):
     for d in (12, None):
         assert read(note, on(law, d, "act-repealed")) == (None, None, False)
     readings({"law": law, "articles": [[12, 0], [16, 2]], "by": first, "clause": None, "words": "", "from": "2003-12-09"},
-             {"law": law, "whole": True, "by": last, "clause": None, "words": ""})
+             {"law": law, "articles": [[50, 0]], "whole": True, "by": last, "clause": None, "words": ""})
     assert read(note, on(law, 12, "act-repealed")) == (first, "2003-12-09", False)
+    assert read(note, on(law, 50, "act-repealed"))[0] == last
     assert read(note, {**on(law, 16, "act-repealed"), "d": [16, 2, 0, 0]})[0] == first
     assert read(note, on(law, None, "act-repealed")) == (last, "2010-12-27", False)
     assert read(note, on(law, 9, "act-repealed"))[0] is None  # nobody has read which of the two it was

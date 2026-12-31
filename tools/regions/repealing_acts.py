@@ -7,7 +7,8 @@ another day or number that no rule settles. For these the act was looked for in 
 
   law, articles, commi  the text: these articles of the law ([number, suffix rank]), or these commi of one article; without them the law, and those of
                         its articles that no reading and no note of their own speaks of
-  whole                 true: the law as a whole and none of its articles. It went by parts, and by is the act that repealed the last of them
+  whole                 true: the law as a whole too, but not its other articles. It went by parts, and these articles, or what clause names, were the
+                        last one
   by                    the act that repealed it; null where none was found, and why says what was looked at
   clause, words         the comma of that act that repeals it (article and comma eId) and its words, as they stand there, " ... " for what is left out;
                         clause is null where the text of the act is not held, and why says how the act is known
@@ -34,7 +35,7 @@ _REGIONAL = re.compile(r"[^:]*\.(?:regionale|provinciale|provincia)[.:]")
 def load(path: str = ACTS) -> dict:
     with open(path, encoding="utf-8") as fh:
         return {(e["law"], a and tuple(a), c and tuple(c)): e for e in json.load(fh)["acts"]
-                for a in e.get("articles") or [WHOLE if e.get("whole") else None] for c in e.get("commi") or [None]}
+                for a in [*e.get("articles", ()), *([WHOLE] if e.get("whole") else ())] or [None] for c in e.get("commi") or [None]}
 
 
 def told(f: dict, note):
