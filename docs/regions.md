@@ -134,7 +134,7 @@ Region alike (tools/regions/own_notes.py):
 a source keeps in full is in force whatever its note says, unless the repeal was read in the act that
 made it: some notes are wrong, and some tell of a repeal that was undone or has not come yet. The
 readings are in data/region-repeal-reviews.json: 145 articles, 31 commi of others and 24 laws that
-were repealed, and 6 laws that stand.
+were repealed, and 5 laws that stand.
 
 The converters of Lazio, Campania and Puglia read the repeal in the page itself, and there:
 
@@ -444,20 +444,38 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
 - a repeal note that names its repealer by number and year ("abrogata dal comma 1 dell'articolo 2
   della legge regionale 13 del 2005", Piemonte), in the note's own Region; one that says "soppresso" for
   "abrogato", names a regulation ("dal R.R. n.7/2018, art. 19") or writes the act with a slip ("legge
-  regionale 1^ luglio 1996, n. 25", "l.r 65/79", "l.r. 3 maggio2018, n. 2", "L.R. n. 16 del 7-09-1992");
+  regionale 1^ luglio 1996, n. 25", "l.r 65/79", "l.r. 3 maggio2018, n. 2", "L.R. n. 16 del 7-09-1992").
+  Where the day or the number is wrong and fits no act ("art. 30 della L.R. 28 giugno 2017, n. 15", and
+  that law is of 3 July), the act is looked for among those of the Region with that day, or with that
+  number and year: it is the only one that names the law in a comma that repeals it, or the article;
 - a repeal note with other words between the repeal and the act ("abrogata, unitamente alle sue
   successive modifiche ed integrazioni, dall'art. 72 ...", Sardegna; "abrogata dalla data di entrata
   in vigore del d.p.g.r. 24 dicembre 2010, n. 61/R, in base alle disposizioni dell'art. 52 della l.r.
   5 agosto 2009, n. 51", Toscana): the act is the law, and the date is the day the words give, where
-  it is later. A day written after the act is not read. A repeal the note tells of besides ("ad
-  esclusione dell'art. 13, abrogato dal comma 2 ...") is not taken for the law's own, and an earlier
-  one of some articles counts for those alone ("Gli artt. 6, 7 ... e 15 erano già stati abrogati
-  dall'art. 19, l.r. 5 settembre 1992, n. 46", on each article of l.r. Marche 25/1980); of two repeals
-  of the whole law the first counts ("dalla legge regionale 4 settembre 1997, n. 36 ... e
+  it is later. So is a day written after the act ("l.r. 30 novembre 2023, n. 19, dall'1 gennaio 2024",
+  Marche) or in a sentence of its own ("L'abrogazione decorre dal 1° gennaio 1980", Sardegna). A repeal
+  that reaches back counts from the day of its act: until then the text was in force. A repeal the note
+  tells of besides ("ad esclusione dell'art. 13, abrogato dal comma 2 ...") is not taken for the law's
+  own, and an earlier one of some articles counts for those alone ("Gli artt. 6, 7 ... e 15 erano già
+  stati abrogati dall'art. 19, l.r. 5 settembre 1992, n. 46", on each article of l.r. Marche 25/1980); of
+  two repeals of the whole law the first counts ("dalla legge regionale 4 settembre 1997, n. 36 ... e
   successivamente abrogata ... dalla legge regionale 2 aprile 2015, n. 11", Liguria). A note that is
   on one comma alone names no act for the law, and an act of another Region with the same day and
   number is not taken. Where a source marks a repeal and says nothing of it, the finding gives no
   reason: the text of the provision, which some sites keep struck through, is not one;
+- the act that repealed a text whose note does not tell it: the note says "Abrogato" and no more, there is
+  none, or it names all the acts that repealed a law by parts ("abrogata dal combinato disposto dell'art.
+  62 della l.p. 28 marzo 2003, n. 4 e dell'art. 84 ... della l.p. 27 dicembre 2010, n. 27", Trento) and
+  not which of them took the article. Claude (an AI) looked for the act among those of the Region and read
+  its clause: 271 readings on 233 laws and regulations, in data/region-repealing-acts.json. 196 have the
+  comma that repeals the text, with its words: at every run region_findings.py looks for them in that
+  comma, leaves out a reading whose words are not there, and says so. 31 have an act whose text the source
+  does not hold or does not print (Trento and the Marche leave out what an amending article says), and why
+  says how it is known. 44 have none: the Constitutional Court annulled the text (it is gone from the day
+  after the judgment was published, art. 136 of the Constitution), or several acts changed the article and
+  the source does not say which one, or no clause was found. A reading holds for the texts it names.
+  Another text of a law that went by parts, or with a note that names no act, has no act until someone
+  reads it, and region_findings.py prints it;
 - the Provincia autonoma di Trento: "legge provinciale 3 novembre 2009, n. 13" and "l.p." in the
   words, the Council's links (by the act's id, or to an archive page named by its date and number),
   and repeal notes that name a decree of the President ("dall'art. 39 del d.p.p. 1 ottobre 2008, n.
@@ -513,14 +531,16 @@ its subject and those words are not findings.
 
 - **fault**: as above.
 - **own repeal**: the citing law itself repealed what it names. A law that replaces another often
-  keeps it alive for a while ("fino all'entrata in vigore del regolamento ... continua ad
-  applicarsi la l.r. 52/2012"); the reference is deliberate. When the source's note does not name
-  the repealer, a repeal clause of the citing law ("e' abrogata la l.r. 3/1999", in another comma)
-  that names the same act counts as its own repeal too (a reference to the citing law itself in
-  such a comma does not: a law does not repeal its own articles). So does a comma that the note
-  on the repeal names as the transitional rule that goes with it, whichever law the comma stands
-  in ("Articoli abrogati dall'art. 41 della l.p. 22 aprile 2014, n. 1; per una disposizione
-  transitoria connessa all'abrogazione vedi l'art. 56, comma 3 septies ...": of l.p. Trento 16/2010).
+  keeps it alive for a while ("fino all'entrata in vigore del regolamento ... continua ad applicarsi
+  la l.r. 52/2012"); the reference is deliberate. When the source's note does not name the repealer,
+  a repeal clause of the citing law ("e' abrogata la l.r. 3/1999", in another comma) that names the
+  same act counts as its own repeal too (a reference to the citing law itself in such a comma does
+  not: a law does not repeal its own articles). Where a note names all the acts that repealed a law
+  by parts, a reference in any of them to the law as a whole counts as its own repeal (l.p. Trento
+  15/2007, art. 28, on l.p. 12/1987). So does a comma that the note on the repeal names as the
+  transitional rule that goes with it, whichever law the comma stands in ("Articoli abrogati
+  dall'art. 41 della l.p. 22 aprile 2014, n. 1; per una disposizione transitoria connessa
+  all'abrogazione vedi l'art. 56, comma 3 septies ...": of l.p. Trento 16/2010).
 - **unconfirmed**: an article or comma the source does not have. A regional source may drop a
   repealed provision instead of keeping a stub, so such a reference counts as a fault only once it
   has been read against the source and confirmed (data/region-reviews.json: each one, with the
@@ -562,8 +582,8 @@ its subject and those words are not findings.
   or the act that repeals, leaves a part standing, starts the repeal with an event that nothing dates,
   or keeps the law for some cases ("ad esclusione del Titolo VIII"; "a decorrere dalla data di
   costituzione del comitato"; "con effetto dalla conclusione della procedura di liquidazione"). The
-  readings are in data/region-repeal-reviews.json, each with the words and the reason (51 repeals in
-  part, 39 from an event, 44 articles, 3 laws kept for certain acts). Reported apart are a reference to
+  readings are in data/region-repeal-reviews.json, each with the words and the reason (53 repeals in
+  part, 39 from an event, 45 articles, 3 laws kept for certain acts). Reported apart are a reference to
   the part left standing, to the law as a whole (also where the words beside it can only mean a part
   that is gone), and to a law whose repeal waits for the event; a reference to an article that the
   repeal does not keep stays a fault. An article that goes on applying to a group of people with no

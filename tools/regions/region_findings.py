@@ -26,7 +26,8 @@ timing born broken, broken later, unknown), with what the regional sources add:
   repealer  read from the source's note: "[Abrogata con l.r. 2 aprile 2002, n. 11, art. 1]",
             "Articolo ... ed ora abrogato con l.r. 6 dicembre 2017, n. 68, art. 12.", "(Legge
             abrogata da art. 24 L.R. 12 maggio 1994 n. 19)"; a state repealer as the state notes
-            name it
+            name it; where no note tells it, from a reading of the act that repeals
+            (repealing_acts.py, data/region-repealing-acts.json), which goes before the note
   timing    "broken later" only if the repeal is later than every act that wrote the citing
             words: the citing law, and each act a note on the comma or its article names
             ("Comma sostituito con l.r. 1 dicembre 1998, n. 88"); "born broken" if the citing law
