@@ -56,6 +56,36 @@ def test_the_act_an_article_belongs_to_is_not_named_a_second_time(read):
         (LR3, "text-act", "l.r. n. 3/2009")]
 
 
+@pytest.mark.parametrize("words, acts", [
+    # l.r. Emilia-Romagna 3/1999, art. 241: "delle leggi regionali 31 gennaio 1975, n. 12, 24 marzo 1975, n. 18, ... e 13 marzo 1979, n. 7"
+    ("leggi regionali 21 giugno 1950, n. 17, 1 agosto 1951, n. 99 e 7 agosto 2009, n. 3",
+     [(LR17, "leggi regionali 21 giugno 1950, n. 17"), (OUT, "1 agosto 1951, n. 99"), (LR3, "7 agosto 2009, n. 3")]),
+    ("leggi regionali n. 17/1950 e 3/2009", [(LR17, "leggi regionali n. 17/1950"), (LR3, "3/2009")]),
+    ("LL.RR. n. 17 del 1950 e n. 3 del 2009", [(LR17, "LL.RR. n. 17 del 1950"), (LR3, "n. 3 del 2009")]),
+    ("leggi 28 febbraio 1985, n. 47 (Condono edilizio, n. 5), e 7 agosto 1990, n. 241",
+     [(L47, "leggi 28 febbraio 1985, n. 47"), (L241, "7 agosto 1990, n. 241")]),
+    ("leggi 28 febbraio 1985, n. 47 \u00abNorme\u00bb; 7 agosto 1990, n. 241", [(L47, "leggi 28 febbraio 1985, n. 47"), (L241, "7 agosto 1990, n. 241")]),
+    ("l.r. 17/1950 e 3/2009", [(LR17, "l.r. 17/1950"), (LR3, "3/2009")])])
+def test_each_act_of_a_list_is_named_by_its_own_number(words, acts, read):
+    assert read(f"Sono fatte salve le {words}, nonch\u00e9 5 regolamenti.") == [(act, "text-act", said) for act, said in acts]
+
+
+def test_a_number_after_a_list_that_names_no_act_ends_it(read):
+    t = "Sono fatte salve le leggi regionali 21 giugno 1950, n. 17, e 3 deliberazioni; entro il 7 agosto 2009 si provvede."
+    assert read(t) == [(LR17, "text-act", "leggi regionali 21 giugno 1950, n. 17")]
+    # the numbers of the capitoli of a budget are not those of laws
+    assert read("Le leggi regionali 3/2009 e i capitoli 17/1950.") == [(LR3, "text-act", "leggi regionali 3/2009")]
+    # one law, and a date that is not of a law
+    assert read("La legge regionale 7 agosto 2009, n. 3, e la deliberazione 21 giugno 1950, n. 17.") == [
+        (LR3, "text-act", "legge regionale 7 agosto 2009, n. 3")]
+
+
+def test_an_act_of_a_list_with_a_link_is_read_from_its_link(read):
+    t = "Sono fatte salve le leggi regionali 21 giugno 1950, n. 17 e 7 agosto 2009, n. 3."
+    assert sorted(read(t, links=[("7 agosto 2009, n. 3", "/it/legge/regione.sardegna/2009-08-07/3/main")])) == sorted([
+        (LR17, "text-act", "leggi regionali 21 giugno 1950, n. 17"), (LR3, "tag-act", "7 agosto 2009, n. 3")])
+
+
 def test_an_act_named_twice_is_cited_twice(read):
     t = "Alla legge n. 241 del 1990 si rinvia. Resta ferma la legge n. 241 del 1990."
     assert [r[0] for r in read(t)] == [L241, L241]

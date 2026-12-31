@@ -697,7 +697,48 @@ def clean(t: str) -> str:
 STATE_CLEAN = R.clean
 
 
-_ACT_START = re.compile(r"\b(?=[ldrt]\.|legg|decret|r\.?d|regi|d\.?p|dlgs|dl\b|lr\b)", re.I)
+_ACT_START = re.compile(r"\b(?=[ldrt]\.|legg|decret|r\.?d|regi|d\.?p|dlgs|dl\b|lr\b|ll|dd)", re.I)
+# "le leggi regionali 23 gennaio 1986, n. 7 e 21 gennaio 1987, n. 7": what comes before the number of one act alone
+_LISTS = [(r"leggi\s+regionali|leggi\s+reg\.|ll\.?\s?rr\.?|l\.\s?r\.", "legge regionale "), (r"leggi\s+provinciali|ll\.?\s?pp\.?", "legge provinciale "),
+          (r"decreti\s+legislativi", "decreto legislativo "), (r"decreti[\s-]+legge", "decreto-legge "), (r"regi\s+decreti", "regio decreto "),
+          (r"decreti\s+del\s+Presidente\s+della\s+Repubblica|dd\.?\s?pp\.?\s?rr\.?", "decreto del Presidente della Repubblica "),
+          (r"leggi(?:\s+statali)?|ll\.", "legge ")]
+_LIST = re.compile("(?:" + "|".join(f"({said})" for said, _ in _LISTS) + r")\s*", re.I)
+_NUMBER = re.compile(_FORMS, re.I)
+# between two acts of a list, with the title of the first: "28 gennaio 1982, n. 8 \"Interventi ...\", 29 dicembre 1988, n. 62"
+_NEXT = re.compile(r"(?:\s*(?:\([^()]{0,200}\)|[«\"“][^«»\"“”]{0,300}[»\"”]))?(?:\s*[,;]\s*(?:(?:ed?|nonch[eé]['’]?)\s+)?|\s+(?:ed?|nonch[eé]['’]?)\s+)"
+                   r"(?:del(?:la)?\s+)?", re.I)
+
+
+def _act_said(t: str, w: int, ctx, ci: int):
+    """The act that the words at w name by its number: (key, how, end), or None."""
+    said = act_hook(t, w, ctx, ci)
+    if said is not None:
+        return said if said[1][0] == "text" else None
+    m = R._ACT.match(t, w)
+    if m is None:
+        return None
+    act = R._from_match(m)
+    return R.resolve_key(act.kind, act.date, act.year, act.number) or R.OUTSIDE, ("text", act.key), m.end()
+
+
+def _acts_said(t: str, w: int, ctx, ci: int) -> list:
+    """The acts named at w, one or a list of the same kind: [(key, how, start, end)]."""
+    m = _LIST.match(t, w)
+    one = _LISTS[m.lastindex - 1][1] if m else None
+    if m is None or not _NUMBER.match(t, m.end()):
+        said = _act_said(t, w, ctx, ci)
+        return [(said[0], said[1], w, said[2])] if said else []
+    out, at = [], m.end()
+    while at is not None and _NUMBER.match(t, at):
+        said = _act_said(one + t[at:at + 80], 0, ctx, ci)
+        if said is None:
+            break
+        end = at + said[2] - len(one)
+        out.append((said[0], said[1], at if out else w, end))
+        after = _NEXT.match(t, end)
+        at = after.end() if after else None
+    return out
 
 
 def named_acts(ctx, ci: int, t: str, tags: list, refs: list) -> list:
@@ -710,16 +751,9 @@ def named_acts(ctx, ci: int, t: str, tags: list, refs: list) -> list:
     for w in (m.start() for m in _ACT_START.finditer(t)):
         if w < end:
             continue
-        said = act_hook(t, w, ctx, ci)
-        if said is None:
-            m = R._ACT.match(t, w)
-            if m is None:
-                continue
-            act = R._from_match(m)
-            said = R.resolve_key(act.kind, act.date, act.year, act.number) or R.OUTSIDE, ("text", act.key), m.end()
-        key, how, end = said
-        if how[0] == "text" and not any(s < end and w < e for s, e in taken) and not R._CONVERTED_BY.search(t, max(0, w - 60), w):
-            out.append({"key": key, "d": None, "comma": None, "how": ("text-act", how[1]), "span": (w, end), "item": (w, end)})
+        for key, how, s, end in _acts_said(t, w, ctx, ci):
+            if not any(a < end and s < b for a, b in taken) and not R._CONVERTED_BY.search(t, max(0, s - 60), s):
+                out.append({"key": key, "d": None, "comma": None, "how": ("text-act", how[1]), "span": (s, end), "item": (s, end)})
     return out
 
 
