@@ -243,7 +243,7 @@ def note_regions() -> dict:
         r = region_index.region_of(key)
         notes = [a.note, *(n for _, _, n in a.gone)] + [n for p in a.parts for v in p[1].values() for n in [v[2], *v[3].values()]]
         for note in notes:
-            for one in {note, *(note or "").split(region_index.OR)}:
+            for one in {note, region_index.on_one_article(note)[1], *(note or "").split(region_index.OR)}:
                 if one:
                     seen.setdefault(one, set()).add(r)
     return {note: rs.pop() for note, rs in seen.items() if len(rs) == 1}
@@ -307,11 +307,31 @@ _BY_TWO = re.compile(r"abrogat\w+\s+sia\s+da", re.I)
 _AGAIN = re.compile(r"\be,?\s+successivamente,?\s+(?:abrogat\w+|(?=da))", re.I)
 
 
+# "(per una disposizione transitoria connessa a quest'ultima abrogazione vedi l'art. 56, comma 3 sexies della legge provinciale sulla tutela della
+# salute)", "dall'art. 71, comma 2 della l.p. 30 luglio 2010, n. 17 (per una disposizione transitoria connessa vedi lo stesso art. 71, comma 3)"
+_NUMBER = rf"\d+(?:\s+(?:{region_refs._LAT}))?"
+_ITS_RULE = re.compile(rf"\btransitoria\s+connessa\b[^.;]{{0,40}}?\bvedi\s+(?:l['\u2019]|(?P<same>lo\s+stesso\s+))(?P<art>art\.\s*{_NUMBER}),\s*comma\s+(?P<comma>{_NUMBER})", re.I)
+
+
+def its_rule(f: dict) -> bool:
+    """The note on the repeal names the citing comma as the transitional rule that goes with it. The index may cut the note before the law."""
+    note = f["detail"]
+    m = _ITS_RULE.search(note)
+    if not m or common.desig(f.get("article") or "") != common.desig(m["art"].capitalize()) or re.sub(r"\W", "", f.get("comma") or "") != re.sub(r"\W", "", m["comma"]):
+        return False
+    if re.fullmatch(r"\s*(?:della?\s*)?", note[m.end():]):
+        return True
+    return (named_after(note, note.index(m["art"]) + len(m["art"]) if m["same"] else m.end(), 60) or (None,))[0] == f["citing"]
+
+
 def own_clause(f: dict) -> bool:
     """A repeal whose note names no act, while another comma of the citing law repeals the same
     provision: the citing law did the repealing (E-R 2016/15, art. 14, and its transitional art. 13).
     So it did where the note tells of a second repeal, by the citing law, or of two acts of which the citing one
-    may have repealed the provision (d.p.p. Trento 42-149/Leg of 2008, art. 37, on l.p. 29/1990)."""
+    may have repealed the provision (d.p.p. Trento 42-149/Leg of 2008, art. 37, on l.p. 29/1990). A transitional rule
+    that the note names is the repeal's own too, in the law that repealed or where that law put it."""
+    if its_rule(f):
+        return True
     either = f["detail"].split(region_index.OR)
     if len(either) > 1 and any((repealer(x) or (None,))[0] == f["citing"] for x in either):
         return True

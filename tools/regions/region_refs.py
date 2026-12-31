@@ -356,9 +356,11 @@ def gap_of(a, d):
 def other_has(ctx, ref: dict) -> bool:
     """The state rule (a bare number that fails may mean another act the article names, if that
     act has the article live), widened: any act the article names that has the article, in force
-    or not, or that had it and whose source no longer gives it. In "Al comma 2 dell'articolo 6
-    della l.r. 38/2001 ... La modifica dell'articolo 6, comma 2, si applica ..." the second
-    article 6 is the repealed law's, not the citing law's."""
+    or not, or a repealed act whose articles the source no longer gives. In "Al comma 2
+    dell'articolo 6 della l.r. 38/2001 ... La modifica dell'articolo 6, comma 2, si applica ..."
+    the second article 6 is the repealed law's, not the citing law's. The articles that a page of
+    Trento leaves out do not count: "dei soggetti di cui all'articolo 2" (l.p. 23/1990, art. 39) is
+    of the law's own, repealed too, and not of l.p. 10/2001, whose articles 2 to 14 are gone."""
     if STATE_OTHER_HAS(ctx, ref):
         return True
     d, c = ref["d"], ref.get("comma")
@@ -368,9 +370,9 @@ def other_has(ctx, ref: dict) -> bool:
         a = R.IX["acts"].get(k)
         if not a:
             continue
-        if a.status != "live" and not any(p[1] for p in a.parts) or gap_of(a, d) is not None:
+        if a.status != "live" and not any(p[1] for p in a.parts):
             return True
-        for p in a.parts:
+        for p in a.parts if gap_of(a, d) is None else a.parts[1:]:
             hit = p[1].get(d)
             if hit and (c is None or c in hit[1] or not hit[1]):
                 return True
@@ -743,8 +745,12 @@ _KNOWN = ("live", "repealed", "lapsed", "repeal-listed")
 
 def check(ref: dict, ctx) -> tuple:
     """The state check, but a law whose source gives no status (a bulletin's original text: Veneto,
-    Abruzzo, Molise) is neither in force nor repealed as far as this run knows: "unknown"."""
+    Abruzzo, Molise) is neither in force nor repealed as far as this run knows: "unknown". Of the
+    note on a repealed law, the words on the one article cited, where another act repealed it."""
     r = STATE_CHECK(ref, ctx)
+    if r[0] == "act-repealed" and ref["d"]:
+        d, words = region_index.on_one_article(r[1])
+        return r[0], words if d == tuple(ref["d"]) else r[1]
     a = R.IX["acts"].get(ref.get("target"))
     if a is not None and a.status not in _KNOWN and r[0] == "ok-act":
         return "unknown", "status not given"

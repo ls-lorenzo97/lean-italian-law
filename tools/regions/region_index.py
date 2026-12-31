@@ -143,6 +143,17 @@ def repeal_part(note: str) -> str:
     return note[rulings[-1].start():] if rulings else note
 
 
+# "Legge abrogata dall'art. 55 ...; il solo art. 54 quater, eccettuato da quest'abrogazione, è stato successivamente abrogato dall'art. 44
+# della l.p. 22 aprile 2014, n. 1 (...)" (l.p. Trento 10/1993)
+_KEPT_THEN = re.compile(r"(?<=;\s)il\s+solo\s+(art\.\s*\d+(?:\s+[a-z]+)?),\s+eccettuato\s+da\s+quest['\u2019]abrogazione,.*", re.I | re.S)
+
+
+def on_one_article(note: str) -> tuple:
+    """(number, words) of the one article that the repeal of a law had kept and a later one took; (None, "") for any other note."""
+    m = _KEPT_THEN.search(note or "")
+    return (tuple(common.desig(m.group(1).capitalize())), m.group(0)) if m else (None, "")
+
+
 # the notes of the regions hold several statements, on the law, the article and its parts: "Legge abrogata dalla l.r. 13/99,
 # art. 37 Comma abrogato dal terzo comma dell'art. 1, l.r. 22 dicembre 1997, n. 22"
 _PART = (r"(?:comm[ai]|letter[ae]|lett\.|parol[ae]|punt[oi]|numer[oi]|period[oi]|rubrica|aline[ae]|trattin[oi]|capovers[oi]|fras[ei])")

@@ -403,7 +403,8 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
   "l'articolo 56 della legge provinciale di contabilità" is of l.p. 7/1979. 71 laws and decrees have
   one, which the site gives in a note ("questa legge può essere citata usando solo il titolo breve ...")
   or the law gives to itself; a year may follow, and with another year than the law's own the act is
-  not known; a "legge regionale" that a Province's act names is a
+  not known, nor is it by a title that the site no longer gives ("legge provinciale sull'handicap
+  2003", l.p. 8/2003); a "legge regionale" that a Province's act names is a
   law of the Region Trentino-Alto Adige, not one of the Province's own; and a comma numbered after
   "4 bis" as "4 bis 1" is not comma 4 bis (its comma is left unread, the article is checked);
 - an annex that the act's articles say it repeals ("Sono o restano abrogate le disposizioni
@@ -446,7 +447,10 @@ its subject and those words are not findings.
   applicarsi la l.r. 52/2012"); the reference is deliberate. When the source's note does not name
   the repealer, a repeal clause of the citing law ("e' abrogata la l.r. 3/1999", in another comma)
   that names the same act counts as its own repeal too (a reference to the citing law itself in
-  such a comma does not: a law does not repeal its own articles).
+  such a comma does not: a law does not repeal its own articles). So does a comma that the note
+  on the repeal names as the transitional rule that goes with it, whichever law the comma stands
+  in ("Articoli abrogati dall'art. 41 della l.p. 22 aprile 2014, n. 1; per una disposizione
+  transitoria connessa all'abrogazione vedi l'art. 56, comma 3 septies ...": of l.p. Trento 16/2010).
 - **unconfirmed**: an article or comma the source does not have. A regional source may drop a
   repealed provision instead of keeping a stub, so such a reference counts as a fault only once it
   has been read against the source and confirmed (data/region-reviews.json: each one, with the

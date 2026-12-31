@@ -243,6 +243,28 @@ def test_trento_law_repealed_but_for_some_articles(note):
         assert parts[0]["gone"] == [[0, None, note]]  # any other
 
 
+def test_trento_places_where_no_article_is_missing():
+    # l.p. 3/2006: chapter V bis was put in after article 17 bis 1, so its articles were 17 ter and the like
+    chapter = "Capo aggiunto dall'art. 17 della l.p. 13 novembre 2014, n. 12 e abrogato dall\u2019art. 12 della l.p. 6 giugno 2022, n. 7."
+    _, parts, _, _ = trento.read_text(_page(*_art("17 bis"), *_art("17 bis 1"), *_division("Capo V bis", chapter), *_art(18)))
+    assert "gone" not in parts[0]
+    # l.p. 10/2001: the article after the repealed chapter is number 14.1, so article 14 is missing too
+    _, parts, _, _ = trento.read_text(_page(*_art(1), *_division("Capo II", chapter), *_art("14.1")))
+    assert parts[0]["gone"] == [[1, 15, chapter]]
+    # l.p. 25/1980: a page with no article does not show which ones stand
+    law = ("Legge abrogata dall'art. 64 della l.p. 8 luglio 1996, n. 4, tranne che per gli articoli 11, 12 e 13, successivamente abrogati dall'art. 6 della "
+           "l.p. 19 febbraio 2002, n. 1.")
+    _, parts, notes, _ = trento.read_text(_page(("Titoloatto", "Disciplina"), ("NoteArtStandard", law)))
+    assert notes == [law] and "gone" not in parts[0]
+
+
+def test_trento_parts_of_a_table_are_no_chapters_of_the_law():
+    # l.p. 4/1994, table B: the note under "Parte I" is on the table
+    note = "Tabella sostitutiva dell'art. 27 della l.p. 2 settembre 1978, n. 35."
+    _, parts, _, _ = trento.read_text(_page(*_art(40), ("Intesttabellasenzarubrica", "Tabella B"), ("Intestparte", "Parte I"), ("Rubricaparte", "omissis"), ("NoteArtStandard", note)))
+    assert [p["name"] for p in parts] == ["", "Tabella B"] and parts[1]["articles"][0]["notes"] == [note]
+
+
 @pytest.mark.parametrize("note", [
     # l.p. 21/1987: the repeal waits for an event
     "L'art. 119 e allegato B, lettera k) della legge provinciale sulla scuola hanno abrogato questa legge - fatta eccezione per gli articoli 9 e 15 - a decorrere dal "

@@ -1969,6 +1969,53 @@ def test_of_two_acts_that_repealed_what_is_missing_at_one_place_none_is_named(mo
     assert RF.own_clause(f) and RF.own_clause(dict(f, citing=law)) and not RF.own_clause(dict(f, citing=_TN + "1993-02-01;3"))
 
 
+_10_1993 = ("Legge abrogata dall'art. 55 della legge provinciale sulla tutela della salute (per alcune disposizioni transitorie connesse all'abrogazione vedi "
+            "l'art. 56 della medesima legge); ")
+_54_QUATER = ("il solo art. 54 quater, eccettuato da quest'abrogazione, \u00e8 stato successivamente abrogato dall'art. 44 della l.p. 22 aprile 2014, n. 1 (per "
+              "una disposizione transitoria connessa a quest'ultima abrogazione vedi l'art. 56, comma 3 sexies della legge provinciale sulla tutela della salute).")
+
+
+def test_the_article_that_a_repeal_had_kept_has_its_own_words_in_the_note(monkeypatch):
+    # l.p. 10/1993: l.p. 16/2010 repealed the law, and l.p. 1/2014 its article 54 quater
+    set_up(monkeypatch)
+    key = _TN + "1993-04-01;10"
+    law = RI.act_of({**_act([], status="repealed", key=key), "status_note": _10_1993 + _54_QUATER, "date": "1993-04-01", "number": "10"})
+    monkeypatch.setattr(RR.R, "IX", {"acts": {key: law}, "by_dn": {}, "by_kyn": {}, "src": {}})
+    monkeypatch.setattr(RR, "REG", {"acts": {key: law}, "dn": {("provincia.trento", "1993-04-01", "10"): key}, "yn": {}})
+    t = "articolo 54 quater della legge provinciale 1 aprile 1993, n. 10 e articolo 54 della legge provinciale 1 aprile 1993, n. 10"
+    ctx = RR.R.Ctx({"key": _TN + "2012-12-12;25", "date": "2012-12-12", "status": "live"}, 0, {"n": "Art. 1", "h": "", "c": [{"n": "1.", "t": t}]}, set())
+    refs = RR.R.extract(ctx, 0, t, [])
+    said = [RR.R.check({**r, "_t": t}, ctx) for r in (*refs, {**refs[0], "d": None})]
+    assert said == [("act-repealed", _54_QUATER), *[("act-repealed", _10_1993 + _54_QUATER)] * 2]
+    assert RF.note_regions()[_54_QUATER] == "provincia.trento"
+
+
+@pytest.mark.parametrize("citing, article, comma, detail, own", [
+    # the law that repealed put its transitional rule into another one: l.p. 1/2014 into l.p. 16/2010, art. 56; the index cuts the second note
+    ("2010-07-23;16", "Art. 56", "3 sexies.", _54_QUATER, True), ("2010-07-23;16", "Art. 56", "3 septies.", _54_QUATER, False),
+    ("2010-07-23;16", "Art. 56", "3 septies.", "Articoli abrogati dall'art. 41 della l.p. 22 aprile 2014, n. 1; per una disposizione transitoria connessa "
+     "all'abrogazione vedi l'art. 56, comma 3 septies della ", True),
+    # two laws repealed l.p. 35/1978 together, and the second has the rule
+    ("2010-07-30;17", "Art. 71", "3.", "Legge abrogata dal combinato disposto dell'art. 38 della l.p. 13 dicembre 1999, n. 6 e dell'art. 71, comma 2 della "
+     "l.p. 30 luglio 2010, n. 17 (per una disposizione transitoria connessa vedi lo stesso art. 71, comma 3).", True),
+    ("1999-12-13;6", "Art. 71", "3.", "Legge abrogata dal combinato disposto dell'art. 38 della l.p. 13 dicembre 1999, n. 6 e dell'art. 71, comma 2 della "
+     "l.p. 30 luglio 2010, n. 17 (per una disposizione transitoria connessa vedi lo stesso art. 71, comma 3).", False),
+    # another law's article of that number (l.p. 8/1992)
+    ("2010-07-23;16", "Art. 13", "1.", "Legge abrogata dall'art. 14 della l.p. 22 aprile 2014, n. 1; per una disposizione transitoria connessa all'abrogazione "
+     "vedi l'art. 13, comma 1 della l.p. 30 luglio 2010, n. 17.", False)])
+def test_the_place_that_the_note_names_for_the_transitional_rule_is_no_fault(citing, article, comma, detail, own, monkeypatch):
+    acts = {_TN + x: types.SimpleNamespace(date=x[:10], title="Disciplina") for x in ("1999-12-13;6", "2010-07-23;16", "2010-07-30;17", "2014-04-22;1")}
+    monkeypatch.setattr(RF.F.refs, "IX", {"acts": acts}, raising=False)
+    monkeypatch.setattr(RR, "REG", {"acts": dict.fromkeys(acts), "dn": {("provincia.trento", x[:10], x[11:]): k for k in acts for x in [k[len(_TN):]]},
+                                    "yn": {}, "short": {"legge provinciale sulla tutela della salute": _TN + "2010-07-23;16"}})
+    monkeypatch.setattr(RF, "_TN_DECREES", {})
+    monkeypatch.setattr(RF, "_TN_TITLES", [])
+    monkeypatch.setattr(RF, "OWN_BY_CITING", {})
+    monkeypatch.setattr(RF.F, "REPEALER_HOOK", RF.repealer)
+    f = {"citing": _TN + citing, "target": _TN + "1978-09-02;35", "d": None, "article": article, "comma": comma, "art_e": "a1", "comma_e": "c1", "detail": detail}
+    assert RF.own_clause(f) is own
+
+
 def test_a_note_on_what_a_page_leaves_out_is_of_its_region(monkeypatch):
     # l.p. 2/1992: "L'art. 84 della l.p. 1 luglio 2011, n. 9 ha abrogato questa legge ...", and Piemonte has a law of that day and number too
     note = "L'art. 84 della l.p. 1 luglio 2011, n. 9 ha abrogato questa legge eccettuando dall'abrogazione, per\u00f2, gli articoli 38 e 41."
@@ -2106,16 +2153,20 @@ def test_a_number_in_a_repealed_title_is_in_doubt_where_a_page_shows_only_its_he
     assert [RR.R.check({**r, "_t": t}, ctx)[0] for r in RR.R.extract(ctx, 0, t, [])] == ["unknown", "article-repealed"]
 
 
-@pytest.mark.parametrize("gone, d, held", [
-    # l.p. 23/1993, art. 36: "... dell'articolo 26 della legge provinciale 1 febbraio 1993, n. 3 ...", then "del comma 2 dell'articolo 30"
-    ([[0, None, _ALL_BUT]], (30, 0, 0, 0), True), ([[3, 8, _CHAPTER]], (5, 0, 0, 0), True), ([[3, 8, _CHAPTER]], (5, 2, 0, 0), True),
-    ([[3, 8, _CHAPTER]], (30, 0, 0, 0), False), ([[3, None, _CHAPTER]], (2, 0, 0, 0), False)])
-def test_a_bare_number_may_be_an_article_that_the_page_of_a_named_law_leaves_out(gone, d, held, monkeypatch):
+@pytest.mark.parametrize("gone, d", [
+    # l.p. 23/1993, art. 36: "... dell'articolo 26 della legge provinciale 1 febbraio 1993, n. 3 ...", then "del comma 2 dell'articolo 30": its own
+    # article 30, on the agency "di cui alla presente legge", which l.p. 4/1994 repealed. L.p. 3/1993 was repealed but for some articles
+    ([[0, None, _ALL_BUT]], (30, 0, 0, 0)), ([[3, None, _CHAPTER]], (30, 0, 0, 0)), ([[3, 8, _CHAPTER]], (5, 2, 0, 0)),
+    # l.p. 23/1990, art. 39: "dei soggetti di cui all'articolo 2", its own too; of l.p. 10/2001, which it names, chapter II is gone (articles 2 to 14)
+    ([[3, 8, _CHAPTER]], (5, 0, 0, 0))])
+def test_a_bare_number_is_not_of_a_named_law_because_its_page_leaves_articles_out(gone, d, monkeypatch):
     key = "legge.provinciale.provincia.trento:1993-02-01;3"
     law = RI.act_of(_act([_art(3, ["1."]), _art("8", ["1."])], key=key, gone=gone))
     monkeypatch.setattr(RR.R, "IX", {"acts": {key: law}})
     ctx = types.SimpleNamespace(key="legge.provinciale.provincia.trento:1993-09-03;23", mentions=[(0, 10, key, "")])
-    assert RR.other_has(ctx, {"d": d, "comma": 2}) is held
+    before = RR.other_has(ctx, {"d": d, "comma": 2})
+    RR.choose_part(law, d, None)  # another law cites the article
+    assert [before, RR.other_has(ctx, {"d": d, "comma": 2})] == [False, False]
 
 
 def test_the_lean_table_of_a_law_holds_the_cited_articles_that_its_page_leaves_out():
