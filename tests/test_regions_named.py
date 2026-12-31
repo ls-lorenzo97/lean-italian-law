@@ -65,9 +65,26 @@ def test_the_act_an_article_belongs_to_is_not_named_a_second_time(read):
     ("leggi 28 febbraio 1985, n. 47 (Condono edilizio, n. 5), e 7 agosto 1990, n. 241",
      [(L47, "leggi 28 febbraio 1985, n. 47"), (L241, "7 agosto 1990, n. 241")]),
     ("leggi 28 febbraio 1985, n. 47 \u00abNorme\u00bb; 7 agosto 1990, n. 241", [(L47, "leggi 28 febbraio 1985, n. 47"), (L241, "7 agosto 1990, n. 241")]),
-    ("l.r. 17/1950 e 3/2009", [(LR17, "l.r. 17/1950"), (LR3, "3/2009")])])
+    ("l.r. 17/1950 e 3/2009", [(LR17, "l.r. 17/1950"), (LR3, "3/2009")]),
+    ("leggi 28/2/1985, n. 47 e 241/90", [(L47, "leggi 28/2/1985, n. 47"), (L241, "241/90")])])
 def test_each_act_of_a_list_is_named_by_its_own_number(words, acts, read):
     assert read(f"Sono fatte salve le {words}, nonch\u00e9 5 regolamenti.") == [(act, "text-act", said) for act, said in acts]
+
+
+@pytest.mark.parametrize("words, act", [
+    # l.r. Calabria 31/1975, art. 19: "di cui all'art. 112 del decreto legislativo 25/2/1995, n. 77"
+    ("legge 28/2/1985, n. 47", L47), ("L. 28-2-85, n. 47", L47), ("legge 28. 02. 1985 n. 47", L47), ("legge n. 47 del 28/2/1985", L47),
+    ("legge n. 47 del 28 febbraio 1985", L47), ("legge 47/85", L47), ("L. n. 241/90", L241), ("legge 241 del 1990", L241),
+    ("d.lgs. 23.6.2011, n. 118", D118), ("legge n. n. 241/1990", L241),
+    ("L.R. 21/ 6/ 1950, n. 17", LR17), ("l.r. n. 17 del 21.6.1950", LR17), ("legge regionale 3 del 2009", LR3)])
+def test_a_date_in_figures_and_a_short_year_name_an_act_too(words, act, read):
+    assert read(f"Si applicano le procedure di cui alla {words} e successive modificazioni.") == [(act, "text-act", words)]
+    assert read(f"Resta fermo l'articolo 5 della {words}.", every=True) == [(act, "text", "5")]
+
+
+def test_figures_that_are_no_date_name_no_act(read):
+    for words in ("L. 241.90", "legge 12/47/85", "L. 47 del bilancio", "legge n. 47/8"):
+        assert read(f"Si applicano le procedure di cui alla {words} e successive modificazioni.") in ([], [(OUT, "text-act", words)]), words
 
 
 def test_a_number_after_a_list_that_names_no_act_ends_it(read):
