@@ -487,7 +487,7 @@ def bracketed(art: dict) -> list:
             depth += {"[": 1, "]": -1}.get(sign, 0)
         if start is None:
             continue
-        if t.endswith("]"):
+        if t.rstrip(" .;,").endswith("]"):  # "... le imprese] .": l.r. 33/1988, art. 11
             end = i
         if end is not None and (depth <= 0 or i + 1 == len(out)):  # with a bracket too many, "[[", one stays open
             out[start:end + 1] = [True] * (end + 1 - start)

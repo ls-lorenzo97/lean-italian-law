@@ -342,3 +342,23 @@ def test_the_day_alone_of_a_law_of_a_region(last):
     reg = dict(region="lazio", kind="legge.regionale")
     assert last(past + USE.format("della citata legge regionale 11 agosto 2014"), **reg) == LR16
     assert last(past + USE.format("della citata legge regionale 12 agosto 2014"), **reg) == NONE
+
+
+# --- an article "as amended by this law" is of the law that is amended ---
+
+@pytest.mark.parametrize("words", [
+    # l.r. Umbria 5/2014, art. 23; l.p. Bolzano 9/1989; l.r. Umbria 3/2021, art. 20; l.r. Toscana 66/2011
+    ", comma 1, come modificato dall'articolo 16 della presente legge,", ", come da ultimo sostituito dalla presente legge,",
+    ", così come inserito dall'articolo 3, comma 2, della presente legge,", " come modificato dalla presente legge,",
+    ", come introdotto dal presente articolo,", ", come modificato dal comma 1 del presente articolo,", ", come modificato dal precedente articolo 16,",
+    ", nel testo modificato dalla presente legge,"])
+def test_an_article_amended_by_this_law_is_of_another_law(words, last):
+    past = "La quota prevista dalla legge 7 agosto 1990, n. 241, spetta a tutti. "
+    assert last(past + f"Si applica l'articolo 21{words} in quanto compatibile.") == NONE
+
+
+@pytest.mark.parametrize("words", [
+    ", come previsto dalla presente legge,", ", commi 1 e 2, della presente legge,", ", come definito dal presente articolo,", " e dalla presente legge",
+    ". Come modificato dalla presente legge, il termine scade"])
+def test_an_article_of_this_law_stays_its_own(words, last):
+    assert last(f"Si applica l'articolo 21{words} in quanto compatibile.") not in (NONE, None)

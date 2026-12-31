@@ -19,6 +19,9 @@ D152, D42, D114 = "decreto.legislativo:2006-04-03;152", "decreto.legislativo:200
 D22, L241 = "decreto.legislativo:1997-02-05;22", "legge:1990-08-07;241"
 LR16, LR5, LR4 = (f"legge.regionale.lazio:{x}" for x in ("2014-08-11;16", "2012-03-22;5", "2014-03-19;4"))
 RR3 = "regolamento.regionale.lazio:2010-05-24;3"
+CDS, CPP = "decreto.legislativo:1992-04-30;285", "decreto.del.presidente.della.repubblica:1988-09-22;447"
+TULPS26 = "regio.decreto:1926-11-06;1848"
+TULPS, DL745, L400 = "regio.decreto:1931-06-18;773", "decreto.legge:1970-10-26;745", "legge:1988-08-23;400"
 OUT = R.OUTSIDE
 
 
@@ -26,10 +29,10 @@ def act(key, numbers=range(1, 300)):
     kind, rest = key.split(":")
     date, number = rest.split(";")
     arts = {(n, 0, 0, 0): (False, {(c, 1): (False, "") for c in range(1, 20)}, "", {}) for n in numbers}
-    return ixm.Act(kind, date, number, "", "live", "", [("", arts, len(arts), 0)])
+    return ixm.Act(kind, date, number, "Nuovo codice della strada." if key == CDS else "", "live", "", [("", arts, len(arts), 0)])
 
 
-ACTS = {k: act(k) for k in (D152, D42, D114, D22, L241, LR16, LR5, LR4, RR3)}
+ACTS = {k: act(k) for k in (D152, D42, D114, D22, L241, LR16, LR5, LR4, RR3, CDS, CPP, TULPS, TULPS26, DL745, L400)}
 
 
 @pytest.fixture
@@ -43,7 +46,7 @@ def read(tmp_path, monkeypatch):
             yn.setdefault(("lazio", a.date[:4], a.number), []).append(k)
     monkeypatch.setattr(RR, "REG", {"acts": {}, "dn": dn, "yn": yn, **RI.regulations({RR3: ACTS[RR3]})})
 
-    def one(*articles, region="lazio", date="2022-02-02", kind="regolamento.regionale", every=False, annex=(), links={}):
+    def one(*articles, region="lazio", date="2022-02-02", kind="regolamento.regionale", every=False, annex=(), links={}, title="Norme"):
         key = f"{kind}.{region}:{date};7" if region else f"{kind}:{date};7"
         own = act(key, range(1, len(articles) + 1))
         own = own._replace(parts=[*own.parts, ("Allegato A", *own.parts[0][1:])]) if annex else own
@@ -53,7 +56,7 @@ def read(tmp_path, monkeypatch):
             {"n": str(j), "e": f"art_{i}__com_{j}", "t": t, "r": links.get(t, [])} for j, t in enumerate([x] if isinstance(x, str) else x, 1)]}
             for i, x in enumerate(texts, 1)]} for name, texts in (("", articles), ("Allegato A", annex)) if texts]
         with gzip.open(tmp_path / "w.jsonl.gz", "wt", encoding="utf-8") as f:
-            f.write(json.dumps({"key": key, "kind": kind, "date": date, "number": "7", "title": "Norme", "status": "live",
+            f.write(json.dumps({"key": key, "kind": kind, "date": date, "number": "7", "title": title, "status": "live",
                                 "parts": parts}) + "\n")
         (tmp_path / "refs").mkdir(exist_ok=True)
         R.process((str(tmp_path / "w.jsonl.gz"), str(tmp_path / "refs" / "w.jsonl.gz")))
@@ -230,3 +233,138 @@ def test_an_act_that_is_not_held_keeps_its_name_too(read):
 def test_a_law_of_the_state_gives_names_too(read):
     words = "Al decreto legislativo 3 aprile 2006, n. 152, di seguito denominato \u00abdecreto\u00bb, si applicano le norme seguenti."
     assert read(words, USE.format("del decreto"), region=None, kind="legge")[-1] == (2, 21, D152)
+
+
+DPR = {"region": None, "kind": "decreto.del.presidente.della.repubblica"}
+
+
+@pytest.mark.parametrize("title, name, key", [
+    # d.P.R. 177/1988; d.P.R. 172/1954; d.m. 373/1990; d.P.R. 916/1958; d.P.R. 1269/1971; r.d. 1101/1939; d.P.R. 207/2010
+    ("Approvazione del regolamento di esecuzione della legge 7 agosto 1990, n. 241, sulla disciplina della cooperazione.", "della legge", L241),
+    ("Approvazione delle norme di esecuzione del titolo I della legge 7 agosto 1990, n. 241, sull'assicurazione dei crediti.", "della legge", L241),
+    ("Regolamento recante disposizioni applicative della legge 7 agosto 1990, n. 241, in materia di industria.", "della legge", L241),
+    ("Disposizioni di attuazione e di coordinamento della legge 7 agosto 1990, n. 241, concernente la costituzione.", "della legge", L241),
+    ("Norme per l'esecuzione dell'art. 16 del decreto-legge 26 ottobre 1970, n. 745, convertito in legge.", "del decreto-legge", DL745),
+    ("Approvazione del regolamento per l'applicazione del decreto-legge 26 ottobre 1970, n. 745, che reca provvedimenti.", "del decreto-legge", DL745),
+    ("Regolamento di esecuzione ed attuazione del decreto legislativo 5 febbraio 1997, n. 22, recante \u00abCodice dei rifiuti\u00bb.", "del decreto legislativo", D22),
+    # d.P.R. 495/1992; r.d. 635/1940
+    ("Regolamento di esecuzione e di attuazione del nuovo codice della strada.", "del codice", CDS),
+    ("Approvazione del regolamento per l'esecuzione del testo unico 18 giugno 1931-IX, n. 773, delle leggi di pubblica sicurezza.", "del testo unico", TULPS),
+])
+def test_a_regulation_calls_the_act_that_it_carries_out_by_its_kind(read, title, name, key):
+    assert read(USE.format(name), title=title, **DPR) == [(1, 21, key)]
+
+
+def test_the_transitional_rules_of_a_code_call_it_the_code(read):
+    title = "Norme di attuazione, di coordinamento e transitorie del codice di procedura penale."  # d.lgs. 271/1989
+    assert read(USE.format("del codice"), title=title, region=None, kind="decreto.legislativo") == [(1, 21, CPP)]
+
+
+def test_the_rules_for_a_code_not_yet_in_force_mean_that_code(read):
+    title = "Regolamento per l'esecuzione del codice di procedura penale."  # d.m. 334/1989, made before 24 October 1989
+    said = USE.format("del codice"), USE.format("del codice di procedura penale")
+    assert read(*said, title=title, region=None, kind="decreto", date="1989-09-30") == [(1, 21, CPP), (2, 21, CPP)]
+
+
+def test_a_regulation_of_a_region_calls_the_law_that_it_carries_out_the_law(read):
+    title = "Regolamento di attuazione della legge regionale 11 agosto 2014, n. 16 (Norme in materia di cooperative)."
+    assert read(USE.format("della legge"), USE.format("della legge regionale"), title=title) == [(1, 21, LR16), (2, 21, LR16)]
+
+
+@pytest.mark.parametrize("title, name, kind", [
+    # the title names two laws; a law that only gives the power to make the act; the law that delegates the Government (d.lgs. 150/2022);
+    # an act that amends the regulation; a title with no act that can be called so
+    ("Regolamento di esecuzione della legge 7 agosto 1990, n. 241, e della legge 23 agosto 1988, n. 400.", "della legge", "decreto.del.presidente.della.repubblica"),
+    ("Regolamento di organizzazione, ai sensi dell'articolo 17 della legge 23 agosto 1988, n. 400.", "della legge", "decreto.del.presidente.della.repubblica"),
+    ("Attuazione della legge 7 agosto 1990, n. 241, recante delega al Governo per l'efficienza del processo.", "della legge", "decreto.legislativo"),
+    ("Modificazioni al regolamento di esecuzione della legge 7 agosto 1990, n. 241.", "della legge", "decreto.del.presidente.della.repubblica"),
+    ("Regolamento di attuazione della direttiva 2009/138/CE in materia di accesso alle attivita'.", "della legge", "decreto.del.presidente.della.repubblica"),
+    ("Regolamento di esecuzione della legge 7 agosto 1990, n. 241.", "della legge di stabilita'", "decreto.del.presidente.della.repubblica"),
+    # a law and a decree-law have many subjects: d.l. 45/1996; and a law may only change what it names
+    ("Disposizioni urgenti per i centri urbani e per l'esecuzione della legge 7 agosto 1990, n. 241.", "della legge", "decreto.legge"),
+    ("Disposizioni urgenti per l'attuazione del nuovo codice della strada.", "del codice", "legge"),
+])
+def test_a_title_that_does_not_say_which_act_is_carried_out_gives_no_name(read, title, name, kind):
+    assert [x[2] for x in read(USE.format(name), title=title, region=None, kind=kind)] == [R.UNRES]
+
+
+@pytest.mark.parametrize("title, name, key", [
+    # r.d. 635/1940 says "l'articolo 17-ter della legge" of the testo unico; d.P.R. 207/2010 says "del codice" of the decree that has the code
+    ("Approvazione del regolamento per l'esecuzione del testo unico 18 giugno 1931-IX, n. 773, delle leggi di pubblica sicurezza.", "della legge", TULPS),
+    ("Regolamento di esecuzione ed attuazione del decreto legislativo 30 aprile 1992, n. 285.", "del codice", CDS),
+    # d.P.R. 394/1999: the testo unico is named by its subject, and the decree stands after it
+    ("Regolamento recante norme di attuazione del testo unico delle norme sui rifiuti e sulla tutela dell'ambiente, a norma dell'articolo 1, comma 6, "
+     "del decreto legislativo 5 febbraio 1997, n. 22.", "del testo unico", D22),
+])
+def test_the_act_that_is_carried_out_has_the_names_of_what_it_is(read, title, name, key):
+    assert read(USE.format(name), title=title, **DPR) == [(1, 21, key)]
+
+
+@pytest.mark.parametrize("said", ["del citato testo unico", "del medesimo testo unico", "del testo unico medesimo"])
+def test_an_act_does_not_call_itself_the_one_cited(read, said):
+    # d.lgs. 173/2024, art. 69-vicies: "ai sensi dell'articolo 346, comma 5, del citato testo unico", which is another one
+    rows = read([f"Si applica l'articolo 2, comma 1, {said}."], "Il responsabile e' nominato.", region=None, kind="decreto.legislativo",
+                title="Testo unico delle sanzioni tributarie.")
+    assert rows == [(1, 2, "@unresolved")]
+
+
+def test_the_act_that_speaks_can_have_a_name_too(read):
+    # d.lgs. 36/2023, art. 1, comma 2
+    first = "Le regole del presente decreto, di seguito denominato \u00abcodice\u00bb, assicurano la concorrenza."
+    rows = read([first, "Si applica l'articolo 2, comma 1, del codice."], "Il responsabile e' nominato.", region=None, kind="decreto.legislativo")
+    assert rows == [(1, 2, "decreto.legislativo:2022-02-02;7")]
+
+
+def test_a_code_that_says_it_is_called_the_code_is_the_same_code(read):
+    # d.lgs. 36/2023, art. 1: the words before the name do not say which act it is, and the title does
+    first = "E' approvato il codice dei contratti pubblici, di seguito denominato \u00abcodice\u00bb, che attua la delega."
+    rows = read([first, "Si applica l'articolo 2, comma 1, del codice."], "Il responsabile e' nominato.", region=None, kind="decreto.legislativo",
+                title="Codice dei contratti pubblici in attuazione della legge 23 agosto 1988, n. 400.")
+    assert rows == [(1, 2, "decreto.legislativo:2022-02-02;7")]
+
+
+def test_the_act_that_a_title_names_is_not_one_made_later(read):
+    # r.d. 62/1929 carries out the testo unico of 1926, not the one of 1931 that has its name today
+    title = "Approvazione del regolamento per l'esecuzione del testo unico delle leggi di pubblica sicurezza, {}."
+    old = read(USE.format("della legge"), title=title.format("6 novembre 1926, n. 1848"), region=None, kind="regio.decreto", date="1929-01-21")
+    assert old == [(1, 21, TULPS26)]
+    assert read(USE.format("della legge"), title=title.format("9 novembre 1926"), region=None, kind="regio.decreto", date="1929-01-21") == [(1, 21, R.UNRES)]
+
+
+def test_a_list_that_gives_the_name_after_the_word_per(read):
+    # d.P.R. 198/2000, art. 1: the law amended, not the one that the title names
+    said = 'Ai sensi del presente regolamento si intendono:\n\na)\n\nper "legge" la legge 23 agosto 1988, n. 400, e successive modificazioni;\n\nb) per "Ministro" il Ministro.'
+    title = "Regolamento recante norme di coordinamento e di attuazione del capo I della legge 7 agosto 1990, n. 241, concernente il giudice di pace."
+    assert read(["Il regolamento attua la legge.", said], USE.format("della legge"), title=title, **DPR)[-1] == (2, 21, L400)
+
+
+def test_a_code_calls_itself_the_code(read):
+    # d.lgs. 36/2023, allegato I.2: "ai sensi dell'articolo 15, comma 6, del codice"
+    said = "La stazione appaltante provvede ai sensi dell'articolo 2, comma 1, {}."
+    rows = read(said.format("del codice"), "Il responsabile e' nominato.", annex=[said.format("del codice")], region=None, kind="decreto.legislativo",
+                date="2023-03-31", title="Codice dei contratti pubblici in attuazione dell'articolo 1 della legge 23 agosto 1988, n. 400.")
+    assert rows == [(1, 2, "decreto.legislativo:2023-03-31;7")] * 2
+    rows = read(said.format("del codice"), "Il responsabile e' nominato.", region=None, kind="decreto.legislativo", title="Disposizioni correttive del codice.")
+    assert [x[2] for x in rows] == [R.UNRES]
+
+
+def test_a_law_of_a_region_has_many_subjects_too(read):
+    title = "Norme sulla ripartizione delle funzioni amministrative, in attuazione dell'articolo 3 della legge 7 agosto 1990, n. 241."
+    assert read(USE.format("della legge"), title=title, kind="legge.regionale") == [(1, 21, R.UNRES)]
+
+
+def test_the_law_that_the_title_says_was_changed_is_not_another_law_carried_out(read):
+    # d.P.R. 86/1991; r.d. 289/1930
+    for more in ("recante norme di modifica ed integrative della legge 23 agosto 1988, n. 400, sui comitati", "e per il coordinamento di essa con le altre leggi dello Stato"):
+        assert read(USE.format("della legge"), title=f"Regolamento di attuazione della legge 7 agosto 1990, n. 241, {more}.", **DPR) == [(1, 21, L241)]
+
+
+def test_the_name_from_the_title_yields_to_the_words_of_the_act(read):
+    title = "Regolamento di esecuzione della legge 7 agosto 1990, n. 241."
+    said = "Per l'attuazione della legge 23 agosto 1988, n. 400, di seguito denominata legge, il Ministro provvede."
+    assert read([USE.format("della legge"), said, USE.format("della legge")], title=title, **DPR) == [(1, 21, L241), (1, 21, L400)]
+    # another law named before in the same comma: "la legge" may be that one
+    assert [x for x in read("Resta ferma la legge 23 agosto 1988, n. 400. " + USE.format("della legge"), title=title, **DPR) if x[1] == 21] == [(1, 21, R.UNRES)]
+    # words written into another act
+    quoted = "All'articolo 3 della legge 23 agosto 1988, n. 400, e' aggiunto il seguente comma: \u00abSi applica l'articolo 21 della legge.\u00bb"
+    assert [x[2] for x in read(quoted, title=title, **DPR) if x[1] == 21] == [R.UNRES]

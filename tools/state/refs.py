@@ -189,6 +189,10 @@ def of_1988(ctx, t: str, s: int) -> bool:
     d = tuple(ctx.art.get("d") or ())
     if ctx.key in WITH_CPP or d in FOR_CPP.get(ctx.key, ()):
         return True
+    title = ctx.act.get("title") or ""
+    rules = shortnames.CARRIES.search(title)
+    if rules and _CPP_NAME.match(title, rules.end()) and ctx.act.get("date", "") >= CPP.split(":")[1][:10]:
+        return True  # "Regolamento per l'esecuzione del codice di procedura penale" of 30 September 1989
     said = cpp_by_number(t, s)
     return said == CPP or not said and (put_in_later(ctx, t, s, CPP_IN_FORCE) or any(
         cpp_by_number(x, m.start()) == CPP for x in ctx.texts or [t] for m in _CPP_NAME.finditer(x)))
@@ -1003,6 +1007,14 @@ _LETTER_E = re.compile(r"\blett(?:er[ae]|\.)\s*(?:[a-z]\s*,\s*)*[eo]\s*$", re.I)
 _SHORT_NAME = re.compile(r"(?<![\w'\u2019])(?=[dlr]\s?\.|dlgs\b|dpr\b)", re.I)
 
 
+# "l'articolo 20, comma 1, come modificato dall'articolo 16 della presente legge": of the law that this one amends, and the words do not
+# always say which that is
+_BY_THIS_ACT = re.compile(
+    r"\s*,?\s*(?:(?:cos[ìi]['\u2019]?\s+)?come|nel\s+testo)\s+(?:(?:da\s+ultimo|ultimamente|gi[àa]|cos[ìi]|ulteriormente|rispettivamente)\s+)*"
+    r"(?:modificat|sostituit|introdott|inserit|aggiunt|integrat|novellat|riformulat)\w+\s+(?:(?:e|o|ed)\s+\w+\s+)?"
+    r"(?:da[il]?|dalla|dallo|dalle|dagli|dall['\u2019]|con)\s*(?:[^.;:]{0,60}?\bpresent[ei]\b|precedent[ei]\s+(?:articol|comm)[oi]\b)", re.I)
+
+
 def target_after(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
     """The act a citation ending at pos belongs to: (key, how, gap, where the words that name the act stand)."""
     window = cite._window(t, pos)
@@ -1041,6 +1053,8 @@ def target_after(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
             return UNRES, ("actish", window[q:q + 60]), gap, None
         if _DATED.match(window, q):
             return UNRES, ("actish", window[q:q + 60]), gap, None
+        if _BY_THIS_ACT.match(window, q):
+            return UNRES, ("amended here", ""), gap, None
     elif len(window) == 240:
         return UNRES, ("long", ""), gap, None
     return SELF, ("bare", ""), gap, None
@@ -1486,7 +1500,13 @@ _STUB = re.compile(r"\b(?:COMMA|COMMI|NUMERO|LETTERA|PERIODO|ALINEA|CAPOVERSO|PU
 
 def short_names(act: dict) -> shortnames.Names:
     """The short names that the act gives to others ("di seguito denominata legge"), and where."""
-    names = shortnames.Names()
+    names = shortnames.Names(act["key"])
+    title = act.get("title") or ""
+    if act["parts"]:
+        ctx = Ctx(act, 0, {"c": []}, set())
+        ctx.texts = [title]
+        names.title(title, act["key"].split(":")[0], lambda t, w: act_at(t, w, [], ctx, 0),
+                    lambda key: IX["acts"][key].title if key in IX["acts"] else "")
     for pi, part in enumerate(act["parts"]):
         for ai, art in enumerate(part["articles"]):
             commi = [c for c in art["c"] if not c.get("note") and not c.get("x")]
