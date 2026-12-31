@@ -512,6 +512,13 @@ def test_an_article_the_act_never_had_is_missing_from_its_texts(tmp_path, monkey
     assert [(f["result"], f["target_part"], f["unplaced"]) for f in found] == [("article-missing", None, "missing")]
 
 
+def test_a_number_with_a_point_is_a_point_of_the_article_the_act_has(tmp_path, monkeypatch, capsys):
+    # d.P.R. 503/1996, art. 19, comma 5: "art. 7.2 del decreto del Ministro dei lavori pubblici 14 giugno 1989, n. 236", whose articles have points
+    found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", [
+        ("1.", "Si applica l'articolo 1.2 della legge 1 gennaio 1990, n. 9."), ("2.", "Si applica l'articolo 9.2 della legge 1 gennaio 1990, n. 9.")])])])
+    assert [(f["result"], f["comma"]) for f in found] == [("article-missing", "2.")]
+
+
 @pytest.mark.parametrize("status", ["repealed", "lapsed", "repeal-listed"])
 def test_the_article_is_placed_whichever_status_stops_the_tools_at_the_act(status, tmp_path, monkeypatch, capsys):
     found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", [("1.", "Si applica l'articolo 5 della legge 3 marzo 1980, n. 6.")])])],

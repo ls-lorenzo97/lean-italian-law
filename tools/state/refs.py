@@ -74,6 +74,8 @@ sys.path.insert(0, HERE)
 import cite  # noqa: E402
 import index as ixm  # noqa: E402
 import refkey  # noqa: E402
+import shortnames  # noqa: E402
+import spellings  # noqa: E402
 import statutes  # noqa: E402
 from actref import parse_act, _ACT, _from_match  # noqa: E402
 from desig import COMMA_NUM, LATIN, comma_place, next_comma, parse_comma, parse_desig  # noqa: E402
@@ -473,6 +475,9 @@ class Ctx:
         self.texts = None  # the article's commi, cleaned, once read
         self.marked = {}  # each of them -> the same with Normattiva's "((...))", which clean blanks
         self.within = set()  # those that begin inside a mark
+        self.names = None  # the short names that the act gives to others (shortnames.Names)
+        self.place = (part, 0)  # where the article stands in the act
+        self.quoted = {}  # comma index -> where it speaks for another act, between quotation marks
 
     def clean(self, raws: list) -> list:
         """The article's commi, cleaned."""
@@ -715,6 +720,13 @@ def coded_links(t: str, tags: list, ctx) -> list:
 
 def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
     """The act named at word start w: (key, how, end) or None when no act starts here."""
+    r = _act_at_word(t, w, tags, ctx, ci)
+    if ctx.names and (r is None or (r[0], r[1][0]) in ((UNRES, "anaphora"), (OUTSIDE, "named"))) and not any(a <= w < b for a, b in ctx.quoted.get(ci, ())):
+        return ctx.names.at((*ctx.place, ci), t, w) or r  # "della legge", where the act calls one so
+    return r
+
+
+def _act_at_word(t: str, w: int, tags: list, ctx: Ctx, ci: int):
     for ti, (s, e, h) in enumerate(tags):
         if w <= s <= w + 40 and _PREP_ONLY.match(t[w:s]):
             key, frag, info = href_act(h)
@@ -806,7 +818,9 @@ def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
                 return (aid_key or OUTSIDE), ("text", aid.key), a.end()
             if not _TEXT_NAME.match(t, lk.end()):  # "le norme recate dal regolamento di cui al decreto ...": its act is further on
                 break
-    return None
+    r = spellings.act_at(t, w, int((ctx.act.get("date") or ctx.key.split(":")[1])[:4]), IX, resolve_key)
+    # "del testo unico 31 agosto 1933, n. 1592", "della legge n. 833/78"; with no such act a link may still say which
+    return r and ((r[0], ("text", r[1]), r[2]) if r[0] else (UNRES, ("actish", r[1]), r[2]))
 
 
 _DATED = re.compile(r"\s*(?:\w+['\u2019]?\s*){1,4}?\d{1,2}[°º]?\s+(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|"
@@ -837,7 +851,7 @@ def target_after(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
     q = qualifiers_end(window)
     for s in _SHORT_NAME.finditer(window, 0, q):  # "art. 9, D.P.R. 11 febbraio 1961, n. 249": no letters of a comma, a name
         found = act_at(t, pos + s.start(), [], ctx, ci)
-        if found and found[1][0] == "text":
+        if found and found[1][0] in ("text", "actish"):
             q = s.start()
             break
     gap = window[:q]
@@ -856,7 +870,7 @@ def target_after(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
                 # "dell'art. 30, comma 2, nonche' alla legge 7 agosto 1990, n. 253": a new item, the
                 # article belongs to the act before
                 return UNRES, ("chain", how), gap, None
-            if how[0] in ("text", "tag+text") and _ENDS_AND.search(gap) and not _LETTER_E.search(gap):
+            if how[0] in ("text", "tag+text", "name") and _ENDS_AND.search(gap) and not _LETTER_E.search(gap):
                 # "ai sensi del citato articolo 1 e della legge 22 ottobre 1971, n. 865": the law is a second
                 # thing cited, and the article is of the act before it. A link on the law is the law's own
                 return UNRES, ("chain", how), gap, None
@@ -1173,7 +1187,7 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
                     pass  # an annex, a treaty, a vague act: the link does not decide
                 elif c["key"] == SELF and key == ctx.key:
                     c["how"] = ("tag+text", c["how"][0])
-                elif c["how"][0] in ("text", "tag", "tag+text", "named"):
+                elif c["how"][0] in ("text", "tag", "tag+text", "named", "name"):
                     # the words name the act right after the number; a link that runs over
                     # other words ("legge ..., n. 77, all'articolo 78") does not override them
                     c["how"] = ("words>tag", f"{c['how'][0]} vs {info}")
@@ -1310,6 +1324,23 @@ def own_has(ctx: Ctx, d) -> bool:
 
 # "4) NUMERO ABROGATO DALLA L. COSTITUZIONALE 26 GENNAIO 2026, N. 1": what Normattiva prints for words that are gone
 _STUB = re.compile(r"\b(?:COMMA|COMMI|NUMERO|LETTERA|PERIODO|ALINEA|CAPOVERSO|PUNTO|ARTICOLO)\s+(?:\S+\s+)?(?:ABROGAT|SOPPRESS)[OAIE]\b[^a-z]*")
+
+
+def short_names(act: dict) -> shortnames.Names:
+    """The short names that the act gives to others ("di seguito denominata legge"), and where."""
+    names = shortnames.Names()
+    for pi, part in enumerate(act["parts"]):
+        for ai, art in enumerate(part["articles"]):
+            commi = [c for c in art["c"] if not c.get("note") and not c.get("x")]
+            if not any(shortnames.TRIGGER.search(c["t"]) for c in commi):
+                continue
+            ctx = Ctx(act, pi, art, set())
+            texts = ctx.clean([c["t"] for c in commi])
+            quoted, carried = quotations(texts, [c.get("n") for c in commi])
+            for ci, c in enumerate(commi):
+                tags = coded_links(texts[ci], c["r"], ctx)
+                names.read((pi, ai, ci), texts[ci], lambda t, w: act_at(t, w, [x for x in tags if x[1] <= len(t)], ctx, ci), quoted[ci] + carried[ci])
+    return names
 
 
 def record_mentions(ctx: Ctx, ci: int, t: str, tags: list) -> None:
@@ -1687,6 +1718,8 @@ def missing_veto(ref: dict, ctx: Ctx, key: str, d) -> str:
         return "words and link disagree"
     if d[3] or re.match(r"\s*/\s*\d", t[e0:e0 + 4]):
         return "garbled number"  # "articolo 4428/11/031"
+    if d[2] and any(x[:2] == d[:2] and not x[2] for _, arts, *_ in IX["acts"][key].parts for x in arts):
+        return "point of the article"  # "art. 7.2 del decreto ... n. 236", whose article 7 has points 7.1 and 7.2
     if _SAME_ART.search(t, max(0, s0 - 20), s0):
         return "same article"
     if _NEW_ART.search(t, max(0, s0 - 40), s0) or _SHOWN.match(t, e0):
@@ -2294,6 +2327,7 @@ def process(job) -> tuple:
                     dk = resolve_key(md.group(1), md.group(2), None, md.group(3))
                     if dk:
                         mods.setdefault(ms.group(1), set()).add(dk)
+            given = short_names(act)
             for pi, part in enumerate(act["parts"]):
                 if pi > 0 and conversion:
                     continue  # the annex of a conversion law lists amendments to the decree
@@ -2304,7 +2338,7 @@ def process(job) -> tuple:
                     names = [p[0] for p in a.parts]
                     if part["name"] not in names[pi:pi + 1]:
                         ipart = names.index(part["name"]) if part["name"] in names else None
-                for art in part["articles"]:
+                for ai, art in enumerate(part["articles"]):
                     if art.get("x") or art.get("noart") or ipart is None:
                         continue
                     anum = re.sub(r"^art_", "", art.get("e") or "").split("__")[0].replace("-", "")
@@ -2312,7 +2346,8 @@ def process(job) -> tuple:
                     commi = [c for c in art["c"] if not c.get("note") and not c.get("x")]
                     texts = ctx.clean([c["t"] for c in commi])
                     quoted, carried = quotations(texts, [c.get("n") for c in commi])
-                    ctx.texts = texts
+                    ctx.texts, ctx.names, ctx.place = texts, given, (pi, ai)
+                    ctx.quoted = {ci: quoted[ci] + carried[ci] for ci in range(len(texts))}
                     links = [coded_links(texts[ci], c["r"], ctx) for ci, c in enumerate(commi)]
                     for ci, c in enumerate(commi):
                         record_mentions(ctx, ci, texts[ci], links[ci])

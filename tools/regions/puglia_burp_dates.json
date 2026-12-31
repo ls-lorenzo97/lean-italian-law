@@ -1349,6 +1349,15 @@
   "number": "36",
   "sha256": "93ead2659eb4ce750c253833bfe674abdbe058f0de3880eba9e889891f9d6a7f"
  },
+ "13561": {
+  "anno": "2020",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1449726/LR_31_2020.pdf/b6783142-81a3-af5f-a42e-b89ddf4a2a24?version=1.0&t=1623068311531",
+  "data": "24/12/2020",
+  "date": "2020-12-22",
+  "head": "LEGGE REGIONALE 22 dicembre 2020, n. 31",
+  "number": "31",
+  "sha256": "9ff53517f58f6357cbe7009e008f2324e1e8a8bfce1c716ef4b05975dc48ac77"
+ },
  "13562": {
   "anno": "2020",
   "burp": "https://burp.regione.puglia.it/documents/20135/1449726/LR_32_2020.pdf/94b6208e-b5d6-e3c7-b544-e805200c4833?version=1.0&t=1623068305791",
@@ -1690,6 +1699,15 @@
   "head": "REGOLAMENTO REGIONALE 22 novembre 2022 n. 11",
   "number": "11",
   "sha256": "309ce0bf7750a63d824e8a81aef65ee61ebcc596b84e926d6b0d86ffe2503bd0"
+ },
+ "13806": {
+  "anno": "2022",
+  "burp": "https://burp.regione.puglia.it/documents/20135/1993105/LR_29_2022.pdf/bdcc7506-9abb-3e23-19e4-5b57f3a5d413?version=1.0&t=1669918289272",
+  "data": "01/12/2022",
+  "date": "2022-11-30",
+  "head": "LEGGE REGIONALE 30 novembre 2022, n. 29",
+  "number": "29",
+  "sha256": "ec66a5dd14b9c7fad35e623ff220c48d4815105081e2f1870e87469f96ab01b4"
  },
  "13818": {
   "anno": "2022",

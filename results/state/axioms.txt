@@ -528,8 +528,11 @@
 'StateGen.Targets.DPCM425_1999_09_29.missing_exact' does not depend on any axioms
 'StateGen.Targets.DPCM425_1999_09_29.repealed_exact' does not depend on any axioms
 'StateGen.Targets.DPCM437_1999_10_22.p0_wf' does not depend on any axioms
+'StateGen.Targets.DPCM437_1999_10_22.t0_aligned' does not depend on any axioms
 'StateGen.Targets.DPCM437_1999_10_22.missing_exact' does not depend on any axioms
 'StateGen.Targets.DPCM437_1999_10_22.repealed_exact' does not depend on any axioms
+'StateGen.Targets.DPCM437_1999_10_22.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.DPCM437_1999_10_22.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DPCM152_2000_03_09.p0_wf' does not depend on any axioms
 'StateGen.Targets.DPCM152_2000_03_09.missing_exact' does not depend on any axioms
 'StateGen.Targets.DPCM152_2000_03_09.repealed_exact' does not depend on any axioms
@@ -1352,6 +1355,9 @@
 'StateGen.Targets.DPR26_1948_02_05.repealed_exact' does not depend on any axioms
 'StateGen.Targets.DPR26_1948_02_05.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.DPR26_1948_02_05.commaRepealed_exact' depends on axioms: [propext]
+'StateGen.Targets.DPR157_1948_02_18.p0_wf' does not depend on any axioms
+'StateGen.Targets.DPR157_1948_02_18.missing_exact' does not depend on any axioms
+'StateGen.Targets.DPR157_1948_02_18.repealed_exact' does not depend on any axioms
 'StateGen.Targets.DPR152_1948_02_21.p0_wf' does not depend on any axioms
 'StateGen.Targets.DPR152_1948_02_21.missing_exact' does not depend on any axioms
 'StateGen.Targets.DPR152_1948_02_21.repealed_exact' does not depend on any axioms
@@ -17094,6 +17100,10 @@
 'StateGen.Targets.DPR871_1969_10_30.p0_wf' does not depend on any axioms
 'StateGen.Targets.DPR871_1969_10_30.missing_exact' does not depend on any axioms
 'StateGen.Targets.DPR871_1969_10_30.repealed_exact' does not depend on any axioms
+'StateGen.Targets.DPR1236_1969_10_31.p0_wf' does not depend on any axioms
+'StateGen.Targets.DPR1236_1969_10_31.p1_wf' does not depend on any axioms
+'StateGen.Targets.DPR1236_1969_10_31.missing_exact' does not depend on any axioms
+'StateGen.Targets.DPR1236_1969_10_31.repealed_exact' does not depend on any axioms
 'StateGen.Targets.DPR1090_1969_11_13.p0_wf' does not depend on any axioms
 'StateGen.Targets.DPR1090_1969_11_13.missing_exact' does not depend on any axioms
 'StateGen.Targets.DPR1090_1969_11_13.repealed_exact' does not depend on any axioms
@@ -34765,7 +34775,11 @@
 'StateGen.Targets.DL105_2019_09_21.t0_aligned' does not depend on any axioms
 'StateGen.Targets.DL105_2019_09_21.missing_exact' does not depend on any axioms
 'StateGen.Targets.DL105_2019_09_21.repealed_exact' does not depend on any axioms
+'StateGen.Targets.DL105_2019_09_21.commaMissing_0' depends on axioms: [propext]
+'StateGen.Targets.DL105_2019_09_21.commaMissing_1' depends on axioms: [propext]
 'StateGen.Targets.DL105_2019_09_21.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.DL105_2019_09_21.commaRepealed_0' depends on axioms: [propext]
+'StateGen.Targets.DL105_2019_09_21.commaRepealed_1' depends on axioms: [propext]
 'StateGen.Targets.DL105_2019_09_21.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DL111_2019_10_14.p0_wf' does not depend on any axioms
 'StateGen.Targets.DL111_2019_10_14.t0_aligned' does not depend on any axioms
@@ -34921,6 +34935,7 @@
 'StateGen.Targets.DL34_2020_05_19.commaMissing_3' depends on axioms: [propext]
 'StateGen.Targets.DL34_2020_05_19.commaMissing_4' depends on axioms: [propext]
 'StateGen.Targets.DL34_2020_05_19.commaMissing_5' depends on axioms: [propext]
+'StateGen.Targets.DL34_2020_05_19.commaMissing_6' depends on axioms: [propext]
 'StateGen.Targets.DL34_2020_05_19.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.DL34_2020_05_19.commaRepealed_0' depends on axioms: [propext]
 'StateGen.Targets.DL34_2020_05_19.commaRepealed_1' depends on axioms: [propext]
@@ -34928,6 +34943,7 @@
 'StateGen.Targets.DL34_2020_05_19.commaRepealed_3' depends on axioms: [propext]
 'StateGen.Targets.DL34_2020_05_19.commaRepealed_4' depends on axioms: [propext]
 'StateGen.Targets.DL34_2020_05_19.commaRepealed_5' depends on axioms: [propext]
+'StateGen.Targets.DL34_2020_05_19.commaRepealed_6' depends on axioms: [propext]
 'StateGen.Targets.DL34_2020_05_19.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DL76_2020_07_16.p0_wf' does not depend on any axioms
 'StateGen.Targets.DL76_2020_07_16.t0_aligned' does not depend on any axioms
@@ -35132,7 +35148,11 @@
 'StateGen.Targets.DL82_2021_06_14.t0_aligned' does not depend on any axioms
 'StateGen.Targets.DL82_2021_06_14.missing_exact' does not depend on any axioms
 'StateGen.Targets.DL82_2021_06_14.repealed_exact' does not depend on any axioms
+'StateGen.Targets.DL82_2021_06_14.commaMissing_0' depends on axioms: [propext]
+'StateGen.Targets.DL82_2021_06_14.commaMissing_1' depends on axioms: [propext]
 'StateGen.Targets.DL82_2021_06_14.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.DL82_2021_06_14.commaRepealed_0' depends on axioms: [propext]
+'StateGen.Targets.DL82_2021_06_14.commaRepealed_1' depends on axioms: [propext]
 'StateGen.Targets.DL82_2021_06_14.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DL103_2021_07_20.p0_wf' does not depend on any axioms
 'StateGen.Targets.DL103_2021_07_20.t0_aligned' does not depend on any axioms
@@ -38940,11 +38960,15 @@
 'StateGen.Targets.DLgs504_1995_10_26.commaMissing_1' depends on axioms: [propext]
 'StateGen.Targets.DLgs504_1995_10_26.commaMissing_2' depends on axioms: [propext]
 'StateGen.Targets.DLgs504_1995_10_26.commaMissing_3' depends on axioms: [propext]
+'StateGen.Targets.DLgs504_1995_10_26.commaMissing_4' depends on axioms: [propext]
+'StateGen.Targets.DLgs504_1995_10_26.commaMissing_5' depends on axioms: [propext]
 'StateGen.Targets.DLgs504_1995_10_26.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs504_1995_10_26.commaRepealed_0' depends on axioms: [propext]
 'StateGen.Targets.DLgs504_1995_10_26.commaRepealed_1' depends on axioms: [propext]
 'StateGen.Targets.DLgs504_1995_10_26.commaRepealed_2' depends on axioms: [propext]
 'StateGen.Targets.DLgs504_1995_10_26.commaRepealed_3' depends on axioms: [propext]
+'StateGen.Targets.DLgs504_1995_10_26.commaRepealed_4' depends on axioms: [propext]
+'StateGen.Targets.DLgs504_1995_10_26.commaRepealed_5' depends on axioms: [propext]
 'StateGen.Targets.DLgs504_1995_10_26.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs579_1995_12_14.p0_wf' does not depend on any axioms
 'StateGen.Targets.DLgs579_1995_12_14.t0_aligned' does not depend on any axioms
@@ -39543,6 +39567,7 @@
 'StateGen.Targets.DLgs58_1998_02_24.commaMissing_10' depends on axioms: [propext]
 'StateGen.Targets.DLgs58_1998_02_24.commaMissing_11' depends on axioms: [propext]
 'StateGen.Targets.DLgs58_1998_02_24.commaMissing_12' depends on axioms: [propext]
+'StateGen.Targets.DLgs58_1998_02_24.commaMissing_13' depends on axioms: [propext]
 'StateGen.Targets.DLgs58_1998_02_24.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs58_1998_02_24.commaRepealed_0' depends on axioms: [propext]
 'StateGen.Targets.DLgs58_1998_02_24.commaRepealed_1' depends on axioms: [propext]
@@ -39557,6 +39582,7 @@
 'StateGen.Targets.DLgs58_1998_02_24.commaRepealed_10' depends on axioms: [propext]
 'StateGen.Targets.DLgs58_1998_02_24.commaRepealed_11' depends on axioms: [propext]
 'StateGen.Targets.DLgs58_1998_02_24.commaRepealed_12' depends on axioms: [propext]
+'StateGen.Targets.DLgs58_1998_02_24.commaRepealed_13' depends on axioms: [propext]
 'StateGen.Targets.DLgs58_1998_02_24.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs90_1998_02_25.p0_wf' does not depend on any axioms
 'StateGen.Targets.DLgs90_1998_02_25.missing_exact' does not depend on any axioms
@@ -40004,7 +40030,11 @@
 'StateGen.Targets.DLgs270_1999_07_08.t0_aligned' does not depend on any axioms
 'StateGen.Targets.DLgs270_1999_07_08.missing_exact' does not depend on any axioms
 'StateGen.Targets.DLgs270_1999_07_08.repealed_exact' does not depend on any axioms
+'StateGen.Targets.DLgs270_1999_07_08.commaMissing_0' depends on axioms: [propext]
+'StateGen.Targets.DLgs270_1999_07_08.commaMissing_1' depends on axioms: [propext]
 'StateGen.Targets.DLgs270_1999_07_08.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.DLgs270_1999_07_08.commaRepealed_0' depends on axioms: [propext]
+'StateGen.Targets.DLgs270_1999_07_08.commaRepealed_1' depends on axioms: [propext]
 'StateGen.Targets.DLgs270_1999_07_08.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs258_1999_07_20.p0_wf' does not depend on any axioms
 'StateGen.Targets.DLgs258_1999_07_20.t0_aligned' does not depend on any axioms
@@ -40179,8 +40209,11 @@
 'StateGen.Targets.DLgs354_1999_09_20.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs354_1999_09_20.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs374_1999_09_25.p0_wf' does not depend on any axioms
+'StateGen.Targets.DLgs374_1999_09_25.t0_aligned' does not depend on any axioms
 'StateGen.Targets.DLgs374_1999_09_25.missing_exact' does not depend on any axioms
 'StateGen.Targets.DLgs374_1999_09_25.repealed_exact' does not depend on any axioms
+'StateGen.Targets.DLgs374_1999_09_25.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.DLgs374_1999_09_25.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs381_1999_09_29.p0_wf' does not depend on any axioms
 'StateGen.Targets.DLgs381_1999_09_29.t0_aligned' does not depend on any axioms
 'StateGen.Targets.DLgs381_1999_09_29.p1_wf' does not depend on any axioms
@@ -41612,10 +41645,12 @@
 'StateGen.Targets.DLgs42_2004_01_22.commaMissing_0' depends on axioms: [propext]
 'StateGen.Targets.DLgs42_2004_01_22.commaMissing_1' depends on axioms: [propext]
 'StateGen.Targets.DLgs42_2004_01_22.commaMissing_2' depends on axioms: [propext]
+'StateGen.Targets.DLgs42_2004_01_22.commaMissing_3' depends on axioms: [propext]
 'StateGen.Targets.DLgs42_2004_01_22.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs42_2004_01_22.commaRepealed_0' depends on axioms: [propext]
 'StateGen.Targets.DLgs42_2004_01_22.commaRepealed_1' depends on axioms: [propext]
 'StateGen.Targets.DLgs42_2004_01_22.commaRepealed_2' depends on axioms: [propext]
+'StateGen.Targets.DLgs42_2004_01_22.commaRepealed_3' depends on axioms: [propext]
 'StateGen.Targets.DLgs42_2004_01_22.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs58_2004_01_29.p0_wf' does not depend on any axioms
 'StateGen.Targets.DLgs58_2004_01_29.t0_aligned' does not depend on any axioms
@@ -41792,9 +41827,13 @@
 'StateGen.Targets.DLgs30_2005_02_10.repealed_exact' does not depend on any axioms
 'StateGen.Targets.DLgs30_2005_02_10.commaMissing_0' depends on axioms: [propext]
 'StateGen.Targets.DLgs30_2005_02_10.commaMissing_1' depends on axioms: [propext]
+'StateGen.Targets.DLgs30_2005_02_10.commaMissing_2' depends on axioms: [propext]
+'StateGen.Targets.DLgs30_2005_02_10.commaMissing_3' depends on axioms: [propext]
 'StateGen.Targets.DLgs30_2005_02_10.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs30_2005_02_10.commaRepealed_0' depends on axioms: [propext]
 'StateGen.Targets.DLgs30_2005_02_10.commaRepealed_1' depends on axioms: [propext]
+'StateGen.Targets.DLgs30_2005_02_10.commaRepealed_2' depends on axioms: [propext]
+'StateGen.Targets.DLgs30_2005_02_10.commaRepealed_3' depends on axioms: [propext]
 'StateGen.Targets.DLgs30_2005_02_10.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs50_2005_02_15.p0_wf' does not depend on any axioms
 'StateGen.Targets.DLgs50_2005_02_15.t0_aligned' does not depend on any axioms
@@ -42115,6 +42154,7 @@
 'StateGen.Targets.DLgs209_2005_09_07.commaMissing_6' depends on axioms: [propext]
 'StateGen.Targets.DLgs209_2005_09_07.commaMissing_7' depends on axioms: [propext]
 'StateGen.Targets.DLgs209_2005_09_07.commaMissing_8' depends on axioms: [propext]
+'StateGen.Targets.DLgs209_2005_09_07.commaMissing_9' depends on axioms: [propext]
 'StateGen.Targets.DLgs209_2005_09_07.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs209_2005_09_07.commaRepealed_0' depends on axioms: [propext]
 'StateGen.Targets.DLgs209_2005_09_07.commaRepealed_1' depends on axioms: [propext]
@@ -42125,6 +42165,7 @@
 'StateGen.Targets.DLgs209_2005_09_07.commaRepealed_6' depends on axioms: [propext]
 'StateGen.Targets.DLgs209_2005_09_07.commaRepealed_7' depends on axioms: [propext]
 'StateGen.Targets.DLgs209_2005_09_07.commaRepealed_8' depends on axioms: [propext]
+'StateGen.Targets.DLgs209_2005_09_07.commaRepealed_9' depends on axioms: [propext]
 'StateGen.Targets.DLgs209_2005_09_07.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs217_2005_10_13.p0_wf' does not depend on any axioms
 'StateGen.Targets.DLgs217_2005_10_13.t0_aligned' does not depend on any axioms
@@ -43077,6 +43118,7 @@
 'StateGen.Targets.DLgs81_2008_04_09.commaMissing_3' depends on axioms: [propext]
 'StateGen.Targets.DLgs81_2008_04_09.commaMissing_4' depends on axioms: [propext]
 'StateGen.Targets.DLgs81_2008_04_09.commaMissing_5' depends on axioms: [propext]
+'StateGen.Targets.DLgs81_2008_04_09.commaMissing_6' depends on axioms: [propext]
 'StateGen.Targets.DLgs81_2008_04_09.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs81_2008_04_09.commaRepealed_0' depends on axioms: [propext]
 'StateGen.Targets.DLgs81_2008_04_09.commaRepealed_1' depends on axioms: [propext]
@@ -43084,6 +43126,7 @@
 'StateGen.Targets.DLgs81_2008_04_09.commaRepealed_3' depends on axioms: [propext]
 'StateGen.Targets.DLgs81_2008_04_09.commaRepealed_4' depends on axioms: [propext]
 'StateGen.Targets.DLgs81_2008_04_09.commaRepealed_5' depends on axioms: [propext]
+'StateGen.Targets.DLgs81_2008_04_09.commaRepealed_6' depends on axioms: [propext]
 'StateGen.Targets.DLgs81_2008_04_09.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs82_2008_04_18.p0_wf' does not depend on any axioms
 'StateGen.Targets.DLgs82_2008_04_18.t0_aligned' does not depend on any axioms
@@ -43472,9 +43515,11 @@
 'StateGen.Targets.DLgs39_2010_01_27.repealed_exact' does not depend on any axioms
 'StateGen.Targets.DLgs39_2010_01_27.commaMissing_0' depends on axioms: [propext]
 'StateGen.Targets.DLgs39_2010_01_27.commaMissing_1' depends on axioms: [propext]
+'StateGen.Targets.DLgs39_2010_01_27.commaMissing_2' depends on axioms: [propext]
 'StateGen.Targets.DLgs39_2010_01_27.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs39_2010_01_27.commaRepealed_0' depends on axioms: [propext]
 'StateGen.Targets.DLgs39_2010_01_27.commaRepealed_1' depends on axioms: [propext]
+'StateGen.Targets.DLgs39_2010_01_27.commaRepealed_2' depends on axioms: [propext]
 'StateGen.Targets.DLgs39_2010_01_27.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs14_2010_02_04.p0_wf' does not depend on any axioms
 'StateGen.Targets.DLgs14_2010_02_04.t0_aligned' does not depend on any axioms
@@ -43543,6 +43588,7 @@
 'StateGen.Targets.DLgs66_2010_03_15.commaMissing_6' depends on axioms: [propext]
 'StateGen.Targets.DLgs66_2010_03_15.commaMissing_7' depends on axioms: [propext]
 'StateGen.Targets.DLgs66_2010_03_15.commaMissing_8' depends on axioms: [propext]
+'StateGen.Targets.DLgs66_2010_03_15.commaMissing_9' depends on axioms: [propext]
 'StateGen.Targets.DLgs66_2010_03_15.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs66_2010_03_15.commaRepealed_0' depends on axioms: [propext]
 'StateGen.Targets.DLgs66_2010_03_15.commaRepealed_1' depends on axioms: [propext]
@@ -43553,6 +43599,7 @@
 'StateGen.Targets.DLgs66_2010_03_15.commaRepealed_6' depends on axioms: [propext]
 'StateGen.Targets.DLgs66_2010_03_15.commaRepealed_7' depends on axioms: [propext]
 'StateGen.Targets.DLgs66_2010_03_15.commaRepealed_8' depends on axioms: [propext]
+'StateGen.Targets.DLgs66_2010_03_15.commaRepealed_9' depends on axioms: [propext]
 'StateGen.Targets.DLgs66_2010_03_15.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs53_2010_03_20.p0_wf' does not depend on any axioms
 'StateGen.Targets.DLgs53_2010_03_20.t0_aligned' does not depend on any axioms
@@ -43657,7 +43704,11 @@
 'StateGen.Targets.DLgs141_2010_08_13.t0_aligned' does not depend on any axioms
 'StateGen.Targets.DLgs141_2010_08_13.missing_exact' does not depend on any axioms
 'StateGen.Targets.DLgs141_2010_08_13.repealed_exact' does not depend on any axioms
+'StateGen.Targets.DLgs141_2010_08_13.commaMissing_0' depends on axioms: [propext]
+'StateGen.Targets.DLgs141_2010_08_13.commaMissing_1' depends on axioms: [propext]
 'StateGen.Targets.DLgs141_2010_08_13.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.DLgs141_2010_08_13.commaRepealed_0' depends on axioms: [propext]
+'StateGen.Targets.DLgs141_2010_08_13.commaRepealed_1' depends on axioms: [propext]
 'StateGen.Targets.DLgs141_2010_08_13.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.DLgs155_2010_08_13.p0_wf' does not depend on any axioms
 'StateGen.Targets.DLgs155_2010_08_13.t0_aligned' does not depend on any axioms
@@ -49347,6 +49398,11 @@
 'StateGen.Targets.D145_1987_03_04.repealed_exact' does not depend on any axioms
 'StateGen.Targets.D145_1987_03_04.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.D145_1987_03_04.commaRepealed_exact' depends on axioms: [propext]
+'StateGen.Targets.D172_1987_03_09.p0_wf' does not depend on any axioms
+'StateGen.Targets.D172_1987_03_09.p1_wf' does not depend on any axioms
+'StateGen.Targets.D172_1987_03_09.p2_wf' does not depend on any axioms
+'StateGen.Targets.D172_1987_03_09.missing_exact' does not depend on any axioms
+'StateGen.Targets.D172_1987_03_09.repealed_exact' does not depend on any axioms
 'StateGen.Targets.D173_1987_03_09.p0_wf' does not depend on any axioms
 'StateGen.Targets.D173_1987_03_09.p1_wf' does not depend on any axioms
 'StateGen.Targets.D173_1987_03_09.missing_exact' does not depend on any axioms
@@ -50085,6 +50141,7 @@
 'StateGen.Targets.D293_1989_07_20.missing_exact' does not depend on any axioms
 'StateGen.Targets.D293_1989_07_20.repealed_exact' does not depend on any axioms
 'StateGen.Targets.D298_1989_07_20.p0_wf' does not depend on any axioms
+'StateGen.Targets.D298_1989_07_20.t0_aligned' does not depend on any axioms
 'StateGen.Targets.D298_1989_07_20.p1_wf' does not depend on any axioms
 'StateGen.Targets.D298_1989_07_20.p2_wf' does not depend on any axioms
 'StateGen.Targets.D298_1989_07_20.p3_wf' does not depend on any axioms
@@ -50093,6 +50150,8 @@
 'StateGen.Targets.D298_1989_07_20.p6_wf' does not depend on any axioms
 'StateGen.Targets.D298_1989_07_20.missing_exact' does not depend on any axioms
 'StateGen.Targets.D298_1989_07_20.repealed_exact' does not depend on any axioms
+'StateGen.Targets.D298_1989_07_20.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.D298_1989_07_20.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.D455_1989_08_08.p0_wf' does not depend on any axioms
 'StateGen.Targets.D455_1989_08_08.missing_exact' does not depend on any axioms
 'StateGen.Targets.D455_1989_08_08.repealed_exact' does not depend on any axioms
@@ -50370,6 +50429,10 @@
 'StateGen.Targets.D49_1991_01_18.repealed_exact' does not depend on any axioms
 'StateGen.Targets.D49_1991_01_18.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.D49_1991_01_18.commaRepealed_exact' depends on axioms: [propext]
+'StateGen.Targets.D90_1991_01_18.p0_wf' does not depend on any axioms
+'StateGen.Targets.D90_1991_01_18.p1_wf' does not depend on any axioms
+'StateGen.Targets.D90_1991_01_18.missing_exact' does not depend on any axioms
+'StateGen.Targets.D90_1991_01_18.repealed_exact' does not depend on any axioms
 'StateGen.Targets.D217_1991_01_25.p0_wf' does not depend on any axioms
 'StateGen.Targets.D217_1991_01_25.t0_aligned' does not depend on any axioms
 'StateGen.Targets.D217_1991_01_25.p1_wf' does not depend on any axioms
@@ -50972,6 +51035,12 @@
 'StateGen.Targets.D371_1993_07_12.p0_wf' does not depend on any axioms
 'StateGen.Targets.D371_1993_07_12.missing_exact' does not depend on any axioms
 'StateGen.Targets.D371_1993_07_12.repealed_exact' does not depend on any axioms
+'StateGen.Targets.D322_1993_07_15.p0_wf' does not depend on any axioms
+'StateGen.Targets.D322_1993_07_15.t0_aligned' does not depend on any axioms
+'StateGen.Targets.D322_1993_07_15.missing_exact' does not depend on any axioms
+'StateGen.Targets.D322_1993_07_15.repealed_exact' does not depend on any axioms
+'StateGen.Targets.D322_1993_07_15.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.D322_1993_07_15.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.D368_1993_08_05.p0_wf' does not depend on any axioms
 'StateGen.Targets.D368_1993_08_05.t0_aligned' does not depend on any axioms
 'StateGen.Targets.D368_1993_08_05.p1_wf' does not depend on any axioms
@@ -51281,8 +51350,11 @@
 'StateGen.Targets.D44_1995_01_12.missing_exact' does not depend on any axioms
 'StateGen.Targets.D44_1995_01_12.repealed_exact' does not depend on any axioms
 'StateGen.Targets.D156_1995_02_24.p0_wf' does not depend on any axioms
+'StateGen.Targets.D156_1995_02_24.t0_aligned' does not depend on any axioms
 'StateGen.Targets.D156_1995_02_24.missing_exact' does not depend on any axioms
 'StateGen.Targets.D156_1995_02_24.repealed_exact' does not depend on any axioms
+'StateGen.Targets.D156_1995_02_24.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.D156_1995_02_24.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.D327_1995_03_10.p0_wf' does not depend on any axioms
 'StateGen.Targets.D327_1995_03_10.t0_aligned' does not depend on any axioms
 'StateGen.Targets.D327_1995_03_10.missing_exact' does not depend on any axioms
@@ -51452,7 +51524,11 @@
 'StateGen.Targets.D527_1995_10_20.p1_wf' does not depend on any axioms
 'StateGen.Targets.D527_1995_10_20.missing_exact' does not depend on any axioms
 'StateGen.Targets.D527_1995_10_20.repealed_exact' does not depend on any axioms
+'StateGen.Targets.D527_1995_10_20.commaMissing_0' depends on axioms: [propext]
+'StateGen.Targets.D527_1995_10_20.commaMissing_1' depends on axioms: [propext]
 'StateGen.Targets.D527_1995_10_20.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.D527_1995_10_20.commaRepealed_0' depends on axioms: [propext]
+'StateGen.Targets.D527_1995_10_20.commaRepealed_1' depends on axioms: [propext]
 'StateGen.Targets.D527_1995_10_20.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.D525_1995_11_02.p0_wf' does not depend on any axioms
 'StateGen.Targets.D525_1995_11_02.t0_aligned' does not depend on any axioms
@@ -51476,6 +51552,9 @@
 'StateGen.Targets.D517_1995_11_24.p0_wf' does not depend on any axioms
 'StateGen.Targets.D517_1995_11_24.missing_exact' does not depend on any axioms
 'StateGen.Targets.D517_1995_11_24.repealed_exact' does not depend on any axioms
+'StateGen.Targets.D594_1995_11_28.p0_wf' does not depend on any axioms
+'StateGen.Targets.D594_1995_11_28.missing_exact' does not depend on any axioms
+'StateGen.Targets.D594_1995_11_28.repealed_exact' does not depend on any axioms
 'StateGen.Targets.D590_1995_12_18.p0_wf' does not depend on any axioms
 'StateGen.Targets.D590_1995_12_18.missing_exact' does not depend on any axioms
 'StateGen.Targets.D590_1995_12_18.repealed_exact' does not depend on any axioms
@@ -52869,6 +52948,9 @@
 'StateGen.Targets.D539_1999_12_17.repealed_exact' does not depend on any axioms
 'StateGen.Targets.D539_1999_12_17.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.D539_1999_12_17.commaRepealed_exact' depends on axioms: [propext]
+'StateGen.Targets.D553_1999_12_20.p0_wf' does not depend on any axioms
+'StateGen.Targets.D553_1999_12_20.missing_exact' does not depend on any axioms
+'StateGen.Targets.D553_1999_12_20.repealed_exact' does not depend on any axioms
 'StateGen.Targets.D537_1999_12_21.p0_wf' does not depend on any axioms
 'StateGen.Targets.D537_1999_12_21.t0_aligned' does not depend on any axioms
 'StateGen.Targets.D537_1999_12_21.p1_wf' does not depend on any axioms
@@ -53397,6 +53479,13 @@
 'StateGen.Targets.D295_2001_05_28.repealed_exact' does not depend on any axioms
 'StateGen.Targets.D295_2001_05_28.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.D295_2001_05_28.commaRepealed_exact' depends on axioms: [propext]
+'StateGen.Targets.D267_2001_05_30.p0_wf' does not depend on any axioms
+'StateGen.Targets.D267_2001_05_30.t0_aligned' does not depend on any axioms
+'StateGen.Targets.D267_2001_05_30.p1_wf' does not depend on any axioms
+'StateGen.Targets.D267_2001_05_30.missing_exact' does not depend on any axioms
+'StateGen.Targets.D267_2001_05_30.repealed_exact' does not depend on any axioms
+'StateGen.Targets.D267_2001_05_30.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.D267_2001_05_30.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.D321_2001_05_31.p0_wf' does not depend on any axioms
 'StateGen.Targets.D321_2001_05_31.t0_aligned' does not depend on any axioms
 'StateGen.Targets.D321_2001_05_31.missing_exact' does not depend on any axioms
@@ -53719,6 +53808,12 @@
 'StateGen.Targets.D40_2003_01_24.p17_wf' does not depend on any axioms
 'StateGen.Targets.D40_2003_01_24.missing_exact' does not depend on any axioms
 'StateGen.Targets.D40_2003_01_24.repealed_exact' does not depend on any axioms
+'StateGen.Targets.D41_2003_01_27.p0_wf' does not depend on any axioms
+'StateGen.Targets.D41_2003_01_27.t0_aligned' does not depend on any axioms
+'StateGen.Targets.D41_2003_01_27.missing_exact' does not depend on any axioms
+'StateGen.Targets.D41_2003_01_27.repealed_exact' does not depend on any axioms
+'StateGen.Targets.D41_2003_01_27.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.D41_2003_01_27.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.D98_2003_01_31.p0_wf' does not depend on any axioms
 'StateGen.Targets.D98_2003_01_31.missing_exact' does not depend on any axioms
 'StateGen.Targets.D98_2003_01_31.repealed_exact' does not depend on any axioms
@@ -54340,6 +54435,12 @@
 'StateGen.Targets.D239_2006_04_20.repealed_exact' does not depend on any axioms
 'StateGen.Targets.D239_2006_04_20.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.D239_2006_04_20.commaRepealed_exact' depends on axioms: [propext]
+'StateGen.Targets.D215_2006_04_27.p0_wf' does not depend on any axioms
+'StateGen.Targets.D215_2006_04_27.t0_aligned' does not depend on any axioms
+'StateGen.Targets.D215_2006_04_27.missing_exact' does not depend on any axioms
+'StateGen.Targets.D215_2006_04_27.repealed_exact' does not depend on any axioms
+'StateGen.Targets.D215_2006_04_27.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.D215_2006_04_27.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.D218_2006_04_27.p0_wf' does not depend on any axioms
 'StateGen.Targets.D218_2006_04_27.missing_exact' does not depend on any axioms
 'StateGen.Targets.D218_2006_04_27.repealed_exact' does not depend on any axioms
@@ -54350,6 +54451,7 @@
 'StateGen.Targets.D237_2006_05_02.missing_exact' does not depend on any axioms
 'StateGen.Targets.D237_2006_05_02.repealed_exact' does not depend on any axioms
 'StateGen.Targets.D227_2006_05_04.p0_wf' does not depend on any axioms
+'StateGen.Targets.D227_2006_05_04.t0_aligned' does not depend on any axioms
 'StateGen.Targets.D227_2006_05_04.p1_wf' does not depend on any axioms
 'StateGen.Targets.D227_2006_05_04.p2_wf' does not depend on any axioms
 'StateGen.Targets.D227_2006_05_04.p3_wf' does not depend on any axioms
@@ -54358,6 +54460,8 @@
 'StateGen.Targets.D227_2006_05_04.p6_wf' does not depend on any axioms
 'StateGen.Targets.D227_2006_05_04.missing_exact' does not depend on any axioms
 'StateGen.Targets.D227_2006_05_04.repealed_exact' does not depend on any axioms
+'StateGen.Targets.D227_2006_05_04.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.D227_2006_05_04.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.D238_2006_06_21.p0_wf' does not depend on any axioms
 'StateGen.Targets.D238_2006_06_21.t0_aligned' does not depend on any axioms
 'StateGen.Targets.D238_2006_06_21.p1_wf' does not depend on any axioms
@@ -68880,12 +68984,15 @@
 'StateGen.Targets.L827_1973_11_26.missing_exact' does not depend on any axioms
 'StateGen.Targets.L827_1973_11_26.repealed_exact' does not depend on any axioms
 'StateGen.Targets.L883_1973_11_26.p0_wf' does not depend on any axioms
+'StateGen.Targets.L883_1973_11_26.t0_aligned' does not depend on any axioms
 'StateGen.Targets.L883_1973_11_26.p1_wf' does not depend on any axioms
 'StateGen.Targets.L883_1973_11_26.p2_wf' does not depend on any axioms
 'StateGen.Targets.L883_1973_11_26.p3_wf' does not depend on any axioms
 'StateGen.Targets.L883_1973_11_26.p4_wf' does not depend on any axioms
 'StateGen.Targets.L883_1973_11_26.missing_exact' does not depend on any axioms
 'StateGen.Targets.L883_1973_11_26.repealed_exact' does not depend on any axioms
+'StateGen.Targets.L883_1973_11_26.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.L883_1973_11_26.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.L811_1973_11_27.p0_wf' does not depend on any axioms
 'StateGen.Targets.L811_1973_11_27.missing_exact' does not depend on any axioms
 'StateGen.Targets.L811_1973_11_27.repealed_exact' does not depend on any axioms
@@ -73701,8 +73808,11 @@
 'StateGen.Targets.L149_1981_04_15.missing_exact' does not depend on any axioms
 'StateGen.Targets.L149_1981_04_15.repealed_exact' does not depend on any axioms
 'StateGen.Targets.L153_1981_04_23.p0_wf' does not depend on any axioms
+'StateGen.Targets.L153_1981_04_23.t0_aligned' does not depend on any axioms
 'StateGen.Targets.L153_1981_04_23.missing_exact' does not depend on any axioms
 'StateGen.Targets.L153_1981_04_23.repealed_exact' does not depend on any axioms
+'StateGen.Targets.L153_1981_04_23.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.L153_1981_04_23.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.L155_1981_04_23.p0_wf' does not depend on any axioms
 'StateGen.Targets.L155_1981_04_23.t0_aligned' does not depend on any axioms
 'StateGen.Targets.L155_1981_04_23.missing_exact' does not depend on any axioms
@@ -79531,12 +79641,14 @@
 'StateGen.Targets.L241_1990_08_07.commaMissing_2' depends on axioms: [propext]
 'StateGen.Targets.L241_1990_08_07.commaMissing_3' depends on axioms: [propext]
 'StateGen.Targets.L241_1990_08_07.commaMissing_4' depends on axioms: [propext]
+'StateGen.Targets.L241_1990_08_07.commaMissing_5' depends on axioms: [propext]
 'StateGen.Targets.L241_1990_08_07.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.L241_1990_08_07.commaRepealed_0' depends on axioms: [propext]
 'StateGen.Targets.L241_1990_08_07.commaRepealed_1' depends on axioms: [propext]
 'StateGen.Targets.L241_1990_08_07.commaRepealed_2' depends on axioms: [propext]
 'StateGen.Targets.L241_1990_08_07.commaRepealed_3' depends on axioms: [propext]
 'StateGen.Targets.L241_1990_08_07.commaRepealed_4' depends on axioms: [propext]
+'StateGen.Targets.L241_1990_08_07.commaRepealed_5' depends on axioms: [propext]
 'StateGen.Targets.L241_1990_08_07.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.L243_1990_08_07.p0_wf' does not depend on any axioms
 'StateGen.Targets.L243_1990_08_07.missing_exact' does not depend on any axioms
@@ -79590,7 +79702,11 @@
 'StateGen.Targets.L287_1990_10_10.t0_aligned' does not depend on any axioms
 'StateGen.Targets.L287_1990_10_10.missing_exact' does not depend on any axioms
 'StateGen.Targets.L287_1990_10_10.repealed_exact' does not depend on any axioms
+'StateGen.Targets.L287_1990_10_10.commaMissing_0' depends on axioms: [propext]
+'StateGen.Targets.L287_1990_10_10.commaMissing_1' depends on axioms: [propext]
 'StateGen.Targets.L287_1990_10_10.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.L287_1990_10_10.commaRepealed_0' depends on axioms: [propext]
+'StateGen.Targets.L287_1990_10_10.commaRepealed_1' depends on axioms: [propext]
 'StateGen.Targets.L287_1990_10_10.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.L289_1990_10_11.p0_wf' does not depend on any axioms
 'StateGen.Targets.L289_1990_10_11.t0_aligned' does not depend on any axioms
@@ -92770,9 +92886,11 @@
 'StateGen.Targets.L240_2010_12_30.repealed_exact' does not depend on any axioms
 'StateGen.Targets.L240_2010_12_30.commaMissing_0' depends on axioms: [propext]
 'StateGen.Targets.L240_2010_12_30.commaMissing_1' depends on axioms: [propext]
+'StateGen.Targets.L240_2010_12_30.commaMissing_2' depends on axioms: [propext]
 'StateGen.Targets.L240_2010_12_30.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.L240_2010_12_30.commaRepealed_0' depends on axioms: [propext]
 'StateGen.Targets.L240_2010_12_30.commaRepealed_1' depends on axioms: [propext]
+'StateGen.Targets.L240_2010_12_30.commaRepealed_2' depends on axioms: [propext]
 'StateGen.Targets.L240_2010_12_30.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.L2_2011_01_14.p0_wf' does not depend on any axioms
 'StateGen.Targets.L2_2011_01_14.p1_wf' does not depend on any axioms
@@ -93632,7 +93750,11 @@
 'StateGen.Targets.L247_2012_12_31.t0_aligned' does not depend on any axioms
 'StateGen.Targets.L247_2012_12_31.missing_exact' does not depend on any axioms
 'StateGen.Targets.L247_2012_12_31.repealed_exact' does not depend on any axioms
+'StateGen.Targets.L247_2012_12_31.commaMissing_0' depends on axioms: [propext]
+'StateGen.Targets.L247_2012_12_31.commaMissing_1' depends on axioms: [propext]
 'StateGen.Targets.L247_2012_12_31.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.L247_2012_12_31.commaRepealed_0' depends on axioms: [propext]
+'StateGen.Targets.L247_2012_12_31.commaRepealed_1' depends on axioms: [propext]
 'StateGen.Targets.L247_2012_12_31.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.L10_2013_01_14.p0_wf' does not depend on any axioms
 'StateGen.Targets.L10_2013_01_14.t0_aligned' does not depend on any axioms
@@ -97873,8 +97995,11 @@
 'StateGen.Targets.L38_2025_03_11.missing_exact' does not depend on any axioms
 'StateGen.Targets.L38_2025_03_11.repealed_exact' does not depend on any axioms
 'StateGen.Targets.L26_2025_03_14.p0_wf' does not depend on any axioms
+'StateGen.Targets.L26_2025_03_14.t0_aligned' does not depend on any axioms
 'StateGen.Targets.L26_2025_03_14.missing_exact' does not depend on any axioms
 'StateGen.Targets.L26_2025_03_14.repealed_exact' does not depend on any axioms
+'StateGen.Targets.L26_2025_03_14.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.L26_2025_03_14.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.L40_2025_03_18.p0_wf' does not depend on any axioms
 'StateGen.Targets.L40_2025_03_18.t0_aligned' does not depend on any axioms
 'StateGen.Targets.L40_2025_03_18.missing_exact' does not depend on any axioms
@@ -100683,6 +100808,9 @@
 'StateGen.Targets.RD3168_1923_12_30.p0_wf' does not depend on any axioms
 'StateGen.Targets.RD3168_1923_12_30.missing_exact' does not depend on any axioms
 'StateGen.Targets.RD3168_1923_12_30.repealed_exact' does not depend on any axioms
+'StateGen.Targets.RD3011_1923_12_31.p0_wf' does not depend on any axioms
+'StateGen.Targets.RD3011_1923_12_31.missing_exact' does not depend on any axioms
+'StateGen.Targets.RD3011_1923_12_31.repealed_exact' does not depend on any axioms
 'StateGen.Targets.RD3138_1923_12_31.p0_wf' does not depend on any axioms
 'StateGen.Targets.RD3138_1923_12_31.t0_aligned' does not depend on any axioms
 'StateGen.Targets.RD3138_1923_12_31.p1_wf' does not depend on any axioms
@@ -100691,9 +100819,12 @@
 'StateGen.Targets.RD3138_1923_12_31.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.RD3138_1923_12_31.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.RD3164_1923_12_31.p0_wf' does not depend on any axioms
+'StateGen.Targets.RD3164_1923_12_31.t0_aligned' does not depend on any axioms
 'StateGen.Targets.RD3164_1923_12_31.p1_wf' does not depend on any axioms
 'StateGen.Targets.RD3164_1923_12_31.missing_exact' does not depend on any axioms
 'StateGen.Targets.RD3164_1923_12_31.repealed_exact' does not depend on any axioms
+'StateGen.Targets.RD3164_1923_12_31.commaMissing_exact' depends on axioms: [propext]
+'StateGen.Targets.RD3164_1923_12_31.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.RD3170_1923_12_31.p0_wf' does not depend on any axioms
 'StateGen.Targets.RD3170_1923_12_31.t0_aligned' does not depend on any axioms
 'StateGen.Targets.RD3170_1923_12_31.missing_exact' does not depend on any axioms
@@ -101512,12 +101643,14 @@
 'StateGen.Targets.RD1592_1933_08_31.commaMissing_2' depends on axioms: [propext]
 'StateGen.Targets.RD1592_1933_08_31.commaMissing_3' depends on axioms: [propext]
 'StateGen.Targets.RD1592_1933_08_31.commaMissing_4' depends on axioms: [propext]
+'StateGen.Targets.RD1592_1933_08_31.commaMissing_5' depends on axioms: [propext]
 'StateGen.Targets.RD1592_1933_08_31.commaMissing_exact' depends on axioms: [propext]
 'StateGen.Targets.RD1592_1933_08_31.commaRepealed_0' depends on axioms: [propext]
 'StateGen.Targets.RD1592_1933_08_31.commaRepealed_1' depends on axioms: [propext]
 'StateGen.Targets.RD1592_1933_08_31.commaRepealed_2' depends on axioms: [propext]
 'StateGen.Targets.RD1592_1933_08_31.commaRepealed_3' depends on axioms: [propext]
 'StateGen.Targets.RD1592_1933_08_31.commaRepealed_4' depends on axioms: [propext]
+'StateGen.Targets.RD1592_1933_08_31.commaRepealed_5' depends on axioms: [propext]
 'StateGen.Targets.RD1592_1933_08_31.commaRepealed_exact' depends on axioms: [propext]
 'StateGen.Targets.RD1776_1933_09_07.p0_wf' does not depend on any axioms
 'StateGen.Targets.RD1776_1933_09_07.t0_aligned' does not depend on any axioms
@@ -102908,6 +103041,12 @@
 'StateGen.ActRefs.Shard114.toRepealedAct_found' does not depend on any axioms
 'StateGen.ActRefs.Shard114.toLapsedAct_found' does not depend on any axioms
 'StateGen.ActRefs.Shard114.toRepealListedAct_found' does not depend on any axioms
+'StateGen.ActRefs.Shard115.toRepealedAct_found' does not depend on any axioms
+'StateGen.ActRefs.Shard115.toLapsedAct_found' does not depend on any axioms
+'StateGen.ActRefs.Shard115.toRepealListedAct_found' does not depend on any axioms
+'StateGen.ActRefs.Shard116.toRepealedAct_found' does not depend on any axioms
+'StateGen.ActRefs.Shard116.toLapsedAct_found' does not depend on any axioms
+'StateGen.ActRefs.Shard116.toRepealListedAct_found' does not depend on any axioms
 'StateGen.Text.Shard000.dates_faults' does not depend on any axioms
 'StateGen.Text.Shard001.deadlines_faults' does not depend on any axioms
 'StateGen.Text.Shard002.repeats_faults' does not depend on any axioms

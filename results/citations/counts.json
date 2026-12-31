@@ -1,19 +1,19 @@
 {
  "regions": {
-  "already dead": 38550,
+  "already dead": 39777,
   "citing act": {
-   "in force": 371852,
-   "original text": 11304,
-   "status not given": 252036
+   "in force": 374863,
+   "original text": 11519,
+   "status not given": 255719
   },
-  "in force": 359811,
+  "in force": 362954,
   "left out": {
    "historical:article-missing": 46,
    "historical:article-repealed": 24,
    "historical:comma-missing": 83,
    "historical:comma-repealed": 1,
-   "ok": 14852,
-   "unknown": 31840
+   "ok": 14822,
+   "unknown": 31838
   },
   "most cited": {
    "act": "legge:2009-05-05;42",
@@ -21,38 +21,38 @@
    "article": "2",
    "references": 2058
   },
-  "named as it was": 33583,
+  "named as it was": 33840,
   "named in the texts read": {
    "act": {
     "found": 22,
     "named": 27
    },
    "article": {
-    "found": 69,
+    "found": 70,
     "named": 84
    }
   },
-  "not judged": 203248,
-  "references": 635192,
+  "not judged": 205530,
+  "references": 642101,
   "rows": {
-   "regions-own.csv": 173614,
-   "regions.csv": 433030
+   "regions-own.csv": 173195,
+   "regions.csv": 440051
   }
  },
  "state": {
-  "already dead": 42776,
+  "already dead": 44377,
   "citing act": {
-   "in force": 591547,
+   "in force": 599582,
    "original text": 0,
    "status not given": 0
   },
-  "in force": 491362,
+  "in force": 496926,
   "left out": {
-   "historical:article-missing": 56,
+   "historical:article-missing": 53,
    "historical:article-repealed": 39,
-   "historical:comma-missing": 181,
+   "historical:comma-missing": 117,
    "historical:comma-repealed": 1,
-   "ok": 23744,
+   "ok": 23760,
    "ok-range": 5,
    "unknown": 401
   },
@@ -62,22 +62,22 @@
    "article": "17",
    "references": 1880
   },
-  "named as it was": 56993,
+  "named as it was": 57863,
   "named in the texts read": {
    "act": {
     "found": 12,
     "named": 18
    },
    "article": {
-    "found": 77,
+    "found": 79,
     "named": 94
    }
   },
   "not judged": 416,
-  "references": 591547,
+  "references": 599582,
   "rows": {
-   "state-own.csv": 178097,
-   "state.csv": 381541
+   "state-own.csv": 178022,
+   "state.csv": 389335
   }
  }
 }

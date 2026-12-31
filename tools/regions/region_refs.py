@@ -38,6 +38,7 @@ import refs as R  # noqa: E402  (tools/state/refs.py)
 import index as stix  # noqa: E402  (tools/state/index.py)
 import actref  # noqa: E402
 import cite  # noqa: E402
+import spellings  # noqa: E402
 from desig import COMMA_NUM, parse_comma  # noqa: E402
 
 OUT = os.path.join(common.MODEL, "refs")
@@ -61,22 +62,25 @@ _FORMS = (rf"(?:del\s+)?(?P<d>\d{{1,2}})\s*(?:°|º)?\s*(?P<m>{_MONTH})\s*(?P<y>
           rf"|{_NUM}(?P<n4>\d+)\s*(?:,\s*)?del\s+(?P<d4>\d{{1,2}})\s*(?:°|º)?\s*(?P<m4>{_MONTH})\s*(?P<y4>\d{{4}}|\d\d)\b"
           rf"|(?:{_NUM})?(?P<n2>\d+)\s+del(?:l['’])?\s*(?:anno\s+)?(?P<y2>\d{{4}})\b"
           rf"|(?:{_NUM})?(?P<n3>\d+)\s*/\s*(?P<y3>\d{{4}}|\d{{2}})\b(?!\s*/)")
-_ADJ = r"(?:(?:citat[ao]|predett[ao]|suddett[ao]|richiamat[ao])\s+)?"
-_LAW = r"(?:legge\s+regionale|legge\s+reg\.|l\.\s?r\.|l\.\s?reg\.)"
+_ADJ = rf"(?:{spellings._BACK})?"
+_LAW = r"(?:legge[\s-]+regionale|legge\s+reg\.|l\.\s?r\.|l\.\s?reg\.|(?<!\w)lr(?!\w))"
 _REG_ACT = re.compile(rf"(?:{cite.GEN})?{_ADJ}{_LAW}{_REGNAME}\s*(?:{_FORMS})", re.I)
 # A regulation of a Region is named as such, or by the decree of the President that gives it: "decreto del Presidente della Regione
 # 29 dicembre 2005, n. 0463/Pres.", "d.P.P. 22 giugno 2004, n. 6-16/Leg". "D.P.R." alone is a decree of the President of the Republic.
 _REGULATION = r"(?:(?:regolamento\s+|reg(?:olam|ol)?\.\s?)(?:regionale|reg\.)|r\.\s?r\.)"
-_DECREE = (r"(?P<decree>decreto\s+del\s+presidente\s+della\s+(?:(?P<giunta>giunta)\s+(?:regionale|provinciale)|regione|provincia)|"
-           r"d\.\s?p\.\s?(?:g\.\s?[rp]\.|p\.|reg\.|r\.\s?reg\.))")
+_DECREE = (r"(?P<decree>decreto\s+(?:del\s+)?presidente\s+(?:della\s+(?:(?P<giunta>giunta)\s+(?:regionale|provinciale)|regione|provincia)|regionale)|"
+           r"d\.\s?p\.\s?(?:g\.\s?[rp]\.|p\.|reg\.|r\.\s?reg\.)|(?<!\w)dp(?:g[rp]|p|reg)(?!\w)\.?)")
 # "regolamento per la concessione di contributi ..., emanato con decreto del Presidente della Regione 4 dicembre 2007, n. 0396/Pres."
 _GIVEN_BY = r"regolamento\b[^.;()]{0,250}?\b(?:(?:emanato|approvato|adottato|emesso)\s+con|di\s+cui\s+al)\s+"
 _DAY = rf"(?P<d>\d{{1,2}})\s*(?:°|º)?\s*(?P<m>{_MONTH})\s*(?P<y>\d{{4}}|\d\d)\b"
 _RNUM = r"(?P<n{0}>\d+(?:\s?[-\u2013]\s?\d+(?=\s?/\s?l))?)(?:\s?/\s?(?:pres|leg(?:isl)?|l|r)\b\.?)?"
 _REGUL_ACT = re.compile(
-    rf"(?:{cite.GEN})?{_ADJ}(?:{_REGULATION}{_REGNAME}|(?:{_GIVEN_BY})?{_DECREE})\s*,?\s*(?:(?:del\s+)?{_DAY}\s*,?\s*{_NUM}{_RNUM.format('')}"
+    rf"(?:{cite.GEN})?{_ADJ}(?:{_REGULATION}{_REGNAME}|(?:{_GIVEN_BY})?{_DECREE})\s*,?\s*(?:(?:del\s+|n\.\s*)?{_DAY}\s*,?\s*{_NUM}{_RNUM.format('')}"
     rf"|{_NUM}{_RNUM.format('4')}\s*,?\s*del\s+{_DAY.replace('<d>', '<d4>').replace('<m>', '<m4>').replace('<y>', '<y4>')}"
     rf"|(?:{_NUM})?{_RNUM.format('2')}\s*(?:/|del(?:l['\u2019])?\s*(?:anno\s+)?)\s*(?P<y2>\d{{4}}|\d\d(?!\d))\b(?!\s*/))", re.I)
+# "del regolamento 24 aprile 2006, n. 2/R": the one of the Region if it has one of that day; "legge statutaria 1/2005", the law that is its Statute
+_BARE_REGULATION = re.compile(rf"(?:{cite.GEN})?{_ADJ}regolamento\s+(?:del\s+)?{_DAY}\s*,?\s*{_NUM}{_RNUM.format('')}", re.I)
+_STATUTORY = re.compile(rf"(?:{cite.GEN})?{_ADJ}legge\s+statutaria(?:\s+regionale)?\s*(?:{_FORMS})", re.I)
 # a law of the Province of Trento, in its own laws: "legge provinciale 12 agosto 1993, n. 20", "l.p. n. 20 del 1993"
 _PLAW = r"(?:legge\s+provinciale|l\.\s?p\.)"
 _PROV_ACT = re.compile(rf"(?:{cite.GEN})?{_ADJ}{_PLAW}\s*(?:{_FORMS})", re.I)
@@ -181,6 +185,15 @@ def act_hook(t: str, w: int, ctx, ci: int):
         # only a Province's own laws say which Province: Trento or Bolzano otherwise
         key = regional_key(own, when, None, n) if own.startswith("provincia.") else None
         return (key or R.OUTSIDE), ("text", f"legge.provinciale.{own}:{when};{n}"), m.end()
+    m = _BARE_REGULATION.match(t, w)
+    key = m and REG["rdn"].get((own, common.date_it(m["d"], m["m"], year4(m["y"])), region_index.regulation_number(m["n"])))
+    if key:
+        return key, ("text", key), m.end()
+    m = _STATUTORY.match(t, w)
+    if m:
+        when, n = when_number(m)
+        held = [k for k in REG["acts"] if k.startswith("legge.statutaria.") and k.split(":")[0].endswith("." + own) and k.split(":")[1].startswith(when) and k.endswith(";" + n)]
+        return (held[0] if len(held) == 1 else R.OUTSIDE), ("text", f"legge.statutaria.{own}:{when};{n}"), m.end()
     m = short_title().match(t, _BEFORE_TITLE.match(t, w).end()) if own == "provincia.trento" else None
     if m and short_key(m):
         return short_key(m), ("text", short_key(m)), m.end()

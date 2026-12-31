@@ -201,6 +201,77 @@
    "verdict": "confirmed",
    "note": "r.r. Piemonte 11/R of 4 October 2011 (cambi alloggio) has 6 articles; there is no art. 35. The words give the date and the title of the forest regulation, r.r. 20 September 2011, n. 8/R: the number is wrong.",
    "context": "Per la gestione dei materiali MB iscritti al Registro di cui all'articolo 5, localizzati all'interno dei popolamenti forestali, si applica quanto previsto all' "
+  },
+  {
+   "citing": "legge.regionale.marche:1995-04-13;51",
+   "part": 0,
+   "article": "Art. 5",
+   "comma": "1.",
+   "target": "decreto.legge:1993-05-20;149",
+   "d": [
+    1,
+    3,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "verdict": "confirmed",
+   "note": "d.l. 149/1993 has articles 1 to 13 and no art. 1 ter: 1-ter is a comma of article 1 (the consolidation of the debts of farming cooperatives).",
+   "context": "rcizio chiuso che precede la presentazione delle domande, ai sensi dell'articolo 1 ter del dl 20 maggio 1993, n. 149 convertito in legge 19 luglio 1993, n. 237."
+  },
+  {
+   "citing": "legge.regionale.campania:1996-05-07;11",
+   "part": 0,
+   "article": "ART. 8",
+   "comma": "2.",
+   "target": "regio.decreto.legge:1923-12-30;3267",
+   "d": [
+    197,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "verdict": "confirmed",
+   "note": "r.d.l. 3267/1923 has 186 articles; there is no art. 197.",
+   "context": "nformità delle seguenti direttive:\na) potenziamento delle funzioni protettive, ricreative e culturali, con la costituzione anche di riserve naturali;\nb) increme"
+  },
+  {
+   "citing": "legge.regionale.toscana:2000-03-20;30",
+   "part": 0,
+   "article": "Art. 13",
+   "comma": "1.",
+   "target": "legge.regionale.toscana:1998-11-03;79",
+   "d": [
+    31,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "l.r. Toscana 79/1998 has 29 articles in the Region's text, which keeps a line for those repealed; there is no art. 31.",
+   "context": "o 10, comma 2. A tal fine, i compiti di cui all’articolo 12 sono svolti dal Garante individuato ai sensi dell’articolo 31, comma 1, lettera i), della LR 79/1998"
+  },
+  {
+   "citing": "legge.regionale.toscana:2004-07-27;38",
+   "part": 0,
+   "article": "Art. 33",
+   "comma": "2.",
+   "target": "decreto:1992-11-12;542",
+   "d": [
+    6,
+    2,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "verdict": "rejected",
+   "note": "the words say that a decree of 29 December 2003 added art. 6 bis to d.m. 542/1992; Normattiva's text of the decree does not show that change.",
+   "context": "92, n. 542 (Regolamento recante i criteri di valutazione delle caratteristiche delle acque minerali naturali), aggiunto dal decreto ministeriale 29 dicembre 200"
   }
  ],
  "comma-missing": [
@@ -983,6 +1054,186 @@
    "verdict": "confirmed",
    "note": "d.p.g.p. 16-69/Leg of 1992, art. 31 (Allevamenti), as the Province's Council gives it in force, has commi 1 to 5 and no 2 bis: the birds of prey that may be bred are in comma 3.",
    "context": "Le autorizzazioni relative a specie di rapace diverse da quelle individuate dall’articolo 31, comma 2 bis, del decreto del Presidente della Giunta provinciale d"
+  },
+  {
+   "citing": "legge.regionale.sardegna:1988-12-29;47",
+   "part": 0,
+   "article": "Art. 3",
+   "comma": "2.",
+   "target": "legge.regionale.sardegna:1986-06-06;29",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "art. 1 of l.r. Sardegna 29/1986 has a second, unnumbered comma, on the criteria of the grant; the source just does not number it.",
+   "context": "I criteri di assegnazione dei contributi sono quelli previsti dall’articolo 1, secondo comma, della stessa legge regionale n. 29 del 1986."
+  },
+  {
+   "citing": "legge.regionale.calabria:1999-06-11;18",
+   "part": 0,
+   "article": "Art. 20",
+   "comma": "1.",
+   "target": "decreto.legislativo:1998-03-31;114",
+   "d": [
+    4,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "art. 4 of d.lgs. 114/1998 has three commi; there is no comma 5.",
+   "context": "luogo del titolare, senza il rispetto delle disposizioni di cui all'art. 4, comma 5, del decreto è punito ai sensi dell'art. 29, comma 1, del decreto medesimo."
+  },
+  {
+   "citing": "decreto.presidente.provincia.provincia.trento:2001-06-14;21-72/Leg",
+   "part": 0,
+   "article": "Art. 6",
+   "comma": "9.",
+   "target": "legge.provinciale.provincia.trento:2000-07-14;9",
+   "d": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "art. 6 of l.p. 9/2000, as the Province's Council gives it in force, has one comma, on the areas where the municipalities can forbid the activity.",
+   "context": "autorizzati ai sensi dell’articolo 6, comma 2, della legge non possono essere trasferiti. Tale vincolo deve essere formalizzato sull’autorizzazione d’esercizio."
+  },
+  {
+   "citing": "regolamento.regionale.lazio:2007-07-31;9",
+   "part": 0,
+   "article": "Art. 29.",
+   "comma": "2.",
+   "target": "legge.regionale.lazio:2006-11-02;14",
+   "d": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "art. 7 of l.r. Lazio 14/2006, in force, has one comma, on the regional farm plan; there is no comma 2.",
+   "context": "a concessione dei finanziamenti si fa riferimento esclusivamente a quanto previsto dall'art. 27, comma 4, lettera b), numero 1, del presente regolamento.\nIl pre"
+  },
+  {
+   "citing": "regolamento.regionale.puglia:2008-06-10;7",
+   "part": 0,
+   "article": "Art. 5",
+   "comma": "17.",
+   "target": "legge.regionale.puglia:1999-01-22;6",
+   "d": [
+    11,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "art. 11 of l.r. Puglia 6/1999 has one comma; the Comitato di programmazione e coordinamento is its letter b).",
+   "context": "nomina e convoca il Comitato di Programmazione e Coordinamento di cui all’art. 11, comma 2 della legge istitutiva;"
+  },
+  {
+   "citing": "legge.regionale.sardegna:2015-03-09;5",
+   "part": 0,
+   "article": "Art. 20",
+   "comma": "7 bis.",
+   "target": "legge.regionale.sardegna:2016-10-20;24",
+   "d": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "comma 4 is in the text: the source runs it on after comma 3 of art. 40 of l.r. Sardegna 24/2016 (\"4. Sono esclusi dalla competenza del SUAPE\").",
+   "context": "ione e di semplificazione dei procedimenti amministrativi), anche in deroga all'articolo 40, comma 4, lettera a), della medesima legge regionale n. 24 del 2016."
+  },
+  {
+   "citing": "legge.regionale.veneto:2016-02-18;4",
+   "part": 0,
+   "article": "Art. 11",
+   "comma": "2.",
+   "target": "decreto.legislativo:2006-04-03;152",
+   "d": [
+    26,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "art. 26 of d.lgs. 152/2006 was replaced by d.lgs. 104/2017 and has three commi.",
+   "context": "ta e gli assensi, comunque denominati, ulteriori rispetto a quelli ambientali già inclusi nella VIA ai sensi dell’articolo 26, comma 4, del Decreto legislativo."
+  },
+  {
+   "citing": "legge.regionale.veneto:2016-02-18;4",
+   "part": 0,
+   "article": "Art. 4",
+   "comma": "5.",
+   "target": "decreto.legislativo:2006-04-03;152",
+   "d": [
+    26,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "art. 26 of d.lgs. 152/2006 was replaced by d.lgs. 104/2017 and has three commi.",
+   "context": "eto;\nb) alla definizione delle procedure per l’esame delle istanze di proroga del provvedimento di VIA di cui all’articolo 26, comma 6, del Decreto legislativo."
+  },
+  {
+   "citing": "decreto.presidente.provincia.provincia.trento:2021-12-27;22-56/Leg",
+   "part": 0,
+   "article": "Art. 14",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.trento:2019-10-30;10",
+   "d": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "art. 3 of l.p. 10/2019, as the Province's Council gives it in force, has one comma: letters e) and f) are of comma 1.",
+   "context": "ere e) e f), della legge provinciale, l'operatore agrituristico dispone di ambienti adeguati e attrezzati a disposizione degli ospiti anche in caso di maltempo."
   }
  ]
 }

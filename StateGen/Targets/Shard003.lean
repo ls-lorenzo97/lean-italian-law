@@ -3,6 +3,104 @@ import ItLaw.Checks.Split
 
 open ItLaw ItLaw.Checks
 
+namespace StateGen.Targets.DPR1065_1952_04_09
+
+def p0c0 : Act := (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩))
+
+/-- Part 0: 2 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+def p1c0 : Act := (.node 5 (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩)))) (.node 2 (.node 1 (.leaf ⟨⟨6, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨7, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨8, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨9, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨10, 0, 0, 0⟩, false⟩)))))
+
+/-- Part 1 (Accordo): 10 articles. -/
+def p1 : Act := p1c0
+
+theorem p1_wf : p1.wf = true := by decide +kernel
+
+def p2c0 : Act := .nil
+
+/-- Part 2 (Accordo Tabella A): 0 articles. -/
+def p2 : Act := p2c0
+
+theorem p2_wf : p2.wf = true := by decide +kernel
+
+def p3c0 : Act := .nil
+
+/-- Part 3 (Accordo Tabella B): 0 articles. -/
+def p3 : Act := p3c0
+
+theorem p3_wf : p3.wf = true := by decide +kernel
+
+def p4c0 : Act := .nil
+
+/-- Part 4 (Accordo art. 1): 0 articles. -/
+def p4 : Act := p4c0
+
+theorem p4_wf : p4.wf = true := by decide +kernel
+
+def p5c0 : Act := .nil
+
+/-- Part 5 (Scambi Lettere): 0 articles. -/
+def p5 : Act := p5c0
+
+theorem p5_wf : p5.wf = true := by decide +kernel
+
+/-- decreto.del.presidente.della.repubblica:1952-04-09;1065: 6 part(s), in Normattiva's order. -/
+def parts : Corpus := (.node 3 (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2))) (.node 1 (.leaf p3) (.node 1 (.leaf p4) (.leaf p5))))
+
+/-- Every judged citation of an article of this act (4). -/
+def refs : List Ref := [⟨0, 1, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 1, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 1, ⟨2, 0, 0, 0⟩, 1⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+end StateGen.Targets.DPR1065_1952_04_09
+
+namespace StateGen.Targets.DPR536_1952_04_09
+
+def p0c0 : Act := (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))))
+
+/-- Part 0: 5 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+/-- decreto.del.presidente.della.repubblica:1952-04-09;536: 1 part(s), in Normattiva's order. -/
+def parts : Corpus := (.leaf p0)
+
+/-- Every judged citation of an article of this act (1). -/
+def refs : List Ref := [⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+end StateGen.Targets.DPR536_1952_04_09
+
+namespace StateGen.Targets.DPR641_1952_05_05
+
+def p0c0 : Act := (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩))
+
+/-- Part 0: 2 articles. -/
+def p0 : Act := p0c0
+
+theorem p0_wf : p0.wf = true := by decide +kernel
+
+/-- decreto.del.presidente.della.repubblica:1952-05-05;641: 1 part(s), in Normattiva's order. -/
+def parts : Corpus := (.leaf p0)
+
+/-- Every judged citation of an article of this act (1). -/
+def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩]
+
+theorem missing_exact : dangling parts refs = [] := by decide +kernel
+
+theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
+
+end StateGen.Targets.DPR641_1952_05_05
+
 namespace StateGen.Targets.DPR642_1952_05_05
 
 def p0c0 : Act := (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩))
@@ -43,8 +141,8 @@ theorem p1_wf : p1.wf = true := by decide +kernel
 /-- decreto.del.presidente.della.repubblica:1952-05-13;458: 2 part(s), in Normattiva's order. -/
 def parts : Corpus := (.node 1 (.leaf p0) (.leaf p1))
 
-/-- Every judged citation of an article of this act (4). -/
-def refs : List Ref := [⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩]
+/-- Every judged citation of an article of this act (5). -/
+def refs : List Ref := [⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨15, 0, 0, 0⟩, 14⟩, ⟨0, 0, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
@@ -961,45 +1059,45 @@ def parts : Corpus := (.node 1 (.leaf p0) (.leaf p1))
 
 def tables : CommaTables := (.node 1 (.leaf (.nil : CommaTable)) (.leaf t1))
 
-/-- Every judged citation of an article of this act (178). -/
-def refs : List Ref := [⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨19, 0, 0, 0⟩, 18⟩, ⟨0, 1, ⟨20, 0, 0, 0⟩, 19⟩, ⟨0, 1, ⟨22, 0, 0, 0⟩, 21⟩, ⟨8240, 1, ⟨23, 0, 0, 0⟩, 22⟩, ⟨8241, 1, ⟨24, 0, 0, 0⟩, 23⟩,
-  ⟨0, 1, ⟨34, 0, 0, 0⟩, 34⟩, ⟨8242, 1, ⟨35, 0, 0, 0⟩, 35⟩, ⟨0, 1, ⟨38, 0, 0, 0⟩, 38⟩, ⟨0, 1, ⟨41, 0, 0, 0⟩, 41⟩, ⟨8243, 1, ⟨45, 0, 0, 0⟩, 45⟩, ⟨0, 1, ⟨19, 0, 0, 0⟩, 18⟩,
-  ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨78, 0, 0, 0⟩, 78⟩, ⟨8246, 1, ⟨83, 0, 0, 0⟩, 83⟩, ⟨0, 1, ⟨87, 0, 0, 0⟩, 87⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨84, 0, 0, 0⟩, 84⟩,
-  ⟨0, 1, ⟨92, 0, 0, 0⟩, 92⟩, ⟨0, 1, ⟨78, 0, 0, 0⟩, 78⟩, ⟨8247, 1, ⟨94, 0, 0, 0⟩, 94⟩, ⟨0, 1, ⟨2, 0, 0, 0⟩, 1⟩, ⟨8248, 1, ⟨28, 0, 0, 0⟩, 27⟩, ⟨0, 1, ⟨107, 0, 0, 0⟩, 107⟩,
-  ⟨0, 1, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 1, ⟨96, 0, 0, 0⟩, 96⟩, ⟨0, 1, ⟨96, 0, 0, 0⟩, 96⟩, ⟨0, 1, ⟨91, 0, 0, 0⟩, 91⟩, ⟨8250, 1, ⟨17, 0, 0, 0⟩, 16⟩, ⟨0, 1, ⟨101, 0, 0, 0⟩, 101⟩,
-  ⟨0, 1, ⟨96, 0, 0, 0⟩, 96⟩, ⟨8251, 1, ⟨14, 0, 0, 0⟩, 13⟩, ⟨8252, 1, ⟨45, 0, 0, 0⟩, 45⟩, ⟨8253, 1, ⟨8, 0, 0, 0⟩, 7⟩, ⟨8254, 1, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 1, ⟨80, 0, 0, 0⟩, 80⟩,
-  ⟨0, 1, ⟨81, 0, 0, 0⟩, 81⟩, ⟨0, 1, ⟨82, 0, 0, 0⟩, 82⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩, ⟨8255, 1, ⟨14, 0, 0, 0⟩, 13⟩, ⟨8256, 1, ⟨15, 0, 0, 0⟩, 14⟩,
-  ⟨8257, 1, ⟨10, 0, 0, 0⟩, 9⟩, ⟨0, 1, ⟨108, 0, 0, 0⟩, 108⟩, ⟨8258, 1, ⟨10, 0, 0, 0⟩, 9⟩, ⟨0, 1, ⟨96, 0, 0, 0⟩, 96⟩, ⟨8259, 1, ⟨46, 0, 0, 0⟩, 46⟩, ⟨0, 1, ⟨96, 0, 0, 0⟩, 96⟩,
-  ⟨0, 1, ⟨99, 0, 0, 0⟩, 99⟩, ⟨0, 1, ⟨96, 0, 0, 0⟩, 96⟩, ⟨8260, 1, ⟨50, 0, 0, 0⟩, 50⟩, ⟨8261, 1, ⟨46, 0, 0, 0⟩, 46⟩, ⟨0, 1, ⟨22, 0, 0, 0⟩, 21⟩, ⟨8263, 1, ⟨112, 0, 0, 0⟩, 112⟩,
+/-- Every judged citation of an article of this act (179). -/
+def refs : List Ref := [⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨19, 0, 0, 0⟩, 18⟩, ⟨0, 1, ⟨20, 0, 0, 0⟩, 19⟩, ⟨0, 1, ⟨22, 0, 0, 0⟩, 21⟩, ⟨8544, 1, ⟨23, 0, 0, 0⟩, 22⟩, ⟨8545, 1, ⟨24, 0, 0, 0⟩, 23⟩,
+  ⟨0, 1, ⟨34, 0, 0, 0⟩, 34⟩, ⟨8546, 1, ⟨35, 0, 0, 0⟩, 35⟩, ⟨0, 1, ⟨38, 0, 0, 0⟩, 38⟩, ⟨0, 1, ⟨41, 0, 0, 0⟩, 41⟩, ⟨8547, 1, ⟨45, 0, 0, 0⟩, 45⟩, ⟨0, 1, ⟨19, 0, 0, 0⟩, 18⟩,
+  ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨78, 0, 0, 0⟩, 78⟩, ⟨8550, 1, ⟨83, 0, 0, 0⟩, 83⟩, ⟨0, 1, ⟨87, 0, 0, 0⟩, 87⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨84, 0, 0, 0⟩, 84⟩,
+  ⟨0, 1, ⟨92, 0, 0, 0⟩, 92⟩, ⟨0, 1, ⟨78, 0, 0, 0⟩, 78⟩, ⟨8551, 1, ⟨94, 0, 0, 0⟩, 94⟩, ⟨0, 1, ⟨2, 0, 0, 0⟩, 1⟩, ⟨8552, 1, ⟨28, 0, 0, 0⟩, 27⟩, ⟨0, 1, ⟨107, 0, 0, 0⟩, 107⟩,
+  ⟨0, 1, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 1, ⟨96, 0, 0, 0⟩, 96⟩, ⟨0, 1, ⟨96, 0, 0, 0⟩, 96⟩, ⟨0, 1, ⟨91, 0, 0, 0⟩, 91⟩, ⟨8554, 1, ⟨17, 0, 0, 0⟩, 16⟩, ⟨0, 1, ⟨101, 0, 0, 0⟩, 101⟩,
+  ⟨0, 1, ⟨96, 0, 0, 0⟩, 96⟩, ⟨8555, 1, ⟨14, 0, 0, 0⟩, 13⟩, ⟨8556, 1, ⟨45, 0, 0, 0⟩, 45⟩, ⟨8557, 1, ⟨8, 0, 0, 0⟩, 7⟩, ⟨8558, 1, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 1, ⟨80, 0, 0, 0⟩, 80⟩,
+  ⟨0, 1, ⟨81, 0, 0, 0⟩, 81⟩, ⟨0, 1, ⟨82, 0, 0, 0⟩, 82⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩, ⟨8559, 1, ⟨14, 0, 0, 0⟩, 13⟩, ⟨8560, 1, ⟨15, 0, 0, 0⟩, 14⟩,
+  ⟨8561, 1, ⟨10, 0, 0, 0⟩, 9⟩, ⟨0, 1, ⟨108, 0, 0, 0⟩, 108⟩, ⟨8562, 1, ⟨10, 0, 0, 0⟩, 9⟩, ⟨0, 1, ⟨96, 0, 0, 0⟩, 96⟩, ⟨8563, 1, ⟨46, 0, 0, 0⟩, 46⟩, ⟨0, 1, ⟨96, 0, 0, 0⟩, 96⟩,
+  ⟨0, 1, ⟨99, 0, 0, 0⟩, 99⟩, ⟨0, 1, ⟨96, 0, 0, 0⟩, 96⟩, ⟨8564, 1, ⟨50, 0, 0, 0⟩, 50⟩, ⟨8565, 1, ⟨46, 0, 0, 0⟩, 46⟩, ⟨0, 1, ⟨22, 0, 0, 0⟩, 21⟩, ⟨8567, 1, ⟨112, 0, 0, 0⟩, 112⟩,
   ⟨0, 1, ⟨98, 0, 0, 0⟩, 98⟩, ⟨0, 1, ⟨81, 0, 0, 0⟩, 81⟩, ⟨0, 1, ⟨81, 0, 0, 0⟩, 81⟩, ⟨0, 1, ⟨107, 0, 0, 0⟩, 107⟩, ⟨0, 1, ⟨110, 0, 0, 0⟩, 110⟩, ⟨0, 1, ⟨107, 0, 0, 0⟩, 107⟩,
-  ⟨0, 1, ⟨82, 0, 0, 0⟩, 82⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨92, 0, 0, 0⟩, 92⟩, ⟨9289, 1, ⟨66, 0, 0, 0⟩, 66⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩,
+  ⟨0, 1, ⟨82, 0, 0, 0⟩, 82⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨92, 0, 0, 0⟩, 92⟩, ⟨9601, 1, ⟨66, 0, 0, 0⟩, 66⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩,
   ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨84, 0, 0, 0⟩, 84⟩, ⟨0, 1, ⟨92, 0, 0, 0⟩, 92⟩, ⟨0, 1, ⟨93, 0, 0, 0⟩, 93⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩,
-  ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨2, 0, 0, 0⟩, 1⟩,
-  ⟨0, 1, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 1, ⟨30, 0, 0, 0⟩, 30⟩, ⟨0, 1, ⟨34, 0, 0, 0⟩, 34⟩, ⟨0, 1, ⟨80, 0, 0, 0⟩, 80⟩, ⟨0, 1, ⟨81, 0, 0, 0⟩, 81⟩, ⟨0, 1, ⟨82, 0, 0, 0⟩, 82⟩,
-  ⟨0, 1, ⟨84, 0, 0, 0⟩, 84⟩, ⟨0, 1, ⟨87, 0, 0, 0⟩, 87⟩, ⟨0, 1, ⟨88, 0, 0, 0⟩, 88⟩, ⟨0, 1, ⟨92, 0, 0, 0⟩, 92⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨80, 0, 0, 0⟩, 80⟩,
-  ⟨0, 1, ⟨81, 0, 0, 0⟩, 81⟩, ⟨0, 1, ⟨82, 0, 0, 0⟩, 82⟩, ⟨0, 1, ⟨88, 0, 0, 0⟩, 88⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨78, 0, 0, 0⟩, 78⟩, ⟨12052, 1, ⟨94, 0, 0, 0⟩, 94⟩,
-  ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩,
-  ⟨0, 1, ⟨118, 0, 0, 0⟩, 118⟩, ⟨0, 1, ⟨119, 0, 0, 0⟩, 119⟩, ⟨0, 1, ⟨115, 0, 0, 0⟩, 115⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨12399, 1, ⟨31, 0, 0, 0⟩, 31⟩,
-  ⟨0, 1, ⟨2, 0, 0, 0⟩, 1⟩, ⟨12400, 1, ⟨29, 0, 0, 0⟩, 28⟩, ⟨12401, 1, ⟨31, 0, 0, 0⟩, 31⟩, ⟨12402, 1, ⟨23, 0, 0, 0⟩, 22⟩, ⟨12403, 1, ⟨12, 0, 0, 0⟩, 11⟩, ⟨12404, 1, ⟨13, 0, 0, 0⟩, 12⟩,
-  ⟨12405, 1, ⟨14, 0, 0, 0⟩, 13⟩, ⟨12406, 1, ⟨14, 0, 0, 0⟩, 13⟩, ⟨12407, 1, ⟨15, 0, 0, 0⟩, 14⟩, ⟨12408, 1, ⟨17, 0, 0, 0⟩, 16⟩, ⟨12409, 1, ⟨17, 0, 0, 0⟩, 16⟩, ⟨0, 1, ⟨7, 0, 0, 0⟩, 6⟩,
-  ⟨12410, 1, ⟨17, 0, 0, 0⟩, 16⟩, ⟨12411, 1, ⟨31, 0, 0, 0⟩, 31⟩, ⟨12412, 1, ⟨49, 0, 0, 0⟩, 49⟩, ⟨12413, 1, ⟨42, 0, 0, 0⟩, 42⟩, ⟨12414, 1, ⟨42, 0, 0, 0⟩, 42⟩, ⟨12415, 1, ⟨42, 0, 0, 0⟩, 42⟩,
-  ⟨12416, 1, ⟨43, 0, 0, 0⟩, 43⟩, ⟨0, 1, ⟨20, 0, 0, 0⟩, 19⟩, ⟨12417, 1, ⟨29, 0, 0, 0⟩, 28⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩, ⟨12418, 1, ⟨29, 0, 0, 0⟩, 28⟩, ⟨0, 1, ⟨30, 0, 0, 0⟩, 30⟩,
-  ⟨12419, 1, ⟨28, 0, 0, 0⟩, 27⟩, ⟨0, 1, ⟨29, 2, 0, 0⟩, 29⟩, ⟨12420, 1, ⟨35, 0, 0, 0⟩, 35⟩, ⟨12424, 1, ⟨31, 0, 0, 0⟩, 31⟩, ⟨12425, 1, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 1, ⟨7, 0, 0, 0⟩, 6⟩,
-  ⟨12427, 1, ⟨61, 0, 0, 0⟩, 61⟩, ⟨12428, 1, ⟨64, 0, 0, 0⟩, 64⟩, ⟨12429, 1, ⟨64, 0, 0, 0⟩, 64⟩, ⟨12430, 1, ⟨62, 0, 0, 0⟩, 62⟩, ⟨12434, 1, ⟨60, 0, 0, 0⟩, 60⟩, ⟨12435, 1, ⟨66, 0, 0, 0⟩, 66⟩,
-  ⟨12437, 1, ⟨61, 0, 0, 0⟩, 61⟩, ⟨0, 1, ⟨75, 0, 0, 0⟩, 75⟩, ⟨0, 1, ⟨90, 0, 0, 0⟩, 90⟩, ⟨0, 1, ⟨92, 0, 0, 0⟩, 92⟩, ⟨0, 1, ⟨98, 0, 0, 0⟩, 98⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩,
-  ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 1, ⟨21, 0, 0, 0⟩, 20⟩, ⟨0, 1, ⟨97, 0, 0, 0⟩, 97⟩, ⟨0, 1, ⟨29, 2, 0, 0⟩, 29⟩, ⟨0, 1, ⟨34, 0, 0, 0⟩, 34⟩,
-  ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨105, 0, 0, 0⟩, 105⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨72, 0, 0, 0⟩, 72⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩,
-  ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨78, 0, 0, 0⟩, 78⟩, ⟨0, 1, ⟨105, 0, 0, 0⟩, 105⟩, ⟨0, 1, ⟨97, 0, 0, 0⟩, 97⟩, ⟨17254, 1, ⟨28, 0, 0, 0⟩, 27⟩,
-  ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨97, 0, 0, 0⟩, 97⟩, ⟨0, 1, ⟨98, 0, 0, 0⟩, 98⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩,
-  ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩]
+  ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨93, 0, 0, 0⟩, 93⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩,
+  ⟨0, 1, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 1, ⟨7, 0, 0, 0⟩, 6⟩, ⟨0, 1, ⟨30, 0, 0, 0⟩, 30⟩, ⟨0, 1, ⟨34, 0, 0, 0⟩, 34⟩, ⟨0, 1, ⟨80, 0, 0, 0⟩, 80⟩, ⟨0, 1, ⟨81, 0, 0, 0⟩, 81⟩,
+  ⟨0, 1, ⟨82, 0, 0, 0⟩, 82⟩, ⟨0, 1, ⟨84, 0, 0, 0⟩, 84⟩, ⟨0, 1, ⟨87, 0, 0, 0⟩, 87⟩, ⟨0, 1, ⟨88, 0, 0, 0⟩, 88⟩, ⟨0, 1, ⟨92, 0, 0, 0⟩, 92⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩,
+  ⟨0, 1, ⟨80, 0, 0, 0⟩, 80⟩, ⟨0, 1, ⟨81, 0, 0, 0⟩, 81⟩, ⟨0, 1, ⟨82, 0, 0, 0⟩, 82⟩, ⟨0, 1, ⟨88, 0, 0, 0⟩, 88⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨78, 0, 0, 0⟩, 78⟩,
+  ⟨12481, 1, ⟨94, 0, 0, 0⟩, 94⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩,
+  ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨118, 0, 0, 0⟩, 118⟩, ⟨0, 1, ⟨119, 0, 0, 0⟩, 119⟩, ⟨0, 1, ⟨115, 0, 0, 0⟩, 115⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩,
+  ⟨12830, 1, ⟨31, 0, 0, 0⟩, 31⟩, ⟨0, 1, ⟨2, 0, 0, 0⟩, 1⟩, ⟨12831, 1, ⟨29, 0, 0, 0⟩, 28⟩, ⟨12832, 1, ⟨31, 0, 0, 0⟩, 31⟩, ⟨12833, 1, ⟨23, 0, 0, 0⟩, 22⟩, ⟨12834, 1, ⟨12, 0, 0, 0⟩, 11⟩,
+  ⟨12835, 1, ⟨13, 0, 0, 0⟩, 12⟩, ⟨12836, 1, ⟨14, 0, 0, 0⟩, 13⟩, ⟨12837, 1, ⟨14, 0, 0, 0⟩, 13⟩, ⟨12838, 1, ⟨15, 0, 0, 0⟩, 14⟩, ⟨12839, 1, ⟨17, 0, 0, 0⟩, 16⟩, ⟨12840, 1, ⟨17, 0, 0, 0⟩, 16⟩,
+  ⟨0, 1, ⟨7, 0, 0, 0⟩, 6⟩, ⟨12841, 1, ⟨17, 0, 0, 0⟩, 16⟩, ⟨12842, 1, ⟨31, 0, 0, 0⟩, 31⟩, ⟨12843, 1, ⟨49, 0, 0, 0⟩, 49⟩, ⟨12844, 1, ⟨42, 0, 0, 0⟩, 42⟩, ⟨12845, 1, ⟨42, 0, 0, 0⟩, 42⟩,
+  ⟨12846, 1, ⟨42, 0, 0, 0⟩, 42⟩, ⟨12847, 1, ⟨43, 0, 0, 0⟩, 43⟩, ⟨0, 1, ⟨20, 0, 0, 0⟩, 19⟩, ⟨12848, 1, ⟨29, 0, 0, 0⟩, 28⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩, ⟨12849, 1, ⟨29, 0, 0, 0⟩, 28⟩,
+  ⟨0, 1, ⟨30, 0, 0, 0⟩, 30⟩, ⟨12850, 1, ⟨28, 0, 0, 0⟩, 27⟩, ⟨0, 1, ⟨29, 2, 0, 0⟩, 29⟩, ⟨12851, 1, ⟨35, 0, 0, 0⟩, 35⟩, ⟨12855, 1, ⟨31, 0, 0, 0⟩, 31⟩, ⟨12856, 1, ⟨14, 0, 0, 0⟩, 13⟩,
+  ⟨0, 1, ⟨7, 0, 0, 0⟩, 6⟩, ⟨12858, 1, ⟨61, 0, 0, 0⟩, 61⟩, ⟨12859, 1, ⟨64, 0, 0, 0⟩, 64⟩, ⟨12860, 1, ⟨64, 0, 0, 0⟩, 64⟩, ⟨12861, 1, ⟨62, 0, 0, 0⟩, 62⟩, ⟨12865, 1, ⟨60, 0, 0, 0⟩, 60⟩,
+  ⟨12866, 1, ⟨66, 0, 0, 0⟩, 66⟩, ⟨12869, 1, ⟨61, 0, 0, 0⟩, 61⟩, ⟨0, 1, ⟨75, 0, 0, 0⟩, 75⟩, ⟨0, 1, ⟨90, 0, 0, 0⟩, 90⟩, ⟨0, 1, ⟨92, 0, 0, 0⟩, 92⟩, ⟨0, 1, ⟨98, 0, 0, 0⟩, 98⟩,
+  ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 1, ⟨21, 0, 0, 0⟩, 20⟩, ⟨0, 1, ⟨97, 0, 0, 0⟩, 97⟩, ⟨0, 1, ⟨29, 2, 0, 0⟩, 29⟩,
+  ⟨0, 1, ⟨34, 0, 0, 0⟩, 34⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨105, 0, 0, 0⟩, 105⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨72, 0, 0, 0⟩, 72⟩,
+  ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨78, 0, 0, 0⟩, 78⟩, ⟨0, 1, ⟨105, 0, 0, 0⟩, 105⟩, ⟨0, 1, ⟨97, 0, 0, 0⟩, 97⟩,
+  ⟨17748, 1, ⟨28, 0, 0, 0⟩, 27⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨97, 0, 0, 0⟩, 97⟩, ⟨0, 1, ⟨98, 0, 0, 0⟩, 98⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩,
+  ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩, ⟨0, 1, ⟨77, 0, 0, 0⟩, 77⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [8240, 8241, 8242, 8243, 8246, 8247, 8248, 8250, 8251, 8252, 8253, 8254,
-  8255, 8256, 8257, 8258, 8259, 8260, 8261, 8263, 9289, 12052, 12399, 12400,
-  12401, 12402, 12403, 12404, 12405, 12406, 12407, 12408, 12409, 12410, 12411, 12412,
-  12413, 12414, 12415, 12416, 12417, 12418, 12419, 12420, 12424, 12425, 12427, 12428,
-  12429, 12430, 12434, 12435, 12437, 17254] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [8544, 8545, 8546, 8547, 8550, 8551, 8552, 8554, 8555, 8556, 8557, 8558,
+  8559, 8560, 8561, 8562, 8563, 8564, 8565, 8567, 9601, 12481, 12830, 12831,
+  12832, 12833, 12834, 12835, 12836, 12837, 12838, 12839, 12840, 12841, 12842, 12843,
+  12844, 12845, 12846, 12847, 12848, 12849, 12850, 12851, 12855, 12856, 12858, 12859,
+  12860, 12861, 12865, 12866, 12869, 17748] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (16). -/
 def commaRefs : List CommaRef := [⟨0, 1, 6, ⟨7, 0, 0, 0⟩, ⟨6, 0⟩, false⟩, ⟨0, 1, 6, ⟨7, 0, 0, 0⟩, ⟨6, 0⟩, false⟩, ⟨0, 1, 19, ⟨20, 0, 0, 0⟩, ⟨2, 0⟩, false⟩, ⟨0, 1, 20, ⟨21, 0, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 1, 29, ⟨29, 2, 0, 0⟩, ⟨1, 0⟩, false⟩, ⟨0, 1, 29, ⟨29, 2, 0, 0⟩, ⟨2, 0⟩, false⟩,
@@ -1136,11 +1234,11 @@ theorem p2_wf : p2.wf = true := by decide +kernel
 /-- decreto.del.presidente.della.repubblica:1952-06-18;1176: 3 part(s), in Normattiva's order. -/
 def parts : Corpus := (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2)))
 
-/-- Every judged citation of an article of this act (19). -/
+/-- Every judged citation of an article of this act (20). -/
 def refs : List Ref := [⟨0, 1, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 1, ⟨16, 0, 0, 0⟩, 15⟩, ⟨0, 1, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 1, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 1, ⟨1, 0, 0, 0⟩, 0⟩,
   ⟨0, 1, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 1, ⟨49, 0, 0, 0⟩, 48⟩, ⟨0, 1, ⟨29, 0, 0, 0⟩, 28⟩, ⟨0, 1, ⟨37, 0, 0, 0⟩, 36⟩, ⟨0, 1, ⟨14, 0, 0, 0⟩, 13⟩, ⟨0, 1, ⟨34, 0, 0, 0⟩, 33⟩,
   ⟨0, 1, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 1, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 1, ⟨32, 0, 0, 0⟩, 31⟩, ⟨0, 1, ⟨35, 0, 0, 0⟩, 34⟩, ⟨0, 1, ⟨37, 0, 0, 0⟩, 36⟩, ⟨0, 1, ⟨16, 0, 0, 0⟩, 15⟩,
-  ⟨0, 1, ⟨28, 0, 0, 0⟩, 27⟩]
+  ⟨0, 1, ⟨19, 0, 0, 0⟩, 18⟩, ⟨0, 1, ⟨28, 0, 0, 0⟩, 27⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
@@ -1373,11 +1471,11 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨8313, 0, ⟨2, 0, 0, 0⟩, 1⟩]
+def refs : List Ref := [⟨8617, 0, ⟨2, 0, 0, 0⟩, 1⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [8313] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [8617] := by decide +kernel
 
 end StateGen.Targets.DPR1133_1952_06_27
 
@@ -17624,129 +17722,3 @@ theorem missing_exact : dangling parts refs = [] := by decide +kernel
 theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
 
 end StateGen.Targets.DPR4519_1952_12_27
-
-namespace StateGen.Targets.DPR4588_1952_12_27
-
-def p0c0 : Act := (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩)
-
-/-- Part 0: 1 articles. -/
-def p0 : Act := p0c0
-
-theorem p0_wf : p0.wf = true := by decide +kernel
-
-/-- decreto.del.presidente.della.repubblica:1952-12-27;4588: 1 part(s), in Normattiva's order. -/
-def parts : Corpus := (.leaf p0)
-
-/-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨0, 0, ⟨1, 0, 0, 0⟩, 0⟩]
-
-theorem missing_exact : dangling parts refs = [] := by decide +kernel
-
-theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
-
-end StateGen.Targets.DPR4588_1952_12_27
-
-namespace StateGen.Targets.DPR3684_1952_12_28
-
-def p0c0 : Act := (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))))
-
-/-- Part 0: 5 articles. -/
-def p0 : Act := p0c0
-
-theorem p0_wf : p0.wf = true := by decide +kernel
-
-def p1c0 : Act := .nil
-
-/-- Part 1 (Allegato n. 1): 0 articles. -/
-def p1 : Act := p1c0
-
-theorem p1_wf : p1.wf = true := by decide +kernel
-
-def p2c0 : Act := .nil
-
-/-- Part 2 (Allegato n. 2): 0 articles. -/
-def p2 : Act := p2c0
-
-theorem p2_wf : p2.wf = true := by decide +kernel
-
-/-- decreto.del.presidente.della.repubblica:1952-12-28;3684: 3 part(s), in Normattiva's order. -/
-def parts : Corpus := (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2)))
-
-/-- Every judged citation of an article of this act (2). -/
-def refs : List Ref := [⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩]
-
-theorem missing_exact : dangling parts refs = [] := by decide +kernel
-
-theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
-
-end StateGen.Targets.DPR3684_1952_12_28
-
-namespace StateGen.Targets.DPR3686_1952_12_28
-
-def p0c0 : Act := (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))))
-
-/-- Part 0: 5 articles. -/
-def p0 : Act := p0c0
-
-theorem p0_wf : p0.wf = true := by decide +kernel
-
-def p1c0 : Act := .nil
-
-/-- Part 1 (Allegato n. 1): 0 articles. -/
-def p1 : Act := p1c0
-
-theorem p1_wf : p1.wf = true := by decide +kernel
-
-def p2c0 : Act := .nil
-
-/-- Part 2 (Allegato n. 2): 0 articles. -/
-def p2 : Act := p2c0
-
-theorem p2_wf : p2.wf = true := by decide +kernel
-
-/-- decreto.del.presidente.della.repubblica:1952-12-28;3686: 3 part(s), in Normattiva's order. -/
-def parts : Corpus := (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2)))
-
-/-- Every judged citation of an article of this act (2). -/
-def refs : List Ref := [⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩]
-
-theorem missing_exact : dangling parts refs = [] := by decide +kernel
-
-theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
-
-end StateGen.Targets.DPR3686_1952_12_28
-
-namespace StateGen.Targets.DPR4020_1952_12_28
-
-def p0c0 : Act := (.node 2 (.node 1 (.leaf ⟨⟨1, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨2, 0, 0, 0⟩, false⟩)) (.node 1 (.leaf ⟨⟨3, 0, 0, 0⟩, false⟩) (.node 1 (.leaf ⟨⟨4, 0, 0, 0⟩, false⟩) (.leaf ⟨⟨5, 0, 0, 0⟩, false⟩))))
-
-/-- Part 0: 5 articles. -/
-def p0 : Act := p0c0
-
-theorem p0_wf : p0.wf = true := by decide +kernel
-
-def p1c0 : Act := .nil
-
-/-- Part 1 (Allegato n. 1): 0 articles. -/
-def p1 : Act := p1c0
-
-theorem p1_wf : p1.wf = true := by decide +kernel
-
-def p2c0 : Act := .nil
-
-/-- Part 2 (Allegato n. 2): 0 articles. -/
-def p2 : Act := p2c0
-
-theorem p2_wf : p2.wf = true := by decide +kernel
-
-/-- decreto.del.presidente.della.repubblica:1952-12-28;4020: 3 part(s), in Normattiva's order. -/
-def parts : Corpus := (.node 1 (.leaf p0) (.node 1 (.leaf p1) (.leaf p2)))
-
-/-- Every judged citation of an article of this act (2). -/
-def refs : List Ref := [⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩]
-
-theorem missing_exact : dangling parts refs = [] := by decide +kernel
-
-theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
-
-end StateGen.Targets.DPR4020_1952_12_28
