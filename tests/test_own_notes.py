@@ -649,10 +649,18 @@ def test_a_note_on_the_law_may_leave_it_in_force(note):
 
 
 def test_a_law_may_stand_whatever_its_note_says():
-    """L.r. Calabria 8/2003: the note breaks off before "ad esclusione dell'articolo 20", which was amended in 2026."""
-    a = law(article(20, STANDS), status_note="Legge abrogata dall’art. 23, comma 1, lett. a")
+    """L.r. Piemonte 32/1978: the note leaves out what stands, and the source marks each of the other articles as repealed."""
+    a = law(article(5, STANDS), article(18, STANDS), status_note="La legge è stata abrogata dal primo comma dell'art. 24 della l.r. 9/1984, salvo quanto "
+            "previsto dagli artt. 6, quarto comma e 15 ultimo comma della stessa legge.")
     assert ON.read(a, {})["status"] == "repealed"
     assert ON.read(a, {a["key"]: ""}) == a  # under "stands" in data/region-repeal-reviews.json
+
+
+def test_a_law_stands_where_its_note_leaves_an_article_in_force():
+    """L.r. Calabria 8/2003: the note is read to its end, and its article 20 was amended in 2026."""
+    a = law(article(20, STANDS), status_note="Legge abrogata dall’art. 23, comma 1, lett. a) della l.r. 16 maggio 2013, n. 24, ad eccezione\ndell’art. 20, "
+            "per effetto dell’art. 1, comma 1 della l.r. 18 dicembre 2013, n. 51")
+    assert ON.read(a, {}) == a
 
 
 # --- a text that the source keeps in full, where the repeal was read in the act that the note names ---

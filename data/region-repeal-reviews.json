@@ -324,8 +324,8 @@
      0
     ]
    ],
-   "why": "L.r. Calabria 28/2011, annex B, no. 6, repeals the law but for some of its commi: art. 5, comma 5, art. 9, comma 13, art. 24, comma 4 and art. 35, comma 2 are what the source keeps. The note breaks off before the exception.",
-   "note": "Legge abrogata dall’art. 3, comma 1, l.r. 10 agosto 2011, n. 28, in relazione all’allegato B, n. 6"
+   "why": "L.r. Calabria 28/2011, annex B, no. 6, repeals the law but for some of its commi: art. 5, comma 5, art. 9, comma 13, art. 24, comma 4 and art. 35, comma 2 are what the source keeps.",
+   "note": "Legge abrogata dall’art. 3, comma 1, l.r. 10 agosto 2011, n. 28, in relazione all’allegato B, n. 6), della stessa legge, ad eccezione dell’art. 5, comma 5, dell’art. 9, comma 13, dell’art. 24, comma 4 e dell’art. 35, comma 2"
   },
   {
    "target": "legge.regionale.lazio:1995-05-22;38",
@@ -764,6 +764,18 @@
    ],
    "why": "L.r. 8 February 2010, n. 6, art. 23: the council of article 3 stays in office until that of the new law sits, and no text read here says that it has.",
    "note": "Avvertenze: la presente legge, pubblicata nel bollettino ufficiale n. 53 del 4 novembre 1994, è stata abrogata dall'articolo 24, comma 1 della legge regionale 8 febbraio 2010, n. 6: \"Norme per l'inclusione sociale, economica e culturale delle persone straniere presenti in Campania\", fatto salvo quanto previsto dall'articolo 23 della medesima legge. Testo abrogato PDF"
+  },
+  {
+   "target": "legge.regionale.basilicata:1974-07-25;16",
+   "kept": null,
+   "why": "L.r. 22 February 1980, n. 11, art. 49, and l.r. 30 April 1980, n. 24, art. 2, to which the source's note points, repeal only the rules of the law that conflict with them, without a list. The source marks the whole law as repealed.",
+   "note": "per l'abrogazione delle norme di cui alla presente legge vedi art. 49, L.R. 22 febbraio 1980, n. 11 ed art. 2, L.R. 30 aprile 1980, n. 24;"
+  },
+  {
+   "target": "legge.regionale.basilicata:1981-08-25;30",
+   "kept": null,
+   "why": "L.r. 30 December 2009, n. 42, art. 33, comma 3, repeals only the rules of the law that conflict with it, without a list. The source marks the whole law as repealed and has no note: these are the words of the act that repeals.",
+   "note": "Sono abrogate le disposizioni presenti nella Legge Regionale n. 30/81 e s.m.i. in contrasto con la presente legge."
   }
  ],
  "conditional": [
@@ -1359,6 +1371,15 @@
    ],
    "why": "L.r. 30 November 2023, n. 19, art. 33, comma 8: the provisions of the law on how a general plan is carried out go on applying to the plans in force until the new plan of each municipality, and the article is on the plans that carry it out.",
    "note": "L'art. 33, l.r. 30 novembre 2023, n. 19, stabilisce, in particolare ai commi 8, 12, 15, 16 e 29, che continuano ad applicarsi le disposizioni di questa legge, pur se abrogate dalla medesima l.r. 19/2023."
+  },
+  {
+   "target": "legge.regionale.toscana:1993-04-26;28",
+   "article": [
+    7,
+    0
+   ],
+   "why": "L.r. 22 July 2020, n. 65, art. 21, comma 2: the article goes on applying until the new regional Consulta of the third sector (art. 6) sits, and that day was not found.",
+   "note": "La presente legge è abrogata a decorrere dal 23 novembre 2021, vedi l.r. 22 luglio 2020, n. 65, art. 21 e decreto direttoriale del Ministero del lavoro e delle politiche sociali n. 561 del 26 ottobre 2021”."
   }
  ],
  "kept_for": [
@@ -1561,11 +1582,6 @@
   }
  ],
  "stands": [
-  {
-   "target": "legge.regionale.calabria:2003-06-26;8",
-   "why": "L.r. Calabria 24/2013, art. 23, comma 1, letter a, repeals the law \"ad esclusione dell'articolo 20\": the note breaks off before these words, and the source marks each of the other articles as repealed.",
-   "note": "Legge abrogata dall’art. 23, comma 1, lett. a"
-  },
   {
    "target": "legge.regionale.piemonte:1978-06-12;32",
    "why": "The source marks each article that was repealed; articles 5 and 18 stand.",
