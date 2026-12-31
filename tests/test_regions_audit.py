@@ -97,10 +97,96 @@ def test_the_regional_registry_is_well_formed():
     for c in doc["general"]:
         assert ":" in c["repealed_by"]
     for c in doc["clauses"]:
-        assert c["added"] is True and ":" in c["target"]
+        assert c.get("added", True) is True and ":" in c["target"]
+        # every Region cites the acts of the State: a clause of one Region says which of its laws it covers
+        assert "added" not in c or RF.region_of_key(c["target"]) or c["citing"], c["clause"]
+    for r in doc["rows"]:
+        assert r["verdict"] in ("covered", "not covered", "uncertain") and r["why"].strip()
+        assert any((c["target"], c["clause"]) == (r["target"], r["clause"]) for c in doc["clauses"]), r["citing"]
+    docs = " ".join(open(os.path.join(ROOT, "docs", "regions.md"), encoding="utf-8").read().split())
+    assert f"{len(doc['general'])} general clauses and {len(doc['clauses'])} clauses for one act" in docs
     cures = RF.load_cures()
     assert [UMBRIA_TU, "art410"] in [g["clause"] for g in cures["general"][UMBRIA_TU]]
     assert cures["general"]["decreto.legislativo:2000-08-18;267"]  # art. 275 of the TUEL, from the state readings
+
+
+MARCHE, LAZIO, TAA = "legge.regionale.marche:", "legge.regionale.lazio:", "legge.regionale.trentino.alto.adige:"
+LIGURIA, ER, TOSCANA = "legge.regionale.liguria:", "legge.regionale.emilia.romagna:", "legge.regionale.toscana:"
+TN, CALABRIA = "legge.provinciale.provincia.trento:", "legge.regionale.calabria:"
+REGISTERS, CRUC = [MARCHE + "2025-08-07;23", "art25"], [LAZIO + "2016-05-25;6", "art_13"]
+ADDED = {LAZIO + "1992-11-10;44": CRUC, LIGURIA + "1999-07-30;20": [LIGURIA + "2012-08-09;29", "art18"],  # clauses that no search lists
+         TOSCANA + "2004-07-27;39": [TOSCANA + "2011-12-27;68", "art116"], TN + "1976-11-26;39": [TN + "2000-09-04;11", "2001-10-17-13-06-35"],
+         "legge:1977-12-27;968": [TN + "1991-12-09;24", "2000-07-21-13-11-22"], CALABRIA + "2001-09-04;19": [CALABRIA + "2017-07-05;29", "art_36"]}
+FARMING, COLLECTION = [ER + "2021-11-15;15", "art16"], [TN + "2026-08-07;6", "2026-08-13-16-15-53"]
+
+
+@pytest.mark.parametrize("citing, article, comma, target, d, listed, want", [
+    # "iscritte nel registro di cui all'articolo 4 della legge regionale 30 maggio 2012, n. 15"
+    (MARCHE + "2014-02-17;1", "Art. 4", "1.", MARCHE + "2012-05-30;15", [4, 0, 0, 0], REGISTERS, "covered"),
+    # "rapporti convenzionali stipulati ai sensi dell'articolo 5 della l.r. 15/2012 ovvero ai sensi dell'articolo 13 della l.r. 9/2004"
+    ("regolamento.regionale.marche:2014-09-18;4", "Art. 2", "3.", MARCHE + "2012-05-30;15", [5, 0, 0, 0], REGISTERS, "not covered"),
+    ("regolamento.regionale.marche:2014-09-18;4", "Art. 2", "3.", MARCHE + "2004-04-28;9", [13, 0, 0, 0], REGISTERS, "not covered"),
+    # "per il finanziamento: 1) della legge regionale 28 aprile 2004, n. 9", "3) della legge regionale 30 maggio 2012, n. 15"
+    (MARCHE + "2014-12-01;32", "Art. 27", "1.", MARCHE + "2004-04-28;9", None, REGISTERS, "not covered"),
+    (MARCHE + "2014-12-01;32", "Art. 27", "1.", MARCHE + "2012-05-30;15", None, REGISTERS, "not covered"),
+    # "le organizzazioni di volontariato e le associazioni di promozione sociale indicate alla legge regionale 30 maggio 2012, n. 15"
+    (MARCHE + "2017-08-07;27", "Art. 7", "1.", MARCHE + "2012-05-30;15", None, REGISTERS, "not covered"),
+    (MARCHE + "2017-08-07;27", "Art. 7", "1.", MARCHE + "2004-04-28;9", None, REGISTERS, "not covered"),
+    # "comitato regionale utenti e consumatori di cui alla legge regionale n. 44 del 1992": the clause names it by its article
+    (LAZIO + "1998-07-09;26", "Art. 10", "5.", LAZIO + "1992-11-10;44", None, None, "covered"),
+    (LAZIO + "2011-03-16;1", "Art. 11", "2.", LAZIO + "1992-11-10;44", None, None, "covered"),
+    (LAZIO + "2006-10-23;13", "Art. 2", "1.", LAZIO + "1992-11-10;44", [3, 0, 0, 0], CRUC, "covered"),
+    # "INTERVENTI FINANZIARI A SOSTEGNO DELLE ATTIVITA' DELLE ASSOCIAZIONI DI CUI ALL'ART. 3 DELLA L.R. 44/92"
+    (LAZIO + "2007-07-26;12", "", "", LAZIO + "1992-11-10;44", [3, 0, 0, 0], CRUC, "not covered"),
+    (LAZIO + "2008-03-19;4", "Art. 8", "1.", LAZIO + "1992-11-10;44", None, None, "not covered"),
+    # "i richiami ... contenuti nel decreto [legislativo 14 marzo 2013, n. 33] ... e quelli alla legge 7 agosto 1990, n. 241"
+    (TAA + "1993-07-31;13", "Art. 6", "9.", "legge:1990-08-07;241", [11, 0, 0, 0], [TAA + "2014-10-29;10", "art_1"], "not covered"),
+    # "Commissione tecnica di cui all'articolo 13 della legge regionale 30 luglio 1999, n. 20": "Qualsiasi rinvio alla Commissione ... si intende
+    # riferito all'ARS"; "esperti già nominati ai sensi dell'articolo 13, comma 2 lettera a) della l.r. 20/1999" is no reference to it
+    (LIGURIA + "2010-12-29;23", "Art. 4.", "1.", LIGURIA + "1999-07-30;20", [13, 0, 0, 0], None, "covered"),
+    (LIGURIA + "2006-05-24;12", "Art. 62.", "3.", LIGURIA + "1999-07-30;20", [13, 0, 0, 0], None, "not covered"),
+    # "dall'elenco di cui all'articolo 2, comma 3 della legge regionale 27 luglio 2004, n. 39": "Le disposizioni della l.r. 39/2004, cui si fa
+    # riferimento nelle leggi e negli atti regionali, si intendono riferite alle corrispondenti disposizioni degli articoli da 79 a 82"
+    (TOSCANA + "2008-10-22;53", "Art. 18", "2.", TOSCANA + "2004-07-27;39", [2, 0, 0, 0], None, "covered"),
+    # "nella sezione prima dell'albo di cui all'articolo 76 della legge provinciale 26 novembre 1976, n. 39": "i riferimenti ... all'albo degli
+    # imprenditori agricoli"; not the committees ("i compiti di cui all'articolo 82, decimo comma")
+    (TN + "1992-11-13;21", "Art. 53", "4 bis.", TN + "1976-11-26;39", [76, 0, 0, 0], None, "covered"),
+    (TN + "1997-07-07;10", "Art. 8", "2.", TN + "1976-11-26;39", [82, 0, 0, 0], None, "not covered"),
+    # "Il rinvio ... in merito all'esercizio delle funzioni amministrative in materia di agricoltura": "personale regionale posto in comando
+    # presso le Province ai sensi dell'art. 24"
+    (ER + "1998-08-11;28", "Art. 2", "3.", ER + "1997-05-30;15", [11, 0, 0, 0], FARMING, "covered"),
+    (ER + "2001-02-22;5", "Art. 2", "1.", ER + "1997-05-30;15", [24, 0, 0, 0], FARMING, "uncertain"),
+    # "i commi 5 ter e 5 quater dell'articolo 51 della legge provinciale di contabilità 1979 ...; i relativi rinvii agli articoli 19 e 20 del
+    # decreto legislativo 13 aprile 1999, n. 112 (... in attuazione della delega prevista dalla legge 28 settembre 1998, n. 337)"
+    (TN + "1979-09-14;7", "Art. 51", "5 ter.", "decreto.legislativo:1999-04-13;112", [19, 0, 0, 0], COLLECTION, "covered"),
+    (TN + "2026-08-07;6", "Art. 7", "4.", "decreto.legislativo:1999-04-13;112", [19, 0, 0, 0], COLLECTION, "not covered"),
+    (TN + "1979-09-14;7", "Art. 51", "5 ter.", "legge:1998-09-28;337", None, COLLECTION, "not covered"),
+    # "Con successivi provvedimenti normativi verranno apportate le necessarie modifiche alla legge regionale n. 15 del 1997"; and the clause's
+    # own law ("disposto in altre leggi regionali")
+    (ER + "2015-07-30;13", "Art. 43", "1.", ER + "1997-05-30;15", None, FARMING, "uncertain"),
+    (ER + "2021-11-15;15", "Art. 16", "1.", ER + "1997-05-30;15", None, FARMING, "not covered"),
+    # "I riferimenti contenuti nella presente legge alle disposizioni della legge 27 dicembre 1977, n. 968": in that law, and no other
+    (TN + "1991-12-09;24", "Art. 5", "3.", "legge:1977-12-27;968", [29, 0, 0, 0], None, "covered"),
+    (TN + "1997-07-07;10", "Art. 8", "2.", "legge:1977-12-27;968", [29, 0, 0, 0], None, "not covered"),
+    # "I rinvii operati dalle disposizioni vigenti alle norme della l.r. 19/2001 si intendono riferiti alle disposizioni di cui alla medesima, per
+    # come modificati dalla presente legge": the conference of services of article 24 is in article 11, and nothing takes the place of article 17
+    (CALABRIA + "2003-10-30;16", "Art. 4", "2.", CALABRIA + "2001-09-04;19", [24, 0, 0, 0], None, "covered"),
+    (CALABRIA + "2003-10-30;16", "Art. 4", "2.", CALABRIA + "2001-09-04;19", [17, 0, 0, 0], None, "not covered"),
+    (CALABRIA + "2017-07-05;29", "Art. 35", "1.", CALABRIA + "2001-09-04;19", [24, 0, 0, 0], None, "not covered"),
+])
+def test_a_regional_clause_that_was_read_covers_what_its_reading_says(citing, article, comma, target, d, listed, want):
+    f = fault(citing=citing, article=article, comma=comma, target=target, d=d, repealer=None)
+    clause, verdict = F.cure_of(f, [listed] if listed else [], RF.load_cures())
+    assert (clause, verdict) == (None if want == "not covered" else listed or ADDED[target], want)
+
+
+def test_a_clause_on_two_commi_covers_the_references_to_them():
+    # "In luogo delle disposizioni di cui all'articolo 3, commi 4 e 5, della l. 287/1991, ove richiamate, si applicano le disposizioni ... di cui all'articolo 55"
+    f = fault(citing=LIGURIA + "2007-01-02;1", article="Art. 154.", comma="7.", target="legge:1991-08-25;287", d=[3, 0, 0, 0], target_comma=[4, 1],
+              result="comma-repealed", repealer="decreto.legislativo:2010-03-26;59")
+    assert F.cure_of(f, [], RF.load_cures()) == ([LIGURIA + "2007-01-02;1", "art154"], "covered")
+    assert F.cure_of(dict(f, target_comma=[1, 1]), [], RF.load_cures()) == (None, "not covered")
+    assert F.cure_of(dict(f, citing="legge.regionale.friuli.venezia.giulia:1992-03-27;13"), [], RF.load_cures()) == (None, "not covered")  # another Region
 
 
 # --- spent budget provisions ---
