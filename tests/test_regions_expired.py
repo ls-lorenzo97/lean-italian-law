@@ -2,6 +2,7 @@
 the sentence, a reading decides it (data/region-expired-reviews.json)."""
 import collections
 import csv
+import difflib
 import json
 import os
 import sys
@@ -237,10 +238,18 @@ def test_the_readings_are_loaded_by_place_and_words(tmp_path):
 
 
 def test_the_tier_stands_where_a_sentence_was_read_as_ended_and_nowhere_else():
-    ended = {place(r) for r in readings() if r["verdict"] == "ended"}
+    at = collections.defaultdict(list)
+    for r in readings():
+        at[place(r)].append(r)
     with open(os.path.join(ROOT, "results", "regions", "findings.csv"), newline="", encoding="utf-8") as fh:
-        apart = {(r["citing"], r["article"], r["comma"]) for r in csv.DictReader(fh) if r["tier"] == "expired"}
-    assert apart == ended
+        apart = [r for r in csv.DictReader(fh) if r["tier"] == "expired"]
+    assert {(r["citing"], r["article"], r["comma"]) for r in apart} == {p for p, there in at.items() if any(
+        r["verdict"] == "ended" for r in there)}
+    for row in apart:  # commi without a number are one place: the sentence is the one that shares most words with the row
+        there = at[row["citing"], row["article"], row["comma"]]
+        if len({r["verdict"] for r in there}) > 1:
+            assert max(there, key=lambda r: difflib.SequenceMatcher(None, row["context"], r["sentence"], autojunk=False)
+                       .find_longest_match(0, len(row["context"]), 0, len(r["sentence"])).size)["verdict"] == "ended", row["key"]
 
 
 # --- where the tier is told ---
@@ -259,6 +268,8 @@ def test_the_documentation_counts_the_readings():
     assert f"read each of the {sum(count.values())} sentences" in text
     assert (f"{count['ended']} have nothing left to do, {count['lasts']} order something that holds after the term or name a "
             f"class of cases, and {count['either way']} can be read in both ways") in text
+    staff = sum(r["why"] == "past years" and r["verdict"] == "ended" for r in readings())
+    assert f"For a staff agreement ({staff} of the {count['ended']}) the years in the title of the law decide" in text
 
 
 def test_every_tier_of_the_regional_findings_is_told_in_the_report():
@@ -272,3 +283,10 @@ def test_the_front_page_says_that_a_reading_decides_the_regional_tier():
     X = readme.derived(D)
     for lang in ("en", "it"):
         assert "data/region-expired-reviews.json" in readme.page(D, X, lang), lang
+
+
+def test_the_front_page_says_that_the_sample_under_the_headline_is_of_state_law():
+    D = readme.load()
+    X = readme.derived(D)
+    assert "says how many there are in state law; regional law has no such sample" in readme.page(D, X, "en")
+    assert "dice quante sono nelle leggi dello Stato; per le leggi regionali un campione simile non c'è" in readme.page(D, X, "it")

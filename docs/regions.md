@@ -515,10 +515,12 @@ its subject and those words are not findings.
   sottocomitato permanente tripartito per l'agricoltura" asks for a body that works after the term. So
   Claude (an AI) read each of the 674 sentences that they propose, and the reading decides: 491 have
   nothing left to do, 138 order something that holds after the term or name a class of cases, and 45 can be
-  read in both ways. Only the first are reported apart. The readings are in
-  data/region-expired-reviews.json, each with its sentence and, where the reference stays a fault, the
-  reason. A reading holds for its place in the act and for the words it was made on: a new sentence stays a
-  fault until someone reads it, and region_findings.py prints it.
+  read in both ways. Only the first are reported apart. For a staff agreement (71 of the 491) the years in
+  the title of the law decide, even where the sentence itself sets no end: the rules on work of those
+  agreements ceased to have effect with the national contracts for 1998-2001 (d.lgs. 165/2001, art. 69,
+  comma 1). The readings are in data/region-expired-reviews.json, each with its sentence and, where the
+  reference stays a fault, the reason. A reading holds for its place in the act and for the words it was
+  made on: a new sentence stays a fault until someone reads it, and region_findings.py prints it.
 - **repeal in doubt**: the source marks the law named as repealed, or says so in a note, but that note,
   or the act that repeals, leaves a part standing, starts the repeal with an event that nothing dates,
   or keeps the law for some cases ("ad esclusione del Titolo VIII"; "a decorrere dalla data di
@@ -810,14 +812,14 @@ is in the file with its reason, and the table shows it. A missing article or com
 it counts as a fault only once it has been read and confirmed (data/region-reviews.json), so a
 sample of that tier would confirm itself.
 
-Three tiers that report a fault apart have samples of their own: spent, expired and repeal in doubt. A
-spent row is confirmed when the citing provision is an entry of a budget law or a spending authorisation
-for years gone by and holds no rule that lasts. An expired row, whose sentence was read before it entered
-the tier, is read again in its whole clause, and confirmed when the sentence has nothing left to do. A
-repeal-in-doubt row is confirmed when the source's note does leave the repeal of the provision cited open;
-that says the note is read rightly, not that the provision is in force. The rows that failed are in the
-file with their reason (a rule of organisation inside a 1982 budget law, a provision that lasts until a
-collective agreement is signed, two commi the source ran together).
+In three of the tiers reported apart, confirmed has a meaning of its own: spent, expired and repeal in
+doubt. A spent row is confirmed when the citing provision is an entry of a budget law or a spending
+authorisation for years gone by and holds no rule that lasts. An expired row, whose sentence was read
+before it entered the tier, is read again in its whole clause, and confirmed when the sentence has
+nothing left to do. A repeal-in-doubt row is confirmed when the source's note does leave the repeal of
+the provision cited open; that says the note is read rightly, not that the provision is in force. The
+rows that failed are in the file with their reason (a rule of organisation inside a 1982 budget law, a
+provision that lasts until a collective agreement is signed, two commi the source ran together).
 
 ## Proofs
 
