@@ -467,7 +467,7 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
   none, or it names all the acts that repealed a law by parts ("abrogata dal combinato disposto dell'art.
   62 della l.p. 28 marzo 2003, n. 4 e dell'art. 84 ... della l.p. 27 dicembre 2010, n. 27", Trento) and
   not which of them took the article. Claude (an AI) looked for the act among those of the Region and read
-  its clause: 271 readings on 233 laws and regulations, in data/region-repealing-acts.json. 196 have the
+  its clause: 273 readings on 235 laws and regulations, in data/region-repealing-acts.json. 198 have the
   comma that repeals the text, with its words: at every run region_findings.py looks for them in that
   comma, leaves out a reading whose words are not there, and says so. 31 have an act whose text the source
   does not hold or does not print (Trento and the Marche leave out what an amending article says), and why
@@ -582,8 +582,8 @@ its subject and those words are not findings.
   or the act that repeals, leaves a part standing, starts the repeal with an event that nothing dates,
   or keeps the law for some cases ("ad esclusione del Titolo VIII"; "a decorrere dalla data di
   costituzione del comitato"; "con effetto dalla conclusione della procedura di liquidazione"). The
-  readings are in data/region-repeal-reviews.json, each with the words and the reason (53 repeals in
-  part, 39 from an event, 45 articles, 3 laws kept for certain acts). Reported apart are a reference to
+  readings are in data/region-repeal-reviews.json, each with the words and the reason (54 repeals in
+  part, 39 from an event, 48 articles, 3 laws kept for certain acts). Reported apart are a reference to
   the part left standing, to the law as a whole (also where the words beside it can only mean a part
   that is gone), and to a law whose repeal waits for the event; a reference to an article that the
   repeal does not keep stays a fault. An article that goes on applying to a group of people with no
