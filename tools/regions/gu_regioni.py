@@ -165,7 +165,7 @@ KINDS = {"LEGGE REGIONALE": "legge.regionale", "LEGGE": "legge.regionale",
          "LEGGE PROVINCIALE": "legge.provinciale",
          "DECRETO DEL PRESIDENTE DELLA PROVINCIA": "decreto",
          "DECRETO DEL PRESIDENTE DELLA GIUNTA PROVINCIALE": "decreto"}
-_GU_CODE = re.compile(r"\s*\(\d{3}[A-Z][A-Z0-9]{4,5}\)\s*$")  # the GU's codice redazionale after the title
+_GU_CODE = re.compile(r"\s*\((?:\d{3}[A-Z][A-Z0-9]{4,5}|\d{2,4}R\d{3,4}[A-Z]?)\)\s*$")  # the GU's codice redazionale after the title
 _ERRATA = re.compile(r"^(AVVISO DI RETTIFICA|ERRATA-CORRIGE|COMUNICATO)", re.I)
 _BUR = re.compile(r"\(Pubblicat[ao]\s+nel\s+(?:Bollettino|B\.U\.R).*?(?:n\.\s*(\S+))?.*?del\s+(\d{1,2}\s*[°º]?\s+[a-z]+\s+\d{4})", re.I | re.S)
 

@@ -1658,6 +1658,20 @@ def test_the_regional_reading_finds_an_article_with_two_suffixes(monkeypatch):
     assert [(r["key"], tuple(r["d"]), r["comma"]) for r in refs] == [(key, (36, 3, 1, 0), (2, 1))] and len(t) == len(raw)
 
 
+@pytest.mark.parametrize("raw, cited", [
+    ("di cui agli articoli 61.bis, 77, e 78, comma 7", [([61, 2], None), ([77, 0], None)]),  # r.r. Campania 3/2017, art. 54
+    ("dell'articolo 23, comma 9.ter", [([23, 0], (9, 3))]),  # l.r. Campania 16/2004, art. 23
+    ("ai sensi dell'art. 73, comma 2. bis", [([73, 0], (2, 2))]),
+    ("ai sensi dell'articolo 7. Terminato il lavoro", [([7, 0], None)]),
+])
+def test_a_point_before_the_latin_word_of_a_number(monkeypatch, raw, cited):
+    key = "regolamento.regionale.campania:2017-09-28;3"
+    monkeypatch.setattr(RR.R, "IX", {"acts": {key: None}, "by_dn": {}, "by_kyn": {}})
+    ctx = RR.R.Ctx({"key": key, "date": "2017-09-28"}, 0, {}, set())
+    refs = RR.R.extract(ctx, 0, RR.clean(raw), [])
+    assert [(list(r["d"][:2]), r["comma"]) for r in refs] == cited and len(RR.clean(raw)) == len(raw)
+
+
 @pytest.mark.parametrize("status, articles", [("live", [22, 7]), ("", [22, 12, 7])])
 def test_words_in_square_brackets_cite_nothing_in_a_law_kept_up_to_date(monkeypatch, status, articles):
     # l.r. Puglia 40/2012, art. 10; a bulletin gives a text as it was made, and strikes nothing
@@ -1770,6 +1784,22 @@ def test_the_repeal_of_a_long_note_is_not_the_effects_it_kept():
     assert RI.repeal_part(twice + again + tail) == twice + again + tail  # a law goes once: the second repeal hides no first (#66)
     reworded = "Articolo prima sostituito con l.r. 6 agosto 2001, n. 38, art. 2, poi modificato con l.r. 3 marzo 2010, n. 28, art. 5, ed ora "
     assert RI.repeal_part(reworded + again + tail)[30:] == again + tail  # from the repeal, with thirty characters before it
+
+
+def test_a_long_note_on_an_annulment_is_kept_from_the_ruling_on():
+    # l.r. Puglia 4/2010 art. 26 and l.r. Lazio 1/1986 art. 8: the words kept told of a suspension, and of what came before
+    before = ("Il comma 1 dell’art. 1 della l.r. 12/2010 così come sostituito dalla l.r.19/2010, art. 9, c. 1 , lett. a) ha disposto la sospensione degli "
+              "effetti del presente articolo, fino all’emanazione della sentenza da parte della Corte costituzionale. ")
+    ruling = "La Corte Costituzionale con sentenza n. 68/2011 ha dichiarato l’illegittimità costituzionale del presente articolo."
+    assert RI.repeal_part(before + ruling) == ruling
+    before = ("L'articolo, già sostituito dall'art. 1 della l.r. 57/1996 e poi modificato dall'art. 27, comma 2, della l.r. 6/1999, è stato poi sostituito "
+              "dall'articolo 8 della legge regionale 27 gennaio 2005, n. 6 ")
+    ruling = "Articolo dichiarato costituzionalmente illegittimo con sentenza della Corte Costituzionale del 31 maggio 2018, n. 113 pubblicata nella Gazzetta ufficiale"
+    assert RI.repeal_part(before + ruling) == ruling
+    # a repeal that the note also tells of comes first, and a short note stays whole
+    gone = "Articolo abrogato dall'art. 3 della legge regionale 2 aprile 2015, n. 11."
+    assert RI.repeal_part(before + ruling + ". " + gone).endswith(gone) and len(RI.repeal_part(before + ruling + ". " + gone)) < 110
+    assert RI.repeal_part("Così sostituito. " + ruling[:90]) == "Così sostituito. " + ruling[:90]
 
 
 def test_the_first_numbered_item_of_a_list_is_of_the_act_the_list_hangs_on(monkeypatch):

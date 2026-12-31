@@ -202,9 +202,14 @@ _CITED_TWO = re.compile(rf"((?P<art>articol[oi]|\bartt?\.)\s*(?:{_ITEM}\s*(?:,|\
                         rf"(?![\d/°ºª]|\s+\d|\s+(?:{LATIN_RE})\b|\s*comm[ai]\b(?!\s+\d))(?P<dot>\.\s)?", re.I)
 
 
+_DOT_LATIN = re.compile(rf"(?<=\d)\.(?=\s?(?:{LATIN_RE})\b)", re.I)
+
+
 def join_suffixes(t: str) -> str:
     """The citations of t with the second suffix of an article joined to the first, "36 ter 1" -> "36 ter.1" and
-    "1 bis 1.10" -> "1 bis.1/10": as long as t, so that its links keep their places."""
+    "1 bis 1.10" -> "1 bis.1/10", and with no point before the first ("61.bis", as the regulations of Campania write):
+    as long as t, so that its links keep their places."""
+    t = _DOT_LATIN.sub(" ", t)
     def joined(m):
         if m["dot"] and m["art"] == "Art.":
             return m[0]
