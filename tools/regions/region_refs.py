@@ -697,10 +697,38 @@ def clean(t: str) -> str:
 STATE_CLEAN = R.clean
 
 
+_ACT_START = re.compile(r"\b(?=[ldrt]\.|legg|decret|r\.?d|regi|d\.?p|dlgs|dl\b|lr\b)", re.I)
+
+
+def named_acts(ctx, ci: int, t: str, tags: list, refs: list) -> list:
+    """The acts a comma names by their number with no article and no link: "la sanatoria di cui alla legge 28 febbraio 1985, n. 47".
+    Normattiva puts a link on nearly every act, and tools/state/refs.py reads a whole act from its link alone; the Regions put
+    few or none. The words that name the act of an article (refs), those a link stands on, and the law that converted a decree
+    are left out."""
+    taken = [r["act"] for r in refs if r.get("act")] + [(s, e) for s, e, _ in tags]
+    out, end = [], 0
+    for w in (m.start() for m in _ACT_START.finditer(t)):
+        if w < end:
+            continue
+        said = act_hook(t, w, ctx, ci)
+        if said is None:
+            m = R._ACT.match(t, w)
+            if m is None:
+                continue
+            act = R._from_match(m)
+            said = R.resolve_key(act.kind, act.date, act.year, act.number) or R.OUTSIDE, ("text", act.key), m.end()
+        key, how, end = said
+        if how[0] == "text" and not any(s < end and w < e for s, e in taken) and not R._CONVERTED_BY.search(t, max(0, w - 60), w):
+            out.append({"key": key, "d": None, "comma": None, "how": ("text-act", how[1]), "span": (w, end), "item": (w, end)})
+    return out
+
+
 def extract(ctx, ci: int, t: str, tags: list) -> list:
-    """The references of a comma but for those in words that the source strikes: one that keeps its texts up to date leaves what was
-    repealed or annulled in its place, in square brackets. A bulletin gives a text as it was made, and strikes nothing."""
+    """The references of a comma, with the acts it names in words alone, but for those in words that the source strikes: one that
+    keeps its texts up to date leaves what was repealed or annulled in its place, in square brackets. A bulletin gives a text as
+    it was made, and strikes nothing."""
     refs = STATE_EXTRACT(ctx, ci, t, tags)
+    refs += named_acts(ctx, ci, t, tags, refs)
     if ctx.act.get("status") != "live":
         return refs
     if not hasattr(ctx, "struck"):

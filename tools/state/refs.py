@@ -912,7 +912,8 @@ def lead_in(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
 
 
 def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
-    """References in one comma's text: dicts with target key, desig, comma, how, span."""
+    """References in one comma's text: dicts with target key, desig, comma, how, span, and where the words that name the act
+    of an article stand (act)."""
     out = []
     used_tags, whole = set(), named_twice(t, whole_links(t, tags))
     for m in cite._CITE.finditer(t):
@@ -954,11 +955,11 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
                     key, how = li
         for d, s0, e0 in items:
             out.append({"key": key, "d": d, **(commi_of(gap[:more[0][1]] if more else gap) if len(items) == 1 else {"comma": None}),
-                        "how": how, "span": (m.start(), m.end()), "item": (s0, e0)})
+                        "how": how, "span": (m.start(), m.end()), "item": (s0, e0), "act": act})
         # the articles the list goes on with, each with the comma of its own qualifiers
         for (d, s0, e0), nxt in zip(more, [x[1] for x in more[1:]] + [len(gap)]):
             out.append({"key": key, "d": tuple(d), **({"comma": None} if cite._is_range(gap, s0) else commi_of(gap[e0:nxt])),
-                        "how": how, "span": (m.start(), m.end()), "item": (m.end() + s0, m.end() + e0)})
+                        "how": how, "span": (m.start(), m.end()), "item": (m.end() + s0, m.end() + e0), "act": act})
     # Normattiva's links: confirm, contradict or add
     for ti, (s, e, h) in enumerate(tags):
         key, frag, info = href_act(h)
@@ -2126,7 +2127,7 @@ def process(job) -> tuple:
                             spans[leads[ci]] = [(0, len(t))]
                         for r in refs:
                             r["ci"], r["_t"], r["_ce"] = ci, t, c.get("e")
-                            if r["how"][0] not in ("bare", "tag", "tag-act") and r["key"] not in (SELF, UNRES, OUTSIDE, None):
+                            if r["how"][0] not in ("bare", "tag", "tag-act", "text-act") and r["key"] not in (SELF, UNRES, OUTSIDE, None):
                                 ctx.mentions.append((ci, r["span"][0], r["key"], ""))  # "del codice penale"
                         ctx.mentions.sort(key=lambda x: (x[0], x[1]))
                         for k, s0, s1 in redirected_acts(t, links[ci]):
