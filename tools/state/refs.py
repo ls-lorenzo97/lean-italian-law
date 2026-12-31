@@ -72,7 +72,7 @@ import cite  # noqa: E402
 import index as ixm  # noqa: E402
 import refkey  # noqa: E402
 from actref import parse_act, _ACT, _from_match  # noqa: E402
-from desig import COMMA_NUM, LATIN, parse_comma, parse_desig  # noqa: E402
+from desig import COMMA_NUM, LATIN, comma_place, next_comma, parse_comma, parse_desig  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 MODEL = os.path.join(ROOT, "data", "model", "state")
@@ -1786,7 +1786,10 @@ _NOVELLA2 = re.compile(
     r"\b(?:sono|e['\u2019]|è)\s+(?:rispettivamente\s+)?(?:sostituit|inserit|aggiunt|soppress|modificat|istituit)[aeio]\s+(?:il|la|i|le|gli)\s+seguent[ei]\b"
     r"|\b(?:sono|e['\u2019]|è)\s+(?:rispettivamente\s+)?(?:sostituit|inserit|aggiunt|soppress|modificat|rinumerat)[aeio]\b"
     r"|\b(?:le\s+parole|la\s+parola|le\s+espressioni|il\s+periodo|i\s+periodi)\s*:?\s*[«\"\u201c].{0,400}?[»\"\u201d]\s*(?:sono|e['\u2019]|è)\s+"
-    r"(?:sostituit|soppress)|\bdopo\s+(?:il|la|l['\u2019])\s*(?:comma|articolo|lettera|periodo|parola|numero)\b.{0,80}?\b(?:e['\u2019]|è|sono)\s+(?:inserit|aggiunt)",
+    r"(?:sostituit|soppress)|\bdopo\s+(?:il|la|l['\u2019])\s*(?:comma|articolo|lettera|periodo|parola|numero)\b.{0,80}?\b(?:e['\u2019]|è|sono)\s+(?:inserit|aggiunt)"
+    # "Al regolamento ... n. 443, sono apportate le modifiche di cui agli articoli seguenti"
+    r"|\bsono\s+apportat[ei]\s+le\s+(?:modific(?:he|azioni)|integrazioni)\s+(?:ed?\s+(?:le\s+)?integrazioni\s+)?(?:correttive\s+)?"
+    r"(?:di\s+[cq]ui|indicate|previste)\b",
     re.I | re.S)
 
 
@@ -1831,7 +1834,7 @@ def historical(ref: dict, t: str, spans: dict, ctx: Ctx):
         spans.update({"repealing comma": [(0, len(t))] if repeals(t) else [],
                       "redirect clause": cite.redirect_spans(t),
                       "amending comma": [(0, len(t))] if cite._NOVELLA.search(t) or _NOVELLA2.search(t) else [],
-                      "quoted text": cite.quoted_spans(t),
+                      "quoted text": spans.pop("quoted text", []),
                       "source note": [(a, b) for a, b in cite.note_spans(t)
                                       if cite._NOTE_HEAD.match(t, t.index("(", a) + 1)]
                                      + (source_lines(t) if _TESTO_UNICO.match(ctx.act.get("title") or "") else [])})
@@ -1890,81 +1893,96 @@ def clean(t: str) -> str:
                   lambda m: m.group(1) + " " * len(m.group(2)), t)
 
 
-_CLOSE = re.compile(r"(?<=\S)\"|[\u201d\u00bb]")
+_MARK = re.compile("[\"\u201c\u201d\u00ab\u00bb]")
+_DITTO = re.compile(r"\"\s*[\d\".-]")  # "1) Esercito n. 21.000 2) Marina \" 3.000"
+_HEAD = "(" + COMMA_NUM + ")" + _COMMA_LATIN
+_OWN_HEAD = re.compile(r"\W*" + _HEAD)
+# where a comma starts in a quoted text: "\"1. I materiali", "\"ART. 14. - 1. E' denominato", "\"ART. 35. (Controversie ...). 1. In tutte"
+_QUOTED_HEAD = re.compile(r"(?:[\n\"\u201c\u00ab(]|[-\u2013]\s|\)[\s.\u2013-]*)\s*" + _HEAD + r"\s*\.(?=\s|[A-Z(])")
+_ART_ALONE = re.compile(r".\s*Art(?:icolo|\.)\s*", re.I)
 
 
-_QCH = re.compile(r"[\"\u201c\u201d\u00ab\u00bb]")
+def opens(t: str, m, inside: bool) -> bool:
+    """The mark m opens a quotation. Its place tells, and not its kind: a space before it and a word after it (some sources
+    open with \u201d or close with \u201c). With a word on both sides, or on neither, \u201c and \u00ab open and \u201d and \u00bb
+    close. A straight mark there opens after a colon ("e' cosi' sostituito: \" 14. Gli enti locali"), closes the quotation it is
+    inside of ("\" Contributi in capitale ... della legge n. 183 \" L. 650.000.000") and, outside one, opens if the next mark can
+    close it and it is no ditto mark."""
+    i = m.start()
+    before, after = t[max(0, i - 1):i], t[i + 1:i + 2]
+    left = not before or before.isspace() or before in "([:\"\u201c\u00ab" or before in "'\u2019" and after.isalnum()
+    right = not after or after.isspace() or after in ".,;:)"
+    if left != right:
+        return left
+    if m[0] != '"':
+        return m[0] in "\u201c\u00ab"
+    if t[max(0, i - 40):i].rstrip().endswith(":"):
+        return True
+    if inside or _DITTO.match(t, i):
+        return False
+    following = _MARK.search(t, i + 1)
+    return bool(following) and not opens(t, following, True)
 
 
-def close_at(t: str, depth: int = 1):
-    """Where a quotation open since before t closes: the end of its closing mark, or None. Words
-    quoted inside it ("le parole \"esenzione\"") open and close on their own."""
-    for m in _QCH.finditer(t):
-        ch, i = m.group(0), m.start()
-        if ch in "\u201c\u00ab":
-            depth += 1
-            continue
-        if ch == '"':
-            prev = t[i - 1] if i else " "
-            nxt = t[i + 1] if i + 1 < len(t) else " "
-            if (prev.isspace() or prev in "([/:'\u2019") and not nxt.isspace():
-                depth += 1  # an opening mark
-                continue
-        depth -= 1
-        if depth == 0:
-            return m.end()
-    return None
-
-
-# "L'articolo 22 del decreto legislativo n. 230 e' sostituito dal seguente:\n\"Art. 22. ..." and the
-# replacement text's commi in the paragraphs that follow, up to the one that ends with the closing mark
-_REPLACE_HEAD = re.compile(r"(?:sostituit|inserit|aggiunt|premess)[oaie]\s+(?:dal|dai|dalla|dalle|il|i|la|le|gli|lo)\s+seguent[ei]\s*:\s*"
-                           r"[\"\u201c\u00ab]\s*(?:Art(?:icolo|\.)?\s*\d|\d+\.\s)", re.I)
-_CLOSING_END = re.compile(r"[\"\u201d\u00bb]\s*\)*\s*[.;,]?\s*(?:\(\d+\)\s*)?$")
-
-
-def replaced_block(texts: list) -> set:
-    """Indices of the commi that are the text a replacement head opens and a later comma closes."""
-    out = set()
-    for i, t in enumerate(texts):
-        m = _REPLACE_HEAD.search(t)
-        if not m or _CLOSING_END.search(t.rstrip()):
-            continue
-        q = m.start() + re.search(r"[\"\u201c\u00ab]", m.group(0)).start()
-        if close_at(t[q + 1:]) is not None and close_at(t[q + 1:]) < len(t) - q - 1 - 2:
-            continue  # the quotation closes inside this comma: it is not carried over
-        for j in range(i + 1, len(texts)):
-            if _CLOSING_END.search(texts[j].rstrip()):
-                out.update(range(i + 1, j + 1))
-                break
-    return out
-
-
-def carried_quotes(texts: list) -> list:
-    """Per comma, the span at its start that continues a quotation opened in an earlier comma
-    ("Gli articoli da 1 a 8 ... sono sostituiti dai seguenti: \"Art. 1 ... 1. La Scuola ...")."""
-    out = _carried(texts)
-    for j in replaced_block(texts):
-        out[j] = [(0, len(texts[j]))]
-    return out
-
-
-def _carried(texts: list) -> list:
-    out, inq = [], False
-    for t in texts:
-        start = 0
-        if inq:
-            end = close_at(t)
-            start = end if end is not None else len(t)
-            out.append([(0, start)])
-            inq = end is None
+def close_at(t: str, start: int, depth: int, nested: bool = True) -> tuple:
+    """Where the outermost of the quotations open at start, depth of them, closes: (the end of its closing mark, 0), or (None,
+    how many are open where t ends). Not nested, the first mark that can close one does."""
+    for m in _MARK.finditer(t, start):
+        if opens(t, m, True):
+            depth += nested
+        elif depth > 1:
+            depth -= 1
         else:
-            out.append([])
-        if not inq:
-            qs = cite.quoted_spans(t[start:])
-            if qs and qs[-1][1] == len(t) - start and t[start + qs[-1][0]] in "\"\u201c\u00ab" and qs[-1][1] - qs[-1][0] > 1:
-                inq = True  # a quotation opened and not closed in this comma
-    return out
+            return m.end(), 0
+    return None, depth
+
+
+def last_head(t: str, last):
+    """The number of the last comma that starts in t, a quoted text where last is the comma before."""
+    for m in _QUOTED_HEAD.finditer(t):
+        n = comma_place(m[1], comma_rank(m[2]))
+        if last is None or next_comma(last, n):
+            last = n
+    return last
+
+
+def quotations(texts: list, numbers: list) -> tuple:
+    """The quoted words of an article, from the texts of its commi and their numbers ("1.", "2-bis.", ""): for each comma the
+    spans of the quotations that open in it, and the one at its start that goes on from an earlier comma ("Gli articoli da 1 a 8
+    ... sono sostituiti dai seguenti: \"Art. 1 ... 1. La Scuola ...").
+
+    A quotation goes on to the mark that closes it, past those inside it, through the commi that can be in the quoted text. A
+    comma cannot if its number does not follow the last one in the quotation or, when none is in it, if it is the next of the
+    act's own. When no mark closes it before that comma, one was lost: the first that can close it in its own comma does, and
+    when there is none the quotation ends where that comma starts."""
+    quoted, carried = [[] for _ in texts], [[] for _ in texts]
+    own = [m and comma_place(m[1], comma_rank(m[2])) for m in (_OWN_HEAD.match(n or "") for n in numbers)]
+    i = pos = 0
+    while i < len(texts):
+        t = texts[i]
+        start = next((m.start() for m in _MARK.finditer(t, pos) if opens(t, m, False)), None)
+        if start is None:
+            i, pos = i + 1, 0
+            continue
+        if _ART_ALONE.fullmatch(t, start) and i + 1 < len(texts):
+            own[i + 1] = None  # "\"Art." ends the comma, and the number of the next is that of the quoted article
+        end, depth = close_at(t, start + 1, 1)
+        j, last = i, last_head(t[start:], None)
+        while end is None and j + 1 < len(texts):
+            n = own[j + 1]
+            if n and (not next_comma(last, n) if last else own[i] and next_comma(own[i], n)):
+                break
+            j += 1
+            end, depth = close_at(texts[j], 0, depth)
+            last = last_head(texts[j], n or last)
+        if end is None:
+            end = close_at(t, start + 1, 1, nested=False)[0]
+            j = i if end else j
+        quoted[i].append((start, end if end and j == i else len(t)))
+        for k in range(i + 1, j + 1):
+            carried[k] = [(0, end if end and k == j else len(texts[k]))]
+        i, pos = (j, end) if end else (j + 1, 0)
+    return quoted, carried
 
 
 _ART_BEFORE = re.compile(r"\bart(?:icol[oi]|t?\.)|\bcomm[ai]\b|\blett(?:era|ere|\.)", re.I)
@@ -2068,7 +2086,7 @@ def process(job) -> tuple:
                     ctx = Ctx(act, ipart, art, mods.get(anum, set()))
                     commi = [c for c in art["c"] if not c.get("note") and not c.get("x")]
                     texts = ctx.clean([c["t"] for c in commi])
-                    carried = carried_quotes(texts)
+                    quoted, carried = quotations(texts, [c.get("n") for c in commi])
                     ctx.texts = texts
                     links = [coded_links(texts[ci], c["r"], ctx) for ci, c in enumerate(commi)]
                     for ci, c in enumerate(commi):
@@ -2079,7 +2097,7 @@ def process(job) -> tuple:
                         if not t or not re.search(r"\d", t) or _STUB_TEXT.match(t):
                             continue  # a stub ("Art. 3. DECRETO DECADUTO; ...") cites nothing
                         refs = extract(ctx, ci, t, links[ci])
-                        spans = {"quoted text (continued)": carried[ci]} if carried[ci] else {}
+                        spans = {"quoted text (continued)": carried[ci], "quoted text": quoted[ci]}
                         if leads[ci]:
                             spans[leads[ci]] = [(0, len(t))]
                         for r in refs:

@@ -43532,9 +43532,6 @@ import RegionGen
 #print axioms RegionGen.Targets.LeggeRegionaleSardegna12_1951_08_10.repealed_exact
 #print axioms RegionGen.Targets.LeggeRegionaleSardegna12_1951_08_10.commaMissing_exact
 #print axioms RegionGen.Targets.LeggeRegionaleSardegna12_1951_08_10.commaRepealed_exact
-#print axioms RegionGen.Targets.LeggeRegionaleSardegna5_1952_02_06.p0_wf
-#print axioms RegionGen.Targets.LeggeRegionaleSardegna5_1952_02_06.missing_exact
-#print axioms RegionGen.Targets.LeggeRegionaleSardegna5_1952_02_06.repealed_exact
 #print axioms RegionGen.Targets.LeggeRegionaleSardegna19_1952_07_10.p0_wf
 #print axioms RegionGen.Targets.LeggeRegionaleSardegna19_1952_07_10.missing_exact
 #print axioms RegionGen.Targets.LeggeRegionaleSardegna19_1952_07_10.repealed_exact
@@ -67685,9 +67682,6 @@ import RegionGen
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia7_2021_09_06.repealed_exact
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia7_2021_09_06.commaMissing_exact
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia7_2021_09_06.commaRepealed_exact
-#print axioms RegionGen.Targets.RegolamentoRegionalePuglia9_2021_09_23.p0_wf
-#print axioms RegionGen.Targets.RegolamentoRegionalePuglia9_2021_09_23.missing_exact
-#print axioms RegionGen.Targets.RegolamentoRegionalePuglia9_2021_09_23.repealed_exact
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia13_2021_11_24.p0_wf
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia13_2021_11_24.t0_aligned
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia13_2021_11_24.missing_exact
@@ -67866,9 +67860,6 @@ import RegionGen
 #print axioms RegionGen.Targets.RegolamentoRegionaleUmbria1_1984_01_19.p1_wf
 #print axioms RegionGen.Targets.RegolamentoRegionaleUmbria1_1984_01_19.missing_exact
 #print axioms RegionGen.Targets.RegolamentoRegionaleUmbria1_1984_01_19.repealed_exact
-#print axioms RegionGen.Targets.RegolamentoRegionaleUmbria5_1984_02_29.p0_wf
-#print axioms RegionGen.Targets.RegolamentoRegionaleUmbria5_1984_02_29.missing_exact
-#print axioms RegionGen.Targets.RegolamentoRegionaleUmbria5_1984_02_29.repealed_exact
 #print axioms RegionGen.Targets.RegolamentoRegionaleUmbria7_1984_10_30.p0_wf
 #print axioms RegionGen.Targets.RegolamentoRegionaleUmbria7_1984_10_30.missing_exact
 #print axioms RegionGen.Targets.RegolamentoRegionaleUmbria7_1984_10_30.repealed_exact
