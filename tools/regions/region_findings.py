@@ -55,6 +55,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "state"))
 import common  # noqa: E402
 import region_index  # noqa: E402
 import region_refs  # noqa: E402
+import repeals_to_read  # noqa: E402
 import apart  # noqa: E402  (tools/state/apart.py)
 import expired  # noqa: E402
 import findings as F  # noqa: E402  (tools/state/findings.py)
@@ -192,11 +193,34 @@ def repealer(note: str, f=None):
         days = (common.date_it(*d) for d in _DAY.findall(m.group(0)))
         days = [d for d in (*days, *days_after(words[m.end():])) if d and int(d[:4]) <= int(act[1][:4]) + 10]  # "7 aprile 1966, n. 2, a decorrere dall'8 aprile 1996"
         act = (act[0], max([act[1], *days]), act[2])
-    if act is None and note in NOTE_REGION:
+    if note in NOTE_REGION and not (act and act[0]):
         # the state reading takes any act that a note names: "Articolo così sostituito dall'art. 6 della l.r. 31 marzo 1971, n. 6" tells of no repeal
-        said = [m.end() for m in _ABROG.finditer(words) if not re.search(r"\bha(?:nno)?\s+$", words[:m.start()], re.I)]
-        act = (None, max(days_after(words[said[-1]:]), default=None) if said else None, False)
+        said = [m.end() for m in _SAID.finditer(words) if not re.search(r"\bha(?:nno)?\s+(?:in\s+pari\s+tempo\s+)?$", words[:m.start()], re.I)]
+        after = words[said[-1]:] if said else ""
+        k = by_its_clause(after, NOTE_REGION[note], f["target"]) if f else None
+        days = ([F.refs.IX["acts"][k].date] if k else []) + days_after(after)
+        act = act if act and not k else (k, max(days, default=None), False)
     return act
+
+
+_BY_REGION = {}
+_SAID = re.compile(r"\babroa?gat|\babrogazione\s+da\b", re.I)  # "Legge abroagata dall'articolo 29 ..." (l.r. Lazio 17/1990), "Abrogazione da: Articolo 50 ..."
+
+
+def by_its_clause(words: str, region: str, target: str):
+    """The act that repeals a law in its own text, for a note with a slip in its day or its number ("art. 30 della L.R. 28 giugno 2017, n. 15", and the
+    law is of 3 July): of the Region's acts of a day, or of a number and a year, that stand after "abrogato", the only one that names the law in a comma
+    that repeals."""
+    if not _BY_REGION:
+        for k in region_refs.REG["acts"]:
+            m = re.search(r":([\d-]+);(.+)$", k)
+            if m:  # the statute of Liguria has no number
+                _BY_REGION.setdefault(_of(region_index.region_of(k)), []).append((*m.groups(), k))
+    days = {day for day in (common.date_it(*d) for d in _DAY.findall(words)) if day}
+    numbers = {day[:4] for day in days} | set(re.findall(r"\d+", _DAY.sub(" ", words)))  # "1 ottobre 2002" is not the act 1 of 2002
+    acts = [k for day, n, k in _BY_REGION.get(_of(region), ()) if k != target and (day in days or {day[:4], n} <= numbers)]
+    acts = [k for k in acts if any(_ABROG.search(t) and repeals_to_read.names(t, target) for _, _, t in (F.refs.act_record(k) or {"texts": ()})["texts"])]
+    return acts[0] if len(acts) == 1 else None
 
 
 def _of(region: str) -> str:

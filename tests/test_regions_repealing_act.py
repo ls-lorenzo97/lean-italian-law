@@ -28,9 +28,12 @@ def key(short: str) -> str:
 
 @pytest.fixture
 def model(monkeypatch):
-    """The acts the model has, and the Region whose notes are read: model("sardegna", "sardegna 1998-11-13 31", ...)(note)."""
+    """The acts the model has, and the Region whose notes are read: model("sardegna", "sardegna 1998-11-13 31", ...)(note). An act may come
+    with its commi: ("sardegna 1998-11-13 31", "Sono abrogate: ...")."""
     def set_up(region, *acts):
-        keys = [key(a) for a in acts]
+        texts = {key(a[0]): a[1:] for a in acts if not isinstance(a, str)}
+        keys = [key(a if isinstance(a, str) else a[0]) for a in acts]
+        monkeypatch.setattr(RF.F.refs, "_TEXTS", {k: {"texts": [("art_1", f"com_{i}", t) for i, t in enumerate(texts.get(k, ()))]} for k in keys})
         laws = [k for k in keys if k.startswith("legge.")]
         by_day = {(RI.region_of(k), k.split(":")[1].split(";")[0], k.split(";")[1]): k for k in laws}
         by_year = {}
@@ -39,7 +42,7 @@ def model(monkeypatch):
         monkeypatch.setattr(RR, "REG", {"acts": dict.fromkeys(keys), "dn": by_day, "yn": by_year, **RI.regulations(dict.fromkeys(keys))})
         monkeypatch.setattr(RF.F.refs, "IX", {"acts": {k: types.SimpleNamespace(date=k.split(":")[1].split(";")[0], title="") for k in keys},
                                               "year_num": {}, "by_dn": {}, "by_kyn": {}}, raising=False)
-        for name in ("_REGULATIONS", "_TN_DECREES"):
+        for name in ("_REGULATIONS", "_TN_DECREES", "_BY_REGION"):
             monkeypatch.setattr(RF, name, {})
         monkeypatch.setattr(RF, "_TN_TITLES", [])
         monkeypatch.setattr(RF, "OWN_BY_CITING", {})
@@ -300,3 +303,97 @@ def test_a_decree_of_trento_with_a_plain_number(model):
     assert read("Articolo abrogato dall’art. 7 del d.p.p. 27 aprile 2026, n. 10.") == (homes, "2026-04-27", False)
     # the first number alone is not the decree's name: "n. 42-149/Leg" is not decree 42
     assert read("Articoli abrogati dall'art. 39 del d.p.p. 1 ottobre 2008, n. 42.") == (None, "2008-10-01", False)
+
+
+# --- a note with a wrong day or number: the act whose own text repeals the law ---
+
+BUILDING = "liguria 2017-07-03 15", "Gli articoli 45, 46, 47, 49, 50 e 51 della l.r. 16/2008 e successive modificazioni e integrazioni, sono abrogati."
+STUDY = ("toscana 2002-07-26 32", "Dalla data di entrata in vigore del regolamento di cui all' articolo 32, sono abrogate le seguenti disposizioni e leggi:"
+         "\na)\nlegge regionale 19 giugno 1981, n. 53 (Interventi per il diritto allo studio);")
+
+
+@pytest.mark.parametrize("region, target, acts, note, day", [
+    # the law is of 3 July, and it is the only one of its number and year
+    ("liguria", "liguria 2008-06-06 16", [BUILDING], "Articolo abrogato dall'art. 30 della L.R. 28 giugno 2017, n. 15.", "2017-07-03"),
+    ("toscana", "toscana 1981-06-19 53", [STUDY], "[Abrogata con l.r. 22 luglio 2002, n. 32, art.33 ]", "2002-07-26"),
+    # the number is another's
+    ("umbria", "umbria 1998-11-25 41", [("umbria 2018-02-14 1", "Salvo quanto previsto all'articolo 49, comma 9, sono e restano abrogate le norme contrarie e "
+     "incompatibili con la presente legge, quali:\ng) legge regionale 25 novembre 1998, n. 41 (Norme in materia di politiche regionali del lavoro")],
+     "Abrogazione da: Articolo 50 Comma 1 Lettera g legge Regione Umbria 14 febbraio 2018, n. 2", "2018-02-14"),
+    # another law of that day repeals other texts
+    ("calabria", "calabria 1985-04-05 15", [("calabria 2002-03-15 13", "Sono abrogate la legge regionale 13 marzo 1979, n. 4, la legge 5 aprile 1985, n. 15 e "
+     "la legge regionale 12 agosto 1996, n. 23 e loro successive modificazioni e integrazioni."), "calabria 2002-03-15 14"],
+     "Legge abrogata dall\u2019art. 13 della L.R. 15 marzo 2002, n. 10", "2002-03-15"),
+    # the day is of one law and the number of another
+    ("lazio", "lazio 1978-05-29 22", [("lazio 2019-02-22 2", "Sono o restano abrogate le seguenti disposizioni:\na) la legge regionale 29 maggio 1978, n. 22 (Norme"),
+     "lazio 2019-11-06 22"],
+     "(2) Legge abrogata dall'articolo 24, comma 1, lettera a), della legge regionale 22 febbraio 2019, n. 22", "2019-02-22"),
+    # an act with its year and no day, one that no word of the kind leads to, and a misspelt repeal
+    ("lazio", "lazio 1991-10-21 68", [("lazio 2003-07-31 23", "Dalla data di entrata in vigore della presente legge \u00e8 abrogata la legge regionale 21 ottobre "
+     "1991, n. 68 (Interventi regionali nel settore dell\u2019emigrazione) e successive modifiche, fatto salvo quanto previsto in via transitoria dall\u2019articolo 14.")],
+     "(2) Legge abrogata dall'articolo 14 della legge regionale 2003, n. 23. L'articolo 14 della medesima l.r. 23/2003 prevede", "2003-07-31"),
+    ("puglia", "puglia 1995-02-20 3", [("puglia 2000-09-25 13", "La legge regionale 20 febbraio 1995, n. 3 \u00abProcedure per lattuazione del Programma Operativo "
+     "1994-1999\u00bb \u00e8 abrogata. Resta applicabile ai rapporti sorti nel periodo della sua vigenza e per lesecuzione dei relativi impegni di spesa.")],
+     "Pubblicata nel B.U. R. Puglia 6 marzo 1995, n. 26 Abrogata dalla 13/2000, art. 57", "2000-09-25"),
+    ("lazio", "lazio 1990-02-16 17", [("lazio 2008-07-14 10", "Sono o restano abrogate le seguenti disposizioni:\na) la legge regionale 16 febbraio 1990, n. 17 "
+     "(Provvidenze a favore degli immigrati da paesi extracomunitari);")],
+     "(2) Legge abroagata dall'articolo 29, comma 1, lettera a) della legge regionale 14 luglio 2008, n. 10.", "2008-07-14"),
+    # a regulation and a law of the same day and number
+    ("puglia", "regolamento.regionale.puglia:2006-10-16;17", [("regolamento.regionale.puglia:2025-03-10;1", "E\u2019 abrogato il Regolamento Regionale n. 17 del 16 "
+     "ottobre 2006 denominato"), "puglia 2025-03-10 1"],
+     " nota sul titolo: Regolamento abrogato in seguito all'emanazione del regolamento n. 1 del 10 marzo 2025]", "2025-03-10"),
+    # the day that the note gives for the repeal stays
+    ("sardegna", "sardegna 1963-07-05 14", [("sardegna 2021-06-21 14", "Sono abrogate:\na) la legge regionale 5 luglio 1963, n. 14 (Istituzione")],
+     "Legge abrogata all\u2019art. 3, comma 1, lettera a), legge regionale 21 giugno 2021, n. 14, a decorrere dal 22 giugno 2021 (ai sensi dell\u2019art. 4, "
+     "comma 1, della medesima legge).", "2021-06-22"),
+])
+def test_a_note_with_a_slip_is_settled_by_the_text_of_the_repealing_act(model, region, target, acts, note, day):
+    read = model(region, target, *acts)
+    assert read(note, {"target": key(target)}) == (key(acts[0][0]), day, False)
+
+
+def test_the_acts_named_before_the_last_repeal_do_not_count(model):
+    # l.r. 9/2012 repeals commi of the law too, but this note says of it that it replaced the article
+    before = "liguria 2012-04-05 9", "Il comma 2 dell'articolo 5 della l.r. 16/2008 e successive modificazioni ed integrazioni \u00e8 abrogato."
+    note = ("Articolo gi\u00e0 sostituito dall' art. 42 della L.R. 5 aprile 2012, n. 9 e successivamente abrogato dall'art. 36 della L.R. 28 giugno 2017, n. 15.")
+    read = model("liguria", "statuto.regionale.liguria:1971-05-22", "liguria 2008-06-06 16", before, BUILDING)  # a key with no number
+    assert read(note, {"target": key("liguria 2008-06-06 16")}) == (key("liguria 2017-07-03 15"), "2017-07-03", False)
+
+
+@pytest.mark.parametrize("acts, note, day", [
+    # no act of that number or day names the law in a comma that repeals
+    ([("liguria 2017-07-03 15", "Al comma 2 dell\u2019articolo 4 della l.r. 16/2008, le parole: \u201cai sensi dell\u2019articolo 2\u201d, sono soppresse.")],
+     "Articolo abrogato dall'art. 30 della L.R. 28 giugno 2017, n. 15.", "2017-06-28"),
+    # the "l.r. 16/2008" of another Region's law (made up)
+    ([("basilicata 2017-06-26 15", BUILDING[1])], "Articolo abrogato dall'art. 30 della L.R. 28 giugno 2017, n. 15.", "2017-06-28"),
+    # two acts fit
+    ([BUILDING, ("liguria 2017-06-28 14", "L\u2019articolo 34 della l.r. 16/2008 \u00e8 abrogato.")],
+     "Articolo abrogato dall'art. 30 della L.R. 28 giugno 2017, n. 15.", "2017-06-28"),
+    # the note tells of no repeal
+    ([BUILDING], "Articolo sostituito dall'art. 30 della L.R. 28 giugno 2017, n. 15.", None),
+    # it tells of the repeal of another law
+    ([BUILDING], "Vedi l'art. 30 della L.R. 28 giugno 2017, n. 14, il quale ha in pari tempo abrogato la citata L.R. n. 15/2017).", None),
+])
+def test_a_slip_that_no_text_settles_leaves_the_act_unnamed(model, acts, note, day):
+    read = model("liguria", "liguria 2008-06-06 16", *acts)
+    assert read(note, {"target": key("liguria 2008-06-06 16")}) == (None, day, False)
+
+
+def test_a_note_that_names_its_act_well_is_not_searched_again(model):
+    # both laws repeal parts of l.r. 16/2008: the one the note names did it here
+    read = model("liguria", "liguria 2008-06-06 16", ("liguria 2017-06-28 14", "L\u2019articolo 34 della l.r. 16/2008 \u00e8 abrogato."), BUILDING)
+    assert read("Articolo abrogato dall'art. 30 della L.R. 3 luglio 2017, n. 15.", {"target": key("liguria 2008-06-06 16")}) == (key("liguria 2017-07-03 15"), "2017-07-03", False)
+
+
+def test_a_law_and_a_regulation_of_one_number_are_two_acts(model):
+    # r.r. Lazio 1/2002, art. 559, repeals the regulation of 10 May 2001, n. 10, and the note is on the law of that day and number: neither the "1" of
+    # "1 ottobre 2002" nor the clause makes it the act that repealed the law
+    note = "Articolo abrogato a decorrere dalla data del 1 ottobre 2002 per il personale regionale in servizio presso la Giunta regionale e dalla data del 15 marzo 2003 per"
+    clause = ("Dalla data di entrata in vigore del presente regolamento sono abrogati:\ni) regolamento regionale 10 maggio 2001, n. 10 \u00abRegolamento di attuazione "
+              "dell'Art. 22, comma 8, della legge")
+    read = model("lazio", "lazio 2001-05-10 10", ("regolamento.regionale.lazio:2002-09-06;1", clause))
+    assert read(note, {"target": key("lazio 2001-05-10 10")})[0] is None
+    # a slip in the number (made up): the clause settles it for the regulation, and not for the law
+    slip = "abrogat{} dal regolamento regionale 6 settembre 2002, n. 11."
+    assert read("Legge " + slip.format("a"), {"target": key("lazio 2001-05-10 10")}) == (None, "2002-09-06", False)
+    assert read("Regolamento " + slip.format("o"), {"target": "regolamento.regionale.lazio:2001-05-10;10"}) == ("regolamento.regionale.lazio:2002-09-06;1", "2002-09-06", False)

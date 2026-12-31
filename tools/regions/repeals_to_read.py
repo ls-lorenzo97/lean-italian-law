@@ -136,9 +136,14 @@ def _number(target: str):
                       rf"|(?<![\w./-]){n}\W{{0,3}}del(?:l['’]\s*anno)?\s+(?:{day})?{year}", re.I)
 
 
+# "regolamento regionale 10 maggio 2001, n. 10" is not l.r. Lazio 10/2001, which is of the same day
+_KIND = re.compile(r"\b(?:(regolament|r\.\s?r\b|reg\b)|legg|l\.\s?[rp]\b|decret|d\.\s?p\b)", re.I)
+
+
 def names(t: str, target: str) -> bool:
-    """The text names the law by its number and its year."""
-    return bool(_number(target).search(t))
+    """The text names the law, or the regulation, by its number and its year."""
+    kinds = (_KIND.findall(t, max(0, m.start() - 80), m.start()) for m in _number(target).finditer(t))
+    return any(not kind or bool(kind[-1]) == target.startswith("regolamento") for kind in kinds)
 
 
 def _no_titles(t: str) -> str:
