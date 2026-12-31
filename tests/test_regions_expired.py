@@ -180,7 +180,8 @@ def test_the_run_loads_the_readings_on_file_and_prints_what_nobody_has_read(inde
     for module, name in ((RF, "REPEALS"), (RF.apart, "REPEALS"), (RF, "NOTE_REGION"), (RF.F, "REPEALER_HOOK")):
         monkeypatch.setattr(module, name, {})  # set by main: put back after the test
     monkeypatch.setattr(EX, "READ", {})
-    monkeypatch.setattr(RF.F, "run", lambda *a, **kw: print(RF.status_tier(fault(TRENTO), "fault")))
+    monkeypatch.setattr(RF.repealing_acts, "load", lambda: {})
+    monkeypatch.setattr(RF.F, "run", lambda *a, **kw: print(RF.status_tier(fault(TRENTO), "fault")) or [])
     RF.main()
     assert EX.READ == EX.load() != {}
     out = capsys.readouterr().out.splitlines()
@@ -242,7 +243,10 @@ def test_the_tier_stands_where_a_sentence_was_read_as_ended_and_nowhere_else():
     for r in readings():
         at[place(r)].append(r)
     with open(os.path.join(ROOT, "results", "regions", "findings.csv"), newline="", encoding="utf-8") as fh:
-        apart = [r for r in csv.DictReader(fh) if r["tier"] == "expired"]
+        rows = list(csv.DictReader(fh))
+    apart = [r for r in rows if r["tier"] == "expired"]
+    fault = {(r["citing"], r["article"], r["comma"]) for r in rows if r["tier"] == "fault"}
+    assert [r for r in readings() if r["verdict"] != "ended" and place(r) not in fault] == []  # nobody asks for it any more
     assert {(r["citing"], r["article"], r["comma"]) for r in apart} == {p for p, there in at.items() if any(
         r["verdict"] == "ended" for r in there)}
     for row in apart:  # commi without a number are one place: the sentence is the one that shares most words with the row
@@ -270,6 +274,8 @@ def test_the_documentation_counts_the_readings():
             f"class of cases, and {count['either way']} can be read in both ways") in text
     staff = sum(r["why"] == "past years" and r["verdict"] == "ended" for r in readings())
     assert f"For a staff agreement ({staff} of the {count['ended']}) the years in the title of the law decide" in text
+    trento = sum(r["why"] == "past years" and r["verdict"] == "ended" and "trento" in r["act"] for r in readings())
+    assert f"Trento, which has {trento} of the {staff}" in text  # d.lgs. 165/2001, art. 69, comma 1, does not decide there
 
 
 def test_every_tier_of_the_regional_findings_is_told_in_the_report():
@@ -285,8 +291,11 @@ def test_the_front_page_says_that_a_reading_decides_the_regional_tier():
         assert "data/region-expired-reviews.json" in readme.page(D, X, lang), lang
 
 
-def test_the_front_page_says_that_the_sample_under_the_headline_is_of_state_law():
+def test_the_front_page_says_where_the_rules_that_have_run_their_course_are_counted():
     D = readme.load()
     X = readme.derived(D)
-    assert "says how many there are in state law; regional law has no such sample" in readme.page(D, X, "en")
-    assert "dice quante sono nelle leggi dello Stato; per le leggi regionali un campione simile non c'è" in readme.page(D, X, "it")
+    where = "[docs/state.md](docs/state.md#which-faults-are-errors-to-fix)"  # the page has the number, the note under the headline has not
+    with open(os.path.join(ROOT, "docs", "state.md"), encoding="utf-8") as fh:
+        assert "89 of the 200 rows sit in a rule that has spent it" in " ".join(fh.read().split())
+    assert f"The sample in {where} tells how many there are in state law; regional law has no such sample" in readme.page(D, X, "en")
+    assert f"Il campione in {where} dice quante sono nelle leggi dello Stato; per le leggi regionali un campione simile non c'è" in readme.page(D, X, "it")

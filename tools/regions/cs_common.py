@@ -699,10 +699,10 @@ def bracketed(a: dict, notes: list = (), opened: bool = False, act_gone: bool = 
     texts = [c for c in a["c"] if c["t"].strip()]
     if not texts and gone:
         a["x"] = True
-        a["note"] = " ".join(gone)[:400]
+        a["note"] = " ".join(gone)
     elif a["c"] and all(c.get("x") for c in a["c"]):
         a["x"] = True
-        a["note"] = (" ".join(gone) or " ".join(notes))[:400] or a["c"][0]["t"][:400]
+        a["note"] = " ".join(gone) or " ".join(notes) or a["c"][0]["t"][:400]
 
 
 # the closing formula of a law and what follows it: not part of any article

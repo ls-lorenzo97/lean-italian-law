@@ -324,8 +324,8 @@
      0
     ]
    ],
-   "why": "L.r. Calabria 28/2011, annex B, no. 6, repeals the law but for some of its commi: art. 5, comma 5, art. 9, comma 13, art. 24, comma 4 and art. 35, comma 2 are what the source keeps. The note breaks off before the exception.",
-   "note": "Legge abrogata dall’art. 3, comma 1, l.r. 10 agosto 2011, n. 28, in relazione all’allegato B, n. 6"
+   "why": "L.r. Calabria 28/2011, annex B, no. 6, repeals the law but for some of its commi: art. 5, comma 5, art. 9, comma 13, art. 24, comma 4 and art. 35, comma 2 are what the source keeps.",
+   "note": "Legge abrogata dall’art. 3, comma 1, l.r. 10 agosto 2011, n. 28, in relazione all’allegato B, n. 6), della stessa legge, ad eccezione dell’art. 5, comma 5, dell’art. 9, comma 13, dell’art. 24, comma 4 e dell’art. 35, comma 2"
   },
   {
    "target": "legge.regionale.lazio:1995-05-22;38",
@@ -764,6 +764,33 @@
    ],
    "why": "L.r. 8 February 2010, n. 6, art. 23: the council of article 3 stays in office until that of the new law sits, and no text read here says that it has.",
    "note": "Avvertenze: la presente legge, pubblicata nel bollettino ufficiale n. 53 del 4 novembre 1994, è stata abrogata dall'articolo 24, comma 1 della legge regionale 8 febbraio 2010, n. 6: \"Norme per l'inclusione sociale, economica e culturale delle persone straniere presenti in Campania\", fatto salvo quanto previsto dall'articolo 23 della medesima legge. Testo abrogato PDF"
+  },
+  {
+   "target": "legge.regionale.basilicata:1974-07-25;16",
+   "kept": null,
+   "why": "L.r. 22 February 1980, n. 11, art. 49, and l.r. 30 April 1980, n. 24, art. 2, to which the source's note points, repeal only the rules of the law that conflict with them, without a list. The source marks the whole law as repealed.",
+   "note": "per l'abrogazione delle norme di cui alla presente legge vedi art. 49, L.R. 22 febbraio 1980, n. 11 ed art. 2, L.R. 30 aprile 1980, n. 24;"
+  },
+  {
+   "target": "legge.regionale.basilicata:1981-08-25;30",
+   "kept": null,
+   "why": "L.r. 30 December 2009, n. 42, art. 33, comma 3, repeals only the rules of the law that conflict with it, without a list. The source marks the whole law as repealed and has no note: these are the words of the act that repeals.",
+   "note": "Sono abrogate le disposizioni presenti nella Legge Regionale n. 30/81 e s.m.i. in contrasto con la presente legge."
+  },
+  {
+   "target": "legge.regionale.emilia.romagna:1974-01-25;8",
+   "kept": [
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ]
+   ],
+   "why": "The repeal leaves articles 8 and 9 standing (l.r. 21 April 1999, n. 3, art. 241, comma 2).",
+   "note": "(Legge abrogata art. 241 L.R. 21 aprile 1999 n. 3, ad eccezione degli artt. 8 e 9 che si riportano:"
   }
  ],
  "conditional": [
@@ -1359,6 +1386,42 @@
    ],
    "why": "L.r. 30 November 2023, n. 19, art. 33, comma 8: the provisions of the law on how a general plan is carried out go on applying to the plans in force until the new plan of each municipality, and the article is on the plans that carry it out.",
    "note": "L'art. 33, l.r. 30 novembre 2023, n. 19, stabilisce, in particolare ai commi 8, 12, 15, 16 e 29, che continuano ad applicarsi le disposizioni di questa legge, pur se abrogate dalla medesima l.r. 19/2023."
+  },
+  {
+   "target": "legge.regionale.toscana:1993-04-26;28",
+   "article": [
+    7,
+    0
+   ],
+   "why": "L.r. 22 July 2020, n. 65, art. 21, comma 2: the article goes on applying until the new regional Consulta of the third sector (art. 6) sits, and that day was not found.",
+   "note": "La presente legge è abrogata a decorrere dal 23 novembre 2021, vedi l.r. 22 luglio 2020, n. 65, art. 21 e decreto direttoriale del Ministero del lavoro e delle politiche sociali n. 561 del 26 ottobre 2021”."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:2007-02-09;3",
+   "article": [
+    2,
+    0
+   ],
+   "why": "L.p. 23 July 2010, n. 16, art. 56, comma 3 septies: those on the list of the article go on with their tasks, and the Province keeps the list, \"ancorché abrogato\", with the regulation that carries it out: a group with no last day.",
+   "note": "Articoli abrogati dall'art. 41 della l.p. 22 aprile 2014, n. 1; per una disposizione transitoria connessa all'abrogazione vedi l'art. 56, comma 3 septies della legge provinciale sulla tutela della salute. Per l'attuazione dell'art. 2 era stato emanato il d.p.p. 20 novembre 2007, n. 25-105/Leg, che probabilmente deve intendersi implicitamente abrogato, fatto salvo quanto stabilito dal citato art. 56, comma 3 septies."
+  },
+  {
+   "target": "legge.regionale.lazio:1995-12-19;59",
+   "article": [
+    1,
+    0
+   ],
+   "why": "L.r. 22 June 2012, n. 8, art. 5, comma 2: the functions given by the law stay with the municipalities that had passed the check of the Region, until the new check of comma 1 is completed, which nothing dates.",
+   "note": "Articolo abrogato dall'articolo 6, comma 1, lettera b), della legge regionale 22 giugno 2012, n. 8, fatto salvo quanto previsto dall'articolo 5, comma 2, della medesima legge regionale"
+  },
+  {
+   "target": "legge.regionale.lazio:1995-12-19;59",
+   "article": [
+    3,
+    0
+   ],
+   "why": "L.r. 22 June 2012, n. 8, art. 5, comma 2: the functions given by the law stay with the municipalities that had passed the check of the Region, until the new check of comma 1 is completed, which nothing dates.",
+   "note": "Articolo abrogato dall'articolo 6, comma 1, lettera b), della legge regionale 22 giugno 2012, n. 8, fatto salvo quanto previsto dall'articolo 5, comma 2, della medesima legge regionale"
   }
  ],
  "kept_for": [
@@ -1561,11 +1624,6 @@
   }
  ],
  "stands": [
-  {
-   "target": "legge.regionale.calabria:2003-06-26;8",
-   "why": "L.r. Calabria 24/2013, art. 23, comma 1, letter a, repeals the law \"ad esclusione dell'articolo 20\": the note breaks off before these words, and the source marks each of the other articles as repealed.",
-   "note": "Legge abrogata dall’art. 23, comma 1, lett. a"
-  },
   {
    "target": "legge.regionale.piemonte:1978-06-12;32",
    "why": "The source marks each article that was repealed; articles 5 and 18 stand.",
@@ -6113,6 +6171,78 @@
     0
    ],
    "why": "The staff was transferred: l.r. 16 December 2005, n. 35, art. 5, comma 3, is on \"personale trasferito ai sensi dell'articolo 30 della l.r. 38/1998\"."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1963-08-23;8",
+   "clause": [
+    "legge.provinciale.provincia.trento:1998-11-13;15",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The articles that the annex leaves had been repealed before, or were repealed later by the acts that the note on the law names: 56 bis and 73 ter by l.p. 29 December 2006, n. 11, annex C."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1977-11-05;31",
+   "clause": [
+    "legge.provinciale.provincia.trento:1998-11-13;15",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "Of the articles that the annex leaves, 37 had been repealed before; the others were repealed by l.p. 29 December 2006, n. 11, annex C, and article 33, comma 1, by l.p. 27 December 2010, n. 27, annex A."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:1991-05-24;9",
+    "2000-07-21-16-24-59",
+    "c7"
+   ],
+   "why": "What goes on is only for the commitments of spending taken before the law came into force: a transitional rule."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1988-08-08;25",
+   "clause": [
+    "legge.provinciale.provincia.trento:2005-12-29;20",
+    "allegato-d_art_1",
+    "c1"
+   ],
+   "why": "The articles that the annex leaves had been repealed before, as it says."
+  },
+  {
+   "clause": [
+    "legge.regionale.basilicata:2019-08-05;13",
+    "art_6",
+    "art_6__com_1"
+   ],
+   "why": "The day of its article 5 is 1 January 2020."
+  },
+  {
+   "clause": [
+    "legge.regionale.lazio:2008-06-18;7",
+    "art_32",
+    "com_2"
+   ],
+   "why": "What goes on is only for the academic year 2008-2009."
+  },
+  {
+   "target": "legge.regionale.toscana:1992-09-02;42",
+   "article": [
+    6,
+    0
+   ],
+   "why": "The exceptions are articles 13 and 14."
+  },
+  {
+   "target": "legge.regionale.trentino.alto.adige:1993-01-04;1",
+   "clause": [
+    "legge.regionale.trentino.alto.adige:2018-05-03;2",
+    "art_337",
+    "c2"
+   ],
+   "why": "The exception is article 66, of chapter XIII. The articles that are cited are repealed by comma 1, with annex L/1."
+  },
+  {
+   "target": "regolamento.regionale.puglia:1983-05-09;1",
+   "why": "The regulation of l.r. 19/2006, art. 64, is r.r. 18 January 2007, n. 4."
   }
  ]
 }

@@ -136,9 +136,14 @@ def _number(target: str):
                       rf"|(?<![\w./-]){n}\W{{0,3}}del(?:l['’]\s*anno)?\s+(?:{day})?{year}", re.I)
 
 
+# "regolamento regionale 10 maggio 2001, n. 10" is not l.r. Lazio 10/2001, which is of the same day
+_KIND = re.compile(r"\b(?:(regolament|r\.\s?r\b|reg\b)|legg|l\.\s?[rp]\b|decret|d\.\s?p\b)", re.I)
+
+
 def names(t: str, target: str) -> bool:
-    """The text names the law by its number and its year."""
-    return bool(_number(target).search(t))
+    """The text names the law, or the regulation, by its number and its year."""
+    kinds = (_KIND.findall(t, max(0, m.start() - 80), m.start()) for m in _number(target).finditer(t))
+    return any(not kind or bool(kind[-1]) == target.startswith("regolamento") for kind in kinds)
 
 
 def _no_titles(t: str) -> str:
@@ -167,6 +172,14 @@ def said_of(t: str, target: str) -> str:
     pieces = [(i, p.strip()) for x in lines for s in _SENTENCE.split(x) for i, p in enumerate(re.findall(r"[^:;]+[:;]?", s))]
     on = [p for i, p in pieces if names(p, target) or not _NUMBERED.search(p) or p.endswith(":") and not i and _REPEALS.search(p)]
     return " ".join(on if any(names(p, target) for _, p in pieces) else lines)
+
+
+def reaches(t: str, target: str, article: int) -> bool:
+    """The comma that repeals a law, or part of it, repeals this article: "\u00c8 abrogata la l.r. 20/2004 ..., a esclusione degli articoli 17 e 18" repeals
+    neither of the two (l.r. Puglia 5/2010, art. 10)."""
+    said = said_of(t, target)
+    articles = {int(n) for m in _ARTICLES.finditer(said) for n in re.findall(r"\d+", m[1])}
+    return not articles or article in articles and not _exception(said)
 
 
 def _pointed(words: str, own) -> set:

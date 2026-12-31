@@ -88,6 +88,7 @@ _HEAD = re.compile(r"(\d{1,2})[°º]?\s+([a-zA-Z]+)\s+(\d{4})\s*,?\s*n\.?\s*(\d+
 _ART_ANCHOR = re.compile(r"^art[^-]*$")
 _COMMA_ANCHOR = re.compile(r"^art[^-]*-com[^-]*$")
 _STUB = re.compile(r"^\(?\s*(?:comma\s+|articolo\s+)?abrogat[oa]\b[\s.;)]*$", re.I)
+_LAW_GONE = re.compile(r"\(?\s*Legge\b.*\b(?i:abrogat)")
 _REPEAL = re.compile(r"^\(?\s*(?:Legge|Articolo|articolo|Comma|comma)?\s*abrogat[oa]\b", re.I)
 STRUCTURE = {"titolo", "titolo_rubrica", "capo", "capo_rubrica", "sezione", "sezione_rubrica", "parte",
              "parte_rubrica", "libro", "libro_rubrica"}
@@ -105,6 +106,29 @@ def _link(n):
 
 def _notes(node) -> list:
     return [common.plain(p) for p in node.walk() if p.tag == "p" and p.has("ndr_mod")]
+
+
+def _law_note(lines: list) -> tuple[str, range]:
+    """The note on the repeal of the whole law, and the lines it takes. The page breaks one note over several lines: "(Legge già
+    modificata da L.R. 30 gennaio 1995 n. 6," and "infine abrogata da art. 52 L.R. 24 marzo 2000 n. 20)"."""
+    found, i = ("", range(0)), 0
+    while i < len(lines):
+        j = i + 1
+        if re.search(r"\babrogat", lines[i], re.I) and not re.search(r"\bn\.\s*\d", lines[i]):
+            j = min(j + 1, len(lines))  # "Legge abrogata da:", with the repealer below: "art. 79 L.R. 21 dicembre 2017, n. 24"
+        for k in range(i + 1, len(lines) + 1):  # up to the end of its bracket, which holds no text of the law
+            if sum(t.count("(") - t.count(")") for t in lines[i:k]) <= 0:
+                j = max(j, k)
+                break
+            if k < len(lines) and lines[k].startswith('"'):
+                break
+        note = " ".join(t for t in lines[i:j] if t)
+        if _LAW_GONE.match(note):
+            return note, range(i, j)
+        if re.search(r"\babrog(?:at|a\b)", note, re.I) and not found[0]:
+            found = note, range(i, j)
+        i = j
+    return found
 
 
 def _content_kids(doc):
@@ -130,15 +154,9 @@ def parse_page(body: str, y: int, n: int) -> dict | None:
     tdoc = root.find(lambda x: x.tag == "div" and x.has("titoloDoc"))
     title = common.text_of(tdoc.kids, skip=_skip)[0] if tdoc else ""
     head_notes = _notes(tdoc) if tdoc else []
-    ri = next((i for i, t in enumerate(head_notes) if re.search(r"\babrogat", t, re.I) and re.match(r"\(?\s*Legge\b", t)), None)
-    rep = head_notes[ri] if ri is not None else ""
-    used = {ri}
-    if rep and re.search(r"\bda\s*:?\s*$", rep) and ri + 1 < len(head_notes):
-        # "Legge abrogata da:" with the repealer in the next note: "art. 79 L.R. 21 dicembre 2017, n. 24"
-        rep = rep + " " + head_notes[ri + 1]
-        used.add(ri + 1)
     whole = root.find(lambda x: x.attrs.get("id") == "NIR_tes_tipo")
-    repealed = bool(rep) or bool(whole is not None and whole.has("NIR_Abrogato"))
+    repealed = any(_LAW_GONE.match(t) for t in head_notes) or bool(whole is not None and whole.has("NIR_Abrogato"))
+    rep, used = _law_note(head_notes) if repealed else ("", range(0))
     act = {"key": f"legge.regionale.{REGION}:{date};{num}" if date else None,
            "issuer": f"regione.{REGION}", "kind": "legge.regionale", "date": date, "number": num,
            "title": title, "heading": head, "pub": None, "version": None,
