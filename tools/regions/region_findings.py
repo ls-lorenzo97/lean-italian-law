@@ -121,8 +121,10 @@ _ENDS = (r"[.;]\s+(?=(?-i:[A-ZÈ]))|;|\bnon\s+oltre\b"
          r"|\bed?\s+dal(?:l['’]\s*|l[ao]\s+|\s+)(?=art|comm|letter|numer|allegat|l\.|legge)")
 _TOGETHER = re.compile(r"\babrogat[aoie]\s+dal\s+combinato\s+disposto\b", re.I)
 _CLAUSE_END, _REPEAL_END = re.compile(_ENDS, re.I), re.compile(_ENDS + r"|\babrog", re.I)
-# a later act that put the repeal into the one the note names: "n. 15, come inserito dall'articolo 17, comma 84 della legge regionale 14 agosto 2017, n. 9" (Lazio)
-_PUT_IN = re.compile(r"(?<=\d),?\s+(?:come\s+)?(?:aggiunt|inserit|introdott)[oaie]\s+(?=da)", re.I)
+_YEAR = re.compile(r"\b(?:19|20)\d\d\b|/\d\d\b")  # an act named has one
+# a later act that put the repeal into the one the note names: "n. 15, come inserito dall'articolo 17, comma 84 della legge regionale 14 agosto 2017, n. 9" (Lazio),
+# "lett. ì bis, aggiunta dalla l.r. 23/2018" (Puglia)
+_PUT_IN = re.compile(r"(?:(?<=\d)|(?<=\bbis)|(?<=\bter)|(?<=\bquater)),?\s+(?:come\s+)?(?:aggiunt|inserit|introdott)[oaie]\s+(?=da)", re.I)
 # Trento's decrees of the President: "abrogati dall'art. 39 del d.p.p. 1 ottobre 2008, n. 42-149/Leg",
 # "dal d.p.g.p. 26 gennaio 1987, n. 1-41/Legisl."; since 2026 "dall'art. 23 del d.p.p. 30 novembre 2026, n. 66"
 _TN_DECREE = re.compile(rf"\bd\.\s?p\.\s?(?:g\.\s?)?p\.\s*(\d{{1,2}})[°º]?\s+({"|".join(common.MONTHS)})\s+(\d{{4}})\s*,?\s*n\.\s*(\d+)(?:\s*-\s*(\d+))?", re.I)
@@ -161,9 +163,16 @@ def trento_named(note: str, at: int):
     return hits[0] if len(hits) == 1 else None
 
 
+def on_the_act(words: str) -> str:
+    """The words after "abrogata da" as far as they are on the first act. Two articles of one act are one repeal: "dall'art. 28, secondo comma e
+    dall'art. 35, primo comma, legge regionale 1° giugno 1979, n. 47 a decorrere dal 1° gennaio 1980" (Sardegna)."""
+    ends = (m.start() for m in _REPEAL_END.finditer(words) if m[0][0] not in "eE" or _YEAR.search(words[:m.start()]))
+    return words[:next(ends, None)]
+
+
 def days_after(words: str) -> list:
     """The days that the words after "abrogata da" give for the repeal: _FROM in the sentence that names the act, _STATED in what follows."""
-    clause = _REPEAL_END.split(words, maxsplit=1)[0]
+    clause = on_the_act(words)
     m = _FROM.search(clause)
     found = [m and _DAY.search(clause, m.end())]
     for m in _STATED.finditer(words):
@@ -214,7 +223,7 @@ def repealer(note: str, f=None):
         # 24 dicembre 2010, n. 61/R, in base alle disposizioni dell'art. 52 della l.r. 5 agosto 2009, n. 51"; or those after the act. A
         # repeal that reaches back ("che ha fatto retroagire l'abrogazione alla data del 1° gennaio 2024") found the text in force until its act came
         after = words[m.end():]
-        put_in = _PUT_IN.search(_REPEAL_END.split(after, maxsplit=1)[0])
+        put_in = _PUT_IN.search(on_the_act(after))
         later = put_in and named_after(note, m.end() + put_in.end(), 60)
         came = max(act[1], later and later[1] or "")
         days = (common.date_it(*d) for d in _DAY.findall(m.group(0)))
@@ -225,9 +234,10 @@ def repealer(note: str, f=None):
         said = [m.end() for m in _SAID.finditer(words) if not re.search(r"\bha(?:nno)?\s+(?:in\s+pari\s+tempo\s+)?$", words[:m.start()], re.I)]
         after = words[said[-1]:] if said else ""
         k = by_its_clause(after, NOTE_REGION[note], f["target"], None if f["result"] == "act-repealed" else f["d"][0]) if f else None
-        if k and act and act[1] and F.refs.IX["acts"][k].date[:4] != act[1][:4]:
+        day = F.refs.IX["acts"][k].date if k else None
+        if day and act and act[1] and act[1] != day and day in {common.date_it(*d) for d in _DAY.findall(after)}:
             k = None  # of several repeals the first counts, and its act is not held: "dapprima dall'art. 19, L.R. 27 aprile 1985, n. 21; ... ed infine dall'art. 12, L.R. 25 gennaio 1993, n. 5"
-        days = ([F.refs.IX["acts"][k].date] if k else []) + days_after(after)
+        days = ([day] if k else []) + days_after(after)
         act = act if act and not k else (k, max(days, default=None), False)
     return act
 

@@ -223,6 +223,9 @@ def test_a_repeal_that_names_no_act_keeps_its_day(model):
     # 5/1982, l.r. Lazio 53/1984 and 27/1993, l.r. Marche 47/1997, l.r. Liguria 50/1988, l.r. Sardegna 12/2012
     ("sardegna", "sardegna 1979-06-01 47", "Legge abrogata dall'art. 28, secondo comma e dall'art. 35, secondo comma, legge regionale 1° giugno 1979, n. 47. "
                                            "L'abrogazione decorre dal 1° gennaio 1980.", "1980-01-01"),
+    # two articles of one act are one repeal: l.r. Sardegna 35/1956
+    ("sardegna", "sardegna 1979-06-01 47", "Legge abrogata dall'art. 28, secondo comma e dall'art. 35, primo comma, legge regionale 1° giugno 1979, n. 47 a "
+                                           "decorrere dal 1° gennaio 1980.", "1980-01-01"),
     ("piemonte", "piemonte 2019-02-22 5", "La legge è stata abrogata dalla lettera a) del comma 2 dell'articolo 27 della legge regionale 5 del 2019. "
                                           "L'abrogazione della l.r. 54/1979 entra in vigore il 13/01/2023 data di entrata in vigore del r.r. 11/2022 secondo "
                                           "quanto disposto dal comma 2 dell'art. 27 della l.r. 5/2019", "2023-01-13"),
@@ -299,6 +302,12 @@ def test_the_day_a_repeal_takes_effect_is_read_after_the_act(model, region, act,
                                           "1, della legge regionale 29 dicembre 2005, n. 24.", "2011-03-15")])
 def test_a_repeal_that_a_later_act_put_into_an_older_one_counts_from_the_later_act(model, region, act, note, day):
     assert model(region, act)(note) == (key(act), day, False)
+
+
+def test_the_later_act_may_stand_after_the_name_of_a_letter(model):
+    # l.r. Puglia 20/1999
+    read = model("puglia", "puglia 2013-02-05 4", "puglia 2018-06-11 23")
+    assert read("Abrogata dalla l.r.4/2013, art.27, comma 1, lett. ì bis, aggiunta dalla l.r. 23/2018, art. 5, comma 1.") == (key("puglia 2013-02-05 4"), "2018-06-11", False)
 
 
 @pytest.mark.parametrize("region, act, note", [
@@ -402,6 +411,11 @@ STUDY = ("toscana 2002-07-26 32", "Dalla data di entrata in vigore del regolamen
     ("sardegna", "sardegna 1963-07-05 14", [("sardegna 2021-06-21 14", "Sono abrogate:\na) la legge regionale 5 luglio 1963, n. 14 (Istituzione")],
      "Legge abrogata all\u2019art. 3, comma 1, lettera a), legge regionale 21 giugno 2021, n. 14, a decorrere dal 22 giugno 2021 (ai sensi dell\u2019art. 4, "
      "comma 1, della medesima legge).", "2021-06-22"),
+    # a slip in the year, which the day of the repeal gives away
+    ("sardegna", "sardegna 1998-06-23 18", [("sardegna 2015-05-11 11", "\u00c8 abrogata la legge regionale 23 luglio 1998, n. 18 (Nuove norme per l'esercizio "
+     "dell'agriturismo - Abrogazione della legge regionale 20 giugno 1986, n. 32")],
+     "Il presente provvedimento \u00e8 stato abrogato dall'art. 33, comma 1, L.R. 1 maggio 2016, n. 11, a decorrere dal 12 agosto 2015 (ai sensi di quanto stabilito "
+     "dall'art. 36, comma , della medesima legge).", "2015-08-12"),
 ])
 def test_a_note_with_a_slip_is_settled_by_the_text_of_the_repealing_act(model, region, target, acts, note, day):
     read = model(region, target, *acts)
