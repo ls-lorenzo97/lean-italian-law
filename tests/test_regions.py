@@ -1993,6 +1993,7 @@ def test_the_article_that_a_repeal_had_kept_has_its_own_words_in_the_note(monkey
 @pytest.mark.parametrize("citing, article, comma, detail, own", [
     # the law that repealed put its transitional rule into another one: l.p. 1/2014 into l.p. 16/2010, art. 56; the index cuts the second note
     ("2010-07-23;16", "Art. 56", "3 sexies.", _54_QUATER, True), ("2010-07-23;16", "Art. 56", "3 septies.", _54_QUATER, False),
+    ("2010-07-23;16", "Art. 48", "3 sexies.", _54_QUATER, False),
     ("2010-07-23;16", "Art. 56", "3 septies.", "Articoli abrogati dall'art. 41 della l.p. 22 aprile 2014, n. 1; per una disposizione transitoria connessa "
      "all'abrogazione vedi l'art. 56, comma 3 septies della ", True),
     # two laws repealed l.p. 35/1978 together, and the second has the rule
@@ -2167,6 +2168,16 @@ def test_a_bare_number_is_not_of_a_named_law_because_its_page_leaves_articles_ou
     before = RR.other_has(ctx, {"d": d, "comma": 2})
     RR.choose_part(law, d, None)  # another law cites the article
     assert [before, RR.other_has(ctx, {"d": d, "comma": 2})] == [False, False]
+
+
+def test_a_bare_number_may_be_of_the_annex_of_a_named_law_with_articles_left_out(monkeypatch):
+    key = "legge.provinciale.provincia.trento:1993-02-01;3"
+    act = _act([_art(3, ["1."]), _art("8", ["1."])], key=key, gone=[[3, 8, _CHAPTER]])
+    law = RI.act_of({**act, "parts": [*act["parts"], {"name": "Statuto", "articles": [_art(5, ["1.", "2."])]}]})
+    monkeypatch.setattr(RR.R, "IX", {"acts": {key: law}})
+    ctx = types.SimpleNamespace(key="legge.provinciale.provincia.trento:1993-09-03;23", mentions=[(0, 10, key, "")])
+    law.parts[1][1][(5, 0, 0, 0)] = (True, *law.parts[1][1][(5, 0, 0, 0)][1:])  # repealed, so that only the wider rule sees it
+    assert RR.other_has(ctx, {"d": (5, 0, 0, 0), "comma": (2, 1)}) and not RR.other_has(ctx, {"d": (6, 0, 0, 0), "comma": (2, 1)})
 
 
 def test_the_lean_table_of_a_law_holds_the_cited_articles_that_its_page_leaves_out():
