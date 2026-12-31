@@ -74,8 +74,8 @@ _MONTHS = "|".join(common.MONTHS) + r"|[./-]\s*\d{1,2}\s*[./-]"  # "L.R. n. 16 d
 # a source may leave out the blank beside the month: "l.r. 11gennaio 1994, n. 3" (Puglia), "l.r. 3 maggio2018, n. 2" (Trentino-Alto Adige)
 _DATE = re.compile(rf"(\d{{1,2}})[°º]?\s*({_MONTHS})\s*(\d{{4}})", re.I)
 # slips: "l.r.. 2 agosto 2010, n. 9", "L.R: 20 agosto 2012, n. 24" (Puglia), "legge regionale, 11 ottobre 1985, n. 23" (Sardegna); "legge regionale
-# del 4 dicembre 1997, n. 44" (Lazio)
-_REG_LAW = re.compile(rf"(?:(?:l\.\s?)?r\.|\bl\.\s?r\b|\breg\.|legge\s+regionale|legge\s+(?:della\s+)?regione\s+[^\d,;]{{2,30}}?|l\.\s?p\.|legge\s+provinciale)"
+# del 4 dicembre 1997, n. 44" (Lazio); "LR 25 luglio 2025, n. 9" (Emilia-Romagna)
+_REG_LAW = re.compile(rf"(?:(?:l\.\s?)?r\.|\bl(?:\.\s?)?r\b|\breg\.|legge\s+regionale|legge\s+(?:della\s+)?regione\s+[^\d,;]{{2,30}}?|l\.\s?p\.|legge\s+provinciale)"
                       rf"(?:\s?[.,:])?(?:\s*del(?:l['’]|\s))?\s*(\d{{1,2}})[°º^]?\s*({_MONTHS})\s*(\d{{4}})\s*,?\s*n\s?[.,]?\s*(\d+)", re.I)
 # "l.r. n. 16 del 17 settembre 2020" (Calabria)
 _REG_NUM_DATE = re.compile(rf"(?:l\.\s?r\.|legge\s+regionale)\s*n\.\s*(\d+)\s+del(?:l['’])?\s*(\d{{1,2}})[°º]?\s*({_MONTHS})\s*(\d{{4}})", re.I)
@@ -99,6 +99,7 @@ _REPEAL = re.compile(r"abroga[tz]\w*\s*(?:,\s*|\.\s*(?=(?-i:d)))?(?:(?:l['’]\s
                      r"|\babrogat[oaie]\s+dell['’]\s*art"
                      # Puglia's: "Articolo abrogato l.r. 13 agosto 1998, n. 28, allegato C, n. 15)"
                      r"|(?<!\bha\s)(?<!\bhanno\s)\babrogat[oaie]\s+(?=l\.\s?r\.\s*\d)"
+                     r"|\babrogat[oaie]\s*:\s*(?=art\.)"  # Emilia-Romagna's: "Legge abrogata: art. 2 L.R. 20 dicembre 2013, n. 27"
                      r"|\babrogat[oaie]\s+per\s+il\s+combinato\s+disposto\s+d", re.I)  # "degli artt. 35 e 36, l.r. 30 novembre 2023, n. 19"
 # "abrogata parzialmente dall'art. 1 ... della L.R. 17 marzo 2000, n. 17 e integralmente dall'art. 2 della L.R. 14 maggio 2013";
 # "Abrogata implicitamente dall'art. 8, l.r. 24 ottobre 1978, n. 19, che ha abrogato la l.r. 11/1975 ed esplicitamente dall'art. 1, l.r. ..."

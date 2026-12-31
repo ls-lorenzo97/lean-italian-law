@@ -106,10 +106,18 @@ def test_a_note_that_tells_of_no_repeal_gives_no_act_and_no_day(model, region, n
                                           "regionale 21 aprile 2005, n. 7."),
     # the act before the verb: l.r. Calabria 3/1987
     ("calabria", "calabria 2013-01-10 1", "Comma così modificato dall’art. 8, comma 14, della L.R. 9 novembre 1989, n. 2. L’art. 7, comma 2 della L.R. "
-                                          "10 gennaio 2013, n. 1 abroga l’intero articolo che precedentemente così recitava:")])
+                                          "10 gennaio 2013, n. 1 abroga l’intero articolo che precedentemente così recitava:"),
+    # Emilia-Romagna: a colon alone (l.r. 14/1988), "LR" (l.r. 11/2003), and in one note what an earlier act changed (l.r. 13/1978) or what the act
+    # repealed besides (l.r. 35/1974)
+    ("emilia.romagna", "emilia.romagna 2013-12-20 27", "Legge abrogata: art. 2 L.R. 20 dicembre 2013, n. 27"),
+    ("emilia.romagna", "emilia.romagna 2025-07-25 9", "Legge abrogata da: art. 2 LR 25 luglio 2025, n. 9"),
+    ("emilia.romagna", "emilia.romagna 1991-07-18 17", "(Già modificati articoli 18 e 21 e abrogato art. 19 da art. 45 L.R. 27 febbraio 1984 n. 6; legge infine "
+                                                       "abrogata da art. 35 L.R. 18 luglio 1991 n. 17)"),
+    ("emilia.romagna", "emilia.romagna 1993-01-05 1", "(Legge abrogata dall'art. 48 della L.R. 5 gennaio 1993 n. 1 che abroga la L.R. 17 agosto 1973 n. 30 a cui "
+                                                      "la presente legge si riferisce)")])
 def test_more_ways_to_write_the_repealing_act(model, region, act, note):
     others = {"lazio": ["lazio 1998-08-07 38"], "basilicata": ["basilicata 1981-07-10 19", "basilicata 1981-08-25 29", "basilicata 1994-06-13 20"],
-              "calabria": ["calabria 1989-11-09 2"]}.get(region, [])
+              "calabria": ["calabria 1989-11-09 2"], "emilia.romagna": ["emilia.romagna 1984-02-27 6", "emilia.romagna 1973-08-17 30"]}.get(region, [])
     assert model(region, act, *others)(note) == (key(act), act.split()[1], False)
 
 
