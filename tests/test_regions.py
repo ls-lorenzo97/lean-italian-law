@@ -316,7 +316,6 @@ def test_regional_links(reg):
     # Sardegna by number and year; an article with its latin suffix
     assert RR.href_hook("https://leggiregionali.regione.sardegna.it/legge/12/2007/articolo/25%20bis") == (
         "@outside", "art_25bis", "legge.regionale.sardegna:2007;12")
-    assert RR.href_hook("https://leggiregionali.regione.sardegna.it/statuto/3/1948/articolo/4")[0] == "@outside"
     # Trento: the archive page named by the act, the dispatcher by the law's id, a decree of the President
     k = "legge.provinciale.provincia.trento:1988-08-29;28"
     assert RR.href_hook("/leggi-e-archivi/codice-provinciale/archivio/Pages/Legge provinciale 29 agosto 1988, n. 28_760.aspx")[0] == k

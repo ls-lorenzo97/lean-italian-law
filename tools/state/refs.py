@@ -74,6 +74,7 @@ sys.path.insert(0, HERE)
 import cite  # noqa: E402
 import index as ixm  # noqa: E402
 import refkey  # noqa: E402
+import statutes  # noqa: E402
 from actref import parse_act, _ACT, _from_match  # noqa: E402
 from desig import COMMA_NUM, LATIN, comma_place, next_comma, parse_comma, parse_desig  # noqa: E402
 
@@ -272,6 +273,7 @@ TU = [
     (r"testo\s+unico\s+(?:in\s+materia\s+di|sulla|della)\s+salute\s+e\s+sicurezza", "decreto.legislativo", "2008-04-09", "81"),
     (r"testo\s+unico\s+(?:delle\s+leggi\s+)?(?:sul|del)\s+pubblico\s+impiego", "decreto.legislativo", "2001-03-30", "165"),
     (r"statuto\s+dei\s+lavoratori", "legge", "1970-05-20", "300"),
+    (r"statuto\s+(?:dei\s+diritti\s+)?del\s+contribuente", "legge", "2000-07-27", "212"),
     (r"legge\s+fallimentare", "regio.decreto", "1942-03-16", "267"),
     (r"ordinamento\s+penitenziario", "legge", "1975-07-26", "354"),
 ]
@@ -724,6 +726,9 @@ def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
         r = ACT_HOOK(t, w, ctx, ci)
         if r is not None:
             return r
+    r = statutes.at(t, w, ctx)
+    if r is not None:
+        return (r[0] if r[0] == SELF or r[0] in IX["acts"] else OUTSIDE), *r[1:]
     m = _ACT.match(t, w)
     if m:
         aid = _from_match(m)
@@ -1513,6 +1518,8 @@ def check(ref: dict, ctx: Ctx) -> tuple:
     d = ref["d"]
     if d is None:
         return "ok-act", ""
+    if key in statutes.IN_ANNEX and ref["how"][:2] == ("named", "Statuto"):
+        self_part = len(a.parts) - 1  # not article 1 of the decree that approves it
     if not a.parts:
         return "unknown", "no articles"
     pi, why = choose_part(a, d, self_part)

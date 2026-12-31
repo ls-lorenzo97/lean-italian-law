@@ -977,6 +977,25 @@
    "context": "I registri sono a disposizione delle autorita' competenti e deve esserne trasmessa annualmente copia alla Regione ai fini della relazione di cui all'art. 6, comma 5."
   },
   {
+   "citing": "decreto.legislativo:1992-03-16;268",
+   "article": "Art. 6.",
+   "comma": "1.",
+   "target": "decreto.del.presidente.della.repubblica:1972-08-31;670",
+   "d": [
+    75,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the text of 1992 had a comma 2; the text in force has a comma 1 and a repealed comma 1-bis (Normattiva's page of the article, read on 31 December 2026)",
+   "context": "L'applicazione dell'art. 75, comma 2, dello statuto ha luogo sulla base delle disposizioni di cui ai commi successivi."
+  },
+  {
    "citing": "decreto.legislativo:1992-04-30;285",
    "article": "Art. 202.",
    "comma": "3-bis.",
