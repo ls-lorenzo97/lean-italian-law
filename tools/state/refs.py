@@ -468,8 +468,9 @@ def kind_of_noun(noun: str):
 _MONTHS = r"(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)"
 # "approvato con il regio decreto n. 2319, e modificato con i regi decreti 13 ottobre 1927, n. 2819; 20 settembre
 # 1928, n. 3018; 31 ottobre 1929, n. 2483": the history of the text, item after item
-_AMENDER_LIST = re.compile(r"(?:modificat|integrat)[oaie]\s*,?\s*(?:da\w*|con)\s*(?:i|gli|le)\s+(?:regi\s+)?(?:decreti(?:-legge)?|leggi)\s+"
-                           rf"(?:\d+\s+{_MONTHS}\s+\d{{4}}\s*,\s*n\.\s*\d+\s*[;,]\s*(?:e\s+)?)*$", re.I)
+_AMENDER_LIST = re.compile(r"(?:modificat|integrat)[oaie]\s*,?\s*(?:da\w*|con)\s*(?:i|gli|le)\s+(?:regi\s+)?(?:decreti(?:-legge)?|leggi)"
+                           r"(?:\s+(?:regionali|provinciali))?\s+"
+                           rf"(?:\d+\s+{_MONTHS}\s+\d{{4}}\s*,\s*n\.\s*\d+(?:\s*[;,]\s*(?:e\s+)?|\s+ed?\s+))*$", re.I)
 # the codes' formula (tools/cite.py), and the older ones: "rimangono abrogati:", "vengono abrogate"
 _REPEALS_OLD = re.compile(r"\b(?:rimangono|rimane|vengono|viene)\s+abrogat[oaie]\b|\bsi\s+intendono\s+abrogat[oaie]\b", re.I)
 
@@ -771,10 +772,18 @@ _ENDS_AND = re.compile(r"\b(?:nonch[eé]['\u2019]?|e|ed|o|ovvero|oppure)\s*$", r
 _LETTER_E = re.compile(r"\blett(?:er[ae]|\.)\s*(?:[a-z]\s*,\s*)*[eo]\s*$", re.I)  # "articolo 6, lettera e della legge": a letter
 
 
+_SHORT_NAME = re.compile(r"(?<![\w'\u2019])(?=[dlr]\s?\.|dlgs\b|dpr\b)", re.I)
+
+
 def target_after(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
     """The act a citation ending at pos belongs to: (key, how, gap, where the words that name the act stand)."""
     window = cite._window(t, pos)
     q = qualifiers_end(window)
+    for s in _SHORT_NAME.finditer(window, 0, q):  # "art. 9, D.P.R. 11 febbraio 1961, n. 249": no letters of a comma, a name
+        found = act_at(t, pos + s.start(), [], ctx, ci)
+        if found and found[1][0] == "text":
+            q = s.start()
+            break
     gap = window[:q]
     w = pos + q
     if q < len(window):
@@ -807,6 +816,115 @@ def target_after(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
     elif len(window) == 240:
         return UNRES, ("long", ""), gap, None
     return SELF, ("bare", ""), gap, None
+
+
+_OF = re.compile(r"(?:del|dello|della|dei|degli|delle|di)\b|dell['\u2019]", re.I)
+_ACT_WORD = re.compile(r"(?<![\w'\u2019])(?=[dlrc]\s?\.|legge\b|decret|regi[oa]\b|dlgs\b|dpr\b|codice\b|testo\s+unico|t\.\s?u|costituzione\b)", re.I)
+# the title of an act: "legge 7 agosto 1990, n. 241 (Nuove norme ...)", "... \u00abNuove norme ...\u00bb"
+_ACT_TITLE = re.compile(r"\s*(?:\([^()]{0,300}\)|[\u00ab\u201c\"][^\u00bb\u201d\"\n]{0,300}[\u00bb\u201d\"])")
+_JOIN = re.compile(r"[^\S\n]*(?:[,(]\s*)?")  # on a new line, with no comma before it, an article is another row
+_COMMA = re.compile(r"[^\S\n]*,\s*")
+_ARTICLE = re.compile(r"\bart(?:icol[oi]|t?\.)\s*\d", re.I)
+_OTHER_ITEM = re.compile(r"[;:]|\d\s*\.\s|\b(?:dell|all|dall|nell)['\u2019]|\b(?:degli|agli|dagli|negli)\b", re.I)
+_LIST_SPAN = 420  # how far back the act may be: its title and the articles before stand between
+
+
+def act_before(t: str, pos: int, tags: list, ctx: Ctx, ci: int, first: bool = False):
+    """The act named right before the article at pos, with no "della": "L. 7 agosto 1990, n. 241, art. 5", and for the articles
+    that follow, "art. 5, comma 2, e art. 6". (key, how, start, end), or None. first: no article stands between, nor a bracket
+    or a title alone: "d.P.R. 380/2001 (art. 8, l.r. 28/2011)" is art. 8 of the second."""
+    if not re.search(r"[\w)\u00bb\u201d\"]\s*[,(]?\s*$", t[max(0, pos - 12):pos]):
+        return None
+    for w in reversed([m.start() for m in _ACT_WORD.finditer(t, max(0, pos - _LIST_SPAN), pos)]):
+        found = act_at(t, w, tags, ctx, ci)
+        if not found or found[2] > pos:
+            continue
+        title = _ACT_TITLE.match(t, found[2], pos)
+        end = title.end() if title else found[2]
+        join = first and (title or "(" in t[end:pos]) and _COMMA or _JOIN
+        joined = join.match(t, end, pos)
+        between = t[joined.end() if joined else end:pos]
+        if not between or not first and _ARTICLE.match(between) and not _OTHER_ITEM.search(between) \
+                and qualifiers_end(between) == len(between):
+            return found[0], found[1], w, found[2]
+        return None
+    return None
+
+
+_LIST_SEP = re.compile(r"\s*(?P<comma>,)?\s*(?P<and>(?:ed?|nonch[e\u00e9]['\u2019]?)\s+)?")
+_TRAILING = re.compile(r"[\s,]*(?:\b(?:ed?|nonch[e\u00e9]['\u2019]?))?\s*$", re.I)
+_WHOLE_LIST = 1500  # a list of the laws that finance a chapter of a regional budget is this long
+
+
+def list_items(t: str, at: int, tags: list, ctx: Ctx, ci: int) -> list:
+    """The items of the list that the article at at is in, articles and acts, with what joins each to the one before it:
+    [(article?, a comma, "e")]. Articles in a row are one item."""
+    out, end, held = [], None, False
+    lo, hi = max(0, at - _WHOLE_LIST), at + _WHOLE_LIST
+    for w, article in sorted([(m.start(), True) for m in _ARTICLE.finditer(t, lo, hi)] + [(m.start(), False) for m in _ACT_WORD.finditer(t, lo, hi)]):
+        if end is not None and w < end:
+            continue
+        found = None
+        if article:
+            q = w + qualifiers_end(t[w:w + 240])
+            for s in _SHORT_NAME.finditer(t, w, q):
+                if (said := act_at(t, s.start(), [], ctx, ci)) and said[1][0] == "text":
+                    q = s.start()
+                    break
+            stop = w + len(_TRAILING.sub("", t[w:q]))
+            found = act_at(t, q, tags, ctx, ci)
+        else:
+            said = act_at(t, w, tags, ctx, ci)
+            if not said:
+                continue
+            stop = said[2]
+        joined = _LIST_SEP.fullmatch(t, end, w) if end is not None else None
+        if joined is None:
+            if held:
+                break
+            out = []
+        if not (article and out and out[-1][0]):
+            out.append((article, bool(joined and joined["comma"]), bool(joined and joined["and"])))
+        held, end = held or w <= at < stop, stop
+        if found:
+            joined = _LIST_SEP.match(t, stop, q)
+            out.append((False, bool(joined["comma"]), bool(joined["and"])))
+            end = found[2]
+        if not out[-1][0] and (title := _ACT_TITLE.match(t, end)) and not _ARTICLE.search(title[0]):
+            end = title.end()
+    return out if held else []
+
+
+def list_order(t: str, at: int, tags: list, ctx: Ctx, ci: int):
+    """What comes first in each item of the list that the article at at is in: "act", as in "L. 241/1990, art. 5, L. 689/1981, art. 6",
+    or "article", as in "art. 5, L. 241/1990, art. 6, L. 689/1981". A list can cite an act whole. When it begins with an act and ends with
+    one, "e" and the commas say how its items are divided; None where they do not."""
+    items = list_items(t, at, tags, ctx, ci)
+    if not items or items[0][0]:
+        return "article"
+    if items[-1][0]:
+        return "act"
+    said = {"article" if article else "act" for k, (article, _, joined) in enumerate(items) if k and joined and article != items[k - 1][0]}
+    if not said:
+        commas = [{comma for k, (article, comma, _) in enumerate(items) if k and article == which and items[k - 1][0] != which} for which in (True, False)]
+        said = {("act" if commas == [{False}, {True}] else "article" if commas == [{True}, {False}] else None)}
+    return said.pop() if len(said) == 1 else None
+
+
+def beside(t: str, m, tags: list, ctx: Ctx, ci: int, after: tuple) -> tuple:
+    """The act of the citation m, where no "della" says it: the one right before it, or the one right after. after: what
+    target_after found. (key, how, gap, where the words that name the act stand)."""
+    key, how, gap, act = after
+    chain = how[0] == "chain"  # "art. 5, e l. 689/1981": the act is another item
+    if act and (_OF.match(t, act[0]) or not gap.rstrip().endswith(",")) or not act and not chain and how != ("bare", ""):
+        return after
+    before = act_before(t, m.start(), tags, ctx, ci, first=bool(act) or chain)
+    order = list_order(t, m.start(), tags, ctx, ci) if before and (act or chain) else "act"
+    if before is None or order == "article":
+        return after
+    if order is None:
+        return UNRES, ("beside", ""), gap, None
+    return before[0], before[1], gap, before[2:]
 
 
 def comma_of(gap: str):
@@ -930,7 +1048,7 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
                 items.append((tuple(d), s0, s0 + len(n.group(0))))
         if not items:
             continue
-        key, how, gap, act = target_after(t, m.end(), tags, ctx, ci)
+        key, how, gap, act = beside(t, m, tags, ctx, ci, target_after(t, m.end(), tags, ctx, ci))
         more = more_articles(t, m, gap, how[0] == "bare", items[-1][0])
         if how[0] == "tag":
             used_tags.add(how[1])
@@ -940,7 +1058,7 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
                     used_tags.update(pieces)
             if how[0] == "tag+text":
                 how = ("tag+text", how[2])
-        if key == SELF:
+        if key == SELF and how[0] == "bare":
             if cite._ANAPHORA.search(t, max(0, m.start() - 20), m.start()) or _ANAPHORA_NEAR.search(t, max(0, m.start() - 50), m.start()):
                 key, how = UNRES, ("anaphora-before", "")
             elif _ANNEX_BEFORE.search(t, max(0, m.start() - 40), m.start()):
@@ -1797,7 +1915,7 @@ _NOVELLA2 = re.compile(
     re.I | re.S)
 
 
-_RECITAL = re.compile(r"[ \t]*(?:Vist[oaie]|Vedut[oaie]|Considerat[oaie]|Sentit[oaie]|Udit[oaie]|Ritenut[oaie]|Acquisit[oaie]|"
+_RECITAL = re.compile(r"[ \t]*(?:[-\u2013\u2022][ \t]*)?(?:Vist[oaie]|Vedut[oaie]|Considerat[oaie]|Sentit[oaie]|Udit[oaie]|Ritenut[oaie]|Acquisit[oaie]|"
                       r"Preso\s+atto|Su(?:lla)?\s+proposta|Rilevat[oaie]|Atteso|Tenuto\s+conto)\b")
 _DATE_OF = re.compile(r"(?:entrata\s+in\s+vigore|pubblicazione(?:\s+nella\s+Gazzetta\s+Ufficiale)?|emanazione|adozione)"
                       r"\s+(?:del(?:la|lo|l['\u2019])?|dei|degli)\s*$", re.I)
@@ -1805,8 +1923,11 @@ _DATE_OF = re.compile(r"(?:entrata\s+in\s+vigore|pubblicazione(?:\s+nella\s+Gazz
 
 # A testo unico prints the source of each provision on a line of its own, under the rubric or as a note at the foot of the
 # article: "Art. 14, L. n. 619/1952", "(2) Idem, c. 3°", "Art. 20, c. 2, D.L. n. 19/84, conv. con mod. L.n. 80/1984; Norma di
-# coordinamento 1. Le regioni ...". The line ends where other words begin.
-_TESTO_UNICO = re.compile(r"\s*(?:approvazione\s+del\s+)?testo\s+unico\b", re.I)
+# coordinamento 1. Le regioni ...". The line ends where other words begin. The older ones give the date in full: "Articoli 47
+# e 49 R. decreto 25 giugno 1926, n. 1149; art. 12 R. decreto 28 giugno 1933, n. 704." Such a line is one only when it is a
+# source from end to end, and is neither one row of a list nor the rest of a sentence.
+_TESTO_UNICO = re.compile(r"\s*(?:approvazione\s+del\s+|(?:(?:col|con\s+il)\s+quale|che)\s+(?:(?:e['\u2019]|\u00e8|viene)\s+)?approva(?:to)?\s+"
+                          r"(?:e\s+contiene\s+)?(?:il\s+|l['\u2019]\s*annesso\s+))?testo\s+unico\b", re.I)
 _SOURCE_HEAD = re.compile(r"^[ \t]*\(?(?:\(?\d+\)[ \t]*)?(?=Artt?\.|Articol[oi]\b|Idem\b|L\.\s?n|D\.\s?[LP]|R\.\s?D)", re.M | re.I)
 _SOURCE_WORD = re.compile(
     r"(?:(?:artt?|articol[oi]|idem|comm[ai]|c|cc|co|cpv|lett|letter[ae]|nn?|numero|u|ult|ultimo|unico|penultimo|alinea|tab|tabell[ae]|all|allegato"
@@ -1814,6 +1935,15 @@ _SOURCE_WORD = re.compile(
     r"|sostituit[oa]|ratificat[oa]|come|che|risulta|modifica|sostituisce|e|ed|di|in|da|dal|dalla|dell|della|dello|del|dall|nell|norm[ae]\s+di\s+coordinamento|ord|sent|cost"
     r"|bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|undecies|duodecies|terdecies|quaterdecies|mexies|quarter"  # the last two are misprints
     rf"|{_MONTHS}|[a-z])\b|\d+[°ºªo]?|[\s.,;:()°ºª'\u2019/*\-\u2013])", re.I)
+_SOURCE_LINE = re.compile(r"^[ \t]*\(?(?=Artt?\.|Articol[oi]\b|Idem\b|L\.|Legge\b|D\.|Decreto\b|R\.|Regio\b)[^\n]*", re.M | re.I)
+_SOURCE_LINE_WORD = re.compile(
+    _SOURCE_WORD.pattern + r"|(?:luogoten(?:en)?ziale|capo\s+provvisorio\s+dello\s+stato|ministeriale|regio|reale|nella|convertilo|testo\s+unico|libro|titolo|capo|parte|disposizioni\s+preliminari|sub"
+    r"|norme\s+approvate|codice\s+(?:della\s+navigazione|di\s+commercio|civile)|presidente\s+della\s+repubblica"
+    r"|(?:prim|second|terz|quart|quint|sest|settim|ottav|non|decim|(?:terz|pen)?ultim)[oaie]|due|tre|quattro|cinque|meno|line[ae]|capovers[oi]|i{1,3}|iv|vi{0,3})\b"
+    r"|\[\d+\]|\(\.\.\.\)", re.I)
+_RUBRIC_AFTER = re.compile(r"\.\s*(\()[^()]*$")  # "Art. 5 R. decreto 18 aprile 1915, n. 572. (Notifica al delegato)."
+_SOURCE_DATE = re.compile(rf"\d[°ºª]?\s+(?:{_MONTHS}),?\s+\d{{4}}\b", re.I)
+_GOES_ON = re.compile(r"(?:[;:,'\u2019]|\b(?:d[aei]|(?:d[ae]|ne|a|su)(?:l|llo|lla|i|gli|lle)|con|col|a|e|ed|o|in|per|artt?\.?|n\.))\s*$", re.I)
 _SOURCE_GLOSS = re.compile(r"^[ \t]*\(\*+\)[ \t]*Il\s+riferimento\s+al\b[^\n]*\briguarda\b[^\n]*", re.M)
 
 
@@ -1827,6 +1957,18 @@ def source_lines(t: str) -> list:
         while w := _SOURCE_WORD.match(t, end):
             end = w.end()
         if re.search(r"\d\s*/\s*\d\d", t[m.start():end]):
+            out.append((m.start(), end))
+    for m in _SOURCE_LINE.finditer(t):
+        end = m.start()
+        while end < m.end() and (w := _SOURCE_LINE_WORD.match(t, end, m.end())):
+            end = w.end()
+        rubric = _RUBRIC_AFTER.search(t, m.start(), end)
+        if end < m.end() and not rubric or _GOES_ON.search(t, max(0, m.start() - 40), m.start()):
+            continue  # other words in the line, or a line that carries on the one before it
+        if re.search(r"[;:,]\s*$", t[m.start():end]) and t[:m.start()].strip():
+            continue  # one row of a list
+        end = rubric.start(1) if rubric else end
+        if _SOURCE_DATE.search(t, m.start(), end) or not t[:m.start()].strip() and re.search(r"\btesto\s+unico\b", t[m.start():end], re.I):
             out.append((m.start(), end))
     return out
 

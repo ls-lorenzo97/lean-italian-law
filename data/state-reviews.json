@@ -5383,6 +5383,63 @@
    "verdict": "false positive",
    "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
    "context": "tuare gli investimenti di cui ai commi 834 e 836, il concorso alla finanza pubblica delle regioni a statuto ordinario, per il settore non sanitario, di cui all'articolo 46, comma 6, del decreto-legge 24 aprile 2014, n. 66, convertito, con modificazioni, dalla legge 23 giugno 2014, n. 89, e all'articolo 1, comma 680, della legge 28 dicembre 2015, n. 208, per un importo "
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:1982-07-29;571",
+   "article": "Art. 1.",
+   "comma": "",
+   "target": "legge:1975-12-22;685",
+   "d": [
+    70,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "article 70 was replaced after the decree and has two commi (Normattiva's page of the article, read on 31 December 2026)",
+   "context": "primo e secondo comma, della legge 25 luglio 1952, n. 1009; all'art. 5 della legge 25 luglio 1956, n. 837; all'art. 2 della legge 2 dicembre 1975, n. 638; agli articoli 38, quinto comma, 41, ultimo comma, 42, secondo comma, 43, quinto comma"
+  },
+  {
+   "citing": "decreto.legislativo:2024-12-31;209",
+   "article": "Art. 86.",
+   "comma": "5.",
+   "target": "decreto.legislativo:2024-12-31;209",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the article is one of the annex (Allegato II.2-bis) that this article writes into the code of public contracts (d.lgs. 36/2023), not of the decree",
+   "context": "provvedimento in formato grafico TABELLA B (articolo 5, comma 4) 1. L'importo dello stato di avanzamento dei lavori revisionale e', calcolato, ai sensi dell'articolo 5, comma 4, del presente Allegato, mediante applicazione della seguente fo"
+  },
+  {
+   "citing": "decreto.legislativo:2024-12-31;209",
+   "article": "Art. 86.",
+   "comma": "7.",
+   "target": "decreto.legislativo:2024-12-31;209",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the article is one of the annex (Allegato II.2-bis) that this article writes into the code of public contracts (d.lgs. 36/2023), not of the decree",
+   "context": "forniti aggiornamenti e esempi relativi alla metodologia di calcolo di cui al presente Allegato. TABELLA C (articolo 5, comma 4) 1. Nelle ipotesi di cui all'articolo 5, comma 5, del presente Allegato, l'importo dello stato di avanzamento de"
   }
  ]
 }

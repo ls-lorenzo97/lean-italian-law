@@ -40,8 +40,6 @@ WHY = {
               "number is of that act, and the tools do not say which it is",
     "set aside": "A reference the tools read and set aside: the words around it did not tell them its act (\"l'articolo 2 della "
                  "legge\"), or what its link or its number names is not in their copy",
-    "beside": "An article written beside its act with no \"della\" between the two (\"art. 9, d.P.R. 249/1961\", \"l.r. 5/1999, art. 7\"): "
-              "the tools take the act as cited whole, and the article as one of the citing act or as none",
     "own": "An article of another act taken for one of the citing act",
     "left out": "An article of the citing act left out of the tables, because the comma amends another act, or is taken to",
 }
@@ -129,6 +127,10 @@ def lines(readings: dict, made: dict) -> list:
         for kind, (hit, named, low, high) in kinds.items():
             share = f"{hit / named:.0%} ({low:.0%} to {high:.0%})" if named else ""
             out.append(f"| {CORPORA[corpus]}, {KINDS[kind]} | {named} | {hit} | {share} |")
+    since = sum(bool(c.get("taught")) for p in read for c in p["cites"])
+    if since:
+        out += ["", f"{since} of the citations found {'were' if since > 1 else 'was'} missed when the pieces were read: a rule written "
+                    f"since, for the form they showed, reads {'them' if since > 1 else 'it'}."]
     for corpus, kinds in found(taught, made).items():
         k = sum(p["corpus"] == corpus for p in taught)
         if k:

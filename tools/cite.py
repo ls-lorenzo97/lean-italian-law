@@ -406,11 +406,28 @@ def redirect_spans(text: str) -> list:
     return out
 
 
+# "lettera b)", "b-bis)", "numero 2)", "a), n. 2)", or an item of a list, "; 2)": the bracket belongs to the letter or the number, and
+# closes none. After the number of an act it does: "(decreto-legge 25 gennaio 2010, n. 2)".
+_LETTERED = re.compile(r"(?:(?:^|[\s,;(])[a-z]{1,2}|(?:[;:\n]\s*|\bnumer[oi]\s+|\b[a-z]{1,2}\)\s*,?\s*(?:nn?\.\s*|e\s+))\d{1,2})"
+                       r"(?:[\s\-]?(?:bis|ter|quater|quinquies|sexies))?$", re.I)
+
+
 def _in_note(s: str, at: int, lo: int = 0) -> bool:
-    """The last bracket opened before at starts like a source note (a note may hold
-    "lettera b)", so brackets are not matched)."""
-    i = s.rfind("(", lo, at)
-    return i >= 0 and bool(_NOTE_HEAD.match(s, i + 1))
+    """The last bracket opened before at starts like a source note, and the text at at is still in brackets of that kind:
+    "(legge n. 4/1990, art. 3)". A blank line ends a note too."""
+    last = s.rfind("(", lo, at)
+    if last < 0 or not _NOTE_HEAD.match(s, last + 1):
+        return False
+    lo, closed = max(lo, s.rfind("\n\n", 0, at)), 0
+    while (i := max(s.rfind("(", lo, at), s.rfind(")", lo, at))) >= 0:
+        if s[i] == ")":
+            closed += not _LETTERED.search(s, max(lo, i - 20), i)
+        elif closed:
+            closed -= 1
+        else:
+            return bool(_NOTE_HEAD.match(s, i + 1))
+        at = i
+    return False
 
 
 def historical(art: dict, c: dict, spans: dict):
