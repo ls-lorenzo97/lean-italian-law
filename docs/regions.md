@@ -398,7 +398,11 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
   words, the Council's links (by the act's id, or to an archive page named by its date and number),
   and repeal notes that name a decree of the President ("dall'art. 39 del d.p.p. 1 ottobre 2008, n.
   42-149/Leg"), a law by its name ("dall'art. 36 della legge provinciale sull'energia") or carry the
-  slip "abrogato dell'art." for "dall'art."; a "legge regionale" that a Province's act names is a
+  slip "abrogato dell'art." for "dall'art."; a law by its short title, in the words and in the notes:
+  "l'articolo 56 della legge provinciale di contabilità" is of l.p. 7/1979. 71 laws and decrees have
+  one, which the site gives in a note ("questa legge può essere citata usando solo il titolo breve ...")
+  or the law gives to itself; a year may follow, and with another year than the law's own the act is
+  not known; a "legge regionale" that a Province's act names is a
   law of the Region Trentino-Alto Adige, not one of the Province's own; and a comma numbered after
   "4 bis" as "4 bis 1" is not comma 4 bis (its comma is left unread, the article is checked);
 - an annex that the act's articles say it repeals ("Sono o restano abrogate le disposizioni

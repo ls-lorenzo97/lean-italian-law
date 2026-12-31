@@ -92,7 +92,6 @@ _REPEAL = re.compile(r"abroga[tz]\w*\s*(?:,\s*)?(?:(?:l['’]\s*)?articolo\s+|(?
 # "Abrogata implicitamente dall'art. 8, l.r. 24 ottobre 1978, n. 19, che ha abrogato la l.r. 11/1975 ed esplicitamente dall'art. 1, l.r. ..."
 _WHOLLY = re.compile(r"\bed?\s+(?:in\s+seguito\s+)?(?:integral|total|intera|esplicita)mente\s+da(?:ll['’]|l\s+|lla\s+)", re.I)
 _DAY = re.compile(rf"\b(\d{{1,2}})[°º]?\s*({_MONTHS})\s*(\d{{4}})", re.I)
-_HAS_REPEALED = re.compile(r"\bha\s+abrogato\s+(?:la\s+presente\s+legge|il\s+presente\s+(?:articolo|regolamento))\b", re.I)
 # Trento's decrees of the President: "abrogati dall'art. 39 del d.p.p. 1 ottobre 2008, n. 42-149/Leg",
 # "dal d.p.g.p. 26 gennaio 1987, n. 1-41/Legisl."
 _TN_DECREE = re.compile(rf"\bd\.\s?p\.\s?(?:g\.\s?)?p\.\s*(\d{{1,2}})[°º]?\s+({"|".join(common.MONTHS)})\s+(\d{{4}})\s*,?\s*n\.\s*(\d+)\s*-\s*(\d+)", re.I)
@@ -134,7 +133,7 @@ def trento_named(note: str, at: int):
 def repealer(note: str):
     """The act that repealed, from a regional note; None to let the state reading try."""
     words = region_index.on_the_repeal(note or "")
-    said = _HAS_REPEALED.search(words)
+    said = region_index.REPEALED_THIS.search(words)
     if said:  # "L'art. 13, della l.r. 26/2000, ha abrogato la presente legge": the act its sentence names before the words
         start = max((m.end() for m in re.finditer(r"[.;]\s+(?=[A-Z])", words[:said.start()])), default=0)
         return named_after(note, start, said.start() - start)
@@ -167,12 +166,13 @@ def named_after(note: str, start: int, near: int):
     # the act named nearest after the repeal ("abrogate dalla medesima l.r. 19/2023. Ai sensi del
     # comma 3 dell'art. 1, l.r. 23 novembre 2011, n. 22, ...": l.r. 19/2023)
     tn = _TN_DECREE.search(note, start)
+    ts = region_refs.short_title().search(note, start)
     tl = _TN_NAMED.search(note, start)
     nd = _REG_NUM_DATE.search(note, start)
     rd = _RR_DATE.search(note, start)
     rs = _RR_SHORT.search(note, start)
     found = sorted((x.start(), i, x) for i, x, room in ((-1, rd, near), (0, m, near), (0, nd, near), (1, y, near), (1, rs, near), (2, z, near + 50),
-                                                        (3, a, near), (4, tn, near), (5, tl, near)) if x and x.start() - start < room)
+                                                        (3, a, near), (4, tn, near), (5, ts, near), (6, tl, near)) if x and x.start() - start < room)
     for _, i, x in found:
         if i == -1:  # a regulation, before "reg." or the second "r." of its words is taken for a law's
             date = common.date_it(x["d"] or x["d2"], x["m"] or x["m2"], x["y"] or x["y2"])
@@ -204,8 +204,8 @@ def named_after(note: str, start: int, near: int):
             if k:
                 return k, F.refs.IX["acts"][k].date, False
             return None, common.date_it(x.group(1), x.group(2), x.group(3)), False
-        if i == 5:
-            k = trento_named(note, x.start())
+        if i in (5, 6):
+            k = region_refs.short_key(x) if i == 5 else trento_named(note, x.start())
             if k:
                 return k, F.refs.IX["acts"][k].date, False
             continue

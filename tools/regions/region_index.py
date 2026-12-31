@@ -117,7 +117,7 @@ _ANNULLED = re.compile(r"(?:\bLa\s+Corte\s+costituzionale|(?-i:Articolo|Comma|Le
 
 
 # "L'art. 33 della legge provinciale sugli interventi a favore dell'economia 2023 ha abrogato questa legge eccettuando ..." (l.p. Trento 6/1999)
-_REPEALED_THIS = re.compile(r"\bha(?:nno)?\s+abrogato\s+(?:quest[ao]|(?:il|la)\s+presente)\s+(?:articolo|legge|regolamento)\b", re.I)
+REPEALED_THIS = re.compile(r"\bha(?:nno)?\s+abrogato\s+(?:quest[ao]|(?:il|la)\s+presente)\s+(?:articolo|legge|regolamento)\b", re.I)
 
 
 def repeal_part(note: str) -> str:
@@ -132,7 +132,7 @@ def repeal_part(note: str) -> str:
     hits = (sorted((m for p in (_REPEALED_BY, *AFTER_WORDS) for m in p.finditer(t)), key=lambda m: m.start())
             or list(re.finditer(r"abrogat(?!iv)|\babrogazione\s+da:", t, re.I)))  # not "fermi restando gli effetti abrogativi"
     if len(note or "") > 150 and hits:
-        this = _REPEALED_THIS.search(t)
+        this = REPEALED_THIS.search(t)
         if this and not re.search(r"abrogat(?!iv)", t[:this.start()], re.I):  # its sentence, which begins with the act that repealed
             return note[max((m.end() for m in re.finditer(r"[.;]\s+(?=[A-Z\u00c8])", t[:this.start()])), default=0):]
         return note[max(0, hits[-1].start() - 30):]
@@ -346,8 +346,21 @@ def merged(a: dict, b: dict):
 _KEY = re.compile(r'"key":\s*"([^"]+)"')
 
 
+# 'In base all'art. 9 della l.p. 12 settembre 2008, n. 16 questa legge può essere citata usando solo il titolo breve "legge provinciale
+# sulla scuola"' (a note of the site) and 'Questa legge è citata usando il seguente titolo breve: "legge provinciale sullo sport 2016"'
+_SHORT_TITLE = re.compile(r"\btitolo\s+breve\b[^\"\u201c\u00ab\u201d\u00bb.;]{0,60}[\"\u201c\u00ab]([^\"\u201d\u00bb]{5,160})[\"\u201d\u00bb]", re.I)
+
+
+def short_titles(act: dict) -> set:
+    """The words by which a law of Trento is cited without its date and number, from its own notes and text; small letters, single
+    blanks and straight apostrophes."""
+    arts = [art for p in act["parts"] for art in p["articles"]]
+    said = [*(act.get("notes") or []), *(n for art in arts for n in art.get("notes") or []), *(c.get("t") or "" for art in arts for c in art["c"])]
+    return {" ".join(m.group(1).replace("\u2019", "'").lower().split()) for t in said for m in _SHORT_TITLE.finditer(t)}
+
+
 def build() -> dict:
-    acts, src = {}, {}
+    acts, src, short = {}, {}, defaultdict(set)
     dn, yn = {}, defaultdict(list)
     seen, twice = set(), set()  # keys a source gives more than once
     for path in common.models():
@@ -373,12 +386,14 @@ def build() -> dict:
             if k in twice:
                 first[k] = a
             acts[k], src[k] = act_of(a), slug
+            for title in short_titles(a) if region_of(k) == "provincia.trento" else ():
+                short[title].add(k)
             if not k.startswith(("legge.regionale.", "legge.provinciale.")):
                 continue  # regulations are indexed, but the words name a law by date and number
             r = region_of(k)
             dn[(r, a["date"], str(a["number"]))] = k
             yn[(r, a["date"][:4], str(a["number"]))].append(k)
-    return {"acts": acts, "src": src, "dn": dn, "yn": dict(yn)}
+    return {"acts": acts, "src": src, "dn": dn, "yn": dict(yn), "short": {t: min(ks) for t, ks in short.items() if len(ks) == 1}}
 
 
 def load() -> dict:
