@@ -231,8 +231,8 @@ _SAID = re.compile(r"\babroa?gat|\babrogazione\s+da\b", re.I)  # "Legge abroagat
 
 
 def by_its_clause(words: str, region: str, target: str, article):
-    """The act that repeals a law, or this article of it, in its own text, for a note with a slip in its day or its number ("art. 30 della L.R. 28 giugno
-    2017, n. 15", and the law is of 3 July): of the Region's acts of a day, or of a number and a year, that stand after "abrogato", the only one that
+    """The act that repeals a law, or this article of it, in its own text, for a note with a slip in its day or its number ("l.r. 25 maggio 2008, n. 7",
+    and the law of Puglia is of the 21st): of the Region's acts of a day, or of a number and a year, that stand after "abrogato", the only one that
     names the law in a comma that repeals."""
     if not _BY_REGION:
         for k in region_refs.REG["acts"]:

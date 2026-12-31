@@ -324,14 +324,17 @@ def on(target, n, result="article-repealed"):
     return {"target": key(target), "d": [n, 0, 0, 0] if n else None, "result": result}
 
 
-BUILDING = "liguria 2017-07-03 15", "Gli articoli 45, 46, 47, 49, 50 e 51 della l.r. 16/2008 e successive modificazioni e integrazioni, sono abrogati."
+FINPUGLIA = ("puglia 2008-05-21 7", "Sono abrogate le seguenti disposizioni: a) il comma 51, relativo alla razionalizzazione delle partecipazioni regionali, dellarticolo 3 "
+             "della legge regionale 31 dicembre 2007, n. 40; b) larticolo 34 (Disposizioni per il personale della FINPUGLIA s.p.a.) della legge regionale 19 febbraio "
+             "2008, n. 1 (Disposizioni integrative e modifiche della l.r. 40/2007 e prima variazione al bilancio di previsione per l\u2019esercizio finanziario 2008).")
+FINPUGLIA_NOTE = "articolo abrogato dall\u2019art. 2 , lettera b), l.r. 25 maggio 2008, n. 7"
 STUDY = ("toscana 2002-07-26 32", "Dalla data di entrata in vigore del regolamento di cui all' articolo 32, sono abrogate le seguenti disposizioni e leggi:"
          "\na)\nlegge regionale 19 giugno 1981, n. 53 (Interventi per il diritto allo studio);")
 
 
 @pytest.mark.parametrize("region, target, acts, note, day", [
-    # the law is of 3 July, and it is the only one of its number and year
-    ("liguria", "liguria 2008-06-06 16", [BUILDING], "Articolo abrogato dall'art. 30 della L.R. 28 giugno 2017, n. 15.", "2017-07-03"),
+    # the law is of 21 May (its bulletin is of the 23rd), and it is the only one of its number and year
+    ("puglia", "puglia 2008-02-19 1", [FINPUGLIA], FINPUGLIA_NOTE, "2008-05-21"),
     ("toscana", "toscana 1981-06-19 53", [STUDY], "[Abrogata con l.r. 22 luglio 2002, n. 32, art.33 ]", "2002-07-26"),
     # the number is another's
     ("umbria", "umbria 1998-11-25 41", [("umbria 2018-02-14 1", "Salvo quanto previsto all'articolo 49, comma 9, sono e restano abrogate le norme contrarie e "
@@ -366,41 +369,42 @@ STUDY = ("toscana 2002-07-26 32", "Dalla data di entrata in vigore del regolamen
 ])
 def test_a_note_with_a_slip_is_settled_by_the_text_of_the_repealing_act(model, region, target, acts, note, day):
     read = model(region, target, *acts)
-    assert read(note, on(target, 45) if note.startswith("Articolo") else on(target, None, "act-repealed")) == (key(acts[0][0]), day, False)
+    assert read(note, on(target, 34) if note.startswith("articolo") else on(target, None, "act-repealed")) == (key(acts[0][0]), day, False)
 
 
 def test_the_acts_named_before_the_last_repeal_do_not_count(model):
-    # l.r. 9/2012 repeals commi of the law too, but this note says of it that it replaced the article
-    before = "liguria 2012-04-05 9", "Il comma 2 dell'articolo 5 della l.r. 16/2008 e successive modificazioni ed integrazioni \u00e8 abrogato."
-    note = ("Articolo gi\u00e0 sostituito dall' art. 42 della L.R. 5 aprile 2012, n. 9 e successivamente abrogato dall'art. 36 della L.R. 28 giugno 2017, n. 15.")
-    read = model("liguria", "statuto.regionale.liguria:1971-05-22", "liguria 2008-06-06 16", before, BUILDING)  # a key with no number
-    assert read(note, on("liguria 2008-06-06 16", 45)) == (key("liguria 2017-07-03 15"), "2017-07-03", False)
+    # l.r. Lazio 17/1995, art. 42 bis: the number of the second act is cut. The clause of the first is made up
+    note = "Articolo dapprima aggiunto dall'art. 2, L.R. 13 febbraio 2009, n. 1 e poi abrogato dall'art. 11, comma 2, lettera a), L.R. 16 marzo 2015, n."
+    before = "lazio 2009-02-13 1", "L\u2019articolo 42bis della l.r. 17/1995 \u00e8 abrogato."
+    now = ("lazio 2015-03-16 4", "Fatto salvo quanto disposto dall\u2019articolo 10, comma 2, dalla data di esecutivit\u00e0 della deliberazione di cui all\u2019articolo 8, sono o "
+           "restano abrogate le disposizioni e gli atti incompatibili con le disposizioni di cui alla presente legge ed, in particolare: a) gli articoli 42 e 42bis "
+           "della l.r. 17/1995 e successive modifiche;")
+    read = model("lazio", "statuto.regionale.liguria:1971-05-22", "lazio 1995-05-02 17", before, now)  # the statute's key has no number
+    assert read(note, on("lazio 1995-05-02 17", 42)) == (key("lazio 2015-03-16 4"), "2015-03-16", False)
 
 
 @pytest.mark.parametrize("acts, note, day", [
-    # no act of that number or day names the law in a comma that repeals
-    ([("liguria 2017-07-03 15", "Al comma 2 dell\u2019articolo 4 della l.r. 16/2008, le parole: \u201cai sensi dell\u2019articolo 2\u201d, sono soppresse.")],
-     "Articolo abrogato dall'art. 30 della L.R. 28 giugno 2017, n. 15.", "2017-06-28"),
-    # the "l.r. 16/2008" of another Region's law (made up)
-    ([("basilicata 2017-06-26 15", BUILDING[1])], "Articolo abrogato dall'art. 30 della L.R. 28 giugno 2017, n. 15.", "2017-06-28"),
+    # no act of that number or day names the law in a comma that repeals (made up)
+    ([("puglia 2008-05-21 7", "Al comma 2 dell\u2019articolo 34 della l.r. 1/2008, le parole: \u201cai sensi dell\u2019articolo 2\u201d, sono soppresse.")],
+     FINPUGLIA_NOTE, "2008-05-25"),
+    # the "l.r. 1/2008" of another Region's law (made up)
+    ([("basilicata 2008-05-21 7", FINPUGLIA[1])], FINPUGLIA_NOTE, "2008-05-25"),
     # two acts fit (the second made up)
-    ([BUILDING, ("liguria 2017-06-28 14", "L\u2019articolo 45 della l.r. 16/2008 \u00e8 abrogato.")],
-     "Articolo abrogato dall'art. 30 della L.R. 28 giugno 2017, n. 15.", "2017-06-28"),
-    # the note tells of no repeal
-    ([BUILDING], "Articolo sostituito dall'art. 30 della L.R. 28 giugno 2017, n. 15.", None),
-    # it tells of the repeal of another law
-    ([BUILDING], "Vedi l'art. 30 della L.R. 28 giugno 2017, n. 14, il quale ha in pari tempo abrogato la citata L.R. n. 15/2017).", None),
+    ([FINPUGLIA, ("puglia 2008-05-25 6", "L\u2019articolo 34 della l.r. 1/2008 \u00e8 abrogato.")], FINPUGLIA_NOTE, "2008-05-25"),
+    # the note tells of no repeal, or of that of another law (both made up)
+    ([FINPUGLIA], FINPUGLIA_NOTE.replace("abrogato", "sostituito"), None),
+    ([FINPUGLIA], "Vedi l'art. 2 della L.R. 25 maggio 2008, n. 6, il quale ha in pari tempo abrogato la citata L.R. n. 7/2008).", None),
 ])
 def test_a_slip_that_no_text_settles_leaves_the_act_unnamed(model, acts, note, day):
-    read = model("liguria", "liguria 2008-06-06 16", *acts)
-    assert read(note, on("liguria 2008-06-06 16", 45)) == (None, day, False)
+    read = model("puglia", "puglia 2008-02-19 1", *acts)
+    assert read(note, on("puglia 2008-02-19 1", 34)) == (None, day, False)
 
 
 def test_a_note_that_names_its_act_well_is_not_searched_again(model):
-    # both laws repeal parts of l.r. 16/2008: the one the note names did it here
-    read = model("liguria", "liguria 2008-06-06 16", ("liguria 2017-06-28 14", "L\u2019articolo 34 della l.r. 16/2008 \u00e8 abrogato."), BUILDING)
-    assert read("Articolo abrogato dall'art. 30 della L.R. 3 luglio 2017, n. 15.", on("liguria 2008-06-06 16", 45)) == (
-        key("liguria 2017-07-03 15"), "2017-07-03", False)
+    # another act of that day repeals the article too (made up): a search by the day would find two acts, and so none
+    building = "liguria 2017-06-28 15", "Gli articoli 45, 46, 47, 49, 50 e 51 della l.r. 16/2008 e successive modificazioni e integrazioni, sono abrogati."
+    read = model("liguria", "liguria 2008-06-06 16", ("liguria 2017-06-28 14", "L\u2019articolo 45 della l.r. 16/2008 \u00e8 abrogato."), building)
+    assert read("Articolo abrogato dall'art. 30 della L.R. 28 giugno 2017, n. 15.", on("liguria 2008-06-06 16", 45)) == (key("liguria 2017-06-28 15"), "2017-06-28", False)
 
 
 def test_a_law_and_a_regulation_of_one_number_are_two_acts(model):

@@ -445,8 +445,8 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
   della legge regionale 13 del 2005", Piemonte), in the note's own Region; one that says "soppresso" for
   "abrogato", names a regulation ("dal R.R. n.7/2018, art. 19") or writes the act with a slip ("legge
   regionale 1^ luglio 1996, n. 25", "l.r 65/79", "l.r. 3 maggio2018, n. 2", "L.R. n. 16 del 7-09-1992").
-  Where the day or the number is wrong and fits no act ("art. 30 della L.R. 28 giugno 2017, n. 15", and
-  that law is of 3 July), the act is looked for among those of the Region with that day, or with that
+  Where the day or the number is wrong and fits no act ("l.r. 25 maggio 2008, n. 7", and that law of
+  Puglia is of 21 May), the act is looked for among those of the Region with that day, or with that
   number and year: it is the only one that names the law in a comma that repeals it, or the article;
 - a repeal note with other words between the repeal and the act ("abrogata, unitamente alle sue
   successive modifiche ed integrazioni, dall'art. 72 ...", Sardegna; "abrogata dalla data di entrata
