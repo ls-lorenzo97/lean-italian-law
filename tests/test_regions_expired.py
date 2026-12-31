@@ -243,7 +243,10 @@ def test_the_tier_stands_where_a_sentence_was_read_as_ended_and_nowhere_else():
     for r in readings():
         at[place(r)].append(r)
     with open(os.path.join(ROOT, "results", "regions", "findings.csv"), newline="", encoding="utf-8") as fh:
-        apart = [r for r in csv.DictReader(fh) if r["tier"] == "expired"]
+        rows = list(csv.DictReader(fh))
+    apart = [r for r in rows if r["tier"] == "expired"]
+    fault = {(r["citing"], r["article"], r["comma"]) for r in rows if r["tier"] == "fault"}
+    assert [r for r in readings() if r["verdict"] != "ended" and place(r) not in fault] == []  # nobody asks for it any more
     assert {(r["citing"], r["article"], r["comma"]) for r in apart} == {p for p, there in at.items() if any(
         r["verdict"] == "ended" for r in there)}
     for row in apart:  # commi without a number are one place: the sentence is the one that shares most words with the row

@@ -567,10 +567,10 @@ its subject and those words are not findings.
   51 del 24 febbraio 1976"). In regional law these rules only propose, since a Region often sets a term
   for something that is to last: "entro sei mesi dall'entrata in vigore della presente legge le province
   istituiscono altresì il sottocomitato permanente tripartito per l'agricoltura" asks for a body that
-  works after the term. So Claude (an AI) read each of the 686 sentences that they propose, and the
-  reading decides: 499 have nothing left to do, 141 order something that holds after the term or name a
+  works after the term. So Claude (an AI) read each of the 683 sentences that they propose, and the
+  reading decides: 498 have nothing left to do, 139 order something that holds after the term or name a
   class of cases, and 46 can be read in both ways. Only the first are reported apart. For a staff
-  agreement (76 of the 499) the years in the title of the law decide, even where the sentence itself sets
+  agreement (76 of the 498) the years in the title of the law decide, even where the sentence itself sets
   no end. That is a choice of this project. It follows d.lgs. 165/2001, art. 69, comma 1, by which the
   rules of such agreements on the employment relationship ceased to have effect with the national
   contracts for 1998-2001. But that comma excepts some matters (offices, staff numbers, selection,
