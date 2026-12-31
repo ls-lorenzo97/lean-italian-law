@@ -19,7 +19,10 @@ timing born broken, broken later, unknown), with what the regional sources add:
             the references of the citing one, and the reference may still stand
             (data/region-repeal-reviews.json); and "spent": a fault in an annual budget law of a
             year gone by, or in a comma that authorises spending for years gone by
-            (tools/regions/spent.py), reported apart since the rule itself has run its course
+            (tools/regions/spent.py), reported apart since the rule itself has run its course; and
+            "expired": a fault in a sentence that has run its course by its own words, such as a
+            term gone by or a law about one case, where the rules of tools/regions/expired.py find
+            the sentence and a reading of it says so (data/region-expired-reviews.json)
   repealer  read from the source's note: "[Abrogata con l.r. 2 aprile 2002, n. 11, art. 1]",
             "Articolo ... ed ora abrogato con l.r. 6 dicembre 2017, n. 68, art. 12.", "(Legge
             abrogata da art. 24 L.R. 12 maggio 1994 n. 19)"; a state repealer as the state notes
@@ -53,6 +56,7 @@ import common  # noqa: E402
 import region_index  # noqa: E402
 import region_refs  # noqa: E402
 import apart  # noqa: E402  (tools/state/apart.py)
+import expired  # noqa: E402
 import findings as F  # noqa: E402  (tools/state/findings.py)
 import spent  # noqa: E402
 from actref import _ACT, _from_match  # noqa: E402
@@ -773,7 +777,8 @@ def status_tier(f: dict, tier: str) -> str:
     original text (a later law may have changed the citing words): reported apart. A fault whose
     provision the citing law itself repealed in another comma: own repeal. A fault on a law whose
     repeal the source's note or the repealing act makes partial or conditional: repeal in doubt. A
-    fault in a budget law or a spending comma of years gone by: spent."""
+    fault in a budget law or a spending comma of years gone by: spent. A fault in a sentence that was
+    read as having run its course by its own words: expired."""
     if tier != "fault":
         return tier
     if f["result"] in ("act-repealed", "article-repealed", "comma-repealed") and own_clause(f):
@@ -785,10 +790,17 @@ def status_tier(f: dict, tier: str) -> str:
         return "original text"
     if repeal_in_doubt(f):
         return "repeal in doubt"
-    why = spent.spent(a.title, a.date, comma_text(f), NOW) if a is not None else None
+    if a is None:
+        return tier
+    text = comma_text(f)
+    why = spent.spent(a.title, a.date, text, NOW)
     if why:
         f["spent"] = why
         return "spent"
+    why = expired.ended(f, a, text, NOW)
+    if why:
+        f["expired"] = why
+        return "expired"
     return tier
 
 
@@ -817,6 +829,7 @@ def main() -> None:
     NOW = int(max(F.refs.IX["acts"][k].date for k in region_refs.REG["acts"])[:4])
     REPEALS.update(load_repeals())
     apart.REPEALS = apart.load_repeals()
+    expired.READ.update(expired.load())
     NOTE_REGION.update(note_regions())
     dates = note_dates()
     for c in own_clauses():
@@ -832,6 +845,10 @@ def main() -> None:
     # The regional clauses read one by one (data/region-cures.json) are judged the same way
     F.run(F.refs.IX, region_refs.OUT, common.MODEL, load_reviews(), "R", words_date, GATED, "own repeal", status_tier,
           cure_scope, readings=F.load_vigenza(), cure_readings=load_cures())
+    unread = expired.to_read()
+    if unread:
+        print("sentences that may have run their course and that nobody has read:", len(unread), "(data/region-expired-reviews.json)")
+        print(*unread, sep="\n")
 
 
 if __name__ == "__main__":

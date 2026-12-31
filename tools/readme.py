@@ -54,14 +54,16 @@ KIND_NAME = {
 
 
 # the tiers reported apart, in the order of docs/regions.md (tools/regions/region_report.APART)
-TIERS = ["own repeal", "status not given", "original text", "cured", "spent", "repeal in doubt", "lapsed", "probable",
-         "unconfirmed"]
+TIERS = ["own repeal", "status not given", "original text", "cured", "spent", "expired", "repeal in doubt", "lapsed",
+         "probable", "unconfirmed"]
 TIER_NAME = {
     "en": {"own repeal": "own repeal: the citing law itself repealed what it names, as a transitional or saving rule",
            "status not given": "status not given: the citing law's source does not say whether it is still in force",
            "original text": "original text: the citing law is in force, but its source gives only its original text",
            "cured": "cured: a clause of the law redirects the reference",
            "spent": "spent: a figure of a budget law for a year gone by, or a spending rule for years gone by",
+           "expired": "expired: a rule that has run its course by its own words, such as a term gone by or a law about one "
+                      "municipality, read one by one",
            "repeal in doubt": "repeal in doubt: the source's note, or the act that repeals, shows the cited law repealed "
                               "only in part, on a condition, or not for the citing law",
            "lapsed": "lapsed: the cited decree-law lapsed unconverted",
@@ -75,6 +77,8 @@ TIER_NAME = {
            "cured": "sanati: una clausola della legge reindirizza il rinvio",
            "spent": "esauriti: una cifra di una legge di bilancio per un anno passato, o una norma di spesa per anni "
                     "passati",
+           "expired": "scaduti: una norma giunta al termine per le sue stesse parole, come un termine scaduto o una legge "
+                      "su un solo Comune, letta una per una",
            "repeal in doubt": "abrogazione incerta: la nota della fonte, o l'atto che abroga, mostra la legge citata "
                               "abrogata solo in parte, sotto condizione, o non per la legge che cita",
            "lapsed": "decaduti: il decreto-legge citato è decaduto senza conversione",
@@ -811,9 +815,11 @@ def page(D, X, lang):
               "refused automated requests: their findings are reported apart.",
               "- The regional sources have gaps, listed under Regional law: a law a source does not hold is not read, "
               "and a reference to it is not judged.",
-              "- The \"spent\" and \"expired\" tiers are rules on words, checked by sample: a budget entry or a term "
-              "that hides a lasting rule can be in them, and so can a sentence whose term has passed but whose effect "
-              "stands (a building listed on an application made by a date).",
+              "- The \"spent\" tier and, in state law, the \"expired\" tier are rules on words, checked by sample: a "
+              "budget entry or a term that hides a lasting rule can be in them, and so can a sentence whose term has "
+              "passed but whose effect stands (a building listed on an application made by a date). In regional law "
+              "the same rules only propose a sentence for the \"expired\" tier, and a reading of it by Claude (an AI) "
+              "decides (`data/region-expired-reviews.json`).",
               "- A reference to dead text is not always an error to fix. The \"spent\" tier takes out budget entries "
               "and spending rules for past years, the \"expired\" tier the rules that have run their course by their "
               "own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, "
@@ -833,9 +839,11 @@ def page(D, X, lang):
               "Lombardia rifiuta le richieste automatiche: i loro risultati sono riportati a parte.",
               "- Le fonti regionali hanno lacune, elencate sotto Le leggi regionali: una legge che la fonte non ha non "
               "è letta, e un rinvio a essa non è giudicato.",
-              "- I livelli \"esauriti\" e \"scaduti\" sono regole sulle parole, verificate a campione: possono "
-              "contenere una voce di bilancio o un termine che nasconde una norma durevole, e una frase il cui termine "
-              "è passato ma il cui effetto resta (un immobile vincolato su domanda presentata entro una data).",
+              "- Il livello \"esauriti\" e, nelle leggi dello Stato, il livello \"scaduti\" sono regole sulle parole, "
+              "verificate a campione: possono contenere una voce di bilancio o un termine che nasconde una norma "
+              "durevole, e una frase il cui termine è passato ma il cui effetto resta (un immobile vincolato su domanda "
+              "presentata entro una data). Nelle leggi regionali le stesse regole propongono soltanto una frase per il "
+              "livello \"scaduti\", e decide la lettura fatta da Claude (un'IA) (`data/region-expired-reviews.json`).",
               "- Un rinvio a testo non più vigente non è sempre un errore da correggere. Il livello \"esauriti\" "
               "toglie le voci di bilancio e le norme di spesa per anni passati, il livello \"scaduti\" le norme "
               "giunte al termine per le loro stesse parole: un atto su un solo caso, un termine scaduto, "

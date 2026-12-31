@@ -227,6 +227,8 @@ Known limits of the reading, found by the independent re-check and left as they 
   whose source gives no state, such as the regulations of Calabria, the words in brackets are read.
 - The spent tier is a rule on words, checked by sample (below): a budget entry that hides a
   lasting rule can be in it, and a spent provision that names no year stays a fault.
+- The expired tier holds sentences read one by one (below). A rule that has run its course in a way that
+  none of the four rules proposes stays a fault, and so does a sentence that can be read in both ways.
 
 ## Format
 
@@ -502,6 +504,21 @@ its subject and those words are not findings.
   by ("è autorizzata, per l'anno 1987, la spesa di lire 200 milioni"). A year inside the title of
   a law the comma cites is not the comma's year. These references are real and their proofs are
   the same; they are reported apart because repairing them would change nothing.
+- **expired**: a fault in a sentence that has run its course by its own words. The rules of state law
+  (tools/state/apart.py, [state.md](state.md)) find the sentence that holds the reference: a law about one
+  case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years
+  gone by. tools/regions/expired.py adds the titles of the laws about one municipality ("Distacco della
+  frazione di Seio dal Comune di Cavareno e sua aggregazione al Comune di Sarnonico") and about one decree
+  ("Convalidazione del decreto del Presidente della Giunta regionale n. 51 del 24 febbraio 1976"). In
+  regional law these rules only propose, since a Region often sets a term for something that is to last:
+  "entro sei mesi dall'entrata in vigore della presente legge le province istituiscono altresì il
+  sottocomitato permanente tripartito per l'agricoltura" asks for a body that works after the term. So
+  Claude (an AI) read each of the 674 sentences that they propose, and the reading decides: 491 have
+  nothing left to do, 138 order something that holds after the term or name a class of cases, and 45 can be
+  read in both ways. Only the first are reported apart. The readings are in
+  data/region-expired-reviews.json, each with its sentence and, where the reference stays a fault, the
+  reason. A reading holds for its place in the act and for the words it was made on: a new sentence stays a
+  fault until someone reads it, and region_findings.py prints it.
 - **repeal in doubt**: the source marks the law named as repealed, or says so in a note, but that note,
   or the act that repeals, leaves a part standing, starts the repeal with an event that nothing dates,
   or keeps the law for some cases ("ad esclusione del Titolo VIII"; "a decorrere dalla data di
@@ -525,8 +542,8 @@ its subject and those words are not findings.
   Sardegna 11/1983 until a reform of the accounts, five planning laws of Liguria and eight articles of l.r.
   Marche 34/1992 until the municipalities have their new plans. It leaves none when its end was found, or
   when it is for the cases already begun under the old law. Such rules were not looked for on their own:
-  where nobody read one, the law is counted as repealed. A spent provision that names a law whose repeal is
-  in doubt is reported here, not under spent. A reference to a state provision follows the notes read for state law
+  where nobody read one, the law is counted as repealed. A spent or expired provision that names a law whose
+  repeal is in doubt is reported here. A reference to a state provision follows the notes read for state law
   (data/state-repeal-reviews.json, [state.md](state.md)): three regional references name article 6 of
   d.P.R. 601/1973, whose repeal applies from the first tax period of a relief scheme the note does not
   date.
@@ -787,13 +804,14 @@ is in the file with its reason, and the table shows it. A missing article or com
 it counts as a fault only once it has been read and confirmed (data/region-reviews.json), so a
 sample of that tier would confirm itself.
 
-The two tiers added by the re-check have samples of their own. A spent row is confirmed when the
-citing provision is an entry of a budget law or a spending authorisation for years gone by and
-holds no rule that lasts. A repeal-in-doubt row is confirmed when the source's note does leave the
-repeal of the provision cited open; that says the note is read rightly, not that the provision is
-in force. The rows that failed are in the file with their reason (a rule of organisation inside a
-1982 budget law, a provision that lasts until a collective agreement is signed, two commi the
-source ran together).
+Three tiers that report a fault apart have samples of their own: spent, expired and repeal in doubt. A
+spent row is confirmed when the citing provision is an entry of a budget law or a spending authorisation
+for years gone by and holds no rule that lasts. An expired row, whose sentence was read before it entered
+the tier, is read again in its whole clause, and confirmed when the sentence has nothing left to do. A
+repeal-in-doubt row is confirmed when the source's note does leave the repeal of the provision cited open;
+that says the note is read rightly, not that the provision is in force. The rows that failed are in the
+file with their reason (a rule of organisation inside a 1982 budget law, a provision that lasts until a
+collective agreement is signed, two commi the source ran together).
 
 ## Proofs
 

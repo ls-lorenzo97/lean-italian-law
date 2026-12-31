@@ -463,18 +463,18 @@ def test_coverage_writes_years_as_ranges():
     assert COV.ranges([]) == ""
 
 
-def test_the_report_lists_the_spent_tier_the_doubtful_repeals_and_the_coverage(monkeypatch):
+def test_the_report_lists_the_spent_and_expired_tiers_the_doubtful_repeals_and_the_coverage(monkeypatch):
     import region_report as REP
     row = dict(citing="legge.regionale.marche:1990-03-05;10", article="Art. 1", comma="1.", target="legge.regionale.marche:1970-03-05;5",
                d="", target_comma="", timing="", result="act-repealed")
-    rows = [dict(row, tier="spent"), dict(row, tier="repeal in doubt"), dict(row, tier="fault")]
+    rows = [dict(row, tier="spent"), dict(row, tier="expired"), dict(row, tier="repeal in doubt"), dict(row, tier="fault")]
     monkeypatch.setattr(REP.S, "load", lambda: (rows, [], {"corpus:all": 1, "corpus:marche:all": 1}, {"categories": {}}, {}))
     monkeypatch.setattr(REP, "coverage_rows", lambda: [{"region": "marche", "laws": "2144", "with_text": "2144", "first": "1971",
                                                         "last": "2026", "empty_years": "", "missing_numbers": "0"},
                                                        {"region": "molise", "laws": "800", "with_text": "800", "first": "1987",
                                                         "last": "2013", "empty_years": "1989", "missing_numbers": "52"}])
     block = REP.block()
-    assert "| spent: " in block and "| repeal in doubt: " in block
+    assert "| spent: " in block and "| expired: " in block and "| repeal in doubt: " in block
     assert "| Molise | 800 | 800 | 1987 | 2013 | 1989 | 52 |" in block
 
 
@@ -495,6 +495,7 @@ def test_coverage_reads_each_law_once_from_the_models_and_sees_whether_it_has_te
 def test_the_regional_verdicts_say_what_confirmed_means_for_the_new_tiers():
     import region_verdicts as RV
     assert "spent row is confirmed when" in RV.METHOD and "repeal-in-doubt row is confirmed when" in RV.METHOD
+    assert "expired row is confirmed when" in RV.METHOD
     assert "A group of words written twice is confirmed when" in RV.METHOD
     path = os.path.join(ROOT, "results", "regions", "verdicts.json")
     assert json.load(open(path, encoding="utf-8"))["method"] == RV.METHOD
