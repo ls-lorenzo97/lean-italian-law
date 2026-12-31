@@ -235,6 +235,31 @@ def test_emilia_romagna_page(reg):
     assert [(c["n"], c["e"]) for c in arts[1]["c"]] == [("1.", "art1bis-com1")] and "inserito" in arts[1]["notes"][0]
 
 
+@pytest.mark.parametrize("lines, taken", [
+    # l.r. 36/1988, 6/1984 and 13/1978
+    (["(Legge già modificata da L.R. 30 gennaio 1995 n. 6,", "infine abrogata da art. 52 L.R. 24 marzo 2000 n. 20)"], 2),
+    (["(Legge già modificata da", "L.R. 13 novembre 1984 n. 50 , da", "L.R. 5 settembre 1988 n. 36 e da", "L.R. 18 luglio 1991 n. 17 ; infine",
+      "abrogata da art. 52 L.R. 24 marzo 2000 n. 20)"], 5),
+    (["(Già modificati articoli 18 e 21 e abrogato art. 19 da art.", "45 L.R. 27 febbraio 1984 n. 6; legge infine abrogata da art.",
+      "35 L.R. 18 luglio 1991 n. 17)"], 3),
+    # l.r. 2/1985 and 12/1983: no "Legge" at the start
+    (["(legge abrogata da art. 64 L.R. 12 marzo 2003 n. 2)"], 1),
+    (["Testo abrogato da: L.R. 14 giugno 2024, n. 7 - Allegato A"], 1),
+    # l.r. 14/1988 and 35/1992: the act stands on the line below
+    (["Legge abrogata:", "art. 2 L.R. 20 dicembre 2013, n. 27"], 2),
+    (["Legge abrogata da Allegato A", "L.R. 3 agosto 2022 n. 11"], 2),
+    # l.r. 35/1974. l.r. 8/1974: the articles that the repeal leaves out are quoted after the note
+    (["(Legge abrogata dall'art. 48 della L.R. 5 gennaio 1993 n. 1", "che abroga la L.R. 17 agosto 1973 n. 30 a cui la presente", "legge si riferisce)"], 3),
+    (["(Legge abrogata art. 241 L.R. 21 aprile 1999 n. 3, ad eccezione degli artt. 8 e 9 che si riportano:", '"Art. 8', 'Ricorsi amministrativi")'], 1),
+    # another note stays out: l.r. 33/1997
+    (["Testo coordinato con le modifiche apportate da:", "art. 2 L.R. 16 luglio 2015 n. 10"], 0)])
+def test_the_lines_of_the_note_on_a_repealed_law_are_put_together(lines, taken):
+    page = PAGE.replace('<div id="doc_tes_contenuto">', '<div id="NIR_tes_tipo" class="NIR_Abrogato"></div><div id="doc_tes_contenuto">').replace(
+        "NORME DI PROVA</div>", 'NORME DI PROVA<div class="ndr">' + "".join(f'<p class="ndr_mod">{t}</p>' for t in lines) + "</div></div>")
+    a = ER.parse_page(page, 1994, 19)
+    assert a["status"] == "repealed" and a["status_note"] == " ".join(lines[:taken]) and a["amended_by"] == lines[taken:]
+
+
 def test_designations():
     assert common.desig("Art. 16 bis") == [16, 2, 0, 0]
     assert common.desig("Articolo unico") == [1, 0, 0, 0]
