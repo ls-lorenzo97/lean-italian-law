@@ -132,6 +132,10 @@ def trento_named(note: str, at: int):
 
 def repealer(note: str):
     """The act that repealed, from a regional note; None to let the state reading try."""
+    either = note.split(region_index.OR) if note else []
+    if len(either) > 1:  # what two acts repealed at one place (region_index.left_out)
+        acts = {repealer(x) or (None, None, False) for x in either}
+        return acts.pop() if len(acts) == 1 else (None, None, False)
     words = region_index.on_the_repeal(note or "")
     said = region_index.REPEALED_THIS.search(words)
     if said:  # "L'art. 13, della l.r. 26/2000, ha abrogato la presente legge": the act its sentence names before the words
@@ -237,10 +241,11 @@ def note_regions() -> dict:
     seen = {}
     for key, a in region_refs.REG["acts"].items():
         r = region_index.region_of(key)
-        notes = [a.note] + [n for p in a.parts for v in p[1].values() for n in [v[2], *v[3].values()]]
+        notes = [a.note, *(n for _, _, n in a.gone)] + [n for p in a.parts for v in p[1].values() for n in [v[2], *v[3].values()]]
         for note in notes:
-            if note:
-                seen.setdefault(note, set()).add(r)
+            for one in {note, *(note or "").split(region_index.OR)}:
+                if one:
+                    seen.setdefault(one, set()).add(r)
     return {note: rs.pop() for note, rs in seen.items() if len(rs) == 1}
 
 
@@ -305,7 +310,11 @@ _AGAIN = re.compile(r"\be,?\s+successivamente,?\s+(?:abrogat\w+|(?=da))", re.I)
 def own_clause(f: dict) -> bool:
     """A repeal whose note names no act, while another comma of the citing law repeals the same
     provision: the citing law did the repealing (E-R 2016/15, art. 14, and its transitional art. 13).
-    So it did where the note tells of a second repeal, by the citing law."""
+    So it did where the note tells of a second repeal, by the citing law, or of two acts of which the citing one
+    may have repealed the provision (d.p.p. Trento 42-149/Leg of 2008, art. 37, on l.p. 29/1990)."""
+    either = f["detail"].split(region_index.OR)
+    if len(either) > 1 and any((repealer(x) or (None,))[0] == f["citing"] for x in either):
+        return True
     again = _AGAIN.search(f["detail"])
     if again and (named_after(f["detail"], again.end(), 120) or (None,))[0] == f["citing"]:
         return True

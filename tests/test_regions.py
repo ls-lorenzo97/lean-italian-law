@@ -269,7 +269,8 @@ def test_index_names_no_act_where_two_repealed_what_is_missing_at_one_place():
     third = "Gli articoli di questo titolo sono stati abrogati dal terzo comma dell'articolo 19 della l.r. 45/1994."
     fourth = "Il Titolo IV \u00e8 stato abrogato dal comma 1 dell'articolo 7 della l.r. 13/2003."
     am = RI.act_of(_act([_art(6, ["1."]), _art(14, ["1."])], gone=[[0, 6, third], [6, 14, third], [6, 14, fourth]])).parts[0][1]
-    assert am[(1, 0, 0, 0)] == (True, {}, third, {}) and am[(7, 0, 0, 0)] == am[(13, 0, 0, 0)] == (True, {}, "", {})
+    assert am[(1, 0, 0, 0)] == (True, {}, third, {})
+    assert am[(7, 0, 0, 0)] == am[(13, 0, 0, 0)] == (True, {}, third + " (oppure) " + fourth, {})
 
 
 def test_index_does_not_call_missing_what_the_source_left_out():
@@ -1923,6 +1924,61 @@ def test_a_note_names_the_act_that_repealed_by_its_short_title(note, want, monke
     assert (named and named[0]) == (want and _TN + want)
     if want:
         assert named[1] == want[:10]
+
+
+@pytest.mark.parametrize("note, act", [
+    # l.p. 8/1992: the note goes on with what became of an article of the law that repealed
+    ("Legge abrogata dall'art. 14 della legge provinciale sul volontariato 2025; per una disposizione transitoria connessa all'abrogazione vedi "
+     "l'art. 13, comma 1 della stessa legge. L'art. 13, comma 1 della legge provinciale sul volontariato 2025 \u00e8 stato abrogato dall\u2019art. "
+     "27 della l.p. 7 agosto 2026, n. 6.", "2025-12-09;9"),
+    # l.p. 10/1993: and with the one article that it had kept
+    ("Legge abrogata dall'art. 55 della legge provinciale sulla tutela della salute (per alcune disposizioni transitorie connesse all'abrogazione "
+     "vedi l'art. 56 della medesima legge); il solo art. 54 quater, eccettuato da quest'abrogazione, \u00e8 stato successivamente abrogato dall'art. "
+     "44 della l.p. 22 aprile 2014, n. 1 (per una disposizione transitoria connessa a quest'ultima abrogazione vedi l'art. 56, comma 3 sexies "
+     "della legge provinciale sulla tutela della salute).", "2010-07-23;16"),
+])
+def test_the_repeal_of_one_article_told_after_the_laws_own_is_not_the_laws(note, act, monkeypatch):
+    acts = {_TN + x: types.SimpleNamespace(date=x[:10], title="Disciplina") for x in ("2025-12-09;9", "2026-08-07;6", "2010-07-23;16", "2014-04-22;1")}
+    monkeypatch.setattr(RF.F.refs, "IX", {"acts": acts}, raising=False)
+    monkeypatch.setattr(RR, "REG", {"acts": dict.fromkeys(acts), "dn": {("provincia.trento", k[-len(x):][:10], x[11:]): k for k in acts for x in [k[len(_TN):]]},
+                                    "yn": {}, "short": {"legge provinciale sul volontariato 2025": _TN + "2025-12-09;9",
+                                                        "legge provinciale sulla tutela della salute": _TN + "2010-07-23;16"}})
+    monkeypatch.setattr(RF, "_TN_DECREES", {})
+    monkeypatch.setattr(RF, "_TN_TITLES", [])
+    assert RF.repealer(RI.repeal_part(note)[:160])[:2] == (_TN + act, act[:10])
+
+
+def test_of_two_acts_that_repealed_what_is_missing_at_one_place_none_is_named(monkeypatch):
+    # l.p. 29/1990: two chapters stood after article 11, and d.p.p. 42-149/Leg of 2008 repealed one of them; its article 37 says until when
+    # articles 14 and 16 bis go on applying
+    decree, law = "decreto.presidente.provincia.provincia.trento:2008-10-01;42-149/Leg", _TN + "2006-08-07;5"
+    acts = {k: types.SimpleNamespace(date=k.split(":")[1][:10], title="Disciplina") for k in (decree, law)}
+    monkeypatch.setattr(RF.F.refs, "IX", {"acts": acts}, raising=False)
+    monkeypatch.setattr(RR, "REG", {"acts": dict.fromkeys(acts), "dn": {("provincia.trento", "2006-08-07", "5"): law}, "yn": {}, "short": {}})
+    monkeypatch.setattr(RF, "_TN_DECREES", {})
+    monkeypatch.setattr(RF, "_TN_TITLES", [])
+    monkeypatch.setattr(RF, "OWN_BY_CITING", {})
+    monkeypatch.setattr(RF.F, "REPEALER_HOOK", RF.repealer)
+    one = "Capo abrogato dall'art. 39 del d.p.p. 1 ottobre 2008, n. 42-149/Leg, ai sensi dell'art. 119 della l.p. 7 agosto 2006, n. 5"
+    other = "Capo abrogato dall'art. 119 e allegato A, lettera d) della l.p. 7 agosto 2006, n. 5."
+    assert RF.repealer(one)[0] == decree and RF.repealer(other)[0] == law
+    assert RF.F.repealer(one + " (oppure) " + other)[:2] == (None, None)
+    again = "Sezione abrogata dall'art. 119 della l.p. 7 agosto 2006, n. 5."
+    assert RF.F.repealer(other + " (oppure) " + again)[:2] == (law, "2006-08-07")
+    f = {"citing": decree, "target": _TN + "1990-11-09;29", "d": [14, 0, 0, 0], "art_e": "a37", "comma_e": "c1", "detail": one + " (oppure) " + other}
+    assert RF.own_clause(f) and RF.own_clause(dict(f, citing=law)) and not RF.own_clause(dict(f, citing=_TN + "1993-02-01;3"))
+
+
+def test_a_note_on_what_a_page_leaves_out_is_of_its_region(monkeypatch):
+    # l.p. 2/1992: "L'art. 84 della l.p. 1 luglio 2011, n. 9 ha abrogato questa legge ...", and Piemonte has a law of that day and number too
+    note = "L'art. 84 della l.p. 1 luglio 2011, n. 9 ha abrogato questa legge eccettuando dall'abrogazione, per\u00f2, gli articoli 38 e 41."
+    two = [[1, None, _CHAPTER], [1, None, _ALL_BUT]]
+    acts = {_TN + "1992-01-10;2": RI.act_of(_act([_art(38, ["1."])], key=_TN + "1992-01-10;2", gone=[[0, None, note]])),
+            _TN + "1990-07-16;21": RI.act_of(_act([_art(1, ["1."])], key=_TN + "1990-07-16;21", gone=two))}
+    monkeypatch.setattr(RR, "REG", {"acts": acts})
+    seen = RF.note_regions()
+    assert seen.get(note) == "provincia.trento"
+    assert seen.get(_CHAPTER) == seen.get(_ALL_BUT) == seen.get(_CHAPTER + " (oppure) " + _ALL_BUT) == "provincia.trento"
 
 
 def test_a_note_with_a_short_title_after_the_repeal_names_the_act(monkeypatch):

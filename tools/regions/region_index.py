@@ -81,8 +81,11 @@ _ASIDE = re.compile(
     # abrogata dall'art. 33 ..." (l.r. Lazio 9/1974), "la quale a sua volta è stato abrogato ..." (r.r. Puglia 5/2020, art. 10)
     r"|\ba\s+sua\s+volta\s*,?\s+(?:(?:\u00e8\s+)?[a-z]+\s+)?abrogat\w+"
     r"|(?<=\d),\s+(?:successivamente|anche\s+quest['\u2019]ultima)\s+abrogata\b"
-    # of one article: "L'art. 15 è da intendersi abrogato dall'art. 14 ..." (l.r. Puglia 29/1990)
-    r"|(?<=[.;]\s)l['\u2019]\s*(?:art\.|articolo)\s*\d+(?:\s+(?:bis|ter|quater))?\s+(?:del\s[^;]{0,120}?)?(?:\u00e8|era)\s[^.;]{0,40}?abrogat\w+", re.I)
+    # of one article: "L'art. 15 è da intendersi abrogato dall'art. 14 ..." (l.r. Puglia 29/1990), "il solo art. 54 quater, eccettuato da
+    # quest'abrogazione, è stato successivamente abrogato dall'art. 44 ..." (l.p. Trento 10/1993); of an article of the law that repealed:
+    # "L'art. 13, comma 1 della legge provinciale sul volontariato 2025 è stato abrogato ..." (l.p. Trento 8/1992)
+    r"|(?<=[.;]\s)(?:l['\u2019]\s*|il\s+solo\s+)(?:art\.|articolo)\s*\d+(?:\s+(?:bis|ter|quater))?(?:,\s+comma\s+\d+|,\s[^,;]{1,60},)?\s+"
+    r"(?:del(?:la)?\s[^;]{0,120}?)?(?:\u00e8|era)\s[^.;]{0,40}?abrogat\w+", re.I)
 
 
 # words between the repeal and the act: "abrogata, unitamente alle sue successive modifiche ed integrazioni, dall'art. 72"; "abrogata a
@@ -247,13 +250,17 @@ def its_own(note: str, d=None) -> str:
     return note[m.start():] if d and tuple(d) in some else note[:m.start()].strip()
 
 
+OR = " (oppure) "
+
+
 def left_out(ranges: list) -> tuple:
-    """(after, before, note) for the articles that the source leaves out because they were repealed, once for each place. The note
-    is "" where the ones missing at one place were repealed by two acts: of which of them an article was, the source does not say."""
+    """(after, before, note) for the articles that the source leaves out because they were repealed, once for each place. Where the
+    ones missing at one place were repealed by two acts the note has the words on both, with OR between them: of which of the two
+    an article was, the source does not say."""
     notes = {}
     for lo, hi, note in ranges:
         notes.setdefault((lo, hi), {})[repeal_part(note)[:160]] = None
-    return tuple((*place, next(iter(said)) if len(said) == 1 else "") for place, said in notes.items())
+    return tuple((*place, OR.join(said)) for place, said in notes.items())
 
 
 def act_of(a: dict):

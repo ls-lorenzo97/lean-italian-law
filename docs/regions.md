@@ -104,7 +104,7 @@ Region alike (tools/regions/own_notes.py):
 - the site of the Marche shows as dots a repealed comma, and one that amends another act. The second is
   told by its note ("Il comma 5 sostituisce il secondo comma dell'art. 1 ...") and is not repealed.
 
-1,709 articles, 351 commi and 444 laws that the sources give as in force are repealed in this way. A text that
+1,709 articles, 351 commi and 461 laws that the sources give as in force are repealed in this way. A text that
 a source keeps in full is in force whatever its note says, unless the repeal was read in the act that
 made it: some notes are wrong, and some tell of a repeal that was undone or has not come yet. The
 readings are in data/region-repeal-reviews.json: 145 articles, 31 commi of others and 23 laws that
@@ -269,8 +269,9 @@ Trento prints of a law in force only what stands. Of a chapter that was repealed
 word "omissis" and the note on the repeal, and not the articles: the numbers missing at such a place are marked
 repealed with that note (left_out in tools/regions/trento.py), 42 places in 30 laws and decrees. Where two chapters
 without articles stand together and only one was repealed, the page does not tell whose the missing numbers are, and
-they stay unknown. Where two acts repealed what is missing at one place, the articles are repealed and no act is
-named. Of 45 laws repealed but for some articles it prints these alone, and the note stands on the law ("Tranne che
+they stay unknown. Where two acts repealed what is missing at one place, the articles are repealed, the detail gives
+the notes on both with "(oppure)" between them, no act is named, and a reference by either of the two is its own
+repeal. Of 45 laws repealed but for some articles it prints these alone, and the note stands on the law ("Tranne che
 per gli articoli 3 e 4 questa legge è stata abrogata dall'art. 29 ..."): any other number is repealed with it.
 17 more laws print no article at all: what was kept of them only amends other laws, or was repealed later. They are
 read by hand, in data/region-repeal-reviews.json.
