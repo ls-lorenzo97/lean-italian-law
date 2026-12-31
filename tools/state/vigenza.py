@@ -22,6 +22,7 @@ and keeps the downloaded texts in data/raw/state/vigenza/ (not committed).
 
 Source: Normattiva (https://www.normattiva.it), Istituto Poligrafico e Zecca dello Stato, licenza CC BY 4.0.
 """
+import argparse
 import csv
 import datetime as dt
 import gzip
@@ -166,6 +167,9 @@ def load_rows() -> list:
 
 
 def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+    p.add_argument("--list", action="store_true", help="print the texts to read, and download nothing")
+    a = p.parse_args()
     doc = {"readings": []}
     if os.path.exists(findings.VIGENZA):
         with open(findings.VIGENZA, encoding="utf-8") as f:
@@ -173,7 +177,7 @@ def main() -> None:
     have = {findings.vigenza_key(r["target"], r["d"], r["comma"], r["date"]) for r in doc["readings"]}
     todo = [k for k in candidates(load_rows()) if k not in have]
     print(len(have), "readings,", len(todo), "to read")
-    if "--list" in sys.argv:
+    if a.list:
         for k in todo:
             print(*k)
         return
