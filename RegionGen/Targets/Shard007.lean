@@ -1291,18 +1291,18 @@ def parts : Corpus := (.leaf p0)
 def tables : CommaTables := (.leaf t0)
 
 /-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨38149, 0, ⟨8, 0, 0, 0⟩, 13⟩]
+def refs : List Ref := [⟨38140, 0, ⟨8, 0, 0, 0⟩, 13⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
 theorem repealed_exact : toRepealed parts refs = [] := by decide +kernel
 
 /-- Every judged citation of a comma of this act (1). -/
-def commaRefs : List CommaRef := [⟨38149, 0, 13, ⟨8, 0, 0, 0⟩, ⟨6, 2⟩, false⟩]
+def commaRefs : List CommaRef := [⟨38140, 0, 13, ⟨8, 0, 0, 0⟩, ⟨6, 2⟩, false⟩]
 
 theorem commaMissing_exact : missingComma parts tables commaRefs = [] := by decide +kernel
 
-theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [38149] := by decide +kernel
+theorem commaRepealed_exact : toRepealedComma parts tables commaRefs = [38140] := by decide +kernel
 
 end RegionGen.Targets.DL92_2024_07_04
 

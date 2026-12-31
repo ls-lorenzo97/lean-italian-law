@@ -41323,9 +41323,6 @@ import RegionGen
 #print axioms RegionGen.Targets.LeggeRegionalePuglia30_2012_10_22.p0_wf
 #print axioms RegionGen.Targets.LeggeRegionalePuglia30_2012_10_22.missing_exact
 #print axioms RegionGen.Targets.LeggeRegionalePuglia30_2012_10_22.repealed_exact
-#print axioms RegionGen.Targets.LeggeRegionalePuglia31_2012_10_22.p0_wf
-#print axioms RegionGen.Targets.LeggeRegionalePuglia31_2012_10_22.missing_exact
-#print axioms RegionGen.Targets.LeggeRegionalePuglia31_2012_10_22.repealed_exact
 #print axioms RegionGen.Targets.LeggeRegionalePuglia32_2012_11_19.p0_wf
 #print axioms RegionGen.Targets.LeggeRegionalePuglia32_2012_11_19.t0_aligned
 #print axioms RegionGen.Targets.LeggeRegionalePuglia32_2012_11_19.missing_exact
@@ -65914,13 +65911,6 @@ import RegionGen
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia18_2014_09_30.repealed_exact
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia18_2014_09_30.commaMissing_exact
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia18_2014_09_30.commaRepealed_exact
-#print axioms RegionGen.Targets.RegolamentoRegionalePuglia1_2015_01_23.p0_wf
-#print axioms RegionGen.Targets.RegolamentoRegionalePuglia1_2015_01_23.t0_aligned
-#print axioms RegionGen.Targets.RegolamentoRegionalePuglia1_2015_01_23.p1_wf
-#print axioms RegionGen.Targets.RegolamentoRegionalePuglia1_2015_01_23.missing_exact
-#print axioms RegionGen.Targets.RegolamentoRegionalePuglia1_2015_01_23.repealed_exact
-#print axioms RegionGen.Targets.RegolamentoRegionalePuglia1_2015_01_23.commaMissing_exact
-#print axioms RegionGen.Targets.RegolamentoRegionalePuglia1_2015_01_23.commaRepealed_exact
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia2_2015_01_26.p0_wf
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia2_2015_01_26.t0_aligned
 #print axioms RegionGen.Targets.RegolamentoRegionalePuglia2_2015_01_26.missing_exact

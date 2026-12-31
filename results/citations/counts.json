@@ -1,12 +1,12 @@
 {
  "regions": {
-  "already dead": 38163,
+  "already dead": 38154,
   "citing act": {
-   "in force": 361649,
+   "in force": 361628,
    "original text": 10867,
    "status not given": 236049
   },
-  "in force": 347882,
+  "in force": 347870,
   "left out": {
    "historical:article-missing": 51,
    "historical:article-repealed": 24,
@@ -33,10 +33,10 @@
    }
   },
   "not judged": 189863,
-  "references": 608565,
+  "references": 608544,
   "rows": {
-   "regions-own.csv": 174334,
-   "regions.csv": 406878
+   "regions-own.csv": 174323,
+   "regions.csv": 406868
   }
  },
  "state": {
