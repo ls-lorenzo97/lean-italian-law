@@ -11,6 +11,7 @@ regulations alike). For each such citation this records Normattiva's search on n
 the cited acts. tools/generate_cited.py turns the two identities into Lean data, and the kernel
 lists where they differ.
 """
+import argparse
 import glob
 import io
 import json
@@ -93,6 +94,7 @@ def download(act: ActId, cited: dict) -> dict:
 
 
 def main(argv: list) -> None:
+    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args(argv)
     cited = json.load(open(SOURCES))["acts"]
     out = []
     for key in wanted(cited):

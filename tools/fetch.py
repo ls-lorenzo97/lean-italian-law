@@ -9,6 +9,7 @@ Writes:
 Source: Normattiva (https://www.normattiva.it), Istituto Poligrafico e Zecca
 dello Stato, licenza CC BY 4.0.
 """
+import argparse
 import datetime as dt
 import hashlib
 import http.client
@@ -143,6 +144,7 @@ def fetch_cost(sources: list) -> None:
 
 
 def main(argv: list) -> None:
+    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args(argv)
     sources: list = []
     fetch_codici(sources)
     fetch_cost(sources)

@@ -16,6 +16,7 @@ Writes:
 Source: Normattiva (https://www.normattiva.it), Istituto Poligrafico e Zecca
 dello Stato, licenza CC BY 4.0.
 """
+import argparse
 import datetime as dt
 import glob
 import hashlib
@@ -209,12 +210,15 @@ def wanted() -> list:
 
 
 def main(argv: list) -> None:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+    p.add_argument("--refetch", action="store_true", help="download again the acts already held")
+    a = p.parse_args(argv)
     old = json.load(open(SOURCES)) if os.path.exists(SOURCES) else {"acts": []}
     have = {s["requested"]: s for s in old["acts"]}
     out = []
     for act in wanted():
         s = have.get(act.key)
-        if s and "file" in s and "--refetch" not in argv and os.path.exists(os.path.join(ROOT, s["file"])):
+        if s and "file" in s and not a.refetch and os.path.exists(os.path.join(ROOT, s["file"])):
             out.append(s)
             continue
         try:
