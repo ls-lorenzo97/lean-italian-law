@@ -7,8 +7,8 @@
  ],
  "categories": {
   "cured:act-repealed": {
-   "population_rows": 2995,
-   "population_groups": 1081,
+   "population_rows": 2972,
+   "population_groups": 1075,
    "read": 20,
    "confirmed": 20,
    "wilson95_lower": 0.839,
@@ -194,8 +194,8 @@
    ]
   },
   "cured:article-repealed": {
-   "population_rows": 710,
-   "population_groups": 230,
+   "population_rows": 717,
+   "population_groups": 232,
    "read": 20,
    "confirmed": 19,
    "wilson95_lower": 0.764,
@@ -313,6 +313,13 @@
      "note": ""
     },
     {
+     "key": "legge.regionale.calabria:2009-10-19;34|Art. 7|13.|legge.regionale.calabria:2001-09-04;19|[24, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.calabria:2001-09-04;19|[24, 0, 0, 0]|",
+     "id": "R023059",
+     "verdict": "confirmed",
+     "note": "l.r. 29/2017, art. 36 reads the reference as one to l.r. 19/2001 as that law changed it, and its art. 11 on the conferenza di servizi takes the place of art. 24"
+    },
+    {
      "key": "legge.regionale.molise:2007-08-10;23|Art. 8.|5.|decreto.legislativo:2000-08-18;267|[58, 0, 0, 0]|[1, 1]|article-repealed",
      "group": "decreto.legislativo:2000-08-18;267|[58, 0, 0, 0]|[1, 1]",
      "id": "R021477",
@@ -332,19 +339,18 @@
      "id": "R013268",
      "verdict": "confirmed",
      "note": ""
-    },
-    {
-     "key": "legge.provinciale.provincia.trento:2003-03-28;4|Art. 59|3.|decreto.legislativo:1999-05-27;165|[3, 2, 0, 0]|[3, 1]|article-repealed",
-     "group": "decreto.legislativo:1999-05-27;165|[3, 2, 0, 0]|[3, 1]",
-     "id": "R018266",
-     "verdict": "confirmed",
-     "note": ""
     }
    ],
    "read_before": [
     {
      "key": "legge.provinciale.provincia.trento:1986-06-23;14|Art. 14|4.|legge.regionale.trentino.alto.adige:1993-01-04;1|[18, 0, 0, 0]|[3, 1]|article-repealed",
      "id": "R004624",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:2003-03-28;4|Art. 59|3.|decreto.legislativo:1999-05-27;165|[3, 2, 0, 0]|[3, 1]|article-repealed",
+     "id": "R018266",
      "verdict": "confirmed",
      "note": ""
     },
@@ -382,7 +388,7 @@
   },
   "fault:act-repealed": {
    "population_rows": 8871,
-   "population_groups": 4956,
+   "population_groups": 4958,
    "read": 40,
    "confirmed": 40,
    "wilson95_lower": 0.912,
@@ -750,8 +756,8 @@
    ]
   },
   "fault:article-repealed": {
-   "population_rows": 3477,
-   "population_groups": 1834,
+   "population_rows": 3470,
+   "population_groups": 1832,
    "read": 40,
    "confirmed": 38,
    "wilson95_lower": 0.835,
@@ -1102,7 +1108,7 @@
   },
   "fault:comma-repealed": {
    "population_rows": 425,
-   "population_groups": 282,
+   "population_groups": 281,
    "read": 40,
    "confirmed": 40,
    "wilson95_lower": 0.912,
@@ -1691,8 +1697,8 @@
    ]
   },
   "own repeal:act-repealed": {
-   "population_rows": 922,
-   "population_groups": 736,
+   "population_rows": 926,
+   "population_groups": 738,
    "read": 20,
    "confirmed": 20,
    "wilson95_lower": 0.839,
