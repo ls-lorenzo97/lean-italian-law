@@ -221,3 +221,16 @@ def test_a_repealed_first_comma_leaves_the_article_in_force():
 def test_a_heading_in_brackets_is_still_a_heading():
     art = _article("(Abrogazioni).\n\nSono abrogate le leggi 7 aprile 1881, n. 133, e 8 agosto 1895, n. 486.", 5)
     assert (art["h"], art.get("x")) == ("Abrogazioni", None)
+
+
+def test_the_index_knows_when_the_articles_of_an_act_were_amended():
+    # l. 354/1975, art. 4-bis, r.d. 12/1941 and r.d. 303/1941 (their articles are in annexes): Normattiva gives with each act what
+    # it amends (#44)
+    law, code = "urn:nir:stato:legge:1975-07-26;354", "urn:nir:stato:regio.decreto:1941-01-30;12"
+    mods = [law + "#4 bis", law + "#18", code + "#Ordinamento giudiziario-art. 46", law, law + "#all. A", code + "#Tabella-art. unico",
+            "urn:nir:stato:regio.decreto:1941-02-20;303#Codice penale militare di pace - art. 261 bis"]
+    assert list(I.amendments({"mods": [["urn:nir:stato:legge:1991-07-12;203#1", m] for m in mods]})) == [
+        ("legge:1975-07-26;354", "", (4, 2, 0, 0)), ("legge:1975-07-26;354", "", (18, 0, 0, 0)),
+        ("regio.decreto:1941-01-30;12", "ordinamento giudiziario", (46, 0, 0, 0)),
+        ("regio.decreto:1941-02-20;303", "codice penale militare di pace", (261, 2, 0, 0))]
+    assert list(I.amendments({})) == []

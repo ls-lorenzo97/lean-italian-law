@@ -126,23 +126,96 @@ def _unmark(t: str) -> str:
     return re.sub("\ue000(\\w+)\ue001", r"(\1)", t)
 
 
-def _notes_and_marks(frag) -> dict:
-    """Take the note boxes out of a fragment ({"3": text}) and turn the markers into _PMARK."""
-    notes = {}
+_SIGN = re.compile(r"\(\s*(\w+|•+)\s*\)")  # the mark of a note: "(3)"; "(•)" is another note's in each article
+_DOTS = re.compile(r"\(\s*(•+)\s*\)")
+_DOTS_AT_THE_END = re.compile(rf"(?:\s*{_DOTS.pattern})+\s*$")
+
+
+def _notes_and_marks(frag, place: int = 0) -> tuple:
+    """Take the note boxes out of a fragment and turn the markers into _PMARK: the notes ({"3": text}), and those whose mark stands
+    nowhere in it. Notes with the same mark of dots follow the order of the marks where they are as many; a single one is every such
+    mark's. place: the number of the fragment, for the names of these notes in the act."""
+    notes, dots = {}, {}
     for box in C.find_all(frag, cls="contenitorenote"):
         for n in C.find_all(box, cls="nota") or [box]:
             t = C.squash(n)
-            m = C.NOTE_ITEM.match(t)
-            if m:
-                notes[m.group(1)] = m.group(2).strip()
-            elif t:
-                notes.setdefault("", t)
+            m = _SIGN.match(t)
+            text = t[m.end():].strip() if m else t
+            if m and "•" in m[1]:
+                dots.setdefault(m[1], []).append(text)
+            elif text:
+                notes[m[1] if m else ""] = text
         C.drop(box)
-    for sup in C.find_all(frag, tag="sup", cls="note"):
-        m = re.search(r"\((\w+)\)", C.text_content(sup))
-        i = sup.parent.kids.index(sup)
-        sup.parent.kids[i] = f" \ue000{m.group(1)}\ue001 " if m else ""
-    return notes
+
+    def signs(k) -> list:  # the marks in a text; in a <sup> also "11" and "••)", without parentheses, where the article has the note
+        if isinstance(k, str):
+            return _DOTS.findall(k)
+        t = C.text_content(k)
+        alone = re.sub(r"[^\w•]", "", t)
+        return _SIGN.findall(t) or [alone] * (alone in notes or alone in dots)
+
+    spots = []
+
+    def look(node):
+        for i, k in enumerate(node.kids):
+            if isinstance(k, str) or k.tag == "sup":
+                spots.append((node, i, signs(k)))
+            else:
+                look(k)
+
+    look(frag)
+    every = [x for _, _, found in spots for x in found]
+    told = {x: 0 for x, texts in dots.items() if every.count(x) and len(texts) in (1, every.count(x))}
+
+    def put(x) -> str:
+        if "•" in x:
+            if x not in told:
+                return ""
+            name = f"{place}x{len(x)}x{told[x]}"
+            notes[name] = dots[x][told[x] % len(dots[x])]
+            told[x] += 1
+            x = name
+        return f" \ue000{x}\ue001 "
+
+    for node, i, found in spots:
+        k = node.kids[i]
+        if isinstance(k, str):
+            node.kids[i] = _DOTS.sub(lambda m: put(m[1]) if m[1] in dots else m[0], k)
+        elif found or k.has("note"):
+            node.kids[i] = "".join(map(put, found))
+    return notes, [n for x, texts in dots.items() if x not in told for n in texts]
+
+
+def _marks_alone(blocks: list) -> int:
+    """How many blocks, from the first, hold nothing but marks of notes: these are the article's, whose heading they follow."""
+    return next((i for i, b in enumerate(blocks) if _PMARK.sub("", b["t"]).strip()), len(blocks))
+
+
+_NO_ART = re.compile(r"(\d+)?\s*(bis|ter|quarter|quorter|quater|quinquies|quinques|sexies|septies|octies|novies|nonies|decies)(?:\s+1)?", re.I)
+_MISSPELT = {"quarter": "quater", "quorter": "quater", "quinques": "quinquies"}
+
+
+def _head(desc: str, articles: list):
+    """(label, rest, what is printed) when a division is an article: "Art. 7 bis (Oggetto)"; some have no "Art.": "7 bis", or "bis 1",
+    whose number is that of the article before it."""
+    if h := C.art_head(desc):
+        return *h, desc
+    m = _NO_ART.fullmatch(desc)
+    number = m and (m[1] or articles and articles[-1]["d"][0])
+    if number:
+        label = f"{number} {_MISSPELT.get(m[2].lower(), m[2].lower())}"
+        return label, "", "Art. " + label
+
+
+_PREAMBLE = re.compile(r"\W*(?:(?:il\s+)?presidente|vist[aeio])\b", re.I)
+_ENACTS = re.compile(r"\bemana\b|^\W*(?:il\s+)?(?:seguente\s+)?regolamento\W*$", re.I)
+
+
+def _own_text(blocks: list) -> list:
+    """The blocks of a division with no article, without the preamble that may open it ("Visto l'art. 121 ... EMANA il seguente Regolamento:")."""
+    if not blocks or not _PREAMBLE.match(blocks[0]["t"]):
+        return blocks
+    return blocks[max((i + 1 for i, b in enumerate(blocks[:15]) if _ENACTS.search(b["t"])), default=len(blocks)):]
 
 
 def one_print(parts: list) -> list:
@@ -167,6 +240,10 @@ def one_print(parts: list) -> list:
     return out
 
 
+# a note, on whatever article it stands, that says that the act itself was repealed
+_ACT_GONE = re.compile(r"\W*(?:(?:il|la)\s+presente\s+)?(?:legge|regolamento)\s+(?:è\s+)?(?:stat[oa]\s+|da\s+considerarsi\s+)?(?:implicitamente\s+)?abrogat", re.I)
+
+
 def parse_act(raw: bytes) -> dict:
     s = raw.decode("utf-8", errors="replace")
     doc = C.parse_html(s)
@@ -186,15 +263,17 @@ def parse_act(raw: bytes) -> dict:
     pieces = _ANCHOR.split(text_html)
     # pieces: [before, desc1, name1, seg1, desc2, name2, seg2, ...]
     head = C.tree(pieces[0])
-    notes = _notes_and_marks(head)
+    notes, law_notes = _notes_and_marks(head)
     segs = []
     for k in range(1, len(pieces), 3):
         frag = C.tree(pieces[k + 2])
-        notes.update(_notes_and_marks(frag))  # numbered through the act: a note follows its article
-        segs.append((" ".join(htmlmod.unescape(pieces[k]).split()), pieces[k + 1], frag))
+        more, loose = _notes_and_marks(frag, k)
+        notes.update(more)  # numbered through the act: a note follows its article
+        segs.append((" ".join(htmlmod.unescape(pieces[k]).split()), loose, frag))
+    act_gone = any(_ACT_GONE.match(n) for n in (*notes.values(), *(n for _, loose, _ in segs for n in loose)))
     parts = [{"name": "", "articles": []}]
-    skipped = []
-    for desc, name, frag in segs:
+    skipped, other = [], []
+    for desc, loose, frag in segs:
         heading = ""
         lead = []
         t = C.find(frag, tag="p", cls="titoloArt")
@@ -215,25 +294,43 @@ def parse_act(raw: bytes) -> dict:
                 lead = [{"t": heading, "r": hb[0]["r"], "cls": ""}] + lead
                 heading = ""
         blocks = lead + C.blocks_of(frag)
-        h = C.art_head(desc)
+        h = _head(desc, parts[-1]["articles"])
         if h:
-            label, rest = h
+            label, rest, printed = h
+            blocks = C.with_points(C.cut_structure(blocks)[0])  # the heading of the next title stands under the article before it
+            for lines in (_marks_alone, lambda rest: C.heading_lines(_PMARK.sub("", heading).strip(), rest), _marks_alone):
+                more = lines(blocks)
+                heading = " ".join([heading, *(b["t"].strip() for b in blocks[:more])]).strip()
+                blocks = blocks[more:]
             hm = _PMARK.findall(heading)
             heading = _PMARK.sub("", heading).strip()
             if re.match(r"^\(.*\)\.?$", heading) and heading.count("(") == 1:
                 heading = heading.strip(".")[1:-1].strip()
-            a = C.article(label, desc + "".join(f" \ue000{x}\ue001" for x in hm), heading or rest, blocks)
+            a = C.article(label, printed + "".join(f" \ue000{x}\ue001" for x in hm), heading or rest, blocks)
+            a.update({"notes": loose} if loose else {})
             C.apply_notes([a], notes, mark=_PMARK)
-            C.bracketed(a, a.get("notes", []) + [n for c in a["c"] for n in c.get("notes", [])])
+            C.bracketed(a, a.get("notes", []) + [n for c in a["c"] for n in c.get("notes", [])], act_gone=act_gone)
             parts[-1]["articles"].append(a)
         elif re.match(r"^(allegat|tabell|prospett|annesso)", desc, re.I):
             parts.append({"name": desc, "articles": []})
             if blocks:
                 a = C.text_part(blocks, heading=_PMARK.sub("", heading).strip())
+                a.update({"notes": loose} if loose else {})
                 C.apply_notes([a], notes, mark=_PMARK)
                 parts[-1]["articles"].append(a)
         else:
             skipped.append(desc)
+            other.append((blocks, loose))
+    no_heads = False
+    if not parts[0]["articles"]:  # an act with no article: its text stands in the other divisions
+        for desc, (blocks, loose) in zip(skipped, other):
+            if not re.match(r"\W*(?:indice|sommario|disposizioni finali)\b", desc, re.I) and (blocks := _own_text(blocks)):
+                a = C.text_part(blocks, eid="text" + (f"_{len(parts[0]['articles']) + 1}" if parts[0]["articles"] else ""))
+                a.update({"notes": loose} if loose else {})
+                C.apply_notes([a], notes, mark=_PMARK)
+                C.bracketed(a, a.get("notes", []) + [n for c in a["c"] for n in c.get("notes", [])], act_gone=act_gone)
+                parts[0]["articles"].append(a)
+                no_heads = True
     parts = one_print(parts)
     for part in parts:  # markers whose note the page does not have: back to the source's "(N)"
         for a in part["articles"]:
@@ -246,9 +343,9 @@ def parse_act(raw: bytes) -> dict:
     law_marks = [x for t in tb for x in _PMARK.findall(t)]
     tb = [_PMARK.sub("", t).strip() for t in tb]
     title = " ".join(tb[1:]) if len(tb) > 1 else " ".join(tb)
-    law_notes = [notes[x] for x in dict.fromkeys(law_marks) if x in notes]
+    law_notes = [notes[x] for x in dict.fromkeys(law_marks) if x in notes] + law_notes
     return {"meta": meta, "burp": burp, "vigenze": vig, "parts": parts,
-            "skipped": skipped, "title_text": title, "law_notes": law_notes}
+            "skipped": skipped, "title_text": title, "law_notes": law_notes, "no_heads": no_heads}
 
 
 _LAW_GONE = re.compile(r"^\W*(?:La\s+)?(?:presente\s+)?(?:Legge|Regolamento|L\.\s*R\.)\b[^.]{0,40}?\babrogat", re.I)
@@ -338,7 +435,7 @@ def convert(args):
         own = next((v for v in p["vigenze"] if v["id"] == int(aid)), None)
         laws.append({
             "key": C.law_key(kind, REGION, date, number), "issuer": "regione." + REGION, "kind": kind,
-            "date": date, "number": number, "title": row["title"], "pub": "",
+            "date": date, "number": number, "title": _DOTS_AT_THE_END.sub("", row["title"]), "pub": "",
             "version": C.it_date(own["date"]) if own and C.it_date(own["date"]) else C.it_date(row["version"]) or "",
             "status": status, "status_field": p["meta"]["Abrogato"],
             "status_note": " ".join(x for x in [p["meta"]["Note"]] + p["law_notes"] if x)
@@ -348,7 +445,7 @@ def convert(args):
                               if (all_gone or law_gone) and ab == "no" else ""),
             "source": ACT.format(id=aid), "parts": p["parts"],
             "versions": [{"label": v["label"], "date": C.it_date(v["date"]) or v["date"], "id": v["id"]} for v in p["vigenze"]],
-            "burp": p["burp"]})
+            "burp": p["burp"], **({"no_article_heads": True} if p["no_heads"] else {})})
         if p["meta"]["Anno"].strip() and not date.startswith(p["meta"]["Anno"].strip()):
             # the record's year and date disagree (Anno 2020, Data 01/01/2021): the date is the
             # one the BURP prints at the head of the act; without it the record's Data stays

@@ -374,8 +374,8 @@ def test_what_the_repealing_act_says_of_what_it_repealed_is_no_fault(line, citin
     _index(monkeypatch, _DATED)
     text = "Le sospensioni disposte ai sensi di quelle norme cessano."
     ref = {"item": [0, 5], "span": [0, 5], "d": None, "target": "x", "_res": "article-repealed", "_detail": line}
-    assert F.refs.historical(ref, text, {}, types.SimpleNamespace(key=citing, mod_dests=())) == "the act that repealed it"
-    assert F.refs.historical(ref, text, {}, types.SimpleNamespace(key="legge:2008-08-06;133", mod_dests=())) is None
+    assert F.refs.historical(ref, text, {}, types.SimpleNamespace(key=citing, mod_dests=(), act={})) == "the act that repealed it"
+    assert F.refs.historical(ref, text, {}, types.SimpleNamespace(key="legge:2008-08-06;133", mod_dests=(), act={})) is None
 
 
 def test_a_reference_to_a_comma_gets_the_line_of_that_comma(monkeypatch):

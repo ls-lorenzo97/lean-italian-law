@@ -27,7 +27,9 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from copies import law_once  # noqa: E402
+from signs import put_right  # noqa: E402
 from desig import label_of_num, parse_desig  # noqa: E402
+import common  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 RAW = os.path.join(ROOT, "data", "raw", "regions")
@@ -285,6 +287,18 @@ def is_repeal_text(t: str) -> bool:
     return bool(t) and len(t) < 400 and bool(REPEAL_ONLY.match(t))
 
 
+def comma_heads(paragraphs) -> dict:
+    """The paragraphs of an article that start a comma: {index: the match of its number}. "1) ..."
+    is a comma head only when the article starts with one; inside a comma it is a point."""
+    heads = [COMMA_HEAD.match(p) for p in paragraphs]
+    paren = [bool(m) and p[:m.end()].rstrip().endswith(")") for p, m in zip(paragraphs, heads)]
+    points = next((not x for p, x in zip(paragraphs, paren) if p), False)
+    numbers = [m and not (x and points) and (int(re.match(r"\d+", m.group(1)).group()), int(not m.group(1).strip().isdigit())) or None
+               for m, x in zip(heads, paren)]
+    own = common.own_numbers(numbers, paragraphs, marks_open)
+    return {i: heads[i] for i in own}
+
+
 def split_commi(paragraphs, art_id):
     """Group the paragraphs of an article into commi. A paragraph that opens with a
     comma number starts a new comma; letters, numbered points and continuation
@@ -293,15 +307,9 @@ def split_commi(paragraphs, art_id):
     paragraphs = [p.strip() for p in paragraphs if p and p.strip()]
     if not any(COMMA_HEAD.match(p) for p in paragraphs):
         return unnumbered_commi(paragraphs, art_id)
-    out = []
-    for p in paragraphs:
-        m = COMMA_HEAD.match(p)
-        if m and out and quote_open(out[-1]["t"]):
-            m = None  # a comma quoted inside an amending provision
-        # "1) ..." is a comma head only when no comma is open or the previous
-        # comma was itself numbered with ")"; inside a comma it is a point
-        if m and p[m.end(1):m.end()].strip().startswith(")") and out and not out[-1]["n"].endswith(")"):
-            m = None
+    out, heads = [], comma_heads(paragraphs)
+    for i, p in enumerate(paragraphs):
+        m = heads.get(i)
         if m:
             num = re.sub(r"\s+", " ", m.group(1)).strip()
             sep = p[m.end(1):m.end()].strip()
@@ -444,9 +452,13 @@ def unnumbered_commi(paragraphs, art_id):
     return out
 
 
+def marks_open(curly: int, angle: int, straight: int) -> bool:
+    return curly > 0 or angle > 0 or straight % 2 == 1
+
+
 def quote_open(t: str) -> bool:
     """The text opens a quotation it does not close (“...”, «...», "...")."""
-    return t.count("“") > t.count("”") or t.count("«") > t.count("»") or t.count('"') % 2 == 1
+    return marks_open(*common.quote_marks(t))
 
 
 def clean_space(s: str) -> str:
@@ -516,7 +528,7 @@ def write_model(region: str, records: list) -> str:
     tmp = out + ".part"
     with gzip.open(tmp, "wt", encoding="utf-8") as f:
         for r in sorted(records, key=lambda r: (r["date"], _numkey(r["number"]))):
-            f.write(json.dumps(law_once(r), ensure_ascii=False, separators=(",", ":")) + "\n")
+            f.write(put_right(json.dumps(law_once(r), ensure_ascii=False, separators=(",", ":"))) + "\n")
     os.replace(tmp, out)
     return out
 

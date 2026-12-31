@@ -494,8 +494,8 @@ def test_the_published_rows_say_why_their_article_is_in_no_text():
             "legge:1997-12-27;453~art10~com9->regio.decreto:1933-02-06;391~art2": "ambiguous",
             # "art. 83 del regolamento ... approvato con regio decreto-legge ... n. 405", which only the original text has
             "legge:1957-07-30;673~artunico->regio.decreto.legge:1925-04-07;405~art83": "annexed",
-            # a law of one article that converted a decree-law: the article is most likely the decree's
-            "legge:1960-07-21;739~art16->legge:1928-07-05;1760~art9": "unknown",
+            # a repealed decree-law of which the source serves the first article alone
+            "legge:1941-04-22;633~art54->regio.decreto.legge:1936-02-03;654~art2": "unknown",
             # the law has six articles and nothing annexed
             "decreto.legislativo:1948-01-05;38~art2->legge:1942-06-27;851~art197": "missing"}
     assert {r["key"]: r["unplaced"] for r in DT.load_rows() if r["key"] in want} == want
@@ -809,6 +809,31 @@ def test_the_findings_are_timed_by_the_day_a_reading_gives(tmp_path):
             "annexed": ("born broken", "1993-05-01"),
             "its comma": ("broken later", None), "in no text": ("broken later", None), "not read": ("broken later", None),
             "undated": ("broken later", None), "lapsed": ("born broken", None), "inserted": ("", "2012-06-26")}
+
+
+def test_words_that_cite_a_younger_act_are_a_later_acts(tmp_path):
+    # d.l. 557/1993, art. 9, cites art. 1 of l. 97/1994, repealed in 2025: a later act wrote those words, and when is not
+    # known, as for the words in "((...))" (#55)
+    import types
+    act = lambda date, status="live": types.SimpleNamespace(date=date, status=status, title="", note="")  # noqa: E731
+    young, old, same = "legge:1994-01-31;97", "legge:1990-01-01;9", "legge:1993-12-30;550"
+    ix = {"acts": {"decreto.legge:1993-12-30;557": act("1993-12-30"), young: act("1994-01-31"), old: act("1990-01-01"), same: act("1993-12-30"),
+                   "decreto.legislativo:2025-09-12;131": act("2025-09-12")},
+          "by_dn": {}, "by_kyn": {("decreto.legislativo", "2025", "131"): ["decreto.legislativo:2025-09-12;131"]}}
+    f = {"citing": "decreto.legge:1993-12-30;557", "part": 0, "article": "Art. 9.", "comma": "3.", "target_part": 0, "d": [1, 0, 0, 0],
+         "target_comma": None, "result": "article-repealed", "detail": "ARTICOLO ABROGATO DAL D.LGS. 12 SETTEMBRE 2025, N. 131",
+         "historical": None, "inserted": False}
+    with gzip.open(tmp_path / "w.findings.jsonl.gz", "wt", encoding="utf-8") as o:
+        o.writelines(json.dumps(dict(f, key=k, target=t)) + "\n" for k, t in (("young", young), ("old", old), ("same day", same)))
+
+    def timings(**more):
+        F.run(ix, str(tmp_path), str(tmp_path), {}, "S", **more)
+        with gzip.open(tmp_path / "findings.jsonl.gz", "rt", encoding="utf-8") as i:
+            return {r["key"]: r["timing"] for r in map(json.loads, i)}
+    assert timings() == {"young": "", "old": "broken later", "same day": "broken later"}
+    # a regional source says when the comma was last written: after the cited act, and the repeal came later still
+    assert timings(words_date=lambda f: "2010-01-01") == dict.fromkeys(("young", "old", "same day"), "broken later")
+    assert timings(words_date=lambda f: "1993-12-31")["young"] == ""
 
 
 def test_the_readings_give_a_provision_one_day():

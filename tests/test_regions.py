@@ -7,10 +7,12 @@ region_refs.setup(), which the tests do not call, and it sets the names and path
 generator and of the verdicts on copies of those modules (tools/regions/common.private)."""
 import csv
 import glob
+import gzip
 import json
 import os
 import re
 import sys
+import time
 import types
 
 import pytest
@@ -373,13 +375,348 @@ def test_a_link_to_an_article_of_the_act_itself():
     ("L'articolo 3 della l.r. 2/2010 si interpreta nel senso di applicazione dell'articolo 125 del d.lgs. 163/2006", True),
     ("Nella lettera c) del comma 1 dell'articolo 61 della l.r. 68/2011 le parole: “ 1° dicembre 2012” sono, in entrambi i casi, sostituite dalle seguenti:", True),
     ("Alla legge regionale 28 agosto 2001, n. 18 le date \"1 luglio 2000\" e \"29 febbraio 2000\" sono, rispettivamente, sostituite dalle date", True),
+    ("Al comma 2 dell'articolo 8 della legge regionale 10 aprile 1995, n. 28 , dopo la parola \" approvazione \", vanno aggiunte le seguenti parole:", True),
+    ("Al secondo comma dell'articolo 7 della l.r. 16/1983 dopo la parola \"pubblicazione\" si aggiunge la parola \"telematica\".", True),
+    ("All'articolo 5, ultimo capoverso, si sostituiscono le parole “La cartella clinica” con le parole", True),
+    ("Il 2° comma dell'art. 5 della L.R. 3 settembre 1981, n. 42 , viene integrato nei seguenti termini:", True),
+    ("All'articolo 2 della legge regionale 3 settembre 2002, n.20, alla fine del comma 1 aggiungere:", True),
+    ("Alla lettera a) del comma 3 dell'art. 3 della L.R. 10 dicembre 1997, n. 41sono aggiunte le seguenti parole:", True),
+    ("Il comma 12 dell'articolo 27 della L.R. 20/2000 è sostituto dal seguente:", True),
+    ("All'articolo 20 della legge regionale n. 21/2002 sostituire il comma 8 con il seguente:", True),
+    ("La legge regionale 11 aprile 1985, n. 36, alla tabella \"B\", sostituire la denominazione del 4^ Ufficio caccia con: Servizio tecnico", True),
+    ("Il comma 7 dell'art. 16 della L.R. 2 febbraio 2001, n.6, è così riformulato:", True),
+    ("L'articolo 9, comma 4 è cosi interamente sostituito \"Il capo di Gabinetto", True),
+    ("La lettera e) dell'articolo 10 della legge regionale 16 marzo 1973, n. 7 e' cosi' integrato:", True),
+    ("L'articolo 27 della legge regionale 1 luglio 1981, n. 34, come integrato dalla l.r. 26/1982, è ulteriormente così modificato:", True),
+    ("Il 2° comma dell art. 2 della LR 11 maggio 1990, n. 30, viene così come di seguito sostituito:", True),
+    ("L' articolo 26 della legge regionale 7/1996 è integrato con le seguenti coppie di capitoli:", True),
+    ("L'art. 1 della L. R. 11 marzo 1974, n. 19 è stato sostituito con il seguente:", True),
+    ("La legge regionale 3 marzo 1973, n. 6, viene modificata ed integrata dalla presente legge.", True),
+    ("Al comma 3 dell'articolo 9 della Legge Regionale 18 marzo 2000 n. 7 vengono eliminate le abrogazioni dei commi 5 e 6", True),
+    ("L art. 14 della legge regionale 20 gennaio 1975, n. 6 e sostituito dal seguente:", True),
+    ("Dopo il comma 2 dell art. 33 della legge regionale 26 aprile 1995, n. 27, e aggiunto il seguente comma:", True),
+    ("L'art. 38 della L.R. 9 gennaio 1995, n.2, cessa la sua efficacia.]", True),
     ("In caso di assenza ne fa le veci il membro piu' anziano il quale e', a sua volta, sostituito dal rispettivo membro supplente.", False),
+    ("Il limite fissato con la L.R. 27 gennaio 1981, n. 5 a cui vanno aggiunti i benefici previsti dalla presente legge.", False),
+    ("Gli incarichi di sostituto del dirigente di cui alla legge provinciale 29 aprile 1983, n. 12 sono prorogati.", False),
     ("La Giunta può sostituire il commissario di cui all'articolo 3 della legge regionale n. 5 del 1990.", False),
     ("La commissione di cui all'articolo 5 della legge regionale n. 3 del 1990 è integrata da due esperti.", False),
     ("Gli interventi previsti dalla legge regionale n. 20 del 1979 vengono finanziati con lire 860.000.000.", False),
+    # what is added or replaced is not the text of a law
+    ("Ai criteri di scelta indicati nell'art. 8 della presente legge, si aggiungono i seguenti altri:", False),
+    ("Al coordinatore di cui all'articolo 5 si aggiunge il seguente personale:", False),
+    ("Nel patentino previsto dalla legge regionale n. 9 del 1983 va inserita la seguente annotazione:", False),
+    ("L'ente provvede in via sostitutiva, con costo a carico del concessionario, per eliminare: a) le trasformazioni", False),
+    ("I soggetti di cui alla legge regionale n. 28 del 2006 sono tenuti altresì ad inserire la seguente clausola:", False),
+    ("Ogni cinque anni la relazione di cui al comma 2 è integrata con le seguenti informazioni:", False),
+    ("Per gli impianti indicati all'art. 2, comma 1, la domanda è integrata con i seguenti dati: a) ubicazione dell'impianto", False),
+    ("Al valore del terreno è sottratto il plusvalore di cui all'art. 19 della legge, e aggiunti i seguenti costi:", False),
+    ("La convenzione stipulata ai sensi dell'articolo 5 della legge provinciale n. 10 del 1980 cessa la propria efficacia", False),
+    # wordings read on the texts of the regions, one law each (Lazio, Sardegna, Puglia, Campania, Calabria, Toscana, Marche, Trento ...)
+    ("All'articolo 2, comma 1 della legge regionale 15 ottobre 1991, n. 64, è eliminata la frase \"per una quota", True),
+    ("Nell'articolo 30 della legge regionale 19 maggio 1981, n. 17, è eliminata l'espressione «da presentarsi", True),
+    ("Al comma 2 dell'articolo 16 della legge regionale n. 42 del 1995 sono eliminate le seguenti parole:", True),
+    ("Al comma 4 dell'articolo 3 della legge regionale n. 11 del 1983 è eliminato il riferimento alla lettera c).", True),
+    ("All'articolo 6 della legge regionale n. 11 del 1983 sono eliminati i commi 2 e 3.", True),
+    ("Al comma 1 dell'articolo 9 della legge regionale n. 11 del 1983 è eliminata la lettera b).", True),
+    ("Dopo l'articolo 7 della legge regionale n. 45 del 1980, e' introdotto il seguente:", True),
+    ("Nell'articolo 29 della legge regionale 5 maggio 1983, n. 11, sono introdotti, dopo il secondo comma, i seguenti:", True),
+    ("Alla legge regionale 18 luglio 2008, n. 24 sono introdotte le seguenti modifiche:", True),
+    ("Al terzultimo rigo dell ultimo comma dell art. 31 della legge regionale 12 maggio 1980, n. 42 è introdotta la seguente variazione:", True),
+    ("All'articolo 5, comma 1, lettera a), della legge regionale 1° settembre 1993, n. 33, si aggiunge: \"12) fiume Sarno\".", True),
+    ("All'art. 1 della legge regionale 29 dicembre 1978, n. 61, si aggiunge il comma seguente:", True),
+    ("Allart. 9, si sostituisce il secondo capoverso con il seguente:", True),
+    ("Al terzo comma dellart. 24 della legge regionale 22 maggio 1985, n. 37, e aggiunto: ... nonchè", True),
+    ("All art. 2 della legge regionale 25 gennaio 1977, n. 2, e aggiunta, dopo la lettera t) del comma 1, la seguente lettera u):", True),
+    ("Dopo l art. 3 della legge regionale 25 gennaio 1977, n. 2, e inserito il seguente:", True),
+    ("L art. 3 della legge regionale 25 gennaio 1977, n. 2, e modificato dal seguente:", True),
+    ("Al comma 12, articolo 6, della legge regionale 11 agosto 2010, n. 21, sostituire la frase «dalla scadenza", True),
+    ("Alla lettera a), comma 1, articolo 5 della legge regionale n. 33, aggiungere all'elenco delle aree protette: \"13) diecimare\".", True),
+    ("Le parole \"presentando un nuovo progetto\" sono sostituire dalle seguenti:", True),
+    ("Il quarto e il sesto comma dell'articolo 42 della legge regionale 23 marzo 1979, n. 19, sono, rispettivamente sostituiti dai seguenti:", True),
+    ("All'articolo 4, come sostituito dall'articolo 5 della legge regionale 9 gennaio 1996, n.3 aggiunta la seguente frase:", True),
+    ("Alla fine della lettera a) del comma 2sono aggiunte le parole:", True),
+    ("Al comma 2 dell'articolo 10 della l.r. 70/2004 sono in fine aggiunte le seguenti parole:", True),
+    ("L'articolo 24 della legge regionale n. 4 del 1984, sostituito dal seguente:", True),
+    ("La rubrica dell'articolo 33 della legge regionale 21 ottobre 1963, n. 29 è nel solo testo tedesco sostituita dalla seguente:", True),
+    ("Sono conseguentemente modificati: a) l'elenco contenuto nel comma 4 dell'articolo 30 della legge regionale n. 4;", True),
+    ("I limiti di importo stabiliti dall'articolo 20 della legge regionale 6 settembre 1976, n. 45, sono così aggiornati e modificati:", True),
+    ("Il cap. 3110 istituito con legge regionale 26 gennaio 1974, n. 7 e la cui denominazione, dal 1981, sarà così sostituita:", True),
+    ("Il comma 2 dell'articolo 3 della legge regionale 26 gennaio 1974, n. 7 va così modificato:", True),
+    ("Il comma 2 dell'articolo 3 della legge regionale 26 gennaio 1974, n. 7 risulta così sostituito:", True),
+    ("Il comma 2 dell'articolo 3 della legge regionale 26 gennaio 1974, n. 7 è così ulteriormente modificato:", True),
+    ("L'allegato n. 2 alla presente legge sostituisce l'allegato \"B\" alla legge regionale 17 agosto 1984, n. 41", True),
+    ("Al personale spetta il trattamento di cui all'allegata tabella B), che sostituisce la tabella B) di identica denominazione, allegata - in forza dell'art. 32 - "
+     "alla legge regionale 15 giugno 1979, n. 26.", True),
+    ("Le disposizioni della presente legge: a) sostituiscono le seguenti norme statali: 1) gli articoli 13 e 14 della legge 17 agosto 1942, n. 1150", True),
+    ("L'art. 10 della presente legge sostituisce il decreto legislativo luogotenenziale 27 luglio 1945, n. 475", True),
+    ("Le disposizioni di cui alla presente legge sostituiscono, per quanto non compatibili, le disposizioni: a) del regio decreto legge", True),
+    ("La presente legge abroga e sostituisce la precedente legge regionale 26 giugno 1980, n. 92.", True),
+    ("All'articolo 12, comma 1 della l.r. 70/2004 sono infine aggiunte le seguenti parole:", True),
+    ("Al primo comma dell'articolo 8 della legge regionale 15 gennaio 1983, n. 2, sostituire dopo << INADEL >> la", True),
+    ("Al comma 3 dell'art. 16 della legge regionale n. 45/2004, dopo le parole «Commissione competente» inserire «e nel rispetto", True),
+    ("Alla tabella dell'articolo 12 della legge regionale n. 13/96 sopprimere \"16 ed oltre\" e", True),
+    ("Gli ambiti di competenza indicati nell'allegato \"A\" della legge regionale 4 luglio 1991, n. 11 sono stati modificati: Area generale", True),
+    ("L'appendice E della legge provinciale 9 novembre 1987, n. 26, è stata aggiornata ed integralmente sostituita: essa cambia denominazione", True),
+    ("Sostituisce inoltre la legge regionale 21/8/1977, n.46 la cui validità resta limitata agli interventi in essa previsti", True),
+    ("La presente legge sostituisce, limitatamente all'ambito delle competenze regionali, le relative norme contenute nel D.L. 12/4/1948", True),
+    ("La presente legge modifica e integra gli articoli 10 e 11 della L.R. n. 54/1980.", True),
+    ("Il presente regolamento modifica il Regolamento per la concessione di contributi ai presidi previsti dall'art. 18 della legge regionale "
+     "25 settembre 1996, n. 41", True),
+    ("Il presente articolo parzialmente modifica gli artt. 1 e 2 della legge regionale 14 maggio 1975, n. 29", True),
+    ("Le nuove strutture ospedaliere indicate nel comma 1 modificano ed integrano l'allegato A, della legge regionale 12 dicembre 1997, n. 61", True),
+    ("Al comma 7 dell'articolo 3 della l.r. 13/2005 sono premesse le seguenti parole:", True),
+    ("Al comma 1 dell'articolo 21 della legge regionale 13 settembre 1999, n. 20 è premesso il seguente comma:", True),
+    ("Al regolamento emanato con decreto del Presidente della giunta provinciale 4 dicembre 1996, n. 47 sono apportate le seguenti "
+     "integrazioni:", True),
+    # the place and the words of the law in quotation marks, whatever is done with them, and whatever the misprint
+    ("Al comma 3 dell'articolo 39 della l.r. 33/1987, da ultimo modificata dalla l.r. 12/1999 e successive modifiche, le parole: <>.", True),
+    ("Al comma 2-bis dell'art. 28 della L.R. n. 2 del 1995, l'espressione “e le squadre di caccia al cinghiale,” è eliminata.", True),
+    ("1) Al comma 1 dell'articolo 3 del regolamento, emanato con decreto del 29 agosto 1989, n. 21, le parole \"iscritto al servizio\" sono "
+     "cancellate.", True),
+    ("È ratificato il decreto legislativo presidenziale 13 giugno 1949, n. 18, con le seguenti modificazioni: - sopprimere l' articolo 2; "
+     "- all' articolo 1 aggiungere dopo le parole « di un contributo annuo » le altre", True),
+    ("È emanato il testo unico, integrato in adunanza 14 gennaio 1975, col testo seguente, da aggiungere all'art. 8, dopo il quarto comma: \"", True),
+    ("All'articolo 11 della legge regionale 3 agosto 1982 n. 49 la parola «di trasferimento» deve intendersi «di trasferta».", True),
+    ("Al comma 2, lettera h, dell'articolo 10 le parole: “tutte le spese non capitalizzate”, sono sostuite con le seguenti:", True),
+    ("All'allegato A, Titolo «Segretariato Generale»: dopo le parole: «Elenco delle strutture» viene inserita la seguente struttura:", True),
+    ("Alla fine del primo comma dell'art. 17 dopo le parole... \"Amministrazioni pubbliche, si sopprime il punto e viene aggiunto… e della scuola\"",
+     True),
+    # a comma that ends another's effect, whatever the verb
+    ("La legge provinciale 12 settembre 1967, n. 7 e l'articolo 1 della legge provinciale 16 agosto 1977, n. 16 cessano di avere applicazione", True),
+    ("A decorrere dall'entrata in vigore della presente legge cessa di essere applicata la legge provinciale 6 novembre 1978, n. 44", True),
+    ("A decorrere dal medesimo esercizio cessano di trovare applicazione l'articolo 22 della legge provinciale 12 settembre 1994, n. 4", True),
+    ("Dalla data di entrata in vigore della presente legge cessa l'applicazione delle norme contenute negli articoli 185 e 186 della legge", True),
+    ("A decorrere dal 1° novembre 2009 cessa l'applicazione del comma 8 dell'articolo 3 della legge regionale 31 dicembre 2007, n. 40", True),
+    ("Con l'entrata in vigore del presente regolamento cessano gli effetti della legge regionale 3 marzo 1995, n. 7.", True),
+    ("Dal 1° gennaio 2019, l'art. 2, comma 13 della legge regionale n. 27/2014, cessa di avere efficacia.", True),
+    ("Con l'entrata in vigore della presente legge il decreto legislativo presidenziale 31 ottobre 1951, n. 31 cessa di avere efficacia.", True),
+    ("Con l'entrata in vigore della presente legge cessano di avere efficacia tutte le altre norme incompatibili", True),
+    ("Dalla stessa data cessa di produrre effetti il secondo comma dell'articolo 5 della legge regionale n. 3 del 1990.", True),
+    ("Gli articoli 4 e 5 della legge regionale 9 gennaio 1995, n. 2, cessano la loro efficacia.", True),
+    ("Fatto salvo quanto previsto dall'articolo 29 cessano di applicarsi, per quanto attiene gli esercizi alberghieri e di affittacamere: "
+     "a) gli articoli 31 e 75 della legge provinciale 22 dicembre 1983, n. 46", True),
+    ("Dalla data di entrata in vigore della presente legge cessano di avere applicazione nel territorio provinciale, in particolare: "
+     "a) gli articoli 86, 87 e 93 del testo unico delle leggi di pubblica sicurezza", True),
+    ("Dalla data di entrata in vigore del presente regolamento cessano di trovare applicazione sul territorio provinciale: "
+     "a) il regio decreto 14 agosto 1920, n. 1285", True),
+    ("Il primo, secondo e terzo comma dell'art. 5 della legge regionale 9 gennaio 1995, n. 2 cessano di applicarsi", True),
+    # what the old law grants ends with it: the pharmacies of 1980 (Piemonte, Umbria, Emilia-Romagna, Lazio)
+    ("Cessano di avere applicazione le esenzioni e le agevolazioni tributarie di cui alla legge 22 maggio 1913, n. 468", True),
+    ("A decorrere dalla data di entrata in vigore della presente legge non si applicano più in Piemonte le disposizioni di cui al "
+     "R.D. 24 maggio 1925, n. 1102", True),
+    ("Dalla stessa data non si applicano piu' nella regione Valle d'Aosta le disposizioni della legge 16 giugno 1939, n. 1111", True),
+    ("A decorrere dall'entrata in vigore di quest'articolo non è più applicabile in provincia di Trento l'articolo 10 del decreto-legge "
+     "28 maggio 1981, n. 251", True),
+    ("Dalla data di entrata in vigore del regolamento non trova più applicazione la legge regionale 14 luglio 1988, n. 34", True),
+    ("L'articolo 4, comma 7, e l'articolo 50, commi 1, 2, 3 della l.r. 26/2009 non sono più applicabili.", True),
+    ("Dalla data di entrata in vigore del presente articolo cessano di applicarsi il titolo II del regio decreto 11 dicembre 1933, n. 1775", True),
+    ("Con la stessa data cessa di avere applicazione il disposto di cui al n. 3 del secondo comma dell'articolo 60 del D.P.R. 30 giugno 1972", True),
+    ("Cessano di avere applicazione sul territorio regionale, se non richiamate dalla stessa legge ovvero se in contrasto con le norme da essa "
+     "recate, tutte le disposizioni regolamentari e legislative contenute nel d.p.r. 327/2001", True),
+    ("Cessa, nei confronti del personale interessato, l'applicazione dell'articolo 1 della legge regionale 21 marzo 1982, n. 4", True),
+    ("La L.R. 17 luglio 1996, n. 52, cessa di avere efficacia alla data del 30 giugno 1997.", True),
+    ("Dalla data di entrata in vigore della presente legge cessa di applicarsi la disciplina prevista per le guide turistiche dall'articolo 123, "
+     "primo e terzo comma del regio decreto 18 giugno 1931, n. 773", True),
+    ("La presente legge abroga: a) la legge regionale 6 aprile 1987, n. 7", True),
+    ("La presente norma abroga l'Art. 11 della L.R. 42/98 e la L.R. dell'11.06.1997 n. 28", True),
+    ("Le disposizioni della presente legge abrogano: a) gli articoli 10 e 11 della legge regionale 28 febbraio 1983, n. 6", True),
+    ("Le disposizioni del presente testo unico abrogano le seguenti leggi e disposizioni regionali:", True),
+    ("Con la presente legge si abrogano gli articoli 4 e 20 della legge regionale 13 agosto 1993, n. 17", True),
+    ("Il presente regolamento sostituisce ed abroga quello approvato con decreto del Presidente della Regione 31 maggio 2002, n. 160", True),
+    ("I regolamenti di esecuzione stabiliscono la data di abrogazione delle seguenti disposizioni: a) la legge provinciale 31 ottobre 1983, "
+     "n. 35", True),
+    # "viene sostituito", "vengono inseriti": of a piece of a law's text
+    ("Al 3° comma dell'art. 9 viene aggiunto il seguente testo: \" Gli elenchi", True),
+    ("All' ultimo comma dell' art. 5 viene aggiunto: << Tale contributo sarà corrisposto", True),
+    ("Allo stesso articolo 5 vengono aggiunti, dopo il terzo comma, i seguenti commi:", True),
+    ("Le parole: \" Per le istanze già presentate \" vengono sostituite da un comma aggiuntivo che recita:", True),
+    ("Articolo del T.U. che viene sostituito o aggiunto con la presente legge e comma che prevede la spesa", True),
+    ("L'art. 1 della legge regionale 14 dicembre 1950, n. 68, viene sostituito dalla presente legge.", True),
+    ("Nell'allegato A. della legge provinciale 21 maggio 1981, n. 11, viene aggiunto con decorrenza dal 1987 il seguente ufficio:", True),
+    ("Nellart. 1 della legge regionale 14 aprile 1975, n. 34, ai comuni della 5ª zona omogenea viene aggiunto il comune di Gioia del Colle.", True),
+    ("Gli allegati di cui all'articolo 7 della legge regionale n. 9 del 2021 vengono sostituiti secondo la seguente indicazione:", True),
+    ("Viene soppresso il secondo comma dell'articolo 3 della legge regionale 5 maggio 1983, n. 11.", True),
+    ("Nel primo e quarto comma dell'art. 28 della Legge regionale numero 42 del 2 agosto 1982, il termine «acquisito» viene sostituito", True),
+    ("La denominazione di cui all'art. 6 della legge regionale n. 4 del 1999, viene sostituita con quella di \"Alto Crotonese\"", True),
+    ("Il terzo punto dell'art. 14 del Regolamento regionale n. 7/2012 viene sostituito integralmente dal seguente:", True),
+    ("La tabella \"C\" allegata alla legge regionale 19 ottobre 1984, n. 49, viene sostituita dalla nuova tabella \"C\"", True),
+    ("L'appendice C della legge provinciale 9 novembre 1987, n. 26 viene sostituita con un elenco aggiornato", True),
+    ("Al punto 14 Cultura tedesca dell'allegato A della legge provinciale viene aggiunta la competenza «integrazione».", True),
+    ("2001, n. 0292/Pres. dopo il comma 1. viene aggiunto il seguente com«2. Agli effetti dell'erogazione della sovvenzione", True),
+    ("4) alla lettera u) la parola: \"Elettrodi\", e sostituita da: \"Elettrodotti\";", True),
+    ("Al punto f), la parola \"il\" viene sostituita da: \"l'obbligo del\".", True),
+    ("Nell'allegato 1 del regolamento regionale 10 agosto 2017, n. 14 (Regolamento per la disciplina delle strutture ausiliarie), nella sezione "
+     "che riguarda il Dipartimento della Presidenza della Giunta regionale e le strutture che ne dipendono, dopo la Segreteria tecnica "
+     "dell'agenda digitale e la struttura del responsabile della prevenzione, viene inserita la Segreteria", True),
+    ("Allo stesso n. 3 sopracitato vengono aggiunti, dopo il terzo comma, i seguenti altri: «", True),
+    ("Ai sensi dell'articolo 2 della legge regionale 20 gennaio 1982, n. 10, il capitolo 1752 viene inserito nell'elenco n. 1 allegato ai bilanci.", False),
+    ("La Regione realizza il sistema informativo, nel quale vengono inserite le informazioni di cui all'articolo 14 della legge n. 157 del 1992.", False),
+    ("Le domande non conformi alle disposizioni della legge regionale 23 marzo 1984, n. 19 non vengono inserite in graduatoria.", False),
+    ("Una copia del verbale viene inserita nel libretto di immatricolazione ai sensi degli articoli 5 e 6 della legge.", False),
+    ("In caso di assenza il presidente viene sostituito dal vicepresidente nominato ai sensi dell'articolo 4 della legge.", False),
+    ("I consiglieri di cui all'articolo 5 vengono sostituiti con le stesse modalità con le quali sono stati nominati.", False),
+    ("Ai criteri dell'articolo 5 vengono aggiunti 3 punti per ciascun figlio.", False),
+    ("Il comitato di cui all'articolo 3 della legge regionale n. 5 del 1990 è integrato con i seguenti componenti:", False),
+    ("Sono eliminati i seguenti cespiti dell'inventario di cui alla legge regionale n. 5 del 1990:", False),
+    ("Nel bilancio della Regione per l'anno finanziario 1988 sono introdotte le seguenti variazioni:", False),
+    ("Ai sensi dell'articolo 30 della legge regionale n. 11 del 1983 nel bilancio sono introdotte le seguenti variazioni:", False),
+    ("Nell'elenco n. 3 allegato al bilancio per l'anno 1975, sono introdotte le seguenti modificazioni:", False),
+    ("Alla legge regionale 29 dicembre 2014, n. 5 (Bilancio di previsione 2015-2017) sono introdotte le seguenti modifiche:", True),
+    ("Nella tabella B allegata alla legge regionale 13 novembre 1998, n. 31, sono introdotte le seguenti variazioni in aumento:", True),
+    ("Nel bilancio per il 1981, approvato con legge regionale n. 33, alla parte spesa, sono introdotte le seguenti variazioni:", False),
+    ("Nello stato di previsione della spesa, tabella B, sono introdotte le seguenti variazioni:", False),
+    ("Per le finalità di cui alla legge regionale 10 dicembre 1973, n. 39, sono introdotte le seguenti variazioni:", False),
+    ("La Giunta decide di inserire le seguenti clausole nella convenzione di cui alla legge regionale n. 5 del 1990", False),
+    # what ends is an act of the administration, a contract, a time limit
+    ("L'approvazione è dichiarazione di pubblica utilità; tale dichiarazione cessa di avere efficacia se le opere di cui alla legge", False),
+    ("Si osservano le norme sullo stato giuridico del personale. La sospensione del servizio, disposta ai sensi del primo comma, "
+     "cessa di avere efficacia qualora entro il termine di 180 giorni", False),
+    ("Dalla medesima data cessano di avere effetto i contratti di consulenza attivati dalle Federazioni di cui alla legge", False),
+    ("Gli atti di affidamento adottati ai sensi dell'articolo 5 della legge cessano di produrre effetti.", False),
+    ("Il paragrafo 9 e l'allegato 8 del piano sanitario cessano di produrre effetti, nel rispetto dell'art. 25 della L.R. 2 gennaio 1995, n. 1", False),
+    ("Dal momento dell'affidamento cessano gli effetti del vincolo posto ai sensi dell'art. 7 della legge.", False),
+    ("Alla scadenza delle concessioni i provvedimenti di inclusione coattiva disposti ai sensi dell'art. 44 del R.D. 1016/1939 cessano di avere "
+     "applicazione", False),
+    ("L'imposta regionale sulla benzina istituita con l'art. 3 della legge regionale 10 gennaio 2011, n. 1, cessa di avere effetto", False),
+    ("Le linee guida di cui all'articolo 5 cessano di avere applicazione a partire dall'entrata in vigore del decreto", False),
+    ("Dalla data di entrata in vigore del regolamento di cui all'articolo 15 cessano di trovare applicazione le seguenti deliberazioni:", False),
+    ("Ai Consiglieri in carica non si applicano più le trattenute di cui agli articoli 2 e 8 della l.r. 24/2001.", False),
+    ("Il regolamento (UE) n. 1305/2013, che abroga il regolamento (CE) n. 1698/2005 del Consiglio, disciplina il sostegno", False),
+    # the application ends with the act that says so (Liguria 1992/13 and 1994/23, Piemonte 1977/56)
+    ("Fatto salvo quando disposto dal comma 1 a decorrere dalla data di entrata in vigore della presente legge non si applicano nel territorio "
+     "regionale le disposizioni della l. 16 giugno 1939, n. 1111 «Disciplina degli affittacamere»", True),
+    ("Dalla data di entrata in vigore della presente legge non si applica l' articolo 4 della legge 1° giugno 1971, n 291 .", True),
+    # for a time only (Lazio 2005/7), or for some
+    ("Nelle more degli adempimenti previsti dal comma 1 bis, e comunque, non oltre sei mesi dalla data di entrata in vigore della presente legge, "
+     "non si applicano le disposizioni di cui agli articoli 5, commi 1 e 1 bis, 5 bis e 5 ter della l.r. 58/1993", False),
+    ("Agli appostamenti fissi già costituiti alla data di entrata in vigore della presente legge non si applica la norma di cui all'art. 12", False),
+    ("Agli appostamenti fissi costituiti all'entrata in vigore della presente legge non si applica la norma di cui l'art. 9, comma 3", False),
+    ("Nel primo triennio dall'entrata in vigore della presente legge non si applica il comma 5 dell'art. 10", False),
+    # a table of a law (Marche 1981/11)
+    ("la tabella \"A\" allegata alla legge regionale 6.6.1980, n. 50, istituita per effetto dell'articolo 4 della legge stessa, è integrata con "
+     "l'istituzione di una unità organizzativa pluridisciplinare", True),
+    ("Fino alla data di abrogazione dell'articolo 10 del decreto legislativo 4 dicembre 1997, n. 460 l'esenzione si applica", False),
+    # it names no act, and what follows is a rule in force (Toscana 20/1988)
+    ("Con l'entrata in vigore della presente legge cessa di avere applicazione ogni altra disposizione legislativa regionale. Gli enti cooperativi "
+     "disciplinati dal decreto legislativo 7 maggio 1948, n. 1235, sono comunque beneficiari delle provvidenze", False),
+    # what replaces is a licence, a badge, an office
+    ("Le licenze di pesca rilasciate ai sensi della presente legge sostituiscono ad ogni effetto le licenze già rilasciate ai sensi della legge 17 febbraio 1982, n. 41", False),
+    ("La Consulta di cui al presente articolo sostituisce a tutti gli effetti la Conferenza permanente di cui alla legge", False),
+    ("Il contrassegno previsto dal presente articolo sostituisce eventuali contrassegni di cui alla legge regionale n. 3 del 1990", False),
+    ("Il direttore è nominato ai sensi dell'articolo 6 della presente legge che sostituisce l'articolo 16 della legge regionale 5 febbraio 2010, n. 8", False),
+    ("I piani approvati ai sensi dell'articolo 5 della legge regionale n. 3 del 1990 sono stati modificati dalla Giunta.", False),
+    ("Sono infine indicate le spese dipendenti dagli interventi di cui alla legge regionale n. 3 del 1990", False),
+    ("Il rapporto di lavoro è disciplinato, nel rispetto degli artt. 2, 3 e 10 della legge 29 marzo 1983, n. 93, dalla presente legge, che "
+     "modifica e integra le leggi regionali 9 agosto 1973, n. 33 e 15 giugno 1979, n. 26", False),
+    ("Il presente regolamento integra i precedenti regolamenti, dettando disposizioni sulle agevolazioni previste dalla legge 16 luglio 1997, "
+     "n. 228", False),
+    # a note printed in the text of a rule in force (the regulations of Calabria)
+    ("La Commissione valuta le domande. L'art. 2 del Regolamento regionale n. 19 del 30 dicembre 2022 ha inserito la parola “al” dopo le parole "
+     "“comma 2, lett. d)”", False),
+    ("Al rendiconto generale di cui all'articolo 5 è premessa una relazione illustrativa dei dati consuntivi", False),
+    ("Per lo sviluppo dei piccoli comuni sono introdotte le seguenti disposizioni: a) ai fini delle misure di cui all'articolo 13", False),
 ])
 def test_regional_amending_formulas(t, amending):
     assert bool(RR._REG_NOVELLA.search(t)) == amending
+
+
+@pytest.mark.parametrize("what", [
+    "le seguenti parole", "il seguente comma", "i seguenti articoli", "la seguente lettera", "i seguenti numeri", "il seguente punto",
+    "i seguenti periodi", "il seguente capoverso", "il seguente alinea", "la seguente frase", "la seguente espressione", "la seguente dizione",
+    "la seguente dicitura", "la seguente locuzione", "il seguente inciso", "il seguente trattino", "la seguente lineetta", "il seguente paragrafo",
+    "le seguenti disposizioni", "la seguente definizione", "il seguente testo", "il seguente art.", "la seguente lett.", "il seguente secondo comma",
+    "i seguenti due commi", "i seguenti ulteriori articoli", "le seguenti:", "il seguente «", "la seguente \""])
+def test_what_an_amendment_adds_is_a_piece_of_a_laws_text(what):
+    for verb in ("si aggiunge", "vengono aggiunti", "va inserito"):
+        assert RR._REG_NOVELLA.search(f"Alla fine dell'articolo 5 della legge {verb} {what}")
+
+
+@pytest.mark.parametrize("what", ["i seguenti parametri", "la seguente annotazione", "la seguente clausola", "il seguente personale",
+                                  "i seguenti dati", "i seguenti altri:", "i seguenti costi"])
+def test_what_is_added_to_a_list_or_a_form_amends_nothing(what):
+    for verb in ("si aggiunge", "vengono aggiunti", "va inserito"):
+        assert not RR._REG_NOVELLA.search(f"Al modulo di cui all'articolo 5 della legge {verb} {what}")
+
+
+@pytest.mark.parametrize("run", ["1" * 4000, "1 " * 2000, "12  " * 1000, "3° " * 1000, "primo e " * 500])
+def test_a_long_run_of_numbers_is_read_in_a_moment(run):
+    start = time.monotonic()
+    assert not RR._REG_NOVELLA.search("Al " + run)
+    assert time.monotonic() - start < 2
+
+
+def test_a_long_run_of_dots_is_read_in_a_moment():
+    start = time.monotonic()
+    assert not RR._REG_NOVELLA.search(". " * 40000)
+    assert time.monotonic() - start < 2
+
+
+@pytest.mark.parametrize("how", ["conseguentemente", "pertanto", "altresì", "inoltre", "espressamente"])
+def test_a_sentence_that_repeals_is_set_aside_and_the_rule_before_it_is_not(how):
+    rule = "Si applica l'articolo 33 del decreto legislativo 12 aprile 2006, n. 163. "
+    repeal = f"È {how} abrogato, dal 1° gennaio, l'articolo 2 della L.R. 3 luglio 2015, n. 18."
+    assert RR.amending_spans(rule) == []
+    assert RR.amending_spans(rule + repeal) == [(len(rule), len(rule + repeal))]
+    assert RR.amending_spans(rule + repeal + " " + rule) == [(len(rule), len(rule + repeal))]
+
+
+def test_the_dot_of_an_abbreviation_ends_no_sentence():
+    # Sicilia 1993/26
+    t = "Gli articoli 5, 6 e 7 del testo unico approvato con D.P. Reg. 20 agosto 1960, n. 3, sono espressamente abrogati."
+    assert RR.amending_spans(t) == [(0, len(t))]
+    # Basilicata 2023/3
+    t = ("Modifiche alla legge regionale 16 novembre 2018, n. 35 (Norme di attuazione della parte IV del D. Lgs. 3 aprile 2006, n. 152 in materia di "
+         "gestione dei rifiuti)")
+    assert RR.amending_spans(t) == [(0, len(t))]
+    for rule in ("Il termine è quello di cui al comma 5. ", "Il contributo è quello di cui all'articolo 5, tabella A. "):
+        assert RR.amending_spans(rule + "È altresì abrogato l'articolo 2.") == [(len(rule), len(rule) + 32)]
+
+
+@pytest.mark.parametrize("t", [
+    "Modifica dell'art. 4 della legge regionale 1° agosto 1973, n. 17 ... .",  # the source leaves out what follows (Sardegna 1983/31)
+    "Integrazioni all'art. 8 della L.R. n. 16 del 1982. ... .",
+    "Modifiche all'articolo 57 della L.R. n. 5 del 1995, in materia di competenze del collegio dei revisori. [ ... ] .",
+    "(Modifiche all’articolo 27 della legge regionale 27 aprile 1993, n. 21, istitutivo dell’Agenzia regionale per",  # Lazio 2006/4
+    "Modificazione dell' art. 26 della legge 16 giugno 1939, n. 942.",  # the first comma is the heading (Sicilia 1950/28)
+    "Modifiche al secondo comma dell'articolo 7 della legge n. 109 del 1994",
+    "Modifiche ed integrazioni alla legge regionale 18 marzo 1964, n. 8.",
+    "Modifica del comma 14 dell'articolo 5 della legge regionale 12 maggio 2020, n. 9",  # Sicilia 2021/9
+    "Modifica degli articoli 11 e 12 della legge regionale 8 luglio 1977, n. 47 sulla contabilità regionale.",  # Sicilia 1993/15
+    "Modifiche agli articoli 8 e 9 della legge regionale 12 luglio 2011, n. 12",  # Sicilia 2017/1
+    "Modifiche ai commi da 30 a 35 dell'articolo 14 della legge regionale 25 maggio 2022, n. 13",  # Sicilia 2022/16
+    "Ulteriori modifiche alla legge regionale 25 maggio 2022, n. 13",
+    "Modifiche alle leggi regionali 20 dicembre 1975, n. 79 e 5 dicembre 1977, n. 95",  # Sicilia 2000/19
+    "Sostituzione dell'art. 7 della L.R. n. 40 del 1993.",  # Sardegna 1998/9
+    "Abrogazione della L.R. n. 22 del 1989.",  # Sardegna 1996/9
+    "Abrogazioni al Regolamento regionale 4 agosto 2008. n. 3, s.m.i.",  # Calabria 2010/10
+    # without the preposition (Sardegna 1984/26, Campania 1982/42 and 1987/28, regulation 2009/18 of Calabria)
+    "Modifica articolo 30 legge regionale n. 17 del 1981 - Contributi ai Comuni per redazione strumenti urbanistici.",
+    "Integrazione legge regionale 49/77",
+    "Integrazione articolo 7 Legge regionale 3 gennaio 1985, n. 2",
+    "ABROGAZIONE REGOLAMENTO N. 7 DEL 28/06/2012 s. m.i.",
+])
+def test_the_heading_of_an_amending_article_cites_what_it_amends(t):
+    assert RR.amending_spans(t) == [(0, len(t))]
+
+
+def test_what_follows_the_heading_of_an_amending_article_is_judged():
+    # Sicilia 1997/20
+    heading = "Modifica dell'articolo 1 della legge regionale n. 76 del 1995 1."
+    assert RR.amending_spans(heading + " Il numero di cinquanta unità di cui all'articolo 1, comma 3, della legge regionale 30 ottobre 1995, n. 76, è "
+                             "incrementato di 10 unità") == [(0, len(heading))]
+
+
+@pytest.mark.parametrize("t", [
+    "Proroga dei termini di impegnabilità dei fondi di cui all'articolo 10 della legge regionale 22 aprile 1987, n. 24.",  # Sardegna 1994/36
+    "Modificazione della presunta giacenza di cassa all'inizio dell'esercizio 1984 L'ammontare presunto della giacenza di cassa, iscritto ai sensi "
+    "dell'articolo 41 della legge regionale 30 aprile 1980, n. 25",  # Marche 1984/41
+    "Modificazioni della legislazione regionale ai sensi dell’articolo 13-ter della legge regionale di contabilità",  # Trentino-Alto Adige 2016/7
+    "Variazioni al bilancio della Regione di cui alla legge regionale 5 gennaio 1996, n. 3",
+    "Integrazione Commissione ispezioni nelle farmacie",  # Sicilia 1995/38
+])
+def test_a_heading_that_names_no_law_it_changes_is_judged(t):
+    assert RR.amending_spans(t) == []
 
 
 def test_a_redirect_clause_that_covers_one_act_only(reg):
@@ -564,6 +901,24 @@ def test_a_soft_hyphen_inside_a_word_is_not_a_break():
     assert not [r for r in textchecks.find_repeats(t) if textchecks.repeat_is_fault(r["w1"], r["sep"], r["w2"])]
 
 
+def test_words_in_square_brackets_hold_no_slip(tmp_path, monkeypatch):
+    """L.r. Campania 4/2011: words that a source strikes are not in force. The words after them keep their places."""
+    import texts
+    for name in ("IX", "done_by", "species", "listed", "strip_brackets", "commi_read"):  # what setup() replaces
+        monkeypatch.setattr(texts, name, getattr(texts, name, None), raising=False)
+    key, slip = "legge.regionale.campania:2011-03-15;4", "\u00c8 istituito un fondo a valere sull'UPB 6.23.54 per le per le attivit\u00e0 del Dipartimento"
+    monkeypatch.setattr(RR, "setup", lambda: None)
+    monkeypatch.setattr(RR.R, "IX", {"acts": {key: types.SimpleNamespace(status="live")}}, raising=False)
+    commi = [{"n": n, "e": n, "t": t} for n, t in (("1.", f"[{slip}]."), ("2.", f"[Entro il 30 febbraio 2010.] {slip}."), ("3.", slip), ("4.", "a"))]
+    act = {"key": key, "date": "2011-03-15", "parts": [{"name": "", "articles": [{"n": "Art. 3", "e": "art3", "c": commi}]}]}
+    with gzip.open(tmp_path / "campania.jsonl.gz", "wt", encoding="utf-8") as f:
+        f.write(json.dumps(act) + "\n")
+    RT.setup()
+    texts.process((str(tmp_path / "campania.jsonl.gz"), str(tmp_path / "out.gz")))
+    with gzip.open(tmp_path / "out.gz", "rt", encoding="utf-8") as f:
+        assert [(r["kind"], r["comma"]) for r in map(json.loads, f)] == [("repeat-group", "2."), ("repeat-group", "3.")]
+
+
 def test_a_law_whose_source_ran_an_article_into_a_comma_is_not_complete():
     arts = [{"n": "Art. 28", "c": [{"n": "", "t": "Le schede ...\nArt. 29\n1. Entro 40 giorni ..."}]}]
     assert RI.merged_heading(arts, {28})
@@ -576,6 +931,172 @@ def test_the_part_of_a_long_note_that_names_the_repealer():
             "è stata abrogata dall'articolo 3 della legge regionale 5 dicembre 2005, n. 21: \"Riordino normativo ed "
             "abrogazione espressa di leggi tacitamente abrogate o prive di efficacia\" vedi l'allegato")
     assert "legge regionale 5 dicembre 2005, n. 21" in RI.repeal_part(note)
+
+
+TAA = "Articolo abrogato dall\u2019art. 337, comma 1, della l.r. 3 maggio 2018, n. 2."
+
+
+@pytest.mark.parametrize("notes, said", [
+    (["Articolo abrogato dall\u2019art. 22, comma 1, lettera a), l.r. 24 dicembre 2025, n. 51."], None),
+    (["Articoli 23, 24 e 25 abrogati dall\u2019art. 38, comma 1 della L.R. 29 dicembre 2010, n. 34."], None),
+    (["Abrogazione da: Articolo 43 Comma 2 legge Regione Umbria 22 dicembre 2008, n. 22"], None),
+    (["La l.r. 31/2012, art.10 ha abrogato la presente legge fatta salva l\u2019applicazione della stessa"], None),
+    (["Il comma 1 dell'art. 1 della l.r. 14/2000 ha abrogato la presente legge"], None),
+    (["Legge, gi\u00e0 modificata dalla l.r. 22/94, art. 43, comma 1, lett. b), \u00e8 stata poi abrogata dalla l.r. 23/96, art. 32, comma 1"], None),
+    # each statement is on its own: the law, one letter of the article
+    (["Legge abrogata dalla l.r. 29/2018, art. 19, comma 1, lett.a). Lettera abrogata dalla l.r. 9/2000, art. 49, comma 2."],
+     "Legge abrogata dalla l.r. 29/2018, art. 19, comma 1, lett.a)."),
+    (["Articolo abrogato dalla l.r. 13/2001, art. 27 Comma abrogato dal primo comma dell'art. 4, l.r. 4 febbraio 1994, n. 4."],
+     "Articolo abrogato dalla l.r. 13/2001, art. 27"),
+    # the article went before its law
+    (["Legge abrogata dalla l.r. 13/99, art. 37 Articolo abrogato dal primo comma dell'art. 15, l.r. 8 gennaio 1992, n. 3."],
+     "Articolo abrogato dal primo comma dell'art. 15, l.r. 8 gennaio 1992, n. 3."),
+    # gone once, it cannot go again: l.r. Calabria 18/1985, art. 37; l.r. Sardegna 21/1984, art. 9
+    (["Articolo abrogato dall'art. 30, comma 1, l.r. 19 febbraio 2001, n. 5. Successivamente \u00e8 stato abrogato "
+      "dall\u2019art. 22, comma 1, lettera a), l.r. 24 dicembre 2025, n. 51."],
+     "Articolo abrogato dall'art. 30, comma 1, l.r. 19 febbraio 2001, n. 5."),
+    (["Articolo abrogato dall'art. 11, L.R. 6 novembre 1992, n. 20. Peraltro la presente legge \u00e8 stata poi interamente abrogata "
+      "dall'art. 47, comma 1, L.R. 23 maggio 2008, n. 6, ad esclusione dell'art. 13, abrogato dal comma 2 del medesimo articolo."],
+     "Articolo abrogato dall'art. 11, L.R. 6 novembre 1992, n. 20."),
+    (["Articolo sostituito dall'art. 4, l.r. 4/1995. Successivamente, il presente provvedimento \u00e8 stato abrogato "
+      "dall\u2019art. 75, L.R. 4 febbraio 2016, n. 2."], None),
+    # the repeal of another law, the one that repealed this
+    (["Legge abrogata dall'art. 11, legge regionale 2 agosto 2005, n. 12. La legge n. 12 del 2005 \u00e8 stata poi abrogata "
+      "dall\u2019art. 75, comma 1, lettera h), legge regionale 4 febbraio 2016, n. 2."],
+     "Legge abrogata dall'art. 11, legge regionale 2 agosto 2005, n. 12."),
+    (["Articolo sostituito dalla l.r. 5/85, art. 1. La l.r. 5/85 \u00e8 stata successivamente abrogata dalla l.r. 29/2003, art. 7"], ""),
+    # articles 49 and 50, which the source leaves out after 48
+    ([TAA, "Articoli abrogati dall\u2019art. 3, comma 5, della l.r. 2/1997."], TAA),
+    # nothing on the repeal of the article
+    (["articolo cos\u00ec sostituito dall'art. 3, L.R. 27 luglio 1977, n. 28;"], ""),
+    (["Articolo introdotto dall\u2019art. 54, comma 1, della l.r. 22 dicembre 2004, n. 7."], ""),
+    (["per l'interpretazione autentica di quanto disposto dal presente articolo, vedi l'art. 34, L.R. 5 febbraio 2010, n. 18;"], ""),
+    (["Comma abrogato dall'art. 3, comma 1, legge regionale 13 dicembre 1988, n. 44, a decorrere dal 29 dicembre 1988."], ""),
+    (["Comma modificato dall'art. 12, legge regionale 20 dicembre 1962, n. 26, La norma citata ha soppresso le parole finali"], ""),
+    (["Il secondo periodo del presente comma \u00e8 stato abrogato, dall'art. 9, comma 18, legge regionale 5 marzo 2008, n. 3."], ""),
+    (["la lett. d) del presente articolo era stata gi\u00e0 abrogata dall'art. 9, L.R. 27 febbraio 1998, n. 9;"], ""),
+    (["Articolo sostituito dall\u2019art. 14, l.r. 27 dicembre 2012, n. 69. Successivamente detto art. 14 \u00e8 stato abrogato "
+      "dall\u2019art. 1, comma 1, l.r. 21 marzo 2013, n. 8"], "")])
+def test_in_a_repealed_law_an_article_keeps_only_a_note_that_says_it_was_repealed(notes, said):
+    # the articles of a law repealed in full are all gone, and the notes on them speak of other things too: a rewording, one
+    # comma, an interpretation. The act named there did not repeal the article (#54)
+    art = _art(1, ["1.", "2."], x=True, notes=notes)
+    for c, n in zip(art["c"], ("Comma abrogato dalla l.r. 13/2001, art. 27", "Comma abrogato dal primo comma dell'art. 4, l.r. 4 febbraio 1994, n. 4.")):
+        c.update(x=True, notes=[n])  # the lines on its commi say no more on the article
+    note = lambda status, art: RI.act_of(_act([art], status=status)).parts[0][1][(1, 0, 0, 0)][2]  # noqa: E731
+    assert note("repealed", art) == (notes[0] if said is None else said)[:160]
+    assert note("live", _art(1, ["1."], x=True, notes=notes)) == RI.repeal_part(" ".join(notes))[:160]
+
+
+def test_in_a_repealed_law_the_article_has_a_repeal_the_source_does_not_mark():
+    # l.r. Calabria 25/1980, art. 16; l.r. Sardegna 11/1983, art. 60, where the note is on the comma (#54)
+    said = "Articolo abrogato dall\u2019art. 38 della L.R. 7 luglio 1988, n. 15."
+    on_comma = _art(60, ["1."])
+    on_comma["c"][0]["notes"] = [said]
+    arts = RI.act_of(_act([_art(16, [], notes=[said]), on_comma, _art(61, ["1."], notes=["Agenzia soppressa ai sensi dell'articolo 2, l.r. 14 luglio 2014, n. 7"]),
+                           _art(62, ["1."], notes=[said[9:].capitalize()]),
+                           _art(16, ["1."])], status="repealed")).parts[0][1]  # and an article 16 of the statute after the law
+    assert [arts[(n, 0, 0, 0)][2] for n in (16, 60, 61, 62)] == [said, said, "", said[9:].capitalize()]
+    assert RI.act_of(_act([_art(16, ["1."], notes=[said])])).parts[0][1][(16, 0, 0, 0)][2] == ""  # in a law in force the marks count
+
+
+@pytest.mark.parametrize("text, said", [
+    # l.r. Lazio 9/2005, art. 68; l.r. Lazio 11/1987, art. 1; l.r. Lazio 4/2006, art. 187
+    ("[Il comma 2 dell\u2019articolo 2 della l.r. 34/2003 \u00e8 abrogato.", ""),
+    ("L' articolo 2 della legge regionale 1 aprile 1985, n. 29, e' abrogato e sostituito dal seguente:", ""),
+    ("[\u00c8 istituito presso l\u2019Ufficio di presidenza il comitato.", ""),
+    ("(Articolo abrogato dall'art. 5 della l.r. 12/2004)", None), ("Articoli abrogati.", None), ("(Abrogato)", None)])
+def test_the_text_that_a_source_strikes_is_no_note_on_its_repeal(text, said):
+    # where the source says nothing of the repeal, the note that the converters give a repealed article is its own text
+    art = _art(68, ["1.", "2."], x=True, note=text)
+    art["c"][0].update(x=True, t=text)
+    for status in ("live", "repealed"):
+        assert RI.act_of(_act([art], status=status)).parts[0][1][(68, 0, 0, 0)][2] == (text if said is None else said)
+    # and a repealed comma of an article that stands, which mostly has no other word
+    art = _art(68, ["1.", "2."])
+    art["c"][0].update(x=True, t=text)
+    assert RI.act_of(_act([art])).parts[0][1][(68, 0, 0, 0)][3] == {(1, 1): text.strip("()") if said is None else said}
+    art["c"][0]["notes"] = ["Comma abrogato dalla l.r. 13/2001, art. 27"]
+    assert RI.act_of(_act([art])).parts[0][1][(68, 0, 0, 0)][3] == {(1, 1): "Comma abrogato dalla l.r. 13/2001, art. 27"}
+
+
+def test_a_note_on_several_articles_says_of_each_its_own_repeal():
+    # l.r. Marche 25/1980, with one note on the law and on each of its articles
+    last, first = "Articoli abrogati dall'art. 74, l.r. 11 dicembre 2001, n. 31.", (
+        "Gli artt. 6, 7, 8, 9, 10, 11, 12, 13, 14 e 15 erano gi\u00e0 stati abrogati dall'art. 19, l.r. 5 settembre 1992, n. 46.")
+    law = {**_act([_art(n, ["1."], x=True, note=f"{last} {first}") for n in (5, 6, 15, 22)], status="repealed"), "status_note": f"{last} {first}"}
+    said = RI.act_of(law)
+    assert said.note == last
+    assert [said.parts[0][1][(n, 0, 0, 0)][2] for n in (5, 6, 15, 22)] == [last, first, first, last]
+    # l.p. Trento 13/1997, in force, has the like on art. 1; a number may have a suffix
+    last, first = "Articolo abrogato dall\u2019art. 37 della l.p. 16 giugno 2022, n. 6.", (
+        "Gli articoli 2, 2 bis, 4, 5, 6, 7, 8 bis e 9 di questa sezione erano stati abrogati dall'art. 151, comma 2 della legge urbanistica provinciale 2008")
+    arts = RI.act_of(_act([_art(n, ["1."], x=True, notes=[f"{last} {first}"]) for n in (1, "2 bis", 3)])).parts[0][1]
+    assert [arts[d][2] for d in ((1, 0, 0, 0), (2, 2, 0, 0), (3, 0, 0, 0))] == [last, first, last]
+
+
+def test_a_note_on_the_law_gives_way_to_the_note_of_the_law_itself():
+    # l.r. Puglia 32/1977 went in 1988, and an annex of 1998 repealed it again; the notes on its articles know the second repeal only (#54)
+    law = {**_act([_art(3, ["1."], x=True, notes=["Legge abrogata dalla l.r. 28/98, allegato B"])], status="repealed"),
+           "status_note": "La presente legge \u00e8 stata abrogata dal primo comma dell'art. 23, L.R. 11 marzo 1988, n. 11 e, successivamente, dalla l.r. 28/98"}
+    assert RI.act_of(law).parts[0][1][(3, 0, 0, 0)][2] == ""
+    assert RI.act_of({**law, "status_note": "Legge abrogata"}).parts[0][1][(3, 0, 0, 0)][2] == "Legge abrogata dalla l.r. 28/98, allegato B"
+
+
+def test_the_note_of_a_repealed_law_leaves_out_the_repeal_of_the_law_that_repealed_it():
+    # l.r. Sardegna 28/1983 (#54)
+    first = "Legge abrogata dall'art. 14, comma 1, legge regionale 24 febbraio 1994, n. 7."
+    law = {**_act([_art(1, ["1."])], status="repealed"), "status_note": first + " La citata legge n. 7 del 1994 \u00e8 stata poi abrogata "
+           "dall'art. 18, comma 1, legge regionale 28 luglio 2008, n. 11, a decorrere dal 22 agosto 2008."}
+    assert RI.act_of(law).note == first
+
+
+@pytest.mark.parametrize("note", [
+    # what the repealing law did not repeal, or says of the repealed ones, is not the repeal of this law: l.r. Sardegna 21/1984, 9/1956
+    "La presente legge \u00e8 stata abrogata dall'art. 47, comma 1, L.R. 23 maggio 2008, n. 6, ad esclusione dell'art. 13, abrogato dal "
+    "comma 2 del medesimo articolo con la decorrenza ivi indicata.",
+    "Legge abrogata dall\u2019art. 4, comma 4, legge regionale 20 ottobre 2016, n. 24. Le disposizioni abrogate con la suddetta legge "
+    "continuano ad applicarsi per la disciplina dei rapporti sorti nel periodo della loro vigenza."])
+def test_the_note_of_a_repealed_law_starts_at_its_own_repeal(note):
+    law = {**_act([_art(1, ["1."])], status="repealed"), "status_note": note}
+    said = RI.act_of(law).note
+    assert "dall'art. 47, comma 1, L.R. 23 maggio 2008, n. 6" in said or "dall\u2019art. 4, comma 4, legge regionale 20 ottobre 2016, n. 24" in said
+
+
+def test_a_repealed_law_whose_note_is_on_a_comma_names_no_repealing_act():
+    # l.r. Basilicata 18/1978: the page says the law is repealed, and its only note is on a comma (#66)
+    law = {**_act([_art(1, ["1."])], status="repealed"), "status_note": "comma abrogato dall'art. 1, lettera a), L.R. 31 agosto 1995, n. 58;"}
+    assert "58" not in RI.act_of(law).note
+    # with a repeal of the law beside it, the note says who did it
+    law["status_note"] = "Il comma 2 \u00e8 stato abrogato dall'art. 1, l.r. 9 gennaio 2001, n. 1. Abrogata dall'art. 3, l.r. 3 marzo 2010, n. 5."
+    assert "3 marzo 2010, n. 5" in RI.act_of(law).note
+
+
+def set_up(monkeypatch):
+    """What the runs of the regions set in the tools of the state laws, without a model."""
+    for name in ("HREF_HOOK", "ACT_HOOK", "lead_in", "other_has", "historical", "TAG_COMMA_HOOK", "NAMES_ACT_HOOK", "comma_of", "check", "clean", "extract", "CITING", "IX"):
+        monkeypatch.setattr(RR.R, name, getattr(RR.R, name))
+    monkeypatch.setattr(RR, "REG", RR.REG)
+    monkeypatch.setattr(RR.stix, "load", lambda: {"acts": {}})
+    monkeypatch.setattr(RR.region_index, "load", lambda: {"acts": {}, "src": {}})
+    monkeypatch.setattr(RR.common, "models", lambda: [])
+    RR.setup()
+
+
+@pytest.mark.parametrize("own, counts", [
+    ("Il presente articolo \u00e8 stato abrogato dall\u2019art. 14, comma 1, lett. a), numero 1), l.r. 29 marzo 2024, n. 16.", True),
+    ("Legge abrogata dalla l.r. n. 7/2023, art. 27", True),
+    ("Regolamento abrogato dal R.R. 5/2021, art.15, comma 7", True),
+    ("Articolo abrogato dall'art. 9, legge regionale 27 agosto 1992, n. 17.", True),
+    ("La l.r. 31/2012, art.10 ha abrogato la presente legge", False),  # the note of the law is read as well
+    ("Abrogato.", False)])
+def test_the_note_on_an_article_counts_where_it_names_an_act_as_the_regions_do(own, counts, monkeypatch):
+    # l.r. Calabria 38/2001, art. 12: the note of the law is cut before the name of the act (#54)
+    set_up(monkeypatch)
+    monkeypatch.setattr(RR.R, "IX", {"acts": {}, "by_dn": {}, "by_kyn": {}, "src": {}})
+    law = RI.stix.Act("legge.regionale", "2001-12-24", "38", "", "repealed", "Legge abrogata dall\u2019art. 14, comma 1, lett. a",
+                      [("", {(12, 0, 0, 0): (True, {}, own, {})}, 1, 0)])
+    assert RR.R.gone_note({"part": 0, "d": (12, 0, 0, 0)}, law) == (own if counts else law.note)
 
 
 # --- the repealing notes ---
@@ -598,6 +1119,191 @@ def test_the_repealing_act_and_its_date(reg, note, date):
 
 
 
+@pytest.mark.parametrize("note, date, act", [
+    # words between the repeal and the act (#66): l.r. Sardegna 24/1987, Lazio 25/1996 and 31/1990, Liguria 28/1976, Puglia 32/1977
+    ("La presente legge \u00e8 stata abrogata, unitamente alle sue successive modifiche ed integrazioni, dall'art. 72, comma 1, lettera g), "
+     "L.R. 7 agosto 2007, n. 5.", "2007-08-07", "5"),
+    ("(2) Legge abrogata a decorrere dalla data del 1 ottobre 2002 per il personale regionale in servizio presso la Giunta regionale e "
+     "dalla data del 15 marzo 2003 per il personale regionale in servizio presso il Consiglio regionale, ai sensi dell'articolo 43 comma 1 "
+     "della legge regionale 18 febbraio 2002 ,n. 6", "2003-03-15", "6"),
+    ("Abrogata, salvo norma transitoria, dall'art. 88 della L.R. 4 settembre 1997, n. 36. Si veda infine l'articolo 2 della legge "
+     "regionale 1 luglio 2024, n. 9, fermi restando gli effetti abrogativi gi\u00e0 prodotti in precedenza.", "1997-09-04", "36"),
+    ("La presente legge \u00e8 stata abrogata (ad eccezione dell'art. 1) dal primo comma dell'art. 23, L.R. 11 marzo 1988, n. 11 e, "
+     "successivamente, dall'allegato B, n. 1), L.R. 13 agosto 1998, n. 28.", "1988-03-11", "11"),
+    # the day the repeal took effect is the one of the regulation, the act that repealed is the law: l.r. Toscana 8/1999
+    ("[Abrogata dalla data di entrata in vigore del d.p.g.r. 24 dicembre 2010, n. 61/R, in base alle disposizioni dell'art. 52 della "
+     "l.r. 5 agosto 2009, n. 51].", "2010-12-24", "51"),
+    # a part, and then the whole law: l.r. Liguria 16/1992, Marche 2/1982
+    ("Legge abrogata parzialmente dall'art. 1, comma 2 lettera a), della L.R. 17 marzo 2000, n. 17 e integralmente dall'art. 2 della "
+     "L.R. 14 maggio 2013, n. 13 .", "2013-05-14", "13"),
+    ("Abrogata, con decorrenza 1 luglio 1993, dall'art. 6, l.r. 2 settembre 1992, n. 38, per la parte riferita alle associazioni dei "
+     "comuni e in seguito totalmente dall'art. 1, l.r. 18 aprile 2001, n. 10.", "2001-04-18", "10"),
+    ("Abrogata implicitamente dall'art. 8, l.r. 24 ottobre 1978, n. 19, che ha abrogato la l.r. 11/1975 ed esplicitamente dall'art. 1, "
+     "l.r. 18 aprile 2001, n. 10.", "2001-04-18", "10"),
+    # another repeal the note tells of as well: l.r. Trentino-Alto Adige 1/1983, Marche 16/1997
+    ("La presente L.R. \u00e8 stata abrogata dall\u2019art. 74 della L.R. 5 marzo 1993, n. 4 ad eccezione dell\u2019art. 8, il quale \u00e8 stato "
+     "successivamente abrogato dall\u2019art. 22, comma 1, lettera d), della L.R. 25 maggio 2012, n. 2", "1993-03-05", "4"),
+    ("Abrogata dall'art. 76, l.r. 11 luglio 2006, n. 9. La presente legge era gi\u00e0 stata abrogata implicitamente dall'art. 26, "
+     "l.r. 6 agosto 1997, n. 53, che oltre ad aver abrogato la l.r. 7 aprile 1988, n. 10, aveva anche soppresso le aziende.", "2006-07-11", "9"),
+    ("Legge abrogata dall'art. 64 della l.p. 8 luglio 1996, n. 4, tranne che per gli articoli 11, 12 e 13, successivamente abrogati "
+     "dall'art. 6 della l.p. 19 febbraio 2002, n. 1.", "1996-07-08", "4"),
+    ("Legge abrogata dall'art. 2 e allegato A, n. 158 della l.p. 13 novembre 1998, n. 15, escluso l'art. 3, gi\u00e0 abrogato dall'art. 24 "
+     "della l.p. 1 febbraio 1993, n. 3.", "1998-11-13", "15"),
+    ("Legge abrogata dall'art. 61 e allegato D, n. 49 della l.p. 29 dicembre 2005, n. 20. La sua precedente abrogazione da parte dell'art. "
+     "26 della l.p. 6 marzo 1998, n. 4 era subordinata a una condizione che non risulta si sia verificata.", "2005-12-29", "20"),
+    ("(2) Legge abrogata dall'articolo 68, comma 1, lettera f) della legge regionale 9 settembre 1996, n. 38. (Le disposizioni "
+     "incompatibili con la legge regionale 14 gennaio 1987, n. 9 erano state gi\u00e0 abrogate dall'articolo 7 della stessa l.r. 9/1987)",
+     "1996-09-09", "38"),
+    # the repeal of the law that repealed this one: l.r. Lazio 25/1986 and 48/1978
+    ("(2) Legge abrogata dall'articolo 10 della legge regionale 9 agosto 1991, n. 35, a sua volta abrogata dall'articolo 30 della legge "
+     "regionale 24 novembre 1997, n. 42", "1991-08-09", "35"),
+    ("(2) Legge abrogata dall'articolo 27 della legge regionale1\u00b0 luglio 1996, n. 25, successivamente abrogata dall'articolo 43, comma "
+     "1, lettera uuuu) della legge regionale 18 febbraio 2002, n. 6", "1996-07-01", "25"),
+    # a second statement that names no act: l.r. Marche 14/1976
+    ("Abrogata dall'art. 28, l.r. 2 aprile 2012, n. 5. Ai sensi delle norme transitorie di cui all'art. 27 della l.r. 5/2012 la presente "
+     "legge \u00e8 abrogata a decorrere dal 1\u00b0 gennaio 2013, inoltre fino all'adozione degli atti continuano ad applicarsi le "
+     "disposizioni legislative abrogate dall'art. 28 della stessa legge", "2012-04-02", "5"),
+    # the act that brings the repeal about, not the one an exception is in: l.r. Lazio 27/1993
+    ("(2) Legge abrogata dalla data di entrata in vigore del regolamento di cui all'articolo 7 della legge regionale 6 dicembre 2004, "
+     "n. 17 , fatto salvo quanto previsto dall'articolo 39, comma 2 della medesima legge regionale.", "2004-12-06", "17"),
+    # l.r. Marche 22/2011, 40/2012 and 19/2013, Puglia 39/1979, r.r. Puglia 2/2003
+    ("Abrogata per il combinato disposto degli artt. 35 e 36, l.r. 30 novembre 2023, n. 19, dall'1 gennaio 2024.", "2023-11-30", "19"),
+    ("poi abrogata dallo art. 15 della l.r. 13 aprile 2015, n. 14.", "2015-04-13", "14"),
+    ("Abrogata dalll'art. 19, l.r. 28 dicembre 2023, n. 25.", "2023-12-28", "25"),
+    ("La presente legge \u00e8 stata abrogata sia dall'art. 18, l.r. 11 febbraio 1988, n. 6 (a decorrere dal 1\u00b0 gennaio 1988) che dal "
+     "primo comma dell'art. 8, l.r. 22 agosto 1989, n. 12.", "1988-02-11", "6"),
+    # a day that is not in the calendar is passed over
+    ("Abrogata, a decorrere dal 31 giugno 2011, dall'art. 3, l.r. 3 marzo 2010, n. 5.", "2010-03-03", "5"),
+    # but the exception named first is no other repeal: l.r. Liguria 16/1978
+    ("Ad esclusione dell'articolo 18, i restati articoli sono stati abrogati, salvo norma transitoria, dalla legge regionale 4 settembre "
+     "1997, n. 36.", "1997-09-04", "36"),
+    # the date after the number, and slips in the name: l.r. Calabria 37/2015, Toscana 14/2007
+    ("Legge abrogata dall\u2019art. 18, comma 2, l.r. n. 16 del 17 settembre 2020 a decorrere dalla data di entrata in vigore del "
+     "regolamento regionale di attuazione n. 1 del 04 gennaio 2021", "2020-09-17", "16"),
+    ("Abrogata con l.r. 11 ottobre 2022, n, 35, art. 7.", "2022-10-11", "35"),
+    # the act before the verb: l.r. Puglia 29/1990
+    ("L'art. 13, della L.R. 12 dicembre 2000, n. 26, ha abrogato la presente legge, con eccezione dell'art. 15. L'art. 15 \u00e8 da "
+     "intendersi abrogato dall' art. 14 della L.R. 11 dicembre 2000, n. 23.", "2000-12-12", "26"),
+    # an apostrophe for the accent: l.r. Marche 13/1985
+    ("Abrogata dall'art. 19, l.r. 17 giugno 2013, n. 13. La presente legge era gia' stata abrogata dall'art. 14, l.r. 9 maggio 1997, "
+     "n. 30; in seguito, pero', la Corte costituzionale ha dichiarato l'illegittimita' costituzionale dell'art. 14, l.r. 30/1997.",
+     "2013-06-17", "13"),
+    # the repeal of one comma, told after the article's: l.r. Puglia 17/1990, art. 8
+    ("Articolo abrogato dal settimo comma, lett. d), dell'art. 2, l.r. 5 agosto 1993, n. 13. Il secondo comma era stato precedentemente "
+     "abrogato, con decorrenza 1\u00b0 luglio 1993, dall'art. 29, l.r. 19 giugno 1993, n. 9.", "1993-08-05", "13"),
+    # l.p. Trento 62/1978, l.r. Lazio 9/1974
+    ("Legge abrogata dall'art. 99 della l.p. 6 giugno 1983, n. 16, eccetto l'art. 28, successivamente abrogato dall'art. 157 della l.p. "
+     "5 settembre 1991, n. 22.", "1983-06-06", "16"),
+    ("abrogata dall'art. 19 della legge regionale 27 settembre 1978, n. 65, a sua volta abrogata dall'art. 43 della legge regionale 7 "
+     "settembre 1987, n. 51, anche quest'ultima abrogata dall'art. 33 della legge regionale 19 febbraio 1998, n. 7.", "1978-09-27", "65"),
+    # of two repeals of the whole law the first one counts: l.r. Liguria 29/1985
+    ("Abrogata dalla legge regionale 4 settembre 1997, n. 36 salvo norma transitoria e successivamente abrogata, salvo norma transitoria, "
+     "dalla legge regionale 2 aprile 2015, n. 11.", "1997-09-04", "36")])
+def test_the_repealing_act_with_other_words_before_it(reg, monkeypatch, note, date, act):
+    day = {"2003-03-15": "2002-02-18", "2010-12-24": "2009-08-05"}.get(date, date)
+    key = f"legge.regionale.toscana:{day};{act}"
+    # every act the note names is one the model has: the note alone tells which of them repealed
+    named = [m.groups() for m in RF._REG_LAW.finditer(note)] + [(*m.groups()[1:], m.group(1)) for m in RF._REG_NUM_DATE.finditer(note)]
+    for one, number in {(RF.common.date_it(*g[:3]), g[3]) for g in named} | {(day, act)}:
+        monkeypatch.setitem(RR.REG["dn"], ("toscana", one, number), f"legge.regionale.toscana:{one};{number}")
+    assert RF.repealer(note)[:2] == (key, date)
+
+
+@pytest.mark.parametrize("note, date, act", [
+    # l.r. Campania 17/1991 and Basilicata 5/1979: the words between the repeal and the act are not what the index cuts off
+    ("Avvertenze: la presente legge, pubblicata nel Bollettino Ufficiale della Regione n. 47 del 18 novembre 1991, \u00e8 stata abrogata per "
+     "effetto dall'articolo 60, comma 1, lettera a), della Legge Regionale 23 ottobre 2007, n. 11: \"Legge per la dignit\u00e0 e la "
+     "cittadinanza sociale\" che ha disposto l'abrogazione della citata Legge Regionale 18 ottobre 1989, n. 21. Testo abrogato PDF",
+     "2007-10-23", "11"),
+    ("la presente legge \u00e8 stata abrogata, unitamente alle sue successive modificazioni, dall'art. 6, L.R. 4 gennaio 2002, n. 7, e "
+     "successivamente dall'art. 20, L.R. 29 ottobre 2002, n. 38 il quale ha in pari tempo abrogato la suddetta L.R. n. 7/2002.",
+     "2002-01-04", "7"),
+    # l.r. Marche 10/1996: "che ha abrogato" is of the repealing act
+    ("Abrogata implicitamente dall'art. 28, l.r. 4 giugno 1996, n. 18, che ha abrogato, dalla data di costituzione del coordinamento "
+     "regionale e dei coordinamenti provinciali di cui agli artt. 2 e 4 della predetta l.r. 18/1996, la l.r. 12 maggio 1982, n. 18.",
+     "1996-06-04", "18")])
+def test_the_part_of_a_note_the_index_keeps_has_the_repealing_act(reg, monkeypatch, note, date, act):
+    for one, number in (("2007-10-23", "11"), ("2002-01-04", "7"), ("2002-10-29", "38"), ("1996-06-04", "18"), ("1982-05-12", "18")):
+        monkeypatch.setitem(RR.REG["dn"], ("toscana", one, number), f"legge.regionale.toscana:{one};{number}")
+    assert RF.repealer(RI.repeal_part(note)[:160])[:2] == (f"legge.regionale.toscana:{date};{act}", date)
+
+
+def test_the_citing_law_that_repealed_with_another_is_one_of_the_two(reg, monkeypatch):
+    # l.r. Puglia 12/1989 repeals l.r. 39/1979 in article 8 and names it in article 9; l.r. 6/1988 had repealed it before
+    monkeypatch.setitem(RR.REG["dn"], ("puglia", "1988-02-11", "6"), "legge.regionale.puglia:1988-02-11;6")
+    citing, target = "legge.regionale.puglia:1989-08-22;12", "legge.regionale.puglia:1979-06-29;39"
+    monkeypatch.setattr(RF, "OWN_BY_CITING", {citing: [(citing, target, None, "art_8", "com1")]})
+    monkeypatch.setattr(RF.F, "REPEALER_HOOK", RF.repealer)
+    f = {"citing": citing, "target": target, "d": None, "art_e": "art_9", "comma_e": "com1",
+         "detail": "La presente legge \u00e8 stata abrogata sia dall'art. 18, l.r. 11 febbraio 1988, n. 6 (a decorrere dal 1\u00b0 gennaio 1988) che "
+                   "dal primo comma dell'art. 8, l.r. 22 agosto 1989, n. 12."}
+    assert RF.F.repealer(f["detail"])[0] == "legge.regionale.puglia:1988-02-11;6" and RF.own_clause(f)
+    assert not RF.own_clause(dict(f, detail="La presente legge \u00e8 stata abrogata dall'art. 18, l.r. 11 febbraio 1988, n. 6."))
+    # l.r. Liguria 11/2015, art. 82, repeals l.r. 29/1985, which l.r. 36/1997 had repealed: the row is on the repeal itself
+    citing = "legge.regionale.liguria:2015-04-02;11"
+    for day, number in (("1997-09-04", "36"), ("2015-04-02", "11")):
+        monkeypatch.setitem(RR.REG["dn"], ("liguria", day, number), f"legge.regionale.liguria:{day};{number}")
+    f = {"citing": citing, "target": "legge.regionale.liguria:1985-05-02;29", "d": None, "art_e": "art82", "comma_e": "art82-cla1",
+         "detail": "Abrogata dalla legge regionale 4 settembre 1997, n. 36 salvo norma transitoria e successivamente abrogata, salvo norma "
+                   "transitoria, dalla legge regionale 2 aprile 2015, n. 11."}
+    assert RF.F.repealer(f["detail"])[0] == "legge.regionale.liguria:1997-09-04;36" and RF.own_clause(f)
+    assert not RF.own_clause(dict(f, citing="legge.regionale.liguria:2016-01-01;1"))
+
+
+@pytest.mark.parametrize("note", [
+    # l.r. Toscana 29/1996: the decree the words name is on the register; l.r. Puglia 33/2001: the note names no act for the law
+    "La presente legge \u00e8 abrogata a decorrere dal 23 novembre 2021, in base al decreto direttoriale del Ministero del lavoro e delle "
+    "politiche sociali n. 561 del 26 ottobre 2021 che ha reso operativo, ai sensi dell'art. 53 del d.lgs. 117/2017, il Registro unico "
+    "nazionale del Terzo settore, vedi l.r. 22 luglio 2020, n. 65, art. 21.",
+    "Legge da ritenersi implicitamente abrogata. L\u2019art. 5 del titolo II della l.r. 18/74, al quale la presente legge fa riferimento, "
+    "\u00e8 stato abrogato dalla l.r. 7/97, art. 34",
+    # r.r. Puglia 2/2001: the act named first is the one that was repealed
+    "Il presente regolamento risulta implicitamente abrogato per effetto dell\u2019abrogazione della l.r. 4 agosto 1999, n. 24 disposta dal "
+    "comma 5 dell\u2019art. 28 della l.r. 11/2003, \u201cNuova disciplina del commercio\u201d"])
+def test_a_note_that_names_another_act_gives_no_repealing_act(reg, monkeypatch, note):
+    monkeypatch.setitem(RR.REG["dn"], ("puglia", "1999-08-04", "24"), "legge.regionale.puglia:1999-08-04;24")
+    monkeypatch.setitem(RR.REG["yn"], ("puglia", "1997", "7"), ["legge.regionale.puglia:1997-02-04;7"])
+    monkeypatch.setattr(RF.F.refs, "IX", {"acts": {"legge.regionale.puglia:1997-02-04;7": types.SimpleNamespace(date="1997-02-04"),
+                                                   "decreto.legislativo:2017-07-03;117": types.SimpleNamespace(date="2017-07-03")},
+                                          "year_num": {("decreto.legislativo", "2017", "117"): ["decreto.legislativo:2017-07-03;117"]}}, raising=False)
+    monkeypatch.setattr(RF, "NOTE_REGION", {note: "puglia"})
+    assert (RF.repealer(note) or (None,))[0] is None
+
+
+@pytest.mark.parametrize("note, key, later", [
+    # r.r. Puglia 5/2020, art. 10, and l.r. Puglia 1/2002, art. 14
+    ("Comma abrogato dal R.R. 17/2020, la quale a sua volta \u00e8 stato abrogato dal R.R. 6/2021 art.5,comma 1",
+     "regolamento.regionale.puglia:2020-09-21;17", "regolamento.regionale.puglia:2021-07-02;6"),
+    ("\u00e8 stata abrogata dalla l.r. 67/2018, art. 113, comma 1. L'art. 113 della l.r. 67/2018 \u00e8 stato, a sua volta , abrogato dalla "
+     "l.r. 52/2019, art. 25.", "legge.regionale.puglia:2018-12-28;67", "legge.regionale.puglia:2019-11-30;52")])
+def test_the_repeal_of_the_act_that_repealed_is_another_repeal(reg, monkeypatch, note, key, later):
+    acts = [re.match(r"(\w+)\.regionale\.puglia:([\d-]+);(\d+)", k).groups() for k in (key, later)]
+    monkeypatch.setattr(RR, "REG", {"acts": dict.fromkeys((key, later)), "dn": {("puglia", day, n): k for k, (_, day, n) in zip((key, later), acts)},
+                                    "yn": {("puglia", day[:4], n): [k] for k, (_, day, n) in zip((key, later), acts)}})
+    monkeypatch.setattr(RF.F.refs, "IX", {"acts": {k: types.SimpleNamespace(date=day) for k, (_, day, _n) in zip((key, later), acts)}}, raising=False)
+    monkeypatch.setattr(RF, "_REGULATIONS", {})
+    monkeypatch.setattr(RF, "NOTE_REGION", {note: "puglia"})
+    assert RF.repealer(note)[:2] == (key, acts[0][1])
+
+
+def test_a_law_of_another_region_does_not_repeal(reg, monkeypatch):
+    # l.r. Umbria 58/1979, "legge Regione Umbria 18 febbraio 2010, n. 4": of that day and number the model has a law of the Abruzzo (#66)
+    note = "Abrogazione da: Articolo 2 Comma 1 legge Regione Umbria 18 febbraio 2010, n. 4"
+    monkeypatch.setitem(RR.REG["dn"], ("abruzzo", "2010-02-18", "4"), "legge.regionale.abruzzo:2010-02-18;4")
+    monkeypatch.setattr(RF, "NOTE_REGION", {note: "umbria"})
+    assert RF.repealer(note) == (None, "2010-02-18", False)
+    # the Provinces of Trento and Bolzano stand apart in the model, and are repealed by the Region's laws and by their own
+    monkeypatch.setattr(RF, "NOTE_REGION", {"Legge abrogata dall'art. 9 della l.p. 29 agosto 1988, n. 28": "trentino.alto.adige"})
+    assert RF.repealer("Legge abrogata dall'art. 9 della l.p. 29 agosto 1988, n. 28")[0] == "legge.provinciale.provincia.trento:1988-08-29;28"
+    # two laws of the day and number, the Region's and the Province's: the note's own
+    note = "Legge abrogata dall'art. 24 della l.p. 16 febbraio 2015, n. 2."
+    for region, key in (("trentino.alto.adige", "legge.regionale.trentino.alto.adige:2015-02-16;2"),
+                        ("provincia.trento", "legge.provinciale.provincia.trento:2015-02-16;2")):
+        monkeypatch.setitem(RR.REG["dn"], (region, "2015-02-16", "2"), key)
+    monkeypatch.setattr(RF, "NOTE_REGION", {note: "provincia.trento"})
+    assert RF.repealer(note)[0] == "legge.provinciale.provincia.trento:2015-02-16;2"
+
+
 def test_the_repealer_by_number_and_year_and_the_nearest_named(reg, monkeypatch):
     import types
     k = "legge.regionale.puglia:1998-04-02;28"
@@ -607,6 +1313,78 @@ def test_the_repealer_by_number_and_year_and_the_nearest_named(reg, monkeypatch)
                "l.r. 23 novembre 2011, n. 22, le disposizioni")
     monkeypatch.setattr(RF, "NOTE_REGION", {piemonte: "puglia", nearest: "puglia"})
     assert RF.repealer(piemonte)[0] == k and RF.repealer(nearest)[0] == k
+
+@pytest.mark.parametrize("note, key, date", [
+    # "soppresso" for "abrogato": Basilicata 11/1997, Toscana 38/2004, Trentino-Alto Adige 1/2005, Puglia 22/2006
+    ("Articolo soppresso dall'art. 13, comma 2, L.R. 14 luglio 2006, n. 11;", "legge.regionale.basilicata:2006-07-14;11", ""),
+    ("Comma soppresso con l.r. 3 giugno 2008, n. 33, art. 32.", "legge.regionale.toscana:2008-06-03;33", ""),
+    ("Articolo introdotto dall\u2019art. 4, comma 12 della l.r. 23 maggio 2008, n. 3, modificato dall\u2019art. 1, comma 1 della l.r. 11 dicembre "
+     "2009, n. 9 (legge finanziaria) e, successivamente, soppresso dall\u2019art. 2, comma 5 della l.r. 14 dicembre 2011, n. 8.",
+     "legge.regionale.trentino.alto.adige:2011-12-14;8", ""),
+    ("Articolo soppresso dalla l.r. 39/2006, art. 15", "legge.regionale.puglia:2006-12-28;39", ""),
+    # slips and rarer words: Lazio 84/1990, Basilicata 7/2003, Puglia 37/1974, Basilicata 13/1974, Toscana 59/1974, Calabria 18/1996
+    ("Articolo abrogato dall'art. 27, comma 1, della legge regionale 1^ luglio 1996, n. 25.", "legge.regionale.lazio:1996-07-01;25", ""),
+    ("e successivamente abrogato dall\u2019art. 38, comma 2, L.R 15 dicembre 2021, n. 59;", "legge.regionale.basilicata:2021-12-15;59", ""),
+    ("Legge abrogata dalla l.r 65/79, art. 16", "legge.regionale.puglia:1979-10-23;65", ""),
+    ("Legge abrogata dall'articolo 28 della L.R. n. 27 dell\u2019 11 agosto 2015.", "legge.regionale.basilicata:2015-08-11;27", ""),
+    ("[Abrogata con l.r. n. 41 del 1994, art. 19]", "legge.regionale.toscana:1994-05-30;41", ""),
+    ("articolo abrogato tacitamente dall\u2019art. 12 della L.R. 30 gennaio 2001, n. 4", "legge.regionale.calabria:2001-01-30;4", ""),
+    # Sardegna 11/1988, Calabria 10/1998; Toscana 45/1997, with the day it took effect
+    ("Articolo abrogato per effetto della lettera d) del comma 1 dell'art. 40, L.R. 8 agosto 2006, n. 13, a decorrere dalla data di entrata "
+     "in vigore della legge finanziaria regionale per l'anno 2007", "legge.regionale.sardegna:2006-08-08;13", ""),
+    ("Comma precedentemente abrogato per effetto del comma 15 dell'art. 3, l.r. 21 agosto 2006, n. 7", "legge.regionale.calabria:2006-08-21;7", ""),
+    ("Articolo abrogato, a decorrere dal 1\u00b0 gennaio 2026, con l.r. 8 agosto 2025, n. 45 , art. 26.", "legge.regionale.toscana:2025-08-08;45",
+     "2026-01-01"),
+    # a date without a blank beside its month: Puglia 45/1975, Sardegna 10/1993, Toscana 48/1993, Trentino-Alto Adige 22/2015
+    ("Art. abrogato dalla l.r. 11gennaio 1994, n. 3 , art. 7", "legge.regionale.puglia:1994-01-11;3", ""),
+    ("Legge abrogata dall'art. 24, comma 1, legge regionale 29 gennaio1994, n. 2.", "legge.regionale.sardegna:1994-01-29;2", ""),
+    ("Abrogata con R. 1dicembre 1998, n. 89, art. 18", "legge.regionale.toscana:1998-12-01;89", ""),
+    ("Articolo abrogato dall\u2019art. 337, comma 1, della l.r. 3 maggio2018, n. 2.", "legge.regionale.trentino.alto.adige:2018-05-03;2", ""),
+    # a date in figures: Basilicata 39/1981, 29/1988
+    ("legge totalmente abrogata dall'articolo 3 della L.R. n. 16 del 7-09-1992, unitamente alla L.R. 14 agosto 1984, n. 24.",
+     "legge.regionale.basilicata:1992-09-07;16", ""),
+    ("legge totalmente abrogata dall\u2019art. 30 della L.R. 30.7.1996, n. 34;", "legge.regionale.basilicata:1996-07-30;34", ""),
+    # but not the law that made what was repealed with it: Basilicata 51/1981
+    ("legge totalmente abrogata, unitamente allo Statuto approvato con L.R. 23 gennaio 1975, n. 16, dall\u2019art. 39, L.R. 17 febbraio 1993, n. 9.",
+     "legge.regionale.basilicata:1993-02-17;9", ""),
+    # a regulation: Campania r.r. 4/2010, Umbria 23/1999, Liguria r.r. 5/2007, Marche r.r. 8/2003, Puglia r.r. 1/1988, 14/2005, 2/2006,
+    # 5/2021, 10/2011, 9/2012, 3/2015, 1/2002
+    ("Articolo abrogato dall'articolo 22, comma 1 del regolamento regionale 27 luglio 2020, n. 9.", "regolamento.regionale.campania:2020-07-27;9", ""),
+    ("Abrogazione da: Articolo 10 Comma 1 regolamento Regione Umbria 31 marzo 2021, n. 3", "regolamento.regionale.umbria:2021-03-31;3", ""),
+    ("Abrogato dall' art. 50 del R.R. 30 gennaio 2009, n. 2 .", "regolamento.regionale.liguria:2009-01-30;2", ""),
+    ("Abrogato dall'art. 13, r.r. 28 febbraio 2005, n. 1.", "regolamento.regionale.marche:2005-02-28;1", ""),
+    ("Il presente provvedimento \u00e8 stato abrogato dall\u2019art. 13, comma 2, Reg. reg. 12 dicembre 2011, n. 26, decorsi sessanta giorni",
+     "regolamento.regionale.puglia:2011-12-12;26", ""),
+    ("Il presente regolamento \u00e8 stato abrogato dall'art. 17, Reg. 18 dicembre 2007, n. 28.", "regolamento.regionale.puglia:2007-12-18;28", ""),
+    ("Il presente regolamento \u00e8 stato abrogato dall'art. 8, Reg. 15 marzo 2007, n. 7. Vedi l'art.11 della l.r. 11 maggio 2001, n. 13",
+     "regolamento.regionale.puglia:2007-03-15;7", ""),
+    ("Regolamento abrogato dal Reg.Reg. 11/2019, art 41, comma 1.", "regolamento.regionale.puglia:2019-03-28;11", ""),
+    ("Articolo soppresso dall'art. 1 del RR 5/2025", "regolamento.regionale.puglia:2025-07-21;5", ""),
+    ("Regolamento abrogato dal R.R. n.7/2018, art. 19.", "regolamento.regionale.puglia:2018-06-22;7", ""),
+    ("Il presente regolamento \u00e8 stato abrogato dal regolamento regionale n. 15/2014, art. 16.", "regolamento.regionale.puglia:2014-08-01;15", ""),
+    ("Regolamento abrogato dall'art.14, comma 1, del R.R. 7/2024.", "regolamento.regionale.puglia:2024-09-06;7", ""),
+    ("e nuovamente abrogato dal regolamento regionale n. 19 del 13 ottobre 2017", "regolamento.regionale.puglia:2017-10-13;19", "")])
+def test_the_ways_to_write_the_repealing_act(reg, monkeypatch, note, key, date):
+    region, day, number = re.match(r"\w+\.regionale\.([^:]+):([\d-]+);(\d+)", key).groups()
+    # a law and a regulation of the same day and number: the words tell which
+    law, regulation = (f"{kind}.regionale.{region}:{day};{number}" for kind in ("legge", "regolamento"))
+    monkeypatch.setattr(RR, "REG", {"acts": {law: None, regulation: None}, "dn": {(region, day, number): law}, "yn": {(region, day[:4], number): [law]}})
+    monkeypatch.setattr(RF.F.refs, "IX", {"acts": {k: types.SimpleNamespace(date=day) for k in (law, regulation)}}, raising=False)
+    monkeypatch.setattr(RF, "_REGULATIONS", {})
+    monkeypatch.setattr(RF, "NOTE_REGION", {note: region})
+    assert RF.repealer(note)[:2] == (key, date or day)
+    # the index keeps a part of a long note, and that part leads to the same act
+    assert re.search("abroga|soppress", RI.repeal_part("x" * 150 + ". " + note)[:60], re.I)
+
+
+def test_a_regulation_that_is_not_in_the_index_gives_its_day(reg, monkeypatch):
+    note = "Regolamento abrogato dall'art. 66 del R.R. 29 giugno 1999, n. 1."
+    law, other = "legge.regionale.liguria:1999-06-29;1", "regolamento.regionale.liguria:1999-02-11;1"
+    monkeypatch.setattr(RR, "REG", {"acts": {law: None, other: None}, "dn": {("liguria", "1999-06-29", "1"): law}, "yn": {("liguria", "1999", "1"): [law]}})
+    monkeypatch.setattr(RF, "_REGULATIONS", {})
+    monkeypatch.setattr(RF, "NOTE_REGION", {note: "liguria"})
+    assert RF.repealer(note) == (None, "1999-06-29", False)
+
 
 def test_trento_repealers_by_decree_by_name_and_with_the_slip(reg, monkeypatch):
     import types
@@ -638,12 +1416,91 @@ def test_an_annex_the_act_repeals_is_a_list_not_citing_text():
     assert RR.in_listed_annex(ctx)
     ctx.art = a["parts"][2]["articles"][0]
     assert not RR.in_listed_annex(ctx)  # an annex the articles do not repeal
+    # Marche prints its annexes in one part, each under its own heading
+    b = {"key": "one part", "parts": [a["parts"][0], {"name": "Allegati", "articles": [
+        {"c": [{"t": "Allegato A Elenco delle disposizioni abrogate dalla presente legge"}, {"t": "l.r. 13 aprile 1973, n. 7"}]},
+        {"c": [{"t": "Allegato E Tabella dei contributi"}]}]}]}
+    assert [RR.in_listed_annex(types.SimpleNamespace(act=b, art=x)) for x in b["parts"][1]["articles"]] == [True, False]
     a = act("Nell'ordinamento della Provincia non trovano più applicazione le leggi regionali indicate nell'allegato B della presente legge.", "Allegato B")
     assert RR.listed_annexes(a) == {"allegato b"}
     assert RR.listed_annexes(act("Sono o restano abrogate le disposizioni provinciali incluse nell'allegato A.")) == {"allegato a"}
     # another act's annex, or an annex named without a repeal, is not the act's list
     assert not RR.listed_annexes(act("Sono abrogati i commi indicati nell'allegato B della legge regionale 5/2000."))
     assert not RR.listed_annexes(act("I contributi sono concessi ai soggetti indicati nell'allegato A della presente legge."))
+    assert not RR.listed_annexes(act("In particolare: a) sono abrogati gli articoli 3 e 4; b) i contributi sono concessi ai soggetti indicati nell'allegato A."))
+    # what stands before the colon holds for each letter (Trento 2006/5)
+    assert RR.listed_annexes(act("Sono o restano abrogate le disposizioni di legge provinciale: a) elencate nell'allegato A, a decorrere dalla data di entrata in "
+                                 "vigore di questa legge; b) elencate nell'allegato B, a decorrere dalla data individuata dai regolamenti previsti da questa "
+                                 "legge; c) le ulteriori disposizioni incompatibili con quanto previsto da questa legge, individuate con regolamento.")
+                             ) == {"allegato a", "allegato b"}
+    assert not RR.listed_annexes(act("È abrogato l'articolo 3; sono ammessi: a) i comuni; b) i soggetti indicati nell'allegato A."))
+
+
+def test_a_title_in_the_list_of_what_an_act_repeals_is_named_by_the_list():
+    # Campania 2012/29: the titles of the laws it repeals, some of which amended others
+    t = "Modifica alla L.R. 20 marzo 1982, n. 13."
+    a = {"key": "titles", "parts": [{"name": "", "articles": [{"c": [{"t": "Sono o restano abrogate le leggi regionali riportate nell'allegato A."}]}]},
+                                    {"name": "ALLEGATO A", "articles": [{"c": [{"t": t}]}]}]}
+    ctx = types.SimpleNamespace(act=a, art=a["parts"][1]["articles"][0], mod_dests=set(), key=a["key"])
+    assert RR.historical({"item": (14, 39), "span": (14, 39)}, t, {}, ctx) == "repeal list annex"
+
+
+def test_a_table_of_the_bodies_an_act_suppresses_is_a_list_too():
+    def act(sentence, *annexes):
+        return {"key": sentence, "parts": [{"name": "", "articles": [{"c": [{"t": sentence}]}]}]
+                + [{"name": n, "articles": [{"c": [{"t": "a) Commissione di cui all'articolo 22 della legge provinciale 19 luglio 1990, n. 23;"}]}]}
+                   for n in annexes]}
+
+    def listed(a):
+        return [p["name"] for p in a["parts"][1:] for x in p["articles"] if RR.in_listed_annex(types.SimpleNamespace(act=a, art=x))]
+    # Trento 1995/1 and 1996/1
+    assert listed(act("Al fine di contribuire allo snellimento delle procedure ed al contenimento delle spese correnti sono soppressi gli organi "
+                      "collegiali elencati nell'allegata tabella B.", "Tabella A", "Tabella B (art. 50, comma 1)", "Tabella C")) == ["Tabella B (art. 50, comma 1)"]
+    # the bodies the table does not name are suppressed (regulation 2004/11 of the Marche), or the fees (Lazio 2013/2)
+    assert not listed(act("Gli organismi collegiali regionali non compresi nella tabella A di cui all’articolo 2 sono soppressi.", "Tabella A"))
+    assert not listed(act("Gli organismi collegiali regionali non indicati nella tabella A sono soppressi.", "Tabella A"))
+    assert not listed(act("Le TCR di cui all’articolo 3 della l. 281/1970 non espressamente indicate nella tabella A allegata alla presente legge sono "
+                          "soppresse.", "Tabella A"))
+    # Piemonte 1978/63
+    assert not listed(act("Sono soppressi gli stanziamenti in termini di competenza dei capitoli elencati nell'allegato A/1 della presente legge.", "Allegato A"))
+
+
+@pytest.mark.parametrize("t", [
+    # the table gives the act's own articles their money (Trento 2010/16, 2010/17 and 2011/9)
+    "Per i fini degli articoli indicati nella tabella A le relative spese sono poste a carico degli stanziamenti e delle autorizzazioni di spesa "
+    "disposte per i fini delle disposizioni abrogate da questa legge.",
+    # words taken out of another law (Liguria 2020/1)
+    "Al comma 1 dell'articolo 5 della l.r. 32/2012 e successive modificazioni e integrazioni le parole: “nei casi indicati nell’Allegato A” sono soppresse.",
+    # an entry of another act's tables (regulation 1999/185 of Friuli-Venezia Giulia)
+    "E' soppressa la voce \"tintura di iodio\" contenuta nelle tabelle B e C di cui all'art. 5 del regolamento.",
+    # a table of another law (Sicilia 2009/6)
+    "Sono abrogate tutte le norme autorizzative di spesa relativi agli interventi riportati nella tabella H' allegata alla legge regionale 6 febbraio 2008, n. 1.",
+    # other forms of the same
+    "Sono abrogate le disposizioni indicate negli allegati A e B della legge regionale 5/2000.",
+    "Sono abrogate le disposizioni indicate nell'allegato A/1 della legge regionale 5/2000.",
+    "Sono abrogate le disposizioni indicate nell'allegato A dell'articolo 5 della legge regionale 5/2000.",
+    # the annex names what stays
+    "Non sono abrogate le leggi indicate nell'allegato A.",
+    "Sono abrogate tutte le leggi regionali di finanziamento, ad eccezione di quelle indicate nell'allegato A.",
+    "Sono soppressi gli organi collegiali diversi da quelli elencati nella tabella A.",
+])
+def test_an_annex_named_beside_a_repeal_is_no_list(t):
+    assert not RR.listed_annexes({"key": t, "parts": [{"name": "", "articles": [{"c": [{"t": t}]}]}]})
+
+
+@pytest.mark.parametrize("name, words", [
+    ("Allegato", "Le leggi riportate nell'allegato elenco sono espressamente abrogate e raccolte in un unico volume."),  # Campania 2005/21
+    ("Allegati", "Sono o restano abrogate le disposizioni normative indicate nell'allegato alla presente deliberazione."),  # Marche 2001/10
+    ("Allegato", "Sono o restano abrogate le disposizioni indicate nell'allegato a questa legge."),
+])
+def test_the_only_annex_of_an_act_needs_no_letter(name, words):
+    main = {"name": "", "articles": [{"c": [{"t": words}]}]}
+    rows = {"c": [{"t": "1972 Legge regionale 30 novembre 1972, n. 9: Norme per l'esercizio delle funzioni amministrative"}]}
+    a = {"key": "one annex", "parts": [main, {"name": name, "articles": [rows]}]}
+    assert RR.in_listed_annex(types.SimpleNamespace(act=a, art=rows))
+    # of two annexes the words do not say which
+    b = {"key": "two annexes", "parts": a["parts"] + [{"name": "Allegato B", "articles": [{"c": [{"t": "Contributi"}]}]}]}
+    assert not RR.in_listed_annex(types.SimpleNamespace(act=b, art=rows))
 
 
 def test_sardegna_brackets_and_notes_say_what_is_repealed():
@@ -741,7 +1598,7 @@ def test_the_state_modules_are_untouched_by_the_regional_imports():
     import refs
     import verdicts
     assert gen_lean.LIB == "StateGen" and verdicts.RESULTS.endswith(os.path.join("results", "state"))
-    assert refs.HREF_HOOK is None and refs.ACT_HOOK is None and refs.TAG_COMMA_HOOK is None
+    assert refs.HREF_HOOK is None and refs.ACT_HOOK is None and refs.TAG_COMMA_HOOK is None and refs.NAMES_ACT_HOOK is None
     assert refs.CITING == ("live", "repeal-listed")
 
 
@@ -753,6 +1610,85 @@ def test_a_provinces_legge_regionale_is_a_law_of_trentino_alto_adige(monkeypatch
     ctx = types.SimpleNamespace(key="legge.provinciale.provincia.trento:1983-04-29;12")
     assert RR.act_hook("legge regionale 26 aprile 1972, n. 10, con esclusione", 0, ctx, 0)[0] == taa
     assert RR.act_hook("legge provinciale 12 agosto 1972, n. 10, con esclusione", 0, ctx, 0)[0] == own
+
+
+def test_the_same_regional_law_is_the_last_one_named():
+    law = "legge.regionale.toscana:1999-01-01;3"
+    named = types.SimpleNamespace(key="legge.regionale.toscana:2004-12-06;17",
+                                  mentions=[(0, 10, law, "legge.regionale"), (0, 40, "legge:1990-08-07;241", "legge")])
+    assert RR.act_hook("della medesima legge regionale.", 0, named, 1)[0] == law
+    assert RR.act_hook("della medesima legge regionale.", 0, types.SimpleNamespace(key=named.key, mentions=[]), 1)[0] == RR.R.UNRES
+
+
+def test_an_article_with_two_suffixes_written_apart_has_its_number():
+    # l.p. Trento 4/1998, l.r. Toscana 32/2002: "Art. 1 bis 1.10" had no number, and l.r. Sardegna 8/2016 had two
+    # articles 14 ter (#47)
+    arts = [{**_art(1, ["1."]), "n": n, "d": d} for n, d in (("Art. 36 ter", [36, 3, 0, 0]), ("Art. 36 ter 1", None), ("Art. 1 bis 1.10", None),
+                                                             ("Art. 14 ter 2", [14, 3, 0, 0]), ("Articolo 33-bis 1.", None), ("Art. 9", [9, 0, 0, 0]),
+                                                             ("25 bis 2", None), ("Art. 6 bis1", None))]
+    assert set(RI.act_of(_act(arts)).parts[0][1]) == {(36, 3, 0, 0), (36, 3, 1, 0), (1, 2, 1, 10), (14, 3, 2, 0), (33, 2, 1, 0), (9, 0, 0, 0),
+                                                 (25, 2, 2, 0), (6, 2, 1, 0)}
+
+
+@pytest.mark.parametrize("t, want", [
+    ("dall'articolo 36 ter 1 della legge provinciale n. 23 del 1990", ["36 ter.1"]),
+    ("dell'articolo 1 bis 1, comma 3, e dell'articolo 1 bis 1.10.", ["1 bis.1", "1 bis.1/10"]),
+    ("gli articoli 6, 6 bis, 6 ter, 6 ter 1, 16 e 18 bis 2 della legge", ["6 ter.1", "18 bis.2"]),
+    ("all'art. 9-bis 1 della legge; l'articolo 82 undecies 1; b)", ["9-bis.1", "82 undecies.1"]),
+    ("ai sensi dell'articolo 35 bis 1. In tali casi; l'art. 416 bis 1 comma 1 c.p.", ["35 bis.1", "416 bis.1"]),
+    # commi, the number of a comma after a heading, lists with a comma left out, "1 comma"
+    ("all'articolo 84, comma 4 bis 1", []), ("articoli 36 ter, 1 e 2", []), ("Art. 68-bis 1. Il servizio per la promozione", []),
+    ("articoli 14, 14 ter, 14 quater 14 quinquies", []), ("artt. 39-39 bis 9 5 1 12 2", []), ("artt. 40, 41 bis 49", []),
+    ("dell'art. 5 bis 1° comma", []), ("dell'art. 5 bis 1 comma", []), ("dell'articolo 5 bis 3/2001", []), ("articoli 7, 8, 8 bis 9, 10", []),
+    ("artt. 8 bis 5 12 14", []), ("gli articoli 14 ter 7 quinquies e 8", []),
+])
+def test_a_citation_of_an_article_with_two_suffixes(t, want):
+    got = common.join_suffixes(t)
+    assert len(got) == len(t)  # the links of the text keep their places
+    assert re.findall(r"\d+[ -]\w+\.\d(?:/\d+)?", got) == want
+
+
+def test_the_regional_reading_finds_an_article_with_two_suffixes(monkeypatch):
+    key = "legge.provinciale.provincia.trento:1990-08-06;23"
+    monkeypatch.setattr(RR.R, "IX", {"acts": {key: None}, "by_dn": {}, "by_kyn": {}})
+    raw = "ai sensi dell'articolo 36 ter 1, comma 2, della legge provinciale n. 23 del 1990"
+    s, t = raw.index("legge"), RR.clean(raw)
+    ctx = RR.R.Ctx({"key": "legge.provinciale.provincia.trento:2006-06-16;3", "date": "2006-06-16"}, 0, {}, set())
+    refs = RR.R.extract(ctx, 0, t, [[s, len(raw), f"={key}||"]])
+    assert [(r["key"], tuple(r["d"]), r["comma"]) for r in refs] == [(key, (36, 3, 1, 0), (2, 1))] and len(t) == len(raw)
+
+
+@pytest.mark.parametrize("raw, cited", [
+    ("di cui agli articoli 61.bis, 77, e 78, comma 7", [([61, 2], None), ([77, 0], None)]),  # r.r. Campania 3/2017, art. 54
+    ("dell'articolo 23, comma 9.ter", [([23, 0], (9, 3))]),  # l.r. Campania 16/2004, art. 23
+    ("ai sensi dell'art. 73, comma 2. bis", [([73, 0], (2, 2))]),
+    ("ai sensi dell'articolo 7. Terminato il lavoro", [([7, 0], None)]),
+])
+def test_a_point_before_the_latin_word_of_a_number(monkeypatch, raw, cited):
+    key = "regolamento.regionale.campania:2017-09-28;3"
+    monkeypatch.setattr(RR.R, "IX", {"acts": {key: None}, "by_dn": {}, "by_kyn": {}})
+    ctx = RR.R.Ctx({"key": key, "date": "2017-09-28"}, 0, {}, set())
+    refs = RR.R.extract(ctx, 0, RR.clean(raw), [])
+    assert [(list(r["d"][:2]), r["comma"]) for r in refs] == cited and len(RR.clean(raw)) == len(raw)
+
+
+@pytest.mark.parametrize("status, articles", [("live", [22, 7]), ("", [22, 12, 7])])
+def test_words_in_square_brackets_cite_nothing_in_a_law_kept_up_to_date(monkeypatch, status, articles):
+    # l.r. Puglia 40/2012, art. 10; a bulletin gives a text as it was made, and strikes nothing
+    key = "legge.regionale.puglia:2012-12-12;40"
+    monkeypatch.setattr(RR.R, "IX", {"acts": {key: None}, "by_dn": {}, "by_kyn": {}})
+    text = "con le risorse di cui all'articolo 22 [o dai proventi di cui all'articolo 12.] e di quelle di cui all'articolo 7"
+    ctx = RR.R.Ctx({"key": key, "date": "2012-12-12", "status": status}, 0, {"n": "Art. 10", "h": "", "c": [{"n": "3.", "t": text}]}, set())
+    assert [r["d"][0] for r in RR.extract(ctx, 0, RR.clean(text), [])] == articles
+
+
+def test_the_runs_of_the_regions_leave_out_the_words_in_square_brackets(monkeypatch):
+    set_up(monkeypatch)
+    monkeypatch.setattr(RR.R, "IX", {"acts": {}, "by_dn": {}, "by_kyn": {}, "src": {}})
+    text = "con le risorse di cui all'articolo 22 [o dai proventi di cui all'articolo 12.] e di quelle di cui all'articolo 7"
+    act = {"key": "legge.regionale.puglia:2012-12-12;40", "date": "2012-12-12", "status": "live"}
+    ctx = RR.R.Ctx(act, 0, {"n": "Art. 10", "h": "", "c": [{"n": "3.", "t": text}]}, set())
+    assert [r["d"][0] for r in RR.R.extract(ctx, 0, RR.R.clean(text), [])] == [22, 7]
 
 
 def test_a_trento_comma_4_bis_1_is_not_comma_4_bis():
@@ -798,6 +1734,46 @@ def test_an_article_of_trento_that_repeals_is_not_a_repealed_one():
     assert comma("Comma 2 abrogato dall'art. 4 della l.p. 3 aprile 1997, n. 7.") == (True, False)
 
 
+def test_what_a_note_of_trento_says_was_repealed():
+    # l.p. 7/1979, art. 81 bis: "Articolo aggiunto dall'art. 19 ... e abrogato dall'art. 39 ..." was read as in force (#62)
+    from regions import trento
+    whole = ["Articolo aggiunto dall'art. 19 della l.p. 30 dicembre 2014, n. 14 e abrogato dall'art. 39 della l.p. 9 dicembre 2015, n. 18.",
+             "Allegato abrogato dall'art. 28 della l.p. 29 dicembre 2017, n. 17.", "Tabella abrogata dall’art. 13 della legge provinciale sulle fonti rinnovabili 2022.",
+             "Articolo aggiunto dall'art. 48 della l.p. 28 marzo 2009, n. 2 (che ha trascurato d'intestare l'articolo; qui s'è corretto) e abrogato dall'art. 84 della l.p. 1 luglio 2011, n. 9.",
+             "Articolo aggiunto dall'art. 2 della l.p. 26 settembre 2014, n. 8, così modificato dall'art. 4 della l.p. 30 dicembre 2015, n. 21, in base al quale è stato successivamente abrogato.",
+             "L'intestazione dell'articolo era stata modificata dall'art. 1 del d.p.p. 28 ottobre 2003, n. 35-156/Leg; successivamente l’articolo è stato abrogato dall’art. 51 della l.p. 4 agosto 2022, n. 10.",
+             "Tranne che per l'art. 5 questa legge è stata abrogata dall'art. 84 e allegato A, n. 58 della l.p. 27 dicembre 2010, n. 27.",
+             "Gli articoli da 1 a 3 e da 5 a 8 sono stati abrogati dall'art. 25, comma 1 della legge sulla promozione turistica provinciale 2020.",
+             "Articolo abrogato ora dall'art. 9 della l.p. 7 novembre 2005, n. 15.", "Quest'articolo è stato, successivamente, abrogato dall'art. 9 della l.p. 7 novembre 2005, n. 15."]
+    others = ["Articolo modificativo dell'art. 10 della l.p. 20 novembre 1987, n. 28, abrogato ora dall'art. 44 della l.p. 10 gennaio 1992, n. 2.",
+              "Il comma 1 modifica l'art. 3 della l.p. 18 giugno 1990, n. 16; il comma 2 è stato abrogato dall'art. 12 della l.p. 7 novembre 2005, n. 15.",
+              "Il comma 1 di quest'articolo è stato abrogato dall'art. 38 della l.p. 13 dicembre 1999, n. 6; il comma 2 modifica l'art. 39 della l.p. 15 marzo 1993, n. 8.",
+              "Articolo modificato dall’art. 25 della l.p. 13 marzo 2024, n. 3, che ne ha abrogato la lettera b) del comma 4.",
+              "Le lettere b) e c) del comma 1 di quest'articolo sono state abrogate dall'art. 2 della l.p. 23 novembre 2004, n. 9.",
+              "Il comma 4 modifica l'art. 8 bis della l.p. 9 aprile 1973, n. 13 (il testo è riportato in quest'ultimo articolo); gli altri commi sono stati abrogati dall'art. 8 della l.p. 15 maggio 2013, n. 9.",
+              "Il primo comma di quest'articolo è stato abrogato dall'art. 8 della l.p. 15 maggio 2013, n. 9.",
+              "ll comma 3 di quest'articolo è stato abrogato dall'art. 8 della l.p. 15 maggio 2013, n. 9.",
+              "I restanti commi di quest'articolo sono stati abrogati dall'art. 8 della l.p. 15 maggio 2013, n. 9.",
+              "Articolo già modificato dal d.p.p. 28 marzo 2014, n. 4-6/Leg - che ne aveva abrogato il comma 10 - e così sostituito dall'art. 3 del d.p.p. 1 agosto 2019, n. 5-19/Leg.",
+              "Articolo così sostituito dall'art. 2 della l.p. 26 settembre 2014, n. 8, abrogata dall'art. 9 della l.p. 7 novembre 2005, n. 15."]
+    for note in whole + others:
+        art = {"n": "Art. 36", "d": [36, 0, 0, 0], "h": "omissis", "c": [], "notes": [note]}
+        trento.settle(art)
+        assert (art.get("x", False), art.get("omissis", False)) == (note in whole, note in others), note
+    # d.p.p. 4-17/Leg of 2020, art. 1
+    art = {"n": "Art. 1", "d": [1, 0, 0, 0], "h": "Misure", "c": [{"n": "3.", "t": "omissis"}, {"n": "4.", "t": "omissis"}, {"n": "6.", "t": "Resta fermo."}],
+           "notes": ["Articolo così modificato dall'art. 18 della l.p. 23 aprile 2021, n. 6 (che ne ha abrogato i commi 4, 5 e 7 dal 3 maggio)."]}
+    trento.settle(art)
+    assert [(c.get("x", False), c.get("omissis", False)) for c in art["c"]] == [(False, True), (True, False), (False, False)]
+    # l.p. 9/2000, art. 26, comma 7 bis, and two commi a note does not name
+    for n, note, gone in [("7 bis.", "Il comma 7 bis è stato aggiunto dall'art. 47 della l.p. 27 dicembre 2011, n. 18 e abrogato dall'art. 13 della l.p. 22 luglio 2015, n. 13.", True),
+                          ("7.", "Il comma 7 bis è stato aggiunto dall'art. 47 della l.p. 27 dicembre 2011, n. 18 e abrogato dall'art. 13 della l.p. 22 luglio 2015, n. 13.", False),
+                          ("5.", "Articolo così modificato dall'art. 18 della l.p. 23 aprile 2021, n. 6 (che ne ha abrogato il comma 5 sexies).", False)]:
+        art = {"n": "Art. 26", "d": [26, 0, 0, 0], "h": "Sanzioni", "c": [{"n": "1.", "t": "Resta fermo."}, {"n": n, "t": "omissis"}], "notes": [note]}
+        trento.settle(art)
+        assert art["c"][1].get("x", False) == gone, (n, note)
+
+
 def test_the_repeal_of_a_long_note_is_not_the_effects_it_kept():
     # l.r. Liguria 28/1976: the note was cut from "abrogativi" on, and with it the law that repealed (#46)
     tail = " Si veda infine l'articolo 2 della legge regionale 1 luglio 2024, n. 9, fermi restando gli effetti abrogativi già prodotti in precedenza."
@@ -805,7 +1781,25 @@ def test_the_repeal_of_a_long_note_is_not_the_effects_it_kept():
     assert RI.repeal_part(once + tail) == once + tail
     twice = "Abrogata, salvo norma transitoria, dalla legge regionale 4 settembre 1997, n. 36 e successivamente "
     again = "abrogata, salvo norma transitoria, dalla legge regionale 2 aprile 2015, n. 11."
-    assert RI.repeal_part(twice + again + tail)[30:] == again + tail  # from the last repeal, with thirty characters before it
+    assert RI.repeal_part(twice + again + tail) == twice + again + tail  # a law goes once: the second repeal hides no first (#66)
+    reworded = "Articolo prima sostituito con l.r. 6 agosto 2001, n. 38, art. 2, poi modificato con l.r. 3 marzo 2010, n. 28, art. 5, ed ora "
+    assert RI.repeal_part(reworded + again + tail)[30:] == again + tail  # from the repeal, with thirty characters before it
+
+
+def test_a_long_note_on_an_annulment_is_kept_from_the_ruling_on():
+    # l.r. Puglia 4/2010 art. 26 and l.r. Lazio 1/1986 art. 8: the words kept told of a suspension, and of what came before
+    before = ("Il comma 1 dell’art. 1 della l.r. 12/2010 così come sostituito dalla l.r.19/2010, art. 9, c. 1 , lett. a) ha disposto la sospensione degli "
+              "effetti del presente articolo, fino all’emanazione della sentenza da parte della Corte costituzionale. ")
+    ruling = "La Corte Costituzionale con sentenza n. 68/2011 ha dichiarato l’illegittimità costituzionale del presente articolo."
+    assert RI.repeal_part(before + ruling) == ruling
+    before = ("L'articolo, già sostituito dall'art. 1 della l.r. 57/1996 e poi modificato dall'art. 27, comma 2, della l.r. 6/1999, è stato poi sostituito "
+              "dall'articolo 8 della legge regionale 27 gennaio 2005, n. 6 ")
+    ruling = "Articolo dichiarato costituzionalmente illegittimo con sentenza della Corte Costituzionale del 31 maggio 2018, n. 113 pubblicata nella Gazzetta ufficiale"
+    assert RI.repeal_part(before + ruling) == ruling
+    # a repeal that the note also tells of comes first, and a short note stays whole
+    gone = "Articolo abrogato dall'art. 3 della legge regionale 2 aprile 2015, n. 11."
+    assert RI.repeal_part(before + ruling + ". " + gone).endswith(gone) and len(RI.repeal_part(before + ruling + ". " + gone)) < 110
+    assert RI.repeal_part("Così sostituito. " + ruling[:90]) == "Così sostituito. " + ruling[:90]
 
 
 def test_the_first_numbered_item_of_a_list_is_of_the_act_the_list_hangs_on(monkeypatch):
@@ -819,3 +1813,28 @@ def test_the_first_numbered_item_of_a_list_is_of_the_act_the_list_hangs_on(monke
     # the title of the law names another: l.r. Toscana 74/2004, art. 14
     t = t.replace("n. 5:", "n. 5(Disciplina delle spese: attuazione della legge 3 marzo 1995, n. 30):")
     assert [RR.lead_in(t, t.index(a), [], ctx, 0)[0] for a in ("articolo 8", "articolo 9")] == [law, law]
+
+
+def test_a_row_of_a_table_names_its_law_by_the_number_before_the_article(monkeypatch):
+    # l.r. Lazio 22/2026, "Legge reg. / ... / 17/2024, art. 24 – ..."; l.r. Lazio 9/2005, "27/98 Art. 38 - ..." (#53)
+    lazio = "legge.regionale.lazio:"
+    monkeypatch.setattr(RR, "REG", {"dn": {}, "yn": {("lazio", "2024", "17"): [lazio + "2024-08-07;17"], ("lazio", "1998", "27"): [lazio + "1998-07-09;27"]}})
+    ctx = RF.F.refs.Ctx({"key": lazio + "2026-09-30;22", "date": "2026-09-30"}, 0, {}, set())
+
+    def of(texts, ci, words):
+        ctx.texts = texts
+        got = RR.lead_in(texts[ci], texts[ci].index(words), [], ctx, ci)
+        return got and (got[0], got[1][0])
+    row, own = "17/2024, art. 24 – Disposizioni relative al compendio immobiliare", (lazio + "2024-08-07;17", "lead-in")
+    assert of(["Missione", "Legge reg.", "2026", row], 3, "art. 24") == own  # each cell a comma of its own
+    assert of(["variazioni:\nTit.\nLegge regionale\n2025\n1\n" + row + "\n+ € 300.000,00"], 0, "art. 24") == own
+    old = ["LR\nCAP.\n2005\n27/98 Art. 38 - Rifiuti solidi urbani\nE32501\n500", "Art. 39 - Discariche dimesse\nE32504",
+           "30/98 Trasporti", "Art. 40 - Taxi", "88/80-47/84 Art. 18 – Acque reflue", "ai sensi dell'art. 7 il fondo"]
+    law = (lazio + "1998-07-09;27", "lead-in")
+    assert of(old, 0, "Art. 38") == of(old, 1, "Art. 39") == law  # the row under it is of the same law
+    assert of(old, 3, "Art. 40") == (RF.F.refs.OUTSIDE, "lead-in")  # a law the index does not hold
+    assert of(old, 4, "Art. 18") == (RF.F.refs.UNRES, "act-before")  # two laws
+    assert of(old, 5, "art. 7") is None  # a sentence: the law's own article
+    # no title says the numbers are of regional laws: the act is another, and it is not known which
+    assert of([row], 0, "art. 24") == (RF.F.refs.UNRES, "act-before")
+    assert of(["Legge reg.", "Art. 2 - Disposizioni finali"], 1, "Art. 2") is None  # no row above

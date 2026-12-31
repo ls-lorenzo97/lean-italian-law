@@ -830,6 +830,14 @@ def test_the_gazettes_notes_are_not_text():
         ("Il decreto e", False), ("AVVERTENZA:\n", True), ("Note all'art", True)]
 
 
+def _own(texts, numbers=None):
+    """What the commi of an article say outside quotation marks, with # for the words in them. The commi are 1., 2. ... if not told."""
+    texts, out = [R.clean(t) for t in texts], []
+    for t, quoted, carried in zip(texts, *R.quotations(texts, numbers or ["%d." % (i + 1) for i in range(len(texts))])):
+        out.append(re.sub("\0+", "#", "".join("\0" if any(a <= i < b for a, b in quoted + carried) else ch for i, ch in enumerate(t))))
+    return out
+
+
 def test_items_under_a_lead_in_and_quoted_replacements_are_not_rules():
     commi = [{"n": "1."}, {"n": ""}, {"n": ""}, {"n": "2."}]
     texts = ["Sono abrogati:", "a) l'articolo 5 della legge 3 marzo 1980, n. 50;",
@@ -840,10 +848,146 @@ def test_items_under_a_lead_in_and_quoted_replacements_are_not_rules():
     texts = ["L'articolo 9 e' sostituito dal seguente: \"Art. 9. - 1. Il fondo e' ripartito.",
              "2. Si applica l'articolo 3, comma 7.", "3. Il decreto e' adottato entro sei mesi.\".",
              "Le spese sono a carico dello Stato."]
-    assert R.replaced_block(texts) == {1, 2}
-    assert R.replaced_block(["L'articolo 9 e' sostituito dal seguente: \"Art. 9. - 1. Il fondo.\".", "2. Altro."]) == set()
+    assert _own(texts, ["1.", "", "", "2."]) == ["L'articolo 9 e' sostituito dal seguente: #", "#", "#.", texts[3]]
+    assert _own(["L'articolo 9 e' sostituito dal seguente: \"Art. 9. - 1. Il fondo.\".", "2. Altro."])[1] == "2. Altro."
     t = "le parole \"((articolo 21))\" sono sostituite"
     assert R.inserted("al comma 1 ((dopo l'articolo 4 della legge n. 50", 20) and not R.inserted(t, 3)
+
+
+def test_a_quotation_that_closes_where_its_comma_ends_is_closed():
+    # l.r. Lazio 2/2003, art. 38, and d.l. 96/2025, art. 5: all the commi after it were read as quoted
+    lead, rule = "Dopo l’articolo 40 della l.r. 53/1998 è inserito il seguente:\n", "I termini di cui all’articolo 8, comma 2, lettera a)"
+    assert _own([lead + '"omissis"', rule]) == [lead + "#", rule]
+    lead = "per l'organizzazione e lo svolgimento dei XIV Giochi paralimpici invernali "
+    assert _own([lead + "«Milano - Cortina 2026»", rule], ["", "1."]) == [lead + "#", rule]
+
+
+def test_a_quotation_goes_on_after_the_quotations_in_it():
+    # l. 146/1994, art. 44: commi 4 and 5 of the new article 14 were read as the law's own
+    lead = "L'articolo 14 della legge 4 luglio 1967, n. 580, e' sostituito dal seguente:\n"
+    assert _own([lead + '"ART. 14. - 1. E\' denominato "pane" il prodotto ottenuto dalla cottura di una pasta.',
+                 'Il prodotto di cui al comma 1 reca la denominazione "pane" completata dalla menzione "parzialmente cotto" o altra.',
+                 'Nel caso di prodotto surgelato, l\'etichetta riporta la menzione "surgelato".',
+                 "Il pane e' messo in vendita in comparti separati.",
+                 "Si applicano le norme stabilite dall'articolo 17 del decreto legislativo 27 gennaio 1992, n. 109\"."]) == [
+        lead + "#", "#", "#", "#", "#."]
+    # l. 296/2006, art. 1 c. 238: one comma
+    t = ('Il comma 59 e\' sostituito dal seguente: "59. Per gli autoveicoli immatricolati come "euro 0" o "euro 1" e\' autorizzata la spesa '
+         'di 50 milioni". Resta fermo quanto previsto dall\'articolo 1.')
+    assert _own([t]) == ["Il comma 59 e' sostituito dal seguente: #. Resta fermo quanto previsto dall'articolo 1."]
+
+
+def test_a_quotation_whose_closing_mark_is_lost_ends_before_a_comma_that_cannot_be_in_it():
+    # d.l. 262/2006, art. 2: comma 90 does not follow the 5 in the quotation
+    lead, rule = "il comma 5 e' sostituito dal seguente:\n", "Dall'attuazione dei commi da 82 a 89 non devono derivare nuovi oneri."
+    texts = [lead + '"5. Il concessionario comunica al concedente le variazioni.\nb) i commi 1, 2 e 6 sono abrogati.', rule]
+    assert _own(texts, ["89.", "90."]) == [lead + "#", rule]
+    assert _own(texts, ["89.", "6."]) == _own(texts, ["89.", "5-bis."]) == [lead + "#", "#"]
+    # l. 296/2006, art. 1: the mark that closes comma 314 stands by itself
+    lead, rule = "il comma 2 e' sostituito dal seguente:\n", "All'articolo 10-ter della legge 23 marzo 1983, n. 77, sono apportate modificazioni."
+    assert _own([lead + "\"2. La lettera e-bis) e' sostituita dalla seguente:\n'e-bis) i contributi versati ai fondi' \".", rule],
+                ["314.", "315."]) == [lead + "#.", rule]
+    # d.l. 133/2014, art. 40, and d.l. 331/1993, art. 36: no comma in the quotation has a number, and the next is the act's own
+    texts = ['le parole "«((, ripartiti)) tra le Regioni" sono ((soppresse))', "il limite di cui all'articolo 3, comma 17, e' incrementato."]
+    assert _own(texts, ["3.", "4."]) == ["le parole # sono   soppresse  ", texts[1]]
+    lead, rule = "i numeri 24) e 25) sono sostituiti dai seguenti:\n", "Nella tabella A, parte seconda, e' aggiunto il seguente numero."
+    assert _own([lead + '"24) beni, escluse le materie prime;\n25) case', rule], ["2.", "2-bis."]) == [lead + "#", rule]
+
+
+def test_a_quotation_that_never_closes_holds_the_commi_that_can_be_in_it():
+    # d.m. 174/2008, art. 2: the article is one comma, and article 9-bis of the other decree is not closed
+    lead = "L'articolo 9-bis e' sostituito dal seguente:\n"
+    assert _own([lead + "«1. I materiali ed oggetti di cui all'articolo 9 non devono cedere i loro costituenti.",
+                 "Il limite di cui al comma 1 e' pari a 10 mg.", "I limiti di cui al comma 2 si applicano anche alle sostanze."]) == [
+        lead + "#", "#", "#"]
+    # d.P.R. 385/1970, art. 1: a mark lost among others in the same comma
+    t = ("il \"Piccolo ospedale civico Domenico Filomusi di Tocco Casauria, e' stato classificato \"Infermeria\", ai sensi del regio decreto 30 "
+         "settembre 1938, n. 1631;\nVisto l'articolo 5")
+    assert _own([t, "Altro."], ["", ""]) == ["il #, ai sensi del regio decreto 30 settembre 1938, n. 1631;\nVisto l'articolo 5", "Altro."]
+
+
+def test_a_mark_with_a_space_on_both_sides_opens_or_closes():
+    # l.r. Lazio 77/1979, art. 3: the name of a budget chapter
+    texts = ["capitolo n. 317560 \" Contributi in capitale, della legge 2 maggio 1976, n. 183 \" L. 650.000.000.",
+             "Al suindicato capitolo sara' attribuita una dotazione di L. 325.000.000;"]
+    assert _own(texts, ["", ""]) == ["capitolo n. 317560 # L. 650.000.000.", texts[1]]
+    # reg. Umbria 4/2022, art. 2, and d.l. 515/1994, art. 2
+    t = ('le parole: "e la comunicazione di cui all\'articolo 6 " sono sostitute dalle seguenti: ", la comunicazione di cui all\'articolo 6 e '
+         'la dichiarazione". ", la comunicazione di cui all\'articolo 6 e la dichiarazione".')
+    assert _own([t]) == ["le parole: # sono sostitute dalle seguenti: #. #."]
+    t = 'e\' cosi sostituito:\n" 14. Gli enti locali applicano le disposizioni di cui ai commi da 47 a 52.".'
+    assert _own([t]) == ["e' cosi sostituito:\n#."]
+    # d.l. 96/1995, art. 3 c. 3: other blanks between the colon and the mark
+    t = 'dopo il comma 2 sono inseriti i seguenti:   \n" 2-bis. Il diritto di prelazione non puo\' essere esercitato nei casi di cui al comma 1.".'
+    assert _own([t]) == ["dopo il comma 2 sono inseriti i seguenti:   \n#."]
+
+
+def test_ditto_marks_are_not_quotation_marks():
+    # l. 416/1991, art. 13, and l. 409/1989, art. 13
+    texts = ["e' fissato come segue:\na) militari specializzati:\n1) Esercito . . . . . n. 21.000 2) Marina . . . . . \" 3.000 3) Aeronautica "
+             ". . . . . \" 34.311", "Il numero massimo di cui all'articolo 15 e' stabilito come segue:\na) Esercito n. 110\nb) Marina \" 150."]
+    assert _own(texts) == texts
+    # l.r. Lazio 12/2007, a table: with no other mark after it in its paragraph, 441 paragraphs were read as quoted
+    texts = ['FORMAZIONE DELL\'OBBLIGO FORMATIVO (L.R. 23/92, ART. 25, COMMA ", LETT. D)', "INTERVENTI DI CUI ALL'ARTICOLO 5 DELLA L.R. 6/1992"]
+    assert _own(texts, ["", ""]) == texts
+
+
+def test_a_mark_opens_or_closes_by_its_place_and_not_by_its_kind():
+    # l.r. Sardegna 3/2008, for l.r. 20/2005, and l.r. 44/1977, art. 3
+    t = ("le parole “provinciale di cui all’articolo 8\" sono sostituite dalle seguenti: ”regionale di cui all’articolo 11\";\nc) nel comma 1 "
+         "dell’articolo 35")
+    assert _own([t]) == ["le parole # sono sostituite dalle seguenti: #;\nc) nel comma 1 dell’articolo 35"]
+    t = "a favore del capitolo 11170 “Fondo a disposizione del Presidente“.\nLa presente legge sarà pubblicata nel Bollettino Ufficiale."
+    assert _own([t]) == ["a favore del capitolo 11170 #.\nLa presente legge sarà pubblicata nel Bollettino Ufficiale."]
+    # l. 296/2006, art. 1 c. 1293: after an apostrophe, inside a quotation
+    lead = "L'articolo 1, comma 556, e' sostituito dal seguente:\n"
+    t = lead + ("\"556. E' istituito l'\"Osservatorio per il disagio giovanile legato alle dipendenze\". Con decreto del Ministro ne e' "
+                "disciplinata la composizione, ai sensi dell'articolo 5\".")
+    assert _own([t]) == [lead + "#."]
+    # l.r. Toscana 43/2006, art. 1: with no space before it
+    t = 'Modifiche alla legge regionale 17 marzo 2000, n. 26"Riordino della legislazione regionale in materia di personale").'
+    assert _own([t]) == ["Modifiche alla legge regionale 17 marzo 2000, n. 26#)."]
+
+
+def test_a_quotation_may_close_with_another_kind_of_mark():
+    # l.r. Lazio 14/2021, art. 3 c. 5
+    texts = ['della missione 05 “Tutela e valorizzazione, titolo 1 “Spese correnti", della voce di spesa denominata; "Spese relative '
+             'all’Associazione musicale AULOS", la cui autorizzazione è prevista dall’articolo 22, comma 86.', "I commi 84, 85 e 86 sono abrogati."]
+    assert _own(texts, ["5.", "6."]) == [
+        "della missione 05 #, della voce di spesa denominata; #, la cui autorizzazione è prevista dall’articolo 22, comma 86.", texts[1]]
+
+
+def test_the_number_of_a_quoted_article_is_not_a_comma_of_the_act():
+    # l.r. Friuli-Venezia Giulia 34/1997, art. 67: "Art. 2." is broken after its first word
+    lead, rule = "L'articolo 2 della legge regionale 13 maggio 1988, n. 29, e' sostituito dal seguente:\n", "All'articolo 5 le parole sono soppresse."
+    assert _own([lead + '"Art.', "Funzioni paesaggistiche del Comitato\n1. Le funzioni sono esercitate dal Comitato.",
+                 'La sezione prima e\' integrata dal Sindaco del Comune.".\n2. All\'articolo 3 e\' aggiunto un comma.', rule],
+                ["1.", "2.", "2.", "3."]) == [lead + "#", "#", "#.\n2. All'articolo 3 e' aggiunto un comma.", rule]
+    # l. 229/2003, art. 22: the number after the heading, and those of the commi after it
+    lead = "L'articolo 35 della legge 24 novembre 2000, n. 340, e' sostituito dal seguente:\n"
+    assert _own([lead + '"ART. 35. (Controversie in materia di masi chiusi). 1. In tutte le controversie si osservano le norme.',
+                 "Chi intende proporre una domanda esperisce il tentativo di conciliazione.", 'Gli atti sono esenti dal contributo unificato".',
+                 "All'onere derivante dall'articolo 35 si provvede con lo stanziamento."], ["1.", "2.", "3.", "2."]) == [
+        lead + "#", "#", "#.", "All'onere derivante dall'articolo 35 si provvede con lo stanziamento."]
+
+
+@pytest.mark.parametrize("t, amending", [
+    ("Al regolamento approvato con regio decreto 10 febbraio 1927, n. 443, sono apportate le modifiche di cui agli articoli seguenti.", True),
+    ("Alla legge 28 agosto 1942, n. 1799, sono apportate le modificazioni indicate negli articoli seguenti.", True),
+    ("Alla legge 10 maggio 1990, n. 42, sono apportate le modifiche previste ai commi 2, 2 bis e 3.", True),
+    ("Alla legge 17 agosto 1984, n. 41 , sono apportate le modifiche e le integrazioni di cui all'allegato alla presente legge.", True),
+    ("Al decreto 4 ottobre 1947, n. 1182, sono apportate le modificazioni di qui ai successivi articoli della presente legge.", True),
+    ("alla scheda di Stato, prevista dal decreto 10 marzo 1946, n. 74, siano apportate le modificazioni eventualmente necessarie.", False),
+])
+def test_a_comma_that_says_where_its_amendments_are_amends(t, amending):
+    assert bool(R._NOVELLA2.search(t)) == amending
+
+
+def test_a_reference_after_a_closed_quotation_is_judged(tmp_path, monkeypatch):
+    # with the code of 1930 for the act that is repealed
+    refs, _ = _written(tmp_path, monkeypatch, ['Dopo l\'articolo 40 e\' inserito il seguente:\n"omissis"', "Resta fermo il [cpp|codice di "
+                                               "procedura penale]; si applica l'articolo 9."], "1980-05-05")
+    assert (2, "cpp30", None, None, "tag-act", "act-repealed") in refs
 
 
 def test_saving_clauses_around_a_lapsed_decree_are_deliberate():
@@ -896,7 +1040,7 @@ def test_a_code_named_before_it_existed_is_the_earlier_code():
 _CODES = {"c06": "decreto.legislativo:2006-04-12;163", "c16": "decreto.legislativo:2016-04-18;50",
           "c23": "decreto.legislativo:2023-03-31;36", "cpp": "decreto.del.presidente.della.repubblica:1988-09-22;447",
           "cpp30": "regio.decreto:1930-10-19;1399", "attuazione": "decreto.legislativo:1989-07-28;271",
-          "cc": "regio.decreto:1942-03-16;262", "cp": "regio.decreto:1930-10-19;1398", "nav": "regio.decreto:1942-03-30;327",
+          "cc": "regio.decreto:1942-03-16;262", "cp": "regio.decreto:1930-10-19;1398", "cpc": "regio.decreto:1940-10-28;1443", "nav": "regio.decreto:1942-03-30;327",
           "strada": "decreto.legislativo:1992-04-30;285", "strada-reg": "decreto.del.presidente.della.repubblica:1992-12-16;495",
           "tuf": "decreto.legislativo:1998-02-24;58", "registro": "decreto.del.presidente.della.repubblica:1986-04-26;131",
           "registro25": "decreto.legislativo:2025-08-01;123", "dpr207": "decreto.del.presidente.della.repubblica:2010-10-05;207",
@@ -918,20 +1062,25 @@ def _linked(text):
     return t, tags
 
 
-def _coded(text, day="2021-05-31", show=lambda r, t: (r["d"] and r["d"][0], r["how"][0])):
-    """The references of a comma of an act made on a day: [(the code or None, article, how)]. show: what to say of a
-    reference after the code, from the reference and the text."""
+def _coded(text, day="2021-05-31", show=lambda r, t: (r["d"] and r["d"][0], r["how"][0]), key=None, amended=None, article=None):
+    """The references of a comma of an act made on a day, in an article amended for the first and the last time on two
+    others: [(the code or None, article, how)]. show: what to say of a reference after the code, from the reference and the
+    text."""
     t, tags = _linked(text)
     old = R.IX
-    acts = {k: R.ixm.Act(*re.split("[:;]", k), "Codice" if name != "riforma" else "Attuazione della legge", "live", "", [])
-            for name, k in _CODES.items()}
+    arts = {"cpp": [(n, 0, 0, 0) for n in range(1, 747)] + [(51, 0, 0, 0), (282, 3, 0, 0), (371, 2, 0, 0)],
+            "cpp30": [(n, 0, 0, 0) for n in range(1, 676)] + [(165, 3, 0, 0), (304, 2, 0, 0)]}
+    acts = {k: R.ixm.Act(*re.split("[:;]", k), "Codice" if name != "riforma" else "Attuazione della legge", "live", "",
+                         [("", dict.fromkeys(arts.get(name, ())), 0, 0)]) for name, k in _CODES.items()}
     kyn = {}
     for k in acts:
         kind, date, number = re.split("[:;]", k)
         kyn.setdefault((kind, date[:4], number), []).append(k)
-    R.IX = {"acts": acts, "by_dn": {}, "by_kyn": kyn}
+    key = key or "legge:%s;77" % day
+    R.IX = {"acts": acts, "by_dn": {}, "by_kyn": kyn, "amended": {key: {("", tuple(article or ())): amended}} if amended else {}}
     try:
-        ctx = R.Ctx({"key": "legge:%s;77" % day, "date": day}, 0, {}, set())
+        ctx = R.Ctx({"key": key, "date": day}, 0, {"d": article}, set())
+        t = ctx.clean([t])[0]
         names = {v: k for k, v in _CODES.items()}
         return [(names.get(r["key"], r["key"]), *show(r, t))
                 for r in R.extract(ctx, 0, t, R.coded_links(t, tags, ctx))]
@@ -983,6 +1132,230 @@ def test_the_penal_code_of_the_army_is_not_the_penal_code():
     assert _coded("dell'articolo 5 del [cp|codice penale] per l'esercito", "1936-05-04")[0][0] != "cp"
     assert _coded("dell'articolo 5 del [cp|codice penale] per la marina", "1936-05-04")[0][0] != "cp"
     assert _coded("dell'articolo 5 del [cp|codice penale] per la tutela", "1936-05-04")[0][0] == "cp"
+
+
+def test_a_link_by_year_on_words_that_name_no_act_is_dropped():
+    # d.P.R. 1089/1960, art. 11 (lire), d.P.R. 780/1973 (lire), l. 686/1994 (Official Journal), d.m. 488/1997 (collective agreement):
+    # Normattiva reads "L." and two numbers as a law (#49)
+    old = R.IX
+    R.IX = {"acts": {"legge:1932-01-04;2": None}, "by_dn": {}, "by_kyn": {("legge", "1932", "2"): ["legge:1932-01-04;2"]}}
+    href = "/akn/it/act/legge/stato/1932/2/!main"
+    kept = lambda t, w, h=href: R.coded_links(t, [[t.index(w), t.index(w) + len(w), h]], R.Ctx({"key": "k"}, 0, {}, set()))
+    try:
+        for t, w in (("............ L. 32 - 2ª Categoria", "L. 32 - 2"), ("da L. 20 - 30 - 40 - 50 - 100", "L. 20 - 30 - 40 - 50"),
+                     ("mq. 1132 r.c. L. 4754, 1702/42 via IV Novembre", "L. 4754, 1702/42"), ("DI L. 1300 IN 29 LICEI", "L. 1300 IN 29"),
+                     ("(GU n. L 2 del 32 12.1993, pag. 1)", "L 2 del 32"), ("Idem n. L 2/32 77/143/CEE", "L 2/32"),
+                     ("sativa L.; - 2/32/CEE", "L.; - 2/32/CEE"), ("tra i cippi 65 L e 2/32, e'", "L e 2/32"),
+                     ("articolo 14 C.C.N.L. 1994-1997 personale", "L. 1994-1997"), ("dell'art. 6 del c.c.n.l. 2/32 le parti", "l. 2/32"),
+                     ("disposto della legge 17-2-9518 n. 140", "legge 17-2"), ("75/34/CEE (GU L 14 del 1975, pag. 10", "L 14 del 1975"),
+                     ("(G.U.C.E. L 213 del 15", "L 213 del 15"), ("(GU [L 213 del 15].", "L 213 del 15")):
+            assert kept(t, w) == [], t
+        # d.P.R. 605/1987, art. 6: the day was read as the number
+        t, dpr = "il decreto del Presidente della Repubblica 31/V/1974, n. 419, e", "/akn/it/act/decretoPresidenteRepubblica/stato/1974/31/!main"
+        assert kept(t, t[3:-9], dpr) == [] and len(kept(t.replace("31/V/", ""), "decreto del Presidente della Repubblica 1974", dpr)) == 1
+        for t, w in (("Art. 4, L n. 2/1932. Il comune", "L n. 2/1932"), ("L 2/1932 ART. 1, C. 43", "L 2/1932"), ("ai sensi della l. n. 2/32, si", "l. n. 2/32"),
+                     ("L. 2/1932, art. 3", "L. 2/1932"), ("dalla legge n. 2 del 1932", "legge n. 2 del 1932"), ("articolo 3, commi 1 e 2, della l.", "articolo 3, commi 1"),
+                     ("(Tabella, n. 3 l. 2/1932)", "l. 2/1932"), ("al n. L. 2/1932", "L. 2/1932"), ("GU 3 L. 2/1932", "L. 2/1932")):
+            assert len(kept(t, w)) == 1, t
+        assert len(kept("legge 4-1-1932, n. 2", "legge 4-1-1932, n. 2", "/akn/it/act/legge/stato/1932-01-04/2/!main")) == 1
+    finally:
+        R.IX = old
+
+
+def test_the_source_line_of_a_testo_unico_is_a_note():
+    # d.P.R. 218/1978, art. 38 and 87, d.lgs. 76/1990, art. 30, 34 and 91, d.P.R. 1523/1967, art. 165, 190 and 220 (#49)
+    def seen(t, title="Testo unico delle leggi sugli interventi nel Mezzogiorno."):
+        ctx = R.Ctx({"key": "k", "title": title}, 0, {}, set())
+        spans = {}
+        return [m[0] for m in re.finditer(r"\d+/\d{2,4}|n\. \d+(?= \*)", t)
+                if R.historical({"item": (m.start(), m.end()), "span": (m.start(), m.end()), "d": None, "_res": "x"}, t, spans, ctx) == "source note"]
+    t = ("Le tariffe sono ridotte ai sensi della L. n. 5/1960.(1)\nI mutui.(2)\n\n(1) Art. 61, c. 2° e 3°, R.D. n. 215/1933; modificato da art. 5 "
+         "D.P.R. n. 947/1962\n\n(2) Idem, c. 3°\n\n(3)Art. 13 bis, D.L. n. 377/1975, conv. con modif. L. n. 493/1975")
+    assert seen(t) == ["215/1933", "947/1962", "377/1975", "493/1975"]
+    t = ("Art. 1 bis D.L. n. 48/1986, conv. con mod. L.n. 119/1986; Art. 12, c. 1, L.n. 80/1984 norma di coordinamento 1. Le regioni di cui alla "
+         "L. n. 6/1980 provvedono.\n\nIdem, lett. e)\ne) le opere di cui all'art. 5, L. n. 7/1980;")
+    assert seen(t) == ["48/1986", "119/1986", "80/1984"]
+    t = "Mutui\n\nArt. 7, c. 1°, legge n. 1465/1963, che modifica l'art. 16\nc. 1° L. n. 1431/1962.\nI mutui di cui all'art. 3 della legge n. 9/1962 sono"
+    assert seen(t) == ["1465/1963", "1431/1962"]
+    # d.lgs. 504/1995, art. 29: what the note under the rubric means
+    t = "alcole.\n------------\n(*) Il riferimento al D.L. n. 3/1956 riguarda il decreto-legge 11 gennaio 1956, n. 3/56, convertito.\nLa L. n. 5/1960 resta"
+    assert seen(t) == ["3/1956", "3/56"]
+    # misprints, and a day with its month (d.lgs. 76/1990, art. 9 and 11, d.lgs. 504/1995, art. 29)
+    t = "Art. 1 mexies, D.L. n. 48/1986; Art. 1 quarter, D.L. n. 474/1987\n\nArt. 5 D.L. 30 agosto 1968, n. 918, conv. L. n. 1089/1968\nI mutui della L. n. 4/1961 sono"
+    assert seen(t) == seen(t, "Approvazione del testo unico delle leggi") == ["48/1986", "474/1987", "1089/1968"]
+    # a table of another act that gives the law of each item (d.P.C.M. 178/2011) is no such note
+    assert seen("Contributi\nArt. 3, L. n. 1622/1947", "Regolamento di attuazione del testo unico") == []
+
+
+def test_a_link_that_gives_an_act_by_its_year_is_read():
+    # d.lgs. 19/2023, art. 16: ".../act/decretoLegislativo/stato/2005/188/!main". The day is missing, and the act was
+    # taken for one the corpus does not hold (#49)
+    acts = ["legge:1990-01-10;5", "decreto.legge:1990-02-10;5", "legge:1990-03-01;6", "legge:1990-12-01;6"]
+    old = R.IX
+    R.IX = {"acts": dict.fromkeys(acts), "by_dn": {}, "by_kyn": {("legge", "1990", "5"): acts[:1], ("decreto.legge", "1990", "5"): acts[1:2],
+                                                                 ("legge", "1990", "6"): acts[2:], ("direttiva.ue", "1990", "5"): acts[:1]}}
+    try:
+        href = "/akn/it/act/{}/{}/!main".format
+        assert R.href_act(href("legge/stato", "1990/5")) == (acts[0], "", "legge:1990;5")
+        assert R.href_act(href("legge/stato", "1990/5") + "#art_3-com2") == (acts[0], "art_3-com2", "legge:1990;5")
+        assert R.href_act(href("decretoLegge/stato", "1990/5"))[0] == acts[1]
+        # two acts of one year with one number, no act, a directive, an act of a body whose numbers are its own
+        for kind, act in (("legge/stato", "1990/6"), ("legge/stato", "1990/7"), ("direttivaUe/eu", "1990/5"), ("legge/ministero.salute", "1990/5")):
+            assert R.href_act(href(kind, act))[0] == R.OUTSIDE, (kind, act)
+    finally:
+        R.IX = old
+
+
+def test_a_link_on_the_name_of_a_code_means_the_code_of_the_day():
+    # r.d. 260/1891, r.d. 827/1924, l. 4/1929: Normattiva links the name of a code to the present one in acts older than it (#44)
+    for text, day in (("ai termini del capoverso dell'[cp#art_47|articolo 47 del codice penale]", "1891-02-01"),
+                      ("ai termini degli [cc#art_1285|articoli 1285] e [cc#art_1286|1286 del Codice civile]", "1924-05-23"),
+                      ("nelle forme stabilite dal [cpp|Codice di procedura penale]", "1929-01-07"),
+                      ("ai termini degli articoli 1285 e 1286 del [cc|Codice civile]", "1924-05-23")):
+        got = _coded(text, day)
+        assert got and {r[0] for r in got} == {R.UNRES}, text
+    # an act that names the code by its number means that code
+    t = "l'[cp#art_47|articolo 47 del codice penale], approvato con [cp|regio decreto 19 ottobre 1930, n. 1398]"
+    assert {r[0] for r in _coded(t, "1929-01-07")} == {"cp"}
+
+
+def test_an_act_made_since_a_code_was_approved_names_that_code():
+    # r.d. 267/1942, of the same day as the civil code, r.d. 601/1931 and r.d. 773/1931: the codes were approved and not yet
+    # in force, and the names read in the words were set aside, those with a link were not (#44)
+    for name, code, day in (("civile", "cc", "1942-03-16"), ("penale", "cp", "1931-05-28"), ("di procedura civile", "cpc", "1941-01-30"),
+                            ("di procedura penale", "cpp30", "1931-06-18")):
+        link = {"cpp30": "cpp"}.get(code, code)
+        for t in (f"l'articolo 54 del codice {name}", f"l'[{link}#art_54|articolo 54 del codice {name}]"):
+            assert [r[:2] for r in _coded(t, day)] == [(code, 54)], t
+
+
+def test_words_put_in_later_name_the_present_code():
+    # r.d. 499/1929, art. 10, and l. 611/1913, art. 8: Normattiva marks what the last act to amend an article put in with
+    # "((...))" (#44)
+    for t in ("((dell'articolo 847)) del [cc|Codice civile]", "((dell'[cc#art_847|articolo 847 del codice civile]))",
+              "((le norme dell'articolo 847 del codice civile))"):
+        for days in (("1974-11-30", "1974-11-30"), ("1932-06-30", "1974-11-30")):
+            assert _coded(t, "1929-03-28", amended=days, article=[10, 0, 0, 0])[0][:2] == ("cc", 847), t
+        # r.d.l. 1357/1919, amended in 1925: the words mean the code of 1865
+        for days in (("1925-12-10", "1925-12-10"), None):
+            assert _coded(t, "1919-07-31", amended=days, article=[10, 0, 0, 0])[0][0] == R.UNRES, (t, days)
+    t = "((comma abrogato)). Si applica l'articolo 27 del [cc|codice civile]"
+    assert _coded(t, "1929-03-28", amended=("1974-11-30", "1974-11-30"), article=[10, 0, 0, 0])[0][0] == R.UNRES  # the mark ends before the words
+    # l. 89/1913, art. 47-bis, put in in 2010, without marks; not art. 47, nor an article of 1937 amended since
+    t = "l'atto di cui all'[cc#art_2700|articolo 2700 del codice civile]"
+    for article, days, code in (([47, 2, 0, 0], ("2010-07-02", "2010-07-02"), "cc"), ([50, 0, 5, 0], ("1974-11-30", "2022-10-10"), "cc"),
+                                ([47, 0, 0, 0], ("2010-07-02", "2010-07-02"), R.UNRES), ([47, 2, 0, 0], ("1937-10-14", "2010-07-02"), R.UNRES)):
+        assert _coded(t.replace("2700", "270"), "1913-02-16", amended=days, article=article)[0][0] == code, (article, days)
+    # the texts of the codes are kept up to date: the penal code names the civil code and the procedure of today
+    for own, name, link, code in ((R.CP, "civile", "cc", "cc"), (R.CP, "di procedura penale", "cpp", "cpp"), (R.CPC, "civile", "cc", "cc"),
+                                  (R.CC, "di procedura civile", "cpc", "cpc"), (R.CC, "di procedura penale", "cpp", "cpp")):
+        for t in (f"l'articolo 330 del codice {name}", f"l'[{link}#art_330|articolo 330 del codice {name}]"):
+            assert [r[:2] for r in _coded(t, own.split(":")[1][:10], key=own)] == [(code, 330)], (own, t)
+    # some of their articles were not brought up to date: c.p.c., art. 118, 227 and 297, c.p., art. 501-bis
+    for own, article, n in ((R.CPC, [118, 0, 0, 0], 351), (R.CPC, [227, 0, 0, 0], 481), (R.CPC, [297, 0, 0, 0], 3), (R.CP, [501, 2, 0, 0], 625)):
+        for t in (f"previsti nell'articolo {n} del codice di procedura penale", f"di cui all'[cpp#art_{n}|art. {n} del Codice di procedura penale]"):
+            assert [r[:2] for r in _coded(t, own.split(":")[1][:10], key=own, article=article)] == [("cpp30", n)], (own, t)
+    # that of the code of criminal procedure of 1930 is not
+    assert [r[0] for r in _coded("l'articolo 5 del [cpp|codice di procedura penale]", "1930-10-19", key=R.OLD_CPP)] == ["cpp30"]
+
+
+def test_a_mark_can_hold_several_commi(monkeypatch):
+    # l. 633/1941, art. 158: "((", the commi 1, 2 and 3 and "))" are five commi for Normattiva (#44)
+    monkeypatch.setattr(R, "IX", {"acts": {}, "amended": {"k": {("", (158, 0, 0, 0)): ("2006-03-16", "2006-03-16")}}})
+    words = ("il danno dell'articolo 1223 del codice civile", "il lucro cessante dell'articolo 2056 del codice civile")
+    def inside(*commi):
+        ctx = R.Ctx({"key": "k"}, 0, {"d": [158, 0, 0, 0]}, set())
+        return [w for t in ctx.clean(list(commi)) for w in words if w in t and R.put_in_later(ctx, t, t.index(w) + 20, R.APPROVED[R.CC])]
+    assert inside("((", *words, "))") == inside("((1. L'autore", *words, "3. il resto)) o altro") == list(words)
+    assert inside("((1. L'autore))", *words) == inside("((", "))", *words, "((3. altro))") == inside("((1. senza fine", *words) == []
+    assert inside("((1. L'autore", words[0] + ")).", words[1]) == [words[0]]
+
+
+def test_an_article_of_an_annex_is_dated_by_the_name_of_its_annex(monkeypatch):
+    # r.d. 303/1941: art. 261-bis was put in in 1998 in the code of peace, not in that of war (#44)
+    key, names = "regio.decreto:1941-02-20;303", ("", "Codice penale militare di pace", "Codice penale militare di guerra")
+    monkeypatch.setattr(R, "IX", {"acts": {key: R.ixm.Act("regio.decreto", "1941-02-20", "303", "", "live", "", [(n, {}, 0, 0) for n in names])},
+                                  "amended": {key: {("codice penale militare di pace", (261, 2, 0, 0)): ("1998-12-02", "1998-12-02")}}})
+    later = lambda part: R.put_in_later(R.Ctx({"key": key}, part, {"d": [261, 2, 0, 0]}, set()), "il codice", 3, "1989-10-24")
+    assert [later(part) for part in range(3)] == [False, True, False]
+
+
+def test_an_article_that_only_the_present_code_has_is_of_the_present_code():
+    # l. 89/1913, art. 47-bis, r.d.l. 1948/1934, art. 18, r.d.l. 1404/1934, art. 25: no mark says that a later act put the words in (#44)
+    for t, day, want in (("degli articoli 2700 e 2703 del codice civile", "1913-02-16", ("cc", 2700)), ("ai sensi dell'articolo 2947 del codice civile", "1934-11-08", ("cc", 2947)),
+                         ("l'[cpc#art_473bis.8|articolo 473-bis.8 del codice di procedura civile]", "1934-07-20", ("cpc", 473)),
+                         ("degli articoli 2817, n. 4, del [cc|codice civile]", "1929-03-28", ("cc", 2817)), ("l'articolo 499 del codice penale", "1929-03-28", ("cp", 499)),
+                         ("degli articoli da 2850 a 2854 del codice civile", "1929-03-28", ("cc", 2850)), ("dell'articolo 2643, numero 2-bis), del codice civile", "1929-03-28", ("cc", 2643)),
+                         ("dell'articolo 2751, secondo comma, lettera a), del codice civile", "1929-03-28", ("cc", 2751))):
+        assert _coded(t, day)[0][:2] == want, t
+    # the words inside a link agree with it: the reference rests on both
+    assert _coded("l'[cc#art_2700|articolo 2700 del codice civile]", "1913-02-16") == [("cc", 2700, "tag+text")]
+    # the codes of 1865 and 1889 end with articles 2147 and 498; the year of a law is no article
+    for t, day in (("l'articolo 2147 del codice civile", "1934-11-08"), ("l'articolo 498 del codice penale", "1929-03-28"),
+                   ("l'articolo 941 del codice di procedura civile", "1934-11-08")):
+        assert _coded(t, day)[-1][0] == R.UNRES, t
+    import time
+    start = time.perf_counter()
+    assert not R.only_now(R.CC, "articolo " + "a n e 2 " * 14 + "§ ", 120) and time.perf_counter() - start < 0.5
+    t = "l'articolo 7 della legge 5 aprile 1908, n. 2951, e del codice civile"
+    assert not R.only_now(R.CC, t, t.index("codice"))
+    # r.d. 148/1931, art. 45: "accidenti nella marcia dei treni" is art. 314 of the code of 1889, which the act still means
+    assert _coded("nei casi previsti dall'[cp#art_314|art. 314 del Codice penale]", "1931-01-08", key="regio.decreto:1931-01-08;148")[0][0] == R.UNRES
+
+
+def test_an_act_older_than_the_code_of_criminal_procedure_of_1988_can_name_it():
+    # d.P.R. 448/1988, on trials of minors, was made with the code and d.lgs. 271/1989 carries it out (#50)
+    t = "Fermo quanto disposto dall'[cpp#art_97|articolo 97 del codice di procedura penale]"
+    for key, code in (*((k, "cpp") for k in sorted(R.WITH_CPP)), ("legge:1989-07-03;257", "cpp30")):
+        for words in (t, "l'articolo 97 del codice di procedura penale"):
+            assert [r[:2] for r in _coded(words, key.split(":")[1][:10], key=key)] == [(code, 97)], (key, words)
+    # l. 354/1975, art. 4-bis, 18-bis, 47 and 69-bis, l. 689/1981, art. 56-ter, l. 121/1981, art. 7: an article, or a comma with a number,
+    # that one of the two codes only has
+    for words, want in (("articolo 51, comma 3-bis, del", ("cpp", 51)), ("articolo 371-bis del", ("cpp", 371)), ("articolo 678 del", ("cpp", 678)),
+                        ("articoli 666 e 678 del", ("cpp", 678)), ("articolo 667, comma 4, del", ("cpp", 667)), ("articolo 666 del", ("cpp30", 666)),
+                        ("articolo 667, quarto comma, del", ("cpp30", 667)), ("articolo 165-ter del", ("cpp30", 165)),
+                        ("articolo 165-ter, comma 1, del", ("cpp30", 165)), ("articolo 407, comma 2, lettera a), del", ("cpp", 407)),
+                        ("articoli 304, 304-bis e 390 del", ("cpp30", 390))):
+        assert _coded(f"ai sensi dell'{words} codice di procedura penale", "1975-07-26")[-1][:2] == want, words
+    # the other names of the code in the same article (l. 354/1975, art. 47-ter)
+    t = "a norma dell'articolo 284 del codice di procedura penale. Per i reati di cui all'articolo 51, comma 3-bis, del codice di procedura penale"
+    assert [r[:2] for r in _coded(t, "1975-07-26")] == [("cpp", 284), ("cpp", 51)]
+    # an article put in since, or words that the last act put in since (l. 689/1981, art. 103); not an article that the code of 1930 only had
+    t = "l'articolo 660 del codice di procedura penale"
+    for words, article, days, code in ((t, [103, 4, 0, 0], ("2022-10-10", "2022-10-10"), "cpp"), (f"(({t}))", [103, 0, 0, 0], ("1986-10-10", "2022-10-10"), "cpp"),
+                                       (t, [103, 0, 0, 0], ("1986-10-10", "2022-10-10"), "cpp30"), (f"(({t}))", [103, 0, 0, 0], ("1986-10-10", "1986-10-10"), "cpp30"),
+                                       (f"(({t}))".replace("660", "304-bis"), [103, 0, 0, 0], ("1986-10-10", "2022-10-10"), "cpp30")):
+        assert _coded(words, "1981-11-24", amended=days, article=article)[0][0] == code, (words, article, days)
+    # d.l. 629/1982, art. 1-quinquies, put in in November 1988, when the code of 1930 was in force
+    t = "al segreto di cui all'articolo 307 del codice di procedura penale"
+    assert _coded(t, "1982-09-06", amended=("1988-11-15", "1992-10-29"), article=[1, 5, 0, 0])[0][0] == "cpp30"
+    # and the articles read by hand, as l. 742/1969, art. 2, on the taking of evidence before the trial
+    t = "atti previsti dall'articolo 360 del codice di procedura penale"
+    for key, arts in R.FOR_CPP.items():
+        assert {_coded(t, key.split(":")[1][:10], key=key, article=list(d))[0][0] for d in arts} == {"cpp"}, key
+        assert _coded(t, key.split(":")[1][:10], key=key, article=[999, 0, 0, 0])[0][0] == "cpp30", key
+    assert sum(map(len, R.FOR_CPP.values())) == 26 and len(R.FOR_CPP) == 15  # the figures of docs/state.md
+
+
+def test_a_code_named_as_the_old_one_is_the_old_one():
+    # r.d. 601/1931, art. 47 and 43, r.d. 318/1942, art. 165, l. 517/1955, art. 19: the words say that it is the code before (#44)
+    for t, day in (("l'[cp#art_394|articolo 394 del codice penale] abrogato", "1931-05-28"), ("l'articolo 394 del codice penale abrogato;", "1931-05-28"),
+                   ("l'[cpp#art_7|articolo 7 del codice di procedura penale] del 1913", "1931-05-28"),
+                   ("le disposizioni del [cc|codice civile] del 1865", "1942-03-30"), ("gli articoli 120 e 252 del [cp|codice penale] del 1889", "1955-06-18"),
+                   ("l'articolo 120 del codice penale del 1889", "1955-06-18"), ("l'articolo 120 del codice penale 30 giugno 1889", "1955-06-18"),
+                   ("l'articolo 7 del codice di procedura penale abrogato", "1955-06-18")):
+        got = _coded(t, day)
+        assert got and {r[0] for r in got} == {R.UNRES}, t
+    # l. 73/1990, art. 4: the code before that of 1988 is the one of 1930, which Normattiva serves
+    for t in ("l'[cpp#art_421|articolo 421 del codice di procedura penale] abrogato;", "l'articolo 421 del codice di procedura penale del 1930"):
+        assert [r[:2] for r in _coded(t, "1990-04-11")] == [("cpp30", 421)], t
+    # d.P.R. 857/1950 says the year of the code itself, and in l. 48/1994 it is the article that was repealed
+    for t, day in (("l'[cpc#art_173|art. 173 del Codice di procedura civile] del 1940", "1950-10-17"),
+                   ("l'[cpc#art_173|articolo 173 del codice di procedura civile], abrogato dall'articolo 77 della legge", "1994-01-20"),
+                   ("l'articolo 173 del codice di procedura civile abrogato dalla legge", "1994-01-20"),
+                   ("l'articolo 173 del codice di procedura civile abrogato con la legge", "1994-01-20"),
+                   ("gli articoli 173 e 174 del codice di procedura civile abrogati nel 1994", "1995-01-20")):
+        assert _coded(t, day)[0][:2] == ("cpc", 173), t
 
 
 def test_the_act_named_after_a_code_says_which_code_it_is():
@@ -1505,6 +1878,42 @@ def test_a_link_on_the_name_of_an_act_belongs_to_the_article_before_it():
     assert _links(t, _NAME5 + ", sui comuni")[:2] == [(_LAW5, "lead-in", "2"), (_LAW5, "lead-in", "3")]
 
 
+def test_the_act_that_approved_a_text_is_read_in_the_plural_and_after_col():
+    # "Approvato con" was read, "approvato col" and "approvate con" were not, and the act after them was lost (#45)
+    post, rules = "regio.decreto:1936-02-27;645", "decreto.legislativo:1989-07-28;271"
+    def read(t, day="1995-02-02"):
+        old = R.IX
+        R.IX = {"acts": dict.fromkeys([post, rules, _LAW5, "decreto.del.presidente.della.repubblica:1973-03-29;156"]), "by_dn": {}, "by_kyn": {}}
+        try:
+            return [(r["d"][0], r["key"]) for r in R.extract(R.Ctx({"key": f"legge:{day};7", "date": day}, 0, {}, set()), 0, t, []) if r["d"]]
+        finally:
+            R.IX = old
+    # l. 35/1949, art. 4: read as the postal code of 1973
+    code = "agli articoli 304 e 334 del Codice postale e delle telecomunicazioni, approvato {} regio decreto 27 febbraio 1936, n. 645"
+    for said in ("col", "con", "con il"):
+        assert read(code.format(said), "1949-01-26") == [(304, post), (334, post)], said
+    # l. 633/1941, art. 171-sexies: read as the code of criminal procedure
+    norms = "dell'articolo 83 delle norme di attuazione, di coordinamento e transitorie del codice di procedura penale, {} decreto legislativo 28 luglio 1989, n. 271"
+    for said in ("approvate con", "approvate col", "emanate con", "emanate col", "adottate con", "adottate col", "recate dal"):
+        assert read(norms.format(said)) == [(83, rules)], said
+    # d.P.R. 646/1958: "approvati", of the laws of the testo unico
+    laws = "dell'articolo 100 del testo unico delle leggi sulla istruzione superiore, approvati {} regio decreto 27 febbraio 1936, n. 645"
+    for said in ("con", "col"):
+        assert read(laws.format(said)) == [(100, post)], said
+    # the name of a second text stands between: the act follows it
+    for said in ("recate dal regolamento di cui al", "approvate con regolamento emanato con", "recata dal testo unico approvato col"):
+        assert read(f"dell'articolo 3 delle norme {said} regio decreto 27 febbraio 1936, n. 645") == [(3, post)], said
+    law = "dell'articolo 3 {} legge 10 gennaio 1990, n. 5"
+    for said in ("delle norme recate dalla", "delle norme approvate dalla", "del regolamento approvato con la", "del testo unico approvato colla", "della disciplina recata dalla"):
+        assert read(law.format(said)) == [(3, _LAW5)], said
+    # nor is a text with another article between the two: a source line of d.l.lgt. 1399/1917, art. 223
+    t = "Art. 204 testo unico - Art. 20 norme approvate con legge 10 gennaio 1990, n. 5 - Art. 2 legge 10 gennaio 1990, n. 5."
+    assert [n for n, k in read(t) if k == _LAW5] == [20, 2]
+    # a text approved by a body, or under a law, is not of the act named after it
+    for said in ("delle norme approvate dal Consiglio ai sensi della", "delle norme emanate ai sensi della"):
+        assert read(law.format(said)) != [(3, _LAW5)], said
+
+
 def test_the_first_item_of_a_list_is_of_the_act_the_list_hangs_on():
     # d.lgs. 192/2005: "Sono abrogate le seguenti norme della legge 9 gennaio 1991, n. 10: a) l'articolo 4 ...; b) ...". The
     # items after the first were read so, and the first as an article of the citing law (#48)
@@ -1738,6 +2147,19 @@ def test_a_hidden_hyphen_before_the_latin_word_of_a_number():
     c = R.clean(t)
     assert c == "dagli articoli 64, comma 3-bis, 64-ter del presente Codice, e' decreto\u00adlegge"
     assert len(c) == len(t)
+
+
+@pytest.mark.parametrize("raw, read", [
+    # d.lgs. 11/2010, artt. 33 and 27, whose dash came in another code (tools/signs.py); l.r. Puglia 7/2002
+    ("ai sensi dell'articolo 114\u2013terdecies e", "ai sensi dell'articolo 114-terdecies e"),
+    ("si applica l'articolo 114 \u2013 duodecies, comma 2", "si applica l'articolo 114 - duodecies, comma 2"),
+    ("di cui all'articolo 114\u2014sexies", "di cui all'articolo 114-sexies"),
+    ("all\u2019articolo 6 \u2013 ter: - al comma 2", "all\u2019articolo 6 - ter: - al comma 2"),
+    # two numbers, and a dash that opens the text
+    ("gli articoli 6 \u2013 7", "gli articoli 6 \u2013 7"), ("\u00abArt. 12. \u2013 1. In caso di", "\u00abArt. 12. \u2013 1. In caso di")])
+def test_a_dash_before_the_latin_word_of_a_number(raw, read):
+    assert R.clean(raw) == read
+    assert len(read) == len(raw)
 
 
 def test_the_words_after_a_long_list_are_read_in_no_time():
@@ -2611,18 +3033,39 @@ def test_the_articles_between_the_ends_of_a_range_are_of_the_act_the_links_give_
     assert read(f"gli articoli da 87 a 90, commi {', '.join(map(str, range(1, 90)))}, della convenzione", linked=(0, 1)) == whole
     # the range alone, not the article before it, which this law has
     assert read("l'articolo 5 si applica; gli articoli da 87 a 90 sono abrogati", own=(5,), linked=(1, 2)) == [(5, R.SELF, "bare")] + whole
-    # one link is enough, and one article that this law does not have
+    # one link is enough
     assert read("gli articoli da 87 a 90 sono abrogati", linked=(0,)) == read("gli articoli da 87 a 90 sono abrogati", linked=(1,)) == whole
-    assert read("gli articoli da 87 a 90 sono abrogati", own=(87, 88, 89)) == whole
     # this law has both ends: the links and the bare numbers disagree on the whole range
     doubt = [(n, R.UNRES, "tag-conflict") for n in (87, 88, 89, 90)]
     assert read("gli articoli da 87 a 90 sono abrogati", own=(87, 88, 89, 90)) == doubt
     # no link, no change; and what the words say stands
     assert read("gli articoli da 87 a 90 sono abrogati", linked=()) == [(n, R.SELF, "bare") for n in (87, 88, 89, 90)]
     assert {k for _, k, _ in read("gli articoli da 87 a 90 della legge 1 marzo 1991, n. 8", linked=(0, 1))} == {"legge:1991-03-01;8"}
-    # two ends linked to two acts say nothing of the articles between them
-    two = read("gli articoli da 87 a 90 sono abrogati", linked=(0,), more=[("90", "/akn/it/act/legge/stato/1991-03-01/8/!main#art_90")])
-    assert two == [(87, _LAW5, "tag"), (88, R.SELF, "bare"), (89, R.SELF, "bare"), (90, "legge:1991-03-01;8", "tag")]
+    # each end stands as its link says, and where the two do not say the same the articles between them are in doubt. This law
+    # has one end: d.lgs. 71/2001, art. 3, "gli articoli da 1 a 24, ed i commi ... del regio decreto 3 giugno 1924, n. 969",
+    # with both ends linked to another act
+    t = "gli articoli da 87 a 90 sono abrogati"
+    first, last = (87, _LAW5, "tag"), (90, _LAW5, "tag")
+    assert read(t, own=(87,)) == read(t, own=(87, 88, 89)) == doubt[:3] + [last]
+    assert read(t, own=(90,)) == [first] + doubt[1:]
+    # the two ends are linked to two acts, of which this law has neither end, one or both
+    law8 = [("90", "/akn/it/act/legge/stato/1991-03-01/8/!main#art_90")]
+    assert read(t, linked=(0,), more=law8) == [first] + doubt[1:3] + [(90, "legge:1991-03-01;8", "tag")]
+    assert read(t, own=(90,), linked=(0,), more=law8) == [first] + doubt[1:]
+    assert read(t, own=(87, 88, 89, 90), linked=(0,), more=law8) == doubt
+    # one of them is a link to this law
+    this = [("90", "/akn/it/act/legge/stato/2000-02-02/7/!main#art_90")]
+    assert read(t, own=(90,), linked=(0,), more=this) == [first] + doubt[1:3] + [(90, R.SELF, "bare")]
+    assert read(t, own=(87, 90), linked=(), more=this) == [(n, R.SELF, "bare") for n in (87, 88, 89, 90)]
+    # an end linked twice: to one act it is still a link alone, that the words do not confirm; to two acts it says neither
+    again = [("87", f"{_TO_LAW5}#art_87")]
+    assert read(t, linked=(0,), more=again)[1:] == read(t, more=again)[1:3] + [last] == whole[1:]
+    assert read(t, linked=(0,), more=[("87", law8[0][1].replace("art_90", "art_87"))])[1:] == doubt[1:]
+    # two acts outside the corpus are two acts, and one of them is one
+    eu = [(str(n), f"/akn/it/act/regolamento//2016/{a}/!main#art_{n}") for n, a in ((87, 679), (90, 680))]
+    assert [x[1:] for x in read(t, linked=(), more=eu)] == [(R.OUTSIDE, "tag"), (R.UNRES, "tag-conflict"), (R.UNRES, "tag-conflict"), (R.OUTSIDE, "tag")]
+    eu[1] = ("90", eu[1][1].replace("680", "679"))
+    assert [x[1:] for x in read(t, linked=(), more=eu)] == [(R.OUTSIDE, "tag")] * 4
 
 
 def test_the_article_after_a_range_of_commi_is_an_article_where_the_words_announce_more():

@@ -292,6 +292,22 @@
    "context": " All'atto della predisposizione del manifesto annuale degli studi, la facolta' determina, con apposita delibera, quanto espressamente previsto dal comma 2 dell'"
   },
   {
+   "citing": "decreto.del.presidente.della.repubblica:1968-12-11;1693",
+   "part": 1,
+   "article": "Art. 28-bis",
+   "comma": "",
+   "target": "decreto.del.presidente.della.repubblica:1968-12-11;1693",
+   "d": [
+    26,
+    2,
+    0,
+    0
+   ],
+   "verdict": "uncertain",
+   "note": "the statute has no article 26-bis as Normattiva prints it; d.P.R. 680/1974 moved the numbers after article 19 on, and the articles meant may be the two on assistants, printed as 25 and 25-bis",
+   "context": ", e al decreto del Presidente della Repubblica 11 luglio 1980, n. 382.\nValgono inoltre per i ricercatori, in quanto applicabili, le disposizioni dei precedenti articoli 26 e 26-bis.\nIn ogni caso ad essi spetta un trattamento giuridico, economico, pensionistico ed assicurativo e di carriera non inferiore a quello previsto per i ricercatori, delle universita' statali provvisti de"
+  },
+  {
    "citing": "decreto.del.presidente.della.repubblica:1979-12-20;761",
    "part": 0,
    "article": "Art. 69.",
@@ -1151,6 +1167,25 @@
    "context": "L'ordine di pagare, nei casi previsti dall'articolo 50, comma 4, del regio decreto 18 novembre 1923, n. 2440, puo' essere contestuale all'impegno. Nei casi in cui il pagamento non avvenga in unica sol"
   },
   {
+   "citing": "legge:1995-02-23;43",
+   "article": "Art. 1.",
+   "comma": "3.",
+   "target": "decreto.legislativo:1993-12-20;533",
+   "d": [
+    9,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "uncertain",
+   "note": "the comma is not in Normattiva's Akoma Ntoso export of the article, whose commi are 1 to 5; the page was not read",
+   "context": "ione delle liste provinciali interessate. La presentazione della lista regionale deve essere sottoscritta da un numero di elettori pari a quello stabilito dall'articolo 9, comma 6, primo periodo, del decreto legislativo 20 dicembre 1993, n 533. In caso di scioglimento del consiglio regionale che ne anticipi la scadenza di oltre centoventi giorni e in sede di prima app"
+  },
+  {
    "citing": "decreto.legislativo:1995-05-12;200",
    "article": "Art. 8.",
    "comma": "2.",
@@ -1301,6 +1336,25 @@
    "verdict": "confirmed",
    "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
    "context": "in corso alla data del 24 febbraio 1995. A decorrere dal medesimo esercizio, le spese di manutenzione, riparazione, ammodernamento e trasformazione, di cui all'art. 67, comma 7, del testo unico delle "
+  },
+  {
+   "citing": "legge:1995-12-28;549",
+   "article": "Art. 3.",
+   "comma": "138.",
+   "target": "legge:1993-12-29;580",
+   "d": [
+    8,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    8,
+    1
+   ],
+   "verdict": "uncertain",
+   "note": "article 8 ends at comma 6-ter in the Akoma Ntoso export of 2026-12-10; Normattiva's page was not read",
+   "context": "izione nel registro delle imprese, che vengono soppresse a decorrere dal 1 gennaio 1998. A decorrere dalla data di entrata in vigore del regolamento di cui all'articolo 8, comma 8, della legge 29 dicembre 1993, n. 580, concernente l'istituzione del registro delle imprese di cui all'articolo 2188 del codice civile ed al citato articolo 8 della legge n. 580 del 1993, la"
   },
   {
    "citing": "decreto.del.presidente.della.repubblica:1996-05-10;360",
@@ -3921,7 +3975,7 @@
     1
    ],
    "verdict": "false positive",
-   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
    "context": "015, le risorse di cui al comma 484 sono utilizzate, limitatamente alla quota attribuibile alle regioni a statuto ordinario, ai fini delle riduzioni di cui all'articolo 46, comma 6, del decreto-legge "
   },
   {
@@ -3940,7 +3994,7 @@
     1
    ],
    "verdict": "false positive",
-   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
    "context": "re lo Stato e' stabilito in 112.062.000.000 euro per l'anno 2015 e in 115.444.000.000 euro per l'anno 2016, salve eventuali rideterminazioni in attuazione dell'articolo 46, comma 6, del decreto-legge "
   },
   {
@@ -3959,7 +4013,7 @@
     1
    ],
    "verdict": "false positive",
-   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
    "context": " interessati e il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
   },
   {
@@ -3997,7 +4051,7 @@
     1
    ],
    "verdict": "false positive",
-   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
    "context": "Al fine di tener conto degli effetti prodotti dall'applicazione dell'articolo 46, comma 6, del decreto-legge 24 aprile 2014, n. 66, convertito, con modificazioni, dalla legge 23 giugno 2014, n. 89, e "
   },
   {
@@ -4016,7 +4070,7 @@
     1
    ],
    "verdict": "false positive",
-   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
    "context": "Ai fini del conseguimento degli obiettivi di finanza pubblica di cui all'articolo 46, comma 6, del decreto-legge 24 aprile 2014, n. 66, convertito, con modificazioni, dalla legge 23 giugno 2014, n. 89"
   },
   {
@@ -4035,7 +4089,7 @@
     1
    ],
    "verdict": "false positive",
-   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
    "context": "Il concorso agli obiettivi di finanza pubblica delle regioni a statuto ordinario di cui all'articolo 46, comma 6, del decreto-legge 24 aprile 2014, n. 66, convertito, con modificazioni, dalla legge 23"
   },
   {
@@ -4054,7 +4108,7 @@
     1
    ],
    "verdict": "false positive",
-   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
    "context": " interessati e il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
   },
   {
@@ -4244,7 +4298,7 @@
     1
    ],
    "verdict": "false positive",
-   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
    "context": "A decorrere dall'anno 2018, il concorso alla finanza pubblica di cui all'articolo 46, comma 6, del decreto-legge 24 aprile 2014, n. 66, convertito, con modificazioni, dalla legge 23 giugno 2014, n. 89"
   },
   {
@@ -4263,7 +4317,7 @@
     1
    ],
    "verdict": "false positive",
-   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
    "context": " interessati e il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
   },
   {
@@ -4377,7 +4431,7 @@
     1
    ],
    "verdict": "false positive",
-   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
    "context": "Il concorso alla finanza pubblica delle regioni a statuto ordinario, per il settore non sanitario, di cui all'articolo 46, comma 6, del decreto-legge 24 aprile 2014, n. 66, convertito, con modificazio"
   },
   {
@@ -4396,7 +4450,7 @@
     1
    ],
    "verdict": "false positive",
-   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
    "context": "interessati ed il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
   },
   {
@@ -4453,7 +4507,7 @@
     1
    ],
    "verdict": "false positive",
-   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
    "context": "interessati ed il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
   },
   {
@@ -4491,7 +4545,7 @@
     1
    ],
    "verdict": "false positive",
-   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
    "context": "interessati ed il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
   },
   {
@@ -4681,7 +4735,7 @@
     1
    ],
    "verdict": "false positive",
-   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
    "context": "interessati ed il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
   },
   {
@@ -4780,6 +4834,25 @@
    "context": "mo periodo e' valutata ai fini dell'applicazione delle sanzioni previste dall'articolo 1, commi 10 e 14, del decreto-legge perimetro, per i soggetti di cui all'articolo 1, comma 2-bis, del medesimo de"
   },
   {
+   "citing": "decreto:2021-09-29;232",
+   "article": "Art. 2.",
+   "comma": "2.",
+   "target": "decreto:2021-09-29;232",
+   "d": [
+    8,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "the comma is in article 8 of d.m. 193/2008, \"the decree\" named just before, whose comma 4 is on checking the requirements of its article 7; article 8 of this decree has one comma",
+   "context": "Fermo restando il rispetto dei requisiti organizzativi fissati dall'articolo 7 del decreto, come accertati ai sensi del successivo articolo 8, comma 4, l'assegnazione agli Istituti di patronato del punteggio di cui al comma 1 e' subordinata a condizione che gli interventi:\n\n\n\n\n\na)   siano definiti positivamente;\n\n\n\n\n\n\nb)   siano prestati a"
+  },
+  {
    "citing": "decreto.legge:2021-11-06;152",
    "article": "Art. 35.",
    "comma": "3.",
@@ -4871,7 +4944,7 @@
     1
    ],
    "verdict": "false positive",
-   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
    "context": "interessati ed il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
   },
   {
@@ -5042,7 +5115,7 @@
     1
    ],
    "verdict": "false positive",
-   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after the table of comma 2 are not marked as commi",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
    "context": " interessati e il capitolo 3465, articolo 2, dello stato di previsione dell'entrata, in relazione al contributo alla finanza pubblica previsto dal comma 6 dell'articolo 46 del decreto-legge 24 aprile "
   },
   {
@@ -5120,6 +5193,196 @@
    "verdict": "false positive",
    "note": "comma 1-bis is there, inserted by the conversion law",
    "context": "Con la medesima sentenza di condanna di cui al comma 1 il giudice puo' disporre, altresi', la pena accessoria di cui all'articolo 1, comma 1-bis, lettera a), del decreto-legge 26 aprile 1993, n. 122, "
+  },
+  {
+   "citing": "decreto.del.presidente.della.repubblica:2003-12-30;397",
+   "article": "Art. 32.",
+   "comma": "1.",
+   "target": "decreto.legislativo:1998-02-24;58",
+   "d": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "no entro 30 giorni dalla richiesta, autorizza l'esercizio dei mercati quando: a) la societa' di gestione dimostra di possedere i requisiti previsti dall'articolo 61, commi 2, 3, 4, e 5, del decreto legislativo n. 58/1998; b) il regolamento "
+  },
+  {
+   "citing": "decreto:2005-04-28;129",
+   "article": "Art. 4.",
+   "comma": "5.",
+   "target": "decreto.del.presidente.della.repubblica:1994-05-09;487",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10 (Normattiva's page and its Akoma Ntoso export)",
+   "context": "a di scadenza dei termini previsti nel relativo bando. A parita' di merito e di titoli, la preferenza e' determinata in base a quanto disposto dal comma 5 dell'articolo 5 del decreto del Presidente della Repubblica n. 487 del 1994."
+  },
+  {
+   "citing": "legge:2006-12-27;296",
+   "article": "Art. 1.",
+   "comma": "337.",
+   "target": "decreto.del.presidente.della.repubblica:1998-07-22;322",
+   "d": [
+    8,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    2
+   ],
+   "verdict": "uncertain",
+   "note": "article 8 has no comma 4-bis in the Akoma Ntoso export of 2026-12-10; Normattiva's page was not read",
+   "context": "Fino al 31 dicembre 2006 le comunicazioni previste dall' articolo 8, comma 4-bis, del regolamento di cui al decreto del Presidente della Repubblica 22 luglio 1998, n. 322, come modificato dall'articolo 37, comma 8, del decreto-legge 4 luglio 2006, n. 223, convertito,"
+  },
+  {
+   "citing": "legge:2006-12-27;296",
+   "article": "Art. 1.",
+   "comma": "376.",
+   "target": "decreto.legislativo:1995-10-26;504",
+   "d": [
+    21,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    3
+   ],
+   "verdict": "uncertain",
+   "note": "article 21 has no comma 6-ter in the Akoma Ntoso export of 2026-12-10; Normattiva's page was not read",
+   "context": "Gli importi annui previsti dall'articolo 21, comma 6-ter, del testo unico di cui al decreto legislativo 26 ottobre 1995, n. 504, come modificato dal comma 520 dell'articolo 1 della legge 30 dicembre 2004, n. 311, eventualmente non utilizzati n"
+  },
+  {
+   "citing": "legge:2006-12-27;296",
+   "article": "Art. 1.",
+   "comma": "529.",
+   "target": "decreto.legislativo:2001-03-30;165",
+   "d": [
+    36,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "uncertain",
+   "note": "article 36 has no comma 1-bis in the Akoma Ntoso export of 2026-12-10; Normattiva's page was not read",
+   "context": "ministrazioni indicate al comma 523, che procedono all'assunzione di personale a tempo determinato, nei limiti ed alle condizioni previsti dal comma 1-bis dell'articolo 36 del decreto legislativo 30 marzo 2001, n. 165, nonche' dal comma 538 del presente articolo, nel bandire le relative prove selettive riservano una quota del 60 per cento del totale dei posti programma"
+  },
+  {
+   "citing": "legge:2006-12-27;296",
+   "article": "Art. 1.",
+   "comma": "560.",
+   "target": "decreto.legislativo:2001-03-30;165",
+   "d": [
+    36,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "uncertain",
+   "note": "article 36 has no comma 1-bis in the Akoma Ntoso export of 2026-12-10; Normattiva's page was not read",
+   "context": " amministrazioni di cui al comma 557, che procedono all'assunzione di personale a tempo determinato, nei limiti e alle condizioni previste dal comma 1-bis dell'articolo 36 del decreto legislativo 30 marzo 2001, n. 165, nel bandire le relative prove selettive riservano una quota non inferiore al 60 per cento del totale dei posti programmati ai soggetti con i quali hanno"
+  },
+  {
+   "citing": "decreto.legge:2008-06-25;112",
+   "article": "Art. 32.",
+   "comma": "2.",
+   "target": "decreto.legislativo:2007-11-21;231",
+   "d": [
+    66,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    7,
+    1
+   ],
+   "verdict": "uncertain",
+   "note": "article 66, rewritten by d.lgs. 90/2017, has four commi in the Akoma Ntoso export of 2026-12-10; Normattiva's page was not read",
+   "context": "Resta fermo quanto previsto dall'articolo 66, comma 7 del citato decreto legislativo n. 231 del 2007."
+  },
+  {
+   "citing": "decreto.legislativo:2017-04-13;66",
+   "article": "Art. 18.",
+   "comma": "2.",
+   "target": "legge:1992-02-05;104",
+   "d": [
+    4,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "the comma is not in the article in force on 2026-12-10, written again by d.lgs. 62/2024, art. 9 (Normattiva's Akoma Ntoso export)",
+   "context": "i al citato articolo 10, comma 5, del decreto-legge n. 78 del 2010, come modificato dal comma 1, si applicano anche alle commissioni di cui al comma 1-bis dell'articolo 4 della legge n. 104 del 1992, introdotto dal presente decreto."
+  },
+  {
+   "citing": "legge:2018-12-30;145",
+   "article": "Art. 1.",
+   "comma": "832.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
+   "context": "ttuazione della sentenza della Corte costituzionale n. 103 del 23 maggio 2018, il contributo alla finanza pubblica delle regioni a statuto ordinario di cui all'articolo 46, comma 6, del decreto-legge 24 aprile 2014, n. 66, convertito, con modificazioni, dalla legge 23 giugno 2014, n. 89, e' ridotto di 750 milioni di euro per l'anno 2020."
+  },
+  {
+   "citing": "legge:2018-12-30;145",
+   "article": "Art. 1.",
+   "comma": "841.",
+   "target": "decreto.legge:2014-04-24;66",
+   "d": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "false positive",
+   "note": "comma 6 is there ('Le regioni a statuto ordinario ...'): in the source the commi after comma 3 are not marked as commi",
+   "context": "tuare gli investimenti di cui ai commi 834 e 836, il concorso alla finanza pubblica delle regioni a statuto ordinario, per il settore non sanitario, di cui all'articolo 46, comma 6, del decreto-legge 24 aprile 2014, n. 66, convertito, con modificazioni, dalla legge 23 giugno 2014, n. 89, e all'articolo 1, comma 680, della legge 28 dicembre 2015, n. 208, per un importo "
   }
  ]
 }

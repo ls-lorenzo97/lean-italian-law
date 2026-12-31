@@ -18,6 +18,8 @@ and writes data/model/state/index.pkl:
             the body first (name ""), then each attachment with articles
   by_dn[(date, number)]           -> [key, ...]
   by_kyn[(kind, year, number)]    -> [key, ...]
+  amended[key][(annex, desig)]    -> (first day, last day) of the acts that say they amend the article; the annex
+                                     by its name in plain(), "" for the body
 
 A designation is a tuple (num, latin rank, dot, slash), as tools/desig.py
 reads it; comma designations are (num, latin rank), and comma 01 is (0, 1)
@@ -46,6 +48,9 @@ INDEX = os.path.join(MODEL, "index.pkl")
 LAPSED = re.compile(r"D+ECRE[TD]O\s+DECADUTO|DECRETO-LEGGE\s+DECADUTO|NON\s+CONVERTITO|DECADUT[OA]\s+PER\s+MANCATA\s+CONVERSIONE", re.I)
 _COMMA = re.compile(rf"^\(*\s*({COMMA_NUM})(?:[\s\-]*([a-z]+))?\s*\.", re.I)
 _ROW = re.compile(r"^\W*(\d+(?:[ \-]*[a-z]+)?)(\.\d+)?\s*\.", re.I)  # the same before a line of a text, "13-ter.1." too
+
+# "...;354#4 bis", "...;12#Ordinamento giudiziario-art. 46", "...;303#Codice penale militare di pace - art. 261 bis"
+_AMENDED = re.compile(r"urn:nir:[^:]+:([^#]+)#(?:(.+?)\s*-\s*art\b\.?\s*)?(\d.*)$")
 
 
 class Act(NamedTuple):
@@ -139,7 +144,9 @@ def repeal_lines(a: dict) -> list:
     return [(d, re.sub(r"\s+", " ", words.replace("((", " ").replace("))", " ")).strip(" ().")) for d, words in out]
 
 
-def article_map(articles: list) -> dict:
+def article_map(articles: list, said=lambda c: c.get("t") or "") -> dict:
+    """The articles of a part by designation: (repealed, commi, note, notes of its commi). said gives the words on the repeal of
+    a repealed comma: here they stand in the place of its text."""
     out = {}
     for a in articles:
         d = a.get("d")
@@ -164,7 +171,7 @@ def article_map(articles: list) -> dict:
                     live_seen.add(cd)
                 commi[cd] = commi.get(cd, True) and bool(c.get("x"))  # a live duplicate wins
                 if c.get("x"):
-                    cnotes[cd] = _cut(re.sub(r"\s+", " ", c.get("t") or "").strip(" ()"))
+                    cnotes[cd] = _cut(re.sub(r"\s+", " ", said(c)).strip(" ()"))
         rep, note = bool(a.get("x")), ""
         if rep:
             note, lines = _cut(a.get("note") or ""), repeal_lines(a)
@@ -223,6 +230,22 @@ def status_of(act: dict, repealed_in_full: set) -> tuple:
     return "live", ""
 
 
+def plain(name: str) -> str:
+    """The name of an annex without the signs and capitals that its writers use as they like."""
+    return re.sub(r"\W+", " ", name).strip().lower()
+
+
+def amendments(act: dict):
+    """The articles an act says it amends, each as (key of the amended act, name of the annex, designation)."""
+    for _, there in act.get("mods") or []:
+        m = _AMENDED.match(there)
+        try:
+            if m:
+                yield m[1], plain(m[2] or ""), parse_desig(m[3])
+        except ValueError:
+            pass  # an article whose number cannot be read
+
+
 def load() -> dict:
     """The index, with each act as an Act."""
     with open(INDEX, "rb") as f:
@@ -241,6 +264,7 @@ def main() -> None:
             if a.get("key"):
                 o3[a["key"]] = a
     acts, errors = {}, 0
+    amended = {}
     src = {}  # key -> the window it is read from: a yearly export first, a collection only for what it lacks
     o3_keys = set(o3)
     for path in sorted(glob.glob(os.path.join(MODEL, "V", "*.jsonl.gz"))):
@@ -252,6 +276,9 @@ def main() -> None:
             if a["key"] in src:
                 continue
             src[a["key"]] = os.path.basename(path)[:-len(".jsonl.gz")]
+            for k, *place in amendments(a):
+                first, last = amended.setdefault(k, {}).get(tuple(place), (a["date"], a["date"]))
+                amended[k][tuple(place)] = min(first, a["date"]), max(last, a["date"])
             status, note = status_of(a, o3_keys)
             parts = parts_of(a)
             if status in ("repealed", "lapsed") and a["key"] in o3:
@@ -277,7 +304,7 @@ def main() -> None:
         by_kyn[(a.kind, a.date[:4], a.number)].append(k)
     with open(INDEX + ".tmp", "wb") as f:
         pickle.dump({"acts": {k: tuple(a) for k, a in acts.items()}, "by_dn": dict(by_dn), "by_kyn": dict(by_kyn), "src": src,
-                     "unreadable": errors},
+                     "amended": amended, "unreadable": errors},
                     f, protocol=pickle.HIGHEST_PROTOCOL)
     os.replace(INDEX + ".tmp", INDEX)
     from collections import Counter

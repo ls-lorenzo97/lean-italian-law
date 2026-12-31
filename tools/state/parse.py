@@ -61,6 +61,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from copies import commi_once  # noqa: E402
 from desig import COMMA_NUM, comma_place, label_of_num, next_comma, parse_desig  # noqa: E402
+from signs import put_right  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 RAW = os.path.join(ROOT, "data", "raw", "state")
@@ -720,7 +721,7 @@ def parse_zip(job) -> tuple:
             except ET.ParseError as e:
                 act = {"key": None, "file": info.filename, "error": str(e)[:200]}
                 errs += 1
-            o.write(json.dumps(act, ensure_ascii=False, separators=(",", ":")) + "\n")
+            o.write(put_right(json.dumps(act, ensure_ascii=False, separators=(",", ":"))) + "\n")
             n += 1
     os.replace(tmp, out)
     return path, n, errs

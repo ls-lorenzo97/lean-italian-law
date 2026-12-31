@@ -280,6 +280,11 @@ def compiled(act: dict) -> bool:
     return bool(_COMPILED.search(act.get("title") or ""))
 
 
+def commi_read(art: dict) -> list:
+    """The commi of an article that are in force, with their words."""
+    return [(c, c.get("t") or "") for c in art.get("c", []) if not c.get("note") and not c.get("x")]
+
+
 def process(job) -> tuple:
     path, out = job
     win = os.path.basename(path)[:-len(".jsonl.gz")]
@@ -297,7 +302,7 @@ def process(job) -> tuple:
                     if art.get("x"):
                         continue
                     texts = [("heading", art.get("h") or "", None)] if art.get("h") else []
-                    texts += [("text", c.get("t") or "", c) for c in art.get("c", []) if not c.get("note") and not c.get("x")]
+                    texts += [("text", words, c) for c, words in commi_read(art)]
                     for where, raw, c in texts:
                         raw = own_words(raw)
                         t = strip_brackets(raw)

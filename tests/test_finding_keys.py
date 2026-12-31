@@ -222,7 +222,7 @@ def _act(key: str, articles: list) -> dict:
     arts = []
     for i, (label, commi) in enumerate(articles):
         e = "art_%d" % (i + 1)
-        arts.append({"e": e, "n": label, "c": [{"e": "%s__para_%s" % (e, n.strip(".")) if n else "", "n": n, "t": t, "r": []}
+        arts.append({"e": e, "n": label, "d": [i + 1, 0, 0, 0], "c": [{"e": "%s__para_%s" % (e, n.strip(".")) if n else "", "n": n, "t": t, "r": []}
                                                for n, t in commi]})
     return {"key": key, "title": "Disposizioni varie", "date": key.split(":")[1][:10], "mods": [],
             "parts": [{"name": "", "articles": arts}]}
@@ -537,6 +537,144 @@ def test_an_article_read_in_a_decree_that_is_no_longer_law_is_placed_in_the_decr
     assert found[0]["unplaced"] is None  # it was in no text of the law, and is in one of the decree the row names
 
 
+@pytest.mark.parametrize("said", ["R. decreto 3 marzo 1935, n. 6", "Regio decreto 3 marzo 1935-XIII, n. 6", "R. decreto 3 marzo 1935 - XIII, n. 6"])
+def test_an_article_of_a_royal_decree_is_not_the_citing_act_s_own(said, tmp_path, monkeypatch, capsys):
+    # "l'articolo 9 del R. decreto ..." was read as article 9 of the act that cites it, and with the year of the
+    # fascist era as an article of an act the tools do not know
+    rd = "regio.decreto:1935-03-03;6"
+    found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", [("1.", f"Si applica l'articolo 5 del {said}.")])])],
+                     {rd: _texts(rd, 8, 0, gone={(0, 5)})._replace(kind="regio.decreto")})
+    assert [(f["result"], f["key"]) for f in found] == [("article-repealed", f"{CITING}~art1~com1->{rd}~art5")]
+
+
+RDL = "regio.decreto.legge:1930-01-01;5"
+
+
+@pytest.mark.parametrize("text", [
+    # "R. decreto-legge" is read as the kind it is, and "decreto-legge" or "decreto n. 5" after it is still the same act (#57)
+    "Visto il R. decreto-legge 1 gennaio 1930, n. 5, si applica l'articolo 7 dello stesso decreto-legge.",
+    "Visto il R. decreto-legge 1 gennaio 1930, n. 5, si applica l'articolo 7 del medesimo decreto n. 5.",
+    # the act that approved a text, over the words on another one: l. 384/1991, art. 6
+    "Si applica l'articolo 7 del regolamento in esecuzione dell'articolo 2 della legge n. 406, approvato con R. decreto-legge 1 gennaio 1930, n. 5.",
+    # and not the act of the next item
+    "Restano in vigore: Art. 7 testo unico - Art. 5 norme approvate con R. decreto-legge 1 gennaio 1930, n. 5."])
+def test_an_act_under_its_old_name_is_found_again_in_the_words_after_it(text, tmp_path, monkeypatch, capsys):
+    act = _texts(RDL, 8, gone={(0, 5), (0, 7)})._replace(kind="regio.decreto.legge")
+    found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", [("1.", text)])])], {RDL: act})
+    assert [(f["target"], f["d"][0]) for f in found] == [(RDL, 5 if "norme approvate" in text else 7)]
+
+
+def test_the_repealer_in_a_note_with_a_slip(monkeypatch):
+    # l. 50/1976: "DA L D.L. 25 GIUGNO 2008, N. 112" was passed over, and the conversion law was taken for the repealer
+    dl, law = "decreto.legge:2008-06-25;112", "legge:2008-08-06;133"
+    acts = {k: ixm.Act(k.split(":")[0], k.split(":")[1][:10], k.split(";")[1], "", "live", "", []) for k in (dl, law)}
+    monkeypatch.setattr(R, "IX", {"acts": acts, "by_dn": {(a.date, a.number): [k] for k, a in acts.items()}, "by_kyn": {}, "src": {}})
+    note = "PROVVEDIMENTO ABROGATO DA L D.L. 25 GIUGNO 2008, N. 112, CONVERTITO, CON MODIFICAZIONI, DALLA L. 6 AGOSTO 2008, N 133"
+    assert R.repealed_by(note) == {dl}
+    assert F.repealer(note) == (dl, "2008-06-25", False)
+
+
+@pytest.mark.parametrize("text, faults, art", [
+    # l. 9/1990 is named in the sentence too, but the words say that the article is the act's own
+    ("Il contributo della legge 1 gennaio 1990, n. 9, spetta anche per gli atti di cui ai precedenti articoli 2 e 3.", 1, 4),
+    ("Il contributo della legge 1 gennaio 1990, n. 9, spetta nei casi previsti dal successivo art. 3.", 1, 1),
+    ("Il contributo della legge 1 gennaio 1990, n. 9, spetta nei casi previsti dai seguenti articoli 2 e 3.", 1, 1),
+    # article 3 does not come before article 1: it is an article of the text the comma changes
+    ("E' modificato il regolamento della legge 1 gennaio 1990, n. 9: la tassa fissata nel precedente articolo 3 e' raddoppiata.", 0, 1),
+    # nothing says whose the article is
+    ("Il contributo della legge 1 gennaio 1990, n. 9, spetta anche per gli atti di cui agli articoli 2 e 3.", 0, 1),
+    # an act that Normattiva names in the note on a number that is gone is not one the comma cites
+    ("Sono esenti: 1) NUMERO ABROGATO DALLA L. 1 GENNAIO 1990, N. 9; 2) gli atti di cui all'articolo 3.", 1, 1),
+    # the code of commerce of 1882 is another text too: r.d. 204/1910, art. 124
+    ("LETTERA ABROGATA DALLA L. 2 FEBBRAIO 1995, N. 3; f) di accertare l'osservanza delle prescrizioni del Codice di commercio, "
+     "particolarmente di quelle recate dagli articoli 3 e 4;", 0, 1),
+    ("3) non osservino le disposizioni del Codice di commercio; 4) ricusino di presentare i libri ai funzionari di cui agli articoli 2 e 3;", 1, 1),
+    # and the words after the note are the comma's
+    ("1) NUMERO ABROGATO DALLA L. 2 FEBBRAIO 1995, N. 3; 2) L. 1 gennaio 1990, n. 9, per gli atti di cui all'articolo 3.", 0, 1),
+    ("1) NUMERO ABROGATO DALLA L. 2 FEBBRAIO 1995, N. 3; 2) ai sensi della legge 1 gennaio 1990, n. 9, gli atti di cui all'articolo 3.", 0, 1)])
+def test_an_article_beside_the_name_of_another_act_is_the_act_s_own_where_the_words_say_so(text, faults, art, tmp_path, monkeypatch, capsys):
+    own = {CITING: _texts(CITING, 4, 0, gone={(0, 3)})}
+    arts = [("Art. %d." % n, [("1.", text if n == art else "Il Ministro provvede.")]) for n in range(1, 5)]
+    found = _process(tmp_path, monkeypatch, [_act(CITING, arts)], own)
+    assert [f["key"] for f in found if f["result"] == "article-repealed"] == [f"{CITING}~art{art}~com1->{CITING}~art3"] * faults
+
+
+@pytest.mark.parametrize("d", [None, [1, 0, 0, 0]])  # state law gives a sole article no number, the regions 1
+@pytest.mark.parametrize("beside", ["precedente", "successivo"])
+def test_a_sole_article_has_no_other_article_of_its_act_beside_it(beside, d, tmp_path, monkeypatch, capsys):
+    # r.d. 1222/1884: the act has one article, which reports a change to article 4 of a regulation
+    text = f"E' modificato il regolamento della legge 1 gennaio 1990, n. 9: la tassa fissata nel {beside} articolo 3 e' raddoppiata."
+    act = _act(CITING, [("Articolo unico.", [("", text)])])
+    act["parts"][0]["articles"][0]["d"] = d
+    # an article 3 that is gone, so that the reference shows if it is read as the act's
+    found = _process(tmp_path, monkeypatch, [act], {CITING: _texts(CITING, 4, 0, gone={(0, 3)})})
+    assert not [f["key"] for f in found if f["target"] == CITING]
+
+
+@pytest.mark.parametrize("text, n", [("Sono esenti gli atti di cui all'articolo 3. PERIODO SOPPRESSO DAL D.L. 1 GENNAIO 1990, N. 9.", 1),
+                                     ("Sono esenti gli atti di cui all'articolo 3. Resta ferma la L. 1 GENNAIO 1990, N. 9.", 0)])
+def test_a_link_in_the_note_on_words_that_are_gone_is_not_an_act_the_comma_cites(text, n, tmp_path, monkeypatch, capsys):
+    # d.P.R. 633/1972 art. 74-bis: "PERIODO SOPPRESSO DAL D.P.R. 14 OTTOBRE 1999, N. 542", with a link on the act
+    act = _act(CITING, [("Art. 1.", [("1.", text)])])
+    s = text.index("L. 1 GENNAIO")
+    act["parts"][0]["articles"][0]["c"][0]["r"] = [[s, len(text) - 1, "/akn/it/act/legge/stato/1990-01-01/9/!main"]]
+    found = _process(tmp_path, monkeypatch, [act], {CITING: _texts(CITING, 4, 0, gone={(0, 3)})})
+    assert [f["key"] for f in found if f["result"] == "article-repealed"] == [f"{CITING}~art1~com1->{CITING}~art3"] * n
+
+
+def test_an_article_beyond_the_last_of_a_short_conversion_law_is_the_decree_s(tmp_path, monkeypatch, capsys):
+    # "l'aliquota ... stabilita dall'articolo 7 della legge 19 giugno 1940, n. 762": the law has one article, and converted
+    # r.d.l. 2/1940. A law of three articles or fewer may approve a text the tools lack, so its article 7 was "unknown"
+    law_key, dl_key = "legge:1940-06-19;762", "regio.decreto.legge:1940-01-09;2"
+    law = ixm.Act("legge", "1940-06-19", "762", "Conversione in legge, con modificazioni, del R. decreto-legge 9 gennaio 1940-XVIII, n. 2, "
+                  "concernente la istituzione di una imposta generale sull'entrata", "live", "", [("", {(1, 0, 0, 0): LIVE}, 1, 0)])
+
+    def rows(name, law_status, decree_status, n=7):
+        decree = _texts(dl_key, 8, 0, decree_status, gone={(0, 7)})._replace(kind="regio.decreto.legge")
+        found = _process(tmp_path / name, monkeypatch,
+                         [_act(CITING, [("Art. 1.", [("1.", f"Si applica l'articolo {n} della legge 19 giugno 1940, n. 762.")])])],
+                         {law_key: law._replace(status=law_status), dl_key: decree})
+        return [(f["result"], f["target"], f["target_part"], f["unplaced"]) for f in found]
+    assert rows("a", "live", "live") == [("article-repealed", dl_key, 0, None)]
+    assert rows("b", "live", "live", 8) == []  # the decree has it in force
+    assert rows("c", "live", "live", 9) == []  # the decree does not have it either: not known, as before
+    for gone in ("repealed", "lapsed", "repeal-listed"):
+        assert rows("d" + gone, "live", gone) == [("act-" + gone, dl_key, 0, None)]
+    # the law is repealed as well: the row is on the text the article is in
+    assert rows("e", "repealed", "repealed") == [("act-repealed", dl_key, 0, None)]
+    assert rows("f", "repealed", "repealed", 1) == [("act-repealed", law_key, 0, None)]  # an article of the law itself
+    assert rows("g", "repealed", "repealed", 9) == [("act-repealed", law_key, None, "unknown")]
+    # the law is repealed and the decree is not: the act named is gone all the same
+    assert rows("h", "repealed", "live") == [("act-repealed", law_key, None, "unknown")]
+    # nor does a decree that is only listed as repealed make the repeal of the law less sure: l. 1511/1923 on r.d. 257/1923
+    assert rows("i", "repealed", "repeal-listed") == [("act-repealed", law_key, None, "unknown")]
+    assert rows("j", "repeal-listed", "repeal-listed") == [("act-repeal-listed", dl_key, 0, None)]
+
+
+def test_an_article_that_a_conversion_law_in_force_prints_is_not_the_decree_s(tmp_path, monkeypatch, capsys):
+    # l. 1766/1927 on the civic uses: "Sono convertiti in legge colle modificazioni risultanti dal testo seguente:", and its 43
+    # articles follow, in one comma. The index has one article, and the first of the three decrees is listed as repealed
+    law_key, dl_key = "legge:1927-06-16;1766", "regio.decreto.legge:1924-05-22;751"
+    law = ixm.Act("legge", "1927-06-16", "1766", "Conversione in legge del R. decreto 22 maggio 1924, n. 751, riguardante il riordinamento degli "
+                  "usi civici nel Regno", "live", "", [("", {(1, 0, 0, 0): LIVE}, 1, 0)])
+
+    def rows(name, printed, decree_status, n=12):
+        monkeypatch.setitem(R._TEXTS, law_key, {"file": None, "win": "", "texts": [("art_1", "", printed)]})
+        decree = _texts(dl_key, 30, 0, decree_status)._replace(kind="regio.decreto.legge")
+        found = _process(tmp_path / name, monkeypatch,
+                         [_act(CITING, [("Art. 1.", [("1.", f"Si applica l'articolo {n} della legge 16 giugno 1927, n. 1766.")])])],
+                         {law_key: law, dl_key: decree})
+        return [(f["result"], f["target"]) for f in found]
+    said = "Sono convertiti in legge colle modificazioni risultanti dal testo seguente:\n\nArt . 1.\n\nPer l'accertamento ...\n\nArt. 12.\n\nPer i terreni ..."
+    for status in ("repeal-listed", "repealed"):
+        assert rows("a" + status, said, status) == []
+        assert rows("b" + status, said, status, 11) == []  # the source leaves out the heading of article 35
+        assert rows("d" + status, said, status, 13) == [("act-" + status, dl_key)]  # an article the law does not print
+        # l. 119/1987 prints the articles of the decree as it amends them: they are the decree's
+        amends = "Il decreto-legge e' convertito in legge con le seguenti modificazioni:\n\nArt. 12.\n\nAl comma 1 ..."
+        assert rows("c" + status, amends, status) == [("act-" + status, dl_key)]
+
+
 def test_the_article_of_an_act_and_the_article_of_its_annexed_text_are_two_references(tmp_path, monkeypatch, capsys):
     # art. 9 of the regulation annexed to a law names art. 5 of the law and art. 5 of the regulation: both are
     # repealed, and before #14 the two findings had one key and were told apart by "#1" and "#2"
@@ -548,6 +686,53 @@ def test_the_article_of_an_act_and_the_article_of_its_annexed_text_are_two_refer
     found = _process(tmp_path, monkeypatch, [act], {CITING: _texts(CITING, 6, 9, gone={(0, 5), (1, 5)})})
     assert [(f["part"], f["target_part"], f["key"]) for f in found] == [
         (1, 0, f"{CITING}~ann1~art9~com1->{CITING}~art5"), (1, 1, f"{CITING}~ann1~art9~com1->{CITING}~ann1~art5")]
+
+
+def test_a_row_on_an_article_of_a_repealed_act_gives_the_repeal_of_that_article(tmp_path, monkeypatch, capsys):
+    # l. 610/1952 cites art. 13 of d.lgs.C.p.S. 143/1946: the act went with d.lgs. 212/2010, and art. 13 before it, with
+    # l. 274/1991 (#54). The act's note is the one of the first article the source serves as repealed
+    own = lambda n: (True, {}, n, {})  # noqa: E731
+    whole, before = "PROVVEDIMENTO ABROGATO DAL D.LGS. 13 DICEMBRE 2010, N. 212", "ARTICOLO ABROGATO DALLA L. 8 AGOSTO 1991, N. 274"
+    act = lambda kind, date, n, status="live", note="", parts=(): ixm.Act(kind, date, n, "", status, note, list(parts))  # noqa: E731
+    gone = act("legge", "1986-01-01", "6", "repealed", whole, [
+        ("", {(1, 0, 0, 0): own(whole), (5, 0, 0, 0): own(before), (6, 0, 0, 0): own("ARTICOLO ABROGATO")}, 3, 0),
+        ("Regolamento", {(d, 0, 0, 0): own(before.replace("ARTICOLO", "PROVVEDIMENTO")) for d in (6, 9)}, 2, 0)])
+    others = {LAW6: gone, "legge:1991-08-08;274": act("legge", "1991-08-08", "274"),
+              "decreto.legislativo:2010-12-13;212": act("decreto.legislativo", "2010-12-13", "212")}
+
+    def details(name, words):
+        found = _process(tmp_path / name, monkeypatch, [_act(CITING, [("Art. 1.", [("1.", words)])])], others)
+        return [(f["d"][0], f["result"], f["detail"]) for f in found]
+    law = " della legge 1 gennaio 1986, n. 6"
+    t = f"Si applicano l'articolo 1{law}, l'articolo 5{law}, l'articolo 9{law}, l'articolo 6{law} e l'articolo 12{law}."
+    assert details("a", t) == [
+        (1, "act-repealed", whole), (5, "act-repealed", before), (9, "act-repealed", before.replace("ARTICOLO", "PROVVEDIMENTO")),
+        (6, "act-repealed", whole),  # two texts of the act have an article 6
+        (12, "act-repealed", whole)]
+    others[LAW6] = gone._replace(parts=gone.parts[:1])
+    assert details("b", f"Si applica l'articolo 6{law}.") == [(6, "act-repealed", whole)]  # its note names no act
+    # r.d. 422/1923: d.P.R. 554/1999 repealed the act, and d.P.R. 327/2001 its articles 32 and 34 again
+    again = "ARTICOLO ABROGATO DAL D.P.R. 8 GIUGNO 2011, N. 327"
+    others["decreto.del.presidente.della.repubblica:2011-06-08;327"] = act("decreto.del.presidente.della.repubblica", "2011-06-08", "327")
+    others[LAW6] = gone._replace(parts=[("", {**gone.parts[0][1], (5, 0, 0, 0): own(again)}, 3, 0)])
+    assert details("d", f"Si applica l'articolo 5{law}.") == [(5, "act-repealed", whole)]
+    # where the act's note is that of its first article, the act was emptied one article at a time
+    others[LAW6] = others[LAW6]._replace(note=before)
+    assert details("e", f"Si applica l'articolo 5{law}.") == [(5, "act-repealed", again)]
+    # d.P.R. 749/1972, art. 26: an earlier act repealed the article, and the note does not say which
+    confirmed = "IL D.P.R. 4 DICEMBRE 1997, N. 465 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE ARTICOLO"
+    others[LAW6] = gone._replace(parts=[("", {**gone.parts[0][1], (5, 0, 0, 0): own(confirmed)}, 3, 0)])
+    assert details("f", f"Si applica l'articolo 5{law}.") == [(5, "act-repealed", confirmed)]
+    # d.P.R. 645/1958, art. 233: the act went with d.P.R. 600/1973, before d.lgs. 33/2025 confirmed it
+    since = confirmed.replace("IL D.P.R. 4 DICEMBRE 1997, N. 465", "IL D.LGS. 24 MARZO 2025, N. 33")
+    others[LAW6] = gone._replace(parts=[("", {**gone.parts[0][1], (5, 0, 0, 0): own(since)}, 3, 0)])
+    assert details("g", f"Si applica l'articolo 5{law}.") == [(5, "act-repealed", whole)]
+    # d.P.R. 162/1965, art. 34: the act that repealed the whole act confirmed that the article was gone before it
+    same = confirmed.replace("IL D.P.R. 4 DICEMBRE 1997, N. 465", "IL D.LGS. 13 DICEMBRE 2010, N. 212")
+    others[LAW6] = gone._replace(parts=[("", {**gone.parts[0][1], (5, 0, 0, 0): own(same)}, 3, 0)])
+    assert details("h", f"Si applica l'articolo 5{law}.") == [(5, "act-repealed", same)]
+    others[LAW6] = gone._replace(status="lapsed", note="DECRETO DECADUTO")
+    assert details("c", f"Si applica l'articolo 5{law}.") == [(5, "act-lapsed", "DECRETO DECADUTO")]
 
 
 def test_a_comma_read_in_the_decree_a_law_converted_is_placed_in_the_decree(tmp_path, monkeypatch, capsys):

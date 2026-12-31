@@ -2635,11 +2635,11 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (1). -/
-def refs : List Ref := [⟨1514, 0, ⟨2, 0, 0, 0⟩, 1⟩]
+def refs : List Ref := [⟨1663, 0, ⟨2, 0, 0, 0⟩, 1⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [1514] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [1663] := by decide +kernel
 
 end StateGen.Targets.DLgt36_1918_01_18
 
@@ -2677,12 +2677,12 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (10). -/
-def refs : List Ref := [⟨1518, 0, ⟨3, 0, 0, 0⟩, 3⟩, ⟨1519, 0, ⟨5, 0, 0, 0⟩, 5⟩, ⟨1520, 0, ⟨7, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨32, 0, 0, 0⟩, 33⟩, ⟨1521, 0, ⟨16, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨31, 2, 0, 0⟩, 32⟩,
-  ⟨1522, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 30⟩, ⟨0, 0, ⟨39, 2, 0, 0⟩, 41⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 19⟩]
+def refs : List Ref := [⟨1667, 0, ⟨3, 0, 0, 0⟩, 3⟩, ⟨1668, 0, ⟨5, 0, 0, 0⟩, 5⟩, ⟨1669, 0, ⟨7, 0, 0, 0⟩, 7⟩, ⟨0, 0, ⟨32, 0, 0, 0⟩, 33⟩, ⟨1670, 0, ⟨16, 0, 0, 0⟩, 16⟩, ⟨0, 0, ⟨31, 2, 0, 0⟩, 32⟩,
+  ⟨1671, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 0, ⟨30, 0, 0, 0⟩, 30⟩, ⟨0, 0, ⟨39, 2, 0, 0⟩, 41⟩, ⟨0, 0, ⟨19, 0, 0, 0⟩, 19⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [1518, 1519, 1520, 1521, 1522] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [1667, 1668, 1669, 1670, 1671] := by decide +kernel
 
 end StateGen.Targets.DLgt218_1918_02_11
 
@@ -2986,7 +2986,7 @@ def parts : Corpus := (.node 2 (.node 1 (.leaf p0) (.leaf p1)) (.node 1 (.leaf p
 
 def tables : CommaTables := (.node 2 (.node 1 (.leaf (.nil : CommaTable)) (.leaf t1)) (.node 1 (.leaf (.nil : CommaTable)) (.leaf (.nil : CommaTable))))
 
-/-- Every judged citation of an article of this act (193). -/
+/-- Every judged citation of an article of this act (194). -/
 def refs : List Ref := [⟨0, 1, ⟨67, 0, 0, 0⟩, 66⟩, ⟨0, 1, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 1, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 1, ⟨1, 0, 0, 0⟩, 0⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 1, ⟨8, 0, 0, 0⟩, 7⟩,
   ⟨0, 1, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 1, ⟨43, 0, 0, 0⟩, 42⟩, ⟨0, 1, ⟨48, 0, 0, 0⟩, 47⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 1, ⟨63, 0, 0, 0⟩, 62⟩, ⟨0, 1, ⟨30, 0, 0, 0⟩, 29⟩,
   ⟨0, 1, ⟨63, 0, 0, 0⟩, 62⟩, ⟨0, 1, ⟨74, 0, 0, 0⟩, 73⟩, ⟨0, 1, ⟨75, 0, 0, 0⟩, 74⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 1, ⟨61, 0, 0, 0⟩, 60⟩, ⟨0, 1, ⟨58, 0, 0, 0⟩, 57⟩,
@@ -3019,7 +3019,7 @@ def refs : List Ref := [⟨0, 1, ⟨67, 0, 0, 0⟩, 66⟩, ⟨0, 1, ⟨11, 0, 0,
   ⟨0, 1, ⟨184, 0, 0, 0⟩, 182⟩, ⟨0, 1, ⟨197, 0, 0, 0⟩, 195⟩, ⟨0, 1, ⟨171, 0, 0, 0⟩, 169⟩, ⟨0, 1, ⟨184, 0, 0, 0⟩, 182⟩, ⟨0, 1, ⟨200, 0, 0, 0⟩, 198⟩, ⟨0, 1, ⟨201, 0, 0, 0⟩, 199⟩,
   ⟨0, 1, ⟨150, 0, 0, 0⟩, 148⟩, ⟨0, 1, ⟨202, 0, 0, 0⟩, 200⟩, ⟨0, 1, ⟨203, 0, 0, 0⟩, 201⟩, ⟨0, 1, ⟨202, 0, 0, 0⟩, 200⟩, ⟨0, 1, ⟨176, 0, 0, 0⟩, 174⟩, ⟨0, 1, ⟨207, 0, 0, 0⟩, 205⟩,
   ⟨0, 1, ⟨150, 0, 0, 0⟩, 148⟩, ⟨0, 1, ⟨208, 0, 0, 0⟩, 206⟩, ⟨0, 1, ⟨171, 0, 0, 0⟩, 169⟩, ⟨0, 1, ⟨71, 0, 0, 0⟩, 70⟩, ⟨0, 1, ⟨76, 0, 0, 0⟩, 75⟩, ⟨0, 1, ⟨101, 0, 0, 0⟩, 99⟩,
-  ⟨0, 1, ⟨232, 0, 0, 0⟩, 230⟩]
+  ⟨0, 1, ⟨237, 0, 0, 0⟩, 235⟩, ⟨0, 1, ⟨232, 0, 0, 0⟩, 230⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
@@ -3059,12 +3059,12 @@ def refs : List Ref := [⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 1, ⟨7, 0, 0, 
   ⟨0, 1, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 1, ⟨29, 0, 0, 0⟩, 28⟩, ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 1, ⟨17, 0, 0, 0⟩, 16⟩, ⟨0, 1, ⟨18, 0, 0, 0⟩, 17⟩, ⟨0, 1, ⟨22, 0, 0, 0⟩, 21⟩,
   ⟨0, 1, ⟨11, 0, 0, 0⟩, 10⟩, ⟨0, 1, ⟨9, 0, 0, 0⟩, 8⟩, ⟨0, 1, ⟨12, 0, 0, 0⟩, 11⟩, ⟨0, 1, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩,
   ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 1, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩, ⟨0, 1, ⟨6, 0, 0, 0⟩, 5⟩,
-  ⟨0, 1, ⟨28, 0, 0, 0⟩, 27⟩, ⟨0, 1, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 1, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩, ⟨1652, 1, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 1, ⟨23, 0, 0, 0⟩, 22⟩,
+  ⟨0, 1, ⟨28, 0, 0, 0⟩, 27⟩, ⟨0, 1, ⟨24, 0, 0, 0⟩, 23⟩, ⟨0, 1, ⟨25, 0, 0, 0⟩, 24⟩, ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩, ⟨1811, 1, ⟨30, 0, 0, 0⟩, 29⟩, ⟨0, 1, ⟨23, 0, 0, 0⟩, 22⟩,
   ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩, ⟨0, 1, ⟨26, 0, 0, 0⟩, 25⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [1652] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [1811] := by decide +kernel
 
 end StateGen.Targets.DLgt426_1919_03_27
 
@@ -3109,11 +3109,11 @@ theorem p1_wf : p1.wf = true := by decide +kernel
 def parts : Corpus := (.node 1 (.leaf p0) (.leaf p1))
 
 /-- Every judged citation of an article of this act (5). -/
-def refs : List Ref := [⟨1660, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨1661, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨1662, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨1663, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨1664, 0, ⟨5, 0, 0, 0⟩, 4⟩]
+def refs : List Ref := [⟨1819, 0, ⟨1, 0, 0, 0⟩, 0⟩, ⟨1820, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨1821, 0, ⟨3, 0, 0, 0⟩, 2⟩, ⟨1822, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨1823, 0, ⟨5, 0, 0, 0⟩, 4⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [1660, 1661, 1662, 1663, 1664] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [1819, 1820, 1821, 1822, 1823] := by decide +kernel
 
 end StateGen.Targets.DLgt733_1919_04_24
 
@@ -3792,8 +3792,8 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 /-- decreto.ministeriale:1863-05-12;1289: 1 part(s), in Normattiva's order. -/
 def parts : Corpus := (.leaf p0)
 
-/-- Every judged citation of an article of this act (4). -/
-def refs : List Ref := [⟨0, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨5, 0, 0, 0⟩, 4⟩, ⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩, ⟨0, 0, ⟨7, 0, 0, 0⟩, 6⟩]
+/-- Every judged citation of an article of this act (1). -/
+def refs : List Ref := [⟨0, 0, ⟨4, 0, 0, 0⟩, 3⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
@@ -9354,11 +9354,11 @@ theorem p0_wf : p0.wf = true := by decide +kernel
 def parts : Corpus := (.leaf p0)
 
 /-- Every judged citation of an article of this act (2). -/
-def refs : List Ref := [⟨24864, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩]
+def refs : List Ref := [⟨26196, 0, ⟨2, 0, 0, 0⟩, 1⟩, ⟨0, 0, ⟨3, 0, 0, 0⟩, 2⟩]
 
 theorem missing_exact : dangling parts refs = [] := by decide +kernel
 
-theorem repealed_exact : toRepealed parts refs = [24864] := by decide +kernel
+theorem repealed_exact : toRepealed parts refs = [26196] := by decide +kernel
 
 end StateGen.Targets.D432_1987_09_25
 

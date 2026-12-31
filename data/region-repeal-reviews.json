@@ -1,5 +1,5 @@
 {
- "about": "Laws the regional sources mark as repealed whose own note says the repeal is partial or waits for an event it does not date. A reference to such a law is not counted as a fault when it names the part left standing, or the law of a conditional repeal: it is reported apart as \"repeal in doubt\" (tools/regions/region_findings.py). partial: kept lists the articles [number, suffix rank] the repeal leaves standing; null when the note names a Title or a subject and no articles and the law's text does not show which they are, so every reference is in doubt; a reference to the law as a whole is always in doubt. conditional: the event. note: the source's words. provisions: an article [number, suffix rank] whose own note says it is repealed from an event it does not date (found by reading the article notes of the faults that carry a condition). Found by reading the 99 repeal notes that carry an exception or a condition; the conditions the notes date (\"a decorrere dal 1 ottobre 2002\") are not here: those repeals happened.",
+ "about": "Laws the regional sources mark as repealed whose own note says the repeal is partial or waits for an event it does not date. A reference to such a law is not counted as a fault when it names the part left standing, or the law of a conditional repeal: it is reported apart as \"repeal in doubt\" (tools/regions/region_findings.py). partial: kept lists the articles [number, suffix rank] the repeal leaves standing; null when the note names a Title or a subject and no articles and the law's text does not show which they are, so every reference is in doubt; a reference to the law as a whole is always in doubt. conditional: the event. note: the source's words. provisions: an article [number, suffix rank] whose own note says it is repealed from an event it does not date (found by reading the article notes of the faults that carry a condition). Found by reading the 99 repeal notes that carry an exception or a condition; the conditions the notes date (\"a decorrere dal 1 ottobre 2002\") are not here: those repeals happened. A law that the source counts as in force while a note on the law says such a repeal stands under partial or conditional too, and is counted as repealed (tools/regions/own_notes.py). The other three kinds are laws, articles and commi that the source counts as in force, for which the act that repeals them was read (for the articles whose reason says so, the index at the head of the law). whole: the law was repealed, and its notes alone do not say so: they stand on some of its articles only, or tell of an exception or an event that is over. A note is taken for the whole law when it is on the law or stands on every article that keeps a text, not on one article, because l.r. Puglia 22/2019 repeals three articles of l.r. 21/2004, whose note says \"Legge abrogata\". stands: the law stands, whatever its note says. articles: an article [number, suffix rank] that was repealed while the source keeps its text in full, or, where the entry has commas, only these commi of it, [number, rank], with rank 1 for a plain number, 2 for bis and 3 for ter; without such an entry a text kept in full is read as in force, because the notes are sometimes wrong, or tell of a repeal that was undone.",
  "partial": [
   {
    "target": "legge.regionale.trentino.alto.adige:1993-03-05;4",
@@ -132,6 +132,191 @@
    "kept": null,
    "why": "The repeal waits for a committee to be set up and leaves standing the provisions that l.r. 6/1993, art. 6, recalls; the note does not name them.",
    "note": "(2) Ai sensi dell'articolo 8, comma 1, lettera a) della legge regionale 31 gennaio 2002, n. 5, la presente legge è abrogata a decorrere dalla data di costituzione del comitato regionale dei lavori pubblici istituito dalla l.r. 5/2002 ad eccezione delle disposizioni richiamate nell'articolo 6 della legge regionale 22 gennaio 1993, n. 6 e successive modificazioni che continuano ad applicarsi alla terza sezione del comitato tecnico consultivo regionale istituita con la medesima legge regionale n. 6/1993. Le disposizioni della presente legge che disciplinano la composizione, il funzionamento e le competenze della prima sezione del comitato tecnico consultivo regionale per l'urbanistica, l'assett"
+  },
+  {
+   "target": "legge.regionale.liguria:1984-03-12;14",
+   "kept": [
+    [
+     8,
+     0
+    ]
+   ],
+   "why": "L.r. Liguria 12/2006, art. 61, comma 2, keeps article 8 until the facilities for the recovery of drug addicts are accredited, which nothing dates.",
+   "note": "Legge abrogata dall' art. 64 della L.R. 24 maggio 2006, n. 12 , fatto salvo quanto stabilito dall'art. 61, comma 2, della stessa L.R. 12/2006."
+  },
+  {
+   "target": "legge.regionale.liguria:1992-05-28;15",
+   "kept": [
+    [
+     6,
+     0
+    ]
+   ],
+   "why": "The repeal leaves article 6 standing until the commissions of l.r. Liguria 42/2012, art. 19, are set up, which nothing dates.",
+   "note": "Abrogata dall' art. 44 della L.R. 6 dicembre 2012, n. 42 , ad eccezione dell'art. 6, abrogato a decorrere da quanto previsto dall'art. 45, comma 4, della stessa L.R. 42/2012."
+  },
+  {
+   "target": "regolamento.regionale.liguria:1993-05-14;1",
+   "kept": [
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ]
+   ],
+   "why": "The repeal leaves Title I standing until the commissions of l.r. Liguria 42/2012, art. 19, are set up, which nothing dates. The note does not say which articles Title I holds: the source keeps the text of articles 2 to 7 only.",
+   "note": "Abrogato dall'art. 44, della L.R. 6 dicembre 2012, n. 42 , ad eccezione del Titolo I, abrogato a decorrere da quanto previsto dall'art. 45, comma 4, della stessa L.R. 42/2012."
+  },
+  {
+   "target": "legge.regionale.liguria:1993-06-01;23",
+   "kept": [
+    [
+     20,
+     0
+    ]
+   ],
+   "why": "The repeal leaves article 20 standing until the commissions of l.r. Liguria 42/2012, art. 19, are set up, which nothing dates.",
+   "note": "Abrogata dall' art. 44 della L.R. 6 dicembre 2012, n. 42 , ad eccezione dell'art. 20 abrogato a decorrere da quanto previsto dall'art. 45, comma 4, della stessa L.R. 42/2012."
+  },
+  {
+   "target": "legge.regionale.liguria:1994-03-21;12",
+   "kept": [
+    [
+     22,
+     0
+    ]
+   ],
+   "why": "The repeal leaves article 22 standing.",
+   "note": "Abrogata dall'art. 57 della L.R. 6 luglio 2020, n. 12, fatto salvo l'art. 22 e fatto salvo quanto previsto dall’articolo 8 della legge regionale 27 dicembre 2016, n. 33 (Disposizioni collegate alla legge di stabilità per l’anno 2017)."
+  },
+  {
+   "target": "legge.regionale.liguria:1994-12-05;64",
+   "kept": [
+    [
+     12,
+     0
+    ],
+    [
+     21,
+     0
+    ]
+   ],
+   "why": "L.r. Liguria 6/2009, art. 54, comma 2, keeps articles 12 and 21 until the guidelines of its art. 30 are adopted, which nothing dates.",
+   "note": "Abrogata dall' art. 56 della L.R. 9 aprile 2009, n. 6 , fatto salvo quanto previsto dai commi 2 e 3 dell'art. 54 della stessa L.R. 6/2009."
+  },
+  {
+   "target": "legge.regionale.liguria:2007-05-29;21",
+   "kept": [
+    [
+     8,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     14,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     16,
+     0
+    ],
+    [
+     17,
+     0
+    ],
+    [
+     17,
+     2
+    ],
+    [
+     18,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     21,
+     0
+    ]
+   ],
+   "why": "L.r. Liguria 2/2012, art. 51, comma 4, keeps twelve articles until a regulation, which nothing dates.",
+   "note": "Abrogata dall' art. 52 della L.R. 7 febbraio 2012, n. 2 , fatta salva la norma transitoria di cui al comma 4 dell'art. 51 della stessa L.R. 2/2012 inerente gli articoli 8, 10, 11, 14, 15, 16, 17, 17 bis, 18, 19, 20, 21 che si riportano."
+  },
+  {
+   "target": "legge.regionale.calabria:1992-07-08;9",
+   "kept": [
+    [
+     5,
+     0
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     24,
+     0
+    ],
+    [
+     35,
+     0
+    ]
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 6, repeals the law but for some of its commi: art. 5, comma 5, art. 9, comma 13, art. 24, comma 4 and art. 35, comma 2 are what the source keeps. The note breaks off before the exception.",
+   "note": "Legge abrogata dall’art. 3, comma 1, l.r. 10 agosto 2011, n. 28, in relazione all’allegato B, n. 6"
+  },
+  {
+   "target": "legge.regionale.lazio:1995-05-22;38",
+   "kept": [
+    [
+     35,
+     0
+    ]
+   ],
+   "why": "The repeal leaves article 35, comma 3, standing until the works under way are finished (l.r. Lazio 27/1998, art. 25, comma 2).",
+   "note": "Pubblicata sul BUR 7 giugno 1995, n. 15 (S.O. n. 5) e abrogata dall'art. 25 della legge regionale 9 luglio 1998, n. 27 (1)."
+  },
+  {
+   "target": "legge.regionale.lazio:1989-07-27;51",
+   "kept": [],
+   "why": "L.r. Lazio 21/1998, art. 15, keeps numbers 9 to 12 of Table A in application, and no article.",
+   "note": "Abrogata dall'art. 16 della legge regionale 30 giugno 1998, n. 21, ad eccezione dei numeri 9, 10, 11 e 12 della Tabella A, che si riportano comunque in allegato."
   }
  ],
  "conditional": [
@@ -209,6 +394,71 @@
    "target": "legge.regionale.puglia:1987-09-07;26",
    "why": "Repealed from the entry into force of two regulations (l.r. 17/2003, art. 43; l.r. 19/2006, art. 64), which the note does not date.",
    "note": "Pubblicata nel B.U.R. Puglia 25 settembre 1987, n. 160, S.O. (*) La presente legge è stata abrogata sia dall'art. 48, comma 2, l.r. 25 agosto 2003, n. 17, a decorrere dall'entrata in vigore del regolamento previsto dall'art. 43 della stessa legge (vedi anche, per le norme transitorie, il comma 3 del suddetto art. 48), che dall'art. 70, comma 5, lettera c), l.r. 10 luglio 2006, n. 19, a decorrere dall'entrata in vigore del regolamento previsto dall'art. 64 della stessa legge (vedi anche, per le norme transitorie, il comma 6 del suddetto art. 70; il comma 3 del medesimo articolo ha in pari tempo abrogato la citata l.r. n. 17/2003). Legge abrogata dalla l.r. 19/2006, art. 70 [Abrogato: No nella"
+  },
+  {
+   "target": "legge.regionale.puglia:1979-04-12;21",
+   "why": "L.r. Puglia 17/2013, art. 25, repeals this law from the entry into force of the regulations that it provides for, which nothing dates. The note on its articles does not say so.",
+   "note": "Legge già abrogata dall' art. 18 della l.r. 6/88, è stata richiamata in vigore dalla l.r. 10/93. La l.r. 10/1979 è stata successivamente abrogata dalla l.r. 17/2013, art. 25, c.1, lett. a)"
+  },
+  {
+   "target": "legge.regionale.puglia:1979-06-29;37",
+   "why": "L.r. Puglia 17/2013, art. 25, repeals this law from the entry into force of the regulations that it provides for, which nothing dates. The note does not say so.",
+   "note": "Pubblicata nel B.U. Puglia 4 luglio 1979, n. 50 Vedi anche la l.r. 4 febbraio 1994, n. 4 \"Norme in materia di edilizia di culto e di utilizzazione degli oneri di urbanizzazione\". Legge abrogata dalla l.r. 17/2013, art. 25, c.1, lett. c) [Abrogato: No nella scheda; nota sul titolo: Legge abrogata dalla l.r. 17/2013, art. 25, c.1, lett. c)]"
+  },
+  {
+   "target": "legge.regionale.puglia:1981-12-04;58",
+   "why": "L.r. Puglia 17/2013, art. 25, repeals this law from the entry into force of the regulations that it provides for, which nothing dates. The note does not say so.",
+   "note": "Pubblicata nel B.U.R. Puglia 11 dicembre 1981, n. 111, S.O. Legge abrogata dalla l.r. 17/2013, art. 25, c.1, lett. d) [Abrogato: No nella scheda; nota sul titolo: Legge abrogata dalla l.r. 17/2013, art. 25, c.1, lett. d)]"
+  },
+  {
+   "target": "regolamento.regionale.liguria:1993-07-20;2",
+   "why": "Repealed when the commissions of l.r. Liguria 42/2012, art. 19, are set up, which nothing dates. It amends r.r. Liguria 1/1993, art. 2.",
+   "note": "Abrogato dall'art. 44, a decorrere da quanto previsto dall'art. 45, comma 4, della L.R. 6 dicembre 2012, n. 42 ."
+  },
+  {
+   "target": "regolamento.regionale.liguria:2005-12-02;2",
+   "why": "L.r. Liguria 6/2009, art. 54, comma 2: the regulation \"rimane in vigore\" until the guidelines of its art. 30 are adopted, which nothing dates.",
+   "note": "Abrogato dall' art. 56 della L.R. 9 aprile 2009, n. 6 , fatto salvo quanto previsto dai commi 2 e 3 dell'art. 54 della stessa L.R. 6/2009."
+  },
+  {
+   "target": "legge.regionale.piemonte:1996-09-04;73",
+   "why": "Repealed when the last of the contributions granted under it is paid, which the note does not date.",
+   "note": "La l.r. 73/1996 è abrogata a far data dall'esaurimento dell'erogazione dei contributi concessi sulla base del bando emanato ai sensi dell'articolo 1, comma 4, della citata legge regionale ed operante alla data di entrata in vigore della legge 37/2004"
+  },
+  {
+   "target": "legge.regionale.lazio:2003-03-26;9",
+   "why": "Repealed from the day the Giunta moves the functions of the agency to a department of the Region (l.r. Lazio 14/2019, art. 2, comma 8), which the note does not date.",
+   "note": "(1a) Ai sensi dell'articolo 2, comma 1, della legge regionale 19 luglio 2019, n. 14 dal 1 ottobre 2019 l'AREMOL è soppressa e le relative funzioni sono trasferite alla direzione regionale competente in materia di trasporti; ai sensi dell'articolo 2, comma 8, lettera a), della stessa l.r. 14/2019, la presente legge è abrogata dalla data di adozione della deliberazione della Giunta regionale di trasferimento alla medesima direzione delle predette funzioni."
+  },
+  {
+   "target": "legge.regionale.lazio:1985-04-27;56",
+   "why": "Repealed from the day the board of a park first sits, for the provisions on management, and from the day the plan and the regulation of the park take effect, for the safeguards (l.r. Lazio 21/2008, art. 7), which the note does not date.",
+   "note": "Legge abrogata dall'articolo 7 della legge regionale 4 dicembre 2008, n. 21. Ai sensi del medesimo articolo, l'’abrogazione delle disposizioni relative alla gestione del monumento naturale di Campo Soriano decorre dalla data di insediamento del consiglio direttivo dell'ente regionale Parco naturale regionale dei Monti Ausoni e Lago di Fondi, mentre di quelle relative alle misure di salvaguardia, ai divieti e alle prescrizioni, dalla data di esecutività del piano e del regolamento del parco, istituito dalla stressa l.r. 21/2008."
+  },
+  {
+   "target": "legge.regionale.lazio:2003-11-03;37",
+   "why": "Repealed from the approval of a resolution of the Giunta (l.r. Lazio 9/2015, art. 8, comma 1), which the note does not date.",
+   "note": "(1a) Legge abrogata dall'articolo 8, comma 1, lettera a) della legge regionale 15 luglio 2015, n. 9 a decorrere dalla data di approvazione della deliberazione prevista dall'articolo 4, comma 4 della medesima l.r. 9/2015"
+  },
+  {
+   "target": "legge.regionale.lazio:1985-05-22;81",
+   "why": "Repealed on the same day as l.r. Lazio 47/1982, which it amends (l.r. Lazio 24/2008, art. 7); the note does not say that the repeal waits.",
+   "note": "(2) Legge abrogata dall'articolo 7 della legge regionale 24 dicembre 2008, n. 24"
+  },
+  {
+   "target": "legge.regionale.lazio:1982-09-28;47",
+   "why": "Repealed from the day the board of a park first sits, for the provisions on management, and from the day the plan and the regulation of the park take effect, for the safeguards (l.r. Lazio 24/2008, art. 7), which the note does not date.",
+   "note": "(2) Legge abrogata dall'articolo 7 della legge regionale 24 dicembre 2008, n. 24. Ai sensi del medesimo articolo 7, l'abrogzaione delle disposizioni concernenti la gestione della riserva naturale parziale Lago di Vico nonché le prescrizioni e i divieti, decorrono, rispettivamente, dalla data di insediamento del primo consiglio direttivo dell’ente regionale e dalla data di esecutività del piano e del regolamento della riserva naturale, istituiti dalla stessa l.r. 24/2008"
+  },
+  {
+   "target": "legge.regionale.lazio:1983-11-19;70",
+   "why": "Repealed from the entry into force of a regulation on the use of public waters (l.r. Lazio 2/2013, art. 8, comma 18), which the note does not date. The comma that provides for it was replaced on 8 August 2025, and still speaks of a regulation to come.",
+   "note": "(3) Legge abrogata dall'articolo 8, comma 18, lettera a), della legge regionale 29 aprile 2013, n. 2 a decorrere dalla data di entrata in vigore del regolamento previsto dal comma 15 del medesimo articolo 8"
+  },
+  {
+   "target": "legge.regionale.lazio:1984-10-03;68",
+   "why": "Repealed from the entry into force of a regulation on the use of public waters (l.r. Lazio 2/2013, art. 8, comma 18), which the note does not date. It amends l.r. Lazio 70/1983.",
+   "note": "(2) Legge abrogata dall'articolo 8, comma 18, lettera b), della legge regionale 29 aprile 2013, n. 2, a decorrere dalla data di entrata in vigore del regolamento previsto dal comma 15 del medesimo articolo 8"
   }
  ],
  "provisions": [
@@ -238,6 +488,1806 @@
    ],
    "why": "Repealed only after the approval of the European Commission, which the note does not date.",
    "note": "Articolo abrogato dall'art. 12, comma 1, lettera a), legge regionale 14 aprile 2006, n. 3, a decorrere dopo l'approvazione della Commissione europea (ai sensi dell'art. 14, comma 1, della medesima legge)."
+  }
+ ],
+ "whole": [
+  {
+   "target": "legge.regionale.lazio:2009-02-27;2",
+   "why": "The note stands on article 4. L.r. Lazio 11/2016, art. 72, comma 1, letter o), repeals the law, not some of its articles: \"la legge regionale 27 febbraio 2009, n. 2 (Istituzione del centro di accesso unico alla disabilità (CAUD) ...)\".",
+   "note": "Legge abrogata dall'articolo 72, comma 1, lettera o), della legge regionale 10 agosto 2016, n. 11"
+  },
+  {
+   "target": "legge.regionale.puglia:1973-07-04;16",
+   "why": "The note stands on article 1. L.r. Puglia 39/1979, art. 12: \"si intendono abrogate le disposizioni di cui alla legge regionale 4- 7- 1973, n. 16 e successive proroghe\".",
+   "note": "Legge abrogata dalla l.r. 39/79, art. 12"
+  },
+  {
+   "target": "legge.regionale.puglia:1985-05-22;37",
+   "why": "The note stands on 39 of the 40 articles, and article 17 has none. L.r. Puglia 22/2019, art. 37, comma 1: \"È abrogata la legge regionale 22 maggio 1985, n. 37 (Norme per la disciplina dell'attività delle cave).\"",
+   "note": "Legge abrogata dalla l.r. 22/2019, art. 37, comma 1."
+  },
+  {
+   "target": "legge.regionale.puglia:2006-08-03;24",
+   "why": "The note stands on article 12. L.r. Puglia 36/2017, art. 14, comma 1: \"la legge regionale del 3 agosto 2006, n. 24 (Norme di organizzazione del sistema trasfusionale regionale), sono abrogate\".",
+   "note": "Legge abrogata dalla l.r. 36/2017, art. 14"
+  },
+  {
+   "target": "legge.regionale.sardegna:2001-07-12;9",
+   "why": "The note, on the last comma of its only article, tells of the referendum that repealed the law and of the decree that declared it. The two act on the whole law.",
+   "note": "Con referendum tenutosi il 6 maggio 2012 [...] e con successivo decreto del Presidente della Regione n. 73 del 25 maggio 2012, prendendo atto dell'esito referendario [...], si è abrogata la legge regionale 12 luglio 2001, n. 9."
+  },
+  {
+   "target": "legge.regionale.marche:1980-04-30;25",
+   "why": "L.r. Marche 31/2001, art. 74, repeals the law but for articles 53 and 111, and l.r. Marche 8/2019, art. 46, repeals these two.",
+   "note": "Articoli abrogati dall'art. 74, l.r. 11 dicembre 2001, n. 31. Gli artt. 6, 7, 8, 9, 10, 11, 12, 13, 14 e 15 erano già stati abrogati dall'art. 19, l.r. 5 settembre 1992, n. 46."
+  },
+  {
+   "target": "legge.regionale.toscana:2008-04-30;22",
+   "why": "L.r. Toscana 71/2017, art. 30, repeals articles 1 to 16, which are all that the law has.",
+   "note": "Articolo abrogato con l.r. 12 dicembre 2017, n. 71, art. 30."
+  },
+  {
+   "target": "legge.regionale.toscana:2012-07-19;38",
+   "why": "L.r. Toscana 71/2017, art. 30, repeals articles 1 to 27, which are all that the law has.",
+   "note": "Articolo abrogato con l .r. 12 dicembre 2017, n. 71, art. 30."
+  },
+  {
+   "target": "legge.regionale.toscana:2012-09-28;52",
+   "why": "L.r. Toscana 65/2014, art. 254, repeals nine articles and l.r. Toscana 62/2018, art. 131, the other sixty-two, which is all that the law has.",
+   "note": "Articolo abrogato con l.r. 23 novembre 2018, n. 62, art. 131."
+  },
+  {
+   "target": "legge.regionale.puglia:1985-05-16;32",
+   "why": "The note quotes l.r. Puglia 33/2006, art. 21, whose comma 2 repeals the law.",
+   "note": "Pubblicata nel B.U.R. Puglia 1° giugno 1985, n. 70. (*) Vedi anche la l.r. 6 luglio 1999, n. 21 \"Nuove norme per l'utilizzazione degli impianti sportivi di cui alla l.r. 16 maggio 1985, n. 32\". L’art. 21 della l.r. 33/2006 così dispone: “Art. 21 (Norme transitorie e di prima applicazione) 1. La presente legge esplica i suoi effetti a far tempo dai programmi che si realizzeranno nell'anno 2007. Per quelli che si realizzano nell'anno 2006 si applicano le disposizioni della legge regionale 16 maggio1985, n. 32 (Nuova disciplina concernente il servizio sociale regionale per l'attività motoria e sportiva - Abrogazione l.r. 21 luglio 1978, n. 32). 2. Salvo quanto previsto dal comma 1, la l.r. 32/1985 è abrogata con decorrenza dalla data di entrata in vigore della presente legge. Omissis”"
+  },
+  {
+   "target": "legge.regionale.liguria:1974-08-30;28",
+   "why": "The note tells of two repeals in part, and of the one of what was left, by l.r. Liguria 33/2013, art. 32.",
+   "note": "Legge parzialmente abrogata dall' art. 3 della L.R. 23 dicembre 1991, n. 44 e dall' articolo 20 della L.R. 9 settembre 1998, n. 31 e abrogata, per le restanti disposizioni, dall'art. 32 della L.R. 7 novembre 2013, n. 33 ."
+  },
+  {
+   "target": "legge.regionale.liguria:1988-07-14;33",
+   "why": "Repealed from the setting up of the company of l.r. Liguria 6/2011, art. 1, which the note does not date. L.r. Liguria 20/2014, art. 4, comma 1, letter d, names it among the companies that the Region already controls: I.R.E. S.p.A.",
+   "note": "Abrogata dall' art. 9 della L.R. 12 aprile 2011, n. 6 , a far data dalla costituzione della società di cui all'art. 1 della stessa L.R. 6/2011."
+  },
+  {
+   "target": "legge.regionale.liguria:2004-08-10;14",
+   "why": "The repeal excepts article 14, but l.r. Liguria 28/2006, art. 32, comma 2, repeals it too when the tourist promotion agencies are closed: on 31 December 2006, as the note says.",
+   "note": "Abrogata dall' art. 32 della L.R. 4 ottobre 2006, n. 28 , ad esclusione dell'art. 14. La data di soppressione delle APT è stata fissata al 31 dicembre 2006 dall'articolo 3 della l.r. 18/2005. Vedi anche la l.r. 24/2019."
+  },
+  {
+   "target": "legge.regionale.liguria:2005-12-01;18",
+   "why": "The repeal excepts article 3, but l.r. Liguria 28/2006, art. 32, comma 2, repeals it too when the tourist promotion agencies are closed: on 31 December 2006, as the note says.",
+   "note": "Abrogata dall' art. 32 della L.R. 4 ottobre 2006, n. 28 , ad esclusione dell'art. 3. La data di abrogazione delle APT è stata fissata al 31 dicembre 2006 dall'articolo 3 della l.r. 18/2005. Vedi anche la l.r. 24/2019."
+  },
+  {
+   "target": "regolamento.regionale.liguria:2008-09-23;4",
+   "why": "Repealed from the approval of the provisions of l.r. Liguria 37/2007, art. 12, which the note does not date: they were approved with the resolution of the Giunta 1443 of 30 November 2012, as the note on l.r. Liguria 33/1996 says.",
+   "note": "Abrogato dall' art. 63 della L.R. 13 giugno 2011, n. 14 , dalla data di approvazione delle disposizioni di cui all'art. 12 della L.R. n. 37/2007 come sostituito dall'art. 33 della stessa L.R. 14/2011."
+  },
+  {
+   "target": "legge.regionale.lazio:1973-05-29;21",
+   "why": "L.r. Lazio 6/2002, art. 43, comma 1, letter c, repeals this law from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, which the same comma repeals.",
+   "note": "(2) Ai sensi dell’articolo 43 della legge regionale 18 febbraio 2002 n. 6 la presente legge è abrogata a decorrere dalla data di entrata in vigore dei regolamenti di organizzazione previsti dagli articoli 30 e 39 della medesima legge regionale 6/2002;"
+  },
+  {
+   "target": "legge.regionale.lazio:1980-01-19;4",
+   "why": "L.r. Lazio 6/2002, art. 43, comma 1, letter ii, repeals this law from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, which the same comma repeals.",
+   "note": "(2) Ai sensi dell’articolo 43 della legge regionale 18 febbraio 2002 n. 6 la presente legge è abrogata a decorrere dalla data di entrata in vigore dei regolamenti di organizzazione previsti dagli articoli 30 e 39 della medesima legge regionale 6/2002;"
+  },
+  {
+   "target": "legge.regionale.lazio:1980-06-06;54",
+   "why": "L.r. Lazio 6/2002, art. 43, comma 1, letter oo, repeals this law from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, which the same comma repeals.",
+   "note": "(2) Ai sensi dell’articolo 43 della legge regionale 18 febbraio 2002 n. 6 la presente legge è abrogata a decorrere dalla data di entrata in vigore dei regolamenti di organizzazione previsti dagli articoli 30 e 39 della medesima legge regionale 6/2002;"
+  },
+  {
+   "target": "legge.regionale.lazio:1974-09-17;52",
+   "why": "L.r. Lazio 81/1990, art. 15, comma 1, repeals this law from the financial year 1991.",
+   "note": "(1) Pubblicata sul BUR 30 settembre 1974, n. 27 (S.O.). Riprodotta sulla G.U. della Repubblica 18 dicembre 1974, n. 330. Rifinanziata per l'anno 1975 con legge regionale 7 giugno 1975, n. 43, per l'anno 1976 con legge regionale 9 agosto 1976, n. 39 e per l'anno 1977 con legge regionale 14 marzo 1988, n. 14, promulgata quest'ultima in relazione alla ordinanza della Corte costituzionale n. 162 del 28 gennaio - 11 febbraio 1988. A decorrere dall'esercizio finanziario 1991 la presente legge è abrogata ai sensi dell'art. 15 della legge regionale 21 giugno 1990, n. 81."
+  },
+  {
+   "target": "legge.regionale.lazio:1975-06-07;43",
+   "why": "L.r. Lazio 81/1990, art. 15, comma 1, repeals this law from the financial year 1991.",
+   "note": "(2) A decorrere dall'esercizio finanziario 1991 la presente legge è abrogata ai sensi dell'art. 15 della legge regionale 21 giugno 1990, n. 81."
+  },
+  {
+   "target": "legge.regionale.lazio:1990-02-16;17",
+   "why": "L.r. Lazio 10/2008, art. 29, comma 1, letter a, repeals this law. The note says \"abroagata\".",
+   "note": "(2) Legge abroagata dall'articolo 29, comma 1, lettera a) della legge regionale 14 luglio 2008, n. 10."
+  },
+  {
+   "target": "legge.regionale.lazio:1995-02-10;4",
+   "why": "L.r. Lazio 6/1999, art. 24, comma 12, repeals this law from the day the agency Sviluppo Lazio S.p.A. is set up; l.r. Lazio 2/2003, art. 21, finds it at work. The note only quotes the comma.",
+   "note": "(2a) Per utile coordinamento, si ritiene opportuno riportare integralmente il testo dell'art. 24, comma 12, della legge regionale 7 giugno 1999, n.6: \"24. (Omissis). 12. La legge regionale 10 febbraio 1995, n. 4 e successive modifiche è abrogato con effetto dalla data di costituzione dell'Agenzia. Nelle leggi regionali che prevedono fondi speciali affidati in gestione alla F.I.L.A.S. S.p.A. il riferimento a quest'ultima società deve intendersi effettuato all'Agenzia a decorrere dalla data di definizione delle operazioni di subentro ai sensi del comma 9. (Omissis).\"."
+  },
+  {
+   "target": "legge.regionale.lazio:1998-02-19;7",
+   "why": "L.r. Lazio 10/2007, art. 86, comma 1, letter d, repeals this law. The note stands on its articles, and not on the law.",
+   "note": "Abrogata dall'articolo 86, comma 1, lettera d) della legge regionale 10 luglio 2007, n. 10"
+  }
+ ],
+ "stands": [
+  {
+   "target": "legge.regionale.calabria:2003-06-26;8",
+   "why": "L.r. Calabria 24/2013, art. 23, comma 1, letter a, repeals the law \"ad esclusione dell'articolo 20\": the note breaks off before these words, and the source marks each of the other articles as repealed.",
+   "note": "Legge abrogata dall’art. 23, comma 1, lett. a"
+  },
+  {
+   "target": "legge.regionale.piemonte:1978-06-12;32",
+   "why": "The source marks each article that was repealed; articles 5 and 18 stand.",
+   "note": "La legge è stata abrogata dal primo comma dell'art. 24 della l.r. 9/1984, salvo quanto previsto dagli artt. 6, quarto comma e 15 ultimo comma della stessa legge."
+  },
+  {
+   "target": "legge.regionale.piemonte:1980-02-25;8",
+   "why": "L.r. Piemonte 88/1995 had revived some articles, and the repeal of that law keeps them in force: the source shows only these, 14, 15, 25, 25 bis and 30.",
+   "note": "La legge è stata nuovamente abrogata dalla l.r.36/1996 che contemporaneamente abroga la l.r 88/1995 mantenendone comunque attivi i richiami in vigore previsti."
+  },
+  {
+   "target": "legge.regionale.piemonte:1984-01-23;9",
+   "why": "The source marks each article that was repealed; article 6 stands.",
+   "note": "La legge è stata abrogata dal comma 1 dell'art. 15 della l.r. 24/2001 salvo quanto disposto dall' art. 6 della stessa legge"
+  },
+  {
+   "target": "legge.regionale.piemonte:1990-07-30;52",
+   "why": "The repeal waits for a regulation that was never adopted, as the note says.",
+   "note": "La legge è stata formalmente abrogata dall'art. 16 della l.r. 25/2009 che dispone l'abrogazione a decorrere dall'adozione del provvedimento di attuazione previsto dal comma 4 dell'art. 3 della l.r. 25/2009. Il regolamento previsto non è stato mai adottato."
+  },
+  {
+   "target": "legge.regionale.piemonte:1995-03-01;27",
+   "why": "The source marks each article that was repealed; articles 3 and 10 stand.",
+   "note": "La legge è stata abrogata dal comma 1 dell'art. 15 della l.r. 24/2001 salvo quanto disposto dal comma 1 dell' art. 3 e dal comma 2 dell'art. 14 della stessa legge"
+  }
+ ],
+ "articles": [
+  {
+   "target": "legge.regionale.puglia:1975-04-08;30",
+   "article": [
+    11,
+    0
+   ],
+   "why": "L.r. Puglia 37/1977, art. 8, repeals this article.",
+   "note": "Articolo abrogato dalla l.r. 37/77, art. 8"
+  },
+  {
+   "target": "legge.regionale.puglia:1979-06-06;31",
+   "article": [
+    17,
+    0
+   ],
+   "why": "L.r. Puglia 28/2001, art. 115, comma 1, no. 6, repeals this article; the note says article 15.",
+   "note": "articolo abrogato dall'art. 15, comma 1, n. 6), L.R. 16 novembre 2001, n. 28,"
+  },
+  {
+   "target": "legge.regionale.puglia:1979-08-30;60",
+   "article": [
+    5,
+    0
+   ],
+   "why": "L.r. Puglia 3/1994, art. 7, lists this article among what it repeals.",
+   "note": "Articolo abrogato dalla l.r. 3/94, art. 7."
+  },
+  {
+   "target": "legge.regionale.puglia:1984-07-20;36",
+   "article": [
+    34,
+    0
+   ],
+   "why": "L.r. Puglia 2/1986, art. 10, repeals this article.",
+   "note": "Articolo Abrogato dalla l.r. 2/86, art. 10"
+  },
+  {
+   "target": "legge.regionale.puglia:1993-06-19;9",
+   "article": [
+    24,
+    0
+   ],
+   "why": "L.r. Puglia 28/2001, art. 115, comma 1, no. 16, repeals this article; the note says article 15.",
+   "note": "Articolo abrogato dall'art. 15, comma 1, n. 16), l.r. 16 novembre 2001, n. 28, a decorrere dalla data di in vigore della legge di approvazione del bilancio per l'esercizio 2002. Il presente articolo sostituiva il quinto comma dell'art. 20, l.r. 30 maggio 1977, n. 17, abrogata anch'essa dal suddetto art. 15."
+  },
+  {
+   "target": "legge.regionale.puglia:1995-04-03;11",
+   "article": [
+    3,
+    0
+   ],
+   "why": "L.r. Puglia 14/1998, art. 47, comma 8, repeals this article. The same note stands on article 1, which that comma does not name.",
+   "note": "Articolo abrogato dall'ottavo comma dell'art. 47, L.R. 6 maggio 1998, n. 14. Sostituiva il quarto comma dell'art. 3, L.R. 5 agosto 1993, n. 13."
+  },
+  {
+   "target": "legge.regionale.puglia:1997-12-12;21",
+   "article": [
+    1,
+    0
+   ],
+   "why": "L.r. Puglia 23/1999, art. 3, repeals this article.",
+   "note": "Articolo abrogato dalla l.r. 23/99, art. 3"
+  },
+  {
+   "target": "legge.regionale.puglia:2003-03-07;4",
+   "article": [
+    18,
+    0
+   ],
+   "why": "L.r. Puglia 4/2013, art. 27, comma 1, letter i quater, repeals articles 18 and 22 of this law.",
+   "note": "Articolo abrogato dalla l.r.4/2013, art.27, comma 1, lett. ì quater, aggiunta dalla l.r. 23/2018, art. 5, comma 1."
+  },
+  {
+   "target": "legge.regionale.puglia:2016-03-29;4",
+   "article": [
+    5,
+    0
+   ],
+   "why": "L.r. Puglia 17/2018, art. 3, repeals this article.",
+   "note": "Articolo abrogato dalla l.r. 17/2018. art. 3, comma 1."
+  },
+  {
+   "target": "regolamento.regionale.puglia:2007-05-13;11",
+   "article": [
+    32,
+    0
+   ],
+   "why": "R.r. Puglia 12/2014, which amends this regulation, repeals the article with its art. 9.",
+   "note": "Articolo abrogato dal r.r. n. 12/2014, art. 9, c, 1"
+  },
+  {
+   "target": "regolamento.regionale.puglia:2021-05-10;5",
+   "article": [
+    3,
+    2
+   ],
+   "why": "R.r. Puglia 5/2025, art. 1, takes this article out.",
+   "note": "Articolo soppresso dall'art. 1 del RR 5/2025"
+  },
+  {
+   "target": "legge.regionale.lazio:1982-12-03;52",
+   "article": [
+    1,
+    0
+   ],
+   "why": "L.r. Lazio 1/1991, art. 11, comma 3, repeals articles 1, 2 and 3; what waits for the resolutions of the Giunta is the end of the tariffs set under them, not the repeal.",
+   "note": "Articolo abrogato dall' articolo 11, comma 3 della legge regionale 12 gennaio 1991, n. 1, con effetto a decorrere dalla data di esecutività delle deliberazioni della Giunta regionale concernenti il sistema tariffario di cui al comma 1 e 2 del medesimo articolo 11."
+  },
+  {
+   "target": "legge.regionale.lazio:1982-12-03;52",
+   "article": [
+    2,
+    0
+   ],
+   "why": "L.r. Lazio 1/1991, art. 11, comma 3, repeals articles 1, 2 and 3; what waits for the resolutions of the Giunta is the end of the tariffs set under them, not the repeal.",
+   "note": "Articolo abrogato dall' articolo 11, comma 3 della legge regionale 12 gennaio 1991, n. 1, con effetto a decorrere dalla data di esecutività delle deliberazioni della Giunta regionale concernenti il sistema tariffario di cui al comma 1 e 2 del medesimo articolo 11."
+  },
+  {
+   "target": "legge.regionale.lazio:1982-12-03;52",
+   "article": [
+    3,
+    0
+   ],
+   "why": "L.r. Lazio 1/1991, art. 11, comma 3, repeals articles 1, 2 and 3; what waits for the resolutions of the Giunta is the end of the tariffs set under them, not the repeal.",
+   "note": "Articolo abrogato dall' articolo 11, comma 3 della legge regionale 12 gennaio 1991, n. 1, con effetto a decorrere dalla data di esecutività delle deliberazioni della Giunta regionale concernenti il sistema tariffario di cui al comma 1 e 2 del medesimo articolo 11."
+  },
+  {
+   "target": "legge.regionale.lazio:1985-01-05;4",
+   "article": [
+    7,
+    0
+   ],
+   "why": "L.r. Lazio 21/2009, art. 27, comma 3, repeals articles 6 to 14 from the entry into force of a regulation: the note names it, r.r. Lazio 14/2016.",
+   "note": "Articolo abrogato dalla data di entrata in vigore del regolamento di cui all'articolo 27, comma 1, della legge regionale 11 agosto 2009, n. 21, ai sensi dell'articolo 27, comma 3 della medesima l.r. 21/2009 (vedi il regolamento regionale 13 luglio 2016, n. 14)"
+  },
+  {
+   "target": "legge.regionale.lazio:1985-01-05;4",
+   "article": [
+    8,
+    0
+   ],
+   "why": "L.r. Lazio 21/2009, art. 27, comma 3, repeals articles 6 to 14 from the entry into force of a regulation: the note names it, r.r. Lazio 14/2016.",
+   "note": "Articolo abrogato dalla data di entrata in vigore del regolamento di cui all'articolo 27, comma 1, della legge regionale 11 agosto 2009, n. 21, ai sensi dell'articolo 27, comma 3 della medesima l.r. 21/2009 (vedi il regolamento regionale 13 luglio 2016, n. 14)"
+  },
+  {
+   "target": "legge.regionale.lazio:1985-01-05;4",
+   "article": [
+    9,
+    0
+   ],
+   "why": "L.r. Lazio 21/2009, art. 27, comma 3, repeals articles 6 to 14 from the entry into force of a regulation: the note names it, r.r. Lazio 14/2016.",
+   "note": "Articolo abrogato dalla data di entrata in vigore del regolamento di cui all'articolo 27, comma 1, della legge regionale 11 agosto 2009, n. 21, ai sensi dell'articolo 27, comma 3 della medesima l.r. 21/2009 (vedi il regolamento regionale 13 luglio 2016, n. 14)"
+  },
+  {
+   "target": "legge.regionale.lazio:1985-01-05;4",
+   "article": [
+    10,
+    0
+   ],
+   "why": "L.r. Lazio 21/2009, art. 27, comma 3, repeals articles 6 to 14 from the entry into force of a regulation: the note names it, r.r. Lazio 14/2016.",
+   "note": "Articolo abrogato dalla data di entrata in vigore del regolamento di cui all'articolo 27, comma 1, della legge regionale 11 agosto 2009, n. 21, ai sensi dell'articolo 27, comma 3 della medesima l.r. 21/2009 (vedi il regolamento regionale 13 luglio 2016, n. 14)"
+  },
+  {
+   "target": "legge.regionale.lazio:1985-01-05;4",
+   "article": [
+    11,
+    0
+   ],
+   "why": "L.r. Lazio 21/2009, art. 27, comma 3, repeals articles 6 to 14 from the entry into force of a regulation: the note names it, r.r. Lazio 14/2016.",
+   "note": "Articolo abrogato dalla data di entrata in vigore del regolamento di cui all'articolo 27, comma 1, della legge regionale 11 agosto 2009, n. 21, ai sensi dell'articolo 27, comma 3 della medesima l.r. 21/2009 (vedi il regolamento regionale 13 luglio 2016, n. 14)"
+  },
+  {
+   "target": "legge.regionale.lazio:1985-01-05;4",
+   "article": [
+    12,
+    0
+   ],
+   "why": "L.r. Lazio 21/2009, art. 27, comma 3, repeals articles 6 to 14 from the entry into force of a regulation: the note names it, r.r. Lazio 14/2016.",
+   "note": "Articolo abrogato dalla data di entrata in vigore del regolamento di cui all'articolo 27, comma 1, della legge regionale 11 agosto 2009, n. 21, ai sensi dell'articolo 27, comma 3 della medesima l.r. 21/2009 (vedi il regolamento regionale 13 luglio 2016, n. 14)"
+  },
+  {
+   "target": "legge.regionale.lazio:1985-01-05;4",
+   "article": [
+    13,
+    0
+   ],
+   "why": "L.r. Lazio 21/2009, art. 27, comma 3, repeals articles 6 to 14 from the entry into force of a regulation: the note names it, r.r. Lazio 14/2016.",
+   "note": "Articolo abrogato dalla data di entrata in vigore del regolamento di cui all'articolo 27, comma 1, della legge regionale 11 agosto 2009, n. 21, ai sensi dell'articolo 27, comma 3 della medesima l.r. 21/2009 (vedi il regolamento regionale 13 luglio 2016, n. 14)"
+  },
+  {
+   "target": "legge.regionale.lazio:1990-06-07;73",
+   "article": [
+    21,
+    0
+   ],
+   "why": "L.r. Lazio 2/2019, art. 24, comma 1, letter g, repeals this article.",
+   "note": "Articolo abrogato dall'articolo 24, comma 1, lettera g), della legge regionale 22 febbraio 2019, n. 2"
+  },
+  {
+   "target": "legge.regionale.lazio:1996-07-30;30",
+   "article": [
+    6,
+    0
+   ],
+   "why": "L.r. Lazio 26/2007, art. 24, comma 3, repeals articles 6, 7 and 8; the note says article 12.",
+   "note": "Articoli abrogati dall'articolo 12, comma 3 della legge regionale 28 dicembre 2007, n. 26; al riguardo vedi la disposizione transitoria prevista nello stesso comma."
+  },
+  {
+   "target": "legge.regionale.lazio:1996-07-30;30",
+   "article": [
+    7,
+    0
+   ],
+   "why": "L.r. Lazio 26/2007, art. 24, comma 3, repeals articles 6, 7 and 8; the note says article 12.",
+   "note": "Articoli abrogati dall'articolo 12, comma 3 della legge regionale 28 dicembre 2007, n. 26; al riguardo vedi la disposizione transitoria prevista nello stesso comma."
+  },
+  {
+   "target": "legge.regionale.lazio:1996-07-30;30",
+   "article": [
+    8,
+    0
+   ],
+   "why": "L.r. Lazio 26/2007, art. 24, comma 3, repeals articles 6, 7 and 8; the note says article 12.",
+   "note": "Articoli abrogati dall'articolo 12, comma 3 della legge regionale 28 dicembre 2007, n. 26; al riguardo vedi la disposizione transitoria prevista nello stesso comma."
+  },
+  {
+   "target": "legge.regionale.lazio:2007-12-28;26",
+   "article": [
+    18,
+    0
+   ],
+   "why": "L.r. Lazio 2/2019, art. 24, comma 1, letter q, repeals this article.",
+   "note": "Articolo abrogato dall'articolo 24, comma 1, lettera q), della legge regionale 22 febbraio 2019, n. 2"
+  },
+  {
+   "target": "legge.regionale.liguria:1990-12-19;38",
+   "article": [
+    8,
+    2
+   ],
+   "why": "L.r. Liguria 48/2012, art. 11, letter b, repeals this article.",
+   "note": "Articolo inserito dall' art. 28 della L.R. 28 dicembre 2009, n. 63 e abrogato dall' art. 11 della L.R. 20 dicembre 2012, n. 48 , con la decorrenza di cui all'art. 12 della stessa L.R. 48/2012."
+  },
+  {
+   "target": "regolamento.regionale.liguria:1992-07-16;3",
+   "article": [
+    1,
+    0
+   ],
+   "why": "L.r. Liguria 35/2012, art. 13, repeals Capo I, which these articles make up, from 31 December 2012.",
+   "note": "Il Capo I è stato abrogato dall' art. 13 della L.R. 6 novembre 2012, n. 35 , con decorrenza 31 dicembre 2012."
+  },
+  {
+   "target": "regolamento.regionale.liguria:1992-07-16;3",
+   "article": [
+    2,
+    0
+   ],
+   "why": "L.r. Liguria 35/2012, art. 13, repeals Capo I, which these articles make up, from 31 December 2012.",
+   "note": "Il Capo I è stato abrogato dall' art. 13 della L.R. 6 novembre 2012, n. 35 , con decorrenza 31 dicembre 2012."
+  },
+  {
+   "target": "regolamento.regionale.liguria:1992-07-16;3",
+   "article": [
+    3,
+    0
+   ],
+   "why": "L.r. Liguria 35/2012, art. 13, repeals Capo I, which these articles make up, from 31 December 2012.",
+   "note": "Il Capo I è stato abrogato dall' art. 13 della L.R. 6 novembre 2012, n. 35 , con decorrenza 31 dicembre 2012."
+  },
+  {
+   "target": "regolamento.regionale.liguria:1992-07-16;3",
+   "article": [
+    4,
+    0
+   ],
+   "why": "L.r. Liguria 35/2012, art. 13, repeals Capo I, which these articles make up, from 31 December 2012.",
+   "note": "Il Capo I è stato abrogato dall' art. 13 della L.R. 6 novembre 2012, n. 35 , con decorrenza 31 dicembre 2012."
+  },
+  {
+   "target": "legge.regionale.liguria:1994-06-28;28",
+   "article": [
+    22,
+    0
+   ],
+   "why": "L.r. Liguria 4/2023, art. 16, letter a, repeals articles 22 and 23 among others.",
+   "note": "Articolo abrogato dall'art. 16 della L.R. 28 febbraio 2023, n. 4."
+  },
+  {
+   "target": "legge.regionale.liguria:1994-06-28;28",
+   "article": [
+    23,
+    0
+   ],
+   "why": "L.r. Liguria 4/2023, art. 16, letter a, repeals articles 22 and 23 among others.",
+   "note": "Articolo abrogato dall'art. 16 della L.R. 28 febbraio 2023, n. 4."
+  },
+  {
+   "target": "legge.regionale.liguria:1997-04-29;15",
+   "article": [
+    2,
+    0
+   ],
+   "why": "L.r. Liguria 37/2011, art. 34, letter s, repeals this article.",
+   "note": "Articolo abrogato dall' art. 34 della L.R. 27 dicembre 2011, n. 37 . Il comma 2 dello stesso art. 34 dispone che continua a trovare applicazione per i rapporti sorti nel periodo della sua vigenza e per l'esecuzione degli accertamenti dell'entrata e degli impegni di spesa assunti, per le procedure per la concessione e la liquidazione di contributi richiesti alla data di entrata in vigore della L.R. 37/2011, nonché per le obbligazioni relative alle rate successive alla prima dei contributi già concessi alla stessa data."
+  },
+  {
+   "target": "legge.regionale.liguria:1997-09-04;36",
+   "article": [
+    39,
+    2
+   ],
+   "why": "L.r. Liguria 6/2021, art. 6, repeals this article.",
+   "note": "Articolo già inserito dall'art. 46 della L.R. 2 aprile 2015, n. 11 e abrogato dall'art. 6 della L.R. 3 maggio 2021, n. 6 ."
+  },
+  {
+   "target": "legge.regionale.liguria:1999-03-24;9",
+   "article": [
+    16,
+    0
+   ],
+   "why": "L.r. Liguria 10/2012, art. 16, letter a, repeals Capo VI, which these articles make up.",
+   "note": "Il Capo VI è stato abrogato dall' art. 16 della L.R. 5 aprile 2012, n. 10 , fatta salva la norma transitoria di cui all'art. 15 della stessa L.R. 10/2012."
+  },
+  {
+   "target": "legge.regionale.liguria:1999-03-24;9",
+   "article": [
+    17,
+    0
+   ],
+   "why": "L.r. Liguria 10/2012, art. 16, letter a, repeals Capo VI, which these articles make up.",
+   "note": "Il Capo VI è stato abrogato dall' art. 16 della L.R. 5 aprile 2012, n. 10 , fatta salva la norma transitoria di cui all'art. 15 della stessa L.R. 10/2012."
+  },
+  {
+   "target": "legge.regionale.liguria:1999-03-24;9",
+   "article": [
+    18,
+    0
+   ],
+   "why": "L.r. Liguria 10/2012, art. 16, letter a, repeals Capo VI, which these articles make up.",
+   "note": "Il Capo VI è stato abrogato dall' art. 16 della L.R. 5 aprile 2012, n. 10 , fatta salva la norma transitoria di cui all'art. 15 della stessa L.R. 10/2012."
+  },
+  {
+   "target": "legge.regionale.liguria:1999-03-24;9",
+   "article": [
+    19,
+    0
+   ],
+   "why": "L.r. Liguria 10/2012, art. 16, letter a, repeals Capo VI, which these articles make up.",
+   "note": "Il Capo VI è stato abrogato dall' art. 16 della L.R. 5 aprile 2012, n. 10 , fatta salva la norma transitoria di cui all'art. 15 della stessa L.R. 10/2012."
+  },
+  {
+   "target": "legge.regionale.liguria:2000-02-09;8",
+   "article": [
+    16,
+    0
+   ],
+   "why": "L.r. Liguria 28/2007, art. 13, comma 3, repeals articles 15, 16 and 17.",
+   "note": "Articolo abrogato dall' art. 13 della L.R. 13 agosto 2007, n. 28 . I procedimenti pendenti alla data di entrata in vigore della L.R.28/2007 inerenti le domande di contributo di cui al presente articolo sono conclusi per effetto dell'art. 14 della stessa L.R. 28/2007."
+  },
+  {
+   "target": "legge.regionale.liguria:2007-04-03;15",
+   "article": [
+    12,
+    0
+   ],
+   "why": "L.r. Liguria 9/2008, art. 6, comma 3, repeals this article from 1 January 2009.",
+   "note": "Articolo abrogato dall' art. 6 della L.R. 28 aprile 2008, n. 9 , a decorrere dal 1° gennaio 2009."
+  },
+  {
+   "target": "legge.regionale.liguria:2008-04-28;10",
+   "article": [
+    18,
+    0
+   ],
+   "why": "L.r. Liguria 37/2011, art. 34, letter y, repeals this article.",
+   "note": "Articolo abrogato dall' art. 34 della L.R. 27 dicembre 2011, n. 37 . Il comma 2 dello stesso art. 34 dispone che continua a trovare applicazione per i rapporti sorti nel periodo della sua vigenza e per l'esecuzione degli accertamenti dell'entrata e degli impegni di spesa assunti, per le procedure per la concessione e la liquidazione di contributi richiesti alla data di entrata in vigore della L.R. 37/2011, nonché per le obbligazioni relative alle rate successive alla prima dei contributi già concessi alla stessa data."
+  },
+  {
+   "target": "legge.regionale.liguria:2008-04-28;10",
+   "article": [
+    26,
+    0
+   ],
+   "why": "L.r. Liguria 40/2009, art. 61, letter k, repeals this article.",
+   "note": "Articolo abrogato dall' art. 61 della L.R. 7 ottobre 2009, n. 40 ."
+  },
+  {
+   "target": "legge.regionale.campania:2001-08-11;10",
+   "article": [
+    28,
+    0
+   ],
+   "why": "L.r. Campania 26/2018, art. 15, comma 1, letter e, repeals this article.",
+   "note": "Articolo abrogato dall'articolo 15, comma 1, lettera e) della legge regionale 2 agosto 2018, n. 26."
+  },
+  {
+   "target": "regolamento.regionale.campania:2011-12-15;12",
+   "article": [
+    33,
+    3
+   ],
+   "why": "R.r. Campania 4/2021, art. 1, comma 1, letter j, repeals this article.",
+   "note": "Articolo abrogato dall'articolo 1, comma 1, lettera j) del regolamento regionale 12 aprile 2021, n. 4. In precedenza aggiunto dall'articolo 1, comma 1, lettera n) del regolamento regionale 11 aprile 2016, n. 3. Articolo aggiuntodall'articolo 1, comma 1, lettera t), regolamento regionale 14 novembre 2016, n. 8."
+  },
+  {
+   "target": "legge.regionale.basilicata:1981-12-18;54",
+   "article": [
+    8,
+    0
+   ],
+   "why": "L.r. Basilicata 1/1983, art. 24, repeals this article.",
+   "note": "articolo già abrogato dall'art. 24, L.R. 6 gennaio 1983, n. 1. Successivamente l'intero titolo I della presente legge (artt. da 1 a 14 compreso) è stato abrogato dal primo comma, lett. b), dell'art. 16, L.R. 1° febbraio 1999, n. 3;"
+  },
+  {
+   "target": "legge.regionale.basilicata:1981-12-18;54",
+   "article": [
+    11,
+    0
+   ],
+   "why": "L.r. Basilicata 36/1982, art. 13, repeals this article; the later repeal of l.r. 36/1982 does not bring it back.",
+   "note": "articolo già abrogato dall'art. 13, L.R. 16 novembre 1982, n. 36. Successivamente l'intero testo della L.R. 16 novembre 1982, n. 36 è stato abrogato dal secondo comma dell'art. 16, L.R. 1° febbraio 1999, n. 3. Inoltre l'intero titolo I della presente legge (artt. da 1 a 14 compreso) è stato abrogato dal primo comma, lett. b), dell'art. 16, L.R. 1° febbraio 1999, n. 3;"
+  },
+  {
+   "target": "legge.regionale.toscana:1997-06-27;45",
+   "article": [
+    7,
+    2
+   ],
+   "why": "L.r. Toscana 45/2025, art. 26, comma 2, repeals this article from 1 January 2026.",
+   "note": "Articolo abrogato, a decorrere dal 1° gennaio 2026, con l.r. 8 agosto 2025, n. 45 , art. 26."
+  },
+  {
+   "target": "legge.regionale.toscana:2011-12-27;66",
+   "article": [
+    72,
+    0
+   ],
+   "why": "L.r. Toscana 26/2012, art. 8, comma 1, letter b, repeals this article.",
+   "note": "Articolo abrogato con l.r. 6 giugno 2012, n. 26 , art. 8."
+  },
+  {
+   "target": "legge.regionale.sardegna:1989-06-05;24",
+   "article": [
+    9,
+    0
+   ],
+   "why": "L.r. Sardegna 27/2011, art. 17, repeals this article.",
+   "note": "Articolo abrogato dall’art. 17, L.R. 22 dicembre 2011, n. 27, a decorrere dal giorno successivo a quello della sua pubblicazione (ai sensi di quanto stabilito dall’art. 18 della stessa legge), fatta salva l’applicazione dell’art. 7 della medesima legge."
+  },
+  {
+   "target": "legge.regionale.piemonte:1998-08-03;20",
+   "article": [
+    2,
+    0
+   ],
+   "why": "L.r. Piemonte 1/2019, art. 110, comma 1, letter o, repeals the law but for articles 3, 6 and 7 and article 21, comma 2.",
+   "note": "L'articolo 2 è stato abrogato dalla lettera o) del comma 1 dell'articolo 110 della legge regionale 1 del 2019."
+  },
+  {
+   "target": "legge.regionale.calabria:1987-07-31;23",
+   "article": [
+    23,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 1, repeals the law but for some commi of other articles; the note, on article 32, says articles 34 to 38.",
+   "note": "Gli articoli da 34 a 38 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1987-07-31;23",
+   "article": [
+    24,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 1, repeals the law but for some commi of other articles; the note, on article 32, says articles 34 to 38.",
+   "note": "Gli articoli da 34 a 38 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1987-07-31;23",
+   "article": [
+    25,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 1, repeals the law but for some commi of other articles; the note, on article 32, says articles 34 to 38.",
+   "note": "Gli articoli da 34 a 38 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1987-07-31;23",
+   "article": [
+    26,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 1, repeals the law but for some commi of other articles; the note, on article 32, says articles 34 to 38.",
+   "note": "Gli articoli da 34 a 38 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1987-07-31;23",
+   "article": [
+    27,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 1, repeals the law but for some commi of other articles; the note, on article 32, says articles 34 to 38.",
+   "note": "Gli articoli da 34 a 38 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1987-07-31;23",
+   "article": [
+    28,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 1, repeals the law but for some commi of other articles; the note, on article 32, says articles 34 to 38.",
+   "note": "Gli articoli da 34 a 38 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1987-07-31;23",
+   "article": [
+    29,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 1, repeals the law but for some commi of other articles; the note, on article 32, says articles 34 to 38.",
+   "note": "Gli articoli da 34 a 38 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1987-07-31;23",
+   "article": [
+    30,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 1, repeals the law but for some commi of other articles; the note, on article 32, says articles 34 to 38.",
+   "note": "Gli articoli da 34 a 38 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1987-07-31;23",
+   "article": [
+    31,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 1, repeals the law but for some commi of other articles; the note, on article 32, says articles 34 to 38.",
+   "note": "Gli articoli da 34 a 38 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1987-07-31;23",
+   "article": [
+    32,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 1, repeals the law but for some commi of other articles; the note, on article 32, says articles 34 to 38.",
+   "note": "Gli articoli da 34 a 38 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1988-07-07;15",
+   "article": [
+    9,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 2, repeals the law but for some commi of other articles; the note, on article 17, says \"dal 9 al 7\".",
+   "note": "Gli articoli dal 9 al 7 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1988-07-07;15",
+   "article": [
+    10,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 2, repeals the law but for some commi of other articles; the note, on article 17, says \"dal 9 al 7\".",
+   "note": "Gli articoli dal 9 al 7 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1988-07-07;15",
+   "article": [
+    11,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 2, repeals the law but for some commi of other articles; the note, on article 17, says \"dal 9 al 7\".",
+   "note": "Gli articoli dal 9 al 7 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1988-07-07;15",
+   "article": [
+    12,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 2, repeals the law but for some commi of other articles; the note, on article 17, says \"dal 9 al 7\".",
+   "note": "Gli articoli dal 9 al 7 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1988-07-07;15",
+   "article": [
+    13,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 2, repeals the law but for some commi of other articles; the note, on article 17, says \"dal 9 al 7\".",
+   "note": "Gli articoli dal 9 al 7 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1988-07-07;15",
+   "article": [
+    14,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 2, repeals the law but for some commi of other articles; the note, on article 17, says \"dal 9 al 7\".",
+   "note": "Gli articoli dal 9 al 7 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1988-07-07;15",
+   "article": [
+    15,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 2, repeals the law but for some commi of other articles; the note, on article 17, says \"dal 9 al 7\".",
+   "note": "Gli articoli dal 9 al 7 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1988-07-07;15",
+   "article": [
+    16,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 2, repeals the law but for some commi of other articles; the note, on article 17, says \"dal 9 al 7\".",
+   "note": "Gli articoli dal 9 al 7 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1988-07-07;15",
+   "article": [
+    17,
+    0
+   ],
+   "why": "L.r. Calabria 28/2011, annex B, no. 2, repeals the law but for some commi of other articles; the note, on article 17, says \"dal 9 al 7\".",
+   "note": "Gli articoli dal 9 al 7 sono abrogati dall’allegato B della L.R. 10 agosto 2011, n. 28."
+  },
+  {
+   "target": "legge.regionale.calabria:1997-10-03;10",
+   "article": [
+    51,
+    0
+   ],
+   "why": "L.r. Calabria 18/2017, art. 24, comma 1, letter a, repeals the law but for articles 6 to 29 and 57 to 60.",
+   "note": "Articolo abrogato dall’art. 24, comma 1, lett. a), della l.r. 18 maggio 2017, n. 18."
+  },
+  {
+   "target": "legge.regionale.calabria:1997-10-03;10",
+   "article": [
+    61,
+    0
+   ],
+   "why": "L.r. Calabria 18/2017, art. 24, comma 1, letter a, repeals the law but for articles 6 to 29 and 57 to 60.",
+   "note": "Articolo abrogato dall’art. 24, comma 1, lett. a), della l.r. 18 maggio 2017, n. 18."
+  },
+  {
+   "target": "legge.regionale.calabria:1997-10-03;10",
+   "article": [
+    63,
+    0
+   ],
+   "why": "L.r. Calabria 18/2017, art. 24, comma 1, letter a, repeals the law but for articles 6 to 29 and 57 to 60.",
+   "note": "Articolo abrogato dall’art. 24, comma 1, lett. a), della l.r. 18 maggio 2017, n. 18."
+  },
+  {
+   "target": "legge.regionale.calabria:1997-10-03;10",
+   "article": [
+    64,
+    0
+   ],
+   "why": "L.r. Calabria 18/2017, art. 24, comma 1, letter a, repeals the law but for articles 6 to 29 and 57 to 60.",
+   "note": "Articolo abrogato dall’art. 24, comma 1, lett. a), della l.r. 18 maggio 2017, n. 18."
+  },
+  {
+   "target": "legge.regionale.calabria:1997-10-03;10",
+   "article": [
+    65,
+    0
+   ],
+   "why": "L.r. Calabria 18/2017, art. 24, comma 1, letter a, repeals the law but for articles 6 to 29 and 57 to 60.",
+   "note": "Articolo abrogato dall’art. 24, comma 1, lett. a), della l.r. 18 maggio 2017, n. 18."
+  },
+  {
+   "target": "legge.regionale.umbria:2014-04-29;9",
+   "article": [
+    7,
+    0
+   ],
+   "why": "L.r. Umbria 13/2021, art. 9, comma 1, repeals articles 7 to 12 from 1 January 2022. The source gives the note on the law as a whole.",
+   "note": "Il Capo II (Riordino della filiera ICT regionale) e gli articoli 7, 8, 9, 9-bis, 9-ter, 9-quater, 10, 11 e 12 della l.r. 9/2014, sono abrogati dalla data del 1° gennaio 2022, ai sensi dell'articolo 9, comma 1 della l.r. 13/2021"
+  },
+  {
+   "target": "legge.regionale.umbria:2014-04-29;9",
+   "article": [
+    8,
+    0
+   ],
+   "why": "L.r. Umbria 13/2021, art. 9, comma 1, repeals articles 7 to 12 from 1 January 2022. The source gives the note on the law as a whole.",
+   "note": "Il Capo II (Riordino della filiera ICT regionale) e gli articoli 7, 8, 9, 9-bis, 9-ter, 9-quater, 10, 11 e 12 della l.r. 9/2014, sono abrogati dalla data del 1° gennaio 2022, ai sensi dell'articolo 9, comma 1 della l.r. 13/2021"
+  },
+  {
+   "target": "legge.regionale.umbria:2014-04-29;9",
+   "article": [
+    9,
+    0
+   ],
+   "why": "L.r. Umbria 13/2021, art. 9, comma 1, repeals articles 7 to 12 from 1 January 2022. The source gives the note on the law as a whole.",
+   "note": "Il Capo II (Riordino della filiera ICT regionale) e gli articoli 7, 8, 9, 9-bis, 9-ter, 9-quater, 10, 11 e 12 della l.r. 9/2014, sono abrogati dalla data del 1° gennaio 2022, ai sensi dell'articolo 9, comma 1 della l.r. 13/2021"
+  },
+  {
+   "target": "legge.regionale.umbria:2014-04-29;9",
+   "article": [
+    9,
+    2
+   ],
+   "why": "L.r. Umbria 13/2021, art. 9, comma 1, repeals articles 7 to 12 from 1 January 2022. The source gives the note on the law as a whole.",
+   "note": "Il Capo II (Riordino della filiera ICT regionale) e gli articoli 7, 8, 9, 9-bis, 9-ter, 9-quater, 10, 11 e 12 della l.r. 9/2014, sono abrogati dalla data del 1° gennaio 2022, ai sensi dell'articolo 9, comma 1 della l.r. 13/2021"
+  },
+  {
+   "target": "legge.regionale.umbria:2014-04-29;9",
+   "article": [
+    9,
+    3
+   ],
+   "why": "L.r. Umbria 13/2021, art. 9, comma 1, repeals articles 7 to 12 from 1 January 2022. The source gives the note on the law as a whole.",
+   "note": "Il Capo II (Riordino della filiera ICT regionale) e gli articoli 7, 8, 9, 9-bis, 9-ter, 9-quater, 10, 11 e 12 della l.r. 9/2014, sono abrogati dalla data del 1° gennaio 2022, ai sensi dell'articolo 9, comma 1 della l.r. 13/2021"
+  },
+  {
+   "target": "legge.regionale.umbria:2014-04-29;9",
+   "article": [
+    9,
+    4
+   ],
+   "why": "L.r. Umbria 13/2021, art. 9, comma 1, repeals articles 7 to 12 from 1 January 2022. The source gives the note on the law as a whole.",
+   "note": "Il Capo II (Riordino della filiera ICT regionale) e gli articoli 7, 8, 9, 9-bis, 9-ter, 9-quater, 10, 11 e 12 della l.r. 9/2014, sono abrogati dalla data del 1° gennaio 2022, ai sensi dell'articolo 9, comma 1 della l.r. 13/2021"
+  },
+  {
+   "target": "legge.regionale.umbria:2014-04-29;9",
+   "article": [
+    10,
+    0
+   ],
+   "why": "L.r. Umbria 13/2021, art. 9, comma 1, repeals articles 7 to 12 from 1 January 2022. The source gives the note on the law as a whole.",
+   "note": "Il Capo II (Riordino della filiera ICT regionale) e gli articoli 7, 8, 9, 9-bis, 9-ter, 9-quater, 10, 11 e 12 della l.r. 9/2014, sono abrogati dalla data del 1° gennaio 2022, ai sensi dell'articolo 9, comma 1 della l.r. 13/2021"
+  },
+  {
+   "target": "legge.regionale.umbria:2014-04-29;9",
+   "article": [
+    11,
+    0
+   ],
+   "why": "L.r. Umbria 13/2021, art. 9, comma 1, repeals articles 7 to 12 from 1 January 2022. The source gives the note on the law as a whole.",
+   "note": "Il Capo II (Riordino della filiera ICT regionale) e gli articoli 7, 8, 9, 9-bis, 9-ter, 9-quater, 10, 11 e 12 della l.r. 9/2014, sono abrogati dalla data del 1° gennaio 2022, ai sensi dell'articolo 9, comma 1 della l.r. 13/2021"
+  },
+  {
+   "target": "legge.regionale.umbria:2014-04-29;9",
+   "article": [
+    12,
+    0
+   ],
+   "why": "L.r. Umbria 13/2021, art. 9, comma 1, repeals articles 7 to 12 from 1 January 2022. The source gives the note on the law as a whole.",
+   "note": "Il Capo II (Riordino della filiera ICT regionale) e gli articoli 7, 8, 9, 9-bis, 9-ter, 9-quater, 10, 11 e 12 della l.r. 9/2014, sono abrogati dalla data del 1° gennaio 2022, ai sensi dell'articolo 9, comma 1 della l.r. 13/2021"
+  },
+  {
+   "target": "legge.regionale.puglia:1974-03-25;18",
+   "article": [
+    63,
+    0
+   ],
+   "why": "L.r. Puglia 16/1980, art. 22, repeals this article (\"è soppresso\").",
+   "note": "Articolo abrogato dalla l.r. 16/80, art. 22"
+  },
+  {
+   "target": "legge.regionale.puglia:1985-04-11;19",
+   "article": [
+    5,
+    0
+   ],
+   "why": "L.r. Puglia 18/1999, art. 16, comma 1, repeals articles 1 to 6.",
+   "note": "Articolo abrogato dalla l.r. 18/99, art. 16 [2] Riportato nel testo aggiornato e coordinato della l.r. 24/83"
+  },
+  {
+   "target": "legge.regionale.puglia:1987-02-13;6",
+   "article": [
+    21,
+    0
+   ],
+   "why": "L.r. Puglia 28/1998, art. 2, repeals what its annexes list, and annex C lists this article.",
+   "note": "Articolo abrogato dalla l.r. 28/98, allegato C."
+  },
+  {
+   "target": "legge.regionale.puglia:1996-12-18;27",
+   "article": [
+    6,
+    0
+   ],
+   "why": "L.r. Puglia 28/2001, art. 115, comma 1, no. 20, repeals this article.",
+   "note": "Articolo abrogato dalla l.r. 28/2001, art. 115"
+  },
+  {
+   "target": "legge.regionale.puglia:1997-06-05;16",
+   "article": [
+    19,
+    0
+   ],
+   "why": "L.r. Puglia 15/2002, art. 36, comma 1, repeals this article.",
+   "note": "Articolo già modificato dalla l.r. 14/98, art. 63 è stato successivamente abrogato dalla l.r. 15/2002, art. 36"
+  },
+  {
+   "target": "legge.regionale.puglia:2004-12-13;24",
+   "article": [
+    4,
+    0
+   ],
+   "why": "L.r. Puglia 22/2006, art. 34, comma 1, repeals articles 1 to 7.",
+   "note": "Articolo abrogato dalla l.r. 22/2006, art. 34"
+  },
+  {
+   "target": "legge.regionale.puglia:2004-12-13;24",
+   "article": [
+    5,
+    0
+   ],
+   "why": "L.r. Puglia 22/2006, art. 34, comma 1, repeals articles 1 to 7.",
+   "note": "Articolo abrogato dalla l.r. 22/2006, art. 34"
+  },
+  {
+   "target": "legge.regionale.puglia:2004-12-13;24",
+   "article": [
+    6,
+    0
+   ],
+   "why": "L.r. Puglia 22/2006, art. 34, comma 1, repeals articles 1 to 7.",
+   "note": "Articolo abrogato dalla l.r. 22/2006, art. 34"
+  },
+  {
+   "target": "legge.regionale.puglia:2004-12-13;24",
+   "article": [
+    7,
+    0
+   ],
+   "why": "L.r. Puglia 22/2006, art. 34, comma 1, repeals articles 1 to 7.",
+   "note": "Articolo abrogato dalla l.r. 22/2006, art. 34"
+  },
+  {
+   "target": "regolamento.regionale.puglia:2013-05-03;9",
+   "article": [
+    18,
+    0
+   ],
+   "why": "R.r. Puglia 3/2016, art. 13, repeals this article.",
+   "note": "Articolo abrogato dal r.r. n. 3/2016, art. 13 ."
+  },
+  {
+   "target": "legge.regionale.lazio:1980-06-06;52",
+   "article": [
+    6,
+    0
+   ],
+   "why": "L.r. Lazio 4/2003, art. 23, comma 1, letter e, repeals the law but for articles 13 to 16.",
+   "note": "Articolo abrogato dall'articolo 23, comma 1, lettera e) della legge regionale 3 marzo 2003, n. 4"
+  },
+  {
+   "target": "legge.regionale.lazio:2006-04-28;4",
+   "article": [
+    5,
+    0
+   ],
+   "why": "L.r. Lazio 2/2014, art. 37, comma 1, letter e, repeals this article from the day the regulation on the organisation of the civil protection agency takes effect: r.r. Lazio 25/2014, which the note does not name.",
+   "note": "Articolo abrogato dall'articolo 37, comma 1, lettera e), della legge regionale 26 febbraio 2014, n. 2, a decorrere dalla data di esecutività del regolamento di organizzazione di cui all'articolo 36, comma 1, lettera c), della medesima l.r. 2/2014"
+  },
+  {
+   "target": "legge.regionale.liguria:1987-02-16;3",
+   "article": [
+    30,
+    2
+   ],
+   "why": "L.r. Liguria 44/2008, art. 10, comma 10, repeals this article from the ninth legislature, that of 2010.",
+   "note": "Articolo aggiunto dall'art. 11 della L.R. 30 giugno 2003, n. 20 e abrogato dall' art. 10 della L.R. 24 dicembre 2008, n. 44 , con decorrenza dalla nona legislatura."
+  },
+  {
+   "target": "legge.regionale.liguria:1987-02-16;3",
+   "article": [
+    37,
+    0
+   ],
+   "why": "L.r. Liguria 48/2012, art. 11, letter a, repeals this article.",
+   "note": "Articolo già sostituito dall' art. 3 della L.R. 27 gennaio 1988, n. 4 , modificato dall' art. 22 della L.R. 25 febbraio 1992, n. 6 , ulteriormente sostituito dall'art. 12 della L.R. 30 giugno 2003, n. 20 e abrogato dall' art. 11 della L.R. 20 dicembre 2012, n. 48 , con la decorrenza di cui all'art. 12 della stessa L.R. 48/2012."
+  },
+  {
+   "target": "legge.regionale.liguria:1992-05-05;11",
+   "article": [
+    5,
+    0
+   ],
+   "why": "L.r. Liguria 17/2007, art. 9, comma 3, repeals this article.",
+   "note": "Articolo abrogato dall' art. 9 della L.R. 26 aprile 2007, n. 17 . Recava disposizioni finanziarie."
+  },
+  {
+   "target": "legge.regionale.liguria:1999-12-06;36",
+   "article": [
+    15,
+    0
+   ],
+   "why": "L.r. Liguria 37/2011, art. 34, letter t, repeals this article.",
+   "note": "Articolo abrogato dall' art. 34 della L.R. 27 dicembre 2011, n. 37 . Il comma 2 dello stesso art. 34 dispone che continua a trovare applicazione per i rapporti sorti nel periodo della sua vigenza e per l'esecuzione degli accertamenti dell'entrata e degli impegni di spesa assunti, per le procedure per la concessione e la liquidazione di contributi richiesti alla data di entrata in vigore della L.R. 37/2011, nonché per le obbligazioni relative alle rate successive alla prima dei contributi già concessi alla stessa data."
+  },
+  {
+   "target": "legge.regionale.toscana:2005-12-27;70",
+   "article": [
+    19,
+    0
+   ],
+   "why": "L.r. Toscana 21/2010, art. 55, comma 1, letter r, repeals this article from the entry into force of a regulation: the note names it, d.p.g.r. Toscana 22/R of 6 June 2011.",
+   "note": "Articolo abrogato dalla data di entrata in vigore del d.p.g.r. 6 giugno 2011, n. 22/R, in base alle disposizioni dell'art. 55 della l.r. 25 febbraio 2010, n. 21."
+  },
+  {
+   "target": "legge.regionale.toscana:2005-12-27;70",
+   "article": [
+    26,
+    0
+   ],
+   "why": "L.r. Toscana 21/2010, art. 55, comma 1, letter r, repeals this article from the entry into force of a regulation: the note names it, d.p.g.r. Toscana 22/R of 6 June 2011.",
+   "note": "Articolo abrogato dalla data di entrata in vigore del d.p.g.r. 6 giugno 2011, n. 22/R, in base alle disposizioni dell'art. 55 della l.r. 25 febbraio 2010, n. 21."
+  },
+  {
+   "target": "legge.regionale.sardegna:1990-01-22;1",
+   "article": [
+    12,
+    0
+   ],
+   "why": "L.r. Sardegna 5/2007, art. 72, comma 1, letter g, repeals l.r. 24/1987 with the later changes to it, and this article is one of them.",
+   "note": "Articolo abrogato per effetto dell'art. 72, comma 1, lettera g), L.R. 7 agosto 2007, n. 5, il quale ha abrogato la L.R. 22 aprile 1987, n. 24 unitamente alle sue successive modificazioni, ivi compresa quindi quella apportata dal presente articolo, consistente nel ripristino dell'art. 11, secondo comma, L.R. 22 aprile 1987, n. 24, precedentemente abrogato dall'art. 4, L.R. 26 gennaio 1989, n. 5,"
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1993-09-10;26",
+   "article": [
+    41,
+    0
+   ],
+   "why": "L.p. Trento 2/2016, art. 72, comma 1, letter a, repeals this article. The text that the source shows is the one its note quotes.",
+   "note": "Articolo abrogato dall'art. 72 della l.p. 9 marzo 2016, n. 2 (per una disposizione transitoria relativa all'abrogazione vedi lo stesso art. 72, comma 2). L'art. 54 della medesima l.p. n. 2 del 2016 aveva modificato l'articolo qui annotato, per un probabile errore di coordinamento o in relazione alla disciplina transitoria contenuta nell'art. 73 della legge. Il testo dell'articolo, già sostituito dall'art. 23 della l.p. 15 dicembre 2004, n. 10 e modificato dall'art. 47 della l.p. 24 luglio 2008, n. 10, come sostituito dall'art. 33 della l.p. 7 aprile 2011, n. 7, modificato dall'art. 51 della l.p. 27 dicembre 2011, n. 18 e dall'art. 41 della l.p. 30 dicembre 2014, n. 14, a seguito delle modifiche contenute nell'art. 54 della l.p. n. 2 del 2016, sarebbe il seguente:"
+  },
+  {
+   "target": "decreto.presidente.provincia.provincia.trento:2005-09-29;18-48/Leg",
+   "article": [
+    23,
+    0
+   ],
+   "why": "D.p.p. Trento 19-53/Leg of 2016, art. 23, comma 2, repeals this article. The text that the source shows is the one its note quotes.",
+   "note": "Articolo abrogato dall'art. 23 del d.p.p. 29 dicembre 2016, n. 19-53/Leg. L'art. 3 dello stesso d.p.p. n. 19-53/Leg del 2016, per errore, lo modifica. Il testo risultante dalle modifiche sarebbe stato il seguente:"
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    8,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6, ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    9,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6, ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    10,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    11,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    12,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    13,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    14,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    15,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    16,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    27,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    28,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    29,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    30,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    31,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    32,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    33,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    34,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    35,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    36,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    37,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    38,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1993-10-22;57",
+   "article": [
+    40,
+    0
+   ],
+   "why": "L.r. Lazio 22/2002, art. 9, repeals articles 8 to 16, 27 to 38 and 40 from the day the regulations on the organisation of the offices take effect: 1 October 2002 for the Giunta and 15 March 2003 for the Consiglio, says the note on l.r. Lazio 20/1973, repealed from the same day.",
+   "note": "Articolo abrogato dalla data di entrata in vigore dei regolamenti di organizzazione di cui agli articoli 30 e 39 della legge regionale 18 febbraio 2002, n. 6 , ai sensi dell'articolo 9 della legge regionale 22 luglio 2002, n. 22."
+  },
+  {
+   "target": "legge.regionale.lazio:1999-08-06;14",
+   "article": [
+    197,
+    0
+   ],
+   "why": "L.r. Lazio 2/2014, art. 37, comma 1, letter c, repeals this article from the day the regulation on the organisation of the civil protection agency takes effect: r.r. Lazio 25/2014, which the note does not name.",
+   "note": "Articolo abrogato dall'articolo 37, comma 1, lettera c), della legge regionale 26 febbraio 2014, n. 2, a decorrere dalla data di esecutività del regolamento di organizzazione di cui all'articolo 36, comma 1, lettera c), della medesima l.r. 2/2014"
+  },
+  {
+   "target": "legge.regionale.lazio:2000-02-16;14",
+   "article": [
+    23,
+    0
+   ],
+   "why": "L.r. Lazio 2/2019, art. 24, comma 1, letter m, repeals this article.",
+   "note": "Articolo abrogato dall'articolo 24, comma 1, lettera m), della legge regionale 22 febbraio 2019, n. 2"
+  },
+  {
+   "target": "legge.regionale.lazio:2005-02-17;9",
+   "article": [
+    14,
+    0
+   ],
+   "why": "Annex F of l.r. Lazio 6/2017, which the note names, could not be read; the index at the head of this law calls the article \"[abrogato]\" too.",
+   "note": "Articolo abrogato dal numero 79) dell'allegato F alla legge regionale 20 giugno 2017, n. 6"
+  },
+  {
+   "target": "legge.regionale.lazio:2007-12-28;26",
+   "article": [
+    8,
+    0
+   ],
+   "why": "L.r. Lazio 11/2020, art. 56, comma 3, letter n, repeals this article. The source shows no text, and the note says only which provision.",
+   "note": "Articolo 56, comma 3, lettera n), della legge regionale 12 agosto 2020, n. 11"
+  },
+  {
+   "target": "legge.regionale.puglia:2001-05-31;14",
+   "article": [
+    45,
+    0
+   ],
+   "why": "L.r. Puglia 4/2013, art. 27, comma 1, letter i ter, repeals chapter IX, articles 42 to 45 bis, as the note on article 44 says. Under this article the source gives the text that l.r. 1/2016, art. 63, put into article 46.",
+   "note": "Capo, con art. 42, 43, 44, 45 e 45 bis, Abrogato dalla l.r.4/2013, art.27, comma 1, lett. ì bis, aggiunta dalla l.r. 23/2018, art. 5, comma 1."
+  },
+  {
+   "target": "legge.regionale.puglia:1995-04-26;27",
+   "article": [
+    32,
+    0
+   ],
+   "why": "L.r. Puglia 29/2020, art. 33, comma 1, letter w, repeals this article.",
+   "note": "Articolo abrogato dalla l. .r. 29/2020, art.33 comma 1, lett. w)"
+  },
+  {
+   "target": "legge.regionale.puglia:2008-12-15;33",
+   "article": [
+    10,
+    0
+   ],
+   "why": "L.r. Puglia 10/2022, art. 9, comma 1, letter f, repeals this article.",
+   "note": "Articolo abrogato dalla l.r. 10/2022, art. 9 , comma 1, lett. f)."
+  },
+  {
+   "target": "legge.regionale.puglia:1974-03-25;18",
+   "article": [
+    32,
+    0
+   ],
+   "why": "L.r. Puglia 14/1987, art. 11, repeals this article.",
+   "note": "Articolo modificato dalla l.r. 23/77 è stato abrogato dalla l.r. 14/87, art. 11"
+  },
+  {
+   "target": "legge.regionale.puglia:1974-03-25;18",
+   "article": [
+    41,
+    0
+   ],
+   "why": "L.r. Puglia 16/1980, art. 2, repeals this article.",
+   "note": "Articolo abrogato dalla l.r. 16/80, art. 2."
+  },
+  {
+   "target": "legge.regionale.puglia:1974-03-25;18",
+   "article": [
+    56,
+    0
+   ],
+   "why": "L.r. Puglia 16/1980, art. 15, repeals this article (\"è soppresso\").",
+   "note": "Articolo abrogato dalla l.r. 16/80, art. 15."
+  },
+  {
+   "target": "legge.regionale.puglia:1974-03-25;18",
+   "article": [
+    59,
+    0
+   ],
+   "why": "L.r. Puglia 16/1980, art. 19, repeals this article (\"è soppresso\").",
+   "note": "Articolo abrogato dalla l.r. 16/80, art. 19"
+  },
+  {
+   "target": "legge.regionale.puglia:1974-03-25;18",
+   "article": [
+    60,
+    0
+   ],
+   "why": "L.r. Puglia 16/1980, art. 17, repeals this article (\"è soppresso\").",
+   "note": "Articolo abrogato dalla l.r. 16/80, art. 19"
+  },
+  {
+   "target": "legge.regionale.puglia:1974-03-25;18",
+   "article": [
+    61,
+    0
+   ],
+   "why": "L.r. Puglia 16/1980, art. 18, repeals this article (\"è soppresso\").",
+   "note": "Articolo abrogato dalla l.r. 16/80, art. 18"
+  },
+  {
+   "target": "legge.regionale.puglia:1974-03-25;18",
+   "article": [
+    62,
+    0
+   ],
+   "why": "L.r. Puglia 16/1980, art. 21, repeals this article (\"è soppresso\").",
+   "note": "Articolo soppresso dalla l.r. 13 marzo 1980, n. 16, art. 21"
+  },
+  {
+   "target": "legge.regionale.puglia:1974-03-25;18",
+   "article": [
+    79,
+    0
+   ],
+   "why": "L.r. Puglia 16/1980, art. 32, repeals this article (\"è soppresso\").",
+   "note": "Articolo sostituito dalla l.r. 23/74, art. 2, é stato successivamente abrogato dalla l.r. 16/80, art. 32"
+  },
+  {
+   "target": "legge.regionale.lazio:2001-05-10;10",
+   "article": [
+    189,
+    0
+   ],
+   "why": "Annex M of l.r. Lazio 6/2017, which the note names, could not be read; the index at the head of this law calls the article \"[abrogato]\" too.",
+   "note": "Articolo abrogato dal numero 16) dell'allegato M alla legge regionale 20 giugno 2017, n. 6"
+  },
+  {
+   "target": "legge.regionale.lazio:2001-05-10;10",
+   "article": [
+    230,
+    0
+   ],
+   "why": "Annex L of l.r. Lazio 6/2017, which the note names, could not be read; the index at the head of this law calls the article \"[abrogato]\" too.",
+   "note": "Articolo abrogato dal numero 25) dell'allegato L alla legge regionale 20 giugno 2017, n. 6"
+  },
+  {
+   "target": "legge.regionale.lazio:2001-09-06;24",
+   "article": [
+    49,
+    0
+   ],
+   "why": "Annex M of l.r. Lazio 6/2017, which the note names, could not be read; the index at the head of this law calls the article \"[abrogato]\" too.",
+   "note": "Articolo abrogato dal numero 17) dell'allegato M alla legge regionale 20 giugno 2017, n. 6"
+  },
+  {
+   "target": "legge.regionale.lazio:2007-12-28;26",
+   "article": [
+    38,
+    0
+   ],
+   "commas": [
+    [
+     4,
+     1
+    ]
+   ],
+   "why": "L.r. Lazio 12/2011, art. 1, comma 52, letter b, repeals this comma.",
+   "note": "Comma abrogato dall'articolo 1, comma 52, lettera b) della legge regionale 13 agosto 2011, n. 12"
+  },
+  {
+   "target": "legge.regionale.lazio:2013-06-28;4",
+   "article": [
+    19,
+    0
+   ],
+   "commas": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     13,
+     1
+    ],
+    [
+     14,
+     1
+    ]
+   ],
+   "why": "L.r. Lazio 20/2021, art. 13, comma 3, repeals commi 1, 2, 3, 4, 6, 8, 10, 12, 13 and 14.",
+   "note": "Comma abrogato dall'articolo 13, comma 3, della legge regionale 30 dicembre 2021, n. 20"
+  },
+  {
+   "target": "legge.regionale.lazio:1996-05-20;16",
+   "article": [
+    27,
+    0
+   ],
+   "commas": [
+    [
+     15,
+     1
+    ]
+   ],
+   "why": "L.r. Lazio 6/2018, art. 26, comma 1, letter a, repeals commi 5, 7, 10, 14 and 15.",
+   "note": "Comma abrogato dall'articolo 26, comma 1, lettera a), della legge regionale 27 luglio 2018, n. 6"
+  },
+  {
+   "target": "legge.regionale.lazio:1998-07-16;30",
+   "article": [
+    31,
+    0
+   ],
+   "commas": [
+    [
+     3,
+     2
+    ]
+   ],
+   "why": "L.r. Lazio 16/2003, art. 37, comma 2, repeals this comma.",
+   "note": "Comma aggiunto dall'articolo 37 della legge regionale 7 giugno 1999, n. 6 e poi abrogato dall'articolo 37, comma 2 della legge regionale 16 giugno 2003, n. 16"
+  },
+  {
+   "target": "legge.regionale.lazio:1999-06-07;7",
+   "article": [
+    28,
+    0
+   ],
+   "commas": [
+    [
+     1,
+     1
+    ]
+   ],
+   "why": "L.r. Lazio 14/2000, art. 26, comma 2, repeals this comma.",
+   "note": "Comma abrogato dall'articolo 26, comma 2 della legge regionale 16 febbraio 2000, n. 14"
+  },
+  {
+   "target": "legge.regionale.lazio:2005-02-17;9",
+   "article": [
+    69,
+    0
+   ],
+   "commas": [
+    [
+     1,
+     1
+    ]
+   ],
+   "why": "L.r. Lazio 19/2011, art. 10, comma 6, repeals this comma.",
+   "note": "Comma abrogato dall'articolo 10, comma 6 della legge regionale 23 dicembre 2011, n. 19; il medesimo comma ha ripristinato la vigenza nel testo originario dell'articolo 3 della legge regionale 4 settembre 2000, n. 27 (Prime disposizioni attuative della legge costituzionale. 22 novembre 1999, n. 1, concernenti la nomina dei componenti della Giunta regionale, nonché lo stato giuridico ed economico degli assessori non componenti del Consiglio regionale) a decorrere dalla data di entrata in vigore della stessa l.r. 19/2011"
+  },
+  {
+   "target": "legge.regionale.lazio:2019-11-15;24",
+   "article": [
+    34,
+    0
+   ],
+   "commas": [
+    [
+     3,
+     1
+    ]
+   ],
+   "why": "L.r. Lazio 20/2021, art. 13, comma 26, letter b, no. 2, repeals this comma.",
+   "note": "Comma abrogato dall'articolo 13, comma 26, lettera b), numero 2), della legge regionale 30 dicembre 2021, n. 20"
+  },
+  {
+   "target": "legge.regionale.campania:2005-12-29;24",
+   "article": [
+    20,
+    0
+   ],
+   "commas": [
+    [
+     1,
+     1
+    ]
+   ],
+   "why": "L.r. Campania 1/2007, art. 4, comma 2, repeals this comma.",
+   "note": "Comma abrogato dall'articolo 4, comma 2, della legge regionale 19 gennaio 2007, n. 1. (per la decorrenza si veda il comma 3 del medesimo articolo 4)"
+  },
+  {
+   "target": "legge.regionale.campania:2009-12-28;19",
+   "article": [
+    5,
+    0
+   ],
+   "commas": [
+    [
+     4,
+     1
+    ]
+   ],
+   "why": "L.r. Campania 1/2011, art. 1, letter pp, repeals this comma.",
+   "note": "Comma abrogato dall'articolo 1, comma 1, lettera pp), della legge regionale 5 gennaio 2011, n. 1."
+  },
+  {
+   "target": "regolamento.regionale.campania:2017-09-28;3",
+   "article": [
+    30,
+    0
+   ],
+   "commas": [
+    [
+     8,
+     5
+    ]
+   ],
+   "why": "R.r. Campania 4/2022, art. 17, comma 1, letter h, repeals this comma.",
+   "note": "Comma abrogato dall'articolo 17, comma 1, lettera h) regolamento regionale 20 giugno 2022, n. 4."
+  },
+  {
+   "target": "legge.regionale.puglia:1977-01-25;2",
+   "article": [
+    15,
+    0
+   ],
+   "commas": [
+    [
+     2,
+     1
+    ]
+   ],
+   "why": "L.r. Puglia 9/1990, art. 6, repeals this comma.",
+   "note": "Comma abrogato dalla l.r. 9/90, art. 6"
+  },
+  {
+   "target": "legge.regionale.puglia:1980-05-15;45",
+   "article": [
+    2,
+    0
+   ],
+   "commas": [
+    [
+     1,
+     1
+    ]
+   ],
+   "why": "L.r. Puglia 48/1985, art. 1, takes this comma out (\"sopprimere il primo comma\").",
+   "note": "Comma abrogato dalla l.r. 48/85, art. 1, comma 2"
+  },
+  {
+   "target": "legge.regionale.puglia:1989-10-04;14",
+   "article": [
+    1,
+    0
+   ],
+   "commas": [
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "why": "L.r. Puglia 11/1990, art. 12, comma 1, repeals commi 3 to 6.",
+   "note": "Comma abrogato dal primo comma dell'art. 12, l.r. 17 aprile 1990, n. 11."
+  },
+  {
+   "target": "legge.regionale.puglia:1989-10-04;14",
+   "article": [
+    1,
+    0
+   ],
+   "commas": [
+    [
+     6,
+     1
+    ]
+   ],
+   "why": "L.r. Puglia 11/1990, art. 12, comma 1, repeals commi 3 to 6; the note says l.r. 10/1992, art. 43, which repeals article 3.",
+   "note": "Comma abrogato dal primo comma dell'art. 43, l.r. 23 giugno 1992, n. 10."
+  },
+  {
+   "target": "legge.regionale.puglia:1996-09-05;20",
+   "article": [
+    4,
+    0
+   ],
+   "commas": [
+    [
+     4,
+     1
+    ]
+   ],
+   "why": "L.r. Puglia 9/1997, art. 1, comma 2, repeals this comma.",
+   "note": "Comma soppresso dalla l.r. 09/97, art. 1, comma 2"
+  },
+  {
+   "target": "legge.regionale.puglia:2001-12-04;31",
+   "article": [
+    4,
+    0
+   ],
+   "commas": [
+    [
+     1,
+     4
+    ]
+   ],
+   "why": "L.r. Puglia 20/2017, art. 4, comma 1, repeals this comma from 1 January 2018.",
+   "note": "Comma aggiunto dall'art. 21, L.R. 30 dicembre 2005, n. 20, poi così modificato dall'art. 7, L.R. 19 luglio 2006, n. 22. Il presente comma non avrà più efficacia dal primo gennaio 2018 perché abrogato dalla l.r. n. 20/2017, art. 4."
+  },
+  {
+   "target": "legge.regionale.puglia:2001-12-05;32",
+   "article": [
+    10,
+    0
+   ],
+   "commas": [
+    [
+     8,
+     1
+    ]
+   ],
+   "why": "L.r. Puglia 1/2004, art. 29, comma 2, repeals this comma.",
+   "note": "Comma già abrogato dalla l.r. 20/2002, art. 2 è stato nuovamente abrogato dalla l.r. 1/2004, art. 29"
+  },
+  {
+   "target": "legge.regionale.puglia:2003-03-07;4",
+   "article": [
+    7,
+    0
+   ],
+   "commas": [
+    [
+     4,
+     1
+    ]
+   ],
+   "why": "L.r. Puglia 4/2010, art. 46, comma 4, repeals commi 3 and 4.",
+   "note": "Comma abrogato dalla l.r. 4/2010, art. 46, c. 4"
+  },
+  {
+   "target": "legge.regionale.puglia:2006-07-10;19",
+   "article": [
+    41,
+    0
+   ],
+   "commas": [
+    [
+     8,
+     1
+    ]
+   ],
+   "why": "L.r. Puglia 9/2026, art. 31, comma 2, letter a, repeals this comma.",
+   "note": "Comma abrogato dal comma 2, lett. a), art. 31 della l.r. 9/2026"
+  },
+  {
+   "target": "legge.regionale.puglia:2008-10-21;31",
+   "article": [
+    4,
+    0
+   ],
+   "commas": [
+    [
+     4,
+     1
+    ]
+   ],
+   "why": "L.r. Puglia 26/2026, art. 9, comma 1, letter f, repeals this comma.",
+   "note": "Comma abrogato dall'art. 9, comma 1, lett. f) della l.r. 26/2026"
   }
  ]
 }

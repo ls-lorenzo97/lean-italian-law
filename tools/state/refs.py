@@ -75,7 +75,7 @@ import cite  # noqa: E402
 import index as ixm  # noqa: E402
 import refkey  # noqa: E402
 from actref import parse_act, _ACT, _from_match  # noqa: E402
-from desig import COMMA_NUM, LATIN, parse_comma, parse_desig  # noqa: E402
+from desig import COMMA_NUM, LATIN, comma_place, next_comma, parse_comma, parse_desig  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 MODEL = os.path.join(ROOT, "data", "model", "state")
@@ -93,23 +93,123 @@ CPP = "decreto.del.presidente.della.repubblica:1988-09-22;447"
 OLD_CPP = "regio.decreto:1930-10-19;1399"
 CPP_IN_FORCE = "1989-10-24"
 CPP_DELEGATED = "1974-04-03"  # l. 108/1974, the first to delegate it: since then "nuovo codice di procedura penale" is this one
-# before these days the name meant the code these replaced (c.c. and c.p.c. of 1865, c.p. of 1889, c.p.p. of
-# 1913), which the tools do not look for: the reference is set aside as unresolved
-EARLIER_CODE = {CC: "1942-04-21", CPC: "1942-04-21", CP: "1931-07-01", OLD_CPP: "1931-07-01"}
+# the days these codes were approved. In an act made before, the name means the code they replaced (c.c. and c.p.c. of
+# 1865, c.p. of 1889, c.p.p. of 1913), which the tools do not look for: the reference is set aside as unresolved. An act
+# made since names the new code, also before it came into force (r.d. 267/1942, r.d. 773/1931)
+APPROVED = {CC: "1942-03-16", CPC: "1940-10-28", CP: "1930-10-19", OLD_CPP: "1930-10-19"}
+KEPT_CODES = (CC, CPC, CP)  # their texts are kept up to date, and name the codes of today
+# but for the articles that were not adapted to the code of criminal procedure of 1988: "uno dei segreti previsti negli articoli 351 e
+# 352", "la causa di sospensione di cui all'art. 3", "la vendita coattiva ... nelle forme di cui all'articolo 625"
+NOT_ADAPTED = {CPC: ((118, 0, 0, 0), (227, 0, 0, 0), (297, 0, 0, 0)), CP: ((501, 2, 0, 0),)}
+# an act made after the approval of a code that still means the one before: "nei casi previsti dall'art. 314 del Codice penale, ...
+# causando accidenti nella marcia dei treni" (art. 45)
+STILL_BEFORE = {("regio.decreto:1931-01-08;148", CP)}
+LAST_ARTICLE = {CC: 2147, CP: 498}  # of the codes of 1865 and 1889
+# the rules on trials of minors and on the courts, made with the code of criminal procedure of 1988, and its three decrees of implementation
+WITH_CPP = {"decreto.del.presidente.della.repubblica:1988-09-22;448", "decreto.del.presidente.della.repubblica:1988-09-22;449",
+            "decreto.legislativo:1989-07-28;271", "decreto.legislativo:1989-07-28;272", "decreto.legislativo:1989-07-28;273"}
+# articles of older acts that were written anew for that code, read one by one: nothing but their meaning tells
+FOR_CPP = {
+    "regio.decreto:1941-01-30;12": ((46, 0, 0, 0), (50, 2, 0, 0), (53, 0, 0, 0), (58, 0, 0, 0), (70, 0, 0, 0),
+                                  (98, 0, 0, 0)),  # by d.P.R. 449/1988 and later, the preliminary investigations
+    "legge:1969-10-07;742": ((2, 0, 0, 0),),  # evidence taken before the trial
+    "decreto.del.presidente.della.repubblica:1972-10-26;633": ((52, 0, 0, 0),),  # professional secrets, art. 103
+    "decreto.del.presidente.della.repubblica:1973-09-29;600": ((33, 0, 0, 0),),  # secrecy of the investigation, art. 329
+    "legge:1975-07-26;354": ((18, 0, 0, 0), (51, 2, 0, 0)),  # talks with counsel, art. 104, and orders of execution, art. 655
+    "legge:1975-12-22;685": ((81, 0, 0, 0), (95, 0, 0, 0)),
+    "legge:1981-04-01;121": ((10, 0, 0, 0),),  # anonymous papers, art. 240
+    "legge:1981-11-24;689": ((37, 0, 0, 0), (102, 0, 0, 0)),  # the register of offences, art. 335
+    "legge:1986-12-23;898": ((2, 0, 0, 0),),  # penalties on request, art. 444
+    "legge:1988-04-13;117": ((4, 0, 0, 0), (8, 0, 0, 0)),  # trials of judges, art. 11
+    "decreto.del.presidente.della.repubblica:1988-07-15;574": ((14, 0, 0, 0), (15, 0, 0, 0), (19, 0, 0, 0)),
+    "legge.provinciale.provincia.trento:1983-04-29;12": ((74, 0, 0, 0),),  # officers of the criminal police, art. 57
+    "legge.regionale.lazio:1982-12-03;52": ((10, 0, 0, 0),),  # penalties on request, art. 444
+    "legge.regionale.liguria:1987-02-16;3": ((6, 0, 0, 0),),  # the end of precautionary measures, art. 299 and 306
+    "legge.regionale.piemonte:1987-11-05;55": ((16, 0, 0, 0),),  # officers of the criminal police, art. 57
+}
 # three codes with one short name, "codice dei contratti pubblici", and the day the second came into force
 CONTRACTS = {2006: "decreto.legislativo:2006-04-12;163", 2016: "decreto.legislativo:2016-04-18;50",
              2023: "decreto.legislativo:2023-03-31;36"}
 CONTRACTS_SHARED = "2016-04-19"
 
 
-def dated_code(key: str, ctx) -> str:
-    """The code a name meant on the day the citing act was made."""
+# "codice penale abrogato", "codice civile del 1865": the code before, or the year of the code itself
+_FORMER = re.compile(r"\s+(?:abrogato\b(?!\s+(?:da|con|ai\s+sensi|a\s+norma|per))|(?:del\s+(?:\d{1,2}\s+[a-z]+\s+)?|\d{1,2}\s+[a-z]+\s+)(1[89]\d\d)\b)", re.I)
+# "articoli 2817, n. 4, del", "articoli da 2850 a 2854 del", "articolo 407, comma 2, lettera a), del", "articolo 667, quarto comma, del"
+_ITS_NUMBERS = re.compile(rf"\bart(?:icol[oi]|t?\.)\s+((?:(?:{'|'.join(LATIN)}|comm[ai]|nn|numer[oi]|lett|letter[ae]|da|del|della|[a-z]|"
+                          r"(?:prim|second|terz|quart|quint|sest|settim|ottav|non|decim|ultim)[oi])\b|\d+(?!\d)|[\s.,)-])+)$", re.I)
+
+
+def only_now(key: str, t: str, s: int) -> bool:
+    """The article that the words before t[s:] give the code is one that the code before it did not have."""
+    m = _ITS_NUMBERS.search(t, max(0, s - 120), s)
+    return bool(m) and (any(int(n) > LAST_ARTICLE.get(key, 9999) for n in re.findall(r"\d+", m[1]))
+                        or bool(re.search(rf"\d[\s-]*(?:{'|'.join(LATIN)})\b", m[1], re.I)))
+
+
+def dated_code(key: str, ctx, t: str = "", s: int = 0, e: int = 0) -> str:
+    """The code that the name t[s:e] meant on the day the citing act was made."""
     day = ctx.act.get("date") or "9999"
-    if key == CPP and day < CPP_IN_FORCE:
+    former = _FORMER.match(t, e) if e else None
+    if former and (key in APPROVED or key == CPP) and former[1] != key.split(":")[1][:4]:
+        return OLD_CPP if key == CPP and (former[1] == "1930" or not former[1] and day >= "1988-09-22") else UNRES
+    if ctx.key in KEPT_CODES:
+        return OLD_CPP if key == CPP and tuple(ctx.art.get("d") or ()) in NOT_ADAPTED.get(ctx.key, ()) else key
+    if key == CPP and day < CPP_IN_FORCE and not of_1988(ctx, t, s):
         key = OLD_CPP  # before 24 October 1989 "codice di procedura penale" is the 1930 code
-    if key in EARLIER_CODE and day < EARLIER_CODE[key]:
+    if (ctx.key, key) in STILL_BEFORE:
+        return UNRES
+    if key in APPROVED and day < APPROVED[key] and not put_in_later(ctx, t, s, APPROVED[key]) and not only_now(key, t, s):
         return UNRES
     return key
+
+
+def cpp_by_number(t: str, s: int) -> str:
+    """The code of criminal procedure that alone has an article the words before t[s:] give: "articolo 371-bis del" is the
+    one of 1988, "articolo 165-ter del" that of 1930. The commas of the older code have no numbers."""
+    m = _ITS_NUMBERS.search(t, max(0, s - 120), s)
+    if not m:
+        return ""
+    for n in re.finditer(rf"(\d+)(?:[\s-]*({'|'.join(LATIN)})\b)?", m[1], re.I):
+        d = (int(n[1]), LATIN[n[2].lower()] if n[2] else 0, 0, 0)
+        new, old = (k in IX["acts"] and any(d in p[1] for p in IX["acts"][k].parts) for k in (CPP, OLD_CPP))
+        if new != old:
+            return CPP if new else OLD_CPP
+    return CPP if re.search(r"\bcomm[ai]\s+\d", m[1], re.I) else ""
+
+
+_CPP_NAME = re.compile(rf"(?:{cite.GEN})?codice\s+di\s+procedura\s+penale\b", re.I)
+
+
+def of_1988(ctx, t: str, s: int) -> bool:
+    """"codice di procedura penale" at t[s:], in an act made before the code of 1988 was in force, means that code."""
+    d = tuple(ctx.art.get("d") or ())
+    if ctx.key in WITH_CPP or d in FOR_CPP.get(ctx.key, ()):
+        return True
+    said = cpp_by_number(t, s)
+    return said == CPP or not said and (put_in_later(ctx, t, s, CPP_IN_FORCE) or any(
+        cpp_by_number(x, m.start()) == CPP for x in ctx.texts or [t] for m in _CPP_NAME.finditer(x)))
+
+
+def put_in_later(ctx, t: str, s: int, since: str) -> bool:
+    """t[s:] was put into an older act since a day. Its article was: the number has a suffix and no earlier act amended
+    it. Or the words were: they stand in "((...))", Normattiva's mark of what the last act to amend an article put in, or
+    take up an article that does ("((dell'articolo 847)) del Codice civile")."""
+    amended = IX.get("amended", {}).get(ctx.key) if IX else None
+    if not amended:
+        return False
+    annex, d = ixm.plain(IX["acts"][ctx.key].parts[ctx.part][0]) if ctx.part else "", tuple(ctx.art.get("d") or ())
+    first, last = amended.get((annex, d), ("", ""))
+    if first >= since and any(d[1:]):
+        return True
+    within = t in ctx.within
+    t = ctx.marked.get(t, t)
+    end = re.search(r"\)\)\s*(?:del(?:l[oa])?\s+|dell['\u2019]\s*)?$", t[:s])
+    s = end.start() if end else s
+    opened, closed = t.rfind("((", 0, s), t.rfind("))", 0, s)
+    return last >= since and (opened > closed or within and closed < 0)
+
+
 G = f"(?:{cite.GEN})?"
 NAMED = [(re.compile(p, re.I), k) for p, k in [
     (rf"{G}codice\s+civile\b|c\.\s?c\.(?!\w)|cod\.\s?civ\.", CC),
@@ -230,6 +330,7 @@ def COST() -> str:
 HREF_HOOK = None  # href -> (key, frag, info) or None
 ACT_HOOK = None   # (t, w, ctx, ci) -> (key, how, end) or None
 TAG_COMMA_HOOK = None  # (t, s, e, comma) -> the comma a link may give, or None
+NAMES_ACT_HOOK = None  # (note) -> whether it names an act in one of the forms of the regional sources
 CITING = ("live", "repeal-listed")  # the statuses of the acts whose references are read
 
 
@@ -247,12 +348,13 @@ def href_act(href: str):
         return OUTSIDE, "", href
     kind_raw, issuer, date, number, frag = m.groups()
     frag = frag or ""
-    if issuer in ("eu", "") or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date or "") or not number.isdigit():
+    by_year = issuer == "stato" and re.fullmatch(r"\d{4}", date or "")  # ".../legge/stato/1953/87/!main": the day is not given (#49)
+    if issuer in ("eu", "") or not (by_year or re.fullmatch(r"\d{4}-\d{2}-\d{2}", date or "")) or not number.isdigit():
         if kind_raw == "costituzione":
             return COST(), frag, href
         return OUTSIDE, frag, href
     kind = re.sub(r"(?<=[a-z])([A-Z])", lambda x: "." + x.group(1).lower(), kind_raw).lower()
-    key = resolve_key(kind, date, None, number)
+    key = resolve_key(kind, None if by_year else date, date[:4], number)
     return (key or OUTSIDE), frag, f"{kind}:{date};{number}"
 
 
@@ -324,6 +426,24 @@ class Ctx:
         self.mod_dests = mod_dests  # acts this article amends (activeModifications)
         self.treaty = bool(_TREATY.search(act.get("title") or ""))
         self.texts = None  # the article's commi, cleaned, once read
+        self.marked = {}  # each of them -> the same with Normattiva's "((...))", which clean blanks
+        self.within = set()  # those that begin inside a mark
+
+    def clean(self, raws: list) -> list:
+        """The article's commi, cleaned."""
+        texts = [clean(t) for t in raws]
+        self.marked = dict(zip(texts, raws))
+        # a mark can hold several commi, with "((" and "))" in commi of their own (l. 633/1941, art. 158)
+        held = None  # the commi since a mark that is open
+        for t, raw in zip(texts, raws):
+            marks = re.findall(r"\(\(|\)\)", raw)
+            if held is not None:
+                held.append(t)
+                if marks and marks[0] == "))":
+                    self.within.update(held)
+            if marks:
+                held = [] if marks[-1] == "((" else None
+        return texts
 
 
 def kind_of_noun(noun: str):
@@ -331,7 +451,7 @@ def kind_of_noun(noun: str):
     if n.startswith("legge"):
         return ("legge",)
     if re.match(r"decreto[\s\-]+legge|d\.\s?l\.", n):
-        return ("decreto.legge",)
+        return ("decreto.legge", "regio.decreto.legge", "decreto.legge.luogotenenziale")  # "R. decreto-legge ... Lo stesso decreto-legge"
     if re.match(r"decreto legislativo|d\.\s?lgs", n):
         return ("decreto.legislativo",)
     if re.match(r"d\.\s?p\.\s?r", n):
@@ -384,7 +504,7 @@ def anaphora(ctx: Ctx, ci: int, pos: int, noun: str, number=None):
             continue  # "decreto legislativo n. 502, come modificato dal decreto legislativo n. 229": not the subject
         if number is not None:
             if key not in (OUTSIDE, UNRES) and key.endswith(";" + number) and (
-                    not kinds or kinds == ("decreto",) and (kind or "").startswith("decreto") or (kind or "") in kinds):
+                    not kinds or kinds == ("decreto",) and "decreto" in (kind or "") or (kind or "") in kinds):
                 return key
             continue
         if (kind or "") in kinds:
@@ -392,8 +512,10 @@ def anaphora(ctx: Ctx, ci: int, pos: int, noun: str, number=None):
     return UNRES
 
 
-_LINK = re.compile(r",?\s*(?:di\s+cui\s+(?:al|alla|all['\u2019])|approvat[oa]\s+(?:con|dal|dalla)|emanat[oa]\s+con|"
-                   r"adottat[oa]\s+con|recat[oa]\s+(?:dal|dalla))\s*", re.I)
+_TEXT_NAME = re.compile(r"(?:(?:del|della|dello|dei|degli|delle|al|alla|il|lo|la|di)\s+|(?:dell|all)['’]\s*)?"
+                        r"(?:testo\s+unico|t\.\s?u\.|codice|regolamento|disciplina|norme)\b", re.I)
+_LINK = re.compile(r",?\s*(?:di\s+cui\s+(?:al|alla|all['\u2019])|approvat[oaie]\s+(?:con|col(?:la)?|dal|dalla)|"
+                   r"(?:emanat|adottat)[oaie]\s+(?:con|col(?:la)?)|recat[oaie]\s+(?:dal|dalla))\s*", re.I)
 
 
 _ACRONYM = re.compile(r"(?-i:\bTU[A-Z]{1,4})\b|\bt\.\s?u\.\s?[a-z]\.", re.I)
@@ -492,12 +614,30 @@ def coded_act(t: str, s: int, e: int, key: str, ctx):
     return key
 
 
+# Normattiva reads "L." and two numbers as a law of a year: sums in lire ("L. 32 - 2ª Categoria", "L. 1300 IN 29"), the
+# Official Journal ("GU n. L 336 del 31.12.1993", "Idem n. L 128/79", "GU L 14 del 1975"), a collective agreement ("C.C.N.L.
+# 1994-1997"); and the day of "31/V/1974, n. 419" as the number of the act
+_NO_LAW = re.compile(r"(?:l\.?|legge)(?:;|\s+e\b|\s*\d[\d.]*\s*(?:-|,|in\b))", re.I)
+
+
+def no_law(t: str, s: int, e: int, info: str) -> bool:
+    """Whether the words t[s:e] of a link that gives an act by its year alone name none, or another."""
+    if not re.match(r"[a-z.]+:\d{4};", info):
+        return False
+    before = t[max(0, s - 12):s]
+    return bool(re.search(r"\b\d{1,2}/[IVX]+/\d{4}\b", t[s:e]) or info.startswith("legge:") and (
+        _NO_LAW.match(t, s) or re.search(r"\bc\.\s?c\.\s?n\.\s*$", before, re.I)
+        or re.match(r"L\s+\d", t[s:e]) and re.search(r"\b(?:n\.|G\.?\s?U\.?(?:\s?C\.?\s?E\.?)?)\s*\[?$", before)))
+
+
 def coded_links(t: str, tags: list, ctx) -> list:
     """The links of a comma, those on the name of a code sent to the act that the words around it say. A link whose words
     name an act by its number stays as it is."""
     out = []
     for s, e, h in tags:
         key, frag, info = href_act(h)
+        if no_law(t, s, e, info):
+            continue
         if key in IX["acts"] and not _ACT.search(t, s, e):
             new, name = key, None
             for name in _CODE_NAME.finditer(t, s, e):
@@ -507,15 +647,15 @@ def coded_links(t: str, tags: list, ctx) -> list:
             elif name is None and key == CONTRACTS[2006]:
                 name = _LIST_OF_CONTRACTS.match(t, e)
                 new = coded_act(t, name.start(1), name.end(), key, ctx) if name else key
-            if new == key == CPP and (ctx.act.get("date") or "") < CPP_IN_FORCE:
-                # before 24 October 1989 "codice di procedura penale" is the 1930 code, unless the words name an act
-                # of 1988 or later with it, or say "nuovo" since the law that delegated the code of 1988
+            if new == key and (key in APPROVED or key == CPP):
+                # the code of the day, unless the words name an act with it (for "codice di procedura penale" one of 1988
+                # or later), or say "nuovo" since the law that delegated the code of 1988
                 link = name and _LINK.match(t, e)
                 act = link and _ACT.match(t, link.end()) or name and titled(t, name.start())
                 aid = act and _from_match(act)
-                to_come = name and (ctx.act.get("date") or "") >= CPP_DELEGATED and re.search(r"\bnuovo\s+$", t[:name.start()], re.I)
-                if not (to_come or act and str(aid.date or aid.year) >= "1988"):
-                    new = OLD_CPP
+                to_come = key == CPP and name and (ctx.act.get("date") or "") >= CPP_DELEGATED and re.search(r"\bnuovo\s+$", t[:name.start()], re.I)
+                if not (to_come or act and (key != CPP or str(aid.date or aid.year) >= "1988")):
+                    new = dated_code(key, ctx, t, name.start() if name else s, e if name else 0)
             if new != key:
                 h = f"={new}|{frag}|{info}"
         out.append([s, e, h])
@@ -551,7 +691,7 @@ def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
                 return link
             if kdn is None or other:  # "testo unico della finanza locale" is not the one of finance
                 return UNRES, ("named", am.group(0)), am.end()
-            key = dated_code(f"{kdn[0]}:{kdn[1]};{kdn[2]}", ctx)
+            key = dated_code(f"{kdn[0]}:{kdn[1]};{kdn[2]}", ctx, t, w, am.end())
             if key == UNRES:
                 return UNRES, ("earlier code", am.group(0)), am.end()  # a 1914 "Codice di procedura civile": 1865's
             if key == OLD_CPP:
@@ -577,20 +717,22 @@ def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
                 return COST(), ("named", "Cost."), am.end()
             if key == SELF:
                 return SELF, ("named", am.group(0)), am.end()
-            link = cite_link(t, am.end()) if key in EARLIER_CODE or key == CPP else None
+            link = cite_link(t, am.end()) if key in APPROVED or key == CPP else None
             if link:
                 return link  # "codice civile approvato con regio decreto 25 giugno 1865, n. 2358"
-            key = dated_code(key, ctx)
+            key = dated_code(key, ctx, t, w, am.end())
             if key == UNRES:
                 return UNRES, ("earlier code", am.group(0)), am.end()  # a 1914 "Codice di procedura civile": 1865's
             return key, ("named", am.group(0)), am.end()
-    nm = re.match(r"(?:(?:del|della|dello|dei|degli|delle|al|alla|il|lo|la|di)\s+|(?:dell|all)['’]\s*)?"
-                  r"(?:testo\s+unico|t\.\s?u\.|codice|regolamento|disciplina|norme)\b", t[w:w + 40], re.I)
+    nm = _TEXT_NAME.match(t[w:w + 40])
     if nm:
         # the name of an act, then its decree: only within the name, before the clause goes on
         for lk in _LINK.finditer(t, w + nm.end(), min(len(t), w + 220)):
             between = t[w:lk.start()]
             if re.search(r";|:|,\s*(?:e|ed|o|nonch[eé]'?)\s|\b(?:che|sono|non|si)\b|\be['’]\s|\b[eè]\s+(?:stat|previst)"
+                         # nor does a new article start in it: "Art. 204 testo unico - Art. 20 norme approvate con ...", but
+                         # "del regolamento in esecuzione dell'articolo 2 della legge n. 406, approvato con ..."
+                         r"|(?:[^\w\s'\u2019]|\b(?:ed?|o)\s+(?:\w+\s+|\w+['\u2019])?)\s*\bart(?:icol[oi]\b|t?\.)"
                          # the name ends where a clause or a new item starts: "del regolamento, al fine
                          # della corresponsione ...", "del testo unico e delle profumerie alcoliche"
                          r"|,\s*(?:al|ai|alla|per|ove|qualora|in\s+caso|secondo|salv[oaie]|fatt[oaie]\s+salv|ferm[oaie]|anche|purch[eé])\b"
@@ -605,7 +747,8 @@ def act_at(t: str, w: int, tags: list, ctx: Ctx, ci: int):
                     # a law provides for a regulation, the decree that approves it holds it
                 aid_key = resolve_key(aid.kind, aid.date, aid.year, aid.number)
                 return (aid_key or OUTSIDE), ("text", aid.key), a.end()
-            break
+            if not _TEXT_NAME.match(t, lk.end()):  # "le norme recate dal regolamento di cui al decreto ...": its act is further on
+                break
     return None
 
 
@@ -830,6 +973,7 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
             continue  # Normattiva tagged the wrong words
         if hit:
             for c in hit:
+                c.setdefault("links", set()).add(info.split("#")[0] if key == OUTSIDE else key)
                 if h.startswith("=") and c["key"] == key:
                     if key != UNRES:  # the link said another act: it confirms nothing, and its comma holds if its words say it
                         if c["how"][0] != "tag+text":
@@ -885,20 +1029,24 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
 
 
 def link_ranges(refs: list) -> None:
-    """A range is of one act. Normattiva links its ends alone ("gli articoli da [87] a [97]"): the articles between them, and
-    an end without a link, take the act the links give. Where the law itself has the ends as well, and the links decide
-    nothing, the articles between them are in doubt as the ends are."""
+    """A range is of one act. Normattiva links its ends alone ("gli articoli da [87] a [97]"). Each end stands as its link
+    says. The articles between them, and an end without a link, are read as the linked ends where these say the same, and
+    are in doubt where they do not: the links give two acts, or the law itself has the article of one end (#36)."""
     ranges = {}
     for r in refs:
         ranges.setdefault(r["item"], []).append(r)  # the articles of a range stand on the same words
     for group in ranges.values():
-        linked = {r["key"]: r["how"] for r in group if r["how"][0] == "tag"} or {
-            r["key"]: r["how"] for r in group if r["how"][0] == "tag-conflict"}
-        if len(linked) == 1:
-            (key, how), = linked.items()
-            for r in group:
-                if r["how"][0] in ("bare", "tag-conflict") or r["key"] == UNRES and r["how"][0] in ("chain", "actish", "long"):
-                    r["key"], r["how"] = key, how
+        said = {(r["key"], *sorted(r["links"])): r["how"] for r in group if "links" in r}
+        if not said:
+            continue
+        ((key, *acts), how), *others = said.items()
+        if others or len(acts) > 1:
+            key, how = UNRES, ("tag-conflict", "the links of the two ends")
+        elif how[0] not in ("bare", "tag-conflict"):
+            how = ("tag", how[1])  # an end linked twice is "tag+text": the words confirm neither it nor the others
+        for r in group:
+            if "links" not in r and (r["how"][0] == "bare" or r["key"] == UNRES and r["how"][0] in ("chain", "actish", "long")):
+                r["key"], r["how"] = key, how
 
 
 def whole_links(t: str, tags: list) -> list:
@@ -985,14 +1133,23 @@ def own_has(ctx: Ctx, d) -> bool:
     return bool(part and d in part[1])
 
 
+# "4) NUMERO ABROGATO DALLA L. COSTITUZIONALE 26 GENNAIO 2026, N. 1": what Normattiva prints for words that are gone
+_STUB = re.compile(r"\b(?:COMMA|COMMI|NUMERO|LETTERA|PERIODO|ALINEA|CAPOVERSO|PUNTO|ARTICOLO)\s+(?:\S+\s+)?(?:ABROGAT|SOPPRESS)[OAIE]\b[^a-z]*")
+
+
 def record_mentions(ctx: Ctx, ci: int, t: str, tags: list) -> None:
+    stubs = [m.span() for m in _STUB.finditer(t)]  # the act that repealed a number of the comma is not one the comma cites
     for s, e, h in tags:
+        if any(a <= s and e <= b for a, b in stubs):
+            continue
         key, frag, info = href_act(h)
         # a code's name does not say "regio decreto": the 1930 code is named by its number or not at all. A name left
         # unresolved keeps the kind of its link, and "medesimo decreto legislativo" after it stays unresolved
         kind = info if key == UNRES or not h.startswith("=") else "" if key == OLD_CPP else key
         ctx.mentions.append((ci, s, key, kind.split(":")[0] if ":" in kind else ""))
     for m in _ACT.finditer(t):
+        if any(a <= m.start() and m.end() <= b for a, b in stubs):
+            continue
         aid = _from_match(m)
         key = resolve_key(aid.kind, aid.date, aid.year, aid.number) or OUTSIDE
         ctx.mentions.append((ci, m.start(), key, aid.kind))
@@ -1049,6 +1206,38 @@ def choose_part(a, d, self_part):
     return None, "missing"
 
 
+GONE = ("lapsed", "repealed", "repeal-listed")  # the statuses at which check() stops: the act is not in force
+
+
+_AS_FOLLOWS = re.compile(r"\b(?:testo\s+seguente|seguente\s+testo)\b", re.I)
+_PRINTED = re.compile(r"^[ \t(]*art(?:icolo)?[ \t]*\.?[ \t]*(\d+)", re.I | re.M)
+
+
+def prints(key: str, d) -> bool:
+    """The act prints a text of its own inside one of its articles, and the article d is one of that text: "Sono convertiti
+    in legge colle modificazioni risultanti dal testo seguente:", and the 43 articles of l. 1766/1927 follow. An article up
+    to the last heading is of the text, with a heading of its own or not: the source leaves out the one of article 35."""
+    rec = act_record(key)
+    text = "\n".join(t for _, _, t in rec["texts"]) if rec else ""
+    m = _AS_FOLLOWS.search(text)
+    return bool(m) and d[0] <= max(map(int, _PRINTED.findall(text, m.end())), default=0)
+
+
+def in_decree(key: str, ref: dict):
+    """The decree-law that the conversion law key converted, where it has the article a reference names and the law does
+    not: "articolo 7 della legge 19 giugno 1940, n. 762", a law of one article. Not where the decree is gone and the law,
+    in force, prints the article itself: the law says it, whatever became of the decree (#56). Nor where the law is
+    repealed and the decree is only listed as repealed: the repeal of the law is the surer of the two."""
+    a = IX["acts"][key]
+    dl = converted(a)
+    if not dl or not ref["d"] or choose_part(IX["acts"][dl], ref["d"], None)[0] is None:
+        return None
+    gone = IX["acts"][dl].status
+    if a.status in GONE:
+        return dl if gone in GONE and (gone != "repeal-listed" or a.status == gone) else None
+    return None if gone in GONE and prints(key, ref["d"]) else dl
+
+
 def place(ref: dict, a) -> None:
     """Record in which text of act a the article a reference names stands, where check() stops at the status of
     the act (repealed, lapsed, listed as repealed) and does not judge the article: the row names the article all
@@ -1062,6 +1251,19 @@ def place(ref: dict, a) -> None:
     if ref["d"] is not None:
         pi, why = choose_part(a, ref["d"], None) if a.parts else (None, "no articles")
         ref.update({"unplaced": why} if pi is None else {"part": pi})
+
+
+def gone_note(ref: dict, a) -> str:
+    """What the source says of the repeal of an act that is gone, for the article a reference names. An act may be
+    emptied by several repeals, one article at a time: the note of the cited article is the one that says when it
+    went (#54). The act's own note, which is the one of its first article, where place() found no text of the
+    article or its note names no act; and where it says that the whole act was repealed, by an older act than the one the
+    article's note names: d.P.R. 554/1999 repealed r.d. 422/1923, and d.P.R. 327/2001 its article 32 again."""
+    own = a.parts[ref["part"]][1][ref["d"]][2] if a.status == "repealed" and ref.get("part") is not None else ""
+    since, before = repealing_act(own)[1], repealing_act(a.note)[1]
+    if since and before and before < since and a.note.lstrip("( ").startswith("PROVVEDIMENTO"):
+        return a.note
+    return own if since or NAMES_ACT_HOOK is not None and NAMES_ACT_HOOK(own) else a.note
 
 
 _TREATY_ACT = re.compile(r"\s*(?:Ratifica|Adesione|Esecuzione|Approvazione\s+(?:ed\s+esecuzione\s+)?(?:del(?:l['\u2019])?|della|degli|dei|delle)\s*"
@@ -1130,24 +1332,29 @@ def check(ref: dict, ctx: Ctx) -> tuple:
     a = IX["acts"].get(key)
     if a is None:
         return "outside", ""
-    if key != ctx.key and a.status in ("lapsed", "repealed", "repeal-listed"):
+    if key != ctx.key and a.status in GONE:
         place(ref, a)
-        return "act-" + a.status, a.note
+        dl = in_decree(key, ref) if ref.get("unplaced") in ("missing", "unknown") else None
+        if dl:
+            del ref["unplaced"]
+            ref["target"], ref["via"], a = dl, key, IX["acts"][dl]  # law and decree are gone, and the article was the decree's (#56)
+            place(ref, a)
+        return "act-" + a.status, gone_note(ref, a)
     d = ref["d"]
     if d is None:
         return "ok-act", ""
     if not a.parts:
         return "unknown", "no articles"
     pi, why = choose_part(a, d, self_part)
-    if pi is None and why == "missing" and key != ctx.key:
-        dl = converted(a)
+    if pi is None and key != ctx.key:
+        dl = converted(a) if why == "missing" else in_decree(key, ref) if why == "unknown" else None
         if dl:
             # "articolo 3 della legge 15 luglio 1994, n. 444": the article of the decree-law it converted
             ref["target"], ref["via"] = dl, key
             key, a = dl, IX["acts"][dl]
-            if a.status in ("lapsed", "repealed"):
+            if a.status in GONE:
                 place(ref, a)
-                return "act-" + a.status, a.note
+                return "act-" + a.status, gone_note(ref, a)
             pi, why = choose_part(a, d, None)
     if pi is None:
         if why == "ambiguous":
@@ -1423,10 +1630,10 @@ def note_text(note: str) -> str:
     return _MONTH_COMMA.sub(r"\1 \2", note or "")
 
 
-_BY = re.compile(r"\b(?:DAL|DALLA|DALL['\u2019]|DAGLI|DALLO)\s*", re.I)
-_MONTHS = {m: i + 1 for i, m in enumerate(
+_BY = re.compile(r"\b(?:DAL|DALLA|DALL['\u2019]|DAGLI|DALLO|DA\s+L(?=\s))\s*", re.I)  # "ABROGATO DA L D.L. 25 GIUGNO 2008, N. 112"
+_MONTH_NO = {m: i + 1 for i, m in enumerate(
     "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split())}
-_DATE_N = re.compile(r"(\d{1,2})[°º]?\s+(%s)\s+(\d{4})\s*,?\s*n\.\s*(\d+)" % "|".join(_MONTHS), re.I)
+_DATE_N = re.compile(r"(\d{1,2})[°º]?\s+(%s)\s+(\d{4})\s*,?\s*n\.\s*(\d+)" % "|".join(_MONTH_NO), re.I)
 _CONFIRMED = re.compile(r"\bHA\s+(?:(?:NUOVAMENTE\s+)?(?:RI)?CO[NM]FER[NM]ATO|RIPROPOSTO)\s+(?:L['\u2019]\s*ABROGAZIONE|LA\s+SOPPRESSIONE)", re.I)
 # the repealing act is the subject: "LA L. 26 FEBBRAIO 1982, N. 58 HA DISPOSTO (...) CHE IL PRESENTE ARTICOLO E' ..."
 _ORDERED = re.compile(r"^\W*(?:(?:IL|LA)\s+)?(?:D\.|L\.|R\.|REGIO\s|DECRETO|LEGGE).*\bHA\s+(?:DISPOSTO|SOSTITUITO)\b", re.I | re.S)
@@ -1445,7 +1652,7 @@ def _act_at(note: str, start: int, dated=True) -> tuple:
     dn = _DATE_N.search(note, start) if dated else None
     if not dn or dn.start() - start > 40:
         return None, None
-    date = "%s-%02d-%02d" % (dn.group(3), _MONTHS[dn.group(2).lower()], int(dn.group(1)))
+    date = "%s-%02d-%02d" % (dn.group(3), _MONTH_NO[dn.group(2).lower()], int(dn.group(1)))
     ks = IX["by_dn"].get((date, dn.group(4)), [])
     return (ks[0] if len(ks) == 1 else None), date
 
@@ -1521,10 +1728,27 @@ _ACT_LATER = re.compile(r"\b(?:d|a|da|ne)(?:el|ella|ello|ei|egli|elle|ell['\u201
 _ABBR_ACT = re.compile(r"[\s.,]*(?:L|D\.?\s?L|D\.?\s?P\.?\s?R|R\.?\s?D|D\.?\s?Lgs|D\.?\s?M|R\.?\s?D\.?\s?L)\.?\s*n\.\s*\d+\s*/\s*\d{2,4}")
 
 
+_BESIDE = re.compile(r"\b(?:(precedent[ei])|seguent[ei]|successiv[oaie])\s+$", re.I)
+_SOLE = re.compile(r"\s*art(?:icolo|\.)\s+unico", re.I)
+
+
+def said_own(ctx: Ctx, ref: dict) -> bool:
+    """"ai precedenti articoli 1 e 2", "dal successivo art. 14": the articles are those of the act that speaks, whatever
+    other act the comma names. Not where the article stands on the other side of the one that speaks ("nel precedente
+    articolo 3", in article 1), and not in a sole article, which has no other beside it: "la tassa fissata nel precedente
+    articolo 3", in the articolo unico of r.d. 1222/1884, is article 3 of the regulation the decree changes."""
+    if _SOLE.match(ctx.art.get("n") or ""):
+        return False
+    m, here = _BESIDE.search(ref.get("_t") or "", 0, ref["span"][0]), tuple(ctx.art.get("d") or ())
+    return bool(m) and (not here or not ref["d"] or ref["d"] == here or bool(m.group(1)) == (ref["d"] < here))
+
+
 def other_act_before(ctx: Ctx, ref: dict) -> bool:
     """Another act is named in the same comma before a bare number: the number may be its own."""
     ci, at = ref.get("ci"), ref["item"][0]
     if ci is None:
+        return False
+    if said_own(ctx, ref):
         return False
     t = ref.get("_t") or ""
     end = ref["span"][1]
@@ -1537,6 +1761,8 @@ def other_act_before(ctx: Ctx, ref: dict) -> bool:
     if _FOREIGN.search(t, 0, at):
         return True
     lo = max((m.end() for m in re.finditer(r"[;:]|\.\s+[A-Z]", t[:at])), default=0)
+    if re.search(r"\bcodice\s+di\s+commercio\b", t[lo:at], re.I):
+        return True  # the code of 1882, which has no registry entry: "prescrizioni del Codice di commercio, ... dagli articoli 146"
     if re.search(r"\b(?:legge|decreto|d\.\s?m\.|regolamento|circolare)\b[^;:]{0,40}?\d{1,2}[°º]?\s+(?:gennaio|febbraio|marzo|aprile|"
                  r"maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\s+\d{4}", t[lo:at], re.I):
         return True  # "del decreto ministeriale 21 marzo 1973 ..., ed in particolare gli articoli 6 e 7"
@@ -1563,7 +1789,10 @@ _NOVELLA2 = re.compile(
     r"\b(?:sono|e['\u2019]|è)\s+(?:rispettivamente\s+)?(?:sostituit|inserit|aggiunt|soppress|modificat|istituit)[aeio]\s+(?:il|la|i|le|gli)\s+seguent[ei]\b"
     r"|\b(?:sono|e['\u2019]|è)\s+(?:rispettivamente\s+)?(?:sostituit|inserit|aggiunt|soppress|modificat|rinumerat)[aeio]\b"
     r"|\b(?:le\s+parole|la\s+parola|le\s+espressioni|il\s+periodo|i\s+periodi)\s*:?\s*[«\"\u201c].{0,400}?[»\"\u201d]\s*(?:sono|e['\u2019]|è)\s+"
-    r"(?:sostituit|soppress)|\bdopo\s+(?:il|la|l['\u2019])\s*(?:comma|articolo|lettera|periodo|parola|numero)\b.{0,80}?\b(?:e['\u2019]|è|sono)\s+(?:inserit|aggiunt)",
+    r"(?:sostituit|soppress)|\bdopo\s+(?:il|la|l['\u2019])\s*(?:comma|articolo|lettera|periodo|parola|numero)\b.{0,80}?\b(?:e['\u2019]|è|sono)\s+(?:inserit|aggiunt)"
+    # "Al regolamento ... n. 443, sono apportate le modifiche di cui agli articoli seguenti"
+    r"|\bsono\s+apportat[ei]\s+le\s+(?:modific(?:he|azioni)|integrazioni)\s+(?:ed?\s+(?:le\s+)?integrazioni\s+)?(?:correttive\s+)?"
+    r"(?:di\s+[cq]ui|indicate|previste)\b",
     re.I | re.S)
 
 
@@ -1573,6 +1802,34 @@ _DATE_OF = re.compile(r"(?:entrata\s+in\s+vigore|pubblicazione(?:\s+nella\s+Gazz
                       r"\s+(?:del(?:la|lo|l['\u2019])?|dei|degli)\s*$", re.I)
 
 
+# A testo unico prints the source of each provision on a line of its own, under the rubric or as a note at the foot of the
+# article: "Art. 14, L. n. 619/1952", "(2) Idem, c. 3°", "Art. 20, c. 2, D.L. n. 19/84, conv. con mod. L.n. 80/1984; Norma di
+# coordinamento 1. Le regioni ...". The line ends where other words begin.
+_TESTO_UNICO = re.compile(r"\s*(?:approvazione\s+del\s+)?testo\s+unico\b", re.I)
+_SOURCE_HEAD = re.compile(r"^[ \t]*\(?(?:\(?\d+\)[ \t]*)?(?=Artt?\.|Articol[oi]\b|Idem\b|L\.\s?n|D\.\s?[LP]|R\.\s?D)", re.M | re.I)
+_SOURCE_WORD = re.compile(
+    r"(?:(?:artt?|articol[oi]|idem|comm[ai]|c|cc|co|cpv|lett|letter[ae]|nn?|numero|u|ult|ultimo|unico|penultimo|alinea|tab|tabell[ae]|all|allegato"
+    r"|l|d|p|r|s|lgs|lgt|leg|vo|cps|dl|dlgs|dpr|legge|decreto|legislativo|t|conv|convertit[oa]|conversione|con|modif|modific|mod|modificazioni|modificat[oa]"
+    r"|sostituit[oa]|ratificat[oa]|come|che|risulta|modifica|sostituisce|e|ed|di|in|da|dal|dalla|dell|della|dello|del|dall|nell|norm[ae]\s+di\s+coordinamento|ord|sent|cost"
+    r"|bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|undecies|duodecies|terdecies|quaterdecies|mexies|quarter"  # the last two are misprints
+    rf"|{_MONTHS}|[a-z])\b|\d+[°ºªo]?|[\s.,;:()°ºª'\u2019/*\-\u2013])", re.I)
+_SOURCE_GLOSS = re.compile(r"^[ \t]*\(\*+\)[ \t]*Il\s+riferimento\s+al\b[^\n]*\briguarda\b[^\n]*", re.M)
+
+
+def source_lines(t: str) -> list:
+    """The lines of a testo unico that give the source of its provisions, and those that say what such a line means."""
+    out, end = [m.span() for m in _SOURCE_GLOSS.finditer(t)], 0
+    for m in _SOURCE_HEAD.finditer(t):
+        if m.start() < end:
+            continue
+        end = m.end()
+        while w := _SOURCE_WORD.match(t, end):
+            end = w.end()
+        if re.search(r"\d\s*/\s*\d\d", t[m.start():end]):
+            out.append((m.start(), end))
+    return out
+
+
 def historical(ref: dict, t: str, spans: dict, ctx: Ctx):
     at = ref["item"][0]
     if "repealing comma" not in spans:
@@ -1580,9 +1837,10 @@ def historical(ref: dict, t: str, spans: dict, ctx: Ctx):
         spans.update({"repealing comma": [(0, len(t))] if repeals(t) else [],
                       "redirect clause": cite.redirect_spans(t),
                       "amending comma": [(0, len(t))] if cite._NOVELLA.search(t) or _NOVELLA2.search(t) else [],
-                      "quoted text": cite.quoted_spans(t),
+                      "quoted text": spans.pop("quoted text", []),
                       "source note": [(a, b) for a, b in cite.note_spans(t)
-                                      if cite._NOTE_HEAD.match(t, t.index("(", a) + 1)]})
+                                      if cite._NOTE_HEAD.match(t, t.index("(", a) + 1)]
+                                     + (source_lines(t) if _TESTO_UNICO.match(ctx.act.get("title") or "") else [])})
     why = next((w for w, sp in spans.items() if any(a <= at < b for a, b in sp)), None)
     if why:
         return why
@@ -1647,7 +1905,8 @@ def clean(t: str) -> str:
     t = re.sub(r";(?=\d)", ",", t)
     t = re.sub(r"(?<=\W)([a-z]{1,2}|\d{1,2}) \)", r"\1) ", t)  # "lettere da a ) a d)"
     t = re.sub(r"(\d(?:-[a-z]+)?)\.(\s+(?:del|dell['\u2019]|della|dei|degli|delle)\b)", r"\1 \2", t)  # "29-bis. dell'allegato"
-    t = re.sub(rf"(?<=\d)\u00ad(?=(?:{cite.LATIN_RE})\b)", "-", t)  # "comma 3\u00adbis": a hidden hyphen (#27)
+    # "comma 3\u00adbis": a hidden hyphen (#27); "114–terdecies", "6 – ter": a dash
+    t = re.sub(rf"(?<=\d)(\s?)[\u00ad\u2013\u2014](?=\s?(?:{cite.LATIN_RE})\b)", r"\1-", t)
     t = re.sub(r"(\d)- (bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)\b", r"\1-\2 ", t)  # "15- bis"
     t = re.sub(r"(\d+-(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)) (\d)(?=\s*[,;)]|\s+e\b)", r"\1.\2", t)
     # "lett.\n\na) della legge": a letter cited inline, put on a line of its own by the layout
@@ -1658,81 +1917,96 @@ def clean(t: str) -> str:
                   lambda m: m.group(1) + " " * len(m.group(2)), t)
 
 
-_CLOSE = re.compile(r"(?<=\S)\"|[\u201d\u00bb]")
+_MARK = re.compile("[\"\u201c\u201d\u00ab\u00bb]")
+_DITTO = re.compile(r"\"\s*[\d\".-]")  # "1) Esercito n. 21.000 2) Marina \" 3.000"
+_HEAD = "(" + COMMA_NUM + ")" + _COMMA_LATIN
+_OWN_HEAD = re.compile(r"\W*" + _HEAD)
+# where a comma starts in a quoted text: "\"1. I materiali", "\"ART. 14. - 1. E' denominato", "\"ART. 35. (Controversie ...). 1. In tutte"
+_QUOTED_HEAD = re.compile(r"(?:[\n\"\u201c\u00ab(]|[-\u2013]\s|\)[\s.\u2013-]*)\s*" + _HEAD + r"\s*\.(?=\s|[A-Z(])")
+_ART_ALONE = re.compile(r".\s*Art(?:icolo|\.)\s*", re.I)
 
 
-_QCH = re.compile(r"[\"\u201c\u201d\u00ab\u00bb]")
+def opens(t: str, m, inside: bool) -> bool:
+    """The mark m opens a quotation. Its place tells, and not its kind: a space before it and a word after it (some sources
+    open with \u201d or close with \u201c). With a word on both sides, or on neither, \u201c and \u00ab open and \u201d and \u00bb
+    close. A straight mark there opens after a colon ("e' cosi' sostituito: \" 14. Gli enti locali"), closes the quotation it is
+    inside of ("\" Contributi in capitale ... della legge n. 183 \" L. 650.000.000") and, outside one, opens if the next mark can
+    close it and it is no ditto mark."""
+    i = m.start()
+    before, after = t[max(0, i - 1):i], t[i + 1:i + 2]
+    left = not before or before.isspace() or before in "([:\"\u201c\u00ab" or before in "'\u2019" and after.isalnum()
+    right = not after or after.isspace() or after in ".,;:)"
+    if left != right:
+        return left
+    if m[0] != '"':
+        return m[0] in "\u201c\u00ab"
+    if t[max(0, i - 40):i].rstrip().endswith(":"):
+        return True
+    if inside or _DITTO.match(t, i):
+        return False
+    following = _MARK.search(t, i + 1)
+    return bool(following) and not opens(t, following, True)
 
 
-def close_at(t: str, depth: int = 1):
-    """Where a quotation open since before t closes: the end of its closing mark, or None. Words
-    quoted inside it ("le parole \"esenzione\"") open and close on their own."""
-    for m in _QCH.finditer(t):
-        ch, i = m.group(0), m.start()
-        if ch in "\u201c\u00ab":
-            depth += 1
-            continue
-        if ch == '"':
-            prev = t[i - 1] if i else " "
-            nxt = t[i + 1] if i + 1 < len(t) else " "
-            if (prev.isspace() or prev in "([/:'\u2019") and not nxt.isspace():
-                depth += 1  # an opening mark
-                continue
-        depth -= 1
-        if depth == 0:
-            return m.end()
-    return None
-
-
-# "L'articolo 22 del decreto legislativo n. 230 e' sostituito dal seguente:\n\"Art. 22. ..." and the
-# replacement text's commi in the paragraphs that follow, up to the one that ends with the closing mark
-_REPLACE_HEAD = re.compile(r"(?:sostituit|inserit|aggiunt|premess)[oaie]\s+(?:dal|dai|dalla|dalle|il|i|la|le|gli|lo)\s+seguent[ei]\s*:\s*"
-                           r"[\"\u201c\u00ab]\s*(?:Art(?:icolo|\.)?\s*\d|\d+\.\s)", re.I)
-_CLOSING_END = re.compile(r"[\"\u201d\u00bb]\s*\)*\s*[.;,]?\s*(?:\(\d+\)\s*)?$")
-
-
-def replaced_block(texts: list) -> set:
-    """Indices of the commi that are the text a replacement head opens and a later comma closes."""
-    out = set()
-    for i, t in enumerate(texts):
-        m = _REPLACE_HEAD.search(t)
-        if not m or _CLOSING_END.search(t.rstrip()):
-            continue
-        q = m.start() + re.search(r"[\"\u201c\u00ab]", m.group(0)).start()
-        if close_at(t[q + 1:]) is not None and close_at(t[q + 1:]) < len(t) - q - 1 - 2:
-            continue  # the quotation closes inside this comma: it is not carried over
-        for j in range(i + 1, len(texts)):
-            if _CLOSING_END.search(texts[j].rstrip()):
-                out.update(range(i + 1, j + 1))
-                break
-    return out
-
-
-def carried_quotes(texts: list) -> list:
-    """Per comma, the span at its start that continues a quotation opened in an earlier comma
-    ("Gli articoli da 1 a 8 ... sono sostituiti dai seguenti: \"Art. 1 ... 1. La Scuola ...")."""
-    out = _carried(texts)
-    for j in replaced_block(texts):
-        out[j] = [(0, len(texts[j]))]
-    return out
-
-
-def _carried(texts: list) -> list:
-    out, inq = [], False
-    for t in texts:
-        start = 0
-        if inq:
-            end = close_at(t)
-            start = end if end is not None else len(t)
-            out.append([(0, start)])
-            inq = end is None
+def close_at(t: str, start: int, depth: int, nested: bool = True) -> tuple:
+    """Where the outermost of the quotations open at start, depth of them, closes: (the end of its closing mark, 0), or (None,
+    how many are open where t ends). Not nested, the first mark that can close one does."""
+    for m in _MARK.finditer(t, start):
+        if opens(t, m, True):
+            depth += nested
+        elif depth > 1:
+            depth -= 1
         else:
-            out.append([])
-        if not inq:
-            qs = cite.quoted_spans(t[start:])
-            if qs and qs[-1][1] == len(t) - start and t[start + qs[-1][0]] in "\"\u201c\u00ab" and qs[-1][1] - qs[-1][0] > 1:
-                inq = True  # a quotation opened and not closed in this comma
-    return out
+            return m.end(), 0
+    return None, depth
+
+
+def last_head(t: str, last):
+    """The number of the last comma that starts in t, a quoted text where last is the comma before."""
+    for m in _QUOTED_HEAD.finditer(t):
+        n = comma_place(m[1], comma_rank(m[2]))
+        if last is None or next_comma(last, n):
+            last = n
+    return last
+
+
+def quotations(texts: list, numbers: list) -> tuple:
+    """The quoted words of an article, from the texts of its commi and their numbers ("1.", "2-bis.", ""): for each comma the
+    spans of the quotations that open in it, and the one at its start that goes on from an earlier comma ("Gli articoli da 1 a 8
+    ... sono sostituiti dai seguenti: \"Art. 1 ... 1. La Scuola ...").
+
+    A quotation goes on to the mark that closes it, past those inside it, through the commi that can be in the quoted text. A
+    comma cannot if its number does not follow the last one in the quotation or, when none is in it, if it is the next of the
+    act's own. When no mark closes it before that comma, one was lost: the first that can close it in its own comma does, and
+    when there is none the quotation ends where that comma starts."""
+    quoted, carried = [[] for _ in texts], [[] for _ in texts]
+    own = [m and comma_place(m[1], comma_rank(m[2])) for m in (_OWN_HEAD.match(n or "") for n in numbers)]
+    i = pos = 0
+    while i < len(texts):
+        t = texts[i]
+        start = next((m.start() for m in _MARK.finditer(t, pos) if opens(t, m, False)), None)
+        if start is None:
+            i, pos = i + 1, 0
+            continue
+        if _ART_ALONE.fullmatch(t, start) and i + 1 < len(texts):
+            own[i + 1] = None  # "\"Art." ends the comma, and the number of the next is that of the quoted article
+        end, depth = close_at(t, start + 1, 1)
+        j, last = i, last_head(t[start:], None)
+        while end is None and j + 1 < len(texts):
+            n = own[j + 1]
+            if n and (not next_comma(last, n) if last else own[i] and next_comma(own[i], n)):
+                break
+            j += 1
+            end, depth = close_at(texts[j], 0, depth)
+            last = last_head(texts[j], n or last)
+        if end is None:
+            end = close_at(t, start + 1, 1, nested=False)[0]
+            j = i if end else j
+        quoted[i].append((start, end if end and j == i else len(t)))
+        for k in range(i + 1, j + 1):
+            carried[k] = [(0, end if end and k == j else len(texts[k]))]
+        i, pos = (j, end) if end else (j + 1, 0)
+    return quoted, carried
 
 
 _ART_BEFORE = re.compile(r"\bart(?:icol[oi]|t?\.)|\bcomm[ai]\b|\blett(?:era|ere|\.)", re.I)
@@ -1835,8 +2109,8 @@ def process(job) -> tuple:
                     anum = re.sub(r"^art_", "", art.get("e") or "").split("__")[0].replace("-", "")
                     ctx = Ctx(act, ipart, art, mods.get(anum, set()))
                     commi = [c for c in art["c"] if not c.get("note") and not c.get("x")]
-                    texts = [clean(c["t"]) for c in commi]
-                    carried = carried_quotes(texts)
+                    texts = ctx.clean([c["t"] for c in commi])
+                    quoted, carried = quotations(texts, [c.get("n") for c in commi])
                     ctx.texts = texts
                     links = [coded_links(texts[ci], c["r"], ctx) for ci, c in enumerate(commi)]
                     for ci, c in enumerate(commi):
@@ -1847,7 +2121,7 @@ def process(job) -> tuple:
                         if not t or not re.search(r"\d", t) or _STUB_TEXT.match(t):
                             continue  # a stub ("Art. 3. DECRETO DECADUTO; ...") cites nothing
                         refs = extract(ctx, ci, t, links[ci])
-                        spans = {"quoted text (continued)": carried[ci]} if carried[ci] else {}
+                        spans = {"quoted text (continued)": carried[ci], "quoted text": quoted[ci]}
                         if leads[ci]:
                             spans[leads[ci]] = [(0, len(t))]
                         for r in refs:
@@ -1862,7 +2136,7 @@ def process(job) -> tuple:
                                                   t[max(0, s0 - 200):s1 + 300]], ensure_ascii=False) + "\n")
                         for r in refs:
                             res, detail = check(r, ctx)
-                            if res in FAULTS and r["how"][0] == "bare" and other_has(ctx, r):
+                            if res in FAULTS and r["how"][0] == "bare" and not said_own(ctx, r) and other_has(ctx, r):
                                 res, detail = "unresolved", "elliptical"
                             if res in FAULTS | PROBABLE:
                                 res, detail = veto(r, t, res, detail)

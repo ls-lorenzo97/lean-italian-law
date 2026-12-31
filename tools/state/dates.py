@@ -98,6 +98,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import findings  # noqa: E402
+from signs import put_right  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 RAW = os.environ.get("DATES_RAW") or os.path.join(ROOT, "data", "raw", "state", "dates")
@@ -141,7 +142,7 @@ def _plain(s: str) -> str:
 
 
 def norm_words(s: str) -> str:
-    s = html.unescape(s).lower().replace("\u2019", "'").replace("\u00a0", " ")
+    s = put_right(html.unescape(s)).lower().replace("\u2019", "'").replace("\u00a0", " ")
     for a, b in (("à", "a'"), ("è", "e'"), ("é", "e'"), ("ì", "i'"), ("ò", "o'"), ("ù", "u'")):
         s = s.replace(a, b)
     # words a later act put in stand inside "((...))" in one version and without them in another
