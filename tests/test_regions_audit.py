@@ -363,17 +363,47 @@ def test_an_article_repealed_from_an_event_the_note_does_not_date_is_in_doubt(in
     assert RF.status_tier(fault(**base, result="article-repealed", d=[11, 0, 0, 0]), "fault") == "fault"
 
 
+def test_that_article_is_in_doubt_too_where_the_law_was_repealed_as_a_whole(index, monkeypatch, tmp_path):
+    # l.r. Sardegna 11/2006, art. 70, repeals the law; by its comma 9 article 65 applies until the reform of the accounts
+    target = "legge.regionale.sardegna:1983-05-05;11"
+    path = write(tmp_path, "repeals.json", {"provisions": [{"target": target, "article": [65, 0], "why": "...", "note": "..."}]})
+    monkeypatch.setattr(RF, "REPEALS", RF.load_repeals(path))
+    tier = lambda d: RF.status_tier(fault(citing="legge.regionale.marche:2010-03-05;10", target=target, repealer=None, d=d), "fault")  # noqa: E731
+    assert tier([65, 0, 0, 0]) == "repeal in doubt"
+    assert tier([64, 0, 0, 0]) == tier(None) == "fault"  # the law itself is repealed
+
+
+def test_a_law_that_the_repealing_act_keeps_for_the_laws_that_cite_it_is_no_fault_in_those(index, monkeypatch, tmp_path):
+    # l.r. Lazio 29/1997, art. 39, comma 8: "sono fatte salve le disposizioni contenute nella l.r. 46/1977, espressamente richiamate nelle leggi stesse"
+    target, park, other = "legge.regionale.lazio:1977-11-28;46", "legge.regionale.marche:2010-03-05;10", "legge.regionale.umbria:1999-03-02;3"
+    path = write(tmp_path, "repeals.json", {"kept_for": [{"target": target, "citing": [park], "not": [other], "why": "...", "note": "..."}]})
+    monkeypatch.setattr(RF, "REPEALS", RF.load_repeals(path))
+    tier = lambda **kw: RF.status_tier(fault(**{"target": target, "repealer": None, "d": [6, 0, 0, 0], **kw}), "fault")  # noqa: E731
+    assert {tier(citing=park, result=r) for r in ("act-repealed", "article-repealed", "comma-repealed")} == {"repeal in doubt"}
+    assert tier(citing=park, d=None) == "repeal in doubt"
+    assert tier(citing=other) == tier(citing=park, target="legge.regionale.lazio:1980-01-10;2") == tier(citing=park, result="article-missing") == "fault"
+
+
 def test_the_repeal_reviews_are_well_formed():
     doc = json.load(open(os.path.join(ROOT, "data", "region-repeal-reviews.json"), encoding="utf-8"))
     assert doc["partial"] and doc["conditional"]
-    for r in doc["partial"] + doc["conditional"] + doc["provisions"]:
+    for r in doc["partial"] + doc["conditional"] + doc["provisions"] + doc["kept_for"]:
         assert ":" in r["target"] and r["note"].strip() and r["why"].strip()
     assert all(len(r["article"]) == 2 for r in doc["provisions"])
     for r in doc["partial"]:
         assert r["kept"] is None or all(len(a) == 2 for a in r["kept"])
+    for r in doc["kept_for"]:
+        assert r["citing"] and not set(r["citing"]) & set(r["not"])
+    for r in doc["settled"]:  # a clause [act, article, comma], or the repeal of a law or of an article
+        assert r["why"].strip() and set(r) <= {"target", "article", "clause", "why"}
+        assert len(r["clause"]) == 3 and "article" not in r if "clause" in r else ":" in r["target"] and len(r.get("article", "12")) == 2
     loaded = RF.load_repeals()
-    assert set(loaded) == {"partial", "conditional", "provisions"} and len(loaded["partial"]) == len(doc["partial"])
+    assert set(loaded) == {"partial", "conditional", "provisions", "kept_for"} and len(loaded["partial"]) == len(doc["partial"])
     assert len(loaded["provisions"]) == len(doc["provisions"])
+    assert len(loaded["kept_for"]) == sum(len(r["citing"]) for r in doc["kept_for"])
+    # a repeal is in one list only: region_findings.py would take the first that fits
+    laws = [r["target"] for kind in ("partial", "conditional", "whole", "stands") for r in doc[kind]]
+    assert len(laws) == len(set(laws))
 
 
 def test_the_documentation_counts_the_repeals_that_were_read():
@@ -382,7 +412,7 @@ def test_the_documentation_counts_the_repeals_that_were_read():
     n = {kind: len(rows) for kind, rows in doc.items() if isinstance(rows, list)}
     commi = [len(a["commas"]) for a in doc["articles"] if a.get("commas")]
     text = " ".join(open(os.path.join(ROOT, "docs", "regions.md"), encoding="utf-8").read().split())
-    assert f"{n['partial']} repeals in part, {n['conditional']} from an event, {n['provisions']} articles)" in text
+    assert f"{n['partial']} repeals in part, {n['conditional']} from an event, {n['provisions']} articles, {n['kept_for']} laws kept for certain acts)" in text
     assert (f"{n['articles'] - len(commi)} articles, {sum(commi)} commi of others and {n['whole']} laws that were repealed, "
             f"and {n['stands']} laws that stand") in text
 

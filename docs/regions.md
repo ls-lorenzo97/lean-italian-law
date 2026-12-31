@@ -104,10 +104,10 @@ Region alike (tools/regions/own_notes.py):
 - the site of the Marche shows as dots a repealed comma, and one that amends another act. The second is
   told by its note ("Il comma 5 sostituisce il secondo comma dell'art. 1 ...") and is not repealed.
 
-1,709 articles, 351 commi and 461 laws that the sources give as in force are repealed in this way. A text that
+1,709 articles, 351 commi and 462 laws that the sources give as in force are repealed in this way. A text that
 a source keeps in full is in force whatever its note says, unless the repeal was read in the act that
 made it: some notes are wrong, and some tell of a repeal that was undone or has not come yet. The
-readings are in data/region-repeal-reviews.json: 145 articles, 31 commi of others and 23 laws that
+readings are in data/region-repeal-reviews.json: 145 articles, 31 commi of others and 24 laws that
 were repealed, and 6 laws that stand.
 
 The converters of Lazio, Campania and Puglia read the repeal in the page itself, and there:
@@ -190,6 +190,13 @@ Known limits of the reading, found by the independent re-check and left as they 
   tools/regions/cs_common.py); in an article whose commi have no numbers only the brackets tell them apart.
 - A Friuli-Venezia Giulia regulation that writes "legge n. 7/2000" for the regional law is
   resolved to the state law of that number (15 references, all in the unconfirmed tier).
+- An exception, or an event that a repeal waits for, is read in the act that repeals
+  (tools/regions/repeals_to_read.py lists the clauses with such words that nobody has read yet: none is
+  left). For about 1,000 repealed laws and articles with published faults no saved text shows that
+  clause, and only the source's note was read. An event that was looked for and not found leaves the
+  repeal in doubt, though it may have come. That tool does not list a rule that keeps a law only until an
+  event ("continua ad applicarsi fino a"): where nobody read one, the law is counted as repealed, though
+  the event may not have come.
 - A source that runs two commi together (a missing line break) gives the second one the number
   and the nature of the first.
 - An article that the source keeps in full with a note on its repeal is read as in force, unless the act
@@ -478,19 +485,34 @@ its subject and those words are not findings.
   by ("è autorizzata, per l'anno 1987, la spesa di lire 200 milioni"). A year inside the title of
   a law the comma cites is not the comma's year. These references are real and their proofs are
   the same; they are reported apart because repairing them would change nothing.
-- **repeal in doubt**: the source marks the law named as repealed, or says so in a note, but its
-  own note says the repeal leaves a part standing or starts with an event it does not date ("ad
-  esclusione del Titolo VIII"; "a decorrere dalla data di costituzione del comitato"; "con effetto
-  dalla conclusione della procedura di liquidazione"). The repeal notes that carry an exception or
-  a condition were read one by one (data/region-repeal-reviews.json: each law, the source's words
-  and the reason; 39 repeals in part, 28 from an event, 3 articles). A reference to the part left standing, to the law as a whole, or to a law
-  whose repeal waits for the event, is reported apart; a reference to an article the note does
-  not keep stays a fault. A condition the note dates ("a decorrere dal 1° ottobre 2002") is not in
-  doubt: that repeal happened. A clause of the repealing law that keeps the old one alive for a
-  while ("continuano ad applicarsi fino a") is not in doubt either. A reference to a state
-  provision follows the notes read for state law (data/state-repeal-reviews.json,
-  [state.md](state.md)): three regional references name article 6 of d.P.R. 601/1973, whose repeal
-  applies from the first tax period of a relief scheme the note does not date.
+- **repeal in doubt**: the source marks the law named as repealed, or says so in a note, but that note,
+  or the act that repeals, leaves a part standing, starts the repeal with an event that nothing dates,
+  or keeps the law for some cases ("ad esclusione del Titolo VIII"; "a decorrere dalla data di
+  costituzione del comitato"; "con effetto dalla conclusione della procedura di liquidazione"). The
+  readings are in data/region-repeal-reviews.json, each with the words and the reason (51 repeals in
+  part, 36 from an event, 44 articles, 3 laws kept for certain acts). Reported apart are a reference to
+  the part left standing, to the law as a whole (also where the words beside it can only mean a part
+  that is gone), and to a law whose repeal waits for the event; a reference to an article that the
+  repeal does not keep stays a fault. An article that goes on applying to a group of people with no
+  last day ("per i consiglieri in carica fino alla IX legislatura continua ad applicarsi quanto
+  disposto dall'articolo 2") is in doubt too. Three laws are kept for some of the acts that cite them,
+  and only the references in those are reported apart: l.r. Lazio 46/1977 on parks, whose provisions
+  "espressamente richiamate" in the laws that set up each park l.r. 29/1997, art. 39, comma 8, keeps;
+  l.r. Marche 34/1992, which l.r. 19/2023, art. 33, comma 29, keeps for l.r. 25/2017; and l.r. Piemonte
+  51/1997, of which l.r. 23/2008, art. 39, comma 2, saves the effects in the regional laws that send back to
+  it, not in a regulation. A day that a note or a clause gives ("a decorrere dal 1° ottobre 2002") is not in
+  doubt: that repeal happened. Nor is a repeal whose event was found (the regulation was published, the
+  director was appointed). A rule that keeps the old law, or some of its articles, only for a while
+  ("continuano ad applicarsi fino a") leaves a doubt on what it names when it was read and its end was not
+  found, or has not come: eight articles of l.r. Calabria 17/2000 go on until a regulation, article 65 of l.r.
+  Sardegna 11/1983 until a reform of the accounts, five planning laws of Liguria and eight articles of l.r.
+  Marche 34/1992 until the municipalities have their new plans. It leaves none when its end was found, or
+  when it is for the cases already begun under the old law. Such rules were not looked for on their own:
+  where nobody read one, the law is counted as repealed. A spent provision that names a law whose repeal is
+  in doubt is reported here, not under spent. A reference to a state provision follows the notes read for state law
+  (data/state-repeal-reviews.json, [state.md](state.md)): three regional references name article 6 of
+  d.P.R. 601/1973, whose repeal applies from the first tax period of a relief scheme the note does not
+  date.
 - **probable**, **lapsed**, **cured**: as for state law. A regional redirect clause cures the
   references that stand where it says, and no others: in the law itself ("i rinvii alla l.r.
   20/2001 contenuti nella presente legge si intendono riferiti ..."), in the acts that it names

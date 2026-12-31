@@ -54,6 +54,7 @@ python3 -I tools/regions/<region>.py fetch && ... convert    # each Region's sou
 python3 -I tools/regions/region_index.py                     # one index of every regional act
 python3 -I tools/regions/region_refs.py                      # read and judge every regional reference
 python3 -I tools/regions/region_findings.py                  # classify them
+python3 -I tools/regions/repeals_to_read.py                  # the clauses on their repeals that nobody has read yet
 python3 -I tools/regions/region_texts.py                     # dates, deadlines, words written twice
 python3 -I tools/regions/region_gen_lean.py                  # write RegionGen/** and results/regions/**
 lake build RegionGen

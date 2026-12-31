@@ -1,5 +1,5 @@
 {
- "about": "Laws the regional sources mark as repealed whose own note says the repeal is partial or waits for an event it does not date. A reference to such a law is not counted as a fault when it names the part left standing, or the law of a conditional repeal: it is reported apart as \"repeal in doubt\" (tools/regions/region_findings.py). partial: kept lists the articles [number, suffix rank] the repeal leaves standing; null when the note names a Title or a subject and no articles and the law's text does not show which they are, so every reference is in doubt; a reference to the law as a whole is always in doubt. conditional: the event. note: the source's words. provisions: an article [number, suffix rank] whose own note says it is repealed from an event it does not date (found by reading the article notes of the faults that carry a condition). Found by reading the 99 repeal notes that carry an exception or a condition; the conditions the notes date (\"a decorrere dal 1 ottobre 2002\") are not here: those repeals happened. A law that the source counts as in force while a note on the law says such a repeal stands under partial or conditional too, and is counted as repealed (tools/regions/own_notes.py). The other three kinds are laws, articles and commi that the source counts as in force, for which the act that repeals them was read (for the articles whose reason says so, the index at the head of the law). whole: the law was repealed, and its notes alone do not say so: they stand on some of its articles only, or tell of an exception or an event that is over. A note is taken for the whole law when it is on the law or stands on every article that keeps a text, not on one article, because l.r. Puglia 22/2019 repeals three articles of l.r. 21/2004, whose note says \"Legge abrogata\". stands: the law stands, whatever its note says. articles: an article [number, suffix rank] that was repealed while the source keeps its text in full, or, where the entry has commas, only these commi of it, [number, rank], with rank 1 for a plain number, 2 for bis and 3 for ter; without such an entry a text kept in full is read as in force, because the notes are sometimes wrong, or tell of a repeal that was undone.",
+ "about": "What was read on the repeals of the Regions, beyond what the sources mark. The first four lists hold laws that the sources mark as repealed whose repeal is partial, or waits for an event that nothing dates, or keeps the law for some cases, by the source's note or by the act that repeals. A reference to what such a repeal leaves is not counted as a fault: it is reported apart as \"repeal in doubt\" (tools/regions/region_findings.py). partial: kept lists the articles [number, suffix rank] the repeal leaves standing, or keeps until an event that was not found; null when the exception names a Title or a subject and no articles and the law's text does not show which they are, so every reference is in doubt; a reference to the law as a whole is always in doubt. conditional: the event. provisions: an article [number, suffix rank] that is repealed from an event that nothing dates, or that goes on applying, to a group of people with no last day or until an event that has not come; a reference to it is in doubt also where the whole law was repealed. kept_for: a law that the act that repeals it keeps, or whose effects it saves, for some of the laws that cite it: a reference in the laws under citing is in doubt; those under not were read too, and the rule is not for them. note: the source's words or, where the source has no note, those of the act that repeals. These entries were found by reading the repeal notes that carry an exception or a condition, and the clauses and notes that tools/regions/repeals_to_read.py lists for the published faults. A day that a note or a clause gives (\"a decorrere dal 1 ottobre 2002\") needs no entry: those repeals happened. A law that the source counts as in force while a note on the law says such a repeal stands under partial or conditional too, and is counted as repealed (tools/regions/own_notes.py). The next three lists are laws, articles and commi that the source counts as in force, for which the act that repeals them was read (for the articles whose reason says so, the index at the head of the law). whole: the law was repealed, and its notes alone do not say so: they stand on some of its articles only, or tell of an exception or an event that is over, or are missing. A note is taken for the whole law when it is on the law or stands on every article that keeps a text, not on one article, because l.r. Puglia 22/2019 repeals three articles of l.r. 21/2004, whose note says \"Legge abrogata\". stands: the law stands, whatever its note says. articles: an article [number, suffix rank] that was repealed while the source keeps its text in full, or, where the entry has commas, only these commi of it, [number, rank], with rank 1 for a plain number, 2 for bis and 3 for ter; without such an entry a text kept in full is read as in force, because the notes are sometimes wrong, or tell of a repeal that was undone. settled: clauses and notes with the words of an event, of an exception or of a law that goes on applying, which were read and leave no doubt, each with the reason: the event came, the exception is another text, the rule was for a time that is over or for the cases already begun. clause: [act, article, comma], by their ids in the source, read for every law it repeals, or for one law only where the entry has a target; without a clause, the repeal of the target, or of its article. Only tools/regions/repeals_to_read.py uses this list, so as not to ask for them again.",
  "partial": [
   {
    "target": "legge.regionale.trentino.alto.adige:1993-03-05;4",
@@ -117,20 +117,46 @@
    "note": "(2) Legge abrogata dall'articolo 59, comma 1, lettera e), della legge regionale 6 agosto 2007, n. 13, a decorrere, ai sensi del comma 1bis del medesimo articolo 59, dalla data di entrata in vigore del regolamento riguardante la materia disciplinata dalla presente legge. Ciò si è verificato con l'emanazione del regolamento 24 ottobre 2008, n. 18, il cui articolo 16 comma 1, lettera a), ha espressamene disposto l'abrogazione della presente legge, ad esclusione dell'articolo 10 e del comma 1 dell'articolo 27, in quanto attinenti alla materia urbanistica"
   },
   {
-   "target": "legge.regionale.liguria:1978-03-08;16",
+   "target": "legge.regionale.lazio:1977-11-08;43",
    "kept": [
     [
-     18,
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     16,
+     0
+    ],
+    [
+     20,
      0
     ]
    ],
-   "why": "The 1997 repeal left article 18 standing, and the note does not say that a later law repealed it.",
-   "note": "Ad esclusione dell'articolo 18, i restati articoli sono stati abrogati, salvo norma transitoria, dalla legge regionale 4 settembre 1997, n. 36. Si veda infine l'articolo 2 della legge regionale 1 luglio 2024, n. 9, fermi restando gli effetti abrogativi già prodotti in precedenza."
-  },
-  {
-   "target": "legge.regionale.lazio:1977-11-08;43",
-   "kept": null,
-   "why": "The repeal waits for a committee to be set up and leaves standing the provisions that l.r. 6/1993, art. 6, recalls; the note does not name them.",
+   "why": "The repeal leaves standing the articles that l.r. 6/1993, art. 6, recalls. The two committees that it waited for have sat: that of l.r. 38/1999, art. 16 (l.r. 38/1999, art. 78, comma 2), before l.r. 6 August 2007, n. 14 (art. 2, comma 2), and that of l.r. 5/2002 before l.r. 27 February 2020, n. 1 (art. 19, commi 6 and 7).",
    "note": "(2) Ai sensi dell'articolo 8, comma 1, lettera a) della legge regionale 31 gennaio 2002, n. 5, la presente legge è abrogata a decorrere dalla data di costituzione del comitato regionale dei lavori pubblici istituito dalla l.r. 5/2002 ad eccezione delle disposizioni richiamate nell'articolo 6 della legge regionale 22 gennaio 1993, n. 6 e successive modificazioni che continuano ad applicarsi alla terza sezione del comitato tecnico consultivo regionale istituita con la medesima legge regionale n. 6/1993. Le disposizioni della presente legge che disciplinano la composizione, il funzionamento e le competenze della prima sezione del comitato tecnico consultivo regionale per l'urbanistica, l'assett"
   },
   {
@@ -566,6 +592,178 @@
    "kept": null,
    "why": "Five laws repealed the articles one after the other. What is left are the transitional provisions on the law's taking effect, and the note does not say in which articles they stand. The page prints no article.",
    "note": "Le disposizioni di questa legge, tranne quelle transitorie sulla sua entrata in vigore, sono state abrogate dall'art. 99 della l.p. 6 giugno 1983, n. 16, dell'art. 104 della l.p. 13 novembre 1992, n. 21, dall'art. 157 della l.p. 5 settembre 1991, n. 22, dall'art. 34 della l.p. 19 febbraio 1993, n. 6, dall'art. 2 e allegato A, n. 172 della l.p. 13 novembre 1998, n. 15."
+  },
+  {
+   "target": "legge.regionale.calabria:2000-11-24;17",
+   "kept": [
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     14,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     25,
+     0
+    ]
+   ],
+   "why": "Articles 2, comma 2, 3, commi 4, 5 and 6, 14, 19, 20, 21, 22 and 25 hold until the regulation of l.r. 36/2023, art. 9, comes into force: no regulation of the Region up to November 2026 is that one.",
+   "note": "Il presente articolo è stato abrogato dall’art. 11, comma 2, l.r. 3 agosto 2023, n. 36."
+  },
+  {
+   "target": "legge.regionale.liguria:2008-07-25;25",
+   "kept": [
+    [
+     7,
+     0
+    ]
+   ],
+   "why": "The repeal leaves article 7 standing.",
+   "note": "Abrogata dall'art. 32 della legge regionale 7 novembre 2013, n. 33."
+  },
+  {
+   "target": "legge.regionale.toscana:1985-05-07;59",
+   "kept": null,
+   "why": "L.r. 17 July 2019, n. 44, art. 25, comma 2, leaves in force all that rules the consortium and does not conflict with the new law, without a list.",
+   "note": "Legge abrogata con l.r. 17 luglio 2019, n. 44, art. 25, che al 2° comma recita: “Restano in vigore tutte le disposizioni che disciplinano il consorzio che non contrastano con la presente legge.”."
+  },
+  {
+   "target": "legge.regionale.toscana:1997-10-03;72",
+   "kept": [
+    [
+     21,
+     0
+    ]
+   ],
+   "why": "Article 21 goes on for each of the old charities (IPAB) until its own change of form is over.",
+   "note": "[Abrogata con l.r. 24 febbraio 2005, n. 41, art. 65]"
+  },
+  {
+   "target": "legge.regionale.toscana:2003-08-05;44",
+   "kept": [
+    [
+     29,
+     0
+    ]
+   ],
+   "why": "L.r. 8 January 2009, n. 1, art. 74, comma 1, letter b), leaves article 29 in force.",
+   "note": "legge regionale 5 agosto 2003, n. 44 (Ordinamento della dirigenza e della struttura operativa della regione. Modifiche alla legge regionale 17 marzo 2000, n. 26 “Riordino della legislazione regionale in materia di organizzazione e personale”) salvo quanto previsto dall’articolo 74, comma 1, lettera b)"
+  },
+  {
+   "target": "legge.regionale.emilia.romagna:1988-11-08;46",
+   "kept": [
+    [
+     3,
+     0
+    ]
+   ],
+   "why": "Article 3 goes on: l.r. 19 December 2002, n. 37, art. 31, and l.r. 30 November 2009, n. 23, art. 4.",
+   "note": "Legge abrogata da art. 49 L.R. 25 novembre 2002 n. 31 . A seguito dell'art. 31 della L.R. 19 dicembre 2002 n. 37 e della lett. b), comma 1, dell' art. 4 della L.R. 30 novembre 2009 n, 23, continua a trovare applicazione l'articolo 3 della presente legge"
+  },
+  {
+   "target": "legge.regionale.emilia.romagna:1982-12-14;58",
+   "kept": null,
+   "why": "L.r. 30 April 2015, n. 2, art. 153, comma 3, keeps the law for the staff that had a year of service, a group with no last day.",
+   "note": "Legge abrogata da: art. 15 L.R. 30 aprile 2015 n. 2"
+  },
+  {
+   "target": "legge.regionale.puglia:1985-05-16;27",
+   "kept": [
+    [
+     62,
+     0
+    ],
+    [
+     63,
+     0
+    ],
+    [
+     64,
+     0
+    ],
+    [
+     65,
+     0
+    ]
+   ],
+   "why": "L.r. 11 May 2001, n. 13, art. 27, comma 2, and l.r. 30 April 2009, n. 10, art. 33, comma 6, leave Title XI standing: articles 62 to 65, by the note.",
+   "note": "Gli articoli da 1 a 61 sono stati abrogati dalla l.r. 13/2001, art. 27Articoli da 66 a 71sono stati abrogati abrogati dalla l. r. 13/01, art. 27. DA CONTROLLARE"
+  },
+  {
+   "target": "legge.regionale.piemonte:1972-10-30;11",
+   "kept": null,
+   "why": "The law goes on for the councillors who left before the end of the first legislature, a group with no last day.",
+   "note": "La legge è stata abrogata dal primo comma dell'art. 24 della l.r. 32/1978 ma continua ad applicarsi ai Consiglieri cessati dal mandato prima della conclusione della prima legislatura del Consiglio regionale."
+  },
+  {
+   "target": "legge.regionale.sardegna:1980-01-25;2",
+   "kept": [
+    [
+     17,
+     0
+    ],
+    [
+     19,
+     0
+    ]
+   ],
+   "why": "The repeal leaves article 17, point 1), and article 19, first comma, standing.",
+   "note": "Legge abrogata dall’art. 29, primo comma, legge regionale 21 gennaio 1986, n. 13, a decorrere dal 23 gennaio 1986 (ai sensi dell’art. 32, primo comma, della medesima legge) ad eccezione dell’articolo 17, punto 1), concernente l’integrazione delle qualifiche di sesta fascia della tabella A allegata alla legge regionale 17 agosto 1978, n. 51, e dell’articolo 19, primo comma, concernente l’abrogazione della legge regionale 28 novembre 1957, n. 25."
+  },
+  {
+   "target": "legge.regionale.sardegna:1986-06-20;32",
+   "kept": [
+    [
+     10,
+     0
+    ]
+   ],
+   "why": "The repeal leaves commi 2 and 3 of article 10 standing. L.r. 11/2015, art. 33, repeals the act that made the exception and does not name them.",
+   "note": "La presente legge è stata abrogata, ad eccezione dei commi 2 e 3 dell'articolo 10, dall'art. 19, L.R. 23 giugno 1998, n 19."
+  },
+  {
+   "target": "legge.regionale.piemonte:2008-12-22;34",
+   "kept": [
+    [
+     8,
+     0
+    ]
+   ],
+   "why": "The repeal leaves commi 2 and 3 of article 8 standing. What l.r. 24 November 2023, n. 32, art. 62, keeps besides goes on only until the measures of the new law.",
+   "note": "La legge è stata abrogata dalla lettera m) del comma 1 dell'articolo 63 della legge regionale 32 del 2023, fatto salvo quanto previsto dall'articolo 8, commi 2 e 3 della l.r 34/2008 e quanto previsto dall'articolo 62, commi 4, 6, 7 e 9 della l.r. 32/2023."
+  },
+  {
+   "target": "legge.regionale.campania:1994-11-03;33",
+   "kept": [
+    [
+     3,
+     0
+    ]
+   ],
+   "why": "L.r. 8 February 2010, n. 6, art. 23: the council of article 3 stays in office until that of the new law sits, and no text read here says that it has.",
+   "note": "Avvertenze: la presente legge, pubblicata nel bollettino ufficiale n. 53 del 4 novembre 1994, è stata abrogata dall'articolo 24, comma 1 della legge regionale 8 febbraio 2010, n. 6: \"Norme per l'inclusione sociale, economica e culturale delle persone straniere presenti in Campania\", fatto salvo quanto previsto dall'articolo 23 della medesima legge. Testo abrogato PDF"
   }
  ],
  "conditional": [
@@ -595,31 +793,6 @@
    "note": "(2) Legge abrogata dall'articolo 90, comma 1, lettera a), della legge regionale 7 giugno 1999, n. 6 a decorrere dalla data di entrata in vigore delle norme che, ai sensi dell'articolo 17 della legge regionale 24 giugno 1980, n. 87 definiscono l'ordinamento didattico sulla formazione degli assistenti domiciliari e dei servizi tutelari."
   },
   {
-   "target": "legge.regionale.lazio:1983-01-31;12",
-   "why": "Repealed from the entry into force of the regulation of l.r. 21/2001, art. 3, which the note does not date.",
-   "note": "(2) Legge abrogata dall'articolo 12, comma 1 della legge regionale 3 agosto 2001, n. 21, con effetto dalla data di entrata in vigore del regolamento di cui all'articolo 3 della stessa l.r. 21/2001"
-  },
-  {
-   "target": "legge.regionale.lazio:1985-06-06;90",
-   "why": "Repealed from the entry into force of the regulation of l.r. 21/2001, art. 3, which the note does not date.",
-   "note": "(2) Legge abrogata dall'articolo 12, comma 1 della legge regionale 3 agosto 2001, n. 21 con effetto dalla data di entrata in vigore del regolamento di cui all'articolo 3 della stessa l.r. 21/2001"
-  },
-  {
-   "target": "legge.regionale.lazio:1988-07-28;44",
-   "why": "Repealed from the entry into force of the regulation of l.r. 21/2001, art. 3, which the note does not date.",
-   "note": "(2) Legge abrogata dall'articolo 12, comma 1 della legge regionale 3 agosto 2001, n. 21 con effetto dalla data di entrata in vigore del regolamento di cui all'articolo 3 della stessa l. r. 21/2001."
-  },
-  {
-   "target": "legge.regionale.lazio:1991-02-13;8",
-   "why": "Repealed from the appointment of a director general, which the note does not date.",
-   "note": "(4) Legge abrogata dall'articolo 21, comma 3, lettera b) della legge regionale 1 settembre 1999, n. 16, con effetto dalla nomina del direttore generale previsto dall'articolo 10 della stessa legge regionale 16/1999"
-  },
-  {
-   "target": "legge.regionale.lazio:1989-01-03;1",
-   "why": "Repealed from the day an agency is set up, which the note does not date.",
-   "note": "(2) Legge abrogata dall'articolo 43, comma 2, della legge regionale 18 febbraio 2002, n. 6, con effetto dalla data di costituzione dell'ASAP di cui all'articolo 27 della stessa legge; dalla medesima data è stato sciolto IRFOD, ai sensi del comma 9bis dell'articolo 27, aggiunto dall'articolo 28, comma 1, l.r. n. 2 del 2003"
-  },
-  {
    "target": "legge.regionale.sardegna:1975-07-07;27",
    "why": "Repealed from the day of a convention, which the note does not date.",
    "note": "Legge abrogata dall'art. 68, comma 1, lettera h), legge regionale 2 agosto 2006, n. 11, unitamente al capitolato speciale allegato, a decorrere dalla data della convenzione, stipulata ai sensi dell’articolo 54 (ai sensi dell'art. 68, comma 1, lettera h), della medesima legge regionale)."
@@ -633,16 +806,6 @@
    "target": "legge.regionale.piemonte:1983-03-28;9",
    "why": "Repealed from the day of a regional measure under d.lgs. 502/1992, art. 5, comma 2, which the note does not date.",
    "note": "La legge è abrogata a decorrere dalla data del provvedimento regionale di cui all'articolo 5, comma 2, del decreto legislativo 30 dicembre 1992, n. 502 e s.m.i.; La legge è stata abrogata dal comma 2 dell'articolo 47 della legge regionale 8 del 1995."
-  },
-  {
-   "target": "legge.regionale.puglia:1981-08-31;49",
-   "why": "Repealed from the entry into force of two regulations (l.r. 17/2003, art. 43; l.r. 19/2006, art. 64), which the note does not date.",
-   "note": "Pubblicata nel B.U.R. Puglia 7 settembre 1981, n. 79, S.O. La presente legge è stata abrogata sia dall'art. 48, comma 2, l.r. 25 agosto 2003, n. 17, a decorrere dall'entrata in vigore del regolamento previsto dall'art. 43 della stessa legge (vedi anche, per le norme transitorie, il comma 3 del suddetto art. 48), che dall'art. 70, comma 5, lettera a), l.r. 10 luglio 2006, n. 19, a decorrere dall'entrata in vigore del regolamento previsto dall'art. 64 della stessa legge (vedi anche, per le norme transitorie, il comma 6 del suddetto art. 70; il comma 3 del medesimo articolo ha in pari tempo abrogato la citata l.r. n. 17/2003). Legge già abrogata dalla l.r. 17/2003, è stata nuovamente abrogata d"
-  },
-  {
-   "target": "legge.regionale.puglia:1987-09-07;26",
-   "why": "Repealed from the entry into force of two regulations (l.r. 17/2003, art. 43; l.r. 19/2006, art. 64), which the note does not date.",
-   "note": "Pubblicata nel B.U.R. Puglia 25 settembre 1987, n. 160, S.O. (*) La presente legge è stata abrogata sia dall'art. 48, comma 2, l.r. 25 agosto 2003, n. 17, a decorrere dall'entrata in vigore del regolamento previsto dall'art. 43 della stessa legge (vedi anche, per le norme transitorie, il comma 3 del suddetto art. 48), che dall'art. 70, comma 5, lettera c), l.r. 10 luglio 2006, n. 19, a decorrere dall'entrata in vigore del regolamento previsto dall'art. 64 della stessa legge (vedi anche, per le norme transitorie, il comma 6 del suddetto art. 70; il comma 3 del medesimo articolo ha in pari tempo abrogato la citata l.r. n. 17/2003). Legge abrogata dalla l.r. 19/2006, art. 70 [Abrogato: No nella"
   },
   {
    "target": "legge.regionale.puglia:1979-04-12;21",
@@ -708,6 +871,81 @@
    "target": "legge.regionale.lazio:1984-10-03;68",
    "why": "Repealed from the entry into force of a regulation on the use of public waters (l.r. Lazio 2/2013, art. 8, comma 18), which the note does not date. It amends l.r. Lazio 70/1983.",
    "note": "(2) Legge abrogata dall'articolo 8, comma 18, lettera b), della legge regionale 29 aprile 2013, n. 2, a decorrere dalla data di entrata in vigore del regolamento previsto dal comma 15 del medesimo articolo 8"
+  },
+  {
+   "target": "legge.regionale.marche:1982-05-12;18",
+   "why": "Repealed with the setting up of the regional and of the provincial coordination bodies of l.r. 18/1996, artt. 2 and 4. R.r. 11/2004, table A, counts the regional one among the bodies that were set up; no text read here says that the provincial ones were.",
+   "note": "Abrogata dall'art. 28, l.r. 4 giugno 1996, n. 18, dalla data di costituzione del coordinamento regionale e dei coordinamenti provinciali di cui agli artt. 2 e 4 della predetta l.r. 18/1996."
+  },
+  {
+   "target": "legge.regionale.liguria:1997-01-28;6",
+   "why": "Repealed from the transfer of the funds for the new tasks, which no text dates. Later laws and a regulation of 2013 still use it.",
+   "note": "Legge abrogata salvo norma transitoria dall' art. 26 della L.R. 17 febbraio 2000, n. 9 ."
+  },
+  {
+   "target": "legge.regionale.lazio:1988-02-12;9",
+   "why": "Repealed from the resolution of the Giunta of l.r. 45/1998, art. 19, comma 1, which no text dates.",
+   "note": "(2) Legge abrogata dall'articolo 22 della legge regionale 6 ottobre 1998, n. 45"
+  },
+  {
+   "target": "legge.regionale.lazio:1992-02-25;24",
+   "why": "Repealed from the entry into force of rules on a training curriculum, which the note does not date.",
+   "note": "(2) Legge abrogata dall'articolo 90, comma 1, lettera f), della legge regionale 7 giugno 1999, n. 6 a decorrere dalla data di entrata in vigore delle norme che, ai sensi dell'articolo 17, l.r. 87/1980, definiscono l'ordinamento didattico sulla formazione degli assistenti domiciliari e dei servizi tutelari."
+  },
+  {
+   "target": "legge.regionale.lazio:1975-01-08;1",
+   "why": "Repealed from the regulation of l.r. 13/2007, art. 56, on its subject (l.r. 13/2007, art. 59, comma 1 bis), which the note does not date.",
+   "note": "(3) Legge abrogata dall'articolo 59, comma 1, lettera a), della legge regionale 6 agosto 2007, n. 13, a decorrere, ai sensi del comma 1bis del medesimo artcolo 59, dalla data di entrata in vigore del regolamento riguardante la materia disciplinata dalla presente legge"
+  },
+  {
+   "target": "legge.regionale.lazio:1997-05-15;9",
+   "why": "Repealed from the regulation of l.r. 13/2007, art. 56, on its subject (l.r. 13/2007, art. 59, comma 1 bis), which the note does not date.",
+   "note": "(2) Legge abrogata dall'articolo 59, comma 1, lettera m), della legge regionale 6 agosto 2007, n. 13, a decorrere, ai sensi del comma 1bis del medesimo articolo 59, dalla data di entrata in vigore del regolamento riguardante la materia disciplinata dalla presente legge"
+  },
+  {
+   "target": "legge.regionale.lazio:1997-05-15;10",
+   "why": "Repealed from the regulation of l.r. 13/2007, art. 56, on its subject (l.r. 13/2007, art. 59, comma 1 bis), which the note does not date. It amends l.r. 9/1997.",
+   "note": "(2) Legge abrogata dall'articolo 59, comma 1, lettera n), della legge regionale 6 agosto 2007, n. 13, a decorrere, ai sensi del comma 1bis del medesimo articolo 59, dalla data di entrata in vigore del regolamento rigurdante la materia disciplinata dalla presente legge. Tale artcolo ha abrogato anche, con la medesima decorrenza, la legge regionale 15 maggio 1997, n. 9, modificata dalla presente legge"
+  },
+  {
+   "target": "legge.regionale.lazio:1990-06-20;78",
+   "why": "Repealed from the regulation of l.r. 13/2007, art. 56, on its subject (l.r. 13/2007, art. 59, comma 1 bis), which the note does not date.",
+   "note": "(2) Legge abrogata dall'articolo 59, comma 1, lettera h), della legge regionale 6 agosto 2007, n. 13 a decorrere, ai sensi del comma 1bis del medesimo articolo 59, dalla data di entrata in vigore del regolamento riguardante la materia disciplinata dalla presente legge."
+  },
+  {
+   "target": "legge.regionale.lazio:1989-02-18;14",
+   "why": "Repealed from the end of the winding-up of the consortium (l.r. 7/2014, art. 2, comma 30), which no text dates.",
+   "note": "(3) Legge abrogata dalla data di efficacia della deliberazione di cui all'articolo 2, comma 29 della legge regionale 14 luglio 2014, n. 7"
+  },
+  {
+   "target": "legge.regionale.sardegna:1982-08-27;16",
+   "why": "Repealed from the carrying out of l.r. 21/2005, art. 44, comma 3, which no text dates.",
+   "note": "Legge abrogata dall'articolo 47, comma 1, lettera c), legge regionale 7 dicembre 2005, n. 21, a decorrere dall'attuazione dell'art. 44, comma 3, della stessa legge."
+  },
+  {
+   "target": "legge.regionale.liguria:1975-01-18;4",
+   "why": "L.r. 2 April 2015, n. 11, art. 80, comma 1, letter a), number 3), goes on applying the law in the municipalities with a general plan of the old kind until each has its new plan (PUC), which no text dates.",
+   "note": "Legge abrogata dall'art. 82 della L.R. 2 aprile 2015, n. 11 salvo quanto stabilito in via transitoria agli articoli 79, 80 e 81 della medesima legge."
+  },
+  {
+   "target": "legge.regionale.liguria:1980-01-17;9",
+   "why": "L.r. 2 April 2015, n. 11, art. 80, comma 1, letter a), number 3), goes on applying the law in the municipalities with a general plan of the old kind until each has its new plan (PUC), which no text dates.",
+   "note": "Legge regionale abrogata dall'art. 82 della L.R. 2 aprile 2015, n. 11 salvo quanto stabilito in via transitoria agli articoli 79, 80 e 81 della medesima legge."
+  },
+  {
+   "target": "legge.regionale.liguria:1983-03-24;9",
+   "why": "L.r. 2 April 2015, n. 11, art. 80, comma 1, letter a), number 3), goes on applying the law in the municipalities with a general plan of the old kind until each has its new plan (PUC), which no text dates.",
+   "note": "Legge regionale abrogata dall'art. 82 della L.R. 2 aprile 2015, n. 11 salvo quanto stabilito in via transitoria agli articoli 79, 80 e 81 della medesima legge."
+  },
+  {
+   "target": "legge.regionale.liguria:1987-07-08;24",
+   "why": "L.r. 2 April 2015, n. 11, art. 80, comma 1, letter a), number 3), goes on applying the law in the municipalities with a general plan of the old kind until each has its new plan (PUC), which no text dates.",
+   "note": "Legge regionale abrogata dall'art. 82 della L.R. 2 aprile 2015, n. 11 salvo quanto stabilito in via transitoria agli articoli 79, 80 e 81 della medesima legge."
+  },
+  {
+   "target": "legge.regionale.liguria:1991-05-02;6",
+   "why": "L.r. 2 April 2015, n. 11, art. 80, comma 1, letter a), number 3), goes on applying the law in the municipalities with a general plan of the old kind until each has its new plan (PUC), which no text dates; comma 2 applies it too to the variants of the regional plans until the new ones.",
+   "note": "Legge regionale abrogata dall'art. 82 della L.R. 2 aprile 2015, n. 11 salvo quanto stabilito in via transitoria agli articoli 79, 80 e 81 della medesima legge."
   }
  ],
  "provisions": [
@@ -737,6 +975,452 @@
    ],
    "why": "Repealed only after the approval of the European Commission, which the note does not date.",
    "note": "Articolo abrogato dall'art. 12, comma 1, lettera a), legge regionale 14 aprile 2006, n. 3, a decorrere dopo l'approvazione della Commissione europea (ai sensi dell'art. 14, comma 1, della medesima legge)."
+  },
+  {
+   "target": "legge.regionale.calabria:1996-02-14;3",
+   "article": [
+    8,
+    0
+   ],
+   "why": "L.r. 7 October 2011, n. 38, art. 4, comma 1: articles 8 and 14 to 23 \"continuano a trovare applicazione in favore di tutti coloro che hanno versato e versano i relativi contributi\", a group with no last day.",
+   "note": "Il presente articolo, già sostituito dall'art. 2, l.r. 7 ottobre 2011, n. 38, è stato poi abrogato dall’art. 7, comma 1, l.r. 10 gennaio 2013, n. 1."
+  },
+  {
+   "target": "legge.regionale.calabria:1996-02-14;3",
+   "article": [
+    14,
+    0
+   ],
+   "why": "L.r. 7 October 2011, n. 38, art. 4, comma 1: articles 8 and 14 to 23 \"continuano a trovare applicazione in favore di tutti coloro che hanno versato e versano i relativi contributi\", a group with no last day.",
+   "note": "Articolo abrogato dall’art. 5, l.r. 7 ottobre 2011, n. 38. Gli effetti abrogativi decorrono dalla decima legislatura ai sensi dell’art. 6, l.r. n. 38/2011; si rinvia alle disposizioni transitorie di cui all’art. 4, comma 1, della medesima legge. Vedi anche l.r. 15 maggio 2018, n. 11 (Contributo straordinario di solidarietà)."
+  },
+  {
+   "target": "legge.regionale.calabria:1996-02-14;3",
+   "article": [
+    15,
+    0
+   ],
+   "why": "L.r. 7 October 2011, n. 38, art. 4, comma 1: articles 8 and 14 to 23 \"continuano a trovare applicazione in favore di tutti coloro che hanno versato e versano i relativi contributi\", a group with no last day.",
+   "note": "Articolo abrogato dall’art. 5, l.r. 7 ottobre 2011, n. 38. Gli effetti abrogativi decorrono dalla decima legislatura ai sensi dell’art. 6, l.r. n. 38/2011; si rinvia alle disposizioni transitorie di cui all’art. 4 della medesima legge."
+  },
+  {
+   "target": "legge.regionale.calabria:1996-02-14;3",
+   "article": [
+    16,
+    0
+   ],
+   "why": "L.r. 7 October 2011, n. 38, art. 4, comma 1: articles 8 and 14 to 23 \"continuano a trovare applicazione in favore di tutti coloro che hanno versato e versano i relativi contributi\", a group with no last day.",
+   "note": "Articolo abrogato dall’art. 5, l.r. 7 ottobre 2011, n. 38. Gli effetti abrogativi decorrono dalla decima legislatura ai sensi dell’art. 6 della L. R. n. 38/2011; si rinvia alle disposizioni transitorie di cui all’art. 4 della medesima legge."
+  },
+  {
+   "target": "legge.regionale.calabria:1996-02-14;3",
+   "article": [
+    17,
+    0
+   ],
+   "why": "L.r. 7 October 2011, n. 38, art. 4, comma 1: articles 8 and 14 to 23 \"continuano a trovare applicazione in favore di tutti coloro che hanno versato e versano i relativi contributi\", a group with no last day.",
+   "note": "Articolo abrogato dall’art. 5, l.r. 7 ottobre 2011, n. 38. Gli effetti abrogativi decorrono dalla decima legislatura ai sensi dell’art. 6, della l.r. n. 38/2011; si rinvia alle disposizioni transitorie di cui all’art. 4 della medesima legge."
+  },
+  {
+   "target": "legge.regionale.calabria:1996-02-14;3",
+   "article": [
+    18,
+    0
+   ],
+   "why": "L.r. 7 October 2011, n. 38, art. 4, comma 1: articles 8 and 14 to 23 \"continuano a trovare applicazione in favore di tutti coloro che hanno versato e versano i relativi contributi\", a group with no last day.",
+   "note": "Articolo abrogato dall’art. 5, l.r. 7 ottobre 2011, n. 38. Gli effetti abrogativi decorrono dalla decima legislatura ai sensi dell’art. 6 della l.r. n. 38/2011; si rinvia alle disposizioni transitorie di cui all’art. 4 della medesima legge."
+  },
+  {
+   "target": "legge.regionale.calabria:1996-02-14;3",
+   "article": [
+    19,
+    0
+   ],
+   "why": "L.r. 7 October 2011, n. 38, art. 4, comma 1: articles 8 and 14 to 23 \"continuano a trovare applicazione in favore di tutti coloro che hanno versato e versano i relativi contributi\", a group with no last day.",
+   "note": "Articolo abrogato dall’art. 5, l.r. 7 ottobre 2011, n. 38. Gli effetti abrogativi decorrono dalla decima legislatura ai sensi dell’art. 6 della l.r. n. 38/2011; si rinvia alle disposizioni transitorie di cui all’art. 4 della medesima legge."
+  },
+  {
+   "target": "legge.regionale.calabria:1996-02-14;3",
+   "article": [
+    20,
+    0
+   ],
+   "why": "L.r. 7 October 2011, n. 38, art. 4, comma 1: articles 8 and 14 to 23 \"continuano a trovare applicazione in favore di tutti coloro che hanno versato e versano i relativi contributi\", a group with no last day.",
+   "note": "Articolo abrogato dall’art. 5, l.r. 7 ottobre 2011, n. 38. Gli effetti abrogativi decorrono dalla decima legislatura ai sensi dell’art. 6 della l.r. n. 38/2011; si rinvia alle disposizioni transitorie di cui all’art. 4 della medesima legge."
+  },
+  {
+   "target": "legge.regionale.calabria:1996-02-14;3",
+   "article": [
+    21,
+    0
+   ],
+   "why": "L.r. 7 October 2011, n. 38, art. 4, comma 1: articles 8 and 14 to 23 \"continuano a trovare applicazione in favore di tutti coloro che hanno versato e versano i relativi contributi\", a group with no last day.",
+   "note": "Articolo abrogato dall’art. 5, l.r. 7 ottobre 2011, n. 38. Gli effetti abrogativi decorrono dalla decima legislatura ai sensi dell’art. 6 della l.r. n. 38/2011; si rinvia alle disposizioni transitorie di cui all’art. 4 della medesima legge."
+  },
+  {
+   "target": "legge.regionale.calabria:1996-02-14;3",
+   "article": [
+    22,
+    0
+   ],
+   "why": "L.r. 7 October 2011, n. 38, art. 4, comma 1: articles 8 and 14 to 23 \"continuano a trovare applicazione in favore di tutti coloro che hanno versato e versano i relativi contributi\", a group with no last day.",
+   "note": "Articolo abrogato dall’art. 5, l.r. 7 ottobre 2011, n. 38. Gli effetti abrogativi decorrono dalla decima legislatura ai sensi dell’art. 6 della l.r. n. 38/2011; si rinvia alle disposizioni transitorie di cui all’art. 4 della medesima legge."
+  },
+  {
+   "target": "legge.regionale.calabria:1996-02-14;3",
+   "article": [
+    23,
+    0
+   ],
+   "why": "L.r. 7 October 2011, n. 38, art. 4, comma 1: articles 8 and 14 to 23 \"continuano a trovare applicazione in favore di tutti coloro che hanno versato e versano i relativi contributi\", a group with no last day.",
+   "note": "Articolo abrogato dall’art. 5, l.r. 7 ottobre 2011, n. 38. Gli effetti abrogativi decorrono dalla decima legislatura ai sensi dell’art. 6 della L. R. n. 38/2011; si rinvia alle disposizioni transitorie di cui all’art. 4 della medesima legge."
+  },
+  {
+   "target": "legge.regionale.campania:1996-06-05;13",
+   "article": [
+    13,
+    0
+   ],
+   "why": "L.r. 24 December 2012, n. 38, art. 3, comma 2: to the councillors of the ninth legislature and of those before it \"continuano ad applicarsi le disposizioni della legge regionale 13/1996\", a group with no last day.",
+   "note": "Comma abrogato dall'articolo 2, comma 1, lettera i) della legge regionale 24 dicembre 2012, n. 38 in precedenza il comma 5 era stato già modificato dall'articolo 9, comma 1 della legge regionale 2 luglio 1997, n. 17."
+  },
+  {
+   "target": "legge.regionale.campania:1996-06-05;13",
+   "article": [
+    14,
+    0
+   ],
+   "why": "L.r. 24 December 2012, n. 38, art. 3, comma 2: to the councillors of the ninth legislature and of those before it \"continuano ad applicarsi le disposizioni della legge regionale 13/1996\", a group with no last day.",
+   "note": "Comma abrogato dall'articolo 2, comma 1, lettera i) della legge regionale 24 dicembre 2012, n. 38 in precedenza già modificato dall'articolo 10, commi 1 e 2 della legge regionale 2 luglio 1997, n. 17."
+  },
+  {
+   "target": "legge.regionale.puglia:1986-01-18;2",
+   "article": [
+    8,
+    0
+   ],
+   "why": "Repealed from the day the functions pass to the local health units (l.r. 13/1993, art. 2, comma 7), which the note does not date.",
+   "note": "Articolo, prima sostituito dal primo comma dell'art. 1, l.r. 17 gennaio 1988, n. 1, e successivamente così modificato dal settimo comma, lett. a), dell'art. 2, l.r. 5 agosto 1993, n. 13 il quale dispone che è abrogato, alla data dell'effettivo trasferimento alle unità sanitarie locali delle funzioni richiamate nel suddetto art. 2, l.r. n. 13/1993, l'art. 8 della presente legge nel testo sostituito"
+  },
+  {
+   "target": "legge.regionale.puglia:1984-05-09;26",
+   "article": [
+    15,
+    0
+   ],
+   "why": "Repealed from the measures that follow the regulation of l.r. 7/1997, art. 8 (l.r. 7/1997, art. 34, comma 2), which the note does not date.",
+   "note": "Articolo abrogato dall'art. 34, L.R. 4 febbraio 1997, n. 7."
+  },
+  {
+   "target": "legge.regionale.puglia:1984-05-09;26",
+   "article": [
+    16,
+    0
+   ],
+   "why": "Repealed from the measures that follow the regulation of l.r. 7/1997, art. 8 (l.r. 7/1997, art. 34, comma 2), which the note does not date.",
+   "note": "Articolo abrogato dall'art. 34, L.R. 4 febbraio 1997, n. 7."
+  },
+  {
+   "target": "legge.regionale.puglia:2000-12-11;24",
+   "article": [
+    22,
+    0
+   ],
+   "why": "L.r. 17/2013, art. 25, repeals this article from the entry into force of the regulations that it provides for, which nothing dates. The note does not say so.",
+   "note": "Articolo abrogato dalla l.r. 17/2013, art. 25, c.1, lett. g)"
+  },
+  {
+   "target": "legge.regionale.puglia:2006-07-19;22",
+   "article": [
+    22,
+    0
+   ],
+   "why": "L.r. 17/2013, art. 25, repeals this article from the entry into force of the regulations that it provides for, which nothing dates. The note does not say so.",
+   "note": "Articolo abrogato dalla l.r. 17/2013, art. 25, c. 1, lett. h)"
+  },
+  {
+   "target": "legge.regionale.puglia:1990-05-11;24",
+   "article": [
+    10,
+    0
+   ],
+   "why": "The repeal leaves standing the provisions on passive defence, without a list (l.r. 33/2017, art. 9, comma 1).",
+   "note": "Il presente articolo è stato abrogato dalla l.r. n.33 /2017 art. 9, lett. c)."
+  },
+  {
+   "target": "legge.regionale.puglia:2002-05-21;7",
+   "article": [
+    37,
+    0
+   ],
+   "why": "Repealed from the entry into force of the regulation of l.r. 1/2023, art. 12 (l.r. 1/2023, art. 44, comma 2, letter h bis), which nothing dates. The note names the first version of the repeal, at once.",
+   "note": "Articolo abrogato dalla l.r. n. 1/2023, art. 44, comma 1, lett. e)."
+  },
+  {
+   "target": "legge.regionale.lazio:1995-05-02;17",
+   "article": [
+    18,
+    0
+   ],
+   "why": "Repealed from the day the resolution of l.r. 4/2015, art. 10, comma 1, takes effect, which no text dates.",
+   "note": "Articolo abrogato dall'articolo 11, comma 1, lettera b) della legge regionale 16 marzo 2015, n. 4, dalla data di esecutività della deliberazione prevista dall'articolo 10, comma 1 della medesima l.r. 4/2015"
+  },
+  {
+   "target": "legge.regionale.lazio:1998-05-18;15",
+   "article": [
+    25,
+    0
+   ],
+   "why": "Repealed from the day the Region leaves the foundation (l.r. 7/2018, art. 28, comma 5), which the note does not date.",
+   "note": "Articolo abrogato dall'articolo 28, comma 5, lettera a), della legge regionale 22 ottobre 2018, n. 7"
+  },
+  {
+   "target": "legge.regionale.piemonte:1992-11-23;50",
+   "article": [
+    4,
+    0
+   ],
+   "why": "Repealed from the measures of the Giunta of l.r. 33/2001, art. 15, comma 8 (l.r. 33/2001, art. 18, comma 2), which the note does not date.",
+   "note": "L'articolo 4 è stato abrogato dalla lettera a del comma 2 dell'articolo 18 della legge regionale 33 del 2001."
+  },
+  {
+   "target": "legge.regionale.piemonte:2001-09-03;24",
+   "article": [
+    4,
+    0
+   ],
+   "why": "L.r. 28 December 2011, n. 25, art. 5, comma 1: to the councillors of the ninth legislature and of those before it \"continuano ad applicarsi le disposizioni di cui al capo II\", a group with no last day.",
+   "note": "Questo Capo è stato abrogato dal comma 1 dell'articolo 4 della legge regionale 25 del 2011. a decorrere dalla X Legislatura, con l'eccezione del comma 2 bis dell'articolo 6 che viene abrogato contestualmente all'entrata in vigore della stessa l.r 25/2011."
+  },
+  {
+   "target": "legge.regionale.piemonte:2001-09-03;24",
+   "article": [
+    5,
+    0
+   ],
+   "why": "L.r. 28 December 2011, n. 25, art. 5, comma 1: to the councillors of the ninth legislature and of those before it \"continuano ad applicarsi le disposizioni di cui al capo II\", a group with no last day.",
+   "note": "Questo Capo è stato abrogato dal comma 1 dell'articolo 4 della legge regionale 25 del 2011. a decorrere dalla X Legislatura, con l'eccezione del comma 2 bis dell'articolo 6 che viene abrogato contestualmente all'entrata in vigore della stessa l.r 25/2011."
+  },
+  {
+   "target": "legge.regionale.piemonte:2001-09-03;24",
+   "article": [
+    6,
+    0
+   ],
+   "why": "L.r. 28 December 2011, n. 25, art. 5, comma 1: to the councillors of the ninth legislature and of those before it \"continuano ad applicarsi le disposizioni di cui al capo II\", a group with no last day.",
+   "note": "Questo Capo è stato abrogato dal comma 1 dell'articolo 4 della legge regionale 25 del 2011. a decorrere dalla X Legislatura, con l'eccezione del comma 2 bis dell'articolo 6 che viene abrogato contestualmente all'entrata in vigore della stessa l.r 25/2011."
+  },
+  {
+   "target": "legge.regionale.piemonte:2001-09-03;24",
+   "article": [
+    8,
+    0
+   ],
+   "why": "L.r. 28 December 2011, n. 25, art. 5, comma 1: to the councillors of the ninth legislature and of those before it \"continuano ad applicarsi le disposizioni di cui al capo II\", a group with no last day.",
+   "note": "Questo Capo è stato abrogato dal comma 1 dell'articolo 4 della legge regionale 25 del 2011. a decorrere dalla X Legislatura, con l'eccezione del comma 2 bis dell'articolo 6 che viene abrogato contestualmente all'entrata in vigore della stessa l.r 25/2011."
+  },
+  {
+   "target": "legge.regionale.piemonte:2001-09-03;24",
+   "article": [
+    2,
+    0
+   ],
+   "why": "L.r. 27 December 2012, n. 16, art. 12, comma 5: for the councillors in office up to the ninth legislature \"continua ad applicarsi quanto disposto dall'articolo 2\", a group with no last day.",
+   "note": "L'articolo 2 è stato abrogato dal comma 5 dell'articolo 12 della legge regionale 16 del 2012. Per i consiglieri in carica fino alla IX legislatura continua ad applicarsi quanto disposto dall' articolo 2 della l.r. 24/2001 ."
+  },
+  {
+   "target": "legge.regionale.sardegna:1983-05-05;11",
+   "article": [
+    65,
+    0
+   ],
+   "why": "L.r. 11/2006, art. 70, comma 9: the rules on the account of the estate under article 65 \"si applicano fino alla data di entrata in vigore della legge regionale di riforma della contabilità\", and no text of the Region up to November 2026 is that law. The note on the article gives the first term, 31 December 2006.",
+   "note": "Ai sensi dell'art. 70, comma 9, L.R. 2 agosto 2006, n. 11 le disposizioni di cui al presente articolo si applicano fino al 31 dicembre 2006."
+  },
+  {
+   "target": "legge.regionale.sardegna:1995-04-07;6",
+   "article": [
+    50,
+    0
+   ],
+   "why": "Repealed from the approval of the plans of l.r. 18/2006, art. 3, which no text dates.",
+   "note": "Articolo abrogato dall'art. 11, comma 1, lettera e), legge regionale 6 dicembre 2006, n. 18, a decorrere dalla data di approvazione dei relativi atti di programmazione, ai sensi dell'art. 3 della stessa legge (come prevede il comma 2 del suddetto art. 11)."
+  },
+  {
+   "target": "legge.regionale.sardegna:1992-11-06;20",
+   "article": [
+    11,
+    0
+   ],
+   "why": "L.r. 6/2008, art. 47, comma 4: comma 7 is repealed from the publication in the bulletin of a notice that the new rules agree with those of the European Community, which no text shows.",
+   "note": "Comma abrogato dall'art. 47, comma 4, L.R. 23 maggio 2008, n. 6, con la decorrenza ivi indicata."
+  },
+  {
+   "target": "legge.regionale.puglia:1990-05-04;22",
+   "article": [
+    38,
+    0
+   ],
+   "why": "Repealed from the measures that follow the regulation of l.r. 7/1997, art. 8 (l.r. 7/1997, art. 34, comma 2), which the note does not date.",
+   "note": "Articolo abrogato dal secondo comma, lettera e) dell'art. 34, L.R. 4 febbraio 1997, n. 7."
+  },
+  {
+   "target": "legge.regionale.sardegna:2000-04-20;4",
+   "article": [
+    39,
+    0
+   ],
+   "why": "Repealed from the approval of the plans of l.r. 18/2006, art. 3, which no text dates.",
+   "note": "Articolo abrogato dall'art. 11, comma 1, lettera g), legge regionale 6 dicembre 2006, n. 18, a decorrere dalla data di approvazione dei relativi atti di programmazione ai sensi dell'art. 3 della medesima legge (ai sensi dell'art. 11, comma 2, della medesima legge)."
+  },
+  {
+   "target": "legge.regionale.marche:1992-08-05;34",
+   "article": [
+    5,
+    0
+   ],
+   "why": "L.r. 30 November 2023, n. 19, art. 33, comma 16: the delegations of comma 1 hold until the municipalities approve their new plans, which are due by 1 January 2028 (comma 4).",
+   "note": "L'art. 33, l.r. 30 novembre 2023, n. 19, stabilisce, in particolare ai commi 8, 12, 15, 16 e 29, che continuano ad applicarsi le disposizioni di questa legge, pur se abrogate dalla medesima l.r. 19/2023."
+  },
+  {
+   "target": "legge.regionale.marche:1992-08-05;34",
+   "article": [
+    6,
+    0
+   ],
+   "why": "L.r. 30 November 2023, n. 19, art. 33, comma 16: the delegations of the article hold until the municipalities approve their new plans, which are due by 1 January 2028 (comma 4).",
+   "note": "L'art. 33, l.r. 30 novembre 2023, n. 19, stabilisce, in particolare ai commi 8, 12, 15, 16 e 29, che continuano ad applicarsi le disposizioni di questa legge, pur se abrogate dalla medesima l.r. 19/2023."
+  },
+  {
+   "target": "legge.regionale.marche:1992-08-05;34",
+   "article": [
+    15,
+    0
+   ],
+   "why": "L.r. 30 November 2023, n. 19, art. 33, comma 12, letter a): the variants of comma 5 may still be made, with its procedure, until each municipality adopts its new plan, by 1 January 2028 at the latest.",
+   "note": "L'art. 33, l.r. 30 novembre 2023, n. 19, stabilisce, in particolare ai commi 8, 12, 15, 16 e 29, che continuano ad applicarsi le disposizioni di questa legge, pur se abrogate dalla medesima l.r. 19/2023."
+  },
+  {
+   "target": "legge.regionale.marche:1992-08-05;34",
+   "article": [
+    26,
+    0
+   ],
+   "why": "L.r. 30 November 2023, n. 19, art. 33, comma 12: variants for the national recovery plan (PNRR) and for the plans of the industrial areas may still be made with the procedures of the law, and this article is the procedure; it is not clear that the last day of the comma, 1 January 2028, is for them too.",
+   "note": "L'art. 33, l.r. 30 novembre 2023, n. 19, stabilisce, in particolare ai commi 8, 12, 15, 16 e 29, che continuano ad applicarsi le disposizioni di questa legge, pur se abrogate dalla medesima l.r. 19/2023."
+  },
+  {
+   "target": "legge.regionale.marche:1992-08-05;34",
+   "article": [
+    26,
+    2
+   ],
+   "why": "L.r. 30 November 2023, n. 19, art. 33, comma 12, letter a): the variants of the article may still be made, with its procedure, until each municipality adopts its new plan, by 1 January 2028 at the latest.",
+   "note": "L'art. 33, l.r. 30 novembre 2023, n. 19, stabilisce, in particolare ai commi 8, 12, 15, 16 e 29, che continuano ad applicarsi le disposizioni di questa legge, pur se abrogate dalla medesima l.r. 19/2023."
+  },
+  {
+   "target": "legge.regionale.marche:1992-08-05;34",
+   "article": [
+    26,
+    3
+   ],
+   "why": "L.r. 30 November 2023, n. 19, art. 33, comma 12, letter a): the variants of the article may still be made, with its procedure, until each municipality adopts its new plan, by 1 January 2028 at the latest.",
+   "note": "L'art. 33, l.r. 30 novembre 2023, n. 19, stabilisce, in particolare ai commi 8, 12, 15, 16 e 29, che continuano ad applicarsi le disposizioni di questa legge, pur se abrogate dalla medesima l.r. 19/2023."
+  },
+  {
+   "target": "legge.regionale.marche:1992-08-05;34",
+   "article": [
+    26,
+    4
+   ],
+   "why": "L.r. 30 November 2023, n. 19, art. 33, comma 12, letter a): the variants of the article may still be made, with its procedure, until each municipality adopts its new plan, by 1 January 2028 at the latest.",
+   "note": "L'art. 33, l.r. 30 novembre 2023, n. 19, stabilisce, in particolare ai commi 8, 12, 15, 16 e 29, che continuano ad applicarsi le disposizioni di questa legge, pur se abrogate dalla medesima l.r. 19/2023."
+  },
+  {
+   "target": "legge.regionale.marche:1992-08-05;34",
+   "article": [
+    30,
+    0
+   ],
+   "why": "L.r. 30 November 2023, n. 19, art. 33, comma 8: the provisions of the law on how a general plan is carried out go on applying to the plans in force until the new plan of each municipality, and the article is on the plans that carry it out.",
+   "note": "L'art. 33, l.r. 30 novembre 2023, n. 19, stabilisce, in particolare ai commi 8, 12, 15, 16 e 29, che continuano ad applicarsi le disposizioni di questa legge, pur se abrogate dalla medesima l.r. 19/2023."
+  }
+ ],
+ "kept_for": [
+  {
+   "target": "legge.regionale.piemonte:1997-08-08;51",
+   "citing": [
+    "legge.regionale.piemonte:1998-11-11;33",
+    "legge.regionale.piemonte:1998-12-01;39",
+    "legge.regionale.piemonte:2000-08-29;50",
+    "legge.regionale.piemonte:2001-01-07;1",
+    "legge.regionale.piemonte:2001-04-11;7",
+    "legge.regionale.piemonte:2002-08-05;20",
+    "legge.regionale.piemonte:2006-04-21;14",
+    "legge.regionale.piemonte:2007-03-26;5"
+   ],
+   "not": [
+    "regolamento.regionale.piemonte:2001-07-31;12"
+   ],
+   "why": "L.r. 28 July 2008, n. 23, art. 39, comma 2: \"Sono fatti salvi gli effetti giuridici conseguenti all'applicazione di leggi regionali che, a vario titolo, rinviano alle disposizioni dell'abrogata l.r. 51/1997\". The one under not is a regulation.",
+   "note": "La legge è stata abrogata dal comma 1 dell'articolo 39 della legge regionale 23 del 2008. Fino alla data di adozione dei provvedimenti di organizzazione di cui all'articolo 5, comma 1, lettere a), b), c) e d) della l.r. 23/2008 continua ad applicarsi la l.r. 51/1997, fatta eccezione per l'articolo 44, comma 2, lettera c), ultimo periodo."
+  },
+  {
+   "target": "legge.regionale.lazio:1977-11-28;46",
+   "citing": [
+    "legge.regionale.lazio:1982-09-22;43",
+    "legge.regionale.lazio:1983-01-29;8",
+    "legge.regionale.lazio:1983-01-29;10",
+    "legge.regionale.lazio:1983-07-23;54",
+    "legge.regionale.lazio:1983-09-19;66",
+    "legge.regionale.lazio:1984-01-13;2",
+    "legge.regionale.lazio:1984-07-17;41",
+    "legge.regionale.lazio:1985-06-17;94",
+    "legge.regionale.lazio:1986-10-22;47",
+    "legge.regionale.lazio:1987-02-13;15",
+    "legge.regionale.lazio:1987-02-23;21",
+    "legge.regionale.lazio:1988-06-24;38",
+    "legge.regionale.lazio:1988-08-26;50",
+    "legge.regionale.lazio:1988-09-09;56",
+    "legge.regionale.lazio:1988-11-10;66",
+    "legge.regionale.lazio:1988-12-02;79",
+    "legge.regionale.lazio:1989-06-26;41",
+    "legge.regionale.lazio:1989-08-08;55",
+    "legge.regionale.lazio:1990-06-07;70",
+    "legge.regionale.lazio:1994-09-12;45",
+    "legge.regionale.lazio:1996-06-20;22"
+   ],
+   "not": [
+    "legge.regionale.lazio:1985-05-20;74",
+    "legge.regionale.lazio:1986-04-11;17",
+    "legge.regionale.lazio:1987-03-30;29",
+    "legge.regionale.lazio:2001-11-30;30",
+    "legge.regionale.lazio:2019-12-27;28"
+   ],
+   "why": "L.r. 6 October 1997, n. 29, art. 47, comma 1, repeals the law \"fatto salvo quanto previsto all'articolo 39, comma 8\", and that comma keeps the provisions of the law that the laws that set up parks and reserves recall (\"sono fatte salve le disposizioni contenute nella l.r. 46/1977, espressamente richiamate nelle leggi stesse\") until those laws follow the new one. Of the laws that cite it, those under citing set up a park or a reserve, and those under not do not.",
+   "note": "Pubblicata sul BUR 20 dicembre 1977, n. 35 e abrogata dall'art. 47 della legge regionale 6 ottobre 1997, n. 29 (1)."
+  },
+  {
+   "target": "legge.regionale.marche:1992-08-05;34",
+   "citing": [
+    "legge.regionale.marche:2017-08-02;25"
+   ],
+   "not": [
+    "legge.regionale.marche:1994-04-28;15",
+    "legge.regionale.marche:1996-11-19;48",
+    "legge.regionale.marche:2003-12-10;21",
+    "legge.regionale.marche:2004-10-04;18",
+    "legge.regionale.marche:2004-10-29;23",
+    "legge.regionale.marche:2006-07-11;9",
+    "legge.regionale.marche:2008-06-17;14",
+    "legge.regionale.marche:2015-02-16;3",
+    "regolamento.regionale.marche:2016-03-07;1",
+    "legge.regionale.marche:2018-05-03;8",
+    "legge.regionale.marche:2020-07-30;35",
+    "legge.regionale.marche:2023-11-30;19"
+   ],
+   "why": "L.r. 30 November 2023, n. 19, art. 33, comma 29: for l.r. 25/2017 \"continuano ad applicarsi le disposizioni della l.r. 34/1992 richiamate dalla l.r. 25/2017, pur se abrogate da questa legge\".",
+   "note": "L'art. 33, l.r. 30 novembre 2023, n. 19, stabilisce, in particolare ai commi 8, 12, 15, 16 e 29, che continuano ad applicarsi le disposizioni di questa legge, pur se abrogate dalla medesima l.r. 19/2023."
   }
  ],
  "whole": [
@@ -854,6 +1538,11 @@
    "target": "legge.regionale.lazio:1998-02-19;7",
    "why": "L.r. Lazio 10/2007, art. 86, comma 1, letter d, repeals this law. The note stands on its articles, and not on the law.",
    "note": "Abrogata dall'articolo 86, comma 1, lettera d) della legge regionale 10 luglio 2007, n. 10"
+  },
+  {
+   "target": "regolamento.regionale.puglia:2015-01-23;1",
+   "why": "The source gives no note. L.r. 19 June 2018, n. 26, art. 11, comma 1, letter b), repeals the regulation from the publication of the guidelines of article 10: those of the resolution of the Giunta of 21 December 2018, n. 2433, published in the Region's bulletin of 12 February 2019, n. 17.",
+   "note": "Abrogato dalla l.r. 19 giugno 2018, n. 26, art. 11, comma 1, lettera b)"
   }
  ],
  "stands": [
@@ -2537,6 +3226,2798 @@
    ],
    "why": "L.r. Puglia 26/2026, art. 9, comma 1, letter f, repeals this comma.",
    "note": "Comma abrogato dall'art. 9, comma 1, lett. f) della l.r. 26/2026"
+  }
+ ],
+ "settled": [
+  {
+   "target": "legge.regionale.trentino.alto.adige:1993-01-04;1",
+   "clause": [
+    "legge.regionale.trentino.alto.adige:1998-10-23;10",
+    "art_19",
+    "c9"
+   ],
+   "why": "The exception is for commi 13 and 14 of article 35 of the law, not for the articles that are cited."
+  },
+  {
+   "clause": [
+    "legge.regionale.basilicata:1998-01-07;1",
+    "art_21",
+    "art_21__com_1"
+   ],
+   "why": "Article 19 keeps the law for the measures already taken under it (\"interventi conseguenti alla applicazione della L.R. 29.8.1985 n. 32\"): a transitional rule."
+  },
+  {
+   "clause": [
+    "legge.regionale.basilicata:2017-05-29;10",
+    "art_2",
+    "art_2__com_1"
+   ],
+   "why": "The legislature after that of 2017 began in 2019, and l.r. 5 August 2019, n. 13, artt. 5 and 6, repeals articles 13 and 14 from 1 January 2020."
+  },
+  {
+   "clause": [
+    "legge.regionale.basilicata:2019-12-30;29",
+    "art_2",
+    "art_2__com_3"
+   ],
+   "why": "The regulation is that of 10 February 2021, n. 1."
+  },
+  {
+   "clause": [
+    "legge.regionale.calabria:2008-07-18;24",
+    "art_15",
+    "art_15__com_1"
+   ],
+   "why": "The regulation is r.r. 1 September 2009, n. 13."
+  },
+  {
+   "target": "legge.regionale.calabria:2008-06-13;15",
+   "clause": [
+    "legge.regionale.calabria:2011-08-10;28",
+    "art_5",
+    "art_5__com_310"
+   ],
+   "why": "Annex B does not list the law. L.r. 27 December 2023, n. 62, art. 4, repeals its articles 17 and 19."
+  },
+  {
+   "clause": [
+    "legge.regionale.calabria:2012-12-27;67",
+    "art_2",
+    "art_2__com_6"
+   ],
+   "why": "L.r. 31 December 2015, n. 35, art. 24, comma 1, repeals the whole law."
+  },
+  {
+   "clause": [
+    "legge.regionale.calabria:2013-01-10;1",
+    "art_3",
+    "art_3__com_1"
+   ],
+   "why": "The words are on articles 14 to 23. Articles 4 and 5 were repealed on 2 May 2001 by art. 2 ter of l.r. 26 March 2001, n. 7."
+  },
+  {
+   "target": "legge.regionale.calabria:2003-06-26;8",
+   "clause": [
+    "legge.regionale.calabria:2013-05-16;24",
+    "art_23",
+    "art_23__com_1"
+   ],
+   "why": "The exception is article 20."
+  },
+  {
+   "target": "legge.regionale.calabria:1997-10-03;10",
+   "clause": [
+    "legge.regionale.calabria:2017-05-18;18",
+    "art_24",
+    "art_24__com_1"
+   ],
+   "why": "The exceptions are articles 6 to 29 and 57 to 60."
+  },
+  {
+   "clause": [
+    "legge.regionale.calabria:2020-09-17;16",
+    "art_18",
+    "art_18__com_2"
+   ],
+   "why": "The regulation of article 16 is r.r. 4 January 2021, n. 20 (of the series of 2020)."
+  },
+  {
+   "target": "legge.regionale.campania:1991-11-04;17",
+   "why": "The regulation is r.r. 23 November 2009, n. 16, published on 30 November 2009."
+  },
+  {
+   "target": "legge.regionale.campania:1996-11-18;25",
+   "why": "The note names the regulation: r.r. 15 December 2011, n. 12."
+  },
+  {
+   "clause": [
+    "legge.regionale.campania:2001-08-11;10",
+    "art_4",
+    "com_3"
+   ],
+   "why": "Comma 2 of the same article ends the payments on 31 December 2005."
+  },
+  {
+   "target": "legge.regionale.campania:2004-12-22;16",
+   "article": [
+    24,
+    0
+   ],
+   "why": "The note counts the days from the publication of the act that repeals."
+  },
+  {
+   "clause": [
+    "legge.regionale.campania:2004-12-22;16",
+    "art_49",
+    "com_3"
+   ],
+   "why": "Comma 2 of the same article repeals the article that is cited, at once."
+  },
+  {
+   "clause": [
+    "legge.regionale.campania:2004-12-22;16",
+    "art_49",
+    "com_4"
+   ],
+   "why": "The resolution is that of 11 May 2007, n. 834, named in r.r. 18 December 2009, n. 17, art. 5, comma 10."
+  },
+  {
+   "clause": [
+    "legge.regionale.campania:2005-12-05;21",
+    "text",
+    "com_p39"
+   ],
+   "why": "The repeal is of articles 19, 22, 23, 28, 29, 30 and 43 only, and those are the articles that are cited."
+  },
+  {
+   "clause": [
+    "legge.regionale.campania:2007-10-23;11",
+    "art_60",
+    "com_1"
+   ],
+   "why": "The regulation is r.r. 23 November 2009, n. 16, published on 30 November 2009. Articles 14 and 55 keep nothing without a last day."
+  },
+  {
+   "clause": [
+    "legge.regionale.campania:2008-11-06;15",
+    "art_20",
+    "com_1"
+   ],
+   "why": "The regulation is r.r. 28 December 2009, n. 18."
+  },
+  {
+   "clause": [
+    "legge.regionale.campania:2009-11-18;14",
+    "art_56",
+    "com_1"
+   ],
+   "why": "The regulations are r.r. 2 April 2010, n. 8 and n. 9."
+  },
+  {
+   "clause": [
+    "legge.regionale.campania:2011-03-15;4",
+    "art_3",
+    "com_14-quinquies"
+   ],
+   "why": "The words are of another rule, printed in the same comma. L.r. 4/2011, art. 1, comma 113, repeals the comma that is cited."
+  },
+  {
+   "clause": [
+    "legge.regionale.campania:2011-03-15;4",
+    "art_3",
+    "com_5"
+   ],
+   "why": "The words are of another rule, printed in the same comma. L.r. 4/2011, art. 1, comma 214, repeals the comma that is cited from 1 January 2012."
+  },
+  {
+   "clause": [
+    "legge.regionale.campania:2012-08-09;27",
+    "art_4",
+    "com_10"
+   ],
+   "why": "The day is that on which l.r. 1/2012 itself came into force."
+  },
+  {
+   "target": "legge.regionale.campania:1998-08-13;13",
+   "clause": [
+    "legge.regionale.campania:2014-08-07;16",
+    "art_1",
+    "com_169"
+   ],
+   "why": "The exceptions are article 4, comma 1, and the first words of article 5, comma 1."
+  },
+  {
+   "target": "legge.regionale.umbria:1979-04-24;17",
+   "clause": [
+    "legge.regionale.umbria:1989-06-12;17",
+    "art19",
+    "art19-com2"
+   ],
+   "why": "The repeal is of article 4 only, and that is the article that is cited."
+  },
+  {
+   "clause": [
+    "legge.regionale.umbria:2011-12-23;20",
+    "art1",
+    "art1-com1"
+   ],
+   "why": "Articles 1 to 4 of the law were repealed later, from 1 January 2018, by l.r. 28 December 2017, n. 18, art. 9, commi 1 and 4."
+  },
+  {
+   "target": "legge.regionale.umbria:2003-12-23;25",
+   "clause": [
+    "legge.regionale.umbria:2015-04-09;12",
+    "art225",
+    "art225-com1"
+   ],
+   "why": "The exception is article 5."
+  },
+  {
+   "clause": [
+    "legge.regionale.umbria:2017-12-28;18",
+    "art9",
+    "art9-com4"
+   ],
+   "why": "The functions passed on 1 January 2018 (comma 1 of the same article)."
+  },
+  {
+   "clause": [
+    "legge.regionale.umbria:2023-10-16;13",
+    "art28",
+    "art28-com6"
+   ],
+   "why": "The comma is on another repeal: comma 10 of the same article repeals the law at once."
+  },
+  {
+   "clause": [
+    "legge.regionale.umbria:2024-10-28;23",
+    "art84",
+    "art84-com1"
+   ],
+   "why": "Article 40 ended on 2 November 2024, the sixtieth day after the notice of the Ministry of Tourism in the Gazzetta Ufficiale, second part, of 3 September 2024, n. 103 (TX24ADA8917)."
+  },
+  {
+   "target": "legge.regionale.marche:1985-05-03;29",
+   "article": [
+    4,
+    0
+   ],
+   "why": "Article 18 of l.r. 13/1999 gives a day: 31 December 1999."
+  },
+  {
+   "target": "legge.regionale.marche:1995-01-16;12",
+   "why": "L.r. 18/2008, art. 23, keeps the law for a time: until 1 January 2010 at the latest."
+  },
+  {
+   "target": "legge.regionale.marche:2002-04-03;3",
+   "why": "L.r. 29/2014, art. 50, comma 9, keeps the law for the \"centri rurali di ristoro\" up to a last day."
+  },
+  {
+   "clause": [
+    "legge.regionale.marche:2005-12-16;35",
+    "art5",
+    "c3"
+   ],
+   "why": "The comma keeps another law, l.r. 34/1984, for the staff that was transferred."
+  },
+  {
+   "clause": [
+    "legge.regionale.marche:2008-07-01;18",
+    "art23",
+    "c24"
+   ],
+   "why": "The words are on the rules for the bodies that take over, not on the law."
+  },
+  {
+   "clause": [
+    "legge.regionale.marche:2016-04-26;9",
+    "art4",
+    "c3"
+   ],
+   "why": "The rule is for the sums paid up to 30 April 2016, to be spent within the tenth legislature."
+  },
+  {
+   "clause": [
+    "legge.regionale.marche:2023-11-30;19",
+    "art33",
+    "c31"
+   ],
+   "why": "The rule sends back to the other commi of the article: what 8, 12 and 16 keep until the new plans of the municipalities stands under provisions, and what 29 keeps for l.r. 25/2017 under kept_for."
+  },
+  {
+   "target": "legge.regionale.liguria:1982-03-04;11",
+   "why": "The note names the regulations: n. 2 of 30 January 2009, n. 3 of 13 March 2009, n. 3 of 23 February 2010 and n. 1 of 21 February 2011."
+  },
+  {
+   "clause": [
+    "legge.regionale.liguria:1986-07-25;16",
+    "art12",
+    "art12-cla1"
+   ],
+   "why": "The law goes on. Its article 12 was repealed by art. 4 of the same act."
+  },
+  {
+   "target": "legge.regionale.liguria:1991-07-17;10",
+   "why": "The note names the regulations: n. 2 of 30 January 2009, n. 3 of 13 March 2009, n. 3 of 23 February 2010 and n. 1 of 21 February 2011."
+  },
+  {
+   "target": "legge.regionale.liguria:1992-05-25;13",
+   "why": "The note names the regulations: n. 2 of 30 January 2009, n. 3 of 13 March 2009, n. 3 of 23 February 2010 and n. 1 of 21 February 2011."
+  },
+  {
+   "target": "legge.regionale.liguria:1993-12-15;58",
+   "why": "The note names the regulations: n. 2 of 30 January 2009, n. 3 of 13 March 2009, n. 3 of 23 February 2010 and n. 1 of 21 February 2011."
+  },
+  {
+   "clause": [
+    "legge.regionale.liguria:2000-01-07;2",
+    "art2",
+    "art2-cla3"
+   ],
+   "why": "A rule for the staff that is not enrolled, of an act that repeals nothing of the law. L.r. 27 December 2016, n. 33, art. 4, comma 12, repeals the whole law."
+  },
+  {
+   "clause": [
+    "legge.regionale.liguria:2003-05-09;13",
+    "art8",
+    "art8-cla1"
+   ],
+   "why": "The collective agreement is that of 31 March 1999."
+  },
+  {
+   "clause": [
+    "legge.regionale.liguria:2006-06-08;15",
+    "art59",
+    "art59-cla9"
+   ],
+   "why": "The comma keeps a resolution of the Council for the academic year 2005/2006, not the law."
+  },
+  {
+   "clause": [
+    "legge.regionale.liguria:2007-11-21;37",
+    "art21",
+    "art21-cla1"
+   ],
+   "why": "The note of article 12 names the measures that carry it out: the resolutions of 18 May 2012, n. 578, and of 30 November 2012, n. 1443."
+  },
+  {
+   "target": "legge.regionale.liguria:1994-04-12;19",
+   "clause": [
+    "legge.regionale.liguria:2009-05-11;18",
+    "art120",
+    "art120-cla1"
+   ],
+   "why": "The exception is article 15."
+  },
+  {
+   "clause": [
+    "legge.regionale.liguria:2009-11-25;56",
+    "art27",
+    "art27-cla3"
+   ],
+   "why": "The comma keeps the regulation of 4 July 1994, n. 2, for a time, not the law."
+  },
+  {
+   "clause": [
+    "legge.regionale.liguria:2011-04-12;6",
+    "art9",
+    "art9-cla1"
+   ],
+   "why": "L.r. 5 August 2014, n. 20, art. 4, names the company (I.R.E. S.p.A.) as one that the Region controls."
+  },
+  {
+   "clause": [
+    "legge.regionale.liguria:2011-12-27;37",
+    "art34",
+    "art34-cla1"
+   ],
+   "why": "The words give the reason of the repeal (\"anche a seguito del venir meno dei relativi finanziamenti\"), not an event."
+  },
+  {
+   "clause": [
+    "legge.regionale.liguria:2013-12-24;43",
+    "art50",
+    "art50-cla1"
+   ],
+   "why": "The comma repeals title IV of the law. L.r. 27 December 2016, n. 33, art. 4, comma 12, repeals the whole law."
+  },
+  {
+   "clause": [
+    "legge.regionale.liguria:2015-04-02;11",
+    "art82",
+    "art82-cla1"
+   ],
+   "why": "The day of the regulation is for the decree of the Minister of public works of 2 April 1968 only. Five of the laws that article 80 goes on applying until the new plans of the municipalities stand under conditional; for five others the notes point to l.r. 1 July 2024, n. 9, art. 2, which repeals the laws that are no longer applied (art. 1)."
+  },
+  {
+   "clause": [
+    "legge.regionale.liguria:2017-05-11;9",
+    "art20",
+    "art20-cla2"
+   ],
+   "why": "The notes of the articles name the measure: the resolution of 28 December 2017, n. 1188."
+  },
+  {
+   "clause": [
+    "legge.regionale.liguria:2024-02-06;1",
+    "art74",
+    "art74-cla4"
+   ],
+   "why": "The comma is on the measures adopted under the law. Article 75, comma 1, repeals the law at once."
+  },
+  {
+   "target": "legge.regionale.toscana:1980-04-30;36",
+   "why": "The plan is in force: l.r. 25 March 2015, n. 35, art. 57, comma 2, keeps it until the plan that follows it."
+  },
+  {
+   "target": "legge.regionale.toscana:1994-03-07;22",
+   "why": "The plan is in force: l.r. 25 March 2015, n. 35, art. 57, comma 2, keeps it until the plan that follows it."
+  },
+  {
+   "clause": [
+    "legge.regionale.toscana:1998-05-18;25",
+    "art32",
+    "art32-cla1"
+   ],
+   "why": "L.r. 29 December 2009, n. 87, art. 14, repeals the articles that were left, from the entry of the new company in the register of companies: l.r. 16 May 2018, n. 23, art. 7, pays for what the company does from 2018 on."
+  },
+  {
+   "clause": [
+    "legge.regionale.toscana:2001-04-24;19",
+    "art2",
+    "art2-cla1"
+   ],
+   "why": "The regulation is that of 17 July 2001, n. 31/R, which the note names."
+  },
+  {
+   "clause": [
+    "legge.regionale.toscana:2002-07-26;32",
+    "art33",
+    "art33-cla1"
+   ],
+   "why": "The regulation is that of 8 August 2003, n. 47/R."
+  },
+  {
+   "clause": [
+    "legge.regionale.toscana:2004-12-27;77",
+    "art34",
+    "art34-cla1"
+   ],
+   "why": "The regulation is that of 23 November 2005, n. 61/R."
+  },
+  {
+   "target": "legge.regionale.toscana:1971-12-30;2",
+   "clause": [
+    "legge.regionale.toscana:2005-02-18;31",
+    "art28",
+    "art28-cla1"
+   ],
+   "why": "The exceptions are articles 1, 2, 3, 4, 10, 16, 26, 30 and 31."
+  },
+  {
+   "target": "legge.regionale.toscana:1999-08-11;51",
+   "clause": [
+    "legge.regionale.toscana:2005-02-24;39",
+    "art42",
+    "art42-cla2"
+   ],
+   "why": "The exception is title II. The source marks the articles that are cited as repealed."
+  },
+  {
+   "clause": [
+    "legge.regionale.toscana:2008-10-22;53",
+    "art28",
+    "art28-cla2"
+   ],
+   "why": "The regulation is that of 7 October 2009, n. 55/R."
+  },
+  {
+   "target": "legge.regionale.toscana:2000-03-17;26",
+   "clause": [
+    "legge.regionale.toscana:2009-01-08;1",
+    "art74",
+    "art74-cla1"
+   ],
+   "why": "The law is named only in the title of l.r. 44/2003."
+  },
+  {
+   "clause": [
+    "legge.regionale.toscana:2009-08-05;51",
+    "art52",
+    "art52-cla1"
+   ],
+   "why": "The regulation is that of 24 December 2010, n. 61/R."
+  },
+  {
+   "clause": [
+    "legge.regionale.toscana:2009-12-29;87",
+    "art14",
+    "art14-cla1"
+   ],
+   "why": "The new company was at work: l.r. 16 May 2018, n. 23, art. 7, pays for what it does from 2018 on."
+  },
+  {
+   "clause": [
+    "legge.regionale.toscana:2010-02-25;21",
+    "art55",
+    "art55-cla1"
+   ],
+   "why": "The regulation is that of 6 June 2011, n. 22/R."
+  },
+  {
+   "clause": [
+    "legge.regionale.toscana:2010-02-25;21",
+    "art55",
+    "art55-cla2"
+   ],
+   "why": "The plan is that of the Council's resolution of 11 July 2012, n. 55."
+  },
+  {
+   "clause": [
+    "legge.regionale.toscana:2011-12-27;68",
+    "art112",
+    "art112-cla2"
+   ],
+   "why": "The comma keeps the acts already adopted and holds for the bodies that were being wound up: a transitional rule."
+  },
+  {
+   "clause": [
+    "legge.regionale.toscana:2012-12-27;80",
+    "art20",
+    "art20-cla2"
+   ],
+   "why": "The law is named only in the title of l.r. 39/2012."
+  },
+  {
+   "clause": [
+    "legge.regionale.toscana:2014-07-25;42",
+    "art3",
+    "art3-cla1"
+   ],
+   "why": "The law of Lazio is l.r. 29 December 2014, n. 14."
+  },
+  {
+   "clause": [
+    "legge.regionale.toscana:2015-03-19;30",
+    "art121",
+    "art121-cla1"
+   ],
+   "why": "The comma keeps two resolutions of the Giunta, not the law."
+  },
+  {
+   "clause": [
+    "legge.regionale.toscana:2017-04-05;17",
+    "art13",
+    "art13-cla1"
+   ],
+   "why": "The regulation is that of 23 March 2018, n. 14."
+  },
+  {
+   "clause": [
+    "legge.regionale.toscana:2022-12-29;44",
+    "art5",
+    "art5-cla2"
+   ],
+   "why": "The words are on the sums. Comma 4 of the same article repeals the article that is cited."
+  },
+  {
+   "target": "legge.regionale.emilia.romagna:1977-12-15;48",
+   "why": "The other law is that of Lombardia of 24 November 2000, n. 26."
+  },
+  {
+   "clause": [
+    "legge.regionale.emilia.romagna:2001-11-26;43",
+    "art65",
+    "art65-com1"
+   ],
+   "why": "The exceptions are for other laws of the list."
+  },
+  {
+   "target": "legge.regionale.emilia.romagna:1988-04-02;11",
+   "clause": [
+    "legge.regionale.emilia.romagna:2005-02-17;6",
+    "art71",
+    "art71-com2"
+   ],
+   "why": "The exceptions are articles 3 and 5."
+  },
+  {
+   "clause": [
+    "legge.regionale.emilia.romagna:2008-06-30;10",
+    "art34",
+    "art34-com1"
+   ],
+   "why": "What goes on is what no law repeals. The source marks the article that is cited as repealed."
+  },
+  {
+   "clause": [
+    "legge.regionale.emilia.romagna:2008-06-30;10",
+    "art34",
+    "art34-com2"
+   ],
+   "why": "What goes on is what no law repeals. The source marks the article that is cited as repealed."
+  },
+  {
+   "clause": [
+    "legge.regionale.emilia.romagna:2011-12-23;23",
+    "art26",
+    "art26-com1"
+   ],
+   "why": "What goes on is what is not expressly repealed. The source marks the articles that are cited as repealed."
+  },
+  {
+   "clause": [
+    "legge.regionale.emilia.romagna:2011-12-23;23",
+    "art26",
+    "art26-com2"
+   ],
+   "why": "What goes on is what is not expressly repealed. The source marks the articles that are cited as repealed."
+  },
+  {
+   "clause": [
+    "legge.regionale.emilia.romagna:2011-12-23;24",
+    "art40",
+    "art40-com1"
+   ],
+   "why": "The words are on the consortium of a reserve, not on the law."
+  },
+  {
+   "clause": [
+    "legge.regionale.emilia.romagna:2011-12-23;24",
+    "art40",
+    "art40-com4"
+   ],
+   "why": "Article 38 of the same act repeals the articles that are cited."
+  },
+  {
+   "clause": [
+    "legge.regionale.emilia.romagna:2013-12-20;28",
+    "art52",
+    "art52-com3"
+   ],
+   "why": "The words are part of the text put into article 12 of the law. The comma that is cited was repealed by l.r. 29 December 2020, n. 14, art. 20."
+  },
+  {
+   "clause": [
+    "legge.regionale.emilia.romagna:2019-05-30;4",
+    "art13",
+    "art13-com1"
+   ],
+   "why": "The day is that of the same act: the first day of the sixth month after it came into force."
+  },
+  {
+   "clause": [
+    "legge.regionale.emilia.romagna:2019-05-30;4",
+    "art7",
+    "art7-com7"
+   ],
+   "why": "The comma keeps another law, l.r. 6/1973."
+  },
+  {
+   "clause": [
+    "legge.regionale.emilia.romagna:2019-11-29;25",
+    "art3",
+    "art3-com1"
+   ],
+   "why": "The four laws are l.r. Emilia-Romagna 29 November 2019, n. 25, l.r. Lombardia 30 December 2019, n. 23, l.r. Piemonte 11 February 2020, n. 1, and l.r. Veneto 3 July 2020, n. 25."
+  },
+  {
+   "clause": [
+    "legge.regionale.emilia.romagna:2026-10-27;13",
+    "art75",
+    "art75-com1"
+   ],
+   "why": "The words are on other laws of the list."
+  },
+  {
+   "clause": [
+    "legge.regionale.puglia:1988-03-11;11",
+    "art_23",
+    "com_p1"
+   ],
+   "why": "The exception is article 1. L.r. 13 August 1998, n. 28, annex B, n. 1), repeals the whole law."
+  },
+  {
+   "clause": [
+    "legge.regionale.puglia:1990-05-04;22",
+    "art_30",
+    "com_1"
+   ],
+   "why": "Article 47, comma 2, of the same act repeals the article that is cited."
+  },
+  {
+   "clause": [
+    "legge.regionale.puglia:1990-05-04;22",
+    "art_47",
+    "com_1"
+   ],
+   "why": "Comma 2 of the same article repeals the article that is cited."
+  },
+  {
+   "target": "legge.regionale.puglia:1990-04-30;17",
+   "clause": [
+    "legge.regionale.puglia:1993-08-05;13",
+    "art_2",
+    "com_7"
+   ],
+   "why": "L.r. 19 June 1993, n. 9, art. 29, had already repealed the comma that is cited, from 1 July 1993."
+  },
+  {
+   "target": "legge.regionale.puglia:1997-02-04;7",
+   "clause": [
+    "legge.regionale.puglia:1997-02-04;7",
+    "art_34",
+    "com_2"
+   ],
+   "why": "The law is the repealing act itself."
+  },
+  {
+   "clause": [
+    "legge.regionale.puglia:2000-12-15;26",
+    "art_13",
+    "com_1"
+   ],
+   "why": "The exception is article 15. L.r. 11 December 2000, n. 23, art. 14, comma 1, repeals articles 15 and 16."
+  },
+  {
+   "clause": [
+    "legge.regionale.puglia:2001-11-16;28",
+    "art_115",
+    "com_1"
+   ],
+   "why": "The budget law for 2002 is l.r. 21 May 2002, n. 7."
+  },
+  {
+   "clause": [
+    "legge.regionale.puglia:2002-02-11;1",
+    "art_17",
+    "com_1"
+   ],
+   "why": "The director general of the agency was in office: l.r. 30 December 2011, n. 38, art. 23, makes that person the liquidator of the old tourist boards."
+  },
+  {
+   "clause": [
+    "legge.regionale.puglia:2004-01-07;1",
+    "art_59",
+    "com_8"
+   ],
+   "why": "The measure is the decree of the President of 22 February 2008, n. 161, which l.r. 4 January 2011, n. 1, artt. 4 and 6, applies."
+  },
+  {
+   "clause": [
+    "legge.regionale.puglia:2008-07-02;18",
+    "art_15",
+    "com_3"
+   ],
+   "why": "The note of the article gives the day: 15 November 2008."
+  },
+  {
+   "clause": [
+    "legge.regionale.puglia:2008-12-19;36",
+    "art_17",
+    "com_2"
+   ],
+   "why": "The comma is on other rules. Comma 1 of the same article repeals the law at once."
+  },
+  {
+   "clause": [
+    "legge.regionale.puglia:2011-12-30;38",
+    "art_7",
+    "com_32"
+   ],
+   "why": "The commi that were left ended on 31 December 2012."
+  },
+  {
+   "clause": [
+    "legge.regionale.puglia:2012-08-20;24",
+    "art_25",
+    "com_1"
+   ],
+   "why": "The words are on article 6 of another law, l.r. 36/2009."
+  },
+  {
+   "clause": [
+    "legge.regionale.puglia:2018-06-19;26",
+    "art_11",
+    "com_1"
+   ],
+   "why": "The guidelines are those of the resolution of the Giunta of 21 December 2018, n. 2433, published in the Region's bulletin of 12 February 2019, n. 17."
+  },
+  {
+   "clause": [
+    "legge.regionale.puglia:2022-11-08;26",
+    "art_16",
+    "com_1"
+   ],
+   "why": "Article 15, comma 2, keeps the regulations made under the old law for a time, not the law."
+  },
+  {
+   "target": "legge.regionale.lazio:1973-08-23;34",
+   "why": "The note gives the day of the plan: resolution of the Council of 1 December 1999, n. 591 (bulletin of 10 February 2000)."
+  },
+  {
+   "target": "legge.regionale.lazio:1974-09-19;62",
+   "why": "The note gives the day of the plan: resolution of the Council of 1 December 1999, n. 591 (bulletin of 10 February 2000)."
+  },
+  {
+   "target": "legge.regionale.lazio:1976-02-03;11",
+   "why": "The note gives the day of the plan: resolution of the Council of 1 December 1999, n. 591 (bulletin of 10 February 2000)."
+  },
+  {
+   "target": "legge.regionale.lazio:1979-01-30;9",
+   "why": "The director general was in office by 1 April 2005, the day of a decision that r.r. 13 November 2007, n. 13, art. 4, names."
+  },
+  {
+   "target": "legge.regionale.lazio:1983-06-16;40",
+   "why": "The note gives the day of the plan: resolution of the Council of 1 December 1999, n. 591 (bulletin of 10 February 2000)."
+  },
+  {
+   "clause": [
+    "legge.regionale.lazio:1995-05-02;17",
+    "art_33",
+    "com_4"
+   ],
+   "why": "The words are on the clauses of the concessions. Article 55 of the same act repeals the law at once."
+  },
+  {
+   "target": "legge.regionale.lazio:1995-05-02;19",
+   "why": "The words are on another law, whose text the note carries."
+  },
+  {
+   "clause": [
+    "legge.regionale.lazio:1999-06-07;7",
+    "art_19",
+    "com_1"
+   ],
+   "why": "Comma 2 of the same article repeals the articles that are cited, at once."
+  },
+  {
+   "clause": [
+    "legge.regionale.lazio:2002-02-18;6",
+    "art_43",
+    "com_1"
+   ],
+   "why": "The notes of the laws give the days: 1 October 2002 for the staff of the Giunta, whose regulation is r.r. 6 September 2002, n. 1, and 15 March 2003 for the staff of the Council."
+  },
+  {
+   "target": "legge.regionale.lazio:1980-06-06;52",
+   "clause": [
+    "legge.regionale.lazio:2003-03-03;4",
+    "art_23",
+    "com_1"
+   ],
+   "why": "The exceptions are articles 13 to 16."
+  },
+  {
+   "clause": [
+    "legge.regionale.lazio:2003-03-03;4",
+    "art_23",
+    "com_2"
+   ],
+   "why": "The regulation is r.r. 26 January 2007, n. 2."
+  },
+  {
+   "clause": [
+    "legge.regionale.lazio:2004-12-06;17",
+    "art_39",
+    "com_1"
+   ],
+   "why": "The regulation is r.r. 14 April 2005, n. 5."
+  },
+  {
+   "target": "legge.regionale.lazio:1984-09-17;53",
+   "clause": [
+    "legge.regionale.lazio:2007-08-06;13",
+    "art_59",
+    "com_1-bis"
+   ],
+   "why": "The note names the regulation of 24 October 2008 on its subject (n. 16, 17 or 19)."
+  },
+  {
+   "target": "legge.regionale.lazio:1997-05-29;18",
+   "clause": [
+    "legge.regionale.lazio:2007-08-06;13",
+    "art_59",
+    "com_1-bis"
+   ],
+   "why": "The note names the regulation of 24 October 2008 on its subject (n. 16, 17 or 19)."
+  },
+  {
+   "target": "legge.regionale.lazio:2000-01-27;10",
+   "clause": [
+    "legge.regionale.lazio:2007-08-06;13",
+    "art_59",
+    "com_1-bis"
+   ],
+   "why": "The note names the regulation of 24 October 2008 on its subject (n. 16, 17 or 19)."
+  },
+  {
+   "target": "legge.regionale.lazio:1997-05-22;11",
+   "clause": [
+    "legge.regionale.lazio:2007-08-06;13",
+    "art_59",
+    "com_1-bis"
+   ],
+   "why": "The clause lists article 23 of the law. The article that is cited was repealed in 2002 and 2003, as its note says."
+  },
+  {
+   "clause": [
+    "legge.regionale.lazio:2008-02-01;1",
+    "art_9",
+    "com_2"
+   ],
+   "why": "The note of article 8, comma 7, lists the regulations: they are of 2008."
+  },
+  {
+   "clause": [
+    "legge.regionale.lazio:2011-08-13;12",
+    "art_1",
+    "com_122"
+   ],
+   "why": "The clause lists article 11 of the law, and gives a last day: 30 June 2012."
+  },
+  {
+   "clause": [
+    "legge.regionale.lazio:2013-12-13;10",
+    "art_4",
+    "com_6"
+   ],
+   "why": "The clause lists articles 49 and 52 of l.r. 11/1997 and article 28 of l.r. 10/2001. The articles that are cited were repealed in 2002 and 2003, as their notes say."
+  },
+  {
+   "clause": [
+    "legge.regionale.lazio:2014-02-26;2",
+    "art_37",
+    "com_1"
+   ],
+   "why": "The regulation is r.r. 10 November 2014, n. 25."
+  },
+  {
+   "clause": [
+    "legge.regionale.lazio:2014-07-14;7",
+    "art_2",
+    "com_118"
+   ],
+   "why": "The note names the regulation: 30 April 2015, n. 4."
+  },
+  {
+   "clause": [
+    "legge.regionale.lazio:2014-07-14;7",
+    "art_2",
+    "com_32"
+   ],
+   "why": "The words are on the provisions of letter e). Letters a), c) and d) repeal the articles that are cited, at once."
+  },
+  {
+   "clause": [
+    "legge.regionale.lazio:2015-03-16;4",
+    "art_10",
+    "com_3"
+   ],
+   "why": "The yearly programme that the repeal of articles 42 and 42 bis waits for was approved: the note on article 8, comma 1, names the resolutions of the Giunta of 19 July 2016, n. 413 (bulletin of 9 August 2016, n. 63), and of 24 October 2017, n. 670 (bulletin of 7 November 2017, n. 89)."
+  },
+  {
+   "clause": [
+    "legge.regionale.lazio:2015-03-16;4",
+    "art_11",
+    "com_2"
+   ],
+   "why": "The yearly programme that the repeal of articles 42 and 42 bis waits for was approved: the note on article 8, comma 1, names the resolutions of the Giunta of 19 July 2016, n. 413 (bulletin of 9 August 2016, n. 63), and of 24 October 2017, n. 670 (bulletin of 7 November 2017, n. 89)."
+  },
+  {
+   "target": "legge.regionale.lazio:2001-05-10;10",
+   "clause": [
+    "legge.regionale.lazio:2018-10-22;7",
+    "art_28",
+    "com_5"
+   ],
+   "why": "The clause lists article 160 of the law. The article that is cited was repealed in 2002 and 2003, as its note says."
+  },
+  {
+   "clause": [
+    "legge.regionale.lazio:2024-03-25;4",
+    "art_9",
+    "com_5"
+   ],
+   "why": "The liquidators are appointed: the Region's list of the acts of its President for 2025 has decrees of appointment under article 9, comma 3, from June to September 2025, and l.r. 30 September 2026, n. 22, art. 32, speaks of \"comunità montane in liquidazione\"."
+  },
+  {
+   "target": "legge.regionale.piemonte:1982-08-23;20",
+   "why": "The transitional period of l.r. 62/1995, art. 47, is over: l.r. 8 January 2004, n. 1, art. 65, repeals l.r. 62/1995."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:1984-03-21;18",
+    "art33",
+    "art33-com2"
+   ],
+   "why": "L.r. 13/2005, art. 2, comma 1, repeals the whole law again."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:1995-01-18;8",
+    "art43",
+    "art43-com1"
+   ],
+   "why": "The rule held until 31 December 1996, and for the accounts of 1996."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:2005-07-04;8",
+    "art1",
+    "art1-com1"
+   ],
+   "why": "The committee had ended before the act that repeals."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:2007-08-06;18",
+    "art25",
+    "art25-com2"
+   ],
+   "why": "The resolution is that of the health plan 2007-2010, which l.r. 1 June 2010, n. 14, art. 12, names."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:2007-08-06;18",
+    "art25",
+    "art25-com3"
+   ],
+   "why": "Later acts name the health units that the resolutions set up: r.r. 23 July 2012, n. 6, and l.r. 15/2015."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:2009-10-26;24",
+    "art17",
+    "art17-com1"
+   ],
+   "why": "The note names the decree: 8 June 2010, n. 43."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:2010-02-18;6",
+    "art24",
+    "art24-com1"
+   ],
+   "why": "The note names the regulation: r.r. 11/2012, published on 6 December 2012."
+  },
+  {
+   "target": "legge.regionale.piemonte:1972-10-13;10",
+   "clause": [
+    "legge.regionale.piemonte:2012-12-27;16",
+    "art2",
+    "art2-com2"
+   ],
+   "why": "The comma is on the allowance for life. Article 12, commi 1 and 3, of the same act repeals the two articles at once."
+  },
+  {
+   "target": "legge.regionale.piemonte:2001-09-03;24",
+   "clause": [
+    "legge.regionale.piemonte:2012-12-27;16",
+    "art2",
+    "art2-com2"
+   ],
+   "why": "The comma is on the allowance for life. Article 12, commi 1 and 3, of the same act repeals the two articles at once."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:2016-11-17;23",
+    "art44",
+    "art44-com1"
+   ],
+   "why": "The note gives the day for article 5, the exception: 20 October 2017."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:2017-08-03;13",
+    "art28",
+    "art28-com1"
+   ],
+   "why": "Comma 3 of the same article repeals what was left, from 14 June 2018, as the note says."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:2017-08-03;13",
+    "art28",
+    "art28-com3"
+   ],
+   "why": "The note gives the day of the regulation: 14 June 2018."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:2018-01-10;1",
+    "art37",
+    "art37-com1"
+   ],
+   "why": "The two articles that were left ended on 1 January 2019."
+  },
+  {
+   "target": "legge.regionale.piemonte:1998-08-03;20",
+   "clause": [
+    "legge.regionale.piemonte:2019-01-22;1",
+    "art110",
+    "art110-com1"
+   ],
+   "why": "The exceptions are articles 3, 6, 7 and 21, comma 2."
+  },
+  {
+   "target": "legge.regionale.piemonte:1980-05-12;37",
+   "clause": [
+    "legge.regionale.piemonte:2019-01-22;1",
+    "art110",
+    "art110-com1"
+   ],
+   "why": "The words are on other laws of the list. The note names the measure that ended the law: the resolution of 15 January 2021, n. 24-2775."
+  },
+  {
+   "target": "legge.regionale.piemonte:2015-02-23;2",
+   "clause": [
+    "legge.regionale.piemonte:2019-01-22;1",
+    "art110",
+    "art110-com1"
+   ],
+   "why": "The words are on other laws of the list. The note says that the law is repealed for good."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:2019-01-22;1",
+    "art110",
+    "art110-com2"
+   ],
+   "why": "Comma 1 of the same article, letter cc), repeals the article that is cited, at once."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:2019-01-22;1",
+    "art110",
+    "art110-com6"
+   ],
+   "why": "The comma is on a regulation made under the law. The note says that the law is repealed for good."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:2019-01-22;1",
+    "art110",
+    "art110-com7"
+   ],
+   "why": "The note names the measure: the resolution of 15 January 2021, n. 24-2775."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:2019-01-22;1",
+    "art110",
+    "art110-com9"
+   ],
+   "why": "The comma is on another law. The note of this one names the measure that ended it: the resolution of 15 January 2021, n. 24-2775."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:2019-02-22;5",
+    "art27",
+    "art27-com1"
+   ],
+   "why": "Comma 2 of the same article repeals what was left, from 13 January 2023, as the note says."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:2019-02-22;5",
+    "art27",
+    "art27-com2"
+   ],
+   "why": "The note gives the day of the regulation: 13 January 2023."
+  },
+  {
+   "target": "legge.regionale.sardegna:1949-06-27;2",
+   "why": "The fifteenth legislature began on 20 March 2014 (note on article 2 of l.r. 2/1949)."
+  },
+  {
+   "target": "legge.regionale.sardegna:1949-12-07;6",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1949-12-12;8",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1950-11-28;65",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1953-03-05;2",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1956-03-15;9",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1956-03-21;7",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1961-03-23;5",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1961-11-29;14",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1962-07-11;7",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1962-07-13;9",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1963-07-03;10",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1964-11-27;19",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1965-03-25;3",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1965-04-09;11",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1968-05-08;24",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1968-05-16;28",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1968-05-16;29",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1969-05-28;26",
+   "why": "What goes on is only for the relations and the commitments of spending that came about while the law was in force (l.r. 24/2016, art. 4, comma 5): a transitional rule."
+  },
+  {
+   "target": "legge.regionale.sardegna:1950-08-09;45",
+   "why": "The note counts 100 days from the day on which l.r. 4/1988 came into force."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:1971-08-24;23",
+    "_art_definitions",
+    "_art_definitions__para_1"
+   ],
+   "why": "The exception is for articles 1 and 11 of another law, l.r. 2/1971."
+  },
+  {
+   "target": "legge.regionale.sardegna:1975-06-03;26",
+   "why": "The mountain communities ended with the repeal, and l.r. 21 January 2014, n. 7, art. 1, comma 27, speaks of the staff \"delle soppresse comunità montane\"."
+  },
+  {
+   "target": "legge.regionale.sardegna:1977-08-12;35",
+   "why": "The mountain communities ended with the repeal, and l.r. 21 January 2014, n. 7, art. 1, comma 27, speaks of the staff \"delle soppresse comunità montane\"."
+  },
+  {
+   "target": "legge.regionale.sardegna:1978-08-17;52",
+   "why": "The mountain communities ended with the repeal, and l.r. 21 January 2014, n. 7, art. 1, comma 27, speaks of the staff \"delle soppresse comunità montane\"."
+  },
+  {
+   "target": "legge.regionale.sardegna:1980-08-21;23",
+   "why": "The mountain communities ended with the repeal, and l.r. 21 January 2014, n. 7, art. 1, comma 27, speaks of the staff \"delle soppresse comunità montane\"."
+  },
+  {
+   "target": "legge.regionale.sardegna:1980-09-02;44",
+   "why": "The mountain communities ended with the repeal, and l.r. 21 January 2014, n. 7, art. 1, comma 27, speaks of the staff \"delle soppresse comunità montane\"."
+  },
+  {
+   "target": "legge.regionale.sardegna:1983-08-11;21",
+   "why": "The mountain communities ended with the repeal, and l.r. 21 January 2014, n. 7, art. 1, comma 27, speaks of the staff \"delle soppresse comunità montane\"."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:1980-01-25;2",
+    "_bill__akn_article_rw8VJ5",
+    "_bill__akn_article_rw8VJ5_UV9j5d"
+   ],
+   "why": "The repeal has a day, 1 January 1980. Later laws kept the effects of the law for the campaigns of single years, the last until 31 December 1986 (l.r. 13/1986, art. 29)."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:1984-06-25;33",
+    "art_10",
+    "art_10__com_2"
+   ],
+   "why": "The words are on the term for an agreement. The last sentence of the comma repeals article 26 at once."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:1985-12-17;30",
+    "_art_3",
+    "_art_3_Og31Ci"
+   ],
+   "why": "The comma is on the money. Article 14 of the same law repeals the law that is cited, at once."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:1989-06-09;36",
+    "art_32",
+    "art_32__com_2"
+   ],
+   "why": "The same article repeals the whole law from 1 January 1990."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:1989-12-22;45",
+    "_bill__akn_article_McFwej",
+    "_bill__akn_article_McFwej-par1"
+   ],
+   "why": "What stays in force are the studies adopted under the law, not the law."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:1992-08-27;17",
+    "art_15",
+    "art_15__com_5"
+   ],
+   "why": "The exception is article 44 of title VI. Articles 16 and 20 are of other titles, which article 14 of the same law repeals from 1 January 1993."
+  },
+  {
+   "target": "legge.regionale.sardegna:1995-12-18;37",
+   "why": "The fifteenth legislature began on 20 March 2014 (note on article 2 of l.r. 2/1949)."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:1998-11-13;31",
+    "__akn_article_1XqIVl",
+    "__akn_article_1XqIVl_zXuLE1"
+   ],
+   "why": "The comma repeals nothing: it is on who acts for a head of service."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:1998-11-13;31",
+    "__akn_article_d9rqYo",
+    "__akn_article_d9rqYo_BCqbBr"
+   ],
+   "why": "The decree of comma 4 is that of the President of the Regional Government of 13 January 2000, n. 4, in force from 15 March 2000 (note on article 2 of l.r. 26/1985). The first collective contract of comma 2 is of 15 May 2001 (note on article 25 of l.r. 51/1978). Comma 1 repeals at once."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:1998-11-13;31",
+    "__akn_article_d9rqYo",
+    "__akn_article_d9rqYo_WDEIJH"
+   ],
+   "why": "The exception is article 4."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:2005-12-05;20",
+    "_bill__akn_article_KDCUkj",
+    "_bill__akn_article_KDCUkj-par1"
+   ],
+   "why": "The Agency worked from 2006 to 2016: l.r. 17 May 2016, n. 9, art. 40, gives its tasks and its staff to another body."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:2006-05-11;4",
+    "_bill__akn_article_qaJ32i",
+    "_bill__akn_article_qaJ32i_O7ftTM"
+   ],
+   "why": "The words are on the staff in service before l.r. 31/1998, not on a repeal of its article 28."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:2006-08-02;11",
+    "_bill__akn_article_gQVcs2",
+    "_bill__akn_article_gQVcs2_2VkpUV"
+   ],
+   "why": "Article 69 gives the days, by subject: the budget by functions from 1 January 2007; the programme of development and the yearly planning document from the first programme that the Council approves, and that of 2014-2019 was approved by 26 May 2015 (resolution of the Giunta of that day, n. 25/14). The other days are on economic accounting and on the treasury agreement, which no article that is cited rules. Article 70, comma 9, keeps article 65 of l.r. 11/1983 (under provisions)."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:2006-08-08;13",
+    "_bill__akn_article_8gP8WL",
+    "_bill__akn_article_8gP8WL-par1"
+   ],
+   "why": "The finance law for 2007 is l.r. 29 May 2007, n. 2, in force from 31 May 2007 (note on l.r. 8/1953)."
+  },
+  {
+   "target": "legge.regionale.sardegna:2003-04-29;3",
+   "clause": [
+    "legge.regionale.sardegna:2006-12-06;18",
+    "_art_definitions",
+    "_art_definitions_pfNtqI"
+   ],
+   "why": "The comma does not repeal article 6 of the law, but article 13."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:2007-08-07;5",
+    "_bill__akn_article_r5EpVI",
+    "_bill__akn_article_r5EpVI_mgVSml"
+   ],
+   "why": "The exceptions are rules of two other laws: l.r. 24/1999, art. 7, and l.r. 23/2005, art. 38."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:2009-08-07;3",
+    "_bill__akn_article_304LFV",
+    "_bill__akn_article_304LFV_ArANEY"
+   ],
+   "why": "The words are on the penalty for vineyards planted without a right."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:2011-12-22;27",
+    "_bill__akn_article_TpXahO",
+    "_bill__akn_article_TpXahO-par1"
+   ],
+   "why": "What is kept is article 4, for article 7 of the same law."
+  },
+  {
+   "target": "legge.regionale.sardegna:2012-06-13;12",
+   "article": [
+    6,
+    0
+   ],
+   "why": "The fifteenth legislature began on 20 March 2014 (note on article 2 of l.r. 2/1949)."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:2016-04-27;8",
+    "_bill__akn_article_dTkSkN",
+    "_bill__akn_article_dTkSkN-par1"
+   ],
+   "why": "The exceptions are articles 7 and 16."
+  },
+  {
+   "clause": [
+    "legge.regionale.sardegna:2025-09-11;24",
+    "_bill__akn_article_DpavBB",
+    "_bill__akn_article_DpavBB__com_25"
+   ],
+   "why": "The comma repeals nothing: it is on the money that the State pays to the municipalities."
+  },
+  {
+   "clause": [
+    "decreto.presidente.provincia.provincia.trento:2008-04-14;14-121/Leg",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The words are in the title of an exception: title V of the decree. The source marks its article 12 as repealed."
+  },
+  {
+   "clause": [
+    "decreto.presidente.provincia.provincia.trento:2008-10-01;42-149/Leg",
+    "2008-11-19-10-40-46",
+    "c1"
+   ],
+   "why": "What goes on is only for the school year 2008-2009."
+  },
+  {
+   "clause": [
+    "decreto.presidente.provincia.provincia.trento:2008-10-01;42-149/Leg",
+    "2008-11-19-10-40-47",
+    "c2"
+   ],
+   "why": "What goes on is a resolution of the Government of the Province (30 July 2004, n. 1776), not one of these laws."
+  },
+  {
+   "clause": [
+    "decreto.presidente.provincia.provincia.trento:2009-10-26;23-25/Leg",
+    "2009-12-15-11-01-48",
+    "c2"
+   ],
+   "why": "The day is 1 January 2010."
+  },
+  {
+   "clause": [
+    "decreto.presidente.provincia.provincia.trento:2009-10-26;23-25/Leg",
+    "2009-12-15-11-01-48",
+    "c3"
+   ],
+   "why": "The day is 1 January 2010."
+  },
+  {
+   "clause": [
+    "decreto.presidente.provincia.provincia.trento:2012-12-20;25-100/Leg",
+    "2012-12-21-12-48-18",
+    "c5"
+   ],
+   "why": "Articles 2 to 7 are repealed at once. The words are on article 15 bis."
+  },
+  {
+   "clause": [
+    "decreto.presidente.provincia.provincia.trento:2013-01-18;1-103/Leg",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The exception is articles 14, 15, 17, 21, comma 2, and annex D of the decree of 1992. The laws of the Province are only named in titles."
+  },
+  {
+   "clause": [
+    "decreto.presidente.provincia.provincia.trento:2013-10-08;27-129/Leg",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The annex is a list of data that the Province handles. It repeals nothing."
+  },
+  {
+   "clause": [
+    "decreto.presidente.provincia.provincia.trento:2013-10-08;27-129/Leg",
+    "allegato-b_art_1",
+    "c1"
+   ],
+   "why": "The annex is a list of data that the Province handles. It repeals nothing."
+  },
+  {
+   "clause": [
+    "decreto.presidente.provincia.provincia.trento:2015-02-05;1-15/Leg",
+    "2015-02-06-10-33-31",
+    "c1"
+   ],
+   "why": "The comma repeals a chapter of a regulation (d.p.g.p. 22 May 1991, n. 10-40/Leg), not the law."
+  },
+  {
+   "clause": [
+    "decreto.presidente.provincia.provincia.trento:2017-09-27;16-69/Leg",
+    "2017-10-02-11-57-54",
+    "c1"
+   ],
+   "why": "The comma names article 8 and article 25, comma 1, letter g), of the law, not article 4."
+  },
+  {
+   "clause": [
+    "decreto.presidente.provincia.provincia.trento:2018-04-09;3-78/Leg",
+    "2018-04-17-16-48-55~14",
+    "c2"
+   ],
+   "why": "The day is 1 July 2018. The exceptions are comma 5 bis of article 38 and article 47."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1988-02-18;6",
+   "article": [
+    4,
+    2
+   ],
+   "why": "The exceptions are articles 3 bis, 4 ter and 4 quinquies."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1988-02-18;6",
+   "article": [
+    7,
+    0
+   ],
+   "why": "The exceptions are articles 3 bis, 4 ter and 4 quinquies."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1988-08-22;27",
+   "article": [
+    2,
+    0
+   ],
+   "why": "The exception is article 13."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1988-08-22;27",
+   "article": [
+    7,
+    2
+   ],
+   "why": "The exception is article 13."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1988-08-22;27",
+   "article": [
+    9,
+    0
+   ],
+   "why": "The exception is article 13."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1988-08-22;27",
+   "article": [
+    11,
+    0
+   ],
+   "why": "The exception is article 13."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1988-08-22;27",
+   "article": [
+    14,
+    0
+   ],
+   "why": "The exception is article 13."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:1990-02-23;6",
+    "2000-07-06-14-49-42",
+    "c1"
+   ],
+   "why": "What is kept are rules of two other laws."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:1993-07-09;16",
+    "2000-08-09-14-01-49",
+    "c1"
+   ],
+   "why": "The repeal comes at the latest on 31 December 1995 (article 46, comma 5, of the same law)."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:1993-07-09;16",
+    "2000-08-09-14-01-49",
+    "c2"
+   ],
+   "why": "The repeal comes at the latest on 31 December 1995 (article 46, comma 5, of the same law)."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:1993-07-09;16",
+    "2000-08-09-14-01-49",
+    "c3"
+   ],
+   "why": "The repeal comes at the latest on 31 December 1995 (article 46, comma 5, of the same law). The comma is on commitments already taken."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:1993-09-10;26",
+    "2000-08-09-14-04-05",
+    "c1"
+   ],
+   "why": "The regulation is d.p.g.p. 30 September 1994, n. 12-10/Leg, published on 3 January 1995."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:1996-07-08;4",
+    "2000-07-21-12-05-22",
+    "c1"
+   ],
+   "why": "The exception, articles 11, 12 and 13, was repealed by l.p. 19 February 2002, n. 1, art. 6 (note on the law)."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:1997-04-03;7",
+    "2000-07-06-15-14-26",
+    "c3"
+   ],
+   "why": "The comma is a general rule on powers. Article 70 of the same law repeals the articles that are cited, at once."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:1998-02-23;3",
+    "2000-07-21-11-05-20",
+    "c1"
+   ],
+   "why": "The account for 1999 was approved with l.p. 5 November 2001, n. 8."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:1998-02-23;3",
+    "2000-07-21-11-05-20",
+    "c2"
+   ],
+   "why": "The account for 1999 was approved with l.p. 5 November 2001, n. 8."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:1998-09-11;10",
+    "2000-07-21-11-09-18",
+    "c2"
+   ],
+   "why": "The exceptions are articles 18, 21 and 24 to 33."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1974-09-30;26",
+   "clause": [
+    "legge.provinciale.provincia.trento:1998-11-13;15",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The articles that the annex leaves were repealed later: articles 2 and 3 by l.p. 29 December 2006, n. 11, annex C, and article 6 by l.p. 27 December 2010, n. 27, annex A."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1978-12-05;53",
+   "clause": [
+    "legge.provinciale.provincia.trento:1998-11-13;15",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The articles that the annex leaves had been repealed by l.p. 3 April 1981, n. 4, art. 85."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:1998-11-23;17",
+    "2000-07-21-13-26-22",
+    "c2"
+   ],
+   "why": "The regulation is d.p.p. 1 October 2002, n. 26-116/Leg. The opinion of the European Commission is in the bulletin of 12 November 2002, n. 47 (note on the article)."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:1999-08-27;3",
+    "2000-07-21-11-12-40",
+    "c3"
+   ],
+   "why": "The regulation is d.p.g.p. 5 June 2000, n. 9-27/Leg, published on 18 July 2000."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    1,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    2,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    3,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    4,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    5,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    7,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    8,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    9,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    11,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    12,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    13,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    14,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    15,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    16,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    17,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    19,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    20,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    21,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    24,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    24,
+    4
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    24,
+    5
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    24,
+    6
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    24,
+    8
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    24,
+    12
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    25,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    29,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    32,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    34,
+    2
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    34,
+    3
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    34,
+    4
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    34,
+    6
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    35,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1999-12-13;6",
+   "article": [
+    40,
+    0
+   ],
+   "why": "The exceptions are articles 11 ter, 15 bis, 23, 23 bis, 23 ter, 33, 34, 34 ter 1, 38 bis and 41."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2000-03-20;3",
+    "2001-03-16-15-27-18",
+    "c1"
+   ],
+   "why": "The comma repeals article 22 of l.p. 27 August 1999, n. 3, not this law."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2001-03-22;3",
+    "2002-01-29-11-28-37",
+    "c2"
+   ],
+   "why": "The comma repeals articles 10 and 11 of the law, not article 14."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2001-12-19;10",
+    "2002-03-20-09-34-50",
+    "c1"
+   ],
+   "why": "The regulation is d.p.p. 13 March 2003, n. 5-126/Leg, published on 29 April 2003. The article that is left, 18, was repealed by l.p. 28 March 2003, n. 4, art. 62 (note on the law)."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2002-03-12;4",
+    "2002-04-22-15-42-20",
+    "c1"
+   ],
+   "why": "The resolution is of 1 August 2003, n. 1891, in the bulletin of 19 August 2003, n. 33 (note on article 8). The repeal comes 180 days later."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2002-08-01;11",
+    "2024-09-11-10-12-18",
+    "c3"
+   ],
+   "why": "The resolution is of 28 December 2007, n. 3137, in the bulletin of 1 April 2008, n. 14 (note on article 3)."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2003-02-17;1",
+    "2003-02-25-14-21-13",
+    "c1"
+   ],
+   "why": "The exception, articles 47 to 50, 52 and 53, is of another law, l.p. 14 February 1992, n. 11."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2003-03-28;4",
+    "2003-04-02-13-53-50",
+    "c1"
+   ],
+   "why": "The notices of article 64, comma 1, were given: decision of the European Commission of 6 November 2003, n. AGR29777, in the bulletin of 9 December 2003, n. 49, and of 27 May 2004, n. 217/03, in the bulletin of 24 August 2004, n. 34 (note on article 64)."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2004-05-12;4",
+    "2005-02-16-10-21-19",
+    "c13"
+   ],
+   "why": "What goes on is only for the budgets of 2004."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2004-06-17;6",
+    "2004-06-28-09-37-10",
+    "c3"
+   ],
+   "why": "The regulation is d.p.p. 12 October 2007, n. 22-102/Leg, whose article 57 names the article (note on it)."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2005-03-11;3",
+    "2005-03-17-09-22-43",
+    "c8"
+   ],
+   "why": "The regulation is d.p.p. 17 September 2008, n. 38-145/Leg, published on 21 October 2008."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2005-03-11;3",
+    "2005-03-17-09-23-02",
+    "c4"
+   ],
+   "why": "The regulation is d.p.p. 27 February 2007, n. 3-83/Leg, published on 10 April 2007."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2005-11-07;15",
+    "2005-11-10-11-45-11",
+    "c17"
+   ],
+   "why": "Comma 5 of the article goes on only for what this comma says, the withdrawal of a home under the first rules of the new law. The references that are published are in other laws."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2005-11-07;15",
+    "2005-11-10-11-45-14",
+    "c1"
+   ],
+   "why": "The regulation is d.p.p. 18 October 2006, n. 18-71/Leg, published on 7 November 2006."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2005-11-07;15",
+    "2005-11-10-11-45-14",
+    "c2"
+   ],
+   "why": "The comma is on what comma 1 does not repeal. For comma 1: d.p.p. 18 October 2006, n. 18-71/Leg."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1986-09-01;26",
+   "clause": [
+    "legge.provinciale.provincia.trento:2005-12-29;20",
+    "allegato-d_art_1",
+    "c1"
+   ],
+   "why": "The article that the annex leaves, 10, was repealed by l.p. 29 December 2016, n. 19, annex A (note on the law)."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1987-09-03;22",
+   "clause": [
+    "legge.provinciale.provincia.trento:2005-12-29;20",
+    "allegato-d_art_1",
+    "c1"
+   ],
+   "why": "The exception is article 6."
+  },
+  {
+   "target": "legge.regionale.trentino.alto.adige:1975-12-29;14",
+   "clause": [
+    "legge.provinciale.provincia.trento:2005-12-29;20",
+    "allegato-d_art_1",
+    "c1"
+   ],
+   "why": "The annex repeals this law with no exception."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2006-06-16;3",
+    "2006-06-21-11-03-28",
+    "c1"
+   ],
+   "why": "The article is on the agencies of the Province. It repeals nothing."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2006-06-16;3",
+    "2006-06-21-11-03-29",
+    "c14"
+   ],
+   "why": "The comma is on companies that the Province owns with others. It repeals nothing."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2006-06-16;3",
+    "2006-06-21-11-03-38",
+    "c2"
+   ],
+   "why": "The decree is d.p.p. 31 October 2006, n. 19-72/Leg, published on 19 December 2006."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2006-06-16;3",
+    "2006-06-21-11-03-38",
+    "c3"
+   ],
+   "why": "The comma is on annexes A and C of the law. Its articles are in comma 2, whose decree is d.p.p. 31 October 2006, n. 19-72/Leg."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2006-08-07;5",
+    "2006-09-18-16-38-27",
+    "c1"
+   ],
+   "why": "The article repeals what annex A lists at once. What it leaves to a regulation came later: d.p.p. 1 October 2008, n. 42-149/Leg, art. 39, for the chapter of l.p. 9 November 1990, n. 29, that holds article 14, and l.p. 28 December 2009, n. 19, art. 67, for the last articles of l.p. 28 August 1989, n. 6 (notes on them)."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2006-08-07;5",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The articles that the annex leaves were repealed later (notes on them): the last ones of l.p. 28 August 1989, n. 6, by l.p. 28 December 2009, n. 19, art. 67."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2006-10-24;8",
+    "2006-10-26-09-54-21",
+    "c1"
+   ],
+   "why": "The comma repeals articles 45, 46 and 47 of the law, not these."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1977-11-05;31",
+   "clause": [
+    "legge.provinciale.provincia.trento:2006-12-29;11",
+    "allegato-c_art_1",
+    "c1"
+   ],
+   "why": "The article that the annex leaves, 33, comma 1, was repealed by l.p. 27 December 2010, n. 27, annex A."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1981-12-29;25",
+   "clause": [
+    "legge.provinciale.provincia.trento:2006-12-29;11",
+    "allegato-c_art_1",
+    "c1"
+   ],
+   "why": "The article that the annex leaves, 19, was repealed by l.p. 23 October 2014, n. 9, art. 19."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1987-06-08;10",
+   "clause": [
+    "legge.provinciale.provincia.trento:2006-12-29;11",
+    "allegato-c_art_1",
+    "c1"
+   ],
+   "why": "The exceptions are articles 6, 8 and 8 bis."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2007-05-23;11",
+    "2007-05-28-11-45-09",
+    "c2"
+   ],
+   "why": "The regulation is d.p.p. 9 May 2016, n. 5-39/Leg, whose article 11 names these articles (note on them)."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2007-05-23;11",
+    "2007-05-28-11-45-09",
+    "c3"
+   ],
+   "why": "The regulation is d.p.p. 9 May 2016, n. 5-39/Leg, whose article 11 names these articles (note on them)."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2007-07-27;13",
+    "2007-08-07-11-31-12",
+    "c1"
+   ],
+   "why": "The comma does not name this law. Comma 2 repeals its article 11."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2007-07-27;13",
+    "2007-08-07-11-31-12",
+    "c2"
+   ],
+   "why": "The comma repeals article 11 of the law, not article 4."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2007-10-03;15",
+    "2007-10-08-15-45-36",
+    "c2"
+   ],
+   "why": "The comma names articles 30 to 41 of the law, not these."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2007-12-21;23",
+    "2008-01-17-14-09-19",
+    "c2"
+   ],
+   "why": "The comma repeals commi of article 67 of the law, not article 92."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2009-03-28;2",
+    "2009-04-02-17-00-06",
+    "c4"
+   ],
+   "why": "The comma repeals article 18 at once, except its comma 5, which l.p. 1 July 2011, n. 9, art. 84, comma 1, letter d), repealed. It does not name article 10."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1993-04-01;10",
+   "clause": [
+    "legge.provinciale.provincia.trento:2010-07-23;16",
+    "2010-07-23-11-52-11",
+    "c1"
+   ],
+   "why": "The article that is left, 54 quater, was repealed by l.p. 22 April 2014, n. 1, art. 44 (note on the law)."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:2007-12-21;23",
+   "clause": [
+    "legge.provinciale.provincia.trento:2010-07-23;16",
+    "2010-07-23-11-52-11",
+    "c1"
+   ],
+   "why": "The comma repeals articles 62 and 66 of the law, not article 15."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2010-07-30;17",
+    "2010-08-02-15-30-47",
+    "c8"
+   ],
+   "why": "The transitional rules are those of the new law itself."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1979-09-14;8",
+   "clause": [
+    "legge.provinciale.provincia.trento:2010-12-27;27",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The article that the annex leaves, 80, was repealed by l.p. 29 December 2017, n. 17, annex A."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1980-04-10;8",
+   "clause": [
+    "legge.provinciale.provincia.trento:2010-12-27;27",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The annex leaves these articles, and l.p. 29 December 2016, n. 19, annex A, repeals the whole law but articles 16, 93, 97, 98, 99, 100 and 113."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1980-09-01;30",
+   "clause": [
+    "legge.provinciale.provincia.trento:2010-12-27;27",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The article that the annex leaves was repealed by l.p. 29 December 2016, n. 19, annex A."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1981-02-23;2",
+   "clause": [
+    "legge.provinciale.provincia.trento:2010-12-27;27",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The article that the annex leaves was repealed by l.p. 29 December 2016, n. 19, annex A."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1981-09-01;19",
+   "clause": [
+    "legge.provinciale.provincia.trento:2010-12-27;27",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The exception is article 28."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1983-08-16;26",
+   "clause": [
+    "legge.provinciale.provincia.trento:2010-12-27;27",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The exceptions are articles 11, 18, 23, 25 and 26, comma 1."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2011-04-07;7",
+    "2011-04-13-08-59-07",
+    "c1"
+   ],
+   "why": "The article repeals parts of the regulation of the law, not the law."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2011-04-07;7",
+    "2011-04-13-08-59-08",
+    "c1"
+   ],
+   "why": "The article is on tenders already under way: a transitional rule."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2011-07-01;9",
+    "2011-07-04-12-27-36",
+    "c3"
+   ],
+   "why": "The comma is on works already designed: a transitional rule."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1992-01-10;2",
+   "clause": [
+    "legge.provinciale.provincia.trento:2011-07-01;9",
+    "2011-07-04-12-27-38",
+    "c1"
+   ],
+   "why": "The exceptions are articles 4 bis, comma 2 ter, 7 bis, 20 bis, 32 bis, 38, 39 bis, 41, 42, 45, 47, 48 and 49."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1988-08-22;26",
+   "clause": [
+    "legge.provinciale.provincia.trento:2011-07-01;9",
+    "2011-07-04-12-27-38",
+    "c1"
+   ],
+   "why": "The comma does not name article 10 of this law."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2011-07-01;9",
+    "2011-07-04-12-27-38",
+    "c4"
+   ],
+   "why": "The comma is on what regulations will name. Comma 1 repeals these texts at once."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2011-12-27;18",
+    "2012-01-12-14-28-58",
+    "c2"
+   ],
+   "why": "The rules go on only until the act of guidance is approved: that for 2012-2014 was, by the resolution of the Giunta of 28 September 2012, n. 2033."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2012-07-27;16",
+    "2012-07-30-09-58-28",
+    "c1"
+   ],
+   "why": "The comma is on the money. Article 24 of the same law repeals the articles, at once."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2013-09-17;19",
+    "2013-09-23-14-56-37",
+    "c5"
+   ],
+   "why": "The comma says what the regulation on the single authorisation will hold. It repeals nothing itself."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2013-09-17;19",
+    "2013-09-23-14-56-55",
+    "c3"
+   ],
+   "why": "The exceptions are articles 15 to 18 of another law, l.p. 29 August 1988, n. 28."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2013-09-17;19",
+    "2013-09-23-14-56-55",
+    "c7"
+   ],
+   "why": "The rules go on only until the day that the regulation names, and the regulation is d.P.P. 20 July 2015, n. 9-23/Leg."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2014-04-22;1",
+    "2014-05-05-12-20-11",
+    "c5"
+   ],
+   "why": "The day is 1 January 2014 (note on the articles)."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2014-11-13;12",
+    "2014-11-18-12-39-07",
+    "c3"
+   ],
+   "why": "The comma repeals commi of article 8 bis of l.p. 27 December 2010, n. 27, not of this law."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2015-08-04;15",
+    "2015-08-06-11-10-36",
+    "c15"
+   ],
+   "why": "The comma is on how long the plans in force on that day last: a transitional rule."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2015-08-04;15",
+    "2015-08-06-11-10-40",
+    "c3"
+   ],
+   "why": "The exceptions are articles 57, 81 to 91, 123 to 138, 149 bis, 151, comma 4, 152, comma 1, 153, commi 2 and 3, 154 and 155. Of article 151 only comma 4, which changes another law, is left."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2016-04-21;4",
+    "2026-07-16-10-58-52",
+    "c1"
+   ],
+   "why": "The exceptions are articles 7 ter and 18 ter."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2016-12-29;19",
+    "2017-01-11-12-52-13",
+    "c2"
+   ],
+   "why": "The words are on a decree, d.p.g.p. 25 September 2000, n. 24-42/Leg. Comma 7 of the same article repeals article 26."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2016-12-29;19",
+    "2017-01-11-12-52-13",
+    "c3"
+   ],
+   "why": "The comma prolongs a programme for the year 2015. Comma 7 of the same article repeals article 26."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1986-03-10;7",
+   "clause": [
+    "legge.provinciale.provincia.trento:2016-12-29;19",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The exceptions are articles 7, 8, 11 and 18."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1987-01-20;3",
+   "clause": [
+    "legge.provinciale.provincia.trento:2016-12-29;19",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The exceptions are articles 3, 4, 11, 15 and 19."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1987-08-31;19",
+   "clause": [
+    "legge.provinciale.provincia.trento:2016-12-29;19",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The exceptions are articles 4, 5, 6, 9, 12, 14 and 15."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1988-01-19;4",
+   "clause": [
+    "legge.provinciale.provincia.trento:2016-12-29;19",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The exceptions are articles 3, 4, 11 and 19."
+  },
+  {
+   "target": "legge.provinciale.provincia.trento:1989-09-18;7",
+   "clause": [
+    "legge.provinciale.provincia.trento:2016-12-29;19",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The exceptions are articles 3, 5, 7, 8, 9 and 11."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2016-12-29;20",
+    "2017-01-12-09-20-58",
+    "c3"
+   ],
+   "why": "The comma names article 35 quater of l.p. 16 June 2006, n. 3, and article 21 of l.p. 21 December 2007, n. 23, not these."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2017-12-29;17",
+    "allegato-a_art_1",
+    "c1"
+   ],
+   "why": "The annex excepts none of the articles that are cited."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2019-12-23;13",
+    "2019-12-27-13-03-55~4",
+    "c3"
+   ],
+   "why": "The comma is on how the agreements between municipalities end: a transitional rule."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2020-12-11;14",
+    "2020-12-11-14-00-58",
+    "c1"
+   ],
+   "why": "The comma is on permits already given: a transitional rule."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2022-11-02;12",
+    "2022-11-02-14-41-04~8",
+    "c1"
+   ],
+   "why": "The exceptions are articles 8, 8 bis and 9."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2023-08-08;9",
+    "2023-08-10-09-51-56",
+    "c2"
+   ],
+   "why": "The day is 15 September 2023."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2023-08-08;9",
+    "2023-08-10-09-51-56",
+    "c5"
+   ],
+   "why": "The day is 15 September 2023."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2024-03-13;3",
+    "2024-03-13-13-12-09",
+    "c2"
+   ],
+   "why": "The comma brings back comma 2 of article 18, which the references do not name."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2024-08-05;9",
+    "2024-08-06-11-57-04",
+    "c5"
+   ],
+   "why": "Article 28 of the same law repeals article 13 at once. The State's rules on the national code apply from 2 November 2024, the sixtieth day after the notice in the Gazzetta Ufficiale of 3 September 2024, second part, n. 103."
+  },
+  {
+   "clause": [
+    "legge.provinciale.provincia.trento:2025-12-09;9",
+    "2025-12-10-15-22-04",
+    "c1"
+   ],
+   "why": "The day is 1 January 2026."
+  },
+  {
+   "clause": [
+    "legge.regionale.lazio:2023-08-14;10",
+    "art_6",
+    "com_4"
+   ],
+   "why": "The director of the regional office was appointed with the resolution of the Giunta of 26 February 2024, n. 96."
+  },
+  {
+   "clause": [
+    "legge.regionale.umbria:2020-11-04;10",
+    "art3",
+    "art3-com1"
+   ],
+   "why": "The rules are article 3, comma 6, of the internal rules of the Legislative Assembly, as replaced by its resolution of 27 October 2020, n. 71."
+  },
+  {
+   "target": "legge.regionale.campania:1998-04-15;6",
+   "why": "L.r. 30 September 2008, n. 12, art. 21, is on the passage to the new mountain communities: a transitional rule."
+  },
+  {
+   "target": "legge.regionale.liguria:1980-03-18;15",
+   "why": "L.r. 6 June 2014, n. 13, art. 15, is on the passage to the new boards and on the permits already asked for: transitional rules."
+  },
+  {
+   "target": "legge.regionale.liguria:1991-08-21;20",
+   "why": "L.r. 6 June 2014, n. 13, art. 15, is on the passage to the new boards and on the permits already asked for: transitional rules."
+  },
+  {
+   "target": "legge.regionale.puglia:1989-01-24;2",
+   "why": "L.r. 14 December 2011, n. 37, art. 24, comma 6, keeps only the badges of the old law, until new ones: those of r.r. 26 April 2017, n. 11."
+  },
+  {
+   "target": "legge.regionale.campania:2004-12-22;16",
+   "article": [
+    20,
+    0
+   ],
+   "why": "The note counts the days from the entry into force of the act that repeals."
+  },
+  {
+   "target": "legge.regionale.puglia:2001-05-11;13",
+   "clause": [
+    "legge.regionale.puglia:2007-12-31;40",
+    "art_3",
+    "com_19"
+   ],
+   "why": "The words are in the new text of article 24, not on the repeal of article 7."
+  },
+  {
+   "target": "legge.regionale.sardegna:1989-06-07;30",
+   "clause": [
+    "legge.regionale.sardegna:1998-05-21;15",
+    "art_2",
+    "art_2__com_1"
+   ],
+   "why": "The repeal goes back to the day on which l.r. 30/1989 itself came into force."
+  },
+  {
+   "target": "legge.regionale.calabria:1984-09-03;27",
+   "why": "L.r. 21 April 1987, n. 11, art. 32, left article 6, which its article 14 recalls; l.r. 10 August 2011, n. 28, art. 2, comma 1, repeals both laws as a whole (nos. 100 and 127 of its annex A)."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:2001-09-03;24",
+    "art15",
+    "art15-com1"
+   ],
+   "why": "What the act recalls of l.r. 27/1995 is article 3, commi 1 bis and 1 ter, and article 10, comma 4 (its article 14, comma 2), which the source keeps in force, and of l.r. 9/1984 nothing."
+  },
+  {
+   "clause": [
+    "legge.regionale.lazio:2019-11-06;22",
+    "art_107",
+    "com_1"
+   ],
+   "why": "The transitional rules, articles 99 to 105, keep the old laws only for what was already asked for or begun, and l.r. 33/1999 also until the regulation of article 19, which is r.r. 11 August 2022, n. 10."
+  },
+  {
+   "target": "legge.regionale.piemonte:1993-07-26;34",
+   "clause": [
+    "legge.regionale.piemonte:2024-04-09;16",
+    "art41",
+    "art41-com1"
+   ],
+   "why": "Article 40 keeps of l.r. 34/1993 only the procedures already begun; what it keeps until a new regulation is l.r. 18/2021 and two regulations."
+  },
+  {
+   "target": "legge.regionale.piemonte:2000-04-07;39",
+   "clause": [
+    "legge.regionale.piemonte:2024-04-09;16",
+    "art41",
+    "art41-com1"
+   ],
+   "why": "Article 40 keeps of l.r. 34/1993 only the procedures already begun; what it keeps until a new regulation is l.r. 18/2021 and two regulations."
+  },
+  {
+   "clause": [
+    "legge.regionale.piemonte:2007-12-28;28",
+    "art36",
+    "art36-com1"
+   ],
+   "why": "Article 35, commi 1, 2 and 4, keeps l.r. 49/1985, l.r. 61/1996 and articles 120 to 122 of l.r. 44/2000 until the plan of article 27, and there was one for 2012-2014 (l.r. 5 December 2016, n. 25, art. 29, comma 1)."
+  },
+  {
+   "target": "legge.regionale.puglia:2009-04-30;10",
+   "clause": [
+    "legge.regionale.puglia:2013-12-30;45",
+    "art_30",
+    "com_6"
+   ],
+   "why": "The comma repeals article 24, comma 4, of the law, not article 20, and the reserve is on a rule of l.r. 18/2002."
+  },
+  {
+   "clause": [
+    "legge.regionale.toscana:2015-03-19;30",
+    "art41",
+    "art41-cla1"
+   ],
+   "why": "The comma repeals nothing: the reserve is on the staff of the park, and article 140 of the same act repeals the articles that are cited."
+  },
+  {
+   "target": "legge.regionale.piemonte:1979-10-17;60",
+   "why": "L.r. 4 September 1996, n. 70, art. 60, commi 1 to 3, keeps articles 8 to 10, 27, 28 and 72 only for the reserves, zones and farms set up under them, until later rules, and l.r. 5/2012, art. 40, repeals l.r. 70/1996 itself."
+  },
+  {
+   "target": "legge.regionale.liguria:1990-01-08;1",
+   "why": "The note also names l.r. 11 November 1999, n. 34, art. 2, which repeals whole laws, with no exception."
+  },
+  {
+   "target": "legge.regionale.marche:1992-06-02;19",
+   "why": "L.r. 20 May 1997, n. 33, art. 52, comma 2, keeps the procedures of the law only until 1 January 1998, and art. 53, comma 1, the spending already authorised under its articles 18 and 25."
+  },
+  {
+   "target": "legge.regionale.marche:1985-03-13;7",
+   "why": "L.r. 23 February 2005, n. 6, art. 34, comma 4, keeps the law inside towns only until article 20, comma 6, is carried out: by the resolution of the Giunta of 27 July 2015, n. 603, which the note on that article names."
+  },
+  {
+   "target": "legge.regionale.marche:1992-09-05;46",
+   "article": [
+    2,
+    0
+   ],
+   "why": "L.r. 10 April 2007, n. 4, art. 16, comma 3, keeps the article only until the Council of local authorities takes office, and that Council was renewed in 2014 (its yearly report for 2015)."
+  },
+  {
+   "target": "legge.regionale.liguria:1978-03-08;16",
+   "why": "L.r. 1 July 2024, n. 9, art. 2, comma 2, repeals article 18, the only one that l.r. 36/1997 had left; the transitional rules of l.r. 36/1997 were repealed by l.r. 2 April 2015, n. 11, artt. 76 to 78."
+  },
+  {
+   "target": "legge.regionale.puglia:1981-08-31;49",
+   "why": "The regulation of l.r. 19/2006, art. 64, is r.r. 18 January 2007, n. 4."
+  },
+  {
+   "target": "legge.regionale.puglia:1987-09-07;26",
+   "why": "The regulation of l.r. 19/2006, art. 64, is r.r. 18 January 2007, n. 4."
+  },
+  {
+   "target": "legge.regionale.lazio:1983-01-31;12",
+   "why": "The regulation is r.r. 20 December 2002, n. 4, published on 10 January 2003."
+  },
+  {
+   "target": "legge.regionale.lazio:1985-06-06;90",
+   "why": "The regulation is r.r. 20 December 2002, n. 4, published on 10 January 2003."
+  },
+  {
+   "target": "legge.regionale.lazio:1988-07-28;44",
+   "why": "The regulation is r.r. 20 December 2002, n. 4, published on 10 January 2003."
+  },
+  {
+   "target": "legge.regionale.lazio:1991-02-13;8",
+   "why": "The director general was in office by 1 April 2005, the day of a decision that r.r. 13 November 2007, n. 13, art. 4, names."
+  },
+  {
+   "target": "legge.regionale.lazio:1989-01-03;1",
+   "why": "The agency was at work: l.r. 10 August 2016, n. 12, art. 3, comma 5."
   }
  ]
 }
