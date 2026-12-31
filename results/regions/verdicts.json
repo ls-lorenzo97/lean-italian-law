@@ -30,7 +30,7 @@
     {
      "key": "legge.regionale.sardegna:2018-03-13;8|Art. 19|4.|decreto.legislativo:2016-04-18;50|[106, 0, 0, 0]|[1, 1]|act-repealed",
      "group": "decreto.legislativo:2016-04-18;50|[106, 0, 0, 0]|[1, 1]",
-     "id": "R036625",
+     "id": "R036616",
      "verdict": "confirmed",
      "note": ""
     },
@@ -65,7 +65,7 @@
     {
      "key": "legge.regionale.umbria:2015-04-09;12|Art. 159|4.|decreto.legislativo:2016-04-18;50|[144, 0, 0, 0]|[1, 1]|act-repealed",
      "group": "decreto.legislativo:2016-04-18;50|[144, 0, 0, 0]|[1, 1]",
-     "id": "R035145",
+     "id": "R035136",
      "verdict": "confirmed",
      "note": ""
     },
@@ -93,7 +93,7 @@
     {
      "key": "legge.regionale.liguria:2020-06-01;10|Art. 3|1.|legge:1981-04-23;154|[1, 0, 0, 0]||act-repealed",
      "group": "legge:1981-04-23;154|[1, 0, 0, 0]|",
-     "id": "R037285",
+     "id": "R037276",
      "verdict": "confirmed",
      "note": ""
     },
@@ -121,14 +121,14 @@
     {
      "key": "legge.regionale.piemonte:2020-02-14;2|Art. 1.|1.|decreto.legislativo:2016-04-18;50|[180, 0, 0, 0]||act-repealed",
      "group": "decreto.legislativo:2016-04-18;50|[180, 0, 0, 0]|",
-     "id": "R037217",
+     "id": "R037208",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge.regionale.sardegna:2018-03-13;8|Art. 19|5.|decreto.legislativo:2016-04-18;50|[35, 0, 0, 0]|[9, 1]|act-repealed",
      "group": "decreto.legislativo:2016-04-18;50|[35, 0, 0, 0]|[9, 1]",
-     "id": "R036620",
+     "id": "R036611",
      "verdict": "confirmed",
      "note": ""
     },
@@ -393,8 +393,8 @@
    ]
   },
   "fault:act-repealed": {
-   "population_rows": 11836,
-   "population_groups": 5889,
+   "population_rows": 11604,
+   "population_groups": 5828,
    "read": 40,
    "confirmed": 37,
    "wilson95_lower": 0.801,
@@ -409,7 +409,7 @@
     {
      "key": "regolamento.regionale.umbria:2015-02-06;1|||decreto.del.presidente.della.repubblica:1959-06-30;420|[205, 0, 0, 0]||act-repealed",
      "group": "decreto.del.presidente.della.repubblica:1959-06-30;420|[205, 0, 0, 0]|",
-     "id": "R034934",
+     "id": "R034925",
      "verdict": "confirmed",
      "note": ""
     },
@@ -514,7 +514,7 @@
     {
      "key": "legge.regionale.sardegna:2021-12-28;20|Art. 3|2.|legge.regionale.sardegna:1989-01-17;3|[7, 0, 0, 0]|[4, 1]|act-repealed",
      "group": "legge.regionale.sardegna:1989-01-17;3|[7, 0, 0, 0]|[4, 1]",
-     "id": "R037621",
+     "id": "R037612",
      "verdict": "confirmed",
      "note": ""
     },
@@ -563,7 +563,7 @@
     {
      "key": "legge.regionale.umbria:2015-04-09;11|Art. 136|1.|decreto.legislativo:1995-03-17;230|[59, 0, 0, 0]|[2, 1]|act-repealed",
      "group": "decreto.legislativo:1995-03-17;230|[59, 0, 0, 0]|[2, 1]",
-     "id": "R035116",
+     "id": "R035107",
      "verdict": "confirmed",
      "note": ""
     },
@@ -619,7 +619,7 @@
     {
      "key": "regolamento.regionale.umbria:2018-09-13;8|Art. 28|1.|legge.regionale.umbria:2017-07-10;8|[43, 0, 0, 0]|[7, 1]|act-repealed",
      "group": "legge.regionale.umbria:2017-07-10;8|[43, 0, 0, 0]|[7, 1]",
-     "id": "R036789",
+     "id": "R036780",
      "verdict": "confirmed",
      "note": "a regulation implementing a law repealed in 2024; the source still gives the regulation in force"
     },
@@ -668,7 +668,7 @@
     {
      "key": "legge.regionale.puglia:2018-06-19;26|Art. 4|3.|legge.regionale.puglia:2013-08-05;24|[14, 0, 0, 0]||act-repealed",
      "group": "legge.regionale.puglia:2013-08-05;24|[14, 0, 0, 0]|",
-     "id": "R036708",
+     "id": "R036699",
      "verdict": "confirmed",
      "note": ""
     },
@@ -840,8 +840,8 @@
    ]
   },
   "fault:article-repealed": {
-   "population_rows": 4036,
-   "population_groups": 2164,
+   "population_rows": 3979,
+   "population_groups": 2122,
    "read": 40,
    "confirmed": 38,
    "wilson95_lower": 0.835,
@@ -940,7 +940,7 @@
     {
      "key": "legge.regionale.toscana:2015-03-03;22|Art. 12 bis|1.|legge.regionale.toscana:2010-12-29;65|[1, 0, 0, 0]|[1, 1]|article-repealed",
      "group": "legge.regionale.toscana:2010-12-29;65|[1, 0, 0, 0]|[1, 1]",
-     "id": "R034982",
+     "id": "R034973",
      "verdict": "confirmed",
      "note": ""
     },
@@ -1004,13 +1004,6 @@
      "key": "legge.regionale.puglia:1998-01-20;4|Art. 1|1.|legge:1983-03-29;93|[4, 0, 0, 0]||article-repealed",
      "group": "legge:1983-03-29;93|[4, 0, 0, 0]|",
      "id": "R018121",
-     "verdict": "confirmed",
-     "note": ""
-    },
-    {
-     "key": "legge.regionale.piemonte:2006-12-29;39|Art. 3.|1.|legge.regionale.piemonte:2001-09-03;24|[5, 0, 0, 0]||article-repealed",
-     "group": "legge.regionale.piemonte:2001-09-03;24|[5, 0, 0, 0]|",
-     "id": "R028374",
      "verdict": "confirmed",
      "note": ""
     },
@@ -1125,6 +1118,13 @@
      "id": "R025715",
      "verdict": "confirmed",
      "note": ""
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:1995-04-18;5|Art. 10|3.|legge.provinciale.provincia.trento:1991-09-05;22|[106, 0, 0, 0]||article-repealed",
+     "group": "legge.provinciale.provincia.trento:1991-09-05;22|[106, 0, 0, 0]|",
+     "id": "R015141",
+     "verdict": "confirmed",
+     "note": "article 106 went with the whole law but for a few articles, and it is none of them"
     }
    ],
    "read_before": [
@@ -1133,12 +1133,6 @@
      "id": "R020388",
      "verdict": "confirmed",
      "note": ""
-    },
-    {
-     "key": "legge.provinciale.provincia.trento:1995-04-18;5|Art. 10|3.|legge.provinciale.provincia.trento:1991-09-05;22|[106, 0, 0, 0]||article-repealed",
-     "id": "R014999",
-     "verdict": "confirmed",
-     "note": "article 106 went with the whole law but for a few articles, and it is none of them"
     },
     {
      "key": "legge.regionale.emilia.romagna:2011-12-23;23|Art. 24|4.|decreto.legislativo:2000-08-18;267|[113, 0, 0, 0]|[13, 1]|article-repealed",
@@ -1195,6 +1189,12 @@
      "note": "the repeal by the testo unico on expropriation took effect on 30 June 2003, after the citing law: broken later, not born broken"
     },
     {
+     "key": "legge.regionale.piemonte:2006-12-29;39|Art. 3.|1.|legge.regionale.piemonte:2001-09-03;24|[5, 0, 0, 0]||article-repealed",
+     "id": "R028374",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
      "key": "legge.regionale.puglia:2008-05-21;6|Art. 4|2.|decreto.legislativo:2006-04-03;152|[210, 0, 0, 0]||article-repealed",
      "id": "R020087",
      "verdict": "confirmed",
@@ -1227,8 +1227,8 @@
    ]
   },
   "fault:comma-repealed": {
-   "population_rows": 447,
-   "population_groups": 291,
+   "population_rows": 442,
+   "population_groups": 289,
    "read": 40,
    "confirmed": 40,
    "wilson95_lower": 0.912,
@@ -1292,7 +1292,7 @@
     {
      "key": "legge.regionale.sardegna:2015-05-11;11|Art. 21|1.|legge.regionale.sardegna:2008-03-05;3|[1, 0, 0, 0]|[20, 2]|comma-repealed",
      "group": "legge.regionale.sardegna:2008-03-05;3|[1, 0, 0, 0]|[20, 2]",
-     "id": "R035276",
+     "id": "R035267",
      "verdict": "confirmed",
      "note": "the cited comma is kept in brackets, as the source marks repealed text"
     },
@@ -1306,14 +1306,14 @@
     {
      "key": "legge.regionale.piemonte:2020-03-31;7|Art. 13.|1.|legge.regionale.piemonte:2002-06-21;16|[5, 0, 0, 0]|[2, 1]|comma-repealed",
      "group": "legge.regionale.piemonte:2002-06-21;16|[5, 0, 0, 0]|[2, 1]",
-     "id": "R037247",
+     "id": "R037238",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge.regionale.marche:2021-12-02;34|Art. 10|1.|legge.regionale.marche:2017-02-07;3|[16, 0, 0, 0]|[4, 1]|comma-repealed",
      "group": "legge.regionale.marche:2017-02-07;3|[16, 0, 0, 0]|[4, 1]",
-     "id": "R037589",
+     "id": "R037580",
      "verdict": "confirmed",
      "note": ""
     },
@@ -1355,7 +1355,7 @@
     {
      "key": "legge.provinciale.provincia.trento:2019-02-12;1|Art. 9|4.|legge.provinciale.provincia.trento:1990-07-19;23|[36, 3, 1, 0]|[2, 3]|comma-repealed",
      "group": "legge.provinciale.provincia.trento:1990-07-19;23|[36, 3, 1, 0]|[2, 3]",
-     "id": "R036986",
+     "id": "R036977",
      "verdict": "confirmed",
      "note": "the citing comma suspends a duty until 1 January 2020, so its rule is spent"
     },
@@ -1383,7 +1383,7 @@
     {
      "key": "legge.regionale.toscana:2016-10-04;68|Art. 11|2.|legge.regionale.toscana:2013-12-24;77|[70, 9, 0, 0]|[3, 1]|comma-repealed",
      "group": "legge.regionale.toscana:2013-12-24;77|[70, 9, 0, 0]|[3, 1]",
-     "id": "R035920",
+     "id": "R035911",
      "verdict": "confirmed",
      "note": ""
     },
@@ -1432,7 +1432,7 @@
     {
      "key": "regolamento.regionale.puglia:2017-08-24;15|Art. 2|2.|legge.regionale.puglia:1995-04-26;27|[28, 0, 0, 0]|[2, 1]|comma-repealed",
      "group": "legge.regionale.puglia:1995-04-26;27|[28, 0, 0, 0]|[2, 1]",
-     "id": "R036341",
+     "id": "R036332",
      "verdict": "confirmed",
      "note": ""
     },
@@ -1495,7 +1495,7 @@
     {
      "key": "legge.regionale.piemonte:2015-01-27;1|Art. 9.|1.|decreto.legge:2008-06-25;112|[72, 0, 0, 0]|[11, 1]|comma-repealed",
      "group": "decreto.legge:2008-06-25;112|[72, 0, 0, 0]|[11, 1]",
-     "id": "R034931",
+     "id": "R034922",
      "verdict": "confirmed",
      "note": ""
     },
@@ -1623,7 +1623,7 @@
     {
      "key": "legge.regionale.puglia:2015-12-14;35|Art. 2|2.|decreto.legge:2015-11-13;179|[1, 0, 0, 0]|[9, 1]|act-lapsed",
      "group": "decreto.legge:2015-11-13;179|[1, 0, 0, 0]|[9, 1]",
-     "id": "R035580",
+     "id": "R035571",
      "verdict": "confirmed",
      "note": ""
     },
@@ -1714,7 +1714,7 @@
     {
      "key": "legge.regionale.umbria:2017-01-17;1|Art. 11|7.|decreto.legge:2016-11-11;205|[1, 0, 0, 0]|[1, 1]|act-lapsed",
      "group": "decreto.legge:2016-11-11;205|[1, 0, 0, 0]|[1, 1]",
-     "id": "R036121",
+     "id": "R036112",
      "verdict": "confirmed",
      "note": ""
     },
@@ -1964,7 +1964,7 @@
     {
      "key": "decreto.presidente.provincia.provincia.trento:2015-07-20;8-22/Leg|Art. 20|5.|decreto.presidente.provincia.provincia.trento:2001-10-09;32-83/Leg|||act-repealed",
      "group": "decreto.presidente.provincia.provincia.trento:2001-10-09;32-83/Leg||",
-     "id": "R035321",
+     "id": "R035312",
      "verdict": "confirmed",
      "note": ""
     },
@@ -2034,14 +2034,14 @@
     {
      "key": "legge.regionale.lazio:2019-11-15;24|Art. 34|1.|legge.regionale.lazio:1997-11-24;42|[14, 0, 0, 0]||act-repealed",
      "group": "legge.regionale.lazio:1997-11-24;42|[14, 0, 0, 0]|",
-     "id": "R037149",
+     "id": "R037140",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge.regionale.liguria:2019-05-29;12|Art. 20.|1.|legge.regionale.liguria:2018-11-29;21|[4, 0, 0, 0]||act-repealed",
      "group": "legge.regionale.liguria:2018-11-29;21|[4, 0, 0, 0]|",
-     "id": "R037046",
+     "id": "R037037",
      "verdict": "confirmed",
      "note": ""
     },
@@ -2182,7 +2182,7 @@
     {
      "key": "legge.regionale.lazio:2015-03-16;4|Art. 10|3.|legge.regionale.lazio:1995-05-02;17|[42, 0, 0, 0]||article-repealed",
      "group": "legge.regionale.lazio:1995-05-02;17|[42, 0, 0, 0]|",
-     "id": "R035016",
+     "id": "R035007",
      "verdict": "confirmed",
      "note": ""
     },
@@ -2210,14 +2210,14 @@
     {
      "key": "legge.provinciale.provincia.trento:2019-10-30;10|Art. 18|4.|legge.provinciale.provincia.trento:2001-12-19;10|[4, 0, 0, 0]||article-repealed",
      "group": "legge.provinciale.provincia.trento:2001-12-19;10|[4, 0, 0, 0]|",
-     "id": "R037134",
+     "id": "R037125",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge.regionale.trentino.alto.adige:2024-07-24;2|Art. 3|2.|legge.regionale.trentino.alto.adige:1993-02-28;3|[8, 2, 0, 0]||article-repealed",
      "group": "legge.regionale.trentino.alto.adige:1993-02-28;3|[8, 2, 0, 0]|",
-     "id": "R037970",
+     "id": "R037961",
      "verdict": "confirmed",
      "note": ""
     },
@@ -2238,7 +2238,7 @@
     {
      "key": "legge.regionale.lazio:2026-07-13;16|Art. 18|1.|legge.regionale.lazio:2016-08-10;11|[32, 0, 0, 0]||article-repealed",
      "group": "legge.regionale.lazio:2016-08-10;11|[32, 0, 0, 0]|",
-     "id": "R038127",
+     "id": "R038118",
      "verdict": "confirmed",
      "note": ""
     },
@@ -2273,7 +2273,7 @@
     {
      "key": "legge.provinciale.provincia.trento:2021-12-27;21|||legge.provinciale.provincia.trento:1993-09-10;26|[30, 0, 1, 0]||article-repealed",
      "group": "legge.provinciale.provincia.trento:1993-09-10;26|[30, 0, 1, 0]|",
-     "id": "R037614",
+     "id": "R037605",
      "verdict": "confirmed",
      "note": "annex A of the citing law is the list of what it repealed"
     },
@@ -2294,7 +2294,7 @@
     {
      "key": "legge.regionale.marche:2023-11-30;19|Art. 33|8.|legge.regionale.marche:1992-08-05;34|[26, 0, 0, 0]||article-repealed",
      "group": "legge.regionale.marche:1992-08-05;34|[26, 0, 0, 0]|",
-     "id": "R037923",
+     "id": "R037914",
      "verdict": "confirmed",
      "note": ""
     },
@@ -2308,7 +2308,7 @@
     {
      "key": "legge.regionale.toscana:2015-03-19;30|Art. 114|4.|legge.regionale.toscana:1994-03-16;24|[12, 0, 0, 0]||article-repealed",
      "group": "legge.regionale.toscana:1994-03-16;24|[12, 0, 0, 0]|",
-     "id": "R035026",
+     "id": "R035017",
      "verdict": "confirmed",
      "note": ""
     }
@@ -2410,7 +2410,7 @@
     {
      "key": "legge.regionale.marche:2015-04-20;19|Art. 4|6.|decreto.del.presidente.della.repubblica:2013-04-16;74|[8, 0, 0, 0]|[3, 1]|act-repeal-listed",
      "group": "decreto.del.presidente.della.repubblica:2013-04-16;74|[8, 0, 0, 0]|[3, 1]",
-     "id": "R035233",
+     "id": "R035224",
      "verdict": "confirmed",
      "note": "a live rule that applies the regulation; Normattiva lists it as repealed in full but serves it as in force"
     },
@@ -2438,7 +2438,7 @@
     {
      "key": "regolamento.regionale.calabria:2016-03-01;3|Art. 5|1.|decreto.del.presidente.della.repubblica:2013-04-16;74|[3, 0, 0, 0]||act-repeal-listed",
      "group": "decreto.del.presidente.della.repubblica:2013-04-16;74|[3, 0, 0, 0]|",
-     "id": "R035729",
+     "id": "R035720",
      "verdict": "confirmed",
      "note": ""
     },
@@ -2452,7 +2452,7 @@
     {
      "key": "regolamento.regionale.calabria:2016-03-01;3|Art. 11|11.|decreto.del.presidente.della.repubblica:2013-04-16;74|[4, 0, 0, 0]|[6, 1]|act-repeal-listed",
      "group": "decreto.del.presidente.della.repubblica:2013-04-16;74|[4, 0, 0, 0]|[6, 1]",
-     "id": "R035709",
+     "id": "R035700",
      "verdict": "confirmed",
      "note": ""
     },
@@ -2466,14 +2466,14 @@
     {
      "key": "regolamento.regionale.campania:2018-11-12;11|Art. 4|2.|decreto.legislativo:2010-06-25;124|[7, 0, 0, 0]||act-repeal-listed",
      "group": "decreto.legislativo:2010-06-25;124|[7, 0, 0, 0]|",
-     "id": "R036868",
+     "id": "R036859",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge.regionale.sicilia:2015-05-07;9|Art. 80|1.|decreto.legislativo:2012-09-28;178|[1, 0, 0, 0]||act-repeal-listed",
      "group": "decreto.legislativo:2012-09-28;178|[1, 0, 0, 0]|",
-     "id": "R035275",
+     "id": "R035266",
      "verdict": "uncertain",
      "note": "Normattiva lists d.lgs. 178/2012 as repealed in full; no act held here says it repeals it, and the decree reads as in force"
     },
@@ -2536,7 +2536,7 @@
     {
      "key": "legge.regionale.puglia:2016-12-19;36|Art. 8|5.|decreto.del.presidente.della.repubblica:2013-04-16;74|[4, 0, 0, 0]|[3, 1]|act-repeal-listed",
      "group": "decreto.del.presidente.della.repubblica:2013-04-16;74|[4, 0, 0, 0]|[3, 1]",
-     "id": "R036053",
+     "id": "R036044",
      "verdict": "confirmed",
      "note": "article 17 of d.lgs. 48/2020, which the repository holds, repeals d.P.R. 74/2013 from the day a later decree comes into force; that decree is not held here"
     },
@@ -3452,25 +3452,32 @@
    ]
   },
   "repeal in doubt:act-repealed": {
-   "population_rows": 269,
-   "population_groups": 91,
+   "population_rows": 554,
+   "population_groups": 160,
    "read": 20,
    "confirmed": 20,
    "wilson95_lower": 0.839,
    "rows": [
     {
-     "key": "legge.regionale.puglia:1997-06-05;16|Art. 36|4.|legge.regionale.puglia:1981-08-31;49|[24, 0, 0, 0]||act-repealed",
-     "group": "legge.regionale.puglia:1981-08-31;49|[24, 0, 0, 0]|",
-     "id": "R017589",
+     "key": "legge.regionale.liguria:2003-05-09;14|Art. 4.|1.|legge.regionale.liguria:1997-01-28;6|||act-repealed",
+     "group": "legge.regionale.liguria:1997-01-28;6||",
+     "id": "R025162",
      "verdict": "confirmed",
-     "note": "the repeal starts with two regulations the note does not date"
+     "note": "the act that repeals starts the repeal with the transfer of the funds, which no text dates; the budget of 2003 still names the law"
     },
     {
      "key": "legge.regionale.trentino.alto.adige:2015-07-24;18|Art. 8|2.|legge.regionale.trentino.alto.adige:1993-03-05;4|[59, 0, 0, 0]||act-repealed",
      "group": "legge.regionale.trentino.alto.adige:1993-03-05;4|[59, 0, 0, 0]|",
-     "id": "R035361",
+     "id": "R035352",
      "verdict": "confirmed",
      "note": "the repeal leaves Title II standing; the source's text of the law still carries article 59"
+    },
+    {
+     "key": "legge.regionale.lazio:1997-12-23;46|Art. 14|1.|legge.regionale.lazio:1997-05-15;9|||act-repealed",
+     "group": "legge.regionale.lazio:1997-05-15;9||",
+     "id": "R018057",
+     "verdict": "confirmed",
+     "note": "the law is repealed from a regulation on its subject, which the note does not date"
     },
     {
      "key": "legge.provinciale.provincia.trento:1995-09-11;11|Art. 10|4.|legge.provinciale.provincia.trento:1990-11-05;28|||act-repealed",
@@ -3478,13 +3485,6 @@
      "id": "R015459",
      "verdict": "confirmed",
      "note": "the repeal leaves two articles standing that only amend other laws; the procedures cited are not in them"
-    },
-    {
-     "key": "legge.regionale.lazio:1984-08-10;47|Art. 1||legge.regionale.lazio:1977-11-08;43|[2, 0, 0, 0]|[2, 1]|act-repealed",
-     "group": "legge.regionale.lazio:1977-11-08;43|[2, 0, 0, 0]|[2, 1]",
-     "id": "R005916",
-     "verdict": "confirmed",
-     "note": "the repeal waits for a committee to be set up, which the note does not date"
     },
     {
      "key": "legge.regionale.trentino.alto.adige:2014-06-24;1|Art. 8|2.|legge.regionale.trentino.alto.adige:1993-03-05;4|[59, 0, 0, 0]|[1, 1]|act-repealed",
@@ -3499,6 +3499,27 @@
      "id": "R029516",
      "verdict": "confirmed",
      "note": "repealed from a day the note does not give"
+    },
+    {
+     "key": "legge.regionale.sardegna:1996-02-15;9|Art. 84|1.|legge.regionale.sardegna:1982-08-27;16|[17, 0, 0, 0]||act-repealed",
+     "group": "legge.regionale.sardegna:1982-08-27;16|[17, 0, 0, 0]|",
+     "id": "R015773",
+     "verdict": "confirmed",
+     "note": "the law is repealed from the carrying out of a comma of l.r. 21/2005, which no text dates"
+    },
+    {
+     "key": "legge.regionale.puglia:2000-11-30;20|Art. 5|7.|legge.regionale.puglia:1985-05-16;27|[64, 0, 0, 0]||act-repealed",
+     "group": "legge.regionale.puglia:1985-05-16;27|[64, 0, 0, 0]|",
+     "id": "R022440",
+     "verdict": "confirmed",
+     "note": "article 64 is in Title XI, which the act that repeals leaves standing"
+    },
+    {
+     "key": "legge.regionale.liguria:2021-05-03;6|Art. 11.|1.|legge.regionale.liguria:1987-07-08;24|||act-repealed",
+     "group": "legge.regionale.liguria:1987-07-08;24||",
+     "id": "R037470",
+     "verdict": "confirmed",
+     "note": "l.r. 11/2015 goes on applying the law where the municipality has a plan of the old kind, and this law of 2021 applies it too"
     },
     {
      "key": "legge.regionale.liguria:1990-05-02;33|Art. 5.|1.|legge.regionale.liguria:1984-03-12;14|||act-repealed",
@@ -3536,11 +3557,32 @@
      "note": "article 13 is repealed from a day the note does not give"
     },
     {
-     "key": "legge.regionale.lazio:1987-07-02;36|Art. 4|2.|legge.regionale.lazio:1977-11-08;43|[2, 0, 0, 0]|[4, 1]|act-repealed",
-     "group": "legge.regionale.lazio:1977-11-08;43|[2, 0, 0, 0]|[4, 1]",
-     "id": "R008021",
+     "key": "legge.regionale.liguria:2018-05-29;5|Art. 6|1.|legge.regionale.liguria:2008-07-25;25|||act-repealed",
+     "group": "legge.regionale.liguria:2008-07-25;25||",
+     "id": "R036688",
      "verdict": "confirmed",
-     "note": "the repeal waits for a committee to be set up, which the note does not date"
+     "note": "the repeal leaves article 7 standing, and this law of 2018 derogates from what stands"
+    },
+    {
+     "key": "legge.regionale.lazio:1983-09-19;66|Art. 6||legge.regionale.lazio:1977-11-28;46|[10, 0, 0, 0]||act-repealed",
+     "group": "legge.regionale.lazio:1977-11-28;46|[10, 0, 0, 0]|",
+     "id": "R005287",
+     "verdict": "confirmed",
+     "note": "the law on one reserve recalls article 10 of the law on parks, which l.r. 29/1997 keeps for such laws"
+    },
+    {
+     "key": "legge.regionale.sardegna:1993-09-29;47|Art. 3|2.|legge.regionale.sardegna:1982-08-27;16|[2, 0, 0, 0]||act-repealed",
+     "group": "legge.regionale.sardegna:1982-08-27;16|[2, 0, 0, 0]|",
+     "id": "R013329",
+     "verdict": "confirmed",
+     "note": "the law is repealed from the carrying out of a comma of l.r. 21/2005, which no text dates"
+    },
+    {
+     "key": "legge.regionale.lazio:1997-05-22;11|Art. 73|1.|legge.regionale.lazio:1989-02-18;14|||act-repealed",
+     "group": "legge.regionale.lazio:1989-02-18;14||",
+     "id": "R017461",
+     "verdict": "confirmed",
+     "note": "the law is repealed from the end of the winding-up of the consortium, which no text dates"
     },
     {
      "key": "legge.provinciale.provincia.trento:1993-02-19;6|Art. 35|2.|legge.provinciale.provincia.trento:1972-12-30;31|[26, 0, 0, 0]||act-repealed",
@@ -3555,48 +3597,6 @@
      "id": "R004846",
      "verdict": "confirmed",
      "note": "the repeal waits for a committee to be set up, which the note does not date"
-    },
-    {
-     "key": "legge.regionale.puglia:1981-12-04;61|Art. 1||legge.regionale.puglia:1979-04-17;22|[11, 0, 0, 0]||act-repealed",
-     "group": "legge.regionale.puglia:1979-04-17;22|[11, 0, 0, 0]|",
-     "id": "R004134",
-     "verdict": "confirmed",
-     "note": "the note tells of a repeal, of a return into force and of a second repeal, for which it names another law"
-    },
-    {
-     "key": "legge.regionale.sardegna:1998-01-19;5|Art. 23|1.|legge.regionale.sardegna:1991-10-31;35|||act-repealed",
-     "group": "legge.regionale.sardegna:1991-10-31;35||",
-     "id": "R018118",
-     "verdict": "confirmed",
-     "note": "the repeal leaves articles 33 to 36 standing, and the reference is to the whole law"
-    },
-    {
-     "key": "legge.regionale.lazio:1993-01-22;6|Art. 5|1.|legge.regionale.lazio:1977-11-08;43|[2, 0, 0, 0]||act-repealed",
-     "group": "legge.regionale.lazio:1977-11-08;43|[2, 0, 0, 0]|",
-     "id": "R012579",
-     "verdict": "confirmed",
-     "note": "the repeal waits for a committee to be set up, which the note does not date"
-    },
-    {
-     "key": "legge.regionale.liguria:2008-12-24;44|Art. 23.|2.|legge.regionale.liguria:2007-05-29;21|[15, 0, 0, 0]||act-repealed",
-     "group": "legge.regionale.liguria:2007-05-29;21|[15, 0, 0, 0]|",
-     "id": "R030399",
-     "verdict": "confirmed",
-     "note": "article 15 is one of the articles the note lists as left standing for the transitional rule"
-    },
-    {
-     "key": "legge.regionale.marche:1996-11-15;46|Art. 1|1.|legge.regionale.marche:1974-11-21;42|[2, 0, 0, 0]|[1, 1]|act-repealed",
-     "group": "legge.regionale.marche:1974-11-21;42|[2, 0, 0, 0]|[1, 1]",
-     "id": "R016608",
-     "verdict": "confirmed",
-     "note": "repealed from the end of a company's liquidation, which the note does not date"
-    },
-    {
-     "key": "legge.regionale.lazio:1993-01-22;6|Art. 6|1.|legge.regionale.lazio:1977-11-08;43|[20, 0, 0, 0]||act-repealed",
-     "group": "legge.regionale.lazio:1977-11-08;43|[20, 0, 0, 0]|",
-     "id": "R012584",
-     "verdict": "confirmed",
-     "note": "articles 6, 9, 16 and 20 are the provisions the repeal leaves standing for the third section"
     }
    ],
    "read_before": [
@@ -3607,10 +3607,34 @@
      "note": "the note names five laws that repealed the provisions, the citing law among them, and does not say which articles stand"
     },
     {
+     "key": "legge.regionale.lazio:1984-08-10;47|Art. 1||legge.regionale.lazio:1977-11-08;43|[2, 0, 0, 0]|[2, 1]|act-repealed",
+     "id": "R005916",
+     "verdict": "confirmed",
+     "note": "the repeal waits for a committee to be set up, which the note does not date"
+    },
+    {
+     "key": "legge.regionale.lazio:1987-07-02;36|Art. 4|2.|legge.regionale.lazio:1977-11-08;43|[2, 0, 0, 0]|[4, 1]|act-repealed",
+     "id": "R008021",
+     "verdict": "confirmed",
+     "note": "the repeal waits for a committee to be set up, which the note does not date"
+    },
+    {
+     "key": "legge.regionale.lazio:1993-01-22;6|Art. 5|1.|legge.regionale.lazio:1977-11-08;43|[2, 0, 0, 0]||act-repealed",
+     "id": "R012579",
+     "verdict": "confirmed",
+     "note": "the repeal waits for a committee to be set up, which the note does not date"
+    },
+    {
      "key": "legge.regionale.lazio:1993-01-22;6|Art. 5|2.|legge.regionale.lazio:1977-11-08;43|[3, 0, 0, 0]||act-repealed",
      "id": "R009258",
      "verdict": "confirmed",
      "note": "the repeal waits for a committee to be set up, which the note does not date"
+    },
+    {
+     "key": "legge.regionale.lazio:1993-01-22;6|Art. 6|1.|legge.regionale.lazio:1977-11-08;43|[20, 0, 0, 0]||act-repealed",
+     "id": "R012584",
+     "verdict": "confirmed",
+     "note": "articles 6, 9, 16 and 20 are the provisions the repeal leaves standing for the third section"
     },
     {
      "key": "legge.regionale.lazio:1993-01-22;6|Art. 6|1.|legge.regionale.lazio:1977-11-08;43|[6, 0, 0, 0]||act-repealed",
@@ -3623,6 +3647,12 @@
      "id": "R014218",
      "verdict": "confirmed",
      "note": "repealed from the appointment of a director general, which the note does not date"
+    },
+    {
+     "key": "legge.regionale.liguria:2008-12-24;44|Art. 23.|2.|legge.regionale.liguria:2007-05-29;21|[15, 0, 0, 0]||act-repealed",
+     "id": "R030399",
+     "verdict": "confirmed",
+     "note": "article 15 is one of the articles the note lists as left standing for the transitional rule"
     },
     {
      "key": "legge.regionale.liguria:2017-08-02;21|Art. 10.|1.|legge.regionale.liguria:1994-03-21;12|||act-repealed",
@@ -3643,6 +3673,12 @@
      "note": "repealed from the end of a company's liquidation, which the note does not date"
     },
     {
+     "key": "legge.regionale.marche:1996-11-15;46|Art. 1|1.|legge.regionale.marche:1974-11-21;42|[2, 0, 0, 0]|[1, 1]|act-repealed",
+     "id": "R016608",
+     "verdict": "confirmed",
+     "note": "repealed from the end of a company's liquidation, which the note does not date"
+    },
+    {
      "key": "legge.regionale.piemonte:2004-11-29;37|Art. 2.|1.|legge.regionale.piemonte:1996-09-04;73|[3, 0, 0, 0]|[3, 1]|act-repealed",
      "id": "R019430",
      "verdict": "false positive",
@@ -3655,8 +3691,20 @@
      "note": "the law lives again only to say which areas are mountain areas, its article 2"
     },
     {
+     "key": "legge.regionale.puglia:1981-12-04;61|Art. 1||legge.regionale.puglia:1979-04-17;22|[11, 0, 0, 0]||act-repealed",
+     "id": "R004134",
+     "verdict": "confirmed",
+     "note": "the note tells of a repeal, of a return into force and of a second repeal, for which it names another law"
+    },
+    {
      "key": "legge.regionale.puglia:1988-09-08;27|Art. 1|1.|legge.regionale.puglia:1981-08-31;49|||act-repealed",
      "id": "R006071",
+     "verdict": "confirmed",
+     "note": "the repeal starts with two regulations the note does not date"
+    },
+    {
+     "key": "legge.regionale.puglia:1997-06-05;16|Art. 36|4.|legge.regionale.puglia:1981-08-31;49|[24, 0, 0, 0]||act-repealed",
+     "id": "R017589",
      "verdict": "confirmed",
      "note": "the repeal starts with two regulations the note does not date"
     },
@@ -3665,6 +3713,12 @@
      "id": "R000863",
      "verdict": "confirmed",
      "note": "repealed from the day of a convention the note does not date"
+    },
+    {
+     "key": "legge.regionale.sardegna:1998-01-19;5|Art. 23|1.|legge.regionale.sardegna:1991-10-31;35|||act-repealed",
+     "id": "R018118",
+     "verdict": "confirmed",
+     "note": "the repeal leaves articles 33 to 36 standing, and the reference is to the whole law"
     },
     {
      "key": "legge.regionale.trentino.alto.adige:1982-11-25;10|Art. 1||legge.regionale.trentino.alto.adige:1993-03-05;4|[39, 0, 0, 0]||act-repealed",
@@ -3687,18 +3741,137 @@
    ]
   },
   "repeal in doubt:article-repealed": {
-   "population_rows": 14,
-   "population_groups": 6,
-   "read": 6,
-   "confirmed": 6,
-   "wilson95_lower": 0.61,
+   "population_rows": 69,
+   "population_groups": 46,
+   "read": 20,
+   "confirmed": 20,
+   "wilson95_lower": 0.839,
    "rows": [
+    {
+     "key": "legge.regionale.sardegna:1995-11-10;28|Art. 42|1.|legge.regionale.sardegna:1995-04-07;6|[50, 0, 0, 0]|[1, 1]|article-repealed",
+     "group": "legge.regionale.sardegna:1995-04-07;6|[50, 0, 0, 0]|[1, 1]",
+     "id": "R015527",
+     "verdict": "confirmed",
+     "note": "the article is repealed from the approval of programme acts the note does not date; the row is an entry of the budget"
+    },
+    {
+     "key": "legge.regionale.puglia:1990-05-04;22|Art. 46|1.|legge.regionale.puglia:1984-05-09;26|[16, 0, 0, 0]|[2, 1]|article-repealed",
+     "group": "legge.regionale.puglia:1984-05-09;26|[16, 0, 0, 0]|[2, 1]",
+     "id": "R010495",
+     "verdict": "confirmed",
+     "note": "the article is repealed from the measures that follow a regulation, which no text dates"
+    },
+    {
+     "key": "legge.regionale.puglia:1990-05-11;24|Art. 13|3.|legge.regionale.puglia:1990-05-11;24|[10, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.puglia:1990-05-11;24|[10, 0, 0, 0]|",
+     "id": "R010519",
+     "verdict": "confirmed",
+     "note": "article 10 is on passive defence, which l.r. 33/2017 leaves out of the repeal"
+    },
+    {
+     "key": "legge.regionale.calabria:2019-05-31;13|Art. 2|8.|legge.regionale.calabria:1996-02-14;3|[15, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.calabria:1996-02-14;3|[15, 0, 0, 0]|",
+     "id": "R037049",
+     "verdict": "confirmed",
+     "note": "the article goes on applying to the councillors who paid contributions, a group with no last day"
+    },
+    {
+     "key": "legge.regionale.piemonte:2006-03-06;12|Art. 4.|1.|legge.regionale.piemonte:2001-09-03;24|[5, 0, 0, 0]|[4, 2]|article-repealed",
+     "group": "legge.regionale.piemonte:2001-09-03;24|[5, 0, 0, 0]|[4, 2]",
+     "id": "R027650",
+     "verdict": "confirmed",
+     "note": "chapter II goes on applying to the councillors up to the ninth legislature, a group with no last day"
+    },
     {
      "key": "legge.regionale.sardegna:1996-02-15;9|Art. 56|1.|legge.regionale.sardegna:1993-07-08;30|[4, 0, 0, 0]||article-repealed",
      "group": "legge.regionale.sardegna:1993-07-08;30|[4, 0, 0, 0]|",
      "id": "R015762",
      "verdict": "confirmed",
      "note": "the article is repealed from the approval of programme acts the note does not date"
+    },
+    {
+     "key": "legge.regionale.marche:2006-07-11;9|Art. 19|3.|legge.regionale.marche:1992-08-05;34|[30, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.marche:1992-08-05;34|[30, 0, 0, 0]|",
+     "id": "R027932",
+     "verdict": "confirmed",
+     "note": "the article goes on applying to the plans that carry out a general plan in force; the comma is on such plans"
+    },
+    {
+     "key": "legge.regionale.piemonte:2014-02-05;1|Art. 12.|2.|legge.regionale.piemonte:2001-09-03;24|[8, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.piemonte:2001-09-03;24|[8, 0, 0, 0]|",
+     "id": "R034330",
+     "verdict": "confirmed",
+     "note": "chapter II goes on applying to the councillors up to the ninth legislature; the comma is on them"
+    },
+    {
+     "key": "legge.regionale.piemonte:2006-02-20;9|Art. 1.|1.|legge.regionale.piemonte:2001-09-03;24|[6, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.piemonte:2001-09-03;24|[6, 0, 0, 0]|",
+     "id": "R027600",
+     "verdict": "confirmed",
+     "note": "chapter II goes on applying to the councillors up to the ninth legislature, a group with no last day"
+    },
+    {
+     "key": "legge.regionale.calabria:1996-02-14;3|Art. 29|2.|legge.regionale.calabria:1996-02-14;3|[19, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.calabria:1996-02-14;3|[19, 0, 0, 0]|",
+     "id": "R015719",
+     "verdict": "confirmed",
+     "note": "the article goes on applying to the councillors who paid contributions, a group with no last day"
+    },
+    {
+     "key": "legge.regionale.marche:2017-08-02;25|Art. 2|1.|legge.regionale.marche:1992-08-05;34|[15, 0, 0, 0]|[5, 1]|article-repealed",
+     "group": "legge.regionale.marche:1992-08-05;34|[15, 0, 0, 0]|[5, 1]",
+     "id": "R036287",
+     "verdict": "confirmed",
+     "note": "l.r. 19/2023 goes on applying what l.r. 25/2017 recalls of the law, \"pur se abrogate\""
+    },
+    {
+     "key": "legge.regionale.calabria:2011-10-07;38|Art. 4|1.|legge.regionale.calabria:1996-02-14;3|[8, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.calabria:1996-02-14;3|[8, 0, 0, 0]|",
+     "id": "R032634",
+     "verdict": "confirmed",
+     "note": "the comma is the clause that keeps the article for the councillors who paid contributions"
+    },
+    {
+     "key": "legge.regionale.piemonte:2006-12-29;39|Art. 3.|1.|legge.regionale.piemonte:2001-09-03;24|[5, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.piemonte:2001-09-03;24|[5, 0, 0, 0]|",
+     "id": "R028374",
+     "verdict": "confirmed",
+     "note": "chapter II goes on applying to the councillors up to the ninth legislature, a group with no last day"
+    },
+    {
+     "key": "legge.regionale.piemonte:2006-03-06;12|Art. 4.|1.|legge.regionale.piemonte:2001-09-03;24|[8, 0, 0, 0]|[5, 2]|article-repealed",
+     "group": "legge.regionale.piemonte:2001-09-03;24|[8, 0, 0, 0]|[5, 2]",
+     "id": "R027651",
+     "verdict": "confirmed",
+     "note": "chapter II goes on applying to the councillors up to the ninth legislature, a group with no last day"
+    },
+    {
+     "key": "legge.regionale.marche:2006-07-11;9|Art. 19|3.|legge.regionale.marche:1992-08-05;34|[26, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.marche:1992-08-05;34|[26, 0, 0, 0]|",
+     "id": "R027931",
+     "verdict": "confirmed",
+     "note": "the article goes on applying to the plans already adopted and to the variants for the recovery plan and the industrial areas; the comma is on the Province's opinion that it sets"
+    },
+    {
+     "key": "legge.regionale.calabria:2019-05-31;13|Art. 2|9.|legge.regionale.calabria:1996-02-14;3|[21, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.calabria:1996-02-14;3|[21, 0, 0, 0]|",
+     "id": "R037050",
+     "verdict": "confirmed",
+     "note": "the article goes on applying to the councillors who paid contributions, a group with no last day"
+    },
+    {
+     "key": "legge.regionale.puglia:2000-12-11;24|Art. 19|1.|legge.regionale.puglia:2000-12-11;24|[22, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.puglia:2000-12-11;24|[22, 0, 0, 0]|",
+     "id": "R022473",
+     "verdict": "confirmed",
+     "note": "the article is repealed from the regulations of l.r. 17/2013, which no text dates; the note does not say so"
+    },
+    {
+     "key": "legge.regionale.lazio:1995-01-10;2|Art. 16|2.|legge.regionale.lazio:1995-05-02;17|[18, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.lazio:1995-05-02;17|[18, 0, 0, 0]|",
+     "id": "R014565",
+     "verdict": "confirmed",
+     "note": "the article is repealed from the day a resolution takes effect, which no text dates"
     },
     {
      "key": "legge.regionale.lazio:1999-12-22;38|Art. 66 bis|1.|decreto.legislativo:2000-08-18;267|[22, 0, 0, 0]||article-repealed",
@@ -3708,40 +3881,31 @@
      "note": ""
     },
     {
-     "key": "legge.regionale.sardegna:2002-04-22;7|Art. 30|13.|legge.regionale.sardegna:2000-07-19;14|[10, 0, 0, 0]||article-repealed",
-     "group": "legge.regionale.sardegna:2000-07-19;14|[10, 0, 0, 0]|",
-     "id": "R023776",
+     "key": "legge.regionale.calabria:1996-02-14;3|Art. 29|4.|legge.regionale.calabria:1996-02-14;3|[14, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.calabria:1996-02-14;3|[14, 0, 0, 0]|",
+     "id": "R015722",
      "verdict": "confirmed",
-     "note": "the article is repealed after an approval by the European Commission the note does not date"
-    },
+     "note": "the article goes on applying to the councillors who paid contributions, a group with no last day"
+    }
+   ],
+   "read_before": [
     {
      "key": "legge.regionale.campania:2007-10-23;11|Art. 16 ter|1.|decreto.del.presidente.della.repubblica:1973-09-29;601|[6, 0, 0, 0]||article-repealed",
-     "group": "decreto.del.presidente.della.repubblica:1973-09-29;601|[6, 0, 0, 0]|",
      "id": "R029085",
      "verdict": "confirmed",
      "note": "the repeal applies from the first tax period of a relief scheme the note does not date"
     },
     {
-     "key": "legge.regionale.sardegna:1995-11-10;28|Art. 31|2.|legge.regionale.sardegna:1993-07-08;30|[4, 0, 0, 0]|[2, 1]|article-repealed",
-     "group": "legge.regionale.sardegna:1993-07-08;30|[4, 0, 0, 0]|[2, 1]",
-     "id": "R015534",
-     "verdict": "confirmed",
-     "note": "the article is repealed from the approval of programme acts the note does not date"
-    },
-    {
-     "key": "legge.regionale.sardegna:2000-09-05;17|Art. 47|1.|legge.regionale.sardegna:1995-11-10;28|[30, 0, 0, 0]||article-repealed",
-     "group": "legge.regionale.sardegna:1995-11-10;28|[30, 0, 0, 0]|",
-     "id": "R022299",
-     "verdict": "confirmed",
-     "note": "repealed from the day the programme acts are approved, which the note does not give"
-    }
-   ],
-   "read_before": [
-    {
      "key": "legge.regionale.campania:2012-07-06;15|Art. 16 ter|1.|decreto.del.presidente.della.repubblica:1973-09-29;601|[6, 0, 0, 0]||article-repealed",
      "id": "R024781",
      "verdict": "confirmed",
      "note": "the repeal applies from the first tax period of a relief scheme the note does not date"
+    },
+    {
+     "key": "legge.regionale.sardegna:1995-11-10;28|Art. 31|2.|legge.regionale.sardegna:1993-07-08;30|[4, 0, 0, 0]|[2, 1]|article-repealed",
+     "id": "R015534",
+     "verdict": "confirmed",
+     "note": "the article is repealed from the approval of programme acts the note does not date"
     },
     {
      "key": "legge.regionale.sardegna:1998-04-15;11|Art. 42|1.|legge.regionale.sardegna:1995-11-10;28|[30, 0, 0, 0]||article-repealed",
@@ -3754,12 +3918,24 @@
      "id": "R013638",
      "verdict": "false positive",
      "note": "the heading of an article that amends the cited one ('Modifiche all'art. 30 ...'): not a reference to report"
+    },
+    {
+     "key": "legge.regionale.sardegna:2000-09-05;17|Art. 47|1.|legge.regionale.sardegna:1995-11-10;28|[30, 0, 0, 0]||article-repealed",
+     "id": "R022299",
+     "verdict": "confirmed",
+     "note": "repealed from the day the programme acts are approved, which the note does not give"
+    },
+    {
+     "key": "legge.regionale.sardegna:2002-04-22;7|Art. 30|13.|legge.regionale.sardegna:2000-07-19;14|[10, 0, 0, 0]||article-repealed",
+     "id": "R023776",
+     "verdict": "confirmed",
+     "note": "the article is repealed after an approval by the European Commission the note does not date"
     }
    ]
   },
   "spent:act-repealed": {
-   "population_rows": 6084,
-   "population_groups": 1716,
+   "population_rows": 6025,
+   "population_groups": 1701,
    "read": 40,
    "confirmed": 38,
    "wilson95_lower": 0.835,
@@ -3882,13 +4058,6 @@
      "id": "R007855",
      "verdict": "confirmed",
      "note": ""
-    },
-    {
-     "key": "legge.regionale.lazio:2004-09-13;11|Art. 15|1.|legge.regionale.lazio:1989-02-18;14|||act-repealed",
-     "group": "legge.regionale.lazio:1989-02-18;14||",
-     "id": "R026148",
-     "verdict": "confirmed",
-     "note": "a deadline moved to 31 October 2004"
     },
     {
      "key": "legge.regionale.calabria:2000-08-28;14|Art. 6|11.|legge.regionale.calabria:2000-03-03;5|||act-repealed",
@@ -4043,6 +4212,13 @@
      "id": "R014955",
      "verdict": "confirmed",
      "note": ""
+    },
+    {
+     "key": "legge.regionale.piemonte:1982-03-10;7|Art. 20.||legge.regionale.piemonte:1981-09-03;42|||act-repealed",
+     "group": "legge.regionale.piemonte:1981-09-03;42||",
+     "id": "R004289",
+     "verdict": "confirmed",
+     "note": ""
     }
    ],
    "read_before": [
@@ -4081,6 +4257,12 @@
      "id": "R019070",
      "verdict": "confirmed",
      "note": ""
+    },
+    {
+     "key": "legge.regionale.lazio:2004-09-13;11|Art. 15|1.|legge.regionale.lazio:1989-02-18;14|||act-repealed",
+     "id": "R026148",
+     "verdict": "confirmed",
+     "note": "a deadline moved to 31 October 2004"
     },
     {
      "key": "legge.regionale.liguria:1997-04-21;12|Art. 62.|1.|legge.regionale.liguria:1982-04-23;24|[5, 0, 0, 0]||act-repealed",
@@ -4131,12 +4313,6 @@
      "note": ""
     },
     {
-     "key": "legge.regionale.piemonte:1982-03-10;7|Art. 20.||legge.regionale.piemonte:1981-09-03;42|||act-repealed",
-     "id": "R002562",
-     "verdict": "confirmed",
-     "note": ""
-    },
-    {
      "key": "legge.regionale.sardegna:1978-02-10;2|Art. 42||legge:1964-06-21;463|||act-repealed",
      "id": "R001990",
      "verdict": "confirmed",
@@ -4175,8 +4351,8 @@
    ]
   },
   "spent:article-repealed": {
-   "population_rows": 807,
-   "population_groups": 227,
+   "population_rows": 806,
+   "population_groups": 226,
    "read": 40,
    "confirmed": 38,
    "wilson95_lower": 0.835,
@@ -4359,7 +4535,7 @@
     {
      "key": "legge.regionale.campania:2015-10-14;11|Art. 22|1.|legge.regionale.campania:2015-10-14;11|[8, 0, 0, 0]||article-repealed",
      "group": "legge.regionale.campania:2015-10-14;11|[8, 0, 0, 0]|",
-     "id": "R035488",
+     "id": "R035479",
      "verdict": "confirmed",
      "note": ""
     },
@@ -4394,7 +4570,7 @@
     {
      "key": "legge.regionale.campania:2017-03-31;10|Art. 1|60.|decreto.legge:2017-06-20;91|[4, 0, 0, 0]||article-repealed",
      "group": "decreto.legge:2017-06-20;91|[4, 0, 0, 0]|",
-     "id": "R036165",
+     "id": "R036156",
      "verdict": "uncertain",
      "note": "the sums are for 2017 to 2019, but the rule that grants the contribution, where the reference is, names no year"
     },
@@ -4628,11 +4804,11 @@
    ]
   },
   "spent:comma-repealed": {
-   "population_rows": 54,
-   "population_groups": 31,
+   "population_rows": 53,
+   "population_groups": 30,
    "read": 20,
-   "confirmed": 17,
-   "wilson95_lower": 0.64,
+   "confirmed": 16,
+   "wilson95_lower": 0.584,
    "rows": [
     {
      "key": "legge.regionale.puglia:1996-06-03;6|Art. 21|5.|decreto.legislativo:1992-12-30;502|[4, 0, 0, 0]|[7, 1]|comma-repealed",
@@ -4644,14 +4820,14 @@
     {
      "key": "legge.regionale.sardegna:2023-02-21;1|Art. 9|8.|legge.regionale.sardegna:2016-12-05;32|[2, 0, 0, 0]|[2, 1]|comma-repealed",
      "group": "legge.regionale.sardegna:2016-12-05;32|[2, 0, 0, 0]|[2, 1]",
-     "id": "R037792",
+     "id": "R037783",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge.regionale.lazio:2022-11-23;19|Art. 9|32.|legge.regionale.lazio:2019-12-27;28|[3, 0, 0, 0]|[3, 1]|comma-repealed",
      "group": "legge.regionale.lazio:2019-12-27;28|[3, 0, 0, 0]|[3, 1]",
-     "id": "R037742",
+     "id": "R037733",
      "verdict": "confirmed",
      "note": ""
     },
@@ -4700,30 +4876,23 @@
     {
      "key": "legge.regionale.campania:2019-12-30;27|Art. 1|10.|legge.regionale.campania:2017-12-29;38|[10, 0, 0, 0]|[2, 1]|comma-repealed",
      "group": "legge.regionale.campania:2017-12-29;38|[10, 0, 0, 0]|[2, 1]",
-     "id": "R037192",
+     "id": "R037183",
      "verdict": "confirmed",
      "note": ""
     },
     {
      "key": "legge.provinciale.provincia.trento:2023-08-08;9|Art. 34|9.|legge.provinciale.provincia.trento:2011-03-02;1|[6, 0, 0, 0]|[1, 2]|comma-repealed",
      "group": "legge.provinciale.provincia.trento:2011-03-02;1|[6, 0, 0, 0]|[1, 2]",
-     "id": "R037860",
+     "id": "R037851",
      "verdict": "confirmed",
      "note": "a contribution for the year 2023 only"
     },
     {
      "key": "legge.regionale.lazio:2017-12-28;11|Art. 15|1.|legge.regionale.lazio:2016-12-31;17|[3, 0, 0, 0]|[135, 1]|comma-repealed",
      "group": "legge.regionale.lazio:2016-12-31;17|[3, 0, 0, 0]|[135, 1]",
-     "id": "R036470",
+     "id": "R036461",
      "verdict": "confirmed",
      "note": "the cover is for 2018 and 2019; the source strikes out the comma cited, with those from 126 to 138"
-    },
-    {
-     "key": "legge.regionale.sardegna:1995-06-21;16|Art. 8|1.|legge.regionale.sardegna:1992-11-06;20|[11, 0, 0, 0]|[7, 1]|comma-repealed",
-     "group": "legge.regionale.sardegna:1992-11-06;20|[11, 0, 0, 0]|[7, 1]",
-     "id": "R015284",
-     "verdict": "confirmed",
-     "note": ""
     },
     {
      "key": "legge.regionale.sardegna:2008-03-05;3|Art. 1|1.|legge.regionale.sardegna:2006-08-02;11|[30, 0, 0, 0]|[7, 2]|comma-repealed",
@@ -4763,16 +4932,23 @@
     {
      "key": "legge.regionale.lazio:2022-06-17;10|Art. 20|2.|legge:2017-12-27;205|[1, 0, 0, 0]|[254, 1]|comma-repealed",
      "group": "legge:2017-12-27;205|[1, 0, 0, 0]|[254, 1]",
-     "id": "R037691",
+     "id": "R037682",
      "verdict": "uncertain",
      "note": "the amounts are for 2022-2024, but the list of state funds that pay for the law, where the reference is, names no year"
     },
     {
      "key": "legge.regionale.campania:2023-07-18;15|Art. 7|2.|legge.regionale.campania:2022-10-21;14|[1, 0, 0, 0]|[1, 1]|comma-repealed",
      "group": "legge.regionale.campania:2022-10-21;14|[1, 0, 0, 0]|[1, 1]",
-     "id": "R037858",
+     "id": "R037849",
      "verdict": "false positive",
      "note": "a rule in a budget law on how the offices are organised until a reform is carried out: no sum, and no year"
+    },
+    {
+     "key": "legge.regionale.sardegna:2017-04-13;5|Art. 7|1.|legge:2015-12-28;208|[1, 0, 0, 0]|[236, 1]|comma-repealed",
+     "group": "legge:2015-12-28;208|[1, 0, 0, 0]|[236, 1]",
+     "id": "R036171",
+     "verdict": "uncertain",
+     "note": "it lasts until a collective agreement is signed, which the text does not date; the comma cited is named for the 2015 figure it reduced"
     }
    ],
    "read_before": [
@@ -4807,16 +4983,16 @@
      "note": ""
     },
     {
-     "key": "legge.regionale.sardegna:2007-05-29;2|Art. 24|6.|decreto.legge:2005-03-14;35|[11, 0, 0, 0]|[14, 1]|comma-repealed",
-     "id": "R021448",
+     "key": "legge.regionale.sardegna:1995-06-21;16|Art. 8|1.|legge.regionale.sardegna:1992-11-06;20|[11, 0, 0, 0]|[7, 1]|comma-repealed",
+     "id": "R015284",
      "verdict": "confirmed",
      "note": ""
     },
     {
-     "key": "legge.regionale.sardegna:2017-04-13;5|Art. 7|1.|legge:2015-12-28;208|[1, 0, 0, 0]|[236, 1]|comma-repealed",
-     "id": "R035710",
-     "verdict": "uncertain",
-     "note": "it lasts until a collective agreement is signed, which the text does not date; the comma cited is named for the 2015 figure it reduced"
+     "key": "legge.regionale.sardegna:2007-05-29;2|Art. 24|6.|decreto.legge:2005-03-14;35|[11, 0, 0, 0]|[14, 1]|comma-repealed",
+     "id": "R021448",
+     "verdict": "confirmed",
+     "note": ""
     },
     {
      "key": "legge.regionale.sardegna:2019-01-11;2|Art. 18|1.|legge:2015-12-28;208|[1, 0, 0, 0]|[946, 1]|comma-repealed",
@@ -5824,7 +6000,30 @@
      "note": ""
     }
    ]
+  },
+  "repeal in doubt:comma-repealed": {
+   "population_rows": 6,
+   "population_groups": 2,
+   "read": 2,
+   "confirmed": 2,
+   "wilson95_lower": 0.342,
+   "rows": [
+    {
+     "key": "legge.regionale.sardegna:1998-03-11;8|Art. 5|4.|legge.regionale.sardegna:1992-11-06;20|[11, 0, 0, 0]|[7, 1]|comma-repealed",
+     "group": "legge.regionale.sardegna:1992-11-06;20|[11, 0, 0, 0]|[7, 1]",
+     "id": "R018276",
+     "verdict": "confirmed",
+     "note": "the comma is repealed from the publication of a notice on the new rules, which no text dates"
+    },
+    {
+     "key": "legge.regionale.marche:2023-11-30;19|Art. 33|16.|legge.regionale.marche:1992-08-05;34|[5, 0, 0, 0]|[1, 1]|comma-repealed",
+     "group": "legge.regionale.marche:1992-08-05;34|[5, 0, 0, 0]|[1, 1]",
+     "id": "R037909",
+     "verdict": "confirmed",
+     "note": "the comma is the clause that keeps the delegations until the municipalities have their new plans"
+    }
+   ]
   }
  },
- "method": "Group sample: the population of a category is split into groups (the dead provision cited: act, article, comma; for text faults the act, kind and wording), the n groups with the smallest SHA-256 of seed, category and group are drawn, and in each group the row with the smallest SHA-256 of seed, category and row. Each row was read in full against the citing law's text, the source's note on the cited provision and, for a state act, Normattiva's article and comma table. A cured row is confirmed when the words of its saving clause cover the reference, and uncertain when they cover it only on a reading not settled for that row. A spent row is confirmed when the citing provision is an entry of a budget law, or an authorisation of spending, for years gone by and holds no rule that lasts; uncertain when part of it may still apply. A repeal-in-doubt row is confirmed when the source's note does leave open the repeal of the provision cited (a part left standing that the reference names, or a start tied to an event the note does not date): the note is read rightly, which is not to say the provision is in force. A group of words written twice is confirmed when the sentence, read in its comma, needs the group once; a false positive when the second is a word of its own (the next cell of a table). 'uncertain' counts as not confirmed. wilson95_lower is the Wilson score lower bound (95%) of the confirmed share. Article-missing and comma-missing references are read one by one in data/region-reviews.json and count as faults only when confirmed there, so their rows here carry the reading's note."
+ "method": "Group sample: the population of a category is split into groups (the dead provision cited: act, article, comma; for text faults the act, kind and wording), the n groups with the smallest SHA-256 of seed, category and group are drawn, and in each group the row with the smallest SHA-256 of seed, category and row. Each row was read in full against the citing law's text, the source's note on the cited provision and, for a state act, Normattiva's article and comma table. A cured row is confirmed when the words of its saving clause cover the reference, and uncertain when they cover it only on a reading not settled for that row. A spent row is confirmed when the citing provision is an entry of a budget law, or an authorisation of spending, for years gone by and holds no rule that lasts; uncertain when part of it may still apply. A repeal-in-doubt row is confirmed when the source's note, or the act that repeals, does leave open the repeal of the provision cited (a part left standing that the reference names, a start tied to an event that nothing dates, or a law kept for the citing one): the repeal is read rightly, which is not to say the provision is in force. A group of words written twice is confirmed when the sentence, read in its comma, needs the group once; a false positive when the second is a word of its own (the next cell of a table). 'uncertain' counts as not confirmed. wilson95_lower is the Wilson score lower bound (95%) of the confirmed share. Article-missing and comma-missing references are read one by one in data/region-reviews.json and count as faults only when confirmed there, so their rows here carry the reading's note."
 }

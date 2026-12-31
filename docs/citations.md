@@ -13,7 +13,7 @@ The command needs Python and the repository, nothing else. An act is given by it
 | | references | in force | already dead | named as it was | not judged |
 |---|---|---|---|---|---|
 | state law | 587,850 | 487,710 | 42,737 | 56,987 | 416 |
-| regional law | 608,565 | 347,882 | 38,163 | 32,657 | 189,863 |
+| regional law | 608,544 | 347,870 | 38,154 | 32,657 | 189,863 |
 
 "Named as it was": the words name a dead text on purpose ("nel testo previgente", the act that repeals it). "Not judged": the source does not say what became of the act, or does not serve the cited text. The rows already dead are the ones `results/state/findings.csv` and `results/regions/findings.csv` report with their words and tiers.
 
@@ -22,7 +22,7 @@ What the words around the references in force are:
 | | rule | amendment | quoted | recital | note | title | past | unsure |
 |---|---|---|---|---|---|---|---|---|
 | state law | 281,648 | 91,323 | 35,387 | 9,353 | 5,487 | 0 | 4,569 | 59,943 |
-| regional law | 212,394 | 57,122 | 31,848 | 173 | 6,282 | 10,538 | 2,783 | 26,742 |
+| regional law | 212,385 | 57,122 | 31,848 | 173 | 6,282 | 10,538 | 2,783 | 26,739 |
 
 *Rule*: an ordinary provision, which a repeal without a redirect clause would leave pointing to nothing. *Quoted*: words between quotation marks, most of them written into another act, where they are counted again. *Recital*: "Visto l'articolo ...". *Amendment*: a comma that amends or repeals, or sends the references of one act to another; one such formula makes the whole comma an amendment. *Note*: a note, of the source or of the law, or a mention between brackets. *Title*: in the title of another act, told apart in regional law only. *Past*: a saving clause, the date of an act, words on what was in force. *Unsure*: a bare article number read as the act's own, where another act may be meant: one is named beside it, or the comma amends an act named elsewhere.
 
@@ -32,8 +32,8 @@ What the words around the references in force are:
 |---|---|
 | [`state.csv`](../results/citations/state.csv): state law, references to another act | 377,988 |
 | [`state-own.csv`](../results/citations/state-own.csv): state law, references of an act to its own articles | 178,070 |
-| [`regions.csv`](../results/citations/regions.csv): regional law, references to another act | 406,878 |
-| [`regions-own.csv`](../results/citations/regions-own.csv): regional law, references of an act to its own articles | 174,334 |
+| [`regions.csv`](../results/citations/regions.csv): regional law, references to another act | 406,868 |
+| [`regions-own.csv`](../results/citations/regions-own.csv): regional law, references of an act to its own articles | 174,323 |
 
 Columns: `citing`, `article`, `comma` (where the reference stands), `cited`, `cited_article`, `cited_comma` (what it names; no article where the words name the whole act), `result` (as in [state.md](state.md)), `where` (above), `citing_act` (whether the act that cites is known to be in force, below), `times` (how many times the comma does so). `~ann1` after an act is the first text annexed to it. Articles and commi are written as in the key of a finding, so a row and a finding can be put side by side.
 

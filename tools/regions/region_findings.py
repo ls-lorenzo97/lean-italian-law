@@ -13,9 +13,10 @@ timing born broken, broken later, unknown), with what the regional sources add:
             original text: Veneto, Abruzzo, Molise), and "original text": a fault in a law in force
             that the source gives only in its original text (Basilicata's "Testo = Originale",
             which includes laws amended since), both reported apart; also "repeal in doubt":
-            the source's own note makes the repeal of the law named partial ("ad esclusione degli
-            articoli 33, 34, 35 e 36") or dependent on an event it does not date ("con effetto dalla
-            conclusione della procedura di liquidazione"), and the reference may still stand
+            the source's own note, or the act that repeals, makes the repeal of the law named partial
+            ("ad esclusione degli articoli 33, 34, 35 e 36") or dependent on an event it does not date
+            ("con effetto dalla conclusione della procedura di liquidazione"), or keeps the law for
+            the references of the citing one, and the reference may still stand
             (data/region-repeal-reviews.json); and "spent": a fault in an annual budget law of a
             year gone by, or in a comma that authorises spending for years gone by
             (tools/regions/spent.py), reported apart since the rule itself has run its course
@@ -721,7 +722,7 @@ def repealer_named(t: str, target: str, region) -> bool:
 
 
 NOW = 0  # the year the corpus was read (set by main): a financial year is over when it is earlier
-REPEALS = {"partial": {}, "conditional": {}, "provisions": set()}  # load_repeals(), set by main
+REPEALS = {"partial": {}, "conditional": {}, "provisions": set(), "kept_for": set()}  # load_repeals(), set by main
 _TEXTS = {}
 
 
@@ -744,25 +745,32 @@ def comma_text(f: dict) -> str:
 
 
 def load_repeals(path: str = REPEAL_REVIEWS) -> dict:
-    """The repeals a reading of the source's note found partial or conditional, by the law they name."""
-    out = {"partial": {}, "conditional": {}, "provisions": set()}
+    """The repeals that a reading of the source's note and of the repealing act found partial or conditional, by the law they name;
+    the articles that go on applying, or wait for an event; and the laws kept for the references of certain acts, with each act."""
+    out = {"partial": {}, "conditional": {}, "provisions": set(), "kept_for": set()}
     if os.path.exists(path):
         doc = json.load(open(path, encoding="utf-8"))
         for kind in ("partial", "conditional"):
             out[kind] = {r["target"]: r for r in doc.get(kind, [])}
         out["provisions"] = {(r["target"], tuple(r["article"])) for r in doc.get("provisions", [])}
+        out["kept_for"] = {(r["target"], c) for r in doc.get("kept_for", []) for c in r["citing"]}
     return out
 
 
 def repeal_in_doubt(f: dict) -> bool:
-    """The source marks the law named as repealed, but its own note says the repeal waits for an
-    event it does not date, or leaves part of the law standing: the part the reference names (an
-    article the note lists, the law as a whole, or any article when the note names a Title and no
-    articles). The same for an article the note says is repealed from an event it does not date."""
+    """The source marks the law named as repealed, but its own note, or the act that repeals it, says
+    that the repeal waits for an event that nothing dates, or leaves part of the law standing: the
+    part the reference names (an article the note lists, the law as a whole, or any article when the
+    note names a Title and no articles). The same for an article that waits for such an event or goes
+    on applying, and for a law that the repealing act keeps for the references of the citing one."""
     if apart.repeal_in_doubt(f):  # a state provision: the reading of Normattiva's notes (data/state-repeal-reviews.json)
         return True
-    if f["result"] in ("article-repealed", "comma-repealed"):
-        return bool(f["d"]) and (f["target"], tuple(f["d"][:2])) in REPEALS.get("provisions", ())
+    if f["result"] not in ("act-repealed", "article-repealed", "comma-repealed"):
+        return False
+    if (f["target"], f["citing"]) in REPEALS.get("kept_for", ()):
+        return True
+    if f["d"] and (f["target"], tuple(f["d"][:2])) in REPEALS.get("provisions", ()):
+        return True
     if f["result"] != "act-repealed":
         return False
     if f["target"] in REPEALS["conditional"]:
@@ -777,8 +785,8 @@ def status_tier(f: dict, tier: str) -> str:
     """A fault in a law whose source does not say whether it is still in force, or gives only its
     original text (a later law may have changed the citing words): reported apart. A fault whose
     provision the citing law itself repealed in another comma: own repeal. A fault on a law whose
-    repeal the source's note makes partial or conditional: repeal in doubt. A fault in a budget law
-    or a spending comma of years gone by: spent."""
+    repeal the source's note or the repealing act makes partial or conditional: repeal in doubt. A
+    fault in a budget law or a spending comma of years gone by: spent."""
     if tier != "fault":
         return tier
     if f["result"] in ("act-repealed", "article-repealed", "comma-repealed") and own_clause(f):

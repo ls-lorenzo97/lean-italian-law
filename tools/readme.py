@@ -62,8 +62,8 @@ TIER_NAME = {
            "original text": "original text: the citing law is in force, but its source gives only its original text",
            "cured": "cured: a clause of the law redirects the reference",
            "spent": "spent: a figure of a budget law for a year gone by, or a spending rule for years gone by",
-           "repeal in doubt": "repeal in doubt: the source's note shows the cited law repealed only in part, or on a "
-                              "condition",
+           "repeal in doubt": "repeal in doubt: the source's note, or the act that repeals, shows the cited law repealed "
+                              "only in part, on a condition, or not for the citing law",
            "lapsed": "lapsed: the cited decree-law lapsed unconverted",
            "probable": "probable: Normattiva lists the state act as repealed but serves it as in force",
            "unconfirmed": "unconfirmed: the article or comma is absent, but a reading did not confirm the reference "
@@ -75,8 +75,8 @@ TIER_NAME = {
            "cured": "sanati: una clausola della legge reindirizza il rinvio",
            "spent": "esauriti: una cifra di una legge di bilancio per un anno passato, o una norma di spesa per anni "
                     "passati",
-           "repeal in doubt": "abrogazione incerta: la nota della fonte mostra la legge citata abrogata solo in parte, "
-                              "o sotto condizione",
+           "repeal in doubt": "abrogazione incerta: la nota della fonte, o l'atto che abroga, mostra la legge citata "
+                              "abrogata solo in parte, sotto condizione, o non per la legge che cita",
            "lapsed": "decaduti: il decreto-legge citato è decaduto senza conversione",
            "probable": "probabili: Normattiva indica l'atto statale come abrogato ma lo serve come vigente",
            "unconfirmed": "non confermati: l'articolo o il comma manca, ma la lettura non ha confermato che il rinvio "
@@ -1032,6 +1032,7 @@ python3 -I tools/regions/<region>.py fetch && ... convert    # each Region's sou
 python3 -I tools/regions/region_index.py                     # one index of every regional act
 python3 -I tools/regions/region_refs.py                      # read and judge every regional reference
 python3 -I tools/regions/region_findings.py                  # classify them
+python3 -I tools/regions/repeals_to_read.py                  # the clauses on their repeals that nobody has read yet
 python3 -I tools/regions/region_texts.py                     # dates, deadlines, words written twice
 python3 -I tools/regions/region_gen_lean.py                  # write RegionGen/** and results/regions/**
 lake build RegionGen
