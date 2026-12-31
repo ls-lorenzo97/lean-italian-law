@@ -123,8 +123,8 @@ _TOGETHER = re.compile(r"\babrogat[aoie]\s+dal\s+combinato\s+disposto\b", re.I)
 _CLAUSE_END, _REPEAL_END = re.compile(_ENDS, re.I), re.compile(_ENDS + r"|\babrog", re.I)
 _YEAR = re.compile(r"\b(?:19|20)\d\d\b|/\d\d\b")  # an act named has one
 # a later act that put the repeal into the one the note names: "n. 15, come inserito dall'articolo 17, comma 84 della legge regionale 14 agosto 2017, n. 9" (Lazio),
-# "lett. ì bis, aggiunta dalla l.r. 23/2018" (Puglia)
-_PUT_IN = re.compile(r"(?:(?<=\d)|(?<=\bbis)|(?<=\bter)|(?<=\bquater)),?\s+(?:come\s+)?(?:aggiunt|inserit|introdott)[oaie]\s+(?=da)", re.I)
+# "lett. ì bis, aggiunta dalla l.r. 23/2018", "lett. ì undecies, aggiunta ..." (Puglia)
+_PUT_IN = re.compile(r"(?:(?<=\d)|(?<=\bbis)|(?<=\bter)|(?<=\bquater)|(?<=ies)),?\s+(?:come\s+)?(?:aggiunt|inserit|introdott)[oaie]\s+(?=da)", re.I)
 # Trento's decrees of the President: "abrogati dall'art. 39 del d.p.p. 1 ottobre 2008, n. 42-149/Leg",
 # "dal d.p.g.p. 26 gennaio 1987, n. 1-41/Legisl."; since 2026 "dall'art. 23 del d.p.p. 30 novembre 2026, n. 66"
 _TN_DECREE = re.compile(rf"\bd\.\s?p\.\s?(?:g\.\s?)?p\.\s*(\d{{1,2}})[°º]?\s+({"|".join(common.MONTHS)})\s+(\d{{4}})\s*,?\s*n\.\s*(\d+)(?:\s*-\s*(\d+))?", re.I)
@@ -223,7 +223,8 @@ def repealer(note: str, f=None):
         # 24 dicembre 2010, n. 61/R, in base alle disposizioni dell'art. 52 della l.r. 5 agosto 2009, n. 51"; or those after the act. A
         # repeal that reaches back ("che ha fatto retroagire l'abrogazione alla data del 1° gennaio 2024") found the text in force until its act came
         after = words[m.end():]
-        put_in = _PUT_IN.search(on_the_act(after))
+        # "successivamente è nuovamente abrogato dalla l.r. 4/2013, ... lett. ì nonies, aggiunta dalla l.r. 23/2018" (Puglia): it was gone before
+        put_in = not re.search(r"\bnuovamente\s+$", words[:m.start()], re.I) and _PUT_IN.search(on_the_act(after))
         later = put_in and named_after(note, m.end() + put_in.end(), 60)
         came = max(act[1], later and later[1] or "")
         days = (common.date_it(*d) for d in _DAY.findall(m.group(0)))

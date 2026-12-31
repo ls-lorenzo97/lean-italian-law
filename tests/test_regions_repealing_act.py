@@ -305,9 +305,17 @@ def test_a_repeal_that_a_later_act_put_into_an_older_one_counts_from_the_later_a
 
 
 def test_the_later_act_may_stand_after_the_name_of_a_letter(model):
-    # l.r. Puglia 20/1999
+    # l.r. Puglia 20/1999, l.r. Puglia 37/2014
     read = model("puglia", "puglia 2013-02-05 4", "puglia 2018-06-11 23")
     assert read("Abrogata dalla l.r.4/2013, art.27, comma 1, lett. ì bis, aggiunta dalla l.r. 23/2018, art. 5, comma 1.") == (key("puglia 2013-02-05 4"), "2018-06-11", False)
+    assert read("Articolo abrogato dalla l.r.4/2013, art.27, comma 1, lett. ì undecies, aggiunta dalla l.r. 23/2018, art. 5, comma 1.") == (key("puglia 2013-02-05 4"), "2018-06-11", False)
+
+
+def test_what_a_later_act_repeals_again_was_repealed_before(model):
+    # l.r. Puglia 5/2010, art. 1: letter h) stood there from the start
+    read = model("puglia", "puglia 2013-02-05 4", "puglia 2018-06-11 23")
+    assert read("Articolo abrogato dall'art. 27 comma 1, lettera h), della Legge regionale 5 febbraio 2013, n. 4. successivamente è nuovamente abrogato dalla "
+                "l.r.4/2013, art.27, comma 1, lett. ì nonies, aggiunta dalla l.r. 23/2018, art. 5, comma 1.") == (key("puglia 2013-02-05 4"), "2013-02-05", False)
 
 
 @pytest.mark.parametrize("region, act, note", [
