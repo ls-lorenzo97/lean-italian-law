@@ -2041,8 +2041,12 @@ def test_the_place_that_the_note_names_for_the_transitional_rule_is_no_fault(cit
     monkeypatch.setattr(RF, "_TN_TITLES", [])
     monkeypatch.setattr(RF, "OWN_BY_CITING", {})
     monkeypatch.setattr(RF.F, "REPEALER_HOOK", RF.repealer)
-    f = {"citing": _TN + citing, "target": _TN + "1978-09-02;35", "d": None, "article": article, "comma": comma, "art_e": "a1", "comma_e": "c1", "result": "act-repealed", "detail": detail}
+    # of l.p. 35/1978 one article is cited: the law as a whole, in any of the two that repealed it by parts, is the own repeal of both
+    f = {"citing": _TN + citing, "target": _TN + "1978-09-02;35", "d": (5, 0, 0, 0) if "combinato" in detail else None, "article": article, "comma": comma, "art_e": "a1",
+         "comma_e": "c1", "result": "act-repealed", "detail": detail}
     assert RF.own_clause(f) is own
+    if "combinato" in detail:
+        assert RF.own_clause({**f, "d": None})
 
 
 def test_a_note_on_what_a_page_leaves_out_is_of_its_region(monkeypatch):
