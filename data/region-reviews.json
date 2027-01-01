@@ -2293,6 +2293,111 @@
    "verdict": "confirmed",
    "note": "d.lgs. 165/2011 has articles 1 to 18; there is no article 19; d.lgs. 165/2001 has the article meant.",
    "context": "li disponibili. Tali incarichi non possono eccedere la durata di cinque anni. Gli incarichi di cui ai commi 4 e 5 possono essere conferiti in applicazione dell'articolo 19, comma 5 bis, del decreto legislativo n. 165/2011 e successive modificazioni, nel limite delle risorse assunzionali disponibili. ."
+  },
+  {
+   "citing": "decreto.presidente.giunta.provinciale.provincia.bolzano:2001-02-05;4",
+   "part": 0,
+   "article": "Art. 1",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:1994-07-19;3",
+   "d": [
+    16,
+    2,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "Article 16 bis was there: the source gives one line for articles 1 to 25, all repealed by l.p. 5/2001.",
+   "context": "9 luglio 1994, n. 3, che prevede la definizione delle prescrizioni particolari per l'uso nonché delle norme di sicurezza per la progettazione, costruzione ed es"
+  },
+  {
+   "citing": "decreto.presidente.giunta.provinciale.provincia.bolzano:2001-02-05;4",
+   "part": 1,
+   "article": "Art. 1",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:1994-07-19;3",
+   "d": [
+    16,
+    2,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "verdict": "rejected",
+   "note": "Article 16 bis was there: the source gives one line for articles 1 to 25, all repealed by l.p. 5/2001.",
+   "context": "n attuazione dell'articolo 16/bis della legge provinciale 19 luglio 1994, n. 3, recante l'ordinamento della professione di maestro di sci e delle scuole di sci."
+  },
+  {
+   "citing": "decreto.presidente.giunta.provinciale.provincia.bolzano:2001-02-05;4",
+   "part": 1,
+   "article": "Art. 24",
+   "comma": "3.",
+   "target": "legge.provinciale.provincia.bolzano:1994-07-19;3",
+   "d": [
+    16,
+    2,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "verdict": "rejected",
+   "note": "Article 16 bis was there: the source gives one line for articles 1 to 25, all repealed by l.p. 5/2001.",
+   "context": "nciale trasporti funiviari può effettuare controlli diretti ad accertare eventuali infrazioni dell'articolo 16/bis della legge provinciale 19 luglio 1994, n. 3."
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:1993-04-20;9",
+   "part": 0,
+   "article": "Art. 33",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:1993-04-20;9",
+   "d": [
+    27,
+    2,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "verdict": "rejected",
+   "note": "Article 27 bis is of l.p. 41/1983, which the law amends, not of the citing law.",
+   "context": "nto per il personale di cui agli articoli 10 e 27/bis viene considerato il trattamento economico vigente per i vari livelli provinciali all'inizio di ogni anno."
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2026-05-18;3",
+   "part": 0,
+   "article": "Art. 7",
+   "comma": "1.",
+   "target": "decreto.legislativo:2018-08-10;101",
+   "d": [
+    2,
+    14,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "verdict": "rejected",
+   "note": "The article writes into another law the text that has the article: cited loosely.",
+   "context": " n. 101. Titolare del trattamento dei dati personali è il Consiglio provinciale che individua i dati personali che possono essere trattati, le operazioni esegui"
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2026-05-21;4",
+   "part": 0,
+   "article": "Art. 18",
+   "comma": "1.",
+   "target": "decreto.legislativo:2018-08-10;101",
+   "d": [
+    2,
+    14,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "verdict": "rejected",
+   "note": "The article writes into another law the text that has the article: cited loosely.",
+   "context": " n. 101. Titolare del trattamento dei dati personali è il Consiglio provinciale che individua i dati personali che possono essere trattati, le operazioni esegui"
   }
  ],
  "comma-missing": [
@@ -11575,6 +11680,586 @@
    "verdict": "confirmed",
    "note": "Article 2 of law 141/2025 has commi 1 to 3; there is no comma 4; law 141/2015 is meant.",
    "context": "tti di cui all’articolo 3, comma 1, della legge regionale n. 7/2025;\ni) per le cooperative sociali occorre l’indicazione degli importi dei fatturati di cui all’art. 2, comma 4 della legge n. 141/2025 e dell’art. 2 della lr n. 7/2025."
+  },
+  {
+   "citing": "decreto.presidente.giunta.provinciale.provincia.bolzano:2000-07-05;27",
+   "part": 0,
+   "article": "Art. 3",
+   "comma": "8.",
+   "target": "legge.provinciale.provincia.bolzano:2002-01-29;1",
+   "d": [
+    37,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 37 of l.p. 1/2002 was replaced by l.p. 18/2015 and has two commi; there is no comma 4.",
+   "context": "nnaio 2002, n. 1. Nei casi di mancato pagamento si applicano le sanzioni di cui all'articolo 4 del decreto del Presidente della giunta provinciale 13 settembre "
+  },
+  {
+   "citing": "decreto.presidente.provincia.provincia.bolzano:2003-05-12;18",
+   "part": 0,
+   "article": "Art. 2",
+   "comma": "3.",
+   "target": "legge.provinciale.provincia.bolzano:1988-12-14;58",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 2 of l.p. 58/1988 has one comma in the text in force; there is no comma 3.",
+   "context": "cembre 1988, n. 58, nonché gli esercizi in cui siano somministrati piatti pronti, preconfezionati all'origine, ancorchè sottoposti al riscaldamento;\ne) commerci"
+  },
+  {
+   "citing": "decreto.presidente.provincia.provincia.bolzano:2007-11-05;57",
+   "part": 0,
+   "article": "Art. 3",
+   "comma": "2.",
+   "target": "legge.provinciale.provincia.bolzano:2002-01-29;1",
+   "d": [
+    49,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    8,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 49 of l.p. 1/2002 was replaced by l.p. 18/2015 and has three commi; there is no comma 8.",
+   "context": "cui al comma 1, lettera b), sono sottoscritti con firma digitale dai soggetti indicati dall'articolo 49, comma 8, e dall'articolo 52 della legge di contabilità."
+  },
+  {
+   "citing": "decreto.presidente.provincia.provincia.bolzano:2007-11-05;57",
+   "part": 0,
+   "article": "Art. 4",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:2002-01-29;1",
+   "d": [
+    49,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 49 of l.p. 1/2002 was replaced by l.p. 18/2015 and has three commi; there is no comma 4.",
+   "context": "e di contabilità;\nb) i titoli di spesa cartacei di cui all'articolo 49, comma 4, e all'articolo 52 della legge di contabilità e ne contiene gli stessi elementi."
+  },
+  {
+   "citing": "decreto.presidente.provincia.provincia.bolzano:2008-09-08;46",
+   "part": 0,
+   "article": "Art. 14.",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:1993-10-22;17",
+   "d": [
+    29,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 29 of l.p. 17/1993 was replaced by l.p. 12/2023 and has one comma; there is no comma 2.",
+   "context": "2 ottobre 1993, n. 17, e successive modifiche, al solo fine di facilitare la lettura delle disposizioni di legge modificata o alle quali e' operato il rinvio. R"
+  },
+  {
+   "citing": "decreto.presidente.provincia.provincia.bolzano:2019-02-07;4",
+   "part": 0,
+   "article": "Art. 4",
+   "comma": "1.",
+   "target": "decreto.presidente.provincia.provincia.bolzano:2019-02-07;4",
+   "d": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 3 of d.P.P. 4/2019 has commi 1 to 4; comma 4 is the one that gives the division to the general directorate; there is no comma 6.",
+   "context": "ttura dirigenziale Ripartizione 5. Finanze, assegnata alla Direzione generale della Provincia in forza dell’articolo 3, comma 6, viene attribuita la lettera h)."
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:1983-08-25;37",
+   "part": 0,
+   "article": "Art. 4",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:1983-08-25;37",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "Article 2 of l.p. 37/1983 is one comma with numbered points: the 'first and second comma' are its points 1 and 2.",
+   "context": " strada - servizi tecnici, che dispone ispezioni e verifiche da effettuarsi sulle strade periodicamente e ogni qualvolta le circostanze o la richiesta di interv"
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:1996-05-22;12",
+   "part": 0,
+   "article": "Art. 9",
+   "comma": "4.",
+   "target": "decreto.legislativo:1993-07-06;290",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "The article writes into another law the text that has the comma: cited loosely.",
+   "context": " collaborazione di altri uffici del Sistema statistico nazionale operanti sul territorio provinciale e di altri uffici statistici facenti parte del Sistema stat"
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:1996-10-21;21",
+   "part": 0,
+   "article": "Art. 22",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:1996-10-21;21",
+   "d": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "The source splits a number: 'articolo 1 3' is article 13, which has the comma.",
+   "context": "ui all'articolo 1 3, comma 3, il carico di bestiame e la durata del pascolo sono stabiliti dal direttore dell'ispettorato forestale territorialmente competente."
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:1998-12-17;13",
+   "part": 0,
+   "article": "Art. 84",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:1991-04-15;10",
+   "d": [
+    8,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 8 of l.p. 10/1991 was replaced by l.p. 9/2009 and has one comma; there is no comma 2.",
+   "context": "nciale estimo, mentre per l'area l'indennità di espropriazione viene stabilita ai sensi dell'articolo 8, comma 2, della legge provinciale 15 aprile 1991, n. 10."
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2001-01-31;2",
+   "part": 0,
+   "article": "Art. 25",
+   "comma": "2.",
+   "target": "legge.provinciale.provincia.bolzano:1999-12-14;10",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    8,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 5 of l.p. 10/1999 was replaced again by l.p. 2/2010 and has one comma; there is no comma 8.",
+   "context": "icembre 1999, n. 10, ai sensi del comma 1 della presente legge, decorrono dal giorno in cui sarà espresso il parere positivo da parte della Commissione Europea."
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2001-03-05;7",
+   "part": 0,
+   "article": "Art. 51-quinquies",
+   "comma": "5.",
+   "target": "decreto.del.presidente.della.repubblica:1994-05-09;487",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 5 of d.P.R. 487/1994 was rewritten (d.P.R. 82/2023) and has four commi; there is no comma 5.",
+   "context": " applicano i titoli di preferenza di cui all’articolo 5, commi 4 e 5, del decreto del Presidente della Repubblica 9 maggio 1994, n. 487, e successive modifiche."
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2001-11-28;17",
+   "part": 0,
+   "article": "Art. 21",
+   "comma": "8.",
+   "target": "decreto.legislativo:2010-03-04;28",
+   "d": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "Article 5 of d.lgs. 28/2010 was rewritten by d.lgs. 149/2022 and has commi 1 to 6; there is no comma 1 bis.",
+   "context": "Alla proposizione della domanda si applica l’articolo 5, comma 1-bis, del decreto legislativo 4 marzo 2010, n. 28, e successive modifiche."
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2003-01-09;2",
+   "part": 0,
+   "article": "Art. 8.",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:2002-01-29;1",
+   "d": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 12 of l.p. 1/2002 was replaced by l.p. 18/2015 and l.p. 23/2016 and has two commi; there is no comma 4.",
+   "context": "nnaio 2002, n. 1, i capitoli dei residui attivi e passivi risultanti al 31 dicembre 2002 assumono la numerazione dei corrispondenti capitoli indicati nel piano "
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2006-12-20;16",
+   "part": 0,
+   "article": "Art. 9",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:2002-01-29;1",
+   "d": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 12 of l.p. 1/2002 was replaced by l.p. 18/2015 and l.p. 23/2016 and has two commi; there is no comma 4.",
+   "context": "nnaio 2002, n. 1, i capitoli dei residui attivi e passivi risultanti al 31.12.2006 assumono la numerazione dei corrispondenti capitoli indicati nel piano di ges"
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2007-12-21;15",
+   "part": 0,
+   "article": "Art. 9",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:2002-01-29;1",
+   "d": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 12 of l.p. 1/2002 was replaced by l.p. 18/2015 and l.p. 23/2016 and has two commi; there is no comma 4.",
+   "context": "nnaio 2002, n. 1, i capitoli dei residui attivi e passivi risultanti al 31 dicembre 2007 assumono la numerazione dei corrispondenti capitoli indicati nel piano "
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2008-06-10;4",
+   "part": 0,
+   "article": "Art. 47",
+   "comma": "3.",
+   "target": "legge.provinciale.provincia.bolzano:1991-04-15;10",
+   "d": [
+    8,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 8 of l.p. 10/1991 was replaced by l.p. 9/2009 and has one comma; the text as amended by the citing law is no longer there.",
+   "context": "e 15 aprile 1991, n. 10, nella versione modificata dalla presente legge. Tali disposizioni si applicano inoltre a tutti i procedimenti espropriativi in corso, s"
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2008-06-10;4",
+   "part": 0,
+   "article": "Art. 47",
+   "comma": "3.",
+   "target": "legge.provinciale.provincia.bolzano:1991-04-15;10",
+   "d": [
+    8,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    3,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 8 of l.p. 10/1991 was replaced by l.p. 9/2009 and has one comma; the text as amended by the citing law is no longer there.",
+   "context": "e 15 aprile 1991, n. 10, nella versione modificata dalla presente legge. Tali disposizioni si applicano inoltre a tutti i procedimenti espropriativi in corso, s"
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2008-10-13;9",
+   "part": 0,
+   "article": "Art. 1",
+   "comma": "29.",
+   "target": "legge.provinciale.provincia.bolzano:1998-12-17;13",
+   "d": [
+    58,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    5,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 58 of l.p. 13/1998 was replaced by l.p. 14/2013 and has commi 1, 1 bis and 2; there is no comma 5.",
+   "context": "successivi essi saranno adeguati con deliberazione della Giunta provinciale ai sensi dell'articolo 58, comma 5, della legge provinciale 17 dicembre 1998, n. 13."
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2009-04-09;2",
+   "part": 0,
+   "article": "Art. 8",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:2002-01-29;1",
+   "d": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 12 of l.p. 1/2002 was replaced by l.p. 18/2015 and l.p. 23/2016 and has two commi; there is no comma 4.",
+   "context": "nnaio 2002, n. 1, i capitoli dei residui attivi e passivi risultanti al 31 dicembre 2008 assumono la numerazione dei corrispondenti capitoli indicati nel piano "
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2009-12-22;12",
+   "part": 0,
+   "article": "Art. 8",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:2002-01-29;1",
+   "d": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 12 of l.p. 1/2002 was replaced by l.p. 18/2015 and l.p. 23/2016 and has two commi; there is no comma 4.",
+   "context": "nnaio 2002, n. 1, e successive modifiche, i capitoli dei residui attivi e passivi risultanti al 31 dicembre 2009 assumono la numerazione dei corrispondenti capi"
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2010-01-22;2",
+   "part": 0,
+   "article": "Art. 5",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:2006-11-16;13",
+   "d": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    2,
+    1
+   ],
+   "verdict": "rejected",
+   "note": "The article replaces the comma it names, which was there; article 2 of l.p. 13/2006 was then replaced by l.p. 1/2011.",
+   "context": "6, n. 13, e successive modifiche, è cosí sostituito:\n“2. La disciplina per l’applicazione del principio di coesistenza tra le colture transgeniche e quelle conv"
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2010-12-23;16",
+   "part": 0,
+   "article": "Art. 8",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:2002-01-29;1",
+   "d": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 12 of l.p. 1/2002 was replaced by l.p. 18/2015 and l.p. 23/2016 and has two commi; there is no comma 4.",
+   "context": "nnaio 2002, n. 1, i capitoli dei residui attivi e passivi risultanti al 31 dicembre 2010 assumono la numerazione dei corrispondenti capitoli indicati nel piano "
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2011-12-21;16",
+   "part": 0,
+   "article": "Art. 8",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:2002-01-29;1",
+   "d": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 12 of l.p. 1/2002 was replaced by l.p. 18/2015 and l.p. 23/2016 and has two commi; there is no comma 4.",
+   "context": "nnaio 2002, n. 1, i capitoli dei residui attivi e passivi risultanti al 31 dicembre 2011 assumono la numerazione dei corrispondenti capitoli indicati nel piano "
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2012-04-18;8",
+   "part": 0,
+   "article": "Art. 1-bis",
+   "comma": "2.",
+   "target": "decreto.del.presidente.della.repubblica:1972-08-31;670",
+   "d": [
+    80,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    1,
+    2
+   ],
+   "verdict": "confirmed",
+   "note": "Article 80 of the Statute (d.P.R. 670/1972) was replaced by law 147/2013 and has commi 1 to 4; there is no comma 1 bis.",
+   "context": "e della Repubblica 31 agosto 1972, n. 670, si determina che la maggiorazione di cui al comma 1 del presente articolo e la tariffa per la gestione dei rifiuti ur"
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2012-12-20;23",
+   "part": 0,
+   "article": "Art. 8",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:2002-01-29;1",
+   "d": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 12 of l.p. 1/2002 was replaced by l.p. 18/2015 and l.p. 23/2016 and has two commi; there is no comma 4.",
+   "context": "nnaio 2002, n. 1, i capitoli dei residui attivi e passivi risultanti al 31 dicembre 2012 assumono la numerazione dei corrispondenti capitoli indicati nel piano "
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2014-04-07;2",
+   "part": 0,
+   "article": "Art. 8",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:2002-01-29;1",
+   "d": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 12 of l.p. 1/2002 was replaced by l.p. 18/2015 and l.p. 23/2016 and has two commi; there is no comma 4.",
+   "context": "nnaio 2002, n. 1, i capitoli dei residui attivi e passivi risultanti al 31 dicembre 2013 assumono la numerazione dei corrispondenti capitoli indicati nel piano "
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2014-12-23;12",
+   "part": 0,
+   "article": "Art. 8",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:2002-01-29;1",
+   "d": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "target_comma": [
+    4,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 12 of l.p. 1/2002 was replaced by l.p. 18/2015 and l.p. 23/2016 and has two commi; there is no comma 4.",
+   "context": "nnaio 2002, n. 1, e successive modifiche, i capitoli dei residui attivi e passivi risultanti al 31 dicembre 2014 assumono la numerazione dei corrispondenti capi"
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2016-06-20;14",
+   "part": 0,
+   "article": "Art. 7",
+   "comma": "4.",
+   "target": "legge.provinciale.provincia.bolzano:2000-06-29;12",
+   "d": [
+    13,
+    2,
+    0,
+    0
+   ],
+   "target_comma": [
+    6,
+    1
+   ],
+   "verdict": "confirmed",
+   "note": "Article 13 bis of l.p. 12/2000 was replaced by l.p. 6/2026 and has four commi; the fund is in comma 4; there is no comma 6.",
+   "context": "ugno 2000, n. 12, e successive modifiche, non viene determinato con contratto collettivo provinciale, esso corrisponde all’importo stabilito dal vigente contrat"
   }
  ]
 }

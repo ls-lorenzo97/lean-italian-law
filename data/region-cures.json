@@ -169,6 +169,16 @@
    "clause_comma": "3",
    "words": "Tutti i rinvii contenuti nelle leggi regionali alle norme abrogate ai sensi dei commi 1 e 2 si intendono riferiti alle corrispondenti disposizioni della presente legge.",
    "why": "The law that holds the clause was itself repealed by l.r. 12 August 2020, n. 11, art. 56, comma 3, letter a), which carries no such clause: the reference was sent to a law that is now repealed too, so it still leads nowhere."
+  },
+  {
+   "repealed_by": "legge.provinciale.provincia.bolzano:2022-07-21;5",
+   "clause": [
+    "legge.provinciale.provincia.bolzano:2022-07-21;5",
+    "art_22"
+   ],
+   "covers": "all",
+   "clause_comma": "3",
+   "words": "Fermo restando quanto previsto dai commi 1 e 2, qualsiasi rinvio di disposizioni di legge o regolamentari alle disposizioni abrogate dalla presente legge si intende riferito alle corrispondenti disposizioni della presente legge e dei provvedimenti ivi previsti."
   }
  ],
  "clauses": [
@@ -636,6 +646,156 @@
    "clause_comma": "7",
    "words": "Si applicano le disposizioni dell’articolo 7, commi da 2 a 4, della l.r. 16/2017; il riferimento agli allegati alla suddetta l.r. 16/2017 si intende riferito anche all’allegato A alla presente legge.",
    "why": "Annex A of l.r. 42/2017 is added to the annexes that article 7 of l.r. 16/2017 speaks of. No reference is sent away from that law."
+  },
+  {
+   "target": "legge.provinciale.provincia.bolzano:1972-08-20;15",
+   "clause": [
+    "legge.provinciale.provincia.bolzano:1991-04-15;10",
+    "art_31"
+   ],
+   "covers": "all",
+   "clause_comma": "3",
+   "articles": [
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     14,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     15,
+     2
+    ],
+    [
+     15,
+     3
+    ]
+   ],
+   "words": "Ogni riferimento alle disposizioni in materia di espropriazioni per causa di pubblica utilità, di costituzione coattiva di servitù, o di occupazione temporanea o di urgenza, relativo alla legge provinciale 20 agosto 1972, n. 15, o alla legge regionale 17 maggio 1956, n. 7, nei testi vigenti, è da intendersi fatto alle corrispondenti disposizioni contenute nella presente legge.",
+   "why": "The provisions on expropriation are articles 7 to 15-ter, which comma 1 of the same article repeals. The other articles of the housing law (the subsidies, the zones for production, who may have a dwelling) are not of that matter, and the references to them stay faults."
+  },
+  {
+   "target": "legge.provinciale.provincia.bolzano:1973-10-26;69",
+   "clause": [
+    "legge.provinciale.provincia.bolzano:2016-05-24;10",
+    "art_20"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "words": "... nonché ogni riferimento alle disposizioni in materia di assistenza di base di cui alla legge provinciale 26 ottobre 1973, n. 69, e successive modifiche, sono da intendersi riferite alle corrispondenti disposizioni contenute nella legge provinciale 30 aprile 1991, n. 13, e successive modifiche."
+  },
+  {
+   "target": "legge.provinciale.provincia.bolzano:1973-10-30;77",
+   "clause": [
+    "legge.provinciale.provincia.bolzano:2016-05-24;10",
+    "art_20"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "articles": [
+    [
+     9,
+     0
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     21,
+     0
+    ]
+   ],
+   "words": "Ogni riferimento alle disposizioni in materia di case di riposo e centri di degenza di cui alla legge provinciale 30 ottobre 1973, n. 77, alla legge provinciale 18 agosto 1988, n. 33, e relative successive modifiche, ... sono da intendersi riferite alle corrispondenti disposizioni contenute nella legge provinciale 30 aprile 1991, n. 13, e successive modifiche.",
+   "why": "The articles that the citing laws name for the homes (9: \"case-albergo e case di riposo\") and for the fees of those who stay there (20 and 21). The help at home, the day centres, the holidays and the committee for the elderly are other matters of the same law."
+  },
+  {
+   "target": "legge.provinciale.provincia.bolzano:1973-10-30;77",
+   "clause": [
+    "legge.provinciale.provincia.bolzano:2016-05-24;10",
+    "art_20"
+   ],
+   "covers": "uncertain",
+   "clause_comma": "1",
+   "articles": [
+    [
+     40,
+     2
+    ]
+   ],
+   "words": "Ogni riferimento alle disposizioni in materia di case di riposo e centri di degenza di cui alla legge provinciale 30 ottobre 1973, n. 77, ...",
+   "why": "The citing law names article 40-bis for \"il pagamento di rette\" and no source has its words: the fees may be those of the homes or others."
+  },
+  {
+   "target": "legge.provinciale.provincia.bolzano:1988-08-18;33",
+   "clause": [
+    "legge.provinciale.provincia.bolzano:2016-05-24;10",
+    "art_20"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "articles": [
+    [
+     22,
+     0
+    ]
+   ],
+   "words": "Ogni riferimento alle disposizioni in materia di case di riposo e centri di degenza di cui alla legge provinciale 30 ottobre 1973, n. 77, alla legge provinciale 18 agosto 1988, n. 33, e relative successive modifiche, ... sono da intendersi riferite alle corrispondenti disposizioni contenute nella legge provinciale 30 aprile 1991, n. 13, e successive modifiche.",
+   "why": "In the health plan the provisions on \"centri di degenza\" are article 22. The medicine of work (25), the rehabilitation (2) and the help for the psychotic (21) are other matters."
+  },
+  {
+   "target": "legge.provinciale.provincia.bolzano:1992-08-18;33",
+   "clause": [
+    "legge.provinciale.provincia.bolzano:2017-09-19;15",
+    "art_16"
+   ],
+   "covers": "all",
+   "clause_comma": "3",
+   "words": "I richiami alla legge provinciale 18 agosto 1992, n. 33, per la parte abrogata, contenuti nelle leggi provinciali devono intendersi riferiti alla presente legge."
+  },
+  {
+   "target": "legge.provinciale.provincia.bolzano:1997-08-11;13",
+   "clause": [
+    "legge.provinciale.provincia.bolzano:2019-12-02;12",
+    "art_73"
+   ],
+   "covers": "all",
+   "clause_comma": "1",
+   "citing": [
+    "legge.provinciale.provincia.bolzano:2019-12-02;12"
+   ],
+   "words": "Con l’entrata in vigore la legge provinciale 10 luglio 2018, n. 9, tutti i riferimenti alla legge provinciale 11 agosto 1997, n. 13, e successive modifiche, contenute nella presente legge, si intendono fatti alla predetta legge provinciale n. 9 del 2018, tenuto conto delle disposizioni transitorie di cui all’Art. 103della stessa.",
+   "why": "The references that stand in the commerce code itself. No clause sends the references of the other laws from the old planning law to the new one."
   }
  ],
  "rows": [
@@ -822,6 +982,25 @@
    ],
    "verdict": "not covered",
    "why": "Article 83 is not among articles 123 to 138, of which the clause speaks."
+  },
+  {
+   "citing": "legge.provinciale.provincia.bolzano:2017-09-19;15",
+   "article": "Art. 15",
+   "comma": "1.",
+   "target": "legge.provinciale.provincia.bolzano:1992-08-18;33",
+   "d": [
+    16,
+    0,
+    0,
+    0
+   ],
+   "target_comma": null,
+   "clause": [
+    "legge.provinciale.provincia.bolzano:2017-09-19;15",
+    "art_16"
+   ],
+   "verdict": "not covered",
+   "why": "The law that repeals names the old list on purpose: who stood in it is put in the new one."
   }
  ]
 }

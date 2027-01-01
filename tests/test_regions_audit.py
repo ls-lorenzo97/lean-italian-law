@@ -118,6 +118,9 @@ ADDED = {LAZIO + "1992-11-10;44": CRUC, LIGURIA + "1999-07-30;20": [LIGURIA + "2
          TOSCANA + "2004-07-27;39": [TOSCANA + "2011-12-27;68", "art116"], TN + "1976-11-26;39": [TN + "2000-09-04;11", "2001-10-17-13-06-35"],
          "legge:1977-12-27;968": [TN + "1991-12-09;24", "2000-07-21-13-11-22"], CALABRIA + "2001-09-04;19": [CALABRIA + "2017-07-05;29", "art_36"],
          TN + "2008-03-04;1": [TN + "2015-08-04;15", "2015-08-06-11-09-17"], TN + "2001-12-19;10": [TN + "2019-10-30;10", "2019-11-05-11-01-32~8"]}
+BZ = "legge.provinciale.provincia.bolzano:"
+EXPROPRIATION, CARE = [BZ + "1991-04-15;10", "art_31"], [BZ + "2016-05-24;10", "art_20"]
+TOURISM, COMMERCE = [BZ + "2017-09-19;15", "art_16"], [BZ + "2019-12-02;12", "art_73"]
 FARMING, COLLECTION = [ER + "2021-11-15;15", "art16"], [TN + "2026-08-07;6", "2026-08-13-16-15-53"]
 
 
@@ -184,6 +187,25 @@ FARMING, COLLECTION = [ER + "2021-11-15;15", "art16"], [TN + "2026-08-07;6", "20
     (TN + "2003-03-28;4", "Art. 64 bis", "4.", TN + "2001-12-19;10", [11, 0, 0, 0], None, "covered"),
     (TN + "2003-03-28;4", "Art. 27", "1.", TN + "2001-12-19;10", [4, 0, 0, 0], None, "uncertain"),
     (TN + "2019-10-30;10", "Art. 18", "3.", TN + "2001-12-19;10", [4, 0, 0, 0], None, "not covered"),
+    # "ogni riferimento alle disposizioni in materia di espropriazioni ... relativo alla legge provinciale 20 agosto 1972, n. 15": "i criteri
+    # valutativi di cui agli articoli 12 e 13", and not "soggetti aventi diritto di cui all'articolo 26" of the same housing law
+    (BZ + "1975-02-13;16", "Art. 16", "3.", BZ + "1972-08-20;15", [12, 0, 0, 0], EXPROPRIATION, "covered"),
+    (BZ + "1993-12-20;27", "Art. 42", "5.", BZ + "1972-08-20;15", [26, 0, 0, 0], EXPROPRIATION, "not covered"),
+    # "disposizioni in materia di case di riposo e centri di degenza di cui alla l.p. 77/1973 [e] alla l.p. 33/1988 ... nonché ... in materia di
+    # assistenza di base di cui alla l.p. 69/1973": not the medicine of work, nor the help at home
+    (BZ + "1998-12-17;13", "Art. 32", "1.", BZ + "1973-10-26;69", None, CARE, "covered"),
+    (BZ + "1988-08-18;32", "Art. 22.", "1.", BZ + "1973-10-30;77", [20, 0, 0, 0], CARE, "covered"),
+    (BZ + "1992-07-07;26", "Art. 2", "1.", BZ + "1973-10-30;77", None, CARE, "not covered"),
+    (BZ + "1991-04-30;13", "Art. 10", "1.", BZ + "1973-10-30;77", [40, 2, 0, 0], CARE, "uncertain"),
+    (BZ + "1991-04-30;13", "Art. 10", "1.", BZ + "1988-08-18;33", [22, 0, 0, 0], CARE, "covered"),
+    (BZ + "1984-01-20;2", "Art. 10", "2.", BZ + "1988-08-18;33", [25, 0, 0, 0], CARE, "not covered"),
+    # "I richiami alla legge provinciale 18 agosto 1992, n. 33, ... contenuti nelle leggi provinciali"; "Le organizzazioni turistiche già iscritte
+    # nel elenco di cui all'articolo 16" in the law that repeals it
+    (BZ + "1992-08-18;33", "Art. 23", "2.", BZ + "1992-08-18;33", [16, 0, 0, 0], TOURISM, "covered"),
+    (BZ + "2017-09-19;15", "Art. 15", "1.", BZ + "1992-08-18;33", [16, 0, 0, 0], TOURISM, "not covered"),
+    # "tutti i riferimenti alla legge provinciale 11 agosto 1997, n. 13, ... contenute nella presente legge": in the commerce code, and no other
+    (BZ + "2019-12-02;12", "Art. 20", "1.", BZ + "1997-08-11;13", [75, 0, 0, 0], COMMERCE, "covered"),
+    (BZ + "1998-11-06;33", "Art. 1", "1.", BZ + "1997-08-11;13", [59, 0, 0, 0], COMMERCE, "not covered"),
 ])
 def test_a_regional_clause_that_was_read_covers_what_its_reading_says(citing, article, comma, target, d, listed, want):
     f = fault(citing=citing, article=article, comma=comma, target=target, d=d, repealer=None)
@@ -198,6 +220,15 @@ def test_a_clause_on_two_commi_covers_the_references_to_them():
     assert F.cure_of(f, [], RF.load_cures()) == ([LIGURIA + "2007-01-02;1", "art154"], "covered")
     assert F.cure_of(dict(f, target_comma=[1, 1]), [], RF.load_cures()) == (None, "not covered")
     assert F.cure_of(dict(f, citing="legge.regionale.friuli.venezia.giulia:1992-03-27;13"), [], RF.load_cures()) == (None, "not covered")  # another Region
+
+
+def test_a_clause_for_what_a_provincial_law_repeals_covers_the_references_to_it():
+    # "qualsiasi rinvio di disposizioni di legge o regolamentari alle disposizioni abrogate dalla presente legge si intende riferito alle
+    # corrispondenti disposizioni della presente legge": not the references to what another law repealed
+    f = fault(citing=BZ + "2001-08-10;8", article="Art. 49", comma="1.", target=BZ + "1998-12-17;13", d=[22, 0, 0, 0], result="article-repealed",
+              repealer=BZ + "2022-07-21;5")
+    assert F.cure_of(f, [], RF.load_cures()) == ([BZ + "2022-07-21;5", "art_22"], "covered")
+    assert F.cure_of(dict(f, repealer=BZ + "2013-09-17;14"), [], RF.load_cures()) == (None, None)
 
 
 # --- spent budget provisions ---

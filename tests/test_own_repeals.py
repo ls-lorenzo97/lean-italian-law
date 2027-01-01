@@ -37,6 +37,9 @@ def read(monkeypatch):
 
 @pytest.mark.parametrize("text, told", [
     ("La legge regionale 9 settembre 1999, n. 40 è abrogata.", [("1999-09-09;40", None, None)]),
+    ("Gli articoli da 18 a 21 della legge regionale 13 aprile 2001, n. 11 sono abrogati.", [("2001-04-13;11", n, None) for n in (18, 19, 20, 21)]),
+    ("Sono abrogati:\na) gli articoli 2 e da 5 a 7 della legge regionale 13 aprile 2001, n. 11;\nb) l'articolo 3, comma 2, della legge regionale 9 settembre 1999, n. 40.",
+     [("2001-04-13;11", n, None) for n in (2, 5, 6, 7)] + [("1999-09-09;40", 3, ["2"])]),
     ("E' abrogata la legge regionale 9 settembre 1999, n. 40 \"Norme ai sensi dell'articolo 57, comma 3 della legge regionale 20 luglio 1998, n. 30\".",
      [("1999-09-09;40", None, None)]),
     ("Sono abrogati l'articolo 4 della legge regionale 7 novembre 1995, n. 81 e la legge regionale 15 febbraio 1999, n. 6;",
@@ -189,6 +192,17 @@ def test_a_link_that_holds_the_article_too_is_not_the_whole_act():
     assert OR.read(t, [], [], [(t.index("l.r."), at, V + "2011-12-23;18")]) == []
 
 
+def test_a_link_over_the_article_and_the_act_gives_way_to_the_words_within_it():
+    key = V + "2011-12-23;18"
+    t = "Il comma 2 dell'articolo 15 della l.r. 23 dicembre 2011, n. 18 è abrogato."
+    act, end, art = t.index("della"), t.index(" è"), t.index("15")
+    refs = [{"item": (art, art + 2), "d": (15, 0, 0, 0), "key": key}]
+    words = (act, end, key)
+    assert OR.read(t, [], refs, [(0, end, key), words]) == [(key, (15, 0, 0, 0), ["2"], None)]
+    assert OR.read(t, [], refs, [(0, act + 10, "@outside"), words]) == [(key, (15, 0, 0, 0), ["2"], None)]  # it breaks off in the act
+    assert OR.read(t, [], refs, [(0, end, V + "1999-09-09;40"), words]) == []  # the link says another act than the words
+
+
 def test_a_regulation_that_the_words_describe(read, monkeypatch):
     key = "regolamento.regionale.friuli.venezia.giulia:2002-12-16;391"
     monkeypatch.setitem(RR.R.IX["acts"], key, RI.stix.Act("regolamento.regionale", "2002-12-16", "391", "", "", "", []))
@@ -282,6 +296,13 @@ def test_the_findings_read_the_note(read, by, note, monkeypatch):
     assert RF.repealer(note)[:2] == (by, "2011-01-01" if "decorrere" in note else "2010-02-20")
 
 
+@pytest.mark.parametrize("by, words", [("decreto.presidente.provincia", "del d.P.P."), ("decreto.presidente.giunta.provinciale", "del d.P.G.P."),
+                                       ("legge.provinciale", "della l.p.")])
+def test_the_note_names_the_decrees_of_a_province(by, words):
+    said = RI.clause_words(row("1999-09-09;40", by="2022-02-21;7", of=by + ".provincia.bolzano:"))
+    assert said == f"dall'art. 30, comma 1, {words} 21 febbraio 2022, n. 7"
+
+
 def test_the_index_is_read_with_the_table_or_without(tmp_path, monkeypatch):
     import pickle
     index, table = tmp_path / "index.pkl", tmp_path / "repeal-clauses.csv"
@@ -291,6 +312,20 @@ def test_the_index_is_read_with_the_table_or_without(tmp_path, monkeypatch):
     monkeypatch.setattr(RI, "INDEX", str(index))
     assert RI.load(str(table))["acts"][V + "1999-09-09;40"].status == "repealed"
     assert RI.load(None)["acts"][V + "1999-09-09;40"].status == ""  # as tools/regions/own_repeals.py reads it: not on what it wrote before
+
+
+def test_the_laws_that_are_read(read, monkeypatch, tmp_path):
+    """Those whose source gives no status; and of Bolzano, whose database gives it and lacks some acts, also the others: l.p. 24/2023, in
+    force, repeals articles of l.p. 22/2018, which only the Gazzetta Ufficiale gives."""
+    B, acts = "legge.provinciale.provincia.bolzano:", RR.R.IX["acts"]
+    acts.update({V + "1998-07-20;30": acts[V + "1998-07-20;30"]._replace(status="live"), B + "2018-12-03;22": acts[V + "1999-09-09;40"],
+                 B + "2023-09-26;24": acts[V + "1999-09-09;40"]._replace(status="live")})
+    paths = [str(tmp_path / f"{r}.jsonl.gz") for r in ("veneto", "provincia.bolzano")]
+    for path, keys in zip(paths, ([V + "1998-07-20;30", V + "1999-09-09;40"], [B + "2018-12-03;22", B + "2023-09-26;24"])):
+        with gzip.open(path, "wt", encoding="utf-8") as f:
+            f.writelines(json.dumps({"key": k}) + "\n" for k in keys)
+    monkeypatch.setattr(RR.common, "models", lambda: paths)
+    assert [json.loads(line)["key"] for line in OR.laws()] == [V + "1999-09-09;40", B + "2018-12-03;22", B + "2023-09-26;24"]
 
 
 def judged(text, own=V + "2012-01-01;1"):

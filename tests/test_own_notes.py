@@ -250,6 +250,9 @@ def test_a_text_that_stands_is_not_gone(commi):
     ("Gli articoli 3, 3 bis e 5, introdotti dalle LL.RR. n. 27 e n. 28/1990, sono stati abrogati per effetto dell’abrogazione delle due citate "
      "leggi operata dall’art. 13, comma 2, della L.R. 18 febbraio 1994, n. 6.", ["3", "3 bis", "5"]),  # l.r. Calabria 22/1984
     ("Capo III e articoli da 2 a 4 abrogati dall'art. 1 della L.R. 7 ottobre 2002, n. 35 .", ["2", "3", "3 bis", "4"]),  # l.r. Liguria 17/1999
+    # not article 3: l.p. Bolzano 28/1981, art. 30 and 30/bis
+    ("L'art. 3/bis è stato inserito dall'art. 10 della L.P. 26 luglio 2002, n. 11, e successivamente abrogato dall'art. 26, comma 1, del D.P.P. 27 "
+     "dicembre 2016, n. 36.", ["3 bis"]),
     # of the same law: l.r. Piemonte 63/1978, art. 22
     ("L'articolo 5 della l.r. 24/1983 è stato abrogato - in conseguenza all'abrogazione dell'art. 22 della l.r. 22/2009", ["5"]),
     ("L'articolo 5 della legge regionale 24 del 1983 è stato abrogato dalla l.r. 22/2009", ["5"]),

@@ -491,7 +491,10 @@ def clause_words(row: dict) -> str:
     date, number = row["by"].split(":", 1)[1].split(";", 1)
     place = re.sub(r"(?i)^(?:articolo|art)\b\.?\s*", "", row["by_article"]).strip(" .")
     comma = re.match(r"[\w -]*", row["by_comma"])[0].strip()
-    act = (f"della l.{'p' if 'provincia' in row['by'] else 'r'}." if row["by"].startswith("legge.") else "del r.r." if "friuli" not in row["by"] else "del d.p.reg.") + f" {day(date)}, n. {number}"
+    of = (f"della l.{'p' if 'provincia' in row['by'] else 'r'}." if row["by"].startswith("legge.") else "del d.p.reg." if "friuli" in row["by"]
+          else "del d.P.P." if row["by"].startswith("decreto.presidente.provincia.") else "del d.P.G.P." if row["by"].startswith("decreto.presidente.giunta.provinciale.")
+          else "del r.r.")
+    act = f"{of} {day(date)}, n. {number}"
     return f"dall'art. {place}" + f", comma {comma}," * bool(comma) + f" {act}" + (f", a decorrere dal {day(row['from'])}" if row["from"] else "")
 
 

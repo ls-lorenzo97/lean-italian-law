@@ -8,10 +8,11 @@
 
 Used for the regions whose own banca dati cannot be reached from here (Abruzzo: the Consiglio's
 servers close the connection; Molise: the Consiglio's firewall answers "Web Page Blocked"; Valle
-d'Aosta, Friuli Venezia Giulia and the Provincia di Bolzano: their servers close the connection),
-for the Lazio regolamenti, which the Lazio Consiglio's banca dati does not hold, for the laws of
-Lombardia, whose own site refuses automated requests (its catalogue gives their status: lombardia.py), and
-for those of Veneto before October 2004, when its bulletin on line starts (veneto.py). The
+d'Aosta and Friuli Venezia Giulia: their servers close the connection), for the Lazio regolamenti,
+which the Lazio Consiglio's banca dati does not hold, for the laws of Lombardia, whose own site refuses
+automated requests (its catalogue gives their status: lombardia.py), for those of Veneto before October
+2004, when its bulletin on line starts (veneto.py), and for the acts of the Provincia di Bolzano that its
+own database lacks or only sums up (bolzano.py). The
 GU republishes regional laws and regulations "a scopo informativo"; the text is the original
 one (testo originario), not the coordinated one, so the status of each act (in force or repealed)
 is not known from this source.
