@@ -853,7 +853,8 @@ def page(D, X, lang):
               "- The \"spent\" tier and, in state law, the \"expired\" tier are rules on words, checked by sample: a "
               "budget entry or a term that hides a lasting rule can be in them, and so can a sentence whose term has "
               "passed but whose effect stands (a building listed on an application made by a date). In regional law "
-              "the same rules only propose a sentence for the \"expired\" tier, and a reading of it by Claude (an AI) "
+              "the same rules, and one for the sentences that set a rule for named years gone by (\"per l'anno 1993\"), only "
+              "propose a sentence for the \"expired\" tier, and a reading of it by Claude (an AI) "
               "decides (`data/region-expired-reviews.json`).",
               "- A reference to dead text is not always an error to fix. The \"spent\" tier takes out budget entries "
               "and spending rules for past years, the \"expired\" tier the rules that have run their course by their "
@@ -884,7 +885,8 @@ def page(D, X, lang):
               "- Il livello \"esauriti\" e, nelle leggi dello Stato, il livello \"scaduti\" sono regole sulle parole, "
               "verificate a campione: possono contenere una voce di bilancio o un termine che nasconde una norma "
               "durevole, e una frase il cui termine è passato ma il cui effetto resta (un immobile vincolato su domanda "
-              "presentata entro una data). Nelle leggi regionali le stesse regole propongono soltanto una frase per il "
+              "presentata entro una data). Nelle leggi regionali le stesse regole, e una per le frasi che dispongono per anni "
+              "indicati e ormai passati (\"per l'anno 1993\"), propongono soltanto una frase per il "
               "livello \"scaduti\", e decide la lettura fatta da Claude (un'IA) (`data/region-expired-reviews.json`).",
               "- Un rinvio a testo non più vigente non è sempre un errore da correggere. Il livello \"esauriti\" "
               "toglie le voci di bilancio e le norme di spesa per anni passati, il livello \"scaduti\" le norme "

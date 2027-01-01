@@ -82,6 +82,52 @@ def test_the_rules_of_state_law_propose_the_other_sentences():
     assert EX.proposed("Norme sul turismo", "1998-09-08", "La Giunta applica la legge regionale 5 marzo 1970, n. 5.", 2026) is None
 
 
+@pytest.mark.parametrize("sentence", [
+    "Per l'anno 1998 le scadenze di cui agli articoli 3 e 4 della l.r. 20 gennaio 1997, n. 11 sono prorogate di sessanta giorni.",  # l.r. Marche 12/1998
+    "Per il solo anno 2012, il termine previsto dall'articolo 14, comma 1, della l.r. 40/2009 è prorogato di trenta giorni.",
+    "Nell'esercizio finanziario 1988 si applica l'articolo 3 della legge regionale 5 marzo 1970, n. 5.",
+    "Limitatamente agli anni scolastici 1985/86 e 1986/87 restano fermi i criteri della legge regionale 5 marzo 1970, n. 5.",
+    "È approvato l'elenco dei progetti di cui all'articolo 3 della L.R. 27 aprile 1990, n. 51, da realizzare entro il 1994.",
+    "Per l'anno 1982 si provvede a norma della L.R. 30 aprile 1980, n. 25 (Norme per gli anni 2027 e 2028).",  # a title says nothing
+])
+def test_a_rule_for_years_gone_by_is_proposed(sentence):
+    assert EX.proposed("Norme sul turismo", "1982-09-08", sentence, 2026) == "years gone by"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Per gli anni 2024, 2025 e 2026 si applica la legge regionale 5 marzo 1970, n. 5.",  # the last year is not over
+    "Per gli anni 1998 e 2026 si applica la legge regionale 5 marzo 1970, n. 5.",
+    "Negli anni finanziari dal 2021 al 2030 si applica la legge regionale 5 marzo 1970, n. 5.",
+    "Si applica la legge regionale 5 marzo 1970, n. 5 (Interventi per l'anno 1970).",  # the year of the law cited
+    "Si applica la legge regionale 5 marzo 1970, n. 5 «Interventi per l'anno 1970».",
+    "A decorrere dal 1994 si applica la legge regionale 5 marzo 1970, n. 5.",
+    "La Giunta provvede nel termine di cui al decreto 5 marzo 1970, n. 5.",
+])
+def test_a_year_to_come_a_first_year_and_the_year_of_a_cited_law_propose_nothing(sentence):
+    assert EX.proposed("Norme sul turismo", "1982-09-08", sentence, 2026) is None
+
+
+@pytest.mark.parametrize("sentence", [
+    "La spesa è stabilita, per l'anno 1999 e successivi, a norma dell'articolo 22 della l.r. 30 aprile 1980, n. 25.",
+    "Si provvede, per l'anno 1994, con il capitolo 1340128, per gli anni successivi con i capitoli corrispondenti (l.r. 5 marzo 1970, n. 5).",
+    "Gli oneri della legge regionale 5 marzo 1970, n. 5 gravano sul bilancio per l'anno 1974 e su quelli degli esercizi finanziari successivi.",
+    "Per gli esercizi successivi al 1983, lo stanziamento è disposto a norma della legge regionale 12 aprile 1977, n. 15.",
+    "La Regione provvede, nell'anno 1987 ed in quelli successivi, ai sensi della L.R. 15 giugno 1978, n. 36.",
+    "Si applica la L.R. 15 giugno 1978, n. 36 per gli anni 1984 e seguenti.",
+])
+def test_a_rule_that_goes_on_after_its_first_year_is_not_proposed(sentence):
+    assert EX.proposed("Norme sul turismo", "1974-09-08", sentence, 2026) is None
+
+
+@pytest.mark.parametrize("sentence", [
+    "Gli oneri della l.r. 5 marzo 1970, n. 5 sono di lire 400 milioni per l'anno 1995 e 350 per ciascuno dei due esercizi successivi.",
+    "La spesa della l.r. 5 marzo 1970, n. 5 è di lire 100 per l'esercizio finanziario 2000 e 130 per i successivi esercizi 2001 e 2002.",
+    "Per l'anno 1998 si applica la l.r. 5 marzo 1970, n. 5 e successive modificazioni.",
+])
+def test_later_years_that_are_counted_or_named_are_over_too(sentence):
+    assert EX.proposed("Norme sul turismo", "1974-09-08", sentence, 2026) == "years gone by"
+
+
 # --- the words a reading is made on ---
 
 def test_the_words_are_the_sentence_that_holds_the_reference_with_single_blanks():
@@ -270,7 +316,7 @@ def test_the_documentation_counts_the_readings():
     count = collections.Counter(r["verdict"] for r in readings())
     with open(os.path.join(ROOT, "docs", "regions.md"), encoding="utf-8") as fh:
         text = " ".join(fh.read().split())
-    assert f"read each of the {sum(count.values())} sentences" in text
+    assert f"read each of the {sum(count.values()):,} sentences" in text
     assert (f"{count['ended']} have nothing left to do, {count['lasts']} order something that holds after the term or name a "
             f"class of cases, and {count['either way']} can be read in both ways") in text
     staff = sum(r["why"] == "past years" and r["verdict"] == "ended" for r in readings())

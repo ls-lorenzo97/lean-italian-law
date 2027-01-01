@@ -50,7 +50,7 @@ APART = (("own repeal", "own repeal: the citing law itself repealed what it name
                    "years gone by"),
          ("expired", "expired: the sentence that holds the reference has run its course by its own words, as a reading of it says: "
                      "an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff "
-                     "agreement for years gone by (data/region-expired-reviews.json)"),
+                     "agreement or a rule for years gone by (data/region-expired-reviews.json)"),
          ("named on purpose", "named on purpose: the sentence names the old law knowingly, as a reading of it says: for what was "
                               "done under it, because it is gone, to keep it in force or to say how it is to be read "
                               "(data/region-purpose-reviews.json)"),
