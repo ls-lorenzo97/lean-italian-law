@@ -425,8 +425,11 @@ def test_the_citing_words_stand_from_the_day_on_which_the_act_that_wrote_them_ca
     monkeypatch.setattr(RF.common, "models", lambda: [str(tmp_path / "marche.jsonl.gz")])
     model("marche", law, act, in_force={law: "2013-07-19", act: "2020-08-21"})
     dates = RF.note_dates()
-    assert RF.written(dict(citing=law, art_e="art9", comma_e="c4"), dates) == "2020-08-21"
-    assert RF.written(dict(citing=law, art_e="art9", comma_e="c5"), dates) == "2013-07-19"
+    assert RF.written(dict(citing=law, art_e="art9", comma_e="c4", target=law), dates) == "2020-08-21"
+    assert RF.written(dict(citing=law, art_e="art9", comma_e="c5", target=law), dates) == "2013-07-19"
+    # the repeal of a state act counts from the date of the act that repealed it, and so do the words that cite it
+    assert RF.written(dict(citing=law, art_e="art9", comma_e="c4", target="legge:1990-08-07;241"), dates) == "2020-07-30"
+    assert RF.written(dict(citing=law, art_e="art9", comma_e="c5", target="legge:1990-08-07;241"), dates) == "2013-06-25"
 
 
 # --- Trento ---

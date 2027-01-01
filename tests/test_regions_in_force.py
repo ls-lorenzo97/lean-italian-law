@@ -117,6 +117,11 @@ def test_an_act_is_not_in_force_before_its_publication():
     ("puglia:2006-08-01;23", {"note": "Pubblicata nel B.U.R.Puglia n. 99 suppl. del 3 agosto 2006"}, "2006-08-03"),
     ("campania:1991-01-15;1", {"files": ["Testo come pubblicato nel Bollettino n. 4 del 28 gennaio 1991 PDF"]}, "1991-01-28"),
     ("campania:2002-03-28;3", {"files": ["Testo vigente PDF", "Testo come pubblicato sul Bollettino n. 19 dell'8 aprile 2002 PDF"]}, "2002-04-08"),
+    ("campania:2004-12-22;16", {"files": ["Testo vigente PDF", "Testo storico come pubblicato sul supplemento al Bollettino n. 65 del 28 dicembre 2004 PDF"]},
+     "2004-12-28"),
+    ("puglia:2005-11-22;14", {"note": "Pubblicata nel B.U.R. Puglia n. 146 del 25/11/2005"}, "2005-11-25"),
+    ("puglia:2006-04-03;7", {"note": "Pubblicata nel B.U.R. Puglia n. 44 suppl. del 6.4.2006 Vedi il Reg. reg. 25/2007"}, "2006-04-06"),
+    ("puglia:2014-08-01;37", {"note": "Bollettino n° 109 - Volume 1 pubblicato il 08-08-2014"}, "2014-08-08"),
     ("toscana:1977-03-30;21", {"pub": "1977-04-8"}, "1977-04-08"),
     ("toscana:1974-05-27;24", {"pub": ".197-46-05"}, None),
     # slips of the sources: a day before the act, and one more than five months after it

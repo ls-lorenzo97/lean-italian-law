@@ -382,8 +382,8 @@ def note_regions() -> dict:
 
 
 def note_dates() -> dict:
-    """(citing, article eId, comma eId) -> the latest day that the notes on the comma and its article name, or on which an act named there came into force:
-    the day from which words that a later act may have written stand."""
+    """(citing, article eId, comma eId) -> the latest date that the notes on the comma and its article name, and the latest day on which an act named there
+    came into force: from then on words stand that a later act may have written."""
     out = {}
     for path in common.models():
         for line in gzip.open(path, "rt", encoding="utf-8"):
@@ -395,17 +395,20 @@ def note_dates() -> dict:
                 for art in p["articles"]:
                     an = " ".join(art.get("notes") or [])
                     for c in art["c"]:
-                        ds = [day_of(m, region) for m in _DATE.finditer(an + " " + " ".join(c.get("notes") or []))]
-                        ds = [d for d in ds if d]
+                        ds = [(common.date_it(*m.groups()), day_of(m, region)) for m in _DATE.finditer(an + " " + " ".join(c.get("notes") or []))]
+                        ds = [d for d in ds if d[0]]
                         if ds:
-                            out[(a["key"], art.get("e"), c.get("e"))] = max(ds)
+                            out[(a["key"], art.get("e"), c.get("e"))] = tuple(map(max, zip(*ds)))
     return out
 
 
 def written(f: dict, dates: dict) -> str:
-    """The day from which the citing words stand: the citing act came into force on it, or a later act that may have written them (note_dates)."""
+    """The day from which the citing words stand: the citing act came into force on it, or a later act that may have written them (note_dates). Where they
+    cite a state act it is the date of that act, as the repeal of a state act counts from a date too."""
     citing = f["citing"]
-    return max(came(citing, F.refs.IX["acts"][citing].date), dates.get((citing, f.get("art_e"), f.get("comma_e")), ""))
+    date, day = dates.get((citing, f.get("art_e"), f.get("comma_e")), ("", ""))
+    made = F.refs.IX["acts"][citing].date
+    return max(came(citing, made), day) if f["target"] in region_refs.REG["acts"] else max(made, date)
 
 
 ORIGINAL = set()  # the laws the source gives in their original text only (filled by note_dates)
