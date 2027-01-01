@@ -1,12 +1,12 @@
 {
  "regions": {
-  "already dead": 40357,
+  "already dead": 40575,
   "citing act": {
-   "in force": 375635,
+   "in force": 375634,
    "original text": 11490,
-   "status not given": 255367
+   "status not given": 255366
   },
-  "in force": 363799,
+  "in force": 363771,
   "left out": {
    "historical:article-missing": 38,
    "historical:article-repealed": 23,
@@ -21,7 +21,7 @@
    "article": "2",
    "references": 2058
   },
-  "named as it was": 33796,
+  "named as it was": 33762,
   "named in the texts read": {
    "act": {
     "found": 22,
@@ -32,37 +32,37 @@
     "named": 84
    }
   },
-  "not judged": 204540,
-  "references": 642492,
+  "not judged": 204382,
+  "references": 642490,
   "rows": {
    "regions-own.csv": 170624,
-   "regions.csv": 443195
+   "regions.csv": 443193
   }
  },
  "state": {
-  "already dead": 46432,
+  "already dead": 46482,
   "citing act": {
-   "in force": 611999,
+   "in force": 610857,
    "original text": 0,
    "status not given": 0
   },
-  "in force": 506586,
+  "in force": 505355,
   "left out": {
    "historical:article-missing": 53,
    "historical:article-repealed": 34,
    "historical:comma-missing": 115,
    "historical:comma-repealed": 1,
-   "ok": 24050,
+   "ok": 24024,
    "ok-range": 5,
    "unknown": 401
   },
   "most cited": {
    "act": "legge:1988-08-23;400",
-   "acts": 840,
+   "acts": 835,
    "article": "17",
-   "references": 1880
+   "references": 1870
   },
-  "named as it was": 58533,
+  "named as it was": 58640,
   "named in the texts read": {
    "act": {
     "found": 12,
@@ -73,11 +73,11 @@
     "named": 94
    }
   },
-  "not judged": 448,
-  "references": 611999,
+  "not judged": 380,
+  "references": 610857,
   "rows": {
-   "state-own.csv": 178397,
-   "state.csv": 399945
+   "state-own.csv": 177971,
+   "state.csv": 399269
   }
  }
 }

@@ -41,6 +41,7 @@ sys.path.insert(0, HERE)
 import findings  # noqa: E402
 import index as ixm  # noqa: E402
 import parse  # noqa: E402
+import putoff  # noqa: E402
 import refs  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -63,11 +64,12 @@ def _value(x):
 
 def keys_of(rows: list) -> list:
     """For each finding, the reading its timing depends on, or None when the dates decide: the reference
-    names a repealed provision and the repealing act is older than the citing act."""
+    names a repealed provision and the repealing act is older than the citing act. A repeal put off to a day someone
+    read has the day in its line (tools/state/putoff.py), and Normattiva's text would not show it."""
     out = []
     for r in rows:
         date = r.get("citing_date") or (_DATE.search(r["citing"]) or [None, ""])[1]
-        if r["result"] in REPEALS and r.get("repeal_date") and date > r["repeal_date"]:
+        if r["result"] in REPEALS and r.get("repeal_date") and date > r["repeal_date"] and not putoff.day_of(r.get("detail")):
             out.append(findings.vigenza_key(r["target"], _value(r["d"]), _value(r.get("target_comma")), date))
         else:
             out.append(None)

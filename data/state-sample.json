@@ -1691,7 +1691,8 @@
    "verdict": "confirmed",
    "kind": "obsolete",
    "pattern": "",
-   "reason": "ISEE: trattamento dei dati \"nel rispetto ... della L. 675/1996\" e misure minime \"emanate ai sensi dell'articolo 15\" della stessa legge, abrogata dal codice privacy"
+   "reason": "ISEE: trattamento dei dati \"nel rispetto ... della L. 675/1996\" e misure minime \"emanate ai sensi dell'articolo 15\" della stessa legge, abrogata dal codice privacy",
+   "gone": "the tools no longer read this decree: it ended on 1 January 2015, the day its repeal was put off to (data/state-put-off-repeals.json)"
   },
   {
    "key": "legge:1999-06-25;205~art9~com2->legge:1991-12-30;413~art21",

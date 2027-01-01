@@ -80,6 +80,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import index as ixm  # noqa: E402
+import putoff  # noqa: E402
 from actref import KINDS, _ACT, _from_match  # noqa: E402
 from commi import amends_other_text  # noqa: E402
 from textchecks import blank_old_words  # noqa: E402
@@ -340,7 +341,7 @@ def process(job) -> tuple:
     stats, read = {}, []  # every citation of the window, in the order of its words
     with gzip.open(path, "rt", encoding="utf-8") as f, gzip.open(out + ".tmp", "wt", encoding="utf-8") as o:
         for line in f:
-            act = json.loads(line)
+            act = putoff.marked(json.loads(line))
             key = act.get("key")
             a = IX["acts"].get(key) if key else None
             if a is None or a.status not in ("live", "repeal-listed") or IX.get("src", {}).get(key, win) != win:

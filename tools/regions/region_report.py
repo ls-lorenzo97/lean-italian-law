@@ -119,6 +119,9 @@ def block() -> str:
     out.append("")
     out.append(f"Judged references: {fmt(counts.get('judged:all', 0))} ({fmt(counts.get('judged:ok', 0))} to an article or "
                f"comma that is there, {fmt(counts.get('judged:ok-act', 0))} to a live act as a whole).")
+    if S.put_off(faults):
+        out.append("")
+        out.append(S.put_off(faults))
     out.append("")
     out.append("Reported apart, not in the headline:")
     out.append("")

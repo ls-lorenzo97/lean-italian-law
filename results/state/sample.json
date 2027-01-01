@@ -162,34 +162,35 @@
   }
  },
  "now": {
-  "fault_total": 28369,
+  "fault_total": 28807,
   "n": 200,
-  "rows_in_tier": 166,
+  "rows_in_tier": 165,
   "in_tier": {
    "expired": 32,
-   "fault": 166
+   "fault": 165
   },
   "no_longer_found": [
    "decreto.legislativo.luogotenenziale:1945-03-01;82~art30->decreto.legislativo.luogotenenziale:1945-03-01;82~art2",
+   "decreto.legislativo:1998-03-31;109~art6~com1->legge:1996-12-31;675~art15",
    "regio.decreto:1939-06-06;1305~ann1~art14->legge:1934-01-18;293~art45"
   ],
   "gone": {
-   "confirmed: obsolete": 1,
+   "confirmed: obsolete": 2,
    "false positive: misread": 1
   },
   "shares": {
    "confirmed": {
-    "k": 92,
+    "k": 91,
     "n": 200,
-    "share": 0.46,
-    "low": 0.39232931140961247,
-    "high": 0.5291783690638533,
-    "estimate": 11860,
-    "estimate_low": 10115,
-    "estimate_high": 13644,
-    "of_tier": 0.4180619690507244,
-    "of_tier_low": 0.3565511650040537,
-    "of_tier_high": 0.4809475131305298
+    "share": 0.455,
+    "low": 0.38748099090226035,
+    "high": 0.5242151496303886,
+    "estimate": 11731,
+    "estimate_low": 9990,
+    "estimate_high": 13516,
+    "of_tier": 0.4072274100045128,
+    "of_tier_low": 0.3467907105911758,
+    "of_tier_high": 0.46919151595098413
    },
    "confirmed, rule still applied": {
     "k": 39,
@@ -200,9 +201,9 @@
     "estimate": 5028,
     "estimate_low": 3766,
     "estimate_high": 6586,
-    "of_tier": 0.17723571504106594,
-    "of_tier_low": 0.1327505375586027,
-    "of_tier_high": 0.23215481687757764
+    "of_tier": 0.1745409101954386,
+    "of_tier_low": 0.13073211372235916,
+    "of_tier_high": 0.2286249869823307
    }
   },
   "confirmed_moved": 0,
@@ -210,7 +211,7 @@
    "left_out": {
     "article-missing": 25
    },
-   "confirmed": 11812,
+   "confirmed": 11683,
    "confirmed, rule still applied": 4966
   },
   "moved": {
