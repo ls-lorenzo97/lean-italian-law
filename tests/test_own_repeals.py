@@ -53,6 +53,13 @@ def read(monkeypatch):
      [("2001-04-13;11", 40, ["3", "4", "5"]), ("2001-04-13;11", 41, None)]),
     ("Sono abrogati gli articoli 17, commi 4 e 5, 18 e 19 della legge regionale 13 aprile 2001, n. 11.",
      [("2001-04-13;11", 17, ["4", "5"]), ("2001-04-13;11", 18, None), ("2001-04-13;11", 19, None)]),
+    # and those before "dell'articolo" are of the next (l.r. Veneto 17/2015, art. 2)
+    ("Sono abrogati l'articolo 5, l'articolo 6, i commi 4 e 6 dell'articolo 8, l'articolo 11 della legge regionale 13 aprile 2001, n. 11.",
+     [("2001-04-13;11", 5, None), ("2001-04-13;11", 6, None), ("2001-04-13;11", 8, ["4", "6"]), ("2001-04-13;11", 11, None)]),
+    ("Sono abrogati l'articolo 14 e il comma 2 e il comma 3 dell'art. 15 della legge regionale 13 aprile 2001, n. 11.",
+     [("2001-04-13;11", 14, None), ("2001-04-13;11", 15, ["2", "3"])]),
+    ("Sono abrogati l'articolo 14, comma 1, e il comma 2 dell'articolo 15 della legge regionale 13 aprile 2001, n. 11.",
+     [("2001-04-13;11", 14, ["1"]), ("2001-04-13;11", 15, ["2"])]),
     # the acts that had changed the text are not repealed
     ("Il comma 3 bis dell'articolo 31 della legge regionale 20 luglio 1998, n. 30, aggiunto dall'articolo 37, comma 3 della legge regionale 15 febbraio 1999, n. 6 è abrogato.",
      [("1998-07-20;30", 31, ["3-bis"])]),

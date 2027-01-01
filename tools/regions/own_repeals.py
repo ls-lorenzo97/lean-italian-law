@@ -200,7 +200,9 @@ def commi_said(words: str) -> list:
     return out
 
 
-_PIECE = re.compile(rf"(?P<by>{_BY})|(?P<before>{_COMMI}(?:{_AND}{_COMMI})*)\s*,?\s*{_ARTICLE}{ART}|{ART}(?:\s*,?\s*(?P<after>{_COMMI}))?|(?P<act>{ACT})", re.I)
+# the commi between two articles are of the one before, unless "dell'articolo" follows them: "l'articolo 6, i commi 4 e 6 dell'articolo 8"
+_OF_THE_NEXT = rf"{_AND}(?:{_COMMI}|(?=il?\s){_COMMI}(?:{_AND}{_COMMI})+)\s*,?\s*(?:dell['\u2019]|degli|del)\s*(?:articol[oi]|artt?\.?)\s*{ART}"
+_PIECE = re.compile(rf"(?P<by>{_BY})|(?P<before>{_COMMI}(?:{_AND}{_COMMI})*)\s*,?\s*{_ARTICLE}{ART}|{ART}(?:(?!{_OF_THE_NEXT})\s*,?\s*(?P<after>{_COMMI}))?|(?P<act>{ACT})", re.I)
 
 
 def items_of(words: str, found: list, law=None) -> list:
@@ -343,7 +345,7 @@ def commi_read(act: dict):
                 R.record_mentions(ctx, ci, texts[ci], links[ci])
             for ci, c in enumerate(commi):
                 t = texts[ci]
-                refs = R.extract(ctx, ci, t, links[ci]) if t else []
+                refs = [r for r in R.extract(ctx, ci, t, links[ci]) if not r.get("also")] if t else []
                 if not _WORTH.search(t or ""):
                     continue
                 said = [(m[1], ctx.said[ci, m[1]][0], m[2]) for m in ctx.mentions if m[0] == ci and (ci, m[1]) in ctx.said]

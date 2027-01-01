@@ -1131,6 +1131,24 @@
    "words": "Le disposizioni legislative che fanno riferimento ai confidi iscritti nella sezione separata dell'elenco di cui all'articolo 106 del decreto legislativo 1° settembre 1993, n. 385, vigente alla data del 4 settembre 2010, si intendono riferite ai confidi iscritti nell'elenco previsto dall'articolo 112, comma 1 del decreto legislativo 1° settembre 1993, n. 385, come modificato dal presente decreto; quelle che fanno riferimento ai confidi iscritti nell'elenco previsto dall'articolo 107 del decreto legislativo 1° settembre 1993, n. 385, vigente alla data del  ..."
   },
   {
+   "target": "decreto.legislativo:1993-09-01;385",
+   "clause": [
+    "decreto.legislativo:2010-12-14;218",
+    "art_7"
+   ],
+   "covers": "none",
+   "articles": [
+    [
+     107,
+     0
+    ]
+   ],
+   "comma": 6,
+   "why": "the clause redirects 'le disposizioni legislative che fanno riferimento agli intermediari finanziari iscritti negli elenchi di cui agli articoli 106 o 107'; comma 6 of article 107 was not the list but the suspension of payments, which is what the citing words name",
+   "clause_comma": "6",
+   "words": "A decorrere dall'entrata in vigore delle disposizioni di attuazione del presente Titolo III tutte le disposizioni legislative che fanno riferimento agli intermediari finanziari iscritti negli elenchi di cui agli articoli 106 o 107 del decreto legislativo 1° settembre 1993, n. 385, vigenti alla data del 4 settembre 2010, si intendono riferite agli intermediari finanziari iscritti nell'albo di cui all'articolo 106 del decreto legislativo 1° settembre 1993, n. 385, come modificato dal presente decreto."
+  },
+  {
    "target": "decreto.legislativo:1992-01-27;109",
    "clause": [
     "decreto.legislativo:2017-12-15;231",

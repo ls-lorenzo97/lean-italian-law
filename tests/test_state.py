@@ -240,7 +240,7 @@ def test_the_rows_an_earlier_repeal_was_not_seen_in_are_born_broken():
             # marks all of it from 30 December 1999: the end of an article is not taken for the end of its comma
             "legge:2007-12-24;244~art1~com4->legge:1978-08-05;468~art17~com1": ("broken later", ""),
             "legge:2000-12-23;388~art53~com18->decreto.legislativo:1993-11-15;507~art25": ("born broken", "1998-01-01"),
-            "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-05-12;601~art4->legge:1940-05-30;679~art2~com4":
+            "decreto.legislativo.del.capo.provvisorio.dello.stato:1947-05-12;601~art4->legge:1940-05-30;679~art2~com3":
                 ("broken later", "")}
     with open(path, newline="", encoding="utf-8") as f:
         got = {r["key"]: (r["timing"], r["target_ended"]) for r in csv.DictReader(f) if r["key"] in want}
@@ -1090,7 +1090,7 @@ def _coded(text, day="2021-05-31", show=lambda r, t: (r["d"] and r["d"][0], r["h
         t = ctx.clean([t])[0]
         names = {v: k for k, v in _CODES.items()}
         return [(names.get(r["key"], r["key"]), *show(r, t))
-                for r in R.extract(ctx, 0, t, R.coded_links(t, tags, ctx))]
+                for r in R.extract(ctx, 0, t, R.coded_links(t, tags, ctx)) if not r.get("also")]
     finally:
         R.IX = old
 
@@ -1676,9 +1676,104 @@ def _articles(t):
     R.IX = {"acts": {}, "by_dn": {}, "by_kyn": {}}
     try:
         ctx = R.Ctx({"key": "legge:2000-02-02;7", "date": "2000-02-02"}, 0, {}, set())
-        return [(DG.show(tuple(r["d"])), r["comma"] and r["comma"][0]) for r in R.extract(ctx, 0, t, [])]
+        return [(DG.show(tuple(r["d"])), r["comma"] and r["comma"][0]) for r in R.extract(ctx, 0, t, []) if not r.get("also")]
     finally:
         R.IX = old
+
+
+def _told(t):
+    """The same with every comma that the words name of an article, as it is written."""
+    old = R.IX
+    R.IX = {"acts": {}, "by_dn": {}, "by_kyn": {}}
+    try:
+        ctx = R.Ctx({"key": "legge:2000-02-02;7", "date": "2000-02-02"}, 0, {}, set())
+        return [DG.show(tuple(r["d"])) + (", " + DG.show_comma(r["comma"]) if r["comma"] else "") for r in R.extract(ctx, 0, t, [])]
+    finally:
+        R.IX = old
+
+
+def test_the_commi_told_before_their_article_are_read():
+    # "il comma 12 dell'articolo 106 del decreto" was read as article 106, and nobody looked at its comma
+    assert _told("ai sensi del comma 12 dell'articolo 106 del decreto.") == ["106, 12"]
+    assert _told("la lettera b) del comma 3 dell'art. 5 e' abrogata") == ["5, 3"]
+    assert _told("di cui al comma 2, lettere a), b) e c-bis), dell'articolo 9") == ["9, 2"]
+    assert _told("al comma 1-bis, primo periodo, dell'articolo 7") == ["7, 1-bis"]
+    assert _told("ai sensi del secondo comma dell'articolo 36") == ["36, 2"]
+    assert _told("ai sensi del 2° comma dell'art. 36") == ["36, 2"]
+    assert _told("il comma 4 del medesimo articolo 8") == _told("il comma 4 dello stesso articolo 8") == ["8, 4"]
+    # not of an article that it does not speak of
+    assert _told("dell'articolo 3, comma 2, dell'articolo 4 e dell'articolo 6") == ["3, 2", "4", "6"]
+    assert _told("il comma 1 degli articoli 3 e 5") == ["3", "5"]
+    assert _told("dal comma 4 ovvero dal comma 6 dell'articolo 292") == ["292, 6"]
+    assert _told("l'ultimo comma dell'articolo 9") == ["9"]
+    assert _told("nel termine del comma 2 e nell'articolo 9") == ["9"]
+
+
+def test_a_comma_told_before_its_article_with_no_preposition_is_read():
+    # "ai sensi della lettera a) comma 1, articolo 73, del d.lgs. 118/2011"
+    assert _told("ai sensi della lettera a) comma 1, articolo 73, del decreto") == ["73, 1"]
+    assert _told("di cui al 1° comma, art. 3;") == _told("di cui al 1 comma art. 3;") == ["3, 1"]
+    # not where it may be of the article before it, or of none
+    assert _told("dell'art. 5, lettera b), comma 2, art. 6 del decreto") == ["5, 2", "6"]
+    assert _told("si applica il secondo comma\nArt. 3 Norma finale") == ["3"]
+    assert _told("nel comma 1, art. 3, comma 2") == ["3, 2"]
+
+
+def test_a_comma_with_a_roman_number_is_read():
+    # "art. 1 - II comma - della L.R. n. 1" was article 1 of the law that says so
+    assert _told("ai sensi del II comma dell'art. 47") == ["47, 2"]
+    assert _told("ai sensi del I e II comma dell'art. 50") == _told("il I e il II comma dell'art. 50") == ["50, 1", "50, 2"]
+    assert _told("dell'art. 31, IV comma, dello Statuto") == ["31, 4"]
+    assert _named("dell'articolo 2 - II comma - della legge 6 agosto 1975, n. 427") == [("2", 2, "legge:1975-08-06;427")]
+
+
+def test_what_stands_before_a_comma_is_not_a_comma():
+    # l. 136/1999, art. 15: the number of a law was read as the first of two commi; d.P.R. 297/1997, art. 18: "e dell'articolo 16" adds an article
+    assert _told("della legge n. 828, e dal secondo comma dell'articolo 23") == ["23, 2"]
+    assert _told("dell'art. 5, e dal secondo comma dell'articolo 23") == ["5", "23, 2"]
+    assert _told("al comma 2, lettere a) e b), e dell'articolo 16") == ["16"]
+    assert _told("al comma 2, lettere a) ed e), dell'articolo 16") == ["16, 2"]
+
+
+def test_the_articles_that_go_on_after_the_commi_of_the_first():
+    # d.P.C.M. 226/2010, art. 3: articles 40-bis to 49 were not read, and then read as commi of article 40
+    assert _told("gli articoli 40, commi 3-ter, 3-sexies, 40-bis, 43, 47-bis e 49 del decreto") == [
+        "40, 3-ter", "40, 3-sexies", "40-bis", "43", "47-bis", "49"]
+    assert _told("degli articoli 43, commi 4 e 71, del decreto") == ["43, 4", "71"]
+    assert _told("dell'articolo 1, commi 4 e 71, del decreto") == ["1, 4", "1, 71"]
+    # d.l. 124/2019, art. 40: commi whose numbers are above the article's from the first
+    assert _told("agli articoli 9, commi 28 e 29, e 6, commi 7, 11 e 13, del decreto") == ["9, 28", "9, 29", "6, 7", "6, 11", "6, 13"]
+    assert _told("agli articoli 9, commi 28 e 29, e 6, comma 7, del decreto") == ["9, 28", "9, 29", "6, 7"]
+
+
+def test_the_commi_of_the_next_article_are_not_of_the_one_before():
+    # "i commi 2, 3 e 4" were given to article 232
+    assert _told("il comma 1 dell'articolo 232, i commi 2 e 4 dell'articolo 233") == ["232, 1", "233, 2", "233, 4"]
+    assert _told("l'articolo 4 e il comma 3 dell'articolo 5") == ["4", "5, 3"]
+    assert _told("l'articolo 4, comma 1, e il comma 3 dell'articolo 5") == ["4, 1", "5, 3"]
+
+
+def test_every_comma_of_a_list_is_read():
+    # of "commi 1, 4, 5 e 6" only the first was looked at
+    assert _told("dell'articolo 1, commi 1, 4, 5 e 6") == ["1, 1", "1, 4", "1, 5", "1, 6"]
+    assert _told("dei commi 1, 4-bis e 5 dell'articolo 1") == ["1, 1", "1, 4-bis", "1, 5"]
+    assert _told("all'articolo 8, secondo e terzo comma") == _told("all'articolo 8, 2° e 3° comma") == ["8, 2", "8, 3"]
+    assert _told("nel secondo e terzo comma dell'articolo 36") == ["36, 2", "36, 3"]
+    assert _told("dell'articolo 9, comma 1, lettera a), e comma 3") == ["9, 1", "9, 3"]
+    assert _told("dell'articolo 1, comma 2, e dell'articolo 3, commi 4 e 5") == ["1, 2", "3, 4", "3, 5"]
+    assert _told("a norma dell'art. 3, commi 3/bis e 4") == ["3, 3-bis", "3, 4"]
+    assert _told("degli articoli 71, commi 1, 2 e da 4 a 6, 72, comma 3") == ["71, 1", "71, 2", "72, 3"]
+    # a range is one item, and a number of something else is no comma
+    assert _told("dell'articolo 71, commi da 1 a 5") == ["71, 1"]
+    assert _told("dei commi da 1 a 5 dell'articolo 71") == ["71, 1"]
+    assert _told("dell'articolo 9, commi 1 e 2, 30 giorni prima") == ["9, 1", "9, 2"]
+    assert _told("dell'articolo 9, commi 1 e 2, e 25 per cento") == ["9, 1", "9, 2"]
+    assert _told("dell'articolo 9, commi 4 e 5, 2 e 3") == ["9, 4", "9, 5"]
+    # a list is closed by its "e": art. 240-ter of the criminal code cites article 12-bis after the commi of article 12
+    assert _told("all'articolo 12, commi 1, 3 e 3-ter, 12-bis del testo unico")[:3] == ["12, 1", "12, 3", "12, 3-ter"]
+    assert "12, 12-bis" not in _told("all'articolo 12, commi 1, 3 e 3-ter, 12-bis del testo unico")
+    # "comma 1, 2 e 3" may go on with articles
+    assert _told("dell'articolo 9, comma 1, 2 e 3") == ["9, 1"]
 
 
 def test_the_ordinal_of_a_comma_is_not_an_article():
@@ -1723,7 +1818,7 @@ def _commi(t):
     R.IX = {"acts": {}, "by_dn": {}, "by_kyn": {}}
     try:
         ctx = R.Ctx({"key": "legge:2000-02-02;7", "date": "2000-02-02"}, 0, {}, set())
-        return [(DG.show(tuple(r["d"])), r["comma"]) for r in R.extract(ctx, 0, t, [])]
+        return [(DG.show(tuple(r["d"])), r["comma"]) for r in R.extract(ctx, 0, t, []) if not r.get("also")]
     finally:
         R.IX = old
 
@@ -2090,6 +2185,54 @@ def test_an_article_read_by_its_link_alone_is_read_with_the_words_after_it():
     s, n = t.index("3"), t.index("legge")
     assert [r[:2] for r in _read(t, [[s, s + 1, _TO_LAW5 + "#art_3"], [n, n + len(_NAME5), _TO_LAW5]])] == [(_LAW5, "tag+text")]
     assert [r[0] for r in _articles("Allart. 1, dellart. 3, comma 2, dallart. 6, sullart. 7 e nellarticolo 4; il quart. 5 no.")] == ["1", "3", "6", "7", "4"]
+
+
+def _chained(t, own=range(1, 6), there=(3, 7, 8, 9), quoted=(), status="live"):
+    """The references read in t, a comma of l. 7/2000, which has the articles own; l. 5/1990 has the articles there."""
+    arts = {(n, 0, 0, 0): (False, {(1, 1): False}, "", {}) for n in there}
+    act = {"key": "legge:2000-02-02;7", "date": "2000-02-02", "parts": [{"name": "", "articles": [{"d": [n, 0, 0, 0], "c": []} for n in own]}]}
+    old = R.IX
+    R.IX = {"acts": {_LAW5: X.Act("legge", "1990-01-10", "5", "", status, "", [("", arts, max(there), 0)] if there else [])}, "by_dn": {}, "by_kyn": {}}
+    try:
+        ctx = R.Ctx(act, 0, {}, set())
+        ctx.quoted = {0: list(quoted)}
+        return [(r["key"], DG.show(tuple(r["d"]))) for r in R.extract(ctx, 0, t, []) if r["d"]]
+    finally:
+        R.IX = old
+
+
+def test_an_article_joined_to_another_is_of_the_same_act_where_it_can_be_of_no_other():
+    """l.r. Lazio 13/1984, art. 4: "dall'articolo 532, comma 3 e dall'articolo 536, comma 1 del regolamento regionale n. 1". The act that the last
+    article names is that of the one before too, when the citing act has no such article and the act named has it."""
+    both = [(_LAW5, "8"), (_LAW5, "9")]
+    assert _chained(f"prevista dall'articolo 8, comma 4, e dall'articolo 9, comma 1, della {_NAME5}.") == both
+    assert _chained(f"Sono abrogati il comma 5 dell'articolo 8 e l'articolo 9 della {_NAME5}.") == both
+    assert _chained(f"all'articolo 7, comma 1, all'articolo 8 e all'articolo 9 della {_NAME5}.") == [(_LAW5, "7"), *both]
+    # of an act that is gone the source keeps no articles
+    assert _chained(f"prevista dall'articolo 8 e dall'articolo 9 della {_NAME5}.", there=(), status="repealed") == both
+    # the citing act has an article 3 too; l. 5/1990 has no article 12; a law is added to the article, and so is not its own
+    assert _chained(f"Si applicano il comma 1 dell'articolo 3 e l'articolo 9 della {_NAME5}.") == [(R.UNRES, "3"), (_LAW5, "9")]
+    assert _chained(f"prevista dall'articolo 12 e dall'articolo 9 della {_NAME5}.") == [(R.UNRES, "12"), (_LAW5, "9")]
+    assert _chained(f"prevista dall'articolo 8 e dalla {_NAME5}.") == [(R.UNRES, "8")]
+    assert _chained(f"in deroga al comma 1 del medesimo articolo 8, all'articolo 9 della {_NAME5}.") == [(R.UNRES, "8"), (_LAW5, "9")]
+    # between quotation marks an act writes the words of another, whose articles are not its own
+    t = f"è sostituito dal seguente: \"prevista dall'articolo 8 e dall'articolo 9 della {_NAME5}\"."
+    assert _chained(t, quoted=[(t.index('"'), len(t))]) == [(R.UNRES, "8"), (_LAW5, "9")]
+    # nor does an act whose articles are not known tell that it has none
+    assert _chained(f"Si applicano il comma 1 dell'articolo 8 e l'articolo 9 della {_NAME5}.", own=()) == [(R.UNRES, "8"), (_LAW5, "9")]
+
+
+def test_two_articles_told_with_the_same_words_are_of_one_act():
+    """l.r. Lazio 27/2006, art. 40: "i principi di cui all'articolo 1, comma 4, ed all'articolo 5 della legge 8 novembre 2000, n. 328". The regional law has
+    an article 1 too, and would call it "della presente legge"."""
+    both = [(_LAW5, "3"), (_LAW5, "9")]
+    assert _chained(f"prevista dall'articolo 3, comma 1, e dall'articolo 9 della {_NAME5}.") == both
+    assert _chained(f"prevista dagli articoli 3 e 8 nonché dall'art. 9, comma 2, della {_NAME5}.") == [(_LAW5, "3"), (_LAW5, "8"), (_LAW5, "9")]
+    # words that point back, another preposition, an article that l. 5/1990 has not
+    assert _chained(f"prevista dal precedente articolo 3 e dall'articolo 9 della {_NAME5}.") == [(R.UNRES, "3"), (_LAW5, "9")]
+    assert _chained(f"prevista dall'articolo 3 precedente e dall'articolo 9 della {_NAME5}.") == [(R.SELF, "3"), (_LAW5, "9")]
+    assert _chained(f"prevista dall'articolo 3 per i casi dell'articolo 9 della {_NAME5}.")[0][0] in (R.SELF, R.UNRES)
+    assert _chained(f"prevista dall'articolo 3, comma 1, e dall'articolo 9 della {_NAME5}.", there=(9,)) == [(R.UNRES, "3"), (_LAW5, "9")]
 
 
 def test_an_article_is_not_of_the_act_that_a_conjunction_adds():
@@ -2971,7 +3114,7 @@ def _named(t):
     try:
         ctx = R.Ctx({"key": "legge:2000-02-02;7", "date": "2000-02-02"}, 0, {}, set())
         return [(DG.show(tuple(r["d"])), r["comma"] and r["comma"][0], "" if r["key"] == R.SELF else r["key"])
-                for r in R.extract(ctx, 0, t, [])]
+                for r in R.extract(ctx, 0, t, []) if not r.get("also")]
     finally:
         R.IX = old
 

@@ -72,6 +72,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import cite  # noqa: E402
+import commilist  # noqa: E402
 import index as ixm  # noqa: E402
 import putoff  # noqa: E402
 import refkey  # noqa: E402
@@ -996,7 +997,7 @@ _NOT_OF = re.compile(r"\s*(?:al|alla|allo|ai|agli|alle|dal|dalla|dallo|dai|dagli
 
 def qualifiers_end(window: str) -> int:
     """Where the qualifiers after a citation stop. In "dell'Accordo" the preposition belongs to the act's name."""
-    q = cite._qualifiers_end(window)
+    q = cite._qualifiers_end(commilist.digits(window))  # "art. 2 - II comma - della legge"
     back = re.search(r"(?:\b(?:dell|all|dall|nell)['\u2019]\s*)$", window[:q], re.I)
     return back.start() if back else q
 
@@ -1059,8 +1060,8 @@ def target_after(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
                 return UNRES, ("chain", how), gap, None
             if re.search(r"\barticol[oi]\b|\bartt?\.", gap, re.I):
                 # "dell'articolo 3, comma 1, e dell'articolo 4 del decreto ...": the act may
-                # belong to the last article only
-                return UNRES, ("chain", how), gap, None
+                # belong to the last article only (of_the_last)
+                return UNRES, ("chain", how, key), gap, None
             return key, how, gap, (w, end)
         if ACTISH.match(window, q):
             return UNRES, ("actish", window[q:q + 60]), gap, None
@@ -1185,9 +1186,7 @@ def beside(t: str, m, tags: list, ctx: Ctx, ci: int, after: tuple) -> tuple:
 def comma_of(gap: str):
     """The comma a citation names in its qualifiers, up to the next article ("articolo 4, commi 1
     e 2, e dall'articolo 29, comma 3": comma 1 of art. 4)."""
-    stop = re.search(r"\barticol[oi]\b|\bartt?\.|;", gap, re.I)  # ";": "articolo 247; 210; 211, comma 2": the next item's
-    if stop:
-        gap = gap[:stop.start()]
+    gap = commilist.without_next(commilist.digits(gap))
     m = _COMMI_TXT.search(gap)
     if m and (not _COMMA_TXT.search(gap) or m.start() < _COMMA_TXT.search(gap).start()):
         return parse_comma(*m.groups())
@@ -1209,11 +1208,25 @@ def comma_end(gap: str, comma):
     return None
 
 
-def commi_of(gap: str) -> dict:
-    """The comma the qualifiers name, and where they name a range of commi its last one."""
+def commi_of(gap: str, before: bool = False) -> dict:
+    """The comma the qualifiers name, where they name a range of commi its last one, and where they name a list ("commi 1, 4 e 5") the
+    others. before: the words stand before the article."""
     comma = comma_of(gap)
     end = comma_end(gap, comma)
-    return {"comma": comma, "comma_to": end} if end else {"comma": comma}
+    if end:
+        return {"comma": comma, "comma_to": end}
+    commi = commilist.listed(gap if before else commilist.without_next(gap), before)
+    told = comma in commi or commi and (before or comma is None and gap != commilist.digits(gap))  # cite does not read "I e II comma"
+    return {"comma": commi[0], "others": commi[1:]} if told else {"comma": comma}
+
+
+def each_comma(refs: list) -> list:
+    """The references with one more for every other comma that the words name of an article."""
+    out = []
+    for r in refs:
+        others = r.pop("others", ())
+        out += [r] + [{**r, "comma": comma, "also": True} for comma in others]
+    return out
 
 
 def _said_comma(words: str):
@@ -1305,6 +1318,8 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
             continue
         key, how, gap, act = beside(t, m, tags, ctx, ci, target_after(t, m.end(), tags, ctx, ci))
         more = more_articles(t, m, gap, how[0] == "bare", items[-1][0])
+        if not more and len(items) == 1 and cite.says_articles(m) and not m.group("from"):
+            more = commilist.articles_after(gap, items[0][0])
         if how[0] == "tag":
             used_tags.add(how[1])
         elif act and key not in (SELF, UNRES, OUTSIDE):  # the words name the act: a link to it on them, in every piece and
@@ -1326,8 +1341,16 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
                 li = lead_in(t, m.start(), tags, ctx, ci)
                 if li:
                     key, how = li
+        joined = len(how) == 3 and how[0] == "chain" and not any(a <= m.start() < b for a, b in ctx.quoted.get(ci, ()))
+        # "in deroga al comma 10 del medesimo articolo 66, all'articolo 2199 del codice": the one before was named already
+        joined = joined and not _POINTED.search(t, max(0, m.start() - 20), m.start())
+        if joined and all(of_the_last(ctx, d, how[2], same_words(t, m.start(), gap)) for d, _, _ in items) and not more:
+            key, how = how[2], ("text", "joined")
+        told = commilist.told_before(t, m.start()) if len(items) == 1 else ""
+        said = gap[:more[0][1]] if more else commilist.without_count(t, m.end(), gap)
+        commi = {"comma": None} if len(items) > 1 else commi_of(told, True) if told else commi_of(said)
         for d, s0, e0 in items:
-            out.append({"key": key, "d": d, **(commi_of(gap[:more[0][1]] if more else gap) if len(items) == 1 else {"comma": None}),
+            out.append({"key": key, "d": d, **commi,
                         "how": how, "span": (m.start(), m.end()), "item": (s0, e0), "act": act})
         # the articles the list goes on with, each with the comma of its own qualifiers
         for (d, s0, e0), nxt in zip(more, [x[1] for x in more[1:]] + [len(gap)]):
@@ -1399,7 +1422,7 @@ def extract(ctx: Ctx, ci: int, t: str, tags: list) -> list:
         if _CONVERTED_BY.search(t, max(0, s - 60), s):
             continue  # "decreto-legge n. 9, convertito, con modificazioni, dalla legge n. 119": the decree is meant
         out.append({"key": key, "d": None, "comma": None, "how": ("tag-act", info), "span": (s, e), "item": (s, e)})
-    return out
+    return each_comma(out)
 
 
 def link_ranges(refs: list) -> None:
@@ -1497,6 +1520,33 @@ def tag_has(text: str, d) -> bool:
         except ValueError:
             pass
     return False
+
+
+_LED_BY = r"(?:\b(?P<{0}>dall|dell|all|nell|sull|l)\s*['\u2019]\s*|\b(?P<{0}s>dagli|degli|agli|negli|sugli|gli)\s+)"
+_LED = re.compile(_LED_BY.format("one") + r"$", re.I)
+_LED_NEXT = re.compile(rf"(?:{_LED_BY.format('one')})?\b(?:articol[oi]|artt?\b)", re.I)
+_POINTS = re.compile(r"\b(?:precedent|present|successiv|medesim|stess|predett|suddett|citat|sopra)", re.I)
+_POINTED = re.compile(r"\b(?:precedent|present|successiv|medesim|stess|predett|suddett|citat|richiamat)[oaie]\s+\Z", re.I)
+
+
+def same_words(t: str, pos: int, gap: str) -> bool:
+    """Whether the article at pos and those of the gap between it and the act are told with the same preposition, "all'articolo 1, comma 4, ed
+    all'articolo 5 della legge ...", and no word that points to another place ("dal precedente articolo 3")."""
+    kind = lambda m: m and re.sub(r"(?:ll|gli)$", "", (m["one"] or m["ones"] or "-").lower())  # noqa: E731
+    first = kind(_LED.search(t, max(0, pos - 8), pos))
+    return first is not None and not _POINTS.search(gap) and all(kind(m) == first for m in _LED_NEXT.finditer(gap))
+
+
+def of_the_last(ctx: Ctx, d, key: str, alike: bool = False) -> bool:
+    """Whether article d, which stands before another one that an act is named after ("dall'articolo 532, comma 3, e dall'articolo 536 del
+    regolamento"), is of that act too. It is where it can be of no other: the citing act is known to have no such article, and the act named has it, or its
+    articles are not known. And where the two are told alike (same_words), and the act named has it."""
+    own = [tuple(a["d"]) for p in ctx.act.get("parts") or () for a in p["articles"] if a.get("d")]
+    a = IX["acts"].get(key)
+    if not a or key == ctx.key:
+        return False
+    known, held = any(p[2] for p in a.parts), any(tuple(d) in p[1] for p in a.parts)
+    return alike and held or (held or not known) and bool(own) and tuple(d) not in own and not own_has(ctx, d)
 
 
 def own_has(ctx: Ctx, d) -> bool:
@@ -2613,7 +2663,7 @@ def process(job) -> tuple:
                             spans[leads[ci]] = [(0, len(t))]
                         for r in refs:
                             r["ci"], r["_t"], r["_ce"] = ci, t, c.get("e")
-                            if r["how"][0] not in ("bare", "tag", "tag-act", "text-act") and r["key"] not in (SELF, UNRES, OUTSIDE, None):
+                            if not r.get("also") and r["how"][0] not in ("bare", "tag", "tag-act", "text-act") and r["key"] not in (SELF, UNRES, OUTSIDE, None):
                                 ctx.mentions.append((ci, r["span"][0], r["key"], ""))  # "del codice penale"
                         ctx.mentions.sort(key=lambda x: (x[0], x[1]))
                         for k, s0, s1 in redirected_acts(t, links[ci]):
@@ -2628,6 +2678,8 @@ def process(job) -> tuple:
                             if res in FAULTS | PROBABLE:
                                 res, detail = veto(r, t, res, detail)
                             r["_res"], r["_detail"] = res, detail
+                        # the other commi of a list, where the article holds: of one that is gone, or not judged, the first says it
+                        refs = [r for r in refs if not r.get("also") or r["_res"] in ("ok", "comma-repealed", "comma-missing")]
                         judge_ranges(refs, t)
                         for r in sorted(refs, key=lambda r: r["item"][0]):  # as the words stand: a tag is read after them
                             if r.get("target"):
