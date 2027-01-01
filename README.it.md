@@ -52,7 +52,7 @@ Ogni riga è un teorema verificato dal kernel ed è stata riletta sul testo di N
 
 ## Da dove vengono i rinvii a testo non più vigente
 
-Quasi tutti i rinvii si sono rotti dopo essere stati scritti: 25.329 dei 28.369 nelle leggi dello Stato indicavano un testo che era in vigore quando l'atto è stato emanato ed è stato abrogato in seguito, senza che nessuno aggiornasse il rinvio. Solo 502 erano rotti già il giorno in cui sono stati scritti. Il solo 2008, l'anno delle grandi abrogazioni di semplificazione, ne ha lasciati 9.768 tra leggi dello Stato e regionali. Gli atti abroganti che ne hanno lasciati di più:
+Quasi tutti i rinvii si sono rotti dopo essere stati scritti: 25.329 dei 28.369 nelle leggi dello Stato indicavano un testo che era in vigore quando l'atto è stato emanato ed è stato abrogato in seguito, senza che nessuno aggiornasse il rinvio. Solo 502 erano rotti già il giorno in cui sono stati scritti. Il solo 2008, l'anno delle grandi abrogazioni di semplificazione, ne ha lasciati 9.763 tra leggi dello Stato e regionali. Gli atti abroganti che ne hanno lasciati di più:
 
 | Atto abrogante | Rinvii che puntano ancora a ciò che ha abrogato |
 |---|--:|
