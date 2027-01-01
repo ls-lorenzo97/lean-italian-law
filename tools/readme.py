@@ -79,7 +79,7 @@ TIER_NAME = {
            "cured": "sanati: una clausola della legge reindirizza il rinvio",
            "spent": "esauriti: una cifra di una legge di bilancio per un anno passato, o una norma di spesa per anni "
                     "passati",
-           "expired": "scaduti: una norma che ha esaurito il suo compito, come un termine scaduto, una legge su un solo "
+           "expired": "scaduti: una norma che non ha più nulla da regolare, come un termine scaduto, una legge su un solo "
                       "Comune o una norma temporanea il cui tempo è passato, letta una per una",
            "named on purpose": "citati di proposito: una frase che nomina la legge vecchia sapendo che è vecchia, per ciò "
                                "che si è fatto in base a essa, perché non c'è più, per tenerla in vigore o per spiegarla, "
@@ -892,10 +892,10 @@ def page(D, X, lang):
               "(`data/region-expired-reviews.json`).",
               "- Un rinvio a testo non più vigente non è sempre un errore da correggere. Il livello \"esauriti\" "
               "toglie le voci di bilancio e le norme di spesa per anni passati, il livello \"scaduti\" le norme "
-              "che hanno esaurito il loro compito: un atto su un solo caso, un termine scaduto, una classe di casi "
+              "che non hanno più nulla da regolare: un atto su un solo caso, un termine scaduto, una classe di casi "
               "passati chiusa da cinquant'anni o più, un accordo sindacale per anni passati, una norma per anni indicati e "
               "ormai passati e, nelle leggi regionali, una norma temporanea il cui tempo è passato (\"fino al nuovo "
-              "regolamento\"). Una norma che ha esaurito il suo compito ma che queste regole non riconoscono è ancora contata "
+              "regolamento\"). Una norma che non ha più nulla da regolare ma che queste regole non riconoscono è ancora contata "
               "nel numero in apertura, e così una frase che, letta, si può intendere in due modi. Il campione in "
               "[docs/state.md](docs/state.md#which-faults-are-errors-to-fix) dice quante sono nelle leggi dello Stato; per "
               "le leggi regionali un campione simile non c'è.",

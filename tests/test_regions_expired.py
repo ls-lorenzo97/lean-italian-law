@@ -149,6 +149,9 @@ def test_later_years_that_are_counted_or_named_are_over_too(sentence):
     "fintanto che la Regione non avrà adottato una autonoma normativa",  # Puglia 24/1973, art. 4
     "sin tanto che non siano state completate le operazioni di adeguamento",  # Bolzano 8/2004, art. 3
     "In attesa della completa attuazione delle procedure previste dallart. 14",  # r.r. Puglia 2/2002, art. 4
+    "In attesa che si provveda alla nuova disciplina prevista dall’articolo 10",  # Sardegna 26/1985, art. 4
+    "può essere corrisposto dall'espropriante, in attesa, rispettivamente, della stipula dell'atto di cessione",  # Lazio 79/1978, art. 9
+    "si procede anche in pendenza della elaborazione del piano generale dei trasporti",  # Lazio 64/1990, art. 2
     "Nelle more della individuazione delle modalità di presentazione delle istanze",  # Liguria 22/2007, art. 35
     "Nel frattempo, a tale scopo, la Regione puo' avvalersi degli uffici",  # Lazio 16/1985, art. 15
     "Si applicano in via transitoria il bilancio e la contabilità finanziaria",  # Calabria 43/1996, art. 68
@@ -158,6 +161,7 @@ def test_later_years_that_are_counted_or_named_are_over_too(sentence):
     "Nella fase di prima applicazione, entro centottanta giorni dall'approvazione della presente legge",  # Emilia-Romagna 7/2003, art. 25
     "in sede di prima attuazione della legge citata sono istituiti i distretti sanitari",  # Sardegna 2/1996, art. 2
     "In prima applicazione di questo articolo sono riconosciuti gli ecomusei",  # Trento 15/2007, art. 20
+    "In sede di prima nomina dei Direttori dei Dipartimenti ad attività integrata",  # Liguria 2/2011, art. 3
     # a day or a year gone by, a term in days from a day gone by
     "a decorrere dall'entrata in vigore della presente legge e fino al 31 dicembre 1995",  # Trento 1/1995, art. 44
     "a decorrere dal 1° gennaio 1952 e sino alla data del 31.12.1953",  # Trentino-Alto Adige 38/1952, art. 1
@@ -438,7 +442,7 @@ def test_the_documentation_counts_the_readings():
     assert f"Trento, which has {trento} of the {staff}" in text  # d.lgs. 165/2001, art. 69, comma 1, does not decide there
     until = collections.Counter(r["verdict"] for r in readings() if r["why"] == "until")
     assert f"Of the {sum(until.values())} sentences that this rule proposes, {until['ended']} are over" in text
-    assert f"{until['lasts']} are not" in text and f"for {until['either way']} nothing in the texts shows it" in text
+    assert f"{until['lasts']} are not" in text and f"For {until['either way']} nothing was found that shows it" in text
 
 
 def test_every_tier_of_the_regional_findings_is_told_in_the_report():

@@ -15,10 +15,13 @@ the same goes for a plan, a committee, a register, a limit to respect from a day
 tell whether the regulation came. So each sentence is read (data/region-expired-reviews.json), and the reading decides:
 
   ended        the sentence has nothing left to do: the reference is reported apart, in the tier "expired". A rule for a
-               time has ended when what it waited for came, when the Region repealed the old rule that it kept going,
-               when the matter was ordered anew, or when what it speaks of is past; a note says what shows it
-  lasts        what it orders holds after the term, or its time begins again with every case: the reference stays a fault
-  either way   the words can be read in both ways, or nothing shows that their time is over: it stays a fault
+               time has ended when what it waited for came or its day is gone, when it only kept an old rule going and the
+               Region did away with that, when the matter was ordered anew, or when what it speaks of is past; a note says
+               what shows it
+  lasts        what it orders holds after the term, its time begins again with every case, or only an aside in it is for a
+               time: the reference stays a fault
+  either way   the words can be read in both ways, or nothing shows that their time is over (so it is where what it waits
+               for can no longer come, and what it orders until then can still be applied): it stays a fault
 
 A reading holds for its place (act, article, comma) and for the words it was made on: a sentence whose words change, or
 that nobody has read, stays a fault. region_findings.py prints the sentences that the rules propose and nobody has read,
@@ -77,9 +80,9 @@ _AMOUNT = re.compile(
     r"|(?:massimo|limit[ei]|importo|misur[ae]|ammontare|concorrenza|livello|tensione|raggiungimento|recapito|comune)\b"
     r"|compimento\s+del\s+\w+\s+anno\b)", re.I)
 _MEANWHILE = re.compile(
-    r"\bin\s+attesa\s+d|\bnelle\s+more\b|\bnel\s+frattempo\b"
+    r"\bin\s+(?:attesa|pendenza)\b|\bnelle\s+more\b|\bnel\s+frattempo\b"
     r"|\b(?:in|nel(?:la)?)\s+(?:via|fase|periodo|regime)\s+(?:transitori|di\s+transizione)"
-    r"|\b(?:in|nella)\s+(?:(?:sede|fase|via)\s+di\s+)?prima\s+(?:applicazion|attuazion)", re.I)
+    r"|\b(?:in|nella)\s+(?:(?:fase|via)\s+di\s+)?prima\s+(?:applicazion|attuazion)|\bin\s+sede\s+di\s+prim[ao]\b", re.I)
 
 
 def proposed(title: str, date: str, sentence: str, now: int):
