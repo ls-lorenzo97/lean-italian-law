@@ -1407,6 +1407,32 @@ def test_an_act_of_puglia_has_the_day_of_the_burp():
     assert puglia.under_burp_day(law, {**entry, "date": "2016-12-14"})["key"] == law["key"]
 
 
+@pytest.mark.parametrize("page, date, day", [
+    ("        Bollettino Ufficiale della Regione Puglia - n. 145 del 19-12-2016\nLEGGE REGIONALE 12 dicembre 2016, n. 38", "2016-12-12", "2016-12-19"),
+    ("4       Bollettino Ufficiale della Regione Puglia - 130 suppl. del 16-11-2017\n\nPARTE PRIMA", "2017-11-15", "2017-11-16"),
+    ("BolletÝno UfÏciale della Regione Puglia - n. 84 del 17-10-2024     70349\n\nSEZIONE PRIMA", "2024-10-16", "2024-10-17"),  # two letters in one
+    ("Bollettino ufficiale della Regione Puglia n. 191 del 23/12/2010\n\nREGOLAMENTO REGIONALE 22 dicembre 2010, n. 19\n"
+     "sul Bollettino Ufficiale della Regione Puglia n. 188 del 17/12/2010", "2010-12-22", "2010-12-23"),
+    # the link leads to another issue: l.r. 19/2000, l.r. 25/2008 and l.r. 36/2014, which stands in the issue of 8 August
+    ("Bollettino Ufficiale della Regione Puglia - n. 106 del 8-9-2000", "2000-11-30", ""), ("Bollettino ufficiale della Regione Puglia n. 130 del 18/09/2014", "2014-08-01", ""),
+    ("Bollettino Ufficiale della Regione Puglia - n. 92 del 14-11-2024", "2008-10-09", ""), ("LEGGE REGIONALE 16 ottobre 2024, n. 26", "2024-10-16", "")])
+def test_the_day_of_the_issue_that_prints_an_act_of_puglia(page, date, day):
+    assert puglia.issue_day(page, date) == day
+
+
+def test_an_act_of_puglia_is_published_on_the_day_of_its_issue(monkeypatch, tmp_path):
+    (tmp_path / "puglia" / "acts").mkdir(parents=True)
+    for n in "12":
+        (tmp_path / "puglia" / "acts" / f"{n}.html").write_bytes(_puglia_law(_puglia_article("Oggetto", "1. Primo.")).replace(b">17<", f">{n}<".encode()))
+    row = {"kind": "Legge", "date": "07/07/2020", "title": "Norme", "version": "07/07/2020"}
+    (tmp_path / "puglia" / "index.json").write_text(json.dumps({n: {**row, "number": n} for n in "12"}))
+    (tmp_path / "issues.json").write_text('{"1": "2020-07-09"}')
+    monkeypatch.setattr(C, "RAW", str(tmp_path))
+    monkeypatch.setattr(puglia, "BURP_ISSUES", str(tmp_path / "issues.json"))
+    laws, _ = puglia.convert(argparse.Namespace(out=str(tmp_path / "out")))
+    assert [(a["number"], a["pub"]) for a in laws] == [("1", "2020-07-09"), ("2", "")]
+
+
 def _stampa(head, title, body):
     return (f'<html><body><div id="testa_atto_preview"><h1>REGIONE ABRUZZO</h1>{head}<pre>{title}</pre></div>'
             f'<div class="wrapper_pre"><PRE>{body}</PRE></div></body></html>').encode()

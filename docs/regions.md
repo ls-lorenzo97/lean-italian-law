@@ -92,7 +92,8 @@ the source beside it:
 - the site of Puglia often has the day of the bulletin. The act has the day that the official bulletin
   prints at its head, where the site has a link to it: 1,549 acts, nearly all since 2000. For 269 it is
   another day (tools/regions/puglia_burp_dates.json). For 37 the pages of the link do not have the act's
-  heading, and the older acts have no link: they keep the day of the site;
+  heading, and the older acts have no link: they keep the day of the site. For 1,522 acts the head of these
+  pages also gives the day of the issue, which is that of their publication (puglia_burp_issues.json);
 - in Lombardia's catalogue the citation and the column of the day disagree for 14 laws: the citation is
   right;
 - the index of the Gazzetta files 21 acts under a Region that did not make them, 14 of them laws of Liguria

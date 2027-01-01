@@ -1,7 +1,7 @@
 """Puglia: "Bussola Normativa", the Consiglio regionale's banca dati of leggi and regolamenti.
 
   python3 -I tools/regions/puglia.py fetch      # search every year, then every act's latest text
-  python3 -I tools/regions/puglia.py burp       # the day of each act in the BURP, where the record has another
+  python3 -I tools/regions/puglia.py burp       # the day of each act and of the issue that prints it, from the BURP
   python3 -I tools/regions/puglia.py convert    # -> data/model/regions/puglia.jsonl.gz
 
 Source: https://bussolanormativa.consiglio.puglia.it/public/Leges/
@@ -16,10 +16,12 @@ The record's "Data" is often not the day of the act: it is that of the bulletin,
 into force (L.R. 38/2016 is of 12 December, Data says the 14th), and a few times it is not even in
 the record's "Anno" (L.R. 2020 n. 35 has Data 01/01/2021). The step "burp" reads the head of each
 act in the official Bollettino (the PDF the record links to, through the poppler tool pdftotext)
-and keeps in puglia_burp_dates.json the acts for which it gives another day. The file is in the
-repository, so that "convert" needs nothing but the standard library.
+and keeps in puglia_burp_dates.json the acts for which it gives another day, and in
+puglia_burp_issues.json the day of the issue, which is that of the act's publication. Both files are
+in the repository, so that "convert" needs nothing but the standard library.
 """
 import argparse
+import datetime
 import html as htmlmod
 import json
 import os
@@ -37,6 +39,7 @@ ACT = BASE + "LeggeNavscroll.aspx?id={id}"
 FIRST_YEAR, LAST_YEAR = 1972, 2026
 P = "ctl00$ContentPlaceHolder1$"
 BURP_DATES = os.path.join(HERE, "puglia_burp_dates.json")
+BURP_ISSUES = os.path.join(HERE, "puglia_burp_issues.json")
 BURP_SITE = "burp.regione.puglia.it"
 
 
@@ -378,9 +381,34 @@ def burp_day(text: str, kind: str, number: str, year: str):
     return None
 
 
+_BURP_PAGE = re.compile(r"Bollet\w{1,3}no\s+Uf\w{1,3}ciale\s+della\s+Regione\s+Puglia\b[^\n]{0,60}?\bdel\s+(\d{1,2}[-/]\d{1,2}[-/]\d{4})", re.I)
+
+
+def issue_day(text: str, date: str) -> str:
+    """The day of the BURP's issue, as its pages have it at their head, or "" where they do not or the link leads to
+    another issue than the act's: one from before the act, or from more than 45 days after it (l.r. 36/2014, of 1
+    August, came out on the 8th, and the link leads to the issue of 18 September that prints it again)."""
+    m = _BURP_PAGE.search(text)
+    day = C.it_date(m.group(1)) if m else None
+    return day if day and 0 <= (datetime.date.fromisoformat(day) - datetime.date.fromisoformat(date)).days <= 45 else ""
+
+
+def _read(path: str) -> dict:
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _write(path: str, data: dict):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write("\n")
+
+
 def burp(args):
-    """The day of each act as the BURP prints it at the head of the act. puglia_burp_dates.json keeps the
-    records it does not agree with, and those whose Data is not in their Anno."""
+    """The day of each act as the BURP prints it at the head of the act, and that of the issue. puglia_burp_dates.json
+    keeps the records that the first does not agree with, and those whose Data is not in their Anno."""
     import hashlib
     import shutil
     import subprocess
@@ -390,7 +418,7 @@ def burp(args):
     with open(os.path.join(raw, "index.json")) as f:
         index = json.load(f)
     http = C.Http(REGION)
-    out = {}
+    out, issues = {}, {}
     for aid in sorted(index, key=int):
         path = os.path.join(raw, "acts", f"{aid}.html")
         if not os.path.exists(path):
@@ -410,14 +438,15 @@ def burp(args):
                               capture_output=True, text=True, check=True).stdout
         kind = "regolamento.regionale" if index[aid]["kind"].lower().startswith("regol") else "legge.regionale"
         day, head = burp_day(text, kind, number, anno or data[:4]) or ("", "")
+        issue = issue_day(text, day or data) if day or data else ""
+        issues.update({aid: issue} if issue else {})
         if conflict or (day and day != data):
             out[aid] = {**entry, "date": day, "head": head, "sha256": hashlib.sha256(pdf).hexdigest()}
             if not day:
                 out[aid]["problem"] = "no act head with this number in the first pages of the BURP"
             print(aid, head or out[aid].get("problem"))
-    with open(BURP_DATES, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1, sort_keys=True)
-        f.write("\n")
+    _write(BURP_DATES, out)
+    _write(BURP_ISSUES, issues)
 
 
 def under_burp_day(law: dict, entry: dict) -> dict:
@@ -433,10 +462,7 @@ def convert(args):
     with open(os.path.join(raw, "index.json")) as f:
         index = json.load(f)
     laws, problems = [], []
-    burp_dates = {}
-    if os.path.exists(BURP_DATES):
-        with open(BURP_DATES, encoding="utf-8") as f:
-            burp_dates = json.load(f)
+    burp_dates, issues = _read(BURP_DATES), _read(BURP_ISSUES)
     for aid, row in sorted(index.items(), key=lambda kv: int(kv[0])):
         path = os.path.join(raw, "acts", f"{aid}.html")
         if not os.path.exists(path):
@@ -463,7 +489,8 @@ def convert(args):
         own = next((v for v in p["vigenze"] if v["id"] == int(aid)), None)
         laws.append({
             "key": C.law_key(kind, REGION, date, number), "issuer": "regione." + REGION, "kind": kind,
-            "date": date, "number": number, "title": _DOTS_AT_THE_END.sub("", row["title"]), "pub": "",
+            "date": date, "number": number, "title": _DOTS_AT_THE_END.sub("", row["title"]),
+            "pub": issues.get(aid, ""),
             "version": C.it_date(own["date"]) if own and C.it_date(own["date"]) else C.it_date(row["version"]) or "",
             "status": status, "status_field": p["meta"]["Abrogato"],
             "status_note": " ".join(x for x in [p["meta"]["Note"]] + p["law_notes"] if x)
