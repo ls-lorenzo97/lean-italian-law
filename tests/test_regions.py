@@ -1892,6 +1892,9 @@ def test_regional_verdicts_reproduce_their_sample_and_arithmetic():
     for cat, block in v["categories"].items():
         keys = V.sample(cat, pub)
         assert [r["key"] for r in block["rows"]] == keys, cat
+        assert all(pub[cat][k]["id"] == r["id"] for k, r in zip(keys, block["rows"])), cat
+        assert block["population_rows"] == len(pub.get(cat, {})), cat
+        assert block["population_groups"] == len(V.groups(cat, pub)), cat
         k = sum(r["verdict"] == "confirmed" for r in block["rows"])
         assert (block["confirmed"], block["read"]) == (k, len(keys))
         assert abs(block["wilson95_lower"] - V.wilson_lower(k, len(keys))) < 1e-3

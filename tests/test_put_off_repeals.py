@@ -87,6 +87,20 @@ def test_a_clause_on_the_articles_of_the_body_leaves_the_annexes_alone():
     assert not act["parts"][1]["articles"][0].get("x")
 
 
+def test_a_clause_may_end_some_articles_of_an_annex():
+    # d.lgs. 284/1999, art. 7, c. 3: "le disposizioni recate dai capi V e VI, titolo I, libro III" of the code annexed to d.P.R. 156/1973
+    clause = {"act": COOPERATION, "by": BY, "from": "2016-01-01", "annex": 1, "articles": ["1"]}
+    body, annex = P.marked(_act(annex=[_article(1, "Libretti."), _article(2, "Conti.")]), {COOPERATION: [clause]})["parts"]
+    assert [bool(a.get("x")) for a in annex["articles"]] == [True, False]
+    assert P.day_of(annex["articles"][0]["note"]) == "2016-01-01"
+    assert not any(a.get("x") for a in body["articles"])
+
+
+def test_a_clause_on_an_annex_the_act_lacks_stops_the_reading():
+    with pytest.raises(ValueError, match="annex 1"):
+        P.marked(_act(), {COOPERATION: [dict(WHOLE, annex=1, articles=["1"])]})
+
+
 def test_an_article_the_source_calls_repealed_keeps_its_own_line():
     line = "ARTICOLO ABROGATO DALLA L. 29 AGOSTO 1991, N. 288"
     act = P.marked(_act(COOPERATION, _article(1, line, x=True, note=line), _article(2, "Due.")), {COOPERATION: [WHOLE]})
@@ -225,6 +239,31 @@ def test_a_note_that_puts_a_repeal_off_is_listed_until_someone_reads_it(index):
     act = _noted(key, words)
     assert [by for by, _ in P.to_read(act, {})] == ["decreto.legislativo:2017-12-07;203"]
     assert P.to_read(act, {key: [{"act": key, "by": "decreto.legislativo:2017-12-07;203"}]}) == []
+
+
+@pytest.mark.parametrize("words", [
+    # l. 298/1974, art. 2
+    "Il D.Lgs. 21 novembre 2005, n. 284 ha disposto (con l'art. 14, comma 1, lettera a)) che il presente articolo e' abrogato a decorrere dalla "
+    "data di entrata in vigore dei regolamenti di cui agli articoli 7 e 13 dello stesso decreto legislativo.",
+    # d.lgs. 152/2006, art. 186
+    "Il D.Lgs. 3 dicembre 2010, n. 205 ha disposto (con l'art. 39, comma 4) che \"Dalla data di entrata in vigore del decreto ministeriale di "
+    "cui all'articolo 184-bis, comma 2, e' abrogato l'articolo 186\".",
+    # d.lgs. 332/2000, art. 11
+    "Il D.Lgs. 5 agosto 2022, n. 138 ha disposto (con l'art. 30, comma 2) che \"L'articolo 11 del decreto legislativo n. 161 del 1962, e' "
+    "abrogato decorsi sei mesi dalla data di pubblicazione dell'avviso\".",
+    # l. 476/1987, art. 4: the note has a day of its own for the law
+    "La L. 15 dicembre 1998, n. 438 ha disposto (con l'art. 5 comma 3) che \"A decorrere dalla data di entrata in vigore del regolamento di cui "
+    "al comma 2, gli articoli 2, 3, 4, 5 e 6 della legge 19 dicembre 1962, n. 161, sono abrogati.\"",
+])
+def test_a_note_need_not_give_the_date_of_the_act_it_stands_in(index, words):
+    assert len(P.to_read(_noted("legge:1962-04-21;161", words), {})) == 1
+
+
+def test_a_formula_on_all_that_an_act_repeals_is_not_listed(index):
+    """l. 689/1981 and hundreds more."""
+    words = ("Il D.Lgs. 1 settembre 2011, n. 150 ha disposto (con l'art. 36, comma 2) che \"Le norme abrogate o modificate dal presente decreto "
+             "continuano ad applicarsi alle controversie pendenti alla data di entrata in vigore dello stesso.\"")
+    assert P.to_read(_noted("legge:1962-04-21;161", words), {}) == []
 
 
 def test_a_note_on_another_act_or_with_no_repeal_put_off_is_not_listed(index):

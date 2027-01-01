@@ -14,7 +14,8 @@ The file:
   repeals   act, by (the act that orders the repeal), clause (where), words (its own), from (the first day the text was
             no longer in force), why and source (what gives that day). The whole act is repealed, unless
               except    the articles it keeps, by their number ("8", "13-bis"), or
-              articles  the only ones it ends; {"article": "13", "commi": ["1", "2"]} for some commi of one
+              articles  the only ones it ends; {"article": "13", "commi": ["1", "2"]} for some commi of one; with
+              annex     the number of the annex they belong to, for a code annexed to the act that approves it
   listed    the same, for an act that Normattiva puts among the repealed ones while it also serves it among the acts in
             force: the clause is plain, and the day is that of the act that orders the repeal. An act with no from was
             read too, and is in force: the repeal has not come, or nothing orders it
@@ -108,7 +109,10 @@ def marked(act: dict, clauses: dict = None) -> dict:
                     if i or a.get("d") is None or tuple(a["d"]) not in kept:
                         _end(a, line(clause, "ARTICOLO" if kept else "PROVVEDIMENTO"))
             continue
-        body = {tuple(a["d"]): a for a in act["parts"][0]["articles"] if a.get("d")}
+        part = clause.get("annex", 0)
+        if part >= len(act["parts"]):
+            raise ValueError(f"{act['key']}: {NAME} names annex {part}, which the act does not have")
+        body = {tuple(a["d"]): a for a in act["parts"][part]["articles"] if a.get("d")}
         for named in clause["articles"]:
             number = named if isinstance(named, str) else named["article"]
             if parse_desig(number) not in body:
@@ -132,13 +136,18 @@ _NOTE = re.compile(r"(?:^|(?<=\s))(?=(?:Il|La|L'|Lo)\s[^\"]{0,250}?\bha\s+dispos
 _LATER = re.compile(r"\b(?:dalla|alla|dalle)\s+(?:stessa\s+|medesima\s+)?(?:data|scadenza)\b|\bdal\s+(?:primo|\w+esimo)\s+giorno\b|\bcon\s+pari\s+decorrenza\b|"
                     r"\ba\s+far\s+data\b|\bin\s+vigore\s+de[il]\w*\s+(?:regolament|decret|provvediment)", re.I)
 
+_HERE = re.compile(r"\bpresent[ei]\s+(?:articol|comm|legg|decret|provvediment|regolament|allegat|capo|titolo|testo)|\bpresent[ei]\s+\w+\s+decreto\b", re.I)
+_AN_ACT = re.compile(r"\b\d{4},?\s+n\.\s*\d")
+# what an act says of all that it repeals ("Le norme abrogate o modificate dal presente decreto continuano ad applicarsi ...") puts nothing off
+_ALL_OF_THEM = re.compile(r"\b(?:norme|disposizioni)\s+abrogate\s+o\s+(?:modificat|sostituit)e\b", re.I)
+
 
 def to_read(act: dict, seen: dict) -> list:
     """The notes of a parsed act, (key of the act that speaks, words), that put its own repeal, or that of a part of
     it, off to a day they do not give, and that seen (the clauses read, by act) does not have."""
     import refs
-    year, month, day = act["date"].split("-")
-    own = re.compile(rf"\b{int(day)}°?\s+{MONTHS[int(month) - 1]}\s+{year},?\s+n\.\s*{re.escape(act['number'])}\b", re.I)
+    year, number = act["date"][:4], re.escape(act["number"])
+    own = re.compile(rf"\b{year},?\s+n\.\s*{number}\b|\bn\.\s*{number}\s*(?:/|del\s+){year}\b", re.I)
     out = []
     for part in act["parts"]:
         for article in part["articles"]:
@@ -147,8 +156,11 @@ def to_read(act: dict, seen: dict) -> list:
             for c in article["c"]:
                 for note in _NOTE.split(re.sub(r"\s+", " ", c.get("t") or "")) if c.get("note") else ():
                     who, _, words = note.partition(" ha disposto ")
-                    if not (re.search(r"\babrogat", words) and _LATER.search(words) and own.search(words)):
+                    words = _ALL_OF_THEM.sub("", words)
+                    if not (re.search(r"\babrogat", words) and _LATER.search(words)):
                         continue
+                    if _AN_ACT.search(words) and not own.search(words) and not _HERE.search(words):
+                        continue  # of another act
                     by = refs._act_at(who, 0)[0] or who[:60]
                     if (by, note) not in out and by not in [e["by"] for e in seen.get(act["key"], ())]:
                         out.append((by, note))

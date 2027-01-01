@@ -5983,10 +5983,10 @@ decreto.presidente.provincia.provincia.trento:2013-10-08;27-129/Leg~ann2,,,decre
 decreto.presidente.provincia.provincia.trento:2013-10-08;27-129/Leg~ann2,,,decreto.legislativo:2003-06-30;196,94,,historical:article-repealed,amendment,in force,1
 decreto.presidente.provincia.provincia.trento:2013-10-08;27-129/Leg~ann2,,,decreto.legislativo:2003-06-30;196,94,,historical:article-repealed,quoted,in force,1
 decreto.presidente.provincia.provincia.trento:2013-10-08;27-129/Leg~ann2,,,decreto.legislativo:2005-07-18;171,,,ok-act,quoted,in force,1
-decreto.presidente.provincia.provincia.trento:2013-10-08;27-129/Leg~ann2,,,decreto.legislativo:2005-07-18;171,65,,ok,quoted,in force,1
+decreto.presidente.provincia.provincia.trento:2013-10-08;27-129/Leg~ann2,,,decreto.legislativo:2005-07-18;171,65,,historical:article-repealed,quoted,in force,1
 decreto.presidente.provincia.provincia.trento:2013-10-08;27-129/Leg~ann2,,,decreto.legislativo:2005-08-19;191,,,historical:act-repealed,quoted,in force,1
 decreto.presidente.provincia.provincia.trento:2013-10-08;27-129/Leg~ann2,,,decreto.legislativo:2006-04-24;219,,,ok-act,quoted,in force,2
-decreto.presidente.provincia.provincia.trento:2013-10-08;27-129/Leg~ann2,,,decreto.legislativo:2006-04-24;219,132,5,ok,quoted,in force,1
+decreto.presidente.provincia.provincia.trento:2013-10-08;27-129/Leg~ann2,,,decreto.legislativo:2006-04-24;219,132,5,historical:article-repealed,quoted,in force,1
 decreto.presidente.provincia.provincia.trento:2013-10-08;27-129/Leg~ann2,,,decreto.legislativo:2007-02-06;30,,,ok-act,amendment,in force,1
 decreto.presidente.provincia.provincia.trento:2013-10-08;27-129/Leg~ann2,,,decreto.legislativo:2007-08-10;154,,,ok-act,amendment,in force,1
 decreto.presidente.provincia.provincia.trento:2013-10-08;27-129/Leg~ann2,,,decreto.legislativo:2007-11-06;191,,,ok-act,quoted,in force,1
@@ -133463,7 +133463,7 @@ legge.regionale.friuli.venezia.giulia:2023-03-03;10,12,5,legge:2009-05-05;42,2,,
 legge.regionale.friuli.venezia.giulia:2023-03-03;10,13,3,legge.regionale.friuli.venezia.giulia:2015-02-20;3,15,2-quater,unknown,rule,status not given,1
 legge.regionale.friuli.venezia.giulia:2023-03-03;10,14,1,legge.costituzionale:1963-01-31;1,4,1,ok,rule,status not given,1
 legge.regionale.friuli.venezia.giulia:2023-03-03;10,14,1,legge.regionale.friuli.venezia.giulia:2016-12-09;21,2,,unknown,rule,status not given,1
-legge.regionale.friuli.venezia.giulia:2023-03-03;10,14,2,decreto.legislativo:2005-07-18;171,65,,ok,quoted,status not given,1
+legge.regionale.friuli.venezia.giulia:2023-03-03;10,14,2,decreto.legislativo:2005-07-18;171,65,,historical:article-repealed,quoted,status not given,1
 legge.regionale.friuli.venezia.giulia:2023-03-03;10,14,2,legge.regionale.friuli.venezia.giulia:2016-12-09;21,29,,unknown,amendment,status not given,1
 legge.regionale.friuli.venezia.giulia:2023-03-03;10,16,1,legge.costituzionale:1963-01-31;1,4,1,ok,rule,status not given,1
 legge.regionale.friuli.venezia.giulia:2023-03-03;10,16,3,legge.regionale.friuli.venezia.giulia:2016-12-09;21,,,unknown,rule,status not given,1
@@ -138372,7 +138372,7 @@ legge.regionale.friuli.venezia.giulia:2025-12-09;17,10,2,decreto.legislativo:200
 legge.regionale.friuli.venezia.giulia:2025-12-09;17,10,2,legge:1999-04-13;108,3,,ok,title,status not given,1
 legge.regionale.friuli.venezia.giulia:2025-12-09;17,101,1,legge:1998-12-09;431,,,ok-act,rule,status not given,1
 legge.regionale.friuli.venezia.giulia:2025-12-09;17,101,2,decreto.legge:2017-04-24;50,4,,ok,rule,status not given,1
-legge.regionale.friuli.venezia.giulia:2025-12-09;17,102,10,decreto.legislativo:2005-07-18;171,65,,ok,note,status not given,1
+legge.regionale.friuli.venezia.giulia:2025-12-09;17,102,10,decreto.legislativo:2005-07-18;171,65,,historical:article-repealed,note,status not given,1
 legge.regionale.friuli.venezia.giulia:2025-12-09;17,102,7,decreto.legge:2014-09-12;133,32,,ok,rule,status not given,1
 legge.regionale.friuli.venezia.giulia:2025-12-09;17,104,2,decreto.del.presidente.della.repubblica:1992-12-16;495,378,,ok,rule,status not given,1
 legge.regionale.friuli.venezia.giulia:2025-12-09;17,107,2,legge.regionale.friuli.venezia.giulia:2011-03-18;3,12-ter,,unknown,rule,status not given,1
@@ -140448,7 +140448,7 @@ legge.regionale.friuli.venezia.giulia:2026-08-06;9,9,96,legge.regionale.friuli.v
 legge.regionale.lazio:1971-12-28;1,1,,legge:1970-05-16;281,1,,ok,rule,in force,1
 legge.regionale.lazio:1971-12-28;1,12,,legge:1970-05-16;281,4,,ok,rule,in force,2
 legge.regionale.lazio:1971-12-28;1,18,,decreto.del.presidente.della.repubblica:1958-01-29;645,,,act-repealed,rule,in force,1
-legge.regionale.lazio:1971-12-28;1,18,,decreto.del.presidente.della.repubblica:1963-05-15;858,,,ok-act,rule,in force,1
+legge.regionale.lazio:1971-12-28;1,18,,decreto.del.presidente.della.repubblica:1963-05-15;858,,,act-repealed,rule,in force,1
 legge.regionale.lazio:1971-12-28;1,19,,regio.decreto:1910-04-14;639,,,ok-act,rule,in force,1
 legge.regionale.lazio:1971-12-28;1,2,,costituzione:1947-12-27,117,,ok,rule,in force,1
 legge.regionale.lazio:1971-12-28;1,20,,legge:1951-02-07;168,,,ok-act,rule,in force,1
@@ -152579,7 +152579,7 @@ legge.regionale.lazio:2007-12-28;26,21,1,legge.regionale.lazio:2001-08-03;18,23,
 legge.regionale.lazio:2007-12-28;26,21,2,legge.regionale.lazio:2001-08-03;18,27,,ok,amendment,in force,1
 legge.regionale.lazio:2007-12-28;26,22,1,legge.regionale.lazio:1998-07-06;24,7,,ok,amendment,in force,2
 legge.regionale.lazio:2007-12-28;26,22,2,legge.regionale.lazio:1998-07-06;24,18-ter,,ok,amendment,in force,1
-legge.regionale.lazio:2007-12-28;26,23,1,decreto.legislativo:2006-04-03;152,186,,ok,rule,in force,1
+legge.regionale.lazio:2007-12-28;26,23,1,decreto.legislativo:2006-04-03;152,186,,article-repealed,rule,in force,1
 legge.regionale.lazio:2007-12-28;26,24,1,legge.costituzionale:2001-10-18;3,,,ok-act,quoted,in force,1
 legge.regionale.lazio:2007-12-28;26,24,1,legge.regionale.lazio:1999-08-06;14,12,,ok,amendment,in force,1
 legge.regionale.lazio:2007-12-28;26,24,1,legge:2003-06-05;131,8,6,ok,quoted,in force,1
@@ -161158,7 +161158,7 @@ legge.regionale.lazio:2022-11-23;19,9,124,legge.regionale.lazio:2016-08-10;12,11
 legge.regionale.lazio:2022-11-23;19,9,125,decreto.del.presidente.della.repubblica:2017-06-13;120,4,,ok,rule,in force,1
 legge.regionale.lazio:2022-11-23;19,9,125,decreto.legge:2014-09-12;133,8,,ok,note,in force,1
 legge.regionale.lazio:2022-11-23;19,9,125,decreto.legislativo:2006-04-03;152,184-bis,,ok,rule,in force,1
-legge.regionale.lazio:2022-11-23;19,9,125,decreto.legislativo:2006-04-03;152,186,,ok,rule,in force,1
+legge.regionale.lazio:2022-11-23;19,9,125,decreto.legislativo:2006-04-03;152,186,,article-repealed,rule,in force,1
 legge.regionale.lazio:2022-11-23;19,9,126,legge.regionale.lazio:2003-10-06;31,,,ok-act,amendment,in force,1
 legge.regionale.lazio:2022-11-23;19,9,126,regio.decreto:1942-03-16;262~ann2,414,,ok,quoted,in force,1
 legge.regionale.lazio:2022-11-23;19,9,127,legge.regionale.lazio:2007-06-08;7,13,,ok,amendment,in force,1
@@ -270394,8 +270394,8 @@ legge.regionale.sicilia:1974-11-30;38,5,,legge.regionale.sicilia:1972-07-17;34,1
 legge.regionale.sicilia:1974-11-30;38,5,,legge.regionale.sicilia:1972-07-17;34,1,,unknown,rule,status not given,1
 legge.regionale.sicilia:1974-11-30;38,5,,legge:1971-12-03;1102,3,,historical:article-repealed,amendment,status not given,1
 legge.regionale.sicilia:1974-11-30;39,1,,legge.regionale.sicilia:1974-08-01;34,3,,unknown,rule,status not given,1
-legge.regionale.sicilia:1974-12-21;40,1,,decreto.del.presidente.della.repubblica:1973-09-29;603,,,ok-act,rule,status not given,1
-legge.regionale.sicilia:1974-12-21;40,1,,decreto.del.presidente.della.repubblica:1973-09-29;603,31,,ok,rule,status not given,1
+legge.regionale.sicilia:1974-12-21;40,1,,decreto.del.presidente.della.repubblica:1973-09-29;603,,,act-repealed,rule,status not given,1
+legge.regionale.sicilia:1974-12-21;40,1,,decreto.del.presidente.della.repubblica:1973-09-29;603,31,,act-repealed,rule,status not given,1
 legge.regionale.sicilia:1974-12-27;41,3,,legge.regionale.sicilia:1958-12-27;28,1,,unknown,rule,status not given,1
 legge.regionale.sicilia:1974-12-27;41,4,,legge.regionale.sicilia:1973-07-30;28,10,,unknown,rule,status not given,1
 legge.regionale.sicilia:1974-12-27;41,5,,legge.regionale.sicilia:1953-01-26;2,3,,unknown,rule,status not given,1
@@ -274645,8 +274645,8 @@ legge.regionale.sicilia:1986-05-15;25,3,,decreto.del.presidente.della.repubblica
 legge.regionale.sicilia:1986-05-15;25,3,,decreto.del.presidente.della.repubblica:1977-12-23;954,3,,ok,rule,status not given,1
 legge.regionale.sicilia:1986-05-15;25,3,,legge.regionale.sicilia:1985-01-03;2,5,,unknown,amendment,status not given,1
 legge.regionale.sicilia:1986-05-15;25,5,,legge.regionale.sicilia:1985-01-03;2,8,,unknown,quoted,status not given,1
-legge.regionale.sicilia:1986-05-15;25,6,,decreto.del.presidente.della.repubblica:1963-05-15;858~ann1,112,,ok,rule,status not given,1
-legge.regionale.sicilia:1986-05-15;25,7,,decreto.del.presidente.della.repubblica:1963-05-15;858~ann1,93,,ok,quoted,status not given,2
+legge.regionale.sicilia:1986-05-15;25,6,,decreto.del.presidente.della.repubblica:1963-05-15;858~ann1,112,,act-repealed,rule,status not given,1
+legge.regionale.sicilia:1986-05-15;25,7,,decreto.del.presidente.della.repubblica:1963-05-15;858~ann1,93,,historical:act-repealed,quoted,status not given,2
 legge.regionale.sicilia:1986-05-15;25,7,,legge:1980-02-28;46,,,ok-act,quoted,status not given,1
 legge.regionale.sicilia:1986-05-15;25,8,,decreto.del.presidente.della.repubblica:1977-12-23;954,2,,ok,rule,status not given,2
 legge.regionale.sicilia:1986-05-15;25,8,,decreto.del.presidente.della.repubblica:1977-12-23;954,4,,ok,rule,status not given,2
@@ -331357,10 +331357,10 @@ legge.regionale.trentino.alto.adige:1976-05-25;5,2,,decreto.del.presidente.della
 legge.regionale.trentino.alto.adige:1976-05-25;5,2,,legge.regionale.trentino.alto.adige:1974-08-10;6,6,,ok,rule,in force,1
 legge.regionale.trentino.alto.adige:1976-05-25;5,3,,decreto.legge:1976-05-03;161,5,,ok,rule,in force,1
 legge.regionale.trentino.alto.adige:1976-06-25;6,unico,,legge.regionale.trentino.alto.adige:1975-12-29;14,,,act-repealed,rule,in force,1
-legge.regionale.trentino.alto.adige:1976-08-29;10,12,,decreto.del.presidente.della.repubblica:1963-05-15;858,,,ok-act,rule,in force,1
+legge.regionale.trentino.alto.adige:1976-08-29;10,12,,decreto.del.presidente.della.repubblica:1963-05-15;858,,,act-repealed,rule,in force,1
 legge.regionale.trentino.alto.adige:1976-08-29;10,12,,decreto.del.presidente.della.repubblica:1973-09-29;602,,,act-repeal-listed,rule,in force,1
 legge.regionale.trentino.alto.adige:1976-08-29;10,14,,legge:1939-06-01;1089,,,act-repealed,rule,in force,1
-legge.regionale.trentino.alto.adige:1976-08-29;10,23,,decreto.del.presidente.della.repubblica:1963-05-15;858,,,ok-act,rule,in force,1
+legge.regionale.trentino.alto.adige:1976-08-29;10,23,,decreto.del.presidente.della.repubblica:1963-05-15;858,,,act-repealed,rule,in force,1
 legge.regionale.trentino.alto.adige:1976-08-29;10,23,,decreto.del.presidente.della.repubblica:1973-09-29;602,,,act-repeal-listed,rule,in force,1
 legge.regionale.trentino.alto.adige:1976-08-29;10,24,,legge:1958-03-04;174,,,ok-act,amendment,in force,1
 legge.regionale.trentino.alto.adige:1976-08-29;10,24,,regio.decreto.legge:1938-11-24;1926,,,historical:act-repealed,amendment,in force,1
@@ -334392,7 +334392,7 @@ legge.regionale.umbria:1978-03-20;8,8,1,legge.regionale.umbria:1973-01-15;8,13,,
 legge.regionale.umbria:1978-03-20;8,9,1,legge.regionale.umbria:1973-01-15;8,14,1,ok,amendment,in force,1
 legge.regionale.umbria:1978-04-10;18,1,1,decreto.del.presidente.della.repubblica:1977-07-24;616,96,2,ok,rule,in force,1
 legge.regionale.umbria:1978-04-10;18,1,1,legge:1974-06-06;298,,,ok-act,rule,in force,1
-legge.regionale.umbria:1978-04-10;18,2,2,legge:1974-06-06;298,10,,ok,rule,in force,1
+legge.regionale.umbria:1978-04-10;18,2,2,legge:1974-06-06;298,10,,article-repealed,rule,in force,1
 legge.regionale.umbria:1978-04-10;18,4,1,decreto.del.presidente.della.repubblica:1977-07-24;616,131,,ok,rule,in force,1
 legge.regionale.umbria:1978-04-10;18,5,,costituzione:1947-12-27,127,,ok,rule,in force,1
 legge.regionale.umbria:1978-04-19;20,unico,1,legge:1974-02-12;56,,,ok-act,quoted,in force,1
@@ -340962,7 +340962,7 @@ legge.regionale.umbria:2009-05-13;11,10,4,legge:2001-03-23;93,10,5,ok,rule,in fo
 legge.regionale.umbria:2009-05-13;11,11,3,decreto.legislativo:2006-04-03;152,199,,ok,rule,in force,1
 legge.regionale.umbria:2009-05-13;11,13,1,decreto.legislativo:2006-04-03;152,203,3,ok,rule,in force,1
 legge.regionale.umbria:2009-05-13;11,13,3,decreto.legislativo:2006-04-03;152,238,6,comma-missing,rule,in force,1
-legge.regionale.umbria:2009-05-13;11,15,2,decreto.legislativo:2006-04-03;152,186,1,ok,rule,in force,1
+legge.regionale.umbria:2009-05-13;11,15,2,decreto.legislativo:2006-04-03;152,186,1,article-repealed,rule,in force,1
 legge.regionale.umbria:2009-05-13;11,16,1,decreto.legislativo:2006-04-03;152,202,,ok,rule,in force,1
 legge.regionale.umbria:2009-05-13;11,16,5,decreto.legislativo:2000-08-18;267,113,5-ter,article-repealed,rule,in force,1
 legge.regionale.umbria:2009-05-13;11,16,5,decreto.legislativo:2006-04-12;163,,,act-repealed,rule,in force,1
@@ -341009,7 +341009,7 @@ legge.regionale.umbria:2009-05-13;11,4,2,decreto.legislativo:2006-04-03;152,197,
 legge.regionale.umbria:2009-05-13;11,4,2,legge.regionale.umbria:1995-04-10;28,17,4,act-repealed,rule,in force,1
 legge.regionale.umbria:2009-05-13;11,42,1,decreto.legislativo:2006-04-03;152,238,,ok,rule,in force,1
 legge.regionale.umbria:2009-05-13;11,45,1,legge.regionale.umbria:2000-01-03;2,,,ok-act,title,in force,1
-legge.regionale.umbria:2009-05-13;11,45,2,decreto.legislativo:2006-04-03;152,186,,ok,rule,in force,1
+legge.regionale.umbria:2009-05-13;11,45,2,decreto.legislativo:2006-04-03;152,186,,article-repealed,rule,in force,1
 legge.regionale.umbria:2009-05-13;11,47,2,legge.regionale.umbria:1997-10-21;30,,,ok-act,rule,in force,1
 legge.regionale.umbria:2009-05-13;11,47,2,legge.regionale.umbria:2009-03-05;3,,,ok-act,rule,in force,1
 legge.regionale.umbria:2009-05-13;11,48,4,decreto.legislativo:2006-04-03;152,195,1,ok,rule,in force,1
@@ -372425,17 +372425,17 @@ legge.regionale.veneto:2007-08-16;20,15,4,legge.regionale.veneto:2001-04-13;11,7
 legge.regionale.veneto:2007-08-16;20,16,1,legge.regionale.veneto:2000-01-21;3,4,,unknown,amendment,status not given,1
 legge.regionale.veneto:2007-08-16;20,16,2,legge.regionale.veneto:2000-01-21;3,6,,unknown,amendment,status not given,1
 legge.regionale.veneto:2007-08-16;20,16,3,legge.regionale.veneto:2000-01-21;3,4,1,unknown,rule,status not given,1
-legge.regionale.veneto:2007-08-16;20,17,1,decreto.legislativo:2006-04-03;152,186,,ok,rule,status not given,1
-legge.regionale.veneto:2007-08-16;20,17,2,decreto.legislativo:2006-04-03;152,186,,ok,rule,status not given,1
+legge.regionale.veneto:2007-08-16;20,17,1,decreto.legislativo:2006-04-03;152,186,,article-repealed,rule,status not given,1
+legge.regionale.veneto:2007-08-16;20,17,2,decreto.legislativo:2006-04-03;152,186,,article-repealed,rule,status not given,1
 legge.regionale.veneto:2007-08-16;20,17,3,decreto.legislativo:1999-08-17;334,6,,act-repealed,rule,status not given,1
 legge.regionale.veneto:2007-08-16;20,17,3,decreto.legislativo:1999-08-17;334,8,,act-repealed,rule,status not given,1
 legge.regionale.veneto:2007-08-16;20,17,3,decreto.legislativo:2005-02-18;59,,,act-repealed,rule,status not given,1
 legge.regionale.veneto:2007-08-16;20,17,3,decreto.legislativo:2006-04-03;152,,,ok-act,rule,status not given,2
 legge.regionale.veneto:2007-08-16;20,17,3,legge:1987-10-29;441,,,ok-act,quoted,status not given,1
 legge.regionale.veneto:2007-08-16;20,17,3,legge:1988-11-09;475,,,ok-act,quoted,status not given,1
-legge.regionale.veneto:2007-08-16;20,17,5,decreto.legislativo:2006-04-03;152,186,,ok,rule,status not given,1
+legge.regionale.veneto:2007-08-16;20,17,5,decreto.legislativo:2006-04-03;152,186,,article-repealed,rule,status not given,1
 legge.regionale.veneto:2007-08-16;20,17,6,decreto.legislativo:2006-04-03;152,,,ok-act,rule,status not given,2
-legge.regionale.veneto:2007-08-16;20,17,6,decreto.legislativo:2006-04-03;152,186,,ok,rule,status not given,1
+legge.regionale.veneto:2007-08-16;20,17,6,decreto.legislativo:2006-04-03;152,186,,article-repealed,rule,status not given,1
 legge.regionale.veneto:2007-08-16;20,18,1,legge.regionale.veneto:2000-01-21;3,4,,unknown,rule,status not given,1
 legge.regionale.veneto:2007-08-16;20,18,1,legge.regionale.veneto:2000-01-21;3,6,,unknown,rule,status not given,1
 legge.regionale.veneto:2007-08-16;20,18,1,legge.regionale.veneto:2000-01-21;3,7,,unknown,rule,status not given,1
@@ -393687,7 +393687,7 @@ regolamento.regionale.friuli.venezia.giulia:1998-04-24;139,1,1,legge.regionale.f
 regolamento.regionale.friuli.venezia.giulia:1998-04-24;139,2,1,decreto.legge:1994-05-31;332,1,2,ok,rule,status not given,1
 regolamento.regionale.friuli.venezia.giulia:1998-04-24;139,2,1,legge:1992-02-18;149,,,act-repealed,rule,status not given,1
 regolamento.regionale.friuli.venezia.giulia:1998-04-24;139,3,2,regio.decreto:1942-03-16;262~ann2,1382,,ok,rule,status not given,1
-regolamento.regionale.friuli.venezia.giulia:1998-04-24;139,4,1,decreto.legge:1994-05-31;332,2,1,ok,rule,status not given,2
+regolamento.regionale.friuli.venezia.giulia:1998-04-24;139,4,1,decreto.legge:1994-05-31;332,2,1,article-repealed,rule,status not given,2
 regolamento.regionale.friuli.venezia.giulia:1998-04-24;139,4,3,decreto.legge:1994-05-31;332,1-bis,,ok,rule,status not given,1
 regolamento.regionale.friuli.venezia.giulia:1998-04-24;146,1,3,legge:1970-05-20;300,4,,ok,rule,status not given,1
 regolamento.regionale.friuli.venezia.giulia:1998-04-29;155,1,1,legge.regionale.friuli.venezia.giulia:1989-01-31;6,,,unknown,rule,status not given,1
@@ -408892,7 +408892,7 @@ regolamento.regionale.friuli.venezia.giulia:2015-05-13;97,7,8,regolamento.region
 regolamento.regionale.friuli.venezia.giulia:2015-05-13;97,7,9,regolamento.regionale.friuli.venezia.giulia:2012-01-20;18,9,6,unknown,amendment,status not given,1
 regolamento.regionale.friuli.venezia.giulia:2015-05-13;97,8,1,regolamento.regionale.friuli.venezia.giulia:2012-01-20;18,10,1,unknown,amendment,status not given,1
 regolamento.regionale.friuli.venezia.giulia:2015-05-13;97,8,2,regolamento.regionale.friuli.venezia.giulia:2012-01-20;18,10,1,unknown,amendment,status not given,1
-regolamento.regionale.friuli.venezia.giulia:2015-05-13;97,8,3,decreto.legislativo:2006-04-03;152,186,3,ok,quoted,status not given,1
+regolamento.regionale.friuli.venezia.giulia:2015-05-13;97,8,3,decreto.legislativo:2006-04-03;152,186,3,historical:article-repealed,quoted,status not given,1
 regolamento.regionale.friuli.venezia.giulia:2015-05-13;97,8,3,regolamento.regionale.friuli.venezia.giulia:2012-01-20;18,10,3,unknown,amendment,status not given,1
 regolamento.regionale.friuli.venezia.giulia:2015-05-13;97,9,1,regolamento.regionale.friuli.venezia.giulia:2012-01-20;18,10,,unknown,amendment,status not given,1
 regolamento.regionale.friuli.venezia.giulia:2015-05-15;100,1,1,legge.regionale.friuli.venezia.giulia:2013-07-26;6,2,14,unknown,rule,status not given,1
@@ -428454,7 +428454,7 @@ regolamento.regionale.piemonte:2009-07-28;11,12,2,decreto.legislativo:2005-07-18
 regolamento.regionale.piemonte:2009-07-28;11,13,1,legge.regionale.piemonte:2008-01-17;2,24,,ok,rule,in force,1
 regolamento.regionale.piemonte:2009-07-28;11,13,2,legge.regionale.piemonte:2008-01-17;2,26,1,ok,rule,in force,1
 regolamento.regionale.piemonte:2009-07-28;11,16,1,regolamento.regionale.piemonte:1992-05-04;1,8,,historical:article-repealed,amendment,in force,1
-regolamento.regionale.piemonte:2009-07-28;11,5,2,decreto.legislativo:2005-07-18;171,65,,ok,note,in force,1
+regolamento.regionale.piemonte:2009-07-28;11,5,2,decreto.legislativo:2005-07-18;171,65,,historical:article-repealed,note,in force,1
 regolamento.regionale.piemonte:2009-07-28;11,5,2,decreto:2008-07-29;146,82,,ok,rule,in force,1
 regolamento.regionale.piemonte:2009-07-28;11,6,2,legge:1997-01-20;19,,,ok-act,rule,in force,1
 regolamento.regionale.piemonte:2009-07-28;11,8,1,legge:1969-12-24;990,,,act-repealed,rule,in force,1
@@ -431714,7 +431714,7 @@ regolamento.regionale.puglia:2006-05-25;5,1,1,decreto.legislativo:2003-06-30;196
 regolamento.regionale.puglia:2006-05-25;5,1,1,decreto.legislativo:2003-06-30;196,21,,article-repealed,rule,in force,1
 regolamento.regionale.puglia:2006-05-25;5,2,1,decreto.legislativo:2003-06-30;196,4,,article-repealed,rule,in force,1
 regolamento.regionale.puglia:2006-06-12;6,2,,decreto.legislativo:1997-02-05;22,8,1,act-repealed,rule,in force,1
-regolamento.regionale.puglia:2006-06-12;6,2,,decreto.legislativo:2006-04-03;152,186,,ok,note,in force,1
+regolamento.regionale.puglia:2006-06-12;6,2,,decreto.legislativo:2006-04-03;152,186,,historical:article-repealed,note,in force,1
 regolamento.regionale.puglia:2006-06-12;6,2,,legge:2001-12-21;443,1,19,ok,rule,in force,1
 regolamento.regionale.puglia:2006-06-12;6,2,,legge:2003-10-31;306,23,1,ok,amendment,in force,1
 regolamento.regionale.puglia:2006-06-12;6,4,,decreto.legislativo:1997-02-05;22,6,1,act-repealed,rule,in force,1
@@ -432886,7 +432886,7 @@ regolamento.regionale.puglia:2011-03-24;5,2,,legge:2009-02-27;13,,,ok-act,rule,i
 regolamento.regionale.puglia:2011-03-24;5,4,2,decreto.legislativo:2006-04-03;152,,,ok-act,rule,in force,2
 regolamento.regionale.puglia:2011-03-24;5,4,2,decreto.legislativo:2006-04-03;152,242,,ok,rule,in force,1
 regolamento.regionale.puglia:2011-03-24;5,7,,decreto.legislativo:2006-04-03;152,185,,ok,rule,in force,1
-regolamento.regionale.puglia:2011-03-24;5,7,,decreto.legislativo:2006-04-03;152,186,,ok,rule,in force,1
+regolamento.regionale.puglia:2011-03-24;5,7,,decreto.legislativo:2006-04-03;152,186,,article-repealed,rule,in force,1
 regolamento.regionale.puglia:2011-04-18;6,1,1,decreto.legislativo:1999-06-19;229,,,ok-act,note,in force,1
 regolamento.regionale.puglia:2011-04-18;6,1,1,legge.regionale.puglia:1994-12-28;36,,,ok-act,note,in force,1
 regolamento.regionale.puglia:2011-04-18;6,1,1,legge.regionale.puglia:2006-08-03;25,,,ok-act,note,in force,1
@@ -441984,7 +441984,7 @@ regolamento.regionale.valle.d.aosta:2009-12-23;3,11,5,decreto.del.presidente.del
 regolamento.regionale.valle.d.aosta:2009-12-23;3,11,5,decreto.legislativo:1992-04-30;285,122,4,ok,rule,status not given,1
 regolamento.regionale.valle.d.aosta:2009-12-23;3,12,6,legge.regionale.valle.d.aosta:2009-05-12;8,8,,unknown,rule,status not given,1
 regolamento.regionale.valle.d.aosta:2009-12-23;3,15,1,decreto.legislativo:1992-04-30;285,119,,ok,rule,status not given,1
-regolamento.regionale.valle.d.aosta:2009-12-23;3,15,1,decreto.legislativo:2005-07-18;171,65,,ok,note,status not given,1
+regolamento.regionale.valle.d.aosta:2009-12-23;3,15,1,decreto.legislativo:2005-07-18;171,65,,historical:article-repealed,note,status not given,1
 regolamento.regionale.valle.d.aosta:2009-12-23;3,15,1,decreto:2008-07-29;146,36,,ok,rule,status not given,1
 regolamento.regionale.valle.d.aosta:2009-12-23;3,19,1,decreto.legislativo:1992-04-30;285,,,ok-act,rule,status not given,1
 regolamento.regionale.valle.d.aosta:2009-12-23;3,19,2,decreto.del.presidente.della.repubblica:1992-12-16;495,,,ok-act,rule,status not given,1
