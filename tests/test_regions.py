@@ -1384,15 +1384,32 @@ def test_a_repealed_law_whose_note_is_on_a_comma_names_no_repealing_act():
     assert "3 marzo 2010, n. 5" in RI.act_of(law).note
 
 
-def set_up(monkeypatch):
-    """What the runs of the regions set in the tools of the state laws, without a model."""
+def set_up(monkeypatch, index=None, models=()):
+    """What the runs of the regions set in the tools of the state laws, without a model or with these files of it."""
     for name in ("HREF_HOOK", "ACT_HOOK", "lead_in", "other_has", "historical", "TAG_COMMA_HOOK", "NAMES_ACT_HOOK", "comma_of", "check", "clean", "extract", "choose_part", "CITING", "IX", "coded_links", "parsed"):
         monkeypatch.setattr(RR.R, name, getattr(RR.R, name))
     monkeypatch.setattr(RR, "REG", RR.REG)
     monkeypatch.setattr(RR.stix, "load", lambda: {"acts": {}})
-    monkeypatch.setattr(RR.region_index, "load", lambda clauses=None: {"acts": {}, "src": {}})
-    monkeypatch.setattr(RR.common, "models", lambda: [])
+    monkeypatch.setattr(RR.region_index, "load", lambda clauses=None: index or {"acts": {}, "src": {}})
+    monkeypatch.setattr(RR.common, "models", lambda: list(models))
     RR.setup()
+
+
+def test_a_law_that_its_source_gives_on_two_pages_keeps_the_words_of_both(monkeypatch, tmp_path):
+    # l.r. Lazio 14/1999: articles 1 to 90 on a page, the others on the next one
+    key = "legge.regionale.lazio:1999-08-06;14"
+    model = tmp_path / "lazio.jsonl.gz"
+    with gzip.open(model, "wt", encoding="utf-8") as fh:
+        for n in (1, 91):
+            page = {**_act([_art(n, ["1."])]), "key": key}
+            page["parts"][0]["articles"][0]["c"][0]["t"] = f"Parole dell'articolo {n}."
+            fh.write(json.dumps(page) + "\n")
+    monkeypatch.setattr(RR.R, "_TEXTS", {})
+    monkeypatch.setattr(RR, "SITE_IDS", {})
+    set_up(monkeypatch, {"acts": {}, "src": {key: "lazio"}}, [str(model)])
+    assert [t for _, _, t in RR.R.act_record(key)["texts"]] == ["Parole dell'articolo 1.", "Parole dell'articolo 91."]
+    RR.setup()  # a second run in the same process reads them anew
+    assert len(RR.R.act_record(key)["texts"]) == 2
 
 
 @pytest.mark.parametrize("own, counts", [

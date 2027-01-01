@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools", "regions"))
 sys.path.insert(0, os.path.join(ROOT, "tools", "state"))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
+import expired as EX  # noqa: E402
 import purpose as PU  # noqa: E402
 import readme  # noqa: E402
 import region_findings as RF  # noqa: E402
@@ -261,16 +262,19 @@ def test_the_tier_stands_where_a_law_was_read_as_named_on_purpose_and_nowhere_el
     for r in readings():
         for law, verdict in r["laws"].items():
             read[(*place(r), law)].append((r["sentence"], verdict))
+    with open(EX.REVIEWS, encoding="utf-8") as fh:  # a rule for a time is asked after this tier: its rows were faults here, and proposed
+        later = {place(r) for r in json.load(fh)["sentences"] if r["why"] == "until"}
     found = collections.defaultdict(list)
     with open(os.path.join(ROOT, "results", "regions", "findings.csv"), newline="", encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
-            if row["tier"] in ("fault", TIER) and row["result"] in PU.REPEALED:
+            asked = row["tier"] in ("fault", TIER) or row["tier"] == "expired" and (row["citing"], row["article"], row["comma"]) in later
+            if asked and row["result"] in PU.REPEALED:
                 found[row["citing"], row["article"], row["comma"], row["target"]].append(row)
     assert [k for k in read if k not in found] == []  # nobody asks for it any more
     for k, rows in found.items():
         for row in rows:
             if k not in read:
-                assert row["tier"] == "fault", row["key"]
+                assert row["tier"] != TIER, row["key"]
                 continue
             # a comma has several sentences, and commi without a number are one place: the sentence is the one that shares most words with the row
             sentence, verdict = max(read[k], key=lambda r: difflib.SequenceMatcher(None, row["context"], r[0], autojunk=False)

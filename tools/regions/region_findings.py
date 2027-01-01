@@ -20,9 +20,10 @@ timing born broken, broken later, unknown), with what the regional sources add:
             (data/region-repeal-reviews.json); and "spent": a fault in an annual budget law of a
             year gone by, or in a comma that authorises spending for years gone by
             (tools/regions/spent.py), reported apart since the rule itself has run its course; and
-            "expired": a fault in a sentence that has run its course by its own words, such as a
-            term gone by or a law about one case, where the rules of tools/regions/expired.py find
-            the sentence and a reading of it says so (data/region-expired-reviews.json); and "named on
+            "expired": a fault in a sentence that has run its course, such as a term gone by, a law
+            about one case or a rule for a time that is over, where the rules of
+            tools/regions/expired.py find the sentence and a reading of it says so
+            (data/region-expired-reviews.json); and "named on
             purpose": a fault in a sentence that names an old law knowingly, for what was done under it,
             because it is gone, to keep it in force or to say how it is to be read, where the day of the
             repeal or the words propose the sentence (tools/regions/purpose.py) and a reading of it says so
@@ -934,8 +935,9 @@ def status_tier(f: dict, tier: str) -> str:
     provision the citing law itself repealed in another comma: own repeal. A fault on a law whose
     repeal the source's note or the repealing act makes partial or conditional: repeal in doubt. A
     fault in a budget law or a spending comma of years gone by: spent. A fault in a sentence that was
-    read as having run its course by its own words: expired. A fault in a sentence that was read as
-    naming the old law knowingly: named on purpose."""
+    read as having run its course: expired. A fault in a sentence that was read as naming the old law
+    knowingly: named on purpose. Whether a sentence that sets a time to itself is over is asked last, so
+    that one which only keeps an old law in force for a while is named on purpose."""
     if tier != "fault":
         return tier
     if f["result"] in ("act-repealed", "article-repealed", "comma-repealed") and own_clause(f):
@@ -962,6 +964,10 @@ def status_tier(f: dict, tier: str) -> str:
     if why:
         f["purpose"] = why
         return "named on purpose"
+    why = expired.for_a_time(f, a, text, NOW)
+    if why:
+        f["expired"] = why
+        return "expired"
     return tier
 
 
