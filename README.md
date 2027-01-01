@@ -231,7 +231,7 @@ Lean 4.36.0, core only, no dependencies. The state build takes about 21 minutes 
 
 - The text is the free consolidated text of Normattiva and of the Regions' databases, which is not the authentic text: only the Gazzetta Ufficiale and the regional bulletins are.
 - "Repealed" means the source shows the provision as repealed. A reference may still work through a transitional rule; references saved by a redirect clause are read and reported apart.
-- Only references whose words name one act and one provision are judged. Relative references ("articolo precedente") and letters of a comma ("lettera c)") are not checked, and the recall of the reader is not measured: the references found are a floor, not a census.
+- Only references whose words name one act and one provision are judged. Relative references ("articolo precedente") and letters of a comma ("lettera c)") are not checked, and the tools miss some of the others: they have 185 of 223 citations in pieces drawn at random and read by an AI. The references found are a floor, not a census.
 - A comma reference is judged only where the article's commi can be counted without doubt.
 - Seven Regions and Provinces publish only original texts, and Lombardia's texts site refused automated requests: their findings are reported apart.
 - The regional sources have gaps, listed under Regional law: a law a source does not hold is not read, and a reference to it is not judged.

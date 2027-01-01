@@ -213,3 +213,13 @@ def test_texts_older_than_the_tax_codes_are_said_to_be():
         for lang, words in said.items():
             text = readme.page(dict(D, state_days=days), X, lang)
             assert (words in text) is there, (lang, days)
+
+
+def test_the_limits_say_what_the_reader_was_measured_to_miss():
+    """The share of the citations that the tools find was measured (docs/citations.md): the limits give it, and do not say that it is unknown."""
+    D = readme.load()
+    X = readme.derived(D)
+    found, named = (sum(D["citations"][c]["named in the texts read"][kind][k] for c in ("state", "regions") for kind in ("article", "act")) for k in ("found", "named"))
+    for lang, heading, words in (("en", "## Limits", f"{found} of {named} citations"), ("it", "## Limiti", f"{found} citazioni su {named}")):
+        limits = readme.page(D, X, lang).split(heading)[1].split("\n## ")[0]
+        assert words in limits and "not measured" not in limits and "non è misurata" not in limits
