@@ -490,10 +490,11 @@ def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, wor
             tier = tier_of(res, cured_by, f.get("review"))
             if own_repeal and tier == "fault" and rkey and rkey == f["citing"]:
                 tier = own_repeal
-            if tier_hook is not None:
-                tier = tier_hook(f, tier)
             f.update({"citing_date": citing_date, "target_title": ta.title[:160] if ta else "",
-                      "repealer": rkey, "repeal_date": rdate, "timing": timing, "cured_by": cured_by, "tier": tier})
+                      "repealer": rkey, "repeal_date": rdate, "timing": timing, "cured_by": cured_by})
+            if tier_hook is not None:  # which finds the act and the day of the repeal in f
+                tier = tier_hook(f, tier)
+            f["tier"] = tier
             out.append(f)
             summary[(tier, res, timing)] += 1
     out.sort(key=lambda f: (f["citing_date"], f["citing"], f.get("art_e") or "", f.get("comma_e") or ""))

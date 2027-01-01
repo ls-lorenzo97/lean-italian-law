@@ -304,6 +304,9 @@ Known limits of the reading, found by the independent re-check and left as they 
   lasting rule can be in it, and a spent provision that names no year stays a fault.
 - The expired tier holds sentences read one by one (below). A rule that has run its course in a way that
   none of the four rules proposes stays a fault, and so does a sentence that can be read in both ways.
+- The tier of the laws named on purpose holds sentences read one by one too (below). What proposes them is the
+  day of the repeal beside the date of the citing law, or some words. So a reference in a comma that was
+  written again after the repeal, and that has none of those words, was not read: it stays a fault.
 
 ## Format
 
@@ -740,6 +743,30 @@ its subject and those words are not findings.
   of the 78. The readings are in data/region-expired-reviews.json, each with its sentence and, where the
   reference stays a fault, the reason. A reading holds for its place in the act and for the words it was
   made on: a new sentence stays a fault until someone reads it, and region_findings.py prints it.
+- **named on purpose**: a fault in a sentence whose words show that their author knew that the law named was no
+  longer law, or say what becomes of it, so that there is nothing to correct. Two rules propose a sentence
+  (tools/regions/purpose.py): the text that it names was already repealed on the date of the citing law, or its
+  words speak of a repeal, of a law that goes on applying, or of how a text is to be read. They only propose,
+  since a law can also name a dead one as if it were alive: l.r. Campania 7/2006, art. 3, comma 1, lets
+  beekeepers found organisations "riconosciute ai sensi del decreto legislativo 18 maggio 2001, n. 228, articolo
+  27", ten months after that article was repealed. So Claude (an AI) read each of the 881 sentences that they
+  propose, law by law, and the reading decides. Of the 941 laws in them, 291 are named for what was done under
+  them, 33 as gone, 22 to keep them in force and 62 to explain them; 533 are named as if they were law, or can be
+  read so, and those references stay faults. What was done under a law is a grant, a building, a contract, an
+  infringement, a body set up under it ("per le opere realizzate ai sensi della l.r. 3/2002 e della l.r.
+  25/1987"); a register, a fund, a limit or a definition of the old law that the rule goes on using is a fault. A
+  law is named as gone in "alle soppresse autorità d'ambito territoriale ottimale di cui agli articoli 148 e
+  201", kept in "continuano ad applicarsi le norme dei regolamenti regionali", explained in "deve intendersi nel
+  senso che". The first and the third count only where the law was gone on the date of the citing one, since
+  before that day the same words name a law in force. So "Nelle more dell'entrata in vigore del regolamento
+  regionale di cui al comma 3 continua ad applicarsi il regolamento regionale 2 agosto 2017, n. 6" (l.r. Umbria
+  15/2023, art. 48, comma 4) stays a fault, though the new regulation came and repealed the old one: what has run
+  its course belongs to the expired tier, whose rules do not find such words yet. The readings are in
+  data/region-purpose-reviews.json, each with its sentence and, where the words alone do not tell, a note. In 30
+  of the sentences the reading met a reference that the tools had misread (a law in the title of another act, an
+  item of a list of repealed laws): the note says so, and the reference stays a fault until the tools read it
+  rightly. A reading holds for its place in the act, for its words and for its law, and region_findings.py prints
+  what nobody has read.
 - **repeal in doubt**: the source marks the law named as repealed, or says so in a note, but that note,
   or the act that repeals, leaves a part standing, starts the repeal with an event that nothing dates,
   or keeps the law for some cases ("ad esclusione del Titolo VIII"; "a decorrere dalla data di
@@ -751,12 +778,13 @@ its subject and those words are not findings.
   repeal does not keep stays a fault. An article that goes on applying to a group of people with no
   last day ("per i consiglieri in carica fino alla IX legislatura continua ad applicarsi quanto
   disposto dall'articolo 2") is in doubt too, and so is one that the Constitutional Court struck down only
-  in part while the source puts all of it in brackets (l.r. Puglia 26/2006, art. 6). Three laws are kept for some of the acts that cite them,
-  and only the references in those are reported apart: l.r. Lazio 46/1977 on parks, whose provisions
-  "espressamente richiamate" in the laws that set up each park l.r. 29/1997, art. 39, comma 8, keeps;
-  l.r. Marche 34/1992, which l.r. 19/2023, art. 33, comma 29, keeps for l.r. 25/2017; and l.r. Piemonte
-  51/1997, of which l.r. 23/2008, art. 39, comma 2, saves the effects in the regional laws that send back to
-  it, not in a regulation. A day that a note or a clause gives ("a decorrere dal 1° ottobre 2002") is not in
+  in part while the source puts all of it in brackets (l.r. Puglia 26/2006, art. 6). Four laws are kept for some
+  of the acts that cite them, and only the references in those are reported apart: l.r. Lazio 46/1977 on parks,
+  whose provisions "espressamente richiamate" in the laws that set up each park l.r. 29/1997, art. 39, comma 8,
+  keeps; l.r. Marche 34/1992, which l.r. 19/2023, art. 33, comma 29, keeps for l.r. 25/2017; l.r. Liguria 12/1994,
+  whose art. 12 l.r. 33/2016, art. 8, comma 1, keeps for the mergers of communes begun by 31 December 2016, and so
+  for l.r. 21/2017; and l.r. Piemonte 51/1997, of which l.r. 23/2008, art. 39, comma 2, saves the effects in the
+  regional laws that send back to it, not in a regulation. A day that a note or a clause gives ("a decorrere dal 1° ottobre 2002") is not in
   doubt: that repeal happened. Nor is a repeal whose event was found (the regulation was published, the
   director was appointed). A rule that keeps the old law, or some of its articles, only for a while
   ("continuano ad applicarsi fino a") leaves a doubt on what it names when it was read and its end was not
@@ -1042,12 +1070,13 @@ is in the file with its reason, and the table shows it. A missing article or com
 it counts as a fault only once it has been read and confirmed (data/region-reviews.json), so a
 sample of that tier would confirm itself.
 
-In four of the tiers reported apart, confirmed has a meaning of its own: cured, spent, expired and
-repeal in doubt. A cured row is confirmed when the words of its saving clause cover the reference. A
+In five of the tiers reported apart, confirmed has a meaning of its own: cured, spent, expired, named on
+purpose and repeal in doubt. A cured row is confirmed when the words of its saving clause cover the reference. A
 spent row is confirmed when the citing provision is an entry of a budget law or a spending authorisation
 for years gone by and holds no rule that lasts. An expired row, whose sentence was read before it
 entered the tier, is read again in its whole clause, and confirmed when the sentence has nothing left to
-do. A repeal-in-doubt row is confirmed when the source's note does leave the repeal of the provision
+do. So is a row of a law named on purpose, confirmed when the words do speak of what was done under the law, keep
+it in force, say that it is gone or say how it is to be read. A repeal-in-doubt row is confirmed when the source's note does leave the repeal of the provision
 cited open; that says the note is read rightly, not that the provision is in force. The rows that failed
 are in the file with their reason (a rule of organisation inside a 1982 budget law, a provision that
 lasts until a collective agreement is signed, two commi the source ran together).

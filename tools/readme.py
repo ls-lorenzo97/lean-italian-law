@@ -54,8 +54,8 @@ KIND_NAME = {
 
 
 # the tiers reported apart, in the order of docs/regions.md (tools/regions/region_report.APART)
-TIERS = ["own repeal", "status not given", "original text", "cured", "spent", "expired", "repeal in doubt", "lapsed",
-         "probable", "unconfirmed"]
+TIERS = ["own repeal", "status not given", "original text", "cured", "spent", "expired", "named on purpose",
+         "repeal in doubt", "lapsed", "probable", "unconfirmed"]
 TIER_NAME = {
     "en": {"own repeal": "own repeal: the citing law itself repealed what it names, as a transitional or saving rule",
            "status not given": "status not given: the citing law's source does not say whether it is still in force",
@@ -64,6 +64,8 @@ TIER_NAME = {
            "spent": "spent: a figure of a budget law for a year gone by, or a spending rule for years gone by",
            "expired": "expired: a rule that has run its course by its own words, such as a term gone by or a law about one "
                       "municipality, read one by one",
+           "named on purpose": "named on purpose: a sentence that names the old law knowingly, for what was done under it, "
+                               "because it is gone, to keep it in force or to explain it, read one by one",
            "repeal in doubt": "repeal in doubt: the source's note, or the act that repeals, shows the cited law repealed "
                               "only in part, on a condition, or not for the citing law",
            "lapsed": "lapsed: the cited decree-law lapsed unconverted",
@@ -79,6 +81,9 @@ TIER_NAME = {
                     "passati",
            "expired": "scaduti: una norma giunta al termine per le sue stesse parole, come un termine scaduto o una legge "
                       "su un solo Comune, letta una per una",
+           "named on purpose": "citati di proposito: una frase che nomina la legge vecchia sapendo che è vecchia, per ciò "
+                               "che si è fatto in base a essa, perché non c'è più, per tenerla in vigore o per spiegarla, "
+                               "letta una per una",
            "repeal in doubt": "abrogazione incerta: la nota della fonte, o l'atto che abroga, mostra la legge citata "
                               "abrogata solo in parte, sotto condizione, o non per la legge che cita",
            "lapsed": "decaduti: il decreto-legge citato è decaduto senza conversione",
@@ -856,7 +861,11 @@ def page(D, X, lang):
               "a staff agreement for past years. A rule that has run its course but that the four rules do not catch "
               "is still counted in the headline, and so is a sentence of regional law that can be read in both ways. "
               "The sample in [docs/state.md](docs/state.md#which-faults-are-errors-to-fix) tells how many there are in "
-              "state law; regional law has no such sample.\n"]
+              "state law; regional law has no such sample.",
+              "- A law can name an old one on purpose, for what was done under it, because it is gone, to keep it in force "
+              "or to explain it. In regional law a reading of the sentence by Claude (an AI) takes such a reference out of the "
+              "headline (`data/region-purpose-reviews.json`), where the day of the repeal or the words propose the "
+              "sentence. In state law nobody has read them yet: they are counted in the headline.\n"]
     else:
         L += ["- Il testo è quello consolidato e gratuito di Normattiva e delle banche dati regionali, che non è il "
               "testo ufficiale: lo sono solo la Gazzetta Ufficiale e i bollettini regionali.",
@@ -884,7 +893,12 @@ def page(D, X, lang):
               "norma giunta al termine che le quattro regole non riconoscono è ancora contata nel numero in apertura, e "
               "così una frase delle leggi regionali che si può leggere in due modi. Il campione in "
               "[docs/state.md](docs/state.md#which-faults-are-errors-to-fix) dice quante sono nelle leggi dello Stato; per "
-              "le leggi regionali un campione simile non c'è.\n"]
+              "le leggi regionali un campione simile non c'è.",
+              "- Una legge può nominarne di proposito una vecchia: per ciò che si è fatto in base a essa, perché non c'è più, "
+              "per tenerla in vigore o per spiegarla. Nelle leggi regionali la lettura della frase fatta da Claude (un'IA) "
+              "toglie questi rinvii dal numero in apertura (`data/region-purpose-reviews.json`), dove la propongono il giorno "
+              "dell'abrogazione o le parole. Nelle leggi dello Stato nessuno li ha ancora letti: sono contati nel numero in "
+              "apertura.\n"]
 
     # --- sources, credits, licence
     L.append("## Sources and licence\n" if E else "## Fonti e licenza\n")
