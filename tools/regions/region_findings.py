@@ -186,7 +186,7 @@ def day_of(d, region):
     """A day that a note gives: of the calendar, or the one on which the act came into force that the note names by it ("dalla data di entrata in vigore
     del regolamento regionale del 23 aprile 2008, n. 6")."""
     day = common.date_it(*d.groups())
-    n = _ITS_NUMBER.match(d.string, d.end()) or _NUMBER_OF.search(d.string[:d.start()])
+    n = _ITS_NUMBER.match(d.string, d.end()) or _NUMBER_OF.search(d.string[max(0, d.start() - 20):d.start()])
     return came(n and (regulation_key(region, day, n[1]) or region_refs.REG["dn"].get((region, day, n[1]))), day) if day else None
 
 
@@ -382,23 +382,30 @@ def note_regions() -> dict:
 
 
 def note_dates() -> dict:
-    """(citing, article eId, comma eId) -> the latest date named in the notes on the comma and
-    its article: the day a later act may have written the words."""
+    """(citing, article eId, comma eId) -> the latest day that the notes on the comma and its article name, or on which an act named there came into force:
+    the day from which words that a later act may have written stand."""
     out = {}
     for path in common.models():
         for line in gzip.open(path, "rt", encoding="utf-8"):
             a = json.loads(line)
             if str(a.get("text") or "").startswith(("original", "originale")):
                 ORIGINAL.add(a["key"])
+            region = region_index.region_of(a["key"])
             for p in a["parts"]:
                 for art in p["articles"]:
                     an = " ".join(art.get("notes") or [])
                     for c in art["c"]:
-                        ds = [common.date_it(*m.groups()) for m in _DATE.finditer(an + " " + " ".join(c.get("notes") or []))]
+                        ds = [day_of(m, region) for m in _DATE.finditer(an + " " + " ".join(c.get("notes") or []))]
                         ds = [d for d in ds if d]
                         if ds:
                             out[(a["key"], art.get("e"), c.get("e"))] = max(ds)
     return out
+
+
+def written(f: dict, dates: dict) -> str:
+    """The day from which the citing words stand: the citing act came into force on it, or a later act that may have written them (note_dates)."""
+    citing = f["citing"]
+    return max(came(citing, F.refs.IX["acts"][citing].date), dates.get((citing, f.get("art_e"), f.get("comma_e")), ""))
 
 
 ORIGINAL = set()  # the laws the source gives in their original text only (filled by note_dates)
@@ -971,14 +978,11 @@ def main() -> None:
         OWN_BY_CITING.setdefault(c[0], []).append(c)
     print(state_redirects(region_refs.OUT), "state redirect clauses read beside the regional ones")
 
-    def words_date(f):
-        return max(F.refs.IX["acts"][f["citing"]].date, dates.get((f["citing"], f.get("art_e"), f.get("comma_e")), ""))
-
     # the readings of the state redirect clauses (data/state-cures.json) hold for regional references too:
     # a clause read as covering the laws in general covers a regional law's reference, one read as
     # covering some state acts' references does not; a clause nobody read keeps its scope (cure_scope).
     # The regional clauses read one by one (data/region-cures.json) are judged the same way
-    rows = F.run(F.refs.IX, region_refs.OUT, common.MODEL, load_reviews(), "R", words_date, GATED, "own repeal", status_tier,
+    rows = F.run(F.refs.IX, region_refs.OUT, common.MODEL, load_reviews(), "R", lambda f: written(f, dates), GATED, "own repeal", status_tier,
                  cure_scope, readings=F.load_vigenza(), cure_readings=load_cures())
     unread = expired.to_read()
     if unread:

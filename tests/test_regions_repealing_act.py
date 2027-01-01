@@ -416,6 +416,19 @@ def test_a_repeal_that_waits_for_an_act_named_by_number_and_day_counts_from_its_
     assert model("calabria", act, waited, in_force={waited: "2021-01-05"})(note) == (key(act), "2021-01-05", False)
 
 
+def test_the_citing_words_stand_from_the_day_on_which_the_act_that_wrote_them_came_into_force(model, tmp_path, monkeypatch):
+    # l.r. Marche 15/2013, art. 9, comma 4: l.r. 35/2020 changed it, and repealed art. 3, which it cites. They did not break later for certain
+    law, act = key("marche 2013-06-25 15"), key("marche 2020-07-30 35")
+    commi = [{"e": "c4", "notes": ["Così modificato dall'art. 6, l.r. 30 luglio 2020, n. 35."]}, {"e": "c5"}]
+    with gzip.open(tmp_path / "marche.jsonl.gz", "wt", encoding="utf-8") as o:
+        o.write(json.dumps({"key": law, "parts": [{"articles": [{"e": "art9", "c": commi}]}]}) + "\n")
+    monkeypatch.setattr(RF.common, "models", lambda: [str(tmp_path / "marche.jsonl.gz")])
+    model("marche", law, act, in_force={law: "2013-07-19", act: "2020-08-21"})
+    dates = RF.note_dates()
+    assert RF.written(dict(citing=law, art_e="art9", comma_e="c4"), dates) == "2020-08-21"
+    assert RF.written(dict(citing=law, art_e="art9", comma_e="c5"), dates) == "2013-07-19"
+
+
 # --- Trento ---
 
 def test_a_decree_of_trento_with_a_plain_number(model):
