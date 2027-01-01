@@ -1,5 +1,6 @@
 """Which act repealed a regional text, and from which day (tools/regions/region_findings.py repealer): what a source's note says of it, and
 what the text of the repealing act says where the note is wrong or silent."""
+import collections
 import csv
 import gzip
 import json
@@ -888,10 +889,16 @@ def test_the_published_rows_have_the_act_and_the_day_of_their_reading(published)
     def reading(r):
         n, comma = RA.article_of({"d": json.loads(r["d"] or "null")}), tuple(json.loads(r["target_comma"] or "[]")[:2]) or None
         return read.get((r["target"], n, comma)) or read.get((r["target"], n, None)) or not n and read.get((r["target"], RA.WHOLE, None))
-    told = [(r["key"], (r["repealer"], r["repeal_date"]), (e["by"] or "", e.get("from") or e["by"] and RA._DAY.search(e["by"])[1] or ""))
-            for r in published for e in [reading(r)] if e]
+    told = [(r["key"], (r["repealer"], r["repeal_date"]), (e["by"] or "", e.get("from") or not e["by"] and "")) for r in published for e in [reading(r)] if e]
     assert len(told) > 500
-    assert [row for row in told if row[1] != row[2]] == []
+    assert [row for row in told if row[2][1] is not False and row[1] != row[2] or row[1][0] != row[2][0]] == []
+    # without a day of its own, a reading gives the day on which the act came into force: one for each act, and not before its date
+    days = collections.defaultdict(set)
+    for _, (act, day), (_, given) in told:
+        if given is False:
+            days[act].add(day)
+    assert len(days) > 50
+    assert [(act, found) for act, found in days.items() if len(found) > 1 or min(found) < RA._DAY.search(act)[1]] == []
     # "Legge abrogata dalla l.r. 28/2001, art. 115", on an article of l.r. Puglia 17/1977: no day before that of the reading on the law
     law = {k[0]: e for k, e in read.items() if k[1] is None and "from" in e}
     rows = [(r, law[r["target"]]) for r in published if r["target"] in law and not reading(r)]

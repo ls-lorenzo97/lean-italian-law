@@ -12,7 +12,7 @@ another day or number that no rule settles. For these the act was looked for in 
   by                    the act that repealed it; null where none was found, and why says what was looked at
   clause, words         the comma of that act that repeals it (article and comma eId) and its words, as they stand there, " ... " for what is left out;
                         clause is null where the text of the act is not held, and why says how the act is known
-  from                  the day the repeal took effect, where it is not the day of the act
+  from                  the day the repeal took effect, where it is not the day on which the act came into force (in_force.py)
 
   load(path)            the readings: (law, article, comma) -> entry
   told(f, note)         (act, day) for the text of a finding f, or None. note: the note on the repeal of a whole law, by its key
