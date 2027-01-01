@@ -78,6 +78,15 @@ def test_what_an_act_says_of_its_own_entry_into_force(key, pub, words, day):
     # urgent, and no day: it does not wait for the fifteenth
     ("legge.regionale.puglia:1973-12-20;27", "1973-12-21", "La presente legge è dichiarata urgente ai sensi e per gli effetti del combinato disposto degli articoli 127, "
      "secondo comma, della Costituzione e 60 dello statuto.", "1973-12-21"),
+    # a word is missing or misspelt
+    ("legge.regionale.toscana:2013-06-18;31", "2013-06-26", "La presente legge entra il vigore il giorno successivo alla data di pubblicazione sul Bollettino ufficiale della "
+     "Regione Toscana.", "2013-06-27"),
+    ("legge.regionale.piemonte:1995-10-24;75", "1995-10-31", "La legge regionale è dichiarata urgente ai sensi dell' articolo 127 della Costituzione e dell' articolo 45 dello "
+     "Statuto ed entra in vigore il giorno della sua pubblicazione sul Bollettino Ufficiale della Regione (BUR).", "1995-10-31"),
+    ("legge.regionale.sardegna:2013-04-10;8", "2013-04-18", "La presente entra in vigore il giorno della sua pubblicazione nel Bollettino ufficiale della Regione autonoma della "
+     "Sardegna (BURAS).", "2013-04-18"),
+    ("legge.regionale.liguria:2001-09-03;28", "2001-09-05", "La presente regionale è dichiarata urgente ed entra in vigore il giorno successivo a quello della sua pubblicazione "
+     "nel Bollettino Ufficiale della Regione.", "2001-09-06"),
     ("regolamento.regionale.puglia:2006-11-28;20", "2006-12-01", "Le disposizioni recate dal presente regolamento entrano in vigore il trentesimo giorno successivo "
      "alla loro pubblicazione sul Bollettino Ufficiale della Regione Puglia.", "2006-12-31"),
     ("regolamento.regionale.marche:1989-05-26;22", "1989-06-05", "II presente regolamento entra in vigore il sessantesimo giorno dalla sua pubblicazione nel Bollettino "
@@ -154,6 +163,7 @@ def test_the_entry_into_force_of_something_else(key, pub, texts, day):
     ("sardegna:2013-07-26;16", "2013-08-01", "La presente legge entra in vigore alla data di entrata in vigore della legge regionale statutaria elettorale.",
      "Entrata in vigore"),
     ("liguria:2006-12-07;41", "2006-12-13", "(Omissis)", "(Dichiarazione d'urgenza)."),
+    ("liguria:1995-08-08;40", "1995-08-30", "(Omissis). Allegato A. (Omissis). Allegato B . (Omissis). Allegato C. (Omissis).", "(Dichiarazione d'urgenza)."),
     ("lazio:1998-02-19;7", "1998-03-10", "", "Dichiarazione d’urgenza"),
     # the day of another law is not its own (made up)
     ("sardegna:2013-07-26;99", "2013-08-01", "La presente legge entra in vigore alla data di entrata in vigore della legge regionale 12 novembre 2013, n. 1.", ""),
@@ -316,7 +326,26 @@ def test_the_shape_of_the_file():
      "Le disposizioni contenute in questo regolamento hanno effetto a decorrere dal primo gennaio 2010"),
     ("legge.provinciale.provincia.trento:2002-08-01;11", "2002-08-13", "Fatto salvo quanto disposto dal comma 2, la presente legge trova applicazione al momento della "
      "pubblicazione della deliberazione prevista dall'articolo 3, comma 5, nel Bollettino ufficiale della regione.", "la presente legge trova applicazione al momento della "
-     "pubblicazione della deliberazione prevista dall'articolo 3, comma 5, nel Bollettino ufficiale della regione")])
+     "pubblicazione della deliberazione prevista dall'articolo 3, comma 5, nel Bollettino ufficiale della regione"),
+    ("legge.regionale.puglia:2009-12-04;31", "2009-12-07", "Le norme contenute nella presente legge troveranno applicazione con l’approvazione del bilancio di previsione per "
+     "l’esercizio finanziario 2010 nel quale saranno individuati gli stanziamenti necessari.", "Le norme contenute nella presente legge troveranno applicazione con "
+     "l’approvazione del bilancio di previsione per l’esercizio finanziario 2010 nel quale saranno individuati gli stanziamenti necessari"),
+    # what it applies to stands between the law and the day
+    ("legge.regionale.piemonte:1984-03-21;18", "1984-03-28", "La presente legge si applica a tutte le opere pubbliche e lavori pubblici e di interesse pubblico, ivi compresi "
+     "quelli per i quali non sia ancora intervenuta l'approvazione dei progetti da parte degli organi regionali già preposti, a decorrere dalla data di entrata in vigore del "
+     "Regolamento di attuazione di cui all'art. 32. Sino a tale data continuano ad applicarsi le norme di finanziamento.", "La presente legge si applica a tutte le opere "
+     "pubbliche e lavori pubblici e di interesse pubblico, ivi compresi quelli per i quali non sia ancora intervenuta l'approvazione dei progetti da parte degli organi "
+     "regionali già preposti, a decorrere dalla data di entrata in vigore del Regolamento di attuazione di cui all'art"),
+    # the day on which it comes into force, and then another one
+    ("legge.regionale.trentino.alto.adige:2018-05-03;2", "2018-05-10", "La presente legge sarà pubblicata nel bollettino ufficiale della regione ed entrerà in vigore il giorno "
+     "successivo a quello della sua pubblicazione, avendo effetto dal 15 giugno 2018.", "il giorno successivo a quello della sua pubblicazione, avendo effetto dal 15 giugno 2018."),
+    ("legge.regionale.toscana:2015-12-28;82", "2015-12-29", "La presente legge entra in vigore il giorno successivo alla data di pubblicazione sul Bollettino ufficiale della "
+     "Regione Toscana e le sue disposizioni si applicano a decorrere dal 1° gennaio 2016.", "il giorno successivo alla data di pubblicazione sul Bollettino ufficiale della "
+     "Regione Toscana e le sue disposizioni si applicano a decorrere dal 1° gennaio 2016."),
+    ("legge.regionale.trentino.alto.adige:2008-07-09;5", "2008-07-22", "La presente legge entra in vigore con la pubblicazione nel Bollettino Ufficiale della Regione e la sua "
+     "applicazione, fatto salvo quanto previsto dall’articolo 53, è differita alla data della pubblicazione del regolamento regionale di attuazione.",
+     "con la pubblicazione nel Bollettino Ufficiale della Regione e la sua applicazione, fatto salvo quanto previsto dall’articolo 53, è differita alla data della "
+     "pubblicazione del regolamento regionale di attuazione.")])
 def test_words_on_the_day_that_no_rule_reads(key, pub, text, words):
     assert in_force.unread(act(key, text, LAST, pub=pub)) == words
 
@@ -338,7 +367,21 @@ def test_words_on_the_day_that_no_rule_reads(key, pub, text, words):
     ("legge.regionale.marche:2024-03-28;7", "2024-04-04", "L'articolo 17 della l.r. 14/2003 come modificato da questa legge si applica a decorrere dalla dodicesima legislatura."),
     ("legge.regionale.calabria:2023-05-24;22", "2023-05-24", "Il regolamento acquista efficacia decorsi novanta giorni dalla data di pubblicazione sul BURC."),
     # it reaches back: nothing waits
-    ("legge.regionale.trentino.alto.adige:1979-11-23;5", "1979-12-04", "Le disposizioni contenute nella presente legge si applicano con decorrenza dal 1° maggio 1979.")])
+    ("legge.regionale.trentino.alto.adige:1979-11-23;5", "1979-12-04", "Le disposizioni contenute nella presente legge si applicano con decorrenza dal 1° maggio 1979."),
+    ("legge.regionale.friuli.venezia.giulia:1997-01-14;1", "1997-01-15", "La presente legge entra in vigore il giorno della sua pubblicazione sul Bollettino ufficiale della "
+     "Regione ed ha effetto dal 1 gennaio 1997."),
+    ("legge.regionale.sardegna:2022-03-09;3", "2022-03-10", "La presente legge entra in vigore il giorno della sua pubblicazione sul Bollettino ufficiale della Regione autonoma "
+     "della Sardegna (BURAS) con effetti finanziari dal 1° gennaio 2022."),
+    # both days are the same
+    ("legge.regionale.toscana:2013-12-24;79", "2013-12-31", "La presente legge entra in vigore il giorno successivo alla data di pubblicazione sul Bollettino ufficiale della "
+     "Regione Toscana e le sue disposizioni si applicano a decorrere dal 1° gennaio 2014."),
+    # what it applies to, and no day
+    ("legge.regionale.puglia:2014-04-07;10", "2014-04-10", "Le norme della presente legge si applicano, altresì, agli alloggi residenziali di proprietà pubblica destinati all’uso "
+     "provvisorio quali case parcheggio, ricoveri provvisori, non appena siano cessate le cause che ne hanno determinato l’uso provvisorio."),
+    # some of its rules again
+    ("legge.regionale.campania:2011-01-05;1", "2011-01-10", "La presente legge entra in vigore il giorno successivo a quello della sua pubblicazione nel bollettino ufficiale della "
+     "regione Campania, fatte salve le disposizioni di cui all'articolo 2, comma 1, lettera a), e all'articolo 4 che hanno effetto a decorrere dal centocinquantunesimo giorno "
+     "successivo alla data di entrata in vigore della presente legge.")])
 def test_words_that_leave_nothing_to_read(key, pub, text):
     assert in_force.unread(act(key, text, LAST, pub=pub)) is None
 

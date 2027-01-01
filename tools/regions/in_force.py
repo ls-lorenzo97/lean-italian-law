@@ -34,9 +34,10 @@ _PUBLISHED = re.compile(r"(?:\bpubblicat\w+\s+(?:nel|sul)\s+(?:supplemento\s+al\
 _LATEST = 150  # days; a later day of publication is a slip of the source, and so is one before the act
 _SOON = 45  # a slip of the year alone, where the day and the month come so soon after the act: 18 October 2024 for l.r. Umbria 13/2023, of 16 October
 
-_ENTERS = re.compile(r"\bentr(?:a|ano|erà|era['’]?|eranno)\s+in\s*vigore\b", re.I)
+_ENTERS = re.compile(r"\bentr(?:a|ano|erà|era['’]?|eranno)\s+i[nl]\s*vigore\b", re.I)
 _END = re.compile(r"\.\s+(?=(?-i:[A-ZÈ]))|;\s")
-_LAW = r"l[ae]\s+present[ea]\s+legge|(?<!\bd[ai]\s)questa\s+legge|la\s+legge(?=\s+è\s+dichiarata\s+urgente)|il\s+presente\s+testo\s+unico"
+_LAW = (r"l[ae]\s+present[ea]\s+legge|(?<!\bd[ai]\s)questa\s+legge|il\s+presente\s+testo\s+unico"
+        r"|la\s+legge(?:\s+regionale)?(?=\s+è\s+dichiarata\s+urgente)|la\s+presente(?:\s+regionale)?(?=\s+(?:entra|è\s+dichiarata)\b)")
 _OTHER = r"(?:[il]{2}\s+present[ei]|questo)\s+(?:regolamento|decreto|provvedimento|testo\s+unico|statuto)|il\s+regolamento"
 _RULES_OF = (r"le\s+(?:disposizioni|norme)\s+(?:di\s+cui\s+al|contenute\s+nel|previste\s+dal|recate\s+dal|del)(?:la\s+presente\s+legge|\s+presente\s+regolamento)(?=\s+entr)"
              r"|ess[ao](?=\s+(?:entr|(?:è|e['’])\s+dichiarat))")
@@ -55,17 +56,23 @@ _DAY_AFTER = re.compile(r"\W*(?:a\s+(?:decorrere|partire)\s+)?(?:(?:il|nel|dal|i
                         r"(?:\w*c+es\w*|seguente|dopo)\b(?!.*\b(?:mese|anno)\b)|\W*dopo\s+la\b", re.I | re.S)  # "succesivo", "uccessivo"
 _THAT_DAY = re.compile(r"(?:\W|(?:a|decorrere|partire|far|data|con|decorrenza|contestualmente|il|lo|in|nel|nello|dal|dalla|dallo|al|alla|all|atto|giorno|momento"
                        r"|stesso|stessa|medesimo|medesima|quello|di|del|della|dell|cui|è|avviene|sua|la|presente|legge|regolamento)\b)*", re.I)  # "il giorno della sua"
-_LEFT_OUT = re.compile(r"\W*(?:omissis\W*)?", re.I)
+_LEFT_OUT = re.compile(r"\W*(?:omissis\b.*)?", re.I | re.S)  # "(Omissis). Allegato A. (Omissis)."
 _ON_IT = re.compile(r"\bdichiarazion\w+\s+(?:d['’]\s*|di\s+)urgenza\b|^\W*(?:urgenza|entrata\s+in\s+vigore)\W*$", re.I)
 
 # "questa legge si applica dal 1° gennaio 2016": it is in force before, and repeals nothing until then
 _AS_A_WHOLE = (r"(?:le\s+(?:disposizioni|norme)|gli\s+effetti|l['’]\s*efficacia(?:\s+delle\s+disposizioni)?)\s+"
                r"(?:di\s+cui\s+al|contenute\s+(?:nel|in)|previste\s+dal|del|di)"
                r"(?:la\s+presente\s+legge|\s+questa\s+legge|\s+(?:presente|questo)\s+(?:regolamento|decreto))")
-_APPLIES = {law: re.compile(rf"\b(?:{itself}|{_AS_A_WHOLE})\s+"
-                            r"(?:si\s+applica(?:no)?|trova(?:no)?\s+applicazione|ha(?:nno)?\s+(?:effetto|efficacia)|decorr(?:e|ono)|acquista(?:no)?\s+efficacia)\s+"
-                            r"(?:(?:a|con)\s+(?:decorrere|partire|far\s+(?:data|tempo)|decorrenza|effetto)\s+)?((?:dal|dopo|decors|al\s+momento|con\s+l)[^.;]*)", re.I)
+_APPLY = (r"(?:si\s+applic(?:a|ano|herà|heranno)|trov(?:a|ano|erà|eranno)\s+applicazione|(?:ha|hanno|avrà|avranno)\s+(?:effetto|efficacia)"
+          r"|decorr(?:e|ono|erà|eranno)|acquist(?:a|ano|erà|eranno)\s+efficacia)")
+_FROM = r"(?:a|con)\s+(?:decorrere|partire|far\s+(?:data|tempo)|decorrenza|effetto)\s+"
+_WHEN = r"((?:dal|dopo|decors|al\s+momento|con\s+l)[^.;]*)"
+# the day stands after the verb, or after what the law applies to: "si applica a tutte le opere pubbliche ..., a decorrere dalla data di"
+_APPLIES = {law: re.compile(rf"\b(?:{itself}|{_AS_A_WHOLE})\s+{_APPLY}\s+(?:(?:{_FROM})?|[^.;]{{1,400}}?\b{_FROM}){_WHEN}", re.I)
             for law, itself in ((True, _LAW), (False, _OTHER))}
+# "entrerà in vigore il giorno successivo a quello della sua pubblicazione, avendo effetto dal 15 giugno 2018"
+_AND_APPLIES = re.compile(rf"\b(?:sue\s+(?:disposizioni|norme)\s+{_APPLY}|(?:avendo|con|ha|avrà)\s+(?:effetto|efficacia))\s+(?:{_FROM})?{_WHEN}"
+                          r"|\bsua\s+(?:applicazione|efficacia)\b[^.;]{0,160}?\b(?:differit|rinviat|sospes|subordinat|condizionat)\w+([^.;]*)", re.I)
 _SINCE_IN_FORCE = re.compile(r"dalla\s+(?:sua\s+)?data\s+(?:di|della\s+sua)\s+entrata\s+in\s+vigore"
                              r"(?:\s+(?:dell[ao]\s+(?:stess|medesim)\w+|(?:della\s+presente|di\s+questa)\s+legge|(?:del\s+presente|di\s+questo)\s+(?:regolamento|decreto)))?"
                              r"\s*(?:,|$)", re.I)
@@ -154,20 +161,26 @@ def day(act: dict) -> str:
     return _days(out, _after_publication(words) or 0)
 
 
+def _waits(act: dict, when: str) -> bool:
+    """Whether these words on the day from which an act applies name one that day() does not give. A day before the publication reaches back: nothing waits."""
+    fixed = re.search(_DATE, when, re.I)
+    return not _SINCE_IN_FORCE.match(when) and (not fixed or (published(act) or act["date"]) <= (_date(*fixed.groups()) or "") != day(act))
+
+
 def unread(act: dict):
     """What an act says of the day from which it counts that no rule reads and nobody has read: its words on the entry into force, or on a later day from
     which it applies as a whole. None where nothing is left to read."""
     if "in_force" in READ.get(act["key"], ()):
         return None
     words = _own_words(act)
-    if words and not _CALENDAR.match(words) and _after_publication(words) is None:
-        return " ".join(words.split())
+    if words:
+        then = _AND_APPLIES.search(words)
+        if then and _waits(act, then[1] or then[2]) or not _CALENDAR.match(words) and _after_publication(words) is None:
+            return " ".join(words.split())
     for text in (c.get("t") or "" for part in act["parts"] for a in part["articles"] for c in a["c"]):
         m = _APPLIES[act["key"].startswith("legge")].search(text)
-        if m and not _QUOTED.search(text[max(0, m.start() - 80):m.start()]) and not _SINCE_IN_FORCE.match(m[1]):
-            fixed = re.search(_DATE, m[1], re.I)
-            if not fixed or (published(act) or act["date"]) <= (_date(*fixed.groups()) or "") != day(act):
-                return " ".join(m[0].split())
+        if m and not _QUOTED.search(text[max(0, m.start() - 80):m.start()]) and _waits(act, m[1]):
+            return " ".join(m[0].split())
     return None
 
 
