@@ -41,8 +41,10 @@ refs.py (not historical) gets:
                        applies those words today
            "expired"   the citing rule has run its course by its own words:
                        an act about one case, a term gone by, a closed class
-                       of past cases, a staff agreement for years gone by
-                       (tools/state/apart.py)
+                       of past cases, a staff agreement for years gone by, or
+                       a rule for named years gone by that a reading found to
+                       have nothing left to do (tools/state/apart.py,
+                       data/state-expired-reviews.json)
   timing   "born broken"   the target was no longer in force on the day the
                            citing act was made: the words were wrong from
                            the start. The repealing act must be older than
@@ -419,8 +421,13 @@ def main() -> None:
     ix = ixm.load()
     apart.NOW = int(max(a.date for a in ix["acts"].values())[:4])
     apart.REPEALS = apart.load_repeals()
+    apart.READ = apart.load_expired(apart.EXPIRED_REVIEWS)
     run(ix, REFS, MODEL, load_reviews(), "S", tier_hook=apart.status_tier, readings=load_vigenza(),
         cure_readings=load_cures(), dates=load_dates())
+    unread = apart.to_read(apart.UNREAD)
+    if unread:
+        print("sentences that may have run their course and that nobody has read:", len(unread), "(data/state-expired-reviews.json)")
+        print(*unread, sep="\n")
 
 
 def run(ix: dict, refs_dir: str, model_dir: str, reviews: dict, prefix: str, words_date=None,

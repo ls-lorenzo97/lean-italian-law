@@ -10,9 +10,9 @@ Italian law, written in Lean 4, so that a proof checker can check what the law s
 
 The Constitution, the 48 acts of Normattiva's *Codici* collection, every state act on Normattiva since 1861 and the laws of the 20 Regions and the two autonomous Provinces are turned into structured data: acts, articles, commi and the references between them. Then the Lean kernel checks the references. Where a reference names an act, an article or a comma that is repealed or was never there, this is stated as a theorem and proved.
 
-> **47,499 references in Italian law in force point to text that is repealed or absent:** 29,343 in state law and 18,156 in regional law. Each one is checked by the Lean kernel, in 191,009 theorems that use no axiom beyond `propext`.
+> **46,644 references in Italian law in force point to text that is repealed or absent:** 28,510 in state law and 18,134 in regional law. Each one is checked by the Lean kernel, in 191,009 theorems that use no axiom beyond `propext`.
 >
-> Not every one is an error to fix. A random sample of 200 of the state references was read one by one by Claude (an AI) against Normattiva's text in force on 16 December 2026. 93 were broken references in a rule that still has legal effect, 91 of them still in the count above: about 11,700 of the 29,343 (10,000-13,500), or 40.0% (95% interval 34.0%-46.1%). References found after the sample was drawn are in that total and not in the estimate, which is on the low side. About 5,000 of them are in rules still applied today, the others in rules overtaken in practice. Most of the rest sit in a rule that has spent its effect: a deadline gone by, a one-off measure, a closed set of past cases. The regional references have not been sampled. [How the sample was read](docs/state.md#which-faults-are-errors-to-fix).
+> Not every one is an error to fix. A random sample of 200 of the state references was read one by one by Claude (an AI) against Normattiva's text in force on 16 December 2026. 93 were broken references in a rule that still has legal effect, 91 of them still in the count above: about 11,700 of the 28,510 (10,000-13,500), or 41.1% (95% interval 35.0%-47.4%). References found after the sample was drawn are in that total and not in the estimate, which is on the low side. About 5,000 of them are in rules still applied today, the others in rules overtaken in practice. Most of the rest sit in a rule that has spent its effect: a deadline gone by, a one-off measure, a closed set of past cases. The regional references have not been sampled. [How the sample was read](docs/state.md#which-faults-are-errors-to-fix).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/chart-years-en-dark.svg">
@@ -26,11 +26,11 @@ The Constitution, the 48 acts of Normattiva's *Codici* collection, every state a
 | Acts indexed | 204,770 | 54,203 | 258,973 |
 | Acts in force whose text is checked for faults | 80,701 | 18,229 | 98,930 |
 | References judged | 591,869 | 460,533 | 1,052,402 |
-| **References to repealed or absent text** | **29,343** | **18,156** | **47,499** |
+| **References to repealed or absent text** | **28,510** | **18,134** | **46,644** |
 | Impossible dates, past deadlines, words written twice | 805 | 289 | 1,094 |
 | Citations of an act by a wrong date | 3,796 | not checked | 3,796 |
 | Citations of an act that does not exist | 215 | not checked | 215 |
-| Reported apart, not counted above | 17,813 | 30,352 | 48,165 |
+| Reported apart, not counted above | 18,646 | 30,374 | 49,020 |
 | of which saved by a redirect clause | 8,860 | 5,641 | 14,501 |
 | Lean theorems checked by the kernel | 105,757 | 79,273 | 185,030 |
 
@@ -52,18 +52,18 @@ Each row is a kernel theorem and was read against Normattiva's text; the full li
 
 ## Where the references to dead text come from
 
-Most references broke after they were written: 26,118 of the 29,343 in state law named a text that was in force when the citing act was made and was repealed later, and no one updated the reference. Only 535 were broken on the day they were written. The year 2008 alone, with the great simplification repeals, left 9,788 references behind in state and regional law. The repealing acts that left the most:
+Most references broke after they were written: 25,350 of the 28,510 in state law named a text that was in force when the citing act was made and was repealed later, and no one updated the reference. Only 524 were broken on the day they were written. The year 2008 alone, with the great simplification repeals, left 9,506 references behind in state and regional law. The repealing acts that left the most:
 
 | Repealing act | References still pointing to what it repealed |
 |---|--:|
-| D.L. 22 dicembre 2008, n. 200 | 5,026 |
-| D.L. 25 giugno 2008, n. 112 | 4,368 |
-| D.Lgs. 13 dicembre 2010, n. 212 | 3,253 |
-| L. 7 aprile 2025, n. 56 | 1,472 |
-| D.Lgs. 3 aprile 2006, n. 152 | 1,369 |
-| D.Lgs. 18 aprile 2016, n. 50 | 1,006 |
-| D.L. 22 giugno 2012, n. 83 | 580 |
-| D.P.R. 13 dicembre 2010, n. 248 | 511 |
+| D.L. 22 dicembre 2008, n. 200 | 4,954 |
+| D.L. 25 giugno 2008, n. 112 | 4,158 |
+| D.Lgs. 13 dicembre 2010, n. 212 | 3,201 |
+| L. 7 aprile 2025, n. 56 | 1,455 |
+| D.Lgs. 3 aprile 2006, n. 152 | 1,363 |
+| D.Lgs. 18 aprile 2016, n. 50 | 1,003 |
+| D.L. 22 giugno 2012, n. 83 | 547 |
+| D.P.R. 13 dicembre 2010, n. 248 | 509 |
 
 ## State law
 
@@ -73,14 +73,14 @@ These texts are older than the new tax codes. Since 1 January 2027 eight of them
 
 | Kind | Already dead when written | Broke later | Timing unknown | Total |
 |---|--:|--:|--:|--:|
-| cites an act repealed in full | 277 | 19,146 | 1,726 | 21,149 |
-| cites a repealed article | 196 | 5,744 | 652 | 6,592 |
+| cites an act repealed in full | 275 | 18,618 | 1,708 | 20,601 |
+| cites a repealed article | 189 | 5,597 | 628 | 6,414 |
 | cites an article the act never had | 0 | 0 | 24 | 24 |
-| cites a repealed comma | 62 | 1,228 | 69 | 1,359 |
-| cites a comma the article does not have | 0 | 0 | 219 | 219 |
-| **all** | **535** | **26,118** | **2,690** | **29,343** |
+| cites a repealed comma | 60 | 1,135 | 62 | 1,257 |
+| cites a comma the article does not have | 0 | 0 | 214 | 214 |
+| **all** | **524** | **25,350** | **2,636** | **28,510** |
 
-Also found: 60 impossible dates ("31 febbraio"), 62 deadlines already past on the day they were published, 439 words and 244 groups of words written twice ("su un su un"), 3,796 citations that name an act by a date it does not have ("legge 9 agosto 1990, n. 241": act 241 of 1990 is the law of 7 August), and 215 of an act that does not exist ("legge 26 giugno 1990, n. 1651": the acts of 1990 end at number 461). Reported apart, not counted above: 8,860 references whose dead text a redirect clause of the law points elsewhere, 3,728 that sit in a budget entry or a spending rule for years gone by, 3,550 in a rule that has run its course by its own words (an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for past years), 52 to a provision whose repeal the source itself leaves open, references to decree-laws that lapsed unconverted, and acts Normattiva lists as repealed but still serves as in force. Method, tiers, samples and timings: [`docs/state.md`](docs/state.md).
+Also found: 60 impossible dates ("31 febbraio"), 62 deadlines already past on the day they were published, 439 words and 244 groups of words written twice ("su un su un"), 3,796 citations that name an act by a date it does not have ("legge 9 agosto 1990, n. 241": act 241 of 1990 is the law of 7 August), and 215 of an act that does not exist ("legge 26 giugno 1990, n. 1651": the acts of 1990 end at number 461). Reported apart, not counted above: 8,860 references whose dead text a redirect clause of the law points elsewhere, 3,728 that sit in a budget entry or a spending rule for years gone by, 4,383 in a rule that has run its course by its own words (an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for past years, a rule for named years gone by), 52 to a provision whose repeal the source itself leaves open, references to decree-laws that lapsed unconverted, and acts Normattiva lists as repealed but still serves as in force. Method, tiers, samples and timings: [`docs/state.md`](docs/state.md).
 
 ## Regional law
 
@@ -94,28 +94,28 @@ Normattiva publishes no regional law, so each Region's laws come from its own As
 | Region | Acts indexed | Laws checked | References to dead text | Text faults | Reported apart |
 |---|--:|--:|--:|--:|--:|
 | Abruzzo | 2,204 | 0 | 0 | 0 | 1,128 |
-| Basilicata | 2,357 | 352 | 601 | 23 | 1,395 |
+| Basilicata | 2,357 | 352 | 600 | 23 | 1,396 |
 | Calabria | 2,237 | 1,277 | 772 | 13 | 943 |
 | Campania | 2,026 | 1,195 | 1,060 | 24 | 644 |
 | Emilia-Romagna | 1,969 | 696 | 954 | 11 | 813 |
 | Friuli-Venezia Giulia | 3,916 | 0 | 0 | 0 | 3,878 |
-| Lazio | 2,841 | 1,500 | 1,860 | 20 | 1,943 |
+| Lazio | 2,841 | 1,500 | 1,859 | 20 | 1,944 |
 | Liguria | 2,207 | 1,145 | 1,024 | 7 | 923 |
 | Lombardia | 2,762 | 0 | 0 | 0 | 1,087 |
-| Marche | 2,326 | 1,325 | 1,158 | 11 | 3,294 |
+| Marche | 2,326 | 1,325 | 1,147 | 11 | 3,305 |
 | Molise | 852 | 0 | 0 | 0 | 621 |
-| Piemonte | 2,982 | 1,281 | 1,422 | 24 | 543 |
+| Piemonte | 2,982 | 1,281 | 1,420 | 24 | 545 |
 | Provincia di Bolzano | 3,613 | 1,462 | 1,326 | 7 | 633 |
 | Provincia di Trento | 2,731 | 752 | 1,710 | 15 | 710 |
-| Puglia | 2,729 | 2,014 | 1,769 | 51 | 1,057 |
+| Puglia | 2,729 | 2,014 | 1,768 | 51 | 1,058 |
 | Sardegna | 2,629 | 1,991 | 2,178 | 19 | 2,393 |
 | Sicilia | 3,141 | 0 | 0 | 0 | 3,400 |
 | Toscana | 3,838 | 1,314 | 963 | 46 | 509 |
 | Trentino-Alto Adige | 1,231 | 769 | 187 | 3 | 392 |
-| Umbria | 2,289 | 1,156 | 1,172 | 15 | 1,765 |
+| Umbria | 2,289 | 1,156 | 1,166 | 15 | 1,771 |
 | Valle d'Aosta | 1,662 | 0 | 0 | 0 | 1,082 |
 | Veneto | 1,661 | 0 | 0 | 0 | 1,199 |
-| **all** | **54,203** | **18,229** | **18,156** | **289** | **30,352** |
+| **all** | **54,203** | **18,229** | **18,134** | **289** | **30,374** |
 
 For Abruzzo, Friuli-Venezia Giulia, Molise, Sicilia, Valle d'Aosta, Veneto the source gives only the original text of each law, with no word on whether it is still in force: their laws are read and what they cite is kept, but reported apart as "status not given", never in the headline. Lombardia's catalogue says which laws are in force and has no text: their text is the original one that the Gazzetta Ufficiale printed, which a later law may have changed, so what it cites is reported apart too. A law of any of these Regions still counts as the target of other laws' references where its status is known.
 
@@ -123,7 +123,7 @@ Where the source gives no status, what the Region's later laws repealed is read 
 
 Gaps in the sources (`results/regions/coverage.csv`): Abruzzo from 1987, no laws in 2000-2003 and 2017-2019; Friuli-Venezia Giulia from 1987; Lombardia no text for the laws of 1971-1986 and 2011-2023; Molise 1987-2013; Provincia di Bolzano no text for the laws of 1951-1954 and 1956-1957 and 1960-1962 and 1964-1965 and 1968-1969; Provincia di Trento no text for the laws of 1951-1952 and 1954-1957 and 1959 and 1963-1969; Valle d'Aosta from 1987; Veneto from 1987.
 
-The 30,352 references reported apart, by reason:
+The 30,374 references reported apart, by reason:
 
 | Reason | References |
 |---|--:|
@@ -132,13 +132,13 @@ The 30,352 references reported apart, by reason:
 | original text: the citing law is in force, but its source gives only its original text | 1,748 |
 | cured: a clause of the law redirects the reference | 5,641 |
 | spent: a figure of a budget law for a year gone by, or a spending rule for years gone by | 7,632 |
-| expired: a rule that has run its course by its own words, such as a term gone by or a law about one municipality, read one by one | 1,064 |
+| expired: a rule that has run its course by its own words, such as a term gone by or a law about one municipality, read one by one | 1,086 |
 | named on purpose: a sentence that names the old law knowingly, for what was done under it, because it is gone, to keep it in force or to explain it, read one by one | 470 |
 | repeal in doubt: the source's note, or the act that repeals, shows the cited law repealed only in part, on a condition, or not for the citing law | 710 |
 | lapsed: the cited decree-law lapsed unconverted | 108 |
 | probable: Normattiva lists the state act as repealed but serves it as in force | 295 |
 | unconfirmed: the article or comma is absent, but a reading did not confirm the reference is wrong | 198 |
-| **all** | **30,352** |
+| **all** | **30,374** |
 
 Sources, licences, method and samples: [`docs/regions.md`](docs/regions.md).
 
@@ -186,7 +186,7 @@ A theorem proves a statement about the text as it was read: that the cited provi
 |---|--:|--:|
 | cites an act repealed in full | 37 of 40 | 38 of 40 |
 | cites a repealed article | 40 of 40 | 38 of 40 |
-| cites a repealed comma | 38 of 40 | 40 of 40 |
+| cites a repealed comma | 39 of 40 | 40 of 40 |
 | impossible date | 60 of 60 | 17 of 19 |
 | deadline already past on the day it was published | 61 of 61 | 19 of 22 |
 | word written twice | 60 of 60 | 58 of 60 |
@@ -196,7 +196,7 @@ A theorem proves a statement about the text as it was read: that the cited provi
 
 References to an article or a comma that is absent are not sampled but read one by one: in state law, 32 references to an absent article and 399 to an absent comma were read, and only the confirmed ones count. In the codes, 117 of 120 citations drawn at random were read right, and every fault reported was re-read and confirmed. Samples and their seeds: `results/*/verdicts.json`.
 
-These samples measure the reading: that the words name that provision and that it is dead. Whether the reference is an error anyone should fix is a separate question, answered by a second sample of 200 state references read against the text in force: about 40.0% (34.0%-46.1%) of those counted are, and most of the others sit in a rule that has spent its effect ([`docs/state.md`](docs/state.md#which-faults-are-errors-to-fix)).
+These samples measure the reading: that the words name that provision and that it is dead. Whether the reference is an error anyone should fix is a separate question, answered by a second sample of 200 state references read against the text in force: about 41.1% (35.0%-47.4%) of those counted are, and most of the others sit in a rule that has spent its effect ([`docs/state.md`](docs/state.md#which-faults-are-errors-to-fix)).
 
 ## Results files
 
@@ -239,8 +239,8 @@ Lean 4.36.0, core only, no dependencies. The state build takes about 21 minutes 
 - A comma reference is judged only where the article's commi can be counted without doubt.
 - Seven Regions and Provinces are read in the original text of their laws, because their sources give no other or their sites refuse automated requests: their findings are reported apart.
 - The regional sources have gaps, listed under Regional law: a law a source does not hold is not read, and a reference to it is not judged.
-- The "spent" tier and, in state law, the "expired" tier are rules on words, checked by sample: a budget entry or a term that hides a lasting rule can be in them, and so can a sentence whose term has passed but whose effect stands (a building listed on an application made by a date). In regional law the same rules, and one for the sentences that set a rule for named years gone by ("per l'anno 1993"), only propose a sentence for the "expired" tier, and a reading of it by Claude (an AI) decides (`data/region-expired-reviews.json`).
-- A reference to dead text is not always an error to fix. The "spent" tier takes out budget entries and spending rules for past years, the "expired" tier the rules that have run their course by their own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for past years. A rule that has run its course but that the four rules do not catch is still counted in the headline, and so is a sentence of regional law that can be read in both ways. The sample in [docs/state.md](docs/state.md#which-faults-are-errors-to-fix) tells how many there are in state law; regional law has no such sample.
+- The "spent" tier and, in state law, the "expired" tier are rules on words, checked by sample: a budget entry or a term that hides a lasting rule can be in them, and so can a sentence whose term has passed but whose effect stands (a building listed on an application made by a date). A rule for named years gone by ("per l'anno 1993") only proposes a sentence, and a reading of it by Claude (an AI) decides (`data/state-expired-reviews.json`). In regional law all the rules of the "expired" tier only propose, and a reading decides (`data/region-expired-reviews.json`).
+- A reference to dead text is not always an error to fix. The "spent" tier takes out budget entries and spending rules for past years, the "expired" tier the rules that have run their course by their own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for past years, a rule for named years gone by. A rule that has run its course but that these patterns do not catch is still counted in the headline, and so is a sentence read as one that can go both ways. The sample in [docs/state.md](docs/state.md#which-faults-are-errors-to-fix) tells how many there are in state law; regional law has no such sample.
 - A law can name an old one on purpose, for what was done under it, because it is gone, to keep it in force or to explain it. In regional law a reading of the sentence by Claude (an AI) takes such a reference out of the headline (`data/region-purpose-reviews.json`), where the day of the repeal or the words propose the sentence. In state law nobody has read them yet: they are counted in the headline.
 
 ## Sources and licence

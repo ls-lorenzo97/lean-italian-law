@@ -19,7 +19,7 @@ Three kinds of reference to a repealed text are not counted among the faults of 
                     (tools/regions/spent.py); what a state budget act is called is added here.
 
   expired           The citing rule has run its course by its own words, though nothing repealed it.
-                    Four patterns, the ones a sample read against the text in force found
+                    Five patterns. Four are the ones a sample read against the text in force found
                     (data/state-sample.json, docs/state.md "Which faults are errors to fix"):
                       one-off       the citing act is about one case, by its title: the transfer of one
                                     company to ENEL, the land of one owner to a land-reform body, the
@@ -40,6 +40,11 @@ Three kinds of reference to a repealed text are not counted among the faults of 
                                     (D.Lgs. 3 febbraio 1993, n. 29); not for the staff that decree left
                                     under public law (police, armed forces, magistrates, diplomats,
                                     prefects)
+                    The fifth only proposes, and a reading of the sentence decides
+                    (data/state-expired-reviews.json):
+                      years gone by the sentence sets its rule for named years, and the last of them is
+                                    over ("Per l'anno 1998 le scadenze di cui agli articoli 3 e 4 ...
+                                    sono prorogate di sessanta giorni")
                     A rule is read in the sentence that holds the reference, found by the words the
                     finding quotes around it; where they are not found nothing moves.
 
@@ -64,6 +69,10 @@ REPEAL_REVIEWS = os.path.join(ROOT, "data", "state-repeal-reviews.json")
 
 NOW = 0  # the year the corpus was read (set by findings.main): a financial year is over when it is earlier
 REPEALS = {"conditional": {}, "partial": {}, "provisions": {}}  # load_repeals(), set by findings.main
+EXPIRED_REVIEWS = os.path.join(ROOT, "data", "state-expired-reviews.json")
+EXPIRED_VERDICTS = ("ended", "lasts", "either way")
+READ = {}  # load_expired(), set by findings.main
+UNREAD = {}  # (act, article, comma, sentence) -> the entry to read, as status_tier() meets them
 
 
 # --- a repeal the source's note leaves in doubt ---
@@ -373,6 +382,62 @@ def past_agreement(title: str, date: str, now: int) -> bool:
     return (int(end) if len(end) == 4 else int(m.group(1)[:2] + end)) < now
 
 
+# the years a rule is made for: "per l'anno 1993", "nell'esercizio finanziario 1988", "per il triennio 2001-2003"
+_YEARS = (r"(?:19|20)\d\d(?:\s*(?:,|\b(?:ed?|al)\b|-|–|/)\s*(?:per\s+)?(?:il\s+|l['’]\s*anno\s+)?(?:(?:19|20)\d\d|\d\d)(?!\d))*")
+_FOR_YEARS = re.compile(
+    r"\b(?:per|ne(?:l|i|gli|lla|lle|ll['’])|entro|(?:limitatamente|relativamente)\s+a(?:l|i|gli|lla|lle|ll['’]))\s*"
+    r"(?:(?:l['’]|il|i|la|gli|le|ciascuno\s+degli)\s*)?(?:(?:solo|sola|primo|corrente)\s+)?"
+    r"(?:(?:ann[oi]|annat[ae]|esercizi[o]?|biennio|triennio|quadriennio|quinquennio|stagion[ei]|campagn[ae]|period[oi])\s+(?:[a-z]+\s+){0,2}?)?"
+    r"(" + _YEARS + r")", re.I)
+# brackets and quotation marks hold the titles of the laws cited, with the years of those laws
+_ASIDE = re.compile(r"\([^()]*\)|«[^«»]*»|“[^“”]*”|\"[^\"]*\"|''[^']*''")
+
+# "per l'anno 1999 e successivi", "per gli anni successivi": the rule goes on. "I due esercizi successivi" and "i successivi
+# esercizi 2001 e 2002" have an end
+_LATER = r"(?:successiv[oi]|seguenti|futur[oi])"
+_GOES_ON = re.compile(
+    r"(?<!\bdue )(?<!\btre )\b(?:anni|annualit[aà]|esercizi[o]?|bilanci)\s+(?:finanziari[o]?\s+)?" + _LATER + r"\b"
+    r"|\b" + _LATER + r"\s+(?:anni|esercizi[o]?|bilanci)\b(?!\s+(?:finanziari\s+)?(?:19|20)\d\d)"
+    r"|\b(?:19|20)\d\d\s*,?\s*(?:e|ed)\s+(?:(?:in\s+|ne|a|per\s+)(?:i|gli|quelli|lli)\s+)?" + _LATER + r"\b", re.I)
+
+
+def years_gone_by(sentence: str, now: int) -> bool:
+    """The sentence sets its rule for named years, the last of them is over, and nothing says that the rule goes on."""
+    before, sentence = None, sentence.replace("((", "  ").replace("))", "  ")  # words that a later act put in
+    while before != sentence:
+        before, sentence = sentence, _ASIDE.sub(" ", sentence)
+    if _GOES_ON.search(sentence):
+        return False
+    years = []
+    for m in _FOR_YEARS.finditer(sentence):
+        found = re.findall(r"\d+", m.group(1))
+        years += [int(y) if len(y) == 4 else int(found[0][:2] + y) for y in found]  # "1985/86"
+    return bool(years) and max(years) < now
+
+
+def load_expired(path: str) -> dict:
+    """The readings of the sentences that may have run their course: (act, article, comma, sentence) -> verdict."""
+    with open(path, encoding="utf-8") as fh:
+        return {(r["act"], r["article"], r["comma"], r["sentence"]): r["verdict"] for r in json.load(fh)["sentences"]}
+
+
+def to_read(unread: dict) -> list:
+    """The sentences that nobody has read, as lines for the file, with the verdict left open."""
+    return [json.dumps({**{k: v for k, v in e.items() if k != "sentence"}, "verdict": "", "sentence": e["sentence"]},
+                       ensure_ascii=False) for _, e in sorted(unread.items())]
+
+
+def read_as_ended(f: dict, sentence: str) -> bool:
+    """The sentence sets a rule for named years gone by, and a reading says that it has nothing left to do. One that
+    nobody has read goes into UNREAD."""
+    if not years_gone_by(sentence, NOW):
+        return False
+    key = f["citing"], f["article"], f["comma"], sentence
+    if key not in READ:
+        UNREAD[key] = {"act": f["citing"], "article": f["article"], "comma": f["comma"], "why": "years gone by", "sentence": sentence}
+    return READ.get(key) == "ended"
+
+
 def expired(title: str, date: str, sentence: str, now: int):
     """Which of the four patterns says the citing rule has run its course, or None."""
     if one_off(title):
@@ -392,7 +457,7 @@ def status_tier(f: dict, tier: str) -> str:
     """The tier to keep for a state finding. Only a fault moves: one whose repeal the source leaves
     in doubt is "repeal in doubt"; one in a budget act or a spending comma of years gone by is
     "spent", and f["spent"] says which of the two rules held; one in a rule that has run its course
-    by its own words is "expired", and f["expired"] says which of the four patterns. The doubt comes
+    by its own words is "expired", and f["expired"] says which of the five patterns. The doubt comes
     first: it is about the provision cited, whatever the citing words are."""
     if tier != "fault":
         return tier
@@ -406,7 +471,10 @@ def status_tier(f: dict, tier: str) -> str:
     if why:
         f["spent"] = why
         return "spent"
-    why = expired(a.title, a.date, reference_sentence(text, f.get("context") or ""), NOW)
+    sentence = reference_sentence(text, f.get("context") or "")
+    why = expired(a.title, a.date, sentence, NOW)
+    if why is None and text and read_as_ended(f, _squash(sentence or f.get("context") or "")):
+        why = "years gone by"
     if why:
         f["expired"] = why
         return "expired"

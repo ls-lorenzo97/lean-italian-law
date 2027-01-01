@@ -243,6 +243,7 @@ def test_the_state_classifier_gives_run_the_hook_the_year_and_the_reviews(monkey
     seen = {}
     monkeypatch.setattr(AP, "NOW", 0)
     monkeypatch.setattr(AP, "REPEALS", AP.load_repeals(os.devnull))
+    monkeypatch.setattr(AP, "READ", {})
     monkeypatch.setattr(F.ixm, "load", lambda: {"acts": {"a": types.SimpleNamespace(date="2026-12-10"),
                                                          "b": types.SimpleNamespace(date="1865-03-20")}})
     monkeypatch.setattr(F, "run", lambda *a, **kw: seen.update(kw))
@@ -532,6 +533,104 @@ def test_a_fault_in_a_rule_that_has_run_its_course_is_reported_apart_with_its_pa
     monkeypatch.setattr(AP, "comma_text", lambda f: comma)
     f = fault(citing="decreto.legislativo:1948-01-22;118", context=quote(comma, "legge 14 luglio 1965, n. 901"))
     assert AP.status_tier(f, "fault") == "fault" and "expired" not in f
+
+
+# --- a rule for named years gone by: the words propose it, a reading decides ---
+
+HOLIDAY = "Per l'anno 1998 le scadenze di cui all'articolo 3 della legge 20 gennaio 1997, n. 11 sono prorogate di sessanta giorni."
+
+
+@pytest.mark.parametrize("sentence", [
+    HOLIDAY,
+    "((Per gli anni 2020 e 2021)), le risorse di cui alla legge 20 gennaio 1997, n. 11 non sono soggette ai limiti.",  # words a later act put in
+    "E' autorizzata la spesa di lire 85 miliardi nel periodo 1986-1991 per gli edifici di cui alla legge 14 marzo 1968, n. 292.",
+    "Per il periodo 2005/2007 il quadro finanziario e' quello della legge 14 marzo 1968, n. 292.",
+])
+def test_a_rule_for_named_years_gone_by(sentence):
+    assert AP.years_gone_by(sentence, 2026)
+
+
+@pytest.mark.parametrize("sentence", [
+    "Nel limite di 0,3 milioni di euro per ciascuno degli anni dal 2014 al 2020 ((e di 0,4 milioni di euro per ciascuno degli anni dal "
+    "2021-2030)), si applica l'articolo 19 del decreto legislativo 13 marzo 2013, n. 30.",  # D.Lgs. 102/2014, art. 8, comma 11
+    "Fino a 20 milioni di euro per l'anno 2014 e fino a 50 milioni di euro annui per il periodo 2021-2030 a norma della legge 14 marzo 1968, n. 292.",
+    "Si applica la legge 14 marzo 1968, n. 292 (Interventi per il periodo 1968-1970).",  # the title of the law cited
+])
+def test_years_to_come_in_words_put_in_later_and_years_of_a_cited_title(sentence):
+    assert not AP.years_gone_by(sentence, 2026)
+
+
+def test_a_fault_in_a_rule_for_years_gone_by_moves_only_where_a_reading_says_that_it_has_ended(index, monkeypatch):
+    act = "legge:1998-02-02;5"
+    index[act] = types.SimpleNamespace(status="live", date="1998-02-02", parts=[1], title="Norme sul turismo")
+    monkeypatch.setattr(AP, "comma_text", lambda f: HOLIDAY)
+    monkeypatch.setattr(AP, "UNREAD", {})
+    at = act, "Art. 4", "1.", HOLIDAY
+    for verdict, tier in (("ended", "expired"), ("lasts", "fault"), ("either way", "fault")):
+        monkeypatch.setattr(AP, "READ", {at: verdict})
+        f = fault(citing=act, context=HOLIDAY)
+        assert AP.status_tier(f, "fault") == tier
+        assert f.get("expired") == ("years gone by" if tier == "expired" else None) and AP.UNREAD == {}
+    monkeypatch.setattr(AP, "READ", {})
+    assert AP.status_tier(fault(citing=act, context=HOLIDAY), "fault") == "fault"  # nobody has read it
+    assert [json.loads(line) for line in AP.to_read(AP.UNREAD)] == [
+        {"act": act, "article": "Art. 4", "comma": "1.", "why": "years gone by", "verdict": "", "sentence": HOLIDAY}]
+
+
+def test_where_the_comma_is_not_found_no_years_are_read_in_the_quoted_words(index, monkeypatch):
+    act = "legge:1998-02-02;5"
+    index[act] = types.SimpleNamespace(status="live", date="1998-02-02", parts=[1], title="Norme sul turismo")
+    monkeypatch.setattr(AP, "comma_text", lambda f: "")
+    monkeypatch.setattr(AP, "UNREAD", {})
+    assert AP.status_tier(fault(citing=act, context=HOLIDAY), "fault") == "fault" and AP.UNREAD == {}
+
+
+def test_the_state_classifier_loads_the_readings_and_prints_what_nobody_has_read(index, monkeypatch, capsys):
+    import findings as F
+    act = "legge:1998-02-02;5"
+    index[act] = types.SimpleNamespace(status="live", date="1998-02-02", parts=[1], title="Norme sul turismo")
+    monkeypatch.setattr(AP, "comma_text", lambda f: HOLIDAY)
+    for name, value in (("NOW", 0), ("REPEALS", {}), ("READ", {}), ("UNREAD", {})):
+        monkeypatch.setattr(AP, name, value)  # set by main: put back after the test
+    monkeypatch.setattr(F.ixm, "load", lambda: {"acts": {"a": types.SimpleNamespace(date="2026-12-10")}})
+    monkeypatch.setattr(F, "run", lambda *a, **kw: print(AP.status_tier(fault(citing=act, context=HOLIDAY), "fault")))
+    F.main()
+    assert AP.READ == AP.load_expired(AP.EXPIRED_REVIEWS) != {}
+    out = capsys.readouterr().out.splitlines()
+    assert out[:2] == ["fault", "sentences that may have run their course and that nobody has read: 1 (data/state-expired-reviews.json)"]
+    assert json.loads(out[2])["sentence"] == HOLIDAY
+
+
+def expired_readings() -> list:
+    with open(AP.EXPIRED_REVIEWS, encoding="utf-8") as fh:
+        return json.load(fh)["sentences"]
+
+
+def test_every_reading_on_file_is_of_a_sentence_that_the_rule_proposes():
+    rows = expired_readings()
+    places = [(r["act"], r["article"], r["comma"], r["sentence"]) for r in rows]
+    assert places == sorted(set(places)) and rows
+    for r in rows:
+        assert r["why"] == "years gone by" and AP.years_gone_by(r["sentence"], 2026) and r["sentence"] == AP._squash(r["sentence"]), r
+        assert r["verdict"] in AP.EXPIRED_VERDICTS and (r["verdict"] == "ended") == ("note" not in r), r  # why it stays a fault
+
+
+def test_the_tier_stands_where_a_sentence_was_read_as_ended_and_every_reading_is_asked_for():
+    rows = expired_readings()
+    with open(os.path.join(ROOT, "results", "state", "findings.csv"), newline="", encoding="utf-8") as fh:
+        found = [r for r in csv.DictReader(fh) if r["tier"] in ("fault", "expired")]
+    at = {t: {(r["citing"], r["article"], r["comma"]) for r in found if r["tier"] == t} for t in ("fault", "expired")}
+    for r in rows:
+        assert (r["act"], r["article"], r["comma"]) in at["expired" if r["verdict"] == "ended" else "fault"], r
+
+
+def test_the_documentation_counts_the_readings_of_years_gone_by():
+    import collections
+    count = collections.Counter(r["verdict"] for r in expired_readings())
+    with open(os.path.join(ROOT, "docs", "state.md"), encoding="utf-8") as fh:
+        text = " ".join(fh.read().split())
+    assert (f"read each of the {sum(count.values()):,} sentences that it proposes: {count['ended']} have nothing left to do, {count['lasts']} "
+            f"order something that goes on, and {count['either way']} can be read in both ways") in text
 
 
 def test_the_readings_the_expired_rules_were_tuned_on_are_kept_and_their_false_positives_stay_counted():

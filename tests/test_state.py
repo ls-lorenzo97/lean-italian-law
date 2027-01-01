@@ -2785,6 +2785,23 @@ def test_the_groups_read_before_the_held_out_draw_come_from_every_earlier_readin
         V.read_groups(pub, v)
 
 
+def test_the_sentences_read_for_years_gone_by_are_read_before_the_held_out_draw(tmp_path, monkeypatch):
+    def row(i, target, comma="1."):
+        return {"id": f"S{i}", "key": f"x{i}", "target": target, "d": "", "target_comma": "", "citing": "legge:2001-03-07;62", "article": "Art. 4",
+                "comma": comma}
+    pub = {"expired:act-repealed": {f"a{i}": row(i, f"t{i}", comma=f"{i}.") for i in range(4)}, "fault:act-repealed": {"f1": row(20, "t3", comma="9.")}}
+    monkeypatch.setattr(V, "findings_rows", lambda: [r for rows in pub.values() for r in rows.values()])
+    for name in ("TUNING", "SAMPLE_READ"):
+        (tmp_path / name).write_text(json.dumps({"rows": []}))
+        monkeypatch.setattr(V, name, str(tmp_path / name))
+    at = {"act": "legge:2001-03-07;62", "article": "Art. 4"}
+    (tmp_path / "read.json").write_text(json.dumps({"sentences": [
+        {**at, "comma": "1.", "verdict": "ended"}, {**at, "comma": "9.", "verdict": "lasts"}, {**at, "comma": "77.", "verdict": "ended"}]}))
+    monkeypatch.setattr(V, "YEARS_READ", str(tmp_path / "read.json"))
+    # the provision cited in a sentence that was read, set apart or not; a sentence that holds no finding any more names none
+    assert V.read_groups(pub, {"categories": {}}) == {"t1||", "t3||"}
+
+
 def test_a_reading_whose_row_is_no_longer_a_finding_still_names_its_group(tmp_path, monkeypatch):
     # a row of the sample read against the text in force, or of the tuning readings, that the tools no longer
     # report (#18: "art. 29, 2° comma" had been read as art. 2) says by its key which provision it was about: a
