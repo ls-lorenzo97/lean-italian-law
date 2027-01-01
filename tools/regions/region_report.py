@@ -51,6 +51,9 @@ APART = (("own repeal", "own repeal: the citing law itself repealed what it name
          ("expired", "expired: the sentence that holds the reference has run its course by its own words, as a reading of it says: "
                      "an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff "
                      "agreement for years gone by (data/region-expired-reviews.json)"),
+         ("named on purpose", "named on purpose: the sentence names the old law knowingly, as a reading of it says: for what was "
+                              "done under it, because it is gone, to keep it in force or to say how it is to be read "
+                              "(data/region-purpose-reviews.json)"),
          ("repeal in doubt", "repeal in doubt: the source's note, or the act that repeals, shows the cited law repealed only in part, on a "
                              "condition, or not for the citing law (data/region-repeal-reviews.json; for a state provision, "
                              "data/state-repeal-reviews.json)"),

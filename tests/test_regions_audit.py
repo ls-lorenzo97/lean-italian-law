@@ -426,6 +426,11 @@ def test_the_documentation_counts_the_repeals_that_were_read():
     commi = [len(a["commas"]) for a in doc["articles"] if a.get("commas")]
     text = " ".join(open(os.path.join(ROOT, "docs", "regions.md"), encoding="utf-8").read().split())
     assert f"{n['partial']} repeals in part, {n['conditional']} from an event, {n['provisions']} articles, {n['kept_for']} laws kept for certain acts)" in text
+    words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"]
+    assert f"{words[n['kept_for']]} laws are kept for some of the acts that cite them" in text
+    for r in doc["kept_for"]:  # each of them by its number and year
+        region, (day, number) = r["target"].split(":")[0].split(".")[-1].title(), r["target"].split(":")[1].split(";")
+        assert f"l.r. {region} {number}/{day[:4]}" in text, r["target"]
     assert (f"{n['articles'] - len(commi)} articles, {sum(commi)} commi of others and {n['whole']} laws that were repealed, "
             f"and {n['stands']} laws that stand") in text
 

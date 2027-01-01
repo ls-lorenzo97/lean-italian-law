@@ -177,7 +177,7 @@ def test_the_run_loads_the_readings_on_file_and_prints_what_nobody_has_read(inde
     monkeypatch.setattr(RF.region_refs, "REG", {"acts": index})
     for step, gives in (("note_regions", {}), ("note_dates", {}), ("own_clauses", set()), ("state_redirects", 0)):
         monkeypatch.setattr(RF, step, lambda *a, gives=gives: gives)
-    for module, name in ((RF, "REPEALS"), (RF.apart, "REPEALS"), (RF, "NOTE_REGION"), (RF.F, "REPEALER_HOOK")):
+    for module, name in ((RF, "REPEALS"), (RF.apart, "REPEALS"), (RF, "NOTE_REGION"), (RF.F, "REPEALER_HOOK"), (RF.purpose, "READ")):
         monkeypatch.setattr(module, name, {})  # set by main: put back after the test
     monkeypatch.setattr(EX, "READ", {})
     monkeypatch.setattr(RF.repealing_acts, "load", lambda: {})
@@ -245,8 +245,9 @@ def test_the_tier_stands_where_a_sentence_was_read_as_ended_and_nowhere_else():
     with open(os.path.join(ROOT, "results", "regions", "findings.csv"), newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     apart = [r for r in rows if r["tier"] == "expired"]
-    fault = {(r["citing"], r["article"], r["comma"]) for r in rows if r["tier"] == "fault"}
-    assert [r for r in readings() if r["verdict"] != "ended" and place(r) not in fault] == []  # nobody asks for it any more
+    # a sentence that lasts stays a fault, or goes on to the reading that comes after this one
+    asked = {(r["citing"], r["article"], r["comma"]) for r in rows if r["tier"] in ("fault", "named on purpose")}
+    assert [r for r in readings() if r["verdict"] != "ended" and place(r) not in asked] == []  # nobody asks for it any more
     assert {(r["citing"], r["article"], r["comma"]) for r in apart} == {p for p, there in at.items() if any(
         r["verdict"] == "ended" for r in there)}
     for row in apart:  # commi without a number are one place: the sentence is the one that shares most words with the row

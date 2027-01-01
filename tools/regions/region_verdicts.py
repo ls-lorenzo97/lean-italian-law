@@ -26,6 +26,7 @@ V.RESULTS = os.path.join(ROOT, "results", "regions")
 V.VERDICTS = os.path.join(V.RESULTS, "verdicts.json")
 V.SIZES = {**V.SIZES, "own repeal:act-repealed": 20, "own repeal:article-repealed": 20,
            "spent:act-repealed": 40, "spent:article-repealed": 40, "spent:comma-repealed": 20,
+           "named on purpose:act-repealed": 40, "named on purpose:article-repealed": 40, "named on purpose:comma-repealed": 20,
            "repeal in doubt:act-repealed": 20, "repeal in doubt:article-repealed": 20}
 
 METHOD = (
@@ -41,7 +42,10 @@ METHOD = (
     "data/region-expired-reviews.json, shows that the sentence has nothing left to do: it asks for something to be "
     "done once by a term gone by, it goes on until a day gone by, the law is about one case and the case is settled, "
     "or a staff agreement covers years gone by; uncertain when part of the sentence may still apply, and a false "
-    "positive when what it orders lasts. A repeal-in-doubt row "
+    "positive when what it orders lasts. A named-on-purpose row is confirmed when the whole clause, read again beside "
+    "the reading of its sentence in data/region-purpose-reviews.json, shows that its words speak of what was done under "
+    "the law cited, keep that law in force, say that it is gone or say how it is to be read; uncertain when they can "
+    "also be read as naming a law in force, and a false positive when they do name it so. A repeal-in-doubt row "
     "is confirmed when the source's note, or the act that repeals, does leave open the repeal of the provision cited "
     "(a part left standing that the reference names, a start tied to an event that nothing dates, or a law kept for "
     "the citing one): the repeal is read rightly, which is not to say the provision is in force. A group of words "

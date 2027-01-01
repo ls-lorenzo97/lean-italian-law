@@ -465,11 +465,11 @@
    ]
   },
   "fault:act-repealed": {
-   "population_rows": 12024,
-   "population_groups": 6062,
+   "population_rows": 11678,
+   "population_groups": 5910,
    "read": 40,
-   "confirmed": 37,
-   "wilson95_lower": 0.801,
+   "confirmed": 38,
+   "wilson95_lower": 0.835,
    "rows": [
     {
      "key": "legge.regionale.toscana:2000-01-12;2|Art. 8|2.|legge.regionale.toscana:1997-10-03;72|[32, 0, 0, 0]||act-repealed",
@@ -619,13 +619,6 @@
      "note": ""
     },
     {
-     "key": "legge.regionale.basilicata:2007-12-18;24|Articolo 10|3.|legge:1963-02-14;60|||act-repealed",
-     "group": "legge:1963-02-14;60||",
-     "id": "R034875",
-     "verdict": "false positive",
-     "note": "it names the dwellings that the law of 1963 paid for"
-    },
-    {
      "key": "legge.regionale.calabria:1980-05-24;11|Art. 4|1.|legge.regionale.calabria:1978-09-10;15|[4, 0, 0, 0]||act-repealed",
      "group": "legge.regionale.calabria:1978-09-10;15|[4, 0, 0, 0]|",
      "id": "R003779",
@@ -750,6 +743,13 @@
      "id": "R010793",
      "verdict": "confirmed",
      "note": ""
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:2003-03-28;4|Art. 32|1.|legge.provinciale.provincia.trento:1988-11-18;38|[27, 0, 0, 0]|[2, 1]|act-repealed",
+     "group": "legge.provinciale.provincia.trento:1988-11-18;38|[27, 0, 0, 0]|[2, 1]",
+     "id": "R029537",
+     "verdict": "confirmed",
+     "note": ""
     }
    ],
    "read_before": [
@@ -784,10 +784,10 @@
      "note": ""
     },
     {
-     "key": "legge.provinciale.provincia.trento:2003-03-28;4|Art. 32|1.|legge.provinciale.provincia.trento:1988-11-18;38|[27, 0, 0, 0]|[2, 1]|act-repealed",
-     "id": "R029184",
-     "verdict": "confirmed",
-     "note": ""
+     "key": "legge.regionale.basilicata:2007-12-18;24|Articolo 10|3.|legge:1963-02-14;60|||act-repealed",
+     "id": "R034875",
+     "verdict": "false positive",
+     "note": "it names the dwellings that the law of 1963 paid for"
     },
     {
      "key": "legge.regionale.calabria:1999-06-11;18|Art. 19|1.|legge:1976-05-19;398|[2, 0, 0, 0]||act-repealed",
@@ -848,6 +848,12 @@
      "id": "R014124",
      "verdict": "confirmed",
      "note": ""
+    },
+    {
+     "key": "legge.regionale.marche:2006-06-09;5|Art. 41|1.|decreto.legislativo:1999-05-11;152|[23, 0, 0, 0]||act-repealed",
+     "id": "R033132",
+     "verdict": "confirmed",
+     "note": "names the decree for the fine, two months after its repeal"
     },
     {
      "key": "legge.regionale.marche:2009-03-31;7|Art. 4|1.|decreto.legislativo:2004-01-22;28|||act-repealed",
@@ -954,11 +960,11 @@
    ]
   },
   "fault:article-repealed": {
-   "population_rows": 4218,
-   "population_groups": 2347,
+   "population_rows": 4136,
+   "population_groups": 2303,
    "read": 40,
-   "confirmed": 37,
-   "wilson95_lower": 0.801,
+   "confirmed": 38,
+   "wilson95_lower": 0.835,
    "rows": [
     {
      "key": "legge.regionale.puglia:1985-03-12;8|Art. 7||legge:1983-05-17;217|[13, 0, 0, 0]||article-repealed",
@@ -1022,13 +1028,6 @@
      "id": "R002611",
      "verdict": "confirmed",
      "note": ""
-    },
-    {
-     "key": "legge.provinciale.provincia.trento:2005-02-10;1|Art. 3|2.|legge.provinciale.provincia.trento:1983-04-29;12|[28, 0, 0, 0]|[3, 1]|article-repealed",
-     "group": "legge.provinciale.provincia.trento:1983-04-29;12|[28, 0, 0, 0]|[3, 1]",
-     "id": "R031850",
-     "verdict": "false positive",
-     "note": "a deliberate reference: it names those who drew the supplements that the repealed provisions gave, and the same article confirms the repeal"
     },
     {
      "key": "legge.regionale.piemonte:1994-06-09;18|Art. 2.|1.|legge.regionale.piemonte:2000-04-26;44|[115, 0, 0, 0]||article-repealed",
@@ -1239,6 +1238,13 @@
      "id": "R008336",
      "verdict": "confirmed",
      "note": ""
+    },
+    {
+     "key": "regolamento.regionale.campania:2005-02-24;2|Articolo 4|2.|decreto.legge:1992-07-11;333|[5, 2, 0, 0]||article-repealed",
+     "group": "decreto.legge:1992-07-11;333|[5, 2, 0, 0]|",
+     "id": "R032049",
+     "verdict": "confirmed",
+     "note": ""
     }
    ],
    "read_before": [
@@ -1265,6 +1271,12 @@
      "id": "R017699",
      "verdict": "false positive",
      "note": "written three months after the repeal, on purpose: the old rules go on until the new ones, and no later than 30 November 1997"
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:2005-02-10;1|Art. 3|2.|legge.provinciale.provincia.trento:1983-04-29;12|[28, 0, 0, 0]|[3, 1]|article-repealed",
+     "id": "R031850",
+     "verdict": "false positive",
+     "note": "a deliberate reference: it names those who drew the supplements that the repealed provisions gave, and the same article confirms the repeal"
     },
     {
      "key": "legge.regionale.emilia.romagna:2004-01-20;2|Art. 8|1.|legge:1994-01-31;97|[2, 0, 0, 0]|[3, 1]|article-repealed",
@@ -1373,18 +1385,12 @@
      "id": "R002578",
      "verdict": "confirmed",
      "note": ""
-    },
-    {
-     "key": "regolamento.regionale.campania:2005-02-24;2|Articolo 4|2.|decreto.legge:1992-07-11;333|[5, 2, 0, 0]||article-repealed",
-     "id": "R031656",
-     "verdict": "confirmed",
-     "note": ""
     }
    ]
   },
   "fault:comma-repealed": {
-   "population_rows": 625,
-   "population_groups": 383,
+   "population_rows": 618,
+   "population_groups": 378,
    "read": 40,
    "confirmed": 40,
    "wilson95_lower": 0.912,
@@ -7453,7 +7459,650 @@
      "note": ""
     }
    ]
+  },
+  "named on purpose:act-repealed": {
+   "population_rows": 348,
+   "population_groups": 251,
+   "read": 40,
+   "confirmed": 40,
+   "wilson95_lower": 0.912,
+   "rows": [
+    {
+     "key": "regolamento.regionale.umbria:2010-03-19;6|Art. 41|4.|legge.regionale.umbria:1984-08-17;41|||act-repealed",
+     "group": "legge.regionale.umbria:1984-08-17;41||",
+     "id": "R037656",
+     "verdict": "confirmed",
+     "note": "keeps the staff profiles of its annex C until new measures are taken"
+    },
+    {
+     "key": "legge.regionale.puglia:2017-07-13;23|Art. 3|1.|legge.regionale.puglia:1982-11-03;29|||act-repealed",
+     "group": "legge.regionale.puglia:1982-11-03;29||",
+     "id": "R043803",
+     "verdict": "confirmed",
+     "note": "the payments already made under l.r. 29/1982, which a working group checks"
+    },
+    {
+     "key": "legge.regionale.puglia:2007-12-31;40|Art. 3|47.|legge.regionale.puglia:1982-03-19;13|[5, 0, 0, 0]||act-repealed",
+     "group": "legge.regionale.puglia:1982-03-19;13|[5, 0, 0, 0]|",
+     "id": "R035047",
+     "verdict": "confirmed",
+     "note": "the sums still due for severance pay under art. 5, which was law until 1999"
+    },
+    {
+     "key": "legge.regionale.toscana:2014-11-10;65|Art. 239|1.|legge.regionale.toscana:1980-04-30;36|||act-repealed",
+     "group": "legge.regionale.toscana:1980-04-30;36||",
+     "id": "R041672",
+     "verdict": "confirmed",
+     "note": "the quarry plan made under l.r. 36/1980, in place until the plan of l.r. 78/1998 replaces it"
+    },
+    {
+     "key": "legge.regionale.toscana:1990-04-14;44|Art. 1||legge.regionale.toscana:1973-09-06;54|[96, 0, 0, 0]||act-repealed",
+     "group": "legge.regionale.toscana:1973-09-06;54|[96, 0, 0, 0]|",
+     "id": "R011353",
+     "verdict": "confirmed",
+     "note": "the staff that entered the regional roll under art. 96"
+    },
+    {
+     "key": "legge.regionale.liguria:2022-07-15;7|Art. 10|1.|legge.regionale.liguria:1999-07-30;20|||act-repealed",
+     "group": "legge.regionale.liguria:1999-07-30;20||",
+     "id": "R046090",
+     "verdict": "confirmed",
+     "note": "the surgeries authorised under l.r. 20/1999"
+    },
+    {
+     "key": "legge.regionale.basilicata:2010-02-05;18|Articolo 34|1.|legge.regionale.basilicata:2003-05-13;19|[5, 0, 0, 0]||act-repealed",
+     "group": "legge.regionale.basilicata:2003-05-13;19|[5, 0, 0, 0]|",
+     "id": "R037447",
+     "verdict": "confirmed",
+     "note": "authentic interpretation of art. 5"
+    },
+    {
+     "key": "legge.regionale.piemonte:2010-02-18;5|Art. 14.|3.|decreto.del.presidente.della.repubblica:1964-02-13;185|[89, 0, 0, 0]||act-repealed",
+     "group": "decreto.del.presidente.della.repubblica:1964-02-13;185|[89, 0, 0, 0]|",
+     "id": "R037558",
+     "verdict": "confirmed",
+     "note": "the provincial commissions already set up under art. 89"
+    },
+    {
+     "key": "legge.regionale.basilicata:2017-07-24;19|Art. 41|1.|legge.regionale.basilicata:2001-09-06;33|[2, 0, 0, 0]|[7, 1]|act-repealed",
+     "group": "legge.regionale.basilicata:2001-09-06;33|[2, 0, 0, 0]|[7, 1]",
+     "id": "R043814",
+     "verdict": "confirmed",
+     "note": "the funds already assigned for the works of art. 2, comma 7"
+    },
+    {
+     "key": "legge.regionale.lazio:1985-04-06;33|Art. 21||legge.regionale.lazio:1974-09-17;47|[5, 0, 0, 0]||act-repealed",
+     "group": "legge.regionale.lazio:1974-09-17;47|[5, 0, 0, 0]|",
+     "id": "R006906",
+     "verdict": "confirmed",
+     "note": "extends the operation of art. 5 for 1985, until the sums run out"
+    },
+    {
+     "key": "legge.regionale.emilia.romagna:2007-12-21;24|Art. 41|1.|legge.regionale.emilia.romagna:1993-01-11;3|||act-repealed",
+     "group": "legge.regionale.emilia.romagna:1993-01-11;3||",
+     "id": "R034930",
+     "verdict": "confirmed",
+     "note": "the grants paid out under the laws listed"
+    },
+    {
+     "key": "regolamento.regionale.puglia:2011-09-16;22|Art. 1.2|1.|legge:1994-02-11;109|||act-repealed",
+     "group": "legge:1994-02-11;109||",
+     "id": "R039026",
+     "verdict": "confirmed",
+     "note": "comma 1 bis says that d.lgs. 163/2006 has taken the place of l. 109/1994"
+    },
+    {
+     "key": "legge.regionale.campania:2009-07-22;9|Art. 7|1.|legge.regionale.campania:1998-02-26;2|||act-repealed",
+     "group": "legge.regionale.campania:1998-02-26;2||",
+     "id": "R036814",
+     "verdict": "confirmed",
+     "note": "the two centres set up under l.r. 2/1998"
+    },
+    {
+     "key": "legge.regionale.sardegna:2009-05-14;1|Art. 1|8.|legge.regionale.sardegna:1975-01-07;1|||act-repealed",
+     "group": "legge.regionale.sardegna:1975-01-07;1||",
+     "id": "R036612",
+     "verdict": "confirmed",
+     "note": "the accounts opened under l.r. 1/1975 and closed since"
+    },
+    {
+     "key": "legge.regionale.sardegna:1998-04-15;11|Art. 5|8.|legge.regionale.sardegna:1983-05-05;11|[57, 0, 0, 0]|[1, 1]|act-repealed",
+     "group": "legge.regionale.sardegna:1983-05-05;11|[57, 0, 0, 0]|[1, 1]",
+     "id": "R021278",
+     "verdict": "confirmed",
+     "note": "authentic interpretation of art. 57, comma 1"
+    },
+    {
+     "key": "legge.regionale.liguria:2013-05-14;14|Art. 4|1.|legge.regionale.liguria:2000-03-17;19|||act-repealed",
+     "group": "legge.regionale.liguria:2000-03-17;19||",
+     "id": "R040634",
+     "verdict": "confirmed",
+     "note": "the sums assigned to the provinces under l.r. 19/2000"
+    },
+    {
+     "key": "legge.regionale.sardegna:2012-03-15;6|Art. 4|24.|legge.regionale.sardegna:1987-04-22;24|[10, 0, 0, 0]||act-repealed",
+     "group": "legge.regionale.sardegna:1987-04-22;24|[10, 0, 0, 0]|",
+     "id": "R039671",
+     "verdict": "confirmed",
+     "note": "the grant made in 2000 under art. 10"
+    },
+    {
+     "key": "legge.regionale.campania:2004-12-22;16|Art. 45|3.|regolamento.regionale.campania:2011-08-04;5|||act-repealed",
+     "group": "regolamento.regionale.campania:2011-08-04;5||",
+     "id": "R031497",
+     "verdict": "confirmed",
+     "note": "the words were written by l.r. 2/2026, after the repeal: the procedures of the regulation belong to the discipline before the reform"
+    },
+    {
+     "key": "legge.regionale.basilicata:2007-12-18;24|Articolo 8|3.|legge:1963-02-14;60|[10, 0, 0, 0]||act-repealed",
+     "group": "legge:1963-02-14;60|[10, 0, 0, 0]|",
+     "id": "R034883",
+     "verdict": "confirmed",
+     "note": "the contributions paid under art. 10 by a worker"
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:1997-07-07;10|Art. 17|2.|legge.provinciale.provincia.trento:1986-11-04;29|[15, 0, 0, 0]||act-repealed",
+     "group": "legge.provinciale.provincia.trento:1986-11-04;29|[15, 0, 0, 0]|",
+     "id": "R020365",
+     "verdict": "confirmed",
+     "note": "says how far the repeal of comma 1 reaches"
+    },
+    {
+     "key": "legge.regionale.lazio:1984-11-02;69|ARTICOLO UNICO||legge.regionale.lazio:1973-03-16;7|[10, 0, 0, 0]||act-repealed",
+     "group": "legge.regionale.lazio:1973-03-16;7|[10, 0, 0, 0]|",
+     "id": "R006648",
+     "verdict": "confirmed",
+     "note": "authentic interpretation of the rules on the pension fund of the councillors, l.r. 7/1973 among them"
+    },
+    {
+     "key": "legge.regionale.sardegna:2017-04-13;5|Art. 10|1.|legge.regionale.sardegna:1975-01-07;1|[9, 0, 0, 0]|[3, 1]|act-repealed",
+     "group": "legge.regionale.sardegna:1975-01-07;1|[9, 0, 0, 0]|[3, 1]",
+     "id": "R043653",
+     "verdict": "confirmed",
+     "note": "the interest matured on the sums of art. 9, comma 3, up to 31 December 2014"
+    },
+    {
+     "key": "legge.regionale.calabria:1998-09-22;10|Art. 37-ter|4.|legge.regionale.calabria:1985-01-16;3|[6, 0, 0, 0]||act-repealed",
+     "group": "legge.regionale.calabria:1985-01-16;3|[6, 0, 0, 0]|",
+     "id": "R022239",
+     "verdict": "confirmed",
+     "note": "says to what sum the income limit of art. 6 is to be read as raised"
+    },
+    {
+     "key": "legge.regionale.calabria:2018-12-21;46|Art. 4|1.|decreto.legislativo:2006-04-12;163|[115, 0, 0, 0]||act-repealed",
+     "group": "decreto.legislativo:2006-04-12;163|[115, 0, 0, 0]|",
+     "id": "R044751",
+     "verdict": "confirmed",
+     "note": "the price adjustments due under art. 115 for contracts of that time, among the debts recognised"
+    },
+    {
+     "key": "legge.regionale.puglia:2007-04-16;10|Art. 22|1.|legge.regionale.puglia:2001-08-13;24|[9, 0, 0, 0]||act-repealed",
+     "group": "legge.regionale.puglia:2001-08-13;24|[9, 0, 0, 0]|",
+     "id": "R034098",
+     "verdict": "confirmed",
+     "note": "says within what limits the authorisation of art. 9 is to be read"
+    },
+    {
+     "key": "legge.regionale.sardegna:2000-04-20;4|Art. 41|2.|legge.regionale.sardegna:1989-06-09;36|[11, 0, 0, 0]||act-repealed",
+     "group": "legge.regionale.sardegna:1989-06-09;36|[11, 0, 0, 0]|",
+     "id": "R025700",
+     "verdict": "confirmed",
+     "note": "the interest subsidies already granted under art. 11"
+    },
+    {
+     "key": "legge.regionale.campania:2001-08-11;10|Articolo 7||legge.regionale.campania:1993-08-12;26|||act-repealed",
+     "group": "legge.regionale.campania:1993-08-12;26||",
+     "id": "R027372",
+     "verdict": "confirmed",
+     "note": "the programmes of 1999, made when l.r. 26/1993 was law: their term is extended"
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:1993-12-16;42|Art. 23|1.|legge.provinciale.provincia.trento:1970-08-03;11|[7, 0, 0, 0]||act-repealed",
+     "group": "legge.provinciale.provincia.trento:1970-08-03;11|[7, 0, 0, 0]|",
+     "id": "R015252",
+     "verdict": "confirmed",
+     "note": "the building plan approved under art. 7"
+    },
+    {
+     "key": "legge.regionale.lazio:1981-12-21;35|Art. 1||legge.regionale.lazio:1977-03-25;13|||act-repealed",
+     "group": "legge.regionale.lazio:1977-03-25;13||",
+     "id": "R004693",
+     "verdict": "confirmed",
+     "note": "the school works financed for the purposes of l.r. 13/1977 and not finished"
+    },
+    {
+     "key": "legge.regionale.lazio:1981-12-21;35|Art. 1||legge.regionale.lazio:1978-04-17;18|||act-repealed",
+     "group": "legge.regionale.lazio:1978-04-17;18||",
+     "id": "R004695",
+     "verdict": "confirmed",
+     "note": "the school works financed for the purposes of l.r. 18/1978 and not finished"
+    },
+    {
+     "key": "decreto.presidente.provincia.provincia.trento:2003-09-25;28-149/Leg|Art. 18|3.|legge.provinciale.provincia.trento:2000-05-08;4|[12, 0, 0, 0]|[1, 1]|act-repealed",
+     "group": "legge.provinciale.provincia.trento:2000-05-08;4|[12, 0, 0, 0]|[1, 1]",
+     "id": "R030159",
+     "verdict": "confirmed",
+     "note": "says what the exception of art. 12, comma 1, covers"
+    },
+    {
+     "key": "regolamento.regionale.puglia:2006-06-12;6|Art. 2||decreto.legislativo:1997-02-05;22|[8, 0, 0, 0]|[1, 1]|act-repealed",
+     "group": "decreto.legislativo:1997-02-05;22|[8, 0, 0, 0]|[1, 1]",
+     "id": "R033158",
+     "verdict": "confirmed",
+     "note": "gives in brackets the provision that has taken its place, art. 186 of d.lgs. 152/2006"
+    },
+    {
+     "key": "legge.regionale.calabria:2016-12-27;44|Art. 14|1.|legge.regionale.calabria:2006-08-21;9|||act-repealed",
+     "group": "legge.regionale.calabria:2006-08-21;9||",
+     "id": "R043450",
+     "verdict": "confirmed",
+     "note": "the works that have a grant under the laws listed"
+    },
+    {
+     "key": "legge.regionale.basilicata:2007-12-28;28|Articolo 42|1.|legge.regionale.basilicata:1998-02-27;12|||act-repealed",
+     "group": "legge.regionale.basilicata:1998-02-27;12||",
+     "id": "R035008",
+     "verdict": "confirmed",
+     "note": "the shares that the Region holds under l.r. 12/1998"
+    },
+    {
+     "key": "legge.regionale.liguria:2022-12-28;16|Art. 55.|1.|regolamento.regionale.liguria:2012-04-05;3|[5, 0, 0, 0]|[1, 1]|act-repealed",
+     "group": "regolamento.regionale.liguria:2012-04-05;3|[5, 0, 0, 0]|[1, 1]",
+     "id": "R046218",
+     "verdict": "confirmed",
+     "note": "authentic interpretation of art. 5, comma 1"
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:2005-03-11;3|Art. 11|1.|decreto.presidente.giunta.provinciale.provincia.trento:1984-12-13;18-13/Legisl|[52, 0, 0, 0]|[1, 1]|act-repealed",
+     "group": "decreto.presidente.giunta.provinciale.provincia.trento:1984-12-13;18-13/Legisl|[52, 0, 0, 0]|[1, 1]",
+     "id": "R032104",
+     "verdict": "confirmed",
+     "note": "those who held a permit of the kind of art. 52 on a day gone by"
+    },
+    {
+     "key": "legge.regionale.puglia:2013-06-25;16|Art. 1|1.|legge.regionale.puglia:2001-04-12;11|[15, 0, 0, 0]|[4, 1]|act-repealed",
+     "group": "legge.regionale.puglia:2001-04-12;11|[15, 0, 0, 0]|[4, 1]",
+     "id": "R040693",
+     "verdict": "confirmed",
+     "note": "authentic interpretation of l.r. 11/2001; art. 15, comma 4, is the rule that the interpretation takes in"
+    },
+    {
+     "key": "legge.regionale.basilicata:2014-04-30;7|Articolo 37||legge.regionale.basilicata:1993-01-25;5|||act-repealed",
+     "group": "legge.regionale.basilicata:1993-01-25;5||",
+     "id": "R041340",
+     "verdict": "confirmed",
+     "note": "the programmes financed under l.r. 5/1993, to be brought to an end"
+    },
+    {
+     "key": "legge.regionale.puglia:2009-04-30;10|Art. 27|1.|legge.regionale.puglia:1999-09-06;26|[1, 0, 0, 0]||act-repealed",
+     "group": "legge.regionale.puglia:1999-09-06;26|[1, 0, 0, 0]|",
+     "id": "R036570",
+     "verdict": "confirmed",
+     "note": "the term that art. 1 of l.r. 26/1999 had extended once"
+    },
+    {
+     "key": "legge.regionale.toscana:2012-12-27;80|Art. 5|3.|legge.regionale.toscana:2008-06-26;37|||act-repealed",
+     "group": "legge.regionale.toscana:2008-06-26;37||",
+     "id": "R040387",
+     "verdict": "confirmed",
+     "note": "the unions of communes that took the place of the mountain communities under l.r. 37/2008"
+    }
+   ],
+   "read_before": [
+    {
+     "key": "legge.regionale.emilia.romagna:2009-12-22;24|Art. 52|1.|regio.decreto.legge:1942-04-23;433|||act-repealed",
+     "id": "R037220",
+     "verdict": "false positive",
+     "note": "the decree names the activity as if it were law: confirmed at first, and found wrong by the review"
+    },
+    {
+     "key": "legge.regionale.marche:2022-07-28;18|Art. 4|2 bis.|legge.regionale.marche:1987-10-06;34|[3, 0, 0, 0]||act-repealed",
+     "id": "R046101",
+     "verdict": "false positive",
+     "note": "a standing rule for whoever holds the card of a repealed law: confirmed at first, and found wrong by the review"
+    }
+   ]
+  },
+  "named on purpose:article-repealed": {
+   "population_rows": 82,
+   "population_groups": 67,
+   "read": 40,
+   "confirmed": 40,
+   "wilson95_lower": 0.912,
+   "rows": [
+    {
+     "key": "legge.regionale.puglia:2011-05-30;9|Art. 2|1.|decreto.legislativo:2006-04-03;152|[148, 0, 0, 0]|[1, 1]|article-repealed",
+     "group": "decreto.legislativo:2006-04-03;152|[148, 0, 0, 0]|[1, 1]",
+     "id": "R038462",
+     "verdict": "confirmed",
+     "note": "the authority set up under art. 148, comma 1, whose functions pass to the new one"
+    },
+    {
+     "key": "decreto.presidente.provincia.provincia.trento:2017-05-19;8-61/Leg|Art. 68|2.|legge:1990-03-05;46|[7, 0, 0, 0]||article-repealed",
+     "group": "legge:1990-03-05;46|[7, 0, 0, 0]|",
+     "id": "R043728",
+     "verdict": "confirmed",
+     "note": "the plants built before 13 March 1990, adapted under art. 7"
+    },
+    {
+     "key": "legge.regionale.puglia:2025-05-30;7|Art. 23|1.|legge:1994-01-05;36|[1, 0, 0, 0]||article-repealed",
+     "group": "legge:1994-01-05;36|[1, 0, 0, 0]|",
+     "id": "R046635",
+     "verdict": "confirmed",
+     "note": "the day on which art. 1 came into force, as a date"
+    },
+    {
+     "key": "legge.regionale.sardegna:1991-01-15;6|Art. 4|1.|legge.regionale.sardegna:1978-08-17;51|[40, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.sardegna:1978-08-17;51|[40, 0, 0, 0]|",
+     "id": "R012139",
+     "verdict": "confirmed",
+     "note": "says how the requirement of a degree in art. 40 is to be read as met"
+    },
+    {
+     "key": "decreto.presidente.provincia.provincia.trento:2021-03-22;8-42/Leg|Art. 4|1.|legge.provinciale.provincia.trento:2002-06-11;8|[9, 0, 0, 0]||article-repealed",
+     "group": "legge.provinciale.provincia.trento:2002-06-11;8|[9, 0, 0, 0]|",
+     "id": "R045719",
+     "verdict": "confirmed",
+     "note": "the tourist board set up under art. 9"
+    },
+    {
+     "key": "legge.regionale.sardegna:1999-06-01;22|Art. 1|1.|legge.regionale.sardegna:1989-06-05;24|[1, 0, 0, 0]|[5, 1]|article-repealed",
+     "group": "legge.regionale.sardegna:1989-06-05;24|[1, 0, 0, 0]|[5, 1]",
+     "id": "R023664",
+     "verdict": "confirmed",
+     "note": "the rankings drawn up under art. 1, comma 5, into which a judgment puts staff back"
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:1986-03-10;7|Art. 7|1.|decreto.legge:1977-02-01;12|[1, 2, 0, 0]||article-repealed",
+     "group": "decreto.legge:1977-02-01;12|[1, 2, 0, 0]|",
+     "id": "R007741",
+     "verdict": "confirmed",
+     "note": "the clause explains art. 171 of l.p. 8/1963 and names art. 1 bis for the time in which it was law"
+    },
+    {
+     "key": "legge.regionale.piemonte:1997-06-17;35|Art. 6.|1.|legge.regionale.piemonte:1995-03-01;27|[6, 0, 0, 0]|[2, 1]|article-repealed",
+     "group": "legge.regionale.piemonte:1995-03-01;27|[6, 0, 0, 0]|[2, 1]",
+     "id": "R020289",
+     "verdict": "confirmed",
+     "note": "authentic interpretation of art. 6, comma 2"
+    },
+    {
+     "key": "legge.regionale.emilia.romagna:2004-03-24;6|Art. 29|1.|costituzione:1947-12-27|[130, 0, 0, 0]||article-repealed",
+     "group": "costituzione:1947-12-27|[130, 0, 0, 0]|",
+     "id": "R030685",
+     "verdict": "confirmed",
+     "note": "says that the control of art. 130 has ceased"
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:2000-07-14;9|Art. 30|3.|regio.decreto:1931-06-18;773|[95, 0, 0, 0]||article-repealed",
+     "group": "regio.decreto:1931-06-18;773|[95, 0, 0, 0]|",
+     "id": "R025924",
+     "verdict": "confirmed",
+     "note": "says that art. 95 does not apply in the Province, or still does not"
+    },
+    {
+     "key": "decreto.presidente.provincia.provincia.trento:2024-06-17;8-14/Leg|Art. 7|1.|decreto.legge:2019-01-28;4|[3, 0, 0, 0]|[1, 1]|article-repealed",
+     "group": "decreto.legge:2019-01-28;4|[3, 0, 0, 0]|[1, 1]",
+     "id": "R046490",
+     "verdict": "confirmed",
+     "note": "the benefit that a household obtained under art. 3, comma 1"
+    },
+    {
+     "key": "legge.regionale.sardegna:2015-02-04;4|Art. 15|1 ter.|decreto.legislativo:2006-04-03;152|[148, 0, 0, 0]|[5, 1]|article-repealed",
+     "group": "decreto.legislativo:2006-04-03;152|[148, 0, 0, 0]|[5, 1]",
+     "id": "R041966",
+     "verdict": "confirmed",
+     "note": "the requirements of art. 148, comma 5, \"nel periodo della sua vigenza\""
+    },
+    {
+     "key": "legge.regionale.lazio:1985-06-04;88|ARTICOLO UNICO||legge.regionale.lazio:1979-12-06;93|[9, 0, 0, 0]|[1, 1]|article-repealed",
+     "group": "legge.regionale.lazio:1979-12-06;93|[9, 0, 0, 0]|[1, 1]",
+     "id": "R007431",
+     "verdict": "confirmed",
+     "note": "authentic interpretation of art. 9, first comma"
+    },
+    {
+     "key": "legge.regionale.sardegna:1996-12-27;39|Art. 3|3.|legge.regionale.sardegna:1989-06-05;24|[1, 0, 0, 0]|[3, 1]|article-repealed",
+     "group": "legge.regionale.sardegna:1989-06-05;24|[1, 0, 0, 0]|[3, 1]",
+     "id": "R019367",
+     "verdict": "confirmed",
+     "note": "authentic interpretation of art. 1, comma 3, for the competitions held under it"
+    },
+    {
+     "key": "legge.regionale.sardegna:1994-06-09;27|Art. 8|3.|legge.regionale.sardegna:1979-03-23;19|[45, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.sardegna:1979-03-23;19|[45, 0, 0, 0]|",
+     "id": "R015806",
+     "verdict": "confirmed",
+     "note": "passes on the functions that art. 45 had given to bodies since abolished"
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:2025-12-29;10|Art. 23|3.|legge.provinciale.provincia.trento:1999-12-13;6|[15, 0, 0, 0]||article-repealed",
+     "group": "legge.provinciale.provincia.trento:1999-12-13;6|[15, 0, 0, 0]|",
+     "id": "R046737",
+     "verdict": "confirmed",
+     "note": "the agreements signed under art. 15"
+    },
+    {
+     "key": "legge.regionale.sardegna:2000-09-05;17|Art. 47|1.|legge.regionale.sardegna:1989-06-07;30|[33, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.sardegna:1989-06-07;30|[33, 0, 0, 0]|",
+     "id": "R026121",
+     "verdict": "confirmed",
+     "note": "refunds of the contributions paid under art. 33"
+    },
+    {
+     "key": "legge.regionale.sardegna:2017-07-27;15|Art. 2|1.|legge.regionale.sardegna:2012-10-12;20|[1, 0, 0, 0]|[1, 1]|article-repealed",
+     "group": "legge.regionale.sardegna:2012-10-12;20|[1, 0, 0, 0]|[1, 1]",
+     "id": "R043821",
+     "verdict": "confirmed",
+     "note": "a lawyer's fee for the case on art. 1, comma 1, before the Constitutional Court"
+    },
+    {
+     "key": "legge.regionale.piemonte:1992-11-23;50|Art. 13.|1.|regio.decreto:1931-06-18;773|[123, 0, 0, 0]||article-repealed",
+     "group": "regio.decreto:1931-06-18;773|[123, 0, 0, 0]|",
+     "id": "R013970",
+     "verdict": "confirmed",
+     "note": "says that the police licence of art. 123 is abolished for ski instructors"
+    },
+    {
+     "key": "legge.regionale.basilicata:2006-07-14;11|Art. 8|2.|legge.regionale.basilicata:1998-09-08;29|[5, 0, 0, 0]|[6, 1]|article-repealed",
+     "group": "legge.regionale.basilicata:1998-09-08;29|[5, 0, 0, 0]|[6, 1]",
+     "id": "R033236",
+     "verdict": "confirmed",
+     "note": "says to whom the references of art. 5, comma 6, now go"
+    },
+    {
+     "key": "legge.regionale.calabria:2015-04-27;11|Art. 5|1.|legge.regionale.calabria:2010-02-26;8|[32, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.calabria:2010-02-26;8|[32, 0, 0, 0]|",
+     "id": "R042318",
+     "verdict": "confirmed",
+     "note": "passes on the functions that art. 32 governed before"
+    },
+    {
+     "key": "legge.regionale.sardegna:1994-12-27;40|Art. 1|2.|legge.regionale.sardegna:1989-06-05;24|[1, 0, 0, 0]|[2, 1]|article-repealed",
+     "group": "legge.regionale.sardegna:1989-06-05;24|[1, 0, 0, 0]|[2, 1]",
+     "id": "R016458",
+     "verdict": "confirmed",
+     "note": "the staff placed in the seventh grade on 1 January 1986 under art. 1, comma 2"
+    },
+    {
+     "key": "legge.regionale.piemonte:1997-06-17;35|Art. 4.|1.|legge.regionale.piemonte:1972-10-13;10|[2, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.piemonte:1972-10-13;10|[2, 0, 0, 0]|",
+     "id": "R020288",
+     "verdict": "confirmed",
+     "note": "authentic interpretation of art. 2"
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:2000-07-14;9|Art. 30|3.|regio.decreto:1931-06-18;773|[98, 0, 0, 0]||article-repealed",
+     "group": "regio.decreto:1931-06-18;773|[98, 0, 0, 0]|",
+     "id": "R025927",
+     "verdict": "confirmed",
+     "note": "says that art. 98 does not apply in the Province, or still does not"
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:2000-07-14;9|Art. 30|3.|regio.decreto:1931-06-18;773|[91, 0, 0, 0]||article-repealed",
+     "group": "regio.decreto:1931-06-18;773|[91, 0, 0, 0]|",
+     "id": "R025922",
+     "verdict": "confirmed",
+     "note": "says that art. 91 does not apply in the Province, or still does not"
+    },
+    {
+     "key": "legge.regionale.lazio:1979-09-18;77|Art. 4||decreto.del.presidente.della.repubblica:1967-06-30;1523|[61, 0, 0, 0]|[3, 1]|article-repealed",
+     "group": "decreto.del.presidente.della.repubblica:1967-06-30;1523|[61, 0, 0, 0]|[3, 1]",
+     "id": "R003330",
+     "verdict": "confirmed",
+     "note": "\"non trovano più applicazione i benefici\" of art. 61"
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:2000-07-14;9|Art. 30|3.|regio.decreto:1931-06-18;773|[89, 0, 0, 0]||article-repealed",
+     "group": "regio.decreto:1931-06-18;773|[89, 0, 0, 0]|",
+     "id": "R025920",
+     "verdict": "confirmed",
+     "note": "says that art. 89 does not apply in the Province, or still does not"
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:1998-02-23;3|Art. 20|1.|legge.provinciale.provincia.trento:1987-06-08;10|[7, 0, 0, 0]||article-repealed",
+     "group": "legge.provinciale.provincia.trento:1987-06-08;10|[7, 0, 0, 0]|",
+     "id": "R020960",
+     "verdict": "confirmed",
+     "note": "the staff given the post of head of office under art. 7"
+    },
+    {
+     "key": "legge.regionale.sardegna:1991-01-15;6|Art. 16|1.|legge.regionale.sardegna:1989-06-05;24|[1, 0, 0, 0]|[6, 1]|article-repealed",
+     "group": "legge.regionale.sardegna:1989-06-05;24|[1, 0, 0, 0]|[6, 1]",
+     "id": "R012134",
+     "verdict": "confirmed",
+     "note": "says how the requirement of art. 1, sixth comma, is to be understood"
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:2007-11-15;19|Art. 3|1.|legge:1962-04-30;283|[14, 0, 0, 0]||article-repealed",
+     "group": "legge:1962-04-30;283|[14, 0, 0, 0]|",
+     "id": "R034752",
+     "verdict": "confirmed",
+     "note": "says that the health booklet of art. 14 is abolished in the Province"
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:2021-12-27;22|Art. 4|1.|legge.provinciale.provincia.trento:2002-06-11;8|[16, 2, 0, 0]||article-repealed",
+     "group": "legge.provinciale.provincia.trento:2002-06-11;8|[16, 2, 0, 0]|",
+     "id": "R045968",
+     "verdict": "confirmed",
+     "note": "the accounts of 2015 to 2020 for the tax of art. 16 bis, \"nella vigenza\" of that article"
+    },
+    {
+     "key": "legge.regionale.puglia:2012-09-24;25|Art. 7|6.|legge.regionale.puglia:2008-02-19;1|[27, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.puglia:2008-02-19;1|[27, 0, 0, 0]|",
+     "id": "R040045",
+     "verdict": "confirmed",
+     "note": "the plants approved under art. 27 before a judgment of 2010"
+    },
+    {
+     "key": "legge.regionale.liguria:2007-01-02;1|Art. 11.|2.|decreto:1996-09-17;561|[2, 0, 0, 0]||article-repealed",
+     "group": "decreto:1996-09-17;561|[2, 0, 0, 0]|",
+     "id": "R033775",
+     "verdict": "confirmed",
+     "note": "those who hold a permit for the product tables of art. 2"
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:2000-07-14;9|Art. 30|3.|regio.decreto:1931-06-18;773|[97, 0, 0, 0]||article-repealed",
+     "group": "regio.decreto:1931-06-18;773|[97, 0, 0, 0]|",
+     "id": "R025926",
+     "verdict": "confirmed",
+     "note": "says that art. 97 does not apply in the Province, or still does not"
+    },
+    {
+     "key": "legge.regionale.puglia:2012-12-28;45|Art. 39|2.|legge.regionale.puglia:2009-04-30;10|[20, 0, 0, 0]|[1, 1]|article-repealed",
+     "group": "legge.regionale.puglia:2009-04-30;10|[20, 0, 0, 0]|[1, 1]",
+     "id": "R040402",
+     "verdict": "confirmed",
+     "note": "the consortia that had the benefits of art. 20"
+    },
+    {
+     "key": "legge.regionale.sardegna:2003-12-22;13|Art. 4|10.|legge.regionale.sardegna:2002-08-09;14|[2, 0, 0, 0]|[1, 1]|article-repealed",
+     "group": "legge.regionale.sardegna:2002-08-09;14|[2, 0, 0, 0]|[1, 1]",
+     "id": "R030441",
+     "verdict": "confirmed",
+     "note": "authentic interpretation of two words of art. 2, comma 1"
+    },
+    {
+     "key": "legge.regionale.puglia:1985-03-08;6|Art. 5|1.|legge.regionale.puglia:1979-02-12;6|[10, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.puglia:1979-02-12;6|[10, 0, 0, 0]|",
+     "id": "R006860",
+     "verdict": "confirmed",
+     "note": "says to which plans the procedures of art. 10 refer"
+    },
+    {
+     "key": "legge.regionale.basilicata:2000-12-07;60|Art. 5|1.|decreto.legge:1996-10-01;510|[1, 0, 0, 0]|[1, 1]|article-repealed",
+     "group": "decreto.legge:1996-10-01;510|[1, 0, 0, 0]|[1, 1]",
+     "id": "R026320",
+     "verdict": "confirmed",
+     "note": "those who worked in projects approved under art. 1, comma 1, by the end of 1997"
+    },
+    {
+     "key": "legge.regionale.umbria:2015-04-02;10|||legge.regionale.umbria:1994-10-26;35|[3, 0, 0, 0]||article-repealed",
+     "group": "legge.regionale.umbria:1994-10-26;35|[3, 0, 0, 0]|",
+     "id": "R042146",
+     "verdict": "confirmed",
+     "note": "the irrigation plants that an agency since dissolved held under art. 3"
+    },
+    {
+     "key": "legge.regionale.emilia.romagna:1999-07-05;14|Art. 10|3.|decreto.legge:1986-12-09;832|[4, 0, 0, 0]||article-repealed",
+     "group": "decreto.legge:1986-12-09;832|[4, 0, 0, 0]|",
+     "id": "R023913",
+     "verdict": "confirmed",
+     "note": "the acts that the communes made under art. 4"
+    }
+   ]
+  },
+  "named on purpose:comma-repealed": {
+   "population_rows": 7,
+   "population_groups": 6,
+   "read": 6,
+   "confirmed": 6,
+   "wilson95_lower": 0.61,
+   "rows": [
+    {
+     "key": "legge.regionale.umbria:2007-05-14;15|Art. 1|1.|legge.regionale.umbria:1996-01-23;3|[4, 0, 0, 0]|[5, 1]|comma-repealed",
+     "group": "legge.regionale.umbria:1996-01-23;3|[4, 0, 0, 0]|[5, 1]",
+     "id": "R034141",
+     "verdict": "confirmed",
+     "note": "authentic interpretation of art. 4, comma 5"
+    },
+    {
+     "key": "legge.regionale.puglia:2016-02-15;1|Art. 53|4.|legge.regionale.puglia:2010-02-25;4|[16, 0, 0, 0]|[3, 1]|comma-repealed",
+     "group": "legge.regionale.puglia:2010-02-25;4|[16, 0, 0, 0]|[3, 1]",
+     "id": "R042909",
+     "verdict": "confirmed",
+     "note": "the staff given a permanent post under art. 16, comma 3"
+    },
+    {
+     "key": "regolamento.regionale.puglia:2022-08-12;9|Art. 4|7.|legge.regionale.puglia:2019-11-30;52|[49, 0, 0, 0]|[2, 1]|comma-repealed",
+     "group": "legge.regionale.puglia:2019-11-30;52|[49, 0, 0, 0]|[2, 1]",
+     "id": "R046113",
+     "verdict": "confirmed",
+     "note": "the opinion issued under art. 49, comma 2"
+    },
+    {
+     "key": "legge.regionale.calabria:2008-06-13;15|Articolo 42|4.|legge.regionale.calabria:1999-07-26;19|[10, 0, 0, 0]|[2, 1]|comma-repealed",
+     "group": "legge.regionale.calabria:1999-07-26;19|[10, 0, 0, 0]|[2, 1]",
+     "id": "R035686",
+     "verdict": "confirmed",
+     "note": "authentic interpretation of art. 10, comma 2"
+    },
+    {
+     "key": "legge.provinciale.provincia.trento:1998-03-06;4|Art. 1 bis 1||decreto.del.presidente.della.repubblica:1977-03-26;235|[1, 2, 0, 0]|[6, 1]|comma-repealed",
+     "group": "decreto.del.presidente.della.repubblica:1977-03-26;235|[1, 2, 0, 0]|[6, 1]",
+     "id": "R021037",
+     "verdict": "confirmed",
+     "note": "says what becomes of the procedures begun under comma 6, by then repealed"
+    },
+    {
+     "key": "regolamento.regionale.puglia:2017-03-06;5|Art. 1|1.|legge:2013-12-27;147|[1, 0, 0, 0]|[457, 1]|comma-repealed",
+     "group": "legge:2013-12-27;147|[1, 0, 0, 0]|[457, 1]",
+     "id": "R043586",
+     "verdict": "confirmed",
+     "note": "the fees of the cases ended between 1 January and 24 June 2014 stay under comma 457"
+    }
+   ]
   }
  },
- "method": "Group sample: the population of a category is split into groups (the dead provision cited: act, article, comma; for text faults the act, kind and wording), the n groups with the smallest SHA-256 of seed, category and group are drawn, and in each group the row with the smallest SHA-256 of seed, category and row. Each row was read in full against the citing law's text, the source's note on the cited provision and, for a state act, Normattiva's article and comma table. A cured row is confirmed when the words of its saving clause cover the reference, and uncertain when they cover it only on a reading not settled for that row. A spent row is confirmed when the citing provision is an entry of a budget law, or an authorisation of spending, for years gone by and holds no rule that lasts; uncertain when part of it may still apply. An expired row is confirmed when the whole clause, read again beside the reading of its sentence in data/region-expired-reviews.json, shows that the sentence has nothing left to do: it asks for something to be done once by a term gone by, it goes on until a day gone by, the law is about one case and the case is settled, or a staff agreement covers years gone by; uncertain when part of the sentence may still apply, and a false positive when what it orders lasts. A repeal-in-doubt row is confirmed when the source's note, or the act that repeals, does leave open the repeal of the provision cited (a part left standing that the reference names, a start tied to an event that nothing dates, or a law kept for the citing one): the repeal is read rightly, which is not to say the provision is in force. A group of words written twice is confirmed when the sentence, read in its comma, needs the group once; a false positive when the second is a word of its own (the next cell of a table). 'uncertain' counts as not confirmed. wilson95_lower is the Wilson score lower bound (95%) of the confirmed share. Article-missing and comma-missing references are read one by one in data/region-reviews.json and count as faults only when confirmed there, so their rows here carry the reading's note."
+ "method": "Group sample: the population of a category is split into groups (the dead provision cited: act, article, comma; for text faults the act, kind and wording), the n groups with the smallest SHA-256 of seed, category and group are drawn, and in each group the row with the smallest SHA-256 of seed, category and row. Each row was read in full against the citing law's text, the source's note on the cited provision and, for a state act, Normattiva's article and comma table. A cured row is confirmed when the words of its saving clause cover the reference, and uncertain when they cover it only on a reading not settled for that row. A spent row is confirmed when the citing provision is an entry of a budget law, or an authorisation of spending, for years gone by and holds no rule that lasts; uncertain when part of it may still apply. An expired row is confirmed when the whole clause, read again beside the reading of its sentence in data/region-expired-reviews.json, shows that the sentence has nothing left to do: it asks for something to be done once by a term gone by, it goes on until a day gone by, the law is about one case and the case is settled, or a staff agreement covers years gone by; uncertain when part of the sentence may still apply, and a false positive when what it orders lasts. A named-on-purpose row is confirmed when the whole clause, read again beside the reading of its sentence in data/region-purpose-reviews.json, shows that its words speak of what was done under the law cited, keep that law in force, say that it is gone or say how it is to be read; uncertain when they can also be read as naming a law in force, and a false positive when they do name it so. A repeal-in-doubt row is confirmed when the source's note, or the act that repeals, does leave open the repeal of the provision cited (a part left standing that the reference names, a start tied to an event that nothing dates, or a law kept for the citing one): the repeal is read rightly, which is not to say the provision is in force. A group of words written twice is confirmed when the sentence, read in its comma, needs the group once; a false positive when the second is a word of its own (the next cell of a table). 'uncertain' counts as not confirmed. wilson95_lower is the Wilson score lower bound (95%) of the confirmed share. Article-missing and comma-missing references are read one by one in data/region-reviews.json and count as faults only when confirmed there, so their rows here carry the reading's note."
 }

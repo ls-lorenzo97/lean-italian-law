@@ -838,7 +838,7 @@ def test_the_run_prints_the_readings_that_fail_and_what_is_left_to_read(model, r
     monkeypatch.setattr(RR, "setup", lambda: None)
     for step, gives in (("note_regions", {}), ("note_dates", {}), ("own_clauses", set()), ("state_redirects", 0)):
         monkeypatch.setattr(RF, step, lambda *a, gives=gives: gives)
-    for module, name in ((RF, "REPEALS"), (RF.apart, "REPEALS"), (RF, "NOTE_REGION"), (RF.expired, "READ")):
+    for module, name in ((RF, "REPEALS"), (RF.apart, "REPEALS"), (RF, "NOTE_REGION"), (RF.expired, "READ"), (RF.purpose, "READ")):
         monkeypatch.setattr(module, name, {})  # set by main: put back after the test
     monkeypatch.setattr(RF.F, "run", lambda *a, **kw: [row, {**row, "repealer": key(EGOV[0]), "repeal_date": "1999-01-08"}])
     RF.main()

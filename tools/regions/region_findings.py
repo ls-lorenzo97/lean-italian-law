@@ -22,7 +22,11 @@ timing born broken, broken later, unknown), with what the regional sources add:
             (tools/regions/spent.py), reported apart since the rule itself has run its course; and
             "expired": a fault in a sentence that has run its course by its own words, such as a
             term gone by or a law about one case, where the rules of tools/regions/expired.py find
-            the sentence and a reading of it says so (data/region-expired-reviews.json)
+            the sentence and a reading of it says so (data/region-expired-reviews.json); and "named on
+            purpose": a fault in a sentence that names an old law knowingly, for what was done under it,
+            because it is gone, to keep it in force or to say how it is to be read, where the day of the
+            repeal or the words propose the sentence (tools/regions/purpose.py) and a reading of it says so
+            (data/region-purpose-reviews.json)
   repealer  read from the source's note: "[Abrogata con l.r. 2 aprile 2002, n. 11, art. 1]",
             "Articolo ... ed ora abrogato con l.r. 6 dicembre 2017, n. 68, art. 12.", "(Legge
             abrogata da art. 24 L.R. 12 maggio 1994 n. 19)"; a state repealer as the state notes
@@ -62,6 +66,7 @@ import repeals_to_read  # noqa: E402
 import apart  # noqa: E402  (tools/state/apart.py)
 import expired  # noqa: E402
 import findings as F  # noqa: E402  (tools/state/findings.py)
+import purpose  # noqa: E402
 import spent  # noqa: E402
 from actref import _ACT, _from_match  # noqa: E402
 from desig import parse_comma  # noqa: E402
@@ -923,7 +928,8 @@ def status_tier(f: dict, tier: str) -> str:
     provision the citing law itself repealed in another comma: own repeal. A fault on a law whose
     repeal the source's note or the repealing act makes partial or conditional: repeal in doubt. A
     fault in a budget law or a spending comma of years gone by: spent. A fault in a sentence that was
-    read as having run its course by its own words: expired."""
+    read as having run its course by its own words: expired. A fault in a sentence that was read as
+    naming the old law knowingly: named on purpose."""
     if tier != "fault":
         return tier
     if f["result"] in ("act-repealed", "article-repealed", "comma-repealed") and own_clause(f):
@@ -946,6 +952,10 @@ def status_tier(f: dict, tier: str) -> str:
     if why:
         f["expired"] = why
         return "expired"
+    why = purpose.named(f, a, text)
+    if why:
+        f["purpose"] = why
+        return "named on purpose"
     return tier
 
 
@@ -975,6 +985,7 @@ def main() -> None:
     REPEALS.update(load_repeals())
     apart.REPEALS = apart.load_repeals()
     expired.READ.update(expired.load())
+    purpose.READ.update(purpose.load())
     repealing_acts.READ.update(repealing_acts.load())
     broken = repealing_acts.broken(F.refs.act_record)
     if broken:
@@ -995,6 +1006,10 @@ def main() -> None:
     unread = expired.to_read()
     if unread:
         print("sentences that may have run their course and that nobody has read:", len(unread), "(data/region-expired-reviews.json)")
+        print(*unread, sep="\n")
+    unread = purpose.to_read()
+    if unread:
+        print("sentences that may name an old law on purpose and that nobody has read:", len(unread), "(data/region-purpose-reviews.json)")
         print(*unread, sep="\n")
     unread = repealing_acts.to_read(rows, law_note)
     if unread:
