@@ -63,103 +63,105 @@ before the citing act and take effect after it (see "Timing").
 ## Results
 
 <!-- numbers -->
-Corpus: 204,770 acts (80,694 live, 121,984 repealed in full, 1,735 decree-laws lapsed unconverted, 357 listed as repealed but served as in force). 96 files of the exports were not read as XML and are left out (see Limits).
+Corpus: 204,770 acts (80,705 live, 122,006 repealed in full, 1,735 decree-laws lapsed unconverted, 324 listed as repealed but served as in force). 96 files of the exports were not read as XML and are left out (see Limits).
 
 | Fault | Born broken | Broken later | Timing unknown | Total | Citing provisions | Dead provisions |
 |---|--:|--:|--:|--:|--:|--:|
-| cites an act repealed in full | 265 | 18,806 | 1,682 | 20,753 | 14,896 | 9,872 |
-| cites a repealed article | 189 | 5,561 | 611 | 6,361 | 5,072 | 3,167 |
+| cites an act repealed in full | 272 | 19,085 | 1,720 | 21,077 | 15,115 | 9,980 |
+| cites a repealed article | 194 | 5,645 | 645 | 6,484 | 5,150 | 3,218 |
 | cites an article the act never had | 0 | 0 | 24 | 24 | 23 | 24 |
-| cites a repealed comma | 48 | 962 | 56 | 1,066 | 1,016 | 544 |
-| cites a comma the article does not have | 0 | 0 | 165 | 165 | 159 | 121 |
-| **all faults** | **502** | **25,329** | **2,538** | **28,369** | **20,619** | **13,728** |
+| cites a repealed comma | 49 | 956 | 53 | 1,058 | 1,009 | 541 |
+| cites a comma the article does not have | 0 | 0 | 164 | 164 | 158 | 120 |
+| **all faults** | **515** | **25,686** | **2,606** | **28,807** | **20,882** | **13,883** |
 
-The faults sit in 8,169 live acts. Judged references: 576,795 (450,120 to an article that is there, and to its comma where the article's commi are numbered without doubt, 80,243 to a live act as a whole).
+The faults sit in 8,207 live acts. Judged references: 575,555 (448,925 to an article that is there, and to its comma where the article's commi are numbered without doubt, 80,148 to a live act as a whole).
 
-633 of the faults cite a text whose repeal was enacted before the citing act. Read in the text in force on the citing act's date (data/state-vigenza.json), 501 were already out of force (born broken), 127 were still in force (the repeal took effect later: broken later) and 5 are left without a timing.
+634 of the faults cite a text whose repeal was enacted before the citing act. Read in the text in force on the citing act's date (data/state-vigenza.json), 501 were already out of force (born broken), 128 were still in force (the repeal took effect later: broken later) and 5 are left without a timing.
+
+354 of the faults cite a text that Normattiva still serves as in force, though the day a clause put its repeal off to has come: the clause and the day are in data/state-put-off-repeals.json, read by Claude (AI). 56 more cite an act that Normattiva lists as repealed and still serves as in force: the clause that ended it is in the same file.
 
 Reported apart, not in the headline:
 
 | Tier | Result | References | Citing provisions |
 |---|---|--:|--:|
-| cured: the dead text is cited, but a clause of the law redirects the reference | cites an act repealed in full | 7,090 | 5,449 |
-| cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed article | 1,502 | 1,179 |
-| cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed comma | 114 | 110 |
+| cured: the dead text is cited, but a clause of the law redirects the reference | cites an act repealed in full | 7,062 | 5,426 |
+| cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed article | 1,606 | 1,265 |
+| cured: the dead text is cited, but a clause of the law redirects the reference | cites a repealed comma | 115 | 111 |
 | cured: the dead text is cited, but a clause of the law redirects the reference | cites a comma the article does not have | 34 | 33 |
-| spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites an act repealed in full | 2,660 | 1,628 |
-| spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites a repealed article | 916 | 795 |
+| spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites an act repealed in full | 2,697 | 1,662 |
+| spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites a repealed article | 919 | 798 |
 | spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites an article the act never had | 2 | 2 |
 | spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites a repealed comma | 45 | 43 |
 | spent: the citing provision is an entry of a budget act for a year gone by, or a spending rule for named years gone by | cites a comma the article does not have | 1 | 1 |
-| expired: the sentence that holds the reference has run its course by its own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by | cites an act repealed in full | 3,247 | 2,705 |
-| expired: the sentence that holds the reference has run its course by its own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by | cites a repealed article | 237 | 205 |
+| expired: the sentence that holds the reference has run its course by its own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by | cites an act repealed in full | 3,251 | 2,709 |
+| expired: the sentence that holds the reference has run its course by its own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by | cites a repealed article | 246 | 212 |
 | expired: the sentence that holds the reference has run its course by its own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by | cites an article the act never had | 5 | 5 |
-| expired: the sentence that holds the reference has run its course by its own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by | cites a repealed comma | 29 | 27 |
+| expired: the sentence that holds the reference has run its course by its own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by | cites a repealed comma | 30 | 28 |
 | expired: the sentence that holds the reference has run its course by its own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by | cites a comma the article does not have | 1 | 1 |
 | repeal in doubt: Normattiva marks the cited provision as repealed, but its own note leaves part of it in force, starts the repeal from an event it does not date, or says the repealing provision was struck down (data/state-repeal-reviews.json) | cites an act repealed in full | 9 | 9 |
 | repeal in doubt: Normattiva marks the cited provision as repealed, but its own note leaves part of it in force, starts the repeal from an event it does not date, or says the repealing provision was struck down (data/state-repeal-reviews.json) | cites a repealed article | 32 | 31 |
 | repeal in doubt: Normattiva marks the cited provision as repealed, but its own note leaves part of it in force, starts the repeal from an event it does not date, or says the repealing provision was struck down (data/state-repeal-reviews.json) | cites a repealed comma | 10 | 9 |
 | lapsed: mostly deliberate references within chains of reiterated decree-laws | cites a decree-law that lapsed unconverted | 176 | 140 |
-| probable: Normattiva's own data disagree with themselves | cites an act Normattiva lists as repealed but still serves as in force | 1,842 | 1,232 |
+| probable: Normattiva's own data disagree with themselves | cites an act Normattiva lists as repealed but still serves as in force | 1,323 | 854 |
 | unconfirmed: the article or comma is absent from Normattiva's text, but a reading did not confirm the reference is wrong (data/state-reviews.json) | cites an article the act never had | 1 | 1 |
 | unconfirmed: the article or comma is absent from Normattiva's text, but a reading did not confirm the reference is wrong (data/state-reviews.json) | cites a comma the article does not have | 110 | 87 |
 
-Of the 8,740 cured references, 6,345 are covered by the plain words of their redirect clause; for 2,395 the clause sets a condition, or can be read more narrowly, and that was not checked reference by reference (data/state-cures.json).
+Of the 8,817 cured references, 6,318 are covered by the plain words of their redirect clause; for 2,499 the clause sets a condition, or can be read more narrowly, and that was not checked reference by reference (data/state-cures.json).
 
 | Read in full | References read | Confirmed | Not confirmed |
 |---|--:|--:|--:|
 | cites an article the act never had | 32 | 31 | 1 |
-| cites a comma the article does not have | 311 | 201 | 110 |
+| cites a comma the article does not have | 310 | 200 | 110 |
 
 Of the confirmed references 9 sit in a spent or expired provision and 34 are redirected by a clause of the law: they are reported apart, not as faults.
 
-Dates (tools/state/dates.py): 322 of the 19,791 faults whose target names an article have a reading (data/state-dates.jsonl): 254 asked Normattiva's article pages, and 223 of them have the day the cited provision ended; 68 asked no page, and say why. 29 more readings are of references reported apart. 628 of the 19,791 name an article the tools placed in no text of its act: 457 `annexed`, 61 `ambiguous`, 59 `unknown`, 51 `missing` (see "Dates").
+Dates (tools/state/dates.py): 320 of the 20,081 faults whose target names an article have a reading (data/state-dates.jsonl): 254 asked Normattiva's article pages, and 223 of them have the day the cited provision ended; 66 asked no page, and say why. 29 more readings are of references reported apart. 630 of the 20,081 name an article the tools placed in no text of its act: 459 `annexed`, 61 `ambiguous`, 59 `unknown`, 51 `missing` (see "Dates").
 
-2,108 references are timed by the day a reading says the cited text ended, not by the date of the act today's note names: every reference to a provision takes the day a reading of one of them gives. 64 of them have no timing all the same: their words were put in by a later act, or the text has no note of a repeal. In 165 that day comes before the note's date: an earlier repeal, or one with effect from an earlier day. 4 of these were born broken, which the note's date does not show: the text was gone when the citing act was made.
+2,642 references are timed by the day a reading says the cited text ended, not by the date of the act today's note names: every reference to a provision takes the day a reading of one of them gives. 82 of them have no timing all the same: their words were put in by a later act, or the text has no note of a repeal. In 165 that day comes before the note's date: an earlier repeal, or one with effect from an earlier day. 4 of these were born broken, which the note's date does not show: the text was gone when the citing act was made.
 
 | Text fault | Occurrences | Acts |
 |---|--:|--:|
-| impossible date | 61 | 59 |
-| deadline already passed on the day the words were published | 63 | 49 |
+| impossible date | 60 | 58 |
+| deadline already passed on the day the words were published | 62 | 48 |
 | word written twice | 440 | 360 |
 | group of words written twice | 244 | 205 |
 
 | Citation of an act by type, date and number | Citations | Citing acts | Identities cited |
 |---|--:|--:|--:|
-| the date is wrong: no act has that date and number, and the one act held under that number and year has another day or month | 3,801 | 2,694 | 2,661 |
+| the date is wrong: no act has that date and number, and the one act held under that number and year has another day or month | 3,797 | 2,690 | 2,658 |
 | there is no such act: the number is beyond the last of its year, or no act of that type was numbered in that year | 215 | 205 | 194 |
 
 Of the citations of an act that does not exist, 133 have a number beyond the last of its year and 82 a year without acts of that type. For 168 the index holds one act that the words seem to mean: the same type and date and a number one digit away, or the same number and day in a year one digit away or at most ten years off.
 
-Of the wrong dates, 1,057 name another type than the act held there, too. For 400 the index holds one act of the cited type made on the cited day under another number, so the number may be what is wrong; for 603, one with the cited number and day in a year at most ten years off. Checked: 458,609 citations by type, date and number. Set aside, not counted: 2,548 name the date and number of an act of another type; 2,049 are written in capitals (the titles that lists of acts to repeal quote); 48 have a number whose digits run on past those read ("n. 1.350", "n. 24-10"); 264 name a number and year under which Normattiva holds no act, which alone does not show that there is none (an act of the States before 1861, a number Normattiva's exports lack, a year held in part, a decree of the Italian Social Republic, the number of a ministry's register); 178 name a year in which the collection had two series of numbers, or its supplementary series; and 25 name a decree of the President of the Council, or a "decreto presidenziale", under a number the collection gives an act of another type (the Presidency numbers its internal decrees apart).
+Of the wrong dates, 1,057 name another type than the act held there, too. For 400 the index holds one act of the cited type made on the cited day under another number, so the number may be what is wrong; for 603, one with the cited number and day in a year at most ten years off. Checked: 458,122 citations by type, date and number. Set aside, not counted: 2,547 name the date and number of an act of another type; 2,049 are written in capitals (the titles that lists of acts to repeal quote); 48 have a number whose digits run on past those read ("n. 1.350", "n. 24-10"); 264 name a number and year under which Normattiva holds no act, which alone does not show that there is none (an act of the States before 1861, a number Normattiva's exports lack, a year held in part, a decree of the Italian Social Republic, the number of a ministry's register); 178 name a year in which the collection had two series of numbers, or its supplementary series; and 25 name a decree of the President of the Council, or a "decreto presidenziale", under a number the collection gives an act of another type (the Presidency numbers its internal decrees apart).
 
 | Sample | Population (distinct references / groups) | Read | Confirmed | Wilson 95% lower bound |
 |---|--:|--:|--:|--:|
-| fault:act-repealed | 20,052 / 9,872 | 40 | 37 | 0.801 |
-| fault:article-repealed | 6,174 / 3,167 | 40 | 40 | 0.912 |
-| fault:comma-repealed | 1,048 / 544 | 40 | 39 | 0.871 |
-| text:date | 61 / 61 | 60 | 60 | 0.940 |
-| text:deadline | 63 / 62 | 62 | 62 | 0.942 |
+| fault:act-repealed | 20,366 / 9,980 | 40 | 37 | 0.801 |
+| fault:article-repealed | 6,292 / 3,218 | 40 | 40 | 0.912 |
+| fault:comma-repealed | 1,040 / 541 | 40 | 39 | 0.871 |
+| text:date | 60 / 60 | 60 | 60 | 0.940 |
+| text:deadline | 62 / 61 | 61 | 61 | 0.941 |
 | text:repeat | 419 / 411 | 60 | 60 | 0.940 |
 | text:repeat-group | 234 / 229 | 229 | 224 | 0.950 |
-| citedate:date | 3,706 / 2,661 | 60 | 59 | 0.911 |
+| citedate:date | 3,702 / 2,658 | 60 | 59 | 0.911 |
 | citedate:no act | 214 / 194 | 194 | 176 | 0.858 |
-| cured:act-repealed | 6,883 / 2,076 | 20 | 16 | 0.584 |
-| cured:article-repealed | 1,480 / 634 | 20 | 17 | 0.640 |
-| expired:act-repealed | 3,234 / 637 | 40 | 39 | 0.871 |
-| expired:article-repealed | 233 / 162 | 40 | 38 | 0.835 |
-| expired:comma-repealed | 28 / 27 | 27 | 23 | 0.675 |
+| cured:act-repealed | 6,856 / 2,072 | 20 | 16 | 0.584 |
+| cured:article-repealed | 1,582 / 661 | 20 | 16 | 0.584 |
+| expired:act-repealed | 3,238 / 640 | 40 | 39 | 0.871 |
+| expired:article-repealed | 242 / 170 | 40 | 38 | 0.835 |
+| expired:comma-repealed | 29 / 28 | 28 | 24 | 0.685 |
 | lapsed:act-lapsed | 175 / 135 | 30 | 6 | 0.095 |
-| probable:act-repeal-listed | 1,814 / 600 | 20 | 17 | 0.640 |
+| probable:act-repeal-listed | 1,309 / 402 | 20 | 20 | 0.839 |
 | repeal in doubt:act-repealed | 9 / 1 | 1 | 1 | 0.207 |
 | repeal in doubt:article-repealed | 32 / 18 | 18 | 18 | 0.824 |
 | repeal in doubt:comma-repealed | 9 / 5 | 5 | 5 | 0.566 |
-| spent:act-repealed | 2,619 / 672 | 40 | 36 | 0.769 |
-| spent:article-repealed | 902 / 146 | 40 | 34 | 0.709 |
+| spent:act-repealed | 2,656 / 682 | 40 | 36 | 0.769 |
+| spent:article-repealed | 905 / 149 | 40 | 34 | 0.709 |
 | spent:comma-repealed | 45 / 36 | 20 | 14 | 0.481 |
-| expired, held out (the groups none of whose rows was read before) | 1,197 / 633 | 30 | 30 | 0.886 |
+| expired, held out (the groups none of whose rows was read before) | 1,206 / 640 | 30 | 30 | 0.886 |
 
-Read in an earlier round and no longer in a sample, as a change of the rules took the row out of the tier or out of the sample (kept in results/state/verdicts.json under "read_before"): citedate:date 3 (3 confirmed); citedate:no act 1 (1 confirmed); cured:act-repealed 7 (4 confirmed, 3 uncertain); cured:article-repealed 6 (3 confirmed, 3 uncertain); expired:act-repealed 9 (9 confirmed); expired:article-repealed 17 (15 confirmed, 2 false positives); expired:comma-repealed 8 (3 confirmed, 2 false positives, 3 uncertain); fault:act-repealed 11 (11 confirmed); fault:article-repealed 14 (14 confirmed); fault:comma-repealed 10 (9 confirmed, 1 false positive); lapsed:act-lapsed 2 (1 confirmed, 1 false positive); probable:act-repeal-listed 11 (10 confirmed, 1 uncertain); repeal in doubt:act-repealed 1 (1 confirmed); spent:act-repealed 5 (5 confirmed); spent:article-repealed 6 (6 confirmed); spent:comma-repealed 2 (2 confirmed); text:deadline 1 (1 confirmed); text:repeat 4 (4 confirmed). Read in an earlier held-out round of the expired tier, drawn again with a new seed: 35 (34 confirmed, 1 uncertain).
+Read in an earlier round and no longer in a sample, as a change of the rules took the row out of the tier or out of the sample (kept in results/state/verdicts.json under "read_before"): citedate:date 3 (3 confirmed); citedate:no act 1 (1 confirmed); cured:act-repealed 7 (4 confirmed, 3 uncertain); cured:article-repealed 8 (5 confirmed, 3 uncertain); expired:act-repealed 10 (10 confirmed); expired:article-repealed 19 (17 confirmed, 2 false positives); expired:comma-repealed 8 (3 confirmed, 2 false positives, 3 uncertain); fault:act-repealed 11 (11 confirmed); fault:article-repealed 14 (14 confirmed); fault:comma-repealed 11 (10 confirmed, 1 false positive); lapsed:act-lapsed 2 (1 confirmed, 1 false positive); probable:act-repeal-listed 17 (13 confirmed, 4 uncertain); repeal in doubt:act-repealed 1 (1 confirmed); spent:act-repealed 5 (5 confirmed); spent:article-repealed 6 (6 confirmed); spent:comma-repealed 2 (2 confirmed); text:date 1 (1 confirmed); text:deadline 2 (2 confirmed); text:repeat 4 (4 confirmed). Read in an earlier held-out round of the expired tier, drawn again with a new seed: 36 (35 confirmed, 1 uncertain).
 
 | Stage | Wall time |
 |---|--:|
@@ -187,8 +189,9 @@ doubt"). *Lapsed*: the cited act is a decree-law that
 lapsed unconverted; most such references are deliberate (a reiterated decree naming its predecessor,
 a law saving the effects of lapsed decrees), and the sample shows how many are not. *Probable*:
 Normattiva lists the cited act as repealed in full but still serves a text in force (a deferred
-repeal), so the reference may still be good. *Unconfirmed*: the cited article or comma is absent
-from Normattiva's text of the act. An absent provision is as often a feature of that text as a slip
+repeal), so the reference may still be good. Where Claude read what ends the act, the reference is
+judged like any other (see "Acts listed as repealed, with a text still served"). *Unconfirmed*: the
+cited article or comma is absent from Normattiva's text of the act. An absent provision is as often a feature of that text as a slip
 in the law, so these two results are read in full, not sampled: every such reference is in
 [`data/state-reviews.json`](../data/state-reviews.json) with its reading, and only the confirmed
 ones count as faults, unless a clause redirects them. A reference no one has read yet stays
@@ -263,6 +266,35 @@ them out of the fault tier and none of its 93 confirmed ones. 62 of its 89 spent
 the four rules as written do not catch them. Like the spent tier, this is a rule on words, checked by
 sample (see "How the samples were read"). The tier came after that sample was read: before it this
 page counted 25,783 faults, and 2,965 of those are now expired.
+
+**Repeals put off to a later day.** A law can order a repeal without saying the day: "Dal primo giorno del
+sesto mese successivo alla data di entrata in vigore del regolamento di cui all'articolo 17, comma 13, sono
+abrogati: [...] b) la legge 26 febbraio 1987, n. 49". Normattiva writes the clause in a note under the text
+and goes on serving the text as in force after the regolamento is made. Claude (AI) read such clauses, looked
+for the act each one waits for, and recorded the day in
+[`data/state-put-off-repeals.json`](../data/state-put-off-repeals.json), with the words of the clause and the
+page that gives the day. The tools then treat the text as they treat any repealed one
+([`tools/state/putoff.py`](../tools/state/putoff.py)): a reference to it is judged as such, and the
+references that the repealed text itself makes are no longer read. In the results the note of such a text ends with the name
+of that file. The day, and not the date of the act that orders the repeal, says whether a reference was born
+broken. The same file lists the clauses read and not applied, with the reason: the day has not come, no page
+read gives it, or the clause was itself repealed first. `python3 -I tools/state/putoff.py` lists the
+clauses nobody has read yet: 265 at the last run, many of which end only some words or some cases.
+
+**Acts listed as repealed, with a text still served.** Normattiva publishes the original text of the acts it
+holds repealed in full. Some of the acts in that list are served among the acts in force too, so its data
+disagree with themselves, and a reference to them is only "probable". The references judged here name 49 such
+acts, and Claude (AI) looked for the clause that ends each one. Seven had ended. In five of them Normattiva marks
+nearly every article as repealed, as in the text on cultural heritage of 1999 (d.lgs. 490/1999), which article 184
+of the code of 2004 repealed. A note under the text of the rules on vocational schools of 2010 (d.P.R. 87/2010) says
+that they are repealed from the school year 2022/2023. Nothing in the text of the decree on air navigation of
+1923 (r.d. 2207/1923) says that article 1329 of the code of navigation repealed it. All seven are now treated as
+repealed from the day of the clause. 22 are in force: no act in the data orders the repeal of the whole act, or
+the decree it waits for has not been made. The other 20 end when the new tax codes and the reform on disability
+take effect, on 1 January 2027 (one, on materials for drinking water, on 31 December 2026): the texts read here
+are of early December 2026, and the references to these acts stay "probable", with the result `act-repeal-listed`
+in [`results/citations/`](../results/citations/). The readings of the other 29 are in the same file, under "listed"
+and "left".
 
 **Repeals in doubt.** Normattiva's stub says "abrogato", but its own update note says the repeal is
 not whole or not yet sure. The rule is the one used for the Regions ([regions.md](regions.md)), and
@@ -1013,14 +1045,14 @@ Sample: 200 of the 25,783 references of the fault tier at commit 2105361, seed 2
 
 The rows are shared among the results in proportion to their size, rounded. Weighting each result by its own size instead gives 11,940 confirmed, 4,966 of them in a rule still applied (the 25 that cite an article the act never had drew no row and are left out).
 
-Since the draw, rules that set more rows apart (the expired tier) have taken 32 of the 200 rows out of the fault tier: 27 false positive (spent), 3 false positive (enacting formula), 1 doubtful (spent?), 1 false positive (descriptive); none of them confirmed. 2 more rows are no longer among the findings, as the tools no longer report them: 1 confirmed (obsolete), 1 false positive (misread). Those rules were written from the readings of this sample, so the rows they took out are not independent of it (16.0% of the sample), and the share among the 166 rows left would flatter the result. The count is therefore estimated over the 25,783 the sample was drawn from, from the confirmed rows still in the fault tier, and set against the 28,369 references the tier holds now. Rows that entered the tier after the draw could not be drawn: they are in that total and not in the estimate, so the count and the share are on the low side.
+Since the draw, rules that set more rows apart (the expired tier) have taken 32 of the 200 rows out of the fault tier: 27 false positive (spent), 3 false positive (enacting formula), 1 doubtful (spent?), 1 false positive (descriptive); none of them confirmed. 3 more rows are no longer among the findings, as the tools no longer report them: 2 confirmed (obsolete), 1 false positive (misread). Those rules were written from the readings of this sample, so the rows they took out are not independent of it (16.0% of the sample), and the share among the 165 rows left would flatter the result. The count is therefore estimated over the 25,783 the sample was drawn from, from the confirmed rows still in the fault tier, and set against the 28,807 references the tier holds now. Rows that entered the tier after the draw could not be drawn: they are in that total and not in the estimate, so the count and the share are on the low side.
 
-| Fault tier now | Rows | Implied (95% interval) | Share of the 28,369 |
+| Fault tier now | Rows | Implied (95% interval) | Share of the 28,807 |
 |---|--:|--:|--:|
-| **confirmed** | 92 | 11,860 (10,115-13,644) | 41.8% (35.7%-48.1%) |
-| of which in a rule still applied | 39 | 5,028 (3,766-6,586) | 17.7% (13.3%-23.2%) |
+| **confirmed** | 91 | 11,731 (9,990-13,516) | 40.7% (34.7%-46.9%) |
+| of which in a rule still applied | 39 | 5,028 (3,766-6,586) | 17.5% (13.1%-22.9%) |
 
-Weighting each result by its own size gives 11,812 confirmed, 4,966 of them in a rule still applied (the 25 that cite an article the act never had drew no row and are left out).
+Weighting each result by its own size gives 11,683 confirmed, 4,966 of them in a rule still applied (the 25 that cite an article the act never had drew no row and are left out).
 
 The checks the tools make (the citing words in force, the cited provision repealed or absent, no redirect clause, the reference read right and not an enacting formula or a description) hold in 187 of 200 rows (93.5%, 89.2%-96.2%).
 

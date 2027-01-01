@@ -362,3 +362,20 @@ def test_an_article_amended_by_this_law_is_of_another_law(words, last):
     ". Come modificato dalla presente legge, il termine scade"])
 def test_an_article_of_this_law_stays_its_own(words, last):
     assert last(f"Si applica l'articolo 21{words} in quanto compatibile.") not in (NONE, None)
+
+
+# --- an article in a bracket that closes before the act is not of that act ---
+
+@pytest.mark.parametrize("bracket", [
+    # l.r. Puglia 25/2012, art. 15: the bracket is the title of article 27, and tells where that article came from
+    "Vigilanza - legge 7 agosto 1990, n. 241, art. 4; decreto legislativo 31 marzo 1998, n. 114, articoli 20 e 21",
+    "Contributo di costruzione - Legge 7 agosto 1990, n. 241, art. 21"])
+def test_an_article_in_a_bracket_is_not_of_the_act_after_it(bracket, last):
+    assert last(f"La vigilanza compete ai Comuni, ai sensi dell'articolo 27 ({bracket}) del decreto legislativo 3 aprile 2006, n. 152.") == NONE
+
+
+@pytest.mark.parametrize("words", [
+    "(in attuazione della legge 23 agosto 1988, n. 400 e dell'articolo 21, comma 1, lettera a) della legge 7 agosto 1990, n. 241)",
+    "(di cui all'articolo 21) della legge 7 agosto 1990, n. 241", "e all'articolo 21) della legge 7 agosto 1990, n. 241"])
+def test_a_bracket_that_belongs_to_the_number_changes_nothing(words, last):
+    assert last(f"I contributi previsti {words} sono concessi.") == L241

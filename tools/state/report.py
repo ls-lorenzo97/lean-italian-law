@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import findings as F  # noqa: E402
+import putoff  # noqa: E402
 import sample as S  # noqa: E402
 RESULTS = os.path.join(ROOT, "results", "state")
 DOC = os.path.join(ROOT, "docs", "state.md")
@@ -101,7 +102,7 @@ def deferred(rows: list) -> str:
     """One sentence on the faults whose repeal is dated before the citing act: a repeal can
     take effect after it is enacted, so these are dated by a reading (tools/state/vigenza.py)."""
     rs = [r for r in rows if r["tier"] == "fault" and r["result"] in REPEALS and r["repeal_date"]
-          and r["citing"].split(":")[-1].split(";")[0] > r["repeal_date"]]
+          and r["citing"].split(":")[-1].split(";")[0] > r["repeal_date"] and not putoff.day_of(r.get("detail"))]
     if not rs:
         return ""
     by = {k: sum(1 for r in rs if r["timing"] == k) for k in ("born broken", "broken later", "")}
@@ -112,6 +113,21 @@ def deferred(rows: list) -> str:
             f"text in force on the citing act's date (data/state-vigenza.json), {be(by['born broken'], 'was', 'were')} "
             f"already out of force (born broken), {be(by['broken later'], 'was', 'were')} still in force (the repeal "
             f"took effect later: broken later) and {be(by[''], 'is', 'are')} left without a timing.")
+
+
+def put_off(rows: list) -> str:
+    """What the page says of the faults that rest on a clause read (tools/state/putoff.py)."""
+    ours = [r.get("target") for r in rows if r["tier"] == "fault" and putoff.day_of(r.get("detail"))]
+    listed = sum(map({e["act"] for e in putoff.read().get("listed", ())}.__contains__, ours))
+    n, out = len(ours) - listed, []
+    if n:
+        out.append(f"{fmt(n)} of the faults cite{'s' if n == 1 else ''} a text that Normattiva still serves as in force, though the day a "
+                   f"clause put its repeal off to has come: the clause and the day are in {putoff.NAME}, read by Claude (AI).")
+    if listed:
+        out.append(f"{fmt(listed)} {'more' if n else 'of the faults'} cite{'s' if listed == 1 else ''} an act that Normattiva lists as "
+                   f"repealed and still serves as in force: the clause that ended it is in "
+                   + ("the same file." if n else f"{putoff.NAME}, read by Claude (AI)."))
+    return " ".join(out)
 
 
 def cured_readings(rows: list, cures: dict) -> str:
@@ -292,6 +308,9 @@ def block() -> str:
     if deferred(rows):
         out.append("")
         out.append(deferred(rows))
+    if put_off(rows):
+        out.append("")
+        out.append(put_off(rows))
     out.append("")
     out.append("Reported apart, not in the headline:")
     out.append("")

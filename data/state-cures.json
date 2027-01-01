@@ -1989,6 +1989,117 @@
    "why": "the reference itself says which article took the place of art. 17; art. 76 of the consolidated text of d.lgs. 76/1990 repeats it",
    "clause_comma": "2",
    "words": "Le disposizioni dell'articolo 17 del decreto-legge 30 dicembre 1982, n. 953, come sostituite da quelle contenute nell'articolo 5 del nuovo testo del decreto stesso risultante dalle modificazioni introdotte con la legge di conversione 28 febbraio 1983, n. 53, devono intendersi non applicabili nei confronti dei soggetti interessati [...]"
+  },
+  {
+   "target": "decreto.legislativo:1994-08-08;490",
+   "clause": [
+    "decreto.legislativo:2011-09-06;159",
+    "art_116"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "clause_comma": "4",
+   "words": "Dalla data di entrata in vigore delle disposizioni del libro II, capi I, II, III e IV, i richiami agli articoli ((...)) 4 e 5-bis del decreto legislativo 8 agosto 1994, n. 490 nonche' quelli alle disposizioni contenute nel decreto del Presidente della Repubblica 3 giugno 1998, n. 252 e nel decreto del Presidente della Repubblica 2 agosto 2010, n. 150, ovunque presenti, si intendono riferiti alle corrispondenti disposizioni contenute nel presente decreto."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:1998-06-03;252",
+   "clause": [
+    "decreto.legislativo:2011-09-06;159",
+    "art_116"
+   ],
+   "covers": "all",
+   "clause_comma": "4",
+   "words": "Dalla data di entrata in vigore delle disposizioni del libro II, capi I, II, III e IV, i richiami agli articoli ((...)) 4 e 5-bis del decreto legislativo 8 agosto 1994, n. 490 nonche' quelli alle disposizioni contenute nel decreto del Presidente della Repubblica 3 giugno 1998, n. 252 e nel decreto del Presidente della Repubblica 2 agosto 2010, n. 150, ovunque presenti, si intendono riferiti alle corrispondenti disposizioni contenute nel presente decreto."
+  },
+  {
+   "target": "decreto.del.presidente.della.repubblica:2010-08-02;150",
+   "clause": [
+    "decreto.legislativo:2011-09-06;159",
+    "art_116"
+   ],
+   "covers": "all",
+   "clause_comma": "4",
+   "words": "Dalla data di entrata in vigore delle disposizioni del libro II, capi I, II, III e IV, i richiami agli articoli ((...)) 4 e 5-bis del decreto legislativo 8 agosto 1994, n. 490 nonche' quelli alle disposizioni contenute nel decreto del Presidente della Repubblica 3 giugno 1998, n. 252 e nel decreto del Presidente della Repubblica 2 agosto 2010, n. 150, ovunque presenti, si intendono riferiti alle corrispondenti disposizioni contenute nel presente decreto."
+  },
+  {
+   "target": "decreto.legislativo:1992-12-30;502",
+   "clause": [
+    "decreto.legislativo:2016-08-04;171",
+    "art_9"
+   ],
+   "covers": "all",
+   "articles": [
+    [
+     3,
+     2
+    ]
+   ],
+   "repealed_by": "decreto.legislativo:2016-08-04;171",
+   "added": true,
+   "clause_comma": "1",
+   "words": "Tutti i riferimenti normativi ai commi abrogati dell'articolo 3-bis devono, conseguentemente, intendersi come riferimenti alle disposizioni del presente decreto."
+  },
+  {
+   "target": "decreto.legislativo:1997-12-04;460",
+   "clause": [
+    "decreto.legislativo:2017-07-03;117",
+    "art_89"
+   ],
+   "covers": "uncertain",
+   "repealed_by": "decreto.legislativo:2017-07-03;117",
+   "added": true,
+   "why": "the clause reads the provisions on ONLUS as provisions on the non-commercial bodies of the Third Sector, only as far as they are compatible with that decree",
+   "clause_comma": "7",
+   "words": "Si intendono riferite agli enti non commerciali del Terzo settore di cui all'articolo 82, comma 1, le disposizioni normative vigenti riferite alle ONLUS in quanto compatibili con le disposizioni del presente decreto."
+  },
+  {
+   "target": "decreto.legislativo:2005-05-30;140",
+   "clause": [
+    "decreto.legislativo:2015-08-18;142",
+    "art_28"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     5,
+     0
+    ]
+   ],
+   "citing": [
+    "decreto.legislativo:2005-05-30;140"
+   ],
+   "clause_comma": "1",
+   "words": "Il riferimento all'articolo 5, commi 2 e 7, del decreto legislativo 30 maggio 2005, n. 140, contenuto nell'articolo 13, comma 1, del medesimo decreto legislativo, deve intendersi sostituito dal riferimento all'articolo 14, commi 1 e 4, del presente decreto."
+  },
+  {
+   "target": "decreto.legislativo:2005-05-30;140",
+   "clause": [
+    "decreto.legislativo:2015-08-18;142",
+    "art_28"
+   ],
+   "covers": "all",
+   "added": true,
+   "articles": [
+    [
+     6,
+     0
+    ]
+   ],
+   "citing": [
+    "decreto.legislativo:2005-05-30;140"
+   ],
+   "clause_comma": "2",
+   "words": "Il riferimento all'articolo 6, comma 4, del decreto legislativo 30 maggio 2005, n. 140, contenuto nell'articolo 13, comma 2, del medesimo decreto legislativo, deve intendersi sostituito dal riferimento all'articolo 15, comma 3, del presente decreto."
   }
  ],
  "general": [

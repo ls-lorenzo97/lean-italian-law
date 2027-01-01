@@ -30,6 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import index as ixm  # noqa: E402
+import putoff  # noqa: E402
 from refs import _TREATY_ACT  # noqa: E402
 from commi import amends_other_text  # noqa: E402
 from textchecks import (_SMALL, _TABLE, REDUPLICATIONS, blank_old_words, date_valid, find_dates, find_deadlines, find_groups,  # noqa: E402
@@ -291,7 +292,7 @@ def process(job) -> tuple:
     stats = {}
     with gzip.open(path, "rt", encoding="utf-8") as f, gzip.open(out + ".tmp", "wt", encoding="utf-8") as o:
         for line in f:
-            act = json.loads(line)
+            act = putoff.marked(json.loads(line))
             key = act.get("key")
             a = IX["acts"].get(key) if key else None
             if a is None or a.status not in ("live", "repeal-listed") or IX.get("src", {}).get(key, win) != win:

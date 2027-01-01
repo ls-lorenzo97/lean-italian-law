@@ -13,7 +13,8 @@ and writes data/model/state/index.pkl:
             "lapsed" (a decree-law that was not converted: "DECRETO DECADUTO",
             "DECRETO-LEGGE NON CONVERTITO"); or "repeal-listed" (Normattiva
             lists it as repealed in full but still serves a text in force: a
-            deferred repeal or one with saved provisions)
+            deferred repeal or one with saved provisions; not an act someone
+            read, see putoff.py)
     parts   [(name, {desig: (repealed, {comma desig: repealed}, stub note,
             {comma desig: stub note})}, n_articles, n_unreadable)]
             the body first (name ""), then each attachment with articles
@@ -40,6 +41,7 @@ from typing import NamedTuple
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 from desig import COMMA_NUM, parse_comma, parse_desig  # noqa: E402
+import putoff  # noqa: E402
 from parse import STUB, _in_capitals  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -290,9 +292,10 @@ def main() -> None:
     amended = {}
     src = {}  # key -> the window it is read from: a yearly export first, a collection only for what it lacks
     o3_keys = set(o3)
+    listed = o3_keys - putoff.settled()
     for path in sorted(glob.glob(os.path.join(MODEL, "V", "*.jsonl.gz"))):
         for line in gzip.open(path, "rt", encoding="utf-8"):
-            a = json.loads(line)
+            a = putoff.marked(json.loads(line))
             if not a.get("key"):
                 errors += 1
                 continue
@@ -302,7 +305,7 @@ def main() -> None:
             for k, *place in amendments(a):
                 first, last = amended.setdefault(k, {}).get(tuple(place), (a["date"], a["date"]))
                 amended[k][tuple(place)] = min(first, a["date"]), max(last, a["date"])
-            status, note = status_of(a, o3_keys)
+            status, note = status_of(a, listed)
             parts = parts_of(a)
             if status in ("repealed", "lapsed") and a["key"] in o3:
                 # the original text knows every article, also those the stub list lacks

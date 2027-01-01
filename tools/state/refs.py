@@ -73,6 +73,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import cite  # noqa: E402
 import index as ixm  # noqa: E402
+import putoff  # noqa: E402
 import refkey  # noqa: E402
 import shortnames  # noqa: E402
 import spellings  # noqa: E402
@@ -1015,6 +1016,16 @@ _BY_THIS_ACT = re.compile(
     r"(?:da[il]?|dalla|dallo|dalle|dagli|dall['\u2019]|con)\s*(?:[^.;:]{0,60}?\bpresent[ei]\b|precedent[ei]\s+(?:articol|comm)[oi]\b)", re.I)
 
 
+def _bracket_closes(t: str, pos: int, gap: str) -> bool:
+    """Whether the gap after an article closes a bracket that opened before it and that names an act: "l'articolo 27 (Vigilanza - legge
+    n. 47, art. 4) del d.P.R. n. 380". A bracket after a letter or a number is its own: "lettera a) della legge"."""
+    at = re.search(r"[()]", gap)
+    if not at or at[0] == "(" or re.search(r"\b(?:lett(?:er[ae]|\.)|n\.|numer[oi])\s*\w+\s*$|\b[a-z]{1,2}\s*$", t[:pos + at.start()][-30:], re.I):
+        return False
+    opened = t.rfind("(", max(0, pos - 300), pos)
+    return opened >= 0 and ")" not in t[opened:pos] and bool(_ACT.search(t, opened, pos))
+
+
 def target_after(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
     """The act a citation ending at pos belongs to: (key, how, gap, where the words that name the act stand)."""
     window = cite._window(t, pos)
@@ -1030,6 +1041,8 @@ def target_after(t: str, pos: int, tags: list, ctx: Ctx, ci: int):
         found = act_at(t, w, tags, ctx, ci)
         if found:
             key, how, end = found
+            if _bracket_closes(t, pos, gap):
+                return UNRES, ("chain", how), gap, None
             if _NOT_OF.match(t, w):
                 # "dell'art. 30, comma 2, nonche' alla legge 7 agosto 1990, n. 253", "dall'articolo 193-bis
                 # e dal decreto legislativo n. 197": an article belongs to an act after it only through
@@ -2544,7 +2557,7 @@ def process(job) -> tuple:
             gzip.open(out.replace(".jsonl.gz", ".findings.jsonl.gz") + ".tmp", "wt", encoding="utf-8") as o_f, \
             gzip.open(out.replace(".jsonl.gz", ".redirects.jsonl.gz") + ".tmp", "wt", encoding="utf-8") as o_r:
         for line in f:
-            act = json.loads(line)
+            act = putoff.marked(json.loads(line))
             key = act.get("key")
             if not key:
                 continue

@@ -3673,6 +3673,32 @@
    "version": "2007-12-29"
   },
   {
+   "target": "decreto.legislativo:1999-10-29;490",
+   "d": [
+    30,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2004-02-24",
+   "in_force": true,
+   "version": "2000-01-11"
+  },
+  {
+   "target": "decreto.legislativo:1999-10-29;490",
+   "d": [
+    164,
+    0,
+    0,
+    0
+   ],
+   "comma": null,
+   "date": "2004-12-15",
+   "in_force": false,
+   "version": "2000-01-11"
+  },
+  {
    "target": "decreto.legislativo:2001-04-17;239",
    "d": null,
    "comma": null,

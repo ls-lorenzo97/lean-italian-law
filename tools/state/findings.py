@@ -96,6 +96,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import index as ixm  # noqa: E402
+import putoff  # noqa: E402
 import refs  # noqa: E402
 from desig import show_comma  # noqa: E402
 
@@ -330,7 +331,10 @@ def ended_of(f: dict, dates: dict, days: dict):
     """The day the provision a finding names ended, or None: its reading's or, where that gives none or there is none,
     that of another reference to the same provision (days: ended_days). Not another's for a finding whose article the
     tools placed in no text: its key does not say which article it is. And not from an article to its commi, or back:
-    Normattiva marks a whole article as repealed where one of its commi was (l. 5 agosto 1978, n. 468, art. 17)."""
+    Normattiva marks a whole article as repealed where one of its commi was (l. 5 agosto 1978, n. 468, art. 17).
+    A repeal put off to a day that someone read (tools/state/putoff.py) has the day in its line."""
+    if putoff.day_of(f.get("detail")):
+        return putoff.day_of(f["detail"])
     if not datable(f):
         return None
     placed = f.get("target_part") not in (None, "")

@@ -23,7 +23,7 @@ index,act,status,note
 21,decreto.del.presidente.del.consiglio.dei.ministri:1999-01-25;11,live,
 22,decreto.del.presidente.del.consiglio.dei.ministri:1999-03-13;117,repealed,"PROVVEDIMENTO ABROGATO DAL D.P.R. 5 OTTOBRE 2010, N. 207"
 23,decreto.del.presidente.del.consiglio.dei.ministri:1999-04-16;215,live,
-24,decreto.del.presidente.del.consiglio.dei.ministri:1999-05-07;221,live,
+24,decreto.del.presidente.del.consiglio.dei.ministri:1999-05-07;221,repealed,"PROVVEDIMENTO ABROGATO DAL D.P.C.M. 5 DICEMBRE 2013, N. 159, DAL 1 GENNAIO 2015 [data/state-put-off-repeals.json]"
 25,decreto.del.presidente.del.consiglio.dei.ministri:1999-08-05;320,live,
 26,decreto.del.presidente.del.consiglio.dei.ministri:2000-03-09;152,live,
 27,decreto.del.presidente.del.consiglio.dei.ministri:2000-12-14;446,live,
@@ -467,7 +467,7 @@ index,act,status,note
 465,decreto.del.presidente.della.repubblica:1991-05-27;395,live,
 466,decreto.del.presidente.della.repubblica:1991-07-03;200,live,
 467,decreto.del.presidente.della.repubblica:1991-11-08;435,live,
-468,decreto.del.presidente.della.repubblica:1991-12-06;447,live,
+468,decreto.del.presidente.della.repubblica:1991-12-06;447,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 28 DICEMBRE 2006, N. 300, DAL 27 MARZO 2008 [data/state-put-off-repeals.json]"
 469,decreto.del.presidente.della.repubblica:1992-02-14;218,live,
 470,decreto.del.presidente.della.repubblica:1992-03-01;229,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 18 SETTEMBRE 2006, N. 274"
 471,decreto.del.presidente.della.repubblica:1992-03-13;261,live,
@@ -546,7 +546,7 @@ index,act,status,note
 544,decreto.del.presidente.della.repubblica:1998-03-23;139,live,
 545,decreto.del.presidente.della.repubblica:1998-03-31;501,live,
 546,decreto.del.presidente.della.repubblica:1998-05-13;218,live,
-547,decreto.del.presidente.della.repubblica:1998-06-03;252,live,
+547,decreto.del.presidente.della.repubblica:1998-06-03;252,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 6 SETTEMBRE 2011, N. 159, DAL 13 FEBBRAIO 2013 [data/state-put-off-repeals.json]"
 548,decreto.del.presidente.della.repubblica:1998-06-18;233,live,
 549,decreto.del.presidente.della.repubblica:1998-06-24;249,live,
 550,decreto.del.presidente.della.repubblica:1998-06-24;260,live,
@@ -589,7 +589,7 @@ index,act,status,note
 587,decreto.del.presidente.della.repubblica:2000-07-28;314,live,
 588,decreto.del.presidente.della.repubblica:2000-08-30;412,live,
 589,decreto.del.presidente.della.repubblica:2000-09-07;283,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 22 GENNAIO 2004, N. 42"
-590,decreto.del.presidente.della.repubblica:2000-09-08;299,repeal-listed,classe 3
+590,decreto.del.presidente.della.repubblica:2000-09-08;299,live,
 591,decreto.del.presidente.della.repubblica:2000-09-19;455,repealed,"PROVVEDIMENTO ABROGATO DAL D.P.R. 20 SETTEMBRE 2007, N. 187"
 592,decreto.del.presidente.della.repubblica:2000-09-29;367,live,
 593,decreto.del.presidente.della.repubblica:2000-10-10;333,live,
@@ -660,7 +660,7 @@ index,act,status,note
 658,decreto.del.presidente.della.repubblica:2008-01-09;23,live,
 659,decreto.del.presidente.della.repubblica:2008-10-03;196,live,
 660,decreto.del.presidente.della.repubblica:2009-03-20;89,live,
-661,decreto.del.presidente.della.repubblica:2009-04-02;59,live,
+661,decreto.del.presidente.della.repubblica:2009-04-02;59,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 19 AGOSTO 2005, N. 192, DAL 1 OTTOBRE 2015 [data/state-put-off-repeals.json]"
 662,decreto.del.presidente.della.repubblica:2009-06-22;122,live,
 663,decreto.del.presidente.della.repubblica:2009-07-30;189,live,
 664,decreto.del.presidente.della.repubblica:2010-03-15;88,live,
@@ -690,7 +690,7 @@ index,act,status,note
 688,decreto.del.presidente.della.repubblica:2013-03-28;80,live,
 689,decreto.del.presidente.della.repubblica:2013-04-16;62,live,
 690,decreto.del.presidente.della.repubblica:2013-04-16;70,live,
-691,decreto.del.presidente.della.repubblica:2013-04-16;74,repeal-listed,classe 3
+691,decreto.del.presidente.della.repubblica:2013-04-16;74,live,
 692,decreto.del.presidente.della.repubblica:2013-04-16;75,live,
 693,decreto.del.presidente.della.repubblica:2013-09-04;122,live,
 694,decreto.del.presidente.della.repubblica:2015-01-12;21,live,
@@ -1513,7 +1513,7 @@ index,act,status,note
 1511,decreto.legislativo:1994-05-02;319,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 9 NOVEMBRE 2007, N. 206"
 1512,decreto.legislativo:1994-06-30;479,live,
 1513,decreto.legislativo:1994-07-13;480,live,
-1514,decreto.legislativo:1994-08-08;490,live,
+1514,decreto.legislativo:1994-08-08;490,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 6 SETTEMBRE 2011, N. 159, DAL 13 FEBBRAIO 2013 [data/state-put-off-repeals.json]"
 1515,decreto.legislativo:1994-09-19;626,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 9 APRILE 2008, N. 81"
 1516,decreto.legislativo:1994-12-19;758,live,
 1517,decreto.legislativo:1995-02-25;77,live,
@@ -1584,7 +1584,7 @@ index,act,status,note
 1582,decreto.legislativo:1998-02-24;58,live,
 1583,decreto.legislativo:1998-02-27;62,live,
 1584,decreto.legislativo:1998-03-10;75,live,
-1585,decreto.legislativo:1998-03-31;109,live,
+1585,decreto.legislativo:1998-03-31;109,repealed,"PROVVEDIMENTO ABROGATO DAL D.P.C.M. 5 DICEMBRE 2013, N. 159, DAL 1 GENNAIO 2015 [data/state-put-off-repeals.json]"
 1586,decreto.legislativo:1998-03-31;112,live,
 1587,decreto.legislativo:1998-03-31;114,live,
 1588,decreto.legislativo:1998-03-31;123,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 27 NOVEMBRE 2025, N. 184"
@@ -1636,7 +1636,7 @@ index,act,status,note
 1634,decreto.legislativo:1999-07-08;270,live,
 1635,decreto.legislativo:1999-07-23;242,live,
 1636,decreto.legislativo:1999-07-23;296,live,
-1637,decreto.legislativo:1999-07-27;297,live,
+1637,decreto.legislativo:1999-07-27;297,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 22 GIUGNO 2012, N. 83, DAL 28 MAGGIO 2013 [data/state-put-off-repeals.json]"
 1638,decreto.legislativo:1999-07-30;281,live,
 1639,decreto.legislativo:1999-07-30;284,live,
 1640,decreto.legislativo:1999-07-30;286,live,
@@ -1660,7 +1660,7 @@ index,act,status,note
 1658,decreto.legislativo:1999-10-29;419,live,
 1659,decreto.legislativo:1999-10-29;443,live,
 1660,decreto.legislativo:1999-10-29;461,live,
-1661,decreto.legislativo:1999-10-29;490,repeal-listed,classe 3
+1661,decreto.legislativo:1999-10-29;490,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 22 GENNAIO 2004, N. 42, DAL 1 MAGGIO 2004 [data/state-put-off-repeals.json]"
 1662,decreto.legislativo:1999-11-11;463,live,
 1663,decreto.legislativo:1999-11-19;528,live,
 1664,decreto.legislativo:1999-12-21;517,live,
@@ -1803,7 +1803,7 @@ index,act,status,note
 1801,decreto.legislativo:2005-05-27;102,live,
 1802,decreto.legislativo:2005-05-27;117,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 5 AGOSTO 2022, N. 136"
 1803,decreto.legislativo:2005-05-30;128,live,
-1804,decreto.legislativo:2005-05-30;140,repeal-listed,classe 3
+1804,decreto.legislativo:2005-05-30;140,live,
 1805,decreto.legislativo:2005-06-20;122,live,
 1806,decreto.legislativo:2005-06-20;125,live,
 1807,decreto.legislativo:2005-06-20;126,live,
@@ -1826,7 +1826,7 @@ index,act,status,note
 1824,decreto.legislativo:2006-01-24;36,live,
 1825,decreto.legislativo:2006-02-02;30,live,
 1826,decreto.legislativo:2006-02-08;114,live,
-1827,decreto.legislativo:2006-02-22;128,repeal-listed,classe 3
+1827,decreto.legislativo:2006-02-22;128,live,
 1828,decreto.legislativo:2006-02-23;149,live,
 1829,decreto.legislativo:2006-03-08;139,live,
 1830,decreto.legislativo:2006-03-15;151,live,
@@ -1916,7 +1916,7 @@ index,act,status,note
 1914,decreto.legislativo:2010-04-29;75,live,
 1915,decreto.legislativo:2010-05-14;86,live,
 1916,decreto.legislativo:2010-05-28;85,live,
-1917,decreto.legislativo:2010-06-25;124,repeal-listed,classe 3
+1917,decreto.legislativo:2010-06-25;124,live,
 1918,decreto.legislativo:2010-06-29;128,live,
 1919,decreto.legislativo:2010-07-02;104,live,
 1920,decreto.legislativo:2010-08-13;131,live,
@@ -1969,7 +1969,7 @@ index,act,status,note
 1967,decreto.legislativo:2012-09-07;155,live,
 1968,decreto.legislativo:2012-09-07;156,live,
 1969,decreto.legislativo:2012-09-19;169,live,
-1970,decreto.legislativo:2012-09-28;178,repeal-listed,classe 3
+1970,decreto.legislativo:2012-09-28;178,live,
 1971,decreto.legislativo:2012-10-01;186,live,
 1972,decreto.legislativo:2012-11-09;192,live,
 1973,decreto.legislativo:2012-12-31;235,live,
@@ -2318,7 +2318,7 @@ index,act,status,note
 2316,decreto:2002-01-10;38,repealed,"PROVVEDIMENTO ABROGATO DAL DECRETO 18 MAGGIO 2026, N. 110"
 2317,decreto:2002-02-28;70,live,
 2318,decreto:2003-05-08;203,live,
-2319,decreto:2003-06-12;185,repeal-listed,classe 3
+2319,decreto:2003-06-12;185,live,
 2320,decreto:2003-06-30;221,live,
 2321,decreto:2003-12-01;389,live,
 2322,decreto:2004-10-22;270,live,
@@ -14021,7 +14021,7 @@ Ai sensi dell'art. 5, legge statutaria 19 giugno 2013, n. 3, le disposizioni di 
 13654,legge:1931-03-16;377,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 25 GIUGNO 2008, N. 112, CONVERTITO CON MODIFICAZIONI DALLA L. 6 AGOSTO 2008, N. 133"
 13655,legge:1931-06-01;886,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 15 MARZO 2010, N. 66"
 13656,legge:1931-06-15;889,live,
-13657,legge:1931-06-18;987,repeal-listed,classe 3
+13657,legge:1931-06-18;987,live,
 13658,legge:1931-12-03;1580,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 25 GIUGNO 2008, N. 112, CONVERTITO CON MODIFICAZIONI DALLA L. 6 AGOSTO 2008, N. 133"
 13659,legge:1931-12-31;1806,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 13 DICEMBRE 2010, N. 212"
 13660,legge:1933-01-05;30,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 13 DICEMBRE 2010, N. 212"
@@ -14137,7 +14137,7 @@ Ai sensi dell'art. 5, legge statutaria 19 giugno 2013, n. 3, le disposizioni di 
 13770,legge:1950-11-04;1069,repealed,"PROVVEDIMENTO ABROGATO DALLA L. 28 NOVEMBRE 1984, N. 851"
 13771,legge:1950-11-04;922,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 13 DICEMBRE 2010, N. 212"
 13772,legge:1951-02-03;165,repealed,"PROVVEDIMENTO ABROGATO DAL D.LGS. 13 DICEMBRE 2010, N. 212"
-13773,legge:1951-02-07;168,repeal-listed,classe 3
+13773,legge:1951-02-07;168,live,
 13774,legge:1951-02-14;144,live,
 13775,legge:1951-03-08;122,live,
 13776,legge:1951-03-15;191,live,
@@ -14259,7 +14259,7 @@ Ai sensi dell'art. 5, legge statutaria 19 giugno 2013, n. 3, le disposizioni di 
 13892,legge:1957-12-22;1293,live,
 13893,legge:1957-12-24;1295,live,
 13894,legge:1958-02-07;88,live,
-13895,legge:1958-02-12;126,repeal-listed,classe 3
+13895,legge:1958-02-12;126,live,
 13896,legge:1958-02-14;138,live,
 13897,legge:1958-02-15;46,live,
 13898,legge:1958-02-20;75,live,
@@ -15071,7 +15071,7 @@ Ai sensi dell'art. 5, legge statutaria 19 giugno 2013, n. 3, le disposizioni di 
 14704,legge:1987-02-16;44,live,
 14705,legge:1987-02-17;80,live,
 14706,legge:1987-02-25;67,live,
-14707,legge:1987-02-26;49,live,
+14707,legge:1987-02-26;49,repealed,"PROVVEDIMENTO ABROGATO DALLA L. 11 AGOSTO 2014, N. 125, DAL 1 GENNAIO 2016 [data/state-put-off-repeals.json]"
 14708,legge:1987-02-28;56,live,
 14709,legge:1987-03-04;88,live,
 14710,legge:1987-03-06;65,live,
@@ -15812,7 +15812,7 @@ Ai sensi dell'art. 5, legge statutaria 19 giugno 2013, n. 3, le disposizioni di 
 15445,legge:2010-03-15;38,live,
 15446,legge:2010-03-26;42,live,
 15447,legge:2010-03-31;50,live,
-15448,legge:2010-06-04;96,repeal-listed,classe 3
+15448,legge:2010-06-04;96,live,
 15449,legge:2010-06-24;107,live,
 15450,legge:2010-07-29;120,live,
 15451,legge:2010-07-30;122,live,
@@ -16034,7 +16034,7 @@ Ai sensi dell'art. 5, legge statutaria 19 giugno 2013, n. 3, le disposizioni di 
 15667,legge:2025-06-06;82,live,
 15668,legge:2025-06-06;87,live,
 15669,legge:2025-09-12;131,live,
-15670,legge:2025-09-23;132,repeal-listed,classe 3
+15670,legge:2025-09-23;132,live,
 15671,legge:2025-09-26;141,live,
 15672,legge:2025-11-13;177,live,
 15673,legge:2025-12-30;199,live,
@@ -16046,7 +16046,7 @@ Ai sensi dell'art. 5, legge statutaria 19 giugno 2013, n. 3, le disposizioni di 
 15679,regio.decreto.legge:1919-10-19;2060,live,
 15680,regio.decreto.legge:1923-12-30;3267,live,
 15681,regio.decreto.legge:1924-03-02;319,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 22 DICEMBRE 2008, N. 200, CONVERTITO CON MODIFICAZIONI DALLA L. 18 FEBBRAIO 2009, N. 9"
-15682,regio.decreto.legge:1924-05-22;751,repeal-listed,classe 3
+15682,regio.decreto.legge:1924-05-22;751,live,
 15683,regio.decreto.legge:1924-06-29;1036,repealed,"PROVVEDIMENTO ABROGATO DAL D.L. 22 DICEMBRE 2008, N. 200, CONVERTITO CON MODIFICAZIONI DALLA L. 18 FEBBRAIO 2009, N. 9"
 15684,regio.decreto.legge:1924-08-28;1484,live,
 15685,regio.decreto.legge:1925-06-09;890,repealed,"PROVVEDIMENTO ABROGATO DALLA L. 7 APRILE 2025, N. 56"
