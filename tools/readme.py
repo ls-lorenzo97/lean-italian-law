@@ -315,9 +315,11 @@ def derived(D):
     X["rows"] = {}
     for p in ("state/findings.csv", "state/text-faults.csv", "state/cited-dates.csv", "state/acts.csv",
               "regions/findings.csv",
-              "regions/text-faults.csv", "regions/acts.csv", "faults.csv", "checks/comma-faults.csv",
+              "regions/text-faults.csv", "regions/acts.csv", "regions/repeal-clauses.csv", "faults.csv", "checks/comma-faults.csv",
               "cited-faults.csv", "historical.csv", "outside-corpus.csv"):
         X["rows"][p] = len(rows_of(os.path.join(R, p)))
+    clauses = rows_of(os.path.join(R, "regions", "repeal-clauses.csv"))
+    X["clauses"] = [sum(1 for c in clauses if (bool(c["article"]), bool(c["comma"])) == x) for x in ((False, False), (True, False), (True, True))]
     for corpus in D["citations"].values():
         X["rows"].update({f"citations/{file}": rows for file, rows in corpus["rows"].items()})
     return X
@@ -569,12 +571,18 @@ def page(D, X, lang):
                  "still in force: their laws are read and what they cite is kept, but reported apart as \"status not "
                  "given\", never in the headline. Lombardia's source is a catalogue of titles with no text. A law of any of "
                  "these Regions still counts as the target of other laws' references where its status is known.\n")
+        L.append("What the later laws of these Regions repealed is read in their own words ([`results/regions/repeal-clauses.csv`]"
+                 "(results/regions/repeal-clauses.csv)): {} whole acts, {} articles and {} commi. A reference to one of them is judged.\n".format(
+                     *(N(x) for x in X["clauses"])))
     else:
         L.append(f"Per {orig_only} la fonte dà solo il testo originario di ogni legge, senza dire se è ancora in "
                  "vigore: le loro leggi sono lette e ciò che citano è conservato, ma riportato a parte come \"stato non "
                  "indicato\", mai nel totale. La fonte della Lombardia è un catalogo dei titoli senza testo. Una legge "
                  "di una di queste Regioni conta comunque come destinazione dei rinvii di altre leggi quando se ne "
                  "conosce lo stato.\n")
+        L.append("Ciò che le leggi successive di queste Regioni hanno abrogato è letto nelle loro parole "
+                 "([`results/regions/repeal-clauses.csv`](results/regions/repeal-clauses.csv)): {} atti interi, {} articoli e {} commi. "
+                 "Un rinvio a uno di questi è giudicato.\n".format(*(N(x) for x in X["clauses"])))
     L.append(gaps(X["regions"], lang) + "\n")
     L.append(f"The {N(X['reg_apart'])} references reported apart, by reason:\n" if E else
              f"I {N(X['reg_apart'])} rinvii riportati a parte, per motivo:\n")
@@ -765,6 +773,8 @@ def page(D, X, lang):
          "date, termini, parole e gruppi di parole ripetuti nelle leggi regionali"),
         ("results/regions/acts.csv", "every act a regional finding names, with its status and title",
          "ogni atto indicato da un risultato regionale, con il suo stato e il titolo"),
+        ("results/regions/repeal-clauses.csv", "what later regional laws repealed, where the source gives no status",
+         "ciò che le leggi regionali successive hanno abrogato, dove la fonte non dà lo stato"),
         ("results/citations/state.csv", "who cites whom: every judged reference of a state act to another act",
          "chi cita chi: ogni rinvio giudicato di un atto dello Stato a un altro atto"),
         ("results/citations/state-own.csv", "the same for the references of a state act to its own articles",
@@ -1060,6 +1070,7 @@ python3 -I tools/state/report.py --write                     # the numbers in do
 ```sh
 python3 -I tools/regions/<region>.py fetch && ... convert    # each Region's source (docs/regions.md, Sources)
 python3 -I tools/regions/region_index.py                     # one index of every regional act
+python3 -I tools/regions/own_repeals.py                      # what the later laws of the Regions with no status repealed
 python3 -I tools/regions/region_refs.py                      # read and judge every regional reference
 python3 -I tools/regions/region_findings.py                  # classify them
 python3 -I tools/regions/repeals_to_read.py                  # the clauses on their repeals that nobody has read yet

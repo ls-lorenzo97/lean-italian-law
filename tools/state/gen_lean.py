@@ -393,6 +393,12 @@ def theorem_names(text: str, ns: str) -> list:
     return [f"{ns}.{m}" for m in re.findall(r"^theorem (\S+)", text, re.M)]
 
 
+def at_act_level(ref: dict, acts: dict) -> bool:
+    """Whether the table of statuses has to do with a reference: it cites another act, and the source says whether that act is in force. Of an
+    act whose source does not (a Region's bulletin) only the articles that a later law repealed are known, and the theorem on them says it."""
+    return ref["target"] != ref["citing"] and acts[ref["target"]].status != ""
+
+
 def main() -> None:
     ix = ixm.load()
     acts = ix["acts"]
@@ -430,7 +436,7 @@ def main() -> None:
                 i = ids.pop(0)
             ref = {"id": i, "citing": citing, "cpart": cpart, "target": target, "part": tpart,
                    "d": d, "comma": comma, "status": status}
-            if target != citing:
+            if at_act_level(ref, acts):
                 act_level.append(ref)
             if status in ART_JUDGED:
                 by_target[target].append(ref)

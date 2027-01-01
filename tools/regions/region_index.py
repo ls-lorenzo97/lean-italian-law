@@ -16,6 +16,7 @@ data/model/regions/index.pkl:
 The status comes from the source (a law repealed in full: "(Legge abrogata da ...)" on
 Demetra, "[Abrogata con ...]" and an empty body in the Tuscan files), not from the articles.
 """
+import csv
 import glob
 import gzip
 import json
@@ -31,10 +32,12 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "state"))
 import common  # noqa: E402
 import index as stix  # noqa: E402  (tools/state/index.py)
 import cite  # noqa: E402  (tools/cite.py)
+import desig  # noqa: E402  (tools/desig.py)
 import in_force  # noqa: E402
 import own_notes  # noqa: E402
 
 INDEX = os.path.join(common.MODEL, "index.pkl")
+CLAUSES = os.path.join(common.ROOT, "results", "regions", "repeal-clauses.csv")
 REPEAL_REVIEWS = os.path.join(common.ROOT, "data", "region-repeal-reviews.json")
 
 
@@ -464,11 +467,88 @@ def build() -> dict:
             "short": {t: min(ks) for t, ks in short.items() if len(ks) == 1}, "in_force": {**read, **days}, "unread": {k: words for k, words in unread.items() if words}}
 
 
-def load() -> dict:
+def load(clauses: str | None = CLAUSES) -> dict:
+    """The index, with the repeals of repeal-clauses.csv over it."""
     with open(INDEX, "rb") as f:
         ix = pickle.load(f)
     ix["acts"] = {k: stix.Act(*a) for k, a in ix["acts"].items()}
+    ix["acts"] = with_clauses(ix["acts"], clause_rows(clauses))
     return ix
+
+
+def clause_rows(clauses: str | None = CLAUSES) -> list:
+    """The rows of repeal-clauses.csv; none without the file."""
+    if not clauses or not os.path.exists(clauses):
+        return []
+    with open(clauses, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def clause_words(row: dict) -> str:
+    """"dall'art. 30, comma 1, della l.r. 16 febbraio 2010, n. 11, a decorrere dal 1 gennaio 2011": what repealed, as the sources'
+    notes write it."""
+    day = lambda d: f"{int(d[8:])} {list(common.MONTHS)[int(d[5:7]) - 1]} {d[:4]}"  # noqa: E731
+    date, number = row["by"].split(":", 1)[1].split(";", 1)
+    place = re.sub(r"(?i)^(?:articolo|art)\b\.?\s*", "", row["by_article"]).strip(" .")
+    comma = re.match(r"[\w -]*", row["by_comma"])[0].strip()
+    act = (f"della l.{'p' if 'provincia' in row['by'] else 'r'}." if row["by"].startswith("legge.") else "del r.r." if "friuli" not in row["by"] else "del d.p.reg.") + f" {day(date)}, n. {number}"
+    return f"dall'art. {place}" + f", comma {comma}," * bool(comma) + f" {act}" + (f", a decorrere dal {day(row['from'])}" if row["from"] else "")
+
+
+def _comma(words: str) -> tuple:
+    return desig.parse_comma(*re.match(r"(\d+)(?:-(\w+))?", words).groups())
+
+
+def with_clauses(acts: dict, rows) -> dict:
+    """The index with the repeals that a Region's own later laws wrote (tools/regions/own_repeals.py), on the laws whose source gives
+    no status. Of their articles it holds only those (only_ended). The acts given stay as they are."""
+    out = dict(acts)
+    for row in rows:
+        a = out.get(row["target"])
+        if a is None or acts[row["target"]].status:
+            continue
+        said = clause_words(row)
+        if not row["article"]:
+            out[row["target"]] = a._replace(status="repealed", note=("Abrogata " if row["target"].startswith("legge.") else "Abrogato ") + said)
+            continue
+        arts, d = dict(a.parts[0][1]) if a.parts else {}, tuple(common.desig(row["article"]))
+        gone, commi, note, cnotes = arts.get(d, (False, {}, "", {}))
+        if row["comma"] and not gone:
+            arts[d] = (False, {**commi, _comma(row["comma"]): True}, "", {**cnotes, _comma(row["comma"]): "Comma abrogato " + said})
+        elif not gone:
+            arts[d] = (True, {}, "Articolo abrogato " + said, {})
+        out[row["target"]] = a._replace(parts=[("", arts, 0, 1)])
+    return out
+
+
+def only_ended(a) -> bool:
+    """The articles held of the act are only those that later laws repealed, in whole or in part: of every other nothing is known."""
+    return len(a.parts) == 1 and not a.parts[0][2]
+
+
+def by_law(rows) -> dict:
+    """What the clauses ended inside each law: {law: {article: None for the whole of it, or the commi}}."""
+    out = {}
+    for row in rows:
+        if row["article"]:
+            commi = out.setdefault(row["target"], {}).setdefault(tuple(common.desig(row["article"])), set())
+            if not row["comma"]:
+                out[row["target"]][tuple(common.desig(row["article"]))] = None
+            elif commi is not None:
+                commi.add(_comma(row["comma"]))
+    return out
+
+
+def marked(act: dict, ended: dict) -> dict:
+    """The parsed act, with the articles and commi that the clauses ended marked as repealed: what they say cites nothing any more."""
+    for a in act["parts"][0]["articles"] if act.get("key") in ended and act["parts"] else ():
+        commi = ended[act["key"]].get(tuple(a.get("d") or ()), ())
+        if commi is None:
+            a["x"] = True
+        for c in a["c"] if commi else ():
+            if stix.comma_desig(c) in commi:
+                c["x"] = True
+    return act
 
 
 # Sardegna's database shows repealed text in square brackets, with the editors' note ("Legge abrogata

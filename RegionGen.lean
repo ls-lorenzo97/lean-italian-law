@@ -84,6 +84,7 @@ import RegionGen.Targets.Shard081
 import RegionGen.Targets.Shard082
 import RegionGen.Targets.Shard083
 import RegionGen.Targets.Shard084
+import RegionGen.Targets.Shard085
 import RegionGen.Statuses
 import RegionGen.ActRefs.Shard000
 import RegionGen.ActRefs.Shard001

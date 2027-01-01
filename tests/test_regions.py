@@ -1344,11 +1344,11 @@ def test_a_repealed_law_whose_note_is_on_a_comma_names_no_repealing_act():
 
 def set_up(monkeypatch):
     """What the runs of the regions set in the tools of the state laws, without a model."""
-    for name in ("HREF_HOOK", "ACT_HOOK", "lead_in", "other_has", "historical", "TAG_COMMA_HOOK", "NAMES_ACT_HOOK", "comma_of", "check", "clean", "extract", "choose_part", "CITING", "IX", "coded_links"):
+    for name in ("HREF_HOOK", "ACT_HOOK", "lead_in", "other_has", "historical", "TAG_COMMA_HOOK", "NAMES_ACT_HOOK", "comma_of", "check", "clean", "extract", "choose_part", "CITING", "IX", "coded_links", "parsed"):
         monkeypatch.setattr(RR.R, name, getattr(RR.R, name))
     monkeypatch.setattr(RR, "REG", RR.REG)
     monkeypatch.setattr(RR.stix, "load", lambda: {"acts": {}})
-    monkeypatch.setattr(RR.region_index, "load", lambda: {"acts": {}, "src": {}})
+    monkeypatch.setattr(RR.region_index, "load", lambda clauses=None: {"acts": {}, "src": {}})
     monkeypatch.setattr(RR.common, "models", lambda: [])
     RR.setup()
 

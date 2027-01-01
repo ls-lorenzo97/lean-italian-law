@@ -1,4 +1,5 @@
 """The front page and its pictures are written from the results, never by hand."""
+import csv
 import os
 import re
 
@@ -223,3 +224,17 @@ def test_the_limits_say_what_the_reader_was_measured_to_miss():
     for lang, heading, words in (("en", "## Limits", f"{found} of {named} citations"), ("it", "## Limiti", f"{found} citazioni su {named}")):
         limits = readme.page(D, X, lang).split(heading)[1].split("\n## ")[0]
         assert words in limits and "not measured" not in limits and "non è misurata" not in limits
+
+
+def test_the_regional_section_says_where_later_laws_tell_of_a_repeal():
+    D = readme.load()
+    X = readme.derived(D)
+    with open(os.path.join(ROOT, "results", "regions", "repeal-clauses.csv"), encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    laws, articles, commi = (sum(1 for r in rows if (bool(r["article"]), bool(r["comma"])) == x) for x in ((False, False), (True, False), (True, True)))
+    for lang, start, end in (("en", "## Regional law", "\n## "), ("it", "## Le leggi regionali", "\n## ")):
+        text = readme.page(D, X, lang)
+        section = text.split(start)[1].split(end)[0]
+        said = next(p for p in section.split("\n") if "results/regions/repeal-clauses.csv" in p)
+        assert all(readme.n(x, lang) in said for x in (laws, articles, commi)), lang
+        assert readme.n(len(rows), lang) in next(ln for ln in text.splitlines() if ln.startswith("| [`results/regions/repeal-clauses.csv`]"))

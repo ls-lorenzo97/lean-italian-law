@@ -1,4 +1,5 @@
 """How many of the citations a reader finds in the texts are in the tables of who cites whom (tools/recall.py)."""
+import csv
 import json
 import os
 
@@ -111,6 +112,23 @@ def test_a_citation_found_by_a_rule_that_the_readings_led_to_is_said_to_be():
     assert "1 of the citations found was missed when the pieces were read: a rule written since, for the form they showed, reads it." in text
     del one["cites"][1]["taught"]
     assert "was missed when" not in "\n".join(M.lines({"read": "today", "seed": 7, "pieces": [one]}, rows))
+
+
+def test_what_a_later_law_repealed_is_not_missed():
+    """The pieces were read when nothing said that the article they are of was gone. The tables have the references of the law in force."""
+    gone = [piece((B, "17", "repealed"), corpus="regions", citing=REG), piece((B, "3"), corpus="regions", citing=REG)]
+    tables = made(regions=[(REG, "1", "2", B, "3")])
+    assert M.found(gone, tables)["regions"]["article"][:2] == (1, 1)
+    text = "\n".join(M.lines({"read": "today", "seed": 1, "pieces": [piece((B, "", "form")), *gone]}, tables))
+    assert f"- {M.WHY['repealed']}: 1 in regional law." in text
+
+
+def test_what_is_said_to_be_repealed_is_in_the_table_of_repeals():
+    with open(M.READINGS, encoding="utf-8") as f:
+        said = {(p["citing"], p["article"], p["comma"]) for p in json.load(f)["pieces"] for c in p["cites"] if c.get("why") == "repealed"}
+    with open(os.path.join(M.ROOT, "results", "regions", "repeal-clauses.csv"), encoding="utf-8", newline="") as f:
+        gone = {(r["target"], r["article"], r["comma"]) for r in csv.DictReader(f)}
+    assert said and all({(act, "", ""), (act, article, ""), (act, article, comma)} & gone for act, article, comma in said)
 
 
 def test_the_readings_are_well_formed():

@@ -39,10 +39,10 @@ def index(monkeypatch, tmp_path):
 @pytest.fixture
 def read(monkeypatch, index):
     for name in ("HREF_HOOK", "ACT_HOOK", "lead_in", "other_has", "historical", "TAG_COMMA_HOOK", "NAMES_ACT_HOOK", "comma_of", "check",
-                 "clean", "extract", "choose_part", "CITING", "IX", "coded_links"):
+                 "clean", "extract", "choose_part", "CITING", "IX", "coded_links", "parsed"):
         monkeypatch.setattr(RR.R, name, getattr(RR.R, name))
     monkeypatch.setattr(RR.stix, "load", lambda: {"acts": {}})
-    monkeypatch.setattr(RR.region_index, "load", lambda: index)
+    monkeypatch.setattr(RR.region_index, "load", lambda clauses=None: index)
     monkeypatch.setattr(RR.common, "models", lambda: [])
     monkeypatch.setattr(RR, "REG", RR.REG)
     RR.setup()
