@@ -522,10 +522,10 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
   where the part that waits holds the repeal, a reading gives the day (the next point). 405 other acts of
   the index have words that no rule reads ("il primo giorno del mese successivo", "dalla XIII legislatura",
   "con effetto dal 1° gennaio"); they repeal nothing that a published reference cites, or a note or a
-  reading gives the day. Of the published references to a regional text 9,830 count from the day on which
-  the repealing act came into force (1,482 acts), 4,111 of them by the act's own words. A day can also be
-  too late: the sites of Toscana and Trento leave out the formula that declares a law urgent, and such a
-  law came into force before the fifteenth day;
+  reading gives the day. Of the published references to a regional text 9,825 count from the day on which
+  the repealing act came into force (1,479 acts), 3,943 of them by the act's own words and 374 by a
+  reading. A day can also be too late: the sites of Toscana and Trento leave out the formula that declares
+  a law urgent, and such a law came into force before the fifteenth day;
 - the act that repealed a text, and the day, where its note does not tell them: the note says "Abrogato"
   and no more, there is none, it names all the acts that repealed a law by parts ("abrogata dal combinato
   disposto dell'art. 62 della l.p. 28 marzo 2003, n. 4 e dell'art. 84 ... della l.p. 27 dicembre 2010, n.
