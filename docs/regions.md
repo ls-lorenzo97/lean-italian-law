@@ -753,35 +753,38 @@ its subject and those words are not findings.
   the year of the law ("Sono definanziati per il corrente esercizio finanziario gli interventi ..."). A year inside the title of
   a law the comma cites is not the comma's year. These references are real and their proofs are
   the same; they are reported apart because repairing them would change nothing.
-- **expired**: a fault in a sentence that has run its course by its own words or by the title of its law.
-  The rules of state law (tools/state/apart.py, [state.md](state.md)) find the sentence that holds the
-  reference: a law about one case, a term gone by, a class of past cases closed fifty years ago or more, a
-  staff agreement for years gone by. tools/regions/expired.py adds the titles of the laws about one
-  municipality ("Distacco della frazione di Seio dal Comune di Cavareno e sua aggregazione al Comune di
-  Sarnonico") and about one decree ("Convalidazione del decreto del Presidente della Giunta regionale n.
-  51 del 24 febbraio 1976"). In regional law these rules only propose, since a Region often sets a term
-  for something that is to last: "entro sei mesi dall'entrata in vigore della presente legge le province
-  istituiscono altresì il sottocomitato permanente tripartito per l'agricoltura" asks for a body that
-  works after the term. So Claude (an AI) read each of the 722 sentences that they propose, and the
-  reading decides: 524 have nothing left to do, 148 order something that holds after the term or name a
-  class of cases, and 50 can be read in both ways. Only the first are reported apart. For a staff
-  agreement (78 of the 524) the years in the title of the law decide, even where the sentence itself sets
-  no end. That is a choice of this project. It follows d.lgs. 165/2001, art. 69, comma 1, by which the
-  rules of such agreements on the employment relationship ceased to have effect with the national
-  contracts for 1998-2001. But that comma excepts some matters (offices, staff numbers, selection,
-  responsibility: l. 421/1992, art. 2, comma 1, letter c), and it does not decide for Trento, which has 7
-  of the 78. The readings are in data/region-expired-reviews.json, each with its sentence and, where the
-  reference stays a fault, the reason. A reading holds for its place in the act and for the words it was
-  made on: a new sentence stays a fault until someone reads it, and region_findings.py prints it.
+- **expired**: a fault in a sentence that has run its course by its own words or by the title of its law. The
+  rules of state law (tools/state/apart.py, [state.md](state.md)) find the sentence that holds the reference:
+  a law about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff
+  agreement for years gone by. tools/regions/expired.py adds the titles of the laws about one municipality
+  ("Distacco della frazione di Seio dal Comune di Cavareno e sua aggregazione al Comune di Sarnonico") and
+  about one decree ("Convalidazione del decreto del Presidente della Giunta regionale n. 51 del 24 febbraio
+  1976"), and the sentences that set a rule for named years, the last of them over ("Per l'anno 1998 le
+  scadenze di cui agli articoli 3 e 4 della l.r. 20 gennaio 1997, n. 11 sono prorogate di sessanta giorni",
+  l.r. Marche 12/1998, art. 22, comma 3), where nothing says that the rule goes on ("per l'anno 1999 e
+  successivi"). The years of a title in brackets or quotation marks are those of the law cited, and do not
+  count. In regional law these rules only propose, since a Region often sets a term for something that is to
+  last: "entro sei mesi dall'entrata in vigore della presente legge le province istituiscono altresì il
+  sottocomitato permanente tripartito per l'agricoltura" asks for a body that works after the term. So Claude
+  (an AI) read each of the 1,189 sentences that they propose, and the reading decides: 923 have nothing left
+  to do, 168 order something that holds after the term or name a class of cases, and 98 can be read in both
+  ways. Only the first are reported apart. For a staff agreement (78 of the 923) the years in the title of the
+  law decide, even where the sentence itself sets no end. That is a choice of this project. It follows d.lgs.
+  165/2001, art. 69, comma 1, by which the rules of such agreements on the employment relationship ceased to
+  have effect with the national contracts for 1998-2001. But that comma excepts some matters (offices, staff
+  numbers, selection, responsibility: l. 421/1992, art. 2, comma 1, letter c), and it does not decide for
+  Trento, which has 7 of the 78. The readings are in data/region-expired-reviews.json, each with its sentence
+  and, where the reference stays a fault, the reason. A reading holds for its place in the act and for the
+  words it was made on: a new sentence stays a fault until someone reads it, and region_findings.py prints it.
 - **named on purpose**: a fault in a sentence whose words show that their author knew that the law named was no
   longer law, or say what becomes of it, so that there is nothing to correct. Two rules propose a sentence
   (tools/regions/purpose.py): the text that it names was already repealed on the date of the citing law, or its
   words speak of a repeal, of a law that goes on applying, or of how a text is to be read. They only propose,
   since a law can also name a dead one as if it were alive: l.r. Campania 7/2006, art. 3, comma 1, lets
   beekeepers found organisations "riconosciute ai sensi del decreto legislativo 18 maggio 2001, n. 228, articolo
-  27", ten months after that article was repealed. So Claude (an AI) read each of the 934 sentences that they
-  propose, law by law, and the reading decides. Of the 997 laws in them, 318 are named for what was done under
-  them, 35 as gone, 23 to keep them in force and 63 to explain them; 558 are named as if they were law, or can
+  27", ten months after that article was repealed. So Claude (an AI) read each of the 921 sentences that they
+  propose, law by law, and the reading decides. Of the 984 laws in them, 311 are named for what was done under
+  them, 35 as gone, 22 to keep them in force and 63 to explain them; 553 are named as if they were law, or can
   be read so, and those references stay faults. What was done under a law is a grant, a building, a contract, an
   enrolment, a declaration, an infringement, a term that it gave, a body set up under it ("per le opere
   realizzate ai sensi della l.r. 3/2002 e della l.r. 25/1987"). A register, a fund, a limit or a definition of
@@ -951,28 +954,28 @@ budget item 7.2.0.3.6 is there "7 febbraio 0 marzo 6".
 | Region | Laws | In force | Repealed in full | Status not given | Texts checked | Faults | Citing provisions | Text faults |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | Abruzzo | 2,204 | 0 | 66 | 2,138 | 0 | 0 | 0 | 0 |
-| Basilicata | 2,357 | 1,890 | 467 | 0 | 352 | 609 | 460 | 23 |
-| Calabria | 2,237 | 1,280 | 665 | 292 | 1,277 | 778 | 629 | 13 |
-| Campania | 2,026 | 1,220 | 806 | 0 | 1,195 | 1,090 | 807 | 24 |
-| Emilia-Romagna | 1,969 | 886 | 1,083 | 0 | 696 | 957 | 775 | 11 |
+| Basilicata | 2,357 | 1,890 | 467 | 0 | 352 | 601 | 452 | 23 |
+| Calabria | 2,237 | 1,280 | 665 | 292 | 1,277 | 772 | 623 | 13 |
+| Campania | 2,026 | 1,220 | 806 | 0 | 1,195 | 1,060 | 784 | 24 |
+| Emilia-Romagna | 1,969 | 886 | 1,083 | 0 | 696 | 954 | 773 | 11 |
 | Friuli-Venezia Giulia | 3,916 | 0 | 511 | 3,405 | 0 | 0 | 0 | 0 |
-| Lazio | 2,841 | 1,509 | 1,023 | 309 | 1,500 | 1,891 | 1,393 | 20 |
-| Liguria | 2,207 | 1,221 | 974 | 12 | 1,145 | 1,041 | 813 | 7 |
+| Lazio | 2,841 | 1,509 | 1,023 | 309 | 1,500 | 1,860 | 1,368 | 20 |
+| Liguria | 2,207 | 1,221 | 974 | 12 | 1,145 | 1,024 | 797 | 7 |
 | Lombardia | 2,762 | 2,441 | 237 | 84 | 0 | 0 | 0 | 0 |
-| Marche | 2,326 | 1,325 | 1,001 | 0 | 1,325 | 1,228 | 1,002 | 11 |
+| Marche | 2,326 | 1,325 | 1,001 | 0 | 1,325 | 1,158 | 943 | 11 |
 | Molise | 852 | 0 | 41 | 811 | 0 | 0 | 0 | 0 |
-| Piemonte | 2,982 | 1,281 | 1,700 | 1 | 1,281 | 1,439 | 1,041 | 24 |
-| Provincia di Bolzano | 3,613 | 1,966 | 737 | 910 | 1,462 | 1,346 | 1,074 | 7 |
-| Provincia di Trento | 2,731 | 1,415 | 1,316 | 0 | 752 | 1,758 | 1,225 | 15 |
-| Puglia | 2,729 | 2,018 | 711 | 0 | 2,014 | 1,788 | 1,319 | 51 |
-| Sardegna | 2,629 | 2,028 | 579 | 22 | 1,991 | 2,303 | 1,666 | 19 |
+| Piemonte | 2,982 | 1,281 | 1,700 | 1 | 1,281 | 1,422 | 1,030 | 24 |
+| Provincia di Bolzano | 3,613 | 1,966 | 737 | 910 | 1,462 | 1,326 | 1,056 | 7 |
+| Provincia di Trento | 2,731 | 1,415 | 1,316 | 0 | 752 | 1,710 | 1,192 | 15 |
+| Puglia | 2,729 | 2,018 | 711 | 0 | 2,014 | 1,769 | 1,301 | 51 |
+| Sardegna | 2,629 | 2,028 | 579 | 22 | 1,991 | 2,178 | 1,558 | 19 |
 | Sicilia | 3,141 | 0 | 49 | 3,092 | 0 | 0 | 0 | 0 |
-| Toscana | 3,838 | 1,549 | 2,282 | 7 | 1,314 | 997 | 783 | 46 |
-| Trentino-Alto Adige | 1,231 | 797 | 66 | 368 | 769 | 190 | 161 | 3 |
-| Umbria | 2,289 | 1,156 | 1,133 | 0 | 1,156 | 1,184 | 838 | 15 |
+| Toscana | 3,838 | 1,549 | 2,282 | 7 | 1,314 | 963 | 757 | 46 |
+| Trentino-Alto Adige | 1,231 | 797 | 66 | 368 | 769 | 187 | 160 | 3 |
+| Umbria | 2,289 | 1,156 | 1,133 | 0 | 1,156 | 1,172 | 826 | 15 |
 | Valle d'Aosta | 1,662 | 0 | 534 | 1,128 | 0 | 0 | 0 | 0 |
 | Veneto | 1,661 | 0 | 162 | 1,499 | 0 | 0 | 0 | 0 |
-| **all** | **54,203** | **23,982** | **16,143** | **14,078** | **18,229** | **18,599** | **13,986** | **289** |
+| **all** | **54,203** | **23,982** | **16,143** | **14,078** | **18,229** | **18,156** | **13,620** | **289** |
 
 Texts checked: laws in force whose source gives their article text. A law whose status the source does not give (an original text from a bulletin) is checked too, but its faults are reported apart ("status not given"), and a reference to one of its articles is not judged. 37,262 of the 54,203 acts indexed come with article text.
 
@@ -1005,15 +1008,15 @@ What each source holds, counted on its laws (regulations and decrees are numbere
 
 | Fault | Target | Born broken | Broken later | Timing unknown | Total | Dead provisions |
 |---|---|--:|--:|--:|--:|--:|
-| cites an act repealed in full | regional law | 0 | 8,018 | 535 | 8,553 | 4,751 |
-| cites an act repealed in full | state act | 6 | 3,659 | 790 | 4,455 | 1,686 |
-| cites a repealed article | regional law | 0 | 2,663 | 235 | 2,898 | 1,828 |
-| cites a repealed article | state act | 1 | 1,397 | 298 | 1,696 | 690 |
+| cites an act repealed in full | regional law | 0 | 7,733 | 530 | 8,263 | 4,629 |
+| cites an act repealed in full | state act | 6 | 3,630 | 790 | 4,426 | 1,677 |
+| cites a repealed article | regional law | 0 | 2,557 | 230 | 2,787 | 1,782 |
+| cites a repealed article | state act | 1 | 1,392 | 297 | 1,690 | 690 |
 | cites an article the act never had | regional law | 0 | 0 | 36 | 36 | 32 |
 | cites an article the act never had | state act | 0 | 0 | 11 | 11 | 11 |
-| cites a repealed comma | regional law | 0 | 298 | 36 | 334 | 236 |
-| cites a repealed comma | state act | 0 | 289 | 78 | 367 | 179 |
-| cites a comma the article does not have | regional law | 0 | 0 | 181 | 181 | 166 |
+| cites a repealed comma | regional law | 0 | 294 | 36 | 330 | 232 |
+| cites a repealed comma | state act | 0 | 288 | 78 | 366 | 179 |
+| cites a comma the article does not have | regional law | 0 | 0 | 179 | 179 | 164 |
 | cites a comma the article does not have | state act | 0 | 0 | 68 | 68 | 56 |
 
 Judged references: 460,533 (329,804 to an article or comma that is there, 82,221 to a live act as a whole).
@@ -1046,11 +1049,11 @@ Reported apart, not in the headline:
 | spent: the citing provision is a figure of a budget law for a year gone by, or a spending rule for named years gone by | cites an article the act never had | 17 | 16 |
 | spent: the citing provision is a figure of a budget law for a year gone by, or a spending rule for named years gone by | cites a repealed comma | 102 | 74 |
 | spent: the citing provision is a figure of a budget law for a year gone by, or a spending rule for named years gone by | cites a comma the article does not have | 32 | 30 |
-| expired: the sentence that holds the reference has run its course by its own words, as a reading of it says: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by (data/region-expired-reviews.json) | cites an act repealed in full | 416 | 337 |
-| expired: the sentence that holds the reference has run its course by its own words, as a reading of it says: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by (data/region-expired-reviews.json) | cites a repealed article | 178 | 159 |
-| expired: the sentence that holds the reference has run its course by its own words, as a reading of it says: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by (data/region-expired-reviews.json) | cites a repealed comma | 16 | 13 |
-| expired: the sentence that holds the reference has run its course by its own words, as a reading of it says: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by (data/region-expired-reviews.json) | cites a comma the article does not have | 2 | 2 |
-| named on purpose: the sentence names the old law knowingly, as a reading of it says: for what was done under it, because it is gone, to keep it in force or to say how it is to be read (data/region-purpose-reviews.json) | cites an act repealed in full | 386 | 315 |
+| expired: the sentence that holds the reference has run its course by its own words, as a reading of it says: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement or a rule for years gone by (data/region-expired-reviews.json) | cites an act repealed in full | 744 | 626 |
+| expired: the sentence that holds the reference has run its course by its own words, as a reading of it says: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement or a rule for years gone by (data/region-expired-reviews.json) | cites a repealed article | 295 | 259 |
+| expired: the sentence that holds the reference has run its course by its own words, as a reading of it says: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement or a rule for years gone by (data/region-expired-reviews.json) | cites a repealed comma | 21 | 17 |
+| expired: the sentence that holds the reference has run its course by its own words, as a reading of it says: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement or a rule for years gone by (data/region-expired-reviews.json) | cites a comma the article does not have | 4 | 4 |
+| named on purpose: the sentence names the old law knowingly, as a reading of it says: for what was done under it, because it is gone, to keep it in force or to say how it is to be read (data/region-purpose-reviews.json) | cites an act repealed in full | 377 | 307 |
 | named on purpose: the sentence names the old law knowingly, as a reading of it says: for what was done under it, because it is gone, to keep it in force or to say how it is to be read (data/region-purpose-reviews.json) | cites a repealed article | 86 | 70 |
 | named on purpose: the sentence names the old law knowingly, as a reading of it says: for what was done under it, because it is gone, to keep it in force or to say how it is to be read (data/region-purpose-reviews.json) | cites a repealed comma | 7 | 7 |
 | repeal in doubt: the source's note, or the act that repeals, shows the cited law repealed only in part, on a condition, or not for the citing law (data/region-repeal-reviews.json; for a state provision, data/state-repeal-reviews.json) | cites an act repealed in full | 614 | 518 |
@@ -1072,14 +1075,14 @@ Reported apart, not in the headline:
 |---|--:|--:|--:|--:|
 | cured:act-repealed | 4,380 / 1,265 | 20 | 18 | 0.699 |
 | cured:article-repealed | 978 / 307 | 20 | 19 | 0.764 |
-| expired:act-repealed | 407 / 291 | 40 | 40 | 0.912 |
-| expired:article-repealed | 174 / 98 | 40 | 40 | 0.912 |
-| expired:comma-repealed | 16 / 16 | 16 | 16 | 0.806 |
-| fault:act-repealed | 12,628 / 6,437 | 40 | 38 | 0.835 |
-| fault:article-repealed | 4,433 / 2,518 | 40 | 38 | 0.835 |
-| fault:comma-repealed | 671 / 415 | 40 | 40 | 0.912 |
+| expired:act-repealed | 733 / 501 | 40 | 40 | 0.912 |
+| expired:article-repealed | 288 / 179 | 40 | 40 | 0.912 |
+| expired:comma-repealed | 21 / 21 | 21 | 21 | 0.845 |
+| fault:act-repealed | 12,316 / 6,306 | 40 | 38 | 0.835 |
+| fault:article-repealed | 4,321 / 2,472 | 40 | 38 | 0.835 |
+| fault:comma-repealed | 666 / 411 | 40 | 40 | 0.912 |
 | lapsed:act-lapsed | 104 / 75 | 30 | 23 | 0.591 |
-| named on purpose:act-repealed | 375 / 270 | 40 | 40 | 0.912 |
+| named on purpose:act-repealed | 366 / 265 | 40 | 40 | 0.912 |
 | named on purpose:article-repealed | 86 / 71 | 40 | 40 | 0.912 |
 | named on purpose:comma-repealed | 7 / 6 | 6 | 6 | 0.610 |
 | own repeal:act-repealed | 1,966 / 1,652 | 20 | 20 | 0.839 |
