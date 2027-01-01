@@ -464,55 +464,64 @@ rules), with these additions for regional texts (tools/regions/region_refs.py):
   successive modifiche ed integrazioni, dall'art. 72 ...", Sardegna; "abrogata dalla data di entrata in
   vigore del d.p.g.r. 24 dicembre 2010, n. 61/R, in base alle disposizioni dell'art. 52 della l.r. 5
   agosto 2009, n. 51", Toscana): the act is the law, and the repeal counts from the day that the words give,
-  where it is not before the act. So it does from a day written after the act ("l.r. 30 novembre 2023, n.
-  19, dall'1 gennaio 2024", Marche) or in a sentence of its own ("L'abrogazione decorre dal 1° gennaio
-  1980", Sardegna), and from the day on which a later act came into force that put the clause into the one
-  named ("abrogato dall'articolo 4-bis, l.r. 27 dicembre 2023, n. 62, introdotto dall'art. 10, comma 1,
-  lettera b), l.r. 18 marzo 2024, n. 14", Calabria); where the note does not tell of that act, a reading
-  does (below). Where the day is only the date of an act that the words name, it is the one on which that
-  act came into force ("dalla data di entrata in vigore del regolamento regionale del 23 aprile 2008, n.
-  6", Lazio: 8 May 2008). Two articles of one act are one repeal ("dall'art. 28, secondo comma e dall'art.
+  or from the one on which its act came into force where that is later (the next point): 25 July 1991,
+  which the notes of Sardegna give for the repeals of l.r. 23 July 1991, n. 26, is the day on which it
+  was published. So it does from a day written after the act ("l.r. 30 novembre 2023, n. 19, dall'1
+  gennaio 2024", Marche) or in a sentence of its own ("L'abrogazione decorre dal 1° gennaio 1980",
+  Sardegna), and from the day on which a later act came into force that put the clause into the one named
+  ("abrogato dall'articolo 4-bis, l.r. 27 dicembre 2023, n. 62, introdotto dall'art. 10, comma 1, lettera
+  b), l.r. 18 marzo 2024, n. 14", Calabria); where the note does not tell of that act, a reading does
+  (below). Where the day is only the date of an act that the words name, it is the one on which that act
+  came into force ("dalla data di entrata in vigore del regolamento regionale del 23 aprile 2008, n. 6",
+  Lazio: 8 May 2008). Two articles of one act are one repeal ("dall'art. 28, secondo comma e dall'art.
   35, primo comma, legge regionale 1° giugno 1979, n. 47 a decorrere dal 1° gennaio 1980", Sardegna). A
-  repeal without a day of its own counts from the one on which its act came into force (the next point). So
-  does a repeal that reaches back behind its act: until then the text was in force. So does one that waits
-  for something whose day was not found ("A decorrere dalla data di costituzione del comitato sono abrogate
-  ...", Lazio): at least 44 published rows, on 14 laws. And so does a repeal at once after which the old
-  rules go on applying for a time (l.p. Trento 6 July 2023, n. 6, art. 31). Where the source keeps no text
-  of the act that repeals (about 880 published rows, 240 acts), or does not print the article that the note
-  names (about 620 rows, 115 acts), the clause was read elsewhere only where a reading says so: whether the
-  others put the repeal off is not known. Where only the clause puts a repeal off, to a day or until
-  something happens, a reading gives the day of the texts that published rows cite (below). No repeal is
-  older than the act it repeals. No article goes after its whole law, where the whole law is cited too, but
-  for three that the repeal of the law left standing. A test looks at every published row. A repeal the
-  note tells of besides ("ad esclusione dell'art. 13, abrogato dal comma 2 ...") is not taken for the law's
-  own, and an earlier one of some articles counts for those alone ("Gli artt. 6, 7 ... e 15 erano già stati
-  abrogati dall'art. 19, l.r. 5 settembre 1992, n. 46", on each article of l.r. Marche 25/1980); of two
-  repeals of the whole law the first counts ("dalla legge regionale 4 settembre 1997, n. 36 ... e
-  successivamente abrogata ... dalla legge regionale 2 aprile 2015, n. 11", Liguria). A note that is on
-  one comma alone names no act for the law, and an act of another Region with the same day and number is
-  not taken. Where a source marks a repeal and says nothing of it, the finding gives no reason: the text
-  of the provision, which some sites keep struck through, is not one;
-- the day on which a regional act came into force (tools/regions/in_force.py), the first on which it can
-  repeal. It is some days after the act, and at times months: l.r. Sardegna 7 August 2007, n. 5, came into
-  force sixty days after its publication, on 10 October 2007 (140 published rows), l.r. Campania 27
-  February 2007, n. 3, 180 days after it (86), and l.r. Emilia-Romagna 21 December 2017, n. 24, in the next
-  year (142). The act gives the day itself, as one of the calendar or as so many days after its
+  repeal without a day of its own counts from the one on which its act came into force (the next point).
+  So does a repeal that reaches back behind its act: until then the text was in force. So does one that
+  waits for something whose day was not found ("A decorrere dalla data di costituzione del comitato sono
+  abrogate ...", Lazio): at least 44 published rows, on 14 laws. And so does a repeal at once after which
+  the old rules go on applying for a time (l.p. Trento 6 July 2023, n. 6, art. 31). Where the source
+  keeps no text of the act that repeals (about 880 published rows, 240 acts), or does not print the
+  article that the note names (about 620 rows, 115 acts), the clause was read elsewhere only where a
+  reading says so: whether the others put the repeal off is not known. Where only the clause puts a
+  repeal off, to a day or until something happens, a reading gives the day of the texts that published
+  rows cite (below). No repeal is older than the act it repeals. No article goes after its whole law,
+  where the whole law is cited too, but for three that the repeal of the law left standing. A test looks
+  at every published row. A repeal the note tells of besides ("ad esclusione dell'art. 13, abrogato dal
+  comma 2 ...") is not taken for the law's own, and an earlier one of some articles counts for those
+  alone ("Gli artt. 6, 7 ... e 15 erano già stati abrogati dall'art. 19, l.r. 5 settembre 1992, n. 46",
+  on each article of l.r. Marche 25/1980); of two repeals of the whole law the first counts ("dalla legge
+  regionale 4 settembre 1997, n. 36 ... e successivamente abrogata ... dalla legge regionale 2 aprile
+  2015, n. 11", Liguria). A note that is on one comma alone names no act for the law, and an act of
+  another Region with the same day and number is not taken. Where a source marks a repeal and says
+  nothing of it, the finding gives no reason: the text of the provision, which some sites keep struck
+  through, is not one;
+- the day on which a regional act came into force (tools/regions/in_force.py): it repeals nothing before,
+  whatever a note says. It is some days after the act, and at times months: l.r. Sardegna 7 August 2007, n.
+  5, came into force sixty days after its publication, on 10 October 2007 (140 published rows), l.r.
+  Campania 27 February 2007, n. 3, 180 days after it (86), and l.r. Emilia-Romagna 21 December 2017, n. 24,
+  in the next year (142). The act gives the day itself, as one of the calendar or as so many days after its
   publication ("il giorno successivo a quello della sua pubblicazione"), in an article or in the formula
   that the sources of Puglia and Umbria print after the last one. An act that says nothing came into force
-  on the fifteenth day after its publication (art. 10 of the preliminary provisions of the Civil Code).
-  One whose text, or whose words on this, the source does not hold counts from its publication: it was not
-  in force before. The day of publication is in a field of the source, in a note ("Pubblicata nel B.U.
-  Puglia 6 marzo 1979, n. 15") or in the name of a file (Campania); one that is before the act, or more than
-  150 days after it, is a slip and is not used. Where the act does not say the day, the one in Umbria's files
-  counts. Claude (an AI) read the day, or the publication, of 18 acts that no rule tells
-  (data/region-in-force.json): one applies from the entry into force of its regulation (l.p. Trento 15 May
-  2002, n. 7), one from the tenth legislature (l.r. Piemonte 15 April 2014, n. 4), three have no text in
-  the model, and for six the source gives no day of publication or a wrong one. Of the published references
-  to a regional text 9,195 count from the day on which the repealing act came into force (1,352 acts), 4,007
-  of them by the act's own words. 599 count from the date of the act, since the source does not say when it
-  was published (122 acts, 111 of them of Emilia-Romagna): these days are too early. A day can also be too
-  late: the sites of Toscana and Trento leave out the formula that declares a law urgent, and such a law
-  came into force before the fifteenth day;
+  on the fifteenth day after its publication (art. 10 of the preliminary provisions of the Civil Code). One
+  whose text, or whose words on this, the source does not hold counts from its publication: it was not in
+  force before. The day of publication is in a field of the source, in a note ("Pubblicata nel B.U. Puglia
+  6 marzo 1979, n. 15") or in the name of a file (Campania); one that is before the act, or more than 150
+  days after it, is a slip and is not used. An act whose publication is not known counts as if it had been
+  published on its date: these days are too early by as long as the publication took (599 published rows,
+  122 acts, 111 of them of Emilia-Romagna). Where the act does not say the day, the one in Umbria's files
+  counts. An act can also be in force and apply only from a later day: "questa legge si applica dal 1°
+  gennaio 2016" (l.p. Trento 9 December 2015, n. 18, 37 rows). Its repeals wait for that day. Claude (an
+  AI) read the day, or the publication, of 33 acts that no rule tells (data/region-in-force.json): one
+  applies from the entry into force of its regulation (l.p. Trento 15 May 2002, n. 7), one from the tenth
+  legislature (l.r. Piemonte 15 April 2014, n. 4), four have no text in the model, and for six the source
+  gives no day of publication or a wrong one. region_findings.py prints the acts whose words on their day
+  no rule reads and nobody has read, where published references count from it: none is left. 276 other acts
+  of the index have such words ("il primo giorno del mese successivo", "dalla XIII legislatura"); they
+  repeal nothing that a published reference cites, or a note or a reading gives the day. Of the published
+  references to a regional text 9,830 count from the day on which the repealing act came into force (1,482
+  acts), 4,111 of them by the act's own words. A day can also be too late: the sites of Toscana and Trento
+  leave out the formula that declares a law urgent, and such a law came into force before the fifteenth
+  day;
 - the act that repealed a text, and the day, where its note does not tell them: the note says "Abrogato"
   and no more, there is none, it names all the acts that repealed a law by parts ("abrogata dal
   combinato disposto dell'art. 62 della l.p. 28 marzo 2003, n. 4 e dell'art. 84 ... della l.p. 27
