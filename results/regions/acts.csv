@@ -1,5 +1,6 @@
 act,status,title
 costituzione:1947-12-27,live,Costituzione della Repubblica italiana
+decreto.del.capo.provvisorio.dello.stato:1947-06-24;650,repealed,"Erezione in ente morale dell'Unione nazionale mutilati per servizio, con sede in Roma, e approvazione dello statuto."
 decreto.del.presidente.del.consiglio.dei.ministri:1988-08-10;377,repealed,"Regolamentazione delle pronunce di compatibilita' ambientale di cui all'art. 6 della legge 8 luglio 1986, n. 349, recante istituzione del Ministero dell'ambiente e norme in materia di danno ambientale."
 decreto.del.presidente.del.consiglio.dei.ministri:1991-01-10;55,repealed,"Regolamento recante disposizioni per garantire omogeneita' di comportamenti delle stazioni committenti relativamente ai contenuti dei bandi, avvisi di gara e capitolati speciali, nonche' disposizioni per la qualificazione dei soggetti partecipanti alle gare per l'esecuzione di opere pubbliche."
 decreto.del.presidente.del.consiglio.dei.ministri:1994-09-16;716,repealed,Regolamento recante la disciplina della mobilita' dei dipendenti delle pubbliche amministrazioni.
@@ -26,6 +27,7 @@ decreto.del.presidente.della.repubblica:1956-03-19;303,live,Norme generali per l
 decreto.del.presidente.della.repubblica:1956-10-23;1202,repealed,"Norme di attuazione e di coordinamento della legge 25 luglio 1956, n. 860, concernente la definizione e la disciplina delle imprese artigiane, con le altre norme legislative vigenti per l'artigianato."
 decreto.del.presidente.della.repubblica:1957-01-10;3,live,Testo unico delle disposizioni concernenti lo statuto degli impiegati civili dello Stato.
 decreto.del.presidente.della.repubblica:1957-03-30;361,live,Approvazione del testo unico delle leggi recanti norme per la elezione della Camera dei deputati.
+decreto.del.presidente.della.repubblica:1957-05-03;686,live,"Norme di esecuzione del testo unico delle disposizioni sullo statuto degli impiegati civili dello Stato, approvato con decreto del Presidente della Repubblica 10 gennaio 1957, n. 3."
 decreto.del.presidente.della.repubblica:1957-08-01;649,repealed,Riorganizzazione dell'Ente Zolfi italiani.
 decreto.del.presidente.della.repubblica:1958-01-28;1256,repealed,"Norme di attuazione della legge 25 luglio 1952, n. 1009, sulla fecondazione artificiale degli animali."
 decreto.del.presidente.della.repubblica:1958-01-29;645,repealed,Approvazione del testo unico delle leggi sulle imposte dirette.
@@ -77,6 +79,7 @@ decreto.del.presidente.della.repubblica:1973-09-29;600,live,Disposizioni comuni 
 decreto.del.presidente.della.repubblica:1973-09-29;601,live,Disciplina delle agevolazioni tributarie.
 decreto.del.presidente.della.repubblica:1973-09-29;602,repeal-listed,Disposizioni sulla riscossione delle imposte sul reddito.
 decreto.del.presidente.della.repubblica:1973-09-29;603,repealed,"Modifiche ed integrazioni al testo unico delle leggi sui servizi della riscossione delle imposte dirette approvato con decreto del Presidente della Repubblica 15 maggio 1963, n. 858."
+decreto.del.presidente.della.repubblica:1973-12-29;1092,live,Approvazione del testo unico delle norme sul trattamento di quiescenza dei dipendenti civili e militari dello Stato.
 decreto.del.presidente.della.repubblica:1975-03-31;136,repealed,"Attuazione della delega di cui all'art. 2, lettera a), della legge 7 giugno 1974, n. 216, concernente il controllo contabile e la certificazione dei bilanci delle societa' per azioni quotate in borsa."
 decreto.del.presidente.della.repubblica:1975-10-21;803,repealed,Regolamento di polizia mortuaria.
 decreto.del.presidente.della.repubblica:1975-12-03;805,live,Organizzazione del Ministero per i beni culturali e ambientali.
@@ -123,6 +126,7 @@ decreto.del.presidente.della.repubblica:1991-01-24;85,live,"Regolamento concerne
 decreto.del.presidente.della.repubblica:1991-12-06;447,repealed,"Regolamento di attuazione della legge 5 marzo 1990, n. 46, in materia di sicurezza degli impianti."
 decreto.del.presidente.della.repubblica:1992-03-01;229,repealed,"Regolamento di attuazione della direttiva 85/511/CEE che stabilisce misure di lotta contro l'afta epizootica, tenuto conto delle modifiche apportate dalla direttiva 90/423/CEE."
 decreto.del.presidente.della.repubblica:1992-03-27;287,live,Regolamento degli uffici e del personale del Ministero delle finanze.
+decreto.del.presidente.della.repubblica:1992-12-30;555,repealed,Regolamento per l'attuazione della direttiva 91/67/CEE che stabilisce norme di polizia sanitaria per i prodotti di acquacoltura.
 decreto.del.presidente.della.repubblica:1992-12-30;559,repealed,Regolamento per l'attuazione della direttiva 91/495/CEE relativa ai problemi sanitari e di polizia in materia di produzione e commer- cializzazione di carni di coniglio e di selvaggina d'allevamento.
 decreto.del.presidente.della.repubblica:1993-08-26;412,live,"Regolamento recante norme per la progettazione, l'installazione, l'esercizio e la manutenzione degli impianti termici degli edifici ai fini del contenimento dei consumi di energia, in attuazione dell'art. 4, comma 4, della legge 9 gennaio 1991, n. 10."
 decreto.del.presidente.della.repubblica:1993-12-23;569,repealed,"Regolamento di esecuzione della legge 26 novembre 1992, n. 468, concernente misure urgenti nel settore lattiero-caseario."
@@ -141,6 +145,7 @@ decreto.del.presidente.della.repubblica:1996-05-17;324,repealed,"Regolamento con
 decreto.del.presidente.della.repubblica:1996-07-24;459,repealed,"Regolamento per l'attuazione delle direttive 89/392/CEE, 91/368/CEE, 93/44/CEE e 93/68/CEE concernenti il riavvicinamento delle legislazioni degli Stati membri relative alle macchine."
 decreto.del.presidente.della.repubblica:1997-01-14;54,live,Regolamento recante attuazione delle direttive 92/46 e 92/47/CEE in materia di produzione e immissione sul mercato di latte e di prodotti a base di latte.
 decreto.del.presidente.della.repubblica:1997-09-08;357,live,"Regolamento recante attuazione della direttiva 92/43/CEE relativa alla conservazione degli habitat natuali e seminaturali, nonche' della flora e della fauna selvatiche."
+decreto.del.presidente.della.repubblica:1997-09-19;318,repealed,Regolamento per l'attuazione di direttive comunitarie nel settore delle telecomunicazioni.
 decreto.del.presidente.della.repubblica:1997-10-09;431,repealed,Regolamento sulla disciplina delle patenti nautiche.
 decreto.del.presidente.della.repubblica:1997-11-10;513,repealed,"Regolamento recante criteri e modalita' per la formazione, l'archiviazione e la trasmissione di documenti con strumenti informatici e telematici, a norma dell'articolo 15, comma 2, della legge 15 marzo 1997, n. 59."
 decreto.del.presidente.della.repubblica:1998-01-12;37,repealed,"Regolamento recante disciplina dei procedimenti relativi alla prevenzione incendi, a norma dell'articolo 20, comma 8, della legge 15 marzo 1997, n. 59."
@@ -159,6 +164,8 @@ decreto.del.presidente.della.repubblica:2000-06-10;218,repealed,"Regolamento rec
 decreto.del.presidente.della.repubblica:2000-07-07;442,live,"Regolamento recante norme per la semplificazione del procedimento per il collocamento ordinario dei lavoratori, ai sensi dell'articolo 20, comma 8, della legge 15 marzo 1997, n. 59."
 decreto.del.presidente.della.repubblica:2000-09-07;283,repealed,Regolamento recante disciplina delle alienazioni di beni immobili del demanio storico e artistico.
 decreto.del.presidente.della.repubblica:2000-09-19;455,repealed,"Regolamento recante disposizioni relative agli uffici di diretta collaborazione del Ministro dell'industria, del commercio e dell'artigianato."
+decreto.del.presidente.della.repubblica:2000-10-19;437,repealed,Regolamento recante modalita' per la identificazione e la registrazione dei bovini.
+decreto.del.presidente.della.repubblica:2000-11-06;347,repealed,Regolamento recante norme di organizzazione del Ministero della pubblica istruzione.
 decreto.del.presidente.della.repubblica:2000-12-28;445,live,Testo unico delle disposizioni legislative e regolamentari in materia di documentazione amministrativa. (Testo A).
 decreto.del.presidente.della.repubblica:2000-12-29;441,repealed,Regolamento recante norme di organizzazione del Ministero per i beni e le attivita' culturali.
 decreto.del.presidente.della.repubblica:2001-01-08;41,repealed,"Regolamento di semplificazione del procedimento relativo alle concessioni e locazioni di beni immobili demaniali e patrimoniali dello Stato a favore di enti o istituti culturali, enti pubblici territoriali, aziende sanitarie locali, ordini religiosi ed enti ecclesiastici (n. 1, allegato 1, della leg"
@@ -230,9 +237,11 @@ decreto.legge:1986-12-09;832,live,Misure urgenti in materia di contratti di loca
 decreto.legge:1987-01-03;2,repealed,"Misure urgenti per la costruzione o l'ammodernamento di impianti sportivi, per la realizzazione o completamento di strutture sportive di base e per l'utilizzazione dei finanziamenti aggiuntivi a favore delle attivita' di interesse turistico."
 decreto.legge:1987-01-26;10,repealed,Disposizioni urgenti in materia di scarichi dei frantoi oleari.
 decreto.legge:1987-03-05;62,lapsed,Misure urgenti per la partecipazione dei medici e dei veterinari alla programmazione sanitaria ed alla gestione dei servizi sanitari e per la disciplina delle incompatibilita' in materia di accesso ai rapporti convenzionali con le unita' sanitarie locali per l'espletamento di attivita' sanitarie.
+decreto.legge:1987-05-02;167,lapsed,Provvedimenti urgenti per la finanza locale.
 decreto.legge:1987-06-01;212,lapsed,Norme urgenti in materia di agevolazioni della produzione industriale delle piccole e medie imprese e di rifinanziamento degli interventi di politica mineraria.
 decreto.legge:1987-06-02;213,lapsed,"Misure urgenti per la regione Calabria riguardanti la sistemazione idrogeologica e forestale, il trasferimento di taluni centri abitati, l'adeguamento antisismico di edifici pubblici e le Universita', nonche' interventi a favore delle aziende agricole danneggiate dalle eccezionali avversita' atmosfe"
 decreto.legge:1987-07-10;271,lapsed,Provvedimenti urgenti in materia di pubblico impiego.
+decreto.legge:1987-07-20;293,lapsed,Disposizioni urgenti per fronteggiare l'emergenza causata dalle eccezionali avversita' atmosferiche del luglio 1987.
 decreto.legge:1987-07-31;318,repealed,Norme urgenti in materia di agevolazioni della produzione industriale delle piccole e medie imprese e di rifinanziamento degli interventi di politica mineraria.
 decreto.legge:1987-08-04;325,repealed,Disciplina temporanea dei corsi per l'accesso ai ruoli della Polizia di Stato e provvedimenti urgenti a favore del Corpo nazionale dei vigili del fuoco.
 decreto.legge:1987-08-31;361,live,Disposizioni urgenti in materia di smaltimento dei rifiuti.
@@ -274,12 +283,14 @@ decreto.legge:1993-06-28;209,lapsed,"Proroga dei termini di durata in carica deg
 decreto.legge:1993-06-30;212,lapsed,Disposizioni urgenti in materia di differimento di termini previsti da disposizioni legislative.
 decreto.legge:1993-09-27;382,repealed,Misure urgenti a sostegno delle vittime di richieste estorsive.
 decreto.legge:1993-10-05;398,live,Disposizioni per l'accelerazione degli investimenti ((ed il sostegno dell'occupazione)) e per la semplificazione dei procedimenti in materia edilizia.
+decreto.legge:1994-03-10;169,lapsed,Disposizioni in materia di riutilizzo dei residui derivanti da cicli di produzione o di consumo in un processo produttivo o in un processo di combustione.
 decreto.legge:1994-03-18;184,lapsed,Interventi urgenti a sostegno dell'economia.
 decreto.legge:1994-04-29;257,lapsed,Disposizioni urgenti in materia di differimento di termini previsti da disposizioni legislative.
 decreto.legge:1994-05-16;290,repealed,"Proroga dei termini in materia di avanzamento degli ufficiali e di ferma volontaria dei sergenti, nonche' norme per la corresponsione di emolumenti a talune categorie di Forze di polizia."
 decreto.legge:1994-05-16;299,live,Disposizioni urgenti in materia di occupazione e di fiscalizzazione degli oneri sociali.
 decreto.legge:1994-05-31;331,lapsed,Disposizioni urgenti per la ripresa delle attivita' imprenditoriali.
 decreto.legge:1994-05-31;332,live,Norme per l'accelerazione delle procedure di dismissione di partecipazioni dello Stato e degli enti pubblici in societa' per azioni.
+decreto.legge:1994-06-15;376,lapsed,Disposizioni urgenti in favore degli enti locali in materia di personale.
 decreto.legge:1994-09-28;553,lapsed,Sospensione temporanea dell'efficacia delle domande di pensionamento anticipato nel settore pubblico e privato.
 decreto.legge:1994-09-30;563,lapsed,Interventi urgenti in materia di trasporti e di parcheggi.
 decreto.legge:1994-09-30;564,live,Disposizioni urgenti in materia fiscale.
@@ -288,6 +299,7 @@ decreto.legge:1994-11-26;654,lapsed,Sospensione temporanea dell'efficacia delle 
 decreto.legge:1994-12-19;691,live,Misure urgenti per la ricostruzione e la ripresa delle attivita' produttive nelle zone colpite dalle eccezionali avversita' atmosferiche e dagli eventi alluvionali nella prima decade del mese di novembre 1994.
 decreto.legge:1994-12-23;727,live,Norme per l'avvio degli interventi programmati in agricoltura e per il rientro della produzione lattiera nella quota comunitaria.
 decreto.legge:1995-01-31;26,live,Disposizioni urgenti per la ripresa delle attivita' imprenditoriali.
+decreto.legge:1995-01-31;28,lapsed,Interventi urgenti in materia di trasporti e di parcheggi.
 decreto.legge:1995-02-08;31,lapsed,"Disposizioni in materia di collocamento, di previdenza e di interventi a sostegno del reddito."
 decreto.legge:1995-03-17;79,repealed,Modifiche alla disciplina degli scarichi delle pubbliche fognature e degli insediamenti civili che non recapitano in pubbliche fognature.
 decreto.legge:1995-04-01;100,lapsed,Norme in materia di istituti e personale appartenenti al Servizio sanitario nazionale.
@@ -410,6 +422,7 @@ decreto.legislativo:1948-02-05;61,repealed,Trattamento giuridico ed economico de
 decreto.legislativo:1948-02-19;82,repealed,Modificazioni ed integrazioni ai provvedimenti legislativi in materia di contratti agrari.
 decreto.legislativo:1948-04-16;830,repealed,Concorsi a posti negli istituti medi e a posti di maestro elementare.
 decreto.legislativo:1948-04-17;774,repealed,"Modificazioni alla legge 19 gennaio 1942, n. 24, sull'Ente Acquedotti Siciliani."
+decreto.legislativo:1948-05-03;1104,repealed,Disposizioni riguardanti le Regole della Magnifica Comunita' Cadorina.
 decreto.legislativo:1948-05-03;799,repealed,Nuovi provvedimenti in materia d'imposta generale sull'entrata.
 decreto.legislativo:1948-05-03;801,repealed,Provvedimenti vari in materia di tasse di bollo.
 decreto.legislativo:1948-05-03;949,repealed,Norme transitorie per i concorsi del personale sanitario degli ospedali.
@@ -428,6 +441,7 @@ decreto.legislativo:1991-12-19;406,repealed,Attuazione della direttiva n. 89/440
 decreto.legislativo:1992-01-15;50,repealed,Attuazione della direttiva n. 85/577/CEE in materia di contratti negoziati fuori dei locali commerciali.
 decreto.legislativo:1992-01-25;105,repealed,Attuazione della direttiva n. 80/777/CEE relativa alla utilizzazione e alla commercializzazione delle acque minerali naturali.
 decreto.legislativo:1992-01-25;130,repealed,Attuazione della direttiva n. 78/659/CEE sulla qualita' delle acque dolci che richiedono protezione o miglioramento per essere idoneee alla vita dei pesci.
+decreto.legislativo:1992-01-25;84,live,"Attuazione delle direttive n. 85/611/CEE e n. 88/220/CEE relative agli organismi di investimento collettivo in valori mobiliari, operanti nella forma di societa' di investimento a capitale variabile (SICAV)."
 decreto.legislativo:1992-01-27;109,repealed,"Attuazione delle direttive n. 89/395/CEE e n. 89/396/CEE concernenti l'etichettatura, la presentazione e la pubblicita' dei prodotti alimentari."
 decreto.legislativo:1992-01-27;116,repealed,Attuazione della direttiva n. 86/609/CEE in materia di protezione degli animali utilizzati a fini sperimentali o ad altri fini scientifici.
 decreto.legislativo:1992-01-27;120,repealed,Attuazione delle direttive n. 88/320/CEE e n. 90/18/CEE in materia di ispezione e verifica della buona prassi di laboratorio.
@@ -495,6 +509,7 @@ decreto.legislativo:1997-12-18;466,repealed,"Riordino delle imposte personali su
 decreto.legislativo:1997-12-18;471,repeal-listed,"Riforma delle sanzioni tributarie non penali in materia di imposte dirette, di imposta sul valore aggiunto e di riscossione dei tributi, a norma dell'articolo 3, comma 133, lettera q) , della legge 23 dicembre 1996, n. 662."
 decreto.legislativo:1997-12-18;473,repeal-listed,"Revisione delle sanzioni amministrative in materia di tributi sugli affari, sulla produzione e sui consumi, nonche' di altri tributi indiretti, a norma dell'articolo 3, comma 133, lettera q) , della legge 23 dicembre 1996, n. 662."
 decreto.legislativo:1997-12-23;469,repealed,"Conferimento alle regioni e agli enti locali di funzioni e compiti in materia di mercato del lavoro, a norma dell'articolo 1 della legge 15 marzo 1997, n. 59."
+decreto.legislativo:1998-02-11;32,live,"Razionalizzazione del sistema di distribuzione dei carburanti, a norma dell'articolo 4, comma 4, lettera c), della legge 15 marzo 1997, n. 59."
 decreto.legislativo:1998-02-24;58,live,"Testo unico delle disposizioni in materia di intermediazione finanziaria, ai sensi degli articoli 8 e 21 della legge 6 febbraio 1996, n. 52."
 decreto.legislativo:1998-03-31;109,repealed,"Definizioni di criteri unificati di valutazione della situazione economica dei soggetti che richiedono prestazioni sociali agevolate, a norma dell'articolo 59, comma 51, della legge 27 dicembre 1997, n. 449."
 decreto.legislativo:1998-03-31;112,live,"Conferimento di funzioni e compiti amministrativi dello Stato alle regioni ed agli enti locali, in attuazione del capo I della legge 15 marzo 1997, n. 59."
@@ -521,6 +536,7 @@ decreto.legislativo:1999-08-04;336,repealed,"Attuazione delle direttive 96/22/CE
 decreto.legislativo:1999-08-04;339,repealed,"Disciplina delle acque di sorgente e modificazioni al decreto legislativo 25 gennaio 1992, n. 105, concernente le acque minerali naturali, in attuazione della direttiva 96/70/CE."
 decreto.legislativo:1999-08-04;351,repealed,Attuazione della direttiva 96/62/CE in materia di valutazione e di gestione della qualita' dell'aria ambiente.
 decreto.legislativo:1999-08-17;334,repealed,Attuazione della direttiva 96/82/CE relativa al controllo dei pericoli di incidenti rilevanti connessi con determinate sostanze pericolose.
+decreto.legislativo:1999-09-08;346,live,"Modifiche ed integrazioni al decreto legislativo 13 febbraio 1998, n. 32, concernente razionalizzazione del sistema di distribuzione dei carburanti, a norma dell'articolo 4, comma 4, della legge 15 marzo 1997, n. 59."
 decreto.legislativo:1999-10-29;443,live,"Disposizioni correttive ed integrative del decreto legislativo 31 marzo 1998, n. 112, recante conferimento di funzioni e compiti amministrativi dello Stato alle regioni ed agli enti locali."
 decreto.legislativo:1999-10-29;490,repealed,"Testo unico delle disposizioni legislative in materia di beni culturali e ambientali, a norma dell'articolo 1 della legge 8 ottobre 1997, n. 352."
 decreto.legislativo:2000-02-25;61,repealed,"Attuazione della direttiva 97/81/CE relativa all'accordo-quadro sul lavoro a tempo parziale concluso dall'UNICE, dal CEEP e dalla CES."
@@ -6190,6 +6206,243 @@ legge.regionale.liguria:2022-12-28;16,live,DISPOSIZIONI COLLEGATE ALLA LEGGE DI 
 legge.regionale.liguria:2023-02-28;5,live,DISCIPLINA DEL SERVIZIO CIVILE REGIONALE
 legge.regionale.liguria:2023-12-28;20,live,DISPOSIZIONI COLLEGATE ALLA LEGGE DI STABILITÀ DELLA REGIONE LIGURIA PER L’ANNO FINANZIARIO 2024 (DISPOSIZIONI PER LA FORMAZIONE DEL BILANCIO DI PREVISIONE 2024 – 2026)
 legge.regionale.liguria:2024-02-06;1,live,TESTO UNICO IN MATERIA DI STRUTTURE TURISTICO RICETTIVE E DI LOCAZIONI BREVI
+legge.regionale.lombardia:1980-03-20;31,repealed,Diritto allo studio - norme di attuazione(1)
+legge.regionale.lombardia:1980-12-06;99,repealed,Assestamento del bilancio per l’esercizio finanziario 1980 - III variazione al bilancio 1980 e al bilancio pluriennale 1980/82(1)
+legge.regionale.lombardia:1981-05-04;23,repealed,"Abrogazione leggi regionali 16 aprile 1973, n. 23, 15 aprile 1975, n. 52 e successive modificazioni - Disposizioni transitorie e avvio procedure riordino deleghe ad enti infraregionali(1)"
+legge.regionale.lombardia:1982-08-16;52,repealed,Norme in materia di opere concernenti linee ed impianti elettrici fino a 150.000 volt(1)
+legge.regionale.lombardia:1984-07-13;35,repealed,"Norme sulle competenze, la composizione ed il funzionamento del comitato regionale contro l’inquinamento atmosferico per la Lombardia e sul coordinamento e finanziamento dei servizi provinciali di rilevamento(1)"
+legge.regionale.lombardia:1985-01-04;1,repealed,Norme a favore degli emigrati e delle loro famiglie(1)
+legge.regionale.lombardia:1985-05-24;46,repealed,Snellimento delle procedure per la vigilanza sulle costruzioni in zone sismiche regionali(1)
+legge.regionale.lombardia:1986-06-14;17,repealed,Delega ai comuni ed ai consorzi delle funzioni amministrative concernenti l’adozione dei provvedimenti per la realizzazione degli interventi urgenti di disinquinamento sugli affluenti del fiume Po(1)
+legge.regionale.lombardia:1986-09-12;52,repealed,Variazioni al bilancio per l’esercizio finanziario 1986 e al bilancio pluriennale 1986-1988 con modifiche di leggi regionali - Secondo provvedimento (1)
+legge.regionale.lombardia:1987-06-29;19,live,"""Programma annuale di assegnazione di contributi agli Enti locali per l’esecuzione di opere finanziate con mutui della cassa depositi e prestiti"".(1)(B.U. 1 luglio 1987, n. 26, 1º suppl. ord.)"
+legge.regionale.lombardia:1987-08-10;20,live,"""Interventi straordinari ed urgenti nei comuni della Lombardia interessati alle calamità naturali verificatesi nel luglio 1987"".(B.U. 11 agosto 1987, n. 31, 1º suppl. ord.)"
+legge.regionale.lombardia:1987-09-08;29,live,"""Modifica della voce n. 16 della tariffa allegata alla legge regionale 10 marzo 1980, n. 25 e successive modifiche ed integrazioni concernenti la disciplina delle tasse sulle concessioni regionali"".(1)(B.U. 9 settembre 1987, n. 36, 2º suppl. ord.)"
+legge.regionale.lombardia:1988-04-11;12,live,"""Normativa quadro sugli interventi regionali a favore di Enti e di Imprese di trasporto pubblico collettivo di persone - Contributi per investimento"".(1)(B.U. 16 aprile 1988, n. 15, 1º suppl. ord.)"
+legge.regionale.lombardia:1988-04-29;22,live,"""Norme e direttive per l’esercizio del commercio ambulante"".(1)(B.U. 4 maggio 1988, n. 18, 1º suppl. ord.)"
+legge.regionale.lombardia:1988-06-21;32,live,"""Direttive regionali sugli orari dei negozi e dei pubblici esercizi per la somministrazione di alimenti e bevande"".(1)(B.U. 24 giugno 1988, n. 25, 1º suppl. ord.)"
+legge.regionale.lombardia:1988-06-21;33,live,"""Disciplina delle zone del territorio regionale a rischio geologico e a rischio sismico"".(1)(B.U. 24 giugno 1988, n. 25, 1º suppl. ord.)"
+legge.regionale.lombardia:1988-06-24;34,live,"""Norme in materia di sanità pubblica veterinaria: istituzione, organizzazione e funzionamento dei servizi di medicina veterinaria"".(B.U. 29 giugno 1988, n. 26, 1º suppl. ord.)"
+legge.regionale.lombardia:1988-06-27;36,live,"Incentivi per l'ammodernamento, potenziamento e qualificazione delle strutture ed infrastrutture turistiche in Lombardia"
+legge.regionale.lombardia:1988-06-28;37,live,"""Piano di organizzazione dei servizi per lo smaltimento dei rifiuti solidi urbani e norme in tema di raccolta e smaltimento differenziati dei rifiuti solidi urbani"".(1)(B.U. 2 luglio 1988, n. 26, 3º suppl. ord.)"
+legge.regionale.lombardia:1988-07-04;39,live,"""Norme a sostegno della promozione e incentivazione della ricettività turistica alberghiera ed extralberghiera in occasione dei mondiali di calcio 1990"".(B.U. 6 luglio 1988, n. 27, 2º suppl. ord.)"
+legge.regionale.lombardia:1988-08-16;41,live,"""Modifiche ed integrazioni alla L.R. 31 luglio 1978, n. 47, recante norme per la protezione e la tutela della fauna e per la disciplina dell’esercizio venatorio"".(1)(B.U. 20 agosto 1988, n. 35, 1º suppl. ord.)"
+legge.regionale.lombardia:1988-08-25;43,live,"""Piano Territoriale di Coordinamento del Parco delle Groane"""
+legge.regionale.lombardia:1988-08-29;45,live,"""Promozione e disciplina dei centri integrati all’ingrosso non alimentare"".(B.U. 3 settembre 1988, n. 85, 1º suppl. ord.)"
+legge.regionale.lombardia:1988-12-16;59,live,"""Disposizioni conseguenti alla definizione dell’accordo nazionale di lavoro dei dipendenti regionali 1985/1987 e modifiche all’ordinamento del personale regionale"".(1)(B.U. 19 dicembre 1988, n. 50, 3º suppl. ord.)"
+legge.regionale.lombardia:1989-01-10;2,live,Disciplina della ricerca e raccolta di minerali da collezione(1)
+legge.regionale.lombardia:1989-02-20;6,live,Norme sull’eliminazione delle barriere architettoniche e prescrizioni tecniche di attuazione
+legge.regionale.lombardia:1989-04-17;11,live,"""Proroga dell’efficacia delle misure di salvaguardia di cui all’art. 8 della L.R. 16 settembre 1983, n. 82 ""Istituzione del Parco Naturale della Valle del Lambro"", e disposizioni per interventi nell’Autodromo di Monza"".(1)(B.U. n. 15, 3º suppl. ord.)"
+legge.regionale.lombardia:1989-05-25;16,live,"""Disposizioni per la riorganizzazione dei servizi sanitari del Comune di Milano. Modifiche ed integrazioni alla L.R. 5 febbraio 1982, n. 10 ""Modifiche ed integrazioni alla L.R. 5 aprile 1980, n. 35 e successive modificazioni ed integrazioni, nonché variazione della delimitazione territoriale della z"
+legge.regionale.lombardia:1989-05-25;17,live,"""Delega a Province, Comuni e loro consorzi delle funzioni amministrative concernenti l’adozione di provvedimenti per la realizzazione di interventi in materia di smaltimento di rifiuti solidi urbani"".(1)(B.U. 30 maggio 1989, n. 21, 1º suppl. ord.)"
+legge.regionale.lombardia:1989-05-25;18,live,"""Modifiche ed integrazioni alla L.R. 26 novembre 1984, n. 59 concernente ""Riordino dei consorzi di bonifica"""".(1)(B.U. 30 maggio 1989, n. 21, 1º suppl. ord.)"
+legge.regionale.lombardia:1989-06-05;20,live,La Lombardia per la pace e la cooperazione allo sviluppo
+legge.regionale.lombardia:1989-07-08;24,live,"""Norme in materia di raccolta, coltivazione e commercializzazione dei tartufi freschi e conservati in attuazione dei principi della Legge 16 dicembre 1985, n. 752"".(B.U. 12 luglio 1989, n. 28, 1º suppl. ord.)"
+legge.regionale.lombardia:1989-09-09;37,live,"""Misure urgenti per la realizzazione di un nuovo insediamento della Comunità di S. Antonio Morignone nel Comune di Valdisotto"".(1)(B.U. 13 settembre 1989, n. 37, 1º suppl. ord.)"
+legge.regionale.lombardia:1989-09-09;42,live,"""Integrazioni e modifiche alla L.R. 28 giugno 1988, n. 37 ""Piano di organizzazione dei servizi per lo smaltimento dei rifiuti solidi urbani e norme in tema di raccolta e smaltimento differenziati dei rifiuti urbani"""".(1)(B.U. 14 settembre 1989, n. 37, 2º suppl. ord.)"
+legge.regionale.lombardia:1989-09-09;43,live,"""Delega al Consorzio Intercomunale Mantovano per l’Ecologia delle funzioni amministrative concernenti l’adozione di provvedimenti per la realizzazione di interventi in materia di smaltimento di rifiuti speciali, non tossico-nocivi"".(1)(B.U. 14 settembre 1989, n. 37, 2º suppl. ord.)"
+legge.regionale.lombardia:1989-09-11;44,live,"""Nuovo sistema tariffario dei servizi pubblici locali di trasporto"".(1)(B.U. 15 settembre 1989, n. 37, 3º suppl. ord.)"
+legge.regionale.lombardia:1989-09-15;50,live,"""Incentivazioni nel settore energetico"".(1)(B.U. 20 settembre 1989, n. 38, 1º suppl. ord.)"
+legge.regionale.lombardia:1989-09-15;55,repealed,"Variazioni al bilancio di previsione per l’esercizio finanziario 1989 e al bilancio pluriennale 1989/1991 con modifiche di leggi regionali. Attuazione di interventi programmati in agricoltura di cui alla legge 8 novembre 1986, n. 752 - V provvedimento (1)"
+legge.regionale.lombardia:1989-09-15;56,live,"""Istituzione del Parco delle Orobie Bergamasche"".(B.U. 20 settembre 1989, n. 38, 3º suppl. ord.)"
+legge.regionale.lombardia:1989-09-15;57,live,"""Istituzione del Parco delle Orobie Valtellinesi"".(B.U. 20 settembre 1989, n. 38, 3º suppl. ord.)"
+legge.regionale.lombardia:1989-09-15;58,live,"""Istituzione del Parco dell’Alto Garda bresciano"".(B.U. 20 settembre 1989, n. 38, 3º suppl. ord.)"
+legge.regionale.lombardia:1989-11-27;65,live,"""Interventi regionali per favorire lo sviluppo del trasporto ciclistico"".(B.U. 1 dicembre 1989, n. 48, 1º suppl. ord.)"
+legge.regionale.lombardia:1989-12-16;73,repealed,Disciplina istituzionale dell’artigianato lombardo (1)
+legge.regionale.lombardia:1989-12-22;75,live,"""Interventi per il recupero, per la valorizzazione dei teatri storici e di tradizione e di complessi storici, monumentali e museali in generale"""
+legge.regionale.lombardia:1990-02-13;11,live,"""Integrazione dell’art. 4 della L.R. 15 settembre 1989, n. 55"".(1)(B.U. 14 febbraio 1990, n. 7, 1º suppl. ord.)"
+legge.regionale.lombardia:1990-03-20;15,live,"""Modificazione delle disposizioni nel Titolo IV della L.R. 31 dicembre 1980, n. 106 ""Norme sulla costituzione e il riparto del fondo sanitario regionale, sul bilancio, la contabilità e l’amministrazione del patrimonio in materia di servizi, di competenza delle Unità Socio Sanitarie Locali (U.S.S.L.)"
+legge.regionale.lombardia:1990-03-20;17,repealed,Disciplina degli interventi regionali a sostegno della promozione e dello sviluppo del comparto artigiano in Lombardia(1)
+legge.regionale.lombardia:1990-03-26;20,live,"Delega a Province, Comuni e loro Consorzi delle funzioni amministrative concernenti l’adozione di provvedimenti per la realizzazione di interventi in materia di disinquinamento e tutela ambientale"
+legge.regionale.lombardia:1990-03-27;21,live,"""Norme per la depubblicizzazione di istituzioni pubbliche di assistenza e beneficienza (IPAB)"".(1)(B.U. 29 marzo 1990, n. 13, 2º suppl. ord.)"
+legge.regionale.lombardia:1990-04-02;23,live,Norme per l’attuazione dei programmi di recupero edilizio ed urbanistico
+legge.regionale.lombardia:1990-04-23;24,live,"""Istituzione del parco regionale di cintura metropolitana ""Parco Agricolo Sud Milano"""".(B.U. 27 aprile 1990, n. 17, 1º suppl. ord.)"
+legge.regionale.lombardia:1990-05-04;28,live,"(1)""Modificazioni ed integrazioni alla L.R. 5 dicembre 1983, n. 91 e successive modificazioni e integrazioni concernente ""Disciplina dell’assegnazione degli alloggi di edilizia residenziale pubblica"""".(B.U. 8 maggio 1990, n. 19, 1º suppl. ord.)"
+legge.regionale.lombardia:1990-05-08;38,live,"""Recepimento nell’ordinamento giuridico della Regione Lombardia dell’accordo per il triennio 1988/1990 riguardante il personale dipendente delle Regioni a statuto ordinario, degli enti pubblici non economici da esse dipendenti, dagli istituti autonomi per le case popolari, dai consorzi regionali deg"
+legge.regionale.lombardia:1990-05-10;42,live,"""Modalità per l’erogazione di contributi a favore dei danneggiati da calamità naturali"""
+legge.regionale.lombardia:1990-05-10;44,live,"""Interventi finanziari per la costruzione del collegamento ferroviario passante Bovisa-Garibaldi-Vittoria"".(1)(B.U. 15 maggio 1990, n. 20, 1º suppl. ord.)"
+legge.regionale.lombardia:1990-05-10;50,repealed,"Disciplina delle funzioni di competenza della regione in attuazione del D.P.R. 17 maggio 1988, n. 175 ""Attuazione della direttiva CEE n. 82/501, relativa ai rischi di incidenti rilevanti connessi con determinate attività industriali, ai sensi della Legge 16 aprile 1987, n. 183""(1)"
+legge.regionale.lombardia:1990-05-10;51,live,"""Misure per la prima attuazione della raccolta differenziata e il riutilizzo delle materie prime secondarie"".(1)(B.U. 15 maggio 1990, n. 20, 1º suppl. ord.)"
+legge.regionale.lombardia:1990-05-12;54,live,"""Organizzazione ed interventi di competenza regionale in materia di protezione civile"".(1)(B.U. 17 maggio 1990, n. 20, 2º suppl. ord.)"
+legge.regionale.lombardia:1990-05-12;57,live,"""Costituzione delle unità spinali"".(B.U. 17 maggio 1990, n. 20, 2º suppl. ord.)"
+legge.regionale.lombardia:1990-05-21;63,live,Piano territoriale di coordinamento del Parco Nord di Milano - Variante Generale
+legge.regionale.lombardia:1991-02-09;4,live,"""Disposizioni transitorie per assicurare la continuità delle prestazioni socio-assistenziali di competenza delle province"".(1)(B.U. 14 febbraio 1991, n. 7, 1º suppl. ord.)"
+legge.regionale.lombardia:1991-03-16;7,live,Piano territoriale di coordinamento del parco del Monte Barro
+legge.regionale.lombardia:1991-04-13;8,live,Piano territoriale di coordinamento del parco dei colli di Bergamo
+legge.regionale.lombardia:1991-04-27;9,live,"""Interventi a sostegno dei lavoratori in difficoltà occupazionale"".(1)(B.U. 2 maggio 1991, n. 18, 1º suppl. ord)"
+legge.regionale.lombardia:1991-11-25;28,live,"""Norme per lo stoccaggio provvisorio dei rifiuti tossici e nocivi presso il luogo di produzione"".(1)(B.U. 30 novembre 1991, n. 48, 1º suppl. ord.)"
+legge.regionale.lombardia:1991-11-30;30,live,"""Interventi finalizzati all’agricoltura in montagna"".(1)(B.U. 5 dicembre 1991, n. 49, 1º suppl. ord.)"
+legge.regionale.lombardia:1991-11-30;31,live,"""Adeguamento delle strutture agrarie di produzione agli sbocchi di mercato ai sensi della L.R. 7 marzo 1991, n. 6 e modifica dell’art. 7 della legge regionale medesima"".(1)(B.U. 5 dicembre 1991, n. 49, 1º suppl. ord.)"
+legge.regionale.lombardia:1991-11-30;32,live,"""Modifiche ed integrazioni alla L.R. 12 settembre 1986, n. 47 ""Promozione dei servizi di sviluppo agricolo"""".(1)(B.U. 5 dicembre 1991, n. 49, 1º suppl. ord.)"
+legge.regionale.lombardia:1991-12-16;34,live,"""Variazioni al bilancio per l’esercizio finanziario 1991 e al bilancio pluriennale 1991-1993 - I provvedimento"".(1)(B.U. 20 dicembre 1991, n. 51, 2º suppl. ord.)"
+legge.regionale.lombardia:1991-12-16;36,live,"""Interventi regionali per la prevenzione ed il contenimento delle emissioni da gas di scarico degli autoveicoli"".(1)( BURL del 20 dicembre 1991 n. 51, 2º suppl. ord. )"
+legge.regionale.lombardia:1992-01-31;3,live,"""Disciplina regionale dell’agriturismo e valorizzazione del territorio rurale""(1)(B.U. 4 febbraio 1992, n. 6, 1º suppl. ord.)"
+legge.regionale.lombardia:1992-02-15;5,live,"""Disciplina per l’elezione ed il funzionamento del comitato regionale per i servizi radiotelevisivi"".(1)(B.U. 20 febbraio 1992, n. 8, 1º suppl. ord.)"
+legge.regionale.lombardia:1992-02-15;7,live,"""Modifica ed integrazione alla legge regionale 8 maggio 1990, n. 36 ""Riorganizzazione del settore sanità ed igiene"""".(1)(B.U. 20 febbraio 1992, n. 8, 1º suppl. ord.)"
+legge.regionale.lombardia:1992-03-02;8,live,"""Prevenzione e cura del diabete mellito"".(B.U. 6 marzo 1992, n. 10, 1º suppl. ord.)"
+legge.regionale.lombardia:1992-04-18;10,live,"""Attuazione del terzo comma dell’art. 3 della L.R. 4 maggio 1981, n. 23 concernente ""Abrogazione leggi regionali 16 aprile 1973, n. 23, 15 aprile 1975, n. 52 e successive modificazioni - Disposizioni transitorie e avvio procedure riordino deleghe ad enti infraregionali"" - Assegnazione di deleghe in "
+legge.regionale.lombardia:1992-04-18;11,live,"""Disciplina dei servizi a chiamata"".(1)(B.U. 23 aprile 1992, n. 17, 1º suppl. ord.)"
+legge.regionale.lombardia:1992-05-02;16,live,"""Istituzione e funzioni della ""Commissione regionale per la realizzazione di pari opportunità tra uomo e donna"""".(B.U. 7 maggio 1992, n. 19, 1º suppl. ord.)"
+legge.regionale.lombardia:1992-05-07;17,live,"""Modifiche ed integrazioni alla l.r. 27 ottobre 1972, n. 34 concernente: ""Provvidenze e contributi per il funzionamento dei gruppi consiliari"" e l.r. 23 giugno 1977, n. 31 relativa all’assegnazione di personale ai gruppi consiliari - Norme in materia di rendiconto dei gruppi consiliari"""
+legge.regionale.lombardia:1992-08-01;23,live,"""Norme per l’esecuzione degli interventi straordinari per la ricostruzione e la rinascita della Valtellina e delle adiacenti zone delle province di Bergamo, Brescia e Como colpite dagli eventi calamitosi dell’estate 1987"""
+legge.regionale.lombardia:1992-08-13;25,live,"""Istituzione del collegio dei revisori dei conti presso gli ospedali classificati multizonali. Modifiche e integrazioni alla L.R. 15 marzo 1985, n. 16, concernente ""Disciplina del collegio dei revisori dei conti delle U.S.S.L."""".(1)(B.U. 18 agosto 1992, n. 34, 1º suppl. ord.)"
+legge.regionale.lombardia:1992-09-07;28,live,"""Norme sulle circoscrizioni comunali"".(B.U. 11 settembre 1992, n. 37, 1º suppl. ord.)"
+legge.regionale.lombardia:1992-09-26;36,repealed,"Integrazione all’art. 55 della l.r. 7 gennaio 1986, n. 1 e successive modifiche ed integrazioni concernente l’indennità di presenza ai commissari straordinari regionali delle II.PP.A.B.(1)"
+legge.regionale.lombardia:1992-12-10;46,live,"""Erogazione alle U.S.S.L. ed altri enti sanitari dei finanziamenti riservati al ripianamento delle spese correnti dell’esercizio 1990 e norme in materia di conti consuntivi"".(1)(B.U. 14 dicembre 1992, n. 51, 1º suppl. ord.)"
+legge.regionale.lombardia:1993-02-22;7,live,"Attuazione regionale della L. 5 ottobre 1991, n. 317 ""Interventi per l’innovazione e lo sviluppo delle piccole imprese"" e conseguenti modifiche e integrazioni alle normative regionali vigenti per lo sviluppo delle piccole imprese e dell’artigianato"
+legge.regionale.lombardia:1993-03-04;10,live,"""Istituzione del parco regionale Spina Verde di Como""(1)( BURL del 9 marzo 1993 n. 10, 1º suppl. ord. )"
+legge.regionale.lombardia:1993-04-19;13,live,"""Ordinamento delle comunità montane"".(1)(B.U. 23 aprile 1993, n. 16, 1º suppl. ord.)"
+legge.regionale.lombardia:1993-05-15;14,live,"""Disciplina delle procedure per gli accordi di programma"".(1)(B.U. 20 maggio 1993, n. 20, 1º suppl. ord.)"
+legge.regionale.lombardia:1993-06-01;16,live,"""Attuazione dell’art. 9 della legge 8 novembre 1991, n. 381, ""Disciplina delle cooperative sociali"""".(1)(B.U. 4 giugno 1993, n. 22, 1º suppl. ord.)"
+legge.regionale.lombardia:1993-06-29;20,live,"""Norme in materia di controllo sugli atti degli enti locali"".(1)(B.U. 3 luglio 1993, n. 26, 1º suppl. ord.)"
+legge.regionale.lombardia:1993-07-01;21,live,"""Smaltimento di rifiuti urbani e di quelli dichiarati assimilabili a norma del D.P.R. 915/82. Funzioni della regione e delle province"".(1)(B.U. 5 luglio 1993, n. 27, 1º suppl. ord.)"
+legge.regionale.lombardia:1993-07-24;22,live,"""Legge regionale sul volontariato"".(B.U. 29 luglio 1993, n. 30, 1º suppl. ord.)"
+legge.regionale.lombardia:1993-08-16;26,live,Norme per la protezione della fauna selvatica e per la tutela dell'equilibrio ambientale e disciplina dell'attività venatoria(1)
+legge.regionale.lombardia:1993-09-15;28,live,"""Ridefinizione degli ambiti territoriali delle Unità Socio-Sanitarie Locali"".(1)(B.U. 18 settembre 1993, n. 37, 1º suppl. ord.)"
+legge.regionale.lombardia:1994-02-14;2,live,"""Ordinamento della professione di maestro di sci in Lombardia"".(1)(B.U. 17 febbraio 1994, n. 7, 1º suppl. ord.)"
+legge.regionale.lombardia:1994-03-28;7,live,"""Iniziative di solidarietà della regione Lombardia a favore delle popolazioni della ex Jugoslavia"".(1)(B.U. 29 marzo 1994, n. 13, 1º suppl. ord.)"
+legge.regionale.lombardia:1994-04-02;8,live,"""Potenziamento e razionalizzazione delle attività di prelievo e trapianto d’organi e dei reparti di rianimazione"".(B.U. 5 aprile 1994, n. 14, 1º suppl. ord.)"
+legge.regionale.lombardia:1994-04-09;13,live,Piano territoriale di coordinamento del parco regionale Campo dei Fiori(1)
+legge.regionale.lombardia:1994-08-01;18,live,"""Proroga dei contratti a tempo determinato del personale assunto ai sensi dell’art. 3 della L.R. 16 dicembre 1988, n. 59 ""Disposizioni conseguenti alla definizione dell’accordo nazionale di lavoro dei dipendenti regionali 1985-1987 e modifiche all’ordinamento del personale regionale"""".(1)(B.U. 2 ago"
+legge.regionale.lombardia:1994-08-08;19,live,"""Disposizioni per interventi nell’autodromo di Monza"".(1)(B.U. 9 agosto 1994, n. 32, 1º suppl. ord.)"
+legge.regionale.lombardia:1994-08-16;21,live,"""Catasto dei rifiuti - Delega di funzioni"".(1)(B.U. 20 agosto 1994, n. 33, 1º suppl. ord.)"
+legge.regionale.lombardia:1994-08-20;22,live,"""Piano territoriale di coordinamento del parco naturale dell’Adda Sud"""
+legge.regionale.lombardia:1994-08-20;24,live,"""Modifiche alla L.R. 9 maggio 1983, n. 39 concernente ""Disciplina dell’esercizio delle attività professionali delle agenzie di viaggio e turismo"" e successive modificazioni"".(1)(B.U. 25 agosto 1994, n. 34, 2º suppl. ord.)"
+legge.regionale.lombardia:1994-11-11;29,live,"""Ordinamento della professione di guida alpina"".(1)(B.U. 15 novembre 1994, n. 46, 2º suppl. ord.)"
+legge.regionale.lombardia:1994-11-25;33,live,"""Norme per l’attuazione degli interventi regionali per il diritto allo studio in ambito universitario"".(1)(B.U. 29 novembre 1994, n. 48, 1º suppl. ord.)"
+legge.regionale.lombardia:1994-11-25;34,live,"""Disposizioni transitorie per la costituzione delle commissioni dell’artigianato di cui alla L.R. 16 dicembre 1989, n. 73 ""Disciplina istituzionale dell’artigianato lombardo"""".(1) .(B.U. 29 novembre 1994, n. 48, 1º suppl. ord.)"
+legge.regionale.lombardia:1994-11-25;35,live,"""Disciplina delle tasse sulle concessioni regionali"".(1)(B.U. 29 novembre 1994, n. 48, 2º suppl. ord.)"
+legge.regionale.lombardia:1995-01-05;1,live,"""Norme transitorie in materia di formazione professionale finalizzate allo sviluppo del processo di delega alle province"".( BURL del 10 gennaio 1995 n. 2, 1º suppl. ord. )"
+legge.regionale.lombardia:1995-01-16;6,live,"Norme di attuazione della legge 18 gennaio 1992, n. 16 e della legge 12 gennaio 1994, n. 30 concernenti la convalida, la sospensione e la decadenza dalla carica dei consiglieri regionali"
+legge.regionale.lombardia:1995-03-10;10,live,"""Revisione dell’ordinamento del personale regionale"".(B.U. 14 marzo 1995, n. 11, 1º suppl. ord.)"
+legge.regionale.lombardia:1995-03-25;13,live,"""Norme per il riordino del trasporto pubblico locale in Lombardia(1)"".(B.U. 30 marzo 1995, n. 13, 1º suppl. ord.)"
+legge.regionale.lombardia:1995-04-08;19,live,"""Istituzione dell’addizionale regionale sull’ammontare dei canoni statali relativi alle utenze di acqua pubblica"".(B.U. 11 aprile 1995, n. 15, 2º suppl. ord.)"
+legge.regionale.lombardia:1995-04-15;20,live,"""Norme per il trasporto di persone mediante servizio di taxi e servizio di noleggio con conducente"".(B.U. 20 aprile 1995, n. 16, 1º suppl. ord.)"
+legge.regionale.lombardia:1995-04-20;25,live,"""Norme e direttive per l’esercizio del commercio su aree pubbliche"".(1)(B.U. 24 aprile 1995, n. 17, 1º suppl. ord.)"
+legge.regionale.lombardia:1995-04-28;30,live,"""Istituzione degli IACP di Lecco e di Lodi"".(B.U. 2 maggio 1995, n. 18, 1º suppl. ord.)"
+legge.regionale.lombardia:1995-04-28;31,live,"""Modifiche delle norme regionali concernenti la subdelega di funzioni amministrative in materia di beni ambientali"".(1)(B.U. 2 maggio 1995, n. 18, 1º suppl. ord.)"
+legge.regionale.lombardia:1995-04-29;39,live,Piano territoriale di coordinamento del parco naturale di Montevecchia e della Valle del Curone
+legge.regionale.lombardia:1995-11-22;46,live,"""Disposizioni transitorie per le imprese esercenti attività di smaltimento rifiuti, in attesa della loro iscrizione all’albo nazionale"".(1)(B.U. 25 novembre 1995, n. 47, 1º suppl. ord.)"
+legge.regionale.lombardia:1995-12-02;49,repealed,Assestamento e variazioni al bilancio per l’esercizio finanziario 1995 e al bilancio pluriennale 1995/1997 - II Provvedimento(1)
+legge.regionale.lombardia:1996-03-18;6,live,"""Disposizioni per la ricostituzione in via straordinaria delle commissioni provinciali per l’artigianato di cui alla L.R. 16 dicembre 1989, n. 73 - ""Disciplina istituzionale dell’artigianato lombardo"""". .(1)(B.U. 22 marzo 1996, n. 12, 1º suppl. ord.)"
+legge.regionale.lombardia:1996-03-26;8,live,"""Disposizioni transitorie concernenti il piano territoriale di coordinamento comprensoriale del Lodigiano"".(B.U. 30 marzo 1996, n. 13, 1º suppl. ord.)"
+legge.regionale.lombardia:1996-06-10;13,live,"""Norme per il riordino degli enti di edilizia residenziale pubblica ed istituzione delle aziende lombarde per l’edilizia residenziale (A.L.E.R.)"".( BURL del 15 giugno 1996 n. 24, 1º suppl. ord. )"
+legge.regionale.lombardia:1996-07-15;15,live,"""Recupero ai fini abitativi dei sottotetti esistenti"".(1)(B.U. 19 luglio 1996, n. 29, 1º suppl. ord.)"
+legge.regionale.lombardia:1996-07-23;16,live,"""Ordinamento della struttura organizzativa e della dirigenza della giunta regionale"".( BURL del 26 luglio 1996 n. 30, 1º suppl. ord. )"
+legge.regionale.lombardia:1996-09-07;21,live,"""Ordinamento della struttura organizzativa e della dirigenza del consiglio regionale"".( BURL del 12 settembre 1996 n. 37, 1º suppl. ord. )"
+legge.regionale.lombardia:1996-09-16;26,live,"""Riorganizzazione degli enti gestori delle aree protette regionali"""
+legge.regionale.lombardia:1996-09-16;27,live,"""Disciplina dell’attività e dei servizi concernenti viaggi e soggiorni. Ordinamento amministrativo delle agenzie di viaggio e turismo e delega alle province"".(B.U. 21 settembre 1996, n. 38, 3º suppl. ord.)"
+legge.regionale.lombardia:1996-09-16;29,live,"""Criteri e modalità per l’attuazione del D.L. 1 aprile 1995, n. 98, convertito, con modificazioni, in legge 30 maggio 1995, n. 204 ""Interventi urgenti in materia di trasporti"""".(B.U. 21 settembre 1996, n. 38, 3º suppl. ord.)"
+legge.regionale.lombardia:1996-09-16;30,live,"""Integrazione all’art. 4 (istituzione del servizio prevenzione del rischio industriale) della L.R. 10 maggio 1990, n. 50 ""Disciplina delle funzioni di competenza della regione in attuazione del D.P.R. 17 maggio 1988 n. 175 - attuazione della direttiva CEE n. 82/501, relativa ai rischi di incidenti r"
+legge.regionale.lombardia:1996-10-28;31,live,"Norme concernenti la disciplina del fondo per la realizzazione di progetti infrastrutturali di rilevanza regionale. Sostituzione dell’art. 5 della L.R. 31 marzo 1978, n. 34"
+legge.regionale.lombardia:1996-11-11;33,repealed,Assestamento al bilancio per l’esercizio finanziario 1996 ed al bilancio pluriennale 1996/98 - II provvedimento(1)
+legge.regionale.lombardia:1996-12-16;34,live,Interventi regionali per agevolare l’accesso al credito alle imprese artigiane
+legge.regionale.lombardia:1996-12-16;35,live,Interventi regionali per lo sviluppo delle imprese minori
+legge.regionale.lombardia:1997-01-23;1,live,"""Modifica della l.r. 19 aprile 1993, n. 13 ""Ordinamento delle comunità montane"" e di altri provvedimenti sulla montagna"".(1)(B.U. 24 gennaio 1997, n. 4, 1º suppl. ord.)"
+legge.regionale.lombardia:1997-03-04;5,repealed,Rifinanziamento di leggi regionali per la formazione del bilancio annuale 1997 e pluriennale 1997/1999 (1)
+legge.regionale.lombardia:1997-04-14;10,live,"""Manifestazioni celebrative della figura di Alessandro Volta in occasione del bicentenario della invenzione della pila elettrica - 1996/2000"".(1)(B.U. 17 aprile 1997, n. 16, 1º suppl. ord.)"
+legge.regionale.lombardia:1997-04-14;9,live,"""Partecipazione della regione Lombardia alle celebrazioni e alle iniziative culturali per il XVI centenario della morte di Sant’Ambrogio"".(1)(B.U. 17 aprile 1997, n. 16, 1º suppl. ord.)"
+legge.regionale.lombardia:1997-05-26;16,live,"""Contributi straordinari ad aziende di trasporto pubblico locale per maggiori spese di esercizio dovute ad eventi calamitosi - anni 1993, 1994 e 1995"".(1)(B.U. 29 maggio 1997, n. 22, 1º suppl. ord.)"
+legge.regionale.lombardia:1997-06-09;18,live,"""Riordino delle competenze e semplificazione delle procedure in materia di tutela dei beni ambientali e di piani paesistici. Subdeleghe agli enti locali"".(1)(B.U. 13 giugno 1997, n. 24, 1º suppl. ord.)"
+legge.regionale.lombardia:1997-06-23;23,live,"""Accelerazione del procedimento di approvazione degli strumenti urbanistici comunali e disciplina del regolamento edilizio"".(1)(B.U. 27 giugno 1997, n. 26, 2º suppl. ord.)"
+legge.regionale.lombardia:1997-07-11;31,live,"“Norme per il riordino del servizio sanitario regionale e sua integrazione con le attività dei servizi sociali""."
+legge.regionale.lombardia:1997-08-30;34,live,"""Applicazione del regime di deroga previsto dall’art. 9 della direttiva CEE 79/409 e dalla Convenzione di Berna del 19 settembre 1979, resa esecutiva con legge 5 agosto 1981, n. 503"".(1)( BURL del 1 settembre 1997 n. 36, 1º suppl. ord. )"
+legge.regionale.lombardia:1998-03-23;8,live,"""Norme in materia di costruzione, esercizio e vigilanza degli sbarramenti di ritenuta e dei bacini di accumulo di competenza regionale""(1)"
+legge.regionale.lombardia:1998-06-29;10,live,"""Disposizioni per la valorizzazione, lo sviluppo e la tutela del territorio montano in attuazione della legge 97/1994"".(B.U. n. 26, 1º suppl. ord.)"
+legge.regionale.lombardia:1998-07-04;11,live,"""Riordino delle competenze regionali e conferimento di funzioni in materia di agricoltura"".(B.U. n. 26, 2º suppl. ord.)"
+legge.regionale.lombardia:1998-08-08;14,repealed,Nuove norme per la disciplina della coltivazione di sostanze minerali di cava (1)
+legge.regionale.lombardia:1998-09-10;18,repealed,Assestamento al bilancio per l’esercizio finanziario 1998 ed al bilancio pluriennale 1998-2000 - IV provvedimento di variazione con modifiche di leggi regionali (1)
+legge.regionale.lombardia:1998-10-20;21,live,"""Organizzazione del servizio idrico integrato e individuazione degli ambiti territoriali ottimali in attuazione della legge 5 gennaio 1994 n. 36 ""Disposizioni in materia di risorse idriche"""".(1)(B.U. 26 ottobre 1998, n. 43, 1º suppl. ord.)"
+legge.regionale.lombardia:1998-10-29;22,live,"""Riforma del trasporto pubblico locale in Lombardia""."
+legge.regionale.lombardia:1998-12-10;34,live,"""Disposizioni in materia di tasse sulle concessioni regionali, di tasse automobilistiche regionali, di imposta regionale sui beni del demanio e del patrimonio indisponibile dello Stato, di canoni di concessione, nonché riordino delle sanzioni amministrative tributarie non penali in materia di tribut"
+legge.regionale.lombardia:1999-01-15;1,repealed,Politiche regionali del lavoro e dei servizi per l’impiego(1)
+legge.regionale.lombardia:1999-01-22;2,live,"Misure per la programmazione regionale, la razionalizzazione della spesa e a favore dello sviluppo regionale e interventi istituzionali e programmatici con rilievo finanziario"
+legge.regionale.lombardia:1999-02-11;8,repealed,Interventi regionali a sostegno del funzionamento delle scuole materne autonome(1)
+legge.regionale.lombardia:1999-04-12;9,live,"""Disciplina dei programmi integrati di intervento"".(1)(B.U. 16 aprile 1999, n. 15, 1º suppl. ord.)"
+legge.regionale.lombardia:1999-07-23;14,live,"""Norme in materia di commercio in attuazione del decreto legislativo 31 marzo 1998, n. 114 ""Riforma della disciplina relativa al settore del commercio, a norma dell’art. 4, comma 4, della legge 15 marzo 1997, n. 59""""(1) ."
+legge.regionale.lombardia:1999-08-12;15,repealed,Modifiche e abrogazioni legislative per la realizzazione dei progetti del programma regionale di sviluppo (1)
+legge.regionale.lombardia:1999-08-14;16,live,Istituzione dell’Agenzia Regionale per la Protezione dell’Ambiente – ARPA
+legge.regionale.lombardia:1999-08-14;18,repealed,Variazioni al bilancio per l’esercizio finanziario 1999 ed al bilancio pluriennale 1999/2001 – II provvedimento di variazione (1)
+legge.regionale.lombardia:1999-09-03;20,live,"""Norme in materia di impatto ambientale"". .(B.U. 6 settembre 1999, n. 36, 1º suppl. ord.)"
+legge.regionale.lombardia:1999-11-19;22,live,"""Recupero di immobili e nuovi parcheggi: norme urbanistico-edilizie per agevolare l’utilizzazione degli incentivi fiscali in Lombardia"".(1)(B.U. 22 novembre 1999, n. 47, 1º suppl. ord.)"
+legge.regionale.lombardia:1999-12-20;28,live,Disposizioni in materia di riduzione del prezzo alla pompa della benzina e del gasolio utilizzati per autotrazione(1)
+legge.regionale.lombardia:1999-12-30;30,live,"Norme in materia di procedimento amministrativo, di diritto d'accesso ai documenti amministrativi e di pubblicità degli atti(1)"
+legge.regionale.lombardia:2000-01-05;1,live,"Riordino del sistema delle autonomie in Lombardia. Attuazione del d.lgs. 31 marzo 1998, n. 112 (Conferimento di funzioni e compiti amministrativi dello Stato alle regioni ed agli enti locali, in attuazione del capo I della legge 15 marzo 1997, n. 59)"
+legge.regionale.lombardia:2000-01-14;2,live,"Modifiche ed integrazioni a disposizioni legislative inerenti l’assetto istituzionale, gli strumenti finanziari e le procedure organizzative della Regione"
+legge.regionale.lombardia:2000-01-14;3,repealed,Legge finanziaria 2000(1)
+legge.regionale.lombardia:2000-02-07;6,live,"""Interventi regionali per la promozione dell’integrazione europea"""
+legge.regionale.lombardia:2000-02-07;7,live,"""Norme per gli interventi regionali in agricoltura"".(B.U. 11 febbraio 2000, n. 6, 1º suppl. ord.)"
+legge.regionale.lombardia:2000-02-21;9,live,"Modifiche ed integrazioni alla L.R. 30 novembre 1981, n. 66 ""Norme per la promozione dell’educazione sanitaria motoria e sportiva e per la tutela sanitaria delle attività sportive""(1)"
+legge.regionale.lombardia:2000-03-21;12,live,Disposizioni in materia di imposta regionale sulle attività produttive e di anagrafe tributaria regionale
+legge.regionale.lombardia:2000-03-21;15,live,"""Norme in materia di commercio al dettaglio su aree pubbliche""(1)"
+legge.regionale.lombardia:2000-03-28;19,live,Variazioni al bilancio per l’esercizio finanziario 2000 ed al bilancio pluriennale 2000/2002 con modifiche di leggi regionali – I provvedimento
+legge.regionale.lombardia:2000-03-28;20,live,"""IV Piano Regionale Sangue e Plasma della Regione Lombardia per gli anni 1999/2001 (PRSP 1999/2001) e integrazione all’articolo 2 della legge regionale 18 maggio 1990, n. 61"".(1)(B.U. 31 marzo 2000, n. 13, 2º suppl. ord.)"
+legge.regionale.lombardia:2000-04-03;21,live,"""Riordino della normativa sugli orari di apertura e sui turni di servizio delle farmacie della Regione Lombardia e trasferimento alle aziende sanitarie locali delle competenze amministrative in materia di commercio all’ingrosso di medicinali ad uso umano""(1).(B.U. 7 aprile 2000, n. 14, 1º suppl. ord"
+legge.regionale.lombardia:2000-04-03;22,live,"""Disciplina delle vendite straordinarie e disposizioni in materia di orari degli esercizi commerciali""(1) .(B.U. 7 aprile 2000, n. 14, 1º suppl. ord.)"
+legge.regionale.lombardia:2001-04-03;6,live,Modifiche alla legislazione per l’attuazione degli indirizzi contenuti nel documento di programmazione economico-finanziaria regionale – Collegato ordinamentale 2001
+legge.regionale.lombardia:2001-05-04;9,live,Programmazione e sviluppo della rete viaria di interesse regionale
+legge.regionale.lombardia:2001-05-07;10,live,"""Utilizzazione a fini umanitari del patrimonio mobiliare dismesso delle Aziende sanitarie"" (1)"
+legge.regionale.lombardia:2001-05-11;11,live,Norme sulla protezione ambientale dall’esposizione a campi elettromagnetici indotti da impianti fissi per le telecomunicazioni e per la radiotelevisione
+legge.regionale.lombardia:2001-08-10;13,live,Norme in materia di inquinamento acustico
+legge.regionale.lombardia:2001-11-23;19,live,Norme in materia di attività a rischio di incidenti rilevanti
+legge.regionale.lombardia:2001-11-27;23,live,"""Norme per il rilascio del nulla osta all’impiego di sorgenti di radiazioni ionizzanti a scopo medico"".(B.U. 29 novembre 2001, n. 48, 2º suppl. ord.)"
+legge.regionale.lombardia:2002-01-12;3,live,"""Istituzione dell’Ente Regionale per i Servizi all’Agricoltura e alle Foreste – ERSAF"".( BURL del 15 gennaio 2002 n. 3, 1º suppl. ord. )"
+legge.regionale.lombardia:2002-04-02;6,repealed,Disciplina delle Comunità Montane(1)
+legge.regionale.lombardia:2002-11-25;27,live,"""Normativa sull’occupazione abusiva del suolo pubblico per le attività commerciali non autorizzate"".(B.U. 29 novembre 2002, n. 48, 1º suppl. ord.)"
+legge.regionale.lombardia:2002-12-20;32,live,"""Disposizioni legislative per l’attuazione del documento di programmazione economico-finanziaria regionale, ai sensi dell’articolo 9-ter della legge regionale 31 marzo 1978, n. 34 (Norme sulle procedure della programmazione, sul bilancio e sulla contabilità della Regione) – Collegato 2003"""
+legge.regionale.lombardia:2003-02-13;1,live,Riordino della disciplina delle Istituzioni Pubbliche di Assistenza e Beneficenza operanti in Lombardia (1)
+legge.regionale.lombardia:2003-03-14;2,repealed,Programmazione negoziata regionale(1)
+legge.regionale.lombardia:2003-04-14;4,live,Riordino e riforma della disciplina regionale in materia di polizia locale e sicurezza urbana
+legge.regionale.lombardia:2003-08-04;12,live,"""Norme relative a certificazioni in materia di igiene e sanità pubblica"".(B.U. 8 agosto 2003, n. 32, 1º suppl. ord.)"
+legge.regionale.lombardia:2003-12-01;23,live,"""Istituzione del Parco naturale dell’Adamello"".(B.U. 5 dicembre 2003, n. 49, 1º suppl. ord.)"
+legge.regionale.lombardia:2003-12-01;24,live,"""Istituzione del Parco naturale dell’Alto Garda Bresciano"".(B.U. 5 dicembre 2003, n. 49, 1º suppl. ord.)"
+legge.regionale.lombardia:2003-12-12;26,live,"Disciplina dei servizi locali di interesse economico generale. Norme in materia di gestione dei rifiuti, di energia, di utilizzo del sottosuolo e di risorse idriche"
+legge.regionale.lombardia:2003-12-24;30,live,"""Disciplina delle attività di somministrazione di alimenti e bevande"".( BURL del 29 dicembre 2003 n. 53, 1º suppl. ord. )"
+legge.regionale.lombardia:2004-02-16;1,live,"""Contenimento dei consumi energetici negli edifici attraverso la contabilizzazione del calore"".(1)( BURL del 19 febbraio 2004 n. 8, 1º suppl. ord. )"
+legge.regionale.lombardia:2004-02-23;3,live,"""Disposizioni in materia di programmazione negoziata con valenza territoriale"".(B.U. 27 febbraio 2004, n. 9, 1º Suppl. Ord.)"
+legge.regionale.lombardia:2004-03-23;4,live,"""Disciplina della sorveglianza fitosanitaria e delle attività di produzione e commercializzazione dei vegetali e prodotti vegetali"".(B.U. 26 marzo 2004, n. 13, 1º suppl. ord.)"
+legge.regionale.lombardia:2004-03-24;5,live,"Modifiche a leggi regionali in materia di organizzazione, sviluppo economico e territorio. Collegato ordinamentale 2004"
+legge.regionale.lombardia:2004-10-05;24,live,"""Disciplina per la razionalizzazione e l’ammodernamento della rete distributiva dei carburanti"".( BURL del 7 ottobre 2004 n. 41, 1º suppl. ord. )"
+legge.regionale.lombardia:2004-10-28;28,live,Politiche regionali per il coordinamento e l’amministrazione dei tempi delle città
+legge.regionale.lombardia:2004-11-03;31,live,"""Disposizioni regionali in materia di illeciti edilizi"""
+legge.regionale.lombardia:2005-02-08;6,live,Interventi normativi per l'attuazione della programmazione regionale e di modifica e integrazione di disposizioni legislative - Collegato ordinamentale 2005
+legge.regionale.lombardia:2005-02-14;8,repealed,Disposizioni per la tutela delle persone ristrette negli istituti penitenziari della Regione Lombardia(1)
+legge.regionale.lombardia:2005-02-28;9,live,Nuova disciplina del servizio volontario di vigilanza ecologica
+legge.regionale.lombardia:2005-03-11;12,live,Legge per il governo del territorio(1)
+legge.regionale.lombardia:2005-12-28;21,live,"""Istituzione del parco naturale del Bosco delle Querce""( BURL del 31 dicembre 2005 n. 52, 2° suppl. ord. )"
+legge.regionale.lombardia:2006-01-03;2,repealed,Servizio civile in Lombardia(1)
+legge.regionale.lombardia:2006-02-24;5,live,"Disposizioni in materia di servizi alla persona e alla comunità( BURL del 28 febbraio 2006 n. 9, 1° suppl. ord. )"
+legge.regionale.lombardia:2006-03-03;6,live,"Norme per l’insediamento e la gestione di centri di telefonia in sede fissa( BURL del 7 marzo 2006 n. 10, 1° suppl. ord. )"
+legge.regionale.lombardia:2006-07-20;16,live,"LOTTA AL RANDAGISMO E TUTELA DEGLI ANIMALI DI AFFEZIONE.( BURL del 25 luglio 2006 n. 30, 1° suppl. ord. )"
+legge.regionale.lombardia:2007-02-27;5,live,Interventi normativi per l’attuazione della programmazione regionale e di modifica e integrazione di disposizioni legislative - (Collegato ordinamentale 2007)
+legge.regionale.lombardia:2007-06-08;10,live,Disciplina regionale dell'agriturismo
+legge.regionale.lombardia:2007-07-12;12,live,"Modifiche alla legge regionale 12 dicembre 2003, n. 26 (Disciplina dei servizi locali di interesse economico generale. Norme in materia di gestione dei rifiuti, di energia, di utilizzo del sottosuolo e di risorse idriche) ed altre disposizioni in materia di gestione dei rifiuti"
+legge.regionale.lombardia:2007-08-06;19,live,Norme sul sistema educativo di istruzione e formazione della Regione Lombardia
+legge.regionale.lombardia:2007-10-15;25,live,Interventi regionali in favore della popolazione dei territori montani
+legge.regionale.lombardia:2007-11-08;28,live,Istituzione dell'Azienda lombarda per l'edilizia residenziale (ALER) della Provincia di Monza e Brianza.
+legge.regionale.lombardia:2007-12-28;33,live,"Disposizioni legislative per l'attuazione del documento di programmazione economico-finanziaria regionale, ai sensi dell'articolo 9 ter della legge regionale 31 marzo 1978, n. 34 (Norme sulle procedure della programmazione, sul bilancio e sulla contabilità della Regione) - collegato 2008"
+legge.regionale.lombardia:2007-12-29;36,live,Bilancio di previsione per l'esercizio finanziario 2008 e bilancio pluriennale 2008/2010 a legislazione vigente e programmatico
+legge.regionale.lombardia:2008-02-14;1,live,"Testo unico delle leggi regionali in materia di volontariato, cooperazione sociale, associazionismo e società di mutuo soccorso"
+legge.regionale.lombardia:2008-03-12;3,live,Governo della rete degli interventi e dei servizi alla persona in ambito sociale(1)
+legge.regionale.lombardia:2008-03-31;10,live,"Disposizioni per la tutela e la conservazione della piccola fauna, della flora e della vegetazione spontanea"
+legge.regionale.lombardia:2008-05-26;15,live,Infrastrutture di interesse concorrente statale e regionale(1)
+legge.regionale.lombardia:2008-06-27;19,live,"Riordino delle Comunità montane della Lombardia, disciplina delle unioni di comuni lombarde e sostegno all'esercizio associato di funzioni e servizi comunali"
+legge.regionale.lombardia:2008-07-30;21,live,Norme in materia di spettacolo
+legge.regionale.lombardia:2008-07-30;24,live,"Disciplina del regime di deroga previsto dall'articolo 9 della direttiva 79/409/CEE del Consiglio, del 2 aprile 1979, concernente la conservazione degli uccelli selvatici, in attuazione della legge 3 ottobre 2002, n. 221 (Integrazioni alla legge 11 febbraio 1992, n. 157, in materia di protezione del"
+legge.regionale.lombardia:2008-12-05;31,repealed,"Testo unico delle leggi regionali in materia di agricoltura, foreste, pesca e sviluppo rurale(1)"
+legge.regionale.lombardia:2008-12-10;32,live,Disciplina delle nomine e designazioni della Giunta regionale e del Presidente della Regione
+legge.regionale.lombardia:2008-12-23;33,live,"Disposizioni per l'attuazione del documento di programmazione economico-finanziaria regionale, ai sensi dell'articolo 9 ter della legge regionale 31 marzo 1978, n. 34 (Norme sulle procedure della programmazione, sul bilancio e sulla contabilità della Regione) - Collegato 2009"
+legge.regionale.lombardia:2009-12-04;25,live,Norme per le nomine e designazioni di competenza del Consiglio regionale
+legge.regionale.lombardia:2009-12-04;27,,Testo unico delle leggi regionali in materia di edilizia residenziale pubblica(1)(2)
+legge.regionale.lombardia:2010-02-02;5,repealed,Norme in materia di valutazione di impatto ambientale(1)
+legge.regionale.lombardia:2010-02-02;6,live,Testo unico delle leggi regionali in materia di commercio e fiere
+legge.regionale.lombardia:2010-02-05;7,live,Interventi normativi per l'attuazione della programmazione regionale e di modifica ed integrazione di disposizioni legislative - Collegato ordinamentale 2010
+legge.regionale.lombardia:2010-08-05;13,live,Assestamento al bilancio per l'esercizio finanziario 2010 ed al bilancio pluriennale 2010/2012 a legislazione vigente e programmatico - I provvedimento di variazione con modifiche di leggi regionali
+legge.regionale.lombardia:2016-11-23;29,repealed,Lombardia è ricerca e innovazione(1)
+legge.regionale.lombardia:2024-05-21;9,live,Norme per il sostegno e la valorizzazione dei lombardi nel mondo e della relativa mobilità internazionale
+legge.regionale.lombardia:2024-08-08;15,live,Disciplina degli insediamenti logistici di rilevanza sovracomunale
+legge.regionale.lombardia:2024-12-06;20,live,Seconda legge di revisione normativa ordinamentale 2024
+legge.regionale.lombardia:2025-07-18;11,live,Legge per il clima: norme per la mitigazione e l'adattamento ai cambiamenti climatici. Modifica alla l.r. 26/2003
 legge.regionale.marche:1971-12-16;2,live,Istituzione delle tasse regionali di circolazione.
 legge.regionale.marche:1971-12-16;3,live,Istituzione dell'imposta regionale sulle concessioni statali dei beni del demanio e del patrimonio indisponibile.
 legge.regionale.marche:1972-08-10;5,live,Disciplina transitoria per l'esercizio delle funzioni amministrative trasferite dallo Stato alla Regione.
@@ -12389,32 +12642,208 @@ legge.regionale.valle.d.aosta:2025-07-28;22,,Terzo provvedimento di variazione a
 legge.regionale.valle.d.aosta:2025-07-28;24,,"Misure urgenti per l'individuazione di superfici e aree per l'installazione di impianti a fonti rinnovabili, per la disciplina dei regimi amministrativi per la produzione di energia da fonti rinnovabili e per la promozione dello sviluppo delle fonti energetiche rinnovabili."
 legge.regionale.valle.d.aosta:2025-07-28;26,,"Disposizioni in materia di competitivita', dinamicita' e internazionalizzazione delle imprese industriali e artigiane. Abrogazione della legge regionale 31 marzo 2003, n. 6."
 legge.regionale.valle.d.aosta:2025-12-23;29,,Disposizioni per la formazione del bilancio annuale e pluriennale della Regione autonoma Valle d'Aosta/Vallee d'Aoste (Legge di stabilita' regionale per il triennio 2026/2028). Modificazioni di leggi regionali.
+legge.regionale.veneto:1987-11-24;56,repealed,Intervento per la qualificazione delle attivita' artigiane di autotrasporto.
 legge.regionale.veneto:1987-12-31;67,,Disciplina dell'artigianato.
+legge.regionale.veneto:1988-03-08;11,,Iniziative per la valorizzazione dei prodotti agro-alimentari del Veneto.
+legge.regionale.veneto:1988-03-30;18,,Interventi regionali per la promozione di una cultura di pace.
+legge.regionale.veneto:1988-05-03;25,repealed,Recepimento nell'ordinamento regionale del quarto accordo nazionale concernente il personale delle regioni a statuto ordinario.
 legge.regionale.veneto:1988-06-06;28,repealed,Istituzione del difensore civico.
+legge.regionale.veneto:1988-06-28;30,,"Disciplina della raccolta, coltivazione e commercializzazione dei tartufi."
+legge.regionale.veneto:1988-06-28;31,repealed,Disciplina delle procedure per le nomine e per le designazioni a pubblici incarichi di competenza regionale.
+legge.regionale.veneto:1988-06-28;32,,Norme per la razionalizzazione della rete distributiva di carburanti.
+legge.regionale.veneto:1988-06-28;34,repealed,Interventi per il recupero del patrimonio edilizio a favore di insediamenti artigiani.
+legge.regionale.veneto:1988-08-02;35,,Disciplina delle manifestazioni fieristiche.
+legge.regionale.veneto:1988-08-02;36,repealed,Interventi per favorire la permanenza e l'insediamento di botteghe artigiane nei centri storici.
+legge.regionale.veneto:1988-08-09;37,repealed,Disciplina e classificazione delle strutture ricettive extra-alberghiere.
 legge.regionale.veneto:1988-08-09;42,repealed,Istituzione dell'Ufficio di protezione e pubblica tutela dei minori.
+legge.regionale.veneto:1988-09-06;48,repealed,"Modifiche alla legge regionale 25 gennaio 1973, n. 6, relativa a ""Istituzione e determinazione del rimborso delle spese sostenute dai consiglieri regionali per la partecipazione alle attivita' di istituto"" e successive modificazioni e integrazioni."
+legge.regionale.veneto:1988-11-15;60,repealed,"Modifica agli articoli 8 e 12 della legge regionale 9 dicembre 1986, n. 50, ""Norme per la protezione e lo sviluppo della fauna ittica e disciplina dell'eserciizio della acquacoltura, della pesca professionale, sportiva e dilettantistica nelle acque pubbliche interne della regione Veneto""."
+legge.regionale.veneto:1989-01-24;2,,Disposizioni per agevolare l'estinzione di mutui agrari di miglioramento.
+legge.regionale.veneto:1989-05-08;14,,Ordinamento del Bollettino ufficiale della regione Veneto.
+legge.regionale.veneto:1989-06-22;18,repealed,"Modifiche alla legge regionale 19 giugno 1984, n. 28, concernente: ""Interventi nel settore dell'emigrazione e dell'immigrazione""."
+legge.regionale.veneto:1989-07-20;22,,Piano sociale regionale per il triennio 1989-1991.
+legge.regionale.veneto:1989-08-10;25,,"Rifinanziamento delle leggi regionali 28 giugno 1988, n. 34: ""Interventi per il recupero del patrimonio edilizio a favore di insediamenti artigiani"" e 2 agosto 1988, n. 36: ""Interventi per favorire la permanenza e l'insediamento di botteghe artigiane nei centri storici""."
+legge.regionale.veneto:1989-08-11;31,repealed,Disposizioni per la protezione e la tutela della fauna e per la disciplina della caccia.
+legge.regionale.veneto:1989-09-26;35,,Nuove norme in materia di associazionismo artigiano.
+legge.regionale.veneto:1989-10-10;38,,Norme per l'istituzione del parco regionale dei Colli Euganei.
+legge.regionale.veneto:1989-10-10;40,,"Disciplina della ricerca, coltivazione e utilizzo delle acque minerali e termali."
+legge.regionale.veneto:1990-01-30;10,,Ordinamento del sistema di formazione professionale e organizzazione delle politiche regionali del lavoro.
+legge.regionale.veneto:1990-01-30;9,,Interventi nel settore dell'immigrazione.
+legge.regionale.veneto:1990-03-20;19,repealed,Nuova disciplina per l'assegnazione e per la fissazione dei canoni degli alloggi di edilizia residenziale pubblica.
+legge.regionale.veneto:1990-03-20;20,,Interventi a favore del popolo rumeno.
+legge.regionale.veneto:1990-04-17;25,repealed,Recepimento nell'ordinamento regionale del quinto accordo nazionale concernente il personale delle regioni a statuto ordinario e degli enti pubblici non economici da esse dipendenti.
+legge.regionale.veneto:1990-04-23;28,,"Nuove norme per la tutela dell'ambiente. Modifiche alla legge regionale 16 aprile 1985, n. 33: ""Norme per la tutela dell'ambiente""."
+legge.regionale.veneto:1990-04-30;40,repealed,Procedure della programmazione.
+legge.regionale.veneto:1990-12-14;43,repealed,Determinazione della tassa automobilistica regionale.
+legge.regionale.veneto:1991-01-08;1,,Disposizioni per l'innovazione in agricoltura e programma regionale di sviluppo agricolo e forestale per il periodo 1990/1994.
+legge.regionale.veneto:1991-01-18;3,repealed,"Modifiche e integrazioni alla legge regionale 11 agosto 1989, n. 31: ""Disposizioni per la protezione e la tutela della fauna e per la disciplina della caccia""."
+legge.regionale.veneto:1991-05-07;9,,"Interventi a favore dei minori ciechi, sordi e dei minori figli naturali riconosciuti dalla sola madre."
+legge.regionale.veneto:1991-06-10;12,,Organizzazione amministrativa e ordinamento del personale della Regione.
+legge.regionale.veneto:1991-07-18;15,repealed,"Modifiche e integrazioni alla legge regionale 15 luglio 1986, n. 31: ""Norme per l'esercizio dell'attivita' agrituristica""."
+legge.regionale.veneto:1991-07-26;17,repealed,Incentivazione di strutture ricettive per il turismo giovanile.
+legge.regionale.veneto:1991-07-26;18,repealed,Norme per il funzionamento del comitato regionale per il servizio radiotelevisivo.
+legge.regionale.veneto:1991-07-26;19,,Organizzazione e funzionamento del comitato regionale di controllo.
+legge.regionale.veneto:1991-09-06;20,,Provvedimento generale di rifinanziamento e di modifica di leggi regionali in corrispondenza dell'assestamento del bilancio di previsione per l'anno finanziario 1991.
+legge.regionale.veneto:1991-09-06;24,,Norme in materia di opere concernenti linee e impianti elettrici sino a 150.000 volt.
+legge.regionale.veneto:1991-09-06;27,,"Provvedimenti per la riorganizzazione, la ristrutturazione, il consolidamento e lo sviluppo della cooperazione agricola e agro- alimentare."
+legge.regionale.veneto:1991-09-06;28,,Provvidenze a favore delle persone non autosufficienti assistite a domicilio e norme attuative delle residenze sanitarie assistentiali.
+legge.regionale.veneto:1991-11-27;29,,Disciplina dell'attivita' di estetista.
+legge.regionale.veneto:1991-12-02;30,,"Interventi per favorire l'attuazione della legge 8 giugno 1990, n. 142, sull'ordinamento delle autonomie locali."
+legge.regionale.veneto:1991-12-02;31,,Disposizioni in tema di forme associative e cooperative fra enti locali.
+legge.regionale.veneto:1991-12-30;39,,Interventi a favore della mobilita' e della sicurezza stradale.
+legge.regionale.veneto:1992-01-24;6,repealed,Provvedimenti per la prevenzione ed estinzione degli incendi boschivi.
+legge.regionale.veneto:1992-04-16;18,,Istituzione di un fondo regionale per interventi di solidarieta' internazionale.
 legge.regionale.veneto:1992-07-03;19,repealed,Norme sull'istituzione e il funzionamento delle comunita' montane.
+legge.regionale.veneto:1992-08-28;22,,"Modifiche alla legge regionale 28 giugno 1988, n. 31 ""Disciplina delle procedure per le nomine e per le designazioni a pubblici incarichi di competenza regionale""."
+legge.regionale.veneto:1992-12-24;25,,Norme in materia di variazioni provinciali e comunali.
+legge.regionale.veneto:1992-12-28;29,repealed,Interventi a favore dell'associazionismo economico e della cooperazione fra piccole e medie imprese del commercio e dei servizi.
 legge.regionale.veneto:1993-04-05;12,repealed,Norme in materia di sport e tempo libero.
+legge.regionale.veneto:1993-05-07;13,,Interventi straordinari a sostegno del trasporto pubblico locale.
+legge.regionale.veneto:1993-06-22;15,,"Iniziative della Regione per favorire il coordinamento degli orari in applicazione del comma 3, dell'art. 36 della legge 8 giugno 1990, n. 142."
+legge.regionale.veneto:1993-06-22;16,,Iniziative per il decentramento amministrativo e per lo sviluppo economico e sociale nel Veneto orientale.
+legge.regionale.veneto:1993-06-22;18,,Interventi regionali sul territorio a favore del settore artigiano.
+legge.regionale.veneto:1993-06-25;24,,Disposizioni per la privatizzazione delle istituzioni pubbliche di assistenza e beneficenza.
+legge.regionale.veneto:1993-07-06;28,,"Norme di applicazione della legge 8 novembre 1991, n. 362, sul riordino del settore farmaceutico."
+legge.regionale.veneto:1993-07-09;29,,Tutela igienico sanitaria della popolazione dalla esposizione a radiazioni non ionizzanti generate da impianti per teleradiocomunicazioni.
+legge.regionale.veneto:1993-08-06;33,,Disciplina delle tasse sulle concessioni regionali.
+legge.regionale.veneto:1993-08-12;36,,Delimitazione dell'area metropolitana di Venezia.
+legge.regionale.veneto:1993-08-30;40,,Norme per il riconoscimento e la promozione delle organizzazioni di volontariato.
+legge.regionale.veneto:1993-09-01;46,repealed,Procedure per la nomina e designazione a pubblici incarichi di competenza regionale e disciplina della durata degli organi.
+legge.regionale.veneto:1993-09-01;47,,Disposizioni in materia di urbanistica e disciplina del Comitato tecnico regionale.
+legge.regionale.veneto:1993-12-09;50,,Norme per la protezione della fauna selvatica e per il prelievo venatorio.
+legge.regionale.veneto:1993-12-18;53,,Disciplina dell'attivita' di vigilanza e di controllo sugli enti amministrativi regionali.
 legge.regionale.veneto:1993-12-28;55,repealed,"Disciplina integrativa delle disposizioni della legge regionale 10 marzo 1973, n. 9 in tema di ""Istituzione dell'assistenza sanitaria dell'assicurazione infortuni e della cassa di previdenza in favore dei consiglieri regionali"", e successive modificazioni, e dell'articolo 3 della legge regionale 14 "
+legge.regionale.veneto:1993-12-28;57,,Campagna per il controllo dei gas di scarico degli autoveicoli.
 legge.regionale.veneto:1993-12-28;60,,Tutela degli animali d'affezione e prevenzione del randagismo.
+legge.regionale.veneto:1993-12-28;61,,"Modifiche ed integrazioni di leggi regionali in tema di ""Disciplina della professione di guida turistica, interprete turistico e accompagnatore turistico, di agenzie di viaggio e turismo, di turismo d'alta montangna, di interventi di interesse turistico, di interventi regionali per la sicurezza dell"
+legge.regionale.veneto:1993-12-30;63,,Norme per l'esercizio delle funzioni amministrative in materia di servizi di trasporto non di linea nelle acque di navigazione interna e per il servizio pubblico di gondola nella citta' di Venezia.
+legge.regionale.veneto:1994-01-18;2,,Provvedimenti per il consolidamento e lo sviluppo dell'agricoltura di montagna e per la tutela e la valorizzazione dei territori montani.
 legge.regionale.veneto:1994-01-26;5,repealed,Adesione alla costituzione del centro regionale di studio e formazione per la previsione e la prevenzione in materia di protezione civile in Longarone.
+legge.regionale.veneto:1994-03-16;13,,Organizzazione turistica della Regione.
 legge.regionale.veneto:1994-04-07;15,repealed,"Interventi per il recupero, la conservazione e la valorizzazione del patrimonio culturale di origine veneta nell'Istria e nella Dalmazia."
 legge.regionale.veneto:1994-07-05;24,repealed,Norme in materia di cooperazione sociale.
+legge.regionale.veneto:1994-07-22;31,,Norme in materia di usi civici.
+legge.regionale.veneto:1994-07-22;33,,"Concorso regionale al finanziamento del progetto ""Alcool, droga ed opere di pubblica utilita'""."
+legge.regionale.veneto:1994-09-14;44,,"Modifica della legge regionale 31 dicembre 1987, n. 67 e successive modificazioni, recante ""Disciplina dell'artigianato""."
+legge.regionale.veneto:1994-09-14;45,repealed,Interventi urgenti a salvaguardia dell'occupazione nel settore del commercio.
+legge.regionale.veneto:1994-09-14;49,,"Istituzione del nuovo comune di ""Porto Viro"" mediante fusione dei comuni di Contarina e Donada della provincia di Rovigo."
+legge.regionale.veneto:1994-09-14;51,,Validita' delle graduatorie concorsuali attualmente aperte.
+legge.regionale.veneto:1994-09-14;55,,"Norme sull'assetto programmatorio, contabile, gestionale e di controllo delle Unita' locali socio-sanitarie e delle aziende ospedaliere in attuazione del decreto legislativo 30 dicembre 1992, n. 502 ""Riordino della disciplina in materia sanitaria"", cosi' come modificato dal decreto legislativo 7 dic"
 legge.regionale.veneto:1994-09-14;56,,"Norme e principi per il riordino del servizio sanitario regionale in attuazione del decreto legislativo 30 dicembre 1992, n. 502 ""Riordino della disciplina in materia sanitaria"", cosi' come modificato dal decreto legislativo 7 dicembre 1993, n. 517."
+legge.regionale.veneto:1994-09-30;61,,"Modificazioni ed integrazioni alla legge regionale 24 dicembre 1992, n. 25 ""Norme in materia di variazioni provinciali e comunali""."
+legge.regionale.veneto:1994-10-31;63,,Norme per la subdelega delle funzioni concernenti la materia dei beni ambientali.
+legge.regionale.veneto:1994-11-15;65,,Disciplina per le attivita' trasfusionali relative al sangue umano ed ai suoi componenti e per la produzione di plasmaderivati.
+legge.regionale.veneto:1994-11-15;66,repealed,Disciplina della raccolta e commercializzazione dei funghi epigei freschi e conservati.
+legge.regionale.veneto:1994-12-23;70,,Marchio vetro artistico di Murano.
 legge.regionale.veneto:1994-12-23;73,repealed,Promozione delle minoranze etniche e linguistiche del Veneto.
+legge.regionale.veneto:1994-12-23;74,,"Interventi a favore delle amministrazioni pubbliche di cui all'articolo 1 del decreto legislativo 3 febbraio 1993, n. 29 che impiegano lavoratori in cassa integrazione od in mobilita' e disoccupati di lunga durata in opere e servizi socialmente utili."
+legge.regionale.veneto:1995-03-09;10,,Norme per il riordinamento degli enti di edilizia residenziale pubblica
+legge.regionale.veneto:1995-03-09;8,,Disciplina e delega ai Comuni delle funzioni amministrative regionali in materia di commercio su aree pubbliche.
+legge.regionale.veneto:1995-03-21;14,,Istituzione del nuovo comune di Due Carrare mediante fusione dei comuni di Carrara San Giorgio e Carrara Santo Stefano della provincia di Padova
+legge.regionale.veneto:1995-03-30;15,,"Modifiche ed integrazioni alla legge regionale 16 aprile 1985, n. 33 in tema di tutela dell'ambiente"
+legge.regionale.veneto:1995-04-18;25,,Interventi regionali per i Veneti nel mondo
+legge.regionale.veneto:1995-04-18;28,,"Modifiche ed integrazioni alla legge regionale 20 marzo 1990, n. 19 ""Nuova disciplina per la fissazione dei canoni degli alloggi di edilizia residenziale pubblica"""
+legge.regionale.veneto:1995-04-18;29,,"Istituzione dell'autorita' di bacino del fiume Sile e della pianura tra Piave e Livenza e disciplina delle funzioni della Regione in attuazione della legge 18 maggio 1989, n. 183 e successive modifiche ed integrazioni"
+legge.regionale.veneto:1995-04-18;31,,"Marchio del mobile d'arte |n stile della pianura veronese prodotto nei comuni di Bovolone, Casaleone, Cerea, Concamarise, Gazzo Veronese, Isola della Scala, Isola Rizza, Legnago, Nogara, Oppeano, Salizzole, Sanguinetto, San Pietro di Morubio"
+legge.regionale.veneto:1995-04-21;36,,Promozione e sviluppo dei parchi scientifici e tecnologici nella Regione Veneto.
+legge.regionale.veneto:1995-11-07;44,,Contributo ai gruppi consiliari
+legge.regionale.veneto:1996-01-16;1,,Marchio e incentivi per la tutela e la produzione di imbarcazioni in legno tipiche e tradizionali della laguna di Venezia
+legge.regionale.veneto:1996-01-29;3,,Piano Socio-Sanitario regionale per il triennio 1995/1997.
+legge.regionale.veneto:1996-02-03;5,,Piano Socio-Sanitario regionale per il triennio 1996/1998.
+legge.regionale.veneto:1996-03-04;8,,"Modifica alla legge regionale 25 gennaio 1973, n. 6: ""Istituzione e determinazione del rimborso delle spese sostenute dai consiglieri regionali per la partecipazione alle attivita' di istituto"" e successive modifiche e integrazioni"
+legge.regionale.veneto:1996-04-02;10,,Disciplina per l'assegnazione e la fissazione dei canoni degli alloggi di edilizia residenziale pubblica
+legge.regionale.veneto:1996-05-07;12,,Iniziative per la promozione del mercato mobiliare delle piccole e medie imprese
+legge.regionale.veneto:1996-06-18;15,,"Istituzione della tassa regionale per il diritto allo studio universitario, adeguamento degli importi delle borse di studio regionali e determinazione dei limiti di reddito"
+legge.regionale.veneto:1996-07-30;22,,Norme per l'esercizio delle funzioni amministrative in materia di servizi di trasporto non di linea per via di terra
+legge.regionale.veneto:1996-08-19;23,,Disciplina della raccolta e commercializzazione dei funghi epigei freschi e conservati.
+legge.regionale.veneto:1996-08-19;26,,Riordino delle Regole
+legge.regionale.veneto:1996-08-19;27,repealed,Disciplina del tributo speciale per il deposito in discarica dei rifiuti solidi
+legge.regionale.veneto:1996-09-06;30,repealed,Norme generali sulla partecipazione della Regione Veneto al processo normativo comunitario e sulle procedure di informazione e di attuazione dei programmi comunitari
+legge.regionale.veneto:1996-10-18;32,,Norme per l'istituzione ed il funzionamento dell'agenzia regionale per la prevenzione e protezione ambientale del Veneto (ARPAV)
+legge.regionale.veneto:1996-11-12;35,,Disposizioni urgenti relative al rilascio del nulla-osta regionali per l'apertura di grandi strutture di vendita
+legge.regionale.veneto:1996-12-24;41,,"Attuazione degli interventi previsti dall'art. 1 del decreto-legge 1 aprile 1995, n. 98, convertito, con modificazioni, dalla legge 30 maggio 1995, n. 204 ""Interventi urgenti in materia di trasporti"""
+legge.regionale.veneto:1997-01-10;1,,Ordinamento delle funzioni e delle strutture della regione.
+legge.regionale.veneto:1997-01-28;3,,Interventi regionali a favore della qualita' e dell'innovazione.
 legge.regionale.veneto:1997-01-30;4,repealed,Interventi a favore delle popolazioni colpite da calamita' naturali
+legge.regionale.veneto:1997-01-30;5,,Trattamento indennitario dei Consiglieri regionali
+legge.regionale.veneto:1997-04-18;9,,Nuova disciplina per l'esercizio dell'attivita' agrituristica.
+legge.regionale.veneto:1997-04-29;11,,Disciplina dell'esercizio delle funzioni regionali in materia di programmazione e di autorizzazione delle grandi strutture di vendita
+legge.regionale.veneto:1997-06-03;20,,Riordino delle funzioni amministrative e principi in materia di attribuzione e di delega agli enti locali
 legge.regionale.veneto:1997-06-27;22,repealed,Norme per la prevenzione dell'inquinamento luminoso.
+legge.regionale.veneto:1997-07-22;27,,Procedure per la nomina e designazione a pubblici incarichi di competenza regionale e disciplina della durata degli organi.
+legge.regionale.veneto:1997-08-08;31,,Disposizioni in tema di ordinamento del personale regionale.
+legge.regionale.veneto:1997-09-05;35,,"Istituzione dell'azienda regionale per i settori agricolo, forestale e agro-alimentare ""Veneto Agricoltura"""
+legge.regionale.veneto:1997-09-08;36,,Norme per l'istituzione del Parco regionale del Delta del Po.
+legge.regionale.veneto:1997-12-16;41,,Abuso e sfruttamento sessuale: interventi a tutela e promozione della persona
+legge.regionale.veneto:1997-12-30;44,repealed,Nuove norme sulle agenzie di viaggio e turismo e sugli altri organismi operanti nella materia
 legge.regionale.veneto:1998-03-27;5,repealed,"Disposizioni in materia di risorse idriche, istituzione del servizio idrico integrato ed individuazione degli ambiti territoriali ottimali, in attuazione della legge 5 gennaio 1994, n. 36"
+legge.regionale.veneto:1998-04-07;8,,Norme per l'attuazione del diritto allo studio universitario
+legge.regionale.veneto:1998-04-10;16,,"Interventi regionali a favore della qualita' e dell'innovazione nei settori del commercio, del turismo e dei servizi e modifiche alla legge regionale 28 gennaio 1997, n. 3"
 legge.regionale.veneto:1998-04-28;19,,Norme per la tutela delle risorse idrobiologiche e della fauna ittica e per la disciplina dell'esercizio della pesca nelle acque interne e marittime interne della Regione Veneto
+legge.regionale.veneto:1998-07-21;24,,"Criteri per l'assegnazione ai comuni dei contributi per la realizzazione di opere pubbliche e servizi sociali in attuazione dell'art. 4, commi 2 e 3, della legge 2 maggio 1990, n. 104, relativa alle servitu' militari"
+legge.regionale.veneto:1998-10-30;25,,Disciplina ed organizzazione del trasporto pubblico locale.7
+legge.regionale.veneto:1998-12-16;31,,"Norme in materia di politiche attive del lavoro, formazione e servizi all'impiego in attuazione del decreto legislativo 23 dicembre 1997, n. 469"
+legge.regionale.veneto:1999-01-18;1,,Interventi regionali per agevolare l'accesso al credito nel settore del commercio
+legge.regionale.veneto:1999-01-18;2,,Norme per la concessione di benefici nel settore dell'edilizia residenziale pubblica
+legge.regionale.veneto:1999-01-27;5,repealed,"Contributi per il sostegno, la salvaguardia e la diffusione della voga alla veneta"
 legge.regionale.veneto:1999-04-06;12,repealed,Recupero dei sottotetti esistenti a fini abitativi
+legge.regionale.veneto:1999-04-06;16,,"Disposizioni in materia di conversione di autorizzazioni per l'esercizio dei mestieri affini, disciplinati dall'art. 1 della legge 14 febbraio 1963, n. 161 in attivita' di estetista e dell'attivita' di barbiere in parrucchiere per uomo e donna"
+legge.regionale.veneto:1999-04-12;17,,Nuove disposizioni in materia di interventi per il trasferimento ed il consolidamento degli abitati
+legge.regionale.veneto:1999-04-12;18,,Nuove norme per l'organizzazione e il funzionamento del comitato regionale di controllo
+legge.regionale.veneto:1999-04-12;19,,Norme per la tutela e la valorizzazione della produzione orto-floro-frutticola e delle piante ornamentali
+legge.regionale.veneto:1999-08-09;34,,"Norme in materia di trasferimento di personale ai soggetti gestori del servizio idrico integrato e di personale delle autorita' d'ambito di cui alla legge regionale 27 marzo 1998, n. 5"
+legge.regionale.veneto:1999-08-09;37,,Norme di programmazione per l'insediamento di attivita' commerciali nel Veneto
+legge.regionale.veneto:1999-08-16;38,,Norme regionali in materia di istituzione di banche per la conservazione di cordoni ombelicali a fini di trapianto
+legge.regionale.veneto:1999-09-09;39,,"Modifica della legge regionale 3 luglio 1992, n. 19 ""Norme sull'istituzione e il funzionamento delle comunita' montane"" e successive modifiche ed integrazioni."
+legge.regionale.veneto:1999-09-09;42,,Determinazione del costo teorico base di costruzione e approvazione delle tabelle parametriche nonche' della convenzione tipo per l'edilizia convenzionata.
+legge.regionale.veneto:1999-10-22;49,,Disciplina e classificazione di alcune strutture ricettive extralberghiere.
+legge.regionale.veneto:1999-12-16;53,,"Funzioni amministrative concernenti l'Ente Fiera di Verona in attuazione del decreto legislativo 31 marzo 1998, n. 112."
 legge.regionale.veneto:1999-12-16;55,repealed,"Interventi regionali per la promozione dei diritti unani, la cultura di pace, la cooperazione allo sviluppo e la solidarieta'."
+legge.regionale.veneto:1999-12-24;57,,Interventi regionali per lo sviluppo dell'imprenditoria giovanile veneta.
+legge.regionale.veneto:1999-12-24;61,,Norme per l'acquisizione di sedi ferroviarie dismesse.
+legge.regionale.veneto:1999-12-28;62,,Individuazione dei comuni a prevalente economia turistica e delle citta' d'arte ai fini delle deroghe agli orari di vendita.
+legge.regionale.veneto:2000-01-20;1,,Interventi per la promozione di nuove imprese e di innovazione dell'imprenditoria femminile.
+legge.regionale.veneto:2000-01-21;3,,Nuove norme in materia di gestione dei rifiuti.
 legge.regionale.veneto:2000-01-28;5,,Provvedimento generale di rifinanziamento e di modifica di leggi regionali per la formazione del bilancio annuale e pluriennale della Regione (legge finanziaria 2000).
+legge.regionale.veneto:2000-04-07;10,,"Concorso della Regione Veneto alle spese assicurative delle organizzazioni del volontariato (legge regionale 30 agosto 1993, n. 40)."
+legge.regionale.veneto:2000-04-07;11,,Disciplina per lo sviluppo e la qualificazione dell'offerta turistica regionale.
+legge.regionale.veneto:2000-04-07;16,,Norme generali in materia di marchi regionali.
+legge.regionale.veneto:2000-09-07;17,,Istituzione delle strade del vino e di altri prodotti tipici del Veneto.
+legge.regionale.veneto:2000-12-27;25,,"Norme per la pianificazione energetica regionale, l'incentivazione del risparmio energetico e lo sviluppo delle fonti rinnovabili di energia."
+legge.regionale.veneto:2001-01-19;1,,Interventi a favore delle famiglie degli alunni delle scuole statali e paritarie.
+legge.regionale.veneto:2001-02-09;5,,Provvedimento generale di rifinanziamento e di modifica di leggi regionali per la formazione del Bilancio annuale e pluriennale della Regione (legge finanziaria 2001).
+legge.regionale.veneto:2001-04-06;10,,Nuove norme in materia di commercio su aree pubbliche.
 legge.regionale.veneto:2001-04-13;11,,"Conferimento di funzioni e compiti amministrativi alle autonomie locali in attuazione del decreto legislativo 31 marzo 1998, n. 112."
+legge.regionale.veneto:2001-05-31;12,,Tutela e valorizzazione dei prodotti agricoli e agro-alimentari di qualita'.
+legge.regionale.veneto:2001-05-31;13,,Iniziative regionali per la qualificazione della carne bovina.
+legge.regionale.veneto:2001-08-03;16,,"Norme per il diritto al lavoro delle persone disabili in attuazione della legge 12 marzo 1999, n. 68 e istituzione servizio integrazione lavorativa presso le aziende ULSS."
+legge.regionale.veneto:2001-08-10;18,,"Istituzione, organizzazione e funzionamento del comitato regionale per le comunicazioni (Corecom)."
+legge.regionale.veneto:2001-09-13;27,,Disposizioni di riordino e semplificazione normativa - collegato alla legge finanziaria 2001.
+legge.regionale.veneto:2001-11-09;31,,Istituzione dell'agenzia veneta per i pagamenti in agricoltura.
 legge.regionale.veneto:2001-11-29;32,repealed,Agenzia regionale socio sanitaria.
+legge.regionale.veneto:2001-11-29;35,,Nuove norme sulla programmazione.
+legge.regionale.veneto:2001-11-29;39,,Ordinamento del bilancio e della contabilita' della Regione
+legge.regionale.veneto:2002-03-29;8,,Norme sul sistema statistico regionale.
+legge.regionale.veneto:2002-05-23;11,,Disciplina del settore fieristico.
+legge.regionale.veneto:2002-08-09;15,,"Norme per la realizzazione di infrastrutture di trasporto, per la progettazione, realizzazione e gestione di autostrade e strade a pedaggio regionali e relative disposizioni in materia di finanza di progetto e conferenza di servizi."
+legge.regionale.veneto:2002-08-09;18,,Disposizioni in materia di gestione dei tributi regionali.
 legge.regionale.veneto:2002-08-16;22,,"Autorizzazione e accreditamento delle strutture sanitarie, socio-sanitarie e sociali."
+legge.regionale.veneto:2002-11-04;33,,Testo unico delle leggi regionali in materia di turismo.
+legge.regionale.veneto:2002-11-22;34,,Disposizioni in materia di tributi regionali.
+legge.regionale.veneto:2002-12-27;35,,"Modifica della legge regionale 9 maggio 2002, n. 10 ""Rideterminazione del termine previsto dall'Art. 58, comma 2, della legge regionale 13 aprile 2001, n. 11. Conferimento di funzioni e compiti amministrativi alle autonomie locali in attuazione del decreto legislativo 31 marzo 1998, n. 112"" e dispos"
+legge.regionale.veneto:2003-01-09;2,,Nuove norme a favore dei Veneti nel mondo e agevolazioni per il loro rientro.
 legge.regionale.veneto:2003-04-04;5,repealed,Nuove norme per la disciplina dell'attivita' ispettiva in materia sanitaria e sociale della Regione Veneto.
 legge.regionale.veneto:2003-04-04;8,repealed,Disciplina dei distretti produttivi ed interventi di politica industriale locale.
+legge.regionale.veneto:2003-08-01;16,,"Disposizioni di riordino e semplificazione normativa - collegato alla legge finanziaria 2003 in materia di mobilita', viabilita', edilizia residenziale, urbanistica ed edilizia."
+legge.regionale.veneto:2003-11-07;27,,Disposizioni generali in materia di lavori pubblici di interesse regionale e per le costruzioni in zone classificate sismiche.
+legge.regionale.veneto:2003-11-24;38,,Disposizioni in materia di tributi regionali.
+legge.regionale.veneto:2003-12-12;40,,Nuove norme per gli interventi in agricoltura.
+legge.regionale.veneto:2003-12-19;41,,"Disposizioni di riordino e semplificazione normativa collegata alla legge finanziaria 2003 in materia di prevenzione, sanita', servizi sociali e sicurezza pubblica."
 legge.regionale.veneto:2004-01-30;1,,Legge finanziaria regionale per l'esercizio 2004.
+legge.regionale.veneto:2004-02-27;5,,Valorizzazione dei beni immobili della Regione Veneto e utilizzazione delle risorse mediante cartolarizzazione.
+legge.regionale.veneto:2004-04-23;11,,Norme per il governo del territorio.
 legge.regionale.veneto:2004-08-13;15,,Norme di programmazione per l'insediamento di attivita' commerciali nel Veneto.
+legge.regionale.veneto:2004-08-13;17,,"Disciplina del regime di deroga previsto dall'Art. 9 della direttiva n. 79/409/CEE del consiglio del 2 aprile 1979 concernente la conservazione degli uccelli selvatici, in attuazione della legge 3 ottobre 2002, n. 221 «Integrazioni alla legge 11 febbraio 1992, n. 157, in materia di protezione della "
 legge.regionale.veneto:2004-11-26;25,,"Nuove norme regionali in materia d'assistenza sanitaria in favore dei mutilati ed invalidi di guerra, per cause di guerra e per servizio, spettanti ai sensi dell'articolo 57, comma 3, della legge 23 dicembre 1978, n. 833."
 legge.regionale.veneto:2004-11-26;28,,Norme per l'esercizio degli apparecchi di sollevamento e degli automezzi dotati di bracci aerei.
 legge.regionale.veneto:2004-11-26;29,,Disposizioni in materia di tributi regionali.
@@ -12563,6 +12992,7 @@ legge:1926-04-03;686,repealed,Trasferimento all'autorita' giudiziaria della comp
 legge:1926-04-18;731,repealed,Istituzione dei Consigli provinciali dell'economia. (026U0731)
 legge:1926-07-09;1162,repealed,Riordinamento del servizio statistico. (026U1162)
 legge:1928-07-05;1760,repealed,"Conversione in legge, con modificazioni, del R. decreto-legge 29 luglio 1927, n. 1509, concernente provvedimenti per l'ordinamento del credito agrario nel Regno. (028U1760)"
+legge:1929-01-07;4,live,Norme generali per la repressione delle violazioni delle leggi finanziarie. (029U0004)
 legge:1929-05-27;848,live,Disposizioni sugli Enti ecclesiastici e sulle Amministrazioni civili dei patrimoni destinati a fini di culto. (029U0848)
 legge:1929-06-24;1085,repealed,Disciplina della esposizione delle bandiere estere. (029U1085)
 legge:1929-06-24;1137,repealed,Disposizioni sulle concessioni di opere pubbliche. (029U1137)
@@ -12602,6 +13032,7 @@ legge:1941-03-20;366,repealed,"Raccolta, trasporto e smaltimento dei rifiuti sol
 legge:1942-01-19;22,repealed,Istituzione di un Ente nazionale fascista di previdenza ed assistenza per i dipendenti statali. (042U0022)
 legge:1942-01-19;24,repealed,Istituzione dell'Ente acquedotti siciliani (E.a.s.). (042U0024)
 legge:1942-01-19;86,repealed,Disposizioni concernenti le scuole non Regie e gli esami di Stato di maturita' e di abilitazione. (042U0086)
+legge:1942-02-16;426,repealed,Costituzione e ordinamento del Comitato olimpico nazionale italiano (C.O.N.I.). (042U0426)
 legge:1942-03-30;511,repealed,"Modificazioni alla legge 10 giugno 1937-XV, n. 1139, relativa alla formazione dell'Albo nazionale degli appaltatori di opere pubbliche. (042U0511)"
 legge:1942-05-12;889,repealed,"Norme per la protezione, l'assistenza e l'educazione dei sordomuti. (042U0889)"
 legge:1942-06-01;901,repealed,Costituzione di un Ente per le scuole materne della Sardegna. (042U0901)
@@ -12623,6 +13054,7 @@ legge:1949-06-25;409,repealed,Norme per agevolare la ricostruzione delle abitazi
 legge:1949-12-15;1137,repealed,"Aumento dei limiti fissati dall'art. 9 della legge 29 aprile 1940, n. 496, per le cauzioni degli agenti marittimi raccomandatari."
 legge:1949-12-29;955,repealed,Nuovi provvedimenti in materia di imposta generale sull'entrata.
 legge:1949-12-29;958,repealed,Disposizioni per la cinematografia.
+legge:1950-04-02;328,repealed,Modificazioni all'attuale disciplina delle mostre d'arte.
 legge:1950-04-05;191,repealed,"Ratifica, con modificazioni, del decreto legislativo 16 aprile 1948, n. 830, concernente concorsi a posti negli Istituti medi e a posti di maestro elementare."
 legge:1950-05-09;329,repealed,"Ratifica, con modificazioni, dei decreti legislativi 23 novembre 1946, n. 463 e 6 dicembre 1947, n. 1501, recanti norme per la revisione dei prezzi contrattuali degli appalti di opere pubbliche."
 legge:1950-05-12;230,repealed,Provvedimenti per la colonizzazione dell'Altopiano della Sila e dei territori jonici contermini.
@@ -12684,6 +13116,7 @@ legge:1956-12-22;1589,repealed,Istituzione del Ministero delle partecipazioni st
 legge:1956-12-27;1423,repealed,Misure di prevenzione nei confronti delle persone pericolose per la sicurezza e per la pubblica moralita'.
 legge:1956-12-29;1533,repealed,Assicurazione obbligatoria contro le malattie per gli artigiani.
 legge:1957-02-03;16,repealed,Disposizioni sul servizio e la denominazione degli uscieri di conciliazione.
+legge:1957-07-02;474,repealed,"Conversione in legge, con modificazioni, del decreto-legge 5 maggio 1957, n. 271, concernente disposizioni per la prevenzione e la repressione delle frodi nel settore degli oli minerali."
 legge:1957-07-29;634,repealed,Provvedimenti per il Mezzogiorno.
 legge:1957-07-30;657,repealed,"Modifica all'art. 1 della legge 25 luglio 1952, n. 991, concernente provvedimenti a favore dei territori montani."
 legge:1957-08-08;777,repealed,Provvidenze creditizie per la zootecnia.
@@ -12788,7 +13221,9 @@ legge:1970-05-16;281,live,Provvedimenti finanziari per l'attuazione delle Region
 legge:1970-05-20;300,live,"Norme sulla tutela della liberta' e dignita' dei lavoratori, della liberta' sindacale e dell'attivita' sindacale, nei luoghi di lavoro e norme sul collocamento."
 legge:1970-05-25;352,live,Norme sui referendum previsti dalla Costituzione e sulla iniziativa legislativa del popolo.
 legge:1970-05-25;364,live,Istituzione del Fondo di solidarieta' nazionale.
+legge:1970-07-17;568,repealed,Disciplina della raccolta e del commercio dei tartufi freschi o conservati destinati al consumo.
 legge:1970-12-23;1139,repealed,"Modifiche ed integrazioni alla legge 18 marzo 1968, n. 413, concernente la soppressione dell'Ente autotrasporti merci."
+legge:1971-02-11;50,live,Norme sulla navigazione da diporto.
 legge:1971-02-25;67,repealed,Nuove norme in materia di eleggibilita' a consigliere comunale.
 legge:1971-03-25;213,repealed,"Soppressione dei compensi fissi per i ricoveri ospedalieri di cui all'articolo 82 del regio decreto 30 settembre 1938, n. 1631, e della Cassa nazionale di conguaglio di cui, al decreto-legge 18 novembre 1967, n. 1044, convertito in legge 17 gennaio 1968, n. 4."
 legge:1971-04-09;167,repealed,"Modifiche ed integrazioni alle leggi 12 febbraio 1958, n. 126, 7 febbraio 1961, n. 59, e 21 aprile 1962, n. 181, concernenti l'Azienda nazionale autonoma delle strade e la viabilita' comunale e provinciale."
@@ -12817,6 +13252,7 @@ legge:1973-05-22;269,repealed,Disciplina della produzione e del commercio di sem
 legge:1973-08-07;512,repealed,Norme per il finanziamento dell'attivita' agricola.
 legge:1973-11-01;735,repealed,"Concessione alla Regione siciliana del contributo di cui all'articolo 38 dello statuto, per il quinquennio 1972-1976, e determinazione, per lo stesso quinquennio, dei rimborsi allo Stato, ai sensi dell'articolo 3 del decreto legislativo 12 aprile 1948, n. 507."
 legge:1973-11-15;732,repealed,Provvidenze a favore del personale dipendente da enti pubblici non economici.
+legge:1973-11-15;765,repealed,"Nuove norme in materia di gestioni fuori bilancio nell'ambito delle amministrazioni dello Stato, in attuazione dell'articolo 3 della legge 25 novembre 1971, n. 1041."
 legge:1973-12-06;853,repealed,Autonomia contabile e funzionale dei consigli regionali delle regioni a statuto ordinario.
 legge:1973-12-22;825,repealed,Interventi urgenti ed indispensabili da attuare negli aeroporti aperti al traffico aereo civile.
 legge:1974-01-29;16,repealed,Rinuncia ai diritti di credito inferiori a lire mille.
@@ -12881,6 +13317,7 @@ legge:1978-02-23;40,repealed,"Conversione in legge, con modificazioni, del decre
 legge:1978-04-27;182,repealed,"Concessione alla regione siciliana del contributo di cui all'articolo 38 dello statuto per il quinquennio 1977-81 e determinazione, per lo stesso quinquennio, dei rimborsi allo Stato ai sensi dell'articolo 3 del decreto legislativo 12 aprile 1948, n. 507."
 legge:1978-05-16;196,live,Norme di attuazione dello statuto speciale della Valle d'Aosta.
 legge:1978-05-24;228,repealed,Ulteriore proroga della durata delle utenze di acqua pubblica aventi ad oggetto piccole derivazioni.
+legge:1978-06-02;339,repealed,Assegnazione di un ulteriore contributo speciale alla regione Lombardia per provvedere agli interventi nella zona colpita dall'inquinamento di sostanze tossiche verificatosi in provincia di Milano il 10 luglio 1976.
 legge:1978-08-02;439,repealed,"Norme di attuazione della direttiva (CEE) n. 74/577, relativa allo stordimento degli animali prima della macellazione."
 legge:1978-08-05;457,live,Norme per l'edilizia residenziale.
 legge:1978-08-05;468,repealed,Riforma di alcune norme di contabilita' generale dello Stato in materia di bilancio.
@@ -12937,6 +13374,7 @@ legge:1984-05-16;138,live,"Mobilita' e sistemazione definitiva del personale ris
 legge:1984-07-24;363,repealed,"Conversione in legge, con modificazioni, del decreto-legge 26 maggio 1984, n. 159, recante interventi urgenti in favore delle popolazioni colpite dai movimenti sismici del 29 aprile 1984 in Umbria e del 7 e 11 maggio 1984 in Abruzzo, Molise, Lazio e Campania."
 legge:1984-10-08;687,repealed,"Modifiche delle leggi 10 dicembre 1981, n. 741, 8 agosto 1977, n. 584, 2 febbraio 1973, n. 14, e di norme in materia di cauzione provvisoria e di pubblicita'."
 legge:1984-10-12;664,repealed,Misure straordinarie per la continuazione di iniziative in corso nel territorio della regione Calabria.
+legge:1984-10-19;748,repealed,Nuove norme per la disciplina dei fertilizzanti.
 legge:1984-12-22;887,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 1985).
 legge:1985-02-06;16,repealed,Programma quinquennale di costruzione di nuove sedi di servizio e relative pertinenze per l'Arma dei carabinieri.
 legge:1985-02-27;49,live,Provvedimenti per il credito alla cooperazione e misure urgenti a salvaguardia dei livelli di occupazione.
@@ -12944,6 +13382,7 @@ legge:1985-02-28;47,live,"Norme in materia di controllo dell'attivita' urbanisti
 legge:1985-03-29;113,live,Aggiornamento della disciplina del collocamento al lavoro e del rapporto di lavoro dei ((centralinisti telefonici e operatori della comunicazione con qualifiche equipollenti minorati della vista)).
 legge:1985-05-08;205,repealed,Istituzione dei comitati dell'emigrazione italiana.
 legge:1985-05-13;197,repealed,"Rifinanziamento dei provvedimenti straordinari per il potenziamento e l'ammodernamento dei servizi del Corpo nazionale dei vigili del fuoco, stabiliti con legge 8 luglio 1980, n. 336."
+legge:1985-08-08;413,live,Aumento del contributo dello Stato a titolo di concorso nelle spese elettorali sostenute dai partiti politici.
 legge:1985-08-22;462,repealed,Ulteriori provvedimenti per la tutela del carattere artistico e storico della citta' di Urbino e per le opere di risanamento igienico e di interesse turistico.
 legge:1985-12-05;730,repealed,Disciplina dell'agriturismo.
 legge:1985-12-27;816,repealed,"Aspettative, permessi e indennita' degli amministratori locali."
@@ -12955,6 +13394,7 @@ legge:1986-04-11;113,repealed,Piano straordinario per l'occupazione giovanile.
 legge:1986-07-08;349,live,Istituzione del Ministero dell'ambiente e norme in materia di danno ambientale.
 legge:1986-07-11;390,repealed,"Disciplina delle concessioni e delle locazioni di beni immobili demaniali e patrimoniali dello Stato in favore di enti o istituti culturali, degli enti pubblici territoriali, delle unita' sanitarie locali, di ordini religiosi e degli enti ecclesiastici."
 legge:1986-10-11;713,repealed,Norme per l'attuazione delle direttive della Comunita' economica europea sulla produzione e la vendita dei cosmetici.
+legge:1986-11-11;770,repealed,Disciplina delle procedure contrattuali dello Stato per l'esecuzione di programmi di ricerca e per l'acquisizione e la manutenzione di prodotti ad alta tecnologia.
 legge:1986-12-09;896,repealed,Disciplina della ricerca e della coltivazione delle risorse geotermiche.
 legge:1986-12-24;958,repealed,Norme sul servizio militare di leva e sulla ferma di leva prolungata.
 legge:1986-12-30;943,live,Norme in materia di collocamento e di trattamento dei lavoratori extracomunitari immigrati e contro le immigrazioni clandestine.
@@ -12968,6 +13408,7 @@ legge:1987-12-29;546,repealed,Indennita' di maternita' per le lavoratrici autono
 legge:1988-03-11;67,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 1988).
 legge:1988-03-16;88,repealed,Norme sugli accordi interprofessionali e sui contratti di coltivazione e vendita dei prodotti agricoli.
 legge:1988-03-18;111,repealed,Norme sulla istituzione della patente di guida comunitaria e nuove disposizioni per il conseguimento delle patenti di guida e per la prevenzione e la sicurezza stradale.
+legge:1988-05-20;159,repealed,"Conversione in legge, con modificazioni, del decreto-legge 19 marzo 1988, n. 85, recante ulteriori interventi urgenti per le zone colpite dalle eccezionali avversita' atmosferiche nei mesi di luglio, agosto e settembre 1987."
 legge:1988-06-02;218,live,Misure per la lotta contro l'afta epizootica ed altre malattie epizootiche degli animali.
 legge:1988-08-03;327,live,Norme in materia di misure di prevenzione personali.
 legge:1988-08-23;400,live,Disciplina dell'attivita' di Governo e ordinamento della Presidenza del Consiglio dei Ministri.
@@ -12983,6 +13424,7 @@ legge:1989-11-30;386,live,Norme per il coordinamento della finanza della regione
 legge:1990-01-31;12,repealed,"Proroga del termine previsto dall'articolo 2, comma 3, della legge 17 maggio 1988, n. 172, per l'ultimazione dei lavori della commissione parlamentare d'inchiesta sul terrorismo in Italia e sulle cause della mancata individuazione dei responsabili delle stragi."
 legge:1990-03-05;46,live,Norme per la sicurezza degli impianti.
 legge:1990-03-19;55,live,Nuove disposizioni per la prevenzione della delinquenza di tipo mafioso e di altre gravi forme di manifestazione di pericolosita' sociale.
+legge:1990-05-02;102,live,"Disposizioni per la ricostruzione e la rinascita della Valtellina e delle adiacenti zone delle province di Bergamo, Brescia e Como, nonche' della provincia di Novara, colpite dalle eccezionali avversita' atmosferiche dei mesi di luglio ed agosto 1987."
 legge:1990-05-02;104,repealed,"Modifiche ed integrazioni alla legge 24 dicembre 1976, n. 898, concernente nuova regolamentazione delle servitu' militari."
 legge:1990-05-04;107,live,Disciplina per le attivita' trasfusionali relative al sangue umano ed ai suoi componenti e per la produzione di plasmaderivati.
 legge:1990-06-08;142,repealed,Ordinamento delle autonomie locali.
@@ -13011,6 +13453,7 @@ legge:1991-08-25;284,repealed,Liberalizzazione dei prezzi del settore turistico 
 legge:1991-08-25;287,live,Aggiornamento della normativa sull'insediamento e sull'attivita' dei pubblici esercizi.
 legge:1991-10-05;317,live,Interventi per l'innovazione e lo sviluppo delle piccole imprese.
 legge:1991-10-19;349,repealed,"Disposizioni per il rilascio di un certificato complementare di protezione per i medicamenti o i relativi componenti, oggetto di brevetto."
+legge:1991-11-08;362,live,Norme di riordino del settore farmaceutico.
 legge:1991-11-21;374,live,Istituzione del giudice di pace.
 legge:1991-12-02;390,live,Norme sul diritto agli studi universitari.
 legge:1991-12-30;412,live,Disposizioni in materia di finanza pubblica.
@@ -13073,6 +13516,7 @@ legge:1999-05-17;144,live,"Misure in materia di investimenti, delega al Governo 
 legge:1999-10-28;410,live,Nuovo ordinamento dei consorzi agrari.
 legge:2000-01-17;7,live,"Nuova disciplina del mercato dell'oro, ((anche in adeguamento al regolamento (UE) 2018/1672 del Parlamento europeo e del Consiglio, del 23 ottobre 2018))."
 legge:2000-02-10;30,repealed,Legge-quadro in materia di riordino dei cicli dell'istruzione.
+legge:2000-04-07;79,live,"Conversione in legge, con modificazioni, del decreto-legge 4 febbraio 2000, n. 8, recante disposizioni urgenti per la ripartizione dell'aumento comunitario del quantitativo globale di latte e per la regolazione provvisoria del settore lattiero-caseario."
 legge:2000-11-07;327,repealed,Valutazione dei costi del lavoro e della sicurezza nelle gare di appalto.
 legge:2000-11-08;328,live,Legge quadro per la realizzazione del sistema integrato di interventi e servizi sociali.
 legge:2000-11-21;342,live,Misure in materia fiscale.
@@ -13129,6 +13573,7 @@ regio.decreto.legge:1926-09-16;1606,repealed,Approvazione del regolamento legisl
 regio.decreto.legge:1926-12-16;2174,repealed,Disciplina del commercio di vendita al pubblico. (026U2174)
 regio.decreto.legge:1927-07-29;1509,repealed,Provvedimenti per l'ordinamento del credito agrario nel Regno. (027U1509)
 regio.decreto.legge:1931-06-18;973,repealed,Provvedimenti per la tutela dei castagneti e per il controllo delle fabbriche per la produzione del tannino dal legno di castagno. (031U0973)
+regio.decreto.legge:1932-05-09;813,repealed,Disposizioni sulla circolazione dei motoscafi e delle imbarcazioni a motore. (032U0813)
 regio.decreto.legge:1932-06-30;815,repealed,Modifiche di alcune disposizioni inerenti alle Borse valori ed agli agenti di cambio. (032U0815)
 regio.decreto.legge:1934-01-29;454,repealed,"Norme per il disciplinamento delle mostre, fiere ed esposizioni. (034U0454)"
 regio.decreto.legge:1934-07-05;1176,repealed,Graduatoria dei titoli di preferenza per le ammissioni ai pubblici impieghi. (034U1176)
@@ -13177,6 +13622,7 @@ regio.decreto:1923-12-30;3276,repealed,Approvazione del testo di legge dei dirit
 regio.decreto:1923-12-31;3126,repealed,Disposizione sull'obbligo dell'istruzione. (023U3126)
 regio.decreto:1924-05-23;827,live,Regolamento per l'amministrazione del patrimonio e per la contabilita' generale dello Stato. (024U0827)
 regio.decreto:1925-05-04;653,repealed,"Regolamento sugli alunni, gli esami e le tasse negli istituti medi di istruzione. (025U0653)"
+regio.decreto:1925-05-24;1102,repealed,Approvazione del regolamento per le migliorie igieniche negli alberghi. (025U1102)
 regio.decreto:1925-11-15;2180,repealed,"Approvazione del regolamento per la liquidazione delle competenze ai delegati tecnici, agli istruttori ed ai periti incaricati delle operazioni di riordinamento degli usi civici nel Regno. (025U2180)"
 regio.decreto:1926-01-24;185,repealed,Unione dei comuni di Campitello e Canazei nell'unico comune di Canazei. (026U0185)
 regio.decreto:1926-12-23;2339,repealed,Riconoscimento giuridico dell'Associazione nazionale per il controllo della combustione ed approvazione dello statuto relativo. (026U2339)
@@ -13216,6 +13662,7 @@ regio.decreto:1929-03-28;699,repealed,"Riunione dei comuni di Maranza, Rio di Pu
 regio.decreto:1929-05-09;994,repealed,Approvazione del regolamento sulla vigilanza igienica del latte destinato al consumo diretto. (029U0994)
 regio.decreto:1930-10-19;1398,live,Approvazione del testo definitivo del Codice Penale. (030U1398)
 regio.decreto:1930-10-19;1399,repealed,Approvazione del testo definitivo del Codice di Procedura Penale. (030U1399)
+regio.decreto:1930-10-30;1464,repealed,"Costituzione, con sede in Verona, di un Ente autonomo per le fiere dell'agricoltura e dei cavalli. (030U1464)"
 regio.decreto:1931-04-23;550,repealed,Aggregazione del comune di Avelengo a quello di Merano. (031U0550)
 regio.decreto:1931-04-27;733,repealed,Approvazione dello statuto organico della Congregazione di carita' di Comeno. (031U0733)
 regio.decreto:1931-06-18;773,live,Approvazione del testo unico delle leggi di pubblica sicurezza. (031U0773)
@@ -14215,6 +14662,46 @@ regolamento.regionale.liguria:2014-04-09;2,live,Regolamento regionale di attuazi
 regolamento.regionale.liguria:2017-12-28;6,live,Regolamento recante norme per il rilascio delle concessioni di derivazioni d’acqua.
 regolamento.regionale.liguria:2019-06-18;3,live,"Regolamento per la disciplina dell'allevamento, della vendita e della detenzione di uccelli allevati appartenenti alle specie cacciabili, nonché della detenzione ed uso di richiami vivi per la caccia da appostamento ai sensi dell’articolo 30 della legge regionale 1° luglio 1994, n. 29 (Norme regiona"
 regolamento.regionale.liguria:2020-07-27;1,live,"REGOLAMENTO REGIONALE. INCENTIVI PER FUNZIONI TECNICHE EX ARTICOLO 113 DEL DECERTO LEGISLATIVO 18 APRILE 2016, N. 50 (CODICE DEI CONTRATTI PUBBLICI)"
+regolamento.regionale.lombardia:2000-07-21;2,,"Regolamento di attuazione del programma di razionalizzazione della rete di distribuzione dei carburanti in attuazione del decreto legislativo 11 febbraio 1998, n. 32 di cui alla d.c.r. del 29 settembre 1999, n. VI/1309."
+regolamento.regionale.lombardia:2000-07-21;3,,"Regolamento di attuazione della legge regionale 23 luglio 1999, n. 14 per il settore del commercio."
+regolamento.regionale.lombardia:2001-06-08;3,,Regolamento di attuazione dell'albo regionale del volontariato di protezione civile.
+regolamento.regionale.lombardia:2001-07-16;5,,"Regolamento per il funzionamento della conferenza dell'ambito territoriale ottimale (legge 5 gennaio 1994, n. 36 e legge regionale 20 ottobre 1998, n. 21, art. 6)."
+regolamento.regionale.lombardia:2001-12-14;7,,Regolamento regionale di esecuzione in materia di tassa automobilistica regionale.
+regolamento.regionale.lombardia:2001-12-24;8,,"Regolamento regionale per l'agriturismo ai sensi della legge regionale 31 gennaio 1992, n. 3, e Art. 13 legge regionale 7 febbraio 2000, n. 7."
+regolamento.regionale.lombardia:2002-05-13;2,,"Attuazione del programma di razionalizzazione della rete di distribuzione dei carburanti (d.c.r. 29 settembre 1999, n. VI/1309)."
+regolamento.regionale.lombardia:2002-08-08;6,,Regolamento sulle modalita' di accesso e di permanenza nelle sedi istituzionali della giunta regionale.
+regolamento.regionale.lombardia:2002-12-28;13,,"Attuazione dell'Art. 1, comma 5, della legge n. 79/2000, in materia di revoca della qualifica di primo acquirente ai soggetti che operano ai sensi del Reg. CEE 3950/1992 e del Reg. CE 1392/2001."
+regolamento.regionale.lombardia:2003-03-04;2,repealed,"Regolamento in attuazione della l.r. 13 aprile 2001, n. 7 ""Norme in materia di disciplina e classificazione delle aziende ricettive all’aria aperta""(1)"
+regolamento.regionale.lombardia:2003-04-02;4,,"Criteri generali per l'assegnazione e la gestione degli alloggi di edilizia residenziale pubblica, ai sensi dell'Art. 3, comma 41, lettera m) della legge regionale 5 gennaio 2000, n. 1, e dell'Art. 3, comma 10, della legge regionale 3 aprile 2001, n. 6."
+regolamento.regionale.lombardia:2003-04-12;5,live,Attuazione dell’articolo 131 della l.r. 2 febbraio 2010 n. 6 (Testo unico delle leggi regionali in materia di commercio e fiere)(1)
+regolamento.regionale.lombardia:2003-06-04;11,live,"Regolamento di attuazione della legge regionale 13 febbraio 2003, n. 1 ""Riordino della disciplina delle Istituzioni Pubbliche di Assistenza e Beneficenza operanti in Lombardia"""
+regolamento.regionale.lombardia:2003-07-21;14,,"Istituzione del registro regionale dei laboratori che effettuano analisi nell'ambito delle procedure di autocontrollo delle industrie alimentari ai sensi del decreto legislativo 26 maggio 1997, n. 155, e determinazione dei requisiti per l'iscrizione nel registro."
+regolamento.regionale.lombardia:2003-08-04;16,live,"Regolamento di attuazione degli artt. 21 comma 9, 26 comma 3, 27 comma 4, 39 comma 1 e 43 comma 2 della L.R. 16 agosto 1993, n. 26 ""Norme per la protezione della fauna selvatica e per la tutela dell’equilibrio ambientale e disciplina dell’attività venatoria"""
+regolamento.regionale.lombardia:2003-08-12;18,repealed,"Regolamento attuativo della legge regionale 14 marzo 2003, n. 2 ""Programmazione negoziata regionale""(1)"
+regolamento.regionale.lombardia:2003-08-12;19,,"Modalita' di costituzione e funzionamento della conferenza permanente per la programmazione sanitaria e socio- sanitaria regionale, istituita con legge regionale 14 gennaio 2000, n. 2."
+regolamento.regionale.lombardia:2003-10-07;22,,"Regolamento regionale per la promozione e la tutela delle discipline sportive della montagna, in attuazione del titolo IV della legge regionale 8 ottobre 2002, n. 26 «Norme per lo sviluppo dello sport e delle professioni sportive in Lombardia»."
+regolamento.regionale.lombardia:2003-10-13;23,,"Modalita' e procedure per l'attuazione delle misure fiscali a sostegno dell'innovazione nelle imprese industriali concesse ai sensi dell'Art. 13 della legge 28 maggio 1997, n. 140."
+regolamento.regionale.lombardia:2004-11-09;6,repealed,Regolamento in materia di attività funebri e cimiteriali(1)
+regolamento.regionale.lombardia:2005-02-28;1,,"Attuazione dell'Art. 21 della legge regionale 12 dicembre 2003, n. 26, relativamente alle procedure di esproprio delle aree da bonificare, alle procedure ad evidenza pubblica e per la concessione di contributi a favore dei comuni per la bonifica di siti inquinati."
+regolamento.regionale.lombardia:2005-02-28;2,,"Disciplina degli interventi di bonifica e ripristino ambientale che non richiedono autorizzazione, ai sensi dell'Art. 13 del decreto ministeriale 25 ottobre 1999, n. 471, in attuazione dell'Art. 17, comma 1, lettera h), della legge regionale 12 dicembre 2003, n. 26."
+regolamento.regionale.lombardia:2005-02-28;3,,"Criteri guida per la redazione del PUGSS comunale, in attuazione dell'Art. 37, comma 1, lettera a), della legge regionale 12 dicembre 2003, n. 26."
+regolamento.regionale.lombardia:2005-02-28;5,,Regolamentazione ed omogeneizzazione dei costi per il conferimento dei rifiuti in discarica.
+regolamento.regionale.lombardia:2006-03-24;2,live,"Disciplina dell’uso delle acque superficiali e sotterranee, dell'utilizzo delle acque a uso domestico, del risparmio idrico e del riutilizzo dell’acqua in attuazione dell'articolo 52, comma 1, lettera c) della legge regionale 12 dicembre 2003, n. 26"
+regolamento.regionale.lombardia:2006-03-24;4,,"Disciplina dello smaltimento delle acque di prima pioggia e di lavaggio delle aree esterne, in attuazione dell'Art. 52, comma 1, lettera a) della legge regionale 12 dicembre 2003, n. 26."
+regolamento.regionale.lombardia:2006-04-24;8,,Regolamento per il trattamento dei dati sensibili e giudiziari del Consiglio regionale della Lombardia.
+regolamento.regionale.lombardia:2006-07-18;9,,"Regolamento per il trattamento dei dati sensibili e giudiziari di competenza della giunta regionale, delle aziende sanitarie, degli enti e agenzie regionali, degli enti vigilati dalla Regione Lombardia."
+regolamento.regionale.lombardia:2006-12-14;10,,"Definizione dei compiti del Garante dei detenuti ai sensi dell'Art. 10 della legge regionale 14 febbraio 2005, n. 8 (disposizioni per la tutela delle persone ristrette negli istituti penitenziari)."
+regolamento.regionale.lombardia:2007-02-06;1,,"Modifiche al regolamento regionale 9 novembre 2004, n. 6 «Regolamento in materia di attivita' funebri e cimiteriali»."
+regolamento.regionale.lombardia:2007-02-22;2,,"Attuazione della legge regionale 3 gennaio 2006, n. 2 (Servizio civile in Lombardia)."
+regolamento.regionale.lombardia:2007-07-20;5,live,"Norme forestali regionali, in attuazione dell'articolo 50, comma 4, della legge regionale 5 dicembre 2008, n. 31 (testo unico delle leggi regionali in materia di agricoltura, foreste, pesca e sviluppo rurale)(1)"
+regolamento.regionale.lombardia:2009-10-26;3,,"Regolamento dell'Albo regionale delle Cooperative sociali ai sensi dell'art. 27 della l.r. n. 1/2008 - Testo unico delle leggi regionali in materia di volontariato, cooperazione sociale, associazionismo e societa' di mutuo soccorso."
+regolamento.regionale.lombardia:2010-02-08;3,,"Regolamento di polizia idraulica ai sensi dell'articolo 85, comma 5, della legge regionale 5 dicembre 2008, n. 31 «Testo unico delle leggi regionali in materia di agricoltura, foreste, pesca e sviluppo rurale»."
+regolamento.regionale.lombardia:2010-02-15;5,,"Requisiti strutturali e igienico-sanitari, nonche' periodo di apertura dei rifugi alpinistici ed escursionistici, in attuazione dell'art. 40-quinquies della legge regionale 16 luglio 2007 n. 15 (Testo unico delle leggi regionali in materia di turismo)."
+regolamento.regionale.lombardia:2010-09-27;8,,"Regolamento per l'individuazione, in attuazione dell'articolo 54, comma 9, della legge regionale 5 dicembre 2008, n. 31 (Testo unico delle leggi regionali in materia di agricoltura, foreste, pesca e sviluppo rurale) dei lavori di mera manutenzione forestale che, non comportando una modificazione del"
+regolamento.regionale.lombardia:2024-10-03;4,live,Regolamento per la tutela della fauna ittica e per la disciplina della pesca nelle acque del lago di Garda
+regolamento.regionale.lombardia:2024-12-24;7,live,"Criteri e modalità per il rilascio e il rinnovo, mediante procedura ad evidenza pubblica, delle concessioni minerarie ai sensi dell'articolo 2, comma 93 bis, della legge regionale 5 gennaio 2000, n. 1 (Riordino del sistema delle autonomie in Lombardia. Attuazione del d.lgs. 31 marzo 1998, n. 112 'Co"
+regolamento.regionale.lombardia:2025-04-16;4,live,"Regolamento di attuazione del Titolo XI della legge regionale 5 dicembre 2008, n. 31 (Testo unico delle leggi regionali in materia di agricoltura, foreste, pesca e sviluppo rurale) in materia di usi civici"
+regolamento.regionale.lombardia:2025-11-28;7,live,Regolamento di attuazione ed esecuzione dell'art. 12.1. (strade dei vini e dei sapori) della l.r. 31/2008
 regolamento.regionale.marche:1973-07-13;2,repealed,Regolamento regionale per la gestione del servizio tesoreria della Regione Marche.
 regolamento.regionale.marche:1977-01-12;5,repealed,Regolamento per la nomina del Comitato regionale per la prevenzione delle tossico-dipendenze.
 regolamento.regionale.marche:1984-04-12;15,repealed,"Disciplina delle aziende faunistico venatorie di cui all'articolo 9 della L.R. 29 marzo 1983, n. 8."
@@ -14791,6 +15278,19 @@ regolamento.regionale.valle.d.aosta:2010-05-17;2,,"Disciplina dell'accesso e del
 regolamento.regionale.valle.d.aosta:2013-02-12;1,,"Nuove disposizioni sull'accesso, sulle modalita' e sui criteri per l'assunzione del personale dell'Amministrazione regionale e degli enti del comparto unico della Valle d'Aosta. Abrogazione del regolamento regionale 11 dicembre 1996, n. 6."
 regolamento.regionale.valle.d.aosta:2022-10-25;1,,"Istruzioni generali sulla gestione amministrativo-contabile delle istituzioni scolastiche, ai sensi dell'articolo 26, comma 4, della legge regionale 3 agosto 2016, n. 18 (Disposizioni per l'armonizzazione della legge 13 luglio 2015, n. 107 (Riforma del sistema nazionale di istruzione e formazione e "
 regolamento.regionale.valle.d.aosta:2022-12-02;2,,"Nuova disciplina dei requisiti igienico-sanitari per l'esercizio delle attivita' di somministrazione di alimenti e bevande, ai sensi dell'articolo 20, comma 5, della legge regionale 3 gennaio 2006, n. 1. Abrogazione del regolamento regionale 11 ottobre 2007, n. 2."
+regolamento.regionale.veneto:1989-07-20;3,,"Regolamento per la pesca nelle acque interne della regione Veneto (escluso il lago di Garda), previsto dall'articolo 5 della legge regionale 9 dicembre 1986, n. 50."
+regolamento.regionale.veneto:1991-08-16;4,,Disciplina della caccia nella zona faunistica delle Alpi.
+regolamento.regionale.veneto:1991-08-16;5,,Disciplina della caccia nella zona faunistica lagunare e valliva.
+regolamento.regionale.veneto:1991-08-16;6,,"Gestione sociale del territorio di cui all'art. 5 della legge regionale 11 agosto 1989, n. 31, recante disposizioni per la protezione e la tutela della fauna e per la disciplina della caccia."
+regolamento.regionale.veneto:1991-08-16;7,,Modalita' per esercitare l'allenamento e l'addestramento dei cani e l'attivita' di caccia nelle aziende agro-venatorie.
+regolamento.regionale.veneto:1991-08-16;8,,Esami di abilitazione all'esercizio venatorio.
+regolamento.regionale.veneto:1997-09-12;2,,"Regolamento di attuazione della legge regionale 18 aprile 1997, n. 9 ""Nuova disciplina per l'esercizio dell'attivita' agrituristica"""
+regolamento.regionale.veneto:1999-05-10;3,,Norme sull'istituto della dipendenza dell'infermita' da causa di servizio e liquidazione dell'equo indennizzo
+regolamento.regionale.veneto:1999-08-16;4,,"Regolamento interno per l'amministrazione, la contabilita' e i servizi in economia del consiglio regionale"
+regolamento.regionale.veneto:1999-12-28;6,,"Applicazione dell'art. 18 della legge 19 febbraio 1994, n. 109 e successive modificazioni e integrazioni."
+regolamento.regionale.veneto:2000-12-29;1,,Disciplina dell'attivita' di tassidermia.
+regolamento.regionale.veneto:2001-05-10;2,,"Istituzione delle strade del vino e di altri prodotti tipici del Veneto (legge regionale 7 settembre 2000, n. 17)."
+regolamento.regionale.veneto:2002-10-14;4,,"Applicazione dell'art. 18 della legge 19 febbraio 1994, n. 109, e successive modifiche. Incentivi e spese per la progettazione."
 regolamento.regionale.veneto:2005-12-05;1,,"Regolamento attuativo della legge regionale 7 novembre 2003, n. 27 per individuare le forme di incentivazione per la costituzione e la partecipazione alle gare di consorzi stabili nonché dei consorzi di natura ed origine della piccola impresa artigiana (articolo 26, comma 2)."
 regolamento.regionale.veneto:2006-01-13;1,,Regolamento per il trattamento dei dati personali sensibili e giudiziari effettuato dal Consiglio regionale del Veneto.
 regolamento.regionale.veneto:2006-03-20;2,,"Regolamento per il trattamento di dati sensibili e giudiziari in attuazione del decreto legislativo 30 giugno 2003, n. 196 (articolo 20, comma 2 e articolo 21, comma 2)."

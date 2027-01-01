@@ -451,10 +451,13 @@ def test_coverage_counts_a_regions_laws_its_empty_years_and_the_gaps_in_their_nu
             ("legge.regionale.molise:1988-03-10;4", "molise", False),  # number 3 of 1988 is not there
             ("legge.regionale.molise:1990-03-10;2", "molise", True),   # nor number 1 of 1990, nor any law of 1989
             ("regolamento.regionale.molise:1989-01-01;1", "molise", True),   # a regulation is not a law
+            ("legge.regionale.molise:1991-03-10;1", "molise", False), ("legge.regionale.molise:1991-04-10;2", "molise", False),
             ("legge.provinciale.provincia.trento:2001-05-02;1", "provincia.trento", True)]
     cov = COV.coverage(acts)
-    assert cov["molise"] == {"laws": 4, "with_text": 3, "first": 1988, "last": 1990, "empty_years": [1989], "missing_numbers": 2}
-    assert cov["provincia.trento"] == {"laws": 1, "with_text": 1, "first": 2001, "last": 2001, "empty_years": [], "missing_numbers": 0}
+    assert cov["molise"] == {"laws": 6, "with_text": 3, "first": 1988, "last": 1991, "empty_years": [1989],
+                             "textless_years": [1991], "missing_numbers": 2}
+    assert cov["provincia.trento"] == {"laws": 1, "with_text": 1, "first": 2001, "last": 2001, "empty_years": [],
+                                       "textless_years": [], "missing_numbers": 0}
 
 
 def test_coverage_writes_years_as_ranges():
@@ -470,12 +473,13 @@ def test_the_report_lists_the_spent_and_expired_tiers_the_doubtful_repeals_and_t
     rows = [dict(row, tier="spent"), dict(row, tier="expired"), dict(row, tier="repeal in doubt"), dict(row, tier="fault")]
     monkeypatch.setattr(REP.S, "load", lambda: (rows, [], {"corpus:all": 1, "corpus:marche:all": 1}, {"categories": {}}, {}))
     monkeypatch.setattr(REP, "coverage_rows", lambda: [{"region": "marche", "laws": "2144", "with_text": "2144", "first": "1971",
-                                                        "last": "2026", "empty_years": "", "missing_numbers": "0"},
+                                                        "last": "2026", "empty_years": "", "textless_years": "", "missing_numbers": "0"},
                                                        {"region": "molise", "laws": "800", "with_text": "800", "first": "1987",
-                                                        "last": "2013", "empty_years": "1989", "missing_numbers": "52"}])
+                                                        "last": "2013", "empty_years": "1989", "textless_years": "1990-1991",
+                                                        "missing_numbers": "52"}])
     block = REP.block()
     assert "| spent: " in block and "| expired: " in block and "| repeal in doubt: " in block
-    assert "| Molise | 800 | 800 | 1987 | 2013 | 1989 | 52 |" in block
+    assert "| Molise | 800 | 800 | 1987 | 2013 | 1989 | 1990-1991 | 52 |" in block
 
 
 def test_coverage_reads_each_law_once_from_the_models_and_sees_whether_it_has_text(tmp_path):

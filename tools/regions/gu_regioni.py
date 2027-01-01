@@ -3,11 +3,15 @@
   python3 -I tools/regions/gu_regioni.py index                   # every issue since 1988 -> index.json
   python3 -I tools/regions/gu_regioni.py acts abruzzo molise     # the full text of those regions' acts
   python3 -I tools/regions/gu_regioni.py acts valle.d.aosta --kinds legge.regionale   # only some kinds
+  python3 -I tools/regions/gu_regioni.py acts lombardia veneto --lacking  # only the acts that their models have without text
+  python3 -I tools/regions/gu_regioni.py texts lombardia veneto  # their texts, into the models that have none
 
 Used for the regions whose own banca dati cannot be reached from here (Abruzzo: the Consiglio's
 servers close the connection; Molise: the Consiglio's firewall answers "Web Page Blocked"; Valle
 d'Aosta, Friuli Venezia Giulia and the Provincia di Bolzano: their servers close the connection),
-and for the Lazio regolamenti, which the Lazio Consiglio's banca dati does not hold. The
+for the Lazio regolamenti, which the Lazio Consiglio's banca dati does not hold, for the laws of
+Lombardia, whose own site refuses automated requests (its catalogue gives their status: lombardia.py), and
+for those of Veneto before October 2004, when its bulletin on line starts (veneto.py). The
 GU republishes regional laws and regulations "a scopo informativo"; the text is the original
 one (testo originario), not the coordinated one, so the status of each act (in force or repealed)
 is not known from this source.
@@ -19,11 +23,15 @@ Source: https://www.gazzettaufficiale.it (Istituto Poligrafico e Zecca dello Sta
          creaHTML; with no article selected the whole act comes back, one <PRE> per article)
 """
 import argparse
+import datetime as dt
+import gzip
+import hashlib
 import html as htmlmod
 import json
 import os
 import re
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -36,11 +44,14 @@ ISSUE = G + "/gazzetta/regioni/caricaDettaglio?dataPubblicazioneGazzetta={d}&num
 STAMPA = G + "/atto/stampa/regioni/originario"
 FIRST_YEAR, LAST_YEAR = 1988, 2026
 NAME = "gu-regioni"
+TEXT = "originale (Gazzetta Ufficiale, 3a Serie Speciale)"
 
 # the emettitore as the GU prints it -> the region names of the common format
 EMETTITORE = {"abruzzo": ["REGIONE ABRUZZO"], "molise": ["REGIONE MOLISE"],
               # Lazio: only what the Consiglio's banca dati lacks (regolamenti, leggi statutarie)
               "lazio": ["REGIONE LAZIO"],
+              "lombardia": ["REGIONE LOMBARDIA"],
+              "veneto": ["REGIONE VENETO"],
               "valle.d.aosta": ["REGIONE VALLE D'AOSTA"],
               "friuli.venezia.giulia": ["REGIONE FRIULI-VENEZIA GIULIA", "REGIONE AUTONOMA FRIULI-VENEZIA GIULIA"],
               # the GU has named the Province six ways; the Region's own acts filed under these names
@@ -55,6 +66,11 @@ PROVINCES = ("provincia.bolzano",)
 
 def issuer(region: str) -> str:
     return region if region in PROVINCES else "regione." + region
+
+
+def filed(acts: list, region: str) -> list:
+    """The entries of the index under the names of a region, and those of its acts that the index files under another."""
+    return [a for a in acts if a["emettitore"] in EMETTITORE[region] or MISFILED.get(a["code"]) == region]
 
 
 def _belongs(region: str, kname: str) -> bool:
@@ -134,8 +150,9 @@ def acts(args):
     with open(os.path.join(http.dir, "index.json")) as f:
         idx = json.load(f)
     for region in args.regions:
-        names = EMETTITORE[region]
-        mine = [a for a in idx["acts"] if a["emettitore"] in names and _wanted(a["head"], args.kinds, region)]
+        mine = [a for a in filed(idx["acts"], region) if _wanted(a["head"], args.kinds, region)]
+        if args.lacking:
+            mine = lacking(mine, _read(_model(region)))
         print(f"{region}: {len(mine)} acts", flush=True)
         for k, a in enumerate(mine):
             y, m, d = a["gu_date"].split("-")
@@ -171,6 +188,13 @@ _ERRATA = re.compile(r"^(AVVISO DI RETTIFICA|ERRATA-CORRIGE|COMUNICATO)", re.I)
 _BUR = re.compile(r"\(Pubblicat[ao]\s+nel\s+(?:Bollettino|B\.U\.R).*?(?:n\.\s*(\S+))?.*?del\s+(\d{1,2}\s*[°º]?\s+[a-z]+\s+\d{4})", re.I | re.S)
 
 
+# the note that closes a law of Lombardia; after it comes the new text of the articles that the law amends (l.r. 33/1985, art. 2, third comma)
+_APPROVED = re.compile(r"(?:[A-Z]\w+\s+)?\(?\s*Approvat[oa]\s+(?:dal\s+(?i:consiglio\s+regionale)\s+nella\s+seduta\s+del|"
+                       r"con\s+deliberazione\s+del(?:la)?\s+(?i:consiglio|giunta)\s+(?i:regionale)\s+n\.)")
+_NEW_TEXT = re.compile(r"(?:Si\s+riporta\s+(?:l'intera\s+norma|il\s+testo\s+risultante)|Nuovo\s+testo\s+de(?:gli|ll')\s*art)", re.I)
+_ART = re.compile(r"Art(?:\.|icolo)\s", re.I)
+
+
 def _unspace(s: str) -> str:
     """A letterspaced heading ("F i n a l i t a'", words apart by two spaces) -> "Finalita'"."""
     words = re.split(r"\s{2,}", s)
@@ -178,6 +202,9 @@ def _unspace(s: str) -> str:
     if len(toks) >= 4 and sum(len(t.rstrip("'")) == 1 for t in toks) >= 0.8 * len(toks):
         return " ".join(w.replace(" ", "") for w in words)
     return s
+
+
+_ALONE = re.compile(r"Art(?:\.|icolo)\s*\d+(?:[ -]?(?:bis|ter|quater|quinquies))?\s*\.?$")
 
 
 def reflow(pre: str) -> list:
@@ -204,7 +231,8 @@ def reflow(pre: str) -> list:
             flush()
             i += 1
             continue
-        if ind >= 8 and C.ART_HEAD.match(s) and len(s) < 40 and C.art_head(s) and len(C.art_head(s)[1]) <= 2:
+        alone = _ALONE.match(s) and (not cur or cur[-1].rstrip().endswith((".", ":")))  # at the margin, and not the end of a citation
+        if (ind >= 8 or alone) and C.ART_HEAD.match(s) and len(s) < 40 and C.art_head(s) and len(C.art_head(s)[1]) <= 2:
             flush()
             blocks.append({"t": s, "r": [], "cls": "art"})
             i += 1
@@ -262,8 +290,12 @@ def parse_stampa(raw: bytes) -> dict:
     if m:
         pub = C.it_date(m.group(2)) or ""
         bur = m.group(1) or ""
+    first = next((k for k, b in enumerate(blocks) if _ART.match(b["t"])), len(blocks))
+    end = next((k for k in range(first, len(blocks)) if _NEW_TEXT.match(blocks[k]["t"])), len(blocks))
+    blocks = blocks[:end - (end < len(blocks) and blocks[end - 1]["cls"] == "allegato")]
     cut = [k for k, b in enumerate(blocks) if b["cls"] == "allegato"]
     body = blocks[:cut[0]] if cut else blocks
+    body = body[:next((k for k in range(first, len(body)) if _APPROVED.match(body[k]["t"])), len(body))]
     pre, arts = C.articles_from_blocks(body, heading_cls=("heading",))
     omitted, no_heads = "", False
     if not arts and cut and re.search(r"\bpromulg|\bE\s?m\s?a\s?n\s?a\b", " ".join(b["t"] for b in body), re.I):
@@ -276,7 +308,9 @@ def parse_stampa(raw: bytes) -> dict:
     if not arts:
         if "NON PRESENTE IN B.D." in " ".join(texts):
             omitted = "provvedimento non presente nella banca dati della GU"
-        elif any(re.fullmatch(r"\W*omissis\W*", b["t"], re.I) for b in body):
+        elif "Parte di provvedimento in formato grafico" in " ".join(texts):
+            omitted = "testo solo in immagine nella GU"
+        elif any(re.search(r"(?:^|\))\W*omissis\W*$", b["t"], re.I) for b in body):
             omitted = "testo omesso nella GU (Omissis)"
         elif sum(len(b["t"]) for b in body if not _BUR.search(b["t"])) > 200:
             arts, no_heads = [C.text_part(body)], True  # text without "Art." heads: one pseudo-article
@@ -319,10 +353,10 @@ def convert_region(region: str, out=None, kinds=None, write=True):
     raw = os.path.join(C.RAW, NAME)
     with open(os.path.join(raw, "index.json")) as f:
         idx = json.load(f)
-    mine = [a for a in idx["acts"] if a["emettitore"] in EMETTITORE[region]]
+    mine = filed(idx["acts"], region)
     laws, problems, seen = {}, [], {}
     for a in mine:
-        if a["code"] in MISFILED:
+        if MISFILED.get(a["code"], region) != region:
             problems.append({"code": a["code"], "head": a["head"], "problem":
                              f"an act of {MISFILED[a['code']]}, filed under {region}; not taken"})
             continue
@@ -395,6 +429,82 @@ def convert_region(region: str, out=None, kinds=None, write=True):
     return list(laws.values()), problems, seen
 
 
+def _has_text(act: dict) -> bool:
+    return any(x.get("c") for p in act["parts"] for x in p["articles"])
+
+
+def lacking(entries: list, model: list) -> list:
+    """The entries of the index that are acts which the model of the Region has without text."""
+    need = {(a["kind"], a["date"][:4], a["number"]) for a in model if not _has_text(a)}
+    return [e for e in entries if (m := _HEAD.match(e["head"]))
+            and (KINDS.get(" ".join(m.group(1).upper().split())), m.group(4), m.group(5).rstrip(".,;")) in need]
+
+
+def _model(region: str) -> str:
+    return os.path.join(C.ROOT, "data", "model", "regions", f"{region}.jsonl.gz")
+
+
+def with_texts(acts: list, printed: list) -> list:
+    """The acts of a Region's model with the text that the Gazzetta printed of those that have none, found by kind, year and number
+    (the two print another day for some); then the acts that only the Gazzetta has, whose status nothing tells."""
+    of = {}
+    for g in printed:
+        of.setdefault((g["kind"], g["date"][:4], g["number"]), g)
+    out = []
+    for a in acts:
+        g = of.pop((a["kind"], a["date"][:4], a["number"]), None)
+        if g and not _has_text(a):
+            a = {**{k: v for k, v in a.items() if k != "text_missing"}, "parts": g["parts"] if g["parts"] and not g.get("text_missing") else [],
+                 "gu": g["gu"], **{k: g[k] for k in ("text_missing", "no_article_heads", "gu_also") if k in g}}
+            if a["parts"]:
+                a["text"] = TEXT
+        out.append(a)
+    return out + [{**g, "text": TEXT} if g["parts"] and not g.get("text_missing") else g for g in of.values()]
+
+
+def _read(path: str) -> list:
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        return [json.loads(line) for line in f]
+
+
+def tell_sources(region: str, pages: list, acts: int, path: str):
+    """Write in data/sources-regions.json what was read from the Gazzetta for a Region that has a source of its own."""
+    data = []
+    for p in pages:
+        with open(p, "rb") as f:
+            data.append(f.read())
+    when = [dt.datetime.fromtimestamp(os.path.getmtime(p), dt.timezone.utc).isoformat(timespec="seconds") for p in pages]
+    with open(path, encoding="utf-8") as f:
+        sources = json.load(f)
+    sources[region]["gu_texts"] = {
+        "site": G, "acts": acts, "rule": "the text that the GU 3a Serie Speciale printed, for the acts that the Region's own source gives with none",
+        "pages": {"count": len(pages), "bytes": sum(map(len, data)),
+                  "sha256_of_sorted_sha256": hashlib.sha256("\n".join(sorted(hashlib.sha256(d).hexdigest() for d in data)).encode()).hexdigest(),
+                  "first": min(when, default=""), "last": max(when, default="")}}
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(json.dumps(sources, ensure_ascii=False, indent=1) + "\n")
+
+
+def texts(args):
+    """Write the models again, each in its order, with the texts of the Gazzetta."""
+    for region in args.regions:
+        path = _model(region)
+        acts = _read(path)
+        with tempfile.TemporaryDirectory() as tmp:
+            _, problems, _ = convert_region(region, out=tmp)
+            out = with_texts(acts, _read(os.path.join(tmp, f"{region}.jsonl.gz")))
+        with gzip.open(path + ".part", "wt", encoding="utf-8") as f:
+            f.writelines(json.dumps(a, ensure_ascii=False, separators=(",", ":")) + "\n" for a in out)
+        os.replace(path + ".part", path)
+        for p in problems:
+            if not p["problem"].startswith(("errata", "not downloaded")):  # an act that the Region's own source gives with its text need not be there
+                print(p)
+        read = [os.path.join(C.RAW, NAME, "acts", f"{a['gu']['date']}_{a['gu']['code']}.html") for a in out if "date" in a.get("gu", {})]
+        tell_sources(region, [p for p in read if os.path.exists(p)], sum(a.get("text") == TEXT for a in out), os.path.join(C.ROOT, "data", "sources-regions.json"))
+        print(f"{region}: {len(acts)} acts, {sum(a.get('text') == TEXT for a in out)} now with the text of the Gazzetta, "
+              f"{len(out) - len(acts)} that only the Gazzetta has")
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="step", required=True)
@@ -402,8 +512,11 @@ def main():
     p = sub.add_parser("acts")
     p.add_argument("regions", nargs="+", choices=sorted(EMETTITORE))
     p.add_argument("--kinds", nargs="*", default=[], help="only these model kinds, e.g. regolamento.regionale")
+    p.add_argument("--lacking", action="store_true", help="only the acts that the Region's model has without text")
+    p = sub.add_parser("texts", help="fill in the acts that a Region's model has without text")
+    p.add_argument("regions", nargs="+", choices=["lombardia", "veneto"])
     args = ap.parse_args()
-    {"index": index, "acts": acts}[args.step](args)
+    {"index": index, "acts": acts, "texts": texts}[args.step](args)
 
 
 if __name__ == "__main__":

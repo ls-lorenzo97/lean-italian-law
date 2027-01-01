@@ -51,6 +51,7 @@ python3 -I tools/state/report.py --write                     # the numbers in do
 
 ```sh
 python3 -I tools/regions/<region>.py fetch && ... convert    # each Region's source (docs/regions.md, Sources)
+python3 -I tools/regions/gu_regioni.py texts lombardia veneto  # the texts that these two sources lack, from the Gazzetta Ufficiale
 python3 -I tools/regions/region_index.py                     # one index of every regional act
 python3 -I tools/regions/own_repeals.py                      # what the later laws of the Regions with no status repealed
 python3 -I tools/regions/region_refs.py                      # read and judge every regional reference

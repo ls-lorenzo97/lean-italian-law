@@ -6,7 +6,7 @@ it bounds what the findings can claim, so it is published beside them.
 
   from_models(paths)  the models' acts as (key, region, has text), each key once
   coverage(acts)      acts: (key, region, has text) -> {region: {laws, with_text, first, last,
-                      empty_years, missing_numbers}}
+                      empty_years, textless_years, missing_numbers}}
   ranges(years)       [2000, 2001, 2002, 2017] -> "2000-2002, 2017"
 
 An act has text when at least one of its articles has a comma: a repealed law the source keeps
@@ -14,8 +14,9 @@ as a list of struck articles has none.
 
 Laws only ("legge regionale", "legge provinciale"): regulations and decrees are numbered in
 series of their own, which the sources hold in part. empty_years are the years between the first
-and the last with no law at all; missing_numbers counts, in each year that has laws, the numbers
-below the highest one that are not there (a law after the last one held is not seen).
+and the last with no law at all, textless_years those that have laws, none of them with text.
+missing_numbers counts, in each year that has laws, the numbers below the highest one that are
+not there (a law after the last one held is not seen).
 """
 import csv
 import gzip
@@ -24,7 +25,7 @@ import os
 import re
 
 _LAW = re.compile(r"^legge\.(?:regionale|provinciale)\.[^:]+:(\d{4})-\d\d-\d\d(?:;(.+))?$")
-COLS = ["region", "laws", "with_text", "first", "last", "empty_years", "missing_numbers"]
+COLS = ["region", "laws", "with_text", "first", "last", "empty_years", "textless_years", "missing_numbers"]
 
 
 def from_models(paths):
@@ -57,9 +58,11 @@ def coverage(acts) -> dict:
         m = _LAW.match(key)
         if not m:
             continue
-        g = by.setdefault(region, {"laws": 0, "with_text": 0, "years": {}})
+        g = by.setdefault(region, {"laws": 0, "with_text": 0, "years": {}, "read": set()})
         g["laws"] += 1
         g["with_text"] += bool(has_text)
+        if has_text:
+            g["read"].add(int(m.group(1)))
         nums = g["years"].setdefault(int(m.group(1)), set())
         if (m.group(2) or "").isdigit():
             nums.add(int(m.group(2)))
@@ -69,6 +72,7 @@ def coverage(acts) -> dict:
         first, last = min(years), max(years)
         out[region] = {"laws": g["laws"], "with_text": g["with_text"], "first": first, "last": last,
                        "empty_years": [y for y in range(first, last + 1) if y not in years],
+                       "textless_years": [y for y in sorted(years) if y not in g["read"]],
                        "missing_numbers": sum(max(ns) - len(ns) for ns in years.values() if ns)}
     return out
 
@@ -92,7 +96,8 @@ def write(path: str, cov: dict) -> None:
         w = csv.DictWriter(f, fieldnames=COLS)
         w.writeheader()
         for region in sorted(cov):
-            w.writerow({**cov[region], "region": region, "empty_years": ranges(cov[region]["empty_years"])})
+            w.writerow({**cov[region], "region": region, "empty_years": ranges(cov[region]["empty_years"]),
+                        "textless_years": ranges(cov[region]["textless_years"])})
 
 
 def read(path: str) -> list:

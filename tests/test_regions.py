@@ -1189,6 +1189,23 @@ def test_words_in_square_brackets_hold_no_slip(tmp_path, monkeypatch):
         assert [(r["kind"], r["comma"]) for r in map(json.loads, f)] == [("repeat-group", "2."), ("repeat-group", "3.")]
 
 
+def test_the_words_that_come_from_the_gazzetta_are_not_checked_for_slips(monkeypatch, tmp_path):
+    """l.r. Lombardia 6/2008, art. 1: the Gazzetta prints the budget item 7.2.0.3.6 as "7 febbraio 0 marzo 6". A slip there need not be the law's."""
+    import texts
+    for name in ("IX", "done_by", "species", "listed", "strip_brackets", "commi_read", "parsed"):
+        monkeypatch.setattr(texts, name, getattr(texts, name, None), raising=False)
+    keys = [f"legge.regionale.lombardia:2008-03-31;{n}" for n in (6, 7)]
+    monkeypatch.setattr(RR, "setup", lambda: None)
+    monkeypatch.setattr(RR.R, "IX", {"acts": {k: types.SimpleNamespace(status="live") for k in keys}}, raising=False)
+    law = {"date": "2008-03-31", "parts": [{"name": "", "articles": [{"n": "Art. 1", "e": "art1", "c": [{"n": "1.", "e": "1", "t": "Entro il 30 febbraio 2009."}]}]}]}
+    with gzip.open(tmp_path / "lombardia.jsonl.gz", "wt", encoding="utf-8") as f:
+        f.writelines(json.dumps(x) + "\n" for x in ({"key": keys[0], **law, "gu": {"date": "2008-09-13"}}, {"key": keys[1], **law}))
+    RT.setup()
+    texts.process((str(tmp_path / "lombardia.jsonl.gz"), str(tmp_path / "out.gz")))
+    with gzip.open(tmp_path / "out.gz", "rt", encoding="utf-8") as f:
+        assert [r["act"] for r in map(json.loads, f)] == [keys[1]]
+
+
 def test_a_law_whose_source_ran_an_article_into_a_comma_is_not_complete():
     arts = [{"n": "Art. 28", "c": [{"n": "", "t": "Le schede ...\nArt. 29\n1. Entro 40 giorni ..."}]}]
     assert RI.merged_heading(arts, {28})
