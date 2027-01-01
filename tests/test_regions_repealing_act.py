@@ -444,6 +444,12 @@ def test_the_citing_words_stand_from_the_day_on_which_the_act_that_wrote_them_ca
     assert RF.written(dict(citing=law, art_e="art9", comma_e="c5", target="legge:1990-08-07;241"), dates) == "2013-06-25"
 
 
+def test_a_day_that_does_not_exist_is_no_day(model):
+    # a slip of the note on l.r. Emilia-Romagna 24/2003, art. 19 ter
+    model("emilia.romagna", "emilia.romagna 2018-07-27 13")
+    assert RF.day_of(RF._DATE.search("(aggiunto da art. 32 L.R. 32 luglio 2018, n. 13)"), "emilia.romagna") is None
+
+
 def test_a_decree_of_trento_that_wrote_the_citing_words_counts_from_its_entry_into_force(model, tmp_path, monkeypatch):
     # d.P.G.P. 13-31/Leg of 2000, art. 1, and its art. 11 (a made-up note: one date and number may stand for a law and for a decree)
     law, act = "decreto.presidente.giunta.provinciale.provincia.trento:2000-06-29;13-31/Leg", "decreto.presidente.provincia.provincia.trento:2012-12-20;25-100/Leg"

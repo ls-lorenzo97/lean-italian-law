@@ -186,10 +186,12 @@ def day_of(d, region):
     """A day that a note gives: of the calendar, or the one on which the act came into force that the note names by it ("dalla data di entrata in vigore
     del regolamento regionale del 23 aprile 2008, n. 6")."""
     day = common.date_it(*d.groups())
+    if not day:
+        return None
     decree = region == "provincia.trento" and next((x for x in _TN_DECREE.finditer(d.string) if x.start(1) == d.start(1)), None)
     n = _ITS_NUMBER.match(d.string, d.end()) or _NUMBER_OF.search(d.string[max(0, d.start() - 20):d.start()])
     act = trento_decree(decree) if decree else n and (regulation_key(region, day, n[1]) or region_refs.REG["dn"].get((region, day, n[1])))
-    return came(act, day) if day else None
+    return came(act, day)
 
 
 def came(act, day):
