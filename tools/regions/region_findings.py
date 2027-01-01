@@ -106,6 +106,7 @@ _REPEAL = re.compile(r"abroga[tz]\w*\s*(?:,\s*|\.\s*(?=(?-i:d)))?(?:(?:l['’]\s
 # "Abrogata implicitamente dall'art. 8, l.r. 24 ottobre 1978, n. 19, che ha abrogato la l.r. 11/1975 ed esplicitamente dall'art. 1, l.r. ..."
 _WHOLLY = re.compile(r"\bed?\s+(?:in\s+seguito\s+)?(?:integral|total|intera|esplicita)mente\s+da(?:ll['’]|l\s+|lla\s+)", re.I)
 _DAY = re.compile(rf"\b(\d{{1,2}})[°º]?\s*({_MONTHS})\s*(\d{{4}})", re.I)
+_ITS_NUMBER, _NUMBER_OF = re.compile(r",?\s*n\.?\s*(\d+)"), re.compile(r"\bn\.?\s*(\d+)\s+del\s+$")  # "del 23 aprile 2008, n. 6", "n. 1 del 04 gennaio 2021"
 # The day from which the repeal holds, where the note gives it after the act: "n. 31, a decorrere dal 2 dicembre 1998" (Sardegna), "n. 19, dall'1
 # gennaio 2024" (Marche). It may be the day of what the repeal waits for: "a decorrere dalla data di entrata in vigore del regolamento ... n. 1 del 04
 # gennaio 2021" (Calabria)
@@ -170,7 +171,7 @@ def on_the_act(words: str) -> str:
     return words[:next(ends, None)]
 
 
-def days_after(words: str) -> list:
+def days_after(words: str, region) -> list:
     """The days that the words after "abrogata da" give for the repeal: _FROM in the sentence that names the act, _STATED in what follows."""
     clause = on_the_act(words)
     m = _FROM.search(clause)
@@ -178,7 +179,21 @@ def days_after(words: str) -> list:
     for m in _STATED.finditer(words):
         clause = _CLAUSE_END.split(words[m.end():], maxsplit=1)[0]
         found.append(next((d for d in _DAY.finditer(clause) if not m["at"] or re.search(r"\bd?al(?:l['’]\s*|\s+)$", clause[:d.start()], re.I)), None))
-    return [day for day in (common.date_it(*d.groups()) for d in found if d) if day]
+    return [day for day in (day_of(d, region) for d in found if d) if day]
+
+
+def day_of(d, region):
+    """A day that a note gives: of the calendar, or the one on which the act came into force that the note names by it ("dalla data di entrata in vigore
+    del regolamento regionale del 23 aprile 2008, n. 6")."""
+    day = common.date_it(*d.groups())
+    n = _ITS_NUMBER.match(d.string, d.end()) or _NUMBER_OF.search(d.string[:d.start()])
+    return came(n and (regulation_key(region, day, n[1]) or region_refs.REG["dn"].get((region, day, n[1]))), day) if day else None
+
+
+def came(act, day):
+    """The day on which an act came into force, where `day` is its date: it repeals nothing before. Another day, or one of an act that the index does not
+    date, stays as it is."""
+    return region_refs.REG["in_force"].get(act, day) if act and repealing_acts.date_of(act) == day else day
 
 
 def together(note: str) -> set:
@@ -196,7 +211,14 @@ def law_note(key: str) -> str:
 
 
 def repealer(note: str, f=None):
-    """The act that repealed, from a regional note, or from a reading of the repealing act; None to let the state reading try."""
+    """The act that repealed, and the day that the source or a reading gives for the repeal, or else the one on which the act came into force; None to
+    let the state reading try."""
+    act = repealed_by(note, f)
+    return act and (act[0], came(*act[:2]), act[2])
+
+
+def repealed_by(note: str, f=None):
+    """The act that repealed, from a regional note, or from a reading of the repealing act, and the day. It is the date of the act where they give none."""
     read = f and repealing_acts.told(f, law_note)
     if read:
         return (*read, False)
@@ -204,7 +226,7 @@ def repealer(note: str, f=None):
         return None, None, False
     either = note.split(region_index.OR) if note else []
     if len(either) > 1:  # what two acts repealed at one place (region_index.left_out)
-        acts = {repealer(x) or (None, None, False) for x in either}
+        acts = {repealed_by(x) or (None, None, False) for x in either}
         return acts.pop() if len(acts) == 1 else (None, None, False)
     words = region_index.on_the_repeal(note or "")
     said = region_index.REPEALED_THIS.search(words)
@@ -226,10 +248,10 @@ def repealer(note: str, f=None):
         # "successivamente è nuovamente abrogato dalla l.r. 4/2013, ... lett. ì nonies, aggiunta dalla l.r. 23/2018" (Puglia): it was gone before
         put_in = not re.search(r"\bnuovamente\s+$", words[:m.start()], re.I) and _PUT_IN.search(on_the_act(after))
         later = put_in and named_after(note, m.end() + put_in.end(), 60)
-        came = max(act[1], later and later[1] or "")
-        days = (common.date_it(*d) for d in _DAY.findall(m.group(0)))
-        days = [d for d in (*days, *days_after(after)) if d and int(d[:4]) <= int(came[:4]) + 10]  # "7 aprile 1966, n. 2, a decorrere dall'8 aprile 1996"
-        act = (act[0], max([came, *days]), act[2])
+        by, day = later[:2] if later and (later[1] or "") > act[1] else act[:2]
+        days = (day_of(d, NOTE_REGION.get(note)) for d in _DAY.finditer(m.group(0)))
+        days = [d for d in (*days, *days_after(after, NOTE_REGION.get(note))) if d and day <= d and int(d[:4]) <= int(day[:4]) + 10]  # "7 aprile 1966, n. 2, a decorrere dall'8 aprile 1996"
+        act = (act[0], max(days, default=came(by, day) if later else day), act[2])
     if note in NOTE_REGION and not (act and act[0]):
         # the state reading takes any act that a note names: "Articolo così sostituito dall'art. 6 della l.r. 31 marzo 1971, n. 6" tells of no repeal
         said = [m.end() for m in _SAID.finditer(words) if not re.search(r"\bha(?:nno)?\s+(?:in\s+pari\s+tempo\s+)?$", words[:m.start()], re.I)]
@@ -238,7 +260,7 @@ def repealer(note: str, f=None):
         day = F.refs.IX["acts"][k].date if k else None
         if day and act and act[1] and act[1] != day and day in {common.date_it(*d) for d in _DAY.findall(after)}:
             k = None  # of several repeals the first counts, and its act is not held: "dapprima dall'art. 19, L.R. 27 aprile 1985, n. 21; ... ed infine dall'art. 12, L.R. 25 gennaio 1993, n. 5"
-        days = ([day] if k else []) + days_after(after)
+        days = ([day] if k else []) + days_after(after, NOTE_REGION[note])
         act = act if act and not k else (k, max(days, default=None), False)
     return (act[0], repealing_acts.of_the_law(f, *act[:2]), act[2]) if f and act and act[0] else act
 

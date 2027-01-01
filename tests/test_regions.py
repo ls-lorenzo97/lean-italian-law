@@ -319,7 +319,8 @@ def reg(monkeypatch):
                                                          ("provincia.trento", "1988-08-29", "28"): "legge.provinciale.provincia.trento:1988-08-29;28"},
                                     "yn": {("puglia", "1998", "28"): ["legge.regionale.puglia:1998-04-02;28"],
                                            ("toscana", "1999", "3"): ["legge.regionale.toscana:1999-01-01;3"],
-                                           ("provincia.trento", "1988", "28"): ["legge.provinciale.provincia.trento:1988-08-29;28"]}, **RI.regulations(acts)})
+                                           ("provincia.trento", "1988", "28"): ["legge.provinciale.provincia.trento:1988-08-29;28"]}, **RI.regulations(acts),
+                                    "in_force": {}})
     monkeypatch.setattr(RR, "SITE_IDS", {("lazio", "123"): "legge.regionale.lazio:2000-01-01;5",
                                          ("provincia.trento", "760"): "legge.provinciale.provincia.trento:1988-08-29;28"})
 
@@ -1548,7 +1549,7 @@ def test_a_note_that_names_another_act_gives_no_repealing_act(reg, monkeypatch, 
      "l.r. 52/2019, art. 25.", "legge.regionale.puglia:2018-12-28;67", "legge.regionale.puglia:2019-11-30;52")])
 def test_the_repeal_of_the_act_that_repealed_is_another_repeal(reg, monkeypatch, note, key, later):
     acts = [re.match(r"(\w+)\.regionale\.puglia:([\d-]+);(\d+)", k).groups() for k in (key, later)]
-    monkeypatch.setattr(RR, "REG", {"acts": dict.fromkeys((key, later)), "dn": {("puglia", day, n): k for k, (_, day, n) in zip((key, later), acts)},
+    monkeypatch.setattr(RR, "REG", {"in_force": {}, "acts": dict.fromkeys((key, later)), "dn": {("puglia", day, n): k for k, (_, day, n) in zip((key, later), acts)},
                                     "yn": {("puglia", day[:4], n): [k] for k, (_, day, n) in zip((key, later), acts)}})
     monkeypatch.setattr(RF.F.refs, "IX", {"acts": {k: types.SimpleNamespace(date=day) for k, (_, day, _n) in zip((key, later), acts)}}, raising=False)
     monkeypatch.setattr(RF, "_REGULATIONS", {})
@@ -1638,7 +1639,7 @@ def test_the_ways_to_write_the_repealing_act(reg, monkeypatch, note, key, date):
     region, day, number = re.match(r"\w+\.regionale\.([^:]+):([\d-]+);(\d+)", key).groups()
     # a law and a regulation of the same day and number: the words tell which
     law, regulation = (f"{kind}.regionale.{region}:{day};{number}" for kind in ("legge", "regolamento"))
-    monkeypatch.setattr(RR, "REG", {"acts": {law: None, regulation: None}, "dn": {(region, day, number): law}, "yn": {(region, day[:4], number): [law]}})
+    monkeypatch.setattr(RR, "REG", {"in_force": {}, "acts": {law: None, regulation: None}, "dn": {(region, day, number): law}, "yn": {(region, day[:4], number): [law]}})
     monkeypatch.setattr(RF.F.refs, "IX", {"acts": {k: types.SimpleNamespace(date=day) for k in (law, regulation)}}, raising=False)
     monkeypatch.setattr(RF, "_REGULATIONS", {})
     monkeypatch.setattr(RF, "NOTE_REGION", {note: region})
@@ -1986,7 +1987,7 @@ def test_a_note_names_the_act_that_repealed_by_its_short_title(note, want, monke
     # a law whose title begins with the short title of another
     acts[_TN + "1999-01-01;1"] = types.SimpleNamespace(date="1999-01-01", title="Legge provinciale sulla scuola dell'infanzia")
     monkeypatch.setattr(RF.F.refs, "IX", {"acts": acts}, raising=False)
-    monkeypatch.setattr(RR, "REG", {"acts": dict.fromkeys(acts), "dn": {("provincia.trento", "2006-08-07", "5"): school}, "yn": {}, "short": _SHORT})
+    monkeypatch.setattr(RR, "REG", {"in_force": {}, "acts": dict.fromkeys(acts), "dn": {("provincia.trento", "2006-08-07", "5"): school}, "yn": {}, "short": _SHORT})
     monkeypatch.setattr(RF, "_TN_DECREES", {})
     monkeypatch.setattr(RF, "_TN_TITLES", [])
     named = RF.repealer(note)
@@ -2009,7 +2010,7 @@ def test_a_note_names_the_act_that_repealed_by_its_short_title(note, want, monke
 def test_the_repeal_of_one_article_told_after_the_laws_own_is_not_the_laws(note, act, monkeypatch):
     acts = {_TN + x: types.SimpleNamespace(date=x[:10], title="Disciplina") for x in ("2025-12-09;9", "2026-08-07;6", "2010-07-23;16", "2014-04-22;1")}
     monkeypatch.setattr(RF.F.refs, "IX", {"acts": acts}, raising=False)
-    monkeypatch.setattr(RR, "REG", {"acts": dict.fromkeys(acts), "dn": {("provincia.trento", k[-len(x):][:10], x[11:]): k for k in acts for x in [k[len(_TN):]]},
+    monkeypatch.setattr(RR, "REG", {"in_force": {}, "acts": dict.fromkeys(acts), "dn": {("provincia.trento", k[-len(x):][:10], x[11:]): k for k in acts for x in [k[len(_TN):]]},
                                     "yn": {}, "short": {"legge provinciale sul volontariato 2025": _TN + "2025-12-09;9",
                                                         "legge provinciale sulla tutela della salute": _TN + "2010-07-23;16"}})
     monkeypatch.setattr(RF, "_TN_DECREES", {})
@@ -2023,7 +2024,7 @@ def test_of_two_acts_that_repealed_what_is_missing_at_one_place_none_is_named(mo
     decree, law = "decreto.presidente.provincia.provincia.trento:2008-10-01;42-149/Leg", _TN + "2006-08-07;5"
     acts = {k: types.SimpleNamespace(date=k.split(":")[1][:10], title="Disciplina") for k in (decree, law)}
     monkeypatch.setattr(RF.F.refs, "IX", {"acts": acts}, raising=False)
-    monkeypatch.setattr(RR, "REG", {"acts": dict.fromkeys(acts), "dn": {("provincia.trento", "2006-08-07", "5"): law}, "yn": {}, "short": {}})
+    monkeypatch.setattr(RR, "REG", {"in_force": {}, "acts": dict.fromkeys(acts), "dn": {("provincia.trento", "2006-08-07", "5"): law}, "yn": {}, "short": {}})
     monkeypatch.setattr(RF, "_TN_DECREES", {})
     monkeypatch.setattr(RF, "_TN_TITLES", [])
     monkeypatch.setattr(RF, "OWN_BY_CITING", {})
@@ -2077,7 +2078,7 @@ def test_the_article_that_a_repeal_had_kept_has_its_own_words_in_the_note(monkey
 def test_the_place_that_the_note_names_for_the_transitional_rule_is_no_fault(citing, article, comma, detail, own, monkeypatch):
     acts = {_TN + x: types.SimpleNamespace(date=x[:10], title="Disciplina") for x in ("1999-12-13;6", "2010-07-23;16", "2010-07-30;17", "2014-04-22;1")}
     monkeypatch.setattr(RF.F.refs, "IX", {"acts": acts}, raising=False)
-    monkeypatch.setattr(RR, "REG", {"acts": dict.fromkeys(acts), "dn": {("provincia.trento", x[:10], x[11:]): k for k in acts for x in [k[len(_TN):]]},
+    monkeypatch.setattr(RR, "REG", {"in_force": {}, "acts": dict.fromkeys(acts), "dn": {("provincia.trento", x[:10], x[11:]): k for k in acts for x in [k[len(_TN):]]},
                                     "yn": {}, "short": {"legge provinciale sulla tutela della salute": _TN + "2010-07-23;16"}})
     monkeypatch.setattr(RF, "_TN_DECREES", {})
     monkeypatch.setattr(RF, "_TN_TITLES", [])

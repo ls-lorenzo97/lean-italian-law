@@ -45,6 +45,12 @@ def article_of(f: dict):
     return d and tuple(d if any(d[2:]) else d[:2])
 
 
+def date_of(act: str):
+    """The date of an act, as its key writes it."""
+    m = _DAY.search(act)
+    return m and m[1]
+
+
 def told(f: dict, note):
     article = article_of(f)
     comma = tuple(f["target_comma"][:2]) if f.get("target_comma") else None
@@ -52,14 +58,14 @@ def told(f: dict, note):
     if not e and f["result"] == "act-repealed":
         e = READ.get((f["target"], None, None)) or not article and READ.get((f["target"], WHOLE, None))
         e = e if e and f["detail"] == note(f["target"]) else None
-    return (e["by"], e.get("from") or (_DAY.search(e["by"])[1] if e["by"] else None)) if e else None
+    return (e["by"], e.get("from") or e["by"] and date_of(e["by"])) if e else None
 
 
 def of_the_law(f: dict, act: str, day: str) -> str:
     """The day of the reading on the whole law, where the note on an article tells the same repeal in other words, and no day: "Legge abrogata dalla
     l.r. 28/2001, art. 115" (each article of l.r. Puglia 17/1977)."""
     e = READ.get((f["target"], None, None))
-    return e["from"] if e and "from" in e and e["by"] == act and day == _DAY.search(act)[1] else day
+    return e["from"] if e and "from" in e and e["by"] == act and day == date_of(act) else day
 
 
 def _in_order(pieces, text: str) -> bool:
