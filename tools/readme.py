@@ -815,6 +815,8 @@ def page(D, X, lang):
 
     # --- limits
     orig = sum(1 for g in X["unread"] if g["key"] != "lombardia")
+    found, named = (sum(D["citations"][c]["named in the texts read"][kind][k] for c in ("state", "regions") for kind in ("article", "act"))
+                    for k in ("found", "named"))
     L.append("## Limits\n" if E else "## Limiti\n")
     if E:
         L += ["- The text is the free consolidated text of Normattiva and of the Regions' databases, which is not "
@@ -822,8 +824,9 @@ def page(D, X, lang):
               "- \"Repealed\" means the source shows the provision as repealed. A reference may still work through a "
               "transitional rule; references saved by a redirect clause are read and reported apart.",
               "- Only references whose words name one act and one provision are judged. Relative references "
-              "(\"articolo precedente\") and letters of a comma (\"lettera c)\") are not checked, and the recall of "
-              "the reader is not measured: the references found are a floor, not a census.",
+              "(\"articolo precedente\") and letters of a comma (\"lettera c)\") are not checked, and the tools "
+              f"miss some of the others: they have {found} of {named} citations in pieces drawn at random and read by an AI. The references "
+              "found are a floor, not a census.",
               "- A comma reference is judged only where the article's commi can be counted without doubt.",
               f"- {NUM['en'][orig]} Regions and Provinces publish only original texts, and Lombardia's texts site "
               "refused automated requests: their findings are reported apart.",
@@ -849,7 +852,8 @@ def page(D, X, lang):
               "riportati a parte.",
               "- Sono giudicati solo i rinvii le cui parole indicano un atto e una disposizione precisi. I rinvii "
               "relativi (\"articolo precedente\") e le lettere di un comma (\"lettera c)\") non sono controllati, e "
-              "la copertura del lettore non è misurata: i rinvii trovati sono un minimo, non un censimento.",
+              f"altri sfuggono agli strumenti: in brani estratti a caso e letti da un'IA trovano {found} citazioni su {named}. I rinvii "
+              "trovati sono un minimo, non un censimento.",
               "- Un rinvio a un comma è giudicato solo dove i commi dell'articolo si possono contare senza dubbi.",
               f"- {NUM['it'][orig]} tra Regioni e Province pubblicano solo testi originari, e il sito dei testi della "
               "Lombardia rifiuta le richieste automatiche: i loro risultati sono riportati a parte.",
