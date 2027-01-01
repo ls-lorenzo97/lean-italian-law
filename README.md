@@ -52,7 +52,7 @@ Each row is a kernel theorem and was read against Normattiva's text; the full li
 
 ## Where the references to dead text come from
 
-Most references broke after they were written: 25,329 of the 28,369 in state law named a text that was in force when the citing act was made and was repealed later, and no one updated the reference. Only 502 were broken on the day they were written. The year 2008 alone, with the great simplification repeals, left 9,768 references behind in state and regional law. The repealing acts that left the most:
+Most references broke after they were written: 25,329 of the 28,369 in state law named a text that was in force when the citing act was made and was repealed later, and no one updated the reference. Only 502 were broken on the day they were written. The year 2008 alone, with the great simplification repeals, left 9,763 references behind in state and regional law. The repealing acts that left the most:
 
 | Repealing act | References still pointing to what it repealed |
 |---|--:|

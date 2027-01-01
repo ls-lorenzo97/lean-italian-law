@@ -240,7 +240,7 @@ def repealer(note: str, f=None):
             k = None  # of several repeals the first counts, and its act is not held: "dapprima dall'art. 19, L.R. 27 aprile 1985, n. 21; ... ed infine dall'art. 12, L.R. 25 gennaio 1993, n. 5"
         days = ([day] if k else []) + days_after(after)
         act = act if act and not k else (k, max(days, default=None), False)
-    return act
+    return (act[0], repealing_acts.of_the_law(f, *act[:2]), act[2]) if f and act and act[0] else act
 
 
 _BY_REGION = {}

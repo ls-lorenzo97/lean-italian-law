@@ -5,8 +5,8 @@ several that repealed a law by parts ("dal combinato disposto dell'art. 62 della
 another day or number that no rule settles. For these the act was looked for in the texts of the Region's acts, and its clause was read
 (data/region-repealing-acts.json). A reading goes before the note.
 
-  law, articles, commi  the text: these articles of the law ([number, suffix rank]), or these commi of one article; without them the law, and those of
-                        its articles that no reading and no note of their own speaks of
+  law, articles, commi  the text: these articles of the law ([number, suffix rank], and two more for a second number: [58, 0, 12, 0] is art. 58.12), or
+                        these commi of one article; without them the law, and those of its articles that no reading and no note of their own speaks of
   whole                 true: the law as a whole too, but not its other articles. It went by parts, and these articles, or what clause names, were the
                         last one
   by                    the act that repealed it; null where none was found, and why says what was looked at
@@ -16,6 +16,7 @@ another day or number that no rule settles. For these the act was looked for in 
 
   load(path)            the readings: (law, article, comma) -> entry
   told(f, note)         (act, day) for the text of a finding f, or None. note: the note on the repeal of a whole law, by its key
+  of_the_law(f, act, day)  the day, for an article whose note names the act that repealed the whole law and not the day that the reading gives
   broken(record)        the readings whose words do not stand in their clause, taken out of READ. record: the texts of an act (refs.act_record)
   to_read(rows, note)   the texts that published findings cite, with no act and no reading
 """
@@ -38,14 +39,27 @@ def load(path: str = ACTS) -> dict:
                 for a in [*e.get("articles", ()), *([WHOLE] if e.get("whole") else ())] or [None] for c in e.get("commi") or [None]}
 
 
+def article_of(f: dict):
+    """The article a finding cites, as the readings write it. Art. 58.12 is another article than art. 58."""
+    d = f["d"]
+    return d and tuple(d if any(d[2:]) else d[:2])
+
+
 def told(f: dict, note):
-    article = tuple(f["d"][:2]) if f["d"] else None
+    article = article_of(f)
     comma = tuple(f["target_comma"][:2]) if f.get("target_comma") else None
     e = article and (READ.get((f["target"], article, comma)) or READ.get((f["target"], article, None)))
     if not e and f["result"] == "act-repealed":
         e = READ.get((f["target"], None, None)) or not article and READ.get((f["target"], WHOLE, None))
         e = e if e and f["detail"] == note(f["target"]) else None
     return (e["by"], e.get("from") or (_DAY.search(e["by"])[1] if e["by"] else None)) if e else None
+
+
+def of_the_law(f: dict, act: str, day: str) -> str:
+    """The day of the reading on the whole law, where the note on an article tells the same repeal in other words, and no day: "Legge abrogata dalla
+    l.r. 28/2001, art. 115" (each article of l.r. Puglia 17/1977)."""
+    e = READ.get((f["target"], None, None))
+    return e["from"] if e and "from" in e and e["by"] == act and day == _DAY.search(act)[1] else day
 
 
 def _in_order(pieces, text: str) -> bool:
@@ -78,5 +92,5 @@ def to_read(rows, note) -> list:
     out = collections.Counter()
     for f in rows:
         if f["tier"] == "fault" and f["result"].endswith("-repealed") and not f["repealer"] and _REGIONAL.match(f["target"]) and not told(f, note):
-            out[f["target"], tuple(f["d"][:2]) if f["d"] else None, f["detail"]] += 1
+            out[f["target"], article_of(f), f["detail"]] += 1
     return [(*key, n) for key, n in sorted(out.items(), key=lambda x: (x[0][0], x[0][1] or ()))]
