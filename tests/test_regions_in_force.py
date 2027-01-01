@@ -306,6 +306,23 @@ def test_the_shape_of_the_file():
         assert "pub" in e or len(e["why"]) > 30, e
 
 
+def test_a_day_agrees_with_the_publication_that_its_reading_tells():
+    """From that publication the tool reads the same day in the words of the act, or counts fifteen days where the reading quotes none. Three laws
+    wait for something else that their words name: a regulation (Trento), the budget for 1992."""
+    months = "January February March April May June July August September October November December".split()
+    told, other = [], []
+    for e in LOADED.values():
+        m = re.match(r"Published in the B\.U\. of (\d{1,2}) ([A-Z][a-z]+) (\d{4})", e.get("why", ""))
+        if m:
+            words = e.get("words", LAST)
+            itself = "" if re.match("(?:la|le|il|gli) ", words, re.I) else "La presente legge " if e["act"].startswith("legge") else "Il presente regolamento "
+            told.append(e["act"])
+            if in_force.day(act(e["act"], itself + words, pub=f"{m[3]}-{months.index(m[2]) + 1:02d}-{int(m[1]):02d}")) != e["in_force"]:
+                other.append(e["act"])
+    assert len(told) > 150 and other == ["legge.provinciale.provincia.trento:2000-05-08;4", "legge.provinciale.provincia.trento:2004-12-17;12",
+                                         "legge.regionale.trentino.alto.adige:1991-05-09;10"]
+
+
 # --- words on the day that no rule reads: they are for someone to read (data/region-in-force.json) ---
 
 @pytest.mark.parametrize("key, pub, text, words", [

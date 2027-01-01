@@ -927,5 +927,7 @@ def test_a_repeal_is_later_than_the_act_it_repeals(published):
 def test_an_article_is_not_repealed_after_its_whole_law(published):
     whole = {r["target"]: r["repeal_date"] for r in published if r["result"] == "act-repealed" and not r["d"] and r["repeal_date"]}
     later = {(r["target"], *json.loads(r["d"])[:2]) for r in published if r["d"] and r["repeal_date"] > whole.get(r["target"], r["repeal_date"])}
-    # the articles that the repeal of the law left standing, and a later act repealed (notes of the sources)
-    assert later == {("legge.provinciale.provincia.trento:1993-04-01;10", 54, 4), ("legge.regionale.marche:1980-04-30;25", 53, 0), ("legge.regionale.marche:1980-04-30;25", 111, 0)}
+    # the articles that the repeal of the law left standing: a later act repealed them (notes of the sources), or the same
+    # clause from a later day (Piemonte)
+    assert later == {("legge.provinciale.provincia.trento:1993-04-01;10", 54, 4), ("legge.regionale.marche:1980-04-30;25", 53, 0),
+                     ("legge.regionale.marche:1980-04-30;25", 111, 0), ("legge.regionale.piemonte:2002-10-24;24", 16, 0)}

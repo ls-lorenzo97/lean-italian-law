@@ -184,6 +184,15 @@ def desig_of(num: str):
         return None
 
 
+def number_of(el) -> str:
+    """The heading of an article ("ARTICOLO 12"), or the number of a comma ("1.")."""
+    num = el.find(N + "num")
+    return " ".join("".join(num.itertext()).split()) if num is not None else ""
+
+
+_VERSION = re.compile(r"-t\d+$")  # "art12-t3", "art12-t4" and "art12-t10" are three versions of art. 12, "art31-com1-t2" an old one of a comma
+
+
 class Act:
     def __init__(self, root, today: str):
         self.root = root
@@ -236,6 +245,16 @@ class Act:
             if d and d > self.today:
                 return "future"
         return "in"
+
+    def followed(self, el, siblings) -> bool:
+        """Whether another version of the same text came into force when this one ended, or later. The files mark every version that
+        is no longer in force "abrogato": this one was replaced, or repealed and then brought back (l.r. 19/1997, art. 1). Where the
+        heading of the other article is not read ("[Art. 22 (3)", l.r. 14/2018) this one stays, or the act would have no such article.
+        The number of a comma ("2.", "1 bis.") is no such heading, and its id alone tells."""
+        text, end = _VERSION.sub("", el.get("id") or ""), self.events.get(el.get("finevigore"), ("", ""))[0]
+        return bool(text and end) and any(
+            end <= self.events.get(o.get("iniziovigore"), ("", ""))[0] <= self.today and desig_of(number_of(o)) == desig_of(number_of(el))
+            for o in siblings if o is not el and _VERSION.sub("", o.get("id") or "") == text)
 
     def flatten(self, el, out, refs):
         # the files are pretty-printed: a line break in a text node is layout,
@@ -292,8 +311,7 @@ class Act:
 
     def article(self, art) -> dict | None:
         st = self.state(art)
-        num_el = art.find(N + "num")
-        num = " ".join("".join(num_el.itertext()).split()) if num_el is not None else ""
+        num = number_of(art)
         rub = art.find(N + "rubrica")
         head = " ".join("".join(rub.itertext()).split()) if rub is not None else ""
         if head.startswith("(") and head.endswith(")") and head.count("(") == 1:
@@ -313,9 +331,10 @@ class Act:
             t, r = self.text(art, skip={N + "num", N + "rubrica"})
             a["c"].append({"n": "", "e": "", "t": t, "r": r})
         for c in commi:
+            if self.followed(c, commi):
+                continue
             cst = self.state(c)
-            cn_el = c.find(N + "num")
-            cn = " ".join("".join(cn_el.itertext()).split()) if cn_el is not None else ""
+            cn = number_of(c)
             if cst == "future":
                 self.future += 1
                 continue
@@ -334,8 +353,9 @@ class Act:
 
     def articles(self, container) -> list:
         out = []
-        for el in container.iter(N + "articolo"):
-            a = self.article(el)
+        found = list(container.iter(N + "articolo"))
+        for el in found:
+            a = None if self.followed(el, found) else self.article(el)
             if a is not None:
                 out.append(a)
         return out
@@ -445,9 +465,11 @@ def convert_file(path: str, today: str, listed: dict | None = None) -> dict:
     if body is not None:
         if status == "repealed":
             arts = []
-            for el in body.iter(N + "articolo"):
-                num_el = el.find(N + "num")
-                num = " ".join("".join(num_el.itertext()).split()) if num_el is not None else ""
+            found = list(body.iter(N + "articolo"))
+            for el in found:
+                if act.followed(el, found):
+                    continue
+                num = number_of(el)
                 rub = el.find(N + "rubrica")
                 head = " ".join("".join(rub.itertext()).split()) if rub is not None else ""
                 if head.startswith("(") and head.endswith(")") and head.count("(") == 1:
