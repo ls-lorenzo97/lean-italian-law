@@ -270,7 +270,7 @@ def test_every_reading_on_file_is_of_a_sentence_that_the_rules_propose():
     rows = readings()
     assert len({(*place(r), r["sentence"]) for r in rows}) == len(rows) > 0
     for r in rows:
-        assert r["verdict"] in EX.VERDICTS and r["sentence"] == EX.words(r["sentence"], ""), r
+        assert r["verdict"] in EX.apart.EXPIRED_VERDICTS and r["sentence"] == EX.words(r["sentence"], ""), r
         assert ("title" in r) == (r["why"] in ("one-off", "past years")), r
         date = r["act"].split(":")[1][:10]
         assert EX.proposed(r.get("title", ""), date, r["sentence"], 2026) == r["why"], r

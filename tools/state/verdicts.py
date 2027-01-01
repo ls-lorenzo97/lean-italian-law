@@ -30,7 +30,8 @@ The held-out sample (HELD_OUT) is drawn from the whole of a tier, with a seed of
 change to the rules that make the tier, in the same way as the samples (n groups, one row in each) but
 only from the groups (dead provisions cited) with no row read before, in any tier: in a sample, in the
 sample read against the text in force, among the readings the rules were tuned on
-(data/state-expired-tuning.json) or in an earlier held-out round. Nothing was tuned on it. The groups left out are kept in the verdicts file, so the draw can be
+(data/state-expired-tuning.json), among the sentences for years gone by, each of which was read
+(data/state-expired-reviews.json), or in an earlier held-out round. Nothing was tuned on it. The groups left out are kept in the verdicts file, so the draw can be
 made again; with the same seed the same round can be recorded again, a new seed starts a new round.
 
 A missing article and a missing comma have no sample here: they count as
@@ -68,6 +69,7 @@ SIZES = {"fault:act-repealed": 40, "fault:article-repealed": 40, "fault:comma-re
 SCOPE = ("1861-01-01", "2026-12-31")
 HELD_OUT = {"tier": "expired", "n": 30, "seed": "heldout-20261216-r2"}
 TUNING = os.path.join(ROOT, "data", "state-expired-tuning.json")  # the readings the expired tier's rules were tuned on
+YEARS_READ = os.path.join(ROOT, "data", "state-expired-reviews.json")  # the sentences for years gone by, all read
 SAMPLE_READ = os.path.join(ROOT, "data", "state-sample.json")  # the sample read against the text in force
 METHOD = (
     "Group sample: the population of a category is split into groups (the dead provision cited: act, article, "
@@ -80,8 +82,8 @@ METHOD = (
     "uncertain when part of it may still apply. An expired row is confirmed when the sentence that holds the "
     "reference has run its course by its own words: the act is about one case and the case is done (a transfer to "
     "ENEL, a municipality rebuilt, a declaration of public utility), a term for a one-off task, faculty or "
-    "delegation has gone by, a class of past cases closed fifty years ago or more, or a staff agreement for years "
-    "gone by; uncertain when part of the sentence may still apply, and a false positive when a date it names "
+    "delegation has gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by, or a "
+    "rule for named years gone by that has nothing left to do; uncertain when part of the sentence may still apply, and a false positive when a date it names "
     "marks a class of cases rather than the end of the rule. A repeal-in-doubt row is confirmed when the source's note does "
     "leave open the repeal of the provision cited (a part left in force that the reference names, a start tied to "
     "an event the note does not date, or a repeal ordered by a provision the Constitutional Court struck down): "
@@ -180,7 +182,8 @@ def read_groups(pub: dict, v: dict) -> set:
     to, whatever the tier of that row: a row of any sample (in it or read before; a row read in a sample of the
     tier that has left it still names its group by its key); a row of an earlier held-out round; a row of the
     readings the tier's rules were tuned on (TUNING) or of the sample read against the text in force
-    (SAMPLE_READ), which the rules were also drawn from. A dead provision with a row read anywhere is left out
+    (SAMPLE_READ), which the rules were also drawn from; a row in a comma with a sentence read for the years gone by
+    that it names (YEARS_READ), since a reading put it in the tier or kept it out. A dead provision with a row read anywhere is left out
     of the draw. A row of those two files that is no longer a finding, and says so (refkey.gone), names its group
     by its key, as a row that left a sample does (refkey.named): the provision was read all the same. A key that
     names no row stops the draw until its reading says the row is gone or is written by the key the row has now:
@@ -214,6 +217,9 @@ def read_groups(pub: dict, v: dict) -> set:
             bad += [f"{os.path.basename(path)}: {line}" for line in str(e).splitlines()]
     if bad:
         raise SystemExit("\n".join(bad))
+    with open(YEARS_READ, encoding="utf-8") as f:
+        read = {(r["act"], r["article"], r["comma"]) for r in json.load(f)["sentences"]}
+    out |= {group_of(r) for r in findings_rows() if (r.get("citing"), r.get("article"), r.get("comma")) in read}
     return out & in_tier
 
 

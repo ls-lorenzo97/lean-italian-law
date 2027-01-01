@@ -162,12 +162,12 @@
   }
  },
  "now": {
-  "fault_total": 29343,
+  "fault_total": 28510,
   "n": 200,
-  "rows_in_tier": 165,
+  "rows_in_tier": 159,
   "in_tier": {
-   "expired": 32,
-   "fault": 165
+   "expired": 38,
+   "fault": 159
   },
   "no_longer_found": [
    "decreto.legislativo.luogotenenziale:1945-03-01;82~art30->decreto.legislativo.luogotenenziale:1945-03-01;82~art2",
@@ -188,9 +188,9 @@
     "estimate": 11731,
     "estimate_low": 9990,
     "estimate_high": 13516,
-    "of_tier": 0.3997887059946154,
-    "of_tier_low": 0.34045598609549127,
-    "of_tier_high": 0.4606209317384044
+    "of_tier": 0.4114696597685023,
+    "of_tier_low": 0.35040336723956506,
+    "of_tier_high": 0.47407927043142756
    },
    "confirmed, rule still applied": {
     "k": 39,
@@ -201,9 +201,9 @@
     "estimate": 5028,
     "estimate_low": 3766,
     "estimate_high": 6586,
-    "of_tier": 0.17135262243124424,
-    "of_tier_low": 0.128344068431994,
-    "of_tier_high": 0.22444876120369422
+    "of_tier": 0.17635917222027359,
+    "of_tier_low": 0.13209400210452474,
+    "of_tier_high": 0.23100666432830586
    }
   },
   "confirmed_moved": 0,
@@ -218,7 +218,8 @@
    "doubtful: spent?": 1,
    "false positive: descriptive": 1,
    "false positive: enacting formula": 3,
-   "false positive: spent": 27
+   "false positive: misread": 2,
+   "false positive: spent": 31
   }
  }
 }

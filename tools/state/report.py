@@ -76,7 +76,8 @@ APART = (("cured", "cured: the dead text is cited, but a clause of the law redir
                    "named years gone by"),
          ("expired", "expired: the sentence that holds the reference has run its course by its own words: an act about "
                      "one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement "
-                     "for years gone by"),
+                     "for years gone by, or a rule for named years gone by, where a reading says that it has nothing left "
+                     "to do (data/state-expired-reviews.json)"),
          ("repeal in doubt", "repeal in doubt: Normattiva marks the cited provision as repealed, but its own note leaves part "
                              "of it in force, starts the repeal from an event it does not date, or says the repealing "
                              "provision was struck down (data/state-repeal-reviews.json)"),
