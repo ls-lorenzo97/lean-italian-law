@@ -134,8 +134,8 @@ def test_what_is_said_to_be_repealed_is_in_the_table_of_repeals():
 def test_the_readings_are_well_formed():
     with open(M.READINGS, encoding="utf-8") as f:
         readings = json.load(f)
-    for corpus in C.CORPORA:
-        assert sum(p["corpus"] == corpus for p in M.measured(readings["pieces"])) == 90
+    # 90 of each were drawn; 2 more took the place of pieces that Bolzano's own database does not have
+    assert {corpus: sum(p["corpus"] == corpus for p in M.measured(readings["pieces"])) for corpus in C.CORPORA} == {"state": 90, "regions": 92}
     seen = set()
     for p in readings["pieces"]:
         place = (p["citing"], p["article"], p["comma"], p["from"])

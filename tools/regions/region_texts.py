@@ -26,6 +26,8 @@ STATE_DONE_BY = T.done_by
 # participles the state forms do not list, right before "entro", after a noun: "debiti sorti entro il",
 # "carte contabili ... sorte entro la data del", "mutui contratti entro il"
 _REG_DONE_BY = re.compile(r"(\S+)\s+(?:gia['\u2019]\s+)?((?:sort|insort|contratt)[oaie])\s+$", re.I)
+# "200 unit\u00e0 a tempo pieno ridotte ai sensi dell'articolo 7, comma 4, della legge provinciale 23 dicembre 2005, n. 13, entro il"
+_REDUCED_BY = re.compile(r"(\S+)\s+(ridott[oaie])\s+ai\s+sensi\s+dell[^;:]{0,120},\s+$", re.I)
 # a perfect infinitive: "spese ... che devono essere state effettuate entro e non oltre il": a condition
 # on what was done by then
 _PERFECT_INFINITIVE = re.compile(r"\besser(?:e)?\s+stat[oaie]\s+[a-z\u00e0-\u00f9]+[oaie]\s+(?:e\s+non\s+oltre\s+)?$", re.I)
@@ -34,7 +36,7 @@ _WINDOW = re.compile(r"\bdopo\s+(?:il|l['\u2019])\s*\d{1,2}\s*[\u00b0\u00ba]?\s*
 
 
 def done_by(t: str, start: int) -> bool:
-    """tools/state/texts.py done_by, and three forms found in regional laws (see the patterns)."""
+    """tools/state/texts.py done_by, and four forms found in regional laws (see the patterns)."""
     if STATE_DONE_BY(t, start):
         return True
     e = t.rfind("entro", max(0, start - 40), start)
@@ -43,22 +45,29 @@ def done_by(t: str, start: int) -> bool:
     m = _REG_DONE_BY.search(t, max(0, e - 80), e)
     if m and not textchecks._AUX_OR_ARTICLE.fullmatch(m.group(1)):
         return True
+    m = _REDUCED_BY.search(t, max(0, e - 180), e)
+    if m and not textchecks._AUX_OR_ARTICLE.fullmatch(m.group(1)):
+        return True
     return bool(_PERFECT_INFINITIVE.search(t, max(0, e - 80), e) or _WINDOW.search(t, max(0, e - 80), e))
 
 
 STATE_SPECIES, STATE_LISTED = T.species, T.listed
 _LATIN = re.compile(r"(?:us|um|ii|is|ae|a|i|es|ix|ex|ax|as|os)$")
+# German words in the Italian text of a law of Bolzano: a relative pronoun and the article, "Personen, die die Pflichtschule abgeschlossen haben"
+_GERMAN = re.compile(r"die|der|das|den|dem|sie", re.I)
 _GENUS = re.compile(r"(\(\s*)?\b[A-Z][a-z]{2,}\s+$")
 
 
 def species(t: str, r: dict) -> bool:
     """tools/state/texts.py species, and a subspecies named after its species: "Tarantola
     mauritanica (Tarentola mauritanica mauritanica)", "Podarcis sicula sicula, Podarcis sicula
-    latastei" (a genus, then the epithet twice)."""
+    latastei" (a genus, then the epithet twice); and the words that German repeats, in a law of Bolzano."""
     if STATE_SPECIES(t, r):
         return True
     w1, w2 = r["w1"], r["w2"]
     s, e = r["span"]
+    if _GERMAN.fullmatch(w1) and w1.lower() == w2.lower() and not r["sep"].strip():
+        return True
     if len(w1) >= 4 and w1.lower() == w2.lower() and re.search(r"\bspecie\s+$", t[max(0, s - 12):s], re.I):
         return True  # "quaglia (preferibilmente della specie coturnix coturnix)"
     m = _GENUS.search(t, max(0, s - 40), s)

@@ -648,6 +648,25 @@ def test_a_link_to_an_article_of_the_act_itself():
     # a note printed in the text of a rule in force (the regulations of Calabria)
     ("La Commissione valuta le domande. L'art. 2 del Regolamento regionale n. 19 del 30 dicembre 2022 ha inserito la parola “al” dopo le parole "
      "“comma 2, lett. d)”", False),
+    # the annex with the offices of the Province of Bolzano, and the other changes its decrees write in words of their own
+    ("Nell’allegato 1 del decreto del Presidente della Giunta provinciale 25 giugno 1996, n. 21, e successive modifiche, il Dipartimento “Cultura "
+     "Italiana, Edilizia e Lavori pubblici” assume la seguente denominazione: “DIPARTIMENTO CULTURA ITALIANA”", True),
+    ("Nell’allegato 1 al decreto del Presidente della Giunta provinciale 25 giugno 1996, n. 21, e successive modifiche, all’interno della struttura "
+     "organizzativa Segreteria generale della Provincia la ripartizione di cui alla lettera j) assume la denominazione “7. Ripartizione Enti locali”", True),
+    ("Nell’allegato 1 del decreto del Presidente della Giunta provinciale 25 giugno 1996, n. 21, e successive modifiche, nel Dipartimento “Beni culturali” "
+     "è incorporata la Ripartizione 10. INFRASTRUTTURE.", True),
+    ("Presso il punto 18.1. dell’allegato 1 al decreto del Presidente della Giunta provinciale 25 giugno 1996, n. 21, e successive modifiche, è rettificata "
+     "la versione italiana della denominazione dell’Ufficio in “Ufficio Cultura e scuola ladina”.", True),
+    ("All’art. 35 del Regolamento Regionale 18 gennaio 2007, n. 4, il comma 3 è eliminato.", True),
+    ("L'allegato A dell'articolo 1, comma 1, della legge provinciale 6 dicembre 1983, n. 48, è integrato con il programma di insegnamento per la materia "
+     "inglese di cui all'allegato 1.", True),
+    ("Il comma 3 dell’articolo 19 della legge provinciale 20 luglio 2006, n. 7, e successive modifiche, è cosí sostituito: “3. Nel bando”", True),
+    ("Il comma 11 dell'Art. 107 della legge provinciale 11 agosto 1997, n. 13, e successive modifiche, e cosi' sostituito: «11. Edifici»", True),
+    # an office that takes a name, a programme with more in it, waste done away with: no law changes
+    ("Il corpo forestale della Provincia autonoma di Bolzano, istituito dall’articolo 11 della legge provinciale 7 settembre 1973, n. 33, assume la "
+     "denominazione di “Corpo forestale provinciale”", False),
+    ("Il programma di cui all'allegato A della legge provinciale 6 dicembre 1983, n. 48, è integrato con le materie scelte dalla scuola", False),
+    ("I rifiuti di cui all'articolo 35 della legge regionale 18 gennaio 2007, n. 4, sono eliminati dal comune", False),
     ("Al rendiconto generale di cui all'articolo 5 è premessa una relazione illustrativa dei dati consuntivi", False),
     ("Per lo sviluppo dei piccoli comuni sono introdotte le seguenti disposizioni: a) ai fini delle misure di cui all'articolo 13", False),
 ])
@@ -1128,6 +1147,9 @@ def test_a_table_of_correspondence_run_into_a_comma_is_not_read():
     ("sono stanziate risorse per provvedere al pagamento dei contributi sui mutui contratti entro il 31 dicembre 2010 da Enti locali", True),
     ("delle spese sostenute, che devono essere state effettuate entro e non oltre il 31 dicembre 2015, nel", True),
     ("relativo alle opere abusive realizzate dopo il 1\u00ba settembre 1967 ed entro il 29 gennaio 1977, \u00e8 determinato", True),
+    ("La dotazione organica complessiva è determinata in 18.382 unità a tempo pieno, tenuto conto anche del numero residuo di 76,75 delle complessive 200 unità a tempo pieno ridotte ai sensi dell’articolo 7, comma 4, della legge "
+     "provinciale 23 dicembre 2005, n. 13, entro il 1° settembre 2008.", True),
+    ("Le dotazioni devono essere ridotte ai sensi dell'articolo 7 della legge provinciale 23 dicembre 2005, n. 13, entro il 31 dicembre 2004", False),
     ("Le domande devono essere presentate entro il 31 marzo 1999", False),
     ("Gli enti devono stipulare i contratti entro il 31 dicembre 1999", False),
     ("Le aziende sono costituite entro e non oltre il 30 aprile 1994", False),
@@ -1151,6 +1173,9 @@ def test_a_date_that_says_when_something_was_done_is_not_a_deadline(t, done):
     ("Gli oneri relativi relativi al personale di cui al comma 2 fanno carico al bilancio.", True),
     ("come dal consuntivo di bilancio in in L. 18.226.821.400 delle quali furono riscosse L. 3.709.337.000", True),
     ("con uno stanziamento pari a euro euro 20.000.000,00, a decorrere dall'anno 2026", True),
+    # German words in the Italian text of Bolzano: the relative pronoun and the article
+    ("Zur Prüfung zugelassen werden können sämtliche Personen, die die Pflichtschule abgeschlossen haben", False),
+    ("Dienste zur Einsichtnahme in die eigenen Grundbuchsdaten, die die Abteilung 41 im Internet zur Verfügung stellt", False),
     # a table set out row by row (Trento): a row's head and its cell, a cell and the next
     ("TIPO\n" * 8 + "SERVIZI IGIENICI\nrivestimento rivestimento del pavimento e delle pareti con materiale lavabile", False),
     ("grado\n" * 8 + "brigadiere forestale capo brigadiere forestale appuntato forestale forestale Millerighe", False),

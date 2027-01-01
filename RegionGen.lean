@@ -92,6 +92,12 @@ import RegionGen.Targets.Shard089
 import RegionGen.Targets.Shard090
 import RegionGen.Targets.Shard091
 import RegionGen.Targets.Shard092
+import RegionGen.Targets.Shard093
+import RegionGen.Targets.Shard094
+import RegionGen.Targets.Shard095
+import RegionGen.Targets.Shard096
+import RegionGen.Targets.Shard097
+import RegionGen.Targets.Shard098
 import RegionGen.Statuses
 import RegionGen.ActRefs.Shard000
 import RegionGen.ActRefs.Shard001
@@ -200,6 +206,11 @@ import RegionGen.ActRefs.Shard103
 import RegionGen.ActRefs.Shard104
 import RegionGen.ActRefs.Shard105
 import RegionGen.ActRefs.Shard106
+import RegionGen.ActRefs.Shard107
+import RegionGen.ActRefs.Shard108
+import RegionGen.ActRefs.Shard109
+import RegionGen.ActRefs.Shard110
+import RegionGen.ActRefs.Shard111
 import RegionGen.Text.Shard000
 import RegionGen.Text.Shard001
 import RegionGen.Text.Shard002

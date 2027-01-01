@@ -254,7 +254,7 @@ def test_the_regions_read_in_an_original_text_are_told_apart():
     X = readme.derived(D)
     known = {"en": "Lombardia's catalogue says which laws are in force", "it": "Il catalogo della Lombardia dice quali leggi sono in vigore"}
     gone = {"en": "a catalogue of titles with no text", "it": "un catalogo dei titoli senza testo"}
-    many = {"en": "Eight Regions and Provinces", "it": "Otto tra Regioni e Province"}
+    many = {"en": "Seven Regions and Provinces", "it": "Sette tra Regioni e Province"}
     for lang in ("en", "it"):
         text = readme.page(D, X, lang)
         assert known[lang] in text and gone[lang] not in text

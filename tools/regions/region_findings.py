@@ -82,11 +82,11 @@ _MONTHS = "|".join(common.MONTHS) + r"|[./-]\s*\d{1,2}\s*[./-]"  # "L.R. n. 16 d
 _DATE = re.compile(rf"(\d{{1,2}})[°º]?\s*({_MONTHS})\s*(\d{{4}})", re.I)
 # slips: "l.r.. 2 agosto 2010, n. 9", "L.R: 20 agosto 2012, n. 24" (Puglia), "legge regionale, 11 ottobre 1985, n. 23" (Sardegna); "legge regionale
 # del 4 dicembre 1997, n. 44" (Lazio); "LR 25 luglio 2025, n. 9" (Emilia-Romagna)
-_REG_LAW = re.compile(rf"(?:(?:l\.\s?)?r\.|\bl(?:\.\s?)?r\b|\breg\.|legge\s+regionale|legge\s+(?:della\s+)?regione\s+[^\d,;]{{2,30}}?|l\.\s?p\.|legge\s+provinciale)"
+_REG_LAW = re.compile(rf"(?:(?:l\.\s?)?r\.|\bl(?:\.\s?)?r\b|\breg\.|legge\s+regionale|legge\s+(?:della\s+)?regione\s+[^\d,;]{{2,30}}?|l\.\s?p\b|legge\s+provinciale)"
                       rf"(?:\s?[.,:])?(?:\s*del(?:l['’]|\s))?\s*(\d{{1,2}})[°º^]?\s*({_MONTHS})\s*(\d{{4}})\s*,?\s*n\s?[.,]?\s*(\d+)", re.I)
 # "l.r. n. 16 del 17 settembre 2020" (Calabria)
 _REG_NUM_DATE = re.compile(rf"(?:l\.\s?r\.|legge\s+regionale)\s*n\.\s*(\d+)\s+del(?:l['’])?\s*(\d{{1,2}})[°º]?\s*({_MONTHS})\s*(\d{{4}})", re.I)
-_REG_SHORT = re.compile(r"\b(?:l\.\s?r\.?|legge\s+regionale)\s*(?:n\.\s*)?(\d+)\s*/\s*(\d{4}|\d{2})\b", re.I)
+_REG_SHORT = re.compile(r"\b(?:l\.\s?[rp]\.?|legge\s+(?:regional|provincial)e)\s*(?:n\.\s*)?(\d+)\s*/\s*(\d{4}|\d{2})\b", re.I)
 # "abrogata dal comma 1 dell'articolo 2 della legge regionale 13 del 2005" (Piemonte), "del regolamento
 # regionale 2 del 2001", "con l.r. n. 41 del 1994" (Toscana)
 _REG_NUM_DEL = re.compile(r"\b(legge\s+regionale|l\.\s?r\.|regolamento\s+regionale)\s*(?:n\.\s*)?(\d+)\s+del\s+(\d{4})\b", re.I)
@@ -138,6 +138,8 @@ _TN_DECREE = re.compile(rf"\bd\.\s?p\.\s?(?:g\.\s?)?p\.\s*(\d{{1,2}})[°º]?\s+(
 # and its laws by their names: "dall'art. 36 della legge provinciale sull'energia", "dall'art. 124 della legge
 # provinciale per il governo del territorio 2015"
 _TN_NAMED = re.compile(r"\blegge\s+provinciale\s+(?=[a-z'’])", re.I)
+# "dall'art. 103, comma 1, lettera e), del contratto collettivo 12 febbraio 2008": what ended many rules on Bolzano's staff
+_CONTRACT = re.compile(rf"\bcontratto\s+(?:collettivo(?:\s+intercompartimentale)?|di\s+comparto)\s+(?:per\s+il\s+personale\s+provinciale\s+)?(\d{{1,2}})[°º]?\s+({"|".join(common.MONTHS)})\s+(\d{{4}})\b", re.I)
 _TN_DECREES = {}
 _TN_TITLES = []
 
@@ -315,8 +317,9 @@ def named_after(note: str, start: int, near: int):
     nd = _REG_NUM_DATE.search(note, start)
     rd = _RR_DATE.search(note, start)
     rs = _RR_SHORT.search(note, start)
+    co = _CONTRACT.search(note, start)
     found = sorted((x.start(), i, x) for i, x, room in ((-1, rd, near), (0, m, near), (0, nd, near), (1, y, near), (1, rs, near), (2, z, near + 50),
-                                                        (3, a, near), (4, tn, near), (5, ts, near), (6, tl, near)) if x and x.start() - start < room)
+                                                        (3, a, near), (4, tn, near), (5, ts, near), (6, tl, near), (7, co, near)) if x and x.start() - start < room)
     for _, i, x in found:
         if i == -1:  # a regulation, before "reg." or the second "r." of its words is taken for a law's
             date = common.date_it(x["d"] or x["d2"], x["m"] or x["m2"], x["y"] or x["y2"])
@@ -344,10 +347,13 @@ def named_after(note: str, start: int, near: int):
             if k:
                 return k, F.refs.IX["acts"][k].date, False
         if i == 4:
-            k = trento_decree(x)
+            date = common.date_it(x.group(1), x.group(2), x.group(3))
+            k = region_refs.REG["rdn"].get(("provincia.bolzano", date, x.group(4))) if NOTE_REGION.get(note) == "provincia.bolzano" else trento_decree(x)
             if k:
                 return k, F.refs.IX["acts"][k].date, False
-            return None, common.date_it(x.group(1), x.group(2), x.group(3)), False
+            return None, date, False
+        if i == 7:
+            return None, common.date_it(*x.groups()), False
         if i in (5, 6):
             k = region_refs.short_key(x) if i == 5 else trento_named(note, x.start())
             if k:

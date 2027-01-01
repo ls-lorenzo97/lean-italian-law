@@ -266,6 +266,20 @@ def site_id(url: str):
     return None
 
 
+# Bolzano: "/akn/it-bz/act/lp/pab/2017-08-07/12/!main#art_36__para_1__point_f", a provincial law, "reg" a regulation, and for the State
+# "/akn/it/act/decreto_legislativo/stato/1992-12-30/502/ita@/!main#art_4". Normattiva's own form has no "ita@"
+_BOLZANO = re.compile(r"^/akn/(?:it-bz|it-32|it(?=.*/ita@))/(?P<kind>[a-z]+/[\w\-]+)/(?P<issuer>[\w\-]+)/(?P<date>\d{4}(?:-\d\d-\d\d)?)/(?P<n>[^/#]+)"
+                      r"/(?:ita@[^/]*/)?!main(?:#(?P<frag>.*))?$")
+_BOLZANO_ISSUERS = {"pab": "regione.provincia.bolzano", "taa": "regione.trentino.alto.adige"}
+_BOLZANO_FRAG = re.compile(r"art_(?P<art>\d+(?:-[a-z]+)?)(?:__para_(?P<comma>\d+(?:-[a-z]+)?))?(?=__|$)", re.I)
+
+
+def bolzano_frag(f: str) -> str:
+    """"art_9-quinquies__para_9-bis" -> "art_9quinquies-com9bis", the form tools/state/refs.py reads."""
+    m = _BOLZANO_FRAG.match(f or "")
+    return "" if not m else "art_" + m["art"].replace("-", "").lower() + (f"-com{m['comma'].replace('-', '').lower()}" if m["comma"] else "")
+
+
 _COST = re.compile(r"urn:nir:(?:costituzione:stato|stato:costituzione)\b(?:[^#~]*[#~](?P<frag>[\w\-]+))?")
 _FRAG = re.compile(r"^art(?:_|icolo)?(\d+)([a-z]*)(?:-com(?:ma)?(\d+)([a-z]*))?", re.I)
 
@@ -297,13 +311,20 @@ def target_key(issuer: str, kind: str, date: str | None, year, n: str):
     return R.OUTSIDE, f"{issuer}:{kind}:{date or year};{n}"
 
 
-_OWN = re.compile(r"#(?P<frag>art[\w\-]+)$")  # "#art29-com2": an article of the act itself (Umbria)
+_OWN = re.compile(r"#(?P<frag>art[\w\-]+)$")  # "#art29-com2": an article of the act itself (Umbria); "#art_29__para_2" (Bolzano)
 
 
 def href_hook(href: str):
     m = _OWN.match(href)
     if m:
-        return R.SELF, frag_of(m.group("frag")), "own article"
+        return R.SELF, bolzano_frag(m.group("frag")) or frag_of(m.group("frag")), "own article"
+    m = _BOLZANO.match(href)
+    if m:
+        family, kind = m.group("kind").split("/")
+        d, issuer = m.group("date"), _BOLZANO_ISSUERS.get(m.group("issuer"), m.group("issuer"))
+        kind = {"lp": "legge", "reg": "regolamento"}.get(kind, kind.replace("_", ".")) if family == "act" else m.group("kind")
+        key, info = target_key(issuer, kind, d if len(d) == 10 else None, d[:4], m.group("n"))
+        return key, bolzano_frag(m.group("frag")), info
     p = _ART_PARAM.search(href)
     pfrag = ("art" + p.group("frag")) if p else ""
     m = _COST.search(href)
@@ -550,13 +571,19 @@ _REG_NOVELLA = re.compile("|".join([
     # "sono eliminate le parole da ... a ...", "è eliminata la frase", "vengono eliminate le abrogazioni dei commi 5 e 6"
     rf"{_IS}eliminat[aeio]\s+(?:{_FOLLOWING}|(?:il|la|i|le)\s+(?:{_PIECE}|(?:riferiment[oi]|abrogazion[ei])\b)"
     rf"|l['\u2019]\s*(?:{_PIECE}|abrogazione\b))",
+    # Bolzano changes the annex with its offices in words of its own: "Nell'allegato 1 del decreto ... il Dipartimento ... assume la seguente
+    # denominazione", "nel Dipartimento ... è incorporata la Ripartizione 10", "è rettificata la versione italiana"; "All'art. 35 del
+    # Regolamento ..., il comma 3 è eliminato" (Puglia); "L'allegato A dell'articolo 1 ... è integrato con il programma"
+    rf"{_PLACE}{_WORDS}{{0,400}}?(?:\bassum(?:e|ono)\s+la\s+(?:seguente\s+)?denominazione\b|{_IS}(?:incorporat|eliminat)[aeio]\b)",
+    rf"{_IS}rettificata\s+la\s+(?:versione|denominazione)\b",
+    rf"(?:^|\.\s)\W{{0,10}}l['\u2019]\s*allegato\b{_WORDS}{{0,200}}?{_IS}integrato\s+con\b",
     # "sono, rispettivamente sostituiti"
     r"\b(?:e['\u2019]|è|sono)\s*,\s*rispettivamente\s*,?\s*sostituit[aeio]\b",
     # "è così sostituito:" (Puglia also drops the accent: "e così sostituito:"), "è ulteriormente così modificato", "e' cosi' integrato",
     # "sono così aggiornati e modificati", "sarà così sostituita"
-    rf"(?:{_IS}|\b(?:va|vanno|risulta|risultano|sar(?:à|a['\u2019]|anno))\s+)(?:(?:ulteriormente|rispettivamente)\s+)?cos[iì]['\u2019]?\s+"
+    rf"(?:{_IS}|\b(?:va|vanno|risulta|risultano|sar(?:à|a['\u2019]|anno))\s+)(?:(?:ulteriormente|rispettivamente)\s+)?cos[iìí]['\u2019]?\s+"
     r"(?:(?:interamente|ulteriormente|come\s+di\s+seguito|aggiornat[aeio]\s+e)\s+)?(?:sostituit|modificat|integrat|riformulat)[aeio]\b",
-    r"\be\s+cos[iì]\s+(?:sostituit|modificat|integrat)[aeio]\s*:",
+    r"\be\s+cos[iì]['\u2019]?\s+(?:sostituit|modificat|integrat)[aeio]\s*:",
     r"\bsono\s+(?:conseguentemente|stat[ei])\s+modificat[ei]\s*:",
     # "L art. 14 della legge regionale 20 gennaio 1975, n. 6 e sostituito dal seguente:", "e aggiunto il seguente comma", "e aggiunto:"
     r"\be\s+(?:sostituit[aeio]|(?:modificat|integrat)[oa])\s+da(?:l|lla|i|lle)\s+seguent[ei]\b",

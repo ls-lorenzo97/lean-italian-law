@@ -138,7 +138,7 @@ def struck_words(x: dict) -> list:
 # --- the notes: what do they say was repealed? ------------------------------------------------
 
 _CHANGED = r"(?:abrogat|soppress|modificat|sostituit|aggiunt|inserit|introdott|integrat|rinumerat)"
-_NUMBER = rf"\d+(?:[\s\-]*(?:{LATIN_RE})\b)?(?:\.\d+)?(?!\w|-[a-z])"
+_NUMBER = rf"\d+(?:(?:[\s\-]*|/)(?:{LATIN_RE})\b)?(?:\.\d+)?(?!\w|-[a-z])"
 _LINK = r"(?:dall['’]|dal|dai|da|al|all['’]|a|ed|e|,|-|–)"
 _LIST = rf"(?:(?:{_LINK}\s*)*{_NUMBER}\s*)+"
 _THE = r"(?:(?:il|la|lo|i|gli|gi|le)\s+|l['’]\s*)?"

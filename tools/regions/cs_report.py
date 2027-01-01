@@ -29,6 +29,7 @@ import cs_common as C  # noqa: E402
 
 OUT = os.path.join(C.ROOT, "data", "model", "regions")
 GU_REGIONS = ("abruzzo", "molise", "valle.d.aosta", "friuli.venezia.giulia", "provincia.bolzano")
+APART = ("provincia.bolzano",)  # in the folder "gu": tools/regions/bolzano.py adds from it what the Province's own database lacks
 REPORTS = {
     "centro-sud": {"title": "Leggi regionali del Centro-Sud: rapporto",
                    "names": {"lazio": "Lazio", "campania": "Campania", "puglia": "Puglia", "abruzzo": "Abruzzo",
@@ -149,13 +150,14 @@ SOURCES.update({
         "Le voci con intestazione provinciale archiviate dalla GU sotto il Friuli Venezia Giulia non sono prese (other_level)."],
         "Regione FVG, banca dati Leggi regionali (lexview-int.regione.fvg.it): the connection is reset by the server"),
     "provincia.bolzano": _gu_source("the Provincia autonoma di Bolzano", [
-        "Solo gli atti pubblicati nella GU dal 1988: le leggi provinciali 1972-1987 mancano.",
+        "Serve solo per gli atti, e per i testi, che la banca dati della Provincia non ha (bolzano.py, che legge questo file "
+        "nella cartella gu). Solo gli atti pubblicati nella GU dal 1988.",
         "I regolamenti sono decreti del Presidente della Provincia: kind regolamento.provinciale quando il titolo dice "
         "\"regolamento\", altrimenti decreto.presidente.provincia; l'intestazione resta nel campo form.",
         "La GU archivia sotto Bolzano anche atti della Regione Trentino-Alto Adige (leggi regionali, decreti del "
         "Presidente della Regione): non presi qui (other_level).",
         "Chiave: legge.provinciale.provincia.bolzano:aaaa-mm-gg;n, issuer provincia.bolzano (nome del formato comune)."],
-        "Provincia di Bolzano, LexBrowser (lexbrowser.provinz.bz.it): HTTP 500 on the home page"),
+        ""),
 })
 
 
@@ -405,6 +407,11 @@ def write_md(report: dict, path: str, which: str = "centro-sud") -> None:
         f.write("\n".join(out) + "\n")
 
 
+def out_of(region: str) -> str:
+    """The folder of a Region's model."""
+    return os.path.join(OUT, "gu") if region in APART else OUT
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", choices=sorted(REPORTS), default="centro-sud")
@@ -412,16 +419,16 @@ def main():
     ap.add_argument("--shared", action="store_true")
     args = ap.parse_args()
     regions = args.regions or list(REPORTS[args.report]["names"])
-    os.makedirs(os.path.join(OUT, "sources"), exist_ok=True)
     report = {}
     for r in regions:
         if r in GU_REGIONS:
             import gu_regioni
-            laws, problems, _ = gu_regioni.convert_region(r, OUT)
+            laws, problems, _ = gu_regioni.convert_region(r, out_of(r))
         else:
             laws, problems = importlib.import_module(r).convert(argparse.Namespace(out=OUT))
         prov = provenance(r, laws)
-        with open(os.path.join(OUT, "sources", f"{r}.json"), "w") as f:
+        os.makedirs(os.path.join(out_of(r), "sources"), exist_ok=True)
+        with open(os.path.join(out_of(r), "sources", f"{r}.json"), "w") as f:
             json.dump(prov, f, ensure_ascii=False, indent=1)
         report[r] = stats(r, laws, problems)
         s = report[r]
@@ -438,8 +445,8 @@ def main():
         for sub in ("model", "sources"):
             os.makedirs(os.path.join(C.SHARED, sub), exist_ok=True)
         for r in regions:
-            shutil.copyfile(os.path.join(OUT, f"{r}.jsonl.gz"), os.path.join(C.SHARED, "model", f"{r}.jsonl.gz"))
-            shutil.copyfile(os.path.join(OUT, "sources", f"{r}.json"), os.path.join(C.SHARED, "sources", f"{r}.json"))
+            shutil.copyfile(os.path.join(out_of(r), f"{r}.jsonl.gz"), os.path.join(C.SHARED, "model", f"{r}.jsonl.gz"))
+            shutil.copyfile(os.path.join(out_of(r), "sources", f"{r}.json"), os.path.join(C.SHARED, "sources", f"{r}.json"))
         shutil.copyfile(md, os.path.join(C.SHARED, os.path.basename(md)))
         shutil.copyfile(path, os.path.join(C.SHARED, "sources", os.path.basename(path)))
 

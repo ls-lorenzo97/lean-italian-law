@@ -11,6 +11,8 @@ that the clause does not give leave it unread.
 
   python3 -I tools/regions/own_repeals.py      reads the laws of these Regions -> results/regions/repeal-clauses.csv
 
+Of the Province of Bolzano, whose database gives the status of its acts and lacks some of them, all the acts are read (MIXED).
+
 region_index.load() puts the rows over the index, so the laws that cite a repealed one are judged as they are for a Region that gives
 the status. A clause is left out where a later law writes the article again or brings the law back.
 """
@@ -169,8 +171,9 @@ def bare_acts(t: str, a: int, b: int, region: str) -> list:
 
 def signs(t: str, a: int, b: int, refs: list, said: list):
     """(words, found): a sentence with a sign for each act, article and title, and what each act or article is. None where a title
-    is not closed or is no title ("(ad eccezione dell'articolo 5)"), and where the source's link to an act holds an article of it too; of a
-    list, only the line that has one is left out."""
+    is not closed or is no title ("(ad eccezione dell'articolo 5)"), and where the source's link to an act holds an article of it too, but
+    for a link within which the words name the same act; of a list, only the line that has one is left out."""
+    said = [x for x in said if not (_PART_OF_ACT.search(t[x[0]:x[1]]) and any(x[0] < y[0] < x[1] and (y[2] == x[2] or not _held(x[2])) for y in said))]
     away = titles(t, a, b)
     if away is None:
         return None
@@ -181,7 +184,11 @@ def signs(t: str, a: int, b: int, refs: list, said: list):
         end = b if end < 0 else end
         away = sorted([x for x in away if x[1] <= start or x[0] >= end] + [(start, end)])
     spans = [(s, e, None) for s, e in away]
-    spans += [(s, e, (what, x)) for s, e, what, x in [(s, e, "act", key) for s, e, key in said] + [(*r["item"], "art", r) for r in refs if r["d"] is not None]
+    ranges = {}  # "da 18 a 23": one sign for the six references that it gives
+    for r in refs:
+        if r["d"] is not None:
+            ranges.setdefault(tuple(r["item"]), []).append(r)
+    spans += [(s, e, (what, x)) for s, e, what, x in [(s, e, "act", key) for s, e, key in said] + [(*at, "art", {**rs[0], "range": [r["d"] for r in rs]}) for at, rs in ranges.items()]
               if a <= s and e <= b and not any(x1 <= s < y1 for x1, y1 in away)]
     out, at, found = [], a, []
     for s, e, what in sorted(spans, key=lambda x: (x[0], -x[1])):
@@ -217,7 +224,7 @@ def items_of(words: str, found: list, law=None) -> list:
             waiting = []
         else:
             commi = m["before"] or m["after"]
-            waiting.append((left.pop(0)[1]["d"], commi_said(commi) if commi else None))
+            waiting += [(d, commi_said(commi) if commi else None) for d in left.pop(0)[1]["range"]]
     return out + [(law, d, commi) for d, commi in waiting if law]
 
 
@@ -421,14 +428,18 @@ def read_law(line: str) -> tuple:
     return clauses(act, commi), again(act, commi)
 
 
+# sources that give the status of their acts and lack some: what the acts in force repeal is read too, for the acts without a status
+MIXED = ("provincia.bolzano",)
+
+
 def laws():
-    """The laws whose source gives no status, as the lines of their models."""
+    """The laws to read, as the lines of their models: those whose source gives no status, and all those of a Region in MIXED."""
     for path in region_refs.common.models():
         region = os.path.basename(path)[:-len(".jsonl.gz")]
         for line in gzip.open(path, "rt", encoding="utf-8"):
             key = json.loads(line).get("key")
             a = R.IX["acts"].get(key)
-            if a is not None and not a.status and R.IX["src"].get(key, region) == region:
+            if a is not None and (not a.status or region in MIXED) and R.IX["src"].get(key, region) == region:
                 yield line
 
 
