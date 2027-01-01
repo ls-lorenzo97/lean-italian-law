@@ -177,7 +177,7 @@
    "note": ""
   },
   {
-   "key": "decreto.del.presidente.della.repubblica:1967-01-05;18~art217->decreto.del.presidente.della.repubblica:1967-01-05;18~art76",
+   "key": "decreto.del.presidente.della.repubblica:1967-01-05;18~art217->decreto.del.presidente.della.repubblica:1967-01-05;18~art76~com1",
    "pattern": "deadline",
    "verdict": "false positive",
    "note": "il termine citato è in un'altra frase; l'attuazione degli articoli è graduale e senza termine"
@@ -225,7 +225,7 @@
    "note": ""
   },
   {
-   "key": "decreto.del.presidente.della.repubblica:1980-05-13;501~ann1~art17->decreto.del.presidente.della.repubblica:1975-12-03;805~art15~com2",
+   "key": "decreto.del.presidente.della.repubblica:1980-05-13;501~ann1~art17->decreto.del.presidente.della.repubblica:1975-12-03;805~art15~com2#1",
    "pattern": "deadline",
    "verdict": "confirmed",
    "note": ""

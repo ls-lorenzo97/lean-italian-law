@@ -267,6 +267,22 @@ def test_every_finding_gets_its_key_from_the_reference_tool(tmp_path, monkeypatc
     assert [(r["id"], r["key"]) for r in _rows(tmp_path)] == [("S000001", found[0]["key"]), ("S000002", found[1]["key"])]
 
 
+def test_each_comma_of_a_list_is_judged_and_a_repealed_article_is_one_finding(tmp_path, monkeypatch, capsys):
+    # "commi 1, 2 e 3 dell'articolo 4": only comma 1 was looked at, and comma 2 is repealed
+    commi = {(1, 1): False, (2, 1): True, (3, 1): False}
+    law = ixm.Act("legge", "1990-01-01", "9", "", "live", "", [
+        ("", {(4, 0, 0, 0): (False, commi, "", {(2, 1): "COMMA ABROGATO DALLA L. 2 FEBBRAIO 1995, N. 3"}),
+              (5, 0, 0, 0): (True, {}, "ARTICOLO ABROGATO DALLA L. 2 FEBBRAIO 1995, N. 3", {})}, 5, 0)])
+    found = _process(tmp_path, monkeypatch, [_act(CITING, [("Art. 1.", [
+        ("1.", "Si applicano i commi 1, 2 e 3 dell'articolo 4 della legge 1 gennaio 1990, n. 9."),
+        ("2.", "Si applicano i commi 1, 2 e 3 dell'articolo 5 della legge 1 gennaio 1990, n. 9.")])])], {LAW9: law})
+    assert [(f["key"], f["result"]) for f in found] == [
+        (f"{CITING}~art1~com1->{LAW9}~art4~com2", "comma-repealed"), (f"{CITING}~art1~com2->{LAW9}~art5~com1", "article-repealed")]
+    with gzip.open(tmp_path / "refs" / "w.jsonl.gz", "rt", encoding="utf-8") as f:
+        assert [(r[6][0], r[7], r[9]) for r in map(json.loads, f)] == [
+            (4, [1, 1], "ok"), (4, [2, 1], "comma-repealed"), (4, [3, 1], "ok"), (5, [1, 1], "article-repealed")]
+
+
 def test_an_annexed_text_is_told_from_an_earlier_one_with_its_name(tmp_path, monkeypatch, capsys):
     # two annexed texts named "Allegato": "l'articolo 5" in the second is its own, and was judged in the first (#24)
     live, gone = (False, {}, "", {}), (True, {}, "ARTICOLO ABROGATO DALLA L. 2 FEBBRAIO 1995, N. 3", {})
