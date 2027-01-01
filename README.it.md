@@ -10,7 +10,7 @@ Il diritto italiano, scritto in Lean 4, perché un verificatore di dimostrazioni
 
 La Costituzione, i 48 atti della raccolta *Codici* di Normattiva, ogni atto statale presente su Normattiva dal 1861 e le leggi delle 20 Regioni e delle due Province autonome diventano dati strutturati: atti, articoli, commi e i rinvii tra di essi. Poi il kernel di Lean controlla i rinvii. Quando un rinvio indica un atto, un articolo o un comma abrogato o mai esistito, il fatto è enunciato come teorema e dimostrato.
 
-> **46.177 rinvii nel diritto italiano in vigore puntano a un testo abrogato o inesistente:** 28.902 nelle leggi dello Stato e 17.275 nelle leggi regionali. Ciascuno è verificato dal kernel di Lean, in 177.461 teoremi che non usano assiomi oltre a `propext`.
+> **46.179 rinvii nel diritto italiano in vigore puntano a un testo abrogato o inesistente:** 28.902 nelle leggi dello Stato e 17.277 nelle leggi regionali. Ciascuno è verificato dal kernel di Lean, in 178.856 teoremi che non usano assiomi oltre a `propext`.
 >
 > Non tutti sono errori da correggere. Un campione casuale di 200 rinvii statali è stato letto uno per uno da Claude (un'IA) sul testo vigente di Normattiva il 16 dicembre 2026. 93 erano rinvii rotti in una norma che ha ancora effetti giuridici, 91 dei quali ancora nel conteggio qui sopra: circa 11.700 dei 28.902 (10.000-13.500), cioè il 40,6% (intervallo al 95%: 34,6%-46,8%). I rinvii trovati dopo l'estrazione del campione sono in quel totale e non nella stima, che quindi è per difetto. Di questi, circa 5.000 stanno in norme applicate ancora oggi, gli altri in norme superate nei fatti. La maggior parte degli altri rinvii sta in una norma che ha esaurito i suoi effetti: un termine scaduto, un provvedimento una tantum, un insieme chiuso di casi passati. I rinvii regionali non sono stati campionati. [Come è stato letto il campione](docs/state.md#which-faults-are-errors-to-fix) (in inglese).
 
@@ -25,16 +25,16 @@ La Costituzione, i 48 atti della raccolta *Codici* di Normattiva, ogni atto stat
 |---|--:|--:|--:|
 | Atti indicizzati | 204.770 | 52.106 | 256.876 |
 | Atti in vigore il cui testo è controllato | 80.701 | 16.767 | 97.468 |
-| Rinvii giudicati | 575.038 | 419.824 | 994.862 |
-| **Rinvii a testo abrogato o inesistente** | **28.902** | **17.275** | **46.177** |
+| Rinvii giudicati | 575.038 | 419.490 | 994.528 |
+| **Rinvii a testo abrogato o inesistente** | **28.902** | **17.277** | **46.179** |
 | Date impossibili, termini già scaduti, parole ripetute | 805 | 283 | 1.088 |
 | Citazioni di un atto con la data sbagliata | 3.796 | non controllate | 3.796 |
 | Citazioni di un atto che non esiste | 215 | non controllate | 215 |
-| Riportati a parte, non contati sopra | 17.627 | 23.318 | 40.945 |
-| di cui salvati da una clausola di rinvio | 8.775 | 5.262 | 14.037 |
-| Teoremi di Lean verificati dal kernel | 103.079 | 68.403 | 171.482 |
+| Riportati a parte, non contati sopra | 17.627 | 26.868 | 44.495 |
+| di cui salvati da una clausola di rinvio | 8.775 | 5.063 | 13.838 |
+| Teoremi di Lean verificati dal kernel | 103.079 | 69.798 | 172.877 |
 
-In più, i 48 codici sono letti a fondo, articolo per articolo e comma per comma, insieme alle 676 altre leggi che citano: altri 5.979 teoremi ([I codici, a fondo](#i-codici-a-fondo)). In tutto, 177.461 teoremi.
+In più, i 48 codici sono letti a fondo, articolo per articolo e comma per comma, insieme alle 676 altre leggi che citano: altri 5.979 teoremi ([I codici, a fondo](#i-codici-a-fondo)). In tutto, 178.856 teoremi.
 
 ## Alcuni risultati
 
@@ -93,55 +93,57 @@ Normattiva non pubblica leggi regionali: le leggi di ogni Regione vengono dalla 
 
 | Regione | Atti indicizzati | Leggi controllate | Rinvii a testo morto | Errori nel testo | Riportati a parte |
 |---|--:|--:|--:|--:|--:|
-| Abruzzo | 2.204 | 0 | 0 | 0 | 1.031 |
+| Abruzzo | 2.204 | 0 | 0 | 0 | 1.109 |
 | Basilicata | 2.357 | 352 | 609 | 24 | 1.359 |
 | Calabria | 2.237 | 1.277 | 783 | 13 | 925 |
 | Campania | 2.026 | 1.195 | 1.079 | 24 | 561 |
 | Emilia-Romagna | 1.969 | 696 | 980 | 11 | 770 |
-| Friuli-Venezia Giulia | 3.916 | 0 | 0 | 0 | 1.533 |
-| Lazio | 2.841 | 1.500 | 1.889 | 20 | 1.856 |
+| Friuli-Venezia Giulia | 3.916 | 0 | 0 | 0 | 3.704 |
+| Lazio | 2.841 | 1.500 | 1.891 | 20 | 1.859 |
 | Liguria | 2.207 | 1.145 | 1.028 | 7 | 901 |
 | Lombardia | 2.762 | 0 | 0 | 0 | 0 |
 | Marche | 2.326 | 1.325 | 1.254 | 11 | 3.165 |
-| Molise | 852 | 0 | 0 | 0 | 641 |
+| Molise | 852 | 0 | 0 | 0 | 617 |
 | Piemonte | 2.982 | 1.281 | 1.405 | 24 | 534 |
-| Provincia di Bolzano | 1.516 | 0 | 0 | 0 | 191 |
+| Provincia di Bolzano | 1.516 | 0 | 0 | 0 | 283 |
 | Provincia di Trento | 2.731 | 752 | 1.759 | 15 | 597 |
 | Puglia | 2.729 | 2.014 | 1.789 | 51 | 985 |
 | Sardegna | 2.629 | 1.991 | 2.312 | 19 | 2.125 |
-| Sicilia | 3.141 | 0 | 0 | 0 | 2.689 |
+| Sicilia | 3.141 | 0 | 0 | 0 | 3.403 |
 | Toscana | 3.838 | 1.314 | 1.011 | 46 | 443 |
 | Trentino-Alto Adige | 1.231 | 769 | 192 | 3 | 385 |
 | Umbria | 2.289 | 1.156 | 1.185 | 15 | 1.719 |
-| Valle d'Aosta | 1.662 | 0 | 0 | 0 | 654 |
-| Veneto | 1.661 | 0 | 0 | 0 | 254 |
-| **totale** | **52.106** | **16.767** | **17.275** | **283** | **23.318** |
+| Valle d'Aosta | 1.662 | 0 | 0 | 0 | 1.068 |
+| Veneto | 1.661 | 0 | 0 | 0 | 356 |
+| **totale** | **52.106** | **16.767** | **17.277** | **283** | **26.868** |
 
 Per Abruzzo, Friuli-Venezia Giulia, Molise, Provincia di Bolzano, Sicilia, Valle d'Aosta, Veneto la fonte dà solo il testo originario di ogni legge, senza dire se è ancora in vigore: le loro leggi sono lette e ciò che citano è conservato, ma riportato a parte come "stato non indicato", mai nel totale. La fonte della Lombardia è un catalogo dei titoli senza testo. Una legge di una di queste Regioni conta comunque come destinazione dei rinvii di altre leggi quando se ne conosce lo stato.
 
+Ciò che le leggi successive di queste Regioni hanno abrogato è letto nelle loro parole ([`results/regions/repeal-clauses.csv`](results/regions/repeal-clauses.csv)): 1.375 atti interi, 3.079 articoli e 3.344 commi. Un rinvio a uno di questi è giudicato.
+
 Lacune delle fonti (`results/regions/coverage.csv`): Abruzzo dal 1987, nessuna legge negli anni 2000-2003 e 2017-2019; Friuli-Venezia Giulia dal 1987; Lombardia senza testo degli articoli; Molise 1987-2013; Provincia di Bolzano dal 1988, nessuna legge negli anni 1991-1998; Valle d'Aosta dal 1987; Veneto dal 1987.
 
-I 23.318 rinvii riportati a parte, per motivo:
+I 26.868 rinvii riportati a parte, per motivo:
 
 | Motivo | Rinvii |
 |---|--:|
-| abrogazione propria: la legge che cita ha abrogato essa stessa ciò che nomina, come norma transitoria o di salvezza | 1.879 |
-| stato non indicato: la fonte della legge che cita non dice se è ancora in vigore | 5.755 |
+| abrogazione propria: la legge che cita ha abrogato essa stessa ciò che nomina, come norma transitoria o di salvezza | 2.257 |
+| stato non indicato: la fonte della legge che cita non dice se è ancora in vigore | 9.140 |
 | testo originario: la legge che cita è in vigore, ma la fonte ne dà solo il testo originario | 915 |
-| sanati: una clausola della legge reindirizza il rinvio | 5.262 |
+| sanati: una clausola della legge reindirizza il rinvio | 5.063 |
 | esauriti: una cifra di una legge di bilancio per un anno passato, o una norma di spesa per anni passati | 7.420 |
 | scaduti: una norma giunta al termine per le sue stesse parole, come un termine scaduto o una legge su un solo Comune, letta una per una | 594 |
 | abrogazione incerta: la nota della fonte, o l'atto che abroga, mostra la legge citata abrogata solo in parte, sotto condizione, o non per la legge che cita | 694 |
 | decaduti: il decreto-legge citato è decaduto senza conversione | 91 |
-| probabili: Normattiva indica l'atto statale come abrogato ma lo serve come vigente | 285 |
-| non confermati: l'articolo o il comma manca, ma la lettura non ha confermato che il rinvio sia sbagliato | 423 |
-| **totale** | **23.318** |
+| probabili: Normattiva indica l'atto statale come abrogato ma lo serve come vigente | 277 |
+| non confermati: l'articolo o il comma manca, ma la lettura non ha confermato che il rinvio sia sbagliato | 417 |
+| **totale** | **26.868** |
 
 Fonti, licenze, metodo e campioni: [`docs/regions.md`](docs/regions.md) (in inglese).
 
 ## Chi cita una disposizione
 
-Prima di cambiare o abrogare una norma ci si chiede che cosa vi rinvia. `results/citations/` contiene i rinvii letti e giudicati, non solo quelli che falliscono: 610.448 nelle leggi dello Stato e 642.490 in quelle regionali (255.366 in leggi di cui la fonte non dice se sono in vigore). Un comando dice quali disposizioni citano un atto, un articolo o un comma, senza scaricare nulla:
+Prima di cambiare o abrogare una norma ci si chiede che cosa vi rinvia. `results/citations/` contiene i rinvii letti e giudicati, non solo quelli che falliscono: 610.448 nelle leggi dello Stato e 619.022 in quelle regionali (231.898 in leggi di cui la fonte non dice se sono in vigore). Un comando dice quali disposizioni citano un atto, un articolo o un comma, senza scaricare nulla:
 
 ```sh
 python3 -I tools/who_cites.py "legge 23 agosto 1988, n. 400" 17
@@ -149,7 +151,7 @@ python3 -I tools/who_cites.py "legge 23 agosto 1988, n. 400" 17
 
 L'articolo citato da più atti dello Stato è l'art. 17, L. 23 agosto 1988, n. 400: 834 atti.
 
-Alcune citazioni sfuggono agli strumenti. In brani estratti a caso e letti da un'IA, le tabelle hanno 80 su 94 citazioni di un articolo nelle leggi dello Stato e 71 su 84 in quelle regionali; delle citazioni di un atto intero, senza articolo, 12 su 18 e 22 su 27 (la legge di conversione di un decreto-legge è lasciata fuori di proposito). Una disposizione senza righe può quindi essere citata lo stesso. File, conteggi, cause e campione riletto sui testi: [`docs/citations.md`](docs/citations.md) (in inglese).
+Alcune citazioni sfuggono agli strumenti. In brani estratti a caso e letti da un'IA, le tabelle hanno 80 su 94 citazioni di un articolo nelle leggi dello Stato e 68 su 80 in quelle regionali; delle citazioni di un atto intero, senza articolo, 12 su 18 e 22 su 25 (la legge di conversione di un decreto-legge è lasciata fuori di proposito). Una disposizione senza righe può quindi essere citata lo stesso. File, conteggi, cause e campione riletto sui testi: [`docs/citations.md`](docs/citations.md) (in inglese).
 
 ## I codici, a fondo
 
@@ -203,13 +205,14 @@ Questi campioni misurano la lettura: che le parole indichino quella disposizione
 | [`results/state/text-faults.csv`](results/state/text-faults.csv) | date, termini, parole e gruppi di parole ripetuti nelle leggi dello Stato | 805 |
 | [`results/state/cited-dates.csv`](results/state/cited-dates.csv) | le citazioni di un atto con la data sbagliata o di un atto che non esiste nelle leggi dello Stato, e quelle messe da parte | 9.122 |
 | [`results/state/acts.csv`](results/state/acts.csv) | ogni atto indicato da un risultato statale, con il suo stato e il titolo | 17.575 |
-| [`results/regions/findings.csv`](results/regions/findings.csv) | ogni risultato regionale giudicato | 40.593 |
+| [`results/regions/findings.csv`](results/regions/findings.csv) | ogni risultato regionale giudicato | 44.145 |
 | [`results/regions/text-faults.csv`](results/regions/text-faults.csv) | date, termini, parole e gruppi di parole ripetuti nelle leggi regionali | 283 |
-| [`results/regions/acts.csv`](results/regions/acts.csv) | ogni atto indicato da un risultato regionale, con il suo stato e il titolo | 13.509 |
+| [`results/regions/acts.csv`](results/regions/acts.csv) | ogni atto indicato da un risultato regionale, con il suo stato e il titolo | 14.808 |
+| [`results/regions/repeal-clauses.csv`](results/regions/repeal-clauses.csv) | ciò che le leggi regionali successive hanno abrogato, dove la fonte non dà lo stato | 7.798 |
 | [`results/citations/state.csv`](results/citations/state.csv) | chi cita chi: ogni rinvio giudicato di un atto dello Stato a un altro atto | 399.084 |
 | [`results/citations/state-own.csv`](results/citations/state-own.csv) | lo stesso per i rinvii di un atto dello Stato ai propri articoli | 177.769 |
-| [`results/citations/regions.csv`](results/citations/regions.csv) | ogni rinvio giudicato di un atto regionale a un altro atto | 443.193 |
-| [`results/citations/regions-own.csv`](results/citations/regions-own.csv) | lo stesso per i rinvii di un atto regionale ai propri articoli | 170.624 |
+| [`results/citations/regions.csv`](results/citations/regions.csv) | ogni rinvio giudicato di un atto regionale a un altro atto | 429.628 |
+| [`results/citations/regions-own.csv`](results/citations/regions-own.csv) | lo stesso per i rinvii di un atto regionale ai propri articoli | 161.606 |
 | [`results/faults.csv`](results/faults.csv) | i codici: rinvii ad articoli inesistenti o abrogati | 448 |
 | [`results/checks/comma-faults.csv`](results/checks/comma-faults.csv) | i codici: rinvii a commi inesistenti o abrogati | 42 |
 | [`results/cited-faults.csv`](results/cited-faults.csv) | le citazioni di altre leggi nei codici che falliscono | 170 |
@@ -231,7 +234,7 @@ Lean 4.36.0, solo il nucleo, nessuna dipendenza. La compilazione delle leggi del
 
 - Il testo è quello consolidato e gratuito di Normattiva e delle banche dati regionali, che non è il testo ufficiale: lo sono solo la Gazzetta Ufficiale e i bollettini regionali.
 - "Abrogato" significa che la fonte indica la disposizione come abrogata. Un rinvio può ancora funzionare grazie a una norma transitoria; i rinvii salvati da una clausola di rinvio sono letti e riportati a parte.
-- Sono giudicati solo i rinvii le cui parole indicano un atto e una disposizione precisi. I rinvii relativi ("articolo precedente") e le lettere di un comma ("lettera c)") non sono controllati, e altri sfuggono agli strumenti: in brani estratti a caso e letti da un'IA trovano 185 citazioni su 223. I rinvii trovati sono un minimo, non un censimento.
+- Sono giudicati solo i rinvii le cui parole indicano un atto e una disposizione precisi. I rinvii relativi ("articolo precedente") e le lettere di un comma ("lettera c)") non sono controllati, e altri sfuggono agli strumenti: in brani estratti a caso e letti da un'IA trovano 182 citazioni su 217. I rinvii trovati sono un minimo, non un censimento.
 - Un rinvio a un comma è giudicato solo dove i commi dell'articolo si possono contare senza dubbi.
 - Sette tra Regioni e Province pubblicano solo testi originari, e il sito dei testi della Lombardia rifiuta le richieste automatiche: i loro risultati sono riportati a parte.
 - Le fonti regionali hanno lacune, elencate sotto Le leggi regionali: una legge che la fonte non ha non è letta, e un rinvio a essa non è giudicato.

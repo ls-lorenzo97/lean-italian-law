@@ -43,6 +43,7 @@ from desig import COMMA_NUM, parse_comma  # noqa: E402
 
 OUT = os.path.join(common.MODEL, "refs")
 REG = None  # the regional index
+ENDED = {}  # what the Regions' later laws repealed inside a law (region_index.by_law)
 
 REGION_NAMES = {
     "abruzzo": r"Abruzzo", "basilicata": r"Basilicata", "calabria": r"Calabria", "campania": r"Campania",
@@ -435,7 +436,7 @@ def other_has(ctx, ref: dict) -> bool:
         a = R.IX["acts"].get(k)
         if not a:
             continue
-        if a.status != "live" and not any(p[1] for p in a.parts):
+        if a.status != "live" and not any(p[1] for p in a.parts) or region_index.only_ended(a):
             return True
         for p in a.parts if gap_of(a, d) is None else a.parts[1:]:
             hit = p[1].get(d)
@@ -917,6 +918,9 @@ def check(ref: dict, ctx) -> tuple:
     a = R.IX["acts"].get(ref.get("target"))
     if a is not None and a.status not in _KNOWN and r[0] == "ok-act":
         return "unknown", "status not given"
+    if a is not None and region_index.only_ended(a) and (
+            r[0] in ("ok", "ok-act", "ok-range", "comma-missing", "unresolved") or r[0] == "comma-repealed" and ref.get("comma_to")):
+        return "unknown", "no articles"
     return r
 
 
@@ -960,10 +964,16 @@ def names_act(note: str) -> bool:
     return bool(said and (_NAMES_ACT.search(note, said[-1].end()) or short_title().search(note, said[-1].end())))
 
 
-def setup() -> None:
-    global REG
+def parsed(line: str) -> dict:
+    """The act of a line of the model, without what its Region's later laws repealed in it."""
+    return region_index.marked(json.loads(line), ENDED)
+
+
+def setup(clauses: str | None = region_index.CLAUSES) -> None:
+    global REG, ENDED
     ix = stix.load()
-    REG = region_index.load()
+    REG = region_index.load(clauses)
+    ENDED = region_index.by_law(region_index.clause_rows(clauses))
     ix["acts"].update(REG["acts"])
     ix.setdefault("src", {}).update(REG["src"])
     R.IX = ix
@@ -973,6 +983,7 @@ def setup() -> None:
     R.NAMES_ACT_HOOK = names_act
     R.comma_of = comma_of
     R.check, R.clean, R.extract, R.choose_part, R.coded_links = check, clean, extract, choose_part, linked
+    R.parsed = parsed
     # a law whose status the source does not give (an original text) is read too: its findings are
     # kept apart by tools/regions/region_findings.py ("status not given")
     R.CITING = ("live", "repeal-listed", "")

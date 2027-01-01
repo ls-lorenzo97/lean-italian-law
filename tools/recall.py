@@ -42,6 +42,8 @@ WHY = {
                  "legge\"), or what its link or its number names is not in their copy",
     "own": "An article of another act taken for one of the citing act",
     "left out": "An article of the citing act left out of the tables, because the comma amends another act, or is taken to",
+    "repealed": "Cited by a comma that a later law of the Region repealed, as tools/regions/own_repeals.py found after the piece was "
+                "read: the tables have the references of the law in force, and these do not count as missed",
 }
 _NAMES = re.compile(r"\b(?:art|artt|articol[oi]|legg[ei]|decret[oi]|codice|testo\s+unico|regolament[oi]|costituzione|statuto|"
                     r"ordinanza)\b|\b[ld]\.\s*(?:[a-z]{1,4}\.)?|\bT\.\s?U\.", re.I)
@@ -90,7 +92,7 @@ def found(read: list, made: dict) -> dict:
             counts = []
             for p in read:
                 if p["corpus"] == corpus:
-                    cites = [c for c in p["cites"] if bool(c["article"]) == (kind == "article")]
+                    cites = [c for c in p["cites"] if bool(c["article"]) == (kind == "article") and c.get("why") != "repealed"]
                     counts.append((sum(_in(rows, p, c) for c in cites), len(cites)))
             hit, named = (sum(c[i] for c in counts) for i in (0, 1))
             out[corpus][kind] = (hit, named, *(interval(counts) if named else (0.0, 1.0)))

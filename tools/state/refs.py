@@ -2546,6 +2546,11 @@ def list_leads(commi: list, texts: list) -> list:
     return out
 
 
+def parsed(line: str) -> dict:
+    """The act of a line of the model, with what other sources say of it (the regional tools put their own in its place)."""
+    return putoff.marked(json.loads(line))
+
+
 def process(job) -> tuple:
     path, out = job
     win = os.path.basename(path)[:-len(".jsonl.gz")]
@@ -2557,7 +2562,7 @@ def process(job) -> tuple:
             gzip.open(out.replace(".jsonl.gz", ".findings.jsonl.gz") + ".tmp", "wt", encoding="utf-8") as o_f, \
             gzip.open(out.replace(".jsonl.gz", ".redirects.jsonl.gz") + ".tmp", "wt", encoding="utf-8") as o_r:
         for line in f:
-            act = putoff.marked(json.loads(line))
+            act = parsed(line)
             key = act.get("key")
             if not key:
                 continue
