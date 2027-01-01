@@ -562,7 +562,8 @@ def test_the_shape_of_the_file():
     for e in acts:
         assert set(e) <= {"law", "articles", "commi", "whole", "by", "clause", "words", "from", "why"} and {"law", "by", "clause"} <= set(e), e
         assert all(key_of.fullmatch(k) for k in (e["law"], e["by"]) if k), e
-        assert all(isinstance(n, int) and isinstance(k, int) and n >= 0 and k >= 0 for n, k in e.get("articles", []) + e.get("commi", [])), e
+        assert all(isinstance(n, int) and n >= 0 for x in e.get("articles", []) + e.get("commi", []) for n in x) and all(len(c) == 2 for c in e.get("commi", [])), e
+        assert all(len(a) == 2 or len(a) == 4 and any(a[2:]) for a in e.get("articles", [])), e
         assert e.get("whole", True) is True and not (e.get("commi") and (len(e["articles"]) > 1 or "whole" in e)), e
         assert "from" not in e or day.fullmatch(e["from"]) and (not e["by"] or e["from"] >= RA._DAY.search(e["by"])[1]), e
         assert bool(e["clause"]) == bool(e.get("words")) and (e["clause"] is None or len(e["clause"]) == 2 and e["by"]), e
@@ -599,6 +600,19 @@ def test_the_day_of_a_reading_is_the_one_from_which_the_repeal_took_effect(model
     law, act = key("puglia 1981-08-31 49"), key("puglia 2006-07-10 19")
     readings({"law": law, "by": act, "clause": ["art_70", "com_5"], "words": "...", "from": "2007-01-18"})
     assert model("puglia", law, act)("", on("puglia 1981-08-31 49", None, "act-repealed")) == (act, "2007-01-18", False)
+
+
+def test_a_note_on_an_article_that_tells_the_same_repeal_has_the_day_of_the_law(model, readings):
+    # l.r. Puglia 17/1977: "Legge abrogata" stands on each article, in other words than on the law. The repeal waits for the budget law of 2002
+    law, act, before = (key("puglia " + x) for x in ("1977-05-30 17", "2001-11-16 28", "1985-04-10 15"))
+    read, note = model("puglia", law, act, before), "Legge abrogata dalla l.r. 28/2001, art. 115"
+    assert read(note, on(law, 36, "act-repealed")) == (act, "2001-11-16", False)
+    readings({"law": law, "by": act, "clause": ["art_115", "com_1"], "words": "...", "from": "2002-05-21"})
+    assert read(note, on(law, 36, "act-repealed")) == (act, "2002-05-21", False)
+    assert read(note + ", a decorrere dal 1\u00b0 gennaio 2003", on(law, 36, "act-repealed"))[1] == "2003-01-01"  # a day of its own (made up)
+    assert read("Articolo abrogato dalla l.r. 15/85, art. 22", on(law, 36, "act-repealed")) == (before, "1985-04-10", False)  # another act (made up)
+    readings({"law": law, "by": act, "clause": ["art_115", "com_1"], "words": "..."})  # one that gives no day leaves the day of the act (made up)
+    assert read(note, on(law, 36, "act-repealed")) == (act, "2001-11-16", False)
 
 
 TOGETHER = ("Legge abrogata dal combinato disposto dell'art. 62 della l.p. 28 marzo 2003, n. 4 e dell'art. 84 e allegato A, n. 23 della l.p. 27 dicembre 2010, n. 27.",
@@ -708,6 +722,20 @@ def test_the_run_prints_the_readings_that_fail_and_the_texts_left_to_read(model,
     assert json.loads(out[-1]) == [law, [9, 0], "Abrogato.", 1]
 
 
+def test_an_article_with_a_second_number_is_not_the_one_with_the_first(readings):
+    # l.p. Trento 26/1993: article 58 is in force. L.p. 9/2023 repealed 58.12, and l.p. 21/2021 repealed 58.6
+    law, act = "legge.provinciale.provincia.trento:1993-09-10;26", "legge.provinciale.provincia.trento:2023-08-08;9"
+    readings({"law": law, "articles": [[58, 0, 12, 0]], "by": act, "clause": None, "from": "2023-09-15", "why": "The note on the article names the act."})
+
+    def told(*d):
+        return RA.told({"target": law, "result": "article-repealed", "d": [*d], "target_comma": None, "detail": "Articolo abrogato."}, lambda key: "")
+    assert told(58, 0, 12, 0) == (act, "2023-09-15")
+    assert told(58, 0, 0, 0) is None and told(58, 0, 6, 0) is None
+    row = {"tier": "fault", "result": "article-repealed", "target": law, "target_comma": None, "repealer": None, "detail": "Articolo abrogato."}
+    assert RA.to_read([{**row, "d": [58, 0, *d]} for d in ((0, 0), (6, 0), (12, 0))], lambda key: "") == [
+        (law, (58, 0), "Articolo abrogato.", 1), (law, (58, 0, 6, 0), "Articolo abrogato.", 1)]
+
+
 def test_the_texts_left_to_read(readings):
     # one line for each text that a published finding cites; a regional law only, and none that a reading is on
     def row(target, d=None, **more):
@@ -725,6 +753,7 @@ def test_the_documentation_counts_the_readings():
     clause, act = sum(bool(e["clause"]) for e in acts), sum(bool(e["by"]) and not e["clause"] for e in acts)
     assert f"{len(acts)} readings on {len({e['law'] for e in acts})} laws and regulations, in data/region-repealing-acts.json. {clause} have the comma" in text
     assert f"{act} have an act whose text the source does not hold" in text and f"{len(acts) - clause - act} have none:" in text
+    assert f"{sum(bool(e['by']) and 'from' in e for e in acts)} of those with an act give another day than its date:" in text
 
 
 # --- the published findings: their acts and days agree with one another ---
@@ -734,6 +763,23 @@ def published():
     """The rows of results/regions/findings.csv on a repealed regional text."""
     with open(os.path.join(ROOT, "results", "regions", "findings.csv"), newline="", encoding="utf-8") as fh:
         return [r for r in csv.DictReader(fh) if r["result"].endswith("-repealed") and RA._REGIONAL.match(r["target"])]
+
+
+def test_the_published_rows_have_the_act_and_the_day_of_their_reading(published):
+    # a reading that is changed, and results that were not made again, would tell two days of one repeal
+    read = RA.load()
+
+    def reading(r):
+        n, comma = RA.article_of({"d": json.loads(r["d"] or "null")}), tuple(json.loads(r["target_comma"] or "[]")[:2]) or None
+        return read.get((r["target"], n, comma)) or read.get((r["target"], n, None)) or not n and read.get((r["target"], RA.WHOLE, None))
+    told = [(r["key"], (r["repealer"], r["repeal_date"]), (e["by"] or "", e.get("from") or e["by"] and RA._DAY.search(e["by"])[1] or ""))
+            for r in published for e in [reading(r)] if e]
+    assert len(told) > 500
+    assert [row for row in told if row[1] != row[2]] == []
+    # "Legge abrogata dalla l.r. 28/2001, art. 115", on an article of l.r. Puglia 17/1977: no day before that of the reading on the law
+    law = {k[0]: e for k, e in read.items() if k[1] is None and "from" in e}
+    rows = [(r, law[r["target"]]) for r in published if r["target"] in law and not reading(r)]
+    assert [r["key"] for r, e in rows if r["repealer"] == e["by"] and r["repeal_date"] < e["from"]] == []
 
 
 def test_a_repeal_is_later_than_the_act_it_repeals(published):
