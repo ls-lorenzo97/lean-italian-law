@@ -817,6 +817,16 @@ def _puglia_article(heading, *lines, notes=(), name="Art. 1"):
     return _puglia_anchor(name, heading, "</p><p>".join(lines)) + f"<div class='contenitorenote'>{box}</div>"
 
 
+def test_puglia_formula_at_the_end_of_an_act():
+    """The division "Disposizioni finali", after the last article, is no article; what it says on the entry into force is kept."""
+    p = puglia.parse_act(_puglia_law(_puglia_article("Oggetto", "1. Primo."), _puglia_anchor("Disposizioni finali ", "", "La presente legge è dichiarata urgente"
+        " ed entrerà in vigore il giorno stesso della sua pubblicazione.</p><p>È fatto obbligo a chiunque spetti di osservarla.")))
+    assert p["closing"] == ["La presente legge è dichiarata urgente ed entrerà in vigore il giorno stesso della sua pubblicazione."]
+    assert [a["h"] for part in p["parts"] for a in part["articles"]] == ["Oggetto"]
+    p = puglia.parse_act(_puglia_law(_puglia_article("Oggetto", "1. Primo."), _puglia_anchor("Disposizioni finali ", "", "È fatto obbligo a chiunque spetti di osservarla.")))
+    assert p["closing"] == []
+
+
 def test_puglia_note_with_a_mark_of_dots():
     # l.r. 67/2018, art. 113, l.r. 3/1994, art. 7 bis, and l.r. 31/2009: the mark is another note's in each article, in a <sup> or in the text
     p = puglia.parse_act(_puglia_law(

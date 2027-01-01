@@ -57,6 +57,56 @@ def test_what_an_act_says_of_its_own_entry_into_force(key, pub, words, day):
     assert in_force.day(act(LAW + key, "Sono abrogate le norme incompatibili.", words, pub=pub)) == day
 
 
+@pytest.mark.parametrize("key, pub, words, day", [
+    ("legge.regionale.abruzzo:1997-04-22;38", "1997-05-20", "La presente legge e' dichiarata urgente. Essa entra in vigore il giorno successivo alla sua pubblicazione sul "
+     "Bollettino ufficiale della Regione Abruzzo.", "1997-05-21"),
+    ("legge.regionale.calabria:1994-12-22;29", "1994-12-27", "Le presente legge è dichiarata urgente ed entra in vigore nel giorno successivo alla sua pubblicazione nel "
+     "Bollettino Ufficiale della Regione.", "1994-12-28"),
+    # the accent is lost, or an apostrophe stands for it
+    ("legge.regionale.puglia:1973-01-29;1", "1973-01-31", "[La presente legge e dichiarata urgente ai sensi dell art. 127 della Costituzione e dell art . 60 dello "
+     "Statuto regionale ed entrera in vigore il giorno della sua pubblicazione nel Bollettino Ufficiale della Regione.]", "1973-01-31"),
+    ("legge.provinciale.provincia.bolzano:1988-11-14;45", "1988-11-29", "La presente legge e' dichiarata urgente ai sensi dell'art. 55 dello statuto speciale per la "
+     "regione Trentino-Alto Adige ed entrera' in vigore il giorno successivo a quello della sua pubblicazione nel Bollettino ufficiale della Regione.", "1988-11-30"),
+    # urgent, and no day: it does not wait for the fifteenth
+    ("legge.regionale.puglia:1973-12-20;27", "1973-12-21", "La presente legge è dichiarata urgente ai sensi e per gli effetti del combinato disposto degli articoli 127, "
+     "secondo comma, della Costituzione e 60 dello statuto.", "1973-12-21"),
+    ("regolamento.regionale.puglia:2006-11-28;20", "2006-12-01", "Le disposizioni recate dal presente regolamento entrano in vigore il trentesimo giorno successivo "
+     "alla loro pubblicazione sul Bollettino Ufficiale della Regione Puglia.", "2006-12-31"),
+    ("regolamento.regionale.marche:1989-05-26;22", "1989-06-05", "II presente regolamento entra in vigore il sessantesimo giorno dalla sua pubblicazione nel Bollettino "
+     "Ufficiale della Regione Marche.", "1989-08-04")])
+def test_other_ways_to_say_it(key, pub, words, day):
+    assert in_force.day(act(key, "Sono abrogate le norme incompatibili.", words, pub=pub)) == day
+
+
+@pytest.mark.parametrize("key, pub, closing, day", [
+    ("puglia:1999-12-13;32", "1999-12-14", "La presente legge e dichiarata urgente ai sensi e per gli effetti del combinato disposto degli artt. 127 della Costituzione "
+     "e 60 dello Statuto ed entrera in vigore il giorno stesso della sua pubblicazione.", "1999-12-14"),
+    ("umbria:2017-07-10;8", "2017-07-12", "La presente legge è dichiarata urgente ai sensi dell' articolo 38, comma 1 dello Statuto regionale ed entra in vigore il "
+     "giorno successivo a quello della sua pubblicazione.", "2017-07-13"),
+    ("umbria:1998-12-02;44", "1998-12-11", "La presente legge entra in vigore il 1° gennaio 1999.", "1999-01-01")])
+def test_the_formula_after_the_last_article_counts_too(key, pub, closing, day):
+    assert in_force.day({**act(LAW + key, "Primo.", "Secondo.", pub=pub), "closing": [closing]}) == day
+
+
+def test_an_article_goes_before_the_formula():
+    """L.r. Puglia 55/2019, art. 9: the site closes every law with the same words."""
+    budget = act(LAW + "puglia:2019-12-30;55", "La presente legge regionale, salvo quanto diversamente disposto, entra in vigore il 1° gennaio 2020.", pub="2019-12-30")
+    assert in_force.day({**budget, "closing": ["La presente legge è dichiarata urgente ed entrerà in vigore il giorno stesso della sua pubblicazione."]}) == "2020-01-01"
+
+
+@pytest.mark.parametrize("key, pub, given, words, day", [
+    ("umbria:1972-03-08;1", "1972-03-10", "1972-03-25", "", "1972-03-25"),
+    ("umbria:1997-02-19;5", "1997-02-26", "1997-03-28", "", "1997-03-28"),
+    # a slip: fifteen days before the publication; the year of the act's repeal; two years later
+    ("umbria:2004-11-16;22", "2004-11-24", "2004-11-09", "", "2004-12-09"),
+    ("umbria:2012-06-26;9", "2012-06-29", "2013-07-14", "", "2012-07-14"),
+    # what the act says goes first
+    ("umbria:1980-10-28;66", "1980-10-29", "1982-12-30", "La presente legge è dichiarata urgente ed entra in vigore il giorno successivo a quello della sua pubblicazione.", "1980-10-30")])
+def test_the_day_that_the_source_gives(key, pub, given, words, day):
+    """In the files of Umbria a field of its own, "entratainvigore"."""
+    assert in_force.day({**act(LAW + key, "Primo.", words or "Secondo.", pub=pub), "in_force": given}) == day
+
+
 def test_a_regulation_may_call_itself_the_regulation():
     words = "Il presente Regolamento è pubblicato sul Bollettino Ufficiale della Regione Campania ed entra in vigore il giorno 1° (primo) gennaio 2018."
     assert in_force.day(act(REGULATION + "campania:2017-09-28;3", words, pub="2017-10-02")) == "2018-01-01"

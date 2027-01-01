@@ -327,6 +327,8 @@ def parse_act(raw: bytes) -> dict:
         else:
             skipped.append(desc)
             other.append((blocks, loose))
+    closing = [t for desc, (blocks, _) in zip(skipped, other) if desc.lower() == "disposizioni finali"
+               for t in (_PMARK.sub("", b["t"]).strip() for b in blocks) if "vigore" in t or "urgente" in t]
     no_heads = False
     if not parts[0]["articles"]:  # an act with no article: its text stands in the other divisions
         for desc, (blocks, loose) in zip(skipped, other):
@@ -351,7 +353,7 @@ def parse_act(raw: bytes) -> dict:
     title = " ".join(tb[1:]) if len(tb) > 1 else " ".join(tb)
     law_notes = [notes[x] for x in dict.fromkeys(law_marks) if x in notes] + law_notes
     return {"meta": meta, "burp": burp, "vigenze": vig, "parts": parts,
-            "skipped": skipped, "title_text": title, "law_notes": law_notes, "no_heads": no_heads}
+            "closing": closing, "skipped": skipped, "title_text": title, "law_notes": law_notes, "no_heads": no_heads}
 
 
 _LAW_GONE = re.compile(r"^\W*(?:La\s+)?(?:presente\s+)?(?:Legge|Regolamento|L\.\s*R\.)\b[^.]{0,40}?\babrogat", re.I)
@@ -500,7 +502,7 @@ def convert(args):
                               if (all_gone or said_gone) and ab == "no" else ""),
             "source": ACT.format(id=aid), "parts": p["parts"],
             "versions": [{"label": v["label"], "date": C.it_date(v["date"]) or v["date"], "id": v["id"]} for v in p["vigenze"]],
-            "burp": p["burp"], **({"no_article_heads": True} if p["no_heads"] else {})})
+            "burp": p["burp"], **({"closing": p["closing"]} if p["closing"] else {}), **({"no_article_heads": True} if p["no_heads"] else {})})
         if p["meta"]["Anno"].strip() and not date.startswith(p["meta"]["Anno"].strip()):
             # the record's year and date disagree (Anno 2020, Data 01/01/2021): the date is the
             # one the BURP prints at the head of the act; without it the record's Data stays
