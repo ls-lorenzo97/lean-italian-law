@@ -18,8 +18,9 @@ tell whether the regulation came. So each sentence is read (data/region-expired-
                time has ended when what it waited for came or its day is gone, when it only kept an old rule going and the
                Region did away with that, when the matter was ordered anew, or when what it speaks of is past; a note says
                what shows it
-  lasts        what it orders holds after the term, its time begins again with every case, or only an aside in it is for a
-               time: the reference stays a fault
+  lasts        what it orders holds after the term, its time begins again with every case, only an aside in it is for a
+               time, or the words that look like a time give an amount, a place or a condition: the reference stays a
+               fault
   either way   the words can be read in both ways, or nothing shows that their time is over (so it is where what it waits
                for can no longer come, and what it orders until then can still be applied): it stays a fault
 
@@ -80,9 +81,10 @@ _AMOUNT = re.compile(
     r"|(?:massimo|limit[ei]|importo|misur[ae]|ammontare|concorrenza|livello|tensione|raggiungimento|recapito|comune)\b"
     r"|compimento\s+del\s+\w+\s+anno\b)", re.I)
 _MEANWHILE = re.compile(
-    r"\bin\s+(?:attesa|pendenza)\b|\bnelle\s+more\b|\bnel\s+frattempo\b"
+    r"\bin\s+(?:attesa\b|pendenza\s+d)|\bnelle\s+more\b|\bnel\s+frattempo\b"
     r"|\b(?:in|nel(?:la)?)\s+(?:via|fase|periodo|regime)\s+(?:transitori|di\s+transizione)"
-    r"|\b(?:in|nella)\s+(?:(?:fase|via)\s+di\s+)?prima\s+(?:applicazion|attuazion)|\bin\s+sede\s+di\s+prim[ao]\b", re.I)
+    r"|\b(?:in|nella)\s+(?:(?:fase|via)\s+di\s+)?prima\s+(?:applicazion|attuazion)|\bin\s+sede\s+di\s+prim[ao]\b"
+    r"|\b(?:nella|alla)\s+prima\s+(?:fase|formazion)", re.I)
 
 
 def proposed(title: str, date: str, sentence: str, now: int):

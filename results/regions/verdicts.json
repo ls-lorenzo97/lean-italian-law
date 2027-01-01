@@ -489,8 +489,8 @@
    ]
   },
   "fault:act-repealed": {
-   "population_rows": 11890,
-   "population_groups": 6107,
+   "population_rows": 11889,
+   "population_groups": 6108,
    "read": 40,
    "confirmed": 38,
    "wilson95_lower": 0.835,
@@ -6887,8 +6887,8 @@
    ]
   },
   "expired:act-repealed": {
-   "population_rows": 1166,
-   "population_groups": 841,
+   "population_rows": 1167,
+   "population_groups": 842,
    "read": 40,
    "confirmed": 40,
    "wilson95_lower": 0.912,
@@ -6940,7 +6940,7 @@
      "group": "legge.regionale.sardegna:2001-07-12;9||",
      "id": "R012576",
      "verdict": "confirmed",
-     "note": "the referendum of 2012 did away with the new provinces, where the commissions were to sit"
+     "note": "l.r. 9/2023, art. 147, puts one expert in the place of the commissions"
     },
     {
      "key": "legge.regionale.lazio:1988-09-09;58|Art. 9|7.|legge.regionale.lazio:1985-06-04;89|||act-repealed",
@@ -8191,7 +8191,7 @@
      "group": "legge.regionale.liguria:2006-12-07;41|[41, 0, 0, 0]|[3, 1]",
      "id": "R039593",
      "verdict": "confirmed",
-     "note": "the first appointments, in 2011"
+     "note": "the first directors were chosen in 2012"
     },
     {
      "key": "legge.regionale.lazio:1997-08-04;26|||legge.regionale.lazio:1995-05-02;17|[12, 0, 0, 0]|[2, 1]|comma-repealed",

@@ -162,6 +162,8 @@ def test_later_years_that_are_counted_or_named_are_over_too(sentence):
     "in sede di prima attuazione della legge citata sono istituiti i distretti sanitari",  # Sardegna 2/1996, art. 2
     "In prima applicazione di questo articolo sono riconosciuti gli ecomusei",  # Trento 15/2007, art. 20
     "In sede di prima nomina dei Direttori dei Dipartimenti ad attività integrata",  # Liguria 2/2011, art. 3
+    "Nella prima fase d'attuazione, allo scopo di favorire la costituzione ed il funzionamento dei sistemi",  # Calabria 17/1985, art. 22
+    "Alla prima formazione dell'elenco ufficiale previsto dall'articolo 23 n. 1",  # Bolzano 42/1960, art. 5
     # a day or a year gone by, a term in days from a day gone by
     "a decorrere dall'entrata in vigore della presente legge e fino al 31 dicembre 1995",  # Trento 1/1995, art. 44
     "a decorrere dal 1° gennaio 1952 e sino alla data del 31.12.1953",  # Trentino-Alto Adige 38/1952, art. 1
@@ -198,6 +200,7 @@ def test_words_that_set_a_time_to_a_rule(sentence):
     "purchè studenti, sino al compimento del ventiseiesimo anno di età",  # an age
     "dal territorio del Comune di Orte fino al Comune di Campagnano di Roma",  # a place
     "dall'approvvigionamento idrico fino al recapito finale degli scarichi liquidi",
+    "posti su terreni in pendenza a quote diverse",  # a slope: r.r. Umbria 2/2015, art. 18
     "sono prorogate fino al 31 dicembre 2026",  # the day is still to come
     "a decorrere dall'anno 2012 e fino al 2030",
 ])
