@@ -1,0 +1,164 @@
+"""The day on which a regional act came into force (tools/regions/in_force.py): what it repeals is repealed from that day, not from its date."""
+import gzip
+import json
+import os
+import sys
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for folder in ("regions", "state", ""):
+    sys.path.insert(0, os.path.join(ROOT, "tools", folder))
+
+import in_force  # noqa: E402
+import region_index as RI  # noqa: E402
+
+LAW, REGULATION = "legge.regionale.", "regolamento.regionale."
+LAST = "All’onere si provvede con lo stanziamento del bilancio."  # a last comma that says nothing of it
+
+
+def act(key: str, *texts, pub="", note="", files=(), heading="") -> dict:
+    """An act as the model has it, one article to a text. heading: of its last article."""
+    arts = [{"n": f"Art. {i}", "h": heading if i == len(texts) else "", "c": [{"n": "1.", "t": t}]} for i, t in enumerate(texts, 1)]
+    return {"key": key, "date": key.split(":")[1].split(";")[0], "pub": pub, "status_note": note, "files": [{"name": n} for n in files],
+            "parts": [{"name": "", "articles": arts}]}
+
+
+@pytest.mark.parametrize("key, pub, words, day", [
+    ("lazio:2001-09-06;24", "2001-09-10", "La presente legge è dichiarata urgente ai sensi dell’articolo 127 della Costituzione e dell’articolo 31 dello Statuto "
+     "regionale ed entra in vigore il giorno successivo a quello della sua pubblicazione sul Bollettino Ufficiale della Regione Lazio.", "2001-09-11"),
+    ("sardegna:1980-01-25;2", "1980-01-30", "[La presente legge entra in vigore nel giorno della sua pubblicazione.]", "1980-01-30"),
+    ("campania:2007-02-27;3", "2007-03-19", "La presente legge è pubblicata nel bollettino ufficiale della regione Campania ed entra in vigore centottanta giorni "
+     "dopo la sua pubblicazione.", "2007-09-15"),
+    ("toscana:2007-07-13;38", "2007-07-18", "La presente legge entra in vigore il sessantesimo giorno dalla data di pubblicazione sul Bollettino ufficiale della "
+     "Regione Toscana.", "2007-09-16"),
+    ("piemonte:2024-04-09;17", "2024-04-11", "La presente legge, ai sensi dell' articolo 47 dello Statuto , entra in vigore novanta giorni dalla sua pubblicazione "
+     "sul Bollettino ufficiale della Regione Piemonte.", "2024-07-10"),
+    ("basilicata:2014-11-12;34", "2014-11-16", "La presente legge è pubblicata sul Bollettino ufficiale della Regione Basilicata ed entra in vigore il 15° giorno "
+     "successivo alla sua pubblicazione.", "2014-12-01"),
+    ("calabria:2011-04-06;11", "2011-04-13", "La presente legge entra in vigore dopo 45 giorni dalla sua pubblicazione sul Bollettino ufficiale della Regione "
+     "Calabria.", "2011-05-28"),
+    ("liguria:2016-12-27;33", "2016-12-30", "La presente legge regionale è dichiarata urgente ed entra in vigore il 1° gennaio 2017.", "2017-01-01"),
+    ("puglia:2020-12-30;35", "", "La presente legge entra in vigore il 1° gennaio 2021 a eccezione delle disposizioni di cui agli articoli 12,16 e 48 che entrano "
+     "in vigore dalla data di pubblicazione sul Bollettino ufficiale della Regione Puglia.", "2021-01-01"),
+    ("piemonte:2012-12-27;16", "2012-12-27", "Le disposizioni della presente legge entrano in vigore il 1 gennaio 2013, fermo restando quanto disposto "
+     "dall'articolo 12 e salvo quanto previsto dai commi 2 e 3.", "2013-01-01"),
+    ("veneto:2026-05-05;6", "2026-05-08", "La presente legge entra in vigore in data 1° novembre 2026.", "2026-11-01"),
+    ("piemonte:2010-10-12;22", "2010-10-21", "La presente legge entra in vigore il 1. febbraio 2011.", "2011-02-01"),
+    ("piemonte:1995-01-18;8", "1995-01-25", "La legge è dichiarata urgente ai sensi dell' articolo 127 della Costituzione e dell' articolo 45 dello Statuto ed "
+     "entra in vigore il giorno della sua pubblicazione sul Bollettino Ufficiale della Regione Piemonte (B.U.R.).", "1995-01-25"),
+    ("campania:2005-12-05;21", "2005-12-13", "La presente legge è dichiarata urgente a norma degli articoli 43 e 45 dello Statuto vigente ed entra invigore il "
+     "giorno successivo alla sua pubblicazione nel Bollettino Ufficiale della Regione Campania.", "2005-12-14"),
+    ("campania:2017-03-31;10", "2017-03-31", "La presenta legge entra in vigore il giorno successivo alla sua pubblicazione sul Bollettino Ufficiale della "
+     "Regione Campania.", "2017-04-01"),
+    ("abruzzo:2004-08-11;25", "2004-08-27", "La presente legge entra in vigore il giorno succesivo a quello della sua pubblicazione nel Bollettino ufficiale "
+     "della Regione Abruzzo.", "2004-08-28")])
+def test_what_an_act_says_of_its_own_entry_into_force(key, pub, words, day):
+    assert in_force.day(act(LAW + key, "Sono abrogate le norme incompatibili.", words, pub=pub)) == day
+
+
+def test_a_regulation_may_call_itself_the_regulation():
+    words = "Il presente Regolamento è pubblicato sul Bollettino Ufficiale della Regione Campania ed entra in vigore il giorno 1° (primo) gennaio 2018."
+    assert in_force.day(act(REGULATION + "campania:2017-09-28;3", words, pub="2017-10-02")) == "2018-01-01"
+    words = "Il regolamento entra in vigore il giorno successivo alla sua pubblicazione nel Bollettino Ufficiale della Regione Umbria."
+    assert in_force.day(act(REGULATION + "umbria:2024-05-27;6", words, pub="2024-05-29")) == "2024-05-30"
+    # l.r. Lazio 13/2016, art. 17, speaks of a regulation to come
+    words = "Il regolamento entra in vigore il giorno successivo a quello della pubblicazione."
+    assert in_force.day(act(LAW + "lazio:2016-10-28;13", words, pub="2016-11-02")) == "2016-11-17"
+
+
+def test_an_act_that_says_nothing_comes_into_force_on_the_fifteenth_day_after_its_publication():
+    words = "Dall’articolo 171 non derivano entrate aggiuntive rispetto alla legislazione previgente all’entrata in vigore della presente legge."
+    assert in_force.day(act(LAW + "toscana:2014-11-10;65", words, pub="2014-11-12")) == "2014-11-27"
+
+
+@pytest.mark.parametrize("key, pub, texts, day", [
+    # the words that l.r. Calabria 52/2009 puts into another law, and those that l.r. Calabria 35/2009 had before
+    ("calabria:2009-12-28;52", "2009-12-29", ["Dopo l'articolo 4 della legge regionale 19 ottobre 2009, n. 31, è aggiunto il seguente articolo: «Art. 5 (Entrata in "
+     "vigore) La presente legge entra in vigore il giorno successivo a quello della sua pubblicazione nel Bollettino Ufficiale della Regione»."], "2010-01-13"),
+    ("calabria:2009-10-19;35", "2009-10-26", ["La presente legge entra in vigore il 1° luglio 2012. (Il comma precedentemente così recitava: « La presente legge "
+     "entra in vigore il novantesimo giorno successivo a quello della sua pubblicazione nel Bollettino Ufficiale della Regione»)."], "2012-07-01"),
+    # the statute that a law approves may have a day of its own (l.r. Sardegna 17/1982; the thirty days are made up)
+    ("sardegna:1982-08-27;17", "1982-09-03", ["La presente legge entra in vigore nel giorno della sua pubblicazione.",
+     "Il presente Statuto entra in vigore decorsi trenta giorni dalla data di pubblicazione nel Bollettino Ufficiale della Regione Sarda."], "1982-09-03"),
+    ("liguria:1997-09-04;36", "1997-09-17", ["Il provvedimento regionale di cui al comma 9 è, altresì, pubblicato, a cura della Regione, nel BURL, nonché inserito "
+     "nel relativo sito informatico regionale ed entra in vigore dalla data dell’ultima di tali pubblicazioni."], "1997-10-02"),
+    # some of its rules
+    ("piemonte:2013-03-25;3", "2013-03-28", ["Le disposizioni della presente legge concernenti il PTCM entrano in vigore dalla individuazione dell'area e dalla "
+     "istituzione dell'autorità della città metropolitana."], "2013-04-12")])
+def test_the_entry_into_force_of_something_else(key, pub, texts, day):
+    assert in_force.day(act(LAW + key, *texts, LAST, pub=pub)) == day
+
+
+@pytest.mark.parametrize("key, pub, text, heading", [
+    ("sardegna:2013-07-26;16", "2013-08-01", "La presente legge entra in vigore alla data di entrata in vigore della legge regionale statutaria elettorale.",
+     "Entrata in vigore"),
+    ("liguria:2006-12-07;41", "2006-12-13", "(Omissis)", "(Dichiarazione d'urgenza)."),
+    ("lazio:1998-02-19;7", "1998-03-10", "", "Dichiarazione d’urgenza"),
+    # the day of another law is not its own (made up)
+    ("sardegna:2013-07-26;99", "2013-08-01", "La presente legge entra in vigore alla data di entrata in vigore della legge regionale 12 novembre 2013, n. 1.", ""),
+    ("calabria:1984-08-08;18", "1984-08-17", "Le norme di cui alla presente legge entrano in vigore il primo giorno del mese successivo a quello della "
+     "pubblicazione della presente legge.", "")])
+def test_an_act_whose_own_words_are_not_held_or_not_read_counts_from_its_publication(key, pub, text, heading):
+    assert in_force.day(act(LAW + key, "Sono abrogate le norme incompatibili.", text, pub=pub, heading=heading)) == pub
+
+
+def test_an_act_without_a_text_at_the_source_counts_from_its_publication():
+    assert in_force.day(act(LAW + "toscana:1971-11-18;1", pub="1971-11-19")) == "1971-11-19"
+
+
+def test_an_act_is_not_in_force_before_its_publication():
+    words = "La presente legge entra in vigore il 1° gennaio 1999."  # made up
+    assert in_force.day(act(LAW + "lazio:1998-12-28;99", words, pub="1999-01-09")) == "1999-01-09"
+
+
+@pytest.mark.parametrize("key, fields, day", [
+    ("puglia:1993-12-15;25", {"note": "Pubblicata nel B.U.R. Puglia 27 dicembre 1993, n. 181."}, "1993-12-27"),
+    ("puglia:2006-08-01;23", {"note": "Pubblicata nel B.U.R.Puglia n. 99 suppl. del 3 agosto 2006"}, "2006-08-03"),
+    ("campania:1991-01-15;1", {"files": ["Testo come pubblicato nel Bollettino n. 4 del 28 gennaio 1991 PDF"]}, "1991-01-28"),
+    ("campania:2002-03-28;3", {"files": ["Testo vigente PDF", "Testo come pubblicato sul Bollettino n. 19 dell'8 aprile 2002 PDF"]}, "2002-04-08"),
+    ("toscana:1977-03-30;21", {"pub": "1977-04-8"}, "1977-04-08"),
+    ("toscana:1974-05-27;24", {"pub": ".197-46-05"}, None),
+    # slips of the sources: a day before the act, and one more than five months after it
+    ("toscana:2000-12-28;81", {"pub": "2000-01-05"}, None),
+    ("umbria:2023-10-16;13", {"pub": "2024-10-18"}, None),
+    ("campania:2013-07-30;8", {"note": "Avvertenze: la presente legge, pubblicata nel bollettino ufficiale n. 2 del 10 gennaio 2014, è stata abrogata "
+                                       "dall'articolo 159, comma 2, lettera i) della legge regionale 21 aprile 2020, n. 7"}, None),
+    ("emilia.romagna:2017-07-18;16", {}, None)])
+def test_the_day_of_publication(key, fields, day):
+    assert in_force.published(act(LAW + key, **fields)) == day
+
+
+def test_a_source_may_give_its_files_by_their_address_alone():
+    law = act(LAW + "trentino.alto.adige:1950-11-10;20", pub="1951-01-20")
+    law["files"] = ["https://www.regione.taa.it/ocmultibinary/download/5498/211288/13/e1ed45fa0db9e5958be7518eab28f381.pdf/file/LR_1950_20_st.pdf"]
+    assert in_force.published(law) == "1951-01-20"
+
+
+def test_an_act_whose_publication_is_not_known_has_no_day_of_its_own():
+    words = "La presente legge entra in vigore il giorno successivo a quello della pubblicazione sul Bollettino Ufficiale Telematico della Regione."
+    assert in_force.day(act(LAW + "emilia.romagna:2011-12-23;24", words)) is None
+    assert in_force.day(act(LAW + "emilia.romagna:2011-12-23;24", LAST)) is None
+
+
+def test_an_article_left_out_on_the_entry_into_force_of_a_plan_says_nothing_of_the_act():
+    text = act(LAW + "liguria:1997-09-04;36", "(Omissis)", pub="1997-09-17", heading="(Pubblicazione ed entrata in vigore del Piano urbanistico comunale)")
+    assert in_force.day(text) == "1997-10-02"
+
+
+def test_the_index_has_the_day_of_every_act_whose_day_is_known(monkeypatch, tmp_path):
+    def row(key, *texts, first=1, **fields):
+        record = act(LAW + key, *texts, **fields)
+        for i, article in enumerate(record["parts"][0]["articles"], first):
+            article.update(n=f"Art. {i}", e=f"art_{i}")
+        return {**record, "number": key.split(";")[1], "title": "T", "status": "live"}
+    words = "La presente legge entra in vigore il giorno successivo a quello della sua pubblicazione."
+    # the source gives l.r. Lazio 14/1999 on two pages, and the last article stands on the second (the clause is made up)
+    acts = [row("lazio:1999-08-06;14", "Disposizioni.", pub="1999-08-30"), row("lazio:1999-08-06;14", words, first=91, pub="1999-08-30"),
+            row("lazio:1994-07-05;30", "E' abrogata la legge regionale 15 marzo 1978, n. 6.", pub="1994-07-20"),
+            row("lazio:1994-07-05;99", "Disposizioni.")]
+    model = tmp_path / "lazio.jsonl.gz"
+    with gzip.open(model, "wt", encoding="utf-8") as f:
+        f.writelines(json.dumps(a) + "\n" for a in acts)
+    monkeypatch.setattr(RI.common, "models", lambda: [str(model)])
+    assert RI.build()["in_force"] == {LAW + "lazio:1999-08-06;14": "1999-08-31", LAW + "lazio:1994-07-05;30": "1994-08-04"}
