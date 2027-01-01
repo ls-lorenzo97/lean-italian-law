@@ -54,6 +54,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "state"))
 import common  # noqa: E402
+import in_force  # noqa: E402
 import region_index  # noqa: E402
 import region_refs  # noqa: E402
 import repealing_acts  # noqa: E402
@@ -106,6 +107,7 @@ _REPEAL = re.compile(r"abroga[tz]\w*\s*(?:,\s*|\.\s*(?=(?-i:d)))?(?:(?:l['’]\s
 # "Abrogata implicitamente dall'art. 8, l.r. 24 ottobre 1978, n. 19, che ha abrogato la l.r. 11/1975 ed esplicitamente dall'art. 1, l.r. ..."
 _WHOLLY = re.compile(r"\bed?\s+(?:in\s+seguito\s+)?(?:integral|total|intera|esplicita)mente\s+da(?:ll['’]|l\s+|lla\s+)", re.I)
 _DAY = re.compile(rf"\b(\d{{1,2}})[°º]?\s*({_MONTHS})\s*(\d{{4}})", re.I)
+_ITS_NUMBER, _NUMBER_OF = re.compile(r",?\s*n\.?\s*(\d+)"), re.compile(r"\bn\.?\s*(\d+)\s+del\s+$")  # "del 23 aprile 2008, n. 6", "n. 1 del 04 gennaio 2021"
 # The day from which the repeal holds, where the note gives it after the act: "n. 31, a decorrere dal 2 dicembre 1998" (Sardegna), "n. 19, dall'1
 # gennaio 2024" (Marche). It may be the day of what the repeal waits for: "a decorrere dalla data di entrata in vigore del regolamento ... n. 1 del 04
 # gennaio 2021" (Calabria)
@@ -170,7 +172,7 @@ def on_the_act(words: str) -> str:
     return words[:next(ends, None)]
 
 
-def days_after(words: str) -> list:
+def days_after(words: str, region) -> list:
     """The days that the words after "abrogata da" give for the repeal: _FROM in the sentence that names the act, _STATED in what follows."""
     clause = on_the_act(words)
     m = _FROM.search(clause)
@@ -178,7 +180,24 @@ def days_after(words: str) -> list:
     for m in _STATED.finditer(words):
         clause = _CLAUSE_END.split(words[m.end():], maxsplit=1)[0]
         found.append(next((d for d in _DAY.finditer(clause) if not m["at"] or re.search(r"\bd?al(?:l['’]\s*|\s+)$", clause[:d.start()], re.I)), None))
-    return [day for day in (common.date_it(*d.groups()) for d in found if d) if day]
+    return [day for day in (day_of(d, region) for d in found if d) if day]
+
+
+def day_of(d, region):
+    """A day that a note gives: of the calendar, or the one on which the act came into force that the note names by it ("dalla data di entrata in vigore
+    del regolamento regionale del 23 aprile 2008, n. 6")."""
+    day = common.date_it(*d.groups())
+    if not day:
+        return None
+    decree = region == "provincia.trento" and next((x for x in _TN_DECREE.finditer(d.string) if x.start(1) == d.start(1)), None)
+    n = _ITS_NUMBER.match(d.string, d.end()) or _NUMBER_OF.search(d.string[max(0, d.start() - 20):d.start()])
+    act = trento_decree(decree) if decree else n and (regulation_key(region, day, n[1]) or region_refs.REG["dn"].get((region, day, n[1])))
+    return came(act, day)
+
+
+def came(act, day):
+    """The day, or the one on which the act came into force where that is later: it repeals nothing before, whatever a note or a reading gives."""
+    return max(day, region_refs.REG["in_force"].get(act, day)) if act and day else day
 
 
 def together(note: str) -> set:
@@ -196,7 +215,14 @@ def law_note(key: str) -> str:
 
 
 def repealer(note: str, f=None):
-    """The act that repealed, from a regional note, or from a reading of the repealing act; None to let the state reading try."""
+    """The act that repealed, and the day from which the repeal counts: the one that the source or a reading gives, but not before the act came into
+    force, which is the day where they give none. None to let the state reading try."""
+    act = repealed_by(note, f)
+    return act and (act[0], came(*act[:2]), act[2])
+
+
+def repealed_by(note: str, f=None):
+    """The act that repealed, from a regional note, or from a reading of the repealing act, and the day. It is the date of the act where they give none."""
     read = f and repealing_acts.told(f, law_note)
     if read:
         return (*read, False)
@@ -204,7 +230,7 @@ def repealer(note: str, f=None):
         return None, None, False
     either = note.split(region_index.OR) if note else []
     if len(either) > 1:  # what two acts repealed at one place (region_index.left_out)
-        acts = {repealer(x) or (None, None, False) for x in either}
+        acts = {repealed_by(x) or (None, None, False) for x in either}
         return acts.pop() if len(acts) == 1 else (None, None, False)
     words = region_index.on_the_repeal(note or "")
     said = region_index.REPEALED_THIS.search(words)
@@ -226,10 +252,11 @@ def repealer(note: str, f=None):
         # "successivamente è nuovamente abrogato dalla l.r. 4/2013, ... lett. ì nonies, aggiunta dalla l.r. 23/2018" (Puglia): it was gone before
         put_in = not re.search(r"\bnuovamente\s+$", words[:m.start()], re.I) and _PUT_IN.search(on_the_act(after))
         later = put_in and named_after(note, m.end() + put_in.end(), 60)
-        came = max(act[1], later and later[1] or "")
-        days = (common.date_it(*d) for d in _DAY.findall(m.group(0)))
-        days = [d for d in (*days, *days_after(after)) if d and int(d[:4]) <= int(came[:4]) + 10]  # "7 aprile 1966, n. 2, a decorrere dall'8 aprile 1996"
-        act = (act[0], max([came, *days]), act[2])
+        by, day = later[:2] if later and (later[1] or "") > act[1] else act[:2]
+        region = NOTE_REGION.get(note)
+        days = [*(day_of(d, region) for d in _DAY.finditer(m.group(0))), *days_after(after, region)]
+        days = [d for d in days if d and day <= d and int(d[:4]) <= int(day[:4]) + 10]  # "7 aprile 1966, n. 2, a decorrere dall'8 aprile 1996"
+        act = (act[0], max([day if by == act[0] else came(by, day), *days]), act[2])
     if note in NOTE_REGION and not (act and act[0]):
         # the state reading takes any act that a note names: "Articolo così sostituito dall'art. 6 della l.r. 31 marzo 1971, n. 6" tells of no repeal
         said = [m.end() for m in _SAID.finditer(words) if not re.search(r"\bha(?:nno)?\s+(?:in\s+pari\s+tempo\s+)?$", words[:m.start()], re.I)]
@@ -238,7 +265,7 @@ def repealer(note: str, f=None):
         day = F.refs.IX["acts"][k].date if k else None
         if day and act and act[1] and act[1] != day and day in {common.date_it(*d) for d in _DAY.findall(after)}:
             k = None  # of several repeals the first counts, and its act is not held: "dapprima dall'art. 19, L.R. 27 aprile 1985, n. 21; ... ed infine dall'art. 12, L.R. 25 gennaio 1993, n. 5"
-        days = ([day] if k else []) + days_after(after)
+        days = ([day] if k else []) + days_after(after, NOTE_REGION[note])
         act = act if act and not k else (k, max(days, default=None), False)
     return (act[0], repealing_acts.of_the_law(f, *act[:2]), act[2]) if f and act and act[0] else act
 
@@ -360,23 +387,33 @@ def note_regions() -> dict:
 
 
 def note_dates() -> dict:
-    """(citing, article eId, comma eId) -> the latest date named in the notes on the comma and
-    its article: the day a later act may have written the words."""
+    """(citing, article eId, comma eId) -> the latest date that the notes on the comma and its article name, and the latest day on which an act named there
+    came into force: from then on words stand that a later act may have written."""
     out = {}
     for path in common.models():
         for line in gzip.open(path, "rt", encoding="utf-8"):
             a = json.loads(line)
             if str(a.get("text") or "").startswith(("original", "originale")):
                 ORIGINAL.add(a["key"])
+            region = region_index.region_of(a["key"])
             for p in a["parts"]:
                 for art in p["articles"]:
                     an = " ".join(art.get("notes") or [])
                     for c in art["c"]:
-                        ds = [common.date_it(*m.groups()) for m in _DATE.finditer(an + " " + " ".join(c.get("notes") or []))]
-                        ds = [d for d in ds if d]
+                        ds = [(common.date_it(*m.groups()), day_of(m, region)) for m in _DATE.finditer(an + " " + " ".join(c.get("notes") or []))]
+                        ds = [d for d in ds if d[0]]
                         if ds:
-                            out[(a["key"], art.get("e"), c.get("e"))] = max(ds)
+                            out[(a["key"], art.get("e"), c.get("e"))] = tuple(map(max, zip(*ds)))
     return out
+
+
+def written(f: dict, dates: dict) -> str:
+    """The day from which the citing words stand: the citing act came into force on it, or a later act that may have written them (note_dates). Where they
+    cite a state act it is the date of that act, as the repeal of a state act counts from a date too."""
+    citing = f["citing"]
+    date, day = dates.get((citing, f.get("art_e"), f.get("comma_e")), ("", ""))
+    made = F.refs.IX["acts"][citing].date
+    return max(came(citing, made), day) if f["target"] in region_refs.REG["acts"] else max(made, date)
 
 
 ORIGINAL = set()  # the laws the source gives in their original text only (filled by note_dates)
@@ -949,14 +986,11 @@ def main() -> None:
         OWN_BY_CITING.setdefault(c[0], []).append(c)
     print(state_redirects(region_refs.OUT), "state redirect clauses read beside the regional ones")
 
-    def words_date(f):
-        return max(F.refs.IX["acts"][f["citing"]].date, dates.get((f["citing"], f.get("art_e"), f.get("comma_e")), ""))
-
     # the readings of the state redirect clauses (data/state-cures.json) hold for regional references too:
     # a clause read as covering the laws in general covers a regional law's reference, one read as
     # covering some state acts' references does not; a clause nobody read keeps its scope (cure_scope).
     # The regional clauses read one by one (data/region-cures.json) are judged the same way
-    rows = F.run(F.refs.IX, region_refs.OUT, common.MODEL, load_reviews(), "R", words_date, GATED, "own repeal", status_tier,
+    rows = F.run(F.refs.IX, region_refs.OUT, common.MODEL, load_reviews(), "R", lambda f: written(f, dates), GATED, "own repeal", status_tier,
                  cure_scope, readings=F.load_vigenza(), cure_readings=load_cures())
     unread = expired.to_read()
     if unread:
@@ -965,6 +999,11 @@ def main() -> None:
     unread = repealing_acts.to_read(rows, law_note)
     if unread:
         print(f"texts whose repealing act no note names and nobody has read: {len(unread)}, in {sum(n for *_, n in unread)} published faults (data/region-repealing-acts.json)")
+        print(*(json.dumps(t, ensure_ascii=False) for t in unread), sep="\n")
+    unread = in_force.to_read(rows, region_refs.REG)
+    if unread:
+        print(f"acts whose words on the day from which they count no rule reads, and nobody has read: {len(unread)}, in {sum(n for *_, n in unread)} published faults "
+              "(data/region-in-force.json)")
         print(*(json.dumps(t, ensure_ascii=False) for t in unread), sep="\n")
 
 

@@ -426,6 +426,8 @@ def convert_file(path: str, today: str, listed: dict | None = None) -> dict:
         mismatch["urn_number"] = number
         number = hn
     pub = meta.find(f"{N}descrittori/{N}pubblicazione")
+    force = meta.find(f"{N}descrittori/{N}entratainvigore")
+    closing = [t for t in (act.text(el)[0] for el in doc.iter(N + "formulafinale")) if "vigore" in t or "urgente" in t]
     intest = doc.find(N + "intestazione")
     title = ""
     if intest is not None and intest.find(N + "titoloDoc") is not None:
@@ -490,8 +492,11 @@ def convert_file(path: str, today: str, listed: dict | None = None) -> dict:
     key = f"{kind}.umbria:{date};{number}"
     out = {"key": key, "issuer": issuer, "kind": kind, "date": date, "number": number,
            "title": title, "pub": ymd(pub.get("norm")) if pub is not None else None,
+           "in_force": ymd(force.get("norm")) if force is not None else None,
            "version": version, "status": status, "status_note": note,
            "source": BASE + "xml/" + os.path.basename(path), "parts": parts}
+    if closing:
+        out["closing"] = closing
     if notes:
         out["notes"] = notes
     if mismatch:

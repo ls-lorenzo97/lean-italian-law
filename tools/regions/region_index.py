@@ -11,6 +11,7 @@ data/model/regions/index.pkl:
   src[key]   the model file it comes from ("toscana")
   dn[(region, date, number)]   -> key
   yn[(region, year, number)]   -> [key, ...]
+  in_force[key]                -> the day on which the act came into force (in_force.py), where the source lets it be told
 
 The status comes from the source (a law repealed in full: "(Legge abrogata da ...)" on
 Demetra, "[Abrogata con ...]" and an empty body in the Tuscan files), not from the articles.
@@ -30,6 +31,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "state"))
 import common  # noqa: E402
 import index as stix  # noqa: E402  (tools/state/index.py)
 import cite  # noqa: E402  (tools/cite.py)
+import in_force  # noqa: E402
 import own_notes  # noqa: E402
 
 INDEX = os.path.join(common.MODEL, "index.pkl")
@@ -417,7 +419,11 @@ def regulations(keys) -> dict:
 
 
 def build() -> dict:
-    acts, src, short = {}, {}, defaultdict(set)
+    acts, src, short, days, unread = {}, {}, defaultdict(set), {}, {}
+
+    def take(key, record):
+        acts[key], days[key], unread[key] = act_of(record), in_force.day(record), in_force.unread(record)
+
     dn, yn = {}, defaultdict(list)
     seen, twice = set(), set()  # keys a source gives more than once
     for path in common.models():
@@ -436,13 +442,16 @@ def build() -> dict:
             if k in acts:
                 m = merged(first[k], a) if k in first else None
                 if m:
-                    first[k], acts[k] = m, act_of(m)
+                    first[k] = m
+                    take(k, m)
                 elif k in first and a.get("status") == "repealed" and first[k].get("status") != "repealed":
-                    first[k], acts[k] = a, act_of(a)  # two copies of one law, the newer saying it was repealed
+                    first[k] = a
+                    take(k, a)  # two copies of one law, the newer saying it was repealed
                 continue
             if k in twice:
                 first[k] = a
-            acts[k], src[k] = act_of(a), slug
+            take(k, a)
+            src[k] = slug
             for title in short_titles(a) if region_of(k) == "provincia.trento" else ():
                 short[title].add(k)
             r = region_of(k)
@@ -450,8 +459,9 @@ def build() -> dict:
                 continue  # regulations have an index apart: one can have the day and the number of a law
             dn[(r, a["date"], str(a["number"]))] = k
             yn[(r, a["date"][:4], str(a["number"]))].append(k)
+    read = {k: e["in_force"] for k, e in in_force.READ.items() if "in_force" in e}  # the model lacks some of these acts
     return {"acts": acts, "src": src, "dn": dn, "yn": dict(yn), **regulations(acts),
-            "short": {t: min(ks) for t, ks in short.items() if len(ks) == 1}}
+            "short": {t: min(ks) for t, ks in short.items() if len(ks) == 1}, "in_force": {**read, **days}, "unread": {k: words for k, words in unread.items() if words}}
 
 
 def load() -> dict:

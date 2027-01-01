@@ -38,6 +38,7 @@ def test_umbria_repealed_law(tmp_path):
     assert law["status"] == "repealed"
     assert "15 novembre 1999, n. 30" in law["status_note"]
     assert all(a.get("x") for a in _arts(law).values())
+    assert (law["pub"], law["in_force"]) == ("1972-03-10", "1972-03-25")
 
 
 def test_umbria_repealed_commi_keep_their_note(tmp_path):
@@ -49,6 +50,16 @@ def test_umbria_repealed_commi_keep_their_note(tmp_path):
     assert all(c["t"] == "" for c in gone)
     assert "25 luglio 2022, n. 12" in gone[0]["notes"][0]
     assert not art.get("x")
+
+
+def test_umbria_formula_at_the_end_of_a_law(tmp_path):
+    """It is no article; what it says on the entry into force is kept (the words are those of l.r. 8/2017)."""
+    page = _gz("umbria-lr2016-14.xml.gz").decode("iso-8859-15")
+    assert "closing" not in _umbria(tmp_path, "lr2016-14")
+    words = "La presente legge è dichiarata urgente ai sensi dell' articolo 38, comma 1 dello Statuto regionale ed entra in vigore il giorno successivo a quello della sua pubblicazione."
+    p = tmp_path / "lr.xml"
+    p.write_bytes(page.replace("<formulafinale>", f"<formulafinale>{words} ").encode("iso-8859-15"))
+    assert [t.startswith(words) for t in umbria.convert_file(str(p), "20261210")["closing"]] == [True]
 
 
 @pytest.mark.parametrize("declared, raw, read", [
@@ -101,6 +112,10 @@ def test_marche_repealed_law_has_no_text():
 
 
 # --- Provincia di Trento: Codice provinciale ------------------------------------------------
+
+def test_trento_publication_in_an_issue_with_a_bis():
+    assert trento.info_of("<td>Pubblicazione sul BUR n.o 14 bis del 30-03-2009</td> <td>Materia principale 1.8.1.</td>")["pub"] == "2009-03-30"  # l.p. 2/2009
+
 
 def test_trento_info_and_text():
     info = trento.info_of(_gz("trento-lp-2016-20-info.html.gz").decode())
