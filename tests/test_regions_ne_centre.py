@@ -3,6 +3,7 @@
 import gzip
 import json
 import os
+import re
 import shutil
 
 import pytest
@@ -26,10 +27,10 @@ def _arts(law: dict) -> dict:
 
 # --- Umbria: NIR multivigente XML ---------------------------------------------------------
 
-def _umbria(tmp_path, name):
+def _umbria(tmp_path, name, today="20261210"):
     p = tmp_path / f"{name}.xml"
     p.write_bytes(_gz(f"umbria-{name}.xml.gz"))
-    return finalize(umbria.convert_file(str(p), "20261210"))
+    return finalize(umbria.convert_file(str(p), today))
 
 
 def test_umbria_repealed_law(tmp_path):
@@ -50,6 +51,48 @@ def test_umbria_repealed_commi_keep_their_note(tmp_path):
     assert all(c["t"] == "" for c in gone)
     assert "25 luglio 2022, n. 12" in gone[0]["notes"][0]
     assert not art.get("x")
+
+
+def test_umbria_a_version_that_another_one_followed_is_left_out(tmp_path):
+    """The files mark every version that is no longer in force "abrogato", also one that was replaced. Art. 12 of l.r. 11/1979 was
+    replaced in 1997 and in 2003, and repealed in 2018; l.r. 20/1995 replaced three commi of art. 31 and added the last one."""
+    arts = [a for p in _umbria(tmp_path, "lr1979-11")["parts"] for a in p["articles"]]
+    twelve = [a for a in arts if a["d"] == [12, 0, 0, 0]]
+    assert [(a["e"], a["x"]) for a in twelve] == [("art12-t10", True)]
+    assert twelve[0]["notes"][0].endswith("Abrogazione da: Articolo 29 Comma 2 legge Regione Umbria 4 dicembre 2018, n. 10")
+    commi = next(a for a in arts if a["d"] == [31, 0, 0, 0])["c"]
+    assert [(c["e"], bool(c.get("x"))) for c in commi] == [(f"art31-com{n}", False) for n in range(1, 7)]
+
+
+def test_umbria_a_law_repealed_in_full_has_each_article_once(tmp_path):
+    """L.r. 16/1978 replaced art. 3 of l.r. 11/1976, l.r. 19/2013 repealed the law: the file holds both versions of the article."""
+    law = _umbria(tmp_path, "lr1976-11")
+    assert law["status"] == "repealed"
+    assert [(a["e"], a["x"]) for p in law["parts"] for a in p["articles"]] == [("art1", True), ("art2", True), ("art3", True)]
+
+
+def test_umbria_a_version_still_to_come_does_not_push_out_the_present_one(tmp_path):
+    """L.r. 11/1979 as it stood on 1 January 2000: the version of art. 12 that follows began on 5 June 2003."""
+    arts = [a for p in _umbria(tmp_path, "lr1979-11", "20000101")["parts"] for a in p["articles"]]
+    assert [(a["e"], a.get("x", False)) for a in arts if a["d"] == [12, 0, 0, 0]] == [("art12-t4", False)]
+
+
+def test_umbria_articles_brought_back_after_their_repeal_are_in_force(tmp_path):
+    """L.r. 30/1999 repealed artt. 1, 3, 4 and 5 of l.r. 19/1997 from 2 December 1999; l.r. 1/2000 brought them back from 27 January."""
+    arts = [a for p in _umbria(tmp_path, "lr1997-19")["parts"] for a in p["articles"]]
+    assert [(a["e"], bool(a.get("x"))) for a in arts] == [(f"art{n}", False) for n in range(1, len(arts) + 1)]
+
+
+def test_umbria_an_old_version_stays_where_the_heading_of_the_next_one_is_not_read(tmp_path):
+    """"[Art. 22 (3)", of l.r. 14/2018: without the version before it the law would have no art. 22."""
+    page = _gz("umbria-lr1997-19.xml.gz")
+    heading = re.compile(rb'(<articolo id="art3" iniziovigore="t3">\s*<num>)[^<]*')
+    assert len(heading.findall(page)) == 1
+    p = tmp_path / "lr.xml"
+    p.write_bytes(heading.sub(rb"\1[Art. 3", page))
+    law = finalize(umbria.convert_file(str(p), "20261210"))
+    assert [(a["e"], a["d"]) for a in law["parts"][0]["articles"]][:4] == [
+        ("art1", [1, 0, 0, 0]), ("art2", [2, 0, 0, 0]), ("art3-t2", [3, 0, 0, 0]), ("art3", None)]
 
 
 def test_umbria_formula_at_the_end_of_a_law(tmp_path):

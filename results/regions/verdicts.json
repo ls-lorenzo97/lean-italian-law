@@ -7,8 +7,8 @@
  ],
  "categories": {
   "cured:act-repealed": {
-   "population_rows": 4350,
-   "population_groups": 1239,
+   "population_rows": 4352,
+   "population_groups": 1241,
    "read": 20,
    "confirmed": 18,
    "wilson95_lower": 0.699,
@@ -218,8 +218,8 @@
    ]
   },
   "cured:article-repealed": {
-   "population_rows": 896,
-   "population_groups": 263,
+   "population_rows": 897,
+   "population_groups": 264,
    "read": 20,
    "confirmed": 19,
    "wilson95_lower": 0.764,
@@ -459,8 +459,8 @@
    ]
   },
   "fault:act-repealed": {
-   "population_rows": 12062,
-   "population_groups": 6084,
+   "population_rows": 12026,
+   "population_groups": 6060,
    "read": 40,
    "confirmed": 37,
    "wilson95_lower": 0.801,
@@ -948,8 +948,8 @@
    ]
   },
   "fault:article-repealed": {
-   "population_rows": 4202,
-   "population_groups": 2342,
+   "population_rows": 4199,
+   "population_groups": 2339,
    "read": 40,
    "confirmed": 37,
    "wilson95_lower": 0.801,
@@ -1377,8 +1377,8 @@
    ]
   },
   "fault:comma-repealed": {
-   "population_rows": 635,
-   "population_groups": 391,
+   "population_rows": 628,
+   "population_groups": 384,
    "read": 40,
    "confirmed": 40,
    "wilson95_lower": 0.912,
@@ -2189,12 +2189,19 @@
    ]
   },
   "own repeal:act-repealed": {
-   "population_rows": 1849,
-   "population_groups": 1561,
+   "population_rows": 1883,
+   "population_groups": 1588,
    "read": 20,
    "confirmed": 20,
    "wilson95_lower": 0.839,
    "rows": [
+    {
+     "key": "legge.regionale.emilia.romagna:2003-06-30;12|Art. 53|4.|legge.regionale.emilia.romagna:1998-07-27;25|[7, 0, 0, 0]||act-repealed",
+     "group": "legge.regionale.emilia.romagna:1998-07-27;25|[7, 0, 0, 0]|",
+     "id": "R029887",
+     "verdict": "confirmed",
+     "note": "Art. 55, comma 4, of the same law repeals article 7. A transitional rule: the old committee stays until the new one sits"
+    },
     {
      "key": "legge.regionale.basilicata:1998-02-02;8|Art. 12|4.|legge.regionale.basilicata:1993-07-01;30|||act-repealed",
      "group": "legge.regionale.basilicata:1993-07-01;30||",
@@ -2327,13 +2334,6 @@
      "id": "R038991",
      "verdict": "confirmed",
      "note": "an entry in a list of the citing law, whose annex A repeals it"
-    },
-    {
-     "key": "legge.regionale.lazio:2019-11-15;24|Art. 34|1.|legge.regionale.lazio:1997-11-24;42|[14, 0, 0, 0]||act-repealed",
-     "group": "legge.regionale.lazio:1997-11-24;42|[14, 0, 0, 0]|",
-     "id": "R045315",
-     "verdict": "confirmed",
-     "note": ""
     }
    ],
    "read_before": [
@@ -2388,6 +2388,12 @@
     {
      "key": "legge.regionale.lazio:2012-07-18;11|Art. 9|28.|legge.regionale.lazio:1985-01-02;2|||act-repealed",
      "id": "R024911",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
+     "key": "legge.regionale.lazio:2019-11-15;24|Art. 34|1.|legge.regionale.lazio:1997-11-24;42|[14, 0, 0, 0]||act-repealed",
+     "id": "R045315",
      "verdict": "confirmed",
      "note": ""
     },
@@ -2460,8 +2466,8 @@
    ]
   },
   "own repeal:article-repealed": {
-   "population_rows": 340,
-   "population_groups": 296,
+   "population_rows": 342,
+   "population_groups": 298,
    "read": 20,
    "confirmed": 20,
    "wilson95_lower": 0.839,
@@ -3872,8 +3878,8 @@
    ]
   },
   "repeal in doubt:act-repealed": {
-   "population_rows": 595,
-   "population_groups": 179,
+   "population_rows": 596,
+   "population_groups": 180,
    "read": 20,
    "confirmed": 20,
    "wilson95_lower": 0.839,
@@ -4408,8 +4414,8 @@
    ]
   },
   "spent:act-repealed": {
-   "population_rows": 6363,
-   "population_groups": 1787,
+   "population_rows": 6362,
+   "population_groups": 1786,
    "read": 40,
    "confirmed": 38,
    "wilson95_lower": 0.835,
