@@ -1,17 +1,21 @@
 """The day on which a regional act came into force.
 
 An act repeals nothing before it is in force itself, which is some days after its date: "La presente legge entra in vigore il giorno successivo a quello
-della sua pubblicazione nel Bollettino Ufficiale". A repeal counts from that day where neither a reading nor the note gives one
+della sua pubblicazione nel Bollettino Ufficiale". A repeal counts from that day, or from a later one that a reading or the note gives
 (region_findings.repealer; docs/regions.md).
 
-  day(act)        the day, or None where the source gives neither a day of the calendar nor a publication. act: its record in the model
+  day(act)        the day. act: its record in the model
                     a day of the calendar, or so many days after the publication, as the act says of itself; one that waits for the publication of
                     something else ("dopo la pubblicazione dell'esito positivo dell'esame di compatibilità") counts from its own, since it cannot be earlier
                     the fifteenth day after the publication, where its text says nothing (art. 10 of the preliminary provisions of the Civil Code)
                     the publication, where its words are not held or give no day: it cannot be in force before
+                    an act whose publication is not known counts as published on its date, since it was not published before
+  unread(act)     what the act says of its day that no rule reads and nobody has read, or None: for a reading in data/region-in-force.json
+  to_read(rows, index)  those of them from which published findings count (index: region_index.load())
   published(act)  the day of its publication, from the source's field, a note or the name of a file, or None
   READ            act -> its reading in data/region-in-force.json: a day that no rule tells, or the publication that the source does not give
 """
+import collections
 import datetime
 import json
 import os
@@ -32,7 +36,7 @@ _SOON = 45  # a slip of the year alone, where the day and the month come so soon
 
 _ENTERS = re.compile(r"\bentr(?:a|ano|erà|era['’]?|eranno)\s+in\s*vigore\b", re.I)
 _END = re.compile(r"\.\s+(?=(?-i:[A-ZÈ]))|;\s")
-_LAW = r"l[ae]\s+present[ea]\s+legge|(?<!\bdi\s)questa\s+legge|la\s+legge(?=\s+è\s+dichiarata\s+urgente)|il\s+presente\s+testo\s+unico"
+_LAW = r"l[ae]\s+present[ea]\s+legge|(?<!\bd[ai]\s)questa\s+legge|la\s+legge(?=\s+è\s+dichiarata\s+urgente)|il\s+presente\s+testo\s+unico"
 _OTHER = r"(?:[il]{2}\s+present[ei]|questo)\s+(?:regolamento|decreto|provvedimento|testo\s+unico|statuto)|il\s+regolamento"
 _RULES_OF = (r"le\s+(?:disposizioni|norme)\s+(?:di\s+cui\s+al|contenute\s+nel|previste\s+dal|recate\s+dal|del)(?:la\s+presente\s+legge|\s+presente\s+regolamento)(?=\s+entr)"
              r"|ess[ao](?=\s+(?:entr|(?:è|e['’])\s+dichiarat))")
@@ -49,8 +53,22 @@ _MANY = {"cinque": 5, "dieci": 10, "quindici": 15, "venti": 20, "trenta": 30, "q
 _COUNTED = re.compile(rf"\b(?:({'|'.join(_NTH)}|\d+)[°º]?\s+giorno|({'|'.join(_MANY)}|\d+)\s+giorni)\b", re.I)
 _DAY_AFTER = re.compile(r"\W*(?:a\s+(?:decorrere|partire)\s+)?(?:(?:il|nel|dal|in)\s+)?(?:primo\s+)?giorno\s+(?:immediatamente\s+)?"
                         r"(?:\w*c+es\w*|seguente|dopo)\b(?!.*\b(?:mese|anno)\b)|\W*dopo\s+la\b", re.I | re.S)  # "succesivo", "uccessivo"
+_THAT_DAY = re.compile(r"(?:\W|(?:a|decorrere|partire|far|data|con|decorrenza|contestualmente|il|lo|in|nel|nello|dal|dalla|dallo|al|alla|all|atto|giorno|momento"
+                       r"|stesso|stessa|medesimo|medesima|quello|di|del|della|dell|cui|è|avviene|sua|la|presente|legge|regolamento)\b)*", re.I)  # "il giorno della sua"
 _LEFT_OUT = re.compile(r"\W*(?:omissis\W*)?", re.I)
 _ON_IT = re.compile(r"\bdichiarazion\w+\s+(?:d['’]\s*|di\s+)urgenza\b|^\W*(?:urgenza|entrata\s+in\s+vigore)\W*$", re.I)
+
+# "questa legge si applica dal 1° gennaio 2016": it is in force before, and repeals nothing until then
+_AS_A_WHOLE = (r"(?:le\s+(?:disposizioni|norme)|gli\s+effetti|l['’]\s*efficacia(?:\s+delle\s+disposizioni)?)\s+"
+               r"(?:di\s+cui\s+al|contenute\s+(?:nel|in)|previste\s+dal|del|di)"
+               r"(?:la\s+presente\s+legge|\s+questa\s+legge|\s+(?:presente|questo)\s+(?:regolamento|decreto))")
+_APPLIES = {law: re.compile(rf"\b(?:{itself}|{_AS_A_WHOLE})\s+"
+                            r"(?:si\s+applica(?:no)?|trova(?:no)?\s+applicazione|ha(?:nno)?\s+(?:effetto|efficacia)|decorr(?:e|ono)|acquista(?:no)?\s+efficacia)\s+"
+                            r"(?:(?:a|con)\s+(?:decorrere|partire|far\s+(?:data|tempo)|decorrenza|effetto)\s+)?((?:dal|dopo|decors|al\s+momento|con\s+l)[^.;]*)", re.I)
+            for law, itself in ((True, _LAW), (False, _OTHER))}
+_SINCE_IN_FORCE = re.compile(r"dalla\s+(?:sua\s+)?data\s+(?:di|della\s+sua)\s+entrata\s+in\s+vigore"
+                             r"(?:\s+(?:dell[ao]\s+(?:stess|medesim)\w+|(?:della\s+presente|di\s+questa)\s+legge|(?:del\s+presente|di\s+questo)\s+(?:regolamento|decreto)))?"
+                             r"\s*(?:,|$)", re.I)
 
 
 def _days(day: str, n: int) -> str:
@@ -109,23 +127,52 @@ def _by_hand(act: dict):
     return read.get("in_force")
 
 
-def day(act: dict):
+def _after_publication(words: str):
+    """How many days after the publication, as the words say; None where they do not tell."""
+    before = words[:words.lower().find("pubblicazion")] if "pubblicazion" in words.lower() else ""
+    n = _COUNTED.search(before)
+    if n:
+        said = (n[1] or n[2]).lower()
+        return _NTH.get(said) or _MANY.get(said) or int(said)
+    return 1 if _DAY_AFTER.match(before) else 0 if before and _THAT_DAY.fullmatch(before) else None
+
+
+def day(act: dict) -> str:
     read = _by_hand(act)
     if read:
         return read
-    out = published(act)
+    out = published(act) or act["date"]
     words = _own_words(act)
     given = act.get("in_force") or ""
     if not words and act["date"] <= given <= _days(act["date"], _LATEST):
         return given
     if words is None:
-        return _days(out, 15) if out and any(a["c"] for p in act["parts"] for a in p["articles"]) else out
+        return _days(out, 15) if any(a["c"] for p in act["parts"] for a in p["articles"]) else out
     fixed = _CALENDAR.match(words)
     if fixed:
-        return max(_date(*fixed.groups()) or "", out or act["date"])
-    before = words[:words.lower().find("pubblicazion")] if "pubblicazion" in words.lower() else ""
-    n = _COUNTED.search(before)
-    if n and out:
-        said = (n[1] or n[2]).lower()
-        return _days(out, _NTH.get(said) or _MANY.get(said) or int(said))
-    return _days(out, 1) if out and _DAY_AFTER.match(before) else out
+        return max(_date(*fixed.groups()) or "", out)
+    return _days(out, _after_publication(words) or 0)
+
+
+def unread(act: dict):
+    """What an act says of the day from which it counts that no rule reads and nobody has read: its words on the entry into force, or on a later day from
+    which it applies as a whole. None where nothing is left to read."""
+    if "in_force" in READ.get(act["key"], ()):
+        return None
+    words = _own_words(act)
+    if words and not _CALENDAR.match(words) and _after_publication(words) is None:
+        return " ".join(words.split())
+    for text in (c.get("t") or "" for part in act["parts"] for a in part["articles"] for c in a["c"]):
+        m = _APPLIES[act["key"].startswith("legge")].search(text)
+        if m and not _QUOTED.search(text[max(0, m.start() - 80):m.start()]) and not _SINCE_IN_FORCE.match(m[1]):
+            fixed = re.search(_DATE, m[1], re.I)
+            if not fixed or (published(act) or act["date"]) <= (_date(*fixed.groups()) or "") != day(act):
+                return " ".join(m[0].split())
+    return None
+
+
+def to_read(rows, index: dict) -> list:
+    """[(act, its words, the number of published findings that count from its day)]"""
+    n = collections.Counter(f["repealer"] for f in rows if f["tier"] == "fault" and f["repealer"] in index["unread"]
+                            and f["repeal_date"] == index["in_force"].get(f["repealer"]))
+    return [(act, index["unread"][act], k) for act, k in sorted(n.items())]

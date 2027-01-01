@@ -16,6 +16,13 @@ import region_index as RI  # noqa: E402
 
 LAW, REGULATION = "legge.regionale.", "regolamento.regionale."
 LAST = "All’onere si provvede con lo stanziamento del bilancio."  # a last comma that says nothing of it
+LOADED = in_force.READ
+
+
+@pytest.fixture(autouse=True)
+def nothing_read_by_hand(monkeypatch):
+    """The acts of these tests are true ones, and some have a reading."""
+    monkeypatch.setattr(in_force, "READ", {})
 
 
 def act(key: str, *texts, pub="", note="", files=(), heading="") -> dict:
@@ -203,10 +210,12 @@ def test_a_source_may_give_its_files_by_their_address_alone():
     assert in_force.published(law) == "1951-01-20"
 
 
-def test_an_act_whose_publication_is_not_known_has_no_day_of_its_own():
+def test_an_act_whose_publication_is_not_known_counts_as_published_on_its_date():
+    """It was not published before."""
     words = "La presente legge entra in vigore il giorno successivo a quello della pubblicazione sul Bollettino Ufficiale Telematico della Regione."
-    assert in_force.day(act(LAW + "emilia.romagna:2011-12-23;24", words)) is None
-    assert in_force.day(act(LAW + "emilia.romagna:2011-12-23;24", LAST)) is None
+    assert in_force.day(act(LAW + "emilia.romagna:2011-12-23;24", words)) == "2011-12-24"
+    assert in_force.day(act(LAW + "emilia.romagna:2013-12-20;27", LAST)) == "2014-01-04"  # published on its date indeed (Bollettino ufficiale n. 382)
+    assert in_force.day(act(LAW + "emilia.romagna:2000-03-24;20")) == "2000-03-24"  # no text held
 
 
 def test_an_article_left_out_on_the_entry_into_force_of_a_plan_says_nothing_of_the_act():
@@ -214,7 +223,7 @@ def test_an_article_left_out_on_the_entry_into_force_of_a_plan_says_nothing_of_t
     assert in_force.day(text) == "1997-10-02"
 
 
-def test_the_index_has_the_day_of_every_act_whose_day_is_known(monkeypatch, tmp_path):
+def test_the_index_has_the_day_of_every_act_and_the_words_left_to_read(monkeypatch, tmp_path):
     def row(key, *texts, first=1, **fields):
         record = act(LAW + key, *texts, **fields)
         for i, article in enumerate(record["parts"][0]["articles"], first):
@@ -224,13 +233,16 @@ def test_the_index_has_the_day_of_every_act_whose_day_is_known(monkeypatch, tmp_
     # the source gives l.r. Lazio 14/1999 on two pages, and the last article stands on the second (the clause is made up)
     acts = [row("lazio:1999-08-06;14", "Disposizioni.", pub="1999-08-30"), row("lazio:1999-08-06;14", words, first=91, pub="1999-08-30"),
             row("lazio:1994-07-05;30", "E' abrogata la legge regionale 15 marzo 1978, n. 6.", pub="1994-07-20"),
-            row("lazio:1994-07-05;99", "Disposizioni.")]
+            row("lazio:1994-07-05;99", "Disposizioni."),
+            row("lazio:1999-08-06;11", "Le disposizioni della presente legge si applicano con l’entrata in vigore di entrambe le leggi.", pub="1999-08-30")]
     model = tmp_path / "lazio.jsonl.gz"
     with gzip.open(model, "wt", encoding="utf-8") as f:
         f.writelines(json.dumps(a) + "\n" for a in acts)
     monkeypatch.setattr(RI.common, "models", lambda: [str(model)])
-    monkeypatch.setattr(in_force, "READ", {})
-    assert RI.build()["in_force"] == {LAW + "lazio:1999-08-06;14": "1999-08-31", LAW + "lazio:1994-07-05;30": "1994-08-04"}
+    index = RI.build()
+    assert index["in_force"] == {LAW + "lazio:1999-08-06;14": "1999-08-31", LAW + "lazio:1994-07-05;30": "1994-08-04", LAW + "lazio:1994-07-05;99": "1994-07-20",
+                                 LAW + "lazio:1999-08-06;11": "1999-09-14"}
+    assert index["unread"] == {LAW + "lazio:1999-08-06;11": "Le disposizioni della presente legge si applicano con l’entrata in vigore di entrambe le leggi"}
 
 
 # --- the days read one by one (data/region-in-force.json) ---
@@ -259,7 +271,7 @@ def test_the_day_of_a_reading_goes_first(monkeypatch):
 def test_a_reading_may_give_the_publication_alone(monkeypatch):
     law = act(SARDEGNA, "La presente legge entra in vigore nel giorno della sua pubblicazione nel Bollettino ufficiale della Regione autonoma della Sardegna.")
     read_as(monkeypatch)
-    assert in_force.day(law) is None
+    assert in_force.day(law) == "2005-12-05"
     read_as(monkeypatch, {"act": SARDEGNA, "pub": "2005-12-09"})
     assert in_force.day(law) == "2005-12-09"
 
@@ -274,11 +286,75 @@ def test_the_shape_of_the_file():
     doc = json.load(open(in_force.DAYS, encoding="utf-8"))
     acts, day = [e["act"] for e in doc["acts"]], re.compile(r"\d{4}-\d\d-\d\d")
     assert len(doc["about"]) > 300 and doc["judged_by"] == "Claude (AI), not a person" and day.fullmatch(doc["read_on"])
-    assert acts == sorted(set(acts)) and set(in_force.READ) == set(acts) and len(acts) > 10
+    assert acts == sorted(set(acts)) and set(LOADED) == set(acts) and len(acts) > 10
     for e in doc["acts"]:
         assert set(e) <= {"act", "in_force", "pub", "clause", "words", "source", "why"} and ("in_force" in e) != ("pub" in e), e
-        assert re.fullmatch(r"(?:legge|regolamento)\.[a-z.]+:\d{4}-\d\d-\d\d;\d+", e["act"]), e
+        assert re.fullmatch(r"(?:(?:legge|regolamento)\.[a-z.]+:\d{4}-\d\d-\d\d;\d+|decreto\.presidente\.[a-z.]+:\d{4}-\d\d-\d\d;[-/\dLleg]+)", e["act"]), e
         assert e["act"].split(":")[1].split(";")[0] <= e.get("in_force", e.get("pub")) and day.fullmatch(e.get("in_force", e.get("pub"))), e
         # a day of publication comes from a page; a day in force from the act's own words, or from a page and a reason
         assert e["source"].startswith("https://") if "pub" in e or "clause" not in e else len(e["clause"]) == 2 and e["words"], e
         assert "pub" in e or len(e["why"]) > 30, e
+
+
+# --- words on the day that no rule reads: they are for someone to read (data/region-in-force.json) ---
+
+@pytest.mark.parametrize("key, pub, text, words", [
+    ("legge.regionale.sardegna:2014-01-09;2", "2014-01-16", "Le disposizioni della presente legge entrano in vigore dalla XV legislatura.", "dalla XV legislatura."),
+    ("legge.regionale.calabria:1984-08-08;18", "1984-08-17", "Le norme di cui alla presente legge entrano in vigore il primo giorno del mese successivo a quello "
+     "della pubblicazione della presente legge.", "il primo giorno del mese successivo a quello della pubblicazione della presente legge."),
+    # in force before, and without effect until then: its repeals wait too
+    ("legge.provinciale.provincia.trento:2015-12-09;18", "2015-12-09", "Salve le modificazioni apportate da questa legge all'articolo 26 della legge provinciale di "
+     "contabilità 1979, questa legge si applica dal 1° gennaio 2016, subordinatamente all'emanazione da parte dello Stato dei provvedimenti previsti dall'articolo 79, "
+     "comma 4 octies, dello Statuto speciale.", "questa legge si applica dal 1° gennaio 2016, subordinatamente all'emanazione da parte dello Stato dei provvedimenti "
+     "previsti dall'articolo 79, comma 4 octies, dello Statuto speciale"),
+    ("legge.regionale.umbria:1989-06-12;17", "1989-06-12", "Le disposizioni della presente legge si applicano a decorrere dal 1° gennaio 1990.",
+     "Le disposizioni della presente legge si applicano a decorrere dal 1° gennaio 1990"),
+    ("legge.regionale.lazio:1982-12-17;56", "1982-12-30", "Gli effetti della presente legge decorrono dal 1° gennaio 1983.",
+     "Gli effetti della presente legge decorrono dal 1° gennaio 1983"),
+    ("decreto.presidente.provincia.provincia.trento:2009-10-12;20-22/Leg", "2009-12-22", "Le disposizioni contenute in questo regolamento hanno effetto a decorrere dal "
+     "primo gennaio 2010. Dalla medesima data è abrogato il decreto del Presidente della Giunta provinciale 19 luglio 2000, n. 18-36/Leg.",
+     "Le disposizioni contenute in questo regolamento hanno effetto a decorrere dal primo gennaio 2010"),
+    ("legge.provinciale.provincia.trento:2002-08-01;11", "2002-08-13", "Fatto salvo quanto disposto dal comma 2, la presente legge trova applicazione al momento della "
+     "pubblicazione della deliberazione prevista dall'articolo 3, comma 5, nel Bollettino ufficiale della regione.", "la presente legge trova applicazione al momento della "
+     "pubblicazione della deliberazione prevista dall'articolo 3, comma 5, nel Bollettino ufficiale della regione")])
+def test_words_on_the_day_that_no_rule_reads(key, pub, text, words):
+    assert in_force.unread(act(key, text, LAST, pub=pub)) == words
+
+
+@pytest.mark.parametrize("key, pub, text", [
+    ("legge.regionale.toscana:2011-12-28;69", "2011-12-29", "La presente legge entra in vigore il giorno stesso della data di pubblicazione sul Bollettino ufficiale della "
+     "Regione Toscana."),
+    ("legge.regionale.lazio:2001-09-06;24", "2001-09-10", "La presente legge entra in vigore il giorno successivo a quello della sua pubblicazione sul Bollettino Ufficiale."),
+    ("legge.regionale.liguria:2016-12-27;33", "2016-12-30", "La presente legge regionale è dichiarata urgente ed entra in vigore il 1° gennaio 2017."),
+    ("legge.regionale.campania:2007-02-27;3", "2007-03-19", "La presente legge entra in vigore centottanta giorni dopo la sua pubblicazione."),
+    ("legge.regionale.toscana:2014-11-10;65", "2014-11-12", LAST),
+    ("legge.provinciale.provincia.trento:2015-08-04;15", "2015-08-11", "Le disposizioni di questa legge si applicano a decorrere dalla sua data di entrata in vigore, salvo "
+     "quanto diversamente disposto da quest'articolo o da altre disposizioni di questa legge."),
+    ("legge.provinciale.provincia.trento:2016-03-09;2", "2016-03-15", "Fatto salvo quanto diversamente disposto da questo articolo, questa legge si applica a decorrere dalla "
+     "data di entrata in vigore della medesima."),
+    # some of its rules, or those of another act
+    ("legge.provinciale.provincia.trento:2020-12-11;14", "2020-12-11", "Gli articoli 13 e 14 di questa legge relativi al canone di concessione si applicano alle predette "
+     "concessioni a decorrere dal 1° gennaio 2022."),
+    ("legge.regionale.marche:2024-03-28;7", "2024-04-04", "L'articolo 17 della l.r. 14/2003 come modificato da questa legge si applica a decorrere dalla dodicesima legislatura."),
+    ("legge.regionale.calabria:2023-05-24;22", "2023-05-24", "Il regolamento acquista efficacia decorsi novanta giorni dalla data di pubblicazione sul BURC."),
+    # it reaches back: nothing waits
+    ("legge.regionale.trentino.alto.adige:1979-11-23;5", "1979-12-04", "Le disposizioni contenute nella presente legge si applicano con decorrenza dal 1° maggio 1979.")])
+def test_words_that_leave_nothing_to_read(key, pub, text):
+    assert in_force.unread(act(key, text, LAST, pub=pub)) is None
+
+
+def test_an_act_with_a_reading_is_read(monkeypatch):
+    law = act(LAW + "sardegna:2014-01-09;2", "Le disposizioni della presente legge entrano in vigore dalla XV legislatura.", pub="2014-01-16")
+    read_as(monkeypatch)
+    assert in_force.unread(law)
+    read_as(monkeypatch, {"act": law["key"], "in_force": "2014-03-20"})
+    assert in_force.unread(law) is None
+
+
+def test_the_words_left_to_read():
+    """One line for each act that published findings count from: not where a note or a reading gives the repeal a day of its own."""
+    first, second = LAW + "sardegna:2014-01-09;2", LAW + "umbria:1989-06-12;17"
+    index = {"in_force": {first: "2014-01-16", second: "1989-06-27"}, "unread": {first: "dalla XV legislatura.", second: "si applicano a decorrere dal 1° gennaio 1990"}}
+    row = {"tier": "fault", "repealer": first, "repeal_date": "2014-01-16"}
+    rows = [row, row, {**row, "tier": "spent"}, {**row, "repealer": second, "repeal_date": "1990-01-01"}, {**row, "repealer": None, "repeal_date": None}]
+    assert in_force.to_read(rows, index) == [(first, "dalla XV legislatura.", 2)]

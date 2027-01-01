@@ -54,6 +54,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "state"))
 import common  # noqa: E402
+import in_force  # noqa: E402
 import region_index  # noqa: E402
 import region_refs  # noqa: E402
 import repealing_acts  # noqa: E402
@@ -195,9 +196,8 @@ def day_of(d, region):
 
 
 def came(act, day):
-    """The day on which an act came into force, where `day` is its date: it repeals nothing before. Another day, or one of an act that the index does not
-    date, stays as it is."""
-    return region_refs.REG["in_force"].get(act, day) if act and repealing_acts.date_of(act) == day else day
+    """The day, or the one on which the act came into force where that is later: it repeals nothing before, whatever a note or a reading gives."""
+    return max(day, region_refs.REG["in_force"].get(act, day)) if act and day else day
 
 
 def together(note: str) -> set:
@@ -215,8 +215,8 @@ def law_note(key: str) -> str:
 
 
 def repealer(note: str, f=None):
-    """The act that repealed, and the day that the source or a reading gives for the repeal, or else the one on which the act came into force; None to
-    let the state reading try."""
+    """The act that repealed, and the day from which the repeal counts: the one that the source or a reading gives, but not before the act came into
+    force, which is the day where they give none. None to let the state reading try."""
     act = repealed_by(note, f)
     return act and (act[0], came(*act[:2]), act[2])
 
@@ -256,7 +256,7 @@ def repealed_by(note: str, f=None):
         region = NOTE_REGION.get(note)
         days = [*(day_of(d, region) for d in _DAY.finditer(m.group(0))), *days_after(after, region)]
         days = [d for d in days if d and day <= d and int(d[:4]) <= int(day[:4]) + 10]  # "7 aprile 1966, n. 2, a decorrere dall'8 aprile 1996"
-        act = (act[0], max(days, default=day if by == act[0] else came(by, day)), act[2])
+        act = (act[0], max([day if by == act[0] else came(by, day), *days]), act[2])
     if note in NOTE_REGION and not (act and act[0]):
         # the state reading takes any act that a note names: "Articolo così sostituito dall'art. 6 della l.r. 31 marzo 1971, n. 6" tells of no repeal
         said = [m.end() for m in _SAID.finditer(words) if not re.search(r"\bha(?:nno)?\s+(?:in\s+pari\s+tempo\s+)?$", words[:m.start()], re.I)]
@@ -999,6 +999,11 @@ def main() -> None:
     unread = repealing_acts.to_read(rows, law_note)
     if unread:
         print(f"texts whose repealing act no note names and nobody has read: {len(unread)}, in {sum(n for *_, n in unread)} published faults (data/region-repealing-acts.json)")
+        print(*(json.dumps(t, ensure_ascii=False) for t in unread), sep="\n")
+    unread = in_force.to_read(rows, region_refs.REG)
+    if unread:
+        print(f"acts whose words on the day from which they count no rule reads, and nobody has read: {len(unread)}, in {sum(n for *_, n in unread)} published faults "
+              "(data/region-in-force.json)")
         print(*(json.dumps(t, ensure_ascii=False) for t in unread), sep="\n")
 
 

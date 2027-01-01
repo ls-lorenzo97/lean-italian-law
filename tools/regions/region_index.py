@@ -419,10 +419,10 @@ def regulations(keys) -> dict:
 
 
 def build() -> dict:
-    acts, src, short, days = {}, {}, defaultdict(set), {}
+    acts, src, short, days, unread = {}, {}, defaultdict(set), {}, {}
 
     def take(key, record):
-        acts[key], days[key] = act_of(record), in_force.day(record)
+        acts[key], days[key], unread[key] = act_of(record), in_force.day(record), in_force.unread(record)
 
     dn, yn = {}, defaultdict(list)
     seen, twice = set(), set()  # keys a source gives more than once
@@ -461,7 +461,7 @@ def build() -> dict:
             yn[(r, a["date"][:4], str(a["number"]))].append(k)
     read = {k: e["in_force"] for k, e in in_force.READ.items() if "in_force" in e}  # the model lacks some of these acts
     return {"acts": acts, "src": src, "dn": dn, "yn": dict(yn), **regulations(acts),
-            "short": {t: min(ks) for t, ks in short.items() if len(ks) == 1}, "in_force": {**read, **{k: day for k, day in days.items() if day}}}
+            "short": {t: min(ks) for t, ks in short.items() if len(ks) == 1}, "in_force": {**read, **days}, "unread": {k: words for k, words in unread.items() if words}}
 
 
 def load() -> dict:

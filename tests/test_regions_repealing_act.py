@@ -377,12 +377,15 @@ def test_a_repeal_counts_from_the_day_on_which_its_act_came_into_force(model, re
     assert model(region, act, in_force={act: in_force})(note) == (key(act), in_force, False)
 
 
-def test_the_day_that_a_note_gives_goes_before_the_one_on_which_the_act_came_into_force(model):
-    # l.r. Sardegna 14/1986: the act was published on that day, and its text does not say when it comes into force
-    act = "sardegna 1991-07-23 26"
-    read = model("sardegna", act, in_force={act: "1991-08-09"})
-    assert read("Legge abrogata dall'art. 30, comma 1, legge regionale 23 luglio 1991, n. 26, a decorrere dal 25 luglio 1991 (ai sensi dell'art. 30, comma 1, della "
-                "medesima legge).") == (key(act), "1991-07-25", False)
+@pytest.mark.parametrize("act, in_force, note, day", [
+    # l.r. Sardegna 35/1956
+    ("sardegna 1979-06-01 47", "1979-06-15", "Legge abrogata dall'art. 28, secondo comma e dall'art. 35, primo comma, legge regionale 1° giugno 1979, n. 47 a decorrere "
+                                             "dal 1° gennaio 1980.", "1980-01-01"),
+    # l.r. Sardegna 14/1986: on that day the act was published. It says "Con l'entrata in vigore della presente legge, sono abrogati", and not when that is
+    ("sardegna 1991-07-23 26", "1991-08-09", "Legge abrogata dall'art. 30, comma 1, legge regionale 23 luglio 1991, n. 26, a decorrere dal 25 luglio 1991 (ai sensi "
+                                             "dell'art. 30, comma 1, della medesima legge).", "1991-08-09")])
+def test_the_day_that_a_note_gives_counts_where_the_act_was_in_force(model, act, in_force, note, day):
+    assert model("sardegna", act, in_force={act: in_force})(note) == (key(act), day, False)
 
 
 def test_a_repeal_put_into_an_older_act_counts_from_the_entry_into_force_of_the_later_one(model):
@@ -391,11 +394,12 @@ def test_a_repeal_put_into_an_older_act_counts_from_the_entry_into_force_of_the_
     read = model("lazio", act, later, in_force={act: "2015-11-18", later: "2017-08-17"})
     assert read("(2) Legge abrogata dall'articolo 2, comma 9ter, della legge regionale 16 novembre 2015, n. 15, come inserito dall'articolo 17, comma 84 della legge "
                 "regionale 14 agosto 2017, n. 9") == (key(act), "2017-08-17", False)
-    # the day that the note gives for it goes first: l.r. Sardegna 2/2007, art. 25 (the day of the index is made up)
+    # nor does it count from a day before that one, whatever the note gives: l.r. Sardegna 2/2007, art. 25 (the second day of the later act is made up)
     act, later = "sardegna 2010-06-30 13", "sardegna 2018-08-02 30"
-    read = model("sardegna", act, later, in_force={act: "2010-07-03", later: "2018-08-24"})
-    assert read("Articolo abrogato dall’art. 16-ter, comma 7, legge regionale 30 giugno 2010, n. 13, come aggiunto dall’art. 15, comma 1, legge regionale 2 agosto 2018, "
-                "n. 30, a decorrere dal 10 agosto 2018 (ai sensi di quanto stabilito dall’art. 19, comma 1, della medesima legge).") == (key(act), "2018-08-10", False)
+    for day in ("2018-08-10", "2018-08-24"):
+        read = model("sardegna", act, later, in_force={act: "2010-07-03", later: day})
+        assert read("Articolo abrogato dall’art. 16-ter, comma 7, legge regionale 30 giugno 2010, n. 13, come aggiunto dall’art. 15, comma 1, legge regionale 2 agosto "
+                    "2018, n. 30, a decorrere dal 10 agosto 2018 (ai sensi di quanto stabilito dall’art. 19, comma 1, della medesima legge).") == (key(act), day, False)
 
 
 def test_an_older_act_named_after_the_repeal_does_not_hide_the_day_of_the_reading(model, readings):
@@ -714,14 +718,13 @@ def test_the_day_of_a_reading_is_the_one_from_which_the_repeal_took_effect(model
     assert model("puglia", law, act)("", on("puglia 1981-08-31 49", None, "act-repealed")) == (act, "2007-01-18", False)
 
 
-def test_a_reading_with_no_day_of_its_own_counts_from_the_entry_into_force_of_the_act(model, readings):
-    # l.r. Sardegna 33/1988, art. 8
+def test_a_reading_counts_from_the_entry_into_force_of_the_act_or_from_a_later_day_of_its_own(model, readings):
+    # l.r. Sardegna 33/1988, art. 8 (the days of the other two are made up)
     law, act = key("sardegna 1988-10-24 33"), key(EGOV[0])
-    readings({"law": law, "articles": [[8, 0]], "by": act, "clause": ["art_1", "com_0"], "words": "..."},
-             {"law": law, "articles": [[9, 0]], "by": act, "clause": ["art_1", "com_0"], "words": "...", "from": "1999-06-30"})  # made up
+    entry = {"law": law, "by": act, "clause": ["art_1", "com_0"], "words": "..."}
+    readings({**entry, "articles": [[8, 0]]}, {**entry, "articles": [[9, 0]], "from": "1999-06-30"}, {**entry, "articles": [[10, 0]], "from": "1998-12-01"})
     read = model("sardegna", law, EGOV, in_force={act: "1999-01-08"})
-    assert read("", on(law, 8)) == (act, "1999-01-08", False)
-    assert read("", on(law, 9)) == (act, "1999-06-30", False)
+    assert [read("", on(law, n)) for n in (8, 9, 10)] == [(act, "1999-01-08", False), (act, "1999-06-30", False), (act, "1999-01-08", False)]
 
 
 def test_a_note_on_an_article_that_tells_the_same_repeal_has_the_day_of_the_law(model, readings):
@@ -822,10 +825,11 @@ def test_the_words_of_a_reading_may_stand_in_any_row_with_the_id_of_its_clause(r
         assert RA.broken({act: {"texts": rows}}.get) == ([] if held else [{**entry, "words": words}])
 
 
-def test_the_run_prints_the_readings_that_fail_and_the_texts_left_to_read(model, readings, monkeypatch, capsys):
-    """region_findings.main with one fault: the steps that need the corpus are put aside."""
+def test_the_run_prints_the_readings_that_fail_and_what_is_left_to_read(model, readings, monkeypatch, capsys):
+    """region_findings.main with two faults: the steps that need the corpus are put aside."""
     law = key("sardegna 1988-10-24 33")
-    model("sardegna", law, EGOV)
+    model("sardegna", law, EGOV, in_force={key(EGOV[0]): "1999-01-08"})
+    RR.REG["unread"] = {key(EGOV[0]): "dalla XII legislatura"}  # made up
     fails = {"law": law, "articles": [[9, 0]], "by": key(EGOV[0]), "clause": ["art_1", "com_0"], "words": "L'articolo 9"}
     readings(fails)
     read, row = dict(RA.READ), {"tier": "fault", "result": "article-repealed", "target": law, "d": [9, 0, 0, 0], "target_comma": None, "repealer": None, "detail": "Abrogato."}
@@ -836,13 +840,15 @@ def test_the_run_prints_the_readings_that_fail_and_the_texts_left_to_read(model,
         monkeypatch.setattr(RF, step, lambda *a, gives=gives: gives)
     for module, name in ((RF, "REPEALS"), (RF.apart, "REPEALS"), (RF, "NOTE_REGION"), (RF.expired, "READ")):
         monkeypatch.setattr(module, name, {})  # set by main: put back after the test
-    monkeypatch.setattr(RF.F, "run", lambda *a, **kw: [row])
+    monkeypatch.setattr(RF.F, "run", lambda *a, **kw: [row, {**row, "repealer": key(EGOV[0]), "repeal_date": "1999-01-08"}])
     RF.main()
     out = capsys.readouterr().out.splitlines()
     assert out[0] == "readings of a repealing act whose words do not stand in its clause, not used: 1 (data/region-repealing-acts.json)"
     assert json.loads(out[1]) == fails
-    assert out[-2] == "texts whose repealing act no note names and nobody has read: 1, in 1 published faults (data/region-repealing-acts.json)"
-    assert json.loads(out[-1]) == [law, [9, 0], "Abrogato.", 1]
+    assert out[-4] == "texts whose repealing act no note names and nobody has read: 1, in 1 published faults (data/region-repealing-acts.json)"
+    assert json.loads(out[-3]) == [law, [9, 0], "Abrogato.", 1]
+    assert out[-2] == "acts whose words on the day from which they count no rule reads, and nobody has read: 1, in 1 published faults (data/region-in-force.json)"
+    assert json.loads(out[-1]) == [key(EGOV[0]), "dalla XII legislatura", 1]
 
 
 def test_an_article_with_a_second_number_is_not_the_one_with_the_first(readings):
