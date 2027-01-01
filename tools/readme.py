@@ -104,11 +104,11 @@ def gaps(regions, lang):
                 bits.append(f"from {first}" if E else f"dal {first}")
             elif last and last <= 2020:
                 bits.append(f"to {last}" if E else f"fino al {last}")
-            empty = [e.strip() for e in (g["empty"] or "").split(",") if e.strip()]
-            years = sum(int(e.split("-")[1]) - int(e.split("-")[0]) + 1 if "-" in e else 1 for e in empty)
-            if years >= 3:
-                joined = (" and " if E else " e ").join(empty)
-                bits.append(f"no laws in {joined}" if E else f"nessuna legge negli anni {joined}")
+            for years, least, en, it in ((g["empty"], 3, "no laws in", "nessuna legge negli anni"),
+                                         (g["textless"], 10, "no text for the laws of", "nessun testo per le leggi degli anni")):
+                runs = [e.strip() for e in (years or "").split(",") if e.strip()]
+                if sum(int(e.split("-")[1]) - int(e.split("-")[0]) + 1 if "-" in e else 1 for e in runs) >= least:
+                    bits.append(f"{en if E else it} {(' and ' if E else ' e ').join(runs)}")
         if bits:
             out.append(f"{g['name']} {', '.join(bits)}")
     if E:
@@ -306,7 +306,7 @@ def derived(D):
         cov = D["coverage"].get(d, {})
         X["regions"].append({"key": d, "name": region_report.NAMES.get(d, g), "all": rc.get(f"corpus:{g}:all", 0),
                              "text_laws": int(cov.get("with_text") or 0), "first": cov.get("first", ""),
-                             "last": cov.get("last", ""), "empty": cov.get("empty_years", ""),
+                             "last": cov.get("last", ""), "empty": cov.get("empty_years", ""), "textless": cov.get("textless_years", ""),
                              "live": rc.get(f"corpus:{g}:live", 0), "read": rc.get(f"corpus:{g}:checked", 0),
                              "faults": fault_by.get(d, 0), "text": text_by.get(d, 0), "apart": apart.get(d, 0)})
     X["regions"].sort(key=lambda g: (-g["faults"], g["name"]))
@@ -569,18 +569,21 @@ def page(D, X, lang):
     if E:
         L.append(f"For {orig_only} the source gives only the original text of each law, with no word on whether it is "
                  "still in force: their laws are read and what they cite is kept, but reported apart as \"status not "
-                 "given\", never in the headline. Lombardia's source is a catalogue of titles with no text. A law of any of "
-                 "these Regions still counts as the target of other laws' references where its status is known.\n")
-        L.append("What the later laws of these Regions repealed is read in their own words ([`results/regions/repeal-clauses.csv`]"
+                 "given\", never in the headline. Lombardia's catalogue says which laws are in force and has no text: their text "
+                 "is the original one that the Gazzetta Ufficiale printed, which a later law may have changed, so what it "
+                 "cites is reported apart too. A law of any of these Regions still counts as the target of other laws' "
+                 "references where its status is known.\n")
+        L.append("Where the source gives no status, what the Region's later laws repealed is read in their own words ([`results/regions/repeal-clauses.csv`]"
                  "(results/regions/repeal-clauses.csv)): {} whole acts, {} articles and {} commi. A reference to one of them is judged.\n".format(
                      *(N(x) for x in X["clauses"])))
     else:
         L.append(f"Per {orig_only} la fonte dà solo il testo originario di ogni legge, senza dire se è ancora in "
                  "vigore: le loro leggi sono lette e ciò che citano è conservato, ma riportato a parte come \"stato non "
-                 "indicato\", mai nel totale. La fonte della Lombardia è un catalogo dei titoli senza testo. Una legge "
-                 "di una di queste Regioni conta comunque come destinazione dei rinvii di altre leggi quando se ne "
-                 "conosce lo stato.\n")
-        L.append("Ciò che le leggi successive di queste Regioni hanno abrogato è letto nelle loro parole "
+                 "indicato\", mai nel totale. Il catalogo della Lombardia dice quali leggi sono in vigore e non ne ha il "
+                 "testo: il testo è quello originario stampato dalla Gazzetta Ufficiale, che una legge successiva può aver "
+                 "cambiato, e anche ciò che cita è riportato a parte. Una legge di una di queste Regioni conta comunque come "
+                 "destinazione dei rinvii di altre leggi quando se ne conosce lo stato.\n")
+        L.append("Dove la fonte non dà lo stato, ciò che le leggi successive della Regione hanno abrogato è letto nelle loro parole "
                  "([`results/regions/repeal-clauses.csv`](results/regions/repeal-clauses.csv)): {} atti interi, {} articoli e {} commi. "
                  "Un rinvio a uno di questi è giudicato.\n".format(*(N(x) for x in X["clauses"])))
     L.append(gaps(X["regions"], lang) + "\n")
@@ -824,7 +827,7 @@ def page(D, X, lang):
                  "ufficiali: [REPRODUCE.md](REPRODUCE.md) (in inglese).\n")
 
     # --- limits
-    orig = sum(1 for g in X["unread"] if g["key"] != "lombardia")
+    orig = len(X["unread"])
     found, named = (sum(D["citations"][c]["named in the texts read"][kind][k] for c in ("state", "regions") for kind in ("article", "act"))
                     for k in ("found", "named"))
     L.append("## Limits\n" if E else "## Limiti\n")
@@ -838,8 +841,8 @@ def page(D, X, lang):
               f"miss some of the others: they have {found} of {named} citations in pieces drawn at random and read by an AI. The references "
               "found are a floor, not a census.",
               "- A comma reference is judged only where the article's commi can be counted without doubt.",
-              f"- {NUM['en'][orig]} Regions and Provinces publish only original texts, and Lombardia's texts site "
-              "refused automated requests: their findings are reported apart.",
+              f"- {NUM['en'][orig]} Regions and Provinces are read in the original text of their laws, because their sources give no "
+              "other or their sites refuse automated requests: their findings are reported apart.",
               "- The regional sources have gaps, listed under Regional law: a law a source does not hold is not read, "
               "and a reference to it is not judged.",
               "- The \"spent\" tier and, in state law, the \"expired\" tier are rules on words, checked by sample: a "
@@ -865,8 +868,8 @@ def page(D, X, lang):
               f"altri sfuggono agli strumenti: in brani estratti a caso e letti da un'IA trovano {found} citazioni su {named}. I rinvii "
               "trovati sono un minimo, non un censimento.",
               "- Un rinvio a un comma è giudicato solo dove i commi dell'articolo si possono contare senza dubbi.",
-              f"- {NUM['it'][orig]} tra Regioni e Province pubblicano solo testi originari, e il sito dei testi della "
-              "Lombardia rifiuta le richieste automatiche: i loro risultati sono riportati a parte.",
+              f"- {NUM['it'][orig]} tra Regioni e Province sono lette nel testo originario delle leggi, perché la fonte non ne dà "
+              "altri o il sito rifiuta le richieste automatiche: i loro risultati sono riportati a parte.",
               "- Le fonti regionali hanno lacune, elencate sotto Le leggi regionali: una legge che la fonte non ha non "
               "è letta, e un rinvio a essa non è giudicato.",
               "- Il livello \"esauriti\" e, nelle leggi dello Stato, il livello \"scaduti\" sono regole sulle parole, "
@@ -1069,6 +1072,7 @@ python3 -I tools/state/report.py --write                     # the numbers in do
 
 ```sh
 python3 -I tools/regions/<region>.py fetch && ... convert    # each Region's source (docs/regions.md, Sources)
+python3 -I tools/regions/gu_regioni.py texts lombardia veneto  # the texts that these two sources lack, from the Gazzetta Ufficiale
 python3 -I tools/regions/region_index.py                     # one index of every regional act
 python3 -I tools/regions/own_repeals.py                      # what the later laws of the Regions with no status repealed
 python3 -I tools/regions/region_refs.py                      # read and judge every regional reference
@@ -1126,8 +1130,7 @@ def pictures(D, X):
         peak = max(X["by_year"], key=lambda y: sum(X["by_year"][y]))
         note = f"in {peak}" if E else f"nel {peak}"
         regs = [(g["name"], g["faults"] if g["read"] else None,
-                 ("original text only: reported apart" if E else "solo testo originario: riportati a parte")
-                 if g["key"] != "lombardia" else ("catalogue only" if E else "solo catalogo"))
+                 "original text only: reported apart" if E else "solo testo originario: riportati a parte")
                 for g in X["regions"]]
         regs.sort(key=lambda r: (r[1] is None, -(r[1] or 0), r[0]))
         rt = {"title": ("References to repealed or absent text, by Region" if E else

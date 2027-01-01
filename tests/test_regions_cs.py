@@ -994,6 +994,27 @@ def test_gu_reflow():
     assert all("pubblicata" not in c["t"] for c in arts[1]["c"])
 
 
+def test_gu_article_head_at_the_margin():
+    """Veneto l.r. 11/2000: a head that the Gazzetta printed at the margin, alone on its line after a full stop, is a head; the end of a
+    wrapped citation is not."""
+    blocks = gu_regioni.reflow("""
+                               Art. 8.
+                       Durata dei contributi
+  1. I contributi sono dati per qualunque tipo di spesa previsto
+dalla legge.
+Art. 9
+ Presentazione delle domande da parte delle piccole e medie imprese
+
+  1. Le domande sono presentate ai sensi dell'
+Art. 9
+e seguenti, secondo l'
+Art. 12.
+""")
+    _, arts = C.articles_from_blocks(blocks, heading_cls=("heading",))
+    assert [a["n"] for a in arts] == ["Art. 8.", "Art. 9"]
+    assert arts[0]["c"][0]["t"].endswith("previsto dalla legge.") and arts[1]["c"][0]["t"].endswith("secondo l' Art. 12.")
+
+
 def test_inline_notes_go_on_the_comma_and_the_article():
     pre, arts = C.articles_from_blocks(B(
         "[Articolo 3] (1)", "[Trasferimento di personale]", "[1. Nelle more del riordino.",
@@ -1455,6 +1476,52 @@ def test_gu_text_the_gu_omits_is_marked():
     p = gu_regioni.parse_stampa(_stampa("LEGGE REGIONALE 15 dicembre 1994, n. 94", "  Bilancio.\n",
                                         "------------\n   (Omissis).\n"))
     assert p["omitted"] == "testo omesso nella GU (Omissis)"
+    p = gu_regioni.parse_stampa(_stampa("LEGGE REGIONALE 24 dicembre 2008, n. 34", "  Legge finanziaria 2009.\n",
+                                        "       (Pubblicata nel 1\u00b0 Suppl. ord. al Bollettino Ufficiale\n della Regione n. 53)\n(Omissis). \n"))
+    assert p["omitted"] == "testo omesso nella GU (Omissis)" and not p["articles"]
+    p = gu_regioni.parse_stampa(_stampa("LEGGE REGIONALE 14 luglio 2009, n. 11", "  Testo unico.\n",
+                                        "         Parte di provvedimento in formato grafico\n"))
+    assert p["omitted"] == "testo solo in immagine nella GU" and not p["articles"]
+
+
+def test_the_articles_printed_again_after_a_law_are_not_of_it():
+    """A law of Lombardia that amends another is followed by the new text of the articles it amends (l.r. 33/1985, art. 2)."""
+    body = ("                               Art. 1.\n \n   1. All'art. 20 della legge regionale 26 novembre 1984, n. 59, e'\naggiunto un comma.\n"
+            "   La  presente  legge  regionale  e'  pubblicata  nel   bollettino\nufficiale della Regione.\n    Milano, 25 maggio 1989\n"
+            "                             GIOVENZANA\n"
+            "   (Approvata dal consiglio regionale nella seduta del 6 aprile 1989\ne vistata dal Commissario del Governo).\n"
+            "                              ---------\n"
+            "   Si riporta ai sensi e per gli effetti dell'art. 2, terzo comma,\ndella legge regionale 23 aprile 1985, n. 33, il nuovo testo.\n"
+            "                               Art. 20.\n                          Statuto consortile\n \n   1. I consorzi sono retti da uno statuto.\n")
+    p = gu_regioni.parse_stampa(_stampa("LEGGE REGIONALE 25 maggio 1989, n. 18", "  Modifiche.\n", body))
+    assert [a["d"][0] for a in p["articles"]] == [1]
+    for note in ("FORMIGONI Approvata con deliberazione del consiglio regionale n.\nVIII/275 del 5 dicembre 2006.",
+                 "(Approvato con deliberazione della giunta regionale n. VII/19129 del\n25 ottobre 2004)."):
+        later = body.replace("(Approvata dal consiglio regionale nella seduta del 6 aprile 1989\ne vistata dal Commissario del Governo).", note)
+        p = gu_regioni.parse_stampa(_stampa("LEGGE REGIONALE 14 dicembre 2006, n. 28", "  Modifiche.\n", later))
+        assert note in later and [a["d"][0] for a in p["articles"]] == [1]
+    # nor do those of an article that names an act approved so
+    p = gu_regioni.parse_stampa(_stampa("LEGGE REGIONALE 14 dicembre 2006, n. 28", "  Modifiche.\n", body.split("   La  presente")[0] +
+                                        "   2. Il piano e' approvato con deliberazione della giunta regionale n. 5.\n"
+                                        "                               Art. 2.\n \n   1. Testo.\n"))
+    assert [a["d"][0] for a in p["articles"]] == [1, 2]
+    # the new text has its own heading where the note does not come first, and it can stand under "Allegato"
+    for words in ("   Nuovo testo dell'art. 20 della legge regionale 26 novembre 1984,\nn. 59.\n",
+                  "                              Allegato\n   Si riporta il testo risultante dalle modifiche apportate NUOVO\nTESTO DELL'ARTICOLO 20.\n"):
+        p = gu_regioni.parse_stampa(_stampa("LEGGE REGIONALE 14 novembre 2008, n. 29", "  Modifiche.\n", body.split("   (Approvata")[0] + words +
+                                            "                               Art. 20.\n                          Statuto\n \n   1. Testo.\n"))
+        assert [a["d"][0] for a in p["articles"]] == [1] and len(p["parts"]) == 1
+    # the words at the head of a law do not end it
+    p = gu_regioni.parse_stampa(_stampa("LEGGE REGIONALE 25 maggio 1989, n. 18", "  Modifiche.\n",
+                                        "   Approvata dal consiglio regionale nella seduta del 6 aprile 1989.\n                               Art. 1.\n \n   1. Testo.\n"))
+    assert [a["d"][0] for a in p["articles"]] == [1]
+
+
+def test_an_act_that_the_gu_files_under_another_region_is_of_the_one_that_made_it():
+    acts = [{"emettitore": "REGIONE VENETO", "code": "095R0667"}, {"emettitore": "REGIONE LOMBARDIA", "code": "088R0020"},
+            {"emettitore": "REGIONE ABRUZZO", "code": "095R1109"}]
+    assert [a["code"] for a in gu_regioni.filed(acts, "lombardia")] == ["095R0667", "088R0020"]
+    assert [a["code"] for a in gu_regioni.filed(acts, "abruzzo")] == ["095R1109"]  # reported as not taken
 
 
 def test_gu_head_kinds_and_codes():

@@ -5,6 +5,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "regions"))
 
 import liguria  # noqa: E402
+import gu_regioni  # noqa: E402
 import lombardia  # noqa: E402
 import piemonte  # noqa: E402
 import veneto  # noqa: E402
@@ -196,6 +197,54 @@ def test_lombardia_rows():
     assert r["key"] == "regolamento.regionale.lombardia:2004-03-24;5" and r["status"] == "live"
 
 
+LOMBARDIA_ROW = {"ids": "lr002004032400005", "estremi": "Legge Regionale 24 marzo 2004 n. 5", "tipo_doc": "legger",
+                 "data_legge": "24/03/2004", "numero_legge": "5", "data_BURL": "26/03/2004", "numero_BURL": "",
+                 "titolo": "Modifiche", "link_testo_html": "http://h/x", "link_testo_xml": "http://h/y",
+                 "stato_legge": "vigente", "data_ultima_modifica": "04/11/2026"}
+
+
+def _gazzetta(date="2004-03-24", number="5", **more):
+    return {"key": f"legge.regionale.lombardia:{date};{number}", "issuer": "regione.lombardia", "kind": "legge.regionale", "date": date,
+            "number": number, "title": "Modifiche a leggi regionali", "pub": "2004-03-26", "version": date, "status": "",
+            "status_note": "testo originario (GU 3a Serie Speciale); stato di vigenza non noto da questa fonte",
+            "source": "https://www.gazzettaufficiale.it/a", "gu": {"date": "2004-08-07", "num": "31", "code": "004R0305"},
+            "parts": [{"articles": [{"e": "art_1", "n": "Art. 1.", "d": [1, 0, 0, 0], "h": "", "c": [{"n": "1.", "e": "com_1", "t": "Testo.", "r": []}]}]}], **more}
+
+
+def test_a_law_of_lombardia_has_the_status_of_the_catalogue_and_the_text_of_the_gazzetta():
+    law, = lombardia.convert_rows([LOMBARDIA_ROW])
+    a, = gu_regioni.with_texts([law], [_gazzetta()])
+    assert (a["key"], a["status"], a["title"], a["source"]) == (law["key"], "live", "Modifiche", "http://h/x")
+    assert a["parts"] == _gazzetta()["parts"] and a["gu"]["code"] == "004R0305" and "text_missing" not in a
+    assert a["text"].startswith("original")  # what the law says now is not known: its findings are reported apart
+
+
+def test_a_law_of_lombardia_that_the_gazzetta_prints_with_another_day_keeps_the_day_of_the_catalogue():
+    law, = lombardia.convert_rows([LOMBARDIA_ROW])
+    a, = gu_regioni.with_texts([law], [_gazzetta(date="2004-03-25")])
+    assert a["key"] == "legge.regionale.lombardia:2004-03-24;5" and a["parts"]
+
+
+def test_a_law_of_lombardia_that_the_gazzetta_leaves_out_has_no_text():
+    law, = lombardia.convert_rows([LOMBARDIA_ROW])
+    a, = gu_regioni.with_texts([law], [_gazzetta(parts=[], text_missing="testo omesso nella GU (Omissis)")])
+    assert a["parts"] == [] and a["text_missing"] == "testo omesso nella GU (Omissis)" and "text" not in a
+    b, = gu_regioni.with_texts([law], [])
+    assert b == law
+
+
+def test_a_text_that_the_region_itself_gives_is_kept():
+    law = {**lombardia.convert_rows([LOMBARDIA_ROW])[0], "parts": [{"articles": [{"e": "a1", "n": "Art. 1", "d": [1, 0, 0, 0], "c": [{"n": "1.", "t": "Del BUR."}]}]}]}
+    assert gu_regioni.with_texts([law], [_gazzetta()]) == [law]
+
+
+def test_an_act_of_lombardia_that_only_the_gazzetta_has_is_read_with_no_status():
+    law, = lombardia.convert_rows([LOMBARDIA_ROW])
+    other = _gazzetta(date="2004-12-01", number="31")
+    a, b = gu_regioni.with_texts([law], [other])
+    assert a == law and b["status"] == "" and b["parts"] and b["text"].startswith("original")
+
+
 VENETO_2004 = """<h3>Bur n. 135 del 31 dicembre 2004</h3><h2 class='cust-dettaglio-tipo-atto'>LEGGE REGIONALE &nbsp;n. 38&nbsp;del 28 dicembre 2004</h2>
 <h3 class='cust-dettaglio-titolo-atto'>Titolo.</h3>
 <p class='cust-dettaglio-articoli'><div align='center'>Art. 1</div><br><div align='center'>Modifica dell'articolo 1</div><br>1. L'articolo 1 &egrave; sostituito dal seguente:
@@ -268,3 +317,53 @@ def test_gu_catalogue(tmp_path):
     have = [{"kind": "legge.regionale", "date": "1990-03-06", "number": "7", "key": "x"}]
     acts, added, prov = gu_catalog.merge_missing(have, "veneto", str(p))
     assert added == 1 and acts[-1]["key"] == "regolamento.regionale.veneto:1990-02-01;2" and prov["sha256"]
+
+
+def test_the_texts_are_written_into_the_model_of_the_region(tmp_path, monkeypatch, capsys):
+    import argparse
+    import gzip
+    import json
+    law, = lombardia.convert_rows([LOMBARDIA_ROW])
+    path = tmp_path / "data" / "model" / "regions" / "lombardia.jsonl.gz"
+    path.parent.mkdir(parents=True)
+    with gzip.open(path, "wt", encoding="utf-8") as f:
+        f.write(json.dumps(law) + "\n")
+    sources = tmp_path / "data" / "sources-regions.json"
+    sources.write_text('{"lombardia": {}}')
+
+    def convert_region(region, out=None, kinds=None, write=True):
+        gu_regioni.C.write_model(region, [_gazzetta()], out)
+        return [], [{"code": "x", "problem": "errata, not an act"}], {}
+    monkeypatch.setattr(gu_regioni, "convert_region", convert_region)
+    monkeypatch.setattr(gu_regioni.C, "ROOT", str(tmp_path))
+    gu_regioni.texts(argparse.Namespace(regions=["lombardia"]))
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        a, = [json.loads(line) for line in f]
+    assert a["status"] == "live" and a["parts"][0]["articles"][0]["c"][0]["t"] == "Testo."
+    assert "1 acts, 1 now with the text of the Gazzetta, 0 that only the Gazzetta has" in capsys.readouterr().out
+    assert json.loads(sources.read_text())["lombardia"]["gu_texts"]["acts"] == 1
+
+
+def test_only_the_texts_that_the_model_lacks_are_asked_for():
+    law, = lombardia.convert_rows([LOMBARDIA_ROW])
+    read = {**law, "number": "6", "parts": _gazzetta()["parts"]}
+    entries = [{"code": "a", "head": "LEGGE REGIONALE 25 marzo 2004 , n. 5"}, {"code": "b", "head": "LEGGE REGIONALE 24 marzo 2004 , n. 6"},
+               {"code": "c", "head": "REGOLAMENTO REGIONALE 24 marzo 2004 , n. 5"}, {"code": "d", "head": "ERRATA-CORRIGE"}]
+    assert [e["code"] for e in gu_regioni.lacking(entries, [law, read])] == ["a"]
+
+
+def test_gu_texts_are_told_in_the_list_of_sources(tmp_path):
+    """data/sources-regions.json says what was read from the Gazzetta, and keeps what it said of the Region's own source."""
+    import hashlib
+    import json
+    a, b, out = tmp_path / "a.html", tmp_path / "b.html", tmp_path / "sources.json"
+    a.write_bytes(b"uno")
+    b.write_bytes(b"quattro")
+    out.write_text(json.dumps({"lombardia": {"region": "lombardia", "acts": 3}, "molise": {"region": "molise"}}))
+    gu_regioni.tell_sources("lombardia", [str(b), str(a)], 1, str(out))
+    got = json.loads(out.read_text())
+    assert got["molise"] == {"region": "molise"} and got["lombardia"]["acts"] == 3
+    t = got["lombardia"]["gu_texts"]
+    both = sorted(hashlib.sha256(x).hexdigest() for x in (b"uno", b"quattro"))
+    assert (t["acts"], t["pages"]["count"], t["pages"]["bytes"]) == (1, 2, 10) and t["site"] == "https://www.gazzettaufficiale.it"
+    assert t["pages"]["sha256_of_sorted_sha256"] == hashlib.sha256("\n".join(both).encode()).hexdigest()

@@ -127,9 +127,19 @@ def commi_read(art: dict) -> list:
     return out
 
 
+STATE_PARSED = T.parsed
+
+
+def parsed(line: str) -> dict:
+    """The act of a line of the model. One whose words come from the Gazzetta Ufficiale is left out: it prints them for information, and its slips
+    ("UPB 7 febbraio 0 marzo 6" for the budget item 7.2.0.3.6) need not be the law's."""
+    act = STATE_PARSED(line)
+    return {} if act.get("gu") else act
+
+
 def setup() -> None:
     region_refs.setup()
-    T.IX = region_refs.R.IX
+    T.IX, T.parsed = region_refs.R.IX, parsed
     T.done_by, T.species, T.listed, T.strip_brackets, T.commi_read = done_by, species, listed, strip_brackets, commi_read
 
 

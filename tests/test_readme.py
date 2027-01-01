@@ -202,6 +202,7 @@ def test_the_front_page_says_how_to_ask_who_cites_a_provision():
                 assert line.endswith(f"| {readme.n(rows, lang)} |"), (lang, file)
     assert "tools/citations.py" in readme.outputs()["REPRODUCE.md"]
     assert "tools/recall.py --draw 270" in readme.outputs()["REPRODUCE.md"]
+    assert "tools/regions/gu_regioni.py texts lombardia veneto" in readme.outputs()["REPRODUCE.md"]
 
 
 def test_texts_older_than_the_tax_codes_are_said_to_be():
@@ -238,3 +239,26 @@ def test_the_regional_section_says_where_later_laws_tell_of_a_repeal():
         said = next(p for p in section.split("\n") if "results/regions/repeal-clauses.csv" in p)
         assert all(readme.n(x, lang) in said for x in (laws, articles, commi)), lang
         assert readme.n(len(rows), lang) in next(ln for ln in text.splitlines() if ln.startswith("| [`results/regions/repeal-clauses.csv`]"))
+
+
+def test_the_gaps_name_the_years_whose_laws_have_no_text():
+    g = {"name": "Lombardia", "text_laws": 800, "first": "1971", "last": "2026", "empty": "", "textless": "1971-1986, 2012-2023"}
+    short = {**g, "name": "Umbria", "textless": "1971"}  # a year or two of laws all repealed say nothing of the source
+    assert readme.gaps([g, short], "en").endswith(": Lombardia no text for the laws of 1971-1986 and 2012-2023.")
+    assert readme.gaps([g, short], "it").endswith(": Lombardia nessun testo per le leggi degli anni 1971-1986 e 2012-2023.")
+
+
+def test_the_regions_read_in_an_original_text_are_told_apart():
+    """Of Lombardia the source says which laws are in force, of the others not even that: the front page says each."""
+    D = readme.load()
+    X = readme.derived(D)
+    known = {"en": "Lombardia's catalogue says which laws are in force", "it": "Il catalogo della Lombardia dice quali leggi sono in vigore"}
+    gone = {"en": "a catalogue of titles with no text", "it": "un catalogo dei titoli senza testo"}
+    many = {"en": "Eight Regions and Provinces", "it": "Otto tra Regioni e Province"}
+    for lang in ("en", "it"):
+        text = readme.page(D, X, lang)
+        assert known[lang] in text and gone[lang] not in text
+        assert f"- {many[lang]}" in text
+        none = text.split(known[lang])[0].rsplit("\n", 1)[1]
+        assert "Lombardia" not in none and "Veneto" in none
+    assert not [a for a, t in readme.outputs().items() if a.startswith("assets/") and re.search("catalogue only|solo catalogo", t)]

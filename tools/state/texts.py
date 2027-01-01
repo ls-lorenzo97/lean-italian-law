@@ -286,13 +286,18 @@ def commi_read(art: dict) -> list:
     return [(c, c.get("t") or "") for c in art.get("c", []) if not c.get("note") and not c.get("x")]
 
 
+def parsed(line: str) -> dict:
+    """The act of a line of the model, with what other sources say of it (the regional tools put their own in its place)."""
+    return putoff.marked(json.loads(line))
+
+
 def process(job) -> tuple:
     path, out = job
     win = os.path.basename(path)[:-len(".jsonl.gz")]
     stats = {}
     with gzip.open(path, "rt", encoding="utf-8") as f, gzip.open(out + ".tmp", "wt", encoding="utf-8") as o:
         for line in f:
-            act = putoff.marked(json.loads(line))
+            act = parsed(line)
             key = act.get("key")
             a = IX["acts"].get(key) if key else None
             if a is None or a.status not in ("live", "repeal-listed") or IX.get("src", {}).get(key, win) != win:

@@ -407436,6 +407436,18 @@
     "at": "2026-12-10T10:27:20+00:00",
     "url": "https://normelombardia.consiglio.regione.lombardia.it/normelombardia/accessibile/xmain_xml.aspx?view=showdoc&iddoc=lr002019061800011"
    }
+  },
+  "gu_texts": {
+   "site": "https://www.gazzettaufficiale.it",
+   "acts": 969,
+   "rule": "the text that the GU 3a Serie Speciale printed, for the acts that the Region's own source gives with none",
+   "pages": {
+    "count": 1095,
+    "bytes": 22707786,
+    "sha256_of_sorted_sha256": "e697a7716a94f59d5926c747c47f3e99a7b7c4299cea5ec15b6c1b1b3ec2342b",
+    "first": "2027-01-01T03:50:36+00:00",
+    "last": "2027-01-01T04:35:32+00:00"
+   }
   }
  },
  "marche": {
@@ -638331,6 +638343,18 @@
   "method": "BUR search by year and type + act page (page by page, 1 request/s); original texts",
   "region": "veneto",
   "without_key": 0,
-  "without_text": 0
+  "without_text": 0,
+  "gu_texts": {
+   "site": "https://www.gazzettaufficiale.it",
+   "acts": 700,
+   "rule": "the text that the GU 3a Serie Speciale printed, for the acts that the Region's own source gives with none",
+   "pages": {
+    "count": 796,
+    "bytes": 13636290,
+    "sha256_of_sorted_sha256": "b0233d4606cc140398b70083aadb50053fbcad2c387a4aa2c33bdcb66dd2f0f0",
+    "first": "2027-01-01T04:22:31+00:00",
+    "last": "2027-01-01T04:45:44+00:00"
+   }
+  }
  }
 }

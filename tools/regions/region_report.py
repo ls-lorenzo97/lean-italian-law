@@ -94,15 +94,15 @@ def block() -> str:
     cov = coverage_rows()
     if cov:
         out.append("")
-        out.append("| Region | Laws held | With text | First year | Last year | Years in between with no law | Numbers missing |")
-        out.append("|---|--:|--:|--:|--:|---|--:|")
+        out.append("| Region | Laws held | With text | First year | Last year | Years in between with no law | Years of laws without text | Numbers missing |")
+        out.append("|---|--:|--:|--:|--:|---|---|--:|")
         for r in sorted(cov, key=lambda r: NAMES.get(r["region"].replace(".", "-"), r["region"])):
             out.append(f"| {NAMES.get(r['region'].replace('.', '-'), r['region'])} | {fmt(int(r['laws']))} | "
-                       f"{fmt(int(r['with_text']))} | {r['first']} | {r['last']} | {r['empty_years']} | "
+                       f"{fmt(int(r['with_text']))} | {r['first']} | {r['last']} | {r['empty_years']} | {r['textless_years']} | "
                        f"{fmt(int(r['missing_numbers']))} |")
         out.append("")
         out.append("What each source holds, counted on its laws (regulations and decrees are numbered apart): the first "
-                   "and the last year with a law, the years in between with none, and the numbers missing below the "
+                   "and the last year with a law, the years in between with none, those whose laws are all without text, and the numbers missing below the "
                    "highest one of each year that is there. A law that is not held is not read, and a reference to it "
                    "is not judged.")
     out.append("")
