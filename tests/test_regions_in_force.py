@@ -2,6 +2,7 @@
 import gzip
 import json
 import os
+import re
 import sys
 
 import pytest
@@ -135,7 +136,9 @@ def test_an_act_that_says_nothing_comes_into_force_on_the_fifteenth_day_after_it
      "nel relativo sito informatico regionale ed entra in vigore dalla data dell’ultima di tali pubblicazioni."], "1997-10-02"),
     # some of its rules
     ("piemonte:2013-03-25;3", "2013-03-28", ["Le disposizioni della presente legge concernenti il PTCM entrano in vigore dalla individuazione dell'area e dalla "
-     "istituzione dell'autorità della città metropolitana."], "2013-04-12")])
+     "istituzione dell'autorità della città metropolitana."], "2013-04-12"),
+    ("piemonte:2001-12-19;10", "2002-01-02", ["I capi II, III e IV di questa legge entrano in vigore con l'entrata in vigore dei relativi regolamenti di esecuzione."],
+     "2002-01-17")])  # l.p. Trento 10/2001, art. 26
 def test_the_entry_into_force_of_something_else(key, pub, texts, day):
     assert in_force.day(act(LAW + key, *texts, LAST, pub=pub)) == day
 
@@ -226,4 +229,56 @@ def test_the_index_has_the_day_of_every_act_whose_day_is_known(monkeypatch, tmp_
     with gzip.open(model, "wt", encoding="utf-8") as f:
         f.writelines(json.dumps(a) + "\n" for a in acts)
     monkeypatch.setattr(RI.common, "models", lambda: [str(model)])
+    monkeypatch.setattr(in_force, "READ", {})
     assert RI.build()["in_force"] == {LAW + "lazio:1999-08-06;14": "1999-08-31", LAW + "lazio:1994-07-05;30": "1994-08-04"}
+
+
+# --- the days read one by one (data/region-in-force.json) ---
+
+LIGURIA, SARDEGNA = LAW + "liguria:2017-05-11;9", LAW + "sardegna:2005-12-05;20"
+
+
+def read_as(monkeypatch, *entries):
+    monkeypatch.setattr(in_force, "READ", {e["act"]: e for e in entries})
+
+
+def test_the_day_of_a_reading_goes_first(monkeypatch):
+    law = act(LIGURIA, "Sono abrogate le norme incompatibili.", "L’efficacia delle disposizioni contenute nella presente legge decorre dal sessantesimo giorno successivo alla sua "
+              "pubblicazione nel Bollettino Ufficiale della Regione.", pub="2017-05-17")
+    law["parts"][0]["articles"][1].update(e="art21", c=[{"e": "art21-cla1", "t": law["parts"][0]["articles"][1]["c"][0]["t"]}])
+    entry = {"act": LIGURIA, "in_force": "2017-07-16", "clause": ["art21", "art21-cla1"], "words": "decorre dal sessantesimo giorno successivo alla sua pubblicazione"}
+    read_as(monkeypatch)
+    assert in_force.day(law) == "2017-06-01"
+    read_as(monkeypatch, entry)
+    assert in_force.day(law) == "2017-07-16"
+    read_as(monkeypatch, {**entry, "words": "decorre dal novantesimo giorno"})  # the source has changed the clause, or it was misread
+    with pytest.raises(ValueError, match="liguria:2017-05-11;9"):
+        in_force.day(law)
+
+
+def test_a_reading_may_give_the_publication_alone(monkeypatch):
+    law = act(SARDEGNA, "La presente legge entra in vigore nel giorno della sua pubblicazione nel Bollettino ufficiale della Regione autonoma della Sardegna.")
+    read_as(monkeypatch)
+    assert in_force.day(law) is None
+    read_as(monkeypatch, {"act": SARDEGNA, "pub": "2005-12-09"})
+    assert in_force.day(law) == "2005-12-09"
+
+
+def test_the_index_has_the_days_read_for_the_acts_that_the_model_lacks(monkeypatch):
+    monkeypatch.setattr(RI.common, "models", lambda: [])
+    read_as(monkeypatch, {"act": LAW + "toscana:2016-12-20;86", "in_force": "2017-01-12"}, {"act": SARDEGNA, "pub": "2005-12-09"})
+    assert RI.build()["in_force"] == {LAW + "toscana:2016-12-20;86": "2017-01-12"}
+
+
+def test_the_shape_of_the_file():
+    doc = json.load(open(in_force.DAYS, encoding="utf-8"))
+    acts, day = [e["act"] for e in doc["acts"]], re.compile(r"\d{4}-\d\d-\d\d")
+    assert len(doc["about"]) > 300 and doc["judged_by"] == "Claude (AI), not a person" and day.fullmatch(doc["read_on"])
+    assert acts == sorted(set(acts)) and set(in_force.READ) == set(acts) and len(acts) > 10
+    for e in doc["acts"]:
+        assert set(e) <= {"act", "in_force", "pub", "clause", "words", "source", "why"} and ("in_force" in e) != ("pub" in e), e
+        assert re.fullmatch(r"(?:legge|regolamento)\.[a-z.]+:\d{4}-\d\d-\d\d;\d+", e["act"]), e
+        assert e["act"].split(":")[1].split(";")[0] <= e.get("in_force", e.get("pub")) and day.fullmatch(e.get("in_force", e.get("pub"))), e
+        # a day of publication comes from a page; a day in force from the act's own words, or from a page and a reason
+        assert e["source"].startswith("https://") if "pub" in e or "clause" not in e else len(e["clause"]) == 2 and e["words"], e
+        assert "pub" in e or len(e["why"]) > 30, e

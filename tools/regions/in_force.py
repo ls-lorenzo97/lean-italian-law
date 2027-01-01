@@ -9,11 +9,18 @@ della sua pubblicazione nel Bollettino Ufficiale". A repeal counts from that day
                     the fifteenth day after the publication, where its text says nothing (art. 10 of the preliminary provisions of the Civil Code)
                     the publication, where its words are not held or give no day: it cannot be in force before
   published(act)  the day of its publication, from the source's field, a note or the name of a file, or None
+  READ            act -> its reading in data/region-in-force.json: a day that no rule tells, or the publication that the source does not give
 """
 import datetime
+import json
+import os
 import re
 
 import common
+
+DAYS = os.path.join(common.ROOT, "data", "region-in-force.json")
+with open(DAYS, encoding="utf-8") as _f:
+    READ = {e["act"]: e for e in json.load(_f)["acts"]}
 
 _MONTHS = "|".join(common.MONTHS)
 _DATE = rf"(\d{{1,2}}|primo)\s*(?:[°º]|\.?o\b|\.)?\s*(?:\(primo\)\s*)?({_MONTHS})\s+(\d{{4}})"  # "il 1.o gennaio 1964", "il 1. febbraio 2011"
@@ -24,7 +31,7 @@ _SOON = 45  # a slip of the year alone, where the day and the month come so soon
 
 _ENTERS = re.compile(r"\bentr(?:a|ano|erà|era['’]?|eranno)\s+in\s*vigore\b", re.I)
 _END = re.compile(r"\.\s+(?=(?-i:[A-ZÈ]))|;\s")
-_LAW = r"l[ae]\s+present[ea]\s+legge|questa\s+legge|la\s+legge(?=\s+è\s+dichiarata\s+urgente)|il\s+presente\s+testo\s+unico"
+_LAW = r"l[ae]\s+present[ea]\s+legge|(?<!\bdi\s)questa\s+legge|la\s+legge(?=\s+è\s+dichiarata\s+urgente)|il\s+presente\s+testo\s+unico"
 _OTHER = r"(?:[il]{2}\s+present[ei]|questo)\s+(?:regolamento|decreto|provvedimento|testo\s+unico|statuto)|il\s+regolamento"
 _RULES_OF = (r"le\s+(?:disposizioni|norme)\s+(?:di\s+cui\s+al|contenute\s+nel|previste\s+dal|recate\s+dal|del)(?:la\s+presente\s+legge|\s+presente\s+regolamento)(?=\s+entr)"
              r"|ess[ao](?=\s+(?:entr|(?:è|e['’])\s+dichiarat))")
@@ -54,6 +61,8 @@ def _date(day: str, month: str, year: str):
 
 
 def published(act: dict):
+    if "pub" in READ.get(act["key"], ()):
+        return READ[act["key"]]["pub"]
     found = ["-".join(x.zfill(2) for x in (act.get("pub") or "").split("-"))]  # "1977-04-8" (Toscana)
     notes = [n for n in act.get("notes") or [] if n.startswith("Pubblicat")]  # and not "avviso di rettifica pubblicato nel B.U."
     for words in (act.get("status_note") or "", *notes, *(f["name"] for f in act.get("files") or [] if isinstance(f, dict))):
@@ -90,7 +99,19 @@ def _own_words(act: dict):
     return None
 
 
+def _by_hand(act: dict):
+    """The day of a reading. The words that it rests on must stand in the clause."""
+    read = READ.get(act["key"], {})
+    if "clause" in read and not any([a.get("e"), c.get("e")] == read["clause"] and read["words"] in " ".join(c["t"].split())
+                                    for part in act["parts"] for a in part["articles"] for c in a["c"]):
+        raise ValueError(f"{DAYS}: the clause of {act['key']} does not say so")
+    return read.get("in_force")
+
+
 def day(act: dict):
+    read = _by_hand(act)
+    if read:
+        return read
     out = published(act)
     words = _own_words(act)
     given = act.get("in_force") or ""

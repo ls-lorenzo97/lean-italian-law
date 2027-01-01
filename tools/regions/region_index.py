@@ -459,8 +459,9 @@ def build() -> dict:
                 continue  # regulations have an index apart: one can have the day and the number of a law
             dn[(r, a["date"], str(a["number"]))] = k
             yn[(r, a["date"][:4], str(a["number"]))].append(k)
+    read = {k: e["in_force"] for k, e in in_force.READ.items() if "in_force" in e}  # the model lacks some of these acts
     return {"acts": acts, "src": src, "dn": dn, "yn": dict(yn), **regulations(acts),
-            "short": {t: min(ks) for t, ks in short.items() if len(ks) == 1}, "in_force": {k: day for k, day in days.items() if day}}
+            "short": {t: min(ks) for t, ks in short.items() if len(ks) == 1}, "in_force": {**read, **{k: day for k, day in days.items() if day}}}
 
 
 def load() -> dict:
