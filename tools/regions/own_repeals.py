@@ -308,11 +308,27 @@ def repeals(words: str, found: list) -> list:
     return out
 
 
+# an article that the comma writes into another law, and where a line or a comma of it begins; not the items of a list
+_NEW_ARTICLE = re.compile(r"\W{0,3}\s*(?:articolo|art\.?)\s*\d", re.I)
+_NEW_LINE = re.compile(rf"(?:\n|(?:[-\u2013)]|(?<!\bn)(?<!art)(?<!artt)\.)\s)\s*\d+(?:\s*[-.]?\s*(?:{LATIN_RE}))?\s*[.)]\s+|\n(?!\s*(?:[a-z]{{1,2}}\)|[-\u2013\u2022]))", re.I)
+
+
+def written(t: str, quoted: list) -> list:
+    """(start, end) of each sentence of the articles that a comma writes into another law: what they repeal goes with this one."""
+    out = []
+    for s, e in quoted:
+        if _NEW_ARTICLE.match(t, s):
+            e -= t[e - 1] in "\u00bb\u201d\""
+            cuts = list(_NEW_LINE.finditer(t, s, e))
+            out += [(a + p, a + q) for a, b in zip([s, *(m.end() for m in cuts)], [*(m.start() + 1 for m in cuts), e]) for p, q in sentences(t[a:b])]
+    return out
+
+
 def read(t: str, quoted: list, refs: list, said: list) -> list:
     """What a comma repeals: (key, d, commi, day)."""
     out = []
-    for a, b in sentences(t):
-        if re.search(r"abrogat", t[a:b], re.I) and not any(s <= a < e for s, e in quoted):
+    for a, b in [x for x in sentences(t) if not any(s <= x[0] < e for s, e in quoted)] + written(t, quoted):
+        if re.search(r"abrogat", t[a:b], re.I):
             words, found = straight(*(signs(t, a, b, refs, said) or ("", [])))
             got = changes(words, found)
             out += repeals(words, found) if got is None else got

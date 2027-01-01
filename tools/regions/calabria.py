@@ -475,10 +475,11 @@ def parse_body(text, notes, dotted=False, whole=False):
         m = ART.match(clean.strip()) or (dotted and ART_DOTTED.match(clean.strip()))
         if m:
             lay.article({"n": m.group(2).strip(), "lines": [], "marks": ms,
-                         "h": (m.group("h1") or m.groupdict().get("h2") or "").strip(), "bracket": bool(m.group(1))},
+                         "h": (m.group("h1") or m.groupdict().get("h2") or "").strip(), "bracket": bool(m.group(1)), "line": ln},
                         key="lines")
             continue
         lay.line(ln, clean.strip(), key="lines")
+    lay.own("lines", lambda ln: marks_out(ln)[0].strip())
     head, arts = lay.head, lay.arts
     if not arts and whole:
         # no "Art. N" headings: the text is one pseudo-article with no number (as tools/regions/lazio.py)

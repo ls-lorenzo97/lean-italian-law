@@ -96,6 +96,19 @@ def test_a_head_with_a_space_before_its_dot():
     assert [(a["n"], a["d"][0], len(a["c"])) for a in arts] == [("Art. 1", 1, 1), ("Art . 2", 2, 1), ("Art .3.", 3, 1)]
 
 
+def test_an_open_quotation_is_no_article_where_the_commi_go_on_after_it():
+    """L.r. Campania 4/2011 has one article of 266 commi; comma 129 writes artt. 2 and 3 of another law and the page does not close
+    the quotation: comma 130 says that art. 1 goes on."""
+    law = ["Art. 1", *(f"{n}. Comma numero {n}." for n in range(1, 25)), "25. Gli articoli 2 e 3 della legge regionale n. 13/1993 sono sostituiti dai seguenti:",
+           "\"Art. 2 Campeggi", "1. I campeggi sono esercizi.", "2. Possono avere piazzole.", "Art. 3 Villaggi", "1. I villaggi sono esercizi."]
+    _, arts = C.articles_from_blocks(B(*law, "26. Per il conferimento si procede a gara.", "27. Fine."))
+    assert [a["n"] for a in arts] == ["Art. 1"]
+    assert [c["n"] for c in arts[0]["c"]] == [f"{n}." for n in range(1, 28)]
+    assert arts[0]["c"][24]["t"].endswith("1. I villaggi sono esercizi.")
+    _, arts = C.articles_from_blocks(B(*law, "2. Fine."))  # nothing goes on: the mark alone is no reason to lose the article
+    assert [a["n"] for a in arts] == ["Art. 1", "Art. 3"]
+
+
 def test_a_quoted_article_without_its_opening_mark_is_not_a_head():
     # l.r. Lazio 22/2009, art. 2: "Dopo l'articolo 26 è inserito il seguente:", "Art. 26 bis" with no opening mark, and
     # articles 3 to 8 come after it (#39)

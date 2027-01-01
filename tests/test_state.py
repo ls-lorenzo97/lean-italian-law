@@ -1709,6 +1709,17 @@ def test_the_commi_told_before_their_article_are_read():
     assert _told("nel termine del comma 2 e nell'articolo 9") == ["9"]
 
 
+@pytest.mark.parametrize("n, d", [("6", (6, 1)), ("2 ter", (2, 3)), ("3-bis", (3, 2)), ("(1)", (1, 1)), ("[4]", (4, 1)), ("[1.", (1, 1)), ("2-bis.", (2, 2))])
+def test_the_number_of_a_comma_is_read_without_its_point(n, d):
+    # l.r. Toscana 74/2004, art. 5: "1." to "5." and "6"; l.r. Piemonte 20/2007, art. 2: "2 ter"; the laws of Trentino-Alto Adige: "(1)"
+    assert X.comma_desig({"n": n, "t": "Gli interventi"}) == d
+
+
+@pytest.mark.parametrize("n", ["1)", "a.", "\"6 bis.", "4 bis 1.", "(Omissis)", "(1", "70voti."])
+def test_a_point_of_a_list_or_a_quoted_comma_is_not_a_comma(n):
+    assert X.comma_desig({"n": n, "t": "Gli interventi"}) is None
+
+
 def test_a_comma_told_before_its_article_with_no_preposition_is_read():
     # "ai sensi della lettera a) comma 1, articolo 73, del d.lgs. 118/2011"
     assert _told("ai sensi della lettera a) comma 1, articolo 73, del decreto") == ["73, 1"]

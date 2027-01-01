@@ -433,6 +433,137 @@ class Layout:
             cur[key].append(item)
 
 
+    def own(self, key: str = "p", plain=str) -> None:
+        """Gives back to their article the lines that a converter took for the heading of another one, with what follows them:
+        - the line of a PDF or of an old page that breaks before a citation ("nei casi previsti dall'" / "art. 26, e negli ...");
+        - the row of a table, and the heading of an article, that name an article of another law ("Art. 3, commi 12 - 8.158.000,00");
+        - the articles that a comma writes into another law ("L'articolo 14 della legge ... è sostituito dal seguente:" / "Art. 14").
+        They stand between an article and the one that comes after it in the law. Where the page has lost the marks of the
+        quotation, « and » are put in their place, so that the commi of the quoted article are not taken for the law's own.
+        A heading printed twice, the first time with nothing under it, is one, and a table of contents is no article. Every
+        article needs the line it was read from, in "line"."""
+        self._contents(key, plain)
+        nums, at, i, arts = [desig_of(a["n"]) for a in self.arts], [], 0, []
+        while i < len(self.arts):
+            art, end = self.arts[i], i + 1
+            while (stop := self._run(nums, i, end, key, plain)) > end:
+                run, inside = [], [b for b in self.blocks if end <= b["after"] < stop - 1 or b["after"] == end - 1]
+                for k in range(end, stop):
+                    run += [line for b in inside if b["after"] == k - 1 for line in b["lines"]]
+                    run += [self.arts[k]["line"], *self.arts[k][key]]
+                _take(art, run, key, plain)
+                self.blocks = [b for b in self.blocks if b not in inside]
+                end = stop
+            again = end < len(nums) and nums[i] and nums[i] == nums[end] and not art[key] and not art["h"]
+            at += [len(arts)] * (end - i)
+            if not again:
+                arts.append(art)
+            i = end
+        for b in self.blocks:
+            if b["after"] >= 0:
+                b["after"] = at[b["after"]]
+        self.arts[:] = arts
+
+    def _contents(self, key: str, plain) -> None:
+        """Leaves out the table of contents before article 1: a list of headings, most of them with nothing under them."""
+        first = next((k for k, a in enumerate(self.arts) if k and desig_of(a["n"]) == [1, 0, 0, 0]), 0)
+        under = [[t for t in map(plain, a[key]) if not re.match(r"[\W_]*(?:$|art(?:icolo|\.)\s*\d)", t, re.I)] for a in self.arts[:first]]
+        if not first or under[0] or any(COMMA_HEAD.match(t) for texts in under for t in texts) or 2 * sum(not texts for texts in under) < first:
+            return
+        self.blocks = [b for b in self.blocks if b["after"] >= first]
+        for b in self.blocks:
+            b["after"] -= first
+        del self.arts[:first]
+
+    def _run(self, nums: list, i: int, s: int, key: str, plain) -> int:
+        """Where the articles from s that belong to the article i end: the index of the next article of the law, s when s is one."""
+        if s >= len(nums) or not nums[i] or not nums[s]:
+            return s
+        text, line = "\n".join(plain(x) for x in self.arts[i][key]), plain(self.arts[s]["line"])
+        cited = ROW.match(line) or CITED_LINE.match(line) and not SENTENCE_END.search(text) or not follows(nums[i], nums[s]) and CELLS.search(text[-250:])
+        writes = WRITES_ARTICLE.search(text[-400:].replace("\n", " ")) or quote_open(text) and WRITTEN_ARTICLE.search(text)
+        if not writes and not follows(nums[i], nums[s]):  # "Art. 18 ter", after the 18 bis that the article writes into another law
+            *_, written = [None, *QUOTED_HEAD.finditer(text)]
+            number = desig_of(written[1]) if written and re.search(WRITES, text[:written.start(1)], re.I) else None
+            writes = number and follows(number, nums[s])
+        if not cited and not writes:
+            return s
+        last = len(nums) if not follows(nums[i], nums[s]) else s + 7  # the same number twice: a few articles, not the law up to its annex
+        for k in range(s + 1, min(last, len(nums))):
+            if nums[k] and follows(nums[i], nums[k]):
+                goes_on = k + 1 < len(nums) and nums[k + 1] and follows(nums[k], nums[k + 1])
+                if not goes_on and follows(nums[i], nums[s]) and any(n and follows(nums[s], n) for n in nums[s + 1:k]):
+                    return s  # 2, 3, 4 and a quoted 3: the law's is the first
+                return k if writes else s + 1
+        if follows(nums[i], nums[s]):
+            return s
+        k = s + 1  # the next article of the law is lost, or the law has ended
+        while writes and k < len(nums) and nums[k] and nums[k][0] <= nums[i][0]:
+            k += 1
+        return k
+
+
+# a line that goes on with a citation: "art. 26, e negli altri casi", "art. 4 della legge 8 agosto 1985"; not "art. 2", the heading of an old act
+CITED_LINE = re.compile(r"\s*(?-i:art)(?:icolo|\.)\s*\d+", re.I)
+ROW = re.compile(r"\s*art(?:icolo|\.)\s*\d+(?:[\s-]*(?:%s))?(?:[\s,;:.–-]*(?:comm[ai]\b|lett(?:era|\.)|lire\b|euro\b|L\.\s*\d|«\s|"
+                 r"del(?:la|l['’])?\s*(?:legge|decreto|l\.|d\.))|[^:]{0,20}:\s*anno\s+\d|[\s.]+\d[\d.]*(?:\s+(?:\d[\d.]*|-+))+\s*$|"
+                 r".*\b\d{1,3}(?:\.\d{3})+(?:,\d+)?(?:(?:\s*milioni)?[\W\d]*$|(?:\s+\d{1,3}(?:\.\d{3})*,\d\d)+))" % LATIN, re.I)
+CELLS = re.compile(r"\bL\.?\s?R\.?(?:\s+\d[\d.,/]*){4}")  # a table of the budget: "L.R. 5 1 1 3 2 37771 CONTRIBUTI AD ENTI MORALI"
+SENTENCE_END = re.compile(r"[.;:»”\"]\s*$")
+# the end of a comma that writes articles into another law: "è sostituito dal seguente:", "è inserito il seguente articolo 24 bis:"
+WRITES = r"\b(?:sostitui|aggiun|inseri|introdo|premess|modifica|riformula|integra)\w*\b"
+WRITES_ARTICLE = re.compile(rf"{WRITES}[^.]{{0,200}}"
+                            rf"(?::|\bseguent[ei](?:\s+articol[oi])?(?:\s+\d+(?:\W*{LATIN})?)?)[\s«“\"]*$", re.I)
+
+
+# the first article of a quotation, after its mark: "sono aggiunti i seguenti:" / "«Art. 7 bis"
+WRITTEN_ARTICLE = re.compile(r":\s*\n\s*[«“\"]\s*art(?:icolo|\.)\s*\d", re.I)
+
+# the head of each article that stands in the text of a comma: on a line of its own, or after the colon or the mark that opens it
+QUOTED_HEAD = re.compile(rf"(?:^|\n|:|[«“\"]|(?<!\w)')\s*(art(?:icolo|\.)\s*\d+(?:\W*{LATIN})?)", re.I)
+
+
+def follows(a: list, b: list) -> bool:
+    """Whether article b can come right after article a: 5 after 4, 4 bis after 4, 4 ter after 4 bis, 5 after 4 quater."""
+    return b[0] == a[0] + 1 and b[1] <= 1 or b[0] == a[0] and b[1:] > a[1:]
+
+
+def _take(art: dict, run: list, key: str, plain) -> None:
+    """Adds to an article the lines that follow it, with the marks of the quotation where it writes them into another law and they have none."""
+    own, texts = art[key], [plain(x) for x in run]
+    if not WRITES_ARTICLE.search(" ".join(plain(x) for x in own[-3:]).strip()) or quote_open("\n".join(plain(x) for x in own)) \
+            or any(re.match(r"\s*(?:[«“\"]|<<)", t) for t in texts[:4]):
+        own += run
+        return
+    last = [COMMA_HEAD.match(plain(x)) for x in own]
+    last = next((int(re.match(r"\d+", m[1])[0]) for m in reversed(last) if m), 0)
+    end, inner, closing, marks = len(run), 0, None, (0, 0, 0)
+    for k, t in enumerate(texts):
+        m = COMMA_HEAD.match(t)
+        n = int(re.match(r"\d+", m[1])[0]) if m else None
+        if n == last + 1 and (n != inner + 1 or LOST_MARK.search(texts[k - 1])) and last:
+            end = k
+            break
+        inner = n if n is not None else 0 if CITED_HEAD.match(t) else inner
+        marks = tuple(x + y for x, y in zip(marks, common.quote_marks(t)))
+        closed = CLOSES.search(t)
+        if closed and (marks[2] % 2 if closed[1] == '"' else marks["”»".index(closed[1])] < 0):  # the page has only the mark that closes
+            end, closing = k + 1, closed[1]
+            break
+    quoted = [{"”": "“", '"': '"'}.get(closing, "«") + run[0], *run[1:end]]
+    if not closing:
+        text = "\n".join(quoted)  # the bracket of an article struck out as a whole stays outside
+        struck = text.count("]") > text.count("[") and re.search(r"\s*\][\]\s]*$", quoted[-1])
+        cut = struck.start() if struck else len(quoted[-1])
+        quoted[-1] = quoted[-1][:cut] + "»" + quoted[-1][cut:]
+    own += quoted + run[end:]
+
+
+CLOSES = re.compile(r"([”»\"])[\s.;,]*$")
+LOST_MARK = re.compile(r"[.;]\s*['’]?\s*\.\s*$")  # "de minimis dalla disciplina comunitaria. .": the mark between the two stops is lost
+CITED_HEAD = re.compile(r"\s*art(?:icolo|\.)\s*\d+", re.I)
+
+
 POINT = re.compile(r"^(?:[a-z]{1,2}(?:\.\d+)?\)|\d{1,2}\)|[-–•]\s|[a-z]\.\s)", re.I)
 
 

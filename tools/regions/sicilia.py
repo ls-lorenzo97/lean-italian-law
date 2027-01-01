@@ -174,6 +174,7 @@ def paragraphs(path):
     s = s.replace("<<", "«")
     s = re.sub(r"(?<=[\s.,;:'’)\]»a-zà-ù0-9])>>", "»", s)
     s = re.sub(r"<(?=[\s\d=])", "&lt;", s)
+    s = re.sub(r"</center>(?=(?:\s|&nbsp;|</?(?:b|i|u|font)\b[^>]*>)*Art(?:icolo|\.)\s*\d)", "</p><p>", s)  # the article after a centred title
     ps = re.findall(r"<p\b[^>]*>(.*?)</p>", s, flags=re.S | re.I)
     if not ps:
         ps = re.split(r"<br[^>]*>", s, flags=re.I)
@@ -188,20 +189,108 @@ def paragraphs(path):
 SIGNED = re.compile(r"^(?:Palermo|Messina|Catania)\s*,?\s+(?:l[iì]\s+)?\d{1,2}\s*[°º]?\s+\w+\s+\d{4}")
 
 
+NOTES = re.compile(r"\bN\s+o\s+t\s+e\b")
+# the page's mark on what the State challenged, not text of the law: "Articolo oggetto di impugnativa al comma 2 v. paragrafo Note"
+CHALLENGED = re.compile(r"^\s*(?:Legge|Articol[oi]|Comm[ai])\s+oggetto\s+di\s+impugnativa\b.{0,120}?\bpar(?:agrafo|\.)\s*Note\b\.?\s*", re.I | re.S)
+# "'2. La Regione", "'Art. 7 bis": a quotation between single marks, and where it closes: "emanato.'.". After a letter the mark may be
+# an accent, "la priorita'.", unless the letter is a consonant or the page writes the accents as letters
+OPENS = re.compile(r"\s*['‘]\s*(?=\d+\s*[.)]|art(?:icolo|\.)\s*\d)", re.I)
+CLOSES = re.compile(r"(?<=[.;:)»\db-df-hj-np-tv-z])\s*['’](?=[\s.;,]*$)", re.I)
+CLOSES_ACCENTED = re.compile(r"(?<=\S)\s*['’](?=[\s.;,]*$)")
+INNER_OPEN, INNER_CLOSE = re.compile(r"(?:^|(?<=[\s(:]))['‘](?=[\w(])"), re.compile(r"(?<=\S)['’](?=[\s.;,:)]|$)")
+
+
+def double_marks(paras: list) -> list:
+    """The paragraphs with « and » for the single marks around the commi and the articles that a comma writes into another law:
+    a single mark is an apostrophe too, and the commi between them would be taken for those of the article."""
+    accented = sum(len(re.findall("[àèéìòù]", p)) - len(re.findall(r"(?:ta|ra|che|gia|piu|puo|cosi|\be)'(?!\w)", p)) for p in paras) > 0
+    closes = CLOSES_ACCENTED if accented else CLOSES
+
+    def opening(k):
+        return OPENS.match(out[k]) if k and next((p for p in reversed(out[:k]) if p), "").endswith(":") else None
+
+    def ends(j, start):  # the last mark closes the quotation, not words between marks in its last line
+        t = out[j][start:]
+        return closes.search(out[j], start) and (not accented or len(INNER_CLOSE.findall(t)) > len(INNER_OPEN.findall(t)))
+
+    out, k, own = list(paras), 0, law_articles(paras)
+    while k < len(out):
+        opens, end = opening(k), None
+        for j in range(k, min(k + 80, len(out))) if opens else ():
+            if j > k and (j in own or opening(j)):  # the page never closes this one
+                break
+            if ends(j, opens.end() if j == k else 0):
+                end = j
+                break
+        if end is not None:
+            out[k] = "«" + out[k][opens.end():]
+            out[end] = closes.sub("»", out[end])
+            k = end
+        k += 1
+    return out
+
+
+# the number of an article at the end of the title above it, or of the article before it: "degli enti regionali Art. 1."
+TITLED = re.compile(r"(.*[\w).])\s+(Art\.\s*\d+(?:\s+[a-z]+)?\.)", re.S)
+
+
+def untitled(paras: list) -> list:
+    """The paragraphs with the number of an article on a line of its own where the page has it at the end of the line above it."""
+    out, title = [], False
+    for p in paras:
+        title = bool(sc.STRUCT_HEAD.match(p)) or title and not ART.match(p)
+        m = TITLED.fullmatch(p)
+        m = m if m and (title or m[1].endswith(".")) else None
+        out += [m[1], m[2]] if m else [p]
+        title = title and not m
+    return out
+
+
+def law_articles(paras: list) -> set:
+    """The paragraphs that open the articles of the law: the longest run of numbers that grow, and best when each comes right after
+    the one before. The rest are articles that the law writes into another one, or those of a note."""
+    heads = [(i, sc.desig_of(p[:m.start(3)] if m.group(3) else p)) for i, p in enumerate(paras) if (m := ART.match(p))]
+    heads = [(i, n) for i, n in heads if n]
+    best = []  # of each head: (length of the run that ends there, the head before it)
+    for j, (_, n) in enumerate(heads):
+        before = [(best[k][0] + (2 if sc.follows(heads[k][1], n) else 1), -k) for k in range(max(0, j - 200), j) if heads[k][1] < n]
+        length, k = max(before, default=(1, None))
+        best.append((length, None if k is None else -k))
+    out, j = set(), max(range(len(best)), key=lambda j: (best[j][0], -j), default=None)
+    while j is not None:
+        out.add(heads[j][0])
+        j = best[j][1]
+    return out
+
+
 def parse_file(path):
-    ps = paragraphs(path)
-    lay = sc.Layout()
-    for p in ps:
+    ps = untitled(double_marks([CHALLENGED.sub("", p) for p in paragraphs(path)]))
+    lay, noted, own = sc.Layout(), None, law_articles(ps)
+    for i, p in enumerate(ps):
         if not p:
             continue
         m = ART.match(p)
+        # "N o t e": the text of a provision that the State challenged, and that the law was published without, up to the next article
+        if noted is not None:
+            number = sc.desig_of(p) if m and not m.group(3) else None  # an article with its number alone, where the page has them in another order
+            if i not in own and (not number or number in noted):
+                if sc.struct_head(p):
+                    lay.line(p, p)
+                continue
+            noted = None
+        note = NOTES.search(p)
+        if note and lay.arts:
+            noted, p, m = [sc.desig_of(a["n"]) for a in lay.arts], p[:note.start()].strip(), None
+            if not p:
+                continue
         if m and len(m.group(3) or "") < 300 and not re.match(r"^\d", m.group(3) or ""):
             label = p[:m.start(3)].strip(" .-–") if m.group(3) else p.strip(" .")
             label = re.sub(r"^Testo\s*:\s*", "", label, flags=re.I)
-            lay.article({"n": label, "h": (m.group(3) or "").strip(" .-–()"), "p": []})
+            lay.article({"n": label, "h": (m.group(3) or "").strip(" .-–()"), "p": [], "line": p})
             continue
         lay.line(p, p)
     join_pieces(lay)
+    lay.own()
     if lay.arts:  # the place, date and signatures after the last article are not law text
         ps_last = lay.arts[-1]["p"]
         k = next((i for i, p in enumerate(ps_last) if SIGNED.match(p)), None)

@@ -1100,6 +1100,15 @@ def heading_lines(heading: str, body: list) -> int:
     return 0 if rule or text.endswith(",") else n
 
 
+def _commi_go_on(blocks: list, head: int, quoted: int) -> bool:
+    """After an article of a quotation the commi go on with the number that follows the highest one before it: the article that they are
+    of goes on. Only past twenty, the numbers of one long article; few commi may jump by a slip of the page."""
+    def numbers(a, b):
+        return [int(m[1]) for x in blocks[a:b] for m in [COMMA_HEAD.match(x["t"])] if m and not m[2]]
+    last = max(numbers(head + 1, quoted), default=0)
+    return last >= 20 and next((n for n in numbers(quoted, len(blocks)) if n >= last), 0) == last + 1
+
+
 def articles_from_blocks(blocks: list, heading_cls=(), cut_formula=True) -> tuple:
     """Split a law's blocks into (preamble blocks, articles). An article head is a block that
     is only "Art. N" (with, at most, its heading in brackets or after a dash), whose number
@@ -1132,7 +1141,7 @@ def articles_from_blocks(blocks: list, heading_cls=(), cut_formula=True) -> tupl
                 heads, prev, held = [], None, None  # the heads so far were an index ("Indice": one line per article)
             if prev is None or d > prev:
                 after = prev and d > following and [n for n in numbers[i + 1:] if n in (following, (d[0] + 1, 0, 0, 0))]
-                if after and after[0] == following or prev and d > following and index and d not in index:
+                if after and after[0] == following or prev and d > following and index and d not in index or heads and _commi_go_on(blocks, heads[-1][0], i):
                     continue
                 if not heads:
                     first = d

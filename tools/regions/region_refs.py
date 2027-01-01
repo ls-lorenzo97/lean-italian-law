@@ -870,12 +870,55 @@ def named_acts(ctx, ci: int, t: str, tags: list, refs: list) -> list:
     return out
 
 
+# "ai sensi dell'art. 44 della legge n. 7/2000" in a regulation that cites l.r. 7/2000 (Friuli-Venezia Giulia 33/2020)
+_LAW_ALONE = re.compile(rf"(?P<back>{R._BACK}\s+)?(?:legge|l\.)\s*(?:{_NUM})?(?P<n>\d+)\s*(?:/|,?\s*del\s+)\s*(?P<y>\d{{4}}|\d\d)\s*$", re.I)
+
+
+def laws_named(ctx) -> tuple:
+    """The laws of its Region that an act names as such, by year and number, and those of the State that it names with their day."""
+    if not hasattr(ctx, "laws"):
+        act = ctx.act
+        commi = [c.get("t") or "" for p in act.get("parts") or () for a in p["articles"] for c in a["c"]] or ctx.texts or []
+        whole = "\n".join([act.get("title") or "", *commi])
+        regional = {when_number(m) for m in _REG_ACT.finditer(whole) if not m.group("reg")}
+        state = {when_number(m) for m in _STATE_ACT.finditer(whole)}
+        ctx.laws = {(when[:4], n) for when, n in regional}, {(when[:4], n) for when, n in state if "-" in when}
+    return ctx.laws
+
+
+def holds(key: str, d, comma) -> bool:
+    """Whether an act has the article and the comma cited, in force or not."""
+    a = R.IX["acts"].get(key)
+    arts = [p[1][d] for p in a.parts if d in p[1]] if a and d else []
+    return any(comma is None or comma in commi or not commi for _, commi, *_ in arts)
+
+
+def of_the_region(ref: dict, ctx, t: str) -> str | None:
+    """The law of the Region that "legge n. 7/2000" is, where the act has named it as a regional law and has not named the one of
+    the State with its day: when the words point back ("della predetta legge n. 52 del 1991"), or the law of the State does not
+    have the article and the comma, and the Region's has them or its source gives no status, and the index no list of its articles."""
+    start, end = ref.get("act") or ref["span"]
+    m = _LAW_ALONE.search(t, max(0, start - 20), end) if ref["how"][0] in ("text", "text-act") and not ref["key"].startswith("legge.regionale.") else None
+    if m is None or m.end() != end:
+        return None
+    law, (regional, state) = (year4(m["y"]), m["n"]), laws_named(ctx)
+    key = regional_key(region_index.region_of(ctx.key), None, *law) if law in regional and law not in state else None
+    if key is None or ref["d"] is None and not m["back"]:
+        return None
+    ours = ref["d"] is None or holds(key, ref["d"], ref.get("comma")) or not R.IX["acts"][key].parts
+    return key if ours and (m["back"] or not holds(ref["key"], ref["d"], ref.get("comma"))) else None
+
+
 def extract(ctx, ci: int, t: str, tags: list) -> list:
     """The references of a comma, with the acts it names in words alone, but for those in words that the source strikes: one that
     keeps its texts up to date leaves what was repealed or annulled in its place, in square brackets. A bulletin gives a text as
     it was made, and strikes nothing."""
     refs = STATE_EXTRACT(ctx, ci, t, tags)
     refs += named_acts(ctx, ci, t, tags, refs)
+    for r in refs:
+        key = of_the_region(r, ctx, t)
+        if key:
+            r.update(key=key, how=(r["how"][0], key))
     if ctx.act.get("status") != "live":
         return refs
     if not hasattr(ctx, "struck"):
@@ -888,17 +931,17 @@ STATE_LINKS = R.coded_links
 
 
 def linked(t: str, tags: list, ctx) -> list:
-    """The links of a comma as tools/state/refs.py takes them. Puglia writes some to the regulation of a year and number on the
-    words of the law ("art. 5, comma 6 della L.R. n. 9/2017"), and the other way round: such a link, and the one on the number of
-    its article before it, goes to the act that the words say."""
+    """The links of a comma as tools/state/refs.py takes them. Puglia writes some to another act than the words name: to the
+    regulation of a year and number on the words of the law ("art. 5, comma 6 della L.R. n. 9/2017"), or to l.r. 1/2022 on
+    "legge regionale 11 febbraio 2002, n. 1". Such a link, and the one on the number of its article before it, goes to the act
+    that the words say, where the source of a Region gives it with the day, or the year, that they give."""
     out, said = STATE_LINKS(t, tags, ctx), {}
     for link in reversed(out):
         key, frag, info = R.href_act(link[2])
-        if key not in REG["acts"]:
-            continue
         if _REGUL_ACT.match(t, link[0]) or _REG_ACT.match(t, link[0]):
-            new = act_hook(t, link[0], ctx, 0)[0]
-            said[key] = new if new in REG["acts"] and new.split(".")[0] != key.split(".")[0] else key
+            new, how, end = act_hook(t, link[0], ctx, 0)
+            day, cut = how[1].split(":")[1].split(";")[0], re.match(r"\s\d", t[end:])  # "l.r. 9/20 17" is not of 2020
+            said[key] = new if new in REG["acts"] and new.split(":")[1].startswith(day) and not cut else key
         if said.get(key, key) != key:
             link[2] = f"={said[key]}|{frag}|{info}"
     return out
