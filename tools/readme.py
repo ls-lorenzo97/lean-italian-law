@@ -187,6 +187,9 @@ def day(iso, lang):
     return f"{int(d)} {MONTHS[lang][int(m) - 1]} {y}"
 
 
+TAX_CODES = "2027-01-01"  # the day the eight tax codes of 2024-2026 took the place of the old acts
+
+
 def days(a, b, lang):
     """"9 and 10 December 2026", "9 e 10 dicembre 2026"; one date when both are the same day."""
     if a == b:
@@ -470,12 +473,23 @@ def page(D, X, lang):
                  f"{N(X['state_live'])} of them in force, downloaded on {days(a, b, lang)}. References "
                  "are read only in the commi in force of live acts, and judged only when their words name one act and "
                  "one provision.\n")
+        if b < TAX_CODES:
+            L.append("These texts are older than the new tax codes. Since 1 January 2027 eight of them stand in the place of the income "
+                     "tax code (D.P.R. 917/1986), of most of the VAT decree (D.P.R. 633/1972) and of other tax acts, and say that "
+                     "references to what they repeal are to be read as references to their own articles. Until the texts are downloaded "
+                     "again, the old acts are judged here as they were in December 2026 ([docs/state.md](docs/state.md)).\n")
         L.append("| Kind | Already dead when written | Broke later | Timing unknown | Total |\n|---|--:|--:|--:|--:|")
     else:
         L.append(f"Ogni atto degli open data di Normattiva: {N(X['state_acts'])} atti dal 1861 al 2026, "
                  f"{N(X['state_live'])} dei quali in vigore, scaricati il {days(a, b, lang)}. I rinvii "
                  "sono letti solo nei commi in vigore degli atti vigenti, e giudicati solo quando le parole indicano un "
                  "atto e una disposizione precisi.\n")
+        if b < TAX_CODES:
+            L.append("Questi testi sono anteriori ai nuovi testi unici fiscali. Dal 1\u00b0 gennaio 2027 otto testi unici prendono il posto del testo "
+                     "unico delle imposte sui redditi (D.P.R. 917/1986), di gran parte del decreto IVA (D.P.R. 633/1972) e di altri atti "
+                     "tributari, e dicono che i rinvii a ci\u00f2 che abrogano si intendono fatti ai loro articoli. Finch\u00e9 i testi non "
+                     "saranno scaricati di nuovo, gli atti vecchi sono giudicati qui come erano nel dicembre 2026 "
+                     "([docs/state.md](docs/state.md)).\n")
         L.append("| Tipo | Già morto quando scritto | Rotto in seguito | Data incerta | Totale |\n|---|--:|--:|--:|--:|")
     tot = [0, 0, 0]
     for kd in KINDS:
