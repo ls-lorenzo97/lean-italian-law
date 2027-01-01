@@ -177,6 +177,15 @@ def test_the_sentences_to_read_come_out_ready_for_the_file(index, monkeypatch):
         {"act": CAMPANIA, "article": "Art. 1", "comma": "1.", "laws": {FARMS: ""}, "sentence": GROUPS}]
 
 
+@pytest.mark.parametrize("verdict", ["Past", "fualt", "", None])
+def test_a_verdict_that_is_none_of_the_five_is_refused(tmp_path, verdict):
+    """An unknown word would count as a way of naming the law on purpose, and a line that the run printed still has its verdict open."""
+    file = tmp_path / "readings.json"
+    file.write_text(json.dumps({"sentences": [{"act": MARCHE, "article": "Art. 1", "comma": "1.", "laws": {CRAFTS: verdict}, "sentence": WORKS}]}))
+    with pytest.raises(ValueError, match="Art. 1"):
+        PU.load(str(file))
+
+
 def test_the_run_loads_the_readings_on_file_and_prints_what_nobody_has_read(index, monkeypatch, capsys):
     """region_findings.main with one fault: the steps that need the corpus are put aside."""
     later = WORKS.replace("25/1987", "25/1987 e successive modificazioni")

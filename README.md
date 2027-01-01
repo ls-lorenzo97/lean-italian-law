@@ -10,7 +10,7 @@ Italian law, written in Lean 4, so that a proof checker can check what the law s
 
 The Constitution, the 48 acts of Normattiva's *Codici* collection, every state act on Normattiva since 1861 and the laws of the 20 Regions and the two autonomous Provinces are turned into structured data: acts, articles, commi and the references between them. Then the Lean kernel checks the references. Where a reference names an act, an article or a comma that is repealed or was never there, this is stated as a theorem and proved.
 
-> **46,599 references in Italian law in force point to text that is repealed or absent:** 29,343 in state law and 17,256 in regional law. Each one is checked by the Lean kernel, in 186,158 theorems that use no axiom beyond `propext`.
+> **46,598 references in Italian law in force point to text that is repealed or absent:** 29,343 in state law and 17,255 in regional law. Each one is checked by the Lean kernel, in 186,158 theorems that use no axiom beyond `propext`.
 >
 > Not every one is an error to fix. A random sample of 200 of the state references was read one by one by Claude (an AI) against Normattiva's text in force on 16 December 2026. 93 were broken references in a rule that still has legal effect, 91 of them still in the count above: about 11,700 of the 29,343 (10,000-13,500), or 40.0% (95% interval 34.0%-46.1%). References found after the sample was drawn are in that total and not in the estimate, which is on the low side. About 5,000 of them are in rules still applied today, the others in rules overtaken in practice. Most of the rest sit in a rule that has spent its effect: a deadline gone by, a one-off measure, a closed set of past cases. The regional references have not been sampled. [How the sample was read](docs/state.md#which-faults-are-errors-to-fix).
 
@@ -26,11 +26,11 @@ The Constitution, the 48 acts of Normattiva's *Codici* collection, every state a
 | Acts indexed | 204,770 | 52,106 | 256,876 |
 | Acts in force whose text is checked for faults | 80,701 | 16,767 | 97,468 |
 | References judged | 591,869 | 437,633 | 1,029,502 |
-| **References to repealed or absent text** | **29,343** | **17,256** | **46,599** |
+| **References to repealed or absent text** | **29,343** | **17,255** | **46,598** |
 | Impossible dates, past deadlines, words written twice | 805 | 282 | 1,087 |
 | Citations of an act by a wrong date | 3,796 | not checked | 3,796 |
 | Citations of an act that does not exist | 215 | not checked | 215 |
-| Reported apart, not counted above | 17,813 | 29,548 | 47,361 |
+| Reported apart, not counted above | 17,813 | 29,549 | 47,362 |
 | of which saved by a redirect clause | 8,860 | 5,514 | 14,374 |
 | Lean theorems checked by the kernel | 105,757 | 74,422 | 180,179 |
 
@@ -52,15 +52,15 @@ Each row is a kernel theorem and was read against Normattiva's text; the full li
 
 ## Where the references to dead text come from
 
-Most references broke after they were written: 26,118 of the 29,343 in state law named a text that was in force when the citing act was made and was repealed later, and no one updated the reference. Only 535 were broken on the day they were written. The year 2008 alone, with the great simplification repeals, left 9,756 references behind in state and regional law. The repealing acts that left the most:
+Most references broke after they were written: 26,118 of the 29,343 in state law named a text that was in force when the citing act was made and was repealed later, and no one updated the reference. Only 535 were broken on the day they were written. The year 2008 alone, with the great simplification repeals, left 9,757 references behind in state and regional law. The repealing acts that left the most:
 
 | Repealing act | References still pointing to what it repealed |
 |---|--:|
-| D.L. 22 dicembre 2008, n. 200 | 5,020 |
+| D.L. 22 dicembre 2008, n. 200 | 5,021 |
 | D.L. 25 giugno 2008, n. 112 | 4,351 |
 | D.Lgs. 13 dicembre 2010, n. 212 | 3,247 |
 | L. 7 aprile 2025, n. 56 | 1,469 |
-| D.Lgs. 3 aprile 2006, n. 152 | 1,365 |
+| D.Lgs. 3 aprile 2006, n. 152 | 1,364 |
 | D.Lgs. 18 aprile 2016, n. 50 | 1,003 |
 | D.L. 22 giugno 2012, n. 83 | 581 |
 | D.P.R. 13 dicembre 2010, n. 248 | 509 |
@@ -96,10 +96,10 @@ Normattiva publishes no regional law, so each Region's laws come from its own As
 | Abruzzo | 2,204 | 0 | 0 | 0 | 1,128 |
 | Basilicata | 2,357 | 352 | 609 | 23 | 1,387 |
 | Calabria | 2,237 | 1,277 | 778 | 13 | 937 |
-| Campania | 2,026 | 1,195 | 1,089 | 24 | 615 |
-| Emilia-Romagna | 1,969 | 696 | 955 | 11 | 812 |
+| Campania | 2,026 | 1,195 | 1,090 | 24 | 614 |
+| Emilia-Romagna | 1,969 | 696 | 956 | 11 | 811 |
 | Friuli-Venezia Giulia | 3,916 | 0 | 0 | 0 | 3,823 |
-| Lazio | 2,841 | 1,500 | 1,890 | 20 | 1,913 |
+| Lazio | 2,841 | 1,500 | 1,891 | 20 | 1,912 |
 | Liguria | 2,207 | 1,145 | 1,041 | 7 | 906 |
 | Lombardia | 2,762 | 0 | 0 | 0 | 1,087 |
 | Marche | 2,326 | 1,325 | 1,227 | 11 | 3,225 |
@@ -107,15 +107,15 @@ Normattiva publishes no regional law, so each Region's laws come from its own As
 | Piemonte | 2,982 | 1,281 | 1,439 | 24 | 526 |
 | Provincia di Bolzano | 1,516 | 0 | 0 | 0 | 287 |
 | Provincia di Trento | 2,731 | 752 | 1,759 | 15 | 661 |
-| Puglia | 2,729 | 2,014 | 1,793 | 51 | 1,034 |
+| Puglia | 2,729 | 2,014 | 1,791 | 51 | 1,036 |
 | Sardegna | 2,629 | 1,991 | 2,303 | 19 | 2,268 |
 | Sicilia | 3,141 | 0 | 0 | 0 | 3,425 |
 | Toscana | 3,838 | 1,314 | 997 | 46 | 475 |
 | Trentino-Alto Adige | 1,231 | 769 | 190 | 3 | 389 |
-| Umbria | 2,289 | 1,156 | 1,186 | 15 | 1,751 |
+| Umbria | 2,289 | 1,156 | 1,184 | 15 | 1,753 |
 | Valle d'Aosta | 1,662 | 0 | 0 | 0 | 1,082 |
 | Veneto | 1,661 | 0 | 0 | 0 | 1,196 |
-| **all** | **52,106** | **16,767** | **17,256** | **282** | **29,548** |
+| **all** | **52,106** | **16,767** | **17,255** | **282** | **29,549** |
 
 For Abruzzo, Friuli-Venezia Giulia, Molise, Provincia di Bolzano, Sicilia, Valle d'Aosta, Veneto the source gives only the original text of each law, with no word on whether it is still in force: their laws are read and what they cite is kept, but reported apart as "status not given", never in the headline. Lombardia's catalogue says which laws are in force and has no text: their text is the original one that the Gazzetta Ufficiale printed, which a later law may have changed, so what it cites is reported apart too. A law of any of these Regions still counts as the target of other laws' references where its status is known.
 
@@ -123,7 +123,7 @@ Where the source gives no status, what the Region's later laws repealed is read 
 
 Gaps in the sources (`results/regions/coverage.csv`): Abruzzo from 1987, no laws in 2000-2003 and 2017-2019; Friuli-Venezia Giulia from 1987; Lombardia no text for the laws of 1971-1986 and 2011-2023; Molise 1987-2013; Provincia di Bolzano from 1988, no laws in 1991-1998; Provincia di Trento no text for the laws of 1951-1952 and 1954-1957 and 1959 and 1963-1969; Valle d'Aosta from 1987; Veneto from 1987.
 
-The 29,548 references reported apart, by reason:
+The 29,549 references reported apart, by reason:
 
 | Reason | References |
 |---|--:|
@@ -133,12 +133,12 @@ The 29,548 references reported apart, by reason:
 | cured: a clause of the law redirects the reference | 5,514 |
 | spent: a figure of a budget law for a year gone by, or a spending rule for years gone by | 7,586 |
 | expired: a rule that has run its course by its own words, such as a term gone by or a law about one municipality, read one by one | 599 |
-| named on purpose: a sentence that names the old law knowingly, for what was done under it, because it is gone, to keep it in force or to explain it, read one by one | 446 |
+| named on purpose: a sentence that names the old law knowingly, for what was done under it, because it is gone, to keep it in force or to explain it, read one by one | 447 |
 | repeal in doubt: the source's note, or the act that repeals, shows the cited law repealed only in part, on a condition, or not for the citing law | 697 |
 | lapsed: the cited decree-law lapsed unconverted | 105 |
 | probable: Normattiva lists the state act as repealed but serves it as in force | 274 |
 | unconfirmed: the article or comma is absent, but a reading did not confirm the reference is wrong | 189 |
-| **all** | **29,548** |
+| **all** | **29,549** |
 
 Sources, licences, method and samples: [`docs/regions.md`](docs/regions.md).
 

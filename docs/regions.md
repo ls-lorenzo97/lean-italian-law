@@ -305,8 +305,11 @@ Known limits of the reading, found by the independent re-check and left as they 
 - The expired tier holds sentences read one by one (below). A rule that has run its course in a way that
   none of the four rules proposes stays a fault, and so does a sentence that can be read in both ways.
 - The tier of the laws named on purpose holds sentences read one by one too (below). What proposes them is the
-  day of the repeal beside the date of the citing law, or some words. So a reference in a comma that was
-  written again after the repeal, and that has none of those words, was not read: it stays a fault.
+  day of the repeal beside the date of the citing law, or some words. So a reference in a comma that was written
+  again after the repeal, and that has none of those words, was not read: it stays a fault. The words that the
+  rule looks for are not all those that say as much ("restano ferme" is not among them). A sentence ends at a
+  full stop, a semicolon or a new line; where the source breaks a comma into short lines, the words of a reading
+  can be one of those lines, and a change elsewhere in the comma does not ask for a new reading.
 
 ## Format
 
@@ -750,23 +753,26 @@ its subject and those words are not findings.
   since a law can also name a dead one as if it were alive: l.r. Campania 7/2006, art. 3, comma 1, lets
   beekeepers found organisations "riconosciute ai sensi del decreto legislativo 18 maggio 2001, n. 228, articolo
   27", ten months after that article was repealed. So Claude (an AI) read each of the 881 sentences that they
-  propose, law by law, and the reading decides. Of the 941 laws in them, 291 are named for what was done under
-  them, 33 as gone, 22 to keep them in force and 62 to explain them; 533 are named as if they were law, or can be
-  read so, and those references stay faults. What was done under a law is a grant, a building, a contract, an
-  infringement, a body set up under it ("per le opere realizzate ai sensi della l.r. 3/2002 e della l.r.
-  25/1987"); a register, a fund, a limit or a definition of the old law that the rule goes on using is a fault. A
-  law is named as gone in "alle soppresse autorità d'ambito territoriale ottimale di cui agli articoli 148 e
-  201", kept in "continuano ad applicarsi le norme dei regolamenti regionali", explained in "deve intendersi nel
-  senso che". The first and the third count only where the law was gone on the date of the citing one, since
-  before that day the same words name a law in force. So "Nelle more dell'entrata in vigore del regolamento
-  regionale di cui al comma 3 continua ad applicarsi il regolamento regionale 2 agosto 2017, n. 6" (l.r. Umbria
-  15/2023, art. 48, comma 4) stays a fault, though the new regulation came and repealed the old one: what has run
-  its course belongs to the expired tier, whose rules do not find such words yet. The readings are in
-  data/region-purpose-reviews.json, each with its sentence and, where the words alone do not tell, a note. In 30
-  of the sentences the reading met a reference that the tools had misread (a law in the title of another act, an
-  item of a list of repealed laws): the note says so, and the reference stays a fault until the tools read it
-  rightly. A reading holds for its place in the act, for its words and for its law, and region_findings.py prints
-  what nobody has read.
+  propose, law by law, and the reading decides. Of the 941 laws in them, 293 are named for what was done under
+  them, 32 as gone, 23 to keep them in force and 61 to explain them; 532 are named as if they were law, or can
+  be read so, and those references stay faults. What was done under a law is a grant, a building, a contract, an
+  enrolment, a declaration, an infringement, a term that it gave, a body set up under it ("per le opere
+  realizzate ai sensi della l.r. 3/2002 e della l.r. 25/1987"). A register, a fund, a limit or a definition of
+  the old law that the rule goes on using is a fault. So is a standing rule for those who hold a title of the
+  old law, as if one could still be had: l.r. Marche 18/2022, art. 4, comma 2 bis, exempts from the licence to
+  pick mushrooms whoever has the card "rilasciato a norma dell'articolo 3 della l.r. 6 ottobre 1987, n. 34", a
+  law repealed in 2003, while that card is given under l.r. 5/2013, art. 12, today. A law is named as gone in
+  "alle soppresse autorità d'ambito territoriale ottimale di cui agli articoli 148 e 201", kept in "continuano
+  ad applicarsi le norme dei regolamenti regionali", explained in "deve intendersi nel senso che". The first and
+  the third count only where the law was gone on the date of the citing one, since before that day the same
+  words name a law in force. So "Nelle more dell'entrata in vigore del regolamento regionale di cui al comma 3
+  continua ad applicarsi il regolamento regionale 2 agosto 2017, n. 6" (l.r. Umbria 15/2023, art. 48, comma 4)
+  stays a fault, though the new regulation came and repealed the old one: what has run its course belongs to the
+  expired tier, whose rules do not find such words yet. The readings are in data/region-purpose-reviews.json,
+  each with its sentence and, where the words alone do not tell, a note. In 30 of the sentences the reading met
+  a reference that the tools had misread (a law in the title of another act, an item of a list of repealed
+  laws): the note says so, and the reference stays a fault until the tools read it rightly. A reading holds for
+  its place in the act, for its words and for its law, and region_findings.py prints what nobody has read.
 - **repeal in doubt**: the source marks the law named as repealed, or says so in a note, but that note,
   or the act that repeals, leaves a part standing, starts the repeal with an event that nothing dates,
   or keeps the law for some cases ("ad esclusione del Titolo VIII"; "a decorrere dalla data di
@@ -784,9 +790,9 @@ its subject and those words are not findings.
   keeps; l.r. Marche 34/1992, which l.r. 19/2023, art. 33, comma 29, keeps for l.r. 25/2017; l.r. Liguria 12/1994,
   whose art. 12 l.r. 33/2016, art. 8, comma 1, keeps for the mergers of communes begun by 31 December 2016, and so
   for l.r. 21/2017; and l.r. Piemonte 51/1997, of which l.r. 23/2008, art. 39, comma 2, saves the effects in the
-  regional laws that send back to it, not in a regulation. A day that a note or a clause gives ("a decorrere dal 1° ottobre 2002") is not in
-  doubt: that repeal happened. Nor is a repeal whose event was found (the regulation was published, the
-  director was appointed). A rule that keeps the old law, or some of its articles, only for a while
+  regional laws that send back to it, not in a regulation. A day that a note or a clause gives ("a decorrere dal
+  1° ottobre 2002") is not in doubt: that repeal happened. Nor is a repeal whose event was found (the regulation
+  was published, the director was appointed). A rule that keeps the old law, or some of its articles, only for a while
   ("continuano ad applicarsi fino a") leaves a doubt on what it names when it was read and its end was not
   found, or has not come: eight articles of l.r. Calabria 17/2000 go on until a regulation, article 65 of l.r.
   Sardegna 11/1983 until a reform of the accounts, five planning laws of Liguria and eight articles of l.r.
@@ -914,10 +920,10 @@ budget item 7.2.0.3.6 is there "7 febbraio 0 marzo 6".
 | Abruzzo | 2,204 | 0 | 66 | 2,138 | 0 | 0 | 0 | 0 |
 | Basilicata | 2,357 | 1,890 | 467 | 0 | 352 | 609 | 460 | 23 |
 | Calabria | 2,237 | 1,280 | 665 | 292 | 1,277 | 778 | 629 | 13 |
-| Campania | 2,026 | 1,220 | 806 | 0 | 1,195 | 1,089 | 806 | 24 |
-| Emilia-Romagna | 1,969 | 886 | 1,083 | 0 | 696 | 955 | 774 | 11 |
+| Campania | 2,026 | 1,220 | 806 | 0 | 1,195 | 1,090 | 807 | 24 |
+| Emilia-Romagna | 1,969 | 886 | 1,083 | 0 | 696 | 956 | 774 | 11 |
 | Friuli-Venezia Giulia | 3,916 | 0 | 511 | 3,405 | 0 | 0 | 0 | 0 |
-| Lazio | 2,841 | 1,509 | 1,023 | 309 | 1,500 | 1,890 | 1,392 | 20 |
+| Lazio | 2,841 | 1,509 | 1,023 | 309 | 1,500 | 1,891 | 1,393 | 20 |
 | Liguria | 2,207 | 1,221 | 974 | 12 | 1,145 | 1,041 | 813 | 7 |
 | Lombardia | 2,762 | 2,441 | 237 | 84 | 0 | 0 | 0 | 0 |
 | Marche | 2,326 | 1,325 | 1,001 | 0 | 1,325 | 1,227 | 1,001 | 11 |
@@ -925,15 +931,15 @@ budget item 7.2.0.3.6 is there "7 febbraio 0 marzo 6".
 | Piemonte | 2,982 | 1,281 | 1,700 | 1 | 1,281 | 1,439 | 1,041 | 24 |
 | Provincia di Bolzano | 1,516 | 0 | 91 | 1,425 | 0 | 0 | 0 | 0 |
 | Provincia di Trento | 2,731 | 1,415 | 1,316 | 0 | 752 | 1,759 | 1,226 | 15 |
-| Puglia | 2,729 | 2,018 | 711 | 0 | 2,014 | 1,793 | 1,324 | 51 |
+| Puglia | 2,729 | 2,018 | 711 | 0 | 2,014 | 1,791 | 1,322 | 51 |
 | Sardegna | 2,629 | 2,028 | 579 | 22 | 1,991 | 2,303 | 1,666 | 19 |
 | Sicilia | 3,141 | 0 | 49 | 3,092 | 0 | 0 | 0 | 0 |
 | Toscana | 3,838 | 1,549 | 2,282 | 7 | 1,314 | 997 | 783 | 46 |
 | Trentino-Alto Adige | 1,231 | 797 | 66 | 368 | 769 | 190 | 161 | 3 |
-| Umbria | 2,289 | 1,156 | 1,133 | 0 | 1,156 | 1,186 | 839 | 15 |
+| Umbria | 2,289 | 1,156 | 1,133 | 0 | 1,156 | 1,184 | 838 | 15 |
 | Valle d'Aosta | 1,662 | 0 | 534 | 1,128 | 0 | 0 | 0 | 0 |
 | Veneto | 1,661 | 0 | 162 | 1,499 | 0 | 0 | 0 | 0 |
-| **all** | **52,106** | **22,016** | **15,497** | **14,593** | **16,767** | **17,256** | **12,915** | **282** |
+| **all** | **52,106** | **22,016** | **15,497** | **14,593** | **16,767** | **17,255** | **12,914** | **282** |
 
 Texts checked: laws in force whose source gives their article text. A law whose status the source does not give (an original text from a bulletin) is checked too, but its faults are reported apart ("status not given"), and a reference to one of its articles is not judged. 36,914 of the 52,106 acts indexed come with article text.
 
@@ -966,10 +972,10 @@ What each source holds, counted on its laws (regulations and decrees are numbere
 
 | Fault | Target | Born broken | Broken later | Timing unknown | Total | Dead provisions |
 |---|---|--:|--:|--:|--:|--:|
-| cites an act repealed in full | regional law | 0 | 7,219 | 488 | 7,707 | 4,270 |
-| cites an act repealed in full | state act | 5 | 3,557 | 763 | 4,325 | 1,639 |
-| cites a repealed article | regional law | 0 | 2,448 | 208 | 2,656 | 1,641 |
-| cites a repealed article | state act | 1 | 1,353 | 282 | 1,636 | 663 |
+| cites an act repealed in full | regional law | 0 | 7,220 | 489 | 7,709 | 4,271 |
+| cites an act repealed in full | state act | 5 | 3,558 | 762 | 4,325 | 1,639 |
+| cites a repealed article | regional law | 0 | 2,448 | 207 | 2,655 | 1,641 |
+| cites a repealed article | state act | 1 | 1,353 | 280 | 1,634 | 662 |
 | cites an article the act never had | regional law | 0 | 0 | 36 | 36 | 32 |
 | cites an article the act never had | state act | 0 | 0 | 11 | 11 | 11 |
 | cites a repealed comma | regional law | 0 | 256 | 34 | 290 | 205 |
@@ -1010,8 +1016,8 @@ Reported apart, not in the headline:
 | expired: the sentence that holds the reference has run its course by its own words, as a reading of it says: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by (data/region-expired-reviews.json) | cites an act repealed in full | 408 | 330 |
 | expired: the sentence that holds the reference has run its course by its own words, as a reading of it says: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by (data/region-expired-reviews.json) | cites a repealed article | 175 | 156 |
 | expired: the sentence that holds the reference has run its course by its own words, as a reading of it says: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by (data/region-expired-reviews.json) | cites a repealed comma | 16 | 13 |
-| named on purpose: the sentence names the old law knowingly, as a reading of it says: for what was done under it, because it is gone, to keep it in force or to say how it is to be read (data/region-purpose-reviews.json) | cites an act repealed in full | 360 | 295 |
-| named on purpose: the sentence names the old law knowingly, as a reading of it says: for what was done under it, because it is gone, to keep it in force or to say how it is to be read (data/region-purpose-reviews.json) | cites a repealed article | 79 | 65 |
+| named on purpose: the sentence names the old law knowingly, as a reading of it says: for what was done under it, because it is gone, to keep it in force or to say how it is to be read (data/region-purpose-reviews.json) | cites an act repealed in full | 358 | 294 |
+| named on purpose: the sentence names the old law knowingly, as a reading of it says: for what was done under it, because it is gone, to keep it in force or to say how it is to be read (data/region-purpose-reviews.json) | cites a repealed article | 82 | 68 |
 | named on purpose: the sentence names the old law knowingly, as a reading of it says: for what was done under it, because it is gone, to keep it in force or to say how it is to be read (data/region-purpose-reviews.json) | cites a repealed comma | 7 | 7 |
 | repeal in doubt: the source's note, or the act that repeals, shows the cited law repealed only in part, on a condition, or not for the citing law (data/region-repeal-reviews.json; for a state provision, data/state-repeal-reviews.json) | cites an act repealed in full | 614 | 518 |
 | repeal in doubt: the source's note, or the act that repeals, shows the cited law repealed only in part, on a condition, or not for the citing law (data/region-repeal-reviews.json; for a state provision, data/state-repeal-reviews.json) | cites a repealed article | 77 | 68 |
@@ -1035,12 +1041,12 @@ Reported apart, not in the headline:
 | expired:act-repealed | 399 / 284 | 40 | 40 | 0.912 |
 | expired:article-repealed | 171 / 95 | 40 | 40 | 0.912 |
 | expired:comma-repealed | 16 / 16 | 16 | 16 | 0.806 |
-| fault:act-repealed | 11,675 / 5,909 | 40 | 38 | 0.835 |
-| fault:article-repealed | 4,139 / 2,304 | 40 | 38 | 0.835 |
+| fault:act-repealed | 11,677 / 5,910 | 40 | 38 | 0.835 |
+| fault:article-repealed | 4,136 / 2,303 | 40 | 38 | 0.835 |
 | fault:comma-repealed | 618 / 378 | 40 | 40 | 0.912 |
 | lapsed:act-lapsed | 101 / 72 | 30 | 23 | 0.591 |
-| named on purpose:act-repealed | 351 / 252 | 40 | 40 | 0.912 |
-| named on purpose:article-repealed | 79 / 64 | 40 | 40 | 0.912 |
+| named on purpose:act-repealed | 349 / 251 | 40 | 40 | 0.912 |
+| named on purpose:article-repealed | 82 / 67 | 40 | 40 | 0.912 |
 | named on purpose:comma-repealed | 7 / 6 | 6 | 6 | 0.610 |
 | own repeal:act-repealed | 1,888 / 1,592 | 20 | 20 | 0.839 |
 | own repeal:article-repealed | 343 / 299 | 20 | 20 | 0.839 |

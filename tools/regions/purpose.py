@@ -73,7 +73,11 @@ def proposed(sentence: str, made: str, ended):
 
 def load(path: str = REVIEWS) -> dict:
     with open(path, encoding="utf-8") as fh:
-        return {(r["act"], r["article"], r["comma"], r["sentence"]): r["laws"] for r in json.load(fh)["sentences"]}
+        rows = json.load(fh)["sentences"]
+    wrong = [f"{r['act']}, {r['article']}, {r['comma']}" for r in rows if not set(r["laws"].values()) <= set(VERDICTS)]
+    if wrong:
+        raise ValueError(f"readings with a verdict that is none of {VERDICTS}: {wrong}")
+    return {(r["act"], r["article"], r["comma"], r["sentence"]): r["laws"] for r in rows}
 
 
 def named(f: dict, act, text: str):

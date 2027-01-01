@@ -465,8 +465,8 @@
    ]
   },
   "fault:act-repealed": {
-   "population_rows": 11675,
-   "population_groups": 5909,
+   "population_rows": 11677,
+   "population_groups": 5910,
    "read": 40,
    "confirmed": 38,
    "wilson95_lower": 0.835,
@@ -682,11 +682,11 @@
      "note": "a rule that applies in place of the articles it names; the law they were in is repealed all the same"
     },
     {
-     "key": "legge.regionale.marche:2006-06-09;5|Art. 32|1.|decreto.legislativo:1999-05-11;152|[23, 0, 0, 0]||act-repealed",
+     "key": "legge.regionale.marche:2006-06-09;5|Art. 41|1.|decreto.legislativo:1999-05-11;152|[23, 0, 0, 0]||act-repealed",
      "group": "decreto.legislativo:1999-05-11;152|[23, 0, 0, 0]|",
-     "id": "R033124",
+     "id": "R033132",
      "verdict": "confirmed",
-     "note": ""
+     "note": "names the decree for the fine, two months after its repeal"
     },
     {
      "key": "regolamento.regionale.umbria:2018-09-13;8|Art. 1|1.|legge.regionale.umbria:2017-07-10;8|[43, 0, 0, 0]|[7, 1]|act-repealed",
@@ -850,6 +850,12 @@
      "note": ""
     },
     {
+     "key": "legge.regionale.marche:2006-06-09;5|Art. 32|1.|decreto.legislativo:1999-05-11;152|[23, 0, 0, 0]||act-repealed",
+     "id": "R033124",
+     "verdict": "confirmed",
+     "note": ""
+    },
+    {
      "key": "legge.regionale.marche:2009-03-31;7|Art. 4|1.|decreto.legislativo:2004-01-22;28|||act-repealed",
      "id": "R023090",
      "verdict": "confirmed",
@@ -954,8 +960,8 @@
    ]
   },
   "fault:article-repealed": {
-   "population_rows": 4139,
-   "population_groups": 2304,
+   "population_rows": 4136,
+   "population_groups": 2303,
    "read": 40,
    "confirmed": 38,
    "wilson95_lower": 0.835,
@@ -7455,12 +7461,19 @@
    ]
   },
   "named on purpose:act-repealed": {
-   "population_rows": 351,
-   "population_groups": 252,
+   "population_rows": 349,
+   "population_groups": 251,
    "read": 40,
    "confirmed": 40,
    "wilson95_lower": 0.912,
    "rows": [
+    {
+     "key": "regolamento.regionale.umbria:2010-03-19;6|Art. 41|4.|legge.regionale.umbria:1984-08-17;41|||act-repealed",
+     "group": "legge.regionale.umbria:1984-08-17;41||",
+     "id": "R037656",
+     "verdict": "confirmed",
+     "note": "keeps the staff profiles of its annex C until new measures are taken"
+    },
     {
      "key": "legge.regionale.puglia:2017-07-13;23|Art. 3|1.|legge.regionale.puglia:1982-11-03;29|||act-repealed",
      "group": "legge.regionale.puglia:1982-11-03;29||",
@@ -7658,13 +7671,6 @@
      "note": "the school works financed for the purposes of l.r. 13/1977 and not finished"
     },
     {
-     "key": "legge.regionale.marche:2022-07-28;18|Art. 4|2 bis.|legge.regionale.marche:1987-10-06;34|[3, 0, 0, 0]||act-repealed",
-     "group": "legge.regionale.marche:1987-10-06;34|[3, 0, 0, 0]|",
-     "id": "R046101",
-     "verdict": "confirmed",
-     "note": "the card issued under art. 3"
-    },
-    {
      "key": "legge.regionale.lazio:1981-12-21;35|Art. 1||legge.regionale.lazio:1978-04-17;18|||act-repealed",
      "group": "legge.regionale.lazio:1978-04-17;18||",
      "id": "R004695",
@@ -7714,13 +7720,6 @@
      "note": "those who held a permit of the kind of art. 52 on a day gone by"
     },
     {
-     "key": "legge.regionale.emilia.romagna:2009-12-22;24|Art. 52|1.|regio.decreto.legge:1942-04-23;433|||act-repealed",
-     "group": "regio.decreto.legge:1942-04-23;433||",
-     "id": "R037220",
-     "verdict": "confirmed",
-     "note": "says that the permit which the decree asked for is not required any more"
-    },
-    {
      "key": "legge.regionale.puglia:2013-06-25;16|Art. 1|1.|legge.regionale.puglia:2001-04-12;11|[15, 0, 0, 0]|[4, 1]|act-repealed",
      "group": "legge.regionale.puglia:2001-04-12;11|[15, 0, 0, 0]|[4, 1]",
      "id": "R040693",
@@ -7740,12 +7739,33 @@
      "id": "R036570",
      "verdict": "confirmed",
      "note": "the term that art. 1 of l.r. 26/1999 had extended once"
+    },
+    {
+     "key": "legge.regionale.toscana:2012-12-27;80|Art. 5|3.|legge.regionale.toscana:2008-06-26;37|||act-repealed",
+     "group": "legge.regionale.toscana:2008-06-26;37||",
+     "id": "R040387",
+     "verdict": "confirmed",
+     "note": "the unions of communes that took the place of the mountain communities under l.r. 37/2008"
+    }
+   ],
+   "read_before": [
+    {
+     "key": "legge.regionale.emilia.romagna:2009-12-22;24|Art. 52|1.|regio.decreto.legge:1942-04-23;433|||act-repealed",
+     "id": "R037220",
+     "verdict": "confirmed",
+     "note": "says that the permit which the decree asked for is not required any more"
+    },
+    {
+     "key": "legge.regionale.marche:2022-07-28;18|Art. 4|2 bis.|legge.regionale.marche:1987-10-06;34|[3, 0, 0, 0]||act-repealed",
+     "id": "R046101",
+     "verdict": "confirmed",
+     "note": "the card issued under art. 3"
     }
    ]
   },
   "named on purpose:article-repealed": {
-   "population_rows": 79,
-   "population_groups": 64,
+   "population_rows": 82,
+   "population_groups": 67,
    "read": 40,
    "confirmed": 40,
    "wilson95_lower": 0.912,
