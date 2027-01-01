@@ -397,6 +397,17 @@ def test_a_repeal_put_into_an_older_act_counts_from_the_entry_into_force_of_the_
                 "n. 30, a decorrere dal 10 agosto 2018 (ai sensi di quanto stabilito dall’art. 19, comma 1, della medesima legge).") == (key(act), "2018-08-10", False)
 
 
+def test_an_older_act_named_after_the_repeal_does_not_hide_the_day_of_the_reading(model, readings):
+    # l.r. Campania 1/2000: the comma that l.r. 4/2011 repealed had been put in by l.r. 24/2005 (the reading and its day are made up)
+    law, act, before = (key("campania " + x) for x in ("2000-01-07 1", "2011-03-15 4", "2005-12-29 24"))
+    read = model("campania", law, act, before, in_force={act: "2011-03-17"})
+    note = ("Comma abrogato dall'articolo 1, comma 225, della legge regionale 15 marzo 2011, n. 4 come aggiunto dall'articolo 2, comma 1, della legge regionale "
+            "29 dicembre 2005, n. 24.")
+    assert read(note, on(law, 2, "act-repealed")) == (act, "2011-03-17", False)
+    readings({"law": law, "by": act, "clause": ["art_1", "com_225"], "words": "...", "from": "2012-01-01"})
+    assert read(note, on(law, 2, "act-repealed")) == (act, "2012-01-01", False)
+
+
 @pytest.mark.parametrize("act, waited, day, note", [
     # l.r. Lazio 21/1993, art. 27, and l.r. Lazio 27/1993
     ("lazio 2008-02-01 1", "regolamento.regionale.lazio:2008-04-23;6", "2008-05-08",
@@ -430,6 +441,19 @@ def test_the_citing_words_stand_from_the_day_on_which_the_act_that_wrote_them_ca
     # the repeal of a state act counts from the date of the act that repealed it, and so do the words that cite it
     assert RF.written(dict(citing=law, art_e="art9", comma_e="c4", target="legge:1990-08-07;241"), dates) == "2020-07-30"
     assert RF.written(dict(citing=law, art_e="art9", comma_e="c5", target="legge:1990-08-07;241"), dates) == "2013-06-25"
+
+
+def test_a_decree_of_trento_that_wrote_the_citing_words_counts_from_its_entry_into_force(model, tmp_path, monkeypatch):
+    # d.P.G.P. 13-31/Leg of 2000, art. 1, and its art. 11 (a made-up note: one date and number may stand for a law and for a decree)
+    law, act = "decreto.presidente.giunta.provinciale.provincia.trento:2000-06-29;13-31/Leg", "decreto.presidente.provincia.provincia.trento:2012-12-20;25-100/Leg"
+    commi = [{"e": "c1", "notes": ["Articolo così modificato dall'art. 11 del d.p.p. 20 dicembre 2012, n. 25-100/Leg."]},
+             {"e": "c2", "notes": ["Articolo così modificato dall'art. 11 della l.p. 20 dicembre 2012, n. 25."]}]
+    with gzip.open(tmp_path / "provincia.trento.jsonl.gz", "wt", encoding="utf-8") as o:
+        o.write(json.dumps({"key": law, "parts": [{"articles": [{"e": "art1", "c": commi}]}]}) + "\n")
+    monkeypatch.setattr(RF.common, "models", lambda: [str(tmp_path / "provincia.trento.jsonl.gz")])
+    model("provincia.trento", law, act, "T 2012-12-20 25", in_force={law: "2000-08-02", act: "2013-01-11", "T 2012-12-20 25": "2012-12-21"})
+    dates = RF.note_dates()
+    assert [RF.written(dict(citing=law, art_e="art1", comma_e=c, target=law), dates) for c in ("c1", "c2")] == ["2013-01-11", "2012-12-21"]
 
 
 # --- Trento ---

@@ -186,8 +186,10 @@ def day_of(d, region):
     """A day that a note gives: of the calendar, or the one on which the act came into force that the note names by it ("dalla data di entrata in vigore
     del regolamento regionale del 23 aprile 2008, n. 6")."""
     day = common.date_it(*d.groups())
+    decree = region == "provincia.trento" and next((x for x in _TN_DECREE.finditer(d.string) if x.start(1) == d.start(1)), None)
     n = _ITS_NUMBER.match(d.string, d.end()) or _NUMBER_OF.search(d.string[max(0, d.start() - 20):d.start()])
-    return came(n and (regulation_key(region, day, n[1]) or region_refs.REG["dn"].get((region, day, n[1]))), day) if day else None
+    act = trento_decree(decree) if decree else n and (regulation_key(region, day, n[1]) or region_refs.REG["dn"].get((region, day, n[1])))
+    return came(act, day) if day else None
 
 
 def came(act, day):
@@ -249,9 +251,10 @@ def repealed_by(note: str, f=None):
         put_in = not re.search(r"\bnuovamente\s+$", words[:m.start()], re.I) and _PUT_IN.search(on_the_act(after))
         later = put_in and named_after(note, m.end() + put_in.end(), 60)
         by, day = later[:2] if later and (later[1] or "") > act[1] else act[:2]
-        days = (day_of(d, NOTE_REGION.get(note)) for d in _DAY.finditer(m.group(0)))
-        days = [d for d in (*days, *days_after(after, NOTE_REGION.get(note))) if d and day <= d and int(d[:4]) <= int(day[:4]) + 10]  # "7 aprile 1966, n. 2, a decorrere dall'8 aprile 1996"
-        act = (act[0], max(days, default=came(by, day) if later else day), act[2])
+        region = NOTE_REGION.get(note)
+        days = [*(day_of(d, region) for d in _DAY.finditer(m.group(0))), *days_after(after, region)]
+        days = [d for d in days if d and day <= d and int(d[:4]) <= int(day[:4]) + 10]  # "7 aprile 1966, n. 2, a decorrere dall'8 aprile 1996"
+        act = (act[0], max(days, default=day if by == act[0] else came(by, day)), act[2])
     if note in NOTE_REGION and not (act and act[0]):
         # the state reading takes any act that a note names: "Articolo così sostituito dall'art. 6 della l.r. 31 marzo 1971, n. 6" tells of no repeal
         said = [m.end() for m in _SAID.finditer(words) if not re.search(r"\bha(?:nno)?\s+(?:in\s+pari\s+tempo\s+)?$", words[:m.start()], re.I)]
