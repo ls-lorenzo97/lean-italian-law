@@ -794,7 +794,7 @@ not checked for these: it may have been repealed. A live law known only in its o
 | Emilia-Romagna | 1,969 | 886 | 1,083 | 0 | 696 | 980 | 788 | 11 |
 | Friuli-Venezia Giulia | 3,916 | 0 | 0 | 3,916 | 0 | 0 | 0 | 0 |
 | Lazio | 2,841 | 1,509 | 1,023 | 309 | 1,500 | 1,886 | 1,390 | 20 |
-| Liguria | 2,207 | 1,221 | 974 | 12 | 1,145 | 1,029 | 802 | 7 |
+| Liguria | 2,207 | 1,221 | 974 | 12 | 1,145 | 1,028 | 802 | 7 |
 | Lombardia | 2,762 | 2,441 | 237 | 84 | 0 | 0 | 0 | 0 |
 | Marche | 2,326 | 1,325 | 1,001 | 0 | 1,325 | 1,254 | 1,014 | 11 |
 | Molise | 852 | 0 | 0 | 852 | 0 | 0 | 0 | 0 |
@@ -809,7 +809,7 @@ not checked for these: it may have been repealed. A live law known only in its o
 | Umbria | 2,289 | 1,156 | 1,133 | 0 | 1,156 | 1,182 | 836 | 15 |
 | Valle d'Aosta | 1,662 | 0 | 0 | 1,662 | 0 | 0 | 0 | 0 |
 | Veneto | 1,661 | 0 | 0 | 1,661 | 0 | 0 | 0 | 0 |
-| **all** | **52,106** | **22,016** | **14,043** | **16,047** | **16,767** | **17,267** | **12,927** | **283** |
+| **all** | **52,106** | **22,016** | **14,043** | **16,047** | **16,767** | **17,266** | **12,927** | **283** |
 
 Texts checked: laws in force whose source gives their article text. A law whose status the source does not give (an original text from a bulletin) is checked too, but its faults are reported apart ("status not given"), and a reference to one of its articles is not judged. 35,247 of the 52,106 acts indexed come with article text.
 
@@ -842,9 +842,9 @@ What each source holds, counted on its laws (regulations and decrees are numbere
 
 | Fault | Target | Born broken | Broken later | Timing unknown | Total | Dead provisions |
 |---|---|--:|--:|--:|--:|--:|
-| cites an act repealed in full | regional law | 0 | 7,314 | 714 | 8,028 | 4,381 |
+| cites an act repealed in full | regional law | 0 | 7,307 | 721 | 8,028 | 4,381 |
 | cites an act repealed in full | state act | 5 | 3,544 | 823 | 4,372 | 1,619 |
-| cites a repealed article | regional law | 0 | 2,436 | 223 | 2,659 | 1,582 |
+| cites a repealed article | regional law | 0 | 2,430 | 228 | 2,658 | 1,581 |
 | cites a repealed article | state act | 1 | 1,346 | 317 | 1,664 | 655 |
 | cites an article the act never had | regional law | 0 | 0 | 3 | 3 | 3 |
 | cites an article the act never had | state act | 0 | 0 | 4 | 4 | 4 |
@@ -882,7 +882,7 @@ Reported apart, not in the headline:
 | expired: the sentence that holds the reference has run its course by its own words, as a reading of it says: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by (data/region-expired-reviews.json) | cites a repealed article | 175 | 156 |
 | expired: the sentence that holds the reference has run its course by its own words, as a reading of it says: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement for years gone by (data/region-expired-reviews.json) | cites a repealed comma | 11 | 11 |
 | repeal in doubt: the source's note, or the act that repeals, shows the cited law repealed only in part, on a condition, or not for the citing law (data/region-repeal-reviews.json; for a state provision, data/state-repeal-reviews.json) | cites an act repealed in full | 611 | 515 |
-| repeal in doubt: the source's note, or the act that repeals, shows the cited law repealed only in part, on a condition, or not for the citing law (data/region-repeal-reviews.json; for a state provision, data/state-repeal-reviews.json) | cites a repealed article | 76 | 67 |
+| repeal in doubt: the source's note, or the act that repeals, shows the cited law repealed only in part, on a condition, or not for the citing law (data/region-repeal-reviews.json; for a state provision, data/state-repeal-reviews.json) | cites a repealed article | 77 | 68 |
 | repeal in doubt: the source's note, or the act that repeals, shows the cited law repealed only in part, on a condition, or not for the citing law (data/region-repeal-reviews.json; for a state provision, data/state-repeal-reviews.json) | cites a repealed comma | 6 | 6 |
 | lapsed: a decree-law that lapsed unconverted | cites a decree-law that lapsed unconverted | 91 | 85 |
 | probable: Normattiva lists the state act as repealed but serves it as in force | cites an act Normattiva lists as repealed but still serves as in force | 285 | 240 |
@@ -904,14 +904,14 @@ Reported apart, not in the headline:
 | expired:article-repealed | 171 / 94 | 40 | 40 | 0.912 |
 | expired:comma-repealed | 11 / 11 | 11 | 11 | 0.741 |
 | fault:act-repealed | 12,015 / 6,000 | 40 | 37 | 0.801 |
-| fault:article-repealed | 4,160 / 2,237 | 40 | 37 | 0.801 |
+| fault:article-repealed | 4,159 / 2,236 | 40 | 37 | 0.801 |
 | fault:comma-repealed | 475 / 295 | 40 | 40 | 0.912 |
 | lapsed:act-lapsed | 87 / 59 | 30 | 21 | 0.521 |
 | own repeal:act-repealed | 1,544 / 1,298 | 20 | 20 | 0.839 |
 | own repeal:article-repealed | 255 / 221 | 20 | 20 | 0.839 |
 | probable:act-repeal-listed | 282 / 56 | 20 | 20 | 0.839 |
 | repeal in doubt:act-repealed | 594 / 176 | 20 | 20 | 0.839 |
-| repeal in doubt:article-repealed | 76 / 50 | 20 | 20 | 0.839 |
+| repeal in doubt:article-repealed | 77 / 51 | 20 | 20 | 0.839 |
 | repeal in doubt:comma-repealed | 6 / 2 | 2 | 2 | 0.342 |
 | spent:act-repealed | 6,286 / 1,764 | 40 | 38 | 0.835 |
 | spent:article-repealed | 848 / 234 | 40 | 38 | 0.835 |

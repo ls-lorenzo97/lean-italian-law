@@ -888,8 +888,8 @@
    ]
   },
   "fault:article-repealed": {
-   "population_rows": 4160,
-   "population_groups": 2237,
+   "population_rows": 4159,
+   "population_groups": 2236,
    "read": 40,
    "confirmed": 37,
    "wilson95_lower": 0.801,
@@ -3909,8 +3909,8 @@
    ]
   },
   "repeal in doubt:article-repealed": {
-   "population_rows": 76,
-   "population_groups": 50,
+   "population_rows": 77,
+   "population_groups": 51,
    "read": 20,
    "confirmed": 20,
    "wilson95_lower": 0.839,
