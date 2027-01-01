@@ -157,6 +157,15 @@ dall'art. 2, L.R. 21 dicembre 2012, n. 35.<br><br>(3) Parole aggiunte dall'art. 
 Elenco Allegati <table><tr><td>208 66 3 ALLEGATO</td></tr></table><div"""
 
 
+def test_basilicata_day_of_the_bulletin():
+    import basilicata
+    day = {line: basilicata.bulletin_day(["Legge Regionale 11 luglio 2014, n. 14", "NORME", line, "Art. 1"]) for line in (
+        "Bollettino Ufficiale n. 45 del 16 novembre 2014", "B.U. Regione Basilicata n.19 del 16 aprile 1996", "(B.U. 31 gennaio 2002, n. 7)",
+        "B. U. - N.31 del 01 maggio 2003", "Bolettino Ufficiale n. 56 del 22 dicembre 1994", "Bollettino Ufficiale n. 25 del 14/07/2014",
+        "Bollettino Ufficiale n. 80 (Speciale) del 17settembre 2020", "TESTO AGGIORNATO E COORDINATO CON: L.R. 12 marzo 1986, n. 6")}
+    assert list(day.values()) == ["2014-11-16", "1996-04-16", "2002-01-31", "2003-05-01", "1994-12-22", "2014-07-14", "2020-09-17", ""]
+
+
 def test_basilicata_plain_notes(tmp_path):
     import basilicata
     p = tmp_path / "b2.html"

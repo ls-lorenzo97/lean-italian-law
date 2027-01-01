@@ -102,6 +102,10 @@ def test_marche_repealed_law_has_no_text():
 
 # --- Provincia di Trento: Codice provinciale ------------------------------------------------
 
+def test_trento_publication_in_an_issue_with_a_bis():
+    assert trento.info_of("<td>Pubblicazione sul BUR n.o 14 bis del 30-03-2009</td> <td>Materia principale 1.8.1.</td>")["pub"] == "2009-03-30"  # l.p. 2/2009
+
+
 def test_trento_info_and_text():
     info = trento.info_of(_gz("trento-lp-2016-20-info.html.gz").decode())
     assert info["stato"] == "vigente" and info["pub"] == "2016-12-30"

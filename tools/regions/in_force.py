@@ -8,7 +8,7 @@ della sua pubblicazione nel Bollettino Ufficiale". A repeal counts from that day
                     a day of the calendar, or so many days after the publication, as the act says of itself
                     the fifteenth day after the publication, where its text says nothing (art. 10 of the preliminary provisions of the Civil Code)
                     the publication, where its words are not held or give no day: it cannot be in force before
-  published(act)  the day of its publication, from the source's field, its note or the name of its file, or None
+  published(act)  the day of its publication, from the source's field, a note or the name of a file, or None
 """
 import datetime
 import re
@@ -19,7 +19,8 @@ _MONTHS = "|".join(common.MONTHS)
 _DATE = rf"(\d{{1,2}}|primo)\s*(?:[°º]|\.?o\b|\.)?\s*(?:\(primo\)\s*)?({_MONTHS})\s+(\d{{4}})"  # "il 1.o gennaio 1964", "il 1. febbraio 2011"
 _PUBLISHED = re.compile(r"(?:\bpubblicat\w+\s+(?:nel|sul)\s+(?:supplemento\s+al\s+)?(?:bollettino|b\.\s?u\.)|\bbollettino\b[^;]{0,40}?\spubblicato\s+il\b)"
                         rf"[^;]{{0,80}}?\b(?:{_DATE}|(\d{{1,2}})[-/.](\d{{1,2}})[-/.](\d{{4}}))", re.I)
-_LATEST = 150  # days; a later day of publication is a slip of the source (2024 for l.r. Umbria 13/2023), and so is one before the act
+_LATEST = 150  # days; a later day of publication is a slip of the source, and so is one before the act
+_SOON = 45  # a slip of the year alone, where the day and the month come so soon after the act: 18 October 2024 for l.r. Umbria 13/2023, of 16 October
 
 _ENTERS = re.compile(r"\bentr(?:a|ano|erà|eranno)\s+in\s*vigore\b", re.I)
 _END = re.compile(r"\.\s+(?=(?-i:[A-ZÈ]))|;\s")
@@ -52,15 +53,19 @@ def _date(day: str, month: str, year: str):
 
 def published(act: dict):
     found = ["-".join(x.zfill(2) for x in (act.get("pub") or "").split("-"))]  # "1977-04-8" (Toscana)
-    for words in (act.get("status_note") or "", *(f["name"] for f in act.get("files") or [] if isinstance(f, dict))):
+    notes = [n for n in act.get("notes") or [] if n.startswith("Pubblicat")]  # and not "avviso di rettifica pubblicato nel B.U."
+    for words in (act.get("status_note") or "", *notes, *(f["name"] for f in act.get("files") or [] if isinstance(f, dict))):
         m = _PUBLISHED.search(words)
         found.append(m and (_date(*m.groups()[:3]) if m[1] else f"{m[6]}-{m[5].zfill(2)}-{m[4].zfill(2)}"))
-    for day in found:
-        try:
-            if day and 0 <= (datetime.date.fromisoformat(day) - datetime.date.fromisoformat(act["date"])).days <= _LATEST:
-                return day
-        except ValueError:
-            pass
+    date = datetime.date.fromisoformat(act["date"])
+    for year, latest in ((None, _LATEST), (date.year, _SOON), (date.year + 1, _SOON)):
+        for day in filter(None, found):
+            try:
+                out = datetime.date.fromisoformat(f"{year}{day[4:]}" if year else day)
+            except ValueError:
+                continue
+            if 0 <= (out - date).days <= latest:
+                return out.isoformat()
     return None
 
 

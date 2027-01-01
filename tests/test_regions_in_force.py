@@ -124,14 +124,24 @@ def test_an_act_is_not_in_force_before_its_publication():
     ("puglia:2014-08-01;37", {"note": "Bollettino n° 109 - Volume 1 pubblicato il 08-08-2014"}, "2014-08-08"),
     ("toscana:1977-03-30;21", {"pub": "1977-04-8"}, "1977-04-08"),
     ("toscana:1974-05-27;24", {"pub": ".197-46-05"}, None),
-    # slips of the sources: a day before the act, and one more than five months after it
-    ("toscana:2000-12-28;81", {"pub": "2000-01-05"}, None),
-    ("umbria:2023-10-16;13", {"pub": "2024-10-18"}, None),
+    # a slip of the year: the day and the month stand
+    ("toscana:2000-12-28;81", {"pub": "2000-01-05"}, "2001-01-05"),
+    ("umbria:2023-10-16;13", {"pub": "2024-10-18"}, "2023-10-18"),
+    ("puglia:1980-03-13;16", {"note": "Pubblicata nel B.U.R. Puglia 31 marzo 1981, n. 22, suppl. ord."}, "1980-03-31"),
+    # before the act, or more than five months after it
+    ("campania:2000-01-07;1", {"note": "pubblicata nel bollettino ufficiale n. 2 del 2 gennaio 2020"}, None),
     ("campania:2013-07-30;8", {"note": "Avvertenze: la presente legge, pubblicata nel bollettino ufficiale n. 2 del 10 gennaio 2014, è stata abrogata "
                                        "dall'articolo 159, comma 2, lettera i) della legge regionale 21 aprile 2020, n. 7"}, None),
     ("emilia.romagna:2017-07-18;16", {}, None)])
 def test_the_day_of_publication(key, fields, day):
     assert in_force.published(act(LAW + key, **fields)) == day
+
+
+@pytest.mark.parametrize("key, notes, day", [
+    ("sardegna:1987-04-22;24", ["Pubblicata nel B.U. Sardegna 29 aprile 1987, n. 17.", "Vedi anche l'art. 26, comma 2, L.R. 11 maggio 2006, n. 4."], "1987-04-29"),
+    ("basilicata:2001-08-16;29", ["Titolo così rettificato con avviso di rettifica pubblicato nel B.U. 1 settembre 2001, n. 57;"], None)])
+def test_a_note_on_the_act_tells_its_publication_and_not_that_of_a_correction(key, notes, day):
+    assert in_force.published({**act(LAW + key), "notes": notes}) == day
 
 
 def test_a_source_may_give_its_files_by_their_address_alone():

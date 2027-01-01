@@ -145,7 +145,7 @@ def info_of(raw: str) -> dict:
     m = re.search(r"Ultimo testo aggiornato al\s+(\d{1,2})\s+(" + MONTHS + r")\s+(\d{4})", t, re.I)
     from regions.harvest import it_date
     out["version"] = it_date(*m.groups()) if m else None
-    m = re.search(r"Pubblicazione sul BUR n\.\s*o?\s*(\S+) del (\d\d)-(\d\d)-(\d{4})", t)
+    m = re.search(r"Pubblicazione sul BUR n\.\s*o?\s*(\S+(?: \w+)?) del (\d\d)-(\d\d)-(\d{4})", t)  # "n.o 14 bis del 30-03-2009"
     out["pub"] = f"{m.group(4)}-{m.group(3)}-{m.group(2)}" if m else None
     m = re.search(r"Oggetto\s+(.+?)\s+Testi\b", t)
     out["oggetto"] = m.group(1) if m else None

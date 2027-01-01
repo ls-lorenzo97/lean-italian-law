@@ -312,6 +312,18 @@ def header(headtxt):
     return None
 
 
+_BULLETIN = re.compile(r"\bBol\w*t+ino\b|\bB\s?\.?\s?UR?\b", re.I)  # "B. U. Regione Basilicata", "BUR", "Bolettino"
+
+
+def bulletin_day(lines):
+    """The day of the bulletin that printed the act, from the line of the heading that names it; "" without one."""
+    for line in lines:
+        d = (DATE_WORDS.search(line) or DATE_NUM.search(line)) if _BULLETIN.search(line) else None
+        if d:
+            return sc.it_date(" ".join(d.groups())) if d.re is DATE_WORDS else "-".join(x.zfill(2) for x in reversed(d.groups()))
+    return ""
+
+
 def parse(args):
     rows = {}
     for y in YEARS:
@@ -355,7 +367,6 @@ def parse(args):
         testo = (row or {}).get("testo", "")
         status = {"Abrogato": "repealed", "Vigente": "live", "Originale": "live"}.get(testo, "")
         lines = [ln.strip() for ln in headtxt.split("\n") if ln.strip()]
-        pub = next((sc.it_date(ln) for ln in lines if re.search(r"Bollettino|B\.?U\.?R", ln, re.I) and sc.it_date(ln)), "")
         note = ""
         if status == "repealed":
             note = next((ln for ln in lines if re.search(r"abrogat", ln, re.I)), "") or \
@@ -372,7 +383,7 @@ def parse(args):
             REGION, date=date, number=number, title=title, source=f"{LIST}?Codice={code}", kind=kind,
             parts=[dict({"name": "", "articles": arts}, **({"gone": gone} if gone else {}))], status=status,
             status_note=note or ("" if status else "stato non indicato: legge assente dagli elenchi per anno"),
-            pub=pub or "", version=max(amend) if amend else "",
+            pub=bulletin_day(lines), version=max(amend) if amend else "",
             extra={"text": {"Vigente": "vigente (coordinato)", "Originale": "originale (elenco: Testo = Originale)",
                             "Abrogato": "abrogato"}.get(testo, "coordinato" if coordinated else ""),
                    "codice": code, "notes": law_notes}))
