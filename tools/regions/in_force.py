@@ -5,7 +5,8 @@ della sua pubblicazione nel Bollettino Ufficiale". A repeal counts from that day
 (region_findings.repealer; docs/regions.md).
 
   day(act)        the day, or None where the source gives neither a day of the calendar nor a publication. act: its record in the model
-                    a day of the calendar, or so many days after the publication, as the act says of itself
+                    a day of the calendar, or so many days after the publication, as the act says of itself; one that waits for the publication of
+                    something else ("dopo la pubblicazione dell'esito positivo dell'esame di compatibilità") counts from its own, since it cannot be earlier
                     the fifteenth day after the publication, where its text says nothing (art. 10 of the preliminary provisions of the Civil Code)
                     the publication, where its words are not held or give no day: it cannot be in force before
   published(act)  the day of its publication, from the source's field, a note or the name of a file, or None
