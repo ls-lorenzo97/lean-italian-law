@@ -649,9 +649,9 @@ its subject and those words are not findings.
   51 del 24 febbraio 1976"). In regional law these rules only propose, since a Region often sets a term
   for something that is to last: "entro sei mesi dall'entrata in vigore della presente legge le province
   istituiscono altresì il sottocomitato permanente tripartito per l'agricoltura" asks for a body that
-  works after the term. So Claude (an AI) read each of the 699 sentences that they propose, and the
+  works after the term. So Claude (an AI) read each of the 700 sentences that they propose, and the
   reading decides: 510 have nothing left to do, 142 order something that holds after the term or name a
-  class of cases, and 47 can be read in both ways. Only the first are reported apart. For a staff
+  class of cases, and 48 can be read in both ways. Only the first are reported apart. For a staff
   agreement (78 of the 510) the years in the title of the law decide, even where the sentence itself sets
   no end. That is a choice of this project. It follows d.lgs. 165/2001, art. 69, comma 1, by which the
   rules of such agreements on the employment relationship ceased to have effect with the national
@@ -807,7 +807,7 @@ not checked for these: it may have been repealed. A live law known only in its o
 | Campania | 2,026 | 1,220 | 806 | 0 | 1,195 | 1,079 | 798 | 24 |
 | Emilia-Romagna | 1,969 | 886 | 1,083 | 0 | 696 | 980 | 788 | 11 |
 | Friuli-Venezia Giulia | 3,916 | 0 | 0 | 3,916 | 0 | 0 | 0 | 0 |
-| Lazio | 2,841 | 1,509 | 1,023 | 309 | 1,500 | 1,886 | 1,390 | 20 |
+| Lazio | 2,841 | 1,509 | 1,023 | 309 | 1,500 | 1,889 | 1,392 | 20 |
 | Liguria | 2,207 | 1,221 | 974 | 12 | 1,145 | 1,028 | 802 | 7 |
 | Lombardia | 2,762 | 2,441 | 237 | 84 | 0 | 0 | 0 | 0 |
 | Marche | 2,326 | 1,325 | 1,001 | 0 | 1,325 | 1,254 | 1,014 | 11 |
@@ -815,15 +815,15 @@ not checked for these: it may have been repealed. A live law known only in its o
 | Piemonte | 2,982 | 1,281 | 1,700 | 1 | 1,281 | 1,405 | 1,017 | 24 |
 | Provincia di Bolzano | 1,516 | 0 | 0 | 1,516 | 0 | 0 | 0 | 0 |
 | Provincia di Trento | 2,731 | 1,415 | 1,316 | 0 | 752 | 1,759 | 1,229 | 15 |
-| Puglia | 2,729 | 2,018 | 711 | 0 | 2,014 | 1,788 | 1,322 | 51 |
+| Puglia | 2,729 | 2,018 | 711 | 0 | 2,014 | 1,789 | 1,323 | 51 |
 | Sardegna | 2,629 | 2,028 | 579 | 22 | 1,991 | 2,312 | 1,679 | 19 |
 | Sicilia | 3,141 | 0 | 0 | 3,141 | 0 | 0 | 0 | 0 |
 | Toscana | 3,838 | 1,549 | 2,282 | 7 | 1,314 | 1,011 | 798 | 46 |
-| Trentino-Alto Adige | 1,231 | 797 | 66 | 368 | 769 | 190 | 161 | 3 |
-| Umbria | 2,289 | 1,156 | 1,133 | 0 | 1,156 | 1,182 | 836 | 15 |
+| Trentino-Alto Adige | 1,231 | 797 | 66 | 368 | 769 | 192 | 163 | 3 |
+| Umbria | 2,289 | 1,156 | 1,133 | 0 | 1,156 | 1,185 | 839 | 15 |
 | Valle d'Aosta | 1,662 | 0 | 0 | 1,662 | 0 | 0 | 0 | 0 |
 | Veneto | 1,661 | 0 | 0 | 1,661 | 0 | 0 | 0 | 0 |
-| **all** | **52,106** | **22,016** | **14,043** | **16,047** | **16,767** | **17,266** | **12,927** | **283** |
+| **all** | **52,106** | **22,016** | **14,043** | **16,047** | **16,767** | **17,275** | **12,935** | **283** |
 
 Texts checked: laws in force whose source gives their article text. A law whose status the source does not give (an original text from a bulletin) is checked too, but its faults are reported apart ("status not given"), and a reference to one of its articles is not judged. 35,247 of the 52,106 acts indexed come with article text.
 
@@ -857,9 +857,9 @@ What each source holds, counted on its laws (regulations and decrees are numbere
 | Fault | Target | Born broken | Broken later | Timing unknown | Total | Dead provisions |
 |---|---|--:|--:|--:|--:|--:|
 | cites an act repealed in full | regional law | 0 | 7,307 | 721 | 8,028 | 4,381 |
-| cites an act repealed in full | state act | 5 | 3,544 | 823 | 4,372 | 1,619 |
+| cites an act repealed in full | state act | 5 | 3,547 | 823 | 4,375 | 1,620 |
 | cites a repealed article | regional law | 0 | 2,430 | 228 | 2,658 | 1,581 |
-| cites a repealed article | state act | 1 | 1,346 | 317 | 1,664 | 655 |
+| cites a repealed article | state act | 2 | 1,351 | 317 | 1,670 | 658 |
 | cites an article the act never had | regional law | 0 | 0 | 3 | 3 | 3 |
 | cites an article the act never had | state act | 0 | 0 | 4 | 4 | 4 |
 | cites a repealed comma | regional law | 0 | 183 | 42 | 225 | 160 |
@@ -867,9 +867,9 @@ What each source holds, counted on its laws (regulations and decrees are numbere
 | cites a comma the article does not have | regional law | 0 | 0 | 26 | 26 | 25 |
 | cites a comma the article does not have | state act | 0 | 0 | 13 | 13 | 11 |
 
-Judged references: 419,834 (302,791 to an article or comma that is there, 76,468 to a live act as a whole).
+Judged references: 419,824 (302,767 to an article or comma that is there, 76,464 to a live act as a whole).
 
-125 of the faults cite a text that Normattiva still serves as in force, though the day a clause put its repeal off to has come: the clause and the day are in data/state-put-off-repeals.json, read by Claude (AI). 38 more cite an act that Normattiva lists as repealed and still serves as in force: the clause that ended it is in the same file.
+134 of the faults cite a text that Normattiva still serves as in force, though the day a clause put its repeal off to has come: the clause and the day are in data/state-put-off-repeals.json, read by Claude (AI). 38 more cite an act that Normattiva lists as repealed and still serves as in force: the clause that ended it is in the same file.
 
 Reported apart, not in the headline:
 
@@ -878,8 +878,8 @@ Reported apart, not in the headline:
 | own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites an act repealed in full | 1,589 | 1,280 |
 | own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites a repealed article | 259 | 191 |
 | own repeal: the citing law itself repealed what it names (a deliberate transitional or saving rule) | cites a repealed comma | 31 | 23 |
-| status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites an act repealed in full | 4,055 | 3,141 |
-| status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites a repealed article | 1,494 | 1,237 |
+| status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites an act repealed in full | 4,058 | 3,143 |
+| status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites a repealed article | 1,500 | 1,242 |
 | status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites a repealed comma | 193 | 185 |
 | status not given: the citing law's source (a bulletin's original text) does not say whether it is still in force | cites a comma the article does not have | 4 | 4 |
 | original text: the citing law is in force, but its source gives only its original text, which a later law may have changed | cites an act repealed in full | 799 | 492 |
@@ -917,8 +917,8 @@ Reported apart, not in the headline:
 | expired:act-repealed | 399 / 284 | 40 | 40 | 0.912 |
 | expired:article-repealed | 171 / 94 | 40 | 40 | 0.912 |
 | expired:comma-repealed | 11 / 11 | 11 | 11 | 0.741 |
-| fault:act-repealed | 12,015 / 6,000 | 40 | 37 | 0.801 |
-| fault:article-repealed | 4,159 / 2,236 | 40 | 37 | 0.801 |
+| fault:act-repealed | 12,018 / 6,001 | 40 | 37 | 0.801 |
+| fault:article-repealed | 4,165 / 2,239 | 40 | 37 | 0.801 |
 | fault:comma-repealed | 475 / 295 | 40 | 40 | 0.912 |
 | lapsed:act-lapsed | 87 / 59 | 30 | 21 | 0.521 |
 | own repeal:act-repealed | 1,544 / 1,298 | 20 | 20 | 0.839 |

@@ -319,11 +319,6 @@ import RegionGen
 #print axioms RegionGen.Targets.DPR948_1962_06_23.p0_wf
 #print axioms RegionGen.Targets.DPR948_1962_06_23.missing_exact
 #print axioms RegionGen.Targets.DPR948_1962_06_23.repealed_exact
-#print axioms RegionGen.Targets.DPR858_1963_05_15.p0_wf
-#print axioms RegionGen.Targets.DPR858_1963_05_15.p1_wf
-#print axioms RegionGen.Targets.DPR858_1963_05_15.p2_wf
-#print axioms RegionGen.Targets.DPR858_1963_05_15.missing_exact
-#print axioms RegionGen.Targets.DPR858_1963_05_15.repealed_exact
 #print axioms RegionGen.Targets.DPR1409_1963_09_30.p0_wf
 #print axioms RegionGen.Targets.DPR1409_1963_09_30.p1_wf
 #print axioms RegionGen.Targets.DPR1409_1963_09_30.p2_wf
@@ -738,9 +733,6 @@ import RegionGen
 #print axioms RegionGen.Targets.DPR601_1973_09_29.repealed_exact
 #print axioms RegionGen.Targets.DPR601_1973_09_29.commaMissing_exact
 #print axioms RegionGen.Targets.DPR601_1973_09_29.commaRepealed_exact
-#print axioms RegionGen.Targets.DPR603_1973_09_29.p0_wf
-#print axioms RegionGen.Targets.DPR603_1973_09_29.missing_exact
-#print axioms RegionGen.Targets.DPR603_1973_09_29.repealed_exact
 #print axioms RegionGen.Targets.DPR686_1973_11_01.p0_wf
 #print axioms RegionGen.Targets.DPR686_1973_11_01.missing_exact
 #print axioms RegionGen.Targets.DPR686_1973_11_01.repealed_exact

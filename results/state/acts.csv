@@ -2363,7 +2363,7 @@ decreto.del.presidente.della.repubblica:1963-04-29;782,live,Dichiarazione di pub
 decreto.del.presidente.della.repubblica:1963-04-29;984,live,Approvazione della convenzione aggiuntiva stipulata in data 21 dicembre 1962 tra il Ministero delle poste e telecomunicazioni e le Societa' Telefoni Italia Medio Orientale (T.I.M.O.) e Telefonica Tirrena (TETI) relativa al trasferimento del territorio del comune di Monterchi (Arezzo) dalla zona in c
 decreto.del.presidente.della.repubblica:1963-05-08;1038,live,Adeguamento delle pensioni autoferrotramviarie per effetto del costo della vita.
 decreto.del.presidente.della.repubblica:1963-05-14;808,live,Approvazione dello statuto del Consorzio per il nucleo di industrializzazione dell'oristanese.
-decreto.del.presidente.della.repubblica:1963-05-15;858,live,Testo unico delle leggi sui servizi della riscossione delle imposte dirette.
+decreto.del.presidente.della.repubblica:1963-05-15;858,repealed,Testo unico delle leggi sui servizi della riscossione delle imposte dirette.
 decreto.del.presidente.della.repubblica:1963-05-16;709,live,"Trasferimento all'Ente Nazionale per l'Energia Elettrica dell'impresa della ""Avisio"", Societa' Industriale per Azioni."
 decreto.del.presidente.della.repubblica:1963-05-16;710,live,"Trasferimento all'Ente Nazionale per l'Energia Elettrica dell'impresa del ""Consorzio Elettrico del Bathier - C.E.B.""."
 decreto.del.presidente.della.repubblica:1963-05-16;711,live,"Trasferimento all'Ente Nazionale per l'Energia Elettrica dell'impresa della ""Societa' Azionaria Forza Elettrica Valeggio sul Mincio - S.A.F.E.V.""."
@@ -4003,7 +4003,7 @@ decreto.del.presidente.della.repubblica:1973-09-29;599,live,Istituzione e discip
 decreto.del.presidente.della.repubblica:1973-09-29;600,live,Disposizioni comuni in materia di accertamento delle imposte sui redditi.
 decreto.del.presidente.della.repubblica:1973-09-29;601,live,Disciplina delle agevolazioni tributarie.
 decreto.del.presidente.della.repubblica:1973-09-29;602,repeal-listed,Disposizioni sulla riscossione delle imposte sul reddito.
-decreto.del.presidente.della.repubblica:1973-09-29;603,live,"Modifiche ed integrazioni al testo unico delle leggi sui servizi della riscossione delle imposte dirette approvato con decreto del Presidente della Repubblica 15 maggio 1963, n. 858."
+decreto.del.presidente.della.repubblica:1973-09-29;603,repealed,"Modifiche ed integrazioni al testo unico delle leggi sui servizi della riscossione delle imposte dirette approvato con decreto del Presidente della Repubblica 15 maggio 1963, n. 858."
 decreto.del.presidente.della.repubblica:1973-09-29;605,live,Disposizioni relative all'anagrafe tributaria e al codice fiscale dei contribuenti.
 decreto.del.presidente.della.repubblica:1973-10-08;1013,live,Modificazioni allo statuto dell'Istituto autonomo per le case popolari della provincia di Napoli.
 decreto.del.presidente.della.repubblica:1973-10-08;1014,live,Modificazioni allo statuto dell'Istituto autonomo per le case popolari della provincia di Pescara.
@@ -4187,6 +4187,7 @@ decreto.del.presidente.della.repubblica:1977-12-06;914,live,"Norme integrative e
 decreto.del.presidente.della.repubblica:1977-12-09;1271,live,"Misure giornaliere del premio per l'incremento del rendimento industriale di cui alla legge 3 luglio 1970, n. 483, dovute al personale dell'Amministrazione dei monopoli di Stato dal 1 gennaio 1978."
 decreto.del.presidente.della.repubblica:1977-12-14;1090,live,"Approvazione del nuovo statuto della societa' ""Gabinetto di lettura"", in Este."
 decreto.del.presidente.della.repubblica:1977-12-22;1258,live,"Attuazione della delega di cui all'art. 4 della legge 12 agosto 1977, n. 675, concernente il controllo dell'attuazione dei programmi di investimento agevolati con le disponibilita' del Fondo per la ristrutturazione e la riconversione industriale."
+decreto.del.presidente.della.repubblica:1977-12-23;954,live,"Disposizioni integrative e correttive al decreto del Presidente della Repubblica 29 settembre 1973, n. 603, concernente modifiche ed integrazioni al testo unico delle leggi sui servizi della riscossione delle imposte dirette."
 decreto.del.presidente.della.repubblica:1978-01-03;83,live,"Regolamento di esecuzione della legge 4 luglio 1970, n. 506, concernente norme relative alla tutela della denominazione di origine del prosciutto di Parma, alla delimitazione del territorio di produzione e alle caratteristiche del prodotto."
 decreto.del.presidente.della.repubblica:1978-01-06;58,live,Norme di attuazione dello statuto speciale della regione Trentino-Alto Adige in materia di previdenza e assicurazioni sociali.
 decreto.del.presidente.della.repubblica:1978-01-13;884,live,Nuova disciplina dei compensi per lavoro straordinario al personale dell'Amministrazione dei monopoli di Stato.
@@ -4739,7 +4740,6 @@ decreto.del.presidente.della.repubblica:1994-04-20;350,live,Regolamento recante 
 decreto.del.presidente.della.repubblica:1994-04-20;367,live,Regolamento recante semplificazione e accelerazione delle procedure di spesa e contabili.
 decreto.del.presidente.della.repubblica:1994-04-20;373,live,Regolamento recante definizione delle funzioni dei Comitati interministeriali soppressi e per il riordino della relativa disciplina.
 decreto.del.presidente.della.repubblica:1994-04-21;394,live,"Regolamento recante semplificazione dei procedimenti di concessione di contributi a favore di attivita' teatrali di prosa, cinematografiche, musicali e di danza, circensi e di spettacolo viaggiante, nonche' dei procedimenti di autorizzazione per l'esercizio di attivita' circensi e per parchi di dive"
-decreto.del.presidente.della.repubblica:1994-04-22;369,live,Regolamento recante semplificazione del procedimento di concessione di autolinee ordinarie di competenza statale.
 decreto.del.presidente.della.repubblica:1994-04-22;425,repealed,"Regolamento recante disciplina dei procedimenti di autorizzazione all'abitabilita', di collaudo statico e di iscrizione al catasto."
 decreto.del.presidente.della.repubblica:1994-04-22;486,live,Regolamento recante la disciplina dei procedimenti di rimborso a privati di somme versate erroneamente o in eccedenza per l'esecuzione di operazioni automobilistiche e per operazioni tecniche.
 decreto.del.presidente.della.repubblica:1994-05-09;487,live,"Regolamento recante norme sull'accesso agli impieghi nelle pubbliche amministrazioni e le modalita' di svolgimento dei concorsi, dei concorsi unici e delle altre forme di assunzione nei pubblici impieghi."
@@ -4986,6 +4986,7 @@ decreto.del.presidente.della.repubblica:2001-09-21;439,live,Regolamento di sempl
 decreto.del.presidente.della.repubblica:2001-10-26;430,live,"Regolamento concernente la revisione organica della disciplina dei concorsi e delle operazioni a premio, nonche' delle manifestazioni di sorte locali, ai sensi dell'articolo 19, comma 4, della legge 27 dicembre 1997, n. 449."
 decreto.del.presidente.della.repubblica:2001-10-29;461,live,"Regolamento recante semplificazione dei procedimenti per il riconoscimento della dipendenza delle infermita' da causa di servizio, per la concessione della pensione privilegiata ordinaria e dell'equo indennizzo, nonche' per il funzionamento e la composizione del comitato per le pensioni privilegiate"
 decreto.del.presidente.della.repubblica:2001-11-02;433,repealed,"Regolamento di attuazione delle direttive 96/51/CE, 98/51/CE e 1999/20/CE in materia di additivi nell'alimentazione degli animali."
+decreto.del.presidente.della.repubblica:2001-12-07;476,live,"Regolamento di semplificazione per l'iscrizione negli elenchi dei coltivatori diretti, coloni e mezzadri ai fini previdenziali."
 decreto.del.presidente.della.repubblica:2001-12-15;482,live,Regolamento di semplificazione del procedimento per i pagamenti da e per l'estero delle amministrazioni statali.
 decreto.del.presidente.della.repubblica:2002-01-16;20,live,"Regolamento di attuazione dell'articolo 15 della legge 7 marzo 2001, n. 62, istitutivo del Fondo per la mobilita' e riqualificazione professionale dei giornalisti."
 decreto.del.presidente.della.repubblica:2002-04-04;101,repealed,Regolamento recante criteri e modalita' per l'espletamento da parte delle amministrazioni pubbliche di procedure telematiche di acquisto per l'approvvigionamento di beni e servizi.
@@ -5132,6 +5133,7 @@ decreto.del.presidente.della.repubblica:2016-04-07;87,live,"Regolamento recante 
 decreto.del.presidente.della.repubblica:2016-05-26;108,live,Regolamento recante approvazione dello Statuto dell'Agenzia nazionale per le politiche attive del lavoro. (16G00120)
 decreto.del.presidente.della.repubblica:2016-09-12;194,live,"Regolamento recante norme per la semplificazione e l'accelerazione dei procedimenti amministrativi, a norma dell'articolo 4 della legge 7 agosto 2015, n. 124. (16G00206)"
 decreto.del.presidente.della.repubblica:2017-03-15;57,repealed,Regolamento di organizzazione del Ministero del lavoro e delle politiche sociali. (17G00076)
+decreto.del.presidente.della.repubblica:2017-06-13;120,live,"Regolamento recante la disciplina semplificata della gestione delle terre e rocce da scavo, ai sensi dell'articolo 8 del decreto-legge 12 settembre 2014, n. 133, convertito, con modificazioni, dalla legge 11 novembre 2014, n. 164. (17G00135)"
 decreto.del.presidente.della.repubblica:2017-08-23;146,live,Regolamento concernente i criteri di riparto tra i soggetti beneficiari e le procedure di erogazione delle risorse del Fondo per il pluralismo e l'innovazione dell'informazione in favore delle emittenti televisive e radiofoniche locali. (17G00162)
 decreto.del.presidente.della.repubblica:2018-01-15;15,live,"Regolamento a norma dell'articolo 57 del decreto legislativo 30 giugno 2003, n. 196, recante l'individuazione delle modalita' di attuazione dei principi del Codice in materia di protezione dei dati personali relativamente al trattamento dei dati effettuato, per le finalita' di polizia, da organi, uf"
 decreto.del.presidente.della.repubblica:2018-05-04;66,live,"Recepimento dell'accordo sindacale per il triennio economico e giuridico 2016-2018, riguardante il personale della carriera prefettizia. (18G00090)"
@@ -7632,7 +7634,6 @@ decreto.legislativo:1998-02-24;58,live,"Testo unico delle disposizioni in materi
 decreto.legislativo:1998-02-27;62,live,"Disciplina del trattamento economico per i dipendenti delle pubbliche amministrazioni in servizio all'estero, a norma dell'articolo 1, commi da 138 a 142, della legge 23 dicembre 1996, n. 662."
 decreto.legislativo:1998-03-05;60,live,"Intervento sostitutivo del Governo per la ripartizione di funzioni amministrative tra regioni ed enti locali in materia di agricoltura e pesca, a norma dell'articolo 4, comma 5, della legge 15 marzo 1997, n. 59."
 decreto.legislativo:1998-03-10;43,live,Adeguamento dell'ordinamento nazionale alle disposizioni del trattato istitutivo della Comunita' europea in materia di politica monetaria e di Sistema europeo delle banche centrali.
-decreto.legislativo:1998-03-14;84,live,"Riordino della disciplina per l'accesso alla professione di autotrasportatore di cose per conto di terzi, a norma dell'articolo 7, comma 1, della legge 23 dicembre 1997, n. 454."
 decreto.legislativo:1998-03-14;85,live,"Riordino della disciplina concernente il rilascio delle autorizzazioni per l'esercizio dell'attivita' di autotrasporto di cose per conto di terzi, a norma dell'articolo 7, comma 2, della legge 23 dicembre 1997, n. 454."
 decreto.legislativo:1998-03-31;109,repealed,"Definizioni di criteri unificati di valutazione della situazione economica dei soggetti che richiedono prestazioni sociali agevolate, a norma dell'articolo 59, comma 51, della legge 27 dicembre 1997, n. 449."
 decreto.legislativo:1998-03-31;112,live,"Conferimento di funzioni e compiti amministrativi dello Stato alle regioni ed agli enti locali, in attuazione del capo I della legge 15 marzo 1997, n. 59."
@@ -7903,6 +7904,7 @@ decreto.legislativo:2005-10-17;227,repealed,"Definizione delle norme generali in
 decreto.legislativo:2005-11-21;284,live,Riordino della Consulta generale per l'autotrasporto e del Comitato centrale per l'Albo nazionale degli autotrasportatori.
 decreto.legislativo:2005-11-21;285,live,Riordino dei servizi automobilistici interregionali di competenza statale.
 decreto.legislativo:2005-11-21;286,live,Disposizioni per il riassetto normativo in materia di liberalizzazione regolata dell'esercizio dell'attivita' di autotrasportatore.
+decreto.legislativo:2005-12-05;252,live,Disciplina delle forme pensionistiche complementari.
 decreto.legislativo:2006-01-16;20,live,"Disciplina transitoria del conferimento degli incarichi direttivi giudicanti e requirenti di legittimita', nonche' di primo e secondo grado, a norma dell'articolo 2, comma 10, della legge 25 luglio 2005, n. 150."
 decreto.legislativo:2006-01-24;36,live,((Attuazione della direttiva (UE) 2019/1024 relativa all'apertura dei dati e al riutilizzo dell'informazione del settore pubblico che ha abrogato la direttiva 2003/98/CE))
 decreto.legislativo:2006-01-27;25,live,"Istituzione del Consiglio direttivo della Corte di cassazione e nuova disciplina dei consigli giudiziari, a norma dell'articolo 1, comma 1, lettera c), della legge 25 luglio 2005, n. 150."
@@ -8594,6 +8596,7 @@ decreto:1987-09-25;432,live,"Modificazioni al decreto ministeriale 21 settembre 
 decreto:1987-10-19;438,live,Divieto di commercializzazione di caschi non omologati.
 decreto:1987-10-22;455,live,"Omologazione, quale unita' tecnica indipendente, del tipo di motore destinato ad equipaggiare macchine agricole o macchine operatrici semoventi."
 decreto:1987-10-22;463,live,Impiego di zuccheri nella produzione di carni preparate comunque conservate.
+decreto:1987-11-05;508,live,Disposizioni in materia di accesso alla professione di trasportatore di merci su strada nel settore dei trasporti nazionali ed internazionali.
 decreto:1987-11-21;528,live,Riformulazione del regolamento interno per l'organizzazione ed il funzionamento dell'Istituto superiore di sanita'.
 decreto:1987-11-24;530,live,"Aggiornamento degli elenchi allegati alla legge 11 ottobre 1986, n. 713 sulla produzione e la vendita dei cosmetici, anche in attuazione della direttiva della Commissione delle Comunita' europee n. 87/137/CEE."
 decreto:1987-12-14;600,live,"Attuazione delle direttive n. 86/109/CEE e n. 86/155/CEE, relative alla commercializzazione delle sementi."
@@ -8700,6 +8703,7 @@ decreto:1991-02-05;84,live,Regolamento per la bonifica sanitaria degli allevamen
 decreto:1991-02-12;183,repealed,Regolamento delle lotterie nazionali ad estrazione istantanea.
 decreto:1991-02-19;63,live,Regolamento recante disposizioni di adattamento alla realta' nazionale del regime di aiuti per il ritiro di seminativi dalla produzione di cui al regolamento CEE del Consiglio delle Comunita' europee n. 797/85.
 decreto:1991-03-05;174,live,"Regolamento recante criteri e norme di applicazione dell'art. 9, comma 4, del decreto-legge 30 dicembre 1989, n. 416, convertito, con modificazioni, dalla legge 28 febbraio 1990, n. 39, che prevede l'utilizzo di cittadini stranieri per l'esercizio dei profili professionali infermieristici nell'ambit"
+decreto:1991-05-16;198,live,Regolamento di attuazione della direttiva del Consiglio delle Comunita' europee n. 438 del 21 giugno 1989 che modifica la direttiva del Consiglio n. 561 del 12 novembre 1974 riguardante l'accesso alla professione di trasportatore di merci su strada nel settore dei trasporti nazionali ed internaziona
 decreto:1991-05-16;204,live,Regolamento recante modalita' di applicazione del regime di premio e premio complementare per le vacche nutrici.
 decreto:1991-06-21;286,live,"Regolamento recante la sostituzione dell'art. 481 del regolamento per l'esecuzione del testo unico delle norme sulla disciplina della circolazione stradale, approvato con decreto del Presidente della Repubblica 30 giugno 1959, n. 420, in materia di commissioni mediche locali."
 decreto:1991-06-24;322,live,Regolamento dei servizi dell'Istituto superiore per la prevenzione e la sicurezza del lavoro.
@@ -9598,7 +9602,6 @@ legge:1896-07-02;254,repealed,Sull'avanzamento del Regio Esercito. (096U0254)
 legge:1896-07-02;268,repealed,"Cessione od alienazione dei canoni, censi, livelli ed altre annue prestazioni non affrancate in confronto del Demanio, del Fondo pel Culto e dell'azienda dell'Asse Ecclesiastico in Roma. (096U0268)"
 legge:1896-07-12;293,repealed,Sull'insegnamento nelle scuole normali maschili e femminili. (096U0293)
 legge:1896-07-23;318,repealed,Riflettente la concessione di compensi di costruzione e premi di navigazione ai piroscafi ed ai velieri nazionali (096U0318)
-legge:1896-07-30;344,repealed,Riflettente l'inversione per un decennio delle rendite di Opere dotali ed altre fondazioni a favore della beneficenza ospitaliera in Sicilia. (096U0344)
 legge:1896-12-24;551,repealed,Sull'unificazione dei debiti delle Provincie e dei Comuni della Sicilia e Sardegna. (096U0551)
 legge:1896-12-27;561,repealed,Riflettente le tramvie a trazione meccanica e ferrovie economiche. (096U0561)
 legge:1897-01-17;9,repealed,Che autorizza il Governo ad applicare i provvedimenti per le guarentigie e il risanamento della circolazione bancaria. (097U0009)
@@ -12850,6 +12853,7 @@ legge:1973-05-28;295,live,Aumento del fondo di dotazione del Mediocredito centra
 legge:1973-05-28;296,live,"Estensione delle disposizioni in materia di pensioni di guerra alle vittime civili, e loro superstiti, a seguito di dimostrazioni avvenute fra il 25 luglio e l'8 settembre 1943."
 legge:1973-05-29;298,live,Norme per la determinazione delle misure dell'assegno speciale previsto per gli ufficiali dell'Esercito che lasciano il servizio permanente.
 legge:1973-05-29;302,live,"Norme sulla corresponsione dell'indennita' speciale ai sottufficiali dell'Esercito, della Marina, dell'Aeronautica e della guardia di finanza che cessano dal ruolo speciale per mansioni di ufficio."
+legge:1973-06-04;311,live,Estensione del servizio di riscossione dei contributi associativi tramite gli enti previdenziali.
 legge:1973-06-05;265,live,"Conversione in legge del decreto-legge 9 aprile 1973, n. 71, concernente proroga dei contributi previsti dalla legge 14 febbraio 1963, n. 60, e successive modificazioni ed integrazioni, per il finanziamento dei programmi di edilizia residenziale pubblica."
 legge:1973-06-05;348,repealed,Servizi di mensa-bar nell'Azienda autonoma delle ferrovie dello Stato.
 legge:1973-06-09;308,repealed,Interventi finanziari a favore delle attivita' musicali.
@@ -12912,6 +12916,7 @@ legge:1974-02-12;34,live,Autorizzazione all'Amministrazione delle poste e delle 
 legge:1974-02-12;35,live,"Modifiche al regio decreto 3 giugno 1938, n. 850, relativo all'indennita' di Trasferimento agli ufficiali e sottufficiali della Marina imbarcati e loro famiglie nei casi di elezione di una precaria residenza."
 legge:1974-02-15;36,live,Norme in favore dei lavoratori dipendenti il cui rapporto di lavoro sia stato risolto per motivi politici e sindacali.
 legge:1974-02-16;39,live,"Sistemazione degli incaricati di stazione, fermata e passaggi a livello nei ruoli organici dell'Azienda autonoma delle ferrovie dello Stato."
+legge:1974-02-16;43,live,Disposizioni in materia di prescrizione dei crediti dei libretti postali di risparmio.
 legge:1974-02-16;57,live,Revisione del trattamento economico del personale della Azienda autonoma delle ferrovie dello Stato.
 legge:1974-02-23;24,live,Bilancio di previsione dello Stato per l'anno finanziario 1974.
 legge:1974-02-23;63,live,Rendiconto generale dell'Amministrazione dello Stato per l'esercizio finanziario 1972.
@@ -13147,6 +13152,7 @@ legge:1977-08-08;557,live,"Assunzione da parte dell'Amministrazione autonoma dei
 legge:1977-08-08;572,repealed,Norme di attuazione delle direttive delle Comunita' europee concernenti il riavvicinamento delle legislazioni degli Stati membri relative all'omologazione dei trattori agricoli o forestali a ruote.
 legge:1977-08-08;582,live,Valutazione dei servizi e periodi ai fini dell'indennita' di buonuscita da corrispondere a carico dell'Opera di previdenza e di assistenza per i ferrovieri dello Stato (OPAFS) in favore dei propri iscritti.
 legge:1977-08-08;584,repealed,Norme di adeguamento delle procedure di aggiudicazione degli appalti di lavori pubblici alle direttive della Comunita' economica europea.
+legge:1977-08-08;585,live,Esazione dei contributi per il funzionamento degli ordini degli ingegneri secondo le norme per la riscossione delle imposte dirette.
 legge:1977-08-08;639,repealed,Interventi per le zone del Piemonte colpite dall'alluvione del maggio 1977.
 legge:1977-08-08;663,live,Statizzazione di istituti musicali pareggiati.
 legge:1977-08-08;741,live,"Ratifica del protocollo di proroga della convenzione sul commercio del grano e adesione al protocollo di proroga della convenzione per l'aiuto alimentare, costituenti l'accordo internazionale sul grano del 1971, adottati a Washington il 2 aprile 1974, e loro esecuzione."
@@ -13204,6 +13210,7 @@ legge:1978-05-25;234,live,Modifiche ed integrazioni alla normativa riguardante i
 legge:1978-06-03;312,live,"Adesione ai protocolli che prorogano per la terza volta la convenzione sul commercio del grano e la convenzione relativa all'aiuto alimentare, costituenti l'accordo internazionale sul grano del 1971, aperti alla firma a Washington il 17 marzo 1976, e loro esecuzione."
 legge:1978-06-08;297,live,"Provvidenze per sovvenzioni annue di esercizio in favore delle ferrovie Nord Milano, Circumvesuviana, Cumana e Circumflegrea."
 legge:1978-06-08;306,repealed,Ulteriore finanziamento di provvidenze a favore delle zone colpite dalla catastrofe del Vajont.
+legge:1978-06-10;292,live,Esazione dei contributi per il funzionamento dei consigli degli ordini e dei collegi professionali secondo le norme per la riscossione delle imposte dirette.
 legge:1978-06-10;295,repealed,Nuove norme per l'esercizio delle assicurazioni private contro i danni.
 legge:1978-06-15;279,repealed,"Conversione in legge, con modificazioni, del decreto-legge 14 aprile 1978, n. 110, recante provvedimenti urgenti per le societa' gia' inquadrate nel gruppo EGAM e norme per l'attuazione e il finanziamento del programma per il riordinamento delle societa' stesse."
 legge:1978-06-20;287,live,Variazioni al bilancio dello Stato ed a quelli delle aziende autonome per l'anno finanziario 1977 (terzo provvedimento).
@@ -13602,6 +13609,7 @@ legge:1984-12-21;867,live,Misure urgenti per assicurare la continuita' della ris
 legge:1984-12-22;887,live,Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato (legge finanziaria 1985).
 legge:1984-12-22;888,live,Bilancio di previsione dello Stato per l'anno finanziario 1985 e bilancio pluriennale per il triennio 1985-87.
 legge:1984-12-22;892,live,"Norme concernenti la gestione in via provvisoria di farmacie rurali e modificazioni delle leggi 2 aprile 1968, n. 475 e 28 febbraio 1981, n. 34."
+legge:1985-01-10;1,live,"Ulteriori modificazioni, integrazioni e interpretazioni alla legge 5 agosto 1981, n. 416, relativa alla disciplina delle imprese editrici e provvidenze per l'editoria."
 legge:1985-02-06;15,live,Disciplina delle spese da effettuarsi all'estero dal Ministero degli affari esteri.
 legge:1985-02-06;16,repealed,Programma quinquennale di costruzione di nuove sedi di servizio e relative pertinenze per l'Arma dei carabinieri.
 legge:1985-02-14;27,live,Aumento del contributo annuo in favore del Centro internazionale radio-medico.
@@ -14052,6 +14060,7 @@ legge:1992-02-05;104,live,"Legge-quadro per l'assistenza, l'integrazione sociale
 legge:1992-02-05;122,live,Disposizioni in materia di sicurezza della circolazione stradale e disciplina dell'attivita' di autoriparazione.
 legge:1992-02-05;139,live,Interventi per la salvaguardia di Venezia e della sua laguna.
 legge:1992-02-05;143,live,"Nuove norme per la concessione della ""Stella al merito del lavoro""."
+legge:1992-02-05;68,live,Ristrutturazione dell'autotrasporto di cose per conto di terzi.
 legge:1992-02-05;72,repealed,Fondo di solidarieta' nazionale della pesca.
 legge:1992-02-05;81,live,"Disposizioni sull'aggiornamento dell'aggio ai rivenditori dei generi di monopolio, sul finanziamento dell'ATI - Azienda tabacchi italiani S.p.a., sul completamento della informatizzazione dell'Amministrazione autonoma dei monopoli di Stato, nonche' in ordine alla esclusione dei tabacchi lavorati dag"
 legge:1992-02-05;91,live,Nuove norme sulla cittadinanza.
