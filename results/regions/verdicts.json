@@ -465,7 +465,7 @@
    ]
   },
   "fault:act-repealed": {
-   "population_rows": 11677,
+   "population_rows": 11678,
    "population_groups": 5910,
    "read": 40,
    "confirmed": 38,
@@ -682,11 +682,11 @@
      "note": "a rule that applies in place of the articles it names; the law they were in is repealed all the same"
     },
     {
-     "key": "legge.regionale.marche:2006-06-09;5|Art. 41|1.|decreto.legislativo:1999-05-11;152|[23, 0, 0, 0]||act-repealed",
+     "key": "legge.regionale.marche:2006-06-09;5|Art. 32|1.|decreto.legislativo:1999-05-11;152|[23, 0, 0, 0]||act-repealed",
      "group": "decreto.legislativo:1999-05-11;152|[23, 0, 0, 0]|",
-     "id": "R033132",
+     "id": "R033124",
      "verdict": "confirmed",
-     "note": "names the decree for the fine, two months after its repeal"
+     "note": ""
     },
     {
      "key": "regolamento.regionale.umbria:2018-09-13;8|Art. 1|1.|legge.regionale.umbria:2017-07-10;8|[43, 0, 0, 0]|[7, 1]|act-repealed",
@@ -850,10 +850,10 @@
      "note": ""
     },
     {
-     "key": "legge.regionale.marche:2006-06-09;5|Art. 32|1.|decreto.legislativo:1999-05-11;152|[23, 0, 0, 0]||act-repealed",
-     "id": "R033124",
+     "key": "legge.regionale.marche:2006-06-09;5|Art. 41|1.|decreto.legislativo:1999-05-11;152|[23, 0, 0, 0]||act-repealed",
+     "id": "R033132",
      "verdict": "confirmed",
-     "note": ""
+     "note": "names the decree for the fine, two months after its repeal"
     },
     {
      "key": "legge.regionale.marche:2009-03-31;7|Art. 4|1.|decreto.legislativo:2004-01-22;28|||act-repealed",
@@ -7461,7 +7461,7 @@
    ]
   },
   "named on purpose:act-repealed": {
-   "population_rows": 349,
+   "population_rows": 348,
    "population_groups": 251,
    "read": 40,
    "confirmed": 40,
@@ -7752,14 +7752,14 @@
     {
      "key": "legge.regionale.emilia.romagna:2009-12-22;24|Art. 52|1.|regio.decreto.legge:1942-04-23;433|||act-repealed",
      "id": "R037220",
-     "verdict": "confirmed",
-     "note": "says that the permit which the decree asked for is not required any more"
+     "verdict": "false positive",
+     "note": "the decree names the activity as if it were law: confirmed at first, and found wrong by the review"
     },
     {
      "key": "legge.regionale.marche:2022-07-28;18|Art. 4|2 bis.|legge.regionale.marche:1987-10-06;34|[3, 0, 0, 0]||act-repealed",
      "id": "R046101",
-     "verdict": "confirmed",
-     "note": "the card issued under art. 3"
+     "verdict": "false positive",
+     "note": "a standing rule for whoever holds the card of a repealed law: confirmed at first, and found wrong by the review"
     }
    ]
   },
