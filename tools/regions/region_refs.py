@@ -1059,14 +1059,16 @@ def setup(clauses: str | None = region_index.CLAUSES) -> None:
     R.CITING = ("live", "repeal-listed", "")
     for path in common.models():  # the texts refs.act_record reads again
         win = os.path.basename(path)[:-len(".jsonl.gz")]
+        texts = {}  # a law that its source gives on two pages comes in two records: the words of both
         for line in gzip.open(path, "rt", encoding="utf-8"):
             act = json.loads(line)
             sid = site_id(act.get("source"))
             if sid and act.get("key"):
                 SITE_IDS[sid] = act["key"]
             if act.get("key") and REG["src"].get(act["key"]) == win:
-                R._TEXTS[act["key"]] = {"file": None, "win": win, "texts": [
-                    (art.get("e"), c.get("e"), c.get("t") or "") for pt in act["parts"] for art in pt["articles"] for c in art["c"]]}
+                texts.setdefault(act["key"], []).extend(
+                    (art.get("e"), c.get("e"), c.get("t") or "") for pt in act["parts"] for art in pt["articles"] for c in art["c"])
+        R._TEXTS.update((key, {"file": None, "win": win, "texts": said}) for key, said in texts.items())
 
 
 def main() -> None:

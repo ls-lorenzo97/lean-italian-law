@@ -62,8 +62,8 @@ TIER_NAME = {
            "original text": "original text: the citing law is in force, but its source gives only its original text",
            "cured": "cured: a clause of the law redirects the reference",
            "spent": "spent: a figure of a budget law for a year gone by, or a spending rule for years gone by",
-           "expired": "expired: a rule that has run its course by its own words, such as a term gone by or a law about one "
-                      "municipality, read one by one",
+           "expired": "expired: a rule that has run its course, such as a term gone by, a law about one municipality or "
+                      "a rule for a time that is over, read one by one",
            "named on purpose": "named on purpose: a sentence that names the old law knowingly, for what was done under it, "
                                "because it is gone, to keep it in force or to explain it, read one by one",
            "repeal in doubt": "repeal in doubt: the source's note, or the act that repeals, shows the cited law repealed "
@@ -79,8 +79,8 @@ TIER_NAME = {
            "cured": "sanati: una clausola della legge reindirizza il rinvio",
            "spent": "esauriti: una cifra di una legge di bilancio per un anno passato, o una norma di spesa per anni "
                     "passati",
-           "expired": "scaduti: una norma giunta al termine per le sue stesse parole, come un termine scaduto o una legge "
-                      "su un solo Comune, letta una per una",
+           "expired": "scaduti: una norma che non ha più nulla da regolare, come un termine scaduto, una legge su un solo "
+                      "Comune o una norma temporanea il cui tempo è passato, letta una per una",
            "named on purpose": "citati di proposito: una frase che nomina la legge vecchia sapendo che è vecchia, per ciò "
                                "che si è fatto in base a essa, perché non c'è più, per tenerla in vigore o per spiegarla, "
                                "letta una per una",
@@ -857,10 +857,11 @@ def page(D, X, lang):
               "(`data/state-expired-reviews.json`). In regional law all the rules of the \"expired\" tier only propose, and a "
               "reading decides (`data/region-expired-reviews.json`).",
               "- A reference to dead text is not always an error to fix. The \"spent\" tier takes out budget entries "
-              "and spending rules for past years, the \"expired\" tier the rules that have run their course by their "
-              "own words: an act about one case, a term gone by, a class of past cases closed fifty years ago or more, "
-              "a staff agreement for past years, a rule for named years gone by. A rule that has run its course but that these "
-              "patterns do not catch is still counted in the headline, and so is a sentence read as one that can go both ways. "
+              "and spending rules for past years, the \"expired\" tier the rules that have run their course: an act "
+              "about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement "
+              "for past years, a rule for named years gone by and, in regional law, a rule for a time that is over (\"until "
+              "the new regulation\"). A rule that has run its course but that these patterns do not catch is still counted "
+              "in the headline, and so is a sentence read as one that can go both ways. "
               "The sample in [docs/state.md](docs/state.md#which-faults-are-errors-to-fix) tells how many there are in "
               "state law; regional law has no such sample.",
               "- A law can name an old one on purpose, for what was done under it, because it is gone, to keep it in force "
@@ -891,9 +892,10 @@ def page(D, X, lang):
               "(`data/region-expired-reviews.json`).",
               "- Un rinvio a testo non più vigente non è sempre un errore da correggere. Il livello \"esauriti\" "
               "toglie le voci di bilancio e le norme di spesa per anni passati, il livello \"scaduti\" le norme "
-              "giunte al termine per le loro stesse parole: un atto su un solo caso, un termine scaduto, "
-              "una classe di casi passati chiusa da cinquant'anni o più, un accordo sindacale per anni passati, una norma per "
-              "anni indicati e ormai passati. Una norma giunta al termine che queste regole non riconoscono è ancora contata "
+              "che non hanno più nulla da regolare: un atto su un solo caso, un termine scaduto, una classe di casi "
+              "passati chiusa da cinquant'anni o più, un accordo sindacale per anni passati, una norma per anni indicati e "
+              "ormai passati e, nelle leggi regionali, una norma temporanea il cui tempo è passato (\"fino al nuovo "
+              "regolamento\"). Una norma che non ha più nulla da regolare ma che queste regole non riconoscono è ancora contata "
               "nel numero in apertura, e così una frase che, letta, si può intendere in due modi. Il campione in "
               "[docs/state.md](docs/state.md#which-faults-are-errors-to-fix) dice quante sono nelle leggi dello Stato; per "
               "le leggi regionali un campione simile non c'è.",

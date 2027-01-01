@@ -48,9 +48,9 @@ APART = (("own repeal", "own repeal: the citing law itself repealed what it name
          ("cured", "cured: a clause of the law redirects the reference"),
          ("spent", "spent: the citing provision is a figure of a budget law for a year gone by, or a spending rule for named "
                    "years gone by"),
-         ("expired", "expired: the sentence that holds the reference has run its course by its own words, as a reading of it says: "
-                     "an act about one case, a term gone by, a class of past cases closed fifty years ago or more, a staff "
-                     "agreement or a rule for years gone by (data/region-expired-reviews.json)"),
+         ("expired", "expired: the sentence that holds the reference has run its course, as a reading of it says: an act about "
+                     "one case, a term gone by, a class of past cases closed fifty years ago or more, a staff agreement or a "
+                     "rule for years gone by, a rule for a time that is over (data/region-expired-reviews.json)"),
          ("named on purpose", "named on purpose: the sentence names the old law knowingly, as a reading of it says: for what was "
                               "done under it, because it is gone, to keep it in force or to say how it is to be read "
                               "(data/region-purpose-reviews.json)"),

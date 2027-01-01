@@ -32,6 +32,13 @@ BODY = ("Entro sei mesi dall’entrata in vigore della presente legge le provinc
 LEDRO = "legge.regionale.trentino.alto.adige:2015-07-24;10"
 FOUNDED = ("Ai sensi dell'articolo 8 della legge regionale 21 ottobre 1963, n. 29 e successive modificazioni è istituito a decorrere "
            "dal 1° gennaio 2016 il Comune di Borgo Lares mediante la fusione dei Comuni di Bolbeno e Zuclo.")
+SARDEGNA = "legge.regionale.sardegna:1957-02-22;3"
+CRAFTS = ("Fino a quando non sarà diversamente disposto con successiva legge regionale, si applicano nel territorio della Sardegna "
+          "le disposizioni contenute nella legge 25 luglio 1956, n. 860.")
+MARCHE = "legge.regionale.marche:2003-06-03;11"
+FISHING = ("Nelle more dell'approvazione della carta ittica regionale di cui all'articolo 7 ed entro tre mesi dall'entrata in vigore "
+           "della presente legge, le Province provvedono alla classificazione provvisoria delle acque interne, in conformità alle "
+           "disposizioni del d.lgs. 152/1999.")
 
 
 # --- what the rules propose ---
@@ -128,6 +135,79 @@ def test_later_years_that_are_counted_or_named_are_over_too(sentence):
     assert EX.proposed("Norme sul turismo", "1974-09-08", sentence, 2026) == "years gone by"
 
 
+# --- the rules for a time ---
+
+@pytest.mark.parametrize("sentence", [
+    "Fino a quando non sarà diversamente disposto con successiva legge regionale",  # Sardegna 3/1957, art. 1
+    "Fino ad una diversa disciplina della materia, gli enti provinciali per il turismo continueranno ad esercitare",  # Basilicata 7/1973, art. 7
+    "Fino alla totale estinzione del mutuo di cui al comma 3",  # Puglia 37/1995, art. 3
+    "Sino all´approvazione della legge regionale di riordino delle funzioni socio assistenziali",  # Sardegna 6/2004, art. 14
+    "Sino allentrata in vigore della legge regionale in materia di tutela ed uso delle risorse idriche",  # Puglia 15/1980, art. 1: no apostrophe
+    "Sino all approvazione del piano globale sulla cooperazione",  # Puglia 4/1983, art. 5
+    "sino a tale data, in materia, si applicano le norme vigenti",  # Sardegna 26/1984, art. 55
+    "finché i comuni non adeguano i propri strumenti",  # Umbria 15/2010, art. 112
+    "fintanto che la Regione non avrà adottato una autonoma normativa",  # Puglia 24/1973, art. 4
+    "sin tanto che non siano state completate le operazioni di adeguamento",  # Bolzano 8/2004, art. 3
+    "In attesa della completa attuazione delle procedure previste dallart. 14",  # r.r. Puglia 2/2002, art. 4
+    "In attesa che si provveda alla nuova disciplina prevista dall’articolo 10",  # Sardegna 26/1985, art. 4
+    "può essere corrisposto dall'espropriante, in attesa, rispettivamente, della stipula dell'atto di cessione",  # Lazio 79/1978, art. 9
+    "si procede anche in pendenza della elaborazione del piano generale dei trasporti",  # Lazio 64/1990, art. 2
+    "Nelle more della individuazione delle modalità di presentazione delle istanze",  # Liguria 22/2007, art. 35
+    "Nel frattempo, a tale scopo, la Regione puo' avvalersi degli uffici",  # Lazio 16/1985, art. 15
+    "Si applicano in via transitoria il bilancio e la contabilità finanziaria",  # Calabria 43/1996, art. 68
+    "Nel periodo transitorio le informazioni di cui all’articolo 4, comma 2",  # Toscana 66/2011, art. 53
+    "per la gestione nel periodo di transizione del servizio idrico integrato",  # Emilia-Romagna 25/1999, art. 10
+    "In fase di prima applicazione, la comunicazione e la richiesta",  # Marche 16/2010, art. 24
+    "Nella fase di prima applicazione, entro centottanta giorni dall'approvazione della presente legge",  # Emilia-Romagna 7/2003, art. 25
+    "in sede di prima attuazione della legge citata sono istituiti i distretti sanitari",  # Sardegna 2/1996, art. 2
+    "In prima applicazione di questo articolo sono riconosciuti gli ecomusei",  # Trento 15/2007, art. 20
+    "In sede di prima nomina dei Direttori dei Dipartimenti ad attività integrata",  # Liguria 2/2011, art. 3
+    "Nella prima fase d'attuazione, allo scopo di favorire la costituzione ed il funzionamento dei sistemi",  # Calabria 17/1985, art. 22
+    "Alla prima formazione dell'elenco ufficiale previsto dall'articolo 23 n. 1",  # Bolzano 42/1960, art. 5
+    # a day or a year gone by, a term in days from a day gone by
+    "a decorrere dall'entrata in vigore della presente legge e fino al 31 dicembre 1995",  # Trento 1/1995, art. 44
+    "a decorrere dal 1° gennaio 1952 e sino alla data del 31.12.1953",  # Trentino-Alto Adige 38/1952, art. 1
+    "Fino alla stessa data del 31/12/1999 di cui al precedente comma",  # Calabria 10/1998, art. 7
+    "graveranno a partire dal Bilancio per l esercizio 1979 fino al 2013",  # Puglia 14/1978, art. 14
+    "a partire dall anno 1996 e fino all anno 2008",  # Puglia 6/1996, art. 26
+    "è incrementato di E. 200.000,00 fino a tutto il 2015",  # Basilicata 18/2006, art. 8
+    "è prorogato fino a 60 giorni decorrenti dalla data di entrata in vigore della presente legge",  # Lazio 30/1993, art. 2
+    "è prorogato sino al 15° giorno successivo all entrata in vigore della presente legge",  # Puglia 4/1983, art. 4
+    "fino a tre mesi dopo il termine del periodo transitorio",  # Emilia-Romagna 23/2011, art. 21
+])
+def test_words_that_set_a_time_to_a_rule(sentence):
+    assert EX.sets_a_time(sentence, 2026)
+
+
+@pytest.mark.parametrize("sentence", [
+    "nella misura del 3 per cento della spesa, in base alla legge regionale 5 marzo 1970, n. 5",
+    "un contributo fino all’80 per cento della spesa",  # an amount
+    "sino alla concorrenza di lire 500.000.000",
+    "di uno o più prestiti sino all’importo di lire 150.000.000.000",
+    "per un valore complessivo nominale fino al L. 700 milioni",
+    "sino ad un massimo di trenta ore mensili",
+    "con la riduzione del 30 per cento fino a mq. 500",
+    "fino al limite massimo dell'80 per cento delle spese ammissibili",
+    "fino alla misura massima del 75 per cento",
+    "fino all'ammontare complessivo di lire 150.000.000",
+    "con facoltà di ridurre fino al venti per cento la misura degli oneri",
+    "nei comuni con popolazione fino a quindicimila abitanti",
+    "in cui la capienza complessiva della struttura sia fino a cinquecento posti",
+    "contributi in conto interessi per mutui fino a dieci anni",  # how long a loan runs
+    "opere elettriche costruite dall'ENEL fino alla tensione di 150.000 volts",
+    "fino al livello compatibile con le caratteristiche ambientali",
+    "fino al raggiungimento del contingente numerico",
+    "purchè studenti, sino al compimento del ventiseiesimo anno di età",  # an age
+    "dal territorio del Comune di Orte fino al Comune di Campagnano di Roma",  # a place
+    "dall'approvvigionamento idrico fino al recapito finale degli scarichi liquidi",
+    "posti su terreni in pendenza a quote diverse",  # a slope: r.r. Umbria 2/2015, art. 18
+    "sono prorogate fino al 31 dicembre 2026",  # the day is still to come
+    "a decorrere dall'anno 2012 e fino al 2030",
+])
+def test_an_amount_an_age_a_place_or_a_day_to_come_sets_none(sentence):
+    assert not EX.sets_a_time(sentence, 2026)
+
+
 # --- the words a reading is made on ---
 
 def test_the_words_are_the_sentence_that_holds_the_reference_with_single_blanks():
@@ -147,17 +227,21 @@ def test_where_the_comma_cannot_be_told_the_words_are_those_quoted_around_the_re
 def index(monkeypatch):
     titles = {TRENTO: "Proroga della durata di utenze d'acqua pubblica per piccole derivazioni",
               BASILICATA: "Norme in materia di politiche regionali per il lavoro e servizi integrati per l'impiego",
-              LEDRO: "Istituzione del nuovo Comune di Borgo Lares mediante la fusione dei Comuni di Bolbeno e Zuclo"}
+              LEDRO: "Istituzione del nuovo Comune di Borgo Lares mediante la fusione dei Comuni di Bolbeno e Zuclo",
+              SARDEGNA: "Norme per la disciplina giuridica delle imprese artigiane",
+              MARCHE: "Norme per l'incremento e la tutela della fauna ittica e disciplina della pesca nelle acque interne."}
     acts = {k: types.SimpleNamespace(status="live", date=k.split(":")[1][:10], title=t, parts=[1]) for k, t in titles.items()}
     monkeypatch.setattr(RF.F.refs, "IX", {"acts": acts}, raising=False)
     monkeypatch.setattr(RF, "OWN_BY_CITING", {})
     monkeypatch.setattr(RF, "ORIGINAL", set())
     monkeypatch.setattr(RF, "NOW", 2026)
     monkeypatch.setattr(RF, "REPEALS", {"partial": {}, "conditional": {}})
-    monkeypatch.setattr(RF, "comma_text", lambda f: {TRENTO: EXTENSION, BASILICATA: BODY, LEDRO: FOUNDED}[f["citing"]])
-    monkeypatch.setattr(EX, "READ", {(TRENTO, "Art. 1", "1.", EXTENSION): "ended", (BASILICATA, "Art. 1", "1.", BODY): "lasts",
-                                     (LEDRO, "Art. 1", "1.", FOUNDED): "ended"})
+    texts = {TRENTO: EXTENSION, BASILICATA: BODY, LEDRO: FOUNDED, SARDEGNA: CRAFTS, MARCHE: FISHING}
+    monkeypatch.setattr(RF, "comma_text", lambda f: texts[f["citing"]])
+    monkeypatch.setattr(EX, "READ", {(k, "Art. 1", "1.", t): "lasts" if k == BASILICATA else "ended" for k, t in texts.items()})
     monkeypatch.setattr(EX, "UNREAD", {})
+    monkeypatch.setattr(RF.purpose, "READ", {})
+    monkeypatch.setattr(RF.purpose, "UNREAD", {})
     return acts
 
 
@@ -171,14 +255,49 @@ def test_a_fault_in_a_rule_read_as_ended_is_reported_apart_with_the_pattern_that
     assert RF.status_tier(f, "fault") == "expired" and f["expired"] == "deadline"
     f = fault(LEDRO, target="legge.regionale.trentino.alto.adige:1963-10-21;29", result="article-repealed", d=[8, 0, 0, 0])
     assert RF.status_tier(f, "fault") == "expired" and f["expired"] == "one-off"
+    f = fault(SARDEGNA, target="legge:1956-07-25;860")
+    assert RF.status_tier(f, "fault") == "expired" and f["expired"] == "until"
     assert EX.UNREAD == {}
 
 
+@pytest.mark.parametrize("citing, sentence", [(BASILICATA, BODY), (SARDEGNA, CRAFTS)])
 @pytest.mark.parametrize("verdict", ["lasts", "either way"])
-def test_a_rule_read_as_lasting_or_as_open_either_way_stays_a_fault(index, monkeypatch, verdict):
-    monkeypatch.setitem(EX.READ, (BASILICATA, "Art. 1", "1.", BODY), verdict)
-    f = fault(BASILICATA)
+def test_a_rule_read_as_lasting_or_as_open_either_way_stays_a_fault(index, monkeypatch, citing, sentence, verdict):
+    monkeypatch.setitem(EX.READ, (citing, "Art. 1", "1.", sentence), verdict)
+    f = fault(citing)
     assert RF.status_tier(f, "fault") == "fault" and "expired" not in f
+    assert EX.UNREAD == {}
+
+
+def test_a_rule_for_a_time_that_nobody_has_read_stays_a_fault_and_is_put_on_the_list_to_read(index, monkeypatch):
+    monkeypatch.setattr(EX, "READ", {})
+    f = fault(SARDEGNA)
+    assert RF.status_tier(f, "fault") == "fault" and "expired" not in f
+    assert list(EX.UNREAD.values()) == [{"act": SARDEGNA, "article": "Art. 1", "comma": "1.", "why": "until", "sentence": CRAFTS}]
+    # a sentence that an older rule proposes too is listed once, under that rule
+    EX.UNREAD.clear()
+    RF.status_tier(fault(MARCHE), "fault")
+    assert [r["why"] for r in EX.UNREAD.values()] == ["deadline"]
+
+
+def test_a_rule_for_a_time_that_names_an_old_law_on_purpose_is_not_asked_about(index, monkeypatch):
+    # l.p. Trento 6/2005, art. 25, comma 2: the regulation was gone since 2003, and the sentence keeps it
+    kept = ("Nelle more dell'approvazione del predetto regolamento continuano a trovare applicazione, in quanto compatibili con questa "
+            "legge, le disposizioni regolamentari stabilite dai capitoli II, III e IV del decreto del Presidente della Giunta provinciale "
+            "11 novembre 1952, n. 4.")
+    monkeypatch.setattr(RF, "comma_text", lambda f: kept)
+    monkeypatch.setattr(RF.purpose, "READ", {(SARDEGNA, "Art. 1", "1.", kept): {"legge:1968-02-02;53": "kept"}})
+    f = fault(SARDEGNA, repeal_date="1950-01-01")
+    assert RF.status_tier(f, "fault") == "named on purpose" and "expired" not in f
+    assert EX.UNREAD == {}
+
+
+def test_a_rule_is_not_asked_about_without_the_text_of_its_comma(index, monkeypatch):
+    # the words that a finding quotes are cut: they do not tell where the sentence begins and ends
+    monkeypatch.setattr(RF, "comma_text", lambda f: "")
+    monkeypatch.setattr(EX, "READ", {})
+    for sentence in (CRAFTS, EXTENSION):
+        assert RF.status_tier(fault(SARDEGNA, context=sentence), "fault") == "fault"
     assert EX.UNREAD == {}
 
 
@@ -273,8 +392,9 @@ def test_every_reading_on_file_is_of_a_sentence_that_the_rules_propose():
         assert r["verdict"] in EX.apart.EXPIRED_VERDICTS and r["sentence"] == EX.words(r["sentence"], ""), r
         assert ("title" in r) == (r["why"] in ("one-off", "past years")), r
         date = r["act"].split(":")[1][:10]
-        assert EX.proposed(r.get("title", ""), date, r["sentence"], 2026) == r["why"], r
-        assert r["verdict"] == "ended" or r["note"], r  # why the rule outlives its term, or how it can be read
+        assert (EX.proposed(r.get("title", ""), date, r["sentence"], 2026) or EX.sets_a_time(r["sentence"], 2026) and "until") == r["why"], r
+        # why the rule outlives its term, or how it can be read; for a rule for a time also what shows that the time is over
+        assert r["verdict"] == "ended" and r["why"] != "until" or r["note"], r
 
 
 def test_the_readings_are_loaded_by_place_and_words(tmp_path):
@@ -313,9 +433,9 @@ def test_the_report_and_the_front_page_name_the_same_tiers_in_the_same_order():
 
 
 def test_the_documentation_counts_the_readings():
-    count = collections.Counter(r["verdict"] for r in readings())
     with open(os.path.join(ROOT, "docs", "regions.md"), encoding="utf-8") as fh:
         text = " ".join(fh.read().split())
+    count = collections.Counter(r["verdict"] for r in readings() if r["why"] != "until")
     assert f"read each of the {sum(count.values()):,} sentences" in text
     assert (f"{count['ended']} have nothing left to do, {count['lasts']} order something that holds after the term or name a "
             f"class of cases, and {count['either way']} can be read in both ways") in text
@@ -323,12 +443,23 @@ def test_the_documentation_counts_the_readings():
     assert f"For a staff agreement ({staff} of the {count['ended']}) the years in the title of the law decide" in text
     trento = sum(r["why"] == "past years" and r["verdict"] == "ended" and "trento" in r["act"] for r in readings())
     assert f"Trento, which has {trento} of the {staff}" in text  # d.lgs. 165/2001, art. 69, comma 1, does not decide there
+    until = collections.Counter(r["verdict"] for r in readings() if r["why"] == "until")
+    assert f"Of the {sum(until.values())} sentences that this rule proposes, {until['ended']} are over" in text
+    assert f"{until['lasts']} are not" in text and f"For {until['either way']} nothing was found that shows it" in text
 
 
 def test_every_tier_of_the_regional_findings_is_told_in_the_report():
     with open(os.path.join(ROOT, "results", "regions", "findings.csv"), newline="", encoding="utf-8") as fh:
         found = {r["tier"] for r in csv.DictReader(fh)}
     assert "expired" in found and found - {"fault"} <= {t for t, _ in REP.APART}
+
+
+def test_the_report_and_the_front_page_say_that_the_tier_holds_rules_for_a_time():
+    D = readme.load()
+    X = readme.derived(D)
+    assert "a rule for a time that is over" in dict(REP.APART)["expired"]
+    for lang, said in (("en", "a rule for a time that is over"), ("it", "una norma temporanea il cui tempo è passato")):
+        assert said in readme.TIER_NAME[lang]["expired"] and readme.page(D, X, lang).count(said) == 2, lang  # the table and the limits
 
 
 def test_the_front_page_says_that_a_reading_decides_the_regional_tier():
