@@ -4,6 +4,7 @@ Each test feeds a small piece shaped like the real source (taken from pages
 fetched on 10/12/2026) to the parser; no network.
 """
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "regions"))
@@ -465,3 +466,320 @@ def test_sicilia_database_article():
     assert meta["title"] == "Disposizioni in materia di nomine."
     assert paras == ["1. Dopo l'articolo 3 della legge regionale 28 marzo 1995, n. 22, sono inseriti i seguenti:",
                      "a) Art. 3 bis. Norme.", "2. Restano ferme le disposizioni."]
+
+
+# --- articles that are not the law's own (tools/regions/southcommon.py, Layout.own) ---
+
+def _layout(*lines):
+    """A law from its lines: "Art. N ..." alone or with a heading opens an article, as the converters read it."""
+    lay = sc.Layout()
+    for ln in lines:
+        m = re.match(r"(art(?:icolo|\.)\s*\d+(?:[ -](?:bis|ter|quater))?)\b\.?\s*(.*)$", ln, re.I)
+        if m:
+            lay.article({"n": m[1], "h": m[2], "p": [], "line": ln})
+        else:
+            lay.line(ln, ln)
+    lay.own()
+    return lay
+
+
+def _shape(lay):
+    return [(a["n"], a["h"], a["p"]) for a in lay.arts]
+
+
+def test_an_article_cited_at_the_head_of_a_line_is_not_an_article():
+    # l.r. Sardegna 21/1984, art. 3: a PDF breaks the line before "art. 26"
+    lay = _layout("Art. 3", "1. Nei casi previsti dall'", "art. 26, e negli altri casi contemplati dalla legislazione vigente,", "si provvede con decreto.", "Art. 4", "1. Fine.")
+    assert _shape(lay) == [("Art. 3", "", ["1. Nei casi previsti dall'", "art. 26, e negli altri casi contemplati dalla legislazione vigente,", "si provvede con decreto."]), ("Art. 4", "", ["1. Fine."])]
+    # the number that follows: the real article 4 comes later
+    lay = _layout("Art. 3", "1. Nei casi previsti dall'", "art. 4 della legge 8 agosto 1985, n. 431, si provvede.", "Art. 4", "1. Fine.")
+    assert [n for n, _, _ in _shape(lay)] == ["Art. 3", "Art. 4"] and lay.arts[0]["p"][1].startswith("art. 4 della legge")
+    # a law that writes its own headings in small letters
+    lay = _layout("art. 1", "1. Oggetto.", "art. 2", "1. Fine.")
+    assert [n for n, _, _ in _shape(lay)] == ["art. 1", "art. 2"]
+
+
+def test_an_article_written_into_another_law_belongs_to_the_comma_that_writes_it():
+    # l.r. Sicilia 5/2021, art. 9: the page has lost the quotation marks, and a second full stop stands where they closed
+    lay = _layout("Art. 9", "1. L'articolo 14 della legge regionale 26 agosto 1992, n. 7 è sostituito dal seguente:",
+                  "Art. 14", "Incarichi ad esperti", "1. Il sindaco può conferire incarichi.", "2. Gli incarichi non costituiscono rapporto. .",
+                  "2. All'articolo 127 della legge regionale 26 marzo 2002, n. 2, il terzo periodo è soppresso.", "Art. 10", "1. Fine.")
+    assert [n for n, _, _ in _shape(lay)] == ["Art. 9", "Art. 10"]
+    commi = sc.split_commi(lay.arts[0]["p"], "art_9")
+    assert [c["n"] for c in commi] == ["1.", "2."]
+    assert commi[0]["t"].endswith("seguente:\n«Art. 14\nIncarichi ad esperti\n1. Il sindaco può conferire incarichi.\n2. Gli incarichi non costituiscono rapporto. .»")
+    assert commi[1]["t"].startswith("All'articolo 127")
+
+
+def test_the_commi_after_a_quoted_article_go_on_from_the_comma_that_writes_it():
+    # l.r. Sicilia 6/2021, art. 8: no sign of where the quotation ends, but for the number
+    lay = _layout("Art. 8", "1. Uno.", "4. L'articolo 7 della legge regionale 14 ottobre 2020, n. 23 è sostituito dal seguente:", "Art. 7", "1. In considerazione dell'emergenza.",
+                  "5. Le iniziative sono rendicontate.", "6. Il terzo periodo è soppresso.", "Art. 9", "1. Fine.")
+    assert [c["n"] for c in sc.split_commi(lay.arts[0]["p"], "art_8")] == ["1.", "4.", "5.", "6."]
+
+
+def test_a_quotation_with_its_own_marks_gets_no_others():
+    lay = _layout("Art. 13", "1. Dopo l'art. 24 della legge regionale 19 marzo 1999, n. 4 è inserito il seguente articolo 24 bis:",
+                  "Art. 24 bis Sezione del Piano", "«1. Una sezione del Piano.", "2. La sezione contiene le convenzioni».", "Art. 14", "1. Fine.")
+    assert lay.arts[0]["p"][1:] == ["Art. 24 bis Sezione del Piano", "«1. Una sezione del Piano.", "2. La sezione contiene le convenzioni»."]
+    assert [c["n"] for c in sc.split_commi(lay.arts[0]["p"], "art_13")] == ["1."]
+
+
+def test_several_articles_written_by_one_comma():
+    lay = _layout("Art. 17", "1. Gli articoli 18 e 19 della legge regionale n. 7 del 1991 sono sostituiti dai seguenti:", "Art. 18", "1. Uno.", "Art. 19", "1. Due.",
+                  "Art. 18", "1. Oggetto.", "Art. 19", "1. Fine.")
+    assert [n for n, _, _ in _shape(lay)] == ["Art. 17", "Art. 18", "Art. 19"]
+    assert lay.arts[0]["p"][1:] == ["«Art. 18", "1. Uno.", "Art. 19", "1. Due.»"]
+
+
+def test_what_is_left_alone():
+    # the articles of an annex begin again from 1, and a law that skips a number is not quoting
+    for lines in (["Art. 1", "1. È approvato lo statuto.", "Art. 2", "1. Entrata in vigore.", "Art. 1", "1. L'ente.", "Art. 2", "1. Organi."],
+                  ["Art. 1", "1. Uno.", "Art. 3", "1. Tre.", "Art. 4", "1. Quattro."],
+                  ["Art. 1", "1. Uno.", "Art. 10", "1. Dieci.", "Art. 2", "1. Due."]):
+        assert len(_layout(*lines).arts) == sum(x.startswith("Art") for x in lines)
+
+
+def test_a_heading_between_two_articles_keeps_its_place():
+    lay = _layout("Art. 3", "1. Nei casi previsti dall'", "art. 26 si provvede.", "TITOLO II", "Art. 4", "1. Fine.")
+    assert [b["after"] for b in lay.blocks] == [0]
+
+
+def test_the_marks_put_around_a_quoted_article_go_with_those_of_the_page():
+    writes = "1. L'art. 13 della l.r. 47/2000 è sostituito dal seguente:"
+    # a page that keeps only the mark that closes (l.r. Basilicata 35/2002, art. 2): it gets the one that opens, of the same kind
+    lay = _layout("Art. 2", writes, "Art. 6", "1. I poderi sono ceduti.", '2. La scelta è operata dall\'Alsia".', "Art. 3", "1. Fine.")
+    assert lay.arts[0]["p"][1:] == ['"Art. 6', "1. I poderi sono ceduti.", '2. La scelta è operata dall\'Alsia".']
+    lay = _layout("Art. 2", writes, "Art. 6", "1. I poderi sono ceduti”.", "2. L'art. 7 è soppresso.", "Art. 3", "1. Fine.")
+    assert lay.arts[0]["p"][1:] == ["“Art. 6", "1. I poderi sono ceduti”.", "2. L'art. 7 è soppresso."]
+    # the bracket of an article struck out as a whole stays outside (l.r. Basilicata 7/1987, art. 1)
+    lay = _layout("Art. 1", "[" + writes, "Art. 4", "1. Le leggi regionali sono abrogate.]", "Art. 2", "1. Fine.")
+    assert lay.arts[0]["p"][1:] == ["«Art. 4", "1. Le leggi regionali sono abrogate.»]"]
+    # "<<" is a mark too (l.r. Basilicata 42/1988, art. 4)
+    lay = _layout("Art. 4", "1. Dopo l' art 12 della legge regionale n. 32 del 1985 è inserito il seguente articolo:", "Art. 12 bis", "<< La Regione interviene >>.", "Art. 5", "1. Fine.")
+    assert lay.arts[0]["p"][1:] == ["Art. 12 bis", "<< La Regione interviene >>."]
+
+
+def test_a_row_of_a_table_is_not_an_article():
+    # l.r. Sicilia 26/1998, art. 16; 27/2016, art. 7; 24/2016, after the last article
+    lay = _layout("Art. 16", "1. È autorizzata la spesa così ripartita:", "articolo 3 lire 250 milioni; articolo 4 - lire 250 milioni;", "Art. 7, commi 12 - 8.158.000,00 8.158.000,00", "Stabilizzazione",
+                  "Art. 17", "1. Fine.", "Programma di spesa 2016 2017", "ART. 4, COMMA 19, 10 5 1", "SPESE", "ART. 6 FONDO +644 1.200.000 0", "ALTRE")
+    assert [n for n, _, _ in _shape(lay)] == ["Art. 16", "Art. 17"]
+    assert lay.arts[1]["p"][-4:] == ["ART. 4, COMMA 19, 10 5 1", "SPESE", "ART. 6 FONDO +644 1.200.000 0", "ALTRE"]
+
+
+def test_the_heading_that_names_an_article_of_another_law():
+    # l.r. Sicilia 18/1999, art. 9
+    lay = _layout("Art. 9", "Articolo 45 della legge 17 maggio 1999, n. 144. Applicazione nella Regione", "1. Ai fini dell'applicazione.", "Art. 10", "1. Fine.")
+    assert _shape(lay)[0] == ("Art. 9", "", ["Articolo 45 della legge 17 maggio 1999, n. 144. Applicazione nella Regione", "1. Ai fini dell'applicazione."])
+
+
+def test_a_heading_printed_twice_is_one_article():
+    # l.r. Sicilia 6/1994, and l.r. 16/2016, art. 1
+    lay = _layout("ARTICOLO 2", "Art. 2", "Stato di previsione", "1. Uno.", "TITOLO II", "ARTICOLO 3", "Art. 3", "1. Fine.")
+    assert [(n, p) for n, _, p in _shape(lay)] == [("Art. 2", ["Stato di previsione", "1. Uno."]), ("Art. 3", ["1. Fine."])]
+    assert [b["after"] for b in lay.blocks] == [0]
+
+
+def test_a_quoted_article_after_which_the_law_has_lost_one():
+    # l.r. Sicilia 14/2019: article 11 is not in the page
+    lay = _layout("Art. 10", "1. L'articolo 2 della legge regionale 19 luglio 2019, n. 13 è sostituito dal seguente:", "Art. 2", "1. Il Garante.", "Art. 12", "1. Fine.")
+    assert [n for n, _, _ in _shape(lay)] == ["Art. 10", "Art. 12"]
+
+
+def test_the_articles_after_the_first_of_a_quotation():
+    # l.r. Sicilia 7/2002, art. 5: the mark stands before "Art. 7 bis", and the article that follows it is read as a heading
+    lay = _layout("Art. 5", "1. Dopo l'articolo 7 della legge 11 febbraio 1994, n. 109, sono aggiunti i seguenti:", "«Art. 7 bis", "1. Uno.", "Art. 7 ter", "1. Due.»", "Art. 6", "1. Fine.")
+    assert [n for n, _, _ in _shape(lay)] == ["Art. 5", "Art. 6"] and lay.arts[0]["p"][-2:] == ["Art. 7 ter", "1. Due.»"]
+
+
+def test_an_annex_does_not_take_the_articles_of_the_law():
+    own = [x for n in range(6, 16) for x in (f"Art. {n}", "1. Testo.")]
+    annex = [x for n in range(1, 9) for x in (f"Art. {n}", "1. Testo.")]
+    lay = _layout("Art. 5", "1. La tabella della legge regionale 7 agosto 1990, n. 5 è sostituita dalla seguente:", *own, *annex)
+    assert len(lay.arts) == 19
+
+
+def test_sicilia_single_marks_around_a_quoted_comma_or_article(tmp_path):
+    import sicilia
+    # l.r. 7/2002, artt. 4 and 5; l.r. 22/1996, art. 34
+    page = ["Legge Regionale n. 7 del 2 08 2002", "ARTICOLO 4", "1. Il comma 2 dell'articolo 3 della legge 11 febbraio 1994, n. 109, è sostituito dai seguenti:", "'2. La Regione e' competente.", "3. Il regolamento e' emanato.'.",
+            "2. L'articolo 8 e' soppresso.", "ARTICOLO 5", "1. Dopo l'articolo 7 sono aggiunti i seguenti:", "'Art. 7 bis. Commissione -", "1. E' istituita.", "Art. 7 ter. Ufficio -", "1. E' l'ufficio.'",
+            "ARTICOLO 6", "1. Restano le parole:", "'1. Mai chiusa.", "2. Fine dell'articolo."]
+    p = tmp_path / "L_2002_007.htm"
+    p.write_bytes("".join(f"<p>{x}</p>" for x in page).encode("cp1252"))
+    _, arts, _ = sicilia.parse_file(str(p))
+    assert [(a["n"], [c["n"] for c in a["c"]]) for a in arts] == [("ARTICOLO 4", ["1.", "2."]), ("ARTICOLO 5", ["1."]), ("ARTICOLO 6", ["1.", "2."])]
+    assert arts[0]["c"][0]["t"].endswith("seguenti:\n«2. La Regione e' competente.\n3. Il regolamento e' emanato.».")
+    assert arts[1]["c"][0]["t"].endswith("«Art. 7 bis. Commissione -\n1. E' istituita.\nArt. 7 ter. Ufficio -\n1. E' l'ufficio.»")
+
+
+def _sicilia_article(tmp_path, *paras):
+    import sicilia
+    p = tmp_path / "1_2099.htm"
+    p.write_bytes(("<p>Art. 1</p>" + "".join(f"<p>{x}</p>" for x in paras)).encode("cp1252"))
+    return [(c["n"], c["t"]) for c in sicilia.parse_file(str(p))[1][0]["c"]]
+
+
+def test_sicilia_single_marks_close_after_a_letter_where_the_page_has_accents(tmp_path):
+    """L.r. 10/1993 art. 34: "prima della data fissata per la riunione'." closes the quotation; where accents are written as
+    letters a mark at the end of a line is no accent, and the commi after it are the law's."""
+    got = _sicilia_article(
+        tmp_path, "1. Il comma 2 dell'articolo 16 è sostituito dal seguente:",
+        "'2. L'avviso è recapitato prima della data fissata per la riunione'.",
+        "2. Le richieste di gara sono valutate secondo l'attività svolta ai sensi del decreto n. 406'.", "3. E' abrogato l'articolo 9.")
+    assert [n for n, _ in got] == ["1.", "2.", "3."]
+    assert got[0][1].endswith("«2. L'avviso è recapitato prima della data fissata per la riunione».")
+    assert got[1][1].endswith("n. 406'.")
+    # the accents are apostrophes: "priorita'." closes nothing, a consonant before the mark does
+    got = _sicilia_article(
+        tmp_path, "1. E' inserito il seguente comma:", "'2. La Regione fissa le priorita'.", "3. Le attivita' sono a carico di s.p.a. e di enti non profit'.",
+        "2. Le societa' restano in carica.")
+    assert [n for n, _ in got] == ["1.", "2."] and got[0][1].endswith("non profit».")
+
+
+def test_sicilia_a_quotation_does_not_close_with_the_marks_inside_it(tmp_path):
+    """L.r. 20/2003 art. 32: a line of the quoted comma that ends with words between marks is not its end, and a quotation that the
+    page does not close stops before the next one."""
+    got = _sicilia_article(
+        tmp_path, "1. L'articolo 5 è sostituito dal seguente:", "'Art. 5. Aiuti", "1. Alla lettera a) la parola 'due' è sostituita da 'tre'.",
+        "2. La società è tenuta al versamento'.", "2. L'articolo 9 è abrogato.")
+    assert [n for n, _ in got] == ["1.", "2."] and got[1][1] == "L'articolo 9 è abrogato."
+    got = _sicilia_article(
+        tmp_path, "1. Il comma 5 è sostituito con il seguente:", "'5. L'Amministrazione è autorizzata a versare un contributo.",
+        "2. Sono aggiunti i seguenti commi:", "'6. I consorzi operano già in più settori.", "7. Lo statuto è approvato'.", "3. Il comma 9 è abrogato.")
+    assert [n for n, _ in got] == ["1.", "2.", "3."]
+    assert got[1][1].endswith("«6. I consorzi operano già in più settori.\n7. Lo statuto è approvato».")
+
+
+def test_sicilia_a_quotation_does_not_go_past_the_next_article_of_the_law(tmp_path):
+    """L.r. 35/1991 artt. 22-24: the page does not close the article written by art. 22, and art. 24 closes other words."""
+    import sicilia
+    page = ["Art. 1", "1. Testo già noto.", "Art. 2", "1. Dopo l'articolo 9 è aggiunto il seguente articolo:", "'Art. 9 bis. - Organi - 1. Sono organi il presidente e la società.",
+            "Art. 3", "1. Le disponibilità sono aumentate di 'dieci milioni'.", "2. Il fondo è autorizzato alla temporanea utilizzazione di altri fondi di rotazione'."]
+    p = tmp_path / "L_2099_002.htm"
+    p.write_bytes("".join(f"<p>{x}</p>" for x in page).encode("cp1252"))
+    arts = sicilia.parse_file(str(p))[1]
+    assert [a["n"] for a in arts] == ["Art. 1", "Art. 2", "Art. 3"]
+    assert arts[2]["c"][1]["t"].endswith("di altri fondi di rotazione'.")
+
+
+def test_sicilia_the_text_of_an_article_left_out_is_a_note(tmp_path):
+    import sicilia
+    # l.r. 15/2011, art. 6: the Commissario dello Stato challenged it, and the law was published without it
+    page = ["Legge Regionale n. 15 del 20 07 2011", "ARTICOLO 6", "(Articolo omesso in quanto impugnato dal Commissario dello Stato ai sensi dell'art. 28 dello Statuto) *Il testo dell'articolo è riportato nel paragrafo Note N o t e",
+            "ARTICOLO 6", "Oneri per il personale", "1. Il personale transita.", "ARTICOLO 7", "1. Norma finale.", "N o t e", "Nota all'art. 1"]
+    p = tmp_path / "L_2011_015.htm"
+    p.write_bytes("".join(f"<p>{x}</p>" for x in page).encode("cp1252"))
+    _, arts, _ = sicilia.parse_file(str(p))
+    assert [a["n"] for a in arts] == ["ARTICOLO 6", "ARTICOLO 7"]
+    assert arts[0]["c"][0]["t"].startswith("(Articolo omesso") and "transita" not in arts[0]["c"][0]["t"] and len(arts[0]["c"]) == 1
+
+
+def test_sicilia_the_mark_of_a_challenged_article_is_not_its_text(tmp_path):
+    import sicilia
+    # l.r. 8/2018: the page marks an article that the State challenged, on a line of its own or on the line of the article's number
+    page = ["Legge Regionale n. 8 del 08 05 2018", "ARTICOLO 1", "1. Il limite e' ridotto.",
+            "<center><b>Articolo oggetto di impugnativa al comma 2 v. paragrafo Note</b></center> Art. 69.", "Idrocarburi", "1. E' sostituito.",
+            "<center><b>Articolo oggetto di impugnativa e di rinuncia v. par.note</b></center>", "Art. 70", "1. La legge oggetto di impugnativa resta."]
+    p = tmp_path / "L_2018_008.htm"
+    p.write_bytes("".join(f"<p>{x}</p>" for x in page).encode("cp1252"))
+    _, arts, _ = sicilia.parse_file(str(p))
+    assert [(a["n"], [c["t"] for c in a["c"] if c["n"]]) for a in arts] == [
+        ("ARTICOLO 1", ["Il limite e' ridotto."]), ("Art. 69", ["E' sostituito."]), ("Art. 70", ["La legge oggetto di impugnativa resta."])]
+
+
+def test_the_articles_after_the_first_quoted_one():
+    # l.r. Sicilia 7/2002, art. 14: the first article is on the line of a mark, and has no heading of its own
+    lay = _layout("ARTICOLO 14", "1. Dopo l'articolo 18 sono inseriti i seguenti articoli:", "'Art. 18 bis. Prezzario", "1. E' adottato ai sensi dell'articolo 2.",
+                  "Art. 18 ter Aggiornamento", "1. E' aggiornato.", "Art. 18 quater Cottimo", "1. E' ammesso.", "ARTICOLO 15", "1. Fine.")
+    assert [n for n, _, _ in _shape(lay)] == ["ARTICOLO 14", "ARTICOLO 15"]
+    # l.r. Calabria 7/2001, art. 6 ter: the first one goes on in the line that writes it
+    lay = _layout("Art. 6 ter", "5. Dopo l'art. 23, sono inseriti i seguenti articoli: “Art. 23 bis (Agevolazioni) 1. La Regione agevola.”.",
+                  "Art. 23 ter Beneficiari", "1. Ne beneficiano.", "Art. 7", "1. Fine.")
+    assert [n for n, _, _ in _shape(lay)] == ["Art. 6 ter", "Art. 7"]
+    # l.r. Calabria 27/1994: "è integrata dal seguente articolo:"
+    lay = _layout("Art. 4", "1. La legge regionale 5 agosto 1992, n. 12, è integrata dal seguente articolo:", "Art. 20 bis", "\"Ai sensi dell'art. 58.\"", "Art. 5", "1. Fine.")
+    assert [n for n, _, _ in _shape(lay)] == ["Art. 4", "Art. 5"]
+    # an article that is only cited opens no quotation
+    lay = _layout("Art. 4", "1. Restano in vigore:", "Art. 7 della legge 8 agosto 1985, n. 431.", "Art. 8", "1. Norma.", "Art. 9", "1. Fine.")
+    assert [n for n, _, _ in _shape(lay)] == ["Art. 4", "Art. 8", "Art. 9"]
+
+
+def test_sicilia_a_note_ends_at_the_next_article_of_the_law(tmp_path):
+    import sicilia
+    # l.r. 25/2011: article 26 writes an article 39 bis into another law, and has a note; the note of article 27 has an article of its own
+    page = ["Legge Regionale n. 25 del 24 11 2011", "ARTICOLO 25", "1. Norma.", "ARTICOLO 26", "1. Dopo l'articolo 39 e' inserito il seguente:", "Art. 39 bis - Istituto - 1. All'istituto compete:",
+            "e) (Lettera omessa)", "N o t e", "e) la ricerca;", "ARTICOLO 27", "(Articolo omesso)", "N o t e", "ARTICOLO 27", "1. E' inserito il seguente:", "Art. 4 ter. 1. La direttiva e' emanata.", "ARTICOLO 28", "1. Fine."]
+    p = tmp_path / "L_2011_025.htm"
+    p.write_bytes("".join(f"<p>{x}</p>" for x in page).encode("cp1252"))
+    _, arts, _ = sicilia.parse_file(str(p))
+    assert [a["n"] for a in arts] == ["ARTICOLO 25", "ARTICOLO 26", "ARTICOLO 27", "ARTICOLO 28"]
+    text = " ".join(c["t"] for a in arts for c in a["c"])
+    assert "ricerca" not in text and "direttiva" not in text and "39 bis" in text
+
+
+def test_a_quoted_article_with_the_number_of_the_one_before_it():
+    # l.r. Sicilia 23/2021: article 2 writes a heading, article 4 an article 3
+    lay = _layout("Art. 2", "1. La rubrica è sostituita dalla seguente:", "TITOLO II", "Recepimento", "Art. 3", "1. I termini sono prorogati.",
+                  "Art. 4", "1. L'articolo 3 è sostituito dal seguente:", "Art. 3", "1. Quotato.", "Art. 5", "1. Fine.")
+    assert [n for n, _, _ in _shape(lay)] == ["Art. 2", "Art. 3", "Art. 4", "Art. 5"] and "1. Quotato.»" in lay.arts[2]["p"]
+
+
+def test_a_table_of_contents_is_not_the_articles():
+    # l.r. Basilicata 11/2024: the list of the articles, and then the articles
+    lay = _layout("Articolo 2 Stanziamenti", "Articolo 3 Avanzo iniziale e fondo", "pluriennale vincolato", "Articolo 4 Conto economico) Articolo 5 (Conto del patrimonio)",
+                  "Articolo 6 Dichiarazione di urgenza", "______________", "Art. 1 Rendiconto", "1. È approvato.", "Art. 2 Stanziamenti", "1. Sono questi.", "Art. 3 Avanzo", "1. È questo.")
+    assert _shape(lay) == [("Art. 1", "Rendiconto", ["1. È approvato."]), ("Art. 2", "Stanziamenti", ["1. Sono questi."]), ("Art. 3", "Avanzo", ["1. È questo."])]
+    # l.r. Basilicata 3/2026: a short one
+    lay = _layout("Articolo 1 Modifiche", "(Articolo 2) Abrogazione", "Articolo 3 Neutralità", "Articolo 4 Entrata in vigore", "___________", "Articolo 1", "1. È sostituito.", "Articolo 2", "1. È abrogato.")
+    assert [n for n, _, _ in _shape(lay)] == ["Articolo 1", "Articolo 2"]
+    # l.r. Sicilia 19/1970: an article in pieces, with rows
+    lay = _layout("ARTICOLO 1", "Sono convalidati i decreti.", "Art. 2 Presidenza, L. 500.000", "Art. 16 Trasporti L. 100.000", "Art. 1 Bilancio, L. 600.000", "ARTICOLO 2", "Fine.")
+    assert [n for n, _, _ in _shape(lay)] == ["ARTICOLO 1", "ARTICOLO 2"] and len(lay.arts[0]["p"]) == 4
+    # l.r. Basilicata 8/1980: a law that approves a text with articles of its own
+    lay = _layout("Art. 1", "1. È approvato il testo allegato.", "Art. 2", "1. La legge entra in vigore.", "Articolo 1 Competenze", "Le funzioni sono delegate.", "Articolo 2 Sede", "L'istituto ha sede in Foggia.")
+    assert [n for n, _, _ in _shape(lay)] == ["Art. 1", "Art. 2", "Articolo 1", "Articolo 2"]
+
+
+def test_sicilia_an_article_on_the_line_of_a_centred_title(tmp_path):
+    import sicilia
+    # l.r. 9/2020 and 13/2019: the number of the article comes after the centred title, in the same paragraph
+    page = ["Legge Regionale n. 9 del 12 05 2020", "<center>TITOLO I</center>", "<font><center><b>DISPOSIZIONI FINANZIARIE</b></center> Art. 1.</font>", "Enti locali", "1. Norma.",
+            "<center>Articolo 2</center> Oneri", "1. Norma finanziaria, come nell'<center>x</center> art. 5 della legge."]
+    p = tmp_path / "L_2020_009.htm"
+    p.write_bytes("".join(f"<p>{x}</p>" for x in page).encode("cp1252"))
+    _, arts, _ = sicilia.parse_file(str(p))
+    assert [(a["n"], a["h"], len(a["c"])) for a in arts] == [("Art. 1", "", 2), ("Articolo 2", "Oneri", 1)]
+    page = ["Legge Regionale n. 13 del 19 07 2019", "TITOLO I", "Disposizioni per la crescita e la", "razionalizzazione degli enti regionali Art. 1.", "Centro", "1. Si applica l'articolo 3.",
+            "Capo II Norme in materia di personale, ai sensi dell'Art. 7.", "Art. 2.", "1. Le risorse sono quelle della", "legge di cui al presente Art. 1.", "TITOLO II Personale Art. 3.", "1. Fine.",
+            "2. Il presidente nomina gli esperti. Art. 4.", "Oneri", "1. Nessuno."]
+    p.write_bytes("".join(f"<p>{x}</p>" for x in page).encode("cp1252"))
+    _, arts, _ = sicilia.parse_file(str(p))
+    assert [(a["n"], len(a["c"])) for a in arts] == [("Art. 1", 2), ("Art. 2", 1), ("Art. 3", 2), ("Art. 4", 2)]
+
+
+def test_a_row_takes_no_article_after_it():
+    # l.r. Sicilia 19/1971: the chapters of a budget, and then an article of the law
+    lay = _layout("Art. 6 - « Indennità » L. 229.660", "Art. 10 - « Stipendi » L. 8.400.000", "ARTICOLO 51", "Il riassunto è stabilito.", "Art. 7 - « Spese »", "L. 2.110.640")
+    assert [n for n, _, _ in _shape(lay)] == ["Art. 6", "ARTICOLO 51"]
+    # l.r. Sicilia 36/1976, 11/1989 and 16/1996: what each article costs
+    for row in ("Art. 2: anno 1976 L. 30 milioni; anno 1977 L. 0 milioni", "Art. 2 250 250 250", "Art. 2 .......... 1.000 5.000", "Art. 2, primo comma: anno 1976 L. 100",
+                "Art. 2 limite di impegno (capitolo 55680) lire 5.000 milioni;"):
+        lay = _layout("Art. 40", "La spesa è così suddivisa:", "Art. 1 L. 20", row, "Art. 41", "Norma finale.")
+        assert [n for n, _, _ in _shape(lay)] == ["Art. 40", "Art. 41"], row
+    # an article with a year or a number in its first words is no row
+    lay = _layout("Art. 1", "La spesa è autorizzata.", "Art. 3 La somma di lire 200.000.000 è stanziata per cinque anni.", "Norma finale.")
+    assert [n for n, _, _ in _shape(lay)] == ["Art. 1", "Art. 3"]
+    # l.r. Sicilia 33/2026: a table of the budget, cut in cells
+    lay = _layout("Art. 42", "1. Variazioni.", "L.R. 1 2 1 1 2 1045 SPESE PER LA BT 1 - 0,00 0, 11/19 19 PARTECIPAZIO 7.445,68 00 72 NE DELLA", "ART.2 REGIONE", "2 SICILIANA", "Art. 43", "1. Fine.")
+    assert [n for n, _, _ in _shape(lay)] == ["Art. 42", "Art. 43"]
+
+
+def test_a_line_of_a_sardinian_page_that_breaks_before_a_citation_with_a_dash():
+    # l.r. Sardegna 13/1988, art. 5
+    import sardegna
+    lines = ["Art. 5", "Autorizzazione", "1. L'apertura è soggetta ad autorizzazione.", "2. L'autorizzazione è rilasciata con decreto, sentito il comitato di cui al successivo",
+             "art. 21 - previo formale nulla-osta dell'autorità di pubblica sicurezza.", "3. Il rilascio è comunicato.", "Art. 6", "Requisiti", "1. Occorrono i requisiti."]
+    _, parts = sardegna.split_plain_articles([("line", x) for x in lines], {})
+    assert [(a["n"], [c["n"] for c in a["c"]]) for a in parts[0]["articles"]] == [("Art. 5", ["", "1.", "2.", "3."]), ("Art. 6", ["", "1."])]

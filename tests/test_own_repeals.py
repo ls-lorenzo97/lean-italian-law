@@ -141,7 +141,7 @@ def test_what_a_clause_repeals(read, text, told):
     "Continuano ad applicarsi i regolamenti della legge regionale 27 marzo 2002, n. 10, che è abrogata.",
     "I riferimenti alla legge regionale 27 marzo 2002, n. 10, abrogata, si intendono fatti alla presente legge.",
     # the new words of another law
-    "L'articolo 5 della legge regionale 20 luglio 1998, n. 30 è così sostituito: \"Art. 5. E' abrogata la legge regionale 27 marzo 2002, n. 10.\".",
+    "Le parole \"L'articolo 5 della legge regionale 7 novembre 1995, n. 81 è abrogato.\" sono soppresse.",
 ])
 def test_what_repeals_no_law_article_or_comma(read, text):
     assert read(text) == []
@@ -163,6 +163,23 @@ def test_each_sentence_and_each_comma_stands_alone(read):
     assert read("La Giunta approva il piano di cui alla legge regionale 15 febbraio 1999, n. 6. E' abrogata la legge regionale 27 marzo 2002, n. 10. "
                 "Restano ferme le disposizioni della legge regionale 20 luglio 1998, n. 30.", "L'articolo 3 della legge regionale 20 luglio 1998, n. 30 è abrogato.") == [
         ("2002-03-27;10", None, None), ("1998-07-20;30", 3, None)]
+
+
+@pytest.mark.parametrize("text, told", [
+    # l.r. Sicilia 7/2003, art. 30, which writes art. 42 of l.r. 7/2002 again
+    ("L'articolo 42 della legge regionale 13 aprile 2001, n. 11 è sostituito dal seguente:\n«Art. 42\nAbrogazioni\n1. Sono abrogati:\n"
+     "a) l'articolo 5 della legge regionale 7 novembre 1995, n. 81;\nb) la legge regionale 15 febbraio 1999, n. 6.\n2. Restano ferme le altre norme.».",
+     [("1995-11-07;81", 5, None), ("1999-02-15;6", None, None)]),
+    # l.r. Sicilia 9/2004, art. 29: the number of the next comma is no word of this one
+    ("L'articolo 14 della legge regionale 13 aprile 2001, n. 11 è sostituito dal seguente:\n«Art. 14 (Norme)\n1. L'articolo 5 della legge regionale "
+     "7 novembre 1995, n. 81 è abrogato.\n2. Restano ferme le altre norme.».", [("1995-11-07;81", 5, None)]),
+    # l.r. Abruzzo 20/2013, art. 3: on one line
+    ("Dopo l'articolo 28 della legge regionale 13 aprile 2001, n. 11 è aggiunto il seguente: «Art. 28-bis (Fondo). - 1. E' istituito il Fondo. "
+     "2. L'articolo 5 della legge regionale 7 novembre 1995, n. 81 è abrogato.».", [("1995-11-07;81", 5, None)]),
+    ("L'articolo 5 della legge regionale 20 luglio 1998, n. 30 è così sostituito: \"Art. 5. E' abrogata la legge regionale 27 marzo 2002, n. 10.\".", [("2002-03-27;10", None, None)]),
+])
+def test_what_an_article_written_into_another_law_repeals(read, text, told):
+    assert read(text) == told
 
 
 def test_a_link_that_holds_the_article_too_is_not_the_whole_act():

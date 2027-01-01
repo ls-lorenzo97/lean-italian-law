@@ -67,13 +67,15 @@ def budget_act(title: str, date: str, now: int) -> bool:
 # anni 1996 e 1997", "per il triennio 2001-2003", "per ciascuno degli anni 2017, 2018 e 2019"
 _FISCAL = re.compile(r"\b(?:ann[oi]|esercizi[o]?|triennio|biennio|quinquennio|annualit[aà])(?:\s+finanziari[oi])?\s+"
                      r"((?:19|20)\d\d(?:\s*(?:,|\be(?:d)?\b|-|/|–)\s*(?:(?:19|20)\d\d|\d\d)(?!\d))*)", re.I)
+# "per il corrente esercizio finanziario", "per l'esercizio in corso": the year of the law
+_THIS_YEAR = re.compile(r"\b(?:corrente|presente)\s+(?:esercizio|anno\s+finanziario)\b|\b(?:esercizio(?:\s+finanziario)?|anno\s+finanziario)\s+in\s+corso\b", re.I)
 # a spending rule: it authorises, sets aside or covers a sum. A sum alone is not one ("il valore di
 # euro 200.000" is a threshold), and "L. 10 agosto 1964" is a law
 _SPEND = re.compile(r"\bautorizzat[oaie]\b(?:(?!\.\s+[A-ZÈ])[^;]){0,120}?\b(?:spes[ae]|contribut[oi]|stanziament[oi]|finanziament[oi]|"
                     r"limit[ei]\s+d['’i]\s*impegno|concession[ei]|erogazion[ei]|somm[ae])\b"
                     r"|\bstanziament[oi]\b|\bcapitol[oi]\b|\bcap\.\s*(?:n\.\s*)?\d|\bU\.?\s?P\.?\s?B\b|\boner[ei]\b"
                     r"|\b(?:fa|fanno|far[aà]|faranno)\s+carico\b|\bsi\s+fa\s+fronte\b|\bprelevament[oi]\b|\bmissione\s+\d+"
-                    r"|\brifinanziat[oaie]\b|\blimit[ei]\s+d['’i]\s*impegno\b|\bindebitamento\b|\bmutu[oi]\b"
+                    r"|\b(?:ri|de)finanziat[oaie]\b|\blimit[ei]\s+d['’i]\s*impegno\b|\bindebitamento\b|\bmutu[oi]\b"
                     r"|\bin\s+termini\s+di\s+(?:competenza|cassa)\b", re.I)
 # what a budget speaks of: its tables, chapters, appropriations, accounts, loans and sums
 _BUDGET_WORDS = re.compile(
@@ -99,11 +101,13 @@ def _own(text: str) -> str:
     return _CITED_TITLE.sub(" ", text or "")
 
 
-def spending_comma(text: str, now: int) -> bool:
-    """A comma that authorises or covers spending for named financial years, all of them over,
-    and sets nothing for the years to come."""
+def spending_comma(text: str, now: int, date: str = "") -> bool:
+    """A comma that authorises or covers spending for named financial years, or for the current one of a law of
+    this date, all of them over, and sets nothing for the years to come."""
     text = _own(text)
     years = [y for m in _FISCAL.finditer(text) for y in _years(m.group(1))]
+    if date[:4].isdigit() and _THIS_YEAR.search(text):
+        years.append(int(date[:4]))
     if not years or max(years) >= now:
         return False
     return bool(_SPEND.search(text)) and not _LASTING.search(text)
@@ -122,6 +126,6 @@ def budget_comma(text: str, now: int) -> bool:
 def spent(title: str, date: str, text: str, now: int):
     if budget_act(title, date, now) and budget_comma(text, now):
         return "budget law"
-    if spending_comma(text, now):
+    if spending_comma(text, now, date or ""):
         return "spending comma"
     return None

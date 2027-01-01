@@ -295,6 +295,19 @@ def test_spent_is_the_budget_law_or_the_spending_comma():
     assert spent.spent("Interventi per lo sport", "2003-02-01", "La Giunta applica la l.r. 5/1970.", now=2026) is None
 
 
+@pytest.mark.parametrize("t, why", [
+    # l.r. Campania 14/2011, art. 1
+    ("Sono definanziati per il corrente esercizio finanziario gli interventi previsti dall'articolo 1, comma 164, della legge regionale 15 marzo 2011, n. 4.", "spending comma"),
+    ("Per l'esercizio finanziario in corso è autorizzata la spesa di euro 10.000 di cui alla l.r. 5/1970.", "spending comma"),
+    ("Per il corrente esercizio e per quelli successivi è autorizzata la spesa di euro 10.000 di cui alla l.r. 5/1970.", None),
+    ("Per il corrente anno scolastico si applica la l.r. 5/1970.", None),
+    # l.r. Lazio 14/1998, art. 13: a rule for every year
+    ("La relazione di cui all'articolo 1 della l.r. 15/1977 deve contenere la situazione alla fine dell'anno in corso e gli effetti degli stanziamenti proposti.", None)])
+def test_the_year_of_a_spending_comma_can_be_that_of_its_law(t, why):
+    assert spent.spent("Disposizioni urgenti", "2011-08-04", t, now=2026) == why
+    assert spent.spent("Disposizioni urgenti", "2011-08-04", t, now=2011) is None
+
+
 @pytest.fixture
 def index(monkeypatch):
     acts = {"legge.regionale.marche:1990-03-05;10": types.SimpleNamespace(

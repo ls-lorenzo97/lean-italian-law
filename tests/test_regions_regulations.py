@@ -19,13 +19,14 @@ FVG = "regolamento.regionale.friuli.venezia.giulia:2005-12-29;463"
 BZ4, BZ29 = "decreto.presidente.provincia.provincia.bolzano:2013-02-01;4", "regolamento.provinciale.provincia.bolzano:1992-07-21;29"
 TN6, TN8 = "decreto.presidente.provincia.provincia.trento:2004-06-22;6-16/Leg", "decreto.presidente.giunta.provinciale.provincia.trento:2000-05-08;7-25/Leg."
 PIE10, SIC12 = "regolamento.regionale.piemonte:2007-10-29;10", "regolamento.regionale.sicilia:1999-10-28;12"
+LAZ4 = "legge.regionale.lazio:2003-05-06;4"
 TWO = ("regolamento.regionale.lazio:1990-01-02;7", "regolamento.regionale.lazio:1990-11-03;7")
 
 
 @pytest.fixture
 def index(monkeypatch, tmp_path):
     acts = []
-    for k in (LAZ1, LAZ9, FVG, BZ4, BZ29, TN6, TN8, PIE10, SIC12, *TWO):
+    for k in (LAZ1, LAZ9, LAZ4, FVG, BZ4, BZ29, TN6, TN8, PIE10, SIC12, *TWO):
         date, number = k.split(":")[1].split(";")
         acts.append({"key": k, "date": date, "number": number, "title": "T", "status": "live", "status_note": "", "source": "", "version": "",
                      "parts": [{"name": "", "articles": [{"e": f"art_{n}", "n": f"Art. {n}", "d": [n, 0, 0, 0], "h": "", "c": [{"n": "", "e": "c", "t": "Testo."}]} for n in range(1, 4)]}]})
@@ -114,7 +115,8 @@ def test_each_regulation_of_a_list_is_read(own, words, acts, read):
 
 
 def test_the_index_of_regulations_is_apart_from_that_of_the_laws(index):
-    assert index["dn"] == {("lazio", "2002-09-06", "1"): LAZ9} and index["yn"] == {("lazio", "2002", "1"): [LAZ9]}
+    assert index["dn"] == {("lazio", "2002-09-06", "1"): LAZ9, ("lazio", "2003-05-06", "4"): LAZ4}
+    assert index["yn"] == {("lazio", "2002", "1"): [LAZ9], ("lazio", "2003", "4"): [LAZ4]}
     assert index["rdn"]["lazio", "2002-09-06", "1"] == LAZ1 and index["ryn"]["lazio", "1990", "7"] == list(TWO)
     assert index["rdn"]["provincia.trento", "2004-06-22", "6-16"] == TN6
 
@@ -173,6 +175,22 @@ def test_a_law_linked_as_a_regulation_is_the_law_that_the_words_say(words, link,
     assert read(t, LZ, tags) == [(act, 2)]
 
 
+@pytest.mark.parametrize("words, act", [
+    # Puglia l.r. 42/2024: "legge regionale 11 febbraio 2002, n. 1", with a link to l.r. 1/2022; l.r. 34/2023: "l.r. 32/2022", to l.r. 3/2022
+    ("legge regionale 6 maggio 2003, n. 4", LAZ4), ("l.r. 4/2003", LAZ4), ("legge regionale n. 4 del 2003", LAZ4),
+    # no law of the day that the words give is held, or none of that number: the link may know better
+    ("legge regionale 7 maggio 2003, n. 4", LAZ9), ("l.r. 5/2003", LAZ9), ("citata legge regionale", LAZ9),
+    # Puglia l.r. 65/2017, art. 7: a blank cuts the year ("l.r. 9/20 17", linked to l.r. 9/2017)
+    ("l.r. 4/03 17", LAZ9)])
+@pytest.mark.parametrize("article", [True, False])
+def test_a_link_to_another_law_than_the_words_say_goes_to_the_law_of_the_words(words, act, article, read):
+    href = "urn:nir:regione.lazio:legge:2002-09-06;1"
+    t = f"Si applica l'articolo 2 della {words}."
+    at, a = t.index(words), t.index("2 della")
+    tags = [[a, a + 1, href + "#art2"]] * article + [[at, at + len(words), href]]
+    assert read(t, LZ, tags) == [(act, 2)]
+
+
 @pytest.mark.parametrize("words, said", [
     # Umbria l.r. 11/2018 art. 17, d.P.P. Trento 8-61/Leg of 2017 art. 18: the title of the act stands between it and the word
     ("(Norme di attuazione delle disposizioni recate dal Titolo IV (Tutela della salute dei cittadini e regolamentazione degli impianti sportivi e delle attivit\u00e0 "
@@ -208,3 +226,43 @@ def test_a_text_that_was_in_use_before_is_an_old_text(words, said, read):
     ("La legge 11/2003 è stata abrogata dalla l.r. 24/2015 “Codice del commercio”", False), ("La legge n. 11 del 2003 è stata abrogata", False)])
 def test_a_note_of_puglia_that_another_act_is_repealed(note, gone):
     assert puglia.law_gone([note], "3", "2011-03-11") == ([note] if gone else [])
+
+
+STATE4 = "legge:2003-02-07;4"  # the law of the State with the number and the year of LAZ4, and two articles
+
+
+@pytest.fixture
+def beside_the_state(read, monkeypatch):
+    acts, law = RR.R.IX["acts"], RR.R.IX["acts"][LAZ4]
+    of_state = law._replace(kind="legge", date="2003-02-07", parts=[("", {d: a for d, a in law.parts[0][1].items() if d[0] < 3}, 2, 0)])
+    monkeypatch.setitem(RR.R.IX, "acts", {**acts, STATE4: of_state})
+    monkeypatch.setitem(RR.R.IX["by_kyn"], ("legge", "2003", "4"), [STATE4])
+    return read
+
+
+L4 = "Si applica la legge regionale 6 maggio 2003, n. 4."
+
+
+@pytest.mark.parametrize("t, refs", [
+    # d.P.Reg. Friuli-Venezia Giulia 33/2020: "ai sensi dell'art. 44 della legge n. 7/2000", after "legge regionale n. 7/2000"; the law of the State has no article 44
+    (f"{L4} I contributi dell'articolo 3 della legge n. 4/2003 restano.", [(LAZ4, None), (LAZ4, 3)]),
+    (f"{L4} I contributi dell'articolo 3 della L. 4/03 restano.", [(LAZ4, None), (LAZ4, 3)]),
+    # l.r. Lazio 22/1993: "dell'art. 24 della medesima legge n. 35 del 1992"; l.r. Friuli-Venezia Giulia 19/1992: "dalla predetta legge n. 52 del 1991"
+    (f"{L4} I contributi dell'articolo 2 della medesima legge n. 4 del 2003 restano.", [(LAZ4, None), (LAZ4, 2)]),
+    (f"{L4} I contributi della predetta legge n. 4 del 2003 restano.", [(LAZ4, None), (LAZ4, None)]),
+    # both have the article, and nothing says which is meant
+    (f"{L4} I contributi dell'articolo 2 della legge n. 4/2003 restano.", [(LAZ4, None), (STATE4, 2)]),
+    # neither has it
+    (f"{L4} I contributi dell'articolo 9 della legge n. 4/2003 restano.", [(LAZ4, None), (STATE4, 9)]),
+    # the act names the law of the State too, or does not name the one of the Region
+    (f"{L4} Vista la legge 7 febbraio 2003, n. 4, i contributi dell'articolo 3 della legge n. 4/2003 restano.", [(LAZ4, None), (STATE4, None), (STATE4, 3)]),
+    ("I contributi dell'articolo 3 della legge n. 4/2003 restano.", [(STATE4, 3)])])
+def test_a_law_of_the_region_called_law_alone(t, refs, beside_the_state):
+    assert sorted(beside_the_state(t, LZ), key=str) == sorted(refs, key=str)
+
+
+def test_a_law_of_the_region_called_law_alone_where_the_source_gives_no_status(beside_the_state, monkeypatch):
+    """The index has no article of such a law: what counts is that the law of the State does not have the one cited."""
+    monkeypatch.setitem(RR.R.IX["acts"], LAZ4, RR.R.IX["acts"][LAZ4]._replace(status="", parts=[]))
+    for article, law in ((3, LAZ4), (2, STATE4)):
+        assert set(beside_the_state(f"{L4} I contributi dell'articolo {article} della legge n. 4/2003 restano.", LZ)) == {(LAZ4, None), (law, article)}

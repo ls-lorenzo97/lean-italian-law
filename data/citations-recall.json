@@ -1,4 +1,4 @@
-{"seed": 20261231, "read": "31 December 2026", "corrected": 5, "pieces": [
+{"seed": 20261231, "read": "31 December 2026 and 1 January 2027", "corrected": 5, "pieces": [
 {"corpus": "state", "citing": "decreto.del.presidente.della.repubblica:1951-02-07;70", "article": "1", "comma": "", "from": 0, "cites": [{"act": "legge:1950-10-21;841", "article": "1"}, {"act": "legge:1950-05-12;230", "article": ""}]},
 {"corpus": "state", "citing": "legge:2017-05-29;71", "article": "2", "comma": "1", "from": 400, "cites": [{"act": "legge:2017-05-29;71", "article": "1"}, {"act": "decreto.legislativo:2003-06-30;196", "article": "167"}]},
 {"corpus": "state", "citing": "decreto.del.presidente.della.repubblica:1964-10-31;1459", "article": "1", "comma": "", "from": 6000, "cites": []},
@@ -246,7 +246,7 @@
 {"corpus": "regions", "citing": "legge.regionale.campania:2017-06-22;16", "article": "17", "comma": "3", "from": 0, "cites": [], "taught": true},
 {"corpus": "regions", "citing": "legge.regionale.sicilia:1990-08-07;21", "article": "10", "comma": "2", "from": 0, "cites": [{"act": "legge.regionale.sicilia:1977-07-08;47", "article": "4", "why": "repealed"}], "taught": true},
 {"corpus": "regions", "citing": "legge.regionale.friuli.venezia.giulia:2006-08-10;14", "article": "10", "comma": "1", "from": 0, "cites": [], "taught": true},
-{"corpus": "regions", "citing": "legge.regionale.sicilia:2017-08-11;16", "article": "17", "comma": "1", "from": 400, "cites": [{"act": "costituzione:1947-12-27", "article": "127"}, {"act": "legge.costituzionale:2001-10-18;3", "article": "10"}], "taught": true},
+{"corpus": "regions", "citing": "legge.regionale.sicilia:2017-08-11;16", "article": "17", "comma": "1", "from": 400, "cites": [], "taught": true},
 {"corpus": "regions", "citing": "legge.regionale.campania:1998-06-16;9", "article": "24", "comma": "", "from": 0, "cites": [{"act": "legge.regionale.campania:1997-06-03;15", "article": "27"}], "taught": true},
 {"corpus": "regions", "citing": "legge.regionale.piemonte:1980-05-20;50", "article": "15", "comma": "", "from": 0, "cites": [{"act": "legge.regionale.piemonte:1977-12-05;56", "article": "25", "why": "own"}], "taught": true},
 {"corpus": "regions", "citing": "legge.regionale.basilicata:1981-05-04;8", "article": "6", "comma": "2", "from": 0, "cites": [], "taught": true},
@@ -310,7 +310,7 @@
 {"corpus": "regions", "citing": "legge.regionale.calabria:2000-08-28;16", "article": "7", "comma": "9", "from": 0, "cites": [{"act": "legge:1995-12-28;549", "article": "3", "why": "set aside"}]},
 {"corpus": "regions", "citing": "legge.regionale.sicilia:1991-05-15;24", "article": "7", "comma": "1", "from": 0, "cites": [{"act": "legge.regionale.sicilia:1991-05-15;24", "article": "1"}, {"act": "legge:1985-08-08;431", "article": ""}, {"act": "legge:1939-06-01;1089", "article": ""}, {"act": "legge:1939-06-29;1497", "article": ""}]},
 {"corpus": "regions", "citing": "legge.regionale.sardegna:1987-04-22;25", "article": "6", "comma": "", "from": 0, "cites": [{"act": "legge.regionale.sardegna:1984-06-25;31", "article": ""}, {"act": "legge:1984-12-22;887", "article": "6", "why": "set aside"}]},
-{"corpus": "regions", "citing": "legge.regionale.sicilia:2003-12-03;20", "article": "12", "comma": "3", "from": 0, "cites": [{"act": "legge.regionale.sicilia:2000-05-15;10", "article": "23"}, {"act": "decreto.del.presidente.della.repubblica:1990-08-03;333", "article": ""}]},
+{"corpus": "regions", "citing": "legge.regionale.umbria:2000-02-28;13", "article": "43", "comma": "3", "from": 0, "cites": [{"act": "legge.regionale.umbria:2000-02-28;13", "article": "104-bis"}]},
 {"corpus": "regions", "citing": "legge.regionale.sardegna:1992-06-22;12", "article": "3", "comma": "1", "from": 0, "cites": [{"act": "legge.regionale.sardegna:1992-06-22;12", "article": "2"}]},
 {"corpus": "regions", "citing": "legge.regionale.friuli.venezia.giulia:2016-12-09;18", "article": "37", "comma": "1", "from": 0, "cites": [{"act": "legge.regionale.friuli.venezia.giulia:2016-12-09;18", "article": "31"}]},
 {"corpus": "regions", "citing": "legge.provinciale.provincia.trento:1990-12-24;34", "article": "1", "comma": "1", "from": 0, "cites": [{"act": "legge:1978-12-23;833", "article": ""}, {"act": "legge:1985-10-23;595", "article": ""}, {"act": "decreto.legge:1988-02-08;27", "article": ""}]},

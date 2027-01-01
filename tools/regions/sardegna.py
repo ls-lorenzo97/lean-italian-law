@@ -362,7 +362,7 @@ def parse_pdf(path):
 
 NOTE_START = re.compile(r"^\((\d+)\)\s+")
 MARK_ONLY = re.compile(r"^(?:\(\d+\)\s*)+$")
-ART_HEAD = re.compile(r"^\s*(Art(?:icolo|\.)\s*(\d+[\s\-]*(?:%s)?|unico)\b\.?)\s*(.*)$" % sc.LATIN, re.I)
+ART_HEAD = re.compile(r"^\s*(Art(?:icolo|\.)\s*(\d+(?:[\s\-]*(?:%s)|\s*-(?=\s*\d))?|unico)\b\.?)\s*(.*)$" % sc.LATIN, re.I)
 LAW_REPEAL = re.compile(r"(?:presente\s+(?:legge|provvedimento)|^legge)\b[^.]{0,40}?\b(?:è\s+stat[oa]\s+)?abrogat", re.I)
 
 
@@ -380,13 +380,15 @@ def split_plain_articles(items, notes):
             continue
         m = ART_HEAD.match(ln)
         if m and (not m.group(3) or len(m.group(3)) < 200):
-            lay.article({"n": m.group(1).strip(" ."), "h": m.group(3).strip(" -–.()"), "p": [], "marks": pending})
+            lay.article({"n": m.group(1).strip(" ."), "h": m.group(3).strip(" -–.()"), "p": [], "marks": pending,
+                         "line": ln + "".join(f"\ue000{k}\ue001" for k in pending)})
         elif not lay.arts:
             head_marks += pending
             lay.line(ln, ln)
         else:
             lay.line(ln + "".join(f"\ue000{k}\ue001" for k in pending), ln)
         pending = []
+    lay.own(plain=lambda ln: sc.pull_marks(ln)[0].replace(BREAK, ""))
     out = []
     for a in lay.arts:
         eid = "art_" + (re.sub(r"\W+", "-", sc.label_of_num(a["n"]) or "unico").strip("-"))

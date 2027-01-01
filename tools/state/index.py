@@ -52,6 +52,8 @@ COST = "costituzione:1947-12-27"  # its key: it has no number
 
 LAPSED = re.compile(r"D+ECRE[TD]O\s+DECADUTO|DECRETO-LEGGE\s+DECADUTO|NON\s+CONVERTITO|DECADUT[OA]\s+PER\s+MANCATA\s+CONVERSIONE", re.I)
 _COMMA = re.compile(rf"^\(*\s*({COMMA_NUM})(?:[\s\-]*([a-z]+))?\s*\.", re.I)
+# the number of a comma as some Regions print it, without its point: "6", "2 ter", "(1)", "[4]"; not "1)", a point of a list
+_BARE = re.compile(rf"(?P<open>[(\[])?\s*(?P<n>{COMMA_NUM})(?:[\s\-]*(?P<lat>[a-z]+))?\s*(?:\.|(?(open)[)\]]))", re.I)
 _ROW = re.compile(r"^\W*(\d+(?:[ \-]*[a-z]+)?)(\.\d+)?\s*\.", re.I)  # the same before a line of a text, "13-ter.1." too
 
 # "...;354#4 bis", "...;12#Ordinamento giudiziario-art. 46", "...;303#Codice penale militare di pace - art. 261 bis"
@@ -94,6 +96,9 @@ def comma_desig(c: dict):
     pair cannot hold (desig.parse_comma)."""
     m = _COMMA.match(c.get("n") or "") or (None if c.get("n") else _COMMA.match(c.get("t") or ""))
     if not m:
+        bare = _BARE.fullmatch((c.get("n") or "").strip())
+        if bare:
+            return parse_comma(bare["n"], bare["lat"])
         m2 = re.search(r"__para_(\d+)(?:-([a-z]+))?$", c.get("e") or "")
         if not m2:
             return None

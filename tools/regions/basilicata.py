@@ -257,9 +257,10 @@ def parse_page(path):
         m = ART.match(plain)
         if m and len(m.group(3) or "") < 250 and not re.match(r"^\d", (m.group(3) or "")):
             label = plain[:m.start(3)].strip(" .-–—") if m.group(3) else plain.strip(" .")
-            lay.article({"n": label, "h": (m.group(3) or "").strip(" .()"), "p": [], "marks": MARK.findall(p)})
+            lay.article({"n": label, "h": (m.group(3) or "").strip(" .()"), "p": [], "marks": MARK.findall(p), "line": p})
             continue
         lay.line(p, plain)
+    lay.own(plain=lambda p: MARK.sub("", p).strip())
     head, arts, out = lay.head, lay.arts, []
     for a in arts:
         # a heading on its own line right after the article number
