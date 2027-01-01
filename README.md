@@ -69,6 +69,8 @@ Most references broke after they were written: 25,686 of the 28,807 in state law
 
 Every act in Normattiva's open data: 204,770 acts from 1861 to 2026, 80,705 of them in force, downloaded on 9 and 10 December 2026. References are read only in the commi in force of live acts, and judged only when their words name one act and one provision.
 
+These texts are older than the new tax codes. Since 1 January 2027 eight of them stand in the place of the income tax code (D.P.R. 917/1986), of most of the VAT decree (D.P.R. 633/1972) and of other tax acts, and say that references to what they repeal are to be read as references to their own articles. Until the texts are downloaded again, the old acts are judged here as they were in December 2026 ([docs/state.md](docs/state.md)).
+
 | Kind | Already dead when written | Broke later | Timing unknown | Total |
 |---|--:|--:|--:|--:|
 | cites an act repealed in full | 272 | 19,085 | 1,720 | 21,077 |

@@ -296,6 +296,16 @@ are of early December 2026, and the references to these acts stay "probable", wi
 in [`results/citations/`](../results/citations/). The readings of the other 29 are in the same file, under "listed"
 and "left".
 
+**The tax codes of 1 January 2027.** Eight codes ("testi unici") that gather the tax laws apply from 1 January 2027, and
+from that day repeal what they gather: d.lgs. 173/2024 (penalties), 174/2024 (minor taxes), 175/2024 (tax courts), 33/2025
+(collection), 123/2025 (registration tax and others), 10/2026 (VAT), 117/2026 (income taxes) and 141/2026 (returns and
+assessment). They end d.P.R. 917/1986 (arts. 1-191), d.P.R. 602/1973, d.lgs. 546/1992 and d.lgs. 471/1997, most of d.P.R. 633/1972 and
+d.P.R. 600/1973, and many single articles. Each says that references to what it repeals are to be read as references to its own
+articles, so most of the references to the old acts will be cured, not broken. Nothing of this is in the results: the texts read
+here are of 9 and 10 December 2026, when the old acts were in force. On 1 January 2027 Normattiva already showed d.P.R.
+917/1986 and d.P.R. 602/1973 as repealed, but did not yet have the words of the budget law for 2027 (l. 242/2026), which changes many acts from the same day. The
+texts will be downloaded again when it has them.
+
 **Repeals in doubt.** Normattiva's stub says "abrogato", but its own update note says the repeal is
 not whole or not yet sure. The rule is the one used for the Regions ([regions.md](regions.md)), and
 three cases are recorded in [`data/state-repeal-reviews.json`](../data/state-repeal-reviews.json),

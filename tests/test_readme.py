@@ -201,3 +201,15 @@ def test_the_front_page_says_how_to_ask_who_cites_a_provision():
                 assert line.endswith(f"| {readme.n(rows, lang)} |"), (lang, file)
     assert "tools/citations.py" in readme.outputs()["REPRODUCE.md"]
     assert "tools/recall.py --draw 270" in readme.outputs()["REPRODUCE.md"]
+
+
+def test_texts_older_than_the_tax_codes_are_said_to_be():
+    """Since 1 January 2027 eight tax codes stand in the place of d.P.R. 917/1986 and of other acts: a page made from texts downloaded
+    before that day says so, and one made from later texts does not."""
+    D = readme.load()
+    X = readme.derived(D)
+    said = {"en": "Since 1 January 2027", "it": "Dal 1\u00b0 gennaio 2027"}
+    for days, there in ((("2026-12-09", "2026-12-10"), True), (("2027-01-12", "2027-01-13"), False)):
+        for lang, words in said.items():
+            text = readme.page(dict(D, state_days=days), X, lang)
+            assert (words in text) is there, (lang, days)

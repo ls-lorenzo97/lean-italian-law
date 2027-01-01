@@ -69,6 +69,8 @@ Quasi tutti i rinvii si sono rotti dopo essere stati scritti: 25.686 dei 28.807 
 
 Ogni atto degli open data di Normattiva: 204.770 atti dal 1861 al 2026, 80.705 dei quali in vigore, scaricati il 9 e 10 dicembre 2026. I rinvii sono letti solo nei commi in vigore degli atti vigenti, e giudicati solo quando le parole indicano un atto e una disposizione precisi.
 
+Questi testi sono anteriori ai nuovi testi unici fiscali. Dal 1° gennaio 2027 otto testi unici prendono il posto del testo unico delle imposte sui redditi (D.P.R. 917/1986), di gran parte del decreto IVA (D.P.R. 633/1972) e di altri atti tributari, e dicono che i rinvii a ciò che abrogano si intendono fatti ai loro articoli. Finché i testi non saranno scaricati di nuovo, gli atti vecchi sono giudicati qui come erano nel dicembre 2026 ([docs/state.md](docs/state.md)).
+
 | Tipo | Già morto quando scritto | Rotto in seguito | Data incerta | Totale |
 |---|--:|--:|--:|--:|
 | rinvia a un atto abrogato per intero | 272 | 19.085 | 1.720 | 21.077 |
